@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "2.0",
+  "kind": "press",
+  "id": "press-2026-example",
+  "series": "THE ECONOMIST",
+  "episode": "2026-12-01",
+  "title": "Example Press Reading Title",
+  "sourceName": "The Economist",
+  "sourceUrl": "https://www.economist.com/",
+  "publishedAt": "2026-12-01",
+  "tracks": [
+    "IELTS",
+    "TOEFL"
+  ],
+  "article": "Paste the excerpt or study passage from your English teaching chatroom here.",
+  "summary": [
+    "外刊重點摘要（中文）"
+  ],
+  "words": [
+    {
+      "word": "unprecedented",
+      "pos": "adj.",
+      "en": "never having happened or existed in the past",
+      "zh": "史無前例的",
+      "coll": "unprecedented scale; unprecedented growth",
+      "example": "Central banks faced an unprecedented policy dilemma.",
+      "forms": []
+    }
+  ],
+  "phrases": [
+    [
+      "in the wake of",
+      "在……之後（多指重大事件後果）",
+      "In the wake of the reform, exports rebounded."
+    ]
+  ],
+  "grammar": [
+    {
+      "title": "分詞構句表原因與背景",
+      "rule": "省略連接詞與重複主詞，將主動動詞改為 V-ing、被動改為 p.p.。",
+      "example": "Faced with rising costs, firms delayed expansion.",
+      "note": "外刊與 TOEFL/IELTS 閱讀常見精簡句構。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "同義改寫",
+      "word": "unprecedented",
+      "q": "Which word is closest in meaning to \"unprecedented\"?",
+      "options": [
+        "routine",
+        "unmatched",
+        "temporary",
+        "modest"
+      ],
+      "answer": 1,
+      "explain": "unprecedented = 史無前例的，最接近 unmatched（無可匹敵／前所未見）。"
+    }
+  ]
+}

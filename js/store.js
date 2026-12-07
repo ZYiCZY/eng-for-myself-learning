@@ -1,0 +1,502 @@
+import { EP01_RAW } from './seed.js';
+import {
+  SCHEMA_VERSION,
+  normalizeLesson,
+  normalizeWordKey,
+  previewCurriculumImport
+} from './schema.js';
+
+export const CURRICULUM_KEY = 'ecu_curriculum_v2';
+export const PROGRESS_KEY = 'ecu_progress_v2';
+export const DAY_MS = 86400000;
+export const SRS_INTERVALS_DAYS = [0, 1, 3, 7]; // 0: 不熟, 1: 認得, 2: 熟悉, 3: 會使用
+export const LEVEL_LABELS = ['不熟', '認得', '熟悉', '會使用'];
+
+export function createInitialCurriculum() {
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    updatedAt: new Date().toISOString(),
+    lessons: [normalizeLesson(EP01_RAW)]
+  };
+}
+
+export function createInitialProgress() {
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    updatedAt: new Date().toISOString(),
+    activeLessonId: 'ep01',
+    settings: {
+      dailyNewWordGoal: 40,
+      accent: 'en-GB',
+      speechRate: 0.92,
+      theme: 'light',
+      focusTracks: ['TOEIC', 'IELTS', 'CINEMA']
+    },
+    wordStates: {},
+    reading: {
+      ep01: {
+        understanding: 55,
+        isInitialSelfAssessment: true,
+        notes: '',
+        done: false,
+        updatedAt: null
+      }
+    },
+    attempts: [],
+    unverifiedNotes: [
+      {
+        id: 'baseline-ep01-q1',
+        lessonId: 'ep01',
+        questionId: 'q1',
+        word: 'disclose',
+        status: 'unverified',
+        note: '原教學對話提及 disclose（q1）已答對，但因無可核實之系統作答紀錄，未計入正式測驗統計；實際作答後將以系統紀錄為準。'
+      }
+    ]
+  };
+}
+
+function getDefaultStorage() {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return window.localStorage;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+export function createStore(storageAdapter = getDefaultStorage()) {
+  let storageOK = Boolean(storageAdapter);
+
+  function readKey(key) {
+    if (!storageAdapter) return null;
+    try {
+      const raw = storageAdapter.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      storageOK = false;
+      return null;
+    }
+  }
+
+  function writeKey(key, value) {
+    if (!storageAdapter) {
+      storageOK = false;
+      return false;
+    }
+    try {
+      storageAdapter.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      storageOK = false;
+      return false;
+    }
+  }
+
+  let curriculum = readKey(CURRICULUM_KEY);
+  if (!curriculum || !Array.isArray(curriculum.lessons) || curriculum.lessons.length === 0) {
+    curriculum = createInitialCurriculum();
+    writeKey(CURRICULUM_KEY, curriculum);
+  } else {
+    curriculum.lessons = curriculum.lessons.map(normalizeLesson);
+  }
+
+  let progress = readKey(PROGRESS_KEY);
+  if (!progress || typeof progress !== 'object' || !progress.wordStates || !Array.isArray(progress.attempts)) {
+    progress = createInitialProgress();
+    writeKey(PROGRESS_KEY, progress);
+  } else {
+    progress.settings = {
+      ...createInitialProgress().settings,
+      ...(progress.settings || {})
+    };
+    progress.reading = progress.reading || {};
+    progress.unverifiedNotes = Array.isArray(progress.unverifiedNotes)
+      ? progress.unverifiedNotes
+      : createInitialProgress().unverifiedNotes;
+  }
+
+  function saveCurriculum() {
+    curriculum.updatedAt = new Date().toISOString();
+    writeKey(CURRICULUM_KEY, curriculum);
+  }
+
+  function saveProgress() {
+    progress.updatedAt = new Date().toISOString();
+    writeKey(PROGRESS_KEY, progress);
+  }
+
+  return {
+    get isStorageOK() {
+      return storageOK;
+    },
+    getCurriculum() {
+      return curriculum;
+    },
+    getProgress() {
+      return progress;
+    },
+    getLesson(id) {
+      return curriculum.lessons.find(l => l.id === id) || curriculum.lessons[0];
+    },
+    getActiveLesson() {
+      return this.getLesson(progress.activeLessonId);
+    },
+    setActiveLesson(id) {
+      if (curriculum.lessons.some(l => l.id === id)) {
+        progress.activeLessonId = id;
+        saveProgress();
+      }
+    },
+    updateSettings(partial) {
+      progress.settings = { ...progress.settings, ...partial };
+      saveProgress();
+    },
+    getWordState(word) {
+      const key = normalizeWordKey(word);
+      return progress.wordStates[key] || {
+        level: 0,
+        seen: false,
+        seenAt: null,
+        lastReviewedAt: null,
+        dueAt: 0,
+        reviewCount: 0,
+        delayedRecallTotal: 0,
+        delayedRecallPassed: 0
+      };
+    },
+    markWordSeen(word, now = Date.now()) {
+      const key = normalizeWordKey(word);
+      if (!key) return;
+      const cur = progress.wordStates[key];
+      if (!cur || !cur.seen) {
+        progress.wordStates[key] = {
+          level: 0,
+          seen: true,
+          seenAt: new Date(now).toISOString(),
+          lastReviewedAt: null,
+          dueAt: now,
+          reviewCount: 0,
+          delayedRecallTotal: 0,
+          delayedRecallPassed: 0
+        };
+        saveProgress();
+      }
+    },
+    rateWord(word, level, { isDelayedReview = false, now = Date.now() } = {}) {
+      const key = normalizeWordKey(word);
+      if (!key) return;
+      const clamped = Math.max(0, Math.min(3, Number(level) || 0));
+      const prev = this.getWordState(key);
+      const wasDue = prev.seen && prev.dueAt > 0 && prev.dueAt <= now && prev.reviewCount > 0;
+      const countDelayed = isDelayedReview || wasDue;
+
+      progress.wordStates[key] = {
+        level: clamped,
+        seen: true,
+        seenAt: prev.seenAt || new Date(now).toISOString(),
+        lastReviewedAt: new Date(now).toISOString(),
+        dueAt: now + SRS_INTERVALS_DAYS[clamped] * DAY_MS,
+        reviewCount: (prev.reviewCount || 0) + 1,
+        delayedRecallTotal: (prev.delayedRecallTotal || 0) + (countDelayed ? 1 : 0),
+        delayedRecallPassed: (prev.delayedRecallPassed || 0) + (countDelayed && clamped >= 2 ? 1 : 0)
+      };
+      saveProgress();
+    },
+    saveReadingFeedback(lessonId, { understanding, notes, done }) {
+      const prev = progress.reading[lessonId] || {};
+      progress.reading[lessonId] = {
+        understanding: Math.max(0, Math.min(100, Number(understanding ?? prev.understanding ?? 50))),
+        isInitialSelfAssessment: false,
+        notes: String(notes ?? prev.notes ?? ''),
+        done: done !== undefined ? Boolean(done) : Boolean(prev.done),
+        updatedAt: new Date().toISOString()
+      };
+      saveProgress();
+    },
+    recordQuizAttempt({ lessonId, questionId, type, word, selected, correct, now = Date.now() }) {
+      const attempt = {
+        attemptId: `att_${now}_${Math.random().toString(36).slice(2, 7)}`,
+        lessonId,
+        questionId,
+        type,
+        word: word || '',
+        selected,
+        correct: Boolean(correct),
+        verified: true,
+        source: 'site-exam',
+        timestamp: new Date(now).toISOString(),
+        date: new Date(now).toISOString().slice(0, 10)
+      };
+      progress.attempts.push(attempt);
+
+      if (word) {
+        this.markWordSeen(word, now);
+      }
+
+      // If this supersedes an unverified baseline note (e.g. ep01::q1), mark it verified-superseded
+      for (const note of progress.unverifiedNotes) {
+        if (note.lessonId === lessonId && note.questionId === questionId && note.status === 'unverified') {
+          note.status = 'superseded_by_verified_attempt';
+          note.supersededAt = attempt.timestamp;
+        }
+      }
+
+      saveProgress();
+      return attempt;
+    },
+    previewImport(rawInput) {
+      return previewCurriculumImport(rawInput, curriculum.lessons);
+    },
+    applyImport(rawInput) {
+      const preview = previewCurriculumImport(rawInput, curriculum.lessons);
+      if (!preview.ok) {
+        return { ok: false, preview };
+      }
+
+      for (const step of preview.applyPlan) {
+        if (step.action === 'create') {
+          curriculum.lessons.push(normalizeLesson(step.raw));
+        } else {
+          const idx = curriculum.lessons.findIndex(l => l.id === step.id);
+          const existing = curriculum.lessons[idx];
+          const raw = step.raw;
+
+          // Merge words by normalized key (update existing, append new)
+          const wordMap = new Map(existing.words.map(w => [w.key, { ...w }]));
+          for (const nw of step.incomingWords) {
+            if (wordMap.has(nw.key)) {
+              const prev = wordMap.get(nw.key);
+              wordMap.set(nw.key, {
+                ...prev,
+                ...nw,
+                forms: [...new Set([...(prev.forms || []), ...(nw.forms || [])])]
+              });
+            } else {
+              wordMap.set(nw.key, nw);
+            }
+          }
+
+          // Merge phrases by stable id
+          const phraseMap = new Map(existing.phrases.map(p => [p.id, { ...p }]));
+          for (const np of step.incomingPhrases) {
+            phraseMap.set(np.id, { ...(phraseMap.get(np.id) || {}), ...np });
+          }
+
+          // Merge grammar by stable id
+          const grammarMap = new Map(existing.grammar.map(g => [g.id, { ...g }]));
+          for (const ng of step.incomingGrammar) {
+            grammarMap.set(ng.id, { ...(grammarMap.get(ng.id) || {}), ...ng });
+          }
+
+          // Merge quiz by stable id (never touches progress.attempts!)
+          const quizMap = new Map(existing.quiz.map(q => [q.id, { ...q }]));
+          for (const nq of step.incomingQuiz) {
+            quizMap.set(nq.id, { ...(quizMap.get(nq.id) || {}), ...nq });
+          }
+
+          curriculum.lessons[idx] = {
+            ...existing,
+            kind: raw.kind === 'press' ? 'press' : existing.kind,
+            series: raw.series ? String(raw.series).trim() : existing.series,
+            episode: raw.episode ? String(raw.episode).trim() : existing.episode,
+            title: raw.title ? String(raw.title).trim() : existing.title,
+            sourceName: raw.sourceName ? String(raw.sourceName).trim() : existing.sourceName,
+            sourceUrl: raw.sourceUrl ? String(raw.sourceUrl).trim() : existing.sourceUrl,
+            publishedAt: raw.publishedAt ? String(raw.publishedAt).trim() : existing.publishedAt,
+            tracks: Array.isArray(raw.tracks) ? [...new Set([...existing.tracks, ...raw.tracks])] : existing.tracks,
+            article: typeof raw.article === 'string' && raw.article.trim() ? raw.article : existing.article,
+            summary: Array.isArray(raw.summary) && raw.summary.length ? raw.summary : existing.summary,
+            words: [...wordMap.values()],
+            phrases: [...phraseMap.values()],
+            grammar: [...grammarMap.values()],
+            quiz: [...quizMap.values()]
+          };
+        }
+      }
+
+      saveCurriculum();
+      return { ok: true, preview };
+    },
+    getMasterVocabulary() {
+      const map = new Map();
+      for (const lesson of curriculum.lessons) {
+        for (const w of lesson.words) {
+          const key = normalizeWordKey(w.word);
+          const sourceRef = {
+            lessonId: lesson.id,
+            kind: lesson.kind,
+            label: lesson.kind === 'press' ? (lesson.sourceName || lesson.episode || lesson.id) : (lesson.episode || lesson.id),
+            title: lesson.title
+          };
+          if (!map.has(key)) {
+            map.set(key, {
+              ...w,
+              key,
+              sources: [sourceRef],
+              examples: w.example ? [{ text: w.example, source: sourceRef.label }] : [],
+              state: this.getWordState(key)
+            });
+          } else {
+            const entry = map.get(key);
+            if (!entry.sources.some(s => s.lessonId === lesson.id)) {
+              entry.sources.push(sourceRef);
+            }
+            entry.forms = [...new Set([...(entry.forms || []), ...(w.forms || [])])];
+            if (w.example && !entry.examples.some(e => e.text === w.example)) {
+              entry.examples.push({ text: w.example, source: sourceRef.label });
+            }
+            if (w.coll && !entry.coll.includes(w.coll)) {
+              entry.coll = entry.coll ? `${entry.coll}; ${w.coll}` : w.coll;
+            }
+          }
+        }
+      }
+      return [...map.values()];
+    },
+    getDueWords(now = Date.now()) {
+      return this.getMasterVocabulary().filter(v => v.state.seen && v.state.dueAt <= now);
+    },
+    getLatestMistakes() {
+      const latestByQ = new Map();
+      for (const a of progress.attempts) {
+        latestByQ.set(`${a.lessonId}::${a.questionId}`, a);
+      }
+      return [...latestByQ.values()].filter(a => !a.correct);
+    },
+    getPacingRecommendation(now = Date.now()) {
+      const vocab = this.getMasterVocabulary();
+      const dueCount = vocab.filter(v => v.state.seen && v.state.dueAt <= now).length;
+      const totals = vocab.reduce(
+        (acc, v) => {
+          acc.total += v.state.delayedRecallTotal || 0;
+          acc.passed += v.state.delayedRecallPassed || 0;
+          return acc;
+        },
+        { total: 0, passed: 0 }
+      );
+      const goal = progress.settings.dailyNewWordGoal || 40;
+
+      if (totals.total < 5) {
+        return {
+          recommended: Math.max(30, Math.min(50, goal)),
+          recallRate: null,
+          dueCount,
+          status: 'calibrating',
+          message: '延遲回想樣本尚不足（需累計至少 5 次到期複習），建議先維持每日 30–40 個新詞接觸，觀察 3 天後回想率再微調。'
+        };
+      }
+
+      const recallRate = Math.round((totals.passed / totals.total) * 100);
+      if (recallRate < 70 || dueCount > 35) {
+        return {
+          recommended: 30,
+          recallRate,
+          dueCount,
+          status: 'ease',
+          message: `延遲回想率 ${recallRate}%（待複習 ${dueCount} 詞）。建議先降至每日 30 詞，優先消化到期複習。`
+        };
+      }
+      if (recallRate >= 85 && dueCount <= 15) {
+        return {
+          recommended: 50,
+          recallRate,
+          dueCount,
+          status: 'boost',
+          message: `延遲回想率 ${recallRate}% 表現穩定！可將每日新詞接觸提高至 45–50 詞。`
+        };
+      }
+      return {
+        recommended: 40,
+        recallRate,
+        dueCount,
+        status: 'steady',
+        message: `延遲回想率 ${recallRate}% 位於理想區間，建議維持每日 35–40 詞節奏。`
+      };
+    },
+    exportCurriculum() {
+      return {
+        exportType: 'ecu-curriculum',
+        schemaVersion: SCHEMA_VERSION,
+        exportedAt: new Date().toISOString(),
+        curriculum
+      };
+    },
+    exportProgress() {
+      return {
+        exportType: 'ecu-progress',
+        schemaVersion: SCHEMA_VERSION,
+        exportedAt: new Date().toISOString(),
+        progress
+      };
+    },
+    exportFullBackup() {
+      return {
+        exportType: 'ecu-full-backup',
+        schemaVersion: SCHEMA_VERSION,
+        exportedAt: new Date().toISOString(),
+        curriculum,
+        progress
+      };
+    },
+    restoreBackup(rawInput) {
+      let data;
+      try {
+        data = typeof rawInput === 'string' ? JSON.parse(rawInput) : rawInput;
+      } catch (e) {
+        return { ok: false, error: `JSON 解析失敗：${e.message}` };
+      }
+
+      if (!data || typeof data !== 'object') {
+        return { ok: false, error: '備份檔格式不正確' };
+      }
+
+      if (data.exportType === 'ecu-progress' && data.progress) {
+        if (!data.progress.wordStates || !Array.isArray(data.progress.attempts)) {
+          return { ok: false, error: '學習紀錄備份格式不完整' };
+        }
+        progress = {
+          ...createInitialProgress(),
+          ...data.progress,
+          settings: { ...createInitialProgress().settings, ...(data.progress.settings || {}) }
+        };
+        saveProgress();
+        return { ok: true, restored: 'progress' };
+      }
+
+      if (data.exportType === 'ecu-curriculum' && data.curriculum?.lessons?.length) {
+        curriculum = {
+          schemaVersion: SCHEMA_VERSION,
+          updatedAt: new Date().toISOString(),
+          lessons: data.curriculum.lessons.map(normalizeLesson)
+        };
+        saveCurriculum();
+        return { ok: true, restored: 'curriculum' };
+      }
+
+      if (data.exportType === 'ecu-full-backup' && data.curriculum?.lessons?.length && data.progress) {
+        curriculum = {
+          schemaVersion: SCHEMA_VERSION,
+          updatedAt: new Date().toISOString(),
+          lessons: data.curriculum.lessons.map(normalizeLesson)
+        };
+        progress = {
+          ...createInitialProgress(),
+          ...data.progress,
+          settings: { ...createInitialProgress().settings, ...(data.progress.settings || {}) }
+        };
+        saveCurriculum();
+        saveProgress();
+        return { ok: true, restored: 'full' };
+      }
+
+      return { ok: false, error: '無法辨識的備份類型（請使用本系統匯出的教材、學習紀錄或完整備份檔）。' };
+    },
+    resetProgressOnly() {
+      progress = createInitialProgress();
+      saveProgress();
+    }
+  };
+}

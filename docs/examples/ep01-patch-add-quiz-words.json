@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "2.0",
+  "mode": "merge",
+  "id": "ep01",
+  "words": [
+    {
+      "word": "sovereign",
+      "pos": "adj./n.",
+      "en": "having supreme power or authority; an independent ruler",
+      "zh": "主權獨立的；君主、統治者",
+      "coll": "sovereign state; sovereign ruler",
+      "example": "The document described Freddy as the sovereign ruler of a newly established state.",
+      "forms": [
+        "sovereignty"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q13",
+      "type": "詞彙",
+      "word": "sovereign",
+      "q": "The treaty formally recognised the island as a ____ state with full self-governance.",
+      "options": [
+        "reluctant",
+        "sovereign",
+        "preliminary",
+        "confidential"
+      ],
+      "answer": 1,
+      "explain": "sovereign state = 主權國家。reluctant 是不情願的，preliminary 是初步的，confidential 是機密的。"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>English Cinematic Universe 英文學習中心</title>
+  <meta name="description" content="追劇式英文學習中心：Cinema 劇集閱讀、Press 外刊、跨集去重詞庫、Grammar Lab、Exam Centre、間隔複習與可擴充 JSON 教材匯入。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主導覽列">
+      <div class="brand">
+        <div class="brand-eyebrow">ECU STUDY HUB · v2.0</div>
+        <div class="brand-title">English Cinematic Universe</div>
+        <div class="brand-sub">英文學習中心 · 本機私有紀錄</div>
+      </div>
+      <nav class="nav-list" id="sidebarNav"></nav>
+      <div class="sidebar-footer">
+        <button type="button" class="theme-btn" id="themeToggle">切換深色模式</button>
+        <div class="sidebar-meta">
+          教材與個人學習紀錄分離儲存於瀏覽器本機，不串接外部 AI API。
+        </div>
+      </div>
+    </aside>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="mobile-bar">
+        <button type="button" class="btn sm" id="menuBtn" aria-label="開啟選單">☰ 選單</button>
+        <div class="mobile-bar-title" id="mobileTitle">English Cinematic Universe</div>
+        <button type="button" class="btn sm" data-nav="data">匯入</button>
+      </header>
+
+      <div class="topbar">
+        <div class="breadcrumb" id="breadcrumb">English Cinematic Universe 英文學習中心 / 首頁</div>
+        <div class="row">
+          <span class="tag neutral" id="storageBadge">本機儲存正常</span>
+        </div>
+      </div>
+
+      <main class="main-content" id="app" aria-live="polite"></main>
+    </div>
+
+    <nav class="mobile-tabbar" id="mobileTabbar" aria-label="行動快捷導覽"></nav>
+  </div>
+
+  <dialog class="word-modal" id="wordModal" aria-label="單字詳情"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

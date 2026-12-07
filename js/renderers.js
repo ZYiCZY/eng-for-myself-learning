@@ -1,0 +1,971 @@
+import { LEVEL_LABELS } from './store.js';
+import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js';
+
+export const esc = s =>
+  String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+
+export const NAV_ITEMS = [
+  { id: 'home', label: '首頁總覽', mobile: true, short: '首頁' },
+  { id: 'cinema', label: 'Cinema 劇集閱讀', mobile: true, short: '劇集' },
+  { id: 'press', label: 'Press 外刊閱讀', mobile: false, short: '外刊' },
+  { id: 'vocab', label: 'Vocabulary 詞庫', mobile: true, short: '詞庫' },
+  { id: 'grammar', label: 'Grammar Lab', mobile: false, short: '文法' },
+  { id: 'exam', label: 'Exam Centre', mobile: true, short: '測驗' },
+  { id: 'review', label: 'Review 間隔複習', mobile: false, short: '複習' },
+  { id: 'analytics', label: 'Analytics 分析', mobile: false, short: '分析' },
+  { id: 'data', label: '資料與匯入', mobile: true, short: '匯入' }
+];
+
+export function renderLevelButtons(word, state, { isDelayedReview = false } = {}) {
+  return `<div class="row" role="group" aria-label="熟練度評級">
+    ${LEVEL_LABELS.map((label, idx) => {
+      const selected = state.seen && state.level === idx;
+      return `<button type="button" class="btn sm ${selected ? 'selected' : ''}" data-rate-word="${esc(word)}" data-level="${idx}" data-delayed="${isDelayedReview ? '1' : '0'}">${label}</button>`;
+    }).join('')}
+  </div>`;
+}
+
+export function highlightArticleParagraph(lesson, paragraph, highlightEnabled) {
+  const formMap = new Map();
+  for (const w of lesson.words || []) {
+    for (const form of [w.word, ...(w.forms || [])]) {
+      if (form) formMap.set(form.toLowerCase(), w.word);
+    }
+  }
+  const keys = [...formMap.keys()].sort((a, b) => b.length - a.length);
+  if (!keys.length) return esc(paragraph);
+
+  const pattern = keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const re = new RegExp(`\\b(${pattern})\\b`, 'gi');
+
+  let out = '';
+  let last = 0;
+  for (const m of paragraph.matchAll(re)) {
+    out += esc(paragraph.slice(last, m.index));
+    const canonical = formMap.get(m[0].toLowerCase());
+    out += `<button type="button" class="word-hit ${highlightEnabled ? '' : 'off'}" data-open-word="${esc(canonical)}" data-lesson-id="${esc(lesson.id)}">${esc(m[0])}</button>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(paragraph.slice(last));
+}
+
+export function renderHome(store) {
+  const curriculum = store.getCurriculum();
+  const progress = store.getProgress();
+  const active = store.getActiveLesson();
+  const vocab = store.getMasterVocabulary();
+  const due = store.getDueWords();
+  const mistakes = store.getLatestMistakes();
+  const pacing = store.getPacingRecommendation();
+
+  const verifiedAttempts = progress.attempts.length;
+  const verifiedCorrect = progress.attempts.filter(a => a.correct).length;
+  const verifiedRate = verifiedAttempts ? `${Math.round((verifiedCorrect / verifiedAttempts) * 100)}%` : '尚無作答';
+  const seenCount = vocab.filter(v => v.state.seen).length;
+  const cinemaLessons = curriculum.lessons.filter(l => l.kind !== 'press');
+  const pressLessons = curriculum.lessons.filter(l => l.kind === 'press');
+  const pendingUnverified = progress.unverifiedNotes.filter(n => n.status === 'unverified');
+
+  return `
+    <section class="hero-card">
+      <div class="hero-watermark">${esc((active.episode || '01').replace(/[^\d]/g, '') || '01')}</div>
+      <div class="eyebrow">${esc(active.series || 'ENGLISH CINEMATIC UNIVERSE')} · ${esc(active.episode || active.id)}</div>
+      <h1>${esc(active.title)}</h1>
+      <p>以劇集與外刊語境累積高頻字彙、片語與文法，搭配單題即時解析與間隔複習。教材庫與個人紀錄完全分離，零外部 AI 金鑰依賴。</p>
+      <div class="row">
+        <button type="button" class="btn primary" data-open-lesson="${esc(active.id)}" data-target-view="${active.kind === 'press' ? 'press' : 'cinema'}">繼續閱讀 ${esc(active.episode || '')} →</button>
+        <button type="button" class="btn ghost" data-nav="exam">進入 Exam Centre</button>
+        <button type="button" class="btn ghost" data-nav="data">匯入新集數 / 題目</button>
+      </div>
+    </section>
+
+    <section class="stat-grid" aria-label="學習摘要指標">
+      <div class="stat-card">
+        <div class="stat-label">累計詞彙（跨集去重）</div>
+        <div class="stat-value">${vocab.length}</div>
+        <div class="stat-sub">已接觸 ${seenCount} 詞</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">今日待複習</div>
+        <div class="stat-value">${due.length}</div>
+        <div class="stat-sub">錯題待訂正 ${mistakes.length} 題</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">正式測驗作答</div>
+        <div class="stat-value">${verifiedAttempts}</div>
+        <div class="stat-sub">正式正確率：${verifiedRate}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">EP.01 閱讀自評</div>
+        <div class="stat-value">${progress.reading[active.id]?.understanding ?? 55}%</div>
+        <div class="stat-sub">主觀自評（與測驗分開）</div>
+      </div>
+    </section>
+
+    <section aria-label="學習模組捷徑">
+      <h2>學習路線</h2>
+      <div class="track-grid">
+        <div class="track-card">
+          <div>
+            <span class="tag">CINEMA</span>
+            <h3 class="mt-sm">劇集閱讀</h3>
+            <p class="small muted">點字查英英解釋、繁中、搭配詞、例句與朗讀（目前 ${cinemaLessons.length} 集）。</p>
+          </div>
+          <button type="button" class="btn sm" data-nav="cinema">開始劇集閱讀</button>
+        </div>
+        <div class="track-card amber">
+          <div>
+            <span class="tag warn">PRESS</span>
+            <h3 class="mt-sm">外刊精讀</h3>
+            <p class="small muted">附原文來源連結，對齊 IELTS / TOEFL 學術與時事語境（目前 ${pressLessons.length} 篇）。</p>
+          </div>
+          <button type="button" class="btn sm" data-nav="press">前往外刊區</button>
+        </div>
+        <div class="track-card sage">
+          <div>
+            <span class="tag ok">EXAM CENTRE</span>
+            <h3 class="mt-sm">五大題型實戰</h3>
+            <p class="small muted">詞彙、文法、片語、閱讀理解、同義改寫；一次一題、答後解析。</p>
+          </div>
+          <button type="button" class="btn sm" data-nav="exam">開始測驗</button>
+        </div>
+        <div class="track-card terra">
+          <div>
+            <span class="tag neutral">GRAMMAR & SRS</span>
+            <h3 class="mt-sm">文法與間隔複習</h3>
+            <p class="small muted">依延遲回想自動提醒複習節奏，整理錯題與核心句型。</p>
+          </div>
+          <button type="button" class="btn sm" data-nav="review">進入複習</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="row between">
+          <h2>我的教材庫</h2>
+          <button type="button" class="btn sm" data-nav="data">+ 匯入 JSON</button>
+        </div>
+        ${curriculum.lessons.map(l => {
+          const rd = progress.reading[l.id];
+          return `<div class="list-row row between">
+            <div>
+              <div class="row">
+                <span class="tag ${l.kind === 'press' ? 'warn' : ''}">${esc(l.kind === 'press' ? (l.sourceName || 'PRESS') : (l.episode || l.id))}</span>
+                <strong>${esc(l.title)}</strong>
+              </div>
+              <div class="small muted mt-sm">${l.words.length} 詞 · ${l.phrases.length} 片語 · ${l.grammar.length} 文法 · ${l.quiz.length} 題 · ${rd?.done ? '已完成閱讀' : `自評 ${rd?.understanding ?? '—'}%`}</div>
+            </div>
+            <button type="button" class="btn sm" data-open-lesson="${esc(l.id)}" data-target-view="${l.kind === 'press' ? 'press' : 'cinema'}">開啟</button>
+          </div>`;
+        }).join('')}
+      </section>
+
+      <section class="card">
+        <h2>每日新詞節奏與學習基準</h2>
+        <div class="row mt-sm">
+          <label for="dailyGoalInput" class="small"><strong>每日新詞接觸目標（建議 30–50）</strong></label>
+          <input id="dailyGoalInput" class="field" type="number" min="15" max="80" step="5" value="${progress.settings.dailyNewWordGoal}" style="width:86px">
+          <span class="small muted">詞 / 日</span>
+        </div>
+        <div class="callout info mt-sm">
+          <strong>延遲回想節奏建議：</strong>${esc(pacing.message)}
+        </div>
+        ${pendingUnverified.length ? `
+          <div class="callout">
+            <strong>未驗證紀錄說明：</strong>${esc(pendingUnverified[0].note)}
+          </div>
+        ` : ''}
+      </section>
+    </div>
+  `;
+}
+
+function renderReadingWorkspace(store, lesson, uiState) {
+  const progress = store.getProgress();
+  const rd = progress.reading[lesson.id] || { understanding: 50, notes: '', done: false };
+  const wordCount = lesson.article.trim() ? lesson.article.trim().split(/\s+/).length : 0;
+
+  return `
+    <div class="reading-container">
+      <section class="card">
+        <div class="row between">
+          <div>
+            <div class="eyebrow">${esc(lesson.series || (lesson.kind === 'press' ? 'PRESS' : 'CINEMA'))} · ${esc(lesson.episode || lesson.id)}</div>
+            <h1>${esc(lesson.title)}</h1>
+          </div>
+          <div class="row">
+            ${(lesson.tracks || []).map(t => `<span class="tag neutral">${esc(t)}</span>`).join('')}
+          </div>
+        </div>
+
+        ${lesson.kind === 'press' && lesson.sourceUrl ? `
+          <div class="callout info">
+            <strong>原文來源：</strong>${esc(lesson.sourceName || '外刊')} ${lesson.publishedAt ? `(${esc(lesson.publishedAt)})` : ''} ·
+            <a href="${esc(lesson.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(lesson.sourceUrl)} ↗</a>
+          </div>
+        ` : ''}
+
+        <div class="row small muted">
+          <span class="tag">${lesson.words.length} 個目標詞彙</span>
+          <span class="tag neutral">${lesson.phrases.length} 個片語</span>
+          <span>約 ${wordCount} 字</span>
+        </div>
+
+        <div class="row mt-md">
+          <button type="button" class="btn sm ${uiState.highlight ? 'selected' : ''}" data-act="toggleHighlight">${uiState.highlight ? '單字標記：開' : '單字標記：關'}</button>
+          <button type="button" class="btn sm ${uiState.showSummary ? 'selected' : ''}" data-act="toggleSummary">${uiState.showSummary ? '隱藏中文摘要' : '顯示中文摘要'}</button>
+          <button type="button" class="btn sm" data-act="speakArticle" data-lesson-id="${esc(lesson.id)}">▶ 朗讀全文</button>
+          <button type="button" class="btn sm" data-act="stopSpeak">■ 停止</button>
+          <select id="accentSelect" class="field" aria-label="朗讀口音" style="padding:5px 9px;font-size:12.5px">
+            <option value="en-GB" ${progress.settings.accent === 'en-GB' ? 'selected' : ''}>英式 (UK)</option>
+            <option value="en-US" ${progress.settings.accent === 'en-US' ? 'selected' : ''}>美式 (US)</option>
+          </select>
+        </div>
+
+        ${uiState.showSummary && lesson.summary?.length ? `
+          <div class="callout mt-sm">
+            <strong>中文劇情／重點摘要</strong>
+            <ul style="margin:6px 0 0;padding-left:18px">
+              ${lesson.summary.map(s => `<li>${esc(s)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+
+        <div class="reading-progress" aria-hidden="true"><span id="readProgressBar" style="width:0%"></span></div>
+        <p class="small muted mb-0">閱讀建議：先流暢讀完語境，遇到卡住的高亮詞再點擊查看英英解釋、繁中、搭配詞與發音。</p>
+      </section>
+
+      <section class="card">
+        <article class="article-body">
+          ${lesson.article.split(/\n\s*\n/).map(p => p.trim() === '---' ? '<hr>' : `<p>${highlightArticleParagraph(lesson, p, uiState.highlight)}</p>`).join('')}
+        </article>
+        <div class="eyebrow mt-md">END OF ${esc(lesson.episode || lesson.id)}</div>
+      </section>
+
+      ${lesson.phrases?.length ? `
+        <section class="card">
+          <h2>本篇核心片語（${lesson.phrases.length}）</h2>
+          ${lesson.phrases.map(p => `
+            <div class="list-row row between">
+              <div>
+                <strong>${esc(p.phrase)}</strong> · <span>${esc(p.zh)}</span>
+                <div class="small muted">${esc(p.example)}</div>
+              </div>
+              <button type="button" class="btn sm" data-speak="${esc(p.phrase)}">🔊</button>
+            </div>
+          `).join('')}
+        </section>
+      ` : ''}
+
+      <section class="card">
+        <div class="row between">
+          <h2>閱讀主觀自評與筆記</h2>
+          <span class="tag neutral">主觀自評（不混入測驗正確率）</span>
+        </div>
+        <div class="stack mt-sm">
+          <label for="understandingRange">
+            本篇理解程度自評：<strong id="understandingVal">${rd.understanding ?? 50}%</strong>
+            ${rd.isInitialSelfAssessment ? '<span class="small muted">（初始基準）</span>' : ''}
+          </label>
+          <input id="understandingRange" type="range" min="0" max="100" step="5" value="${rd.understanding ?? 50}">
+          <label for="readingNotes" class="small">閱讀筆記／感想／卡關句紀錄</label>
+          <textarea id="readingNotes" class="field" placeholder="記錄不懂的語境、心得或吐槽...">${esc(rd.notes || '')}</textarea>
+          <div class="row">
+            <button type="button" class="btn" data-act="saveReading" data-lesson-id="${esc(lesson.id)}">儲存自評與筆記</button>
+            <button type="button" class="btn primary" data-act="markReadingDone" data-lesson-id="${esc(lesson.id)}">${rd.done ? '已完成閱讀 ✓' : '標記閱讀完成'}</button>
+            <button type="button" class="btn" data-start-lesson-quiz="${esc(lesson.id)}">練習本篇測驗（${lesson.quiz.length} 題）→</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+export function renderCinema(store, uiState) {
+  const lessons = store.getCurriculum().lessons.filter(l => l.kind !== 'press');
+  if (!lessons.length) {
+    return `<section class="card empty-box"><h2>尚無劇集教材</h2><p>請前往「資料與匯入」加入劇集 JSON。</p><button type="button" class="btn primary" data-nav="data">前往匯入</button></section>`;
+  }
+  const active = lessons.find(l => l.id === store.getProgress().activeLessonId) || lessons[0];
+  return `
+    <div class="card">
+      <div class="row between">
+        <div class="row">
+          <strong class="small">選擇劇集：</strong>
+          ${lessons.map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="cinema">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
+        </div>
+        <button type="button" class="btn sm" data-nav="data">+ 匯入新集數</button>
+      </div>
+    </div>
+    ${renderReadingWorkspace(store, active, uiState)}
+  `;
+}
+
+export function renderPress(store, uiState) {
+  const pressLessons = store.getCurriculum().lessons.filter(l => l.kind === 'press');
+  if (!pressLessons.length) {
+    return `
+      <section class="card">
+        <div class="eyebrow">PRESS READING ROOM</div>
+        <h1>Press 外刊閱讀區</h1>
+        <p class="muted">目前尚未匯入外刊教材。本區不預置虛構文章；你可以從原本的英文教學聊天室產出含 <code>sourceUrl</code> 的外刊 JSON 後直接匯入，即可享有與 Cinema 相同的點字查詞、朗讀、文法與測驗體驗。</p>
+        <div class="row mt-md">
+          <button type="button" class="btn primary" data-act="goDataWithPressExample">載入外刊 JSON 範例並前往匯入 →</button>
+          <button type="button" class="btn" data-nav="cinema">先閱讀 Cinema 劇集</button>
+        </div>
+      </section>
+    `;
+  }
+  const active = pressLessons.find(l => l.id === store.getProgress().activeLessonId) || pressLessons[0];
+  return `
+    <div class="card">
+      <div class="row between">
+        <div class="row">
+          <strong class="small">已匯入外刊（${pressLessons.length}）：</strong>
+          ${pressLessons.map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="press">${esc(l.sourceName || l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
+        </div>
+        <button type="button" class="btn sm" data-nav="data">+ 匯入外刊</button>
+      </div>
+    </div>
+    ${renderReadingWorkspace(store, active, uiState)}
+  `;
+}
+
+export function renderVocab(store, uiState) {
+  const lessons = store.getCurriculum().lessons;
+  const master = store.getMasterVocabulary();
+  const now = Date.now();
+  const q = uiState.vocabSearch.trim().toLowerCase();
+
+  const filtered = master.filter(v => {
+    if (uiState.vocabSource !== 'all' && !v.sources.some(s => s.lessonId === uiState.vocabSource)) {
+      return false;
+    }
+    if (uiState.vocabFilter === 'new' && v.state.seen) return false;
+    if (uiState.vocabFilter === 'weak' && !(v.state.seen && v.state.level === 0)) return false;
+    if (uiState.vocabFilter === 'due' && !(v.state.seen && v.state.dueAt <= now)) return false;
+    if (uiState.vocabFilter === 'mastered' && !(v.state.seen && v.state.level === 3)) return false;
+    if (q) {
+      const hay = [v.word, v.en, v.zh, v.coll, ...(v.forms || [])].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  return `
+    <section class="card">
+      <div class="row between">
+        <div>
+          <div class="eyebrow">CUMULATIVE VOCABULARY BANK</div>
+          <h1>累計詞庫（跨集自動去重）</h1>
+          <p class="small muted mb-0">以單字原型（lemma）跨集去重，保留所有出現來源與統一的間隔複習熟練度。英英解釋優先。</p>
+        </div>
+        <button type="button" class="btn sm ${uiState.vocabMask ? 'selected' : ''}" data-act="toggleVocabMask">${uiState.vocabMask ? '遮蔽釋義：開（自測模式）' : '遮蔽釋義：關'}</button>
+      </div>
+
+      <div class="row mt-md">
+        <input id="vocabSearchInput" class="field" placeholder="搜尋單字、英英、中文、搭配詞..." value="${esc(uiState.vocabSearch)}" style="flex:1;min-width:200px">
+        <select id="vocabFilterSelect" class="field" aria-label="熟練度篩選">
+          <option value="all" ${uiState.vocabFilter === 'all' ? 'selected' : ''}>全部狀態 (${master.length})</option>
+          <option value="new" ${uiState.vocabFilter === 'new' ? 'selected' : ''}>未評定</option>
+          <option value="weak" ${uiState.vocabFilter === 'weak' ? 'selected' : ''}>不熟</option>
+          <option value="due" ${uiState.vocabFilter === 'due' ? 'selected' : ''}>今日待複習</option>
+          <option value="mastered" ${uiState.vocabFilter === 'mastered' ? 'selected' : ''}>會使用</option>
+        </select>
+        <select id="vocabSourceSelect" class="field" aria-label="來源篩選">
+          <option value="all" ${uiState.vocabSource === 'all' ? 'selected' : ''}>全部來源</option>
+          ${lessons.map(l => `<option value="${esc(l.id)}" ${uiState.vocabSource === l.id ? 'selected' : ''}>${esc(l.episode || l.id)} · ${esc(l.title)}</option>`).join('')}
+        </select>
+        <span class="small muted">顯示 ${filtered.length} 詞</span>
+      </div>
+    </section>
+
+    <div class="word-grid">
+      ${filtered.map(v => {
+        const revealed = !uiState.vocabMask || uiState.revealedWords.has(v.key);
+        const statusLabel = v.state.seen ? LEVEL_LABELS[v.state.level] : '未評定';
+        const statusCls = !v.state.seen ? 'neutral' : v.state.level === 0 ? 'bad' : v.state.level === 3 ? 'ok' : '';
+        return `
+          <article class="word-card">
+            <div class="word-card-head">
+              <div>
+                <h3 class="word-lemma">${esc(v.word)}</h3>
+                <span class="small muted">${esc(v.pos)}</span>
+                ${v.forms?.length ? `<span class="small muted"> · ${esc(v.forms.join(', '))}</span>` : ''}
+              </div>
+              <span class="tag ${statusCls}">${statusLabel}</span>
+            </div>
+
+            <div class="row">
+              ${v.sources.map(s => `<span class="tag neutral">${esc(s.label)}</span>`).join('')}
+              <button type="button" class="btn sm" data-speak="${esc(v.word)}">🔊 發音</button>
+              ${uiState.vocabMask ? `<button type="button" class="btn sm" data-reveal-word="${esc(v.key)}">${revealed ? '隱藏釋義' : '翻開釋義'}</button>` : ''}
+            </div>
+
+            ${revealed ? `
+              <div class="word-en">${esc(v.en)}</div>
+              <div class="word-zh">${esc(v.zh)}</div>
+              ${v.coll ? `<div><span class="word-coll">${esc(v.coll)}</span></div>` : ''}
+              ${v.examples.map(ex => `<div class="word-example">${esc(ex.text)}</div>`).join('')}
+            ` : `<div class="callout info mb-0">先回想這個字的英文釋義與用法，再點「翻開釋義」核對。</div>`}
+
+            <div class="mt-sm">
+              ${renderLevelButtons(v.word, v.state)}
+            </div>
+          </article>
+        `;
+      }).join('') || `<div class="card empty-box" style="grid-column:1/-1">沒有符合條件的詞彙。</div>`}
+    </div>
+  `;
+}
+
+export function renderGrammar(store, uiState) {
+  const lessons = store.getCurriculum().lessons;
+  const targetLessons = uiState.grammarSource === 'all'
+    ? lessons
+    : lessons.filter(l => l.id === uiState.grammarSource);
+
+  const grammarItems = targetLessons.flatMap(l =>
+    (l.grammar || []).map(g => ({ lesson: l, g }))
+  );
+  const phraseItems = targetLessons.flatMap(l =>
+    (l.phrases || []).map(p => ({ lesson: l, p }))
+  );
+
+  return `
+    <section class="card">
+      <div class="row between">
+        <div>
+          <div class="eyebrow">GRAMMAR & COLLOCATION LAB</div>
+          <h1>Grammar Lab 文法與片語實驗室</h1>
+          <p class="small muted mb-0">將劇集與外刊出現的句構拆解成可遷移到 TOEIC / IELTS / TOEFL 的核心規則。</p>
+        </div>
+        <div class="row">
+          <select id="grammarSourceSelect" class="field" aria-label="篩選單元">
+            <option value="all" ${uiState.grammarSource === 'all' ? 'selected' : ''}>全部單元</option>
+            ${lessons.map(l => `<option value="${esc(l.id)}" ${uiState.grammarSource === l.id ? 'selected' : ''}>${esc(l.episode || l.id)} · ${esc(l.title)}</option>`).join('')}
+          </select>
+          <button type="button" class="btn primary sm" data-start-type-quiz="文法">練習文法題 →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>文法主題（${grammarItems.length}）</h2>
+      ${grammarItems.map(({ lesson, g }) => `
+        <div class="list-row">
+          <div class="row between">
+            <div>
+              <span class="tag">${esc(lesson.episode || lesson.id)}</span>
+              <strong style="margin-left:6px;font-size:16px">${esc(g.title)}</strong>
+            </div>
+            <button type="button" class="btn sm" data-speak="${esc(g.example)}">🔊 朗讀例句</button>
+          </div>
+          <p class="mt-sm" style="margin-bottom:6px">${esc(g.rule)}</p>
+          <div class="word-example">${esc(g.example)}</div>
+          ${g.note ? `<p class="small muted mt-sm mb-0">補充：${esc(g.note)}</p>` : ''}
+        </div>
+      `).join('') || '<p class="muted">目前無文法筆記。</p>'}
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2>片語與固定搭配（${phraseItems.length}）</h2>
+        <button type="button" class="btn sm" data-start-type-quiz="片語">練習片語題 →</button>
+      </div>
+      ${phraseItems.map(({ lesson, p }) => `
+        <div class="list-row row between">
+          <div>
+            <span class="tag neutral">${esc(lesson.episode || lesson.id)}</span>
+            <strong style="margin-left:6px">${esc(p.phrase)}</strong> · ${esc(p.zh)}
+            <div class="small muted mt-sm">${esc(p.example)}</div>
+          </div>
+          <button type="button" class="btn sm" data-speak="${esc(p.phrase)}">🔊</button>
+        </div>
+      `).join('') || '<p class="muted">目前無片語資料。</p>'}
+    </section>
+  `;
+}
+
+export function renderExam(store, uiState) {
+  const lessons = store.getCurriculum().lessons;
+  const progress = store.getProgress();
+  const session = uiState.quizSession;
+
+  if (!session) {
+    const scopeLessons = uiState.examScope === 'all'
+      ? lessons
+      : lessons.filter(l => l.id === uiState.examScope);
+
+    const pool = scopeLessons.flatMap(l =>
+      (l.quiz || []).map(q => ({ lesson: l, q }))
+    ).filter(item => uiState.examType === 'all' || item.q.type === uiState.examType);
+
+    const attemptedKeys = new Set(progress.attempts.map(a => `${a.lessonId}::${a.questionId}`));
+    const unansweredCount = pool.filter(x => !attemptedKeys.has(`${x.lesson.id}::${x.q.id}`)).length;
+    const wrongCount = store.getLatestMistakes().length;
+
+    return `
+      <div class="quiz-box">
+        <section class="card">
+          <div class="eyebrow">EXAM CENTRE · ONE QUESTION AT A TIME</div>
+          <h1>測驗中心</h1>
+          <p class="muted">涵蓋詞彙、文法、片語、閱讀理解與同義改寫。採「一次一題」模式，<strong>送出作答後才會顯示正確答案與解析</strong>，並即時寫入本機正式作答紀錄。</p>
+
+          <div class="row mt-md">
+            <label class="small">範圍
+              <select id="examScopeSelect" class="field" style="margin-left:6px">
+                <option value="all" ${uiState.examScope === 'all' ? 'selected' : ''}>全部教材</option>
+                ${lessons.map(l => `<option value="${esc(l.id)}" ${uiState.examScope === l.id ? 'selected' : ''}>${esc(l.episode || l.id)} · ${esc(l.title)} (${l.quiz.length}題)</option>`).join('')}
+              </select>
+            </label>
+            <label class="small">題型
+              <select id="examTypeSelect" class="field" style="margin-left:6px">
+                <option value="all" ${uiState.examType === 'all' ? 'selected' : ''}>全部題型</option>
+                ${QUIZ_TYPES.map(t => `<option value="${esc(t)}" ${uiState.examType === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+
+          <div class="callout info mt-md">
+            目前篩選題池：<strong>${pool.length} 題</strong>（其中尚未作答 ${unansweredCount} 題；全站錯題待訂正 ${wrongCount} 題）。
+          </div>
+
+          <div class="row mt-md">
+            <button type="button" class="btn primary" data-start-quiz="unanswered" ${unansweredCount === 0 ? 'disabled' : ''}>練習未作答題目 (${unansweredCount})</button>
+            <button type="button" class="btn" data-start-quiz="all" ${pool.length === 0 ? 'disabled' : ''}>全部題目 (${pool.length})</button>
+            <button type="button" class="btn" data-start-quiz="wrong" ${wrongCount === 0 ? 'disabled' : ''}>錯題重測 (${wrongCount})</button>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  if (session.index >= session.items.length) {
+    const rate = session.items.length ? Math.round((session.correctCount / session.items.length) * 100) : 0;
+    return `
+      <div class="quiz-box">
+        <section class="card">
+          <div class="eyebrow">SESSION COMPLETE</div>
+          <h1>本輪測驗完成</h1>
+          <div class="stat-value" style="font-size:44px;color:var(--brand);margin:12px 0">${session.correctCount} / ${session.items.length} <span class="small muted">(${rate}%)</span></div>
+          <p class="muted">本輪所有作答已作為「正式可核實紀錄」寫入個人學習進度，並同步更新至 Analytics 與錯題本。</p>
+          <div class="row mt-md">
+            <button type="button" class="btn primary" data-act="quizReset">返回測驗設定</button>
+            <button type="button" class="btn" data-nav="review">前往錯題與複習</button>
+            <button type="button" class="btn" data-nav="analytics">查看 Analytics</button>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  const { lesson, q } = session.items[session.index];
+  const pct = Math.round((session.index / session.items.length) * 100);
+  const isCorrect = session.graded && session.selected === q.answer;
+
+  return `
+    <div class="quiz-box">
+      <section class="card">
+        <div class="row between">
+          <div class="row">
+            <span class="tag">${esc(q.type)}</span>
+            <span class="tag neutral">${esc(lesson.episode || lesson.id)} · ${esc(q.id)}</span>
+          </div>
+          <span class="small muted">第 ${session.index + 1} / ${session.items.length} 題</span>
+        </div>
+
+        <div class="reading-progress"><span style="width:${pct}%"></span></div>
+
+        <p class="quiz-question">${esc(q.q)}</p>
+
+        <div role="radiogroup" aria-label="作答選項">
+          ${q.options.map((opt, idx) => {
+            let cls = '';
+            if (session.graded) {
+              if (idx === q.answer) cls = 'good';
+              else if (idx === session.selected) cls = 'bad';
+            } else if (idx === session.selected) {
+              cls = 'chosen';
+            }
+            return `<button type="button" class="quiz-option ${cls}" data-quiz-option="${idx}" ${session.graded ? 'disabled' : ''}>
+              <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
+              <span>${esc(opt)}</span>
+            </button>`;
+          }).join('')}
+        </div>
+
+        ${session.graded ? `
+          <div class="callout ${isCorrect ? 'ok' : 'bad'} mt-md">
+            <strong>${isCorrect ? '✓ 答對了！' : `× 這題答錯了（正確答案：${String.fromCharCode(65 + q.answer)}）`}</strong>
+            <p class="mt-sm mb-0">${esc(q.explain)}</p>
+          </div>
+          <div class="row between mt-md">
+            <button type="button" class="btn primary" data-act="quizNext">${session.index + 1 < session.items.length ? '下一題 →' : '查看本輪成績 →'}</button>
+            <button type="button" class="btn" data-act="quizReset">結束本輪</button>
+          </div>
+        ` : `
+          <div class="row between mt-md">
+            <button type="button" class="btn primary" data-act="quizSubmit" ${session.selected === null ? 'disabled' : ''}>提交答案並查看解析</button>
+            <button type="button" class="btn" data-act="quizReset">離開測驗</button>
+          </div>
+        `}
+      </section>
+    </div>
+  `;
+}
+
+export function renderReview(store, uiState) {
+  const due = store.getDueWords();
+  const mistakes = store.getLatestMistakes();
+  const pacing = store.getPacingRecommendation();
+  const currentDue = due[0] || null;
+
+  return `
+    <section class="card">
+      <div class="eyebrow">SPACED REPETITION & MISTAKE NOTEBOOK</div>
+      <h1>間隔複習與錯題本</h1>
+      <div class="callout info mb-0">
+        <strong>排程規則：</strong>不熟（立即重測）· 認得（+1 天）· 熟悉（+3 天）· 會使用（+7 天）。<br>
+        <strong>延遲回想建議：</strong>${esc(pacing.message)}
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="row between">
+          <h2>今日到期詞彙（${due.length}）</h2>
+          ${currentDue ? `<button type="button" class="btn sm" data-speak="${esc(currentDue.word)}">🔊 發音</button>` : ''}
+        </div>
+        ${currentDue ? `
+          <div style="padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface-alt);margin-top:10px">
+            <div class="row between">
+              <span class="tag neutral">${esc(currentDue.pos)}</span>
+              <span class="small muted">來源：${esc(currentDue.sources.map(s => s.label).join(', '))}</span>
+            </div>
+            <h3 style="font-family:var(--font-serif);font-size:30px;margin:10px 0 8px">${esc(currentDue.word)}</h3>
+            ${uiState.reviewRevealed ? `
+              <p class="word-en" style="margin-bottom:4px">${esc(currentDue.en)}</p>
+              <p class="word-zh" style="margin-bottom:8px">${esc(currentDue.zh)}</p>
+              ${currentDue.coll ? `<div style="margin-bottom:8px"><span class="word-coll">${esc(currentDue.coll)}</span></div>` : ''}
+              ${currentDue.examples[0] ? `<div class="word-example">${esc(currentDue.examples[0].text)}</div>` : ''}
+              <div class="mt-md">
+                <div class="small muted" style="margin-bottom:6px">回想結果評級（將更新延遲回想率）：</div>
+                ${renderLevelButtons(currentDue.word, currentDue.state, { isDelayedReview: true })}
+              </div>
+            ` : `
+              <p class="small muted">先在腦中回想英文解釋與搭配詞，再翻開核對。</p>
+              <button type="button" class="btn primary mt-sm" data-act="revealReviewCard">翻開解釋</button>
+            `}
+          </div>
+          ${due.length > 1 ? `<p class="small muted mt-sm mb-0">佇列中尚有 ${due.length - 1} 個到期詞彙。</p>` : ''}
+        ` : `<div class="empty-box">目前沒有到期的複習詞彙。可到劇集閱讀或詞庫標記單字熟練度。</div>`}
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <h2>尚未訂正的錯題（${mistakes.length}）</h2>
+          <button type="button" class="btn primary sm" data-start-quiz="wrong" ${mistakes.length === 0 ? 'disabled' : ''}>錯題重測 →</button>
+        </div>
+        ${mistakes.map(a => {
+          const lesson = store.getLesson(a.lessonId);
+          const q = lesson?.quiz.find(item => item.id === a.questionId);
+          if (!q) return '';
+          return `
+            <div class="list-row">
+              <div class="row">
+                <span class="tag bad">${esc(q.type)}</span>
+                <span class="tag neutral">${esc(lesson.episode || lesson.id)} · ${esc(q.id)}</span>
+              </div>
+              <p style="margin:6px 0 4px;font-weight:600">${esc(q.q)}</p>
+              <div class="small muted">上次選擇：${esc(q.options[a.selected] || '—')} · 正解：${esc(q.options[q.answer])}</div>
+              <div class="small mt-sm">${esc(q.explain)}</div>
+            </div>
+          `;
+        }).join('') || '<div class="empty-box">目前沒有未訂正的錯題。</div>'}
+      </section>
+    </div>
+  `;
+}
+
+export function renderAnalytics(store) {
+  const curriculum = store.getCurriculum();
+  const progress = store.getProgress();
+  const vocab = store.getMasterVocabulary();
+  const pacing = store.getPacingRecommendation();
+
+  const attempts = progress.attempts;
+  const totalAttempts = attempts.length;
+  const totalCorrect = attempts.filter(a => a.correct).length;
+  const overallRate = totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : null;
+
+  const byType = QUIZ_TYPES.map(t => {
+    const list = attempts.filter(a => a.type === t);
+    const ok = list.filter(a => a.correct).length;
+    return { type: t, total: list.length, ok, pct: list.length ? Math.round((ok / list.length) * 100) : 0 };
+  });
+
+  const levelCounts = [
+    { label: '未評定', count: vocab.filter(v => !v.state.seen).length },
+    { label: '不熟', count: vocab.filter(v => v.state.seen && v.state.level === 0).length },
+    { label: '認得', count: vocab.filter(v => v.state.seen && v.state.level === 1).length },
+    { label: '熟悉', count: vocab.filter(v => v.state.seen && v.state.level === 2).length },
+    { label: '會使用', count: vocab.filter(v => v.state.seen && v.state.level === 3).length }
+  ];
+
+  return `
+    <section class="card">
+      <div class="eyebrow">ANALYTICS · VERIFIED VS. SELF-ASSESSMENT</div>
+      <h1>學習分析（實際作答與主觀自評分離）</h1>
+      <p class="small muted mb-0">為避免高估掌握度，本頁嚴格區分「系統可核實之正式測驗紀錄」與「主觀閱讀自評／未驗證對話紀錄」。</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="row between">
+          <h2>一、實際測驗表現（已核實）</h2>
+          <span class="tag ok">Verified Only</span>
+        </div>
+        <div class="row mt-sm" style="gap:24px">
+          <div>
+            <div class="small muted">正式作答題數</div>
+            <div class="stat-value">${totalAttempts}</div>
+          </div>
+          <div>
+            <div class="small muted">累計正確率</div>
+            <div class="stat-value">${overallRate !== null ? overallRate + '%' : '—'}</div>
+          </div>
+        </div>
+
+        <h3 class="mt-md">各題型正確率</h3>
+        ${byType.map(row => `
+          <div class="bar-row">
+            <span>${esc(row.type)}</span>
+            <div class="bar-track"><div class="bar-fill ok" style="width:${row.total ? row.pct : 0}%"></div></div>
+            <span class="small muted" style="text-align:right">${row.total ? `${row.ok}/${row.total} (${row.pct}%)` : '0 題'}</span>
+          </div>
+        `).join('')}
+
+        <h3 class="mt-md">最近正式作答紀錄</h3>
+        ${attempts.slice(-8).reverse().map(a => `
+          <div class="list-row row between small">
+            <div>
+              <span class="tag ${a.correct ? 'ok' : 'bad'}">${a.correct ? '✓ 正確' : '× 錯誤'}</span>
+              <strong style="margin-left:6px">${esc(a.lessonId)} · ${esc(a.questionId)}</strong>
+              <span class="muted">(${esc(a.type)}${a.word ? ` / ${esc(a.word)}` : ''})</span>
+            </div>
+            <span class="muted">${esc(a.date)}</span>
+          </div>
+        `).join('') || '<p class="small muted">尚未在本站完成任何正式測驗題。請至 Exam Centre 開始作答。</p>'}
+      </section>
+
+      <div class="stack">
+        <section class="card">
+          <div class="row between">
+            <h2>二、未驗證基準備註</h2>
+            <span class="tag warn">Unverified</span>
+          </div>
+          ${progress.unverifiedNotes.map(n => `
+            <div class="callout ${n.status === 'unverified' ? '' : 'ok'} mb-0">
+              <strong>${esc(n.lessonId)} · ${esc(n.questionId)} (${esc(n.word)}) — ${n.status === 'unverified' ? '未驗證' : '已由本站正式作答覆蓋驗證'}</strong>
+              <p class="mt-sm mb-0">${esc(n.note)}</p>
+            </div>
+          `).join('')}
+        </section>
+
+        <section class="card">
+          <div class="row between">
+            <h2>三、主觀自評與詞彙接觸</h2>
+            <span class="tag neutral">Self-Assessment</span>
+          </div>
+          <h3>各篇閱讀理解自評</h3>
+          ${curriculum.lessons.map(l => {
+            const rd = progress.reading[l.id];
+            const val = rd?.understanding ?? 0;
+            return `
+              <div class="bar-row">
+                <span>${esc(l.episode || l.id)}</span>
+                <div class="bar-track"><div class="bar-fill amber" style="width:${rd ? val : 0}%"></div></div>
+                <span class="small muted" style="text-align:right">${rd ? `${val}%` : '未自評'}</span>
+              </div>
+            `;
+          }).join('')}
+
+          <h3 class="mt-md">詞彙熟練度分佈（共 ${vocab.length} 詞）</h3>
+          ${levelCounts.map(item => {
+            const pct = vocab.length ? Math.round((item.count / vocab.length) * 100) : 0;
+            return `
+              <div class="bar-row">
+                <span>${esc(item.label)}</span>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+                <span class="small muted" style="text-align:right">${item.count} 詞 (${pct}%)</span>
+              </div>
+            `;
+          }).join('')}
+
+          <div class="callout info mt-md mb-0">
+            <strong>每日新詞目標：${progress.settings.dailyNewWordGoal} 詞</strong><br>
+            ${esc(pacing.message)}
+          </div>
+        </section>
+      </div>
+    </div>
+  `;
+}
+
+export function renderData(store, uiState) {
+  const p = uiState.importPreview;
+  const chatPrompt = `請依 English Cinematic Universe Schema v${SCHEMA_VERSION} 產出合法 JSON（只輸出 JSON，不要加註解）：
+- 新集數或外刊：包含 schemaVersion: "2.0", kind ("cinema" 或 "press"), id（穩定唯一 ID 如 "ep02"）, series, episode, title, tracks, article, summary[], words[{word,pos,en,zh,coll,example,forms}], phrases[[phrase,zh,example]], grammar[{id,title,rule,example,note}], quiz[{id,type,word,q,options[4],answer(0-3),explain}]。若為外刊（kind: "press"）須附 sourceName、sourceUrl、publishedAt。
+- 既有關卡增補單字或題目：包含 schemaVersion: "2.0", mode: "merge", id: "ep01", words: [...], quiz: [...]（題號 id 須不重複，例如 q13、q14）。`;
+
+  return `
+    <section class="card">
+      <div class="eyebrow">EXTENSIBLE CURRICULUM & PRIVATE BACKUP</div>
+      <h1>資料擴充與備份中心</h1>
+      <p class="small muted mb-0">教材庫（<code>ecu_curriculum_v2</code>）與個人學習進度（<code>ecu_progress_v2</code>）完全分離。匯入新集數、外刊或既有集數增補題目時，依穩定 ID 去重更新，<strong>絕不覆蓋你的作答紀錄與單字熟練度</strong>。</p>
+    </section>
+
+    <section class="card">
+      <h2>1. 匯入教材 JSON（支援預覽驗證與無損合併）</h2>
+      <p class="small muted">完全相容 v1（原始 <code>EP01_lesson.json</code>）與 v2（新劇集、外刊、既有集數增補 Patch、多集教材包）。</p>
+
+      <div class="row mt-sm">
+        <input type="file" id="importFileInput" class="field" accept=".json,application/json">
+        <button type="button" class="btn sm" data-load-example="patch">載入 EP.01 增補範例</button>
+        <button type="button" class="btn sm" data-load-example="episode">載入 EP.02 新集範例</button>
+        <button type="button" class="btn sm" data-load-example="press">載入外刊範例</button>
+      </div>
+
+      <label for="importJsonText" class="small muted" style="display:block;margin-top:12px">或直接貼上教學聊天室產出的 JSON：</label>
+      <textarea id="importJsonText" class="field code-field" placeholder='貼上 JSON 內容，然後點「驗證並預覽匯入」...'>${esc(uiState.importText)}</textarea>
+
+      <div class="row mt-sm">
+        <button type="button" class="btn primary" data-act="previewImport">驗證並預覽匯入</button>
+        <button type="button" class="btn" data-act="clearImport">清除</button>
+      </div>
+
+      ${p ? `
+        <div class="card mt-md" style="background:var(--surface-alt);margin-bottom:0">
+          <div class="row between">
+            <h3>匯入預覽與驗證結果</h3>
+            <span class="tag ${p.ok ? 'ok' : 'bad'}">${p.ok ? '✓ 驗證通過' : '× 驗證失敗'} · ${esc(p.format)}</span>
+          </div>
+
+          ${p.errors.length ? `
+            <div class="callout bad">
+              <strong>錯誤清單（請修正後再匯入）：</strong>
+              <ul style="margin:6px 0 0;padding-left:18px">${p.errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul>
+            </div>
+          ` : ''}
+
+          ${p.warnings.length ? `
+            <div class="callout">
+              <strong>提醒：</strong>
+              <ul style="margin:6px 0 0;padding-left:18px">${p.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+            </div>
+          ` : ''}
+
+          ${p.items.length ? `
+            <div class="stack mt-sm">
+              ${p.items.map(it => `
+                <div class="list-row">
+                  <div class="row">
+                    <span class="tag ${it.action === 'create' ? 'ok' : ''}">${it.action === 'create' ? '新增單元' : '合併更新既有單元'}</span>
+                    <strong>${esc(it.id)}</strong> · ${esc(it.title)}
+                  </div>
+                  <div class="small muted mt-sm">
+                    詞彙：+${it.wordsAdded} 新增 / ${it.wordsUpdated} 同集更新${it.wordsCrossEpisodeDupes ? `（其中 ${it.wordsCrossEpisodeDupes} 詞已存在他集，將自動跨集去重並保留既有熟練度）` : ''}
+                    · 片語：+${it.phrasesAdded}
+                    · 文法：+${it.grammarAdded}
+                    · 測驗：+${it.quizAdded} 新增 / ${it.quizUpdated} 同題號更新
+                    ${it.articleChanged ? ' · 內文將更新' : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${p.ok ? `
+            <div class="callout ok mt-sm">
+              <strong>進度安全保證：</strong>本次匯入僅更新教材庫，你原有的閱讀自評、單字熟練度與所有正式測驗作答紀錄均將完整保留。
+            </div>
+            <div class="row mt-sm">
+              <button type="button" class="btn primary" data-act="confirmImport">確認匯入至教材庫</button>
+              <button type="button" class="btn" data-act="cancelPreview">取消</button>
+            </div>
+          ` : ''}
+        </div>
+      ` : ''}
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>2. 分離匯出與備份還原</h2>
+        <p class="small muted">不同裝置（電腦 / iPad / 手機）不會自動雲端同步；跨裝置使用時可匯出學習紀錄備份並於另一裝置還原。</p>
+        <div class="stack mt-sm">
+          <div class="row">
+            <button type="button" class="btn primary" data-act="exportFull">匯出完整備份（教材＋紀錄）</button>
+            <button type="button" class="btn" data-act="exportCurriculum">僅匯出教材庫</button>
+            <button type="button" class="btn" data-act="exportProgress">僅匯出個人學習紀錄</button>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line);width:100%">
+          <label class="small"><strong>還原備份檔（.json）</strong></label>
+          <div class="row">
+            <input type="file" id="restoreFileInput" class="field" accept=".json,application/json">
+            <button type="button" class="btn" data-act="restoreBackup">還原備份</button>
+          </div>
+          <div class="row mt-sm">
+            <button type="button" class="btn danger sm" data-act="resetProgress">僅重設個人學習紀錄（保留教材）</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3. 給英文教學聊天室的 JSON 指令</h2>
+        <p class="small muted">因為不同聊天室無法自動跨對話同步，請複製下方格式指令貼給你的英文教學聊天室，讓它直接產出可一鍵匯入的 JSON。</p>
+        <pre class="schema-pre">${esc(chatPrompt)}</pre>
+        <div class="row mt-sm">
+          <button type="button" class="btn primary sm" data-copy-text="${esc(chatPrompt)}">複製給教學聊天室</button>
+          <a class="btn sm" href="./docs/SCHEMA_v2.md" target="_blank" rel="noopener">查看完整 Schema v2.0 文件 ↗</a>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+export function renderWordModalContent(wordEntry, state) {
+  return `
+    <div class="row between">
+      <div class="row">
+        <span class="tag">${esc(wordEntry.pos)}</span>
+        ${(wordEntry.sources || []).map(s => `<span class="tag neutral">${esc(s.label)}</span>`).join('')}
+      </div>
+      <button type="button" class="modal-close" data-act="closeModal" aria-label="關閉">×</button>
+    </div>
+    <h2 style="font-family:var(--font-serif);font-size:32px;margin:8px 0 4px">${esc(wordEntry.word)}</h2>
+    ${wordEntry.forms?.length ? `<p class="small muted">詞形變化：${esc(wordEntry.forms.join(', '))}</p>` : ''}
+    <p class="word-en" style="font-size:16px;margin-bottom:4px">${esc(wordEntry.en)}</p>
+    <p class="word-zh" style="margin-bottom:12px">${esc(wordEntry.zh)}</p>
+    ${wordEntry.coll ? `<div style="margin-bottom:12px"><div class="small muted">固定搭配</div><span class="word-coll mt-sm">${esc(wordEntry.coll)}</span></div>` : ''}
+    <div style="margin-bottom:14px">
+      <div class="small muted">例句</div>
+      ${(wordEntry.examples?.length ? wordEntry.examples : [{ text: wordEntry.example }]).map(ex => `<div class="word-example mt-sm">${esc(ex.text)}</div>`).join('')}
+    </div>
+    <div class="row" style="margin-bottom:16px">
+      <button type="button" class="btn sm" data-speak="${esc(wordEntry.word)}">🔊 朗讀單字</button>
+      <button type="button" class="btn sm" data-speak="${esc(wordEntry.example || wordEntry.examples?.[0]?.text || '')}">🔊 朗讀例句</button>
+    </div>
+    <div>
+      <div class="small muted" style="margin-bottom:6px">自評熟練度（將自動排入間隔複習）</div>
+      ${renderLevelButtons(wordEntry.word, state)}
+    </div>
+  `;
+}
