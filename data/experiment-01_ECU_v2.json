@@ -1,0 +1,622 @@
+{
+  "schemaVersion": "2.0",
+  "kind": "cinema",
+  "id": "experiment-01",
+  "series": "THE EXPERIMENT",
+  "episode": "EP.01",
+  "title": "The Thirteenth Participant",
+  "tracks": [
+    "TOEIC",
+    "IELTS",
+    "TOEFL"
+  ],
+  "article": "The following is an original fictional research mystery, not an account of a real experiment.\n\nAt nine on Friday evening, Dr Evelyn Shaw counted twelve participants in the university's cognition laboratory. At nine fifteen, her assistant insisted there were thirteen.\n\nThe experiment was designed to investigate whether a brief intervention could improve memory retention. Each participant completed a baseline assessment before being randomly assigned to one of two groups. One group received interactive training; the other served as a control group. The researchers intended to measure recall without providing any external incentive beyond a modest payment.\n\nA preliminary analysis revealed an anomaly. One participant had produced an almost identical response on every trial, despite considerable variation in the questions. Such consistency was implausible, and the assistant suspected that the data might have been manipulated.\n\n“Could it be a measurement error?” asked Evelyn.\n\n“Possibly. But there's a discrepancy in the attendance records.”\n\nThe protocol required written consent from every participant. The assistant could retrieve only twelve forms, although the software displayed thirteen anonymous identifiers. The extra identifier had no corresponding entry in the recruitment database.\n\nEvelyn instructed him to preserve the raw data. Deleting the additional record could compromise the integrity of the study. Before drawing a conclusion, they needed to exclude alternative explanations, including a technical malfunction and accidental duplication.\n\n---\n\nThe following morning, the ethics committee requested an explanation. Its chair emphasised that an unexpected correlation did not necessarily establish a causal relationship. The sample was too small to support broad generalisation, and a potential confounding variable had not yet been identified. The committee recommended an independent replication before publication.\n\nMeanwhile, the assistant interviewed the participants. All twelve reported a vivid recollection of a woman sitting near the door. Some recalled her correcting the instructions; others remembered her offering refreshments. Yet their accounts contained contradictory details.\n\nEvelyn considered whether the memory might have been induced by suggestion. People can be susceptible to misleading information, particularly when they believe it comes from an authoritative source. The implications extended beyond this experiment: researchers must distinguish confidence from accuracy.\n\nAt noon, the laboratory's surveillance footage arrived. The assistant examined the recording and noted an irregularity: the camera appeared to skip exactly three minutes. The technician could not verify whether the gap resulted from a malfunction or deliberate interference.\n\nEvelyn then opened the sealed envelope containing the randomisation schedule. It contained a note written in her own handwriting.\n\n“Do not recruit the thirteenth participant.”\n\nBelow it was a date. Tomorrow.",
+  "summary": [
+    "原創研究懸疑故事，非真實研究：12 名受試者的記憶實驗出現第 13 個識別碼。",
+    "研究團隊必須排除技術故障、重複資料及其他可能解釋，不能把相關當成因果。",
+    "影像與密封文件又出現新的異常，故事尚未揭曉答案。"
+  ],
+  "words": [
+    {
+      "word": "cognition",
+      "pos": "n.",
+      "en": "mental processes involved in thinking and knowing",
+      "zh": "認知",
+      "coll": "human cognition",
+      "example": "The study examines human cognition.",
+      "forms": [
+        "cognitive"
+      ]
+    },
+    {
+      "word": "intervention",
+      "pos": "n.",
+      "en": "an action intended to change an outcome",
+      "zh": "介入、干預措施",
+      "coll": "educational intervention",
+      "example": "The intervention lasted four weeks.",
+      "forms": [
+        "interventions"
+      ]
+    },
+    {
+      "word": "retention",
+      "pos": "n.",
+      "en": "the ability to keep information or something else",
+      "zh": "保留、記憶保持",
+      "coll": "memory retention",
+      "example": "Sleep may influence memory retention.",
+      "forms": [
+        "retain"
+      ]
+    },
+    {
+      "word": "baseline",
+      "pos": "n./adj.",
+      "en": "a starting point for comparison",
+      "zh": "基準、基線",
+      "coll": "baseline assessment",
+      "example": "All learners completed a baseline assessment.",
+      "forms": [
+        "baselines"
+      ]
+    },
+    {
+      "word": "assessment",
+      "pos": "n.",
+      "en": "evaluation",
+      "zh": "評估",
+      "coll": "psychological assessment",
+      "example": "The assessment measures recall.",
+      "forms": [
+        "assess"
+      ]
+    },
+    {
+      "word": "randomly",
+      "pos": "adv.",
+      "en": "without a fixed pattern; by chance",
+      "zh": "隨機地",
+      "coll": "randomly assigned",
+      "example": "The participants were randomly assigned to groups.",
+      "forms": [
+        "random",
+        "randomisation"
+      ]
+    },
+    {
+      "word": "control group",
+      "pos": "n.",
+      "en": "a comparison group in a study",
+      "zh": "控制組、對照組",
+      "coll": "serve as a control group",
+      "example": "The control group received usual instruction.",
+      "forms": []
+    },
+    {
+      "word": "recall",
+      "pos": "n./v.",
+      "en": "remembering previously learned information",
+      "zh": "回想、回憶",
+      "coll": "free recall",
+      "example": "The task measures recall.",
+      "forms": [
+        "recalled"
+      ]
+    },
+    {
+      "word": "incentive",
+      "pos": "n.",
+      "en": "something that motivates action",
+      "zh": "誘因",
+      "coll": "financial incentive",
+      "example": "Participants received a small incentive.",
+      "forms": [
+        "incentives"
+      ]
+    },
+    {
+      "word": "anomaly",
+      "pos": "n.",
+      "en": "something that differs from what is expected",
+      "zh": "異常現象",
+      "coll": "detect an anomaly",
+      "example": "The analyst detected an anomaly.",
+      "forms": [
+        "anomalies"
+      ]
+    },
+    {
+      "word": "trial",
+      "pos": "n.",
+      "en": "a test or experiment attempt",
+      "zh": "試驗、測試",
+      "coll": "experimental trial",
+      "example": "Each trial lasted one minute.",
+      "forms": [
+        "trials"
+      ]
+    },
+    {
+      "word": "variation",
+      "pos": "n.",
+      "en": "difference or change in a set of things",
+      "zh": "變異、差異",
+      "coll": "individual variation",
+      "example": "There was variation in response times.",
+      "forms": [
+        "vary"
+      ]
+    },
+    {
+      "word": "consistency",
+      "pos": "n.",
+      "en": "the quality of being similar over time",
+      "zh": "一致性",
+      "coll": "response consistency",
+      "example": "The results showed remarkable consistency.",
+      "forms": [
+        "consistent"
+      ]
+    },
+    {
+      "word": "implausible",
+      "pos": "adj.",
+      "en": "unlikely to be true",
+      "zh": "難以置信、不合理的",
+      "coll": "implausible explanation",
+      "example": "The explanation sounded implausible.",
+      "forms": [
+        "plausible"
+      ]
+    },
+    {
+      "word": "manipulate",
+      "pos": "v.",
+      "en": "control or change, sometimes dishonestly",
+      "zh": "操控、竄改",
+      "coll": "manipulate data",
+      "example": "Someone had manipulated the data.",
+      "forms": [
+        "manipulated",
+        "manipulation"
+      ]
+    },
+    {
+      "word": "discrepancy",
+      "pos": "n.",
+      "en": "a difference between things that should match",
+      "zh": "不一致",
+      "coll": "discrepancy in records",
+      "example": "We found a discrepancy in the records.",
+      "forms": [
+        "discrepancies"
+      ]
+    },
+    {
+      "word": "protocol",
+      "pos": "n.",
+      "en": "an official procedure or set of rules",
+      "zh": "研究程序、規範",
+      "coll": "research protocol",
+      "example": "The researchers followed a strict protocol.",
+      "forms": [
+        "protocols"
+      ]
+    },
+    {
+      "word": "retrieve",
+      "pos": "v.",
+      "en": "get something back or obtain stored information",
+      "zh": "取回、檢索",
+      "coll": "retrieve information",
+      "example": "The system retrieved the record.",
+      "forms": [
+        "retrieved",
+        "retrieval"
+      ]
+    },
+    {
+      "word": "identifier",
+      "pos": "n.",
+      "en": "a label used to identify a person or item",
+      "zh": "識別碼",
+      "coll": "unique identifier",
+      "example": "Each participant has a unique identifier.",
+      "forms": [
+        "identifiers"
+      ]
+    },
+    {
+      "word": "recruitment",
+      "pos": "n.",
+      "en": "the process of finding people to join",
+      "zh": "招募",
+      "coll": "participant recruitment",
+      "example": "Recruitment ended in May.",
+      "forms": [
+        "recruit",
+        "recruited"
+      ]
+    },
+    {
+      "word": "compromise",
+      "pos": "v./n.",
+      "en": "weaken or put at risk; a mutual agreement",
+      "zh": "危及、損害；妥協",
+      "coll": "compromise data integrity",
+      "example": "Deletion could compromise the investigation.",
+      "forms": [
+        "compromised"
+      ]
+    },
+    {
+      "word": "integrity",
+      "pos": "n.",
+      "en": "honesty or the condition of being sound and complete",
+      "zh": "誠信、完整性",
+      "coll": "data integrity",
+      "example": "Data integrity is essential.",
+      "forms": []
+    },
+    {
+      "word": "malfunction",
+      "pos": "n./v.",
+      "en": "failure to work properly",
+      "zh": "故障",
+      "coll": "technical malfunction",
+      "example": "A malfunction interrupted the recording.",
+      "forms": [
+        "malfunctions"
+      ]
+    },
+    {
+      "word": "correlation",
+      "pos": "n.",
+      "en": "a relationship between measured variables",
+      "zh": "相關性",
+      "coll": "positive correlation",
+      "example": "Correlation does not prove causation.",
+      "forms": [
+        "correlations"
+      ]
+    },
+    {
+      "word": "causal",
+      "pos": "adj.",
+      "en": "related to cause and effect",
+      "zh": "因果的",
+      "coll": "causal relationship",
+      "example": "The design cannot establish a causal relationship.",
+      "forms": [
+        "causality"
+      ]
+    },
+    {
+      "word": "confounding",
+      "pos": "adj.",
+      "en": "distorting an apparent relationship between variables",
+      "zh": "混淆的、干擾因果判斷的",
+      "coll": "confounding variable",
+      "example": "Age may be a confounding variable.",
+      "forms": [
+        "confound"
+      ]
+    },
+    {
+      "word": "replication",
+      "pos": "n.",
+      "en": "repeating a study to test its results",
+      "zh": "重複驗證、再現研究",
+      "coll": "independent replication",
+      "example": "Replication can test whether a finding is reliable.",
+      "forms": [
+        "replicate"
+      ]
+    },
+    {
+      "word": "contradictory",
+      "pos": "adj.",
+      "en": "inconsistent with another claim",
+      "zh": "互相矛盾的",
+      "coll": "contradictory accounts",
+      "example": "The witnesses gave contradictory accounts.",
+      "forms": [
+        "contradict"
+      ]
+    },
+    {
+      "word": "susceptible",
+      "pos": "adj.",
+      "en": "easily affected",
+      "zh": "容易受影響的",
+      "coll": "susceptible to suggestion",
+      "example": "People may be susceptible to suggestion.",
+      "forms": []
+    },
+    {
+      "word": "implication",
+      "pos": "n.",
+      "en": "a possible effect or consequence",
+      "zh": "潛在影響、意涵",
+      "coll": "practical implications",
+      "example": "Consider the practical implications of the finding.",
+      "forms": [
+        "implications"
+      ]
+    }
+  ],
+  "phrases": [
+    [
+      "be assigned to",
+      "被分派到",
+      "Participants were assigned to different groups."
+    ],
+    [
+      "serve as",
+      "擔任、充當",
+      "The second group served as a control group."
+    ],
+    [
+      "conduct an experiment",
+      "進行實驗",
+      "The team conducted an experiment."
+    ],
+    [
+      "draw a conclusion",
+      "下結論",
+      "Do not draw a conclusion from one observation."
+    ],
+    [
+      "exclude alternative explanations",
+      "排除其他解釋",
+      "The team must exclude alternative explanations."
+    ],
+    [
+      "establish a causal relationship",
+      "建立因果關係",
+      "Correlation alone cannot establish a causal relationship."
+    ],
+    [
+      "be susceptible to",
+      "容易受到……影響",
+      "People may be susceptible to suggestion."
+    ],
+    [
+      "distinguish A from B",
+      "區分 A 與 B",
+      "Distinguish confidence from accuracy."
+    ],
+    [
+      "result from",
+      "起因於",
+      "The error may result from a malfunction."
+    ],
+    [
+      "compromise the integrity of",
+      "危及……完整性",
+      "Deletion may compromise the integrity of the study."
+    ]
+  ],
+  "grammar": [
+    {
+      "id": "gr:exp01-whether",
+      "title": "whether 引導名詞子句",
+      "rule": "whether 表示是否，整個子句可作動詞受詞，使用直述句語序。",
+      "example": "The experiment investigated whether training could improve retention.",
+      "note": "常見於研究目的、假設及方法。"
+    },
+    {
+      "id": "gr:exp01-despite",
+      "title": "despite 與 although",
+      "rule": "despite 是介系詞，後接名詞或動名詞；although 後通常接完整子句。",
+      "example": "The answers were identical despite considerable variation in the questions.",
+      "note": "可改寫 Although the questions varied considerably, the answers were identical."
+    },
+    {
+      "id": "gr:exp01-modal",
+      "title": "情態動詞與審慎論述",
+      "rule": "may、might、could 表示可能，不代表已證實；研究文獻常藉此限制主張。",
+      "example": "Deleting the record could compromise the integrity of the study.",
+      "note": "could compromise 不是一定會破壞。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q01",
+      "type": "詞彙",
+      "word": "baseline",
+      "q": "Before training begins, participants take a ____ test to establish their starting ability.",
+      "options": [
+        "baseline",
+        "replication",
+        "recruitment",
+        "malfunction"
+      ],
+      "answer": 0,
+      "explain": "baseline 是比較用的初始基準。"
+    },
+    {
+      "id": "q02",
+      "type": "詞彙",
+      "word": "retention",
+      "q": "A delayed test measures memory ____ after a week without practice.",
+      "options": [
+        "intervention",
+        "recruitment",
+        "variation",
+        "retention"
+      ],
+      "answer": 3,
+      "explain": "retention 是資訊的保留。"
+    },
+    {
+      "id": "q03",
+      "type": "詞彙",
+      "word": "anomaly",
+      "q": "An unusual observation that differs sharply from expected results is an ____.",
+      "options": [
+        "anomaly",
+        "incentive",
+        "protocol",
+        "identifier"
+      ],
+      "answer": 0,
+      "explain": "anomaly 是異常現象。"
+    },
+    {
+      "id": "q04",
+      "type": "詞彙",
+      "word": "retrieve",
+      "q": "The system can ____ previously saved records from its database.",
+      "options": [
+        "retrieve",
+        "compromise",
+        "recruit",
+        "manipulate"
+      ],
+      "answer": 0,
+      "explain": "retrieve = get back，檢索取回。"
+    },
+    {
+      "id": "q05",
+      "type": "詞彙",
+      "word": "replication",
+      "q": "Another team repeats the same study to test whether its findings recur. This is ____.",
+      "options": [
+        "recruitment",
+        "assessment",
+        "correlation",
+        "replication"
+      ],
+      "answer": 3,
+      "explain": "replication 是重複研究以檢驗結果。"
+    },
+    {
+      "id": "q06",
+      "type": "片語",
+      "word": "susceptible",
+      "q": "Participants may be susceptible ____ misleading suggestions.",
+      "options": [
+        "to",
+        "for",
+        "from",
+        "with"
+      ],
+      "answer": 0,
+      "explain": "susceptible to = 容易受……影響。"
+    },
+    {
+      "id": "q07",
+      "type": "文法",
+      "word": "",
+      "q": "The researchers examined ____ the intervention improved recall.",
+      "options": [
+        "whether",
+        "during",
+        "however",
+        "despite"
+      ],
+      "answer": 0,
+      "explain": "whether 引導表示是否的名詞子句。"
+    },
+    {
+      "id": "q08",
+      "type": "文法",
+      "word": "",
+      "q": "The participant gave identical answers ____ considerable variation in the tasks.",
+      "options": [
+        "whereas",
+        "despite",
+        "nevertheless",
+        "although"
+      ],
+      "answer": 1,
+      "explain": "空格後為名詞片語，despite 適合。"
+    },
+    {
+      "id": "q09",
+      "type": "同義改寫",
+      "word": "implication",
+      "q": "What are the broader implications of the finding?",
+      "options": [
+        "Which database stored the files?",
+        "How many people signed up?",
+        "When did the experiment start?",
+        "What might the finding mean for other situations?"
+      ],
+      "answer": 3,
+      "explain": "implications 指可能影響或意涵。"
+    },
+    {
+      "id": "q10",
+      "type": "閱讀",
+      "word": "",
+      "q": "Why did Evelyn tell her assistant to preserve the raw data?",
+      "options": [
+        "Deleting it could harm the integrity of the study.",
+        "All participants had withdrawn consent.",
+        "The study had been successfully replicated.",
+        "The committee had already verified the extra record."
+      ],
+      "answer": 0,
+      "explain": "原文明示刪除額外紀錄可能危及研究完整性。"
+    },
+    {
+      "id": "q11",
+      "type": "閱讀",
+      "word": "",
+      "q": "What did the committee recommend before publication?",
+      "options": [
+        "Removing all unusual observations.",
+        "Increasing the payment immediately.",
+        "Independent replication.",
+        "Accepting the correlation as proof of causation."
+      ],
+      "answer": 2,
+      "explain": "委員會建議 independent replication。"
+    },
+    {
+      "id": "q12",
+      "type": "閱讀",
+      "word": "",
+      "q": "What remained uncertain about the missing footage?",
+      "options": [
+        "Whether the camera had been installed in the laboratory.",
+        "Whether the technician had received a salary.",
+        "Whether the recording contained an entire day.",
+        "Whether the gap was accidental or deliberate."
+      ],
+      "answer": 3,
+      "explain": "技術員無法確認故障或刻意干擾。"
+    },
+    {
+      "id": "q13",
+      "type": "詞彙",
+      "word": "confounding",
+      "q": "A variable that can distort the apparent relationship between a treatment and an outcome is a ____ variable.",
+      "options": [
+        "compulsory",
+        "confounding",
+        "baseline",
+        "confidential"
+      ],
+      "answer": 1,
+      "explain": "confounding variable 會混淆對變項關係的判斷。"
+    },
+    {
+      "id": "q14",
+      "type": "同義改寫",
+      "word": "implausible",
+      "q": "Which expression best matches implausible?",
+      "options": [
+        "Required by law.",
+        "Unlikely to be true.",
+        "Likely to recur.",
+        "Easy to measure."
+      ],
+      "answer": 1,
+      "explain": "implausible = unlikely to be true。"
+    }
+  ]
+}

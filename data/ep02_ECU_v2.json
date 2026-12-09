@@ -1,0 +1,633 @@
+{
+  "schemaVersion": "2.0",
+  "kind": "cinema",
+  "id": "ep02",
+  "series": "THE ROYAL DELUSION",
+  "episode": "EP.02",
+  "title": "The Taxpayer Who Didn't Consent",
+  "tracks": [
+    "TOEIC",
+    "IELTS",
+    "TOEFL"
+  ],
+  "article": "At eight on Monday morning, Eddie received a tax invoice from a country he had never visited. Unfortunately, its registered address was his own kitchen.\n\nFreddy appeared wearing a sash. “As sovereign ruler, I have established a new jurisdiction.”\n\n“Freddy, that is the fucking breakfast table.”\n\n“The distinction is largely administrative.”\n\nThe invoice demanded an immediate payment of £500. Failure to remit the amount within twenty-four hours would incur a penalty. Eddie disputed the charge and requested proof that he was subject to Freddy's authority.\n\n“Your citizenship is automatic,” Freddy explained. “It comes with complimentary biscuits.”\n\n“I never gave my consent.”\n\nSusie arrived with an accountant, who had been appointed to conduct an independent audit. The accountant found a substantial discrepancy between the projected revenue and the actual receipts. Freddy had allocated most of the budget to ceremonial expenditure, including a throne with free delivery. His proposal to impose a breakfast tax was intended to offset the deficit.\n\n“Who's exempt?” Susie asked.\n\n“Members of the royal family.”\n\n“So everyone in this room except me?”\n\n“Technically, yes.”\n\nSusie suggested a more legitimate incentive: offer residents a rebate in exchange for voluntary registration. Freddy refused, claiming that it would undermine his authority. Eddie pointed out that the financial implications of compulsory taxation were rather more serious.\n\n---\n\nAt eleven, a courier delivered a notice from a company called Crown Services Limited. The company claimed to be Freddy's exclusive representative and demanded reimbursement for administrative expenses. Attached was a confidential schedule of fees, including an absurd surcharge for every citizen who filed a complaint.\n\n“Can we appeal?” Eddie asked.\n\n“Potentially,” Susie said. “But first we need to establish whether the company has the authority to enforce the agreement. If the signature was fabricated, the claim may be invalid.”\n\nThe accountant identified a further problem. An outstanding liability had been omitted from the ledger. Someone had attempted to conceal a transfer of £20,000 to an overseas account. The transaction had been authorised before Freddy had even received his crown.\n\nFreddy suddenly looked uncomfortable. “John said it was a refundable deposit.”\n\n“Did you verify the recipient?”\n\n“Of course. He had a very impressive email signature.”\n\nSusie began drafting a formal objection. She recommended that they suspend all payments pending an investigation and preserve every receipt.\n\nThen the courier returned with a second envelope.\n\nIt was not an invoice. It was a resignation letter from the Minister of Finance.\n\n“Freddy,” Eddie said, “who the hell is your Minister of Finance?”\n\nFreddy pointed at the accountant.\n\nThe accountant stared at him. “I was hired forty minutes ago.”",
+  "summary": [
+    "Freddy 將廚房變成自己的管轄區並向 Eddie 徵稅。",
+    "Susie 與會計師發現財務赤字、隱藏交易與可疑費用。",
+    "John 的公司似乎在 Freddy 取得王冠前就已安排匯款；事情尚未查清。"
+  ],
+  "words": [
+    {
+      "word": "jurisdiction",
+      "pos": "n.",
+      "en": "official power to make legal decisions",
+      "zh": "管轄權",
+      "coll": "under the jurisdiction of",
+      "example": "The dispute falls under local jurisdiction.",
+      "forms": [
+        "jurisdictions"
+      ]
+    },
+    {
+      "word": "invoice",
+      "pos": "n./v.",
+      "en": "a bill requesting payment",
+      "zh": "發票、請款單；開立請款單",
+      "coll": "issue an invoice",
+      "example": "The supplier issued an invoice.",
+      "forms": [
+        "invoices",
+        "invoiced"
+      ]
+    },
+    {
+      "word": "sovereign",
+      "pos": "adj./n.",
+      "en": "independent; a supreme ruler",
+      "zh": "主權獨立的；君主",
+      "coll": "sovereign state",
+      "example": "A sovereign state governs itself.",
+      "forms": [
+        "sovereignty"
+      ]
+    },
+    {
+      "word": "administrative",
+      "pos": "adj.",
+      "en": "related to managing an organisation",
+      "zh": "行政的",
+      "coll": "administrative expenses",
+      "example": "Administrative expenses increased.",
+      "forms": [
+        "administration"
+      ]
+    },
+    {
+      "word": "remit",
+      "pos": "v.",
+      "en": "send a payment",
+      "zh": "匯付、繳交",
+      "coll": "remit payment",
+      "example": "Please remit the balance by Friday.",
+      "forms": [
+        "remitted",
+        "remittance"
+      ]
+    },
+    {
+      "word": "incur",
+      "pos": "v.",
+      "en": "become subject to a cost or loss",
+      "zh": "招致、產生費用",
+      "coll": "incur a penalty",
+      "example": "Late payments may incur a penalty.",
+      "forms": [
+        "incurred"
+      ]
+    },
+    {
+      "word": "penalty",
+      "pos": "n.",
+      "en": "punishment for breaking a rule",
+      "zh": "罰款、處罰",
+      "coll": "financial penalty",
+      "example": "The contract includes a financial penalty.",
+      "forms": [
+        "penalties"
+      ]
+    },
+    {
+      "word": "dispute",
+      "pos": "v./n.",
+      "en": "challenge or disagree with a claim",
+      "zh": "質疑、爭議",
+      "coll": "dispute a charge",
+      "example": "Eddie disputed the breakfast charge.",
+      "forms": [
+        "disputed",
+        "disputes"
+      ]
+    },
+    {
+      "word": "consent",
+      "pos": "n./v.",
+      "en": "permission; agree",
+      "zh": "同意、許可",
+      "coll": "give consent",
+      "example": "No one gave consent to the scheme.",
+      "forms": [
+        "consented"
+      ]
+    },
+    {
+      "word": "audit",
+      "pos": "n./v.",
+      "en": "an official examination of records",
+      "zh": "稽核、審計",
+      "coll": "conduct an audit",
+      "example": "Susie requested an independent audit.",
+      "forms": [
+        "auditor",
+        "audited"
+      ]
+    },
+    {
+      "word": "substantial",
+      "pos": "adj.",
+      "en": "large or considerable",
+      "zh": "大量的、重大的",
+      "coll": "substantial losses",
+      "example": "The company reported substantial losses.",
+      "forms": [
+        "substantially"
+      ]
+    },
+    {
+      "word": "discrepancy",
+      "pos": "n.",
+      "en": "a mismatch between things expected to agree",
+      "zh": "不一致、差異",
+      "coll": "a discrepancy between",
+      "example": "There is a discrepancy between the invoices.",
+      "forms": [
+        "discrepancies"
+      ]
+    },
+    {
+      "word": "projected",
+      "pos": "adj.",
+      "en": "estimated for the future",
+      "zh": "預估的",
+      "coll": "projected revenue",
+      "example": "Projected revenue was overly optimistic.",
+      "forms": [
+        "project",
+        "projection"
+      ]
+    },
+    {
+      "word": "receipt",
+      "pos": "n.",
+      "en": "proof of payment; money received",
+      "zh": "收據；收入款項",
+      "coll": "keep a receipt",
+      "example": "Please keep every receipt.",
+      "forms": [
+        "receipts"
+      ]
+    },
+    {
+      "word": "allocate",
+      "pos": "v.",
+      "en": "assign resources for a purpose",
+      "zh": "分配",
+      "coll": "allocate funds to",
+      "example": "They allocated money to repairs.",
+      "forms": [
+        "allocated",
+        "allocation"
+      ]
+    },
+    {
+      "word": "expenditure",
+      "pos": "n.",
+      "en": "money spent",
+      "zh": "支出",
+      "coll": "government expenditure",
+      "example": "Expenditure exceeded the budget.",
+      "forms": [
+        "expenditures"
+      ]
+    },
+    {
+      "word": "impose",
+      "pos": "v.",
+      "en": "officially introduce or force",
+      "zh": "徵收、施加",
+      "coll": "impose a tax on",
+      "example": "The council imposed a new tax on visitors.",
+      "forms": [
+        "imposed",
+        "imposition"
+      ]
+    },
+    {
+      "word": "offset",
+      "pos": "v./n.",
+      "en": "balance or reduce an effect",
+      "zh": "抵銷、彌補",
+      "coll": "offset costs",
+      "example": "Extra revenue helped offset costs.",
+      "forms": [
+        "offsetting"
+      ]
+    },
+    {
+      "word": "deficit",
+      "pos": "n.",
+      "en": "a shortfall, especially of money",
+      "zh": "赤字、不足",
+      "coll": "budget deficit",
+      "example": "The budget deficit grew.",
+      "forms": [
+        "deficits"
+      ]
+    },
+    {
+      "word": "exempt",
+      "pos": "adj./v.",
+      "en": "free from a requirement",
+      "zh": "豁免、免除",
+      "coll": "exempt from taxation",
+      "example": "The charity is exempt from this fee.",
+      "forms": [
+        "exemption"
+      ]
+    },
+    {
+      "word": "incentive",
+      "pos": "n.",
+      "en": "something that encourages action",
+      "zh": "誘因",
+      "coll": "financial incentive",
+      "example": "A bonus provides an incentive to work.",
+      "forms": [
+        "incentives"
+      ]
+    },
+    {
+      "word": "rebate",
+      "pos": "n.",
+      "en": "money returned after payment",
+      "zh": "退費、回扣",
+      "coll": "offer a rebate",
+      "example": "The store offered a rebate.",
+      "forms": [
+        "rebates"
+      ]
+    },
+    {
+      "word": "compulsory",
+      "pos": "adj.",
+      "en": "required by a rule",
+      "zh": "強制的、必須的",
+      "coll": "compulsory registration",
+      "example": "Registration is compulsory.",
+      "forms": [
+        "compulsorily"
+      ]
+    },
+    {
+      "word": "implication",
+      "pos": "n.",
+      "en": "possible effect or consequence",
+      "zh": "潛在影響、意涵",
+      "coll": "financial implications",
+      "example": "Consider the financial implications first.",
+      "forms": [
+        "implications"
+      ]
+    },
+    {
+      "word": "reimbursement",
+      "pos": "n.",
+      "en": "repayment of money spent",
+      "zh": "費用報銷、償還",
+      "coll": "claim reimbursement",
+      "example": "Staff can claim reimbursement for travel.",
+      "forms": [
+        "reimburse"
+      ]
+    },
+    {
+      "word": "surcharge",
+      "pos": "n.",
+      "en": "an extra charge",
+      "zh": "附加費",
+      "coll": "impose a surcharge",
+      "example": "The hotel charges a weekend surcharge.",
+      "forms": [
+        "surcharges"
+      ]
+    },
+    {
+      "word": "appeal",
+      "pos": "n./v.",
+      "en": "request a decision be reconsidered",
+      "zh": "申訴、上訴",
+      "coll": "file an appeal",
+      "example": "They filed an appeal against the penalty.",
+      "forms": [
+        "appealed"
+      ]
+    },
+    {
+      "word": "liability",
+      "pos": "n.",
+      "en": "legal responsibility; debt",
+      "zh": "法律責任；負債",
+      "coll": "outstanding liability",
+      "example": "The firm disclosed an outstanding liability.",
+      "forms": [
+        "liabilities",
+        "liable"
+      ]
+    },
+    {
+      "word": "ledger",
+      "pos": "n.",
+      "en": "a book or record of financial transactions",
+      "zh": "分類帳、帳簿",
+      "coll": "general ledger",
+      "example": "The payment was missing from the ledger.",
+      "forms": [
+        "ledgers"
+      ]
+    },
+    {
+      "word": "suspend",
+      "pos": "v.",
+      "en": "stop temporarily",
+      "zh": "暫停",
+      "coll": "suspend payments",
+      "example": "The bank suspended payments during the review.",
+      "forms": [
+        "suspended",
+        "suspension"
+      ]
+    }
+  ],
+  "phrases": [
+    [
+      "be subject to",
+      "受……規範、約束",
+      "The company is subject to local laws."
+    ],
+    [
+      "incur a penalty",
+      "招致罰款",
+      "Failure to pay may incur a penalty."
+    ],
+    [
+      "conduct an audit",
+      "進行稽核",
+      "The accountant will conduct an audit."
+    ],
+    [
+      "allocate funds to",
+      "將資金分配給",
+      "They allocated funds to repairs."
+    ],
+    [
+      "offset the deficit",
+      "抵銷赤字",
+      "Extra income might offset the deficit."
+    ],
+    [
+      "in exchange for",
+      "作為……的交換",
+      "He offered a rebate in exchange for registration."
+    ],
+    [
+      "be exempt from",
+      "免除……",
+      "Small charities may be exempt from this fee."
+    ],
+    [
+      "file a complaint",
+      "提出申訴",
+      "The customer filed a complaint."
+    ],
+    [
+      "claim reimbursement",
+      "申請費用報銷",
+      "Staff can claim reimbursement for travel."
+    ],
+    [
+      "pending an investigation",
+      "等待調查期間",
+      "Payments were suspended pending an investigation."
+    ]
+  ],
+  "grammar": [
+    {
+      "id": "gr:ep02-failure",
+      "title": "名詞化主詞 Failure to V",
+      "rule": "Failure to 加原形動詞作名詞片語，表示未能做某事；後接主句動詞。",
+      "example": "Failure to remit the amount would incur a penalty.",
+      "note": "可改寫為 If you fail to remit the amount, you will incur a penalty（視語境調整情態）。"
+    },
+    {
+      "id": "gr:ep02-whether",
+      "title": "whether 名詞子句",
+      "rule": "whether 引導間接的是非問題，作動詞受詞；使用直述句語序。",
+      "example": "We need to establish whether the company has the authority.",
+      "note": "不是 whether does the company have。"
+    },
+    {
+      "id": "gr:ep02-perfect",
+      "title": "過去完成式",
+      "rule": "had + 過去分詞表示某一過去時間點以前已發生的動作。",
+      "example": "The transaction had been authorised before Freddy received his crown.",
+      "note": "had been authorised 是過去完成式被動語態。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q01",
+      "type": "詞彙",
+      "word": "remit",
+      "q": "Please ____ the outstanding amount by Friday.",
+      "options": [
+        "dispute",
+        "remit",
+        "allocate",
+        "conceal"
+      ],
+      "answer": 1,
+      "explain": "remit payment 是匯付款項。"
+    },
+    {
+      "id": "q02",
+      "type": "片語",
+      "word": "incur",
+      "q": "Late payments may ____ a penalty.",
+      "options": [
+        "verify",
+        "suspend",
+        "incur",
+        "revoke"
+      ],
+      "answer": 2,
+      "explain": "incur a penalty 表示招致處罰。"
+    },
+    {
+      "id": "q03",
+      "type": "詞彙",
+      "word": "discrepancy",
+      "q": "The two receipts show different totals for the same transaction. There is a ____ between them.",
+      "options": [
+        "discrepancy",
+        "surcharge",
+        "rebate",
+        "incentive"
+      ],
+      "answer": 0,
+      "explain": "discrepancy 是應一致卻不一致。"
+    },
+    {
+      "id": "q04",
+      "type": "詞彙",
+      "word": "offset",
+      "q": "The new income may ____ the additional costs by covering part of them.",
+      "options": [
+        "incur",
+        "conceal",
+        "offset",
+        "impose"
+      ],
+      "answer": 2,
+      "explain": "offset 表示抵銷成本。"
+    },
+    {
+      "id": "q05",
+      "type": "文法",
+      "word": "consent",
+      "q": "Failure ____ consent may invalidate the agreement.",
+      "options": [
+        "to obtain",
+        "obtain",
+        "obtaining",
+        "obtained"
+      ],
+      "answer": 0,
+      "explain": "failure to V 為固定結構。"
+    },
+    {
+      "id": "q06",
+      "type": "文法",
+      "word": "",
+      "q": "The auditor wanted to determine ____ the payment had been authorised.",
+      "options": [
+        "whether",
+        "during",
+        "nevertheless",
+        "despite"
+      ],
+      "answer": 0,
+      "explain": "whether 引導名詞子句，表示是否。"
+    },
+    {
+      "id": "q07",
+      "type": "片語",
+      "word": "exempt",
+      "q": "The charity is exempt ____ the additional fee.",
+      "options": [
+        "for",
+        "from",
+        "with",
+        "to"
+      ],
+      "answer": 1,
+      "explain": "be exempt from 表示免除義務。"
+    },
+    {
+      "id": "q08",
+      "type": "閱讀",
+      "word": "",
+      "q": "Why did Freddy introduce the breakfast tax?",
+      "options": [
+        "To refund the deposit immediately.",
+        "To appoint the accountant.",
+        "To reduce the budget deficit.",
+        "To pay for free delivery."
+      ],
+      "answer": 2,
+      "explain": "原文說 intended to offset the deficit。"
+    },
+    {
+      "id": "q09",
+      "type": "閱讀",
+      "word": "",
+      "q": "What did the accountant discover about the £20,000 transfer?",
+      "options": [
+        "It paid for the breakfast biscuits.",
+        "It had been authorised before Freddy received his crown.",
+        "It was never authorised by anyone.",
+        "It came from the accountant's salary."
+      ],
+      "answer": 1,
+      "explain": "原文指出交易在 Freddy 收到王冠前已獲授權。"
+    },
+    {
+      "id": "q10",
+      "type": "同義改寫",
+      "word": "compulsory",
+      "q": "Which word is closest in meaning to compulsory?",
+      "options": [
+        "optional",
+        "mandatory",
+        "refundable",
+        "required by preference"
+      ],
+      "answer": 1,
+      "explain": "compulsory = mandatory，強制的。"
+    },
+    {
+      "id": "q11",
+      "type": "詞彙",
+      "word": "reimbursement",
+      "q": "Employees who paid for business travel can request ____ of their expenses.",
+      "options": [
+        "deficit",
+        "jurisdiction",
+        "reimbursement",
+        "liability"
+      ],
+      "answer": 2,
+      "explain": "reimbursement 是償還已支付的費用。"
+    },
+    {
+      "id": "q12",
+      "type": "同義改寫",
+      "word": "implication",
+      "q": "The financial implications of the decision remain unclear. What remains unclear?",
+      "options": [
+        "Its possible financial consequences.",
+        "Its administrative address.",
+        "Its original signature.",
+        "Its exact filing date."
+      ],
+      "answer": 0,
+      "explain": "implications = possible consequences。"
+    },
+    {
+      "id": "q13",
+      "type": "文法",
+      "word": "",
+      "q": "The transfer ____ before the accountant discovered it.",
+      "options": [
+        "has authorising",
+        "was authorise",
+        "had authorise",
+        "had been authorised"
+      ],
+      "answer": 3,
+      "explain": "過去的較早事件用 had been + p.p. 被動。"
+    },
+    {
+      "id": "q14",
+      "type": "詞彙",
+      "word": "suspend",
+      "q": "The company will ____ payments temporarily while it investigates the allegation.",
+      "options": [
+        "incur",
+        "suspend",
+        "impose",
+        "remit"
+      ],
+      "answer": 1,
+      "explain": "suspend 表示暫時停止。"
+    }
+  ]
+}

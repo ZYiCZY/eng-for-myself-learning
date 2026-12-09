@@ -15,10 +15,13 @@
 - **Analytics 學習分析**：嚴格分離「正式可核實測驗紀錄」、「未驗證基準備註（如原對話提及之 `disclose`）」與「主觀閱讀自評（如 EP.01 55%）」。
 - **資料與匯入中心**：支援檔案上傳或直接貼上 JSON、匯入前驗證與差異預覽、穩定 ID 去重與無損合併（保留既有進度）、分離匯出教材與個人學習紀錄備份。
 
-## 初始教材（已依 `EP01_lesson.json` 核實）
+## 內建教材（共 5 個單元 · 109 個去重詞彙 · 76 題測驗）
 
-- `THE ROYAL DELUSION · EP.01 — The Man Who Sold Himself`
-- 30 個詞彙、12 個片語、4 個文法主題、12 題測驗
+- **EP.01** `THE ROYAL DELUSION — The Man Who Sold Himself`（30 詞、12 片語、4 文法、16 題）
+- **EP.02** `THE ROYAL DELUSION — The Taxpayer Who Didn't Consent`（30 詞、10 片語、3 文法、14 題）
+- **THE EXPERIMENT EP.01** `The Thirteenth Participant`（30 詞、10 片語、3 文法、14 題）
+- **PRESS LAB 001** `The Economic Disaster of a Four-Person Kingdom｜自編仿外刊`（30 詞、15 片語、3 文法、18 題）
+- **OECD 外刊** `AI in Education: Better Answers or Better Learning? (adapted reading)`（含原文連結，30 詞、10 片語、3 文法、14 題）
 
 ## 後續擴充方式
 

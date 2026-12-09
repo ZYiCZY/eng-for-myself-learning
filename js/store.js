@@ -1,4 +1,4 @@
-import { EP01_RAW } from './seed.js';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
@@ -15,8 +15,9 @@ export const LEVEL_LABELS = ['不熟', '認得', '熟悉', '會使用'];
 export function createInitialCurriculum() {
   return {
     schemaVersion: SCHEMA_VERSION,
+    seedVersion: SEED_VERSION,
     updatedAt: new Date().toISOString(),
-    lessons: [normalizeLesson(EP01_RAW)]
+    lessons: SEED_LESSONS.map(normalizeLesson)
   };
 }
 
@@ -128,7 +129,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     writeKey(PROGRESS_KEY, progress);
   }
 
-  return {
+  const api = {
     get isStorageOK() {
       return storageOK;
     },
@@ -499,4 +500,12 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       saveProgress();
     }
   };
+
+  if (curriculum.seedVersion !== SEED_VERSION) {
+    api.applyImport({ schemaVersion: SCHEMA_VERSION, lessons: SEED_LESSONS });
+    curriculum.seedVersion = SEED_VERSION;
+    saveCurriculum();
+  }
+
+  return api;
 }

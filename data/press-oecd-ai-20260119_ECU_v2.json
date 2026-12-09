@@ -1,0 +1,626 @@
+{
+  "schemaVersion": "2.0",
+  "kind": "press",
+  "id": "press-oecd-ai-20260119",
+  "series": "OECD · EDUCATION & SKILLS",
+  "episode": "2026-01-19",
+  "title": "AI in Education: Better Answers or Better Learning? (adapted reading)",
+  "tracks": [
+    "TOEIC",
+    "IELTS",
+    "TOEFL"
+  ],
+  "article": "SOURCE-BASED STUDY READING — adapted from Andreas Schleicher's OECD blog of 19 January 2026. This is a newly written learning passage, not the original article.\n\nGenerative AI can make assistance accessible to learners and help educators with a variety of tasks. However, the OECD warns that completing an assignment efficiently is not necessarily equivalent to developing competence. If technology substitutes for cognitive effort, it may undermine the development of durable skills. Research discussed in the blog suggests that immediate performance with a generic AI tool can improve even when subsequent unaided test performance deteriorates.\n\nThe blog favours tools designed around pedagogical objectives. Rather than simply providing answers, carefully designed applications can support collaboration, tutoring and teacher preparation. Preliminary evidence is encouraging, but further evaluation across diverse contexts is necessary. The OECD argues for rigorous trials and purposeful adoption that preserve teachers' professional judgement.\n\n---\n\nORIGINAL LEARNING CASE — a hypothetical example written for this course, not an OECD study.\n\nImagine two university students preparing for the same English examination. Student A uses an AI assistant to translate every difficult passage, eliminate ambiguity and generate an immediate summary. Student B first attempts to infer meanings from context, then requests targeted feedback. The first approach may reduce the cognitive burden of reading, while the second may foster independent comprehension.\n\nTo assess the relative effectiveness of these strategies, a researcher could design a controlled experiment. An initial assessment would establish each learner's proficiency. Both groups would receive equivalent study time and material. A delayed assessment, completed without AI assistance, could measure retention and transfer to unfamiliar texts.\n\nSeveral limitations would remain. Prior knowledge, motivation and differences in access could influence the outcome. A small sample might not be representative, and participants' self-reported confidence might not correspond to their actual performance. The researcher should therefore interpret the results cautiously and disclose the limitations.\n\nThe practical implications concern more than test scores. Universities may need to allocate resources to digital literacy, create incentives for responsible learning and establish accountability for AI use. Their policies should accommodate learners with different needs rather than impose a uniform approach. Ultimately, an educational tool should complement human judgement, not make intellectual effort redundant.",
+  "summary": [
+    "依 OECD 2026/01/19 部落格獨立改寫，非原文：使用 AI 完成作業不等於真正獲得可持續的能力。",
+    "OECD 強調教學目標、嚴謹測試和教師專業判斷；早期證據仍需要更多評估。",
+    "後半段是獨立虛構的英文學習研究案例，用來練習學術詞彙與研究方法，並非 OECD 實證研究。"
+  ],
+  "words": [
+    {
+      "word": "accessible",
+      "pos": "adj.",
+      "en": "easy to reach or use",
+      "zh": "可取得的、易使用的",
+      "coll": "accessible to learners",
+      "example": "The platform is accessible to learners.",
+      "forms": [
+        "accessibility"
+      ]
+    },
+    {
+      "word": "competence",
+      "pos": "n.",
+      "en": "the ability to do something well",
+      "zh": "能力、勝任力",
+      "coll": "develop competence",
+      "example": "Practice helps develop competence.",
+      "forms": [
+        "competent"
+      ]
+    },
+    {
+      "word": "substitute",
+      "pos": "v./n.",
+      "en": "replace something with something else",
+      "zh": "取代；替代品",
+      "coll": "substitute for",
+      "example": "Technology should not substitute for every learning activity.",
+      "forms": [
+        "substitutes",
+        "substitution"
+      ]
+    },
+    {
+      "word": "cognitive",
+      "pos": "adj.",
+      "en": "related to thinking and understanding",
+      "zh": "認知的",
+      "coll": "cognitive effort",
+      "example": "The exercise requires cognitive effort.",
+      "forms": [
+        "cognition"
+      ]
+    },
+    {
+      "word": "undermine",
+      "pos": "v.",
+      "en": "gradually weaken",
+      "zh": "逐漸削弱",
+      "coll": "undermine confidence",
+      "example": "Unfair criticism can undermine confidence.",
+      "forms": [
+        "undermined"
+      ]
+    },
+    {
+      "word": "durable",
+      "pos": "adj.",
+      "en": "lasting a long time",
+      "zh": "持久的",
+      "coll": "durable skills",
+      "example": "Practice can help build durable skills.",
+      "forms": [
+        "durability"
+      ]
+    },
+    {
+      "word": "subsequent",
+      "pos": "adj.",
+      "en": "happening later",
+      "zh": "隨後的",
+      "coll": "subsequent assessment",
+      "example": "The subsequent assessment was harder.",
+      "forms": [
+        "subsequently"
+      ]
+    },
+    {
+      "word": "unaided",
+      "pos": "adj./adv.",
+      "en": "without assistance",
+      "zh": "無協助的、獨立地",
+      "coll": "unaided performance",
+      "example": "The students completed an unaided test.",
+      "forms": []
+    },
+    {
+      "word": "deteriorate",
+      "pos": "v.",
+      "en": "become worse",
+      "zh": "惡化、下降",
+      "coll": "performance deteriorates",
+      "example": "Performance may deteriorate without practice.",
+      "forms": [
+        "deteriorates",
+        "deterioration"
+      ]
+    },
+    {
+      "word": "pedagogical",
+      "pos": "adj.",
+      "en": "related to teaching methods",
+      "zh": "教學的、教育學的",
+      "coll": "pedagogical objectives",
+      "example": "Teachers set clear pedagogical objectives.",
+      "forms": [
+        "pedagogy"
+      ]
+    },
+    {
+      "word": "preliminary",
+      "pos": "adj.",
+      "en": "initial; before the final stage",
+      "zh": "初步的",
+      "coll": "preliminary evidence",
+      "example": "Preliminary evidence is not conclusive.",
+      "forms": []
+    },
+    {
+      "word": "evaluation",
+      "pos": "n.",
+      "en": "judgement of quality or effectiveness",
+      "zh": "評估",
+      "coll": "independent evaluation",
+      "example": "An independent evaluation is needed.",
+      "forms": [
+        "evaluate"
+      ]
+    },
+    {
+      "word": "rigorous",
+      "pos": "adj.",
+      "en": "careful, thorough and strict",
+      "zh": "嚴謹的",
+      "coll": "rigorous trials",
+      "example": "The claim requires rigorous testing.",
+      "forms": [
+        "rigorously"
+      ]
+    },
+    {
+      "word": "adoption",
+      "pos": "n.",
+      "en": "the decision to start using something",
+      "zh": "採用",
+      "coll": "technology adoption",
+      "example": "Technology adoption requires planning.",
+      "forms": [
+        "adopt"
+      ]
+    },
+    {
+      "word": "ambiguity",
+      "pos": "n.",
+      "en": "the state of having more than one possible meaning",
+      "zh": "模稜兩可、歧義",
+      "coll": "resolve ambiguity",
+      "example": "Context can help resolve ambiguity.",
+      "forms": [
+        "ambiguous"
+      ]
+    },
+    {
+      "word": "infer",
+      "pos": "v.",
+      "en": "reach a conclusion from evidence",
+      "zh": "推論",
+      "coll": "infer meaning from context",
+      "example": "Readers can infer meaning from context.",
+      "forms": [
+        "inference",
+        "inferred"
+      ]
+    },
+    {
+      "word": "targeted",
+      "pos": "adj.",
+      "en": "designed for a specific need or group",
+      "zh": "有針對性的",
+      "coll": "targeted feedback",
+      "example": "Targeted feedback helps address errors.",
+      "forms": [
+        "target"
+      ]
+    },
+    {
+      "word": "burden",
+      "pos": "n.",
+      "en": "a difficult load or responsibility",
+      "zh": "負擔",
+      "coll": "cognitive burden",
+      "example": "The task imposes a cognitive burden.",
+      "forms": [
+        "burdens"
+      ]
+    },
+    {
+      "word": "foster",
+      "pos": "v.",
+      "en": "encourage the development of something",
+      "zh": "促進、培養",
+      "coll": "foster independence",
+      "example": "Good instruction fosters independence.",
+      "forms": [
+        "fosters"
+      ]
+    },
+    {
+      "word": "proficiency",
+      "pos": "n.",
+      "en": "a high level of skill",
+      "zh": "熟練程度",
+      "coll": "language proficiency",
+      "example": "The test measures language proficiency.",
+      "forms": [
+        "proficient"
+      ]
+    },
+    {
+      "word": "retention",
+      "pos": "n.",
+      "en": "keeping learned information over time",
+      "zh": "記憶保持",
+      "coll": "long-term retention",
+      "example": "Review may improve long-term retention.",
+      "forms": [
+        "retain"
+      ]
+    },
+    {
+      "word": "transfer",
+      "pos": "n./v.",
+      "en": "applying learning to a new situation; move",
+      "zh": "學習遷移；轉移",
+      "coll": "transfer to new contexts",
+      "example": "Learners must transfer knowledge to unfamiliar tasks.",
+      "forms": [
+        "transferred"
+      ]
+    },
+    {
+      "word": "representative",
+      "pos": "adj./n.",
+      "en": "typical of a wider group; a person acting for others",
+      "zh": "具代表性的；代表",
+      "coll": "representative sample",
+      "example": "The sample may not be representative.",
+      "forms": [
+        "representation"
+      ]
+    },
+    {
+      "word": "correspond",
+      "pos": "v.",
+      "en": "match or be consistent with",
+      "zh": "相符、對應",
+      "coll": "correspond to",
+      "example": "Confidence does not always correspond to accuracy.",
+      "forms": [
+        "correspondence"
+      ]
+    },
+    {
+      "word": "implication",
+      "pos": "n.",
+      "en": "possible effect or consequence",
+      "zh": "潛在影響、意涵",
+      "coll": "practical implications",
+      "example": "The results have practical implications.",
+      "forms": [
+        "implications"
+      ]
+    },
+    {
+      "word": "allocate",
+      "pos": "v.",
+      "en": "assign resources for a purpose",
+      "zh": "分配",
+      "coll": "allocate resources to",
+      "example": "Universities allocate resources to teaching.",
+      "forms": [
+        "allocation"
+      ]
+    },
+    {
+      "word": "incentive",
+      "pos": "n.",
+      "en": "something that encourages action",
+      "zh": "誘因、激勵措施",
+      "coll": "create incentives",
+      "example": "Policies can create incentives for learning.",
+      "forms": [
+        "incentives"
+      ]
+    },
+    {
+      "word": "accountability",
+      "pos": "n.",
+      "en": "being responsible and answerable for actions",
+      "zh": "問責、責任",
+      "coll": "establish accountability",
+      "example": "Clear roles help establish accountability.",
+      "forms": [
+        "accountable"
+      ]
+    },
+    {
+      "word": "accommodate",
+      "pos": "v.",
+      "en": "adjust to meet someone's needs",
+      "zh": "配合、容納",
+      "coll": "accommodate different needs",
+      "example": "The course should accommodate diverse needs.",
+      "forms": [
+        "accommodation"
+      ]
+    },
+    {
+      "word": "complement",
+      "pos": "v./n.",
+      "en": "add to something in a way that improves it",
+      "zh": "補充、互補",
+      "coll": "complement human judgement",
+      "example": "Technology can complement human judgement.",
+      "forms": [
+        "complementary"
+      ]
+    }
+  ],
+  "phrases": [
+    [
+      "substitute for",
+      "取代",
+      "Technology cannot always substitute for experience."
+    ],
+    [
+      "be equivalent to",
+      "等同於",
+      "Completing a task is not equivalent to learning."
+    ],
+    [
+      "infer meaning from context",
+      "依語境推論意思",
+      "Try to infer meaning from context."
+    ],
+    [
+      "provide targeted feedback",
+      "提供有針對性的回饋",
+      "Tutors provide targeted feedback."
+    ],
+    [
+      "measure retention",
+      "衡量記憶保持",
+      "A delayed test can measure retention."
+    ],
+    [
+      "correspond to",
+      "與……相符",
+      "Confidence may not correspond to accuracy."
+    ],
+    [
+      "interpret results cautiously",
+      "謹慎解讀結果",
+      "Researchers should interpret results cautiously."
+    ],
+    [
+      "allocate resources to",
+      "將資源分配給",
+      "The university allocated resources to literacy programmes."
+    ],
+    [
+      "rather than",
+      "而不是",
+      "Use technology to guide rather than replace thinking."
+    ],
+    [
+      "complement human judgement",
+      "補充人的判斷",
+      "AI can complement human judgement."
+    ]
+  ],
+  "grammar": [
+    {
+      "id": "gr:oecd-contrast",
+      "title": "not necessarily equivalent to",
+      "rule": "not necessarily 否定必然性，不表示完全不可能；equivalent to 接名詞或動名詞。",
+      "example": "Completing an assignment efficiently is not necessarily equivalent to developing competence.",
+      "note": "常見於外刊的審慎論述。"
+    },
+    {
+      "id": "gr:oecd-while",
+      "title": "while 表對比",
+      "rule": "while 可表示然而、相較之下，連接兩個有對比的完整子句。",
+      "example": "The first approach may reduce the burden, while the second may foster comprehension.",
+      "note": "此處不是時間上的同時。"
+    },
+    {
+      "id": "gr:oecd-reduced",
+      "title": "過去分詞修飾名詞",
+      "rule": "過去分詞片語可作名詞的後置修飾，表示被動關係。",
+      "example": "A delayed assessment, completed without AI assistance, could measure retention.",
+      "note": "可改寫為 which is completed without AI assistance。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q01",
+      "type": "詞彙",
+      "word": "durable",
+      "q": "Skills that remain useful over a long period are described as ____.",
+      "options": [
+        "generic",
+        "durable",
+        "preliminary",
+        "unaided"
+      ],
+      "answer": 1,
+      "explain": "durable 表示持久的。"
+    },
+    {
+      "id": "q02",
+      "type": "詞彙",
+      "word": "infer",
+      "q": "Readers use surrounding sentences to ____ the meaning of unfamiliar words.",
+      "options": [
+        "allocate",
+        "impose",
+        "infer",
+        "disclose"
+      ],
+      "answer": 2,
+      "explain": "infer 是根據線索推論。"
+    },
+    {
+      "id": "q03",
+      "type": "詞彙",
+      "word": "proficiency",
+      "q": "A language test measures a learner's level of ____.",
+      "options": [
+        "adoption",
+        "proficiency",
+        "accountability",
+        "ambiguity"
+      ],
+      "answer": 1,
+      "explain": "proficiency 是熟練程度。"
+    },
+    {
+      "id": "q04",
+      "type": "詞彙",
+      "word": "representative",
+      "q": "A sample that reflects the characteristics of the wider population is ____.",
+      "options": [
+        "representative",
+        "subsequent",
+        "preliminary",
+        "pedagogical"
+      ],
+      "answer": 0,
+      "explain": "representative 表示具代表性。"
+    },
+    {
+      "id": "q05",
+      "type": "詞彙",
+      "word": "complement",
+      "q": "The aim is for technology to ____ teaching by adding useful support rather than replacing teachers.",
+      "options": [
+        "undermine",
+        "complement",
+        "eliminate",
+        "substitute for"
+      ],
+      "answer": 1,
+      "explain": "complement 表示補充使更完整。"
+    },
+    {
+      "id": "q06",
+      "type": "片語",
+      "word": "correspond",
+      "q": "Self-reported confidence may not correspond ____ actual performance.",
+      "options": [
+        "from",
+        "with regard",
+        "to",
+        "for"
+      ],
+      "answer": 2,
+      "explain": "correspond to 表示與……相符。"
+    },
+    {
+      "id": "q07",
+      "type": "文法",
+      "word": "",
+      "q": "Student A requests translations, ____ Student B tries to infer meaning independently.",
+      "options": [
+        "during",
+        "in spite of",
+        "despite",
+        "while"
+      ],
+      "answer": 3,
+      "explain": "while 連接兩個對比子句。"
+    },
+    {
+      "id": "q08",
+      "type": "文法",
+      "word": "",
+      "q": "A test ____ without AI assistance may reveal whether learning has taken place.",
+      "options": [
+        "completing",
+        "complete",
+        "completed",
+        "completion"
+      ],
+      "answer": 2,
+      "explain": "test 是被完成的，completed 作後置修飾。"
+    },
+    {
+      "id": "q09",
+      "type": "同義改寫",
+      "word": "undermine",
+      "q": "Which word is closest to undermine in the phrase undermine skill development?",
+      "options": [
+        "Measure.",
+        "Accelerate.",
+        "Weaken.",
+        "Recognise."
+      ],
+      "answer": 2,
+      "explain": "undermine = weaken。"
+    },
+    {
+      "id": "q10",
+      "type": "閱讀",
+      "word": "",
+      "q": "What distinction is central to the source-based first section?",
+      "options": [
+        "Translation versus pronunciation accuracy.",
+        "Immediate task performance versus lasting learning.",
+        "Student age versus class size.",
+        "Internet access versus university fees."
+      ],
+      "answer": 1,
+      "explain": "第一段強調任務表現不等於長期能力。"
+    },
+    {
+      "id": "q11",
+      "type": "閱讀",
+      "word": "",
+      "q": "In the hypothetical case, why would a delayed unaided test be useful?",
+      "options": [
+        "It would remove all individual differences.",
+        "It would make a baseline assessment unnecessary.",
+        "It could measure retention and transfer without assistance.",
+        "It would guarantee a representative sample."
+      ],
+      "answer": 2,
+      "explain": "假想研究的延後測驗用於衡量保持及遷移。"
+    },
+    {
+      "id": "q12",
+      "type": "閱讀",
+      "word": "",
+      "q": "Which factor does the hypothetical case identify as a possible limitation?",
+      "options": [
+        "The decision to include a baseline assessment.",
+        "The absence of any language examination goal.",
+        "Differences in prior knowledge.",
+        "The use of identical study materials."
+      ],
+      "answer": 2,
+      "explain": "文章列出 prior knowledge 等可能影響結果的因素。"
+    },
+    {
+      "id": "q13",
+      "type": "詞彙",
+      "word": "rigorous",
+      "q": "A careful, thorough evaluation with strict procedures is described as ____.",
+      "options": [
+        "rigorous",
+        "accessible",
+        "subsequent",
+        "representative"
+      ],
+      "answer": 0,
+      "explain": "rigorous = 嚴謹的。"
+    },
+    {
+      "id": "q14",
+      "type": "同義改寫",
+      "word": "implication",
+      "q": "The practical implications concern more than test scores. What does implications refer to?",
+      "options": [
+        "Possible effects in real situations.",
+        "The number of questions on the test.",
+        "The dates of the examinations.",
+        "The technical format of a database."
+      ],
+      "answer": 0,
+      "explain": "practical implications 是實務上可能的影響。"
+    }
+  ],
+  "sourceName": "OECD — Andreas Schleicher (source-based adaptation)",
+  "sourceUrl": "https://www.oecd.org/en/blogs/2026/01/how-to-effectively-use-generative-ai-in-education.html",
+  "publishedAt": "2026-01-19"
+}
