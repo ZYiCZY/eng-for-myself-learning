@@ -2,6 +2,7 @@
 
 以「追劇式語境 + 外刊精讀 + 單題即時解析 + 間隔複習」為核心的個人英文學習網站。
 採純前端靜態架構部署於 GitHub Pages，**不串接外部 AI API、不需金鑰**，個人學習進度僅保存於使用者瀏覽器本機，不公開於 GitHub 儲存庫。
+網頁網址：https://zyiczy.github.io/eng-for-myself-learning/
 
 ## 功能模組
 
