@@ -1,5 +1,5 @@
 // Verified verbatim built-in curriculum lessons from user-provided JSON files
-export const SEED_VERSION = '2026-12-10-pack10';
+export const SEED_VERSION = '2026-12-10-pack14';
 export const EP01_RAW = {
   "id": "ep01",
   "series": "THE ROYAL DELUSION",
@@ -7084,6 +7084,2327 @@ export const SEED_LESSONS = [
         ],
         "answer": 3,
         "explain": "projection = 未來推估，不是已發生事實。"
+      }
+    ]
+  },
+  {
+    "id": "ep05",
+    "series": "THE GENTLEMEN｜THE ROYAL DELUSION",
+    "episode": "TG-EP05",
+    "title": "The Kingdom's First Public Offering",
+    "kind": "cinema",
+    "tracks": [
+      "TOEIC",
+      "IELTS"
+    ],
+    "article": "The administrator's liaison, a man named Oliver, placed a prospectus on the kitchen table. Crown Services had proposed a remarkable alternative to liquidation: convert the kingdom into a publicly listed company.\n\nFreddy was delighted. “Finally, people can invest in me.”\n\nEddie examined the proposed ownership structure. The initial shareholders would receive equity in return for their contributions. Yet the document stipulated that Freddy would retain voting rights regardless of his actual stake. An obscure provision gave Crown Services preferential access to any future dividend.\n\n“That's not a fair distribution,” Susie said.\n\n“It's a monarchy,” Freddy replied. “Distribution has never been our strong point.”\n\nThe solicitor pointed out that an initial public offering would require regulatory approval, an independent valuation and extensive disclosure. The company's assets would have to undergo verification. Investors would need to understand the underlying assumptions, the projected earnings and the potential downside.\n\nOliver proposed a private placement instead. A consortium of investors was prepared to subscribe for shares, provided that the kingdom could demonstrate a viable business model. Their funding would be conditional on several milestones.\n\nFreddy offered to sell commemorative merchandise.\n\nEddie asked how much inventory they had.\n\n“Two mugs. Both mine.”\n\n---\n\nThe following afternoon, a consultant arrived with a presentation on market segmentation. She recommended targeting affluent customers who were receptive to novelty products. The brand's competitive advantage, she argued, lay in its unusual narrative. However, its reputation was vulnerable to negative publicity.\n\nSusie requested a realistic forecast of turnover and operating expenses. The consultant assumed that demand would increase exponentially. Eddie challenged the assumption, noting that the estate lacked a distribution network and that the proposed subscription fee exceeded the price of comparable services.\n\nThe consultant offered to revise her forecast. Her remuneration, it turned out, included a commission based on the amount raised. Susie questioned whether this created a conflict of interest.\n\nThe investors requested access to the company's balance sheet. They wanted to examine its outstanding obligations, cash reserves and solvency. Freddy, mistaking solvency for a form of diplomatic recognition, began drafting a congratulatory speech.\n\n---\n\nAt six, the consortium submitted a term sheet containing an exclusivity agreement, a proposed acquisition and a contingency for a failed launch. The solicitor advised Eddie to reject the arrangement unless the investors relinquished their right to nominate a new director.\n\nFreddy had already negotiated a separate endorsement deal. He proudly presented a sample banknote with his portrait.\n\nThe banknote was not legal tender.\n\n“But it's beautifully laminated,” Freddy said.\n\nOliver quietly turned the term sheet over. The final page identified the consortium's principal backer.\n\nJohn.\n\nEddie stood up. “Of course it fucking is.”",
+    "summary": [
+      "Freddy 試圖將王國變成上市公司，投資條件和股權分配卻十分可疑。",
+      "Susie 與 Eddie 檢視顧問的市場預測、佣金與利益衝突。",
+      "投資財團背後的人再次指向 John。"
+    ],
+    "phrases": [
+      [
+        "in return for",
+        "作為交換",
+        "Investors receive equity in return for capital."
+      ],
+      [
+        "regardless of",
+        "不論……",
+        "Voting rights remain unchanged regardless of the stake."
+      ],
+      [
+        "provided that",
+        "只要、條件是",
+        "Funding is available provided that milestones are met."
+      ],
+      [
+        "conditional on",
+        "以……為條件",
+        "The deal is conditional on approval."
+      ],
+      [
+        "conflict of interest",
+        "利益衝突",
+        "A commission may create a conflict of interest."
+      ],
+      [
+        "relinquish the right to",
+        "放棄……權利",
+        "They must relinquish the right to nominate a director."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "prospectus",
+        "pos": "n.",
+        "en": "a document describing an investment offer",
+        "zh": "公開說明書",
+        "coll": "publish a prospectus",
+        "example": "The administrator's liaison, a man named Oliver, placed a prospectus on the kitchen table.",
+        "forms": []
+      },
+      {
+        "word": "liquidation",
+        "pos": "n.",
+        "en": "selling assets to close a business or pay debts",
+        "zh": "清算",
+        "coll": "enter liquidation",
+        "example": "Crown Services had proposed a remarkable alternative to liquidation: convert the kingdom into a publicly listed company.",
+        "forms": []
+      },
+      {
+        "word": "equity",
+        "pos": "n.",
+        "en": "ownership interest in a business",
+        "zh": "股權、權益",
+        "coll": "equity investment",
+        "example": "The initial shareholders would receive equity in return for their contributions.",
+        "forms": []
+      },
+      {
+        "word": "contribution",
+        "pos": "n.",
+        "en": "something given to a shared effort",
+        "zh": "出資、貢獻",
+        "coll": "capital contribution",
+        "example": "The initial shareholders would receive equity in return for their contributions.",
+        "forms": []
+      },
+      {
+        "word": "stipulate",
+        "pos": "v.",
+        "en": "state a condition formally",
+        "zh": "明文規定",
+        "coll": "stipulate conditions",
+        "example": "Yet the document stipulated that Freddy would retain voting rights regardless of his actual stake.",
+        "forms": []
+      },
+      {
+        "word": "stake",
+        "pos": "n.",
+        "en": "an ownership share or interest",
+        "zh": "持股、利害關係",
+        "coll": "ownership stake",
+        "example": "Yet the document stipulated that Freddy would retain voting rights regardless of his actual stake.",
+        "forms": []
+      },
+      {
+        "word": "obscure",
+        "pos": "adj.",
+        "en": "not clear or well known",
+        "zh": "晦澀的、不明顯的",
+        "coll": "obscure provision",
+        "example": "An obscure provision gave Crown Services preferential access to any future dividend.",
+        "forms": []
+      },
+      {
+        "word": "preferential",
+        "pos": "adj.",
+        "en": "giving better treatment to one group",
+        "zh": "優惠的、優先的",
+        "coll": "preferential access",
+        "example": "An obscure provision gave Crown Services preferential access to any future dividend.",
+        "forms": []
+      },
+      {
+        "word": "dividend",
+        "pos": "n.",
+        "en": "part of profits distributed to shareholders",
+        "zh": "股利",
+        "coll": "pay a dividend",
+        "example": "An obscure provision gave Crown Services preferential access to any future dividend.",
+        "forms": []
+      },
+      {
+        "word": "distribution",
+        "pos": "n.",
+        "en": "the process of sharing or delivering things",
+        "zh": "分配、配送",
+        "coll": "distribution network",
+        "example": "“That's not a fair distribution,” Susie said.",
+        "forms": []
+      },
+      {
+        "word": "offering",
+        "pos": "n.",
+        "en": "something made available for purchase",
+        "zh": "發行、公開募集",
+        "coll": "initial public offering",
+        "example": "” The solicitor pointed out that an initial public offering would require regulatory approval, an independent valuation and extensive disclosure.",
+        "forms": []
+      },
+      {
+        "word": "regulatory",
+        "pos": "adj.",
+        "en": "relating to official rules or oversight",
+        "zh": "監管的",
+        "coll": "regulatory approval",
+        "example": "” The solicitor pointed out that an initial public offering would require regulatory approval, an independent valuation and extensive disclosure.",
+        "forms": []
+      },
+      {
+        "word": "earnings",
+        "pos": "n.",
+        "en": "money earned, especially business profits",
+        "zh": "收益、盈餘",
+        "coll": "projected earnings",
+        "example": "Investors would need to understand the underlying assumptions, the projected earnings and the potential downside.",
+        "forms": []
+      },
+      {
+        "word": "downside",
+        "pos": "n.",
+        "en": "a possible disadvantage or loss",
+        "zh": "不利面、下行風險",
+        "coll": "potential downside",
+        "example": "Investors would need to understand the underlying assumptions, the projected earnings and the potential downside.",
+        "forms": []
+      },
+      {
+        "word": "placement",
+        "pos": "n.",
+        "en": "the sale of securities to selected investors",
+        "zh": "私募、配售",
+        "coll": "private placement",
+        "example": "Oliver proposed a private placement instead.",
+        "forms": []
+      },
+      {
+        "word": "consortium",
+        "pos": "n.",
+        "en": "a group working together on a project",
+        "zh": "財團、聯合體",
+        "coll": "investment consortium",
+        "example": "A consortium of investors was prepared to subscribe for shares, provided that the kingdom could demonstrate a viable business model.",
+        "forms": []
+      },
+      {
+        "word": "subscribe",
+        "pos": "v.",
+        "en": "agree to buy or receive something",
+        "zh": "認購、訂閱",
+        "coll": "subscribe for shares",
+        "example": "A consortium of investors was prepared to subscribe for shares, provided that the kingdom could demonstrate a viable business model.",
+        "forms": []
+      },
+      {
+        "word": "viable",
+        "pos": "adj.",
+        "en": "able to succeed or operate",
+        "zh": "可行的",
+        "coll": "viable business model",
+        "example": "A consortium of investors was prepared to subscribe for shares, provided that the kingdom could demonstrate a viable business model.",
+        "forms": []
+      },
+      {
+        "word": "conditional",
+        "pos": "adj.",
+        "en": "dependent on a requirement",
+        "zh": "附條件的",
+        "coll": "conditional on approval",
+        "example": "Their funding would be conditional on several milestones.",
+        "forms": []
+      },
+      {
+        "word": "milestone",
+        "pos": "n.",
+        "en": "an important stage in a process",
+        "zh": "里程碑",
+        "coll": "reach a milestone",
+        "example": "Their funding would be conditional on several milestones.",
+        "forms": []
+      },
+      {
+        "word": "commemorative",
+        "pos": "adj.",
+        "en": "made to remember an event",
+        "zh": "紀念性的",
+        "coll": "commemorative merchandise",
+        "example": "Freddy offered to sell commemorative merchandise.",
+        "forms": []
+      },
+      {
+        "word": "merchandise",
+        "pos": "n.",
+        "en": "goods for sale",
+        "zh": "商品、周邊",
+        "coll": "sell merchandise",
+        "example": "Freddy offered to sell commemorative merchandise.",
+        "forms": []
+      },
+      {
+        "word": "segmentation",
+        "pos": "n.",
+        "en": "division into distinct groups",
+        "zh": "市場區隔、分割",
+        "coll": "market segmentation",
+        "example": "” --- The following afternoon, a consultant arrived with a presentation on market segmentation.",
+        "forms": []
+      },
+      {
+        "word": "affluent",
+        "pos": "adj.",
+        "en": "having a lot of money",
+        "zh": "富裕的",
+        "coll": "affluent customers",
+        "example": "She recommended targeting affluent customers who were receptive to novelty products.",
+        "forms": []
+      },
+      {
+        "word": "receptive",
+        "pos": "adj.",
+        "en": "willing to accept new ideas or offers",
+        "zh": "樂於接受的",
+        "coll": "receptive to novelty",
+        "example": "She recommended targeting affluent customers who were receptive to novelty products.",
+        "forms": []
+      },
+      {
+        "word": "novelty",
+        "pos": "n.",
+        "en": "the quality of being new or unusual",
+        "zh": "新奇性",
+        "coll": "novelty products",
+        "example": "She recommended targeting affluent customers who were receptive to novelty products.",
+        "forms": []
+      },
+      {
+        "word": "competitive advantage",
+        "pos": "n.",
+        "en": "a strength that helps a firm outperform rivals",
+        "zh": "競爭優勢",
+        "coll": "gain a competitive advantage",
+        "example": "The brand's competitive advantage, she argued, lay in its unusual narrative.",
+        "forms": []
+      },
+      {
+        "word": "vulnerable",
+        "pos": "adj.",
+        "en": "easily harmed or affected",
+        "zh": "脆弱的、易受影響的",
+        "coll": "vulnerable to criticism",
+        "example": "However, its reputation was vulnerable to negative publicity.",
+        "forms": []
+      },
+      {
+        "word": "publicity",
+        "pos": "n.",
+        "en": "public attention or media coverage",
+        "zh": "媒體曝光、宣傳",
+        "coll": "negative publicity",
+        "example": "However, its reputation was vulnerable to negative publicity.",
+        "forms": []
+      },
+      {
+        "word": "turnover",
+        "pos": "n.",
+        "en": "total sales revenue during a period",
+        "zh": "營業額",
+        "coll": "annual turnover",
+        "example": "Susie requested a realistic forecast of turnover and operating expenses.",
+        "forms": []
+      },
+      {
+        "word": "exponentially",
+        "pos": "adv.",
+        "en": "at an increasingly rapid multiplicative rate",
+        "zh": "以指數方式",
+        "coll": "grow exponentially",
+        "example": "The consultant assumed that demand would increase exponentially.",
+        "forms": []
+      },
+      {
+        "word": "commission",
+        "pos": "n.",
+        "en": "payment based on a sale or transaction",
+        "zh": "佣金",
+        "coll": "earn a commission",
+        "example": "Her remuneration, it turned out, included a commission based on the amount raised.",
+        "forms": []
+      },
+      {
+        "word": "conflict of interest",
+        "pos": "n.",
+        "en": "a situation where personal interests may distort judgment",
+        "zh": "利益衝突",
+        "coll": "avoid a conflict of interest",
+        "example": "Susie questioned whether this created a conflict of interest.",
+        "forms": []
+      },
+      {
+        "word": "solvency",
+        "pos": "n.",
+        "en": "ability to meet financial obligations",
+        "zh": "償債能力",
+        "coll": "assess solvency",
+        "example": "They wanted to examine its outstanding obligations, cash reserves and solvency.",
+        "forms": []
+      },
+      {
+        "word": "exclusivity",
+        "pos": "n.",
+        "en": "restriction to one party or provider",
+        "zh": "獨家權",
+        "coll": "exclusivity agreement",
+        "example": "--- At six, the consortium submitted a term sheet containing an exclusivity agreement, a proposed acquisition and a contingency for a failed launch.",
+        "forms": []
+      },
+      {
+        "word": "acquisition",
+        "pos": "n.",
+        "en": "the purchase of a business or asset",
+        "zh": "收購",
+        "coll": "proposed acquisition",
+        "example": "--- At six, the consortium submitted a term sheet containing an exclusivity agreement, a proposed acquisition and a contingency for a failed launch.",
+        "forms": []
+      },
+      {
+        "word": "relinquish",
+        "pos": "v.",
+        "en": "give up a right or possession",
+        "zh": "放棄",
+        "coll": "relinquish control",
+        "example": "The solicitor advised Eddie to reject the arrangement unless the investors relinquished their right to nominate a new director.",
+        "forms": []
+      },
+      {
+        "word": "endorsement",
+        "pos": "n.",
+        "en": "public approval or promotion",
+        "zh": "代言、背書",
+        "coll": "endorsement deal",
+        "example": "Freddy had already negotiated a separate endorsement deal.",
+        "forms": []
+      },
+      {
+        "word": "tender",
+        "pos": "n.",
+        "en": "money recognised for payment in legal contexts",
+        "zh": "法定貨幣（legal tender）",
+        "coll": "legal tender",
+        "example": "The banknote was not legal tender.",
+        "forms": []
+      },
+      {
+        "word": "provision",
+        "pos": "n.",
+        "en": "a condition or rule in a legal document",
+        "zh": "條文、規定",
+        "coll": "contractual provision",
+        "example": "An obscure provision gave Crown Services preferential access to any future dividend.",
+        "forms": []
+      },
+      {
+        "word": "remuneration",
+        "pos": "n.",
+        "en": "payment for work",
+        "zh": "薪酬、報酬",
+        "coll": "executive remuneration",
+        "example": "Her remuneration, it turned out, included a commission based on the amount raised.",
+        "forms": []
+      },
+      {
+        "word": "inventory",
+        "pos": "n.",
+        "en": "a complete list of goods or items",
+        "zh": "清冊、存貨",
+        "coll": "conduct an inventory",
+        "example": "Eddie asked how much inventory they had.",
+        "forms": []
+      },
+      {
+        "word": "valuation",
+        "pos": "n.",
+        "en": "an estimate of financial value",
+        "zh": "估價",
+        "coll": "property valuation",
+        "example": "” The solicitor pointed out that an initial public offering would require regulatory approval, an independent valuation and extensive disclosure.",
+        "forms": []
+      },
+      {
+        "word": "underlying",
+        "pos": "adj.",
+        "en": "forming the basic cause or foundation",
+        "zh": "根本的、潛在的",
+        "coll": "underlying assumptions",
+        "example": "Investors would need to understand the underlying assumptions, the projected earnings and the potential downside.",
+        "forms": []
+      },
+      {
+        "word": "contingency",
+        "pos": "n.",
+        "en": "a possible future problem or event",
+        "zh": "突發狀況、應變",
+        "coll": "contingency plan",
+        "example": "--- At six, the consortium submitted a term sheet containing an exclusivity agreement, a proposed acquisition and a contingency for a failed launch.",
+        "forms": []
+      },
+      {
+        "word": "solicitor",
+        "pos": "n.",
+        "en": "a lawyer who advises clients",
+        "zh": "事務律師",
+        "coll": "consult a solicitor",
+        "example": "” The solicitor pointed out that an initial public offering would require regulatory approval, an independent valuation and extensive disclosure.",
+        "forms": []
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:ep05:provided",
+        "title": "provided that 條件連接詞",
+        "rule": "provided that 後接完整子句，表示只要符合條件。",
+        "example": "Investors were prepared to subscribe for shares, provided that the kingdom could demonstrate a viable business model.",
+        "note": "正式商業合約常見。"
+      },
+      {
+        "id": "gr:ep05:regardless",
+        "title": "regardless of ＋名詞",
+        "rule": "regardless of 表不受某條件影響。",
+        "example": "Freddy would retain voting rights regardless of his actual stake.",
+        "note": "of 後接名詞或 V-ing。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "equity",
+        "q": "An investor who receives an ownership interest in a firm receives ____.",
+        "options": [
+          "equity",
+          "liquidity",
+          "publicity",
+          "turnover"
+        ],
+        "answer": 0,
+        "explain": "equity = ownership interest，股權。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "prospectus",
+        "q": "A document explaining an investment offering to potential investors is a ____.",
+        "options": [
+          "milestone",
+          "prospectus",
+          "dividend",
+          "placement"
+        ],
+        "answer": 1,
+        "explain": "prospectus 是投資公開說明書。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "stipulate",
+        "q": "The agreement expressly ____ that payments must be made by Friday.",
+        "options": [
+          "subscribes",
+          "relinquishes",
+          "stipulates",
+          "distributes"
+        ],
+        "answer": 2,
+        "explain": "stipulate = formally specify。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "The consortium will invest ____ the company meets the agreed milestones.",
+        "options": [
+          "despite",
+          "regardless of",
+          "in return for",
+          "provided that"
+        ],
+        "answer": 3,
+        "explain": "provided that 後接完整條件子句。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why did Susie question the consultant's incentives?",
+        "options": [
+          "The consultant's commission depended on the funding raised.",
+          "The consultant had no presentation.",
+          "The consultant owned both mugs.",
+          "The consultant refused to forecast demand."
+        ],
+        "answer": 0,
+        "explain": "佣金與募資金額相連，可能影響客觀性。"
+      },
+      {
+        "id": "q6",
+        "type": "同義改寫",
+        "word": "relinquish",
+        "q": "The investors must relinquish their nomination rights. What must they do?",
+        "options": [
+          "Exercise the rights immediately.",
+          "Give up the rights.",
+          "Transfer them to Freddy automatically.",
+          "Register them abroad."
+        ],
+        "answer": 1,
+        "explain": "relinquish = give up。"
+      },
+      {
+        "id": "q7",
+        "type": "詞彙",
+        "word": "solvency",
+        "q": "The ability to meet financial obligations is called ____.",
+        "options": [
+          "segmentation",
+          "publicity",
+          "solvency",
+          "exclusivity"
+        ],
+        "answer": 2,
+        "explain": "solvency = 償債能力。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "Who was identified as the principal backer?",
+        "options": [
+          "Oliver.",
+          "The solicitor.",
+          "The consultant.",
+          "John."
+        ],
+        "answer": 3,
+        "explain": "最後一頁揭露 John。"
+      }
+    ]
+  },
+  {
+    "id": "experiment-04",
+    "series": "THE EXPERIMENT",
+    "episode": "EXP-EP04",
+    "title": "The Observer Who Was Never Hired",
+    "kind": "cinema",
+    "tracks": [
+      "IELTS",
+      "TOEFL"
+    ],
+    "article": "Daniel opened his personnel file. His employment history was unremarkable: a postgraduate degree, an internship and a successful interview. The database listed his appointment date, but the supporting documentation was incomplete.\n\nEvelyn asked the university's human resources department to authenticate the records. The administrator found no original application. There was a digital record of his appointment, yet its origin could not be traced to any authorised employee.\n\nDaniel laughed nervously. “Are you suggesting I'm a fabrication?”\n\n“I'm suggesting the records require verification,” Evelyn replied.\n\nA discrepancy of this kind could result from an administrative omission. However, the cumulative evidence was increasingly difficult to dismiss. Evelyn insisted that the team distinguish a falsifiable hypothesis from an extraordinary conjecture. An explanation that could accommodate every imaginable outcome would have limited scientific utility.\n\nThey invited a neurologist to investigate Daniel's recollections. She administered a series of tasks designed to measure recognition, spatial orientation and temporal awareness. His responses fell within the expected range. There was no indication of impairment.\n\nThe neurologist cautioned that normal test performance did not rule out selective memory errors. She recommended examining autobiographical narratives, not treating confidence as a proxy for accuracy.\n\n---\n\nDaniel described his childhood home in meticulous detail. He remembered the texture of the wallpaper, the scent of a bakery and a distinctive melody that his mother used to hum. The specificity of his memories was striking.\n\nEvelyn requested independent confirmation. The address corresponded to a building that had been demolished before Daniel was born. A photograph of the old building showed the same wallpaper in the entrance hall.\n\nThe discovery provoked unease. Daniel suggested that his recollections might have been acquired through indirect exposure. The neurologist discussed the possibility of source-monitoring errors: a person may remember information but misattribute where it originated.\n\nHale proposed a different interpretation. Perhaps the experiment involved an interaction between memory and anticipation. She asked whether a future event could become encoded as a past experience. Evelyn objected that the mechanism remained speculative.\n\nThe team designed a preregistered protocol to limit retrospective interpretation. The primary outcome would be specified in advance, and the analysis would be blinded. They introduced a randomised task to distinguish coincidence from systematic prediction.\n\n---\n\nAt midnight, the terminal displayed a notification. A new personnel file had appeared. It contained Daniel's photograph, his qualifications and a detailed account of the day's proceedings.\n\nThe record stated that Daniel's employment would commence tomorrow.\n\nEvelyn investigated the system's access permissions. There was no indication of an external intrusion, although the absence of evidence did not establish the absence of interference.\n\nDaniel asked whether the record could be erased.\n\nEvelyn refused. Destroying the file would jeopardise the integrity of the investigation.\n\nA final attachment appeared: a video of Daniel introducing himself at the laboratory.\n\nThe caption identified him as the principal investigator.\n\nAnd the person asking him the interview questions was Evelyn.\n\nOnly she was sitting in the chair that belonged to the participant.",
+    "summary": [
+      "Daniel 的聘用資料缺少原始證明，團隊檢查他記憶與身分的可信度。",
+      "研究團隊探討來源記憶錯誤與事先註冊的實驗方法，避免事後任意解釋。",
+      "新出現的聘用紀錄與影片再次顛倒研究者與受試者的角色。"
+    ],
+    "phrases": [
+      [
+        "rule out",
+        "排除可能性",
+        "Normal test results do not rule out errors."
+      ],
+      [
+        "fall within",
+        "落在……範圍內",
+        "His results fell within the expected range."
+      ],
+      [
+        "as a proxy for",
+        "作為……的替代指標",
+        "Confidence is not a proxy for accuracy."
+      ],
+      [
+        "in advance",
+        "事先",
+        "The outcome was specified in advance."
+      ],
+      [
+        "trace back to",
+        "追溯至",
+        "The record could not be traced back to an employee."
+      ],
+      [
+        "distinguish A from B",
+        "區別 A 與 B",
+        "Distinguish coincidence from systematic prediction."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "personnel",
+        "pos": "n.",
+        "en": "people employed by an organisation",
+        "zh": "人事、人員",
+        "coll": "personnel file",
+        "example": "Daniel opened his personnel file.",
+        "forms": []
+      },
+      {
+        "word": "postgraduate",
+        "pos": "adj./n.",
+        "en": "relating to study after a first degree",
+        "zh": "研究所的、研究生",
+        "coll": "postgraduate degree",
+        "example": "His employment history was unremarkable: a postgraduate degree, an internship and a successful interview.",
+        "forms": []
+      },
+      {
+        "word": "internship",
+        "pos": "n.",
+        "en": "a period of practical work experience",
+        "zh": "實習",
+        "coll": "complete an internship",
+        "example": "His employment history was unremarkable: a postgraduate degree, an internship and a successful interview.",
+        "forms": []
+      },
+      {
+        "word": "appointment",
+        "pos": "n.",
+        "en": "the act of giving someone a position",
+        "zh": "任命、聘用",
+        "coll": "appointment date",
+        "example": "The database listed his appointment date, but the supporting documentation was incomplete.",
+        "forms": []
+      },
+      {
+        "word": "documentation",
+        "pos": "n.",
+        "en": "documents providing information or evidence",
+        "zh": "文件紀錄",
+        "coll": "supporting documentation",
+        "example": "The database listed his appointment date, but the supporting documentation was incomplete.",
+        "forms": []
+      },
+      {
+        "word": "authenticate",
+        "pos": "v.",
+        "en": "establish that something is genuine",
+        "zh": "驗證真偽",
+        "coll": "authenticate records",
+        "example": "Evelyn asked the university's human resources department to authenticate the records.",
+        "forms": []
+      },
+      {
+        "word": "omission",
+        "pos": "n.",
+        "en": "something left out",
+        "zh": "遺漏",
+        "coll": "administrative omission",
+        "example": "A discrepancy of this kind could result from an administrative omission.",
+        "forms": []
+      },
+      {
+        "word": "cumulative",
+        "pos": "adj.",
+        "en": "increasing through successive additions",
+        "zh": "累積的",
+        "coll": "cumulative evidence",
+        "example": "However, the cumulative evidence was increasingly difficult to dismiss.",
+        "forms": []
+      },
+      {
+        "word": "dismiss",
+        "pos": "v.",
+        "en": "reject as unimportant or untrue",
+        "zh": "駁回、不予考慮",
+        "coll": "dismiss a possibility",
+        "example": "However, the cumulative evidence was increasingly difficult to dismiss.",
+        "forms": []
+      },
+      {
+        "word": "falsifiable",
+        "pos": "adj.",
+        "en": "capable of being shown false by evidence",
+        "zh": "可證偽的",
+        "coll": "falsifiable hypothesis",
+        "example": "Evelyn insisted that the team distinguish a falsifiable hypothesis from an extraordinary conjecture.",
+        "forms": []
+      },
+      {
+        "word": "conjecture",
+        "pos": "n.",
+        "en": "an explanation based on incomplete evidence",
+        "zh": "推測、猜想",
+        "coll": "extraordinary conjecture",
+        "example": "Evelyn insisted that the team distinguish a falsifiable hypothesis from an extraordinary conjecture.",
+        "forms": []
+      },
+      {
+        "word": "neurologist",
+        "pos": "n.",
+        "en": "a doctor specialising in the nervous system",
+        "zh": "神經科醫師",
+        "coll": "consult a neurologist",
+        "example": "They invited a neurologist to investigate Daniel's recollections.",
+        "forms": []
+      },
+      {
+        "word": "administer",
+        "pos": "v.",
+        "en": "give or carry out a test or treatment",
+        "zh": "施行、執行",
+        "coll": "administer a test",
+        "example": "She administered a series of tasks designed to measure recognition, spatial orientation and temporal awareness.",
+        "forms": []
+      },
+      {
+        "word": "recognition",
+        "pos": "n.",
+        "en": "identifying something encountered before",
+        "zh": "辨識、再認",
+        "coll": "recognition task",
+        "example": "She administered a series of tasks designed to measure recognition, spatial orientation and temporal awareness.",
+        "forms": []
+      },
+      {
+        "word": "spatial",
+        "pos": "adj.",
+        "en": "relating to space or position",
+        "zh": "空間的",
+        "coll": "spatial orientation",
+        "example": "She administered a series of tasks designed to measure recognition, spatial orientation and temporal awareness.",
+        "forms": []
+      },
+      {
+        "word": "orientation",
+        "pos": "n.",
+        "en": "awareness of position or direction",
+        "zh": "定位感、方向感",
+        "coll": "spatial orientation",
+        "example": "She administered a series of tasks designed to measure recognition, spatial orientation and temporal awareness.",
+        "forms": []
+      },
+      {
+        "word": "temporal",
+        "pos": "adj.",
+        "en": "relating to time",
+        "zh": "時間的",
+        "coll": "temporal awareness",
+        "example": "She administered a series of tasks designed to measure recognition, spatial orientation and temporal awareness.",
+        "forms": []
+      },
+      {
+        "word": "impairment",
+        "pos": "n.",
+        "en": "reduced ability or functioning",
+        "zh": "功能受損",
+        "coll": "cognitive impairment",
+        "example": "There was no indication of impairment.",
+        "forms": []
+      },
+      {
+        "word": "selective",
+        "pos": "adj.",
+        "en": "affecting only some things",
+        "zh": "選擇性的",
+        "coll": "selective memory",
+        "example": "The neurologist cautioned that normal test performance did not rule out selective memory errors.",
+        "forms": []
+      },
+      {
+        "word": "proxy",
+        "pos": "n.",
+        "en": "an indirect substitute or indicator",
+        "zh": "替代指標",
+        "coll": "proxy for accuracy",
+        "example": "She recommended examining autobiographical narratives, not treating confidence as a proxy for accuracy.",
+        "forms": []
+      },
+      {
+        "word": "narrative",
+        "pos": "n.",
+        "en": "an account or story of events",
+        "zh": "敘事",
+        "coll": "autobiographical narrative",
+        "example": "She recommended examining autobiographical narratives, not treating confidence as a proxy for accuracy.",
+        "forms": []
+      },
+      {
+        "word": "meticulous",
+        "pos": "adj.",
+        "en": "very careful about details",
+        "zh": "一絲不苟的",
+        "coll": "meticulous detail",
+        "example": "--- Daniel described his childhood home in meticulous detail.",
+        "forms": []
+      },
+      {
+        "word": "texture",
+        "pos": "n.",
+        "en": "the feel or surface quality of something",
+        "zh": "質地",
+        "coll": "texture of wallpaper",
+        "example": "He remembered the texture of the wallpaper, the scent of a bakery and a distinctive melody that his mother used to hum.",
+        "forms": []
+      },
+      {
+        "word": "specificity",
+        "pos": "n.",
+        "en": "the degree of precise detail",
+        "zh": "特異性、具體程度",
+        "coll": "specificity of memories",
+        "example": "The specificity of his memories was striking.",
+        "forms": []
+      },
+      {
+        "word": "demolish",
+        "pos": "v.",
+        "en": "destroy a building",
+        "zh": "拆除",
+        "coll": "demolish a building",
+        "example": "The address corresponded to a building that had been demolished before Daniel was born.",
+        "forms": []
+      },
+      {
+        "word": "provoke",
+        "pos": "v.",
+        "en": "cause a reaction",
+        "zh": "引發",
+        "coll": "provoke unease",
+        "example": "The discovery provoked unease.",
+        "forms": []
+      },
+      {
+        "word": "unease",
+        "pos": "n.",
+        "en": "a feeling of worry or discomfort",
+        "zh": "不安",
+        "coll": "cause unease",
+        "example": "The discovery provoked unease.",
+        "forms": []
+      },
+      {
+        "word": "misattribute",
+        "pos": "v.",
+        "en": "assign something to the wrong source",
+        "zh": "錯誤歸因",
+        "coll": "misattribute a memory",
+        "example": "The neurologist discussed the possibility of source-monitoring errors: a person may remember information but misattribute where it originated.",
+        "forms": []
+      },
+      {
+        "word": "anticipation",
+        "pos": "n.",
+        "en": "expectation of a future event",
+        "zh": "預期、期待",
+        "coll": "anticipation of an event",
+        "example": "Perhaps the experiment involved an interaction between memory and anticipation.",
+        "forms": []
+      },
+      {
+        "word": "encode",
+        "pos": "v.",
+        "en": "convert information into a form that can be stored",
+        "zh": "編碼",
+        "coll": "encode information",
+        "example": "She asked whether a future event could become encoded as a past experience.",
+        "forms": []
+      },
+      {
+        "word": "speculative",
+        "pos": "adj.",
+        "en": "based on guesses rather than firm evidence",
+        "zh": "推測性的",
+        "coll": "speculative mechanism",
+        "example": "Evelyn objected that the mechanism remained speculative.",
+        "forms": []
+      },
+      {
+        "word": "preregistered",
+        "pos": "adj.",
+        "en": "recorded publicly or formally before analysis",
+        "zh": "預先註冊的",
+        "coll": "preregistered protocol",
+        "example": "The team designed a preregistered protocol to limit retrospective interpretation.",
+        "forms": []
+      },
+      {
+        "word": "retrospective",
+        "pos": "adj.",
+        "en": "looking back at past events",
+        "zh": "回顧性的、事後的",
+        "coll": "retrospective interpretation",
+        "example": "The team designed a preregistered protocol to limit retrospective interpretation.",
+        "forms": []
+      },
+      {
+        "word": "blinded",
+        "pos": "adj.",
+        "en": "kept unaware of information that might bias judgment",
+        "zh": "盲法的",
+        "coll": "blinded analysis",
+        "example": "The primary outcome would be specified in advance, and the analysis would be blinded.",
+        "forms": []
+      },
+      {
+        "word": "coincidence",
+        "pos": "n.",
+        "en": "events occurring together by chance",
+        "zh": "巧合",
+        "coll": "mere coincidence",
+        "example": "They introduced a randomised task to distinguish coincidence from systematic prediction.",
+        "forms": []
+      },
+      {
+        "word": "systematic",
+        "pos": "adj.",
+        "en": "following a regular pattern or method",
+        "zh": "系統性的",
+        "coll": "systematic prediction",
+        "example": "They introduced a randomised task to distinguish coincidence from systematic prediction.",
+        "forms": []
+      },
+      {
+        "word": "commence",
+        "pos": "v.",
+        "en": "begin",
+        "zh": "開始",
+        "coll": "commence employment",
+        "example": "The record stated that Daniel's employment would commence tomorrow.",
+        "forms": []
+      },
+      {
+        "word": "intrusion",
+        "pos": "n.",
+        "en": "unauthorised entry or interference",
+        "zh": "入侵、侵入",
+        "coll": "external intrusion",
+        "example": "There was no indication of an external intrusion, although the absence of evidence did not establish the absence of interference.",
+        "forms": []
+      },
+      {
+        "word": "erase",
+        "pos": "v.",
+        "en": "remove or delete information",
+        "zh": "抹除",
+        "coll": "erase a file",
+        "example": "Daniel asked whether the record could be erased.",
+        "forms": []
+      },
+      {
+        "word": "discrepancy",
+        "pos": "n.",
+        "en": "a mismatch between things that should agree",
+        "zh": "不一致；差異",
+        "coll": "a discrepancy between A and B",
+        "example": "A discrepancy of this kind could result from an administrative omission.",
+        "forms": []
+      },
+      {
+        "word": "hypothesis",
+        "pos": "n.",
+        "en": "a testable proposed explanation",
+        "zh": "假說",
+        "coll": "test a hypothesis",
+        "example": "Evelyn insisted that the team distinguish a falsifiable hypothesis from an extraordinary conjecture.",
+        "forms": []
+      },
+      {
+        "word": "integrity",
+        "pos": "n.",
+        "en": "honesty or the condition of being sound and complete",
+        "zh": "誠信、完整性",
+        "coll": "data integrity",
+        "example": "Destroying the file would jeopardise the integrity of the investigation.",
+        "forms": []
+      },
+      {
+        "word": "protocol",
+        "pos": "n.",
+        "en": "an official procedure or set of rules",
+        "zh": "研究程序、規範",
+        "coll": "research protocol",
+        "example": "The team designed a preregistered protocol to limit retrospective interpretation.",
+        "forms": [
+          "protocols"
+        ]
+      },
+      {
+        "word": "recall",
+        "pos": "n./v.",
+        "en": "remembering previously learned information",
+        "zh": "回想、回憶",
+        "coll": "free recall",
+        "example": "Evelyn considered an alternative explanation: the participants might be reacting to an implicit association rather than recalling a specific event.",
+        "forms": [
+          "recalled"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:experiment-04:yet",
+        "title": "yet 表轉折",
+        "rule": "yet 連接兩個有反差的完整子句。",
+        "example": "There was a digital record of his appointment, yet its origin could not be traced.",
+        "note": "可近似 but。"
+      },
+      {
+        "id": "gr:experiment-04:passive",
+        "title": "情態動詞＋被動式",
+        "rule": "情態動詞 + be + p.p. 表可能或必要的被動動作。",
+        "example": "The primary outcome would be specified in advance.",
+        "note": "焦點在 outcome，不在執行者。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "falsifiable",
+        "q": "A hypothesis that could be disproved by possible observations is ____.",
+        "options": [
+          "meticulous",
+          "falsifiable",
+          "retrospective",
+          "selective"
+        ],
+        "answer": 1,
+        "explain": "falsifiable = 可證偽。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "proxy",
+        "q": "An indirect indicator used in place of a difficult-to-measure variable is a ____.",
+        "options": [
+          "conjecture",
+          "omission",
+          "proxy",
+          "intrusion"
+        ],
+        "answer": 2,
+        "explain": "proxy = 替代指標。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "misattribute",
+        "q": "A person remembers a fact but assigns it to the wrong source. They ____ it.",
+        "options": [
+          "administer",
+          "demolish",
+          "encode",
+          "misattribute"
+        ],
+        "answer": 3,
+        "explain": "misattribute = 錯誤歸因。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "The primary outcome must ____ before researchers analyse the data.",
+        "options": [
+          "be specified",
+          "specify",
+          "specifying",
+          "specified"
+        ],
+        "answer": 0,
+        "explain": "must be + p.p.。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "What was missing from Daniel's personnel records?",
+        "options": [
+          "His digital appointment date.",
+          "His original application.",
+          "His name.",
+          "His postgraduate qualification."
+        ],
+        "answer": 1,
+        "explain": "人事部查不到原始申請。"
+      },
+      {
+        "id": "q6",
+        "type": "同義改寫",
+        "word": "speculative",
+        "q": "The proposed mechanism remained speculative. What does this imply?",
+        "options": [
+          "It was already disproved.",
+          "It was legally forbidden.",
+          "It was based on conjecture rather than firm evidence.",
+          "It was confirmed by the test."
+        ],
+        "answer": 2,
+        "explain": "speculative = based on guesses。"
+      },
+      {
+        "id": "q7",
+        "type": "詞彙",
+        "word": "preregistered",
+        "q": "A protocol formally recorded before analysis begins is ____.",
+        "options": [
+          "cumulative",
+          "blinded",
+          "retrospective",
+          "preregistered"
+        ],
+        "answer": 3,
+        "explain": "preregistered = 預先註冊。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "What role did the final video assign to Daniel?",
+        "options": [
+          "Principal investigator.",
+          "University administrator.",
+          "Neurologist.",
+          "Participant's relative."
+        ],
+        "answer": 0,
+        "explain": "影片標示他是 principal investigator。"
+      }
+    ]
+  },
+  {
+    "id": "press-nist-csf-20240226",
+    "series": "NIST · CYBERSECURITY",
+    "episode": "PRESS-003",
+    "title": "Cybersecurity Is a Management Problem, Too",
+    "kind": "press",
+    "sourceName": "NIST — Cybersecurity Framework 2.0（來源改寫與自編案例）",
+    "sourceUrl": "https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework",
+    "publishedAt": "2024-02-26",
+    "tracks": [
+      "TOEIC",
+      "IELTS",
+      "TOEFL"
+    ],
+    "article": "Source-based overview: NIST announced version 2.0 of its Cybersecurity Framework on 26 February 2024. The update is designed to support organisations of different sizes and sectors. It places greater emphasis on governance, alongside five other functions concerned with understanding risks, preventing harm, detecting problems, responding to incidents and recovering operations. The following case is fictional and illustrates these principles; it is not an account of a real breach.\n\n---\n\nA university adopts a new cloud platform to manage student records. Its information security team initially focuses on encryption and access controls. Yet an internal inspection reveals that several departments have purchased software independently. The institution lacks a central inventory of digital assets, and the responsibilities of individual stakeholders remain poorly defined.\n\nThe security director recommends a governance framework that aligns security objectives with institutional priorities. The university establishes a risk appetite, identifies critical dependencies and assigns ownership of each major system. It also requires vendors to document their security practices before procurement.\n\nAn assessment reveals several vulnerabilities. Some employees use outdated software, while others possess excessive privileges. The team introduces multifactor authentication, establishes a patching schedule and applies the principle of least privilege. Its goal is to reduce exposure without obstructing legitimate academic work.\n\n---\n\nA simulated incident tests the university's readiness. An employee reports a phishing message that appears to originate from the finance department. The incident response team examines the available logs, identifies affected accounts and isolates the relevant endpoints. It then coordinates remediation with the service provider.\n\nThe exercise exposes a communication gap. Technical staff understand the incident, but senior management lacks a clear picture of the operational impact. The team recommends an escalation procedure and a reporting dashboard that translates technical metrics into business consequences.\n\nThe recovery plan includes restoration from verified backups and a post-incident review. The institution must establish recovery objectives, test failover arrangements and verify that restored records remain accurate. A successful exercise does not guarantee immunity from future incidents; it helps reveal weaknesses before they become costly.\n\nFinally, the university considers third-party risks. A supplier's dependency on a subcontractor may create a hidden single point of failure. Contracts should specify notification obligations and service continuity expectations.\n\nThe lesson is that cybersecurity is not merely a technological expenditure. It is an ongoing organisational responsibility involving leadership, procurement, personnel, communication and continuous improvement.",
+    "summary": [
+      "NIST CSF 2.0 強調治理及跨組織風險管理；文章後段是自編大學資安案例。",
+      "大學建立風險管理架構、最小權限、多因素驗證、修補與通報流程。",
+      "資安需要技術、管理、供應商與營運持續性的共同配合。"
+    ],
+    "phrases": [
+      [
+        "align with",
+        "與……一致",
+        "Security goals should align with business objectives."
+      ],
+      [
+        "least privilege",
+        "最小權限",
+        "Apply the principle of least privilege."
+      ],
+      [
+        "single point of failure",
+        "單點故障",
+        "A supplier can be a single point of failure."
+      ],
+      [
+        "focus on",
+        "著重於",
+        "The team focuses on preventive controls."
+      ],
+      [
+        "translate A into B",
+        "將 A 轉化為 B",
+        "Translate technical metrics into business consequences."
+      ],
+      [
+        "alongside",
+        "與……並行",
+        "Governance works alongside technical measures."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "governance",
+        "pos": "n.",
+        "en": "the system for directing and controlling an organisation",
+        "zh": "治理",
+        "coll": "security governance",
+        "example": "It places greater emphasis on governance, alongside five other functions concerned with understanding risks, preventing harm, detecting problems, responding to incidents and recovering operations.",
+        "forms": []
+      },
+      {
+        "word": "encryption",
+        "pos": "n.",
+        "en": "encoding information to protect its contents",
+        "zh": "加密",
+        "coll": "data encryption",
+        "example": "Its information security team initially focuses on encryption and access controls.",
+        "forms": []
+      },
+      {
+        "word": "inspection",
+        "pos": "n.",
+        "en": "a careful examination",
+        "zh": "檢查",
+        "coll": "internal inspection",
+        "example": "Yet an internal inspection reveals that several departments have purchased software independently.",
+        "forms": []
+      },
+      {
+        "word": "stakeholder",
+        "pos": "n.",
+        "en": "a person or group affected by decisions",
+        "zh": "利害關係人",
+        "coll": "key stakeholders",
+        "example": "The institution lacks a central inventory of digital assets, and the responsibilities of individual stakeholders remain poorly defined.",
+        "forms": []
+      },
+      {
+        "word": "align",
+        "pos": "v.",
+        "en": "bring into agreement",
+        "zh": "對齊、使一致",
+        "coll": "align objectives",
+        "example": "The security director recommends a governance framework that aligns security objectives with institutional priorities.",
+        "forms": []
+      },
+      {
+        "word": "objective",
+        "pos": "n.",
+        "en": "a goal or intended result",
+        "zh": "目標",
+        "coll": "security objectives",
+        "example": "The security director recommends a governance framework that aligns security objectives with institutional priorities.",
+        "forms": []
+      },
+      {
+        "word": "priority",
+        "pos": "n.",
+        "en": "something given greater importance",
+        "zh": "優先事項",
+        "coll": "institutional priorities",
+        "example": "The security director recommends a governance framework that aligns security objectives with institutional priorities.",
+        "forms": []
+      },
+      {
+        "word": "risk appetite",
+        "pos": "n.",
+        "en": "the amount and type of risk an organisation accepts",
+        "zh": "風險胃納",
+        "coll": "define risk appetite",
+        "example": "The university establishes a risk appetite, identifies critical dependencies and assigns ownership of each major system.",
+        "forms": []
+      },
+      {
+        "word": "dependency",
+        "pos": "n.",
+        "en": "something relied upon",
+        "zh": "依賴關係",
+        "coll": "critical dependencies",
+        "example": "The university establishes a risk appetite, identifies critical dependencies and assigns ownership of each major system.",
+        "forms": []
+      },
+      {
+        "word": "ownership",
+        "pos": "n.",
+        "en": "responsibility or possession",
+        "zh": "所有權、權責",
+        "coll": "assign ownership",
+        "example": "The university establishes a risk appetite, identifies critical dependencies and assigns ownership of each major system.",
+        "forms": []
+      },
+      {
+        "word": "vendor",
+        "pos": "n.",
+        "en": "a company selling goods or services",
+        "zh": "供應商",
+        "coll": "software vendor",
+        "example": "It also requires vendors to document their security practices before procurement.",
+        "forms": []
+      },
+      {
+        "word": "procurement",
+        "pos": "n.",
+        "en": "the process of obtaining goods or services",
+        "zh": "採購",
+        "coll": "public procurement",
+        "example": "It also requires vendors to document their security practices before procurement.",
+        "forms": []
+      },
+      {
+        "word": "vulnerability",
+        "pos": "n.",
+        "en": "a weakness that can be exploited",
+        "zh": "弱點、漏洞",
+        "coll": "security vulnerability",
+        "example": "An assessment reveals several vulnerabilities.",
+        "forms": []
+      },
+      {
+        "word": "outdated",
+        "pos": "adj.",
+        "en": "no longer current",
+        "zh": "過時的",
+        "coll": "outdated software",
+        "example": "Some employees use outdated software, while others possess excessive privileges.",
+        "forms": []
+      },
+      {
+        "word": "excessive",
+        "pos": "adj.",
+        "en": "more than is appropriate",
+        "zh": "過度的",
+        "coll": "excessive privileges",
+        "example": "Some employees use outdated software, while others possess excessive privileges.",
+        "forms": []
+      },
+      {
+        "word": "privilege",
+        "pos": "n.",
+        "en": "a special right or access permission",
+        "zh": "權限、特權",
+        "coll": "least privilege",
+        "example": "Some employees use outdated software, while others possess excessive privileges.",
+        "forms": []
+      },
+      {
+        "word": "multifactor",
+        "pos": "adj.",
+        "en": "involving multiple distinct verification factors",
+        "zh": "多因素的",
+        "coll": "multifactor authentication",
+        "example": "The team introduces multifactor authentication, establishes a patching schedule and applies the principle of least privilege.",
+        "forms": []
+      },
+      {
+        "word": "patching",
+        "pos": "n.",
+        "en": "applying software fixes or updates",
+        "zh": "修補程式更新",
+        "coll": "patching schedule",
+        "example": "The team introduces multifactor authentication, establishes a patching schedule and applies the principle of least privilege.",
+        "forms": []
+      },
+      {
+        "word": "obstruct",
+        "pos": "v.",
+        "en": "block or make difficult",
+        "zh": "阻礙",
+        "coll": "obstruct legitimate work",
+        "example": "Its goal is to reduce exposure without obstructing legitimate academic work.",
+        "forms": []
+      },
+      {
+        "word": "readiness",
+        "pos": "n.",
+        "en": "the state of being prepared",
+        "zh": "準備程度",
+        "coll": "incident readiness",
+        "example": "--- A simulated incident tests the university's readiness.",
+        "forms": []
+      },
+      {
+        "word": "phishing",
+        "pos": "n.",
+        "en": "fraudulent messages designed to obtain information",
+        "zh": "網路釣魚",
+        "coll": "phishing message",
+        "example": "An employee reports a phishing message that appears to originate from the finance department.",
+        "forms": []
+      },
+      {
+        "word": "originate",
+        "pos": "v.",
+        "en": "come from a particular source",
+        "zh": "起源於、來自",
+        "coll": "originate from",
+        "example": "An employee reports a phishing message that appears to originate from the finance department.",
+        "forms": []
+      },
+      {
+        "word": "incident",
+        "pos": "n.",
+        "en": "an event, especially one causing a problem",
+        "zh": "事件",
+        "coll": "security incident",
+        "example": "It places greater emphasis on governance, alongside five other functions concerned with understanding risks, preventing harm, detecting problems, responding to incidents and recovering operations.",
+        "forms": []
+      },
+      {
+        "word": "endpoint",
+        "pos": "n.",
+        "en": "a device or connection point on a network",
+        "zh": "端點",
+        "coll": "affected endpoints",
+        "example": "The incident response team examines the available logs, identifies affected accounts and isolates the relevant endpoints.",
+        "forms": []
+      },
+      {
+        "word": "coordinate",
+        "pos": "v.",
+        "en": "organise activities together",
+        "zh": "協調",
+        "coll": "coordinate remediation",
+        "example": "It then coordinates remediation with the service provider.",
+        "forms": []
+      },
+      {
+        "word": "remediation",
+        "pos": "n.",
+        "en": "actions taken to correct a problem",
+        "zh": "補救、修復",
+        "coll": "security remediation",
+        "example": "It then coordinates remediation with the service provider.",
+        "forms": []
+      },
+      {
+        "word": "escalation",
+        "pos": "n.",
+        "en": "raising an issue to a higher level",
+        "zh": "升級處理、上報",
+        "coll": "escalation procedure",
+        "example": "The team recommends an escalation procedure and a reporting dashboard that translates technical metrics into business consequences.",
+        "forms": []
+      },
+      {
+        "word": "dashboard",
+        "pos": "n.",
+        "en": "a display of key information and metrics",
+        "zh": "儀表板",
+        "coll": "reporting dashboard",
+        "example": "The team recommends an escalation procedure and a reporting dashboard that translates technical metrics into business consequences.",
+        "forms": []
+      },
+      {
+        "word": "metric",
+        "pos": "n.",
+        "en": "a standard or measure used to assess performance",
+        "zh": "指標",
+        "coll": "security metrics",
+        "example": "The team recommends an escalation procedure and a reporting dashboard that translates technical metrics into business consequences.",
+        "forms": []
+      },
+      {
+        "word": "restoration",
+        "pos": "n.",
+        "en": "returning something to its previous condition",
+        "zh": "復原",
+        "coll": "data restoration",
+        "example": "The recovery plan includes restoration from verified backups and a post-incident review.",
+        "forms": []
+      },
+      {
+        "word": "backup",
+        "pos": "n.",
+        "en": "a copy used when the original is lost",
+        "zh": "備份",
+        "coll": "verified backup",
+        "example": "The recovery plan includes restoration from verified backups and a post-incident review.",
+        "forms": []
+      },
+      {
+        "word": "failover",
+        "pos": "n.",
+        "en": "switching to a standby system after a failure",
+        "zh": "故障移轉",
+        "coll": "failover arrangement",
+        "example": "The institution must establish recovery objectives, test failover arrangements and verify that restored records remain accurate.",
+        "forms": []
+      },
+      {
+        "word": "subcontractor",
+        "pos": "n.",
+        "en": "a company hired by a contractor to do part of the work",
+        "zh": "分包商",
+        "coll": "supplier subcontractor",
+        "example": "A supplier's dependency on a subcontractor may create a hidden single point of failure.",
+        "forms": []
+      },
+      {
+        "word": "notification",
+        "pos": "n.",
+        "en": "a formal message informing someone",
+        "zh": "通知",
+        "coll": "notification obligation",
+        "example": "Contracts should specify notification obligations and service continuity expectations.",
+        "forms": []
+      },
+      {
+        "word": "continuity",
+        "pos": "n.",
+        "en": "the ability to keep operating without interruption",
+        "zh": "持續性",
+        "coll": "service continuity",
+        "example": "Contracts should specify notification obligations and service continuity expectations.",
+        "forms": []
+      },
+      {
+        "word": "authentication",
+        "pos": "n.",
+        "en": "checking whether something is genuine",
+        "zh": "身分驗證、真偽驗證",
+        "coll": "authentication procedure",
+        "example": "The team introduces multifactor authentication, establishes a patching schedule and applies the principle of least privilege.",
+        "forms": []
+      },
+      {
+        "word": "exposure",
+        "pos": "n.",
+        "en": "contact with or experience of something",
+        "zh": "接觸、暴露",
+        "coll": "prior exposure",
+        "example": "Its goal is to reduce exposure without obstructing legitimate academic work.",
+        "forms": []
+      },
+      {
+        "word": "inventory",
+        "pos": "n.",
+        "en": "a complete list of goods or items",
+        "zh": "清冊、存貨",
+        "coll": "conduct an inventory",
+        "example": "The institution lacks a central inventory of digital assets, and the responsibilities of individual stakeholders remain poorly defined.",
+        "forms": []
+      },
+      {
+        "word": "assessment",
+        "pos": "n.",
+        "en": "evaluation",
+        "zh": "評估",
+        "coll": "psychological assessment; risk assessment",
+        "example": "An assessment reveals several vulnerabilities.",
+        "forms": []
+      },
+      {
+        "word": "isolate",
+        "pos": "v.",
+        "en": "separate from other things",
+        "zh": "隔離、單獨控制",
+        "coll": "isolate variables",
+        "example": "The incident response team examines the available logs, identifies affected accounts and isolates the relevant endpoints.",
+        "forms": []
+      },
+      {
+        "word": "integrity",
+        "pos": "n.",
+        "en": "honesty or the condition of being sound and complete",
+        "zh": "誠信、完整性",
+        "coll": "data integrity",
+        "example": "Data integrity is essential.",
+        "forms": []
+      },
+      {
+        "word": "expenditure",
+        "pos": "n.",
+        "en": "spending; money spent",
+        "zh": "支出；開銷",
+        "coll": "government expenditure; total expenditure",
+        "example": "The lesson is that cybersecurity is not merely a technological expenditure.",
+        "forms": []
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:press-nist-csf-20240226:while",
+        "title": "while 表對比",
+        "rule": "while 可對比同一情境中的兩個現象。",
+        "example": "Some employees use outdated software, while others possess excessive privileges.",
+        "note": "不一定表示同時。"
+      },
+      {
+        "id": "gr:press-nist-csf-20240226:without",
+        "title": "without + V-ing",
+        "rule": "without + 動名詞表示沒有做某事或不造成某結果。",
+        "example": "The goal is to reduce exposure without obstructing legitimate academic work.",
+        "note": "注意 without 是介系詞。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "governance",
+        "q": "Establishing responsibilities and aligning security with institutional priorities concerns ____.",
+        "options": [
+          "encryption",
+          "governance",
+          "restoration",
+          "phishing"
+        ],
+        "answer": 1,
+        "explain": "governance 是組織治理。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "vulnerability",
+        "q": "A weakness that could be exploited is a ____.",
+        "options": [
+          "dashboard",
+          "notification",
+          "vulnerability",
+          "objective"
+        ],
+        "answer": 2,
+        "explain": "vulnerability = 可被利用的弱點。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "failover",
+        "q": "Switching operations to a standby system after a failure is known as ____.",
+        "options": [
+          "procurement",
+          "patching",
+          "encryption",
+          "failover"
+        ],
+        "answer": 3,
+        "explain": "failover = 故障移轉。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "The team reduced access risks without ____ academic work.",
+        "options": [
+          "obstructing",
+          "obstruct",
+          "obstructed",
+          "to obstruct"
+        ],
+        "answer": 0,
+        "explain": "without + V-ing。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why does the case recommend translating technical metrics into business consequences?",
+        "options": [
+          "To hide incidents from staff.",
+          "To help management understand operational impact.",
+          "To replace verified backups.",
+          "To avoid communicating with suppliers."
+        ],
+        "answer": 1,
+        "explain": "管理層需要理解營運影響。"
+      },
+      {
+        "id": "q6",
+        "type": "詞彙",
+        "word": "remediation",
+        "q": "Corrective actions addressing a discovered security weakness are called ____.",
+        "options": [
+          "ownership",
+          "continuity",
+          "remediation",
+          "connectivity"
+        ],
+        "answer": 2,
+        "explain": "remediation 是補救修復。"
+      },
+      {
+        "id": "q7",
+        "type": "同義改寫",
+        "word": "least privilege",
+        "q": "The principle of least privilege means granting users ____.",
+        "options": [
+          "all available permissions.",
+          "permanent administrative control.",
+          "no permissions at all.",
+          "only the access required for their work."
+        ],
+        "answer": 3,
+        "explain": "最小權限只提供執行工作所需的權限。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "What does the fictional case illustrate about cybersecurity?",
+        "options": [
+          "It requires coordination across organisational functions.",
+          "It is solved entirely by encryption.",
+          "It excludes third-party suppliers.",
+          "It guarantees that no future incidents will occur."
+        ],
+        "answer": 0,
+        "explain": "資安是跨部門治理問題。"
+      }
+    ]
+  },
+  {
+    "id": "press-unep-waste-20240228",
+    "series": "UNEP · CIRCULAR ECONOMY",
+    "episode": "PRESS-004",
+    "title": "When Rubbish Becomes an Economic Resource",
+    "kind": "press",
+    "sourceName": "UNEP — Global Waste Management Outlook 2024（來源改寫與自編案例）",
+    "sourceUrl": "https://www.unep.org/en/news-and-stories/press-release/world-must-move-beyond-waste-era-and-turn-rubbish-resource-un-report",
+    "publishedAt": "2024-02-28",
+    "tracks": [
+      "IELTS",
+      "TOEFL",
+      "TOEIC"
+    ],
+    "article": "Source-based overview: UNEP's 2024 global waste outlook compares the consequences of continuing existing waste practices with alternatives that prevent waste and retain materials in use. It considers social, environmental and financial consequences across the life cycle of waste. The report argues that a circular economy can reduce the costs associated with growing waste generation. The following classroom case is fictional, not a description of a specific city or a UNEP forecast.\n\n---\n\nImagine a municipality that faces rising disposal costs. Its landfill is approaching capacity, and the local authority is under pressure to introduce a sustainable waste strategy. Officials discover that a considerable proportion of discarded materials could be recovered, repaired or reused.\n\nThe existing linear model encourages consumption and disposal. A circular alternative seeks to extend the lifespan of products and recirculate materials through the economy. The municipality commissions a feasibility study to examine different approaches.\n\nOne proposal introduces separate collection of organic waste. Food scraps can be processed through composting, producing material that improves soil quality. Another proposal establishes a deposit-return scheme for beverage containers. Consumers receive a small refund when they return empty packaging.\n\nA third proposal focuses on product design. Manufacturers could improve durability and repairability, reducing the volume of waste created by premature replacement. Policymakers consider extended producer responsibility, which assigns producers certain obligations for managing products after use.\n\n---\n\nThe financial assessment reveals a trade-off. Some measures require substantial investment in sorting equipment and collection vehicles. Yet avoiding disposal may reduce long-term expenditure. A complete cost assessment must include externalities, such as pollution, health impacts and the environmental degradation caused by poorly managed waste.\n\nEquity is another concern. A flat waste fee may place a disproportionate burden on low-income households. The committee proposes targeted assistance and a progressive charging system. It also considers how informal waste workers might be integrated into safer employment arrangements.\n\nOfficials must develop measurable indicators. The recycling rate is useful but insufficient: a city could recycle more while generating even greater quantities of waste. Better monitoring would examine waste prevention, material recovery and per-capita generation.\n\nThe authority plans a pilot programme in several neighbourhoods. It will measure participation, contamination of collected materials and changes in household behaviour. The findings will inform a gradual expansion.\n\nThe broader implication is that environmental policy is not simply about disposing of rubbish more efficiently. It also involves redesigning incentives, business models and consumption patterns so that fewer resources become waste in the first place.",
+    "summary": [
+      "UNEP 2024 報告比較既有廢棄物處理和循環經濟路徑，考量社會、環境及財務代價。",
+      "自編城市案例討論堆肥、押金回收、產品耐用性、延伸生產者責任及公平性。",
+      "不能只看回收率，還要觀察減廢、人均廢棄物與材料回收。"
+    ],
+    "phrases": [
+      [
+        "in the first place",
+        "從一開始",
+        "Prevent waste in the first place."
+      ],
+      [
+        "under pressure to",
+        "承受……壓力",
+        "The authority is under pressure to reduce waste."
+      ],
+      [
+        "approach capacity",
+        "接近容量上限",
+        "The landfill is approaching capacity."
+      ],
+      [
+        "place a burden on",
+        "對……造成負擔",
+        "A flat fee may place a burden on households."
+      ],
+      [
+        "in the long run",
+        "長期而言",
+        "Repair may save money in the long run."
+      ],
+      [
+        "extended producer responsibility",
+        "延伸生產者責任",
+        "Extended producer responsibility can encourage redesign."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "municipality",
+        "pos": "n.",
+        "en": "a town or city with its local government",
+        "zh": "市政自治體",
+        "coll": "municipal authority",
+        "example": "--- Imagine a municipality that faces rising disposal costs.",
+        "forms": []
+      },
+      {
+        "word": "disposal",
+        "pos": "n.",
+        "en": "the act of getting rid of something",
+        "zh": "處置、丟棄",
+        "coll": "waste disposal",
+        "example": "--- Imagine a municipality that faces rising disposal costs.",
+        "forms": []
+      },
+      {
+        "word": "landfill",
+        "pos": "n.",
+        "en": "a site where waste is buried",
+        "zh": "掩埋場",
+        "coll": "landfill capacity",
+        "example": "Its landfill is approaching capacity, and the local authority is under pressure to introduce a sustainable waste strategy.",
+        "forms": []
+      },
+      {
+        "word": "sustainable",
+        "pos": "adj.",
+        "en": "able to continue without exhausting resources",
+        "zh": "永續的",
+        "coll": "sustainable strategy",
+        "example": "Its landfill is approaching capacity, and the local authority is under pressure to introduce a sustainable waste strategy.",
+        "forms": []
+      },
+      {
+        "word": "proportion",
+        "pos": "n.",
+        "en": "a part or share of a total",
+        "zh": "比例",
+        "coll": "a large proportion",
+        "example": "Officials discover that a considerable proportion of discarded materials could be recovered, repaired or reused.",
+        "forms": []
+      },
+      {
+        "word": "discard",
+        "pos": "v.",
+        "en": "throw away or reject",
+        "zh": "丟棄",
+        "coll": "discard materials",
+        "example": "Officials discover that a considerable proportion of discarded materials could be recovered, repaired or reused.",
+        "forms": []
+      },
+      {
+        "word": "recover",
+        "pos": "v.",
+        "en": "obtain something back for use",
+        "zh": "回收、復原",
+        "coll": "recover materials",
+        "example": "Officials discover that a considerable proportion of discarded materials could be recovered, repaired or reused.",
+        "forms": []
+      },
+      {
+        "word": "reuse",
+        "pos": "v./n.",
+        "en": "use again",
+        "zh": "再利用",
+        "coll": "repair and reuse",
+        "example": "Officials discover that a considerable proportion of discarded materials could be recovered, repaired or reused.",
+        "forms": []
+      },
+      {
+        "word": "linear",
+        "pos": "adj.",
+        "en": "following a straight or one-way process",
+        "zh": "線性的",
+        "coll": "linear model",
+        "example": "The existing linear model encourages consumption and disposal.",
+        "forms": []
+      },
+      {
+        "word": "consumption",
+        "pos": "n.",
+        "en": "the use of goods or resources",
+        "zh": "消費、消耗",
+        "coll": "resource consumption",
+        "example": "The existing linear model encourages consumption and disposal.",
+        "forms": []
+      },
+      {
+        "word": "circular",
+        "pos": "adj.",
+        "en": "involving repeated use in a cycle",
+        "zh": "循環的",
+        "coll": "circular economy",
+        "example": "The report argues that a circular economy can reduce the costs associated with growing waste generation.",
+        "forms": []
+      },
+      {
+        "word": "lifespan",
+        "pos": "n.",
+        "en": "the length of time something lasts",
+        "zh": "使用壽命",
+        "coll": "product lifespan",
+        "example": "A circular alternative seeks to extend the lifespan of products and recirculate materials through the economy.",
+        "forms": []
+      },
+      {
+        "word": "recirculate",
+        "pos": "v.",
+        "en": "put something back into circulation",
+        "zh": "再循環",
+        "coll": "recirculate materials",
+        "example": "A circular alternative seeks to extend the lifespan of products and recirculate materials through the economy.",
+        "forms": []
+      },
+      {
+        "word": "organic",
+        "pos": "adj.",
+        "en": "relating to living matter",
+        "zh": "有機的",
+        "coll": "organic waste",
+        "example": "One proposal introduces separate collection of organic waste.",
+        "forms": []
+      },
+      {
+        "word": "composting",
+        "pos": "n.",
+        "en": "turning organic waste into soil-improving material",
+        "zh": "堆肥處理",
+        "coll": "food waste composting",
+        "example": "Food scraps can be processed through composting, producing material that improves soil quality.",
+        "forms": []
+      },
+      {
+        "word": "deposit-return",
+        "pos": "adj.",
+        "en": "requiring a refundable deposit for returned items",
+        "zh": "押金退還制的",
+        "coll": "deposit-return scheme",
+        "example": "Another proposal establishes a deposit-return scheme for beverage containers.",
+        "forms": []
+      },
+      {
+        "word": "beverage",
+        "pos": "n.",
+        "en": "a drink",
+        "zh": "飲料",
+        "coll": "beverage container",
+        "example": "Another proposal establishes a deposit-return scheme for beverage containers.",
+        "forms": []
+      },
+      {
+        "word": "packaging",
+        "pos": "n.",
+        "en": "material used to wrap or contain products",
+        "zh": "包裝",
+        "coll": "empty packaging",
+        "example": "Consumers receive a small refund when they return empty packaging.",
+        "forms": []
+      },
+      {
+        "word": "durability",
+        "pos": "n.",
+        "en": "ability to last without breaking",
+        "zh": "耐用性",
+        "coll": "product durability",
+        "example": "Manufacturers could improve durability and repairability, reducing the volume of waste created by premature replacement.",
+        "forms": []
+      },
+      {
+        "word": "repairability",
+        "pos": "n.",
+        "en": "ease with which something can be repaired",
+        "zh": "可維修性",
+        "coll": "improve repairability",
+        "example": "Manufacturers could improve durability and repairability, reducing the volume of waste created by premature replacement.",
+        "forms": []
+      },
+      {
+        "word": "manufacturer",
+        "pos": "n.",
+        "en": "a business making products",
+        "zh": "製造商",
+        "coll": "product manufacturers",
+        "example": "Manufacturers could improve durability and repairability, reducing the volume of waste created by premature replacement.",
+        "forms": []
+      },
+      {
+        "word": "externality",
+        "pos": "n.",
+        "en": "an effect on others not fully reflected in a price",
+        "zh": "外部性",
+        "coll": "environmental externalities",
+        "example": "A complete cost assessment must include externalities, such as pollution, health impacts and the environmental degradation caused by poorly managed waste.",
+        "forms": []
+      },
+      {
+        "word": "pollution",
+        "pos": "n.",
+        "en": "harmful contamination of the environment",
+        "zh": "污染",
+        "coll": "air pollution",
+        "example": "A complete cost assessment must include externalities, such as pollution, health impacts and the environmental degradation caused by poorly managed waste.",
+        "forms": []
+      },
+      {
+        "word": "degradation",
+        "pos": "n.",
+        "en": "a decline in quality or condition",
+        "zh": "劣化、退化",
+        "coll": "environmental degradation",
+        "example": "A complete cost assessment must include externalities, such as pollution, health impacts and the environmental degradation caused by poorly managed waste.",
+        "forms": []
+      },
+      {
+        "word": "disproportionate",
+        "pos": "adj.",
+        "en": "too large or small relative to something else",
+        "zh": "不成比例的",
+        "coll": "disproportionate burden",
+        "example": "A flat waste fee may place a disproportionate burden on low-income households.",
+        "forms": []
+      },
+      {
+        "word": "household",
+        "pos": "n.",
+        "en": "people living together in a home",
+        "zh": "家戶",
+        "coll": "low-income households",
+        "example": "A flat waste fee may place a disproportionate burden on low-income households.",
+        "forms": []
+      },
+      {
+        "word": "progressive",
+        "pos": "adj.",
+        "en": "increasing according to ability or amount",
+        "zh": "累進的",
+        "coll": "progressive charging",
+        "example": "The committee proposes targeted assistance and a progressive charging system.",
+        "forms": []
+      },
+      {
+        "word": "informal",
+        "pos": "adj.",
+        "en": "not formally regulated or organised",
+        "zh": "非正式的",
+        "coll": "informal workers",
+        "example": "It also considers how informal waste workers might be integrated into safer employment arrangements.",
+        "forms": []
+      },
+      {
+        "word": "measurable",
+        "pos": "adj.",
+        "en": "able to be measured",
+        "zh": "可衡量的",
+        "coll": "measurable indicators",
+        "example": "Officials must develop measurable indicators.",
+        "forms": []
+      },
+      {
+        "word": "insufficient",
+        "pos": "adj.",
+        "en": "not enough",
+        "zh": "不足的",
+        "coll": "insufficient evidence",
+        "example": "The recycling rate is useful but insufficient: a city could recycle more while generating even greater quantities of waste.",
+        "forms": []
+      },
+      {
+        "word": "quantity",
+        "pos": "n.",
+        "en": "an amount or number",
+        "zh": "數量",
+        "coll": "large quantities",
+        "example": "The recycling rate is useful but insufficient: a city could recycle more while generating even greater quantities of waste.",
+        "forms": []
+      },
+      {
+        "word": "per-capita",
+        "pos": "adj.",
+        "en": "calculated for each person",
+        "zh": "人均的",
+        "coll": "per-capita generation",
+        "example": "Better monitoring would examine waste prevention, material recovery and per-capita generation.",
+        "forms": []
+      },
+      {
+        "word": "pilot",
+        "pos": "adj./n.",
+        "en": "a small-scale test before wider implementation",
+        "zh": "試辦的、試點",
+        "coll": "pilot programme",
+        "example": "The authority plans a pilot programme in several neighbourhoods.",
+        "forms": []
+      },
+      {
+        "word": "participation",
+        "pos": "n.",
+        "en": "taking part in an activity",
+        "zh": "參與",
+        "coll": "public participation",
+        "example": "It will measure participation, contamination of collected materials and changes in household behaviour.",
+        "forms": []
+      },
+      {
+        "word": "expansion",
+        "pos": "n.",
+        "en": "an increase in size or scope",
+        "zh": "擴展",
+        "coll": "gradual expansion",
+        "example": "The findings will inform a gradual expansion.",
+        "forms": []
+      },
+      {
+        "word": "feasibility",
+        "pos": "n.",
+        "en": "the practical possibility of doing something",
+        "zh": "可行性",
+        "coll": "feasibility study",
+        "example": "The municipality commissions a feasibility study to examine different approaches.",
+        "forms": []
+      },
+      {
+        "word": "trade-off",
+        "pos": "n.",
+        "en": "a balance involving a sacrifice for a benefit",
+        "zh": "權衡、取捨",
+        "coll": "cost trade-off",
+        "example": "--- The financial assessment reveals a trade-off.",
+        "forms": []
+      },
+      {
+        "word": "expenditure",
+        "pos": "n.",
+        "en": "spending; money spent",
+        "zh": "支出；開銷",
+        "coll": "government expenditure; total expenditure",
+        "example": "Yet avoiding disposal may reduce long-term expenditure.",
+        "forms": []
+      },
+      {
+        "word": "substantial",
+        "pos": "adj.",
+        "en": "large; considerable",
+        "zh": "大量的；重大的",
+        "coll": "substantial evidence; substantial financial reward",
+        "example": "Some measures require substantial investment in sorting equipment and collection vehicles.",
+        "forms": []
+      },
+      {
+        "word": "burden",
+        "pos": "n.",
+        "en": "a difficult load or responsibility",
+        "zh": "負擔",
+        "coll": "cognitive burden",
+        "example": "A flat waste fee may place a disproportionate burden on low-income households.",
+        "forms": [
+          "burdens"
+        ]
+      },
+      {
+        "word": "contaminate",
+        "pos": "v.",
+        "en": "make impure or compromise validity",
+        "zh": "污染",
+        "coll": "contaminate data",
+        "example": "Had the interviews inadvertently contaminated the participants' memories?",
+        "forms": []
+      },
+      {
+        "word": "implication",
+        "pos": "n.",
+        "en": "possible effect or consequence",
+        "zh": "潛在影響、意涵",
+        "coll": "practical implications",
+        "example": "The broader implication is that environmental policy is not simply about disposing of rubbish more efficiently.",
+        "forms": [
+          "implications"
+        ]
+      },
+      {
+        "word": "incentive",
+        "pos": "n.",
+        "en": "something that encourages action",
+        "zh": "誘因、激勵措施",
+        "coll": "create incentives",
+        "example": "It also involves redesigning incentives, business models and consumption patterns so that fewer resources become waste in the first place.",
+        "forms": [
+          "incentives"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:press-unep-waste-20240228:while",
+        "title": "while + V-ing 表同時",
+        "rule": "主詞相同時可用 while + V-ing 描述同時發生的動作。",
+        "example": "A city could recycle more while generating greater quantities of waste.",
+        "note": "同一城市回收更多且產生更多垃圾。"
+      },
+      {
+        "id": "gr:press-unep-waste-20240228:which",
+        "title": "非限定 which 子句",
+        "rule": "逗號後 which 補充前方名詞的內容。",
+        "example": "Policymakers consider extended producer responsibility, which assigns producers certain obligations.",
+        "note": "which 指責任制度。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "externality",
+        "q": "Pollution costs borne by people outside a transaction are an example of an ____.",
+        "options": [
+          "expansion",
+          "externality",
+          "proportion",
+          "inventory"
+        ],
+        "answer": 1,
+        "explain": "externality 是未完全反映於價格的外部影響。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "repairability",
+        "q": "How easily a broken product can be fixed describes its ____.",
+        "options": [
+          "durability",
+          "consumption",
+          "repairability",
+          "disposal"
+        ],
+        "answer": 2,
+        "explain": "repairability = 可維修性。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "disproportionate",
+        "q": "A fee taking a much larger income share from poorer households places a ____ burden on them.",
+        "options": [
+          "linear",
+          "organic",
+          "measurable",
+          "disproportionate"
+        ],
+        "answer": 3,
+        "explain": "disproportionate = 不成比例。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "The city recycled more material while ____ more waste overall.",
+        "options": [
+          "generating",
+          "generate",
+          "generated",
+          "to generate"
+        ],
+        "answer": 0,
+        "explain": "while + V-ing 表同時發生。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why does the passage say recycling rates alone are insufficient?",
+        "options": [
+          "A city may recycle more while producing more waste overall.",
+          "Recycling is always illegal.",
+          "All waste is organic.",
+          "Households never participate."
+        ],
+        "answer": 0,
+        "explain": "回收量增不代表總垃圾量減。"
+      },
+      {
+        "id": "q6",
+        "type": "詞彙",
+        "word": "landfill",
+        "q": "A site where solid waste is buried is called a ____.",
+        "options": [
+          "household",
+          "municipality",
+          "landfill",
+          "beverage"
+        ],
+        "answer": 2,
+        "explain": "landfill = 垃圾掩埋場。"
+      },
+      {
+        "id": "q7",
+        "type": "同義改寫",
+        "word": "lifespan",
+        "q": "Extending a product's lifespan means ____.",
+        "options": [
+          "increasing its sales tax.",
+          "reducing its repairability.",
+          "changing its packaging only.",
+          "making it remain usable for longer."
+        ],
+        "answer": 3,
+        "explain": "lifespan = duration of use。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "What is the purpose of the fictional pilot programme?",
+        "options": [
+          "To test participation and waste outcomes before expansion.",
+          "To close every landfill immediately.",
+          "To prohibit all product sales.",
+          "To replace environmental assessment with advertising."
+        ],
+        "answer": 0,
+        "explain": "先試辦、評估再逐步擴大。"
       }
     ]
   }
