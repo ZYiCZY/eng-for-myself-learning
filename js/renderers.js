@@ -1,5 +1,5 @@
-import { LEVEL_LABELS } from './store.js?v=20261210-pack21';
-import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261210-pack21';
+import { LEVEL_LABELS } from './store.js?v=20261210-ux2';
+import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261210-ux2';
 
 export const esc = s =>
   String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -172,10 +172,22 @@ export function renderHome(store, uiState = {}) {
         </div>
         <div class="stack mt-sm">
           <label class="small muted" for="lessonTrackSelect">學習方向</label>
-          <select id="lessonTrackSelect" class="field" style="width:100%"><option value="all">全部學習方向</option>${trackOptions.map(t=>`<option value="${esc(t)}" ${track===t?'selected':''}>${esc(tagName(t))}</option>`).join('')}</select>
+          <select id="lessonTrackSelect" class="field" style="width:100%">
+            <option value="all">全部學習方向（${curriculum.lessons.length} 篇）</option>
+            ${trackOptions.map(t => {
+              const cnt = curriculum.lessons.filter(l => (l.tracks || []).includes(t)).length;
+              return `<option value="${esc(t)}" ${track === t ? 'selected' : ''}>${esc(tagName(t))}（${cnt} 篇）</option>`;
+            }).join('')}
+          </select>
           <label class="small muted" for="lessonTopicSelect">跨領域主題</label>
-          <select id="lessonTopicSelect" class="field" style="width:100%"><option value="all">全部主題</option>${topicOptions.map(t=>`<option value="${esc(t)}" ${topic===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
-          <p class="small muted mb-0">符合條件：${filteredLessons.length} / ${curriculum.lessons.length} 篇 · 考試標籤為練習方向，非官方考題。</p>
+          <select id="lessonTopicSelect" class="field" style="width:100%">
+            <option value="all">全部主題（${curriculum.lessons.length} 篇）</option>
+            ${topicOptions.map(t => {
+              const cnt = curriculum.lessons.filter(l => (l.topics || []).includes(t)).length;
+              return `<option value="${esc(t)}" ${topic === t ? 'selected' : ''}>${esc(t)}（${cnt} 篇）</option>`;
+            }).join('')}
+          </select>
+          <p class="small muted mb-0">符合條件：${filteredLessons.length} / ${curriculum.lessons.length} 篇 · 考試標籤為練習方向（多數單元同時涵蓋多項考試能力），非官方考題。</p>
         </div>
         ${filteredLessons.length ? filteredLessons.map(l => {
           const rd = progress.reading[l.id];
@@ -219,6 +231,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
   const rd = progress.reading[lesson.id] || { understanding: 50, notes: '', done: false };
   const split = store.getLessonVocabularySplit(lesson.id);
   const wordCount = lesson.article.trim() ? lesson.article.trim().split(/\s+/).length : 0;
+  const hasStrongLanguage = /\b(fuck|fucking|fucked|shit|bullshit|bastard)\b/i.test(lesson.article || '');
 
   return `
     <div class="reading-container">
@@ -232,6 +245,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
         ${renderStudyTags(lesson)}
         <p class="small muted mt-sm mb-0">學習方向標籤代表適合練習的英文能力；非官方試題或難度認證。</p>
 
+        ${hasStrongLanguage ? '<div class="callout"><strong>語言提示：</strong>本篇含劇集口語粗話（保留黑色幽默原劇語氣）。</div>' : ''}
         ${isLabReading(lesson) ? '<div class="callout"><strong>自編仿外刊｜非真實新聞</strong> · 人物、案例及事件為學習用虛構內容。</div>' : ''}
         ${lesson.sourceUrl && /^https?:\/\//i.test(lesson.sourceUrl) ? `
           <div class="callout info">
@@ -412,6 +426,10 @@ export function renderVocab(store, uiState) {
     return true;
   });
 
+  const vocabLimit = uiState.vocabLimit || 40;
+  const visibleVocab = filtered.slice(0, vocabLimit);
+  const remainingVocab = Math.max(0, filtered.length - visibleVocab.length);
+
   return `
     <section class="card">
       <div class="row between">
@@ -436,12 +454,12 @@ export function renderVocab(store, uiState) {
           <option value="all" ${uiState.vocabSource === 'all' ? 'selected' : ''}>全部來源</option>
           ${lessons.map(l => `<option value="${esc(l.id)}" ${uiState.vocabSource === l.id ? 'selected' : ''}>${esc(l.episode || l.id)} · ${esc(l.title)}</option>`).join('')}
         </select>
-        <span class="small muted">顯示 ${filtered.length} 詞</span>
+        <span class="small muted">顯示 ${visibleVocab.length} / ${filtered.length} 詞</span>
       </div>
     </section>
 
     <div class="word-grid">
-      ${filtered.map(v => {
+      ${visibleVocab.map(v => {
         const revealed = !uiState.vocabMask || uiState.revealedWords.has(v.key);
         const statusLabel = v.state.seen ? LEVEL_LABELS[v.state.level] : '未評定';
         const statusCls = !v.state.seen ? 'neutral' : v.state.level === 0 ? 'bad' : v.state.level === 3 ? 'ok' : '';
@@ -476,6 +494,13 @@ export function renderVocab(store, uiState) {
         `;
       }).join('') || `<div class="card empty-box" style="grid-column:1/-1">沒有符合條件的詞彙。</div>`}
     </div>
+
+    ${remainingVocab > 0 ? `
+      <div class="pagination-bar">
+        <button type="button" class="btn primary" data-act="loadMoreVocab">載入更多（尚餘 ${remainingVocab} 詞）</button>
+        <button type="button" class="btn" data-act="showAllVocab">顯示全部 ${filtered.length} 詞</button>
+      </div>
+    ` : ''}
   `;
 }
 
@@ -485,12 +510,50 @@ export function renderGrammar(store, uiState) {
     ? lessons
     : lessons.filter(l => l.id === uiState.grammarSource);
 
-  const grammarItems = targetLessons.flatMap(l =>
-    (l.grammar || []).map(g => ({ lesson: l, g }))
-  );
-  const phraseItems = targetLessons.flatMap(l =>
-    (l.phrases || []).map(p => ({ lesson: l, p }))
-  );
+  const q = (uiState.grammarSearch || '').trim().toLowerCase();
+
+  const grammarItems = targetLessons
+    .flatMap(l => (l.grammar || []).map(g => ({ lesson: l, g })))
+    .filter(({ lesson, g }) => {
+      if (!q) return true;
+      return [g.title, g.rule, g.example, g.note, lesson.episode, lesson.title].join(' ').toLowerCase().includes(q);
+    });
+
+  // Deduplicate / collapse repeated collocations across episodes into cross-references
+  const phraseMap = new Map();
+  for (const l of targetLessons) {
+    for (const p of l.phrases || []) {
+      const key = String(p.phrase || '').trim().toLowerCase();
+      if (!key) continue;
+      const label = l.episode || l.id;
+      if (!phraseMap.has(key)) {
+        phraseMap.set(key, {
+          phrase: p.phrase,
+          zh: p.zh,
+          sources: [label],
+          examples: p.example ? [{ text: p.example, source: label }] : []
+        });
+      } else {
+        const entry = phraseMap.get(key);
+        if (!entry.sources.includes(label)) entry.sources.push(label);
+        if (p.example && !entry.examples.some(e => e.text === p.example)) {
+          entry.examples.push({ text: p.example, source: label });
+        }
+      }
+    }
+  }
+
+  const phraseItems = [...phraseMap.values()].filter(p => {
+    if (!q) return true;
+    return [p.phrase, p.zh, ...p.sources, ...p.examples.map(e => e.text)].join(' ').toLowerCase().includes(q);
+  });
+
+  const grammarLimit = uiState.grammarLimit || 15;
+  const phraseLimit = uiState.phraseLimit || 24;
+  const visibleGrammar = grammarItems.slice(0, grammarLimit);
+  const visiblePhrases = phraseItems.slice(0, phraseLimit);
+  const remGrammar = Math.max(0, grammarItems.length - visibleGrammar.length);
+  const remPhrases = Math.max(0, phraseItems.length - visiblePhrases.length);
 
   return `
     <section class="card">
@@ -498,21 +561,25 @@ export function renderGrammar(store, uiState) {
         <div>
           <div class="eyebrow">GRAMMAR & COLLOCATION LAB</div>
           <h1>Grammar Lab 文法與片語實驗室</h1>
-          <p class="small muted mb-0">將劇集與外刊出現的句構拆解成可遷移到 TOEIC / IELTS / TOEFL 的核心規則。</p>
+          <p class="small muted mb-0">將劇集與外刊出現的句構拆解成核心規則；重複出現的片語已自動合併為跨單元對照。</p>
         </div>
-        <div class="row">
-          <select id="grammarSourceSelect" class="field" aria-label="篩選單元">
-            <option value="all" ${uiState.grammarSource === 'all' ? 'selected' : ''}>全部單元</option>
-            ${lessons.map(l => `<option value="${esc(l.id)}" ${uiState.grammarSource === l.id ? 'selected' : ''}>${esc(l.episode || l.id)} · ${esc(l.title)}</option>`).join('')}
-          </select>
-          <button type="button" class="btn primary sm" data-start-type-quiz="文法">練習文法題 →</button>
-        </div>
+        <button type="button" class="btn primary sm" data-start-type-quiz="文法">練習文法題 →</button>
+      </div>
+
+      <div class="row mt-md">
+        <input id="grammarSearchInput" class="field" placeholder="搜尋文法主題、規則、片語、中文或例句..." value="${esc(uiState.grammarSearch || '')}" style="flex:1;min-width:200px">
+        <select id="grammarSourceSelect" class="field" aria-label="篩選單元">
+          <option value="all" ${uiState.grammarSource === 'all' ? 'selected' : ''}>全部單元（${lessons.length} 篇）</option>
+          ${lessons.map(l => `<option value="${esc(l.id)}" ${uiState.grammarSource === l.id ? 'selected' : ''}>${esc(l.episode || l.id)} · ${esc(l.title)}</option>`).join('')}
+        </select>
       </div>
     </section>
 
     <section class="card">
-      <h2>文法主題（${grammarItems.length}）</h2>
-      ${grammarItems.map(({ lesson, g }) => `
+      <div class="row between">
+        <h2>文法主題（顯示 ${visibleGrammar.length} / ${grammarItems.length}）</h2>
+      </div>
+      ${visibleGrammar.map(({ lesson, g }) => `
         <div class="list-row">
           <div class="row between">
             <div>
@@ -525,24 +592,36 @@ export function renderGrammar(store, uiState) {
           <div class="word-example">${esc(g.example)}</div>
           ${g.note ? `<p class="small muted mt-sm mb-0">補充：${esc(g.note)}</p>` : ''}
         </div>
-      `).join('') || '<p class="muted">目前無文法筆記。</p>'}
+      `).join('') || '<p class="muted">沒有符合條件的文法筆記。</p>'}
+      ${remGrammar > 0 ? `
+        <div class="pagination-bar">
+          <button type="button" class="btn sm" data-act="loadMoreGrammar">載入更多文法（尚餘 ${remGrammar} 筆）</button>
+        </div>
+      ` : ''}
     </section>
 
     <section class="card">
       <div class="row between">
-        <h2>片語與固定搭配（${phraseItems.length}）</h2>
+        <h2>片語與固定搭配（跨篇去重 · 顯示 ${visiblePhrases.length} / ${phraseItems.length}）</h2>
         <button type="button" class="btn sm" data-start-type-quiz="片語">練習片語題 →</button>
       </div>
-      ${phraseItems.map(({ lesson, p }) => `
+      ${visiblePhrases.map(p => `
         <div class="list-row row between">
           <div>
-            <span class="tag neutral">${esc(lesson.episode || lesson.id)}</span>
-            <strong style="margin-left:6px">${esc(p.phrase)}</strong> · ${esc(p.zh)}
-            <div class="small muted mt-sm">${esc(p.example)}</div>
+            <div class="row" style="gap:5px;margin-bottom:4px">
+              ${p.sources.map(src => `<span class="tag neutral">${esc(src)}</span>`).join('')}
+              <strong>${esc(p.phrase)}</strong> · ${esc(p.zh)}
+            </div>
+            ${p.examples.slice(0, 2).map(ex => `<div class="small muted">${esc(ex.text)}${p.sources.length > 1 ? ` <span class="muted">(${esc(ex.source)})</span>` : ''}</div>`).join('')}
           </div>
           <button type="button" class="btn sm" data-speak="${esc(p.phrase)}">🔊</button>
         </div>
-      `).join('') || '<p class="muted">目前無片語資料。</p>'}
+      `).join('') || '<p class="muted">沒有符合條件的片語資料。</p>'}
+      ${remPhrases > 0 ? `
+        <div class="pagination-bar">
+          <button type="button" class="btn sm" data-act="loadMorePhrases">載入更多片語（尚餘 ${remPhrases} 筆）</button>
+        </div>
+      ` : ''}
     </section>
   `;
 }
@@ -642,15 +721,17 @@ export function renderExam(store, uiState) {
         <div role="radiogroup" aria-label="作答選項">
           ${q.options.map((opt, idx) => {
             let cls = '';
+            const isChosen = !session.graded && idx === session.selected;
             if (session.graded) {
               if (idx === q.answer) cls = 'good';
               else if (idx === session.selected) cls = 'bad';
-            } else if (idx === session.selected) {
+            } else if (isChosen) {
               cls = 'chosen';
             }
-            return `<button type="button" class="quiz-option ${cls}" data-quiz-option="${idx}" ${session.graded ? 'disabled' : ''}>
+            return `<button type="button" role="radio" aria-checked="${idx === session.selected ? 'true' : 'false'}" class="quiz-option ${cls}" data-quiz-option="${idx}" ${session.graded ? 'disabled' : ''}>
               <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
               <span>${esc(opt)}</span>
+              ${isChosen ? '<span class="quiz-option-check">✓ 已選</span>' : ''}
             </button>`;
           }).join('')}
         </div>
@@ -962,7 +1043,9 @@ export function renderData(store, uiState) {
     <div class="grid-2">
       <section class="card">
         <h2>2. 分離匯出與備份還原</h2>
-        <p class="small muted">不同裝置（電腦 / iPad / 手機）不會自動雲端同步；跨裝置使用時可匯出學習紀錄備份並於另一裝置還原。</p>
+        <div class="callout">
+          <strong>備份提醒：</strong>所有學習紀錄皆保存於此瀏覽器的本機儲存（<code>localStorage</code>）。清除瀏覽器快取／網站資料或更換裝置前，請先匯出備份檔保存。
+        </div>
         <div class="stack mt-sm">
           <div class="row">
             <button type="button" class="btn primary" data-act="exportFull">匯出完整備份（教材＋紀錄）</button>
@@ -987,9 +1070,64 @@ export function renderData(store, uiState) {
         <pre class="schema-pre">${esc(chatPrompt)}</pre>
         <div class="row mt-sm">
           <button type="button" class="btn primary sm" data-copy-text="${esc(chatPrompt)}">複製給教學聊天室</button>
-          <a class="btn sm" href="./docs/SCHEMA_v2.md" target="_blank" rel="noopener">查看完整 Schema v2.0 文件 ↗</a>
+          <button type="button" class="btn sm" data-act="openSchemaModal">查看完整 Schema v2.0 規格</button>
+          <a class="btn sm" href="./docs/SCHEMA_v2.md" target="_blank" rel="noopener noreferrer">原始 Markdown ↗</a>
         </div>
       </section>
+    </div>
+  `;
+}
+
+export function renderSchemaModalContent() {
+  const sampleSingle = JSON.stringify({
+    schemaVersion: '2.0',
+    kind: 'cinema',
+    id: 'ep02',
+    series: 'THE ROYAL DELUSION',
+    episode: 'EP.02',
+    title: "The Taxpayer Who Didn't Consent",
+    tracks: ['TOEIC', 'IELTS'],
+    topics: ['法律', '稅務'],
+    article: 'Full English story...',
+    summary: ['中文摘要第一點'],
+    words: [{ word: 'jurisdiction', pos: 'n.', en: 'official legal authority', zh: '管轄權', coll: 'fall under the jurisdiction of', example: '...', forms: ['jurisdictions'] }],
+    phrases: [['fall under', '屬於……管轄', 'The estate falls under local law.']],
+    grammar: [{ id: 'gr:ep02-1', title: '非限定關係子句', rule: '...', example: '...', note: '...' }],
+    quiz: [{ id: 'q1', type: '詞彙', word: 'jurisdiction', q: '...', options: ['A', 'B', 'C', 'D'], answer: 1, explain: '...' }]
+  }, null, 2);
+
+  const samplePatch = JSON.stringify({
+    schemaVersion: '2.0',
+    mode: 'merge',
+    id: 'ep01',
+    words: [{ word: 'sovereign', pos: 'adj.', en: 'independent; supreme', zh: '主權獨立的', coll: 'sovereign state', example: '...', forms: [] }],
+    quiz: [{ id: 'q17', type: '詞彙', word: 'sovereign', q: '...', options: ['A', 'B', 'C', 'D'], answer: 1, explain: '...' }]
+  }, null, 2);
+
+  return `
+    <div class="row between">
+      <div>
+        <div class="eyebrow">JSON SCHEMA v${SCHEMA_VERSION}</div>
+        <h2 style="margin-bottom:0">教材匯入格式規格</h2>
+      </div>
+      <button type="button" class="modal-close" data-act="closeSchemaModal" aria-label="關閉">×</button>
+    </div>
+    <p class="small muted mt-sm">向後相容原始 v1（<code>EP01_lesson.json</code>）。教材存於 <code>ecu_curriculum_v2</code>，個人進度存於 <code>ecu_progress_v2</code>，匯入或更新均不影響既有作答紀錄與單字熟練度。</p>
+
+    <h3>一、新增劇集（cinema）或外刊（press）</h3>
+    <p class="small muted">若為外刊（<code>"kind": "press"</code>），請額外提供 <code>sourceName</code>、合法網址 <code>sourceUrl</code> 與 <code>publishedAt</code>。</p>
+    <pre class="schema-pre">${esc(sampleSingle)}</pre>
+
+    <h3 class="mt-md">二、既有關卡增補單字／測驗（mode: "merge"）</h3>
+    <p class="small muted">免重貼全文，依穩定 <code>id</code> 合併新增單字與題號。</p>
+    <pre class="schema-pre">${esc(samplePatch)}</pre>
+
+    <h3 class="mt-md">三、支援測驗題型（quiz[].type）</h3>
+    <p class="small muted"><code>詞彙</code>、<code>文法</code>、<code>片語</code>、<code>閱讀</code>、<code>同義改寫</code>；<code>answer</code> 為 0–3 整數索引，前端於作答後才顯示正解與 <code>explain</code>。</p>
+
+    <div class="row between mt-md">
+      <a class="btn sm" href="./docs/SCHEMA_v2.md" target="_blank" rel="noopener noreferrer">開新分頁檢視原始 Markdown ↗</a>
+      <button type="button" class="btn primary sm" data-act="closeSchemaModal">關閉視窗</button>
     </div>
   `;
 }

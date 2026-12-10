@@ -1,10 +1,10 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261210-pack21';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261210-ux2';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
   normalizeWordKey,
   previewCurriculumImport
-} from './schema.js?v=20261210-pack21';
+} from './schema.js?v=20261210-ux2';
 
 export const CURRICULUM_KEY = 'ecu_curriculum_v2';
 export const PROGRESS_KEY = 'ecu_progress_v2';

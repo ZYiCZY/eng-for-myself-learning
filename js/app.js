@@ -1,11 +1,11 @@
-import { createStore } from './store.js?v=20261210-pack21';
+import { createStore } from './store.js?v=20261210-ux2';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
-} from './schema.js?v=20261210-pack21';
-import { speakText, stopSpeaking } from './speech.js?v=20261210-pack21';
+} from './schema.js?v=20261210-ux2';
+import { speakText, stopSpeaking } from './speech.js?v=20261210-ux2';
 import {
   NAV_ITEMS,
   renderAnalytics,
@@ -16,9 +16,10 @@ import {
   renderHome,
   renderPress,
   renderReview,
+  renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261210-pack21';
+} from './renderers.js?v=20261210-ux2';
 
 const store = createStore();
 
@@ -32,8 +33,12 @@ const uiState = {
   vocabFilter: 'all',
   vocabSource: 'all',
   vocabMask: false,
+  vocabLimit: 40,
   revealedWords: new Set(),
   grammarSource: 'all',
+  grammarSearch: '',
+  grammarLimit: 15,
+  phraseLimit: 24,
   examScope: 'all',
   examType: 'all',
   quizSession: null,
@@ -67,9 +72,14 @@ function downloadJson(obj, filename) {
 
 function applyTheme() {
   const theme = store.getProgress().settings.theme || 'light';
+  const isDark = theme === 'dark';
   document.documentElement.dataset.theme = theme;
-  const btn = $('themeToggle');
-  if (btn) btn.textContent = theme === 'dark' ? '切換淺色模式' : '切換深色模式';
+  const sidebarBtn = $('themeToggle');
+  if (sidebarBtn) sidebarBtn.textContent = isDark ? '☀️ 切換淺色模式' : '🌙 切換深色模式';
+  const mobileBtn = $('mobileThemeToggle');
+  if (mobileBtn) mobileBtn.textContent = isDark ? '☀️' : '🌙';
+  const desktopBtn = $('desktopThemeToggle');
+  if (desktopBtn) desktopBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
 }
 
 function closeDrawer() {
@@ -122,6 +132,7 @@ function startQuiz(mode) {
     graded: false,
     correctCount: 0
   };
+  document.activeElement?.blur?.();
   navigate('exam');
 }
 
@@ -210,7 +221,17 @@ document.addEventListener('click', async e => {
     return;
   }
 
-  if (btn.id === 'themeToggle') {
+  if (btn.id === 'closeDrawerBtn') {
+    closeDrawer();
+    return;
+  }
+
+  if (btn.id === 'backToTopBtn') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  if (btn.id === 'themeToggle' || btn.hasAttribute('data-toggle-theme')) {
     const cur = store.getProgress().settings.theme || 'light';
     store.updateSettings({ theme: cur === 'dark' ? 'light' : 'dark' });
     applyTheme();
@@ -358,6 +379,33 @@ document.addEventListener('click', async e => {
       uiState.revealedWords.clear();
       render();
       break;
+    case 'loadMoreVocab':
+      uiState.vocabLimit = (uiState.vocabLimit || 40) + 40;
+      render();
+      break;
+    case 'showAllVocab':
+      uiState.vocabLimit = 99999;
+      render();
+      break;
+    case 'loadMoreGrammar':
+      uiState.grammarLimit = (uiState.grammarLimit || 15) + 15;
+      render();
+      break;
+    case 'loadMorePhrases':
+      uiState.phraseLimit = (uiState.phraseLimit || 24) + 24;
+      render();
+      break;
+    case 'openSchemaModal': {
+      const modal = $('schemaModal');
+      if (modal) {
+        modal.innerHTML = renderSchemaModalContent();
+        if (!modal.open) modal.showModal();
+      }
+      break;
+    }
+    case 'closeSchemaModal':
+      $('schemaModal')?.close();
+      break;
     case 'goDataWithPressExample':
       uiState.importText = JSON.stringify(EXAMPLE_PRESS_ARTICLE, null, 2);
       uiState.importPreview = store.previewImport(uiState.importText);
@@ -386,6 +434,7 @@ document.addEventListener('click', async e => {
         uiState.quizSession.index++;
         uiState.quizSession.selected = null;
         uiState.quizSession.graded = false;
+        document.activeElement?.blur?.();
         render();
       }
       break;
@@ -488,8 +537,20 @@ document.addEventListener('input', e => {
   } else if (t.id === 'vocabSearchInput') {
     const pos = t.selectionStart;
     uiState.vocabSearch = t.value;
+    uiState.vocabLimit = 40;
     render();
     const el = $('vocabSearchInput');
+    if (el) {
+      el.focus();
+      el.setSelectionRange(pos, pos);
+    }
+  } else if (t.id === 'grammarSearchInput') {
+    const pos = t.selectionStart;
+    uiState.grammarSearch = t.value;
+    uiState.grammarLimit = 15;
+    uiState.phraseLimit = 24;
+    render();
+    const el = $('grammarSearchInput');
     if (el) {
       el.focus();
       el.setSelectionRange(pos, pos);
@@ -519,12 +580,16 @@ document.addEventListener('change', async e => {
     showToast(`朗讀口音已切換為 ${t.value === 'en-GB' ? '英式 (UK)' : '美式 (US)'}`);
   } else if (t.id === 'vocabFilterSelect') {
     uiState.vocabFilter = t.value;
+    uiState.vocabLimit = 40;
     render();
   } else if (t.id === 'vocabSourceSelect') {
     uiState.vocabSource = t.value;
+    uiState.vocabLimit = 40;
     render();
   } else if (t.id === 'grammarSourceSelect') {
     uiState.grammarSource = t.value;
+    uiState.grammarLimit = 15;
+    uiState.phraseLimit = 24;
     render();
   } else if (t.id === 'examScopeSelect') {
     uiState.examScope = t.value;
@@ -549,10 +614,15 @@ document.addEventListener('change', async e => {
 
 window.addEventListener('scroll', () => {
   const bar = $('readProgressBar');
-  if (!bar) return;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
-  bar.style.width = `${pct}%`;
+  if (bar) {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
+    bar.style.width = `${pct}%`;
+  }
+  const topBtn = $('backToTopBtn');
+  if (topBtn) {
+    topBtn.hidden = window.scrollY < 450;
+  }
 });
 
 render();
