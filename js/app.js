@@ -1,11 +1,11 @@
-import { createStore } from './store.js';
+import { createStore } from './store.js?v=20261210-pack18';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
-} from './schema.js';
-import { speakText, stopSpeaking } from './speech.js';
+} from './schema.js?v=20261210-pack18';
+import { speakText, stopSpeaking } from './speech.js?v=20261210-pack18';
 import {
   NAV_ITEMS,
   renderAnalytics,
@@ -18,7 +18,7 @@ import {
   renderReview,
   renderVocab,
   renderWordModalContent
-} from './renderers.js';
+} from './renderers.js?v=20261210-pack18';
 
 const store = createStore();
 
