@@ -348,7 +348,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
           const sourceRef = {
             lessonId: lesson.id,
             kind: lesson.kind,
-            label: lesson.kind === 'press' ? (lesson.sourceName || lesson.episode || lesson.id) : (lesson.episode || lesson.id),
+            label: lesson.episode || lesson.id,
             title: lesson.title
           };
           if (!map.has(key)) {
@@ -533,12 +533,14 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       };
       return {
         schemaVersion: SCHEMA_VERSION, mode: 'merge', id: incoming.id,
+        series: incoming.series, episode: incoming.episode,
+        metadataChanged: existing.series !== incoming.series || existing.episode !== incoming.episode,
         words: absent(incoming.words, existing.words, 'key'),
         phrases: absent(incoming.phrases, existing.phrases, 'id'),
         grammar: absent(incoming.grammar, existing.grammar, 'id'),
         quiz: absent(incoming.quiz, existing.quiz, 'id')
       };
-    }).filter(x => x.mode !== 'merge' || x.words.length || x.phrases.length || x.grammar.length || x.quiz.length);
+    }).filter(x => x.mode !== 'merge' || x.words.length || x.phrases.length || x.grammar.length || x.quiz.length || x.metadataChanged);
     const result = additions.length ? api.applyImport({ schemaVersion: SCHEMA_VERSION, lessons: additions }) : { ok: true };
     if (result.ok) {
       curriculum.seedVersion = SEED_VERSION;
