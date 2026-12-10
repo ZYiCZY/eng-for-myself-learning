@@ -154,13 +154,14 @@ export function renderHome(store) {
         </div>
         ${curriculum.lessons.map(l => {
           const rd = progress.reading[l.id];
+          const split = store.getLessonVocabularySplit(l.id);
           return `<div class="list-row row between">
             <div>
               <div class="row">
                 <span class="tag ${l.kind === 'press' ? 'warn' : ''}">${esc(l.kind === 'press' ? (l.sourceName || 'PRESS') : (l.episode || l.id))}</span>
                 <strong>${esc(l.title)}</strong>
               </div>
-              <div class="small muted mt-sm">${l.words.length} 詞 · ${l.phrases.length} 片語 · ${l.grammar.length} 文法 · ${l.quiz.length} 題 · ${rd?.done ? '已完成閱讀' : `自評 ${rd?.understanding ?? '—'}%`}</div>
+              <div class="small muted mt-sm">${split.fresh.length} 新詞 · ${split.review.length} 複習詞 · ${l.phrases.length} 片語 · ${l.grammar.length} 文法 · ${l.quiz.length} 題 · ${rd?.done ? '已完成閱讀' : `自評 ${rd?.understanding ?? '—'}%`}</div>
             </div>
             <button type="button" class="btn sm" data-open-lesson="${esc(l.id)}" data-target-view="${l.kind === 'press' ? 'press' : 'cinema'}">開啟</button>
           </div>`;
@@ -190,6 +191,7 @@ export function renderHome(store) {
 function renderReadingWorkspace(store, lesson, uiState) {
   const progress = store.getProgress();
   const rd = progress.reading[lesson.id] || { understanding: 50, notes: '', done: false };
+  const split = store.getLessonVocabularySplit(lesson.id);
   const wordCount = lesson.article.trim() ? lesson.article.trim().split(/\s+/).length : 0;
 
   return `
@@ -213,7 +215,8 @@ function renderReadingWorkspace(store, lesson, uiState) {
         ` : ''}
 
         <div class="row small muted">
-          <span class="tag">${lesson.words.length} 個目標詞彙</span>
+          <span class="tag ok">${split.fresh.length} 個新增詞彙</span>
+          <span class="tag neutral">${split.review.length} 個舊詞複習</span>
           <span class="tag neutral">${lesson.phrases.length} 個片語</span>
           <span>約 ${wordCount} 字</span>
         </div>
@@ -247,6 +250,18 @@ function renderReadingWorkspace(store, lesson, uiState) {
           ${lesson.article.split(/\n\s*\n/).map(p => p.trim() === '---' ? '<hr>' : `<p>${highlightArticleParagraph(lesson, p, uiState.highlight)}</p>`).join('')}
         </article>
         <div class="eyebrow mt-md">END OF ${esc(lesson.episode || lesson.id)}</div>
+      </section>
+
+      <section class="card">
+        <h2>本篇詞彙：新學與複習分開</h2>
+        <p class="small muted">依教材庫首次收錄順序分類；新增詞不包含前篇已收錄的同一單字。個人是否已熟記仍以熟練度紀錄為準。</p>
+        ${[[ '新增詞彙', split.fresh ], [ '舊詞複習', split.review ]].map(([label, words]) => `
+          <details class="mt-md" ${label === '新增詞彙' ? 'open' : ''}>
+            <summary><strong>${label}（${words.length}）</strong></summary>
+            <div class="row mt-sm" style="flex-wrap:wrap;gap:6px">
+              ${words.map(w => `<button type="button" class="btn sm" data-open-word="${esc(w.word)}" data-lesson-id="${esc(lesson.id)}">${esc(w.word)}</button>`).join('') || '<span class="small muted">無</span>'}
+            </div>
+          </details>`).join('')}
       </section>
 
       ${lesson.phrases?.length ? `
