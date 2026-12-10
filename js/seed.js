@@ -1,5 +1,5 @@
 // Verified verbatim built-in curriculum lessons from user-provided JSON files
-export const SEED_VERSION = '2026-12-09-pack5';
+export const SEED_VERSION = '2026-12-10-pack7';
 export const EP01_RAW = {
   "id": "ep01",
   "series": "THE ROYAL DELUSION",
@@ -3746,5 +3746,1319 @@ export const SEED_LESSONS = [
     "sourceName": "OECD — Andreas Schleicher (source-based adaptation)",
     "sourceUrl": "https://www.oecd.org/en/blogs/2026/01/how-to-effectively-use-generative-ai-in-education.html",
     "publishedAt": "2026-01-19"
+  },
+  {
+    "id": "ep03",
+    "series": "THE ROYAL DELUSION",
+    "episode": "EP.03",
+    "title": "The Embassy in the Garden Shed",
+    "tracks": [
+      "TOEIC",
+      "IELTS"
+    ],
+    "article": "The accountant's resignation had an immediate consequence: Freddy was now responsible for his own finances. By Monday morning, he had established a diplomatic mission in a garden shed and invited representatives of three neighbouring countries to a summit.\n\n“Have they accepted the invitation?” Eddie asked.\n\n“Not yet. Apparently, the invitations have not been delivered.”\n\n“Where did you send them?”\n\n“To the United Nations. I assumed they would distribute them.”\n\nSusie entered with a memorandum from Crown Services Limited. The company had promised to facilitate international recognition in exchange for a lucrative concession: exclusive rights to operate the kingdom's customs office. The proposal was subject to ratification by Freddy's cabinet, which currently consisted of Freddy and a man who delivered milk on Thursdays.\n\nAn independent adviser had warned that the arrangement could jeopardise the kingdom's autonomy. Crown Services intended to retain control over every transaction, while Freddy would remain liable for the company's debts. The adviser recommended that the cabinet scrutinise the agreement before granting any authorisation.\n\n“There's a slight discrepancy,” Susie said. “The company is registered at a residential address. Its headquarters is apparently a bungalow.”\n\n“Very efficient,” Freddy replied. “Low overheads.”\n\n---\n\nAt noon, a delegation arrived at the estate. Their spokesperson insisted that the company possessed a valid mandate to represent the kingdom. To demonstrate its credibility, she produced a certificate bearing the emblem of an international institution.\n\nSusie questioned its authenticity. The document appeared to have been issued by a subsidiary of Crown Services itself. An intermediary had allegedly arranged the transaction, but nobody could establish his identity.\n\nEddie asked for a breakdown of the company's remuneration. The spokesperson refused, citing a confidentiality agreement. She then threatened to impose sanctions if Freddy withdrew from the negotiations.\n\n“Sanctions?” Freddy asked. “What sort?”\n\n“A restriction on your access to international markets.”\n\n“We sell eggs,” Eddie said. “To the village.”\n\nThe spokesperson outlined a contingency plan: the company would assume ownership of the estate as collateral if the kingdom became insolvent. Susie pointed out that Freddy had no authority to pledge property he did not own. The company countered that an arbitration panel could resolve the dispute without a public hearing.\n\nEddie demanded an amendment to the agreement that would safeguard the estate and establish a mechanism for independent oversight. Susie proposed a moratorium on further payments until the company provided documentary proof of its claims.\n\n---\n\nFreddy, who had been unusually quiet, suddenly proposed a compromise. He would grant the company diplomatic privileges in exchange for a refund and a guarantee of immunity from prosecution.\n\n“That's not how immunity works,” Susie said.\n\n“Then we should renegotiate.”\n\nEddie was about to agree when he noticed a clause permitting the company to nominate the kingdom's successor in the event of Freddy's incapacity.\n\nThe spokesperson smiled. “It ensures institutional continuity.”\n\n“Who's the nominee?” Eddie asked.\n\nShe handed him a sealed envelope.\n\nInside was a photograph of John standing outside the garden shed. On the back, someone had written: His Majesty's provisional residence.\n\nFreddy looked delighted.\n\n“Finally! An official visit.”\n\nSusie reached for her phone. “Eddie, I think it's time we called an actual lawyer.”",
+    "summary": [
+      "Freddy 在花園工具間設立外交使館，企圖爭取國際承認。",
+      "Crown Services 以外交服務換取獨家權利，要求將莊園作為擔保，並威脅制裁。",
+      "Susie 要求獨立監督與暫停付款；合約指定的繼承人似乎與 John 有關。"
+    ],
+    "phrases": [
+      [
+        "subject to",
+        "須經……、取決於",
+        "The proposal is subject to approval."
+      ],
+      [
+        "in exchange for",
+        "以……作為交換",
+        "He offered a concession in exchange for recognition."
+      ],
+      [
+        "in the event of",
+        "倘若發生……",
+        "In the event of insolvency, seek advice."
+      ],
+      [
+        "retain control over",
+        "保有對……的控制權",
+        "The company retained control over payments."
+      ],
+      [
+        "bear the emblem of",
+        "帶有……的標誌",
+        "The certificate bore the emblem of an institution."
+      ],
+      [
+        "a breakdown of",
+        "……的詳細明細",
+        "Eddie requested a breakdown of fees."
+      ],
+      [
+        "pending an investigation",
+        "等待調查期間",
+        "Payments were suspended pending an investigation."
+      ],
+      [
+        "call into question",
+        "使……受到質疑",
+        "The forged certificate called its credibility into question."
+      ]
+    ],
+    "grammar": [
+      {
+        "id": "gr:ep03-in-exchange",
+        "title": "in exchange for ＋名詞／V-ing",
+        "rule": "表示交換條件，for 後接名詞或動名詞。",
+        "example": "The company offered recognition in exchange for exclusive rights.",
+        "note": "與 in return for 可互換於多數交換語境。"
+      },
+      {
+        "id": "gr:ep03-relative-which",
+        "title": "非限定關係子句：補充說明",
+        "rule": "逗號後的 which 或 who 補充資訊；不使用 that。",
+        "example": "Freddy, who had been unusually quiet, suddenly proposed a compromise.",
+        "note": "此處 who 指 Freddy，刪除子句不影響主句完整。"
+      },
+      {
+        "id": "gr:ep03-condition",
+        "title": "條件句中的 would / if",
+        "rule": "if + 過去式搭配 would + 原形動詞可表示假設情況；轉述過去承諾也可能採 would。",
+        "example": "The company said it would assume ownership if the kingdom became insolvent.",
+        "note": "此例為過去時點轉述的條件承諾。"
+      }
+    ],
+    "schemaVersion": "2.0",
+    "kind": "cinema",
+    "words": [
+      {
+        "word": "diplomatic",
+        "pos": "adj.",
+        "en": "relating to relations between countries",
+        "zh": "外交的",
+        "coll": "diplomatic mission",
+        "example": "By Monday morning, he had established a diplomatic mission in a garden shed and invited representatives of three neighbouring countries to a summit.",
+        "forms": []
+      },
+      {
+        "word": "summit",
+        "pos": "n.",
+        "en": "a meeting of leaders",
+        "zh": "高峰會",
+        "coll": "international summit",
+        "example": "By Monday morning, he had established a diplomatic mission in a garden shed and invited representatives of three neighbouring countries to a summit.",
+        "forms": []
+      },
+      {
+        "word": "memorandum",
+        "pos": "n.",
+        "en": "a written message or record",
+        "zh": "備忘錄",
+        "coll": "issue a memorandum",
+        "example": "” Susie entered with a memorandum from Crown Services Limited.",
+        "forms": []
+      },
+      {
+        "word": "facilitate",
+        "pos": "v.",
+        "en": "make easier",
+        "zh": "促進、使更容易",
+        "coll": "facilitate negotiations",
+        "example": "The company had promised to facilitate international recognition in exchange for a lucrative concession: exclusive rights to operate the kingdom's customs office.",
+        "forms": []
+      },
+      {
+        "word": "lucrative",
+        "pos": "adj.",
+        "en": "making a lot of money",
+        "zh": "獲利豐厚的",
+        "coll": "lucrative contract",
+        "example": "The company had promised to facilitate international recognition in exchange for a lucrative concession: exclusive rights to operate the kingdom's customs office.",
+        "forms": []
+      },
+      {
+        "word": "concession",
+        "pos": "n.",
+        "en": "a special right or something given up",
+        "zh": "特許權、讓步",
+        "coll": "grant a concession",
+        "example": "The company had promised to facilitate international recognition in exchange for a lucrative concession: exclusive rights to operate the kingdom's customs office.",
+        "forms": []
+      },
+      {
+        "word": "customs",
+        "pos": "n.",
+        "en": "the official service controlling imports",
+        "zh": "海關",
+        "coll": "customs office",
+        "example": "The company had promised to facilitate international recognition in exchange for a lucrative concession: exclusive rights to operate the kingdom's customs office.",
+        "forms": []
+      },
+      {
+        "word": "ratification",
+        "pos": "n.",
+        "en": "formal approval of an agreement",
+        "zh": "正式批准",
+        "coll": "subject to ratification",
+        "example": "The proposal was subject to ratification by Freddy's cabinet, which currently consisted of Freddy and a man who delivered milk on Thursdays.",
+        "forms": []
+      },
+      {
+        "word": "cabinet",
+        "pos": "n.",
+        "en": "a group of senior government ministers",
+        "zh": "內閣",
+        "coll": "cabinet meeting",
+        "example": "The proposal was subject to ratification by Freddy's cabinet, which currently consisted of Freddy and a man who delivered milk on Thursdays.",
+        "forms": []
+      },
+      {
+        "word": "jeopardise",
+        "pos": "v.",
+        "en": "put at risk",
+        "zh": "危及",
+        "coll": "jeopardise autonomy",
+        "example": "An independent adviser had warned that the arrangement could jeopardise the kingdom's autonomy.",
+        "forms": []
+      },
+      {
+        "word": "autonomy",
+        "pos": "n.",
+        "en": "the power to govern oneself",
+        "zh": "自主權",
+        "coll": "institutional autonomy",
+        "example": "An independent adviser had warned that the arrangement could jeopardise the kingdom's autonomy.",
+        "forms": []
+      },
+      {
+        "word": "retain",
+        "pos": "v.",
+        "en": "keep",
+        "zh": "保留、維持",
+        "coll": "retain control",
+        "example": "Crown Services intended to retain control over every transaction, while Freddy would remain liable for the company's debts.",
+        "forms": []
+      },
+      {
+        "word": "transaction",
+        "pos": "n.",
+        "en": "an exchange or business deal",
+        "zh": "交易",
+        "coll": "financial transaction",
+        "example": "Crown Services intended to retain control over every transaction, while Freddy would remain liable for the company's debts.",
+        "forms": []
+      },
+      {
+        "word": "scrutinise",
+        "pos": "v.",
+        "en": "examine very carefully",
+        "zh": "仔細審查",
+        "coll": "scrutinise an agreement",
+        "example": "The adviser recommended that the cabinet scrutinise the agreement before granting any authorisation.",
+        "forms": []
+      },
+      {
+        "word": "authorisation",
+        "pos": "n.",
+        "en": "official permission",
+        "zh": "授權",
+        "coll": "grant authorisation",
+        "example": "The adviser recommended that the cabinet scrutinise the agreement before granting any authorisation.",
+        "forms": []
+      },
+      {
+        "word": "delegation",
+        "pos": "n.",
+        "en": "a group sent to represent others",
+        "zh": "代表團",
+        "coll": "official delegation",
+        "example": "” --- At noon, a delegation arrived at the estate.",
+        "forms": []
+      },
+      {
+        "word": "mandate",
+        "pos": "n.",
+        "en": "official authority to act",
+        "zh": "授權、委任",
+        "coll": "valid mandate",
+        "example": "Their spokesperson insisted that the company possessed a valid mandate to represent the kingdom.",
+        "forms": []
+      },
+      {
+        "word": "credibility",
+        "pos": "n.",
+        "en": "the quality of being believable",
+        "zh": "可信度",
+        "coll": "establish credibility",
+        "example": "To demonstrate its credibility, she produced a certificate bearing the emblem of an international institution.",
+        "forms": []
+      },
+      {
+        "word": "authenticity",
+        "pos": "n.",
+        "en": "the quality of being genuine",
+        "zh": "真實性",
+        "coll": "question authenticity",
+        "example": "Susie questioned its authenticity.",
+        "forms": []
+      },
+      {
+        "word": "subsidiary",
+        "pos": "n.",
+        "en": "a company controlled by another",
+        "zh": "子公司",
+        "coll": "wholly owned subsidiary",
+        "example": "The document appeared to have been issued by a subsidiary of Crown Services itself.",
+        "forms": []
+      },
+      {
+        "word": "intermediary",
+        "pos": "n.",
+        "en": "someone acting between two parties",
+        "zh": "中間人",
+        "coll": "act as an intermediary",
+        "example": "An intermediary had allegedly arranged the transaction, but nobody could establish his identity.",
+        "forms": []
+      },
+      {
+        "word": "remuneration",
+        "pos": "n.",
+        "en": "payment for work",
+        "zh": "薪酬、報酬",
+        "coll": "executive remuneration",
+        "example": "Eddie asked for a breakdown of the company's remuneration.",
+        "forms": []
+      },
+      {
+        "word": "sanction",
+        "pos": "n./v.",
+        "en": "an official penalty or to impose one",
+        "zh": "制裁",
+        "coll": "impose sanctions",
+        "example": "She then threatened to impose sanctions if Freddy withdrew from the negotiations.",
+        "forms": []
+      },
+      {
+        "word": "contingency",
+        "pos": "n.",
+        "en": "a possible future problem or event",
+        "zh": "突發狀況、應變",
+        "coll": "contingency plan",
+        "example": "” The spokesperson outlined a contingency plan: the company would assume ownership of the estate as collateral if the kingdom became insolvent.",
+        "forms": []
+      },
+      {
+        "word": "collateral",
+        "pos": "n.",
+        "en": "property promised as security for a loan",
+        "zh": "抵押品、擔保品",
+        "coll": "use property as collateral",
+        "example": "” The spokesperson outlined a contingency plan: the company would assume ownership of the estate as collateral if the kingdom became insolvent.",
+        "forms": []
+      },
+      {
+        "word": "insolvent",
+        "pos": "adj.",
+        "en": "unable to pay debts",
+        "zh": "無力償債的",
+        "coll": "become insolvent",
+        "example": "” The spokesperson outlined a contingency plan: the company would assume ownership of the estate as collateral if the kingdom became insolvent.",
+        "forms": []
+      },
+      {
+        "word": "pledge",
+        "pos": "v./n.",
+        "en": "promise or offer as security",
+        "zh": "承諾、質押",
+        "coll": "pledge assets",
+        "example": "Susie pointed out that Freddy had no authority to pledge property he did not own.",
+        "forms": []
+      },
+      {
+        "word": "arbitration",
+        "pos": "n.",
+        "en": "settling a dispute by an independent decision-maker",
+        "zh": "仲裁",
+        "coll": "arbitration panel",
+        "example": "The company countered that an arbitration panel could resolve the dispute without a public hearing.",
+        "forms": []
+      },
+      {
+        "word": "amendment",
+        "pos": "n.",
+        "en": "a formal change",
+        "zh": "修正、修正案",
+        "coll": "propose an amendment",
+        "example": "Eddie demanded an amendment to the agreement that would safeguard the estate and establish a mechanism for independent oversight.",
+        "forms": []
+      },
+      {
+        "word": "safeguard",
+        "pos": "v./n.",
+        "en": "protect from harm; a protection",
+        "zh": "保障、防護措施",
+        "coll": "safeguard assets",
+        "example": "Eddie demanded an amendment to the agreement that would safeguard the estate and establish a mechanism for independent oversight.",
+        "forms": []
+      },
+      {
+        "word": "oversight",
+        "pos": "n.",
+        "en": "supervision or monitoring",
+        "zh": "監督",
+        "coll": "independent oversight",
+        "example": "Eddie demanded an amendment to the agreement that would safeguard the estate and establish a mechanism for independent oversight.",
+        "forms": []
+      },
+      {
+        "word": "moratorium",
+        "pos": "n.",
+        "en": "an official temporary pause",
+        "zh": "暫停、暫緩",
+        "coll": "moratorium on payments",
+        "example": "Susie proposed a moratorium on further payments until the company provided documentary proof of its claims.",
+        "forms": []
+      },
+      {
+        "word": "immunity",
+        "pos": "n.",
+        "en": "protection from legal action or disease",
+        "zh": "豁免權、免疫力",
+        "coll": "immunity from prosecution",
+        "example": "He would grant the company diplomatic privileges in exchange for a refund and a guarantee of immunity from prosecution.",
+        "forms": []
+      },
+      {
+        "word": "renegotiate",
+        "pos": "v.",
+        "en": "negotiate again",
+        "zh": "重新協商",
+        "coll": "renegotiate a contract",
+        "example": "“Then we should renegotiate.",
+        "forms": []
+      },
+      {
+        "word": "successor",
+        "pos": "n.",
+        "en": "a person who takes over a position",
+        "zh": "繼任者",
+        "coll": "appoint a successor",
+        "example": "” Eddie was about to agree when he noticed a clause permitting the company to nominate the kingdom's successor in the event of Freddy's incapacity.",
+        "forms": []
+      },
+      {
+        "word": "incapacity",
+        "pos": "n.",
+        "en": "inability to perform duties",
+        "zh": "無能力履行職責",
+        "coll": "in the event of incapacity",
+        "example": "” Eddie was about to agree when he noticed a clause permitting the company to nominate the kingdom's successor in the event of Freddy's incapacity.",
+        "forms": []
+      },
+      {
+        "word": "provisional",
+        "pos": "adj.",
+        "en": "temporary until confirmed",
+        "zh": "暫定的、臨時的",
+        "coll": "provisional agreement",
+        "example": "On the back, someone had written: His Majesty's provisional residence.",
+        "forms": []
+      },
+      {
+        "word": "liable",
+        "pos": "adj.",
+        "en": "legally responsible",
+        "zh": "負有法律責任的",
+        "coll": "be held liable for damage",
+        "example": "Crown Services intended to retain control over every transaction, while Freddy would remain liable for the company's debts.",
+        "forms": []
+      },
+      {
+        "word": "discrepancy",
+        "pos": "n.",
+        "en": "a mismatch between things that should agree",
+        "zh": "不一致；差異",
+        "coll": "a discrepancy between A and B",
+        "example": "“There's a slight discrepancy,” Susie said.",
+        "forms": []
+      },
+      {
+        "word": "impose",
+        "pos": "v.",
+        "en": "officially introduce or force something on someone",
+        "zh": "強制實施；徵收；施加",
+        "coll": "impose a tax on; impose a fine",
+        "example": "She then threatened to impose sanctions if Freddy withdrew from the negotiations.",
+        "forms": []
+      },
+      {
+        "word": "compromise",
+        "pos": "v./n.",
+        "en": "weaken or put at risk; a mutual agreement",
+        "zh": "危及、損害；妥協",
+        "coll": "compromise data integrity",
+        "example": "--- Freddy, who had been unusually quiet, suddenly proposed a compromise.",
+        "forms": [
+          "compromised"
+        ]
+      },
+      {
+        "word": "clause",
+        "pos": "n.",
+        "en": "a section of a legal document",
+        "zh": "條款",
+        "coll": "contract clause; particular clause",
+        "example": "” Eddie was about to agree when he noticed a clause permitting the company to nominate the kingdom's successor in the event of Freddy's incapacity.",
+        "forms": []
+      },
+      {
+        "word": "dispute",
+        "pos": "v./n.",
+        "en": "challenge or disagree with a claim",
+        "zh": "質疑、爭議",
+        "coll": "dispute a charge",
+        "example": "The company countered that an arbitration panel could resolve the dispute without a public hearing.",
+        "forms": [
+          "disputed",
+          "disputes"
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "collateral",
+        "q": "The bank required the borrower to provide property as ____ before granting the loan.",
+        "options": [
+          "collateral",
+          "remuneration",
+          "delegation",
+          "amendment"
+        ],
+        "answer": 0,
+        "explain": "collateral 是借款擔保品。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "scrutinise",
+        "q": "Before approving the acquisition, the board asked independent experts to ____ the financial statements.",
+        "options": [
+          "retain",
+          "facilitate",
+          "scrutinise",
+          "renegotiate"
+        ],
+        "answer": 2,
+        "explain": "scrutinise = examine carefully，仔細審查。"
+      },
+      {
+        "id": "q3",
+        "type": "同義改寫",
+        "word": "jeopardise",
+        "q": "The delay could jeopardise the firm's access to funding. Which paraphrase is closest?",
+        "options": [
+          "The delay could secure funding.",
+          "The delay could put funding at risk.",
+          "The delay could reduce the need for funding.",
+          "The delay could confirm funding."
+        ],
+        "answer": 1,
+        "explain": "jeopardise = put at risk。"
+      },
+      {
+        "id": "q4",
+        "type": "詞彙",
+        "word": "insolvent",
+        "q": "The company became ____ after it was unable to meet its debt obligations.",
+        "options": [
+          "provisional",
+          "lucrative",
+          "diplomatic",
+          "insolvent"
+        ],
+        "answer": 3,
+        "explain": "insolvent 表示無力償債。"
+      },
+      {
+        "id": "q5",
+        "type": "片語",
+        "word": "ratification",
+        "q": "The agreement will take effect only after formal approval. It is ____ ratification.",
+        "options": [
+          "subject to",
+          "immune from",
+          "independent of",
+          "opposed to"
+        ],
+        "answer": 0,
+        "explain": "subject to ratification = 須經正式批准。"
+      },
+      {
+        "id": "q6",
+        "type": "詞彙",
+        "word": "subsidiary",
+        "q": "The parent company holds all shares in its overseas ____.",
+        "options": [
+          "delegation",
+          "subsidiary",
+          "cabinet",
+          "summit"
+        ],
+        "answer": 1,
+        "explain": "subsidiary = 受母公司控制的子公司。"
+      },
+      {
+        "id": "q7",
+        "type": "文法",
+        "word": "",
+        "q": "The adviser, ____ had reviewed the contract, recommended independent oversight.",
+        "options": [
+          "that",
+          "whose",
+          "whom",
+          "who"
+        ],
+        "answer": 3,
+        "explain": "逗號後補充說明 adviser，且需要主格 who。"
+      },
+      {
+        "id": "q8",
+        "type": "詞彙",
+        "word": "moratorium",
+        "q": "A temporary official pause on payments is best described as a ____.",
+        "options": [
+          "concession",
+          "mandate",
+          "moratorium",
+          "transaction"
+        ],
+        "answer": 2,
+        "explain": "moratorium = 官方暫停措施。"
+      },
+      {
+        "id": "q9",
+        "type": "閱讀",
+        "word": "authenticity",
+        "q": "Why did Susie question the certificate's authenticity in the story?",
+        "options": [
+          "It was written in a foreign language.",
+          "It was apparently issued by the company's own subsidiary.",
+          "It contained no company name.",
+          "The cabinet had already ratified it."
+        ],
+        "answer": 1,
+        "explain": "證書由聲稱受益的公司自身子公司發出。"
+      },
+      {
+        "id": "q10",
+        "type": "同義改寫",
+        "word": "oversight",
+        "q": "Independent oversight would help safeguard the estate. What is the role of oversight?",
+        "options": [
+          "To monitor decisions independently.",
+          "To transfer ownership automatically.",
+          "To exempt all parties from tax.",
+          "To eliminate the need for evidence."
+        ],
+        "answer": 0,
+        "explain": "oversight = supervision，監督。"
+      },
+      {
+        "id": "q11",
+        "type": "詞彙",
+        "word": "sanction",
+        "q": "A restriction imposed to penalise an organisation is a ____.",
+        "options": [
+          "privilege",
+          "guarantee",
+          "sanction",
+          "refund"
+        ],
+        "answer": 2,
+        "explain": "sanction 在此是制裁。"
+      },
+      {
+        "id": "q12",
+        "type": "閱讀",
+        "word": "successor",
+        "q": "What detail made the succession clause especially suspicious?",
+        "options": [
+          "The milkman had resigned.",
+          "The company's lawyer had moved abroad.",
+          "The estate had already been sold.",
+          "The sealed envelope contained a photograph of John."
+        ],
+        "answer": 3,
+        "explain": "照片暗示 John 與繼任安排有關。"
+      }
+    ]
+  },
+  {
+    "id": "experiment-02",
+    "series": "THE EXPERIMENT",
+    "episode": "EP.02",
+    "title": "The Memory That Hadn't Happened Yet",
+    "tracks": [
+      "IELTS",
+      "TOEFL",
+      "TOEIC"
+    ],
+    "article": "Evelyn placed the envelope under a desk lamp. The date was tomorrow, but the handwriting was unmistakable. She asked her assistant, Daniel, to document the provenance of the note and conduct a preliminary examination of the ink.\n\nDaniel proposed a hypothesis: someone had forged the note to induce paranoia. Evelyn considered this plausible but insisted on collecting empirical data rather than relying on intuition. A credible explanation would require independent corroboration.\n\nThe laboratory's equipment was subjected to a comprehensive inspection. A technician recalibrated the cameras and tested their sensitivity to electromagnetic interference. The tests revealed no fault. More troubling was the timestamp on the missing footage: it corresponded precisely to a period during which the server had recorded unusually high latency.\n\n“We need to isolate the variables,” Evelyn said. “If we alter several conditions simultaneously, we won't know which one is responsible.”\n\nThey designed a controlled procedure to minimise bias. Participants were assigned to separate rooms, and the researchers introduced a neutral stimulus. Each participant was asked to describe any recollection of the unidentified woman without prompting. Daniel transcribed the responses, taking care to preserve the original wording.\n\n---\n\nThe results were astonishing. Several participants independently mentioned an identical phrase: “The window was open.”\n\nThere were no windows in the laboratory.\n\nEvelyn reviewed the methodology. Had the interviews inadvertently contaminated the participants' memories? Had the researchers introduced an unintended cue? She examined the transcripts to detect patterns of convergence and divergence. Some accounts showed remarkable coherence, whereas others contained inconsistencies that suggested ordinary memory distortion.\n\nDaniel suggested a statistical model to quantify the variability. Evelyn cautioned that statistical significance did not guarantee practical relevance. The sample was too limited to justify extrapolation to the wider population. Furthermore, the participants' accounts were susceptible to suggestion, and the observations were not necessarily independent.\n\nThe ethics committee expressed concern about potential adverse effects. It imposed a temporary restriction on further recruitment and requested an explicit disclosure of the study's risks. Evelyn acknowledged the need for precaution, particularly because the participants might experience distress.\n\n---\n\nThat evening, Daniel noticed an irregular pattern in the server logs. The system appeared to have generated a record of an interview that had not yet taken place. The file contained a detailed narrative of events scheduled for the following morning.\n\nHe hesitated to open it. Evelyn instructed him to preserve its metadata and establish a chain of custody. Any subsequent modification could compromise the evidential value of the file.\n\nThe document described a confrontation between Evelyn and an unknown researcher. It predicted that the researcher would present a photograph as proof of the woman's existence. The accuracy of the prediction could not be verified until tomorrow.\n\n“Suppose the record is genuine,” Daniel said. “What are the implications?”\n\n“We don't know,” Evelyn replied. “First we must distinguish between prediction and observation.”\n\nThey agreed to keep the document confidential. But the next paragraph contained an unexpected instruction:\n\nDo not disclose the contents of this file to Evelyn.\n\nDaniel turned towards her.\n\n“Have you read this before?”\n\nEvelyn stared at the screen. For the first time that day, she had no answer.",
+    "summary": [
+      "Evelyn 與 Daniel 追查來自明天的手寫紙條，檢查設備與實驗程序。",
+      "受試者不約而同提到不存在的窗戶，研究團隊必須排除偏誤、暗示與資料污染。",
+      "伺服器出現尚未發生的訪談紀錄，而且要求不得讓 Evelyn 得知內容。"
+    ],
+    "phrases": [
+      [
+        "rely on",
+        "依賴",
+        "Researchers should not rely on intuition alone."
+      ],
+      [
+        "take care to",
+        "留意、謹慎地做",
+        "Daniel took care to preserve the wording."
+      ],
+      [
+        "be subjected to",
+        "接受、受到",
+        "The equipment was subjected to inspection."
+      ],
+      [
+        "give rise to",
+        "引發",
+        "Misleading cues can give rise to inaccurate memories."
+      ],
+      [
+        "distinguish between",
+        "區分",
+        "Distinguish between prediction and observation."
+      ],
+      [
+        "chain of custody",
+        "證物保管鏈",
+        "Investigators documented the chain of custody."
+      ],
+      [
+        "in the absence of",
+        "在缺乏……的情況下",
+        "In the absence of evidence, the claim remained unverified."
+      ],
+      [
+        "draw a conclusion",
+        "得出結論",
+        "It is too early to draw a conclusion."
+      ]
+    ],
+    "grammar": [
+      {
+        "id": "gr:exp02-rather",
+        "title": "rather than：對照兩種做法",
+        "rule": "rather than 表示而不是；宜保持兩側結構平行。",
+        "example": "She insisted on collecting empirical data rather than relying on intuition.",
+        "note": "collecting 與 relying 都是 V-ing。"
+      },
+      {
+        "id": "gr:exp02-whereas",
+        "title": "whereas 對比子句",
+        "rule": "whereas 連接兩個有對比關係的完整子句。",
+        "example": "Some accounts showed coherence, whereas others contained inconsistencies.",
+        "note": "外刊與 IELTS Task 1 常用於描述差異。"
+      },
+      {
+        "id": "gr:exp02-past-perfect",
+        "title": "過去完成式：較早的過去",
+        "rule": "had + p.p. 可表示在另一個過去時間點之前發生的動作。",
+        "example": "The file described an interview that had not yet taken place.",
+        "note": "此處尚未發生相對於發現檔案的過去時間點。"
+      }
+    ],
+    "schemaVersion": "2.0",
+    "kind": "cinema",
+    "words": [
+      {
+        "word": "provenance",
+        "pos": "n.",
+        "en": "where something came from and its history",
+        "zh": "來源、流傳紀錄",
+        "coll": "document provenance",
+        "example": "She asked her assistant, Daniel, to document the provenance of the note and conduct a preliminary examination of the ink.",
+        "forms": []
+      },
+      {
+        "word": "hypothesis",
+        "pos": "n.",
+        "en": "a testable proposed explanation",
+        "zh": "假說",
+        "coll": "test a hypothesis",
+        "example": "Daniel proposed a hypothesis: someone had forged the note to induce paranoia.",
+        "forms": []
+      },
+      {
+        "word": "induce",
+        "pos": "v.",
+        "en": "cause something to happen",
+        "zh": "誘發、引起",
+        "coll": "induce anxiety",
+        "example": "Daniel proposed a hypothesis: someone had forged the note to induce paranoia.",
+        "forms": []
+      },
+      {
+        "word": "paranoia",
+        "pos": "n.",
+        "en": "extreme unreasonable suspicion",
+        "zh": "偏執、多疑",
+        "coll": "induce paranoia",
+        "example": "Daniel proposed a hypothesis: someone had forged the note to induce paranoia.",
+        "forms": []
+      },
+      {
+        "word": "plausible",
+        "pos": "adj.",
+        "en": "seeming reasonable or possible",
+        "zh": "看似合理的",
+        "coll": "plausible explanation",
+        "example": "Evelyn considered this plausible but insisted on collecting empirical data rather than relying on intuition.",
+        "forms": []
+      },
+      {
+        "word": "empirical",
+        "pos": "adj.",
+        "en": "based on observation or experiment",
+        "zh": "實證的",
+        "coll": "empirical data",
+        "example": "Evelyn considered this plausible but insisted on collecting empirical data rather than relying on intuition.",
+        "forms": []
+      },
+      {
+        "word": "intuition",
+        "pos": "n.",
+        "en": "understanding without conscious reasoning",
+        "zh": "直覺",
+        "coll": "rely on intuition",
+        "example": "Evelyn considered this plausible but insisted on collecting empirical data rather than relying on intuition.",
+        "forms": []
+      },
+      {
+        "word": "corroboration",
+        "pos": "n.",
+        "en": "additional evidence confirming a claim",
+        "zh": "佐證",
+        "coll": "independent corroboration",
+        "example": "A credible explanation would require independent corroboration.",
+        "forms": []
+      },
+      {
+        "word": "comprehensive",
+        "pos": "adj.",
+        "en": "covering all important aspects",
+        "zh": "全面的",
+        "coll": "comprehensive inspection",
+        "example": "The laboratory's equipment was subjected to a comprehensive inspection.",
+        "forms": []
+      },
+      {
+        "word": "recalibrate",
+        "pos": "v.",
+        "en": "adjust a measuring instrument again",
+        "zh": "重新校準",
+        "coll": "recalibrate equipment",
+        "example": "A technician recalibrated the cameras and tested their sensitivity to electromagnetic interference.",
+        "forms": []
+      },
+      {
+        "word": "sensitivity",
+        "pos": "n.",
+        "en": "ability to detect or respond to changes",
+        "zh": "敏感度",
+        "coll": "sensitivity to interference",
+        "example": "A technician recalibrated the cameras and tested their sensitivity to electromagnetic interference.",
+        "forms": []
+      },
+      {
+        "word": "electromagnetic",
+        "pos": "adj.",
+        "en": "relating to electric and magnetic fields",
+        "zh": "電磁的",
+        "coll": "electromagnetic interference",
+        "example": "A technician recalibrated the cameras and tested their sensitivity to electromagnetic interference.",
+        "forms": []
+      },
+      {
+        "word": "timestamp",
+        "pos": "n.",
+        "en": "a recorded time of an event",
+        "zh": "時間戳記",
+        "coll": "check the timestamp",
+        "example": "More troubling was the timestamp on the missing footage: it corresponded precisely to a period during which the server had recorded unusually high latency.",
+        "forms": []
+      },
+      {
+        "word": "latency",
+        "pos": "n.",
+        "en": "delay before a response",
+        "zh": "延遲",
+        "coll": "high latency",
+        "example": "More troubling was the timestamp on the missing footage: it corresponded precisely to a period during which the server had recorded unusually high latency.",
+        "forms": []
+      },
+      {
+        "word": "isolate",
+        "pos": "v.",
+        "en": "separate from other things",
+        "zh": "隔離、單獨控制",
+        "coll": "isolate variables",
+        "example": "“We need to isolate the variables,” Evelyn said.",
+        "forms": []
+      },
+      {
+        "word": "simultaneously",
+        "pos": "adv.",
+        "en": "at the same time",
+        "zh": "同時地",
+        "coll": "occur simultaneously",
+        "example": "“If we alter several conditions simultaneously, we won't know which one is responsible.",
+        "forms": []
+      },
+      {
+        "word": "minimise",
+        "pos": "v.",
+        "en": "reduce as much as possible",
+        "zh": "最小化、盡量減少",
+        "coll": "minimise bias",
+        "example": "” They designed a controlled procedure to minimise bias.",
+        "forms": []
+      },
+      {
+        "word": "bias",
+        "pos": "n.",
+        "en": "systematic unfair influence or error",
+        "zh": "偏誤、偏見",
+        "coll": "measurement bias",
+        "example": "” They designed a controlled procedure to minimise bias.",
+        "forms": []
+      },
+      {
+        "word": "stimulus",
+        "pos": "n.",
+        "en": "something that causes a response",
+        "zh": "刺激物",
+        "coll": "neutral stimulus",
+        "example": "Participants were assigned to separate rooms, and the researchers introduced a neutral stimulus.",
+        "forms": []
+      },
+      {
+        "word": "prompting",
+        "pos": "n.",
+        "en": "providing cues or hints",
+        "zh": "提示、引導",
+        "coll": "without prompting",
+        "example": "Each participant was asked to describe any recollection of the unidentified woman without prompting.",
+        "forms": []
+      },
+      {
+        "word": "transcribe",
+        "pos": "v.",
+        "en": "write down spoken words",
+        "zh": "轉錄、謄寫",
+        "coll": "transcribe interviews",
+        "example": "Daniel transcribed the responses, taking care to preserve the original wording.",
+        "forms": []
+      },
+      {
+        "word": "methodology",
+        "pos": "n.",
+        "en": "the system of methods used in research",
+        "zh": "研究方法體系",
+        "coll": "review methodology",
+        "example": "Evelyn reviewed the methodology.",
+        "forms": []
+      },
+      {
+        "word": "inadvertently",
+        "pos": "adv.",
+        "en": "without intending to",
+        "zh": "無意中",
+        "coll": "inadvertently influence",
+        "example": "Had the interviews inadvertently contaminated the participants' memories?",
+        "forms": []
+      },
+      {
+        "word": "contaminate",
+        "pos": "v.",
+        "en": "make impure or compromise validity",
+        "zh": "污染",
+        "coll": "contaminate data",
+        "example": "Had the interviews inadvertently contaminated the participants' memories?",
+        "forms": []
+      },
+      {
+        "word": "cue",
+        "pos": "n./v.",
+        "en": "a signal or hint; give a signal",
+        "zh": "線索、提示",
+        "coll": "unintended cue",
+        "example": "Had the researchers introduced an unintended cue?",
+        "forms": []
+      },
+      {
+        "word": "convergence",
+        "pos": "n.",
+        "en": "movement towards agreement or similarity",
+        "zh": "趨同、匯聚",
+        "coll": "convergence of findings",
+        "example": "She examined the transcripts to detect patterns of convergence and divergence.",
+        "forms": []
+      },
+      {
+        "word": "divergence",
+        "pos": "n.",
+        "en": "movement apart or difference",
+        "zh": "分歧、分化",
+        "coll": "divergence in results",
+        "example": "She examined the transcripts to detect patterns of convergence and divergence.",
+        "forms": []
+      },
+      {
+        "word": "coherence",
+        "pos": "n.",
+        "en": "logical connection and consistency",
+        "zh": "連貫性",
+        "coll": "narrative coherence",
+        "example": "Some accounts showed remarkable coherence, whereas others contained inconsistencies that suggested ordinary memory distortion.",
+        "forms": []
+      },
+      {
+        "word": "distortion",
+        "pos": "n.",
+        "en": "a change making something inaccurate",
+        "zh": "扭曲、失真",
+        "coll": "memory distortion",
+        "example": "Some accounts showed remarkable coherence, whereas others contained inconsistencies that suggested ordinary memory distortion.",
+        "forms": []
+      },
+      {
+        "word": "quantify",
+        "pos": "v.",
+        "en": "express as a number",
+        "zh": "量化",
+        "coll": "quantify variability",
+        "example": "Daniel suggested a statistical model to quantify the variability.",
+        "forms": []
+      },
+      {
+        "word": "variability",
+        "pos": "n.",
+        "en": "the extent to which things differ",
+        "zh": "變異性",
+        "coll": "individual variability",
+        "example": "Daniel suggested a statistical model to quantify the variability.",
+        "forms": []
+      },
+      {
+        "word": "significance",
+        "pos": "n.",
+        "en": "importance or statistical evidence against a null model",
+        "zh": "重要性、統計顯著性",
+        "coll": "statistical significance",
+        "example": "Evelyn cautioned that statistical significance did not guarantee practical relevance.",
+        "forms": []
+      },
+      {
+        "word": "extrapolation",
+        "pos": "n.",
+        "en": "extending an inference beyond observed data",
+        "zh": "外推",
+        "coll": "extrapolation to a population",
+        "example": "The sample was too limited to justify extrapolation to the wider population.",
+        "forms": []
+      },
+      {
+        "word": "adverse",
+        "pos": "adj.",
+        "en": "harmful or unfavourable",
+        "zh": "不良的",
+        "coll": "adverse effects",
+        "example": "The ethics committee expressed concern about potential adverse effects.",
+        "forms": []
+      },
+      {
+        "word": "precaution",
+        "pos": "n.",
+        "en": "an action taken to prevent harm",
+        "zh": "預防措施",
+        "coll": "take precautions",
+        "example": "Evelyn acknowledged the need for precaution, particularly because the participants might experience distress.",
+        "forms": []
+      },
+      {
+        "word": "metadata",
+        "pos": "n.",
+        "en": "data describing other data",
+        "zh": "詮釋資料、後設資料",
+        "coll": "preserve metadata",
+        "example": "Evelyn instructed him to preserve its metadata and establish a chain of custody.",
+        "forms": []
+      },
+      {
+        "word": "confrontation",
+        "pos": "n.",
+        "en": "a direct conflict or meeting in opposition",
+        "zh": "對峙、衝突",
+        "coll": "avoid confrontation",
+        "example": "The document described a confrontation between Evelyn and an unknown researcher.",
+        "forms": []
+      },
+      {
+        "word": "preliminary",
+        "pos": "adj.",
+        "en": "initial; before the final stage",
+        "zh": "初步的",
+        "coll": "preliminary evidence",
+        "example": "She asked her assistant, Daniel, to document the provenance of the note and conduct a preliminary examination of the ink.",
+        "forms": []
+      },
+      {
+        "word": "susceptible",
+        "pos": "adj.",
+        "en": "easily affected",
+        "zh": "容易受到影響的",
+        "coll": "susceptible to manipulation; susceptible to pressure",
+        "example": "Furthermore, the participants' accounts were susceptible to suggestion, and the observations were not necessarily independent.",
+        "forms": []
+      },
+      {
+        "word": "subsequent",
+        "pos": "adj.",
+        "en": "happening later",
+        "zh": "隨後的",
+        "coll": "subsequent assessment",
+        "example": "Any subsequent modification could compromise the evidential value of the file.",
+        "forms": [
+          "subsequently"
+        ]
+      },
+      {
+        "word": "compromise",
+        "pos": "v./n.",
+        "en": "weaken or put at risk; a mutual agreement",
+        "zh": "危及、損害；妥協",
+        "coll": "compromise data integrity",
+        "example": "Any subsequent modification could compromise the evidential value of the file.",
+        "forms": [
+          "compromised"
+        ]
+      },
+      {
+        "word": "implication",
+        "pos": "n.",
+        "en": "possible effect or consequence",
+        "zh": "潛在影響、意涵",
+        "coll": "practical implications",
+        "example": "“What are the implications?",
+        "forms": [
+          "implications"
+        ]
+      },
+      {
+        "word": "confidential",
+        "pos": "adj.",
+        "en": "private; secret",
+        "zh": "機密的",
+        "coll": "confidential information; strictly confidential",
+        "example": "” They agreed to keep the document confidential.",
+        "forms": []
+      },
+      {
+        "word": "disclose",
+        "pos": "v.",
+        "en": "reveal; make information known",
+        "zh": "揭露、透露",
+        "coll": "disclose information; disclose details",
+        "example": "But the next paragraph contained an unexpected instruction: Do not disclose the contents of this file to Evelyn.",
+        "forms": []
+      },
+      {
+        "word": "impose",
+        "pos": "v.",
+        "en": "officially introduce or force something on someone",
+        "zh": "強制實施；徵收；施加",
+        "coll": "impose a tax on; impose a fine",
+        "example": "It imposed a temporary restriction on further recruitment and requested an explicit disclosure of the study's risks.",
+        "forms": []
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "empirical",
+        "q": "The claim should be evaluated using ____ evidence obtained through observation and experiment.",
+        "options": [
+          "provisional",
+          "empirical",
+          "diplomatic",
+          "anecdotal"
+        ],
+        "answer": 1,
+        "explain": "empirical = based on observation or experiment。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "latency",
+        "q": "The technician measured the delay between a request and the server's response, known as ____.",
+        "options": [
+          "coherence",
+          "variability",
+          "latency",
+          "sensitivity"
+        ],
+        "answer": 2,
+        "explain": "latency 是請求與回應之間的延遲。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "provenance",
+        "q": "To determine where a historical document came from, researchers investigated its ____.",
+        "options": [
+          "provenance",
+          "significance",
+          "distortion",
+          "methodology"
+        ],
+        "answer": 0,
+        "explain": "provenance = origin and history。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "Some participants recalled the event clearly, ____ others could not remember it at all.",
+        "options": [
+          "because",
+          "unless",
+          "so that",
+          "whereas"
+        ],
+        "answer": 3,
+        "explain": "whereas 表對比兩組受試者。"
+      },
+      {
+        "id": "q5",
+        "type": "詞彙",
+        "word": "inadvertently",
+        "q": "The assistant ____ revealed the answer while reading the instructions; it was not intentional.",
+        "options": [
+          "simultaneously",
+          "inadvertently",
+          "explicitly",
+          "randomly"
+        ],
+        "answer": 1,
+        "explain": "inadvertently = unintentionally。"
+      },
+      {
+        "id": "q6",
+        "type": "同義改寫",
+        "word": "quantify",
+        "q": "Researchers attempted to quantify the effect. What did they try to do?",
+        "options": [
+          "Ignore its magnitude.",
+          "Explain its origin only.",
+          "Measure it numerically.",
+          "Remove it from the experiment."
+        ],
+        "answer": 2,
+        "explain": "quantify = express or measure as a number。"
+      },
+      {
+        "id": "q7",
+        "type": "詞彙",
+        "word": "extrapolation",
+        "q": "Drawing conclusions about the entire population from an unusually small sample requires cautious ____.",
+        "options": [
+          "transcription",
+          "calibration",
+          "contamination",
+          "extrapolation"
+        ],
+        "answer": 3,
+        "explain": "extrapolation 是將推論延伸到觀察資料之外。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "stimulus",
+        "q": "Why were the participants asked to respond without prompting?",
+        "options": [
+          "To reduce the risk that researchers would influence their memories.",
+          "To shorten the server's response time.",
+          "To make the sample larger.",
+          "To hide the purpose of the equipment inspection."
+        ],
+        "answer": 0,
+        "explain": "避免引導受試者回憶，降低暗示偏誤。"
+      },
+      {
+        "id": "q9",
+        "type": "詞彙",
+        "word": "adverse",
+        "q": "The committee suspended recruitment because the procedure might cause ____ psychological effects.",
+        "options": [
+          "neutral",
+          "adverse",
+          "empirical",
+          "provisional"
+        ],
+        "answer": 1,
+        "explain": "adverse = harmful or unfavourable。"
+      },
+      {
+        "id": "q10",
+        "type": "片語",
+        "word": "",
+        "q": "Researchers preserved the original file and documented who handled it to maintain the ____.",
+        "options": [
+          "random allocation",
+          "statistical model",
+          "chain of custody",
+          "control group"
+        ],
+        "answer": 2,
+        "explain": "chain of custody = 證物保管鏈，記錄保管與移轉。"
+      },
+      {
+        "id": "q11",
+        "type": "同義改寫",
+        "word": "corroboration",
+        "q": "The claim requires independent corroboration. Which statement has the closest meaning?",
+        "options": [
+          "It must be accepted on intuition.",
+          "It must be removed from the record.",
+          "It needs to be rewritten.",
+          "It needs separate evidence that supports it."
+        ],
+        "answer": 3,
+        "explain": "corroboration = additional supporting evidence。"
+      },
+      {
+        "id": "q12",
+        "type": "閱讀",
+        "word": "metadata",
+        "q": "What made the new server record particularly unsettling?",
+        "options": [
+          "It documented an interview that had not happened yet.",
+          "It contained no timestamp whatsoever.",
+          "It had already been published in a journal.",
+          "It described an unrelated experiment."
+        ],
+        "answer": 0,
+        "explain": "紀錄描述尚未發生的訪談。"
+      }
+    ]
   }
 ];
