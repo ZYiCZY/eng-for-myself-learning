@@ -7171,7 +7171,9 @@ export const SEED_LESSONS = [
         "zh": "出資、貢獻",
         "coll": "capital contribution",
         "example": "The initial shareholders would receive equity in return for their contributions.",
-        "forms": []
+        "forms": [
+          "contributions"
+        ]
       },
       {
         "word": "stipulate",
@@ -7180,7 +7182,9 @@ export const SEED_LESSONS = [
         "zh": "明文規定",
         "coll": "stipulate conditions",
         "example": "Yet the document stipulated that Freddy would retain voting rights regardless of his actual stake.",
-        "forms": []
+        "forms": [
+          "stipulated"
+        ]
       },
       {
         "word": "stake",
@@ -7315,7 +7319,9 @@ export const SEED_LESSONS = [
         "zh": "里程碑",
         "coll": "reach a milestone",
         "example": "Their funding would be conditional on several milestones.",
-        "forms": []
+        "forms": [
+          "milestones"
+        ]
       },
       {
         "word": "commemorative",
@@ -7468,7 +7474,9 @@ export const SEED_LESSONS = [
         "zh": "放棄",
         "coll": "relinquish control",
         "example": "The solicitor advised Eddie to reject the arrangement unless the investors relinquished their right to nominate a new director.",
-        "forms": []
+        "forms": [
+          "relinquished"
+        ]
       },
       {
         "word": "endorsement",
@@ -7848,7 +7856,9 @@ export const SEED_LESSONS = [
         "zh": "施行、執行",
         "coll": "administer a test",
         "example": "She administered a series of tasks designed to measure recognition, spatial orientation and temporal awareness.",
-        "forms": []
+        "forms": [
+          "administered"
+        ]
       },
       {
         "word": "recognition",
@@ -7920,7 +7930,9 @@ export const SEED_LESSONS = [
         "zh": "敘事",
         "coll": "autobiographical narrative",
         "example": "She recommended examining autobiographical narratives, not treating confidence as a proxy for accuracy.",
-        "forms": []
+        "forms": [
+          "narratives"
+        ]
       },
       {
         "word": "meticulous",
@@ -7956,7 +7968,9 @@ export const SEED_LESSONS = [
         "zh": "拆除",
         "coll": "demolish a building",
         "example": "The address corresponded to a building that had been demolished before Daniel was born.",
-        "forms": []
+        "forms": [
+          "demolished"
+        ]
       },
       {
         "word": "provoke",
@@ -7965,7 +7979,9 @@ export const SEED_LESSONS = [
         "zh": "引發",
         "coll": "provoke unease",
         "example": "The discovery provoked unease.",
-        "forms": []
+        "forms": [
+          "provoked"
+        ]
       },
       {
         "word": "unease",
@@ -8001,7 +8017,9 @@ export const SEED_LESSONS = [
         "zh": "編碼",
         "coll": "encode information",
         "example": "She asked whether a future event could become encoded as a past experience.",
-        "forms": []
+        "forms": [
+          "encoded"
+        ]
       },
       {
         "word": "speculative",
@@ -8082,7 +8100,9 @@ export const SEED_LESSONS = [
         "zh": "抹除",
         "coll": "erase a file",
         "example": "Daniel asked whether the record could be erased.",
-        "forms": []
+        "forms": [
+          "erased"
+        ]
       },
       {
         "word": "discrepancy",
@@ -8353,7 +8373,9 @@ export const SEED_LESSONS = [
         "zh": "利害關係人",
         "coll": "key stakeholders",
         "example": "The institution lacks a central inventory of digital assets, and the responsibilities of individual stakeholders remain poorly defined.",
-        "forms": []
+        "forms": [
+          "stakeholders"
+        ]
       },
       {
         "word": "align",
@@ -8362,7 +8384,9 @@ export const SEED_LESSONS = [
         "zh": "對齊、使一致",
         "coll": "align objectives",
         "example": "The security director recommends a governance framework that aligns security objectives with institutional priorities.",
-        "forms": []
+        "forms": [
+          "aligns"
+        ]
       },
       {
         "word": "objective",
@@ -8371,7 +8395,9 @@ export const SEED_LESSONS = [
         "zh": "目標",
         "coll": "security objectives",
         "example": "The security director recommends a governance framework that aligns security objectives with institutional priorities.",
-        "forms": []
+        "forms": [
+          "objectives"
+        ]
       },
       {
         "word": "priority",
@@ -8380,7 +8406,9 @@ export const SEED_LESSONS = [
         "zh": "優先事項",
         "coll": "institutional priorities",
         "example": "The security director recommends a governance framework that aligns security objectives with institutional priorities.",
-        "forms": []
+        "forms": [
+          "priorities"
+        ]
       },
       {
         "word": "risk appetite",
@@ -8398,7 +8426,9 @@ export const SEED_LESSONS = [
         "zh": "依賴關係",
         "coll": "critical dependencies",
         "example": "The university establishes a risk appetite, identifies critical dependencies and assigns ownership of each major system.",
-        "forms": []
+        "forms": [
+          "dependencies"
+        ]
       },
       {
         "word": "ownership",
@@ -8416,7 +8446,9 @@ export const SEED_LESSONS = [
         "zh": "供應商",
         "coll": "software vendor",
         "example": "It also requires vendors to document their security practices before procurement.",
-        "forms": []
+        "forms": [
+          "vendors"
+        ]
       },
       {
         "word": "procurement",
@@ -8434,7 +8466,9 @@ export const SEED_LESSONS = [
         "zh": "弱點、漏洞",
         "coll": "security vulnerability",
         "example": "An assessment reveals several vulnerabilities.",
-        "forms": []
+        "forms": [
+          "vulnerabilities"
+        ]
       },
       {
         "word": "outdated",
@@ -8461,7 +8495,9 @@ export const SEED_LESSONS = [
         "zh": "權限、特權",
         "coll": "least privilege",
         "example": "Some employees use outdated software, while others possess excessive privileges.",
-        "forms": []
+        "forms": [
+          "privileges"
+        ]
       },
       {
         "word": "multifactor",
@@ -8488,7 +8524,9 @@ export const SEED_LESSONS = [
         "zh": "阻礙",
         "coll": "obstruct legitimate work",
         "example": "Its goal is to reduce exposure without obstructing legitimate academic work.",
-        "forms": []
+        "forms": [
+          "obstructing"
+        ]
       },
       {
         "word": "readiness",
@@ -8524,7 +8562,9 @@ export const SEED_LESSONS = [
         "zh": "事件",
         "coll": "security incident",
         "example": "It places greater emphasis on governance, alongside five other functions concerned with understanding risks, preventing harm, detecting problems, responding to incidents and recovering operations.",
-        "forms": []
+        "forms": [
+          "incidents"
+        ]
       },
       {
         "word": "endpoint",
@@ -8533,7 +8573,9 @@ export const SEED_LESSONS = [
         "zh": "端點",
         "coll": "affected endpoints",
         "example": "The incident response team examines the available logs, identifies affected accounts and isolates the relevant endpoints.",
-        "forms": []
+        "forms": [
+          "endpoints"
+        ]
       },
       {
         "word": "coordinate",
@@ -8542,7 +8584,9 @@ export const SEED_LESSONS = [
         "zh": "協調",
         "coll": "coordinate remediation",
         "example": "It then coordinates remediation with the service provider.",
-        "forms": []
+        "forms": [
+          "coordinates"
+        ]
       },
       {
         "word": "remediation",
@@ -8578,7 +8622,9 @@ export const SEED_LESSONS = [
         "zh": "指標",
         "coll": "security metrics",
         "example": "The team recommends an escalation procedure and a reporting dashboard that translates technical metrics into business consequences.",
-        "forms": []
+        "forms": [
+          "metrics"
+        ]
       },
       {
         "word": "restoration",
@@ -8596,7 +8642,9 @@ export const SEED_LESSONS = [
         "zh": "備份",
         "coll": "verified backup",
         "example": "The recovery plan includes restoration from verified backups and a post-incident review.",
-        "forms": []
+        "forms": [
+          "backups"
+        ]
       },
       {
         "word": "failover",
@@ -8677,7 +8725,9 @@ export const SEED_LESSONS = [
         "zh": "隔離、單獨控制",
         "coll": "isolate variables",
         "example": "The incident response team examines the available logs, identifies affected accounts and isolates the relevant endpoints.",
-        "forms": []
+        "forms": [
+          "isolates"
+        ]
       },
       {
         "word": "integrity",
@@ -8935,7 +8985,9 @@ export const SEED_LESSONS = [
         "zh": "丟棄",
         "coll": "discard materials",
         "example": "Officials discover that a considerable proportion of discarded materials could be recovered, repaired or reused.",
-        "forms": []
+        "forms": [
+          "discarded"
+        ]
       },
       {
         "word": "recover",
@@ -8944,7 +8996,9 @@ export const SEED_LESSONS = [
         "zh": "回收、復原",
         "coll": "recover materials",
         "example": "Officials discover that a considerable proportion of discarded materials could be recovered, repaired or reused.",
-        "forms": []
+        "forms": [
+          "recovered"
+        ]
       },
       {
         "word": "reuse",
@@ -8953,7 +9007,9 @@ export const SEED_LESSONS = [
         "zh": "再利用",
         "coll": "repair and reuse",
         "example": "Officials discover that a considerable proportion of discarded materials could be recovered, repaired or reused.",
-        "forms": []
+        "forms": [
+          "reused"
+        ]
       },
       {
         "word": "linear",
@@ -9070,7 +9126,9 @@ export const SEED_LESSONS = [
         "zh": "製造商",
         "coll": "product manufacturers",
         "example": "Manufacturers could improve durability and repairability, reducing the volume of waste created by premature replacement.",
-        "forms": []
+        "forms": [
+          "manufacturers"
+        ]
       },
       {
         "word": "externality",
@@ -9079,7 +9137,9 @@ export const SEED_LESSONS = [
         "zh": "外部性",
         "coll": "environmental externalities",
         "example": "A complete cost assessment must include externalities, such as pollution, health impacts and the environmental degradation caused by poorly managed waste.",
-        "forms": []
+        "forms": [
+          "externalities"
+        ]
       },
       {
         "word": "pollution",
@@ -9115,7 +9175,9 @@ export const SEED_LESSONS = [
         "zh": "家戶",
         "coll": "low-income households",
         "example": "A flat waste fee may place a disproportionate burden on low-income households.",
-        "forms": []
+        "forms": [
+          "households"
+        ]
       },
       {
         "word": "progressive",
@@ -9160,7 +9222,9 @@ export const SEED_LESSONS = [
         "zh": "數量",
         "coll": "large quantities",
         "example": "The recycling rate is useful but insufficient: a city could recycle more while generating even greater quantities of waste.",
-        "forms": []
+        "forms": [
+          "quantities"
+        ]
       },
       {
         "word": "per-capita",
@@ -9523,7 +9587,9 @@ export const SEED_LESSONS = [
         "zh": "核對、對帳",
         "coll": "reconcile payments",
         "example": "A shipment may arrive before the payment has been reconciled.",
-        "forms": []
+        "forms": [
+          "reconciled"
+        ]
       },
       {
         "word": "conversely",
@@ -9577,7 +9643,9 @@ export const SEED_LESSONS = [
         "zh": "觸發",
         "coll": "trigger a transfer",
         "example": "Who bears liability if a software defect triggers a premature transfer?",
-        "forms": []
+        "forms": [
+          "triggers"
+        ]
       },
       {
         "word": "defect",
@@ -9685,7 +9753,9 @@ export const SEED_LESSONS = [
         "zh": "準備金、儲備",
         "coll": "central bank reserves",
         "example": "The team discusses the role of reserves and supervision.",
-        "forms": []
+        "forms": [
+          "reserves"
+        ]
       },
       {
         "word": "supervision",
@@ -9712,7 +9782,9 @@ export const SEED_LESSONS = [
         "zh": "制度、體制",
         "coll": "legal regime",
         "example": "For international payments, differences in legal regimes, compliance requirements and operating hours may create additional friction.",
-        "forms": []
+        "forms": [
+          "regimes"
+        ]
       },
       {
         "word": "friction",
@@ -9760,13 +9832,15 @@ export const SEED_LESSONS = [
         "forms": []
       },
       {
-        "word": "safeguards",
-        "pos": "n.",
-        "en": "measures protecting against harm",
-        "zh": "防護措施",
-        "coll": "appropriate safeguards",
+        "word": "safeguard",
+        "pos": "v./n.",
+        "en": "protect from harm; a protection",
+        "zh": "保障、防護措施",
+        "coll": "appropriate safeguards; safeguard trust",
         "example": "Its proposal includes a unified ledger bringing different forms of tokenised money into a common environment, with appropriate safeguards.",
-        "forms": []
+        "forms": [
+          "safeguards"
+        ]
       },
       {
         "word": "ledger",
@@ -9786,7 +9860,9 @@ export const SEED_LESSONS = [
         "zh": "交易",
         "coll": "financial transaction",
         "example": "The transaction would involve tokenisation, the representation of money or assets as digital tokens.",
-        "forms": []
+        "forms": [
+          "transactions"
+        ]
       },
       {
         "word": "liability",
@@ -9824,9 +9900,10 @@ export const SEED_LESSONS = [
         "en": "gradually weaken",
         "zh": "逐漸削弱",
         "coll": "undermine confidence",
-        "example": "Unfair criticism can undermine confidence.",
+        "example": "It is to establish whether a particular design offers measurable improvements without undermining trust.",
         "forms": [
-          "undermined"
+          "undermined",
+          "undermining"
         ]
       }
     ],
@@ -10030,7 +10107,9 @@ export const SEED_LESSONS = [
         "zh": "零件、組件",
         "coll": "electronic component",
         "example": "The problem is a component costing less than a cup of coffee.",
-        "forms": []
+        "forms": [
+          "components"
+        ]
       },
       {
         "word": "sole",
@@ -10057,7 +10136,9 @@ export const SEED_LESSONS = [
         "zh": "延後",
         "coll": "postpone shipment",
         "example": "Its sole supplier has experienced a disruption, and shipments have been postponed indefinitely.",
-        "forms": []
+        "forms": [
+          "postponed"
+        ]
       },
       {
         "word": "indefinitely",
@@ -10093,7 +10174,9 @@ export const SEED_LESSONS = [
         "zh": "持有成本",
         "coll": "reduce holding costs",
         "example": "A lean inventory policy had reduced holding costs and improved working capital.",
-        "forms": []
+        "forms": [
+          "holding costs"
+        ]
       },
       {
         "word": "working capital",
@@ -10183,7 +10266,9 @@ export const SEED_LESSONS = [
         "zh": "前置時間、交期",
         "coll": "reduce lead time",
         "example": "Management orders a review of lead times, replenishment schedules and demand forecasts.",
-        "forms": []
+        "forms": [
+          "lead times"
+        ]
       },
       {
         "word": "replenishment",
@@ -10246,7 +10331,9 @@ export const SEED_LESSONS = [
         "zh": "積壓",
         "coll": "order backlog",
         "example": "Suppliers would report capacity constraints, order backlogs and estimated arrival times.",
-        "forms": []
+        "forms": [
+          "backlogs"
+        ]
       },
       {
         "word": "alert",
@@ -10255,7 +10342,9 @@ export const SEED_LESSONS = [
         "zh": "警示",
         "coll": "real-time alerts",
         "example": "The manufacturer could update its production schedule in response to real-time alerts rather than rely on outdated spreadsheets.",
-        "forms": []
+        "forms": [
+          "alerts"
+        ]
       },
       {
         "word": "spreadsheet",
@@ -10264,7 +10353,9 @@ export const SEED_LESSONS = [
         "zh": "試算表",
         "coll": "update a spreadsheet",
         "example": "The manufacturer could update its production schedule in response to real-time alerts rather than rely on outdated spreadsheets.",
-        "forms": []
+        "forms": [
+          "spreadsheets"
+        ]
       },
       {
         "word": "bargaining",
@@ -10309,7 +10400,9 @@ export const SEED_LESSONS = [
         "zh": "門檻、臨界值",
         "coll": "reorder threshold",
         "example": "The firm may establish reorder thresholds for critical components, while using more flexible arrangements for items that are easy to replace.",
-        "forms": []
+        "forms": [
+          "thresholds"
+        ]
       },
       {
         "word": "punctuality",
@@ -10416,8 +10509,10 @@ export const SEED_LESSONS = [
         "en": "reveal; make information known",
         "zh": "揭露、透露",
         "coll": "disclose information; disclose details",
-        "example": "But the next paragraph contained an unexpected instruction: Do not disclose the contents of this file to Evelyn.",
-        "forms": []
+        "example": "Suppliers fear that disclosing commercially sensitive information could weaken their bargaining position.",
+        "forms": [
+          "disclosing"
+        ]
       }
     ],
     "grammar": [
@@ -10646,7 +10741,7 @@ export const SEED_LESSONS = [
         "en": "an imitation of a process using a model",
         "zh": "模擬",
         "coll": "simulation environment",
-        "example": "Original simulated technology feature.",
+        "example": "The engineering team integrates sensor readings into a simulation environment.",
         "forms": []
       },
       {
@@ -10692,7 +10787,9 @@ export const SEED_LESSONS = [
         "zh": "覆寫、凌駕",
         "coll": "override an alert",
         "example": "The production supervisor overrides the alert, arguing that an unnecessary shutdown would jeopardise the delivery schedule.",
-        "forms": []
+        "forms": [
+          "overrides"
+        ]
       },
       {
         "word": "shutdown",
@@ -10746,7 +10843,9 @@ export const SEED_LESSONS = [
         "zh": "漂移",
         "coll": "sensor drift",
         "example": "A sensor has drifted out of calibration.",
-        "forms": []
+        "forms": [
+          "drifted"
+        ]
       },
       {
         "word": "calibration",
@@ -10827,7 +10926,9 @@ export const SEED_LESSONS = [
         "zh": "介面",
         "coll": "software interface",
         "example": "They discover that several applications rely on proprietary interfaces that lack consistent documentation.",
-        "forms": []
+        "forms": [
+          "interfaces"
+        ]
       },
       {
         "word": "standardised",
@@ -10845,7 +10946,9 @@ export const SEED_LESSONS = [
         "zh": "限制條件",
         "coll": "predefined constraints",
         "example": "Every incoming measurement must meet predefined constraints.",
-        "forms": []
+        "forms": [
+          "constraints"
+        ]
       },
       {
         "word": "outlier",
@@ -10854,7 +10957,9 @@ export const SEED_LESSONS = [
         "zh": "離群值",
         "coll": "flag outliers",
         "example": "Outliers are flagged rather than automatically discarded, because unusual observations might represent a genuine fault instead of a sensor error.",
-        "forms": []
+        "forms": [
+          "outliers"
+        ]
       },
       {
         "word": "flag",
@@ -10944,7 +11049,9 @@ export const SEED_LESSONS = [
         "zh": "誤報",
         "coll": "frequency of false alarms",
         "example": "It measures downtime, defect rates, maintenance expenditure and the frequency of false alarms.",
-        "forms": []
+        "forms": [
+          "false alarms"
+        ]
       },
       {
         "word": "discrepancy",
@@ -11228,7 +11335,9 @@ export const SEED_LESSONS = [
         "zh": "適應、調整",
         "coll": "adapt difficulty",
         "example": "The prototype adapts the difficulty of each exercise.",
-        "forms": []
+        "forms": [
+          "adapts"
+        ]
       },
       {
         "word": "algorithm",
@@ -11300,7 +11409,9 @@ export const SEED_LESSONS = [
         "zh": "成效評量指標",
         "coll": "specify outcome measures",
         "example": "They specify outcome measures before data collection, including task completion, self-reported confidence and independent measures of everyday functioning.",
-        "forms": []
+        "forms": [
+          "outcome measures"
+        ]
       },
       {
         "word": "self-reported",
@@ -11363,7 +11474,9 @@ export const SEED_LESSONS = [
         "zh": "標準",
         "coll": "eligibility criteria",
         "example": "The lesson examines eligibility criteria.",
-        "forms": []
+        "forms": [
+          "criteria"
+        ]
       },
       {
         "word": "adaptive",
@@ -11524,7 +11637,7 @@ export const SEED_LESSONS = [
         "en": "mental processes involved in thinking and knowing",
         "zh": "認知",
         "coll": "human cognition",
-        "example": "The study examines human cognition.",
+        "example": "Improved in-game scores might reflect familiarity with the interface rather than a genuine change in cognitive ability.",
         "forms": [
           "cognitive"
         ]
