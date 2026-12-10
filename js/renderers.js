@@ -1,5 +1,5 @@
-import { LEVEL_LABELS } from './store.js';
-import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js';
+import { LEVEL_LABELS } from './store.js?v=20261210-pack18';
+import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261210-pack18';
 
 export const esc = s =>
   String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -21,6 +21,11 @@ export const NAV_ITEMS = [
   { id: 'analytics', label: 'Analytics 分析', mobile: false, short: '分析' },
   { id: 'data', label: '資料與匯入', mobile: true, short: '匯入' }
 ];
+
+// LAB is stored as cinema for Schema v2.0 compatibility, but belongs in Press.
+export const isLabReading = l => /^LAB-/i.test(l.episode || '') || /^press-lab-/i.test(l.id || '');
+export const isPressReading = l => l.kind === 'press' || isLabReading(l);
+const byEpisode = (a,b) => String(a.episode || a.id).localeCompare(String(b.episode || b.id), undefined, { numeric: true });
 
 export function renderLevelButtons(word, state, { isDelayedReview = false } = {}) {
   return `<div class="row" role="group" aria-label="熟練度評級">
@@ -68,8 +73,8 @@ export function renderHome(store) {
   const verifiedCorrect = progress.attempts.filter(a => a.correct).length;
   const verifiedRate = verifiedAttempts ? `${Math.round((verifiedCorrect / verifiedAttempts) * 100)}%` : '尚無作答';
   const seenCount = vocab.filter(v => v.state.seen).length;
-  const cinemaLessons = curriculum.lessons.filter(l => l.kind !== 'press');
-  const pressLessons = curriculum.lessons.filter(l => l.kind === 'press');
+  const cinemaLessons = curriculum.lessons.filter(l => !isPressReading(l));
+  const pressLessons = curriculum.lessons.filter(isPressReading);
   const pendingUnverified = progress.unverifiedNotes.filter(n => n.status === 'unverified');
 
   return `
@@ -79,7 +84,7 @@ export function renderHome(store) {
       <h1>${esc(active.title)}</h1>
       <p>以劇集與外刊語境累積高頻字彙、片語與文法，搭配單題即時解析與間隔複習。教材庫與個人紀錄完全分離，零外部 AI 金鑰依賴。</p>
       <div class="row">
-        <button type="button" class="btn primary" data-open-lesson="${esc(active.id)}" data-target-view="${active.kind === 'press' ? 'press' : 'cinema'}">繼續閱讀 ${esc(active.episode || '')} →</button>
+        <button type="button" class="btn primary" data-open-lesson="${esc(active.id)}" data-target-view="${isPressReading(active) ? 'press' : 'cinema'}">繼續閱讀 ${esc(active.episode || '')} →</button>
         <button type="button" class="btn ghost" data-nav="exam">進入 Exam Centre</button>
         <button type="button" class="btn ghost" data-nav="data">匯入新集數 / 題目</button>
       </div>
@@ -158,12 +163,12 @@ export function renderHome(store) {
           return `<div class="list-row row between">
             <div>
               <div class="row">
-                <span class="tag ${l.kind === 'press' ? 'warn' : ''}">${esc(l.episode || l.id)}</span>
+                <span class="tag ${isPressReading(l) ? 'warn' : ''}">${esc(l.episode || l.id)}</span>
                 <strong>${esc(l.title)}</strong>
               </div>
               <div class="small muted mt-sm">${split.fresh.length} 新詞 · ${split.review.length} 複習詞 · ${l.phrases.length} 片語 · ${l.grammar.length} 文法 · ${l.quiz.length} 題 · ${rd?.done ? '已完成閱讀' : `自評 ${rd?.understanding ?? '—'}%`}</div>
             </div>
-            <button type="button" class="btn sm" data-open-lesson="${esc(l.id)}" data-target-view="${l.kind === 'press' ? 'press' : 'cinema'}">開啟</button>
+            <button type="button" class="btn sm" data-open-lesson="${esc(l.id)}" data-target-view="${isPressReading(l) ? 'press' : 'cinema'}">開啟</button>
           </div>`;
         }).join('')}
       </section>
@@ -207,9 +212,10 @@ function renderReadingWorkspace(store, lesson, uiState) {
           </div>
         </div>
 
-        ${lesson.kind === 'press' && lesson.sourceUrl ? `
+        ${isLabReading(lesson) ? '<div class="callout"><strong>自編仿外刊｜非真實新聞</strong> · 人物、案例及事件為學習用虛構內容。</div>' : ''}
+        ${lesson.sourceUrl && /^https?:\/\//i.test(lesson.sourceUrl) ? `
           <div class="callout info">
-            <strong>原文來源：</strong>${esc(lesson.sourceName || '外刊')} ${lesson.publishedAt ? `(${esc(lesson.publishedAt)})` : ''} ·
+            <strong>${isLabReading(lesson) ? '延伸閱讀（非本文原文）：' : '原文來源（教材為改寫）：'}</strong>${esc(lesson.sourceName || '參考資料')} ${lesson.publishedAt ? `(${esc(lesson.publishedAt)})` : ''} ·
             <a href="${esc(lesson.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(lesson.sourceUrl)} ↗</a>
           </div>
         ` : ''}
@@ -304,7 +310,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
 }
 
 export function renderCinema(store, uiState) {
-  const lessons = store.getCurriculum().lessons.filter(l => l.kind !== 'press');
+  const lessons = store.getCurriculum().lessons.filter(l => !isPressReading(l));
   if (!lessons.length) {
     return `<section class="card empty-box"><h2>尚無劇集教材</h2><p>請前往「資料與匯入」加入劇集 JSON。</p><button type="button" class="btn primary" data-nav="data">前往匯入</button></section>`;
   }
@@ -318,7 +324,7 @@ export function renderCinema(store, uiState) {
             <div class="mt-sm" style="width:100%">
               <div class="small muted" style="margin-bottom:6px"><strong>${esc(series)}</strong></div>
               <div class="row" style="flex-wrap:wrap;gap:6px">
-                ${lessons.filter(l => (l.series || '獨立閱讀') === series).map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="cinema">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
+                ${lessons.filter(l => (l.series || '獨立閱讀') === series).sort(byEpisode).map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="cinema">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
               </div>
             </div>`).join('')}
         </div>
@@ -330,13 +336,13 @@ export function renderCinema(store, uiState) {
 }
 
 export function renderPress(store, uiState) {
-  const pressLessons = store.getCurriculum().lessons.filter(l => l.kind === 'press');
+  const pressLessons = store.getCurriculum().lessons.filter(isPressReading);
   if (!pressLessons.length) {
     return `
       <section class="card">
         <div class="eyebrow">PRESS READING ROOM</div>
         <h1>Press 外刊閱讀區</h1>
-        <p class="muted">目前尚未匯入外刊教材。本區不預置虛構文章；你可以從原本的英文教學聊天室產出含 <code>sourceUrl</code> 的外刊 JSON 後直接匯入，即可享有與 Cinema 相同的點字查詞、朗讀、文法與測驗體驗。</p>
+        <p class="muted">目前尚未匯入外刊或仿外刊教材。真實外刊可從教學聊天室產出含 <code>sourceUrl</code> 的外刊 JSON 後直接匯入，即可享有與 Cinema 相同的點字查詞、朗讀、文法與測驗體驗。</p>
         <div class="row mt-md">
           <button type="button" class="btn primary" data-act="goDataWithPressExample">載入外刊 JSON 範例並前往匯入 →</button>
           <button type="button" class="btn" data-nav="cinema">先閱讀 Cinema 劇集</button>
@@ -349,8 +355,14 @@ export function renderPress(store, uiState) {
     <div class="card">
       <div class="row between">
         <div class="row">
-          <strong class="small">已匯入外刊（${pressLessons.length}）：</strong>
-          ${pressLessons.map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="press">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
+          <strong class="small">獨立閱讀教材（${pressLessons.length}）：</strong>
+          ${[['PRESS｜真實來源改寫',pressLessons.filter(l => !isLabReading(l))],['LAB｜自編仿外刊',pressLessons.filter(isLabReading)]].map(([label,items]) => items.length ? `
+            <div class="mt-sm" style="width:100%">
+              <div class="small muted" style="margin-bottom:6px"><strong>${esc(label)}（${items.length}）</strong></div>
+              <div class="row" style="flex-wrap:wrap;gap:6px">
+                ${items.sort(byEpisode).map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="press">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
+              </div>
+            </div>` : '').join('')}
         </div>
         <button type="button" class="btn sm" data-nav="data">+ 匯入外刊</button>
       </div>
