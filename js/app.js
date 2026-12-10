@@ -1,11 +1,11 @@
-import { createStore } from './store.js?v=20261210-pack18';
+import { createStore } from './store.js?v=20261210-pack21';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
-} from './schema.js?v=20261210-pack18';
-import { speakText, stopSpeaking } from './speech.js?v=20261210-pack18';
+} from './schema.js?v=20261210-pack21';
+import { speakText, stopSpeaking } from './speech.js?v=20261210-pack21';
 import {
   NAV_ITEMS,
   renderAnalytics,
@@ -18,12 +18,14 @@ import {
   renderReview,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261210-pack18';
+} from './renderers.js?v=20261210-pack21';
 
 const store = createStore();
 
 const uiState = {
   view: 'home',
+  lessonTrack: 'all',
+  lessonTopic: 'all',
   highlight: true,
   showSummary: false,
   vocabSearch: '',
@@ -176,7 +178,7 @@ function render() {
   renderNav();
 
   const viewMap = {
-    home: () => renderHome(store),
+    home: () => renderHome(store, uiState),
     cinema: () => renderCinema(store, uiState),
     press: () => renderPress(store, uiState),
     vocab: () => renderVocab(store, uiState),
@@ -499,7 +501,15 @@ document.addEventListener('input', e => {
 
 document.addEventListener('change', async e => {
   const t = e.target;
-  if (t.id === 'dailyGoalInput') {
+  if (t.id === 'lessonTrackSelect') {
+    uiState.lessonTrack = t.value;
+    render();
+    document.getElementById('lessonTrackSelect')?.focus();
+  } else if (t.id === 'lessonTopicSelect') {
+    uiState.lessonTopic = t.value;
+    render();
+    document.getElementById('lessonTopicSelect')?.focus();
+  } else if (t.id === 'dailyGoalInput') {
     const val = Math.max(15, Math.min(80, Number(t.value) || 40));
     store.updateSettings({ dailyNewWordGoal: val });
     showToast(`每日新詞目標已更新為 ${val} 詞`);
