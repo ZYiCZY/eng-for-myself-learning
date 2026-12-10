@@ -1,10 +1,10 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261210-13';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261210-pack18';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
   normalizeWordKey,
   previewCurriculumImport
-} from './schema.js';
+} from './schema.js?v=20261210-pack18';
 
 export const CURRICULUM_KEY = 'ecu_curriculum_v2';
 export const PROGRESS_KEY = 'ecu_progress_v2';
@@ -318,6 +318,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
         }
       }
 
+      reconcileSeedDisplayMetadata();
       saveCurriculum();
       return { ok: true, preview };
     },
@@ -492,6 +493,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
           updatedAt: new Date().toISOString(),
           lessons: data.curriculum.lessons.map(normalizeLesson)
         };
+        reconcileSeedDisplayMetadata();
         saveCurriculum();
         return { ok: true, restored: 'curriculum' };
       }
@@ -507,6 +509,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
           ...data.progress,
           settings: { ...createInitialProgress().settings, ...(data.progress.settings || {}) }
         };
+        reconcileSeedDisplayMetadata();
         saveCurriculum();
         saveProgress();
         return { ok: true, restored: 'full' };
@@ -528,7 +531,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     for (const lesson of curriculum.lessons) {
       const raw = byId.get(lesson.id);
       if (!raw) continue;
-      for (const field of ['series', 'episode']) {
+      for (const field of ['series', 'episode', 'sourceName', 'sourceUrl', 'publishedAt']) {
         if (raw[field] && lesson[field] !== raw[field]) {
           lesson[field] = raw[field];
           changed = true;
