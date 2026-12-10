@@ -158,7 +158,7 @@ export function renderHome(store) {
           return `<div class="list-row row between">
             <div>
               <div class="row">
-                <span class="tag ${l.kind === 'press' ? 'warn' : ''}">${esc(l.kind === 'press' ? (l.sourceName || 'PRESS') : (l.episode || l.id))}</span>
+                <span class="tag ${l.kind === 'press' ? 'warn' : ''}">${esc(l.episode || l.id)}</span>
                 <strong>${esc(l.title)}</strong>
               </div>
               <div class="small muted mt-sm">${split.fresh.length} 新詞 · ${split.review.length} 複習詞 · ${l.phrases.length} 片語 · ${l.grammar.length} 文法 · ${l.quiz.length} 題 · ${rd?.done ? '已完成閱讀' : `自評 ${rd?.understanding ?? '—'}%`}</div>
@@ -313,8 +313,14 @@ export function renderCinema(store, uiState) {
     <div class="card">
       <div class="row between">
         <div class="row">
-          <strong class="small">選擇劇集：</strong>
-          ${lessons.map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="cinema">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
+          <strong class="small">依系列選擇教材：</strong>
+          ${[...new Set(lessons.map(l => l.series || '獨立閱讀'))].map(series => `
+            <div class="mt-sm" style="width:100%">
+              <div class="small muted" style="margin-bottom:6px"><strong>${esc(series)}</strong></div>
+              <div class="row" style="flex-wrap:wrap;gap:6px">
+                ${lessons.filter(l => (l.series || '獨立閱讀') === series).map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="cinema">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
+              </div>
+            </div>`).join('')}
         </div>
         <button type="button" class="btn sm" data-nav="data">+ 匯入新集數</button>
       </div>
@@ -344,7 +350,7 @@ export function renderPress(store, uiState) {
       <div class="row between">
         <div class="row">
           <strong class="small">已匯入外刊（${pressLessons.length}）：</strong>
-          ${pressLessons.map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="press">${esc(l.sourceName || l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
+          ${pressLessons.map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="press">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
         </div>
         <button type="button" class="btn sm" data-nav="data">+ 匯入外刊</button>
       </div>
