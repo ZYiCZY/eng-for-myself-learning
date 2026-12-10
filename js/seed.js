@@ -1,5 +1,5 @@
 // Verified verbatim built-in curriculum lessons from user-provided JSON files
-export const SEED_VERSION = '2026-12-10-pack14';
+export const SEED_VERSION = '2026-12-10-pack18';
 export const EP01_RAW = {
   "id": "ep01",
   "series": "THE ROYAL DELUSION",
@@ -9405,6 +9405,2330 @@ export const SEED_LESSONS = [
         ],
         "answer": 0,
         "explain": "先試辦、評估再逐步擴大。"
+      }
+    ]
+  },
+  {
+    "id": "press-bis-tokenisation-20260623",
+    "series": "BIS · FINTECH & MONEY",
+    "episode": "PRESS-005",
+    "title": "Can Tomorrow's Money Still Be Trusted?",
+    "kind": "press",
+    "sourceName": "BIS — The path to the next-generation monetary and financial system lies in safeguarding trust in money（來源改寫與自編案例）",
+    "sourceUrl": "https://www.bis.org/media-releases/20260623-path-next-generation-monetary-financial-system-lies-safeguarding-trust-money-bis",
+    "publishedAt": "2026-06-23",
+    "tracks": [
+      "TOEIC",
+      "IELTS",
+      "TOEFL"
+    ],
+    "article": "Source-based overview: On 23 June 2026, the Bank for International Settlements discussed how digital innovation could modernise the monetary system without sacrificing trust in money. Its proposal includes a unified ledger bringing different forms of tokenised money into a common environment, with appropriate safeguards. The following classroom example is imaginary and does not describe a real banking product or an adopted policy.\n\n---\n\nA clothing retailer imports materials from a supplier overseas. Under the conventional payment arrangement, the buyer and seller exchange invoices through several intermediaries. A shipment may arrive before the payment has been reconciled. Conversely, a payment may be released even though the corresponding goods have not yet been delivered.\n\nA financial technology company proposes a programmable payment platform. The transaction would involve tokenisation, the representation of money or assets as digital tokens. A shared system could allow participants to verify ownership and coordinate transfers. Under one proposed arrangement, an automated instruction would release the payment after a verified delivery event.\n\nThe retailer anticipates reduced processing costs and faster reconciliation. However, the bank raises several objections. What happens if an electronic delivery certificate is inaccurate? Who bears liability if a software defect triggers a premature transfer? The payment infrastructure requires reliable data, operational safeguards and a clearly defined dispute-resolution mechanism.\n\n---\n\nThe platform must also be interoperable with existing banking systems. Otherwise, participants could face fragmentation: money or assets available on one platform might be difficult to transfer elsewhere. Settlement finality is another concern. Participants must know when a transfer is irreversible under the applicable rules.\n\nA central bank representative distinguishes digital innovation from the creation of a new currency. The ability to issue digital tokens does not necessarily guarantee their convertibility or purchasing power. A private issuer may face a liquidity shortage if many holders demand redemption simultaneously.\n\nThe team discusses the role of reserves and supervision. A regulated institution must be able to explain how the claims represented on its system are backed, how participants can redeem them, and how it would respond to a disruption.\n\nFor international payments, differences in legal regimes, compliance requirements and operating hours may create additional friction. A platform that automates one stage of a payment may leave other barriers unresolved. An apparently seamless user interface can therefore conceal considerable institutional complexity.\n\nThe retailer's final decision is cautious. It will participate in a limited proof of concept rather than replace its entire payment system. The evaluation will compare processing time, reconciliation errors, operational expenditure and user experience. The objective is not digitalisation for its own sake. It is to establish whether a particular design offers measurable improvements without undermining trust.\n\nThe question for the financial system is not simply whether transactions can be automated, but under what conditions automation remains trustworthy.",
+    "summary": [
+      "BIS 2026 年文章討論貨幣信任與代幣化統一帳本，不代表制度已全面採用。",
+      "自編跨境貿易支付案例探討可程式化交易、對帳、互通性、最終清算與贖回。",
+      "金融科技的價值須同時評估效率、法律責任與制度信任。"
+    ],
+    "phrases": [
+      [
+        "under what conditions",
+        "在什麼條件下",
+        "Consider under what conditions automation is safe."
+      ],
+      [
+        "for its own sake",
+        "只為了……本身",
+        "Digitalisation for its own sake is not the objective."
+      ],
+      [
+        "bear liability",
+        "承擔責任",
+        "Who bears liability for a defective payment?"
+      ],
+      [
+        "face a shortage",
+        "面臨短缺",
+        "An issuer may face a liquidity shortage."
+      ],
+      [
+        "be backed by",
+        "以……作為支持",
+        "The claims may be backed by specified assets."
+      ],
+      [
+        "release a payment",
+        "撥款、放行款項",
+        "Release a payment after delivery is verified."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "monetary",
+        "pos": "adj.",
+        "en": "relating to money",
+        "zh": "貨幣的",
+        "coll": "monetary system",
+        "example": "Source-based overview: On 23 June 2026, the Bank for International Settlements discussed how digital innovation could modernise the monetary system without sacrificing trust in money.",
+        "forms": []
+      },
+      {
+        "word": "modernise",
+        "pos": "v.",
+        "en": "bring something up to date",
+        "zh": "現代化",
+        "coll": "modernise infrastructure",
+        "example": "Source-based overview: On 23 June 2026, the Bank for International Settlements discussed how digital innovation could modernise the monetary system without sacrificing trust in money.",
+        "forms": []
+      },
+      {
+        "word": "unified",
+        "pos": "adj.",
+        "en": "combined into a single system",
+        "zh": "統一的",
+        "coll": "unified ledger",
+        "example": "Its proposal includes a unified ledger bringing different forms of tokenised money into a common environment, with appropriate safeguards.",
+        "forms": []
+      },
+      {
+        "word": "tokenised",
+        "pos": "adj.",
+        "en": "represented by digital tokens",
+        "zh": "代幣化的",
+        "coll": "tokenised money",
+        "example": "Its proposal includes a unified ledger bringing different forms of tokenised money into a common environment, with appropriate safeguards.",
+        "forms": []
+      },
+      {
+        "word": "conventional",
+        "pos": "adj.",
+        "en": "following established methods",
+        "zh": "傳統的",
+        "coll": "conventional payment",
+        "example": "Under the conventional payment arrangement, the buyer and seller exchange invoices through several intermediaries.",
+        "forms": []
+      },
+      {
+        "word": "shipment",
+        "pos": "n.",
+        "en": "goods transported together",
+        "zh": "貨運、出貨",
+        "coll": "international shipment",
+        "example": "A shipment may arrive before the payment has been reconciled.",
+        "forms": []
+      },
+      {
+        "word": "reconcile",
+        "pos": "v.",
+        "en": "make records agree with each other",
+        "zh": "核對、對帳",
+        "coll": "reconcile payments",
+        "example": "A shipment may arrive before the payment has been reconciled.",
+        "forms": []
+      },
+      {
+        "word": "conversely",
+        "pos": "adv.",
+        "en": "from the opposite point of view",
+        "zh": "相反地",
+        "coll": "conversely, payments may be delayed",
+        "example": "Conversely, a payment may be released even though the corresponding goods have not yet been delivered.",
+        "forms": []
+      },
+      {
+        "word": "programmable",
+        "pos": "adj.",
+        "en": "able to follow programmed instructions",
+        "zh": "可程式化的",
+        "coll": "programmable payment",
+        "example": "A financial technology company proposes a programmable payment platform.",
+        "forms": []
+      },
+      {
+        "word": "tokenisation",
+        "pos": "n.",
+        "en": "representing rights or assets as digital tokens",
+        "zh": "代幣化",
+        "coll": "asset tokenisation",
+        "example": "The transaction would involve tokenisation, the representation of money or assets as digital tokens.",
+        "forms": []
+      },
+      {
+        "word": "representation",
+        "pos": "n.",
+        "en": "a way of showing or standing for something",
+        "zh": "表徵、表示",
+        "coll": "digital representation",
+        "example": "The transaction would involve tokenisation, the representation of money or assets as digital tokens.",
+        "forms": []
+      },
+      {
+        "word": "automated",
+        "pos": "adj.",
+        "en": "performed automatically by a system",
+        "zh": "自動化的",
+        "coll": "automated instruction",
+        "example": "Under one proposed arrangement, an automated instruction would release the payment after a verified delivery event.",
+        "forms": []
+      },
+      {
+        "word": "trigger",
+        "pos": "v.",
+        "en": "cause something to start",
+        "zh": "觸發",
+        "coll": "trigger a transfer",
+        "example": "Who bears liability if a software defect triggers a premature transfer?",
+        "forms": []
+      },
+      {
+        "word": "defect",
+        "pos": "n.",
+        "en": "a fault or imperfection",
+        "zh": "瑕疵、缺陷",
+        "coll": "software defect",
+        "example": "Who bears liability if a software defect triggers a premature transfer?",
+        "forms": []
+      },
+      {
+        "word": "resolution",
+        "pos": "n.",
+        "en": "the act of solving a problem",
+        "zh": "解決",
+        "coll": "dispute resolution",
+        "example": "The payment infrastructure requires reliable data, operational safeguards and a clearly defined dispute-resolution mechanism.",
+        "forms": []
+      },
+      {
+        "word": "interoperable",
+        "pos": "adj.",
+        "en": "able to work with other systems",
+        "zh": "可互通的",
+        "coll": "interoperable platforms",
+        "example": "--- The platform must also be interoperable with existing banking systems.",
+        "forms": []
+      },
+      {
+        "word": "fragmentation",
+        "pos": "n.",
+        "en": "division into disconnected parts",
+        "zh": "碎片化",
+        "coll": "market fragmentation",
+        "example": "Otherwise, participants could face fragmentation: money or assets available on one platform might be difficult to transfer elsewhere.",
+        "forms": []
+      },
+      {
+        "word": "finality",
+        "pos": "n.",
+        "en": "the state of being definitive",
+        "zh": "終局性",
+        "coll": "settlement finality",
+        "example": "Settlement finality is another concern.",
+        "forms": []
+      },
+      {
+        "word": "irreversible",
+        "pos": "adj.",
+        "en": "unable to be reversed",
+        "zh": "不可逆的",
+        "coll": "irreversible transfer",
+        "example": "Participants must know when a transfer is irreversible under the applicable rules.",
+        "forms": []
+      },
+      {
+        "word": "currency",
+        "pos": "n.",
+        "en": "money used in a country or system",
+        "zh": "貨幣",
+        "coll": "digital currency",
+        "example": "A central bank representative distinguishes digital innovation from the creation of a new currency.",
+        "forms": []
+      },
+      {
+        "word": "convertibility",
+        "pos": "n.",
+        "en": "ability to exchange one form of money for another",
+        "zh": "可兌換性",
+        "coll": "currency convertibility",
+        "example": "The ability to issue digital tokens does not necessarily guarantee their convertibility or purchasing power.",
+        "forms": []
+      },
+      {
+        "word": "purchasing power",
+        "pos": "n.",
+        "en": "the quantity of goods money can buy",
+        "zh": "購買力",
+        "coll": "preserve purchasing power",
+        "example": "The ability to issue digital tokens does not necessarily guarantee their convertibility or purchasing power.",
+        "forms": []
+      },
+      {
+        "word": "issuer",
+        "pos": "n.",
+        "en": "an organisation issuing an asset or financial instrument",
+        "zh": "發行人",
+        "coll": "private issuer",
+        "example": "A private issuer may face a liquidity shortage if many holders demand redemption simultaneously.",
+        "forms": []
+      },
+      {
+        "word": "redemption",
+        "pos": "n.",
+        "en": "exchange of an instrument or token for what it promises",
+        "zh": "贖回",
+        "coll": "demand redemption",
+        "example": "A private issuer may face a liquidity shortage if many holders demand redemption simultaneously.",
+        "forms": []
+      },
+      {
+        "word": "reserve",
+        "pos": "n.",
+        "en": "a stock of assets held for future needs",
+        "zh": "準備金、儲備",
+        "coll": "central bank reserves",
+        "example": "The team discusses the role of reserves and supervision.",
+        "forms": []
+      },
+      {
+        "word": "supervision",
+        "pos": "n.",
+        "en": "oversight of activities or organisations",
+        "zh": "監督",
+        "coll": "financial supervision",
+        "example": "The team discusses the role of reserves and supervision.",
+        "forms": []
+      },
+      {
+        "word": "redeem",
+        "pos": "v.",
+        "en": "exchange a claim for the promised value",
+        "zh": "贖回、兌換",
+        "coll": "redeem a token",
+        "example": "A regulated institution must be able to explain how the claims represented on its system are backed, how participants can redeem them, and how it would respond to a disruption.",
+        "forms": []
+      },
+      {
+        "word": "regime",
+        "pos": "n.",
+        "en": "a system of rules or government",
+        "zh": "制度、體制",
+        "coll": "legal regime",
+        "example": "For international payments, differences in legal regimes, compliance requirements and operating hours may create additional friction.",
+        "forms": []
+      },
+      {
+        "word": "friction",
+        "pos": "n.",
+        "en": "resistance or difficulty slowing a process",
+        "zh": "阻力、摩擦",
+        "coll": "payment friction",
+        "example": "For international payments, differences in legal regimes, compliance requirements and operating hours may create additional friction.",
+        "forms": []
+      },
+      {
+        "word": "seamless",
+        "pos": "adj.",
+        "en": "smooth and without obvious interruptions",
+        "zh": "無縫的、流暢的",
+        "coll": "seamless interface",
+        "example": "An apparently seamless user interface can therefore conceal considerable institutional complexity.",
+        "forms": []
+      },
+      {
+        "word": "proof of concept",
+        "pos": "n.",
+        "en": "a demonstration that an idea can work",
+        "zh": "概念驗證",
+        "coll": "limited proof of concept",
+        "example": "It will participate in a limited proof of concept rather than replace its entire payment system.",
+        "forms": []
+      },
+      {
+        "word": "digitalisation",
+        "pos": "n.",
+        "en": "using digital technology to transform processes",
+        "zh": "數位化",
+        "coll": "financial digitalisation",
+        "example": "The objective is not digitalisation for its own sake.",
+        "forms": []
+      },
+      {
+        "word": "trustworthy",
+        "pos": "adj.",
+        "en": "deserving trust",
+        "zh": "值得信賴的",
+        "coll": "trustworthy automation",
+        "example": "The question for the financial system is not simply whether transactions can be automated, but under what conditions automation remains trustworthy.",
+        "forms": []
+      },
+      {
+        "word": "safeguards",
+        "pos": "n.",
+        "en": "measures protecting against harm",
+        "zh": "防護措施",
+        "coll": "appropriate safeguards",
+        "example": "Its proposal includes a unified ledger bringing different forms of tokenised money into a common environment, with appropriate safeguards.",
+        "forms": []
+      },
+      {
+        "word": "ledger",
+        "pos": "n.",
+        "en": "a book or record of financial transactions",
+        "zh": "分類帳、帳簿",
+        "coll": "general ledger",
+        "example": "Its proposal includes a unified ledger bringing different forms of tokenised money into a common environment, with appropriate safeguards.",
+        "forms": [
+          "ledgers"
+        ]
+      },
+      {
+        "word": "transaction",
+        "pos": "n.",
+        "en": "an exchange or business deal",
+        "zh": "交易",
+        "coll": "financial transaction",
+        "example": "The transaction would involve tokenisation, the representation of money or assets as digital tokens.",
+        "forms": []
+      },
+      {
+        "word": "liability",
+        "pos": "n.",
+        "en": "legal responsibility; debt",
+        "zh": "法律責任；負債",
+        "coll": "outstanding liability",
+        "example": "Who bears liability if a software defect triggers a premature transfer?",
+        "forms": [
+          "liabilities",
+          "liable"
+        ]
+      },
+      {
+        "word": "liquidity",
+        "pos": "n.",
+        "en": "availability of cash or easily converted assets",
+        "zh": "流動性",
+        "coll": "maintain liquidity",
+        "example": "A private issuer may face a liquidity shortage if many holders demand redemption simultaneously.",
+        "forms": []
+      },
+      {
+        "word": "expenditure",
+        "pos": "n.",
+        "en": "spending; money spent",
+        "zh": "支出；開銷",
+        "coll": "government expenditure; total expenditure",
+        "example": "The evaluation will compare processing time, reconciliation errors, operational expenditure and user experience.",
+        "forms": []
+      },
+      {
+        "word": "undermine",
+        "pos": "v.",
+        "en": "gradually weaken",
+        "zh": "逐漸削弱",
+        "coll": "undermine confidence",
+        "example": "Unfair criticism can undermine confidence.",
+        "forms": [
+          "undermined"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:press-bis-tokenisation-20260623:not-necessarily",
+        "title": "not necessarily：不一定",
+        "rule": "not necessarily 限定推論，不代表絕對否定。",
+        "example": "The ability to issue tokens does not necessarily guarantee convertibility.",
+        "note": "學術論證常見。"
+      },
+      {
+        "id": "gr:press-bis-tokenisation-20260623:whether",
+        "title": "whether 名詞子句",
+        "rule": "whether + 完整子句表示是否。",
+        "example": "The objective is to establish whether the design offers measurable improvements.",
+        "note": "whether 子句作 establish 的受詞。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "interoperable",
+        "q": "Two payment networks can exchange data and transfer assets between them. They are ____.",
+        "options": [
+          "fragmented",
+          "interoperable",
+          "irreversible",
+          "conventional"
+        ],
+        "answer": 1,
+        "explain": "interoperable = able to work together。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "redemption",
+        "q": "When a token holder exchanges a claim for its promised monetary value, this is ____.",
+        "options": [
+          "reconciliation",
+          "tokenisation",
+          "redemption",
+          "supervision"
+        ],
+        "answer": 2,
+        "explain": "redemption = 贖回。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "finality",
+        "q": "The point at which a payment becomes definitive under the applicable rules is called settlement ____.",
+        "options": [
+          "friction",
+          "fragmentation",
+          "representation",
+          "finality"
+        ],
+        "answer": 3,
+        "explain": "settlement finality = 清算／交割終局性。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "Digital tokens do not ____ guarantee a reduction in costs.",
+        "options": [
+          "necessarily",
+          "necessary",
+          "necessity",
+          "necessitate"
+        ],
+        "answer": 0,
+        "explain": "副詞 necessarily 修飾 guarantee。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why does the fictional bank question the delivery certificate?",
+        "options": [
+          "It could contain inaccurate information and trigger an incorrect payment.",
+          "It is always issued by a central bank.",
+          "It can never be stored digitally.",
+          "It prevents international shipments."
+        ],
+        "answer": 0,
+        "explain": "自動化仍取決於外部資料品質。"
+      },
+      {
+        "id": "q6",
+        "type": "詞彙",
+        "word": "convertibility",
+        "q": "The ability to exchange one form of money for another is known as ____.",
+        "options": [
+          "finality",
+          "convertibility",
+          "digitalisation",
+          "friction"
+        ],
+        "answer": 1,
+        "explain": "convertibility = 可兌換性。"
+      },
+      {
+        "id": "q7",
+        "type": "同義改寫",
+        "word": "proof of concept",
+        "q": "The retailer will run a limited proof of concept. What is its plan?",
+        "options": [
+          "Replace every existing system.",
+          "Issue its own national currency.",
+          "Test whether the proposed idea can work.",
+          "Abandon all digital payments."
+        ],
+        "answer": 2,
+        "explain": "proof of concept = 概念驗證。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "What does the passage identify as the broader aim?",
+        "options": [
+          "Automation regardless of cost.",
+          "Issuing tokens without supervision.",
+          "Removing every existing bank.",
+          "Improving processes while preserving monetary trust."
+        ],
+        "answer": 3,
+        "explain": "效率提升不可犧牲信任。"
+      }
+    ]
+  },
+  {
+    "id": "press-lab-002",
+    "series": "PRESS LAB｜自編仿外刊",
+    "episode": "LAB-002",
+    "title": "The Factory That Ran Out of One Tiny Part",
+    "kind": "cinema",
+    "sourceName": "延伸閱讀：OECD Supply Chain Resilience Review（非本文來源；自編案例）",
+    "sourceUrl": "https://www.oecd.org/en/publications/2025/06/oecd-supply-chain-resilience-review_9930d256.html",
+    "tracks": [
+      "TOEIC",
+      "IELTS",
+      "TOEFL"
+    ],
+    "article": "Original simulated business feature. The factory, people and events are fictional. The linked OECD review is optional background reading.\n\nA Taiwanese electronics manufacturer has enough finished circuit boards to fill an entire warehouse, but it cannot complete its newest product. The problem is a component costing less than a cup of coffee. Its sole supplier has experienced a disruption, and shipments have been postponed indefinitely.\n\nThe company's procurement director faces a dilemma. A lean inventory policy had reduced holding costs and improved working capital. Yet the policy also increased exposure to a supply shock. The factory had relied on just-in-time delivery, leaving little buffer when the supplier encountered a problem.\n\nAn internal analysis reveals that several apparently independent suppliers rely on the same upstream producer. The company's sourcing strategy was diversified on paper but concentrated in practice. Its supplier map had overlooked a tier of subcontractors, creating an unnoticed interdependency.\n\nManagement orders a review of lead times, replenishment schedules and demand forecasts. The logistics team considers expedited delivery by air freight, but the additional expense would erode the product's profit margin. A nearby supplier can produce an alternative component, although it must pass quality certification before use.\n\n---\n\nThe information systems department proposes a data-sharing platform. Suppliers would report capacity constraints, order backlogs and estimated arrival times. The manufacturer could update its production schedule in response to real-time alerts rather than rely on outdated spreadsheets.\n\nThe proposal is controversial. Suppliers fear that disclosing commercially sensitive information could weaken their bargaining position. The manufacturer must negotiate data-sharing arrangements that protect confidentiality and establish reciprocal obligations.\n\nThe chief operating officer recommends a combination of dual sourcing and strategic stockpiling. Yet stockpiling carries its own risks. Excess inventory may become obsolete if product specifications change. A shortage of warehouse space could also disrupt other activities.\n\nA balanced approach would compare the cost of redundancy with the expected loss from interruptions. The firm may establish reorder thresholds for critical components, while using more flexible arrangements for items that are easy to replace.\n\nFinally, managers introduce performance measures beyond unit cost. These include delivery punctuality, recovery time, supplier concentration and order fulfilment. The objective is to create a responsive supply network rather than optimise a single department.\n\nThe factory's experience illustrates an uncomfortable principle: an apparently efficient system can be fragile if its dependencies are poorly understood. The cheapest component may become the most expensive part when its absence brings production to a standstill.",
+    "summary": [
+      "自編台灣電子工廠案例：一個便宜零件短缺導致整條產線停擺。",
+      "探討 JIT、供應商集中、資訊共享、備援與庫存成本的權衡。",
+      "評估供應鏈不應只看單位成本，也要衡量交期與復原能力。"
+    ],
+    "phrases": [
+      [
+        "in practice",
+        "實際上",
+        "The sourcing network was concentrated in practice."
+      ],
+      [
+        "rely on",
+        "依賴",
+        "The factory relied on one supplier."
+      ],
+      [
+        "on paper",
+        "在理論或帳面上",
+        "The plan looked diversified on paper."
+      ],
+      [
+        "bring A to a standstill",
+        "使 A 完全停擺",
+        "The missing part brought production to a standstill."
+      ],
+      [
+        "in response to",
+        "因應……",
+        "Update forecasts in response to new data."
+      ],
+      [
+        "dual sourcing",
+        "雙供應來源",
+        "Dual sourcing may reduce dependence on one firm."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "warehouse",
+        "pos": "n.",
+        "en": "a building used for storing goods",
+        "zh": "倉庫",
+        "coll": "fill a warehouse",
+        "example": "A Taiwanese electronics manufacturer has enough finished circuit boards to fill an entire warehouse, but it cannot complete its newest product.",
+        "forms": []
+      },
+      {
+        "word": "component",
+        "pos": "n.",
+        "en": "a part of a larger system or product",
+        "zh": "零件、組件",
+        "coll": "electronic component",
+        "example": "The problem is a component costing less than a cup of coffee.",
+        "forms": []
+      },
+      {
+        "word": "sole",
+        "pos": "adj.",
+        "en": "only one",
+        "zh": "唯一的",
+        "coll": "sole supplier",
+        "example": "Its sole supplier has experienced a disruption, and shipments have been postponed indefinitely.",
+        "forms": []
+      },
+      {
+        "word": "disruption",
+        "pos": "n.",
+        "en": "an interruption to normal activity",
+        "zh": "中斷",
+        "coll": "supply disruption",
+        "example": "Its sole supplier has experienced a disruption, and shipments have been postponed indefinitely.",
+        "forms": []
+      },
+      {
+        "word": "postpone",
+        "pos": "v.",
+        "en": "move something to a later time",
+        "zh": "延後",
+        "coll": "postpone shipment",
+        "example": "Its sole supplier has experienced a disruption, and shipments have been postponed indefinitely.",
+        "forms": []
+      },
+      {
+        "word": "indefinitely",
+        "pos": "adv.",
+        "en": "for an unspecified period",
+        "zh": "無限期地",
+        "coll": "postpone indefinitely",
+        "example": "Its sole supplier has experienced a disruption, and shipments have been postponed indefinitely.",
+        "forms": []
+      },
+      {
+        "word": "dilemma",
+        "pos": "n.",
+        "en": "a difficult choice between alternatives",
+        "zh": "兩難",
+        "coll": "face a dilemma",
+        "example": "The company's procurement director faces a dilemma.",
+        "forms": []
+      },
+      {
+        "word": "lean",
+        "pos": "adj.",
+        "en": "using minimal waste and resources",
+        "zh": "精實的",
+        "coll": "lean inventory",
+        "example": "A lean inventory policy had reduced holding costs and improved working capital.",
+        "forms": []
+      },
+      {
+        "word": "holding cost",
+        "pos": "n.",
+        "en": "the cost of keeping goods in storage",
+        "zh": "持有成本",
+        "coll": "reduce holding costs",
+        "example": "A lean inventory policy had reduced holding costs and improved working capital.",
+        "forms": []
+      },
+      {
+        "word": "working capital",
+        "pos": "n.",
+        "en": "current assets minus current liabilities",
+        "zh": "營運資金",
+        "coll": "working capital management",
+        "example": "A lean inventory policy had reduced holding costs and improved working capital.",
+        "forms": []
+      },
+      {
+        "word": "shock",
+        "pos": "n.",
+        "en": "a sudden disruptive event",
+        "zh": "衝擊",
+        "coll": "supply shock",
+        "example": "Yet the policy also increased exposure to a supply shock.",
+        "forms": []
+      },
+      {
+        "word": "just-in-time",
+        "pos": "adj.",
+        "en": "arriving exactly when needed for production",
+        "zh": "及時生產的",
+        "coll": "just-in-time delivery",
+        "example": "The factory had relied on just-in-time delivery, leaving little buffer when the supplier encountered a problem.",
+        "forms": []
+      },
+      {
+        "word": "buffer",
+        "pos": "n.",
+        "en": "a reserve protecting against unexpected changes",
+        "zh": "緩衝、備用量",
+        "coll": "inventory buffer",
+        "example": "The factory had relied on just-in-time delivery, leaving little buffer when the supplier encountered a problem.",
+        "forms": []
+      },
+      {
+        "word": "upstream",
+        "pos": "adj.",
+        "en": "earlier in a supply or production chain",
+        "zh": "上游的",
+        "coll": "upstream producer",
+        "example": "An internal analysis reveals that several apparently independent suppliers rely on the same upstream producer.",
+        "forms": []
+      },
+      {
+        "word": "sourcing",
+        "pos": "n.",
+        "en": "finding and selecting suppliers",
+        "zh": "尋源、採購來源",
+        "coll": "sourcing strategy",
+        "example": "The company's sourcing strategy was diversified on paper but concentrated in practice.",
+        "forms": []
+      },
+      {
+        "word": "concentrated",
+        "pos": "adj.",
+        "en": "focused in a small number or area",
+        "zh": "集中的",
+        "coll": "concentrated supply",
+        "example": "The company's sourcing strategy was diversified on paper but concentrated in practice.",
+        "forms": []
+      },
+      {
+        "word": "tier",
+        "pos": "n.",
+        "en": "a level in a hierarchy or network",
+        "zh": "層級",
+        "coll": "supplier tier",
+        "example": "Its supplier map had overlooked a tier of subcontractors, creating an unnoticed interdependency.",
+        "forms": []
+      },
+      {
+        "word": "interdependency",
+        "pos": "n.",
+        "en": "mutual reliance between things",
+        "zh": "相互依賴",
+        "coll": "supply-chain interdependency",
+        "example": "Its supplier map had overlooked a tier of subcontractors, creating an unnoticed interdependency.",
+        "forms": []
+      },
+      {
+        "word": "lead time",
+        "pos": "n.",
+        "en": "time from ordering to receiving or completing",
+        "zh": "前置時間、交期",
+        "coll": "reduce lead time",
+        "example": "Management orders a review of lead times, replenishment schedules and demand forecasts.",
+        "forms": []
+      },
+      {
+        "word": "replenishment",
+        "pos": "n.",
+        "en": "refilling a supply that has been used",
+        "zh": "補貨",
+        "coll": "replenishment schedule",
+        "example": "Management orders a review of lead times, replenishment schedules and demand forecasts.",
+        "forms": []
+      },
+      {
+        "word": "expedited",
+        "pos": "adj.",
+        "en": "made faster than usual",
+        "zh": "加急的",
+        "coll": "expedited delivery",
+        "example": "The logistics team considers expedited delivery by air freight, but the additional expense would erode the product's profit margin.",
+        "forms": []
+      },
+      {
+        "word": "freight",
+        "pos": "n.",
+        "en": "goods transported commercially",
+        "zh": "貨運",
+        "coll": "air freight",
+        "example": "The logistics team considers expedited delivery by air freight, but the additional expense would erode the product's profit margin.",
+        "forms": []
+      },
+      {
+        "word": "erode",
+        "pos": "v.",
+        "en": "gradually reduce or weaken",
+        "zh": "侵蝕、逐漸減少",
+        "coll": "erode profit margins",
+        "example": "The logistics team considers expedited delivery by air freight, but the additional expense would erode the product's profit margin.",
+        "forms": []
+      },
+      {
+        "word": "margin",
+        "pos": "n.",
+        "en": "difference between revenue and cost, often as a ratio",
+        "zh": "利潤率、差額",
+        "coll": "profit margin",
+        "example": "The logistics team considers expedited delivery by air freight, but the additional expense would erode the product's profit margin.",
+        "forms": []
+      },
+      {
+        "word": "certification",
+        "pos": "n.",
+        "en": "official confirmation that requirements are met",
+        "zh": "認證",
+        "coll": "quality certification",
+        "example": "A nearby supplier can produce an alternative component, although it must pass quality certification before use.",
+        "forms": []
+      },
+      {
+        "word": "backlog",
+        "pos": "n.",
+        "en": "unfinished work or orders waiting to be processed",
+        "zh": "積壓",
+        "coll": "order backlog",
+        "example": "Suppliers would report capacity constraints, order backlogs and estimated arrival times.",
+        "forms": []
+      },
+      {
+        "word": "alert",
+        "pos": "n.",
+        "en": "a warning or notification",
+        "zh": "警示",
+        "coll": "real-time alerts",
+        "example": "The manufacturer could update its production schedule in response to real-time alerts rather than rely on outdated spreadsheets.",
+        "forms": []
+      },
+      {
+        "word": "spreadsheet",
+        "pos": "n.",
+        "en": "a digital table for organising or calculating data",
+        "zh": "試算表",
+        "coll": "update a spreadsheet",
+        "example": "The manufacturer could update its production schedule in response to real-time alerts rather than rely on outdated spreadsheets.",
+        "forms": []
+      },
+      {
+        "word": "bargaining",
+        "pos": "n.",
+        "en": "negotiating terms or prices",
+        "zh": "議價、談判",
+        "coll": "bargaining position",
+        "example": "Suppliers fear that disclosing commercially sensitive information could weaken their bargaining position.",
+        "forms": []
+      },
+      {
+        "word": "reciprocal",
+        "pos": "adj.",
+        "en": "given or done by both sides",
+        "zh": "互惠的、相互的",
+        "coll": "reciprocal obligations",
+        "example": "The manufacturer must negotiate data-sharing arrangements that protect confidentiality and establish reciprocal obligations.",
+        "forms": []
+      },
+      {
+        "word": "stockpiling",
+        "pos": "n.",
+        "en": "accumulating a reserve of goods",
+        "zh": "囤積、戰略儲備",
+        "coll": "strategic stockpiling",
+        "example": "The chief operating officer recommends a combination of dual sourcing and strategic stockpiling.",
+        "forms": []
+      },
+      {
+        "word": "obsolete",
+        "pos": "adj.",
+        "en": "no longer useful or current",
+        "zh": "過時淘汰的",
+        "coll": "become obsolete",
+        "example": "Excess inventory may become obsolete if product specifications change.",
+        "forms": []
+      },
+      {
+        "word": "threshold",
+        "pos": "n.",
+        "en": "a level at which action begins",
+        "zh": "門檻、臨界值",
+        "coll": "reorder threshold",
+        "example": "The firm may establish reorder thresholds for critical components, while using more flexible arrangements for items that are easy to replace.",
+        "forms": []
+      },
+      {
+        "word": "punctuality",
+        "pos": "n.",
+        "en": "being on time",
+        "zh": "準時性",
+        "coll": "delivery punctuality",
+        "example": "These include delivery punctuality, recovery time, supplier concentration and order fulfilment.",
+        "forms": []
+      },
+      {
+        "word": "fulfilment",
+        "pos": "n.",
+        "en": "completion of an order or obligation",
+        "zh": "履行、訂單完成",
+        "coll": "order fulfilment",
+        "example": "These include delivery punctuality, recovery time, supplier concentration and order fulfilment.",
+        "forms": []
+      },
+      {
+        "word": "responsive",
+        "pos": "adj.",
+        "en": "able to react quickly and effectively",
+        "zh": "反應靈敏的",
+        "coll": "responsive supply network",
+        "example": "The objective is to create a responsive supply network rather than optimise a single department.",
+        "forms": []
+      },
+      {
+        "word": "fragile",
+        "pos": "adj.",
+        "en": "easily damaged or disrupted",
+        "zh": "脆弱的",
+        "coll": "fragile supply chain",
+        "example": "The factory's experience illustrates an uncomfortable principle: an apparently efficient system can be fragile if its dependencies are poorly understood.",
+        "forms": []
+      },
+      {
+        "word": "standstill",
+        "pos": "n.",
+        "en": "a complete stop in activity",
+        "zh": "停擺",
+        "coll": "bring production to a standstill",
+        "example": "The cheapest component may become the most expensive part when its absence brings production to a standstill.",
+        "forms": []
+      },
+      {
+        "word": "inventory",
+        "pos": "n.",
+        "en": "a complete list of goods or items",
+        "zh": "清冊、存貨",
+        "coll": "conduct an inventory",
+        "example": "A lean inventory policy had reduced holding costs and improved working capital.",
+        "forms": []
+      },
+      {
+        "word": "procurement",
+        "pos": "n.",
+        "en": "the process of obtaining goods or services",
+        "zh": "採購",
+        "coll": "public procurement",
+        "example": "The company's procurement director faces a dilemma.",
+        "forms": []
+      },
+      {
+        "word": "exposure",
+        "pos": "n.",
+        "en": "contact with or experience of something",
+        "zh": "接觸、暴露",
+        "coll": "prior exposure",
+        "example": "Yet the policy also increased exposure to a supply shock.",
+        "forms": []
+      },
+      {
+        "word": "diversified",
+        "pos": "adj.",
+        "en": "spread across different types or sources",
+        "zh": "多元化的",
+        "coll": "diversified strategy",
+        "example": "The company's sourcing strategy was diversified on paper but concentrated in practice.",
+        "forms": []
+      },
+      {
+        "word": "redundant",
+        "pos": "adj.",
+        "en": "extra or duplicated for backup or reliability",
+        "zh": "冗餘的、備援的",
+        "coll": "redundant copy",
+        "example": "” Evelyn instructed Daniel to partition the dataset and preserve a redundant copy in a separate location.",
+        "forms": []
+      },
+      {
+        "word": "resilience",
+        "pos": "n.",
+        "en": "ability to withstand or recover from disruption",
+        "zh": "韌性",
+        "coll": "grid resilience",
+        "example": "Storage may improve resilience but requires upfront expenditure.",
+        "forms": []
+      },
+      {
+        "word": "disclose",
+        "pos": "v.",
+        "en": "reveal; make information known",
+        "zh": "揭露、透露",
+        "coll": "disclose information; disclose details",
+        "example": "But the next paragraph contained an unexpected instruction: Do not disclose the contents of this file to Evelyn.",
+        "forms": []
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:press-lab-002:yet",
+        "title": "yet 表相反結果",
+        "rule": "yet 連接有反差的兩個子句。",
+        "example": "The policy reduced costs, yet it increased exposure to a supply shock.",
+        "note": "相當於 but / nevertheless 的對比功能。"
+      },
+      {
+        "id": "gr:press-lab-002:rather-than",
+        "title": "rather than 平行結構",
+        "rule": "rather than 用來對照兩個選擇，注意結構平行。",
+        "example": "Create a responsive network rather than optimise a single department.",
+        "note": "兩側使用原形動詞。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "lead time",
+        "q": "The time between placing an order and receiving the goods is its ____.",
+        "options": [
+          "profit margin",
+          "lead time",
+          "stockpile",
+          "backlog"
+        ],
+        "answer": 1,
+        "explain": "lead time = 前置時間。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "backlog",
+        "q": "Orders that have accumulated but have not yet been processed form a ____.",
+        "options": [
+          "buffer",
+          "threshold",
+          "backlog",
+          "component"
+        ],
+        "answer": 2,
+        "explain": "backlog = 積壓待辦。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "obsolete",
+        "q": "Components that are no longer compatible with current designs may become ____.",
+        "options": [
+          "responsive",
+          "reciprocal",
+          "expedited",
+          "obsolete"
+        ],
+        "answer": 3,
+        "explain": "obsolete = 過時淘汰。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "The firm reduced inventory costs, ____ it became more exposed to disruptions.",
+        "options": [
+          "yet",
+          "so that",
+          "because",
+          "provided that"
+        ],
+        "answer": 0,
+        "explain": "yet 表反差。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why was the company's supplier diversification misleading?",
+        "options": [
+          "Several suppliers relied on the same upstream producer.",
+          "All suppliers were owned by the factory.",
+          "The warehouse had too much space.",
+          "The company had stopped selling electronics."
+        ],
+        "answer": 0,
+        "explain": "名義上多元，實際依賴同一上游。"
+      },
+      {
+        "id": "q6",
+        "type": "詞彙",
+        "word": "erode",
+        "q": "Higher shipping charges may gradually reduce profit margins. They may ____ the margins.",
+        "options": [
+          "replenish",
+          "erode",
+          "certify",
+          "postpone"
+        ],
+        "answer": 1,
+        "explain": "erode = gradually weaken or reduce。"
+      },
+      {
+        "id": "q7",
+        "type": "同義改寫",
+        "word": "standstill",
+        "q": "Production came to a standstill. What happened?",
+        "options": [
+          "Production became more diversified.",
+          "Orders were delivered early.",
+          "Production stopped completely.",
+          "Inventory costs declined gradually."
+        ],
+        "answer": 2,
+        "explain": "standstill = complete stop。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why does the passage reject using only unit cost as a performance measure?",
+        "options": [
+          "It guarantees timely delivery.",
+          "It measures every supply risk.",
+          "It removes the need for suppliers.",
+          "It can overlook disruption risk and recovery performance."
+        ],
+        "answer": 3,
+        "explain": "單位成本可能忽略風險及復原能力。"
+      }
+    ]
+  },
+  {
+    "id": "press-lab-003",
+    "series": "PRESS LAB｜自編仿外刊",
+    "episode": "LAB-003",
+    "title": "The Digital Twin That Disagreed with the Factory",
+    "kind": "cinema",
+    "sourceName": "延伸閱讀：NIST Digital Twins for Advanced Manufacturing（非本文來源；自編案例）",
+    "sourceUrl": "https://www.nist.gov/programs-projects/digital-twins-advanced-manufacturing",
+    "tracks": [
+      "TOEIC",
+      "IELTS",
+      "TOEFL"
+    ],
+    "article": "Original simulated technology feature. The factory and incident are fictional; the linked NIST project is background reading.\n\nA precision manufacturing plant introduces a digital twin: a computational representation of its production equipment that is updated using operational data. Managers hope to anticipate failures, improve throughput and reduce energy consumption. The engineering team integrates sensor readings into a simulation environment.\n\nInitially, the model appears remarkably accurate. It reproduces the vibration patterns of a motor and predicts the temperature of a cutting tool. The maintenance department introduces predictive maintenance, replacing components when indicators suggest that their condition is deteriorating.\n\nThen the system produces a bizarre recommendation: shut down a machine that appears to be functioning normally. The production supervisor overrides the alert, arguing that an unnecessary shutdown would jeopardise the delivery schedule.\n\nAn engineer examines the telemetry and discovers a subtle mismatch between the physical machine and its digital counterpart. A sensor has drifted out of calibration. Moreover, a recent software update changed the units used to transmit certain measurements.\n\nThe discrepancy is small enough to escape ordinary inspection but large enough to affect the model's predictions.\n\n---\n\nThe engineers investigate the entire data pipeline. They examine data ingestion, preprocessing, synchronisation and the conversion of measurement units. They discover that several applications rely on proprietary interfaces that lack consistent documentation.\n\nThe team introduces standardised data formats and a validation procedure. Every incoming measurement must meet predefined constraints. Outliers are flagged rather than automatically discarded, because unusual observations might represent a genuine fault instead of a sensor error.\n\nThe plant also introduces a human-in-the-loop procedure. The digital twin generates recommendations, but operators retain discretion in decisions with significant safety or financial consequences. The interface displays uncertainty estimates and allows staff to investigate the assumptions behind a prediction.\n\nManagement initially views these checks as an obstacle to automation. However, the engineers explain that a digital twin is an approximation, not an infallible replica. Its effectiveness depends on the fidelity of its representation and the quality of the data it receives.\n\nThe factory conducts a controlled deployment on one production line before extending the technology. It measures downtime, defect rates, maintenance expenditure and the frequency of false alarms.\n\nThe experience suggests that the value of smart manufacturing lies not merely in collecting vast amounts of data. It lies in developing trustworthy systems that reconcile observations, models and human expertise.",
+    "summary": [
+      "自編智慧製造案例：數位分身要求停機，工程師發現感測器漂移與單位轉換問題。",
+      "學習工業物聯網資料流程、同步、離群值、模型驗證與預測維護。",
+      "強調人機協作與驗證：數位分身是模型，不是絕對正確的複製品。"
+    ],
+    "phrases": [
+      [
+        "human in the loop",
+        "人類在決策迴路中",
+        "A human-in-the-loop procedure retains oversight."
+      ],
+      [
+        "out of calibration",
+        "失去校準",
+        "The sensor drifted out of calibration."
+      ],
+      [
+        "rather than",
+        "而非",
+        "Flag outliers rather than discarding them."
+      ],
+      [
+        "escape detection",
+        "逃過偵測",
+        "Small errors may escape detection."
+      ],
+      [
+        "depend on",
+        "取決於",
+        "Model fidelity depends on good data."
+      ],
+      [
+        "retain discretion",
+        "保留裁量權",
+        "Operators retain discretion in important decisions."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "precision",
+        "pos": "n.",
+        "en": "accuracy and exactness",
+        "zh": "精密度、精確性",
+        "coll": "precision manufacturing",
+        "example": "A precision manufacturing plant introduces a digital twin: a computational representation of its production equipment that is updated using operational data.",
+        "forms": []
+      },
+      {
+        "word": "computational",
+        "pos": "adj.",
+        "en": "relating to computation or computer processing",
+        "zh": "運算的",
+        "coll": "computational model",
+        "example": "A precision manufacturing plant introduces a digital twin: a computational representation of its production equipment that is updated using operational data.",
+        "forms": []
+      },
+      {
+        "word": "throughput",
+        "pos": "n.",
+        "en": "amount processed in a period",
+        "zh": "產出率、吞吐量",
+        "coll": "improve throughput",
+        "example": "Managers hope to anticipate failures, improve throughput and reduce energy consumption.",
+        "forms": []
+      },
+      {
+        "word": "sensor",
+        "pos": "n.",
+        "en": "a device detecting physical conditions",
+        "zh": "感測器",
+        "coll": "sensor readings",
+        "example": "The engineering team integrates sensor readings into a simulation environment.",
+        "forms": []
+      },
+      {
+        "word": "simulation",
+        "pos": "n.",
+        "en": "an imitation of a process using a model",
+        "zh": "模擬",
+        "coll": "simulation environment",
+        "example": "Original simulated technology feature.",
+        "forms": []
+      },
+      {
+        "word": "vibration",
+        "pos": "n.",
+        "en": "rapid repeated movement",
+        "zh": "振動",
+        "coll": "vibration patterns",
+        "example": "It reproduces the vibration patterns of a motor and predicts the temperature of a cutting tool.",
+        "forms": []
+      },
+      {
+        "word": "predictive",
+        "pos": "adj.",
+        "en": "designed to predict future events",
+        "zh": "預測性的",
+        "coll": "predictive maintenance",
+        "example": "The maintenance department introduces predictive maintenance, replacing components when indicators suggest that their condition is deteriorating.",
+        "forms": []
+      },
+      {
+        "word": "maintenance",
+        "pos": "n.",
+        "en": "work keeping equipment in good condition",
+        "zh": "維護、保養",
+        "coll": "equipment maintenance",
+        "example": "The maintenance department introduces predictive maintenance, replacing components when indicators suggest that their condition is deteriorating.",
+        "forms": []
+      },
+      {
+        "word": "supervisor",
+        "pos": "n.",
+        "en": "a person overseeing work",
+        "zh": "主管",
+        "coll": "production supervisor",
+        "example": "The production supervisor overrides the alert, arguing that an unnecessary shutdown would jeopardise the delivery schedule.",
+        "forms": []
+      },
+      {
+        "word": "override",
+        "pos": "v.",
+        "en": "set aside or replace a decision or command",
+        "zh": "覆寫、凌駕",
+        "coll": "override an alert",
+        "example": "The production supervisor overrides the alert, arguing that an unnecessary shutdown would jeopardise the delivery schedule.",
+        "forms": []
+      },
+      {
+        "word": "shutdown",
+        "pos": "n.",
+        "en": "a temporary or permanent stop in operation",
+        "zh": "停機",
+        "coll": "unplanned shutdown",
+        "example": "The production supervisor overrides the alert, arguing that an unnecessary shutdown would jeopardise the delivery schedule.",
+        "forms": []
+      },
+      {
+        "word": "telemetry",
+        "pos": "n.",
+        "en": "remote collection and transmission of measurements",
+        "zh": "遙測資料",
+        "coll": "equipment telemetry",
+        "example": "An engineer examines the telemetry and discovers a subtle mismatch between the physical machine and its digital counterpart.",
+        "forms": []
+      },
+      {
+        "word": "subtle",
+        "pos": "adj.",
+        "en": "not immediately obvious",
+        "zh": "細微的、不易察覺的",
+        "coll": "subtle mismatch",
+        "example": "An engineer examines the telemetry and discovers a subtle mismatch between the physical machine and its digital counterpart.",
+        "forms": []
+      },
+      {
+        "word": "mismatch",
+        "pos": "n.",
+        "en": "a failure of things to match",
+        "zh": "不一致",
+        "coll": "detect a mismatch",
+        "example": "An engineer examines the telemetry and discovers a subtle mismatch between the physical machine and its digital counterpart.",
+        "forms": []
+      },
+      {
+        "word": "counterpart",
+        "pos": "n.",
+        "en": "a corresponding person or thing",
+        "zh": "對應物",
+        "coll": "digital counterpart",
+        "example": "An engineer examines the telemetry and discovers a subtle mismatch between the physical machine and its digital counterpart.",
+        "forms": []
+      },
+      {
+        "word": "drift",
+        "pos": "v./n.",
+        "en": "gradually move away from a correct or expected state",
+        "zh": "漂移",
+        "coll": "sensor drift",
+        "example": "A sensor has drifted out of calibration.",
+        "forms": []
+      },
+      {
+        "word": "calibration",
+        "pos": "n.",
+        "en": "adjustment of an instrument against a reference",
+        "zh": "校準",
+        "coll": "sensor calibration",
+        "example": "A sensor has drifted out of calibration.",
+        "forms": []
+      },
+      {
+        "word": "transmit",
+        "pos": "v.",
+        "en": "send or pass information or signals",
+        "zh": "傳送",
+        "coll": "transmit measurements",
+        "example": "Moreover, a recent software update changed the units used to transmit certain measurements.",
+        "forms": []
+      },
+      {
+        "word": "pipeline",
+        "pos": "n.",
+        "en": "a sequence of connected processing steps",
+        "zh": "資料管線",
+        "coll": "data pipeline",
+        "example": "--- The engineers investigate the entire data pipeline.",
+        "forms": []
+      },
+      {
+        "word": "ingestion",
+        "pos": "n.",
+        "en": "bringing data into a processing system",
+        "zh": "資料攝取",
+        "coll": "data ingestion",
+        "example": "They examine data ingestion, preprocessing, synchronisation and the conversion of measurement units.",
+        "forms": []
+      },
+      {
+        "word": "preprocessing",
+        "pos": "n.",
+        "en": "preparing data before analysis",
+        "zh": "前處理",
+        "coll": "data preprocessing",
+        "example": "They examine data ingestion, preprocessing, synchronisation and the conversion of measurement units.",
+        "forms": []
+      },
+      {
+        "word": "synchronisation",
+        "pos": "n.",
+        "en": "coordination so events or data agree in time",
+        "zh": "同步",
+        "coll": "data synchronisation",
+        "example": "They examine data ingestion, preprocessing, synchronisation and the conversion of measurement units.",
+        "forms": []
+      },
+      {
+        "word": "conversion",
+        "pos": "n.",
+        "en": "change from one form or unit to another",
+        "zh": "轉換",
+        "coll": "unit conversion",
+        "example": "They examine data ingestion, preprocessing, synchronisation and the conversion of measurement units.",
+        "forms": []
+      },
+      {
+        "word": "proprietary",
+        "pos": "adj.",
+        "en": "owned and controlled by a particular company",
+        "zh": "專有的",
+        "coll": "proprietary interface",
+        "example": "They discover that several applications rely on proprietary interfaces that lack consistent documentation.",
+        "forms": []
+      },
+      {
+        "word": "interface",
+        "pos": "n.",
+        "en": "a boundary or means of interaction between systems",
+        "zh": "介面",
+        "coll": "software interface",
+        "example": "They discover that several applications rely on proprietary interfaces that lack consistent documentation.",
+        "forms": []
+      },
+      {
+        "word": "standardised",
+        "pos": "adj.",
+        "en": "made to follow consistent rules",
+        "zh": "標準化的",
+        "coll": "standardised format",
+        "example": "The team introduces standardised data formats and a validation procedure.",
+        "forms": []
+      },
+      {
+        "word": "constraint",
+        "pos": "n.",
+        "en": "a limit or condition that must be satisfied",
+        "zh": "限制條件",
+        "coll": "predefined constraints",
+        "example": "Every incoming measurement must meet predefined constraints.",
+        "forms": []
+      },
+      {
+        "word": "outlier",
+        "pos": "n.",
+        "en": "an observation very different from others",
+        "zh": "離群值",
+        "coll": "flag outliers",
+        "example": "Outliers are flagged rather than automatically discarded, because unusual observations might represent a genuine fault instead of a sensor error.",
+        "forms": []
+      },
+      {
+        "word": "flag",
+        "pos": "v.",
+        "en": "mark something for attention",
+        "zh": "標記、示警",
+        "coll": "flag abnormal readings",
+        "example": "Outliers are flagged rather than automatically discarded, because unusual observations might represent a genuine fault instead of a sensor error.",
+        "forms": []
+      },
+      {
+        "word": "genuine",
+        "pos": "adj.",
+        "en": "real rather than false",
+        "zh": "真實的",
+        "coll": "genuine fault",
+        "example": "Outliers are flagged rather than automatically discarded, because unusual observations might represent a genuine fault instead of a sensor error.",
+        "forms": []
+      },
+      {
+        "word": "discretion",
+        "pos": "n.",
+        "en": "freedom to make a judgment or decision",
+        "zh": "裁量權",
+        "coll": "retain discretion",
+        "example": "The digital twin generates recommendations, but operators retain discretion in decisions with significant safety or financial consequences.",
+        "forms": []
+      },
+      {
+        "word": "approximation",
+        "pos": "n.",
+        "en": "a representation close to but not exactly the same as reality",
+        "zh": "近似值、近似模型",
+        "coll": "model approximation",
+        "example": "However, the engineers explain that a digital twin is an approximation, not an infallible replica.",
+        "forms": []
+      },
+      {
+        "word": "infallible",
+        "pos": "adj.",
+        "en": "incapable of making errors",
+        "zh": "不會出錯的",
+        "coll": "not infallible",
+        "example": "However, the engineers explain that a digital twin is an approximation, not an infallible replica.",
+        "forms": []
+      },
+      {
+        "word": "replica",
+        "pos": "n.",
+        "en": "a copy or reproduction",
+        "zh": "複製品",
+        "coll": "digital replica",
+        "example": "However, the engineers explain that a digital twin is an approximation, not an infallible replica.",
+        "forms": []
+      },
+      {
+        "word": "fidelity",
+        "pos": "n.",
+        "en": "accuracy with which something represents the original",
+        "zh": "保真度",
+        "coll": "model fidelity",
+        "example": "Its effectiveness depends on the fidelity of its representation and the quality of the data it receives.",
+        "forms": []
+      },
+      {
+        "word": "deployment",
+        "pos": "n.",
+        "en": "putting a system into operation",
+        "zh": "部署",
+        "coll": "controlled deployment",
+        "example": "The factory conducts a controlled deployment on one production line before extending the technology.",
+        "forms": []
+      },
+      {
+        "word": "downtime",
+        "pos": "n.",
+        "en": "a period when equipment is not operating",
+        "zh": "停機時間",
+        "coll": "reduce downtime",
+        "example": "It measures downtime, defect rates, maintenance expenditure and the frequency of false alarms.",
+        "forms": []
+      },
+      {
+        "word": "false alarm",
+        "pos": "n.",
+        "en": "a warning when no relevant problem exists",
+        "zh": "誤報",
+        "coll": "frequency of false alarms",
+        "example": "It measures downtime, defect rates, maintenance expenditure and the frequency of false alarms.",
+        "forms": []
+      },
+      {
+        "word": "discrepancy",
+        "pos": "n.",
+        "en": "a mismatch between things that should agree",
+        "zh": "不一致；差異",
+        "coll": "a discrepancy between A and B",
+        "example": "The discrepancy is small enough to escape ordinary inspection but large enough to affect the model's predictions.",
+        "forms": []
+      },
+      {
+        "word": "latency",
+        "pos": "n.",
+        "en": "delay before a response",
+        "zh": "延遲",
+        "coll": "high latency",
+        "example": "More troubling was the timestamp on the missing footage: it corresponded precisely to a period during which the server had recorded unusually high latency.",
+        "forms": []
+      },
+      {
+        "word": "predefined",
+        "pos": "adj.",
+        "en": "decided before something takes place",
+        "zh": "預先定義的",
+        "coll": "predefined framework",
+        "example": "Every incoming measurement must meet predefined constraints.",
+        "forms": []
+      },
+      {
+        "word": "reliability",
+        "pos": "n.",
+        "en": "the ability to operate dependably",
+        "zh": "可靠性",
+        "coll": "system reliability",
+        "example": "The utility must determine whether the existing grid can accommodate the additional load without compromising reliability.",
+        "forms": []
+      },
+      {
+        "word": "expenditure",
+        "pos": "n.",
+        "en": "spending; money spent",
+        "zh": "支出；開銷",
+        "coll": "government expenditure; total expenditure",
+        "example": "It measures downtime, defect rates, maintenance expenditure and the frequency of false alarms.",
+        "forms": []
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:press-lab-003:enough",
+        "title": "形容詞 + enough + to V",
+        "rule": "enough 置於形容詞後面，接 to V 表程度足以造成結果。",
+        "example": "The discrepancy is small enough to escape ordinary inspection.",
+        "note": "small enough = 足夠小。"
+      },
+      {
+        "id": "gr:press-lab-003:not-merely",
+        "title": "not merely A; B",
+        "rule": "先指出 A 不足，再強調 B 的重要性。",
+        "example": "The value lies not merely in collecting data. It lies in developing trustworthy systems.",
+        "note": "論說文常用對比焦點。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "throughput",
+        "q": "The number of units produced per hour is an example of production ____.",
+        "options": [
+          "fidelity",
+          "throughput",
+          "vibration",
+          "downtime"
+        ],
+        "answer": 1,
+        "explain": "throughput = 單位時間處理量。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "outlier",
+        "q": "A reading far outside the pattern of other observations is an ____.",
+        "options": [
+          "interface",
+          "replica",
+          "outlier",
+          "alert"
+        ],
+        "answer": 2,
+        "explain": "outlier = 離群值。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "fidelity",
+        "q": "How closely a digital model represents the physical system describes its ____.",
+        "options": [
+          "discretion",
+          "ingestion",
+          "conversion",
+          "fidelity"
+        ],
+        "answer": 3,
+        "explain": "fidelity = 保真度。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "The signal was weak enough ____ ordinary detection.",
+        "options": [
+          "to escape",
+          "escape",
+          "escaping",
+          "escaped"
+        ],
+        "answer": 0,
+        "explain": "adj. + enough + to V。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "What contributed to the false recommendation in the fictional factory?",
+        "options": [
+          "A sensor calibration problem and inconsistent measurement units.",
+          "A shortage of finished products only.",
+          "A lack of workers at every machine.",
+          "A deliberate decision to disable all sensors."
+        ],
+        "answer": 0,
+        "explain": "感測器漂移與單位改變造成預測異常。"
+      },
+      {
+        "id": "q6",
+        "type": "詞彙",
+        "word": "override",
+        "q": "An operator decides not to follow an automated command and replaces it with a manual decision. The operator ____ it.",
+        "options": [
+          "transmits",
+          "overrides",
+          "calibrates",
+          "flags"
+        ],
+        "answer": 1,
+        "explain": "override = 以另一決定取代原指令。"
+      },
+      {
+        "id": "q7",
+        "type": "同義改寫",
+        "word": "infallible",
+        "q": "The model is not infallible. This means ____.",
+        "options": [
+          "it cannot be tested.",
+          "it is not a model.",
+          "it can make mistakes.",
+          "it always gives identical outputs."
+        ],
+        "answer": 2,
+        "explain": "not infallible = 可能出錯。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why are outliers flagged instead of automatically discarded?",
+        "options": [
+          "To ensure all models are abandoned.",
+          "To prevent any operator from seeing the data.",
+          "To replace maintenance with manual production.",
+          "Because an unusual reading may reflect a real fault."
+        ],
+        "answer": 3,
+        "explain": "異常數據可能代表真正故障。"
+      }
+    ]
+  },
+  {
+    "id": "press-lab-004",
+    "series": "PRESS LAB｜自編仿外刊",
+    "episode": "LAB-004",
+    "title": "The Rehabilitation Game That Learnt to Cheat",
+    "kind": "cinema",
+    "sourceName": "延伸閱讀：WHO — Healthy ageing and functional ability（非本文來源；自編研究案例）",
+    "sourceUrl": "https://www.who.int/news-room/questions-and-answers/item/healthy-ageing-and-functional-ability",
+    "tracks": [
+      "IELTS",
+      "TOEFL",
+      "TOEIC"
+    ],
+    "article": "Original simulated research feature. The project, participants and outcomes below are hypothetical. The WHO link provides background on healthy ageing, not evidence that the fictional game is effective.\n\nA university team designs an interactive rehabilitation game for older adults. The system uses everyday scenarios, such as shopping for groceries, remembering appointments and preparing a simple meal. Its designers hope to support functional ability rather than reward performance on abstract tasks alone.\n\nThe prototype adapts the difficulty of each exercise. An algorithm monitors response times, accuracy and the frequency of requests for assistance. When a participant struggles, the game offers additional guidance. When performance improves, the system introduces more demanding tasks.\n\nThe team discovers an unexpected problem during usability testing. One participant achieves an extraordinary score by repeatedly pressing a single button. The adaptive algorithm interprets the response as evidence of improvement, although the participant has not demonstrated better memory.\n\nThe incident illustrates the danger of treating a performance indicator as the objective itself. A game may reward strategies that do not transfer to everyday functioning. Improved in-game scores might reflect familiarity with the interface rather than a genuine change in cognitive ability.\n\n---\n\nResearchers revise the intervention. They specify outcome measures before data collection, including task completion, self-reported confidence and independent measures of everyday functioning. They also record adherence, because an effective design is of limited practical value if users find it frustrating or abandon it.\n\nThe team recruits a diverse cohort and establishes eligibility criteria. Participants are randomly assigned to different groups in the proposed study. One group uses the adaptive game, while another uses a non-adaptive version with comparable activities. A blinded assessor conducts pre-test and post-test evaluations.\n\nThe researchers recognise that attrition may introduce selection bias. Participants who discontinue the study may differ from those who remain. Therefore, the analysis plan specifies how missing observations will be documented and handled.\n\nPrivacy is another concern. The system collects behavioural data that may be sensitive. The team adopts data minimisation, obtains informed consent and restricts access to identifiable information. It explains the purpose of the collection in plain language and allows participants to withdraw without penalty.\n\nFinally, the designers seek qualitative feedback through semi-structured interviews. Some participants may prefer larger text, slower instructions or more familiar scenarios. Accessibility is not an optional feature; it affects whether the intervention can be used equitably.\n\nThe proposed evaluation will examine feasibility, acceptability and possible changes in functional outcomes. It will not assume that short-term improvements establish lasting clinical benefits. A careful study must distinguish user engagement, performance on a specific task and meaningful outcomes beyond the game.",
+    "summary": [
+      "自編 AI 樂齡復健遊戲研究案例：玩家重複按鍵就能得高分，系統把遊戲表現誤當成認知改善。",
+      "研究設計應區分遊戲得分、實際功能、依從性與可接受度，考量盲法、隨機分派、失訪與資料隱私。",
+      "WHO 連結提供健康老化背景；本文不是已完成的臨床研究或療效證據。"
+    ],
+    "phrases": [
+      [
+        "informed consent",
+        "知情同意",
+        "Obtain informed consent before collecting personal data."
+      ],
+      [
+        "rather than",
+        "而非",
+        "Measure functioning rather than game scores alone."
+      ],
+      [
+        "be of limited value",
+        "價值有限",
+        "An unused intervention is of limited practical value."
+      ],
+      [
+        "withdraw without penalty",
+        "退出而不受處罰",
+        "Participants may withdraw without penalty."
+      ],
+      [
+        "randomly assign",
+        "隨機分派",
+        "Researchers randomly assign participants to groups."
+      ],
+      [
+        "beyond the game",
+        "超越遊戲情境",
+        "Evaluate meaningful outcomes beyond the game."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "rehabilitation",
+        "pos": "n.",
+        "en": "support for restoring or maintaining abilities",
+        "zh": "復健",
+        "coll": "rehabilitation game",
+        "example": "A university team designs an interactive rehabilitation game for older adults.",
+        "forms": []
+      },
+      {
+        "word": "groceries",
+        "pos": "n.",
+        "en": "food and household items bought at shops",
+        "zh": "雜貨、食品",
+        "coll": "shop for groceries",
+        "example": "The system uses everyday scenarios, such as shopping for groceries, remembering appointments and preparing a simple meal.",
+        "forms": []
+      },
+      {
+        "word": "functional ability",
+        "pos": "n.",
+        "en": "ability to carry out activities important in daily life",
+        "zh": "功能能力",
+        "coll": "maintain functional ability",
+        "example": "Its designers hope to support functional ability rather than reward performance on abstract tasks alone.",
+        "forms": []
+      },
+      {
+        "word": "abstract",
+        "pos": "adj.",
+        "en": "not directly tied to concrete things or situations",
+        "zh": "抽象的",
+        "coll": "abstract tasks",
+        "example": "Its designers hope to support functional ability rather than reward performance on abstract tasks alone.",
+        "forms": []
+      },
+      {
+        "word": "prototype",
+        "pos": "n.",
+        "en": "an early version used for testing",
+        "zh": "原型",
+        "coll": "develop a prototype",
+        "example": "The prototype adapts the difficulty of each exercise.",
+        "forms": []
+      },
+      {
+        "word": "adapt",
+        "pos": "v.",
+        "en": "adjust to a new situation or need",
+        "zh": "適應、調整",
+        "coll": "adapt difficulty",
+        "example": "The prototype adapts the difficulty of each exercise.",
+        "forms": []
+      },
+      {
+        "word": "algorithm",
+        "pos": "n.",
+        "en": "a set of steps for solving a problem",
+        "zh": "演算法",
+        "coll": "adaptive algorithm",
+        "example": "An algorithm monitors response times, accuracy and the frequency of requests for assistance.",
+        "forms": []
+      },
+      {
+        "word": "accuracy",
+        "pos": "n.",
+        "en": "the extent to which something is correct",
+        "zh": "準確度",
+        "coll": "response accuracy",
+        "example": "An algorithm monitors response times, accuracy and the frequency of requests for assistance.",
+        "forms": []
+      },
+      {
+        "word": "frequency",
+        "pos": "n.",
+        "en": "how often something occurs",
+        "zh": "頻率",
+        "coll": "frequency of requests",
+        "example": "An algorithm monitors response times, accuracy and the frequency of requests for assistance.",
+        "forms": []
+      },
+      {
+        "word": "assistance",
+        "pos": "n.",
+        "en": "help or support",
+        "zh": "協助",
+        "coll": "request assistance",
+        "example": "An algorithm monitors response times, accuracy and the frequency of requests for assistance.",
+        "forms": []
+      },
+      {
+        "word": "guidance",
+        "pos": "n.",
+        "en": "advice or direction",
+        "zh": "指導、引導",
+        "coll": "provide guidance",
+        "example": "When a participant struggles, the game offers additional guidance.",
+        "forms": []
+      },
+      {
+        "word": "usability",
+        "pos": "n.",
+        "en": "ease and effectiveness of using a system",
+        "zh": "易用性",
+        "coll": "usability testing",
+        "example": "The team discovers an unexpected problem during usability testing.",
+        "forms": []
+      },
+      {
+        "word": "familiarity",
+        "pos": "n.",
+        "en": "knowledge gained through experience",
+        "zh": "熟悉度",
+        "coll": "familiarity with an interface",
+        "example": "Improved in-game scores might reflect familiarity with the interface rather than a genuine change in cognitive ability.",
+        "forms": []
+      },
+      {
+        "word": "outcome measure",
+        "pos": "n.",
+        "en": "a defined way of assessing a result",
+        "zh": "成效評量指標",
+        "coll": "specify outcome measures",
+        "example": "They specify outcome measures before data collection, including task completion, self-reported confidence and independent measures of everyday functioning.",
+        "forms": []
+      },
+      {
+        "word": "self-reported",
+        "pos": "adj.",
+        "en": "described by the person being studied",
+        "zh": "自我回報的",
+        "coll": "self-reported confidence",
+        "example": "They specify outcome measures before data collection, including task completion, self-reported confidence and independent measures of everyday functioning.",
+        "forms": []
+      },
+      {
+        "word": "adherence",
+        "pos": "n.",
+        "en": "how consistently someone follows a plan",
+        "zh": "依從性",
+        "coll": "measure adherence",
+        "example": "They also record adherence, because an effective design is of limited practical value if users find it frustrating or abandon it.",
+        "forms": []
+      },
+      {
+        "word": "frustrating",
+        "pos": "adj.",
+        "en": "causing annoyance or discouragement",
+        "zh": "令人挫折的",
+        "coll": "frustrating task",
+        "example": "They also record adherence, because an effective design is of limited practical value if users find it frustrating or abandon it.",
+        "forms": []
+      },
+      {
+        "word": "abandon",
+        "pos": "v.",
+        "en": "stop doing or using something",
+        "zh": "放棄",
+        "coll": "abandon an exercise",
+        "example": "They also record adherence, because an effective design is of limited practical value if users find it frustrating or abandon it.",
+        "forms": []
+      },
+      {
+        "word": "cohort",
+        "pos": "n.",
+        "en": "a group of people sharing a characteristic or studied together",
+        "zh": "世代、研究群組",
+        "coll": "recruit a cohort",
+        "example": "The team recruits a diverse cohort and establishes eligibility criteria.",
+        "forms": []
+      },
+      {
+        "word": "eligibility",
+        "pos": "n.",
+        "en": "meeting requirements to participate",
+        "zh": "資格",
+        "coll": "eligibility criteria",
+        "example": "The team recruits a diverse cohort and establishes eligibility criteria.",
+        "forms": []
+      },
+      {
+        "word": "criterion",
+        "pos": "n.",
+        "en": "a standard used to judge or decide",
+        "zh": "標準",
+        "coll": "eligibility criteria",
+        "example": "The lesson examines eligibility criteria.",
+        "forms": []
+      },
+      {
+        "word": "adaptive",
+        "pos": "adj.",
+        "en": "able to change in response to conditions",
+        "zh": "適應式的",
+        "coll": "adaptive game",
+        "example": "The adaptive algorithm interprets the response as evidence of improvement, although the participant has not demonstrated better memory.",
+        "forms": []
+      },
+      {
+        "word": "comparable",
+        "pos": "adj.",
+        "en": "similar enough to compare fairly",
+        "zh": "可比較的",
+        "coll": "comparable activities",
+        "example": "One group uses the adaptive game, while another uses a non-adaptive version with comparable activities.",
+        "forms": []
+      },
+      {
+        "word": "assessor",
+        "pos": "n.",
+        "en": "someone who evaluates performance or outcomes",
+        "zh": "評估者",
+        "coll": "blinded assessor",
+        "example": "A blinded assessor conducts pre-test and post-test evaluations.",
+        "forms": []
+      },
+      {
+        "word": "attrition",
+        "pos": "n.",
+        "en": "gradual loss of participants during a study",
+        "zh": "樣本流失、失訪",
+        "coll": "study attrition",
+        "example": "The researchers recognise that attrition may introduce selection bias.",
+        "forms": []
+      },
+      {
+        "word": "selection bias",
+        "pos": "n.",
+        "en": "systematic error from how participants are selected or retained",
+        "zh": "選擇偏誤",
+        "coll": "introduce selection bias",
+        "example": "The researchers recognise that attrition may introduce selection bias.",
+        "forms": []
+      },
+      {
+        "word": "discontinue",
+        "pos": "v.",
+        "en": "stop doing or providing something",
+        "zh": "中止",
+        "coll": "discontinue participation",
+        "example": "Participants who discontinue the study may differ from those who remain.",
+        "forms": []
+      },
+      {
+        "word": "behavioural",
+        "pos": "adj.",
+        "en": "relating to behaviour",
+        "zh": "行為的",
+        "coll": "behavioural data",
+        "example": "The system collects behavioural data that may be sensitive.",
+        "forms": []
+      },
+      {
+        "word": "data minimisation",
+        "pos": "n.",
+        "en": "collecting only data necessary for a specified purpose",
+        "zh": "資料最小化",
+        "coll": "adopt data minimisation",
+        "example": "The team adopts data minimisation, obtains informed consent and restricts access to identifiable information.",
+        "forms": []
+      },
+      {
+        "word": "identifiable",
+        "pos": "adj.",
+        "en": "able to be linked to a particular person or thing",
+        "zh": "可識別的",
+        "coll": "identifiable information",
+        "example": "The team adopts data minimisation, obtains informed consent and restricts access to identifiable information.",
+        "forms": []
+      },
+      {
+        "word": "withdraw",
+        "pos": "v.",
+        "en": "leave or stop participating",
+        "zh": "退出、撤回",
+        "coll": "withdraw consent",
+        "example": "It explains the purpose of the collection in plain language and allows participants to withdraw without penalty.",
+        "forms": []
+      },
+      {
+        "word": "qualitative",
+        "pos": "adj.",
+        "en": "concerned with descriptions and meanings rather than numbers",
+        "zh": "質性的",
+        "coll": "qualitative feedback",
+        "example": "Finally, the designers seek qualitative feedback through semi-structured interviews.",
+        "forms": []
+      },
+      {
+        "word": "semi-structured",
+        "pos": "adj.",
+        "en": "guided by planned questions while allowing flexibility",
+        "zh": "半結構式的",
+        "coll": "semi-structured interviews",
+        "example": "Finally, the designers seek qualitative feedback through semi-structured interviews.",
+        "forms": []
+      },
+      {
+        "word": "accessibility",
+        "pos": "n.",
+        "en": "ease of access and use for people with different needs",
+        "zh": "無障礙、可及性",
+        "coll": "improve accessibility",
+        "example": "Accessibility is not an optional feature; it affects whether the intervention can be used equitably.",
+        "forms": []
+      },
+      {
+        "word": "equitably",
+        "pos": "adv.",
+        "en": "fairly and with attention to different needs",
+        "zh": "公平地",
+        "coll": "provide services equitably",
+        "example": "Accessibility is not an optional feature; it affects whether the intervention can be used equitably.",
+        "forms": []
+      },
+      {
+        "word": "acceptability",
+        "pos": "n.",
+        "en": "the extent to which something is acceptable to users",
+        "zh": "可接受度",
+        "coll": "evaluate acceptability",
+        "example": "The proposed evaluation will examine feasibility, acceptability and possible changes in functional outcomes.",
+        "forms": []
+      },
+      {
+        "word": "clinical",
+        "pos": "adj.",
+        "en": "relating to medical care or clinical research",
+        "zh": "臨床的",
+        "coll": "clinical benefits",
+        "example": "It will not assume that short-term improvements establish lasting clinical benefits.",
+        "forms": []
+      },
+      {
+        "word": "engagement",
+        "pos": "n.",
+        "en": "active involvement or attention",
+        "zh": "投入、參與度",
+        "coll": "user engagement",
+        "example": "A careful study must distinguish user engagement, performance on a specific task and meaningful outcomes beyond the game.",
+        "forms": []
+      },
+      {
+        "word": "cognition",
+        "pos": "n.",
+        "en": "mental processes involved in thinking and knowing",
+        "zh": "認知",
+        "coll": "human cognition",
+        "example": "The study examines human cognition.",
+        "forms": [
+          "cognitive"
+        ]
+      },
+      {
+        "word": "cognitive",
+        "pos": "adj.",
+        "en": "related to thinking and understanding",
+        "zh": "認知的",
+        "coll": "cognitive effort",
+        "example": "Improved in-game scores might reflect familiarity with the interface rather than a genuine change in cognitive ability.",
+        "forms": [
+          "cognition"
+        ]
+      },
+      {
+        "word": "intervention",
+        "pos": "n.",
+        "en": "an action intended to change an outcome",
+        "zh": "介入、干預措施",
+        "coll": "educational intervention",
+        "example": "--- Researchers revise the intervention.",
+        "forms": [
+          "interventions"
+        ]
+      },
+      {
+        "word": "assessment",
+        "pos": "n.",
+        "en": "evaluation",
+        "zh": "評估",
+        "coll": "psychological assessment; risk assessment",
+        "example": "An assessment reveals several vulnerabilities.",
+        "forms": []
+      },
+      {
+        "word": "blinded",
+        "pos": "adj.",
+        "en": "kept unaware of information that might bias judgment",
+        "zh": "盲法的",
+        "coll": "blinded analysis",
+        "example": "A blinded assessor conducts pre-test and post-test evaluations.",
+        "forms": []
+      },
+      {
+        "word": "baseline",
+        "pos": "n./adj.",
+        "en": "a starting point for comparison",
+        "zh": "基準、基線",
+        "coll": "baseline assessment",
+        "example": "All learners completed a baseline assessment.",
+        "forms": [
+          "baselines"
+        ]
+      },
+      {
+        "word": "consent",
+        "pos": "n./v.",
+        "en": "permission; agree",
+        "zh": "同意、許可",
+        "coll": "give consent",
+        "example": "The team adopts data minimisation, obtains informed consent and restricts access to identifiable information.",
+        "forms": [
+          "consented"
+        ]
+      },
+      {
+        "word": "feasibility",
+        "pos": "n.",
+        "en": "the practical possibility of doing something",
+        "zh": "可行性",
+        "coll": "feasibility study",
+        "example": "The proposed evaluation will examine feasibility, acceptability and possible changes in functional outcomes.",
+        "forms": []
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:press-lab-004:if",
+        "title": "if 條件句",
+        "rule": "if 引導條件，主句表示可能結果或一般原則。",
+        "example": "An effective design is of limited value if users abandon it.",
+        "note": "不能把前半句當作無條件結論。"
+      },
+      {
+        "id": "gr:press-lab-004:may-differ",
+        "title": "may 表謹慎推論",
+        "rule": "may + 原形動詞表示可能性，避免將研究推測寫成事實。",
+        "example": "Participants who discontinue the study may differ from those who remain.",
+        "note": "who 引導限定關係子句。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "attrition",
+        "q": "Participants who leave a study before it ends contribute to study ____.",
+        "options": [
+          "adherence",
+          "attrition",
+          "engagement",
+          "accessibility"
+        ],
+        "answer": 1,
+        "explain": "attrition = 研究樣本流失。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "adherence",
+        "q": "The extent to which users consistently follow the assigned training schedule is called ____.",
+        "options": [
+          "eligibility",
+          "specificity",
+          "adherence",
+          "acceptability"
+        ],
+        "answer": 2,
+        "explain": "adherence = 依從性。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "data minimisation",
+        "q": "Collecting only information necessary for a stated purpose is called ____.",
+        "options": [
+          "selection bias",
+          "randomisation",
+          "functional ability",
+          "data minimisation"
+        ],
+        "answer": 3,
+        "explain": "data minimisation = 資料最小化。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "Participants who withdraw may ____ from participants who remain.",
+        "options": [
+          "differ",
+          "differs",
+          "differed",
+          "differing"
+        ],
+        "answer": 0,
+        "explain": "may 後接原形動詞。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why was the unusually high game score misleading?",
+        "options": [
+          "A repetitive button strategy raised the score without demonstrating improved memory.",
+          "The assessor had already published the clinical results.",
+          "The participant refused to use any device.",
+          "The game had no difficulty levels."
+        ],
+        "answer": 0,
+        "explain": "單一按鍵策略取得高分，未證明認知進步。"
+      },
+      {
+        "id": "q6",
+        "type": "詞彙",
+        "word": "qualitative",
+        "q": "Open-ended interviews exploring how users experience a system primarily provide ____ feedback.",
+        "options": [
+          "numerical",
+          "qualitative",
+          "automated",
+          "retrospective"
+        ],
+        "answer": 1,
+        "explain": "qualitative = 質性的描述與意義。"
+      },
+      {
+        "id": "q7",
+        "type": "同義改寫",
+        "word": "acceptability",
+        "q": "The study examines the acceptability of the intervention. What is it assessing?",
+        "options": [
+          "Whether the computer has sufficient storage.",
+          "Whether every user has identical scores.",
+          "Whether users find the intervention acceptable.",
+          "Whether clinical benefits have already been proved."
+        ],
+        "answer": 2,
+        "explain": "acceptability = 使用者可接受程度。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "What does the fictional evaluation avoid assuming?",
+        "options": [
+          "That some users may require accessibility adjustments.",
+          "That privacy should be considered.",
+          "That attrition may affect results.",
+          "That short-term game improvement proves lasting clinical benefits."
+        ],
+        "answer": 3,
+        "explain": "遊戲短期改善不等於持久臨床成效。"
       }
     ]
   }
