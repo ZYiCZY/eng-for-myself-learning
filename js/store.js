@@ -321,6 +321,25 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       saveCurriculum();
       return { ok: true, preview };
     },
+    // First occurrence in curriculum order is a new target; later lessons review it.
+    // This classification is independent of the learner's personal SRS state.
+    getLessonVocabularySplit(lessonId) {
+      const prior = new Set();
+      for (const lesson of curriculum.lessons) {
+        if (lesson.id === lessonId) {
+          const fresh = [], review = [], local = new Set();
+          for (const word of lesson.words || []) {
+            const key = normalizeWordKey(word.word);
+            if (!key || local.has(key)) continue;
+            local.add(key);
+            (prior.has(key) ? review : fresh).push(word);
+          }
+          return { fresh, review };
+        }
+        for (const word of lesson.words || []) prior.add(normalizeWordKey(word.word));
+      }
+      return { fresh: [], review: [] };
+    },
     getMasterVocabulary() {
       const map = new Map();
       for (const lesson of curriculum.lessons) {
@@ -502,9 +521,29 @@ export function createStore(storageAdapter = getDefaultStorage()) {
   };
 
   if (curriculum.seedVersion !== SEED_VERSION) {
-    api.applyImport({ schemaVersion: SCHEMA_VERSION, lessons: SEED_LESSONS });
-    curriculum.seedVersion = SEED_VERSION;
-    saveCurriculum();
+    // Seed upgrades are additive: preserve locally imported/edited content and
+    // existing question IDs. Add missing lessons or missing material only.
+    const additions = SEED_LESSONS.map(raw => {
+      const incoming = normalizeLesson(raw);
+      const existing = curriculum.lessons.find(l => l.id === incoming.id);
+      if (!existing) return raw;
+      const absent = (list, current, key) => {
+        const present = new Set(current.map(x => x[key]));
+        return list.filter(x => !present.has(x[key]));
+      };
+      return {
+        schemaVersion: SCHEMA_VERSION, mode: 'merge', id: incoming.id,
+        words: absent(incoming.words, existing.words, 'key'),
+        phrases: absent(incoming.phrases, existing.phrases, 'id'),
+        grammar: absent(incoming.grammar, existing.grammar, 'id'),
+        quiz: absent(incoming.quiz, existing.quiz, 'id')
+      };
+    }).filter(x => x.mode !== 'merge' || x.words.length || x.phrases.length || x.grammar.length || x.quiz.length);
+    const result = additions.length ? api.applyImport({ schemaVersion: SCHEMA_VERSION, lessons: additions }) : { ok: true };
+    if (result.ok) {
+      curriculum.seedVersion = SEED_VERSION;
+      saveCurriculum();
+    }
   }
 
   return api;
