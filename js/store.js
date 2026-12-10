@@ -1,4 +1,4 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261210-13';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
@@ -520,7 +520,26 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     }
   };
 
-  if (curriculum.seedVersion !== SEED_VERSION) {
+  // Always repair display metadata, even if an earlier cached release already
+  // marked the seed version as applied. Never change lesson/question identities.
+  function reconcileSeedDisplayMetadata() {
+    const byId = new Map(SEED_LESSONS.map(raw => [raw.id, raw]));
+    let changed = false;
+    for (const lesson of curriculum.lessons) {
+      const raw = byId.get(lesson.id);
+      if (!raw) continue;
+      for (const field of ['series', 'episode']) {
+        if (raw[field] && lesson[field] !== raw[field]) {
+          lesson[field] = raw[field];
+          changed = true;
+        }
+      }
+    }
+    if (changed) saveCurriculum();
+  }
+
+  reconcileSeedDisplayMetadata();
+  if (curriculum.seedVersion !== SEED_VERSION || SEED_LESSONS.some(raw => !curriculum.lessons.some(l => l.id === raw.id))) {
     // Seed upgrades are additive: preserve locally imported/edited content and
     // existing question IDs. Add missing lessons or missing material only.
     const additions = SEED_LESSONS.map(raw => {
