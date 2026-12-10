@@ -1,5 +1,5 @@
 // Verified verbatim built-in curriculum lessons from user-provided JSON files
-export const SEED_VERSION = '2026-12-10-pack18';
+export const SEED_VERSION = '2026-12-10-pack21';
 export const EP01_RAW = {
   "id": "ep01",
   "series": "THE ROYAL DELUSION",
@@ -1216,7 +1216,14 @@ export const SEED_LESSONS = [
     "kind": "cinema",
     "tracks": [
       "TOEIC",
-      "IELTS"
+      "IELTS",
+      "EVERYDAY",
+      "BRITISH ENGLISH"
+    ],
+    "topics": [
+      "法律",
+      "商業",
+      "英式幽默"
     ]
   },
   {
@@ -1229,7 +1236,9 @@ export const SEED_LESSONS = [
     "tracks": [
       "TOEIC",
       "IELTS",
-      "TOEFL"
+      "TOEFL",
+      "EVERYDAY",
+      "BRITISH ENGLISH"
     ],
     "article": "At eight on Monday morning, Eddie received a tax invoice from a country he had never visited. Unfortunately, its registered address was his own kitchen.\n\nFreddy appeared wearing a sash. “As sovereign ruler, I have established a new jurisdiction.”\n\n“Freddy, that is the fucking breakfast table.”\n\n“The distinction is largely administrative.”\n\nThe invoice demanded an immediate payment of £500. Failure to remit the amount within twenty-four hours would incur a penalty. Eddie disputed the charge and requested proof that he was subject to Freddy's authority.\n\n“Your citizenship is automatic,” Freddy explained. “It comes with complimentary biscuits.”\n\n“I never gave my consent.”\n\nSusie arrived with an accountant, who had been appointed to conduct an independent audit. The accountant found a substantial discrepancy between the projected revenue and the actual receipts. Freddy had allocated most of the budget to ceremonial expenditure, including a throne with free delivery. His proposal to impose a breakfast tax was intended to offset the deficit.\n\n“Who's exempt?” Susie asked.\n\n“Members of the royal family.”\n\n“So everyone in this room except me?”\n\n“Technically, yes.”\n\nSusie suggested a more legitimate incentive: offer residents a rebate in exchange for voluntary registration. Freddy refused, claiming that it would undermine his authority. Eddie pointed out that the financial implications of compulsory taxation were rather more serious.\n\n---\n\nAt eleven, a courier delivered a notice from a company called Crown Services Limited. The company claimed to be Freddy's exclusive representative and demanded reimbursement for administrative expenses. Attached was a confidential schedule of fees, including an absurd surcharge for every citizen who filed a complaint.\n\n“Can we appeal?” Eddie asked.\n\n“Potentially,” Susie said. “But first we need to establish whether the company has the authority to enforce the agreement. If the signature was fabricated, the claim may be invalid.”\n\nThe accountant identified a further problem. An outstanding liability had been omitted from the ledger. Someone had attempted to conceal a transfer of £20,000 to an overseas account. The transaction had been authorised before Freddy had even received his crown.\n\nFreddy suddenly looked uncomfortable. “John said it was a refundable deposit.”\n\n“Did you verify the recipient?”\n\n“Of course. He had a very impressive email signature.”\n\nSusie began drafting a formal objection. She recommended that they suspend all payments pending an investigation and preserve every receipt.\n\nThen the courier returned with a second envelope.\n\nIt was not an invoice. It was a resignation letter from the Minister of Finance.\n\n“Freddy,” Eddie said, “who the hell is your Minister of Finance?”\n\nFreddy pointed at the accountant.\n\nThe accountant stared at him. “I was hired forty minutes ago.”",
     "summary": [
@@ -1850,6 +1859,11 @@ export const SEED_LESSONS = [
         "answer": 1,
         "explain": "suspend 表示暫時停止。"
       }
+    ],
+    "topics": [
+      "稅務",
+      "財務",
+      "英式幽默"
     ]
   },
   {
@@ -1862,7 +1876,9 @@ export const SEED_LESSONS = [
     "tracks": [
       "TOEIC",
       "IELTS",
-      "TOEFL"
+      "TOEFL",
+      "ACADEMIC",
+      "BRITISH ENGLISH"
     ],
     "article": "The following is an original fictional research mystery, not an account of a real experiment.\n\nAt nine on Friday evening, Dr Evelyn Shaw counted twelve participants in the university's cognition laboratory. At nine fifteen, her assistant insisted there were thirteen.\n\nThe experiment was designed to investigate whether a brief intervention could improve memory retention. Each participant completed a baseline assessment before being randomly assigned to one of two groups. One group received interactive training; the other served as a control group. The researchers intended to measure recall without providing any external incentive beyond a modest payment.\n\nA preliminary analysis revealed an anomaly. One participant had produced an almost identical response on every trial, despite considerable variation in the questions. Such consistency was implausible, and the assistant suspected that the data might have been manipulated.\n\n“Could it be a measurement error?” asked Evelyn.\n\n“Possibly. But there's a discrepancy in the attendance records.”\n\nThe protocol required written consent from every participant. The assistant could retrieve only twelve forms, although the software displayed thirteen anonymous identifiers. The extra identifier had no corresponding entry in the recruitment database.\n\nEvelyn instructed him to preserve the raw data. Deleting the additional record could compromise the integrity of the study. Before drawing a conclusion, they needed to exclude alternative explanations, including a technical malfunction and accidental duplication.\n\n---\n\nThe following morning, the ethics committee requested an explanation. Its chair emphasised that an unexpected correlation did not necessarily establish a causal relationship. The sample was too small to support broad generalisation, and a potential confounding variable had not yet been identified. The committee recommended an independent replication before publication.\n\nMeanwhile, the assistant interviewed the participants. All twelve reported a vivid recollection of a woman sitting near the door. Some recalled her correcting the instructions; others remembered her offering refreshments. Yet their accounts contained contradictory details.\n\nEvelyn considered whether the memory might have been induced by suggestion. People can be susceptible to misleading information, particularly when they believe it comes from an authoritative source. The implications extended beyond this experiment: researchers must distinguish confidence from accuracy.\n\nAt noon, the laboratory's surveillance footage arrived. The assistant examined the recording and noted an irregularity: the camera appeared to skip exactly three minutes. The technician could not verify whether the gap resulted from a malfunction or deliberate interference.\n\nEvelyn then opened the sealed envelope containing the randomisation schedule. It contained a note written in her own handwriting.\n\n“Do not recruit the thirteenth participant.”\n\nBelow it was a date. Tomorrow.",
     "summary": [
@@ -2472,6 +2488,11 @@ export const SEED_LESSONS = [
         "answer": 1,
         "explain": "implausible = unlikely to be true。"
       }
+    ],
+    "topics": [
+      "心理學",
+      "研究方法",
+      "科幻懸疑"
     ]
   },
   {
@@ -2485,7 +2506,8 @@ export const SEED_LESSONS = [
     "tracks": [
       "TOEIC",
       "IELTS",
-      "TOEFL"
+      "TOEFL",
+      "ACADEMIC"
     ],
     "article": "PART 01 — A Questionable Agreement\n\nLegal experts have become increasingly suspicious of the agreement signed by Freddy Horniman. Although its contents remain confidential, several lawyers have identified a significant discrepancy between the original promise and the actual terms.\n\nOne particular clause suggests that Freddy could be held liable for any financial losses suffered by the organisation. Moreover, failure to comply with its demands could constitute a breach of contract.\n\nIt remains unclear who the ultimate beneficiary is, or whether Freddy has the legal right to revoke his consent and terminate the agreement.\n\nWhen asked whether he had consulted a lawyer, Freddy replied:\n\n\"I consulted John. He seemed terribly professional.\"\n\nEddie has reportedly stopped speaking to him.\n\n---\n\nPART 02 — The Psychology of Freddy Horniman\n\nInvestigators suspect that someone may have fabricated the documents used to persuade Freddy to sign the contract. However, there is currently insufficient evidence to establish whether a criminal offence has occurred.\n\nPsychologists argue that a substantial financial incentive can influence decision-making, particularly when individuals are susceptible to social pressure.\n\nIt is relatively easy to manipulate someone who desperately wants to feel important, even without direct coercion.\n\nA psychological assessment may therefore be necessary to verify whether Freddy fully understood the implications of his decision.\n\nFreddy has rejected this suggestion, insisting that his intelligence is \"internationally recognised\".\n\nUnfortunately, he was unable to name a single country that recognised it.\n\n---\n\nPART 03 — An Economic Catastrophe\n\nThe newly established kingdom is already facing considerable financial difficulties.\n\nFreddy has decided to allocate 80 per cent of the national budget to ceremonial clothing. Government expenditure has exceeded total revenue, resulting in a significant budget deficit.\n\nTo address the problem, Freddy intends to impose a tax on breakfast while declaring himself exempt from all taxation.\n\nSusie has proposed establishing an independent institution to regulate government spending and ensure financial accountability.\n\nShe argues that the absence of transparency could eventually undermine public confidence in the government.\n\nPublic confidence is believed to be particularly low, given that the entire population consists of four people.\n\nOne of whom is Freddy.",
     "summary": [
@@ -3119,6 +3141,11 @@ export const SEED_LESSONS = [
         "answer": 2,
         "explain": "undermine = gradually weaken，逐漸削弱。"
       }
+    ],
+    "topics": [
+      "經濟學",
+      "法律",
+      "心理學"
     ]
   },
   {
@@ -3131,7 +3158,8 @@ export const SEED_LESSONS = [
     "tracks": [
       "TOEIC",
       "IELTS",
-      "TOEFL"
+      "TOEFL",
+      "ACADEMIC"
     ],
     "article": "SOURCE-BASED STUDY READING — adapted from Andreas Schleicher's OECD blog of 19 January 2026. This is a newly written learning passage, not the original article.\n\nGenerative AI can make assistance accessible to learners and help educators with a variety of tasks. However, the OECD warns that completing an assignment efficiently is not necessarily equivalent to developing competence. If technology substitutes for cognitive effort, it may undermine the development of durable skills. Research discussed in the blog suggests that immediate performance with a generic AI tool can improve even when subsequent unaided test performance deteriorates.\n\nThe blog favours tools designed around pedagogical objectives. Rather than simply providing answers, carefully designed applications can support collaboration, tutoring and teacher preparation. Preliminary evidence is encouraging, but further evaluation across diverse contexts is necessary. The OECD argues for rigorous trials and purposeful adoption that preserve teachers' professional judgement.\n\n---\n\nORIGINAL LEARNING CASE — a hypothetical example written for this course, not an OECD study.\n\nImagine two university students preparing for the same English examination. Student A uses an AI assistant to translate every difficult passage, eliminate ambiguity and generate an immediate summary. Student B first attempts to infer meanings from context, then requests targeted feedback. The first approach may reduce the cognitive burden of reading, while the second may foster independent comprehension.\n\nTo assess the relative effectiveness of these strategies, a researcher could design a controlled experiment. An initial assessment would establish each learner's proficiency. Both groups would receive equivalent study time and material. A delayed assessment, completed without AI assistance, could measure retention and transfer to unfamiliar texts.\n\nSeveral limitations would remain. Prior knowledge, motivation and differences in access could influence the outcome. A small sample might not be representative, and participants' self-reported confidence might not correspond to their actual performance. The researcher should therefore interpret the results cautiously and disclose the limitations.\n\nThe practical implications concern more than test scores. Universities may need to allocate resources to digital literacy, create incentives for responsible learning and establish accountability for AI use. Their policies should accommodate learners with different needs rather than impose a uniform approach. Ultimately, an educational tool should complement human judgement, not make intellectual effort redundant.",
     "summary": [
@@ -3745,7 +3773,12 @@ export const SEED_LESSONS = [
     ],
     "sourceName": "OECD — Andreas Schleicher (source-based adaptation)",
     "sourceUrl": "https://www.oecd.org/en/blogs/2026/01/how-to-effectively-use-generative-ai-in-education.html",
-    "publishedAt": "2026-01-19"
+    "publishedAt": "2026-01-19",
+    "topics": [
+      "人工智慧",
+      "教育",
+      "認知科學"
+    ]
   },
   {
     "id": "ep03",
@@ -3754,7 +3787,9 @@ export const SEED_LESSONS = [
     "title": "The Embassy in the Garden Shed",
     "tracks": [
       "TOEIC",
-      "IELTS"
+      "IELTS",
+      "EVERYDAY",
+      "BRITISH ENGLISH"
     ],
     "article": "The accountant's resignation had an immediate consequence: Freddy was now responsible for his own finances. By Monday morning, he had established a diplomatic mission in a garden shed and invited representatives of three neighbouring countries to a summit.\n\n“Have they accepted the invitation?” Eddie asked.\n\n“Not yet. Apparently, the invitations have not been delivered.”\n\n“Where did you send them?”\n\n“To the United Nations. I assumed they would distribute them.”\n\nSusie entered with a memorandum from Crown Services Limited. The company had promised to facilitate international recognition in exchange for a lucrative concession: exclusive rights to operate the kingdom's customs office. The proposal was subject to ratification by Freddy's cabinet, which currently consisted of Freddy and a man who delivered milk on Thursdays.\n\nAn independent adviser had warned that the arrangement could jeopardise the kingdom's autonomy. Crown Services intended to retain control over every transaction, while Freddy would remain liable for the company's debts. The adviser recommended that the cabinet scrutinise the agreement before granting any authorisation.\n\n“There's a slight discrepancy,” Susie said. “The company is registered at a residential address. Its headquarters is apparently a bungalow.”\n\n“Very efficient,” Freddy replied. “Low overheads.”\n\n---\n\nAt noon, a delegation arrived at the estate. Their spokesperson insisted that the company possessed a valid mandate to represent the kingdom. To demonstrate its credibility, she produced a certificate bearing the emblem of an international institution.\n\nSusie questioned its authenticity. The document appeared to have been issued by a subsidiary of Crown Services itself. An intermediary had allegedly arranged the transaction, but nobody could establish his identity.\n\nEddie asked for a breakdown of the company's remuneration. The spokesperson refused, citing a confidentiality agreement. She then threatened to impose sanctions if Freddy withdrew from the negotiations.\n\n“Sanctions?” Freddy asked. “What sort?”\n\n“A restriction on your access to international markets.”\n\n“We sell eggs,” Eddie said. “To the village.”\n\nThe spokesperson outlined a contingency plan: the company would assume ownership of the estate as collateral if the kingdom became insolvent. Susie pointed out that Freddy had no authority to pledge property he did not own. The company countered that an arbitration panel could resolve the dispute without a public hearing.\n\nEddie demanded an amendment to the agreement that would safeguard the estate and establish a mechanism for independent oversight. Susie proposed a moratorium on further payments until the company provided documentary proof of its claims.\n\n---\n\nFreddy, who had been unusually quiet, suddenly proposed a compromise. He would grant the company diplomatic privileges in exchange for a refund and a guarantee of immunity from prosecution.\n\n“That's not how immunity works,” Susie said.\n\n“Then we should renegotiate.”\n\nEddie was about to agree when he noticed a clause permitting the company to nominate the kingdom's successor in the event of Freddy's incapacity.\n\nThe spokesperson smiled. “It ensures institutional continuity.”\n\n“Who's the nominee?” Eddie asked.\n\nShe handed him a sealed envelope.\n\nInside was a photograph of John standing outside the garden shed. On the back, someone had written: His Majesty's provisional residence.\n\nFreddy looked delighted.\n\n“Finally! An official visit.”\n\nSusie reached for her phone. “Eddie, I think it's time we called an actual lawyer.”",
     "summary": [
@@ -4392,6 +4427,11 @@ export const SEED_LESSONS = [
         "answer": 3,
         "explain": "照片暗示 John 與繼任安排有關。"
       }
+    ],
+    "topics": [
+      "外交",
+      "法律",
+      "英式幽默"
     ]
   },
   {
@@ -4402,7 +4442,9 @@ export const SEED_LESSONS = [
     "tracks": [
       "IELTS",
       "TOEFL",
-      "TOEIC"
+      "TOEIC",
+      "ACADEMIC",
+      "BRITISH ENGLISH"
     ],
     "article": "Evelyn placed the envelope under a desk lamp. The date was tomorrow, but the handwriting was unmistakable. She asked her assistant, Daniel, to document the provenance of the note and conduct a preliminary examination of the ink.\n\nDaniel proposed a hypothesis: someone had forged the note to induce paranoia. Evelyn considered this plausible but insisted on collecting empirical data rather than relying on intuition. A credible explanation would require independent corroboration.\n\nThe laboratory's equipment was subjected to a comprehensive inspection. A technician recalibrated the cameras and tested their sensitivity to electromagnetic interference. The tests revealed no fault. More troubling was the timestamp on the missing footage: it corresponded precisely to a period during which the server had recorded unusually high latency.\n\n“We need to isolate the variables,” Evelyn said. “If we alter several conditions simultaneously, we won't know which one is responsible.”\n\nThey designed a controlled procedure to minimise bias. Participants were assigned to separate rooms, and the researchers introduced a neutral stimulus. Each participant was asked to describe any recollection of the unidentified woman without prompting. Daniel transcribed the responses, taking care to preserve the original wording.\n\n---\n\nThe results were astonishing. Several participants independently mentioned an identical phrase: “The window was open.”\n\nThere were no windows in the laboratory.\n\nEvelyn reviewed the methodology. Had the interviews inadvertently contaminated the participants' memories? Had the researchers introduced an unintended cue? She examined the transcripts to detect patterns of convergence and divergence. Some accounts showed remarkable coherence, whereas others contained inconsistencies that suggested ordinary memory distortion.\n\nDaniel suggested a statistical model to quantify the variability. Evelyn cautioned that statistical significance did not guarantee practical relevance. The sample was too limited to justify extrapolation to the wider population. Furthermore, the participants' accounts were susceptible to suggestion, and the observations were not necessarily independent.\n\nThe ethics committee expressed concern about potential adverse effects. It imposed a temporary restriction on further recruitment and requested an explicit disclosure of the study's risks. Evelyn acknowledged the need for precaution, particularly because the participants might experience distress.\n\n---\n\nThat evening, Daniel noticed an irregular pattern in the server logs. The system appeared to have generated a record of an interview that had not yet taken place. The file contained a detailed narrative of events scheduled for the following morning.\n\nHe hesitated to open it. Evelyn instructed him to preserve its metadata and establish a chain of custody. Any subsequent modification could compromise the evidential value of the file.\n\nThe document described a confrontation between Evelyn and an unknown researcher. It predicted that the researcher would present a photograph as proof of the woman's existence. The accuracy of the prediction could not be verified until tomorrow.\n\n“Suppose the record is genuine,” Daniel said. “What are the implications?”\n\n“We don't know,” Evelyn replied. “First we must distinguish between prediction and observation.”\n\nThey agreed to keep the document confidential. But the next paragraph contained an unexpected instruction:\n\nDo not disclose the contents of this file to Evelyn.\n\nDaniel turned towards her.\n\n“Have you read this before?”\n\nEvelyn stared at the screen. For the first time that day, she had no answer.",
     "summary": [
@@ -5059,6 +5101,12 @@ export const SEED_LESSONS = [
         "answer": 0,
         "explain": "紀錄描述尚未發生的訪談。"
       }
+    ],
+    "topics": [
+      "認知科學",
+      "研究方法",
+      "資訊科技",
+      "科幻懸疑"
     ]
   },
   {
@@ -5069,7 +5117,9 @@ export const SEED_LESSONS = [
     "title": "The Government That Went into Administration",
     "tracks": [
       "TOEIC",
-      "IELTS"
+      "IELTS",
+      "EVERYDAY",
+      "BRITISH ENGLISH"
     ],
     "article": "Susie arrived with a solicitor and a substantial dossier on Crown Services Limited. The solicitor explained that the company was facing litigation from several former clients. Its financial statements suggested that it had become dependent on short-term borrowing, and its creditors were threatening to initiate bankruptcy proceedings.\n\nFreddy looked concerned.\n\n“Does that mean they can't afford my coronation?”\n\n“It means they may attempt to liquidate your assets,” the solicitor replied.\n\n“Excellent. I've always liked liquidity.”\n\nEddie put his head in his hands.\n\nThe solicitor clarified that the kingdom itself was not a recognised legal entity. Freddy's supposed diplomatic status offered no protection from prosecution. If Crown Services had misrepresented its authority, the contract might be void. However, the company was already attempting to obtain an injunction to prevent the estate from disposing of certain property.\n\nSusie suggested that they scrutinise the financial arrangements. An intermediary had directed a deposit into an escrow account, but the account was subject to restrictions. The company had requested an advance payment supposedly intended to cover the cost of due diligence.\n\n“Due diligence?” Freddy repeated. “I thought that was the name of their accountant.”\n\n---\n\nThe solicitor conducted an inventory of the documents. She discovered a schedule of outstanding obligations, including a purported licence to operate an international airport. The licence referred to a piece of land currently occupied by chickens.\n\nA consultant had provided an inflated valuation of the property, creating an incentive for the company to acquire it at a discount. The proposal also contained a provision requiring the estate to indemnify Crown Services against certain losses.\n\nEddie objected to the arrangement. He insisted that any settlement must include a waiver of future claims and a binding guarantee that the company would surrender its interest in the estate.\n\nThe solicitor recommended a thorough investigation into the company's shareholders and its affiliated businesses. There was a possibility that the organisation had concealed its ultimate ownership through a complex corporate structure. If the allegations were substantiated, the regulator could impose penalties.\n\nFreddy suggested a press conference to reassure his citizens.\n\n“Which citizens?” Susie asked.\n\n“The loyal ones.”\n\n“There are four of us. One of them is currently threatening to sue you.”\n\n---\n\nA courier delivered a notification stating that Crown Services had appointed an administrator. The administrator would assess the firm's assets and liabilities, negotiate with creditors and decide whether restructuring was feasible.\n\nEddie hoped the arrangement would bring the dispute to an end. Unfortunately, the notification included a request for the estate to honour an undertaking that Freddy had allegedly made during a telephone conversation.\n\nThe solicitor asked whether any recording of the conversation existed.\n\nFreddy produced his phone. The recording contained forty minutes of Freddy discussing national anthems, followed by a brief conversation about a guarantee. The exact wording was ambiguous, but Freddy appeared to have offered a personal commitment.\n\nThe solicitor warned that the enforceability of the undertaking would depend on the circumstances. She recommended that Freddy refrain from making further statements without advice.\n\n“Fine,” Freddy said. “I'll delegate all future communications.”\n\n“To whom?”\n\n“My newly appointed communications director.”\n\nA knock came at the door.\n\nThe man outside introduced himself as the administrator's liaison.\n\nHe was carrying a suitcase, a clipboard and a framed portrait of Freddy.\n\n“Your Majesty,” he said, “I'm here to discuss the transition.”\n\nEddie looked at Susie.\n\n“Please tell me he isn't our fifth citizen.”",
     "summary": [
@@ -5717,6 +5767,11 @@ export const SEED_LESSONS = [
         "answer": 2,
         "explain": "feasible = practically possible。"
       }
+    ],
+    "topics": [
+      "企業管理",
+      "法律",
+      "財務"
     ]
   },
   {
@@ -5727,7 +5782,9 @@ export const SEED_LESSONS = [
     "title": "The Photograph That Remembered Her",
     "tracks": [
       "IELTS",
-      "TOEFL"
+      "TOEFL",
+      "ACADEMIC",
+      "BRITISH ENGLISH"
     ],
     "article": "Daniel waited for Evelyn to answer. She finally admitted that she recognised the phrasing in the file, although she could not remember writing it. The discovery prompted a reassessment of the experiment's underlying assumptions. Perhaps the record was not a prediction but an artefact of some earlier process.\n\nThey established a chronology of the incidents and examined the sequence of file creation. A forensic specialist identified an irregularity in the system's archive: several documents had been assigned the same cryptographic signature despite having different contents. She recommended an independent authentication procedure.\n\n“Can we determine whether they were altered?” Daniel asked.\n\n“Only if we can obtain an intact copy,” the specialist replied. “The available files have an uncertain lineage.”\n\nEvelyn instructed Daniel to partition the dataset and preserve a redundant copy in a separate location. She also requested an independent observer who would have no prior exposure to the participants' accounts. The aim was to eliminate the possibility of contamination through shared information.\n\n---\n\nAt nine the following morning, an unfamiliar researcher arrived at the laboratory. She introduced herself as Dr Miriam Hale and presented a sealed photograph. Her credentials were genuine, but her institutional affiliation could not be confirmed.\n\nThe photograph depicted thirteen people sitting around a table. Twelve were recognisable as the participants. The remaining person appeared to be Evelyn.\n\nDaniel examined the image. Evelyn's expression was strangely detached, and there was a scar on her left hand that was absent in reality.\n\nHale claimed that the image had been recovered from a discontinued longitudinal study. The original investigation had examined the persistence of autobiographical memory under controlled conditions. Participants had undergone repeated exposure to identical scenarios, while researchers recorded changes in their perceptions.\n\nA review of the archival material revealed that the project had been abandoned following an ethical controversy. The researchers had failed to establish an adequate distinction between genuine recollection and reconstructed memory. Their findings had been criticised for methodological shortcomings.\n\nEvelyn asked whether the results had been independently validated. Hale admitted that the evidence was inconclusive. However, she believed that the anomalies warranted further inquiry.\n\n---\n\nThe team devised a new procedure. Participants would independently describe the photograph before being told anything about its origin. Their responses would be coded using a predefined framework, and the analysis would be conducted by researchers unaware of the original hypothesis.\n\nDaniel noticed a striking discrepancy in the responses. Some participants described an identical scar, while others mentioned a distinctive necklace. None had been shown a photograph that contained a necklace.\n\nHale suggested that the participants were reconstructing the missing information. Evelyn considered an alternative explanation: the participants might be reacting to an implicit association rather than recalling a specific event.\n\nThe researchers discussed the limitations of their measurements. A robust interpretation would require reliable indicators of memory accuracy and a transparent rationale for excluding competing explanations. Even a reproducible pattern would not demonstrate that the memories corresponded to actual events.\n\nThen Daniel received an automated notification. The system had created a duplicate of the photograph.\n\nIn the new version, the thirteenth person was no longer Evelyn.\n\nIt was Daniel.\n\nHe examined the accompanying annotation. It consisted of a single sentence:\n\nThe observer has become the participant.\n\nEvelyn told him not to draw premature conclusions.\n\nBut Daniel had already noticed something else.\n\nIn the photograph, he was holding the same sealed envelope that was currently lying on the desk.",
     "summary": [
@@ -6401,6 +6458,12 @@ export const SEED_LESSONS = [
         "answer": 3,
         "explain": "premature = 過早的。"
       }
+    ],
+    "topics": [
+      "心理學",
+      "研究倫理",
+      "資訊科技",
+      "科幻懸疑"
     ]
   },
   {
@@ -6415,7 +6478,8 @@ export const SEED_LESSONS = [
     "tracks": [
       "IELTS",
       "TOEFL",
-      "TOEIC"
+      "TOEIC",
+      "ACADEMIC"
     ],
     "article": "Source-based reading: adapted from the IEA's Energy and AI report, published on 10 April 2025. The opening overview summarises the report; the classroom case that follows is hypothetical and is not an IEA forecast.\n\nArtificial intelligence depends on physical infrastructure. The IEA's 2025 report examines the interaction between growing data-centre electricity demand and the potential for AI to improve energy systems. The report uses modelling to explore possible future demand and discusses energy security, emissions and affordability. Its central question is not simply how much power computers consume, but how energy systems might respond to technological change.\n\nThe topic has implications for businesses, public authorities and consumers. Planning requires attention to uncertainty, rather than assuming that a single projection is inevitable.\n\n---\n\nA hypothetical planning case\n\nImagine a region in which a technology company proposes a new computing facility. The proposed site has excellent fibre connectivity, but its electricity supply is constrained. The utility must determine whether the existing grid can accommodate the additional load without compromising reliability.\n\nThe project requires considerable capital investment. Its developers must procure equipment, negotiate power contracts and secure financing. The construction timetable may depend on the availability of transformers and other components. A bottleneck in the supply chain could delay the commissioning of the facility.\n\nThe planning committee examines the feasibility of several options. One involves upgrading transmission infrastructure to increase capacity. Another involves deploying on-site storage to mitigate fluctuations in demand. A third involves scheduling certain computational workloads during periods of surplus electricity.\n\nEach option involves a trade-off. Storage may improve resilience but requires upfront expenditure. Expanding the grid may alleviate congestion, although construction can face delays. Flexible workloads may reduce peak demand, but some services require continuous availability.\n\n---\n\nEnvironmental and economic considerations\n\nThe committee also evaluates the project's environmental footprint. Electricity generation produces different levels of emissions depending on the energy mix. A transition towards renewable sources could reduce some impacts, but intermittent generation creates additional challenges for balancing supply and demand.\n\nTo compare alternatives, analysts establish a reference scenario and conduct a sensitivity analysis. They consider how changes in energy prices, equipment costs and efficiency might affect the overall viability of the project.\n\nAn optimistic scenario assumes that improvements in computing efficiency will offset some growth in electricity use. A pessimistic scenario assumes that demand will escalate faster than expected. Neither scenario is a prediction of what must happen; each illustrates the consequences of particular assumptions.\n\nThe committee therefore recommends a diversified strategy. It proposes phased investment, regular monitoring and transparent disclosure of the project's resource requirements. The company must demonstrate that its projected benefits justify the associated costs.\n\nThe hypothetical case illustrates a broader analytical skill: when reading a report about emerging technology, distinguish between observed data, modelled projections and policy recommendations. A headline may emphasise a dramatic estimate, whereas the underlying analysis may contain a wide range of possible outcomes.\n\nSource: International Energy Agency, Energy and AI (2025). Classroom example and wording are independently written.",
     "summary": [
@@ -7085,6 +7149,11 @@ export const SEED_LESSONS = [
         "answer": 3,
         "explain": "projection = 未來推估，不是已發生事實。"
       }
+    ],
+    "topics": [
+      "人工智慧",
+      "能源",
+      "永續發展"
     ]
   },
   {
@@ -7095,7 +7164,9 @@ export const SEED_LESSONS = [
     "kind": "cinema",
     "tracks": [
       "TOEIC",
-      "IELTS"
+      "IELTS",
+      "EVERYDAY",
+      "BRITISH ENGLISH"
     ],
     "article": "The administrator's liaison, a man named Oliver, placed a prospectus on the kitchen table. Crown Services had proposed a remarkable alternative to liquidation: convert the kingdom into a publicly listed company.\n\nFreddy was delighted. “Finally, people can invest in me.”\n\nEddie examined the proposed ownership structure. The initial shareholders would receive equity in return for their contributions. Yet the document stipulated that Freddy would retain voting rights regardless of his actual stake. An obscure provision gave Crown Services preferential access to any future dividend.\n\n“That's not a fair distribution,” Susie said.\n\n“It's a monarchy,” Freddy replied. “Distribution has never been our strong point.”\n\nThe solicitor pointed out that an initial public offering would require regulatory approval, an independent valuation and extensive disclosure. The company's assets would have to undergo verification. Investors would need to understand the underlying assumptions, the projected earnings and the potential downside.\n\nOliver proposed a private placement instead. A consortium of investors was prepared to subscribe for shares, provided that the kingdom could demonstrate a viable business model. Their funding would be conditional on several milestones.\n\nFreddy offered to sell commemorative merchandise.\n\nEddie asked how much inventory they had.\n\n“Two mugs. Both mine.”\n\n---\n\nThe following afternoon, a consultant arrived with a presentation on market segmentation. She recommended targeting affluent customers who were receptive to novelty products. The brand's competitive advantage, she argued, lay in its unusual narrative. However, its reputation was vulnerable to negative publicity.\n\nSusie requested a realistic forecast of turnover and operating expenses. The consultant assumed that demand would increase exponentially. Eddie challenged the assumption, noting that the estate lacked a distribution network and that the proposed subscription fee exceeded the price of comparable services.\n\nThe consultant offered to revise her forecast. Her remuneration, it turned out, included a commission based on the amount raised. Susie questioned whether this created a conflict of interest.\n\nThe investors requested access to the company's balance sheet. They wanted to examine its outstanding obligations, cash reserves and solvency. Freddy, mistaking solvency for a form of diplomatic recognition, began drafting a congratulatory speech.\n\n---\n\nAt six, the consortium submitted a term sheet containing an exclusivity agreement, a proposed acquisition and a contingency for a failed launch. The solicitor advised Eddie to reject the arrangement unless the investors relinquished their right to nominate a new director.\n\nFreddy had already negotiated a separate endorsement deal. He proudly presented a sample banknote with his portrait.\n\nThe banknote was not legal tender.\n\n“But it's beautifully laminated,” Freddy said.\n\nOliver quietly turned the term sheet over. The final page identified the consortium's principal backer.\n\nJohn.\n\nEddie stood up. “Of course it fucking is.”",
     "summary": [
@@ -7689,6 +7760,11 @@ export const SEED_LESSONS = [
         "answer": 3,
         "explain": "最後一頁揭露 John。"
       }
+    ],
+    "topics": [
+      "金融",
+      "會計",
+      "行銷"
     ]
   },
   {
@@ -7699,7 +7775,9 @@ export const SEED_LESSONS = [
     "kind": "cinema",
     "tracks": [
       "IELTS",
-      "TOEFL"
+      "TOEFL",
+      "ACADEMIC",
+      "BRITISH ENGLISH"
     ],
     "article": "Daniel opened his personnel file. His employment history was unremarkable: a postgraduate degree, an internship and a successful interview. The database listed his appointment date, but the supporting documentation was incomplete.\n\nEvelyn asked the university's human resources department to authenticate the records. The administrator found no original application. There was a digital record of his appointment, yet its origin could not be traced to any authorised employee.\n\nDaniel laughed nervously. “Are you suggesting I'm a fabrication?”\n\n“I'm suggesting the records require verification,” Evelyn replied.\n\nA discrepancy of this kind could result from an administrative omission. However, the cumulative evidence was increasingly difficult to dismiss. Evelyn insisted that the team distinguish a falsifiable hypothesis from an extraordinary conjecture. An explanation that could accommodate every imaginable outcome would have limited scientific utility.\n\nThey invited a neurologist to investigate Daniel's recollections. She administered a series of tasks designed to measure recognition, spatial orientation and temporal awareness. His responses fell within the expected range. There was no indication of impairment.\n\nThe neurologist cautioned that normal test performance did not rule out selective memory errors. She recommended examining autobiographical narratives, not treating confidence as a proxy for accuracy.\n\n---\n\nDaniel described his childhood home in meticulous detail. He remembered the texture of the wallpaper, the scent of a bakery and a distinctive melody that his mother used to hum. The specificity of his memories was striking.\n\nEvelyn requested independent confirmation. The address corresponded to a building that had been demolished before Daniel was born. A photograph of the old building showed the same wallpaper in the entrance hall.\n\nThe discovery provoked unease. Daniel suggested that his recollections might have been acquired through indirect exposure. The neurologist discussed the possibility of source-monitoring errors: a person may remember information but misattribute where it originated.\n\nHale proposed a different interpretation. Perhaps the experiment involved an interaction between memory and anticipation. She asked whether a future event could become encoded as a past experience. Evelyn objected that the mechanism remained speculative.\n\nThe team designed a preregistered protocol to limit retrospective interpretation. The primary outcome would be specified in advance, and the analysis would be blinded. They introduced a randomised task to distinguish coincidence from systematic prediction.\n\n---\n\nAt midnight, the terminal displayed a notification. A new personnel file had appeared. It contained Daniel's photograph, his qualifications and a detailed account of the day's proceedings.\n\nThe record stated that Daniel's employment would commence tomorrow.\n\nEvelyn investigated the system's access permissions. There was no indication of an external intrusion, although the absence of evidence did not establish the absence of interference.\n\nDaniel asked whether the record could be erased.\n\nEvelyn refused. Destroying the file would jeopardise the integrity of the investigation.\n\nA final attachment appeared: a video of Daniel introducing himself at the laboratory.\n\nThe caption identified him as the principal investigator.\n\nAnd the person asking him the interview questions was Evelyn.\n\nOnly she was sitting in the chair that belonged to the participant.",
     "summary": [
@@ -8283,6 +8361,12 @@ export const SEED_LESSONS = [
         "answer": 0,
         "explain": "影片標示他是 principal investigator。"
       }
+    ],
+    "topics": [
+      "心理學",
+      "認知科學",
+      "研究方法",
+      "科幻懸疑"
     ]
   },
   {
@@ -8297,7 +8381,8 @@ export const SEED_LESSONS = [
     "tracks": [
       "TOEIC",
       "IELTS",
-      "TOEFL"
+      "TOEFL",
+      "ACADEMIC"
     ],
     "article": "Source-based overview: NIST announced version 2.0 of its Cybersecurity Framework on 26 February 2024. The update is designed to support organisations of different sizes and sectors. It places greater emphasis on governance, alongside five other functions concerned with understanding risks, preventing harm, detecting problems, responding to incidents and recovering operations. The following case is fictional and illustrates these principles; it is not an account of a real breach.\n\n---\n\nA university adopts a new cloud platform to manage student records. Its information security team initially focuses on encryption and access controls. Yet an internal inspection reveals that several departments have purchased software independently. The institution lacks a central inventory of digital assets, and the responsibilities of individual stakeholders remain poorly defined.\n\nThe security director recommends a governance framework that aligns security objectives with institutional priorities. The university establishes a risk appetite, identifies critical dependencies and assigns ownership of each major system. It also requires vendors to document their security practices before procurement.\n\nAn assessment reveals several vulnerabilities. Some employees use outdated software, while others possess excessive privileges. The team introduces multifactor authentication, establishes a patching schedule and applies the principle of least privilege. Its goal is to reduce exposure without obstructing legitimate academic work.\n\n---\n\nA simulated incident tests the university's readiness. An employee reports a phishing message that appears to originate from the finance department. The incident response team examines the available logs, identifies affected accounts and isolates the relevant endpoints. It then coordinates remediation with the service provider.\n\nThe exercise exposes a communication gap. Technical staff understand the incident, but senior management lacks a clear picture of the operational impact. The team recommends an escalation procedure and a reporting dashboard that translates technical metrics into business consequences.\n\nThe recovery plan includes restoration from verified backups and a post-incident review. The institution must establish recovery objectives, test failover arrangements and verify that restored records remain accurate. A successful exercise does not guarantee immunity from future incidents; it helps reveal weaknesses before they become costly.\n\nFinally, the university considers third-party risks. A supplier's dependency on a subcontractor may create a hidden single point of failure. Contracts should specify notification obligations and service continuity expectations.\n\nThe lesson is that cybersecurity is not merely a technological expenditure. It is an ongoing organisational responsibility involving leadership, procurement, personnel, communication and continuous improvement.",
     "summary": [
@@ -8877,6 +8962,11 @@ export const SEED_LESSONS = [
         "answer": 0,
         "explain": "資安是跨部門治理問題。"
       }
+    ],
+    "topics": [
+      "資訊安全",
+      "資訊管理",
+      "風險管理"
     ]
   },
   {
@@ -8891,7 +8981,8 @@ export const SEED_LESSONS = [
     "tracks": [
       "IELTS",
       "TOEFL",
-      "TOEIC"
+      "TOEIC",
+      "ACADEMIC"
     ],
     "article": "Source-based overview: UNEP's 2024 global waste outlook compares the consequences of continuing existing waste practices with alternatives that prevent waste and retain materials in use. It considers social, environmental and financial consequences across the life cycle of waste. The report argues that a circular economy can reduce the costs associated with growing waste generation. The following classroom case is fictional, not a description of a specific city or a UNEP forecast.\n\n---\n\nImagine a municipality that faces rising disposal costs. Its landfill is approaching capacity, and the local authority is under pressure to introduce a sustainable waste strategy. Officials discover that a considerable proportion of discarded materials could be recovered, repaired or reused.\n\nThe existing linear model encourages consumption and disposal. A circular alternative seeks to extend the lifespan of products and recirculate materials through the economy. The municipality commissions a feasibility study to examine different approaches.\n\nOne proposal introduces separate collection of organic waste. Food scraps can be processed through composting, producing material that improves soil quality. Another proposal establishes a deposit-return scheme for beverage containers. Consumers receive a small refund when they return empty packaging.\n\nA third proposal focuses on product design. Manufacturers could improve durability and repairability, reducing the volume of waste created by premature replacement. Policymakers consider extended producer responsibility, which assigns producers certain obligations for managing products after use.\n\n---\n\nThe financial assessment reveals a trade-off. Some measures require substantial investment in sorting equipment and collection vehicles. Yet avoiding disposal may reduce long-term expenditure. A complete cost assessment must include externalities, such as pollution, health impacts and the environmental degradation caused by poorly managed waste.\n\nEquity is another concern. A flat waste fee may place a disproportionate burden on low-income households. The committee proposes targeted assistance and a progressive charging system. It also considers how informal waste workers might be integrated into safer employment arrangements.\n\nOfficials must develop measurable indicators. The recycling rate is useful but insufficient: a city could recycle more while generating even greater quantities of waste. Better monitoring would examine waste prevention, material recovery and per-capita generation.\n\nThe authority plans a pilot programme in several neighbourhoods. It will measure participation, contamination of collected materials and changes in household behaviour. The findings will inform a gradual expansion.\n\nThe broader implication is that environmental policy is not simply about disposing of rubbish more efficiently. It also involves redesigning incentives, business models and consumption patterns so that fewer resources become waste in the first place.",
     "summary": [
@@ -9470,6 +9561,11 @@ export const SEED_LESSONS = [
         "answer": 0,
         "explain": "先試辦、評估再逐步擴大。"
       }
+    ],
+    "topics": [
+      "永續發展",
+      "循環經濟",
+      "公共政策"
     ]
   },
   {
@@ -9484,7 +9580,8 @@ export const SEED_LESSONS = [
     "tracks": [
       "TOEIC",
       "IELTS",
-      "TOEFL"
+      "TOEFL",
+      "ACADEMIC"
     ],
     "article": "Source-based overview: On 23 June 2026, the Bank for International Settlements discussed how digital innovation could modernise the monetary system without sacrificing trust in money. Its proposal includes a unified ledger bringing different forms of tokenised money into a common environment, with appropriate safeguards. The following classroom example is imaginary and does not describe a real banking product or an adopted policy.\n\n---\n\nA clothing retailer imports materials from a supplier overseas. Under the conventional payment arrangement, the buyer and seller exchange invoices through several intermediaries. A shipment may arrive before the payment has been reconciled. Conversely, a payment may be released even though the corresponding goods have not yet been delivered.\n\nA financial technology company proposes a programmable payment platform. The transaction would involve tokenisation, the representation of money or assets as digital tokens. A shared system could allow participants to verify ownership and coordinate transfers. Under one proposed arrangement, an automated instruction would release the payment after a verified delivery event.\n\nThe retailer anticipates reduced processing costs and faster reconciliation. However, the bank raises several objections. What happens if an electronic delivery certificate is inaccurate? Who bears liability if a software defect triggers a premature transfer? The payment infrastructure requires reliable data, operational safeguards and a clearly defined dispute-resolution mechanism.\n\n---\n\nThe platform must also be interoperable with existing banking systems. Otherwise, participants could face fragmentation: money or assets available on one platform might be difficult to transfer elsewhere. Settlement finality is another concern. Participants must know when a transfer is irreversible under the applicable rules.\n\nA central bank representative distinguishes digital innovation from the creation of a new currency. The ability to issue digital tokens does not necessarily guarantee their convertibility or purchasing power. A private issuer may face a liquidity shortage if many holders demand redemption simultaneously.\n\nThe team discusses the role of reserves and supervision. A regulated institution must be able to explain how the claims represented on its system are backed, how participants can redeem them, and how it would respond to a disruption.\n\nFor international payments, differences in legal regimes, compliance requirements and operating hours may create additional friction. A platform that automates one stage of a payment may leave other barriers unresolved. An apparently seamless user interface can therefore conceal considerable institutional complexity.\n\nThe retailer's final decision is cautious. It will participate in a limited proof of concept rather than replace its entire payment system. The evaluation will compare processing time, reconciliation errors, operational expenditure and user experience. The objective is not digitalisation for its own sake. It is to establish whether a particular design offers measurable improvements without undermining trust.\n\nThe question for the financial system is not simply whether transactions can be automated, but under what conditions automation remains trustworthy.",
     "summary": [
@@ -10036,6 +10133,11 @@ export const SEED_LESSONS = [
         "answer": 3,
         "explain": "效率提升不可犧牲信任。"
       }
+    ],
+    "topics": [
+      "金融科技",
+      "金融",
+      "資訊管理"
     ]
   },
   {
@@ -10049,7 +10151,8 @@ export const SEED_LESSONS = [
     "tracks": [
       "TOEIC",
       "IELTS",
-      "TOEFL"
+      "TOEFL",
+      "ACADEMIC"
     ],
     "article": "Original simulated business feature. The factory, people and events are fictional. The linked OECD review is optional background reading.\n\nA Taiwanese electronics manufacturer has enough finished circuit boards to fill an entire warehouse, but it cannot complete its newest product. The problem is a component costing less than a cup of coffee. Its sole supplier has experienced a disruption, and shipments have been postponed indefinitely.\n\nThe company's procurement director faces a dilemma. A lean inventory policy had reduced holding costs and improved working capital. Yet the policy also increased exposure to a supply shock. The factory had relied on just-in-time delivery, leaving little buffer when the supplier encountered a problem.\n\nAn internal analysis reveals that several apparently independent suppliers rely on the same upstream producer. The company's sourcing strategy was diversified on paper but concentrated in practice. Its supplier map had overlooked a tier of subcontractors, creating an unnoticed interdependency.\n\nManagement orders a review of lead times, replenishment schedules and demand forecasts. The logistics team considers expedited delivery by air freight, but the additional expense would erode the product's profit margin. A nearby supplier can produce an alternative component, although it must pass quality certification before use.\n\n---\n\nThe information systems department proposes a data-sharing platform. Suppliers would report capacity constraints, order backlogs and estimated arrival times. The manufacturer could update its production schedule in response to real-time alerts rather than rely on outdated spreadsheets.\n\nThe proposal is controversial. Suppliers fear that disclosing commercially sensitive information could weaken their bargaining position. The manufacturer must negotiate data-sharing arrangements that protect confidentiality and establish reciprocal obligations.\n\nThe chief operating officer recommends a combination of dual sourcing and strategic stockpiling. Yet stockpiling carries its own risks. Excess inventory may become obsolete if product specifications change. A shortage of warehouse space could also disrupt other activities.\n\nA balanced approach would compare the cost of redundancy with the expected loss from interruptions. The firm may establish reorder thresholds for critical components, while using more flexible arrangements for items that are easy to replace.\n\nFinally, managers introduce performance measures beyond unit cost. These include delivery punctuality, recovery time, supplier concentration and order fulfilment. The objective is to create a responsive supply network rather than optimise a single department.\n\nThe factory's experience illustrates an uncomfortable principle: an apparently efficient system can be fragile if its dependencies are poorly understood. The cheapest component may become the most expensive part when its absence brings production to a standstill.",
     "summary": [
@@ -10644,6 +10747,11 @@ export const SEED_LESSONS = [
         "answer": 3,
         "explain": "單位成本可能忽略風險及復原能力。"
       }
+    ],
+    "topics": [
+      "供應鏈",
+      "企業管理",
+      "資訊管理"
     ]
   },
   {
@@ -10657,7 +10765,8 @@ export const SEED_LESSONS = [
     "tracks": [
       "TOEIC",
       "IELTS",
-      "TOEFL"
+      "TOEFL",
+      "ACADEMIC"
     ],
     "article": "Original simulated technology feature. The factory and incident are fictional; the linked NIST project is background reading.\n\nA precision manufacturing plant introduces a digital twin: a computational representation of its production equipment that is updated using operational data. Managers hope to anticipate failures, improve throughput and reduce energy consumption. The engineering team integrates sensor readings into a simulation environment.\n\nInitially, the model appears remarkably accurate. It reproduces the vibration patterns of a motor and predicts the temperature of a cutting tool. The maintenance department introduces predictive maintenance, replacing components when indicators suggest that their condition is deteriorating.\n\nThen the system produces a bizarre recommendation: shut down a machine that appears to be functioning normally. The production supervisor overrides the alert, arguing that an unnecessary shutdown would jeopardise the delivery schedule.\n\nAn engineer examines the telemetry and discovers a subtle mismatch between the physical machine and its digital counterpart. A sensor has drifted out of calibration. Moreover, a recent software update changed the units used to transmit certain measurements.\n\nThe discrepancy is small enough to escape ordinary inspection but large enough to affect the model's predictions.\n\n---\n\nThe engineers investigate the entire data pipeline. They examine data ingestion, preprocessing, synchronisation and the conversion of measurement units. They discover that several applications rely on proprietary interfaces that lack consistent documentation.\n\nThe team introduces standardised data formats and a validation procedure. Every incoming measurement must meet predefined constraints. Outliers are flagged rather than automatically discarded, because unusual observations might represent a genuine fault instead of a sensor error.\n\nThe plant also introduces a human-in-the-loop procedure. The digital twin generates recommendations, but operators retain discretion in decisions with significant safety or financial consequences. The interface displays uncertainty estimates and allows staff to investigate the assumptions behind a prediction.\n\nManagement initially views these checks as an obstacle to automation. However, the engineers explain that a digital twin is an approximation, not an infallible replica. Its effectiveness depends on the fidelity of its representation and the quality of the data it receives.\n\nThe factory conducts a controlled deployment on one production line before extending the technology. It measures downtime, defect rates, maintenance expenditure and the frequency of false alarms.\n\nThe experience suggests that the value of smart manufacturing lies not merely in collecting vast amounts of data. It lies in developing trustworthy systems that reconcile observations, models and human expertise.",
     "summary": [
@@ -11228,6 +11337,11 @@ export const SEED_LESSONS = [
         "answer": 3,
         "explain": "異常數據可能代表真正故障。"
       }
+    ],
+    "topics": [
+      "智慧製造",
+      "物聯網",
+      "資訊管理"
     ]
   },
   {
@@ -11241,7 +11355,8 @@ export const SEED_LESSONS = [
     "tracks": [
       "IELTS",
       "TOEFL",
-      "TOEIC"
+      "TOEIC",
+      "ACADEMIC"
     ],
     "article": "Original simulated research feature. The project, participants and outcomes below are hypothetical. The WHO link provides background on healthy ageing, not evidence that the fictional game is effective.\n\nA university team designs an interactive rehabilitation game for older adults. The system uses everyday scenarios, such as shopping for groceries, remembering appointments and preparing a simple meal. Its designers hope to support functional ability rather than reward performance on abstract tasks alone.\n\nThe prototype adapts the difficulty of each exercise. An algorithm monitors response times, accuracy and the frequency of requests for assistance. When a participant struggles, the game offers additional guidance. When performance improves, the system introduces more demanding tasks.\n\nThe team discovers an unexpected problem during usability testing. One participant achieves an extraordinary score by repeatedly pressing a single button. The adaptive algorithm interprets the response as evidence of improvement, although the participant has not demonstrated better memory.\n\nThe incident illustrates the danger of treating a performance indicator as the objective itself. A game may reward strategies that do not transfer to everyday functioning. Improved in-game scores might reflect familiarity with the interface rather than a genuine change in cognitive ability.\n\n---\n\nResearchers revise the intervention. They specify outcome measures before data collection, including task completion, self-reported confidence and independent measures of everyday functioning. They also record adherence, because an effective design is of limited practical value if users find it frustrating or abandon it.\n\nThe team recruits a diverse cohort and establishes eligibility criteria. Participants are randomly assigned to different groups in the proposed study. One group uses the adaptive game, while another uses a non-adaptive version with comparable activities. A blinded assessor conducts pre-test and post-test evaluations.\n\nThe researchers recognise that attrition may introduce selection bias. Participants who discontinue the study may differ from those who remain. Therefore, the analysis plan specifies how missing observations will be documented and handled.\n\nPrivacy is another concern. The system collects behavioural data that may be sensitive. The team adopts data minimisation, obtains informed consent and restricts access to identifiable information. It explains the purpose of the collection in plain language and allows participants to withdraw without penalty.\n\nFinally, the designers seek qualitative feedback through semi-structured interviews. Some participants may prefer larger text, slower instructions or more familiar scenarios. Accessibility is not an optional feature; it affects whether the intervention can be used equitably.\n\nThe proposed evaluation will examine feasibility, acceptability and possible changes in functional outcomes. It will not assume that short-term improvements establish lasting clinical benefits. A careful study must distinguish user engagement, performance on a specific task and meaningful outcomes beyond the game.",
     "summary": [
@@ -11842,6 +11957,1780 @@ export const SEED_LESSONS = [
         ],
         "answer": 3,
         "explain": "遊戲短期改善不等於持久臨床成效。"
+      }
+    ],
+    "topics": [
+      "人工智慧",
+      "高齡照護",
+      "研究方法"
+    ]
+  },
+  {
+    "id": "story-001",
+    "kind": "cinema",
+    "series": "EVERYDAY STORIES｜獨立短篇",
+    "episode": "STORY-001",
+    "title": "The Flat That Came with a Ghost (Apparently)",
+    "tracks": [
+      "EVERYDAY",
+      "BRITISH ENGLISH",
+      "TOEIC",
+      "IELTS"
+    ],
+    "topics": [
+      "租屋",
+      "留學生活",
+      "英式幽默"
+    ],
+    "article": "Maya had arrived in Edinburgh with two suitcases, a university acceptance letter and an alarmingly optimistic budget. Her first priority was to find somewhere affordable to live. The accommodation office had warned her that most private rentals were advertised months in advance.\n\nAn advertisement described a furnished flat within walking distance of campus. The rent included utilities, but the landlord required a security deposit and references. A viewing was available that afternoon.\n\n“Is it still on the market?” Maya asked over the phone.\n\n“Absolutely,” replied the letting agent. “It's a charming property. Rather quaint.”\n\nMaya had learnt that quaint was sometimes a polite way of saying old.\n\nThe entrance was narrow, the staircase creaked, and a draught came through the living-room window. Nevertheless, the flat was spacious and conveniently located. The kitchen contained a kettle, a microwave and a mysterious cupboard labelled DO NOT OPEN.\n\n“What's in there?” Maya asked.\n\n“Mostly spare bedding,” said the agent.\n\n“Mostly?”\n\nThe agent changed the subject.\n\n---\n\nMaya examined the tenancy agreement. She wanted to know whether the rent was payable monthly and whether there was a minimum notice period. The agent explained that the tenancy could be renewed, but subletting was prohibited without written permission.\n\nShe asked who was responsible for repairs. The agent said the landlord would deal with structural problems, while tenants were expected to keep the premises reasonably tidy. Any damage beyond ordinary wear and tear could result in deductions from the deposit.\n\nMaya took photographs of the stains on the carpet, a loose handle and a chipped plate. She did not want to be charged for damage that was already there.\n\n“Could you put that in writing?”\n\n“Certainly.”\n\nShe also checked the boiler, the water pressure and the broadband connection. The signal was unreliable in the bedroom. The agent offered to arrange an inspection.\n\n---\n\nThat evening, Maya met her prospective flatmate, Ellie, in a nearby café. Ellie explained that she worked shifts and sometimes got home after midnight. They discussed chores, shared expenses and whether overnight guests should give advance notice.\n\n“I'm fairly easy-going,” Ellie said. “There's just one thing. If you hear a knock from inside the cupboard, ignore it.”\n\nMaya stared at her.\n\n“Sorry?”\n\n“It's the pipes. Probably.”\n\n“Probably?”\n\nEllie took a sip of tea.\n\n“I've lived here for eleven months. The landlord says it's perfectly normal.”\n\nMaya considered her alternatives. The other flat she had viewed was damp, overpriced and located forty minutes from campus. She asked if Ellie would mind splitting the cost of a new router.\n\n“Not at all.”\n\nBy the end of the evening, Maya had decided to take the flat, provided the agent confirmed the repairs and the deposit arrangements in writing. She had also decided to buy a doorstop.\n\nJust in case.",
+    "summary": [
+      "留學生 Maya 到愛丁堡找租屋，學習看房、押金、租約、設備與室友溝通。",
+      "租屋條件看似不錯，只是櫥櫃可能有點奇怪。"
+    ],
+    "phrases": [
+      [
+        "on the market",
+        "正在出售或招租",
+        "Is the flat still on the market?"
+      ],
+      [
+        "within walking distance",
+        "在步行可及範圍內",
+        "The flat is within walking distance of campus."
+      ],
+      [
+        "put it in writing",
+        "以書面確認",
+        "Could you put that in writing?"
+      ],
+      [
+        "would you mind",
+        "你介意……嗎",
+        "Would you mind splitting the cost?"
+      ],
+      [
+        "not at all",
+        "一點也不、當然不介意",
+        "Would you mind? Not at all."
+      ],
+      [
+        "just in case",
+        "以防萬一",
+        "Take a photograph just in case."
+      ],
+      [
+        "in advance",
+        "事先",
+        "Give notice in advance."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "accommodation",
+        "pos": "n.",
+        "en": "a place to live or stay",
+        "zh": "住宿",
+        "coll": "student accommodation",
+        "example": "The accommodation office had warned her that most private rentals were advertised months in advance.",
+        "forms": []
+      },
+      {
+        "word": "affordable",
+        "pos": "adj.",
+        "en": "not too expensive",
+        "zh": "負擔得起的",
+        "coll": "affordable housing",
+        "example": "Her first priority was to find somewhere affordable to live.",
+        "forms": []
+      },
+      {
+        "word": "rental",
+        "pos": "n.",
+        "en": "something rented or the act of renting",
+        "zh": "租屋、租賃",
+        "coll": "private rentals",
+        "example": "The accommodation office had warned her that most private rentals were advertised months in advance.",
+        "forms": [
+          "rentals"
+        ]
+      },
+      {
+        "word": "furnished",
+        "pos": "adj.",
+        "en": "provided with furniture",
+        "zh": "附家具的",
+        "coll": "furnished flat",
+        "example": "An advertisement described a furnished flat within walking distance of campus.",
+        "forms": []
+      },
+      {
+        "word": "flat",
+        "pos": "n.",
+        "en": "a set of rooms used as a home, British English",
+        "zh": "公寓（英式）",
+        "coll": "rent a flat",
+        "example": "An advertisement described a furnished flat within walking distance of campus.",
+        "forms": []
+      },
+      {
+        "word": "landlord",
+        "pos": "n.",
+        "en": "a person who rents property to tenants",
+        "zh": "房東",
+        "coll": "contact the landlord",
+        "example": "The rent included utilities, but the landlord required a security deposit and references.",
+        "forms": []
+      },
+      {
+        "word": "security deposit",
+        "pos": "n.",
+        "en": "money held to cover possible damage or unpaid charges",
+        "zh": "押金",
+        "coll": "pay a security deposit",
+        "example": "The rent included utilities, but the landlord required a security deposit and references.",
+        "forms": []
+      },
+      {
+        "word": "reference",
+        "pos": "n.",
+        "en": "a statement about someone's character or reliability",
+        "zh": "推薦證明",
+        "coll": "provide references",
+        "example": "The rent included utilities, but the landlord required a security deposit and references.",
+        "forms": [
+          "references"
+        ]
+      },
+      {
+        "word": "viewing",
+        "pos": "n.",
+        "en": "an appointment to inspect a property",
+        "zh": "看房",
+        "coll": "arrange a viewing",
+        "example": "A viewing was available that afternoon.",
+        "forms": []
+      },
+      {
+        "word": "letting agent",
+        "pos": "n.",
+        "en": "a person or company that arranges property rentals",
+        "zh": "租屋仲介",
+        "coll": "contact a letting agent",
+        "example": "“Absolutely,” replied the letting agent.",
+        "forms": []
+      },
+      {
+        "word": "quaint",
+        "pos": "adj.",
+        "en": "attractively old-fashioned or unusual",
+        "zh": "古雅的、別致的",
+        "coll": "quaint property",
+        "example": "Rather quaint.",
+        "forms": []
+      },
+      {
+        "word": "creak",
+        "pos": "v.",
+        "en": "make a squeaking sound",
+        "zh": "嘎吱作響",
+        "coll": "stairs creak",
+        "example": "The entrance was narrow, the staircase creaked, and a draught came through the living-room window.",
+        "forms": [
+          "creaked"
+        ]
+      },
+      {
+        "word": "draught",
+        "pos": "n.",
+        "en": "a current of cold air inside a building",
+        "zh": "穿堂風（英式）",
+        "coll": "feel a draught",
+        "example": "The entrance was narrow, the staircase creaked, and a draught came through the living-room window.",
+        "forms": []
+      },
+      {
+        "word": "spacious",
+        "pos": "adj.",
+        "en": "having plenty of space",
+        "zh": "寬敞的",
+        "coll": "spacious room",
+        "example": "Nevertheless, the flat was spacious and conveniently located.",
+        "forms": []
+      },
+      {
+        "word": "conveniently",
+        "pos": "adv.",
+        "en": "in a way that is easy or useful",
+        "zh": "便利地",
+        "coll": "conveniently located",
+        "example": "Nevertheless, the flat was spacious and conveniently located.",
+        "forms": []
+      },
+      {
+        "word": "kettle",
+        "pos": "n.",
+        "en": "a container used to boil water",
+        "zh": "熱水壺",
+        "coll": "boil a kettle",
+        "example": "The kitchen contained a kettle, a microwave and a mysterious cupboard labelled DO NOT OPEN.",
+        "forms": []
+      },
+      {
+        "word": "cupboard",
+        "pos": "n.",
+        "en": "a piece of furniture for storing things",
+        "zh": "櫥櫃",
+        "coll": "open a cupboard",
+        "example": "The kitchen contained a kettle, a microwave and a mysterious cupboard labelled DO NOT OPEN.",
+        "forms": []
+      },
+      {
+        "word": "bedding",
+        "pos": "n.",
+        "en": "sheets and other covers for a bed",
+        "zh": "寢具",
+        "coll": "spare bedding",
+        "example": "“Mostly spare bedding,” said the agent.",
+        "forms": []
+      },
+      {
+        "word": "tenancy",
+        "pos": "n.",
+        "en": "the period or arrangement of renting a property",
+        "zh": "租賃關係",
+        "coll": "tenancy agreement",
+        "example": "--- Maya examined the tenancy agreement.",
+        "forms": []
+      },
+      {
+        "word": "payable",
+        "pos": "adj.",
+        "en": "required or due to be paid",
+        "zh": "應支付的",
+        "coll": "rent payable monthly",
+        "example": "She wanted to know whether the rent was payable monthly and whether there was a minimum notice period.",
+        "forms": []
+      },
+      {
+        "word": "notice period",
+        "pos": "n.",
+        "en": "the required advance warning before an arrangement ends",
+        "zh": "通知期限",
+        "coll": "minimum notice period",
+        "example": "She wanted to know whether the rent was payable monthly and whether there was a minimum notice period.",
+        "forms": []
+      },
+      {
+        "word": "renew",
+        "pos": "v.",
+        "en": "extend the period of an agreement",
+        "zh": "續約",
+        "coll": "renew a tenancy",
+        "example": "The agent explained that the tenancy could be renewed, but subletting was prohibited without written permission.",
+        "forms": [
+          "renewed"
+        ]
+      },
+      {
+        "word": "sublet",
+        "pos": "v.",
+        "en": "rent a rented property to another person",
+        "zh": "轉租",
+        "coll": "sublet a room",
+        "example": "The agent explained that the tenancy could be renewed, but subletting was prohibited without written permission.",
+        "forms": [
+          "subletting"
+        ]
+      },
+      {
+        "word": "tenant",
+        "pos": "n.",
+        "en": "a person who rents a property",
+        "zh": "房客",
+        "coll": "tenant responsibilities",
+        "example": "The agent said the landlord would deal with structural problems, while tenants were expected to keep the premises reasonably tidy.",
+        "forms": [
+          "tenants"
+        ]
+      },
+      {
+        "word": "premises",
+        "pos": "n.",
+        "en": "a building and its associated property",
+        "zh": "場所、房屋",
+        "coll": "keep the premises tidy",
+        "example": "The agent said the landlord would deal with structural problems, while tenants were expected to keep the premises reasonably tidy.",
+        "forms": []
+      },
+      {
+        "word": "wear and tear",
+        "pos": "n.",
+        "en": "normal damage from ordinary use",
+        "zh": "正常使用耗損",
+        "coll": "ordinary wear and tear",
+        "example": "Any damage beyond ordinary wear and tear could result in deductions from the deposit.",
+        "forms": []
+      },
+      {
+        "word": "deduction",
+        "pos": "n.",
+        "en": "an amount taken away from a total",
+        "zh": "扣除額",
+        "coll": "deposit deductions",
+        "example": "Any damage beyond ordinary wear and tear could result in deductions from the deposit.",
+        "forms": [
+          "deductions"
+        ]
+      },
+      {
+        "word": "stain",
+        "pos": "n.",
+        "en": "a mark that is difficult to remove",
+        "zh": "污漬",
+        "coll": "carpet stains",
+        "example": "Maya took photographs of the stains on the carpet, a loose handle and a chipped plate.",
+        "forms": [
+          "stains"
+        ]
+      },
+      {
+        "word": "chipped",
+        "pos": "adj.",
+        "en": "having a small piece broken off",
+        "zh": "缺角的",
+        "coll": "a chipped plate",
+        "example": "Maya took photographs of the stains on the carpet, a loose handle and a chipped plate.",
+        "forms": []
+      },
+      {
+        "word": "boiler",
+        "pos": "n.",
+        "en": "equipment for heating water",
+        "zh": "熱水鍋爐",
+        "coll": "check the boiler",
+        "example": "” She also checked the boiler, the water pressure and the broadband connection.",
+        "forms": []
+      },
+      {
+        "word": "broadband",
+        "pos": "n.",
+        "en": "a high-speed internet connection",
+        "zh": "寬頻網路",
+        "coll": "broadband connection",
+        "example": "” She also checked the boiler, the water pressure and the broadband connection.",
+        "forms": []
+      },
+      {
+        "word": "unreliable",
+        "pos": "adj.",
+        "en": "not consistently dependable",
+        "zh": "不可靠的",
+        "coll": "unreliable signal",
+        "example": "The signal was unreliable in the bedroom.",
+        "forms": []
+      },
+      {
+        "word": "flatmate",
+        "pos": "n.",
+        "en": "a person sharing a flat",
+        "zh": "室友（英式）",
+        "coll": "prospective flatmate",
+        "example": "--- That evening, Maya met her prospective flatmate, Ellie, in a nearby café.",
+        "forms": []
+      },
+      {
+        "word": "chore",
+        "pos": "n.",
+        "en": "a routine household task",
+        "zh": "家務",
+        "coll": "share chores",
+        "example": "They discussed chores, shared expenses and whether overnight guests should give advance notice.",
+        "forms": [
+          "chores"
+        ]
+      },
+      {
+        "word": "overnight",
+        "pos": "adj./adv.",
+        "en": "for or during the night",
+        "zh": "過夜的",
+        "coll": "overnight guests",
+        "example": "They discussed chores, shared expenses and whether overnight guests should give advance notice.",
+        "forms": []
+      },
+      {
+        "word": "easy-going",
+        "pos": "adj.",
+        "en": "relaxed and not easily upset",
+        "zh": "隨和的",
+        "coll": "an easy-going flatmate",
+        "example": "“I'm fairly easy-going,” Ellie said.",
+        "forms": []
+      },
+      {
+        "word": "damp",
+        "pos": "adj.",
+        "en": "slightly wet, often unpleasantly",
+        "zh": "潮濕的",
+        "coll": "damp room",
+        "example": "The other flat she had viewed was damp, overpriced and located forty minutes from campus.",
+        "forms": []
+      },
+      {
+        "word": "overpriced",
+        "pos": "adj.",
+        "en": "costing more than it is worth",
+        "zh": "價格過高的",
+        "coll": "overpriced flat",
+        "example": "The other flat she had viewed was damp, overpriced and located forty minutes from campus.",
+        "forms": []
+      },
+      {
+        "word": "doorstop",
+        "pos": "n.",
+        "en": "an object that holds a door open or prevents movement",
+        "zh": "門擋",
+        "coll": "buy a doorstop",
+        "example": "She had also decided to buy a doorstop.",
+        "forms": []
+      },
+      {
+        "word": "inspection",
+        "pos": "n.",
+        "en": "a careful examination",
+        "zh": "檢查",
+        "coll": "internal inspection",
+        "example": "Yet an internal inspection reveals that several departments have purchased software independently.",
+        "forms": []
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:story-001:mind",
+        "title": "Would you mind + V-ing",
+        "rule": "禮貌請求時 mind 後接 V-ing；Not at all 表不介意。",
+        "example": "Would you mind splitting the cost?",
+        "note": "不是 mind to split。"
+      },
+      {
+        "id": "gr:story-001:whether",
+        "title": "whether 名詞子句",
+        "rule": "whether 可引導『是否』的間接問句，使用直述句語序。",
+        "example": "She asked whether there was a minimum notice period.",
+        "note": "不用 whether was there。"
+      },
+      {
+        "id": "gr:story-001:provided",
+        "title": "provided + 子句",
+        "rule": "provided (that) 表條件，只要某事成立。",
+        "example": "She would take the flat, provided the repairs were confirmed.",
+        "note": "可用於生活協商。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "furnished",
+        "q": "A flat advertised with a bed, desk and sofa is described as ____.",
+        "options": [
+          "damp",
+          "furnished",
+          "payable",
+          "overnight"
+        ],
+        "answer": 1,
+        "explain": "furnished = provided with furniture。"
+      },
+      {
+        "id": "q2",
+        "type": "片語",
+        "word": "wear and tear",
+        "q": "Small signs of ordinary use of an object are called ____.",
+        "options": [
+          "security deposits",
+          "notice periods",
+          "wear and tear",
+          "letting agents"
+        ],
+        "answer": 2,
+        "explain": "wear and tear = 正常耗損。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "sublet",
+        "q": "Renting your rented room to another person is to ____ it.",
+        "options": [
+          "renew",
+          "view",
+          "furnish",
+          "sublet"
+        ],
+        "answer": 3,
+        "explain": "sublet = 轉租。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "Would you mind ____ the broadband bill with me?",
+        "options": [
+          "splitting",
+          "split",
+          "to split",
+          "splits"
+        ],
+        "answer": 0,
+        "explain": "mind 後面接 V-ing。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why did Maya photograph the carpet and plate?",
+        "options": [
+          "To document existing damage before moving in.",
+          "To advertise her new flat.",
+          "To show the ghost to Ellie.",
+          "To apply for a broadband contract."
+        ],
+        "answer": 0,
+        "explain": "她想證明不是自己造成的損壞。"
+      },
+      {
+        "id": "q6",
+        "type": "同義改寫",
+        "word": "quaint",
+        "q": "The agent described the property as quaint. What does this suggest?",
+        "options": [
+          "It is newly constructed.",
+          "It has an old-fashioned charm.",
+          "It is guaranteed to be quiet.",
+          "It has unlimited utilities."
+        ],
+        "answer": 1,
+        "explain": "quaint 表古雅或別致。"
+      },
+      {
+        "id": "q7",
+        "type": "詞彙",
+        "word": "notice period",
+        "q": "The required amount of advance warning before moving out is a ____.",
+        "options": [
+          "deduction",
+          "reference",
+          "notice period",
+          "viewing"
+        ],
+        "answer": 2,
+        "explain": "notice period = 通知期限。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "What condition did Maya set before taking the flat?",
+        "options": [
+          "Ellie had to move out.",
+          "The cupboard had to be demolished.",
+          "The rent had to be doubled.",
+          "The agent had to confirm repairs and deposit arrangements in writing."
+        ],
+        "answer": 3,
+        "explain": "她要求以書面確認。"
+      }
+    ]
+  },
+  {
+    "id": "story-002",
+    "kind": "cinema",
+    "series": "EVERYDAY STORIES｜獨立短篇",
+    "episode": "STORY-002",
+    "title": "A Slightly Disastrous Journey to London",
+    "tracks": [
+      "EVERYDAY",
+      "BRITISH ENGLISH",
+      "TOEIC",
+      "IELTS"
+    ],
+    "topics": [
+      "旅行",
+      "交通",
+      "生活口語"
+    ],
+    "article": "It was supposed to be a straightforward weekend trip. Nina had booked an early train to London, reserved a room near the station and packed a small rucksack. She intended to spend the afternoon at a museum and meet a friend for dinner.\n\nAt the railway station, the departure board displayed the word CANCELLED. An announcement explained that a signalling fault had disrupted services. Passengers were advised to check whether their tickets were valid on alternative routes.\n\nNina approached a member of staff.\n\n“Excuse me, is there another train I can catch?”\n\n“There's one at nine twenty, but you'll need to change at Birmingham.”\n\n“Will I have enough time for the connection?”\n\n“It's a tight connection, I'm afraid.”\n\nThe staff member advised her to keep her ticket and receipts in case she was entitled to a refund. Nina had purchased an advance fare, so she checked the restrictions before boarding.\n\n---\n\nThe train was overcrowded. Nina's reserved seat was occupied by a man who appeared to be asleep. She politely asked him to check his reservation.\n\n“Oh, terribly sorry,” he said, gathering his belongings. “Wrong carriage.”\n\nA trolley came down the aisle selling refreshments. Nina ordered tea and a sandwich, only to discover that her bank card had been declined. She tried a different card and paid contactless.\n\nThe delay increased. Nina sent her friend a message to rearrange their meeting. She also contacted the hotel to ask whether late check-in was available. The receptionist explained that the front desk was staffed until eleven.\n\nAt Birmingham, Nina rushed towards the platform, following a sign that said THIS WAY. Unfortunately, it was pointing towards the exit. By the time she realised her mistake, the connecting train had departed.\n\n“Brilliant,” Nina muttered.\n\n---\n\nA passenger beside her suggested an alternative itinerary. She could take a later train and avoid another transfer. Nina checked the timetable, located the correct platform and bought a bottle of water.\n\nWhen she finally reached London, her phone battery was nearly depleted. She had no charger, and the hotel's directions were buried in her inbox. A stranger offered to lend her a portable power bank.\n\nNina thanked him and asked for directions to the underground. He explained that the hotel was only a ten-minute walk away, provided she took the correct exit.\n\nShe arrived at the hotel exhausted but relieved. The receptionist confirmed her booking, asked for identification and explained that breakfast was complimentary. Nina requested a wake-up call and asked whether luggage storage was available after checkout.\n\n“Certainly. Anything else?”\n\nNina thought for a moment.\n\n“A railway system that works?”\n\nThe receptionist smiled sympathetically.\n\n“I'm afraid that's beyond my authority.”\n\nNina decided to order a takeaway, have a shower and postpone all ambitious sightseeing until the following morning.",
+    "summary": [
+      "Nina 搭火車旅行遇到取消、轉乘失敗、訂位與刷卡問題。",
+      "練習英國交通、住宿、詢問資訊、請求協助與改期的生活英文。"
+    ],
+    "phrases": [
+      [
+        "catch a train",
+        "趕上火車",
+        "Is there another train I can catch?"
+      ],
+      [
+        "change at",
+        "在某站轉乘",
+        "You need to change at Birmingham."
+      ],
+      [
+        "I'm afraid",
+        "恐怕（委婉表達）",
+        "It's a tight connection, I'm afraid."
+      ],
+      [
+        "be entitled to",
+        "有權獲得",
+        "You may be entitled to a refund."
+      ],
+      [
+        "in case",
+        "以防、萬一",
+        "Keep the receipt in case you need it."
+      ],
+      [
+        "late check-in",
+        "延遲入住",
+        "Is late check-in available?"
+      ],
+      [
+        "beyond my authority",
+        "超出我的權限",
+        "That's beyond my authority."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "straightforward",
+        "pos": "adj.",
+        "en": "simple and easy to understand",
+        "zh": "簡單明瞭的",
+        "coll": "straightforward journey",
+        "example": "It was supposed to be a straightforward weekend trip.",
+        "forms": []
+      },
+      {
+        "word": "rucksack",
+        "pos": "n.",
+        "en": "a bag carried on the back",
+        "zh": "後背包（英式）",
+        "coll": "pack a rucksack",
+        "example": "Nina had booked an early train to London, reserved a room near the station and packed a small rucksack.",
+        "forms": []
+      },
+      {
+        "word": "departure board",
+        "pos": "n.",
+        "en": "a display showing when transport leaves",
+        "zh": "出發資訊看板",
+        "coll": "check the departure board",
+        "example": "At the railway station, the departure board displayed the word CANCELLED.",
+        "forms": []
+      },
+      {
+        "word": "announcement",
+        "pos": "n.",
+        "en": "a spoken or written public message",
+        "zh": "公告、廣播",
+        "coll": "station announcement",
+        "example": "An announcement explained that a signalling fault had disrupted services.",
+        "forms": []
+      },
+      {
+        "word": "signalling",
+        "pos": "n.",
+        "en": "the system of signals controlling railway movements",
+        "zh": "鐵路號誌",
+        "coll": "signalling fault",
+        "example": "An announcement explained that a signalling fault had disrupted services.",
+        "forms": []
+      },
+      {
+        "word": "alternative",
+        "pos": "adj./n.",
+        "en": "another possible choice",
+        "zh": "替代的、替代方案",
+        "coll": "alternative route",
+        "example": "Passengers were advised to check whether their tickets were valid on alternative routes.",
+        "forms": []
+      },
+      {
+        "word": "connection",
+        "pos": "n.",
+        "en": "a train or other service linking parts of a journey",
+        "zh": "轉乘、接駁",
+        "coll": "miss a connection",
+        "example": "” “Will I have enough time for the connection?",
+        "forms": []
+      },
+      {
+        "word": "entitled",
+        "pos": "adj.",
+        "en": "having a right to something",
+        "zh": "有權獲得的",
+        "coll": "be entitled to a refund",
+        "example": "” The staff member advised her to keep her ticket and receipts in case she was entitled to a refund.",
+        "forms": []
+      },
+      {
+        "word": "refund",
+        "pos": "n./v.",
+        "en": "money returned after a payment",
+        "zh": "退款",
+        "coll": "claim a refund",
+        "example": "” The staff member advised her to keep her ticket and receipts in case she was entitled to a refund.",
+        "forms": []
+      },
+      {
+        "word": "fare",
+        "pos": "n.",
+        "en": "the price paid for transport",
+        "zh": "車資、票價",
+        "coll": "advance fare",
+        "example": "Nina had purchased an advance fare, so she checked the restrictions before boarding.",
+        "forms": []
+      },
+      {
+        "word": "boarding",
+        "pos": "n.",
+        "en": "getting onto a vehicle",
+        "zh": "登車、登機",
+        "coll": "before boarding",
+        "example": "Nina had purchased an advance fare, so she checked the restrictions before boarding.",
+        "forms": []
+      },
+      {
+        "word": "overcrowded",
+        "pos": "adj.",
+        "en": "containing too many people",
+        "zh": "過度擁擠的",
+        "coll": "overcrowded train",
+        "example": "--- The train was overcrowded.",
+        "forms": []
+      },
+      {
+        "word": "occupy",
+        "pos": "v.",
+        "en": "take or use a place",
+        "zh": "占用",
+        "coll": "occupy a seat",
+        "example": "Nina's reserved seat was occupied by a man who appeared to be asleep.",
+        "forms": [
+          "occupied"
+        ]
+      },
+      {
+        "word": "reservation",
+        "pos": "n.",
+        "en": "an arrangement to keep a place for someone",
+        "zh": "預訂",
+        "coll": "seat reservation",
+        "example": "She politely asked him to check his reservation.",
+        "forms": []
+      },
+      {
+        "word": "belongings",
+        "pos": "n.",
+        "en": "personal possessions",
+        "zh": "個人物品",
+        "coll": "gather belongings",
+        "example": "“Oh, terribly sorry,” he said, gathering his belongings.",
+        "forms": []
+      },
+      {
+        "word": "carriage",
+        "pos": "n.",
+        "en": "a railway passenger vehicle",
+        "zh": "火車車廂（英式）",
+        "coll": "wrong carriage",
+        "example": "“Wrong carriage.",
+        "forms": []
+      },
+      {
+        "word": "trolley",
+        "pos": "n.",
+        "en": "a small wheeled vehicle for carrying things",
+        "zh": "推車",
+        "coll": "refreshments trolley",
+        "example": "” A trolley came down the aisle selling refreshments.",
+        "forms": []
+      },
+      {
+        "word": "aisle",
+        "pos": "n.",
+        "en": "a passage between rows of seats",
+        "zh": "走道",
+        "coll": "walk down the aisle",
+        "example": "” A trolley came down the aisle selling refreshments.",
+        "forms": []
+      },
+      {
+        "word": "refreshments",
+        "pos": "n.",
+        "en": "small amounts of food and drink",
+        "zh": "茶點、飲料",
+        "coll": "serve refreshments",
+        "example": "” A trolley came down the aisle selling refreshments.",
+        "forms": []
+      },
+      {
+        "word": "decline",
+        "pos": "v.",
+        "en": "refuse or reject",
+        "zh": "拒絕、交易遭拒",
+        "coll": "card declined",
+        "example": "Nina ordered tea and a sandwich, only to discover that her bank card had been declined.",
+        "forms": [
+          "declined"
+        ]
+      },
+      {
+        "word": "contactless",
+        "pos": "adj./adv.",
+        "en": "using payment without physical contact",
+        "zh": "感應式、非接觸式",
+        "coll": "contactless payment",
+        "example": "She tried a different card and paid contactless.",
+        "forms": []
+      },
+      {
+        "word": "rearrange",
+        "pos": "v.",
+        "en": "change the time or arrangement of something",
+        "zh": "重新安排",
+        "coll": "rearrange a meeting",
+        "example": "Nina sent her friend a message to rearrange their meeting.",
+        "forms": []
+      },
+      {
+        "word": "receptionist",
+        "pos": "n.",
+        "en": "a person welcoming visitors or guests",
+        "zh": "櫃檯接待員",
+        "coll": "hotel receptionist",
+        "example": "The receptionist explained that the front desk was staffed until eleven.",
+        "forms": []
+      },
+      {
+        "word": "staffed",
+        "pos": "adj.",
+        "en": "having employees available to work",
+        "zh": "有人值班的",
+        "coll": "staffed front desk",
+        "example": "The receptionist explained that the front desk was staffed until eleven.",
+        "forms": []
+      },
+      {
+        "word": "platform",
+        "pos": "n.",
+        "en": "a raised area where passengers board trains",
+        "zh": "月台",
+        "coll": "find the platform",
+        "example": "At Birmingham, Nina rushed towards the platform, following a sign that said THIS WAY.",
+        "forms": []
+      },
+      {
+        "word": "depart",
+        "pos": "v.",
+        "en": "leave a place",
+        "zh": "出發、離開",
+        "coll": "train departs",
+        "example": "By the time she realised her mistake, the connecting train had departed.",
+        "forms": [
+          "departed"
+        ]
+      },
+      {
+        "word": "mutter",
+        "pos": "v.",
+        "en": "speak quietly, often with annoyance",
+        "zh": "咕噥",
+        "coll": "mutter under one's breath",
+        "example": "“Brilliant,” Nina muttered.",
+        "forms": [
+          "muttered"
+        ]
+      },
+      {
+        "word": "itinerary",
+        "pos": "n.",
+        "en": "a plan of a journey",
+        "zh": "行程",
+        "coll": "alternative itinerary",
+        "example": "--- A passenger beside her suggested an alternative itinerary.",
+        "forms": []
+      },
+      {
+        "word": "timetable",
+        "pos": "n.",
+        "en": "a schedule of transport or activities",
+        "zh": "時刻表",
+        "coll": "check the timetable",
+        "example": "Nina checked the timetable, located the correct platform and bought a bottle of water.",
+        "forms": []
+      },
+      {
+        "word": "depleted",
+        "pos": "adj.",
+        "en": "used up or nearly exhausted",
+        "zh": "耗盡的",
+        "coll": "depleted battery",
+        "example": "When she finally reached London, her phone battery was nearly depleted.",
+        "forms": []
+      },
+      {
+        "word": "portable",
+        "pos": "adj.",
+        "en": "easy to carry",
+        "zh": "可攜式的",
+        "coll": "portable charger",
+        "example": "A stranger offered to lend her a portable power bank.",
+        "forms": []
+      },
+      {
+        "word": "underground",
+        "pos": "n.",
+        "en": "an urban railway system below ground",
+        "zh": "地鐵（英式）",
+        "coll": "take the underground",
+        "example": "Nina thanked him and asked for directions to the underground.",
+        "forms": []
+      },
+      {
+        "word": "exhausted",
+        "pos": "adj.",
+        "en": "extremely tired",
+        "zh": "筋疲力盡的",
+        "coll": "feel exhausted",
+        "example": "She arrived at the hotel exhausted but relieved.",
+        "forms": []
+      },
+      {
+        "word": "relieved",
+        "pos": "adj.",
+        "en": "feeling less worried",
+        "zh": "鬆一口氣的",
+        "coll": "feel relieved",
+        "example": "She arrived at the hotel exhausted but relieved.",
+        "forms": []
+      },
+      {
+        "word": "complimentary",
+        "pos": "adj.",
+        "en": "provided free of charge",
+        "zh": "免費招待的",
+        "coll": "complimentary breakfast",
+        "example": "The receptionist confirmed her booking, asked for identification and explained that breakfast was complimentary.",
+        "forms": []
+      },
+      {
+        "word": "checkout",
+        "pos": "n.",
+        "en": "the process of leaving a hotel and settling the account",
+        "zh": "退房",
+        "coll": "after checkout",
+        "example": "Nina requested a wake-up call and asked whether luggage storage was available after checkout.",
+        "forms": []
+      },
+      {
+        "word": "sympathetically",
+        "pos": "adv.",
+        "en": "in a way that shows understanding of someone's difficulty",
+        "zh": "同情地、體諒地",
+        "coll": "smile sympathetically",
+        "example": "” The receptionist smiled sympathetically.",
+        "forms": []
+      },
+      {
+        "word": "takeaway",
+        "pos": "n.",
+        "en": "food purchased to eat elsewhere",
+        "zh": "外帶餐（英式）",
+        "coll": "order a takeaway",
+        "example": "” Nina decided to order a takeaway, have a shower and postpone all ambitious sightseeing until the following morning.",
+        "forms": []
+      },
+      {
+        "word": "sightseeing",
+        "pos": "n.",
+        "en": "visiting places of interest",
+        "zh": "觀光",
+        "coll": "go sightseeing",
+        "example": "” Nina decided to order a takeaway, have a shower and postpone all ambitious sightseeing until the following morning.",
+        "forms": []
+      },
+      {
+        "word": "postpone",
+        "pos": "v.",
+        "en": "move something to a later time",
+        "zh": "延後",
+        "coll": "postpone shipment",
+        "example": "Its sole supplier has experienced a disruption, and shipments have been postponed indefinitely.",
+        "forms": [
+          "postponed"
+        ]
+      },
+      {
+        "word": "receipt",
+        "pos": "n.",
+        "en": "proof of payment; money received",
+        "zh": "收據；收入款項",
+        "coll": "keep a receipt",
+        "example": "Please keep every receipt.",
+        "forms": [
+          "receipts"
+        ]
+      },
+      {
+        "word": "transfer",
+        "pos": "n./v.",
+        "en": "applying learning to a new situation; move",
+        "zh": "學習遷移；轉移",
+        "coll": "transfer to new contexts",
+        "example": "Learners must transfer knowledge to unfamiliar tasks.",
+        "forms": [
+          "transferred"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:story-002:enough",
+        "title": "enough + 名詞 / 形容詞 + enough",
+        "rule": "enough 放名詞前、形容詞後。",
+        "example": "Will I have enough time for the connection?",
+        "note": "fast enough to catch the train。"
+      },
+      {
+        "id": "gr:story-002:by-time",
+        "title": "by the time + 過去式",
+        "rule": "描述另一過去事件之前已發生之事，可搭配過去完成式。",
+        "example": "By the time she realised her mistake, the train had departed.",
+        "note": "had departed 表先離開。"
+      },
+      {
+        "id": "gr:story-002:whether",
+        "title": "ask whether：間接問句",
+        "rule": "ask whether 後使用直述句語序。",
+        "example": "She asked whether luggage storage was available.",
+        "note": "問句轉述不倒裝。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "entitled",
+        "q": "Passengers who have a legal right to a refund are ____ to one.",
+        "options": [
+          "entitled",
+          "overcrowded",
+          "depleted",
+          "staffed"
+        ],
+        "answer": 0,
+        "explain": "be entitled to = have a right to。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "carriage",
+        "q": "A railway vehicle where passengers sit is a ____.",
+        "options": [
+          "timetable",
+          "carriage",
+          "platform",
+          "fare"
+        ],
+        "answer": 1,
+        "explain": "carriage = 車廂。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "complimentary",
+        "q": "The hotel provides complimentary breakfast. Guests ____.",
+        "options": [
+          "must buy a second room.",
+          "must pay a separate breakfast fee.",
+          "do not have to pay separately for breakfast.",
+          "cannot eat at the hotel."
+        ],
+        "answer": 2,
+        "explain": "complimentary = free。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "By the time I reached the platform, the train ____ already left.",
+        "options": [
+          "has",
+          "was",
+          "is",
+          "had"
+        ],
+        "answer": 3,
+        "explain": "過去完成式 had left。"
+      },
+      {
+        "id": "q5",
+        "type": "片語",
+        "word": "",
+        "q": "Passengers need to change at Birmingham. They must ____.",
+        "options": [
+          "get off one train and board another there.",
+          "change their hotel room.",
+          "replace their tickets with cash.",
+          "leave Birmingham permanently."
+        ],
+        "answer": 0,
+        "explain": "change at = 在某地轉乘。"
+      },
+      {
+        "id": "q6",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why did Nina contact the hotel before arriving?",
+        "options": [
+          "To cancel breakfast.",
+          "To check whether she could check in late.",
+          "To rent a railway carriage.",
+          "To borrow a suitcase."
+        ],
+        "answer": 1,
+        "explain": "列車延誤，所以確認能否晚入住。"
+      },
+      {
+        "id": "q7",
+        "type": "詞彙",
+        "word": "decline",
+        "q": "Nina's bank card was declined. What happened?",
+        "options": [
+          "Her card was upgraded.",
+          "Her payment was accepted immediately.",
+          "Her payment was rejected.",
+          "Her balance was doubled."
+        ],
+        "answer": 2,
+        "explain": "decline 在刷卡情境指拒絕交易。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "What did Nina ultimately decide to do that evening?",
+        "options": [
+          "Visit all the museums.",
+          "Go back to Birmingham.",
+          "Take a night train.",
+          "Order food and postpone sightseeing."
+        ],
+        "answer": 3,
+        "explain": "她決定休息，隔天再觀光。"
+      }
+    ]
+  },
+  {
+    "id": "press-lab-005",
+    "kind": "cinema",
+    "series": "PRESS LAB｜自編仿外刊",
+    "episode": "LAB-005",
+    "title": "The AI Agent That Booked the Wrong Meeting",
+    "tracks": [
+      "TOEIC",
+      "IELTS",
+      "TOEFL",
+      "ACADEMIC",
+      "EVERYDAY"
+    ],
+    "topics": [
+      "人工智慧",
+      "資訊管理",
+      "職場",
+      "資訊安全"
+    ],
+    "article": "Original simulated technology feature. The company and events are fictional.\n\nA consulting firm introduces an AI agent intended to streamline routine office work. Unlike a conventional chatbot that merely answers questions, the agent can perform a series of tasks: consult a calendar, draft correspondence and interact with approved business applications.\n\nThe pilot is initially successful. Employees delegate repetitive administrative activities, leaving more time for analytical work. A coordinator estimates that automated scheduling could significantly reduce the administrative overhead associated with arranging meetings.\n\nThen an employee asks the agent to “move the meeting with Alex to Friday”. There are three people named Alex in the company's address book. The system resolves the ambiguity by choosing the most recent contact rather than requesting clarification.\n\nThe agent reschedules a confidential client meeting and sends an invitation to the wrong person. The employee notices the error when an unfamiliar recipient accepts the invitation.\n\n---\n\nThe firm's technology team conducts an incident review. Investigators examine the agent's execution logs, the instructions it received and the data retrieved from its connected applications. They discover that the system had broad permissions but insufficient contextual information.\n\nA software architect recommends a narrower scope of authority. The system should distinguish between reversible actions, such as drafting a message, and consequential actions, such as sending it. For actions with material consequences, the agent should obtain explicit approval.\n\nThe architect also proposes a verification step: before modifying a calendar event, the system should display the event title, participants and proposed changes. If the request is ambiguous, the agent should ask a follow-up question.\n\nHowever, excessive confirmation requests could frustrate employees and reduce adoption. The challenge is to introduce proportionate safeguards without making routine tasks cumbersome.\n\n---\n\nThe firm develops a test suite containing realistic cases, including duplicate names, conflicting instructions and incomplete information. Developers establish evaluation criteria for both task completion and correct handling of uncertainty. They measure not only successful execution but also inappropriate disclosure, erroneous changes and the frequency of necessary human intervention.\n\nThe team introduces a sandbox environment where proposed actions can be inspected before they affect actual systems. It also adds an audit trail, a rollback mechanism for supported actions and configurable permissions for different roles. These features help make failures detectable and recoverable, although they cannot eliminate every risk.\n\nThe firm's experience illustrates a principle of information management: automation is valuable only when systems are designed around human goals, organisational processes and accountability. Giving a system greater autonomy does not automatically make it more dependable.\n\nThe next challenge for businesses is not merely to build assistants that can act, but to establish clear boundaries within which they can act appropriately.",
+    "summary": [
+      "自編企業案例：AI Agent 自動改行事曆時誤認同名聯絡人。",
+      "探討權限、確認、測試案例、人機協作、回滾與可稽核性。",
+      "區分生成答案和代替人執行操作所帶來的風險。"
+    ],
+    "phrases": [
+      [
+        "rather than",
+        "而不是",
+        "Ask for clarification rather than guessing."
+      ],
+      [
+        "scope of authority",
+        "授權範圍",
+        "Define a narrow scope of authority."
+      ],
+      [
+        "follow-up question",
+        "追問",
+        "Ask a follow-up question when necessary."
+      ],
+      [
+        "in response to",
+        "因應",
+        "Adjust permissions in response to risks."
+      ],
+      [
+        "not merely … but …",
+        "不只是……而是……",
+        "The challenge is not merely to act, but to act appropriately."
+      ],
+      [
+        "human intervention",
+        "人為介入",
+        "Record the need for human intervention."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "streamline",
+        "pos": "v.",
+        "en": "make a process simpler and more efficient",
+        "zh": "簡化流程",
+        "coll": "streamline office work",
+        "example": "A consulting firm introduces an AI agent intended to streamline routine office work.",
+        "forms": []
+      },
+      {
+        "word": "chatbot",
+        "pos": "n.",
+        "en": "software designed to converse with people",
+        "zh": "聊天機器人",
+        "coll": "conventional chatbot",
+        "example": "Unlike a conventional chatbot that merely answers questions, the agent can perform a series of tasks: consult a calendar, draft correspondence and interact with approved business applications.",
+        "forms": []
+      },
+      {
+        "word": "calendar",
+        "pos": "n.",
+        "en": "a system for organising dates and events",
+        "zh": "行事曆",
+        "coll": "consult a calendar",
+        "example": "Unlike a conventional chatbot that merely answers questions, the agent can perform a series of tasks: consult a calendar, draft correspondence and interact with approved business applications.",
+        "forms": []
+      },
+      {
+        "word": "draft",
+        "pos": "v./n.",
+        "en": "prepare an initial version of writing",
+        "zh": "草擬、草稿",
+        "coll": "draft correspondence",
+        "example": "Unlike a conventional chatbot that merely answers questions, the agent can perform a series of tasks: consult a calendar, draft correspondence and interact with approved business applications.",
+        "forms": [
+          "drafting"
+        ]
+      },
+      {
+        "word": "correspondence",
+        "pos": "n.",
+        "en": "written communication between people",
+        "zh": "書信往來",
+        "coll": "business correspondence",
+        "example": "Unlike a conventional chatbot that merely answers questions, the agent can perform a series of tasks: consult a calendar, draft correspondence and interact with approved business applications.",
+        "forms": []
+      },
+      {
+        "word": "delegate",
+        "pos": "v.",
+        "en": "assign a task or authority to another",
+        "zh": "委派",
+        "coll": "delegate routine work",
+        "example": "Employees delegate repetitive administrative activities, leaving more time for analytical work.",
+        "forms": []
+      },
+      {
+        "word": "repetitive",
+        "pos": "adj.",
+        "en": "involving the same action repeatedly",
+        "zh": "重複性的",
+        "coll": "repetitive tasks",
+        "example": "Employees delegate repetitive administrative activities, leaving more time for analytical work.",
+        "forms": []
+      },
+      {
+        "word": "analytical",
+        "pos": "adj.",
+        "en": "using systematic examination and reasoning",
+        "zh": "分析性的",
+        "coll": "analytical work",
+        "example": "Employees delegate repetitive administrative activities, leaving more time for analytical work.",
+        "forms": []
+      },
+      {
+        "word": "coordinator",
+        "pos": "n.",
+        "en": "a person organising activities or people",
+        "zh": "協調者",
+        "coll": "project coordinator",
+        "example": "A coordinator estimates that automated scheduling could significantly reduce the administrative overhead associated with arranging meetings.",
+        "forms": []
+      },
+      {
+        "word": "scheduling",
+        "pos": "n.",
+        "en": "arranging times for activities",
+        "zh": "排程",
+        "coll": "automated scheduling",
+        "example": "A coordinator estimates that automated scheduling could significantly reduce the administrative overhead associated with arranging meetings.",
+        "forms": []
+      },
+      {
+        "word": "overhead",
+        "pos": "n.",
+        "en": "indirect cost or administrative effort",
+        "zh": "間接成本、額外負擔",
+        "coll": "administrative overhead",
+        "example": "A coordinator estimates that automated scheduling could significantly reduce the administrative overhead associated with arranging meetings.",
+        "forms": []
+      },
+      {
+        "word": "address book",
+        "pos": "n.",
+        "en": "a list of contact details",
+        "zh": "通訊錄",
+        "coll": "company address book",
+        "example": "There are three people named Alex in the company's address book.",
+        "forms": []
+      },
+      {
+        "word": "clarification",
+        "pos": "n.",
+        "en": "an explanation making something clearer",
+        "zh": "澄清",
+        "coll": "request clarification",
+        "example": "The system resolves the ambiguity by choosing the most recent contact rather than requesting clarification.",
+        "forms": []
+      },
+      {
+        "word": "reschedule",
+        "pos": "v.",
+        "en": "move an event to a different time",
+        "zh": "重新排程",
+        "coll": "reschedule a meeting",
+        "example": "The agent reschedules a confidential client meeting and sends an invitation to the wrong person.",
+        "forms": [
+          "reschedules"
+        ]
+      },
+      {
+        "word": "invitation",
+        "pos": "n.",
+        "en": "a request for someone to attend",
+        "zh": "邀請",
+        "coll": "send an invitation",
+        "example": "The agent reschedules a confidential client meeting and sends an invitation to the wrong person.",
+        "forms": []
+      },
+      {
+        "word": "recipient",
+        "pos": "n.",
+        "en": "a person receiving something",
+        "zh": "收件人",
+        "coll": "wrong recipient",
+        "example": "The employee notices the error when an unfamiliar recipient accepts the invitation.",
+        "forms": []
+      },
+      {
+        "word": "execution",
+        "pos": "n.",
+        "en": "carrying out an instruction or task",
+        "zh": "執行",
+        "coll": "execution logs",
+        "example": "Investigators examine the agent's execution logs, the instructions it received and the data retrieved from its connected applications.",
+        "forms": []
+      },
+      {
+        "word": "permission",
+        "pos": "n.",
+        "en": "authorisation to do or access something",
+        "zh": "許可、權限",
+        "coll": "access permissions",
+        "example": "They discover that the system had broad permissions but insufficient contextual information.",
+        "forms": [
+          "permissions"
+        ]
+      },
+      {
+        "word": "contextual",
+        "pos": "adj.",
+        "en": "related to surrounding information or circumstances",
+        "zh": "情境的、脈絡的",
+        "coll": "contextual information",
+        "example": "They discover that the system had broad permissions but insufficient contextual information.",
+        "forms": []
+      },
+      {
+        "word": "architect",
+        "pos": "n.",
+        "en": "a person designing a system's overall structure",
+        "zh": "架構師",
+        "coll": "software architect",
+        "example": "A software architect recommends a narrower scope of authority.",
+        "forms": []
+      },
+      {
+        "word": "scope",
+        "pos": "n.",
+        "en": "the range or limits of an activity",
+        "zh": "範圍",
+        "coll": "scope of authority",
+        "example": "A software architect recommends a narrower scope of authority.",
+        "forms": []
+      },
+      {
+        "word": "reversible",
+        "pos": "adj.",
+        "en": "able to be undone",
+        "zh": "可逆的",
+        "coll": "reversible action",
+        "example": "The system should distinguish between reversible actions, such as drafting a message, and consequential actions, such as sending it.",
+        "forms": []
+      },
+      {
+        "word": "consequential",
+        "pos": "adj.",
+        "en": "having important effects",
+        "zh": "具重大後果的",
+        "coll": "consequential action",
+        "example": "The system should distinguish between reversible actions, such as drafting a message, and consequential actions, such as sending it.",
+        "forms": []
+      },
+      {
+        "word": "explicit",
+        "pos": "adj.",
+        "en": "stated clearly and directly",
+        "zh": "明確的",
+        "coll": "explicit approval",
+        "example": "For actions with material consequences, the agent should obtain explicit approval.",
+        "forms": []
+      },
+      {
+        "word": "modify",
+        "pos": "v.",
+        "en": "make changes to something",
+        "zh": "修改",
+        "coll": "modify an event",
+        "example": "The architect also proposes a verification step: before modifying a calendar event, the system should display the event title, participants and proposed changes.",
+        "forms": [
+          "modifying"
+        ]
+      },
+      {
+        "word": "confirmation",
+        "pos": "n.",
+        "en": "an action or statement verifying something",
+        "zh": "確認",
+        "coll": "confirmation request",
+        "example": "However, excessive confirmation requests could frustrate employees and reduce adoption.",
+        "forms": []
+      },
+      {
+        "word": "proportionate",
+        "pos": "adj.",
+        "en": "appropriate in scale to the situation",
+        "zh": "相稱的、適度的",
+        "coll": "proportionate safeguards",
+        "example": "The challenge is to introduce proportionate safeguards without making routine tasks cumbersome.",
+        "forms": []
+      },
+      {
+        "word": "cumbersome",
+        "pos": "adj.",
+        "en": "awkward or difficult to use",
+        "zh": "繁瑣的",
+        "coll": "cumbersome process",
+        "example": "The challenge is to introduce proportionate safeguards without making routine tasks cumbersome.",
+        "forms": []
+      },
+      {
+        "word": "test suite",
+        "pos": "n.",
+        "en": "a collection of tests for a system",
+        "zh": "測試套件",
+        "coll": "develop a test suite",
+        "example": "--- The firm develops a test suite containing realistic cases, including duplicate names, conflicting instructions and incomplete information.",
+        "forms": []
+      },
+      {
+        "word": "duplicate",
+        "pos": "adj./n.",
+        "en": "an identical copy or repeated item",
+        "zh": "重複的、複本",
+        "coll": "duplicate names",
+        "example": "--- The firm develops a test suite containing realistic cases, including duplicate names, conflicting instructions and incomplete information.",
+        "forms": []
+      },
+      {
+        "word": "erroneous",
+        "pos": "adj.",
+        "en": "containing an error",
+        "zh": "錯誤的",
+        "coll": "erroneous changes",
+        "example": "They measure not only successful execution but also inappropriate disclosure, erroneous changes and the frequency of necessary human intervention.",
+        "forms": []
+      },
+      {
+        "word": "sandbox",
+        "pos": "n.",
+        "en": "an isolated environment for safe testing",
+        "zh": "沙盒",
+        "coll": "sandbox environment",
+        "example": "The team introduces a sandbox environment where proposed actions can be inspected before they affect actual systems.",
+        "forms": []
+      },
+      {
+        "word": "audit trail",
+        "pos": "n.",
+        "en": "a chronological record of activities",
+        "zh": "稽核軌跡",
+        "coll": "maintain an audit trail",
+        "example": "It also adds an audit trail, a rollback mechanism for supported actions and configurable permissions for different roles.",
+        "forms": []
+      },
+      {
+        "word": "rollback",
+        "pos": "n.",
+        "en": "returning a system to an earlier state",
+        "zh": "回滾、復原",
+        "coll": "rollback mechanism",
+        "example": "It also adds an audit trail, a rollback mechanism for supported actions and configurable permissions for different roles.",
+        "forms": []
+      },
+      {
+        "word": "configurable",
+        "pos": "adj.",
+        "en": "able to be adjusted through settings",
+        "zh": "可設定的",
+        "coll": "configurable permissions",
+        "example": "It also adds an audit trail, a rollback mechanism for supported actions and configurable permissions for different roles.",
+        "forms": []
+      },
+      {
+        "word": "detectable",
+        "pos": "adj.",
+        "en": "able to be noticed or identified",
+        "zh": "可偵測的",
+        "coll": "detectable errors",
+        "example": "These features help make failures detectable and recoverable, although they cannot eliminate every risk.",
+        "forms": []
+      },
+      {
+        "word": "recoverable",
+        "pos": "adj.",
+        "en": "able to be restored after a problem",
+        "zh": "可復原的",
+        "coll": "recoverable failures",
+        "example": "These features help make failures detectable and recoverable, although they cannot eliminate every risk.",
+        "forms": []
+      },
+      {
+        "word": "dependable",
+        "pos": "adj.",
+        "en": "able to be trusted to work consistently",
+        "zh": "可靠的",
+        "coll": "dependable system",
+        "example": "Giving a system greater autonomy does not automatically make it more dependable.",
+        "forms": []
+      },
+      {
+        "word": "ambiguity",
+        "pos": "n.",
+        "en": "the state of having more than one possible meaning",
+        "zh": "模稜兩可、歧義",
+        "coll": "resolve ambiguity",
+        "example": "Context can help resolve ambiguity.",
+        "forms": [
+          "ambiguous"
+        ]
+      },
+      {
+        "word": "confidential",
+        "pos": "adj.",
+        "en": "private; secret",
+        "zh": "機密的",
+        "coll": "confidential information; strictly confidential",
+        "example": "” They agreed to keep the document confidential.",
+        "forms": []
+      },
+      {
+        "word": "intervention",
+        "pos": "n.",
+        "en": "an action intended to change an outcome",
+        "zh": "介入、干預措施",
+        "coll": "educational intervention",
+        "example": "--- Researchers revise the intervention.",
+        "forms": [
+          "interventions"
+        ]
+      },
+      {
+        "word": "accountability",
+        "pos": "n.",
+        "en": "being responsible and answerable for actions",
+        "zh": "問責、責任",
+        "coll": "establish accountability",
+        "example": "Clear roles help establish accountability.",
+        "forms": [
+          "accountable"
+        ]
+      },
+      {
+        "word": "autonomy",
+        "pos": "n.",
+        "en": "the power to govern oneself",
+        "zh": "自主權",
+        "coll": "institutional autonomy",
+        "example": "An independent adviser had warned that the arrangement could jeopardise the kingdom's autonomy.",
+        "forms": []
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:press-lab-005:leaving",
+        "title": "逗號 + V-ing 表結果",
+        "rule": "分詞片語補充主句造成的結果。",
+        "example": "Employees delegate repetitive activities, leaving more time for analytical work.",
+        "note": "可改成 so they have more time。"
+      },
+      {
+        "id": "gr:press-lab-005:such-as",
+        "title": "such as 舉例",
+        "rule": "such as 後面可接名詞或 V-ing 作例子。",
+        "example": "Reversible actions, such as drafting a message, need different controls.",
+        "note": "such as 不是獨立完整子句。"
+      },
+      {
+        "id": "gr:press-lab-005:not-only",
+        "title": "not only A but also B",
+        "rule": "強調兩個都重要，注意平行結構。",
+        "example": "They measure not only successful execution but also inappropriate disclosure.",
+        "note": "A、B 皆為名詞片語。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "streamline",
+        "q": "A company aims to remove unnecessary steps from its approval process. It wants to ____ the process.",
+        "options": [
+          "streamline",
+          "duplicate",
+          "reschedule",
+          "delegate"
+        ],
+        "answer": 0,
+        "explain": "streamline = make simpler and more efficient。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "reversible",
+        "q": "An action that can be undone is ____.",
+        "options": [
+          "contextual",
+          "reversible",
+          "erroneous",
+          "consequential"
+        ],
+        "answer": 1,
+        "explain": "reversible = able to be undone。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "cumbersome",
+        "q": "A workflow that is awkward and unnecessarily difficult to use is ____.",
+        "options": [
+          "dependable",
+          "detectable",
+          "cumbersome",
+          "explicit"
+        ],
+        "answer": 2,
+        "explain": "cumbersome = difficult to use。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "The agent should ask for clarification rather than ____ an unknown contact.",
+        "options": [
+          "to select",
+          "selected",
+          "selects",
+          "selecting"
+        ],
+        "answer": 3,
+        "explain": "與 ask for clarification 對比時可用 rather than selecting 表替代行動。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why did the agent invite the wrong Alex?",
+        "options": [
+          "It used recent contact history instead of resolving the ambiguity with the employee.",
+          "It had no calendar access.",
+          "All three people shared one address.",
+          "The employee explicitly chose the wrong Alex."
+        ],
+        "answer": 0,
+        "explain": "系統根據最近聯絡人猜測。"
+      },
+      {
+        "id": "q6",
+        "type": "詞彙",
+        "word": "rollback",
+        "q": "Returning supported system changes to a previous state is called a ____.",
+        "options": [
+          "test suite",
+          "rollback",
+          "invitation",
+          "clarification"
+        ],
+        "answer": 1,
+        "explain": "rollback = 復原到之前狀態。"
+      },
+      {
+        "id": "q7",
+        "type": "同義改寫",
+        "word": "proportionate",
+        "q": "Proportionate safeguards should be ____.",
+        "options": [
+          "identical for every action.",
+          "more difficult than every task.",
+          "appropriate to the level of risk.",
+          "completely absent for office work."
+        ],
+        "answer": 2,
+        "explain": "proportionate = appropriately scaled。"
+      },
+      {
+        "id": "q8",
+        "type": "閱讀",
+        "word": "",
+        "q": "What does the passage suggest about evaluating AI agents?",
+        "options": [
+          "Only the number of completed tasks matters.",
+          "Human oversight is always unnecessary.",
+          "Errors should be hidden from users.",
+          "Assess successful tasks and how uncertainty and risks are handled."
+        ],
+        "answer": 3,
+        "explain": "同時評估成功率與風險處理。"
       }
     ]
   }
