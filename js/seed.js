@@ -1,5 +1,5 @@
 // Verified verbatim built-in curriculum lessons from user-provided JSON files
-export const SEED_VERSION = '2026-12-10-pack7';
+export const SEED_VERSION = '2026-12-10-pack10';
 export const EP01_RAW = {
   "id": "ep01",
   "series": "THE ROYAL DELUSION",
@@ -612,9 +612,9 @@ export const EP01_RAW = {
 export const SEED_LESSONS = [
   {
     "id": "ep01",
-    "series": "THE ROYAL DELUSION",
+    "series": "THE GENTLEMEN｜THE ROYAL DELUSION",
     "title": "The Man Who Sold Himself",
-    "episode": "EP.01",
+    "episode": "TG-EP01",
     "article": "At precisely seven in the morning, Eddie discovered that his brother had sold himself.\n\nNot metaphorically.\n\nFinancially. Legally. And, according to the twelve-page document lying on the breakfast table, rather enthusiastically.\n\n“Freddy,” Eddie said, holding up the document. “What the fuck is this?”\n\nFreddy looked up from his toast.\n\n“Oh, that. It's an investment opportunity.”\n\n“In what?”\n\n“Me.”\n\nEddie closed his eyes.\n\nThere had been several peculiar incidents involving his brother over the years, but this appeared to represent an entirely new category of stupidity.\n\n“Is this a legitimate contract?”\n\n“Absolutely.”\n\n“Did you sign it voluntarily?”\n\n“Of course.”\n\n“Were you sober?”\n\nFreddy hesitated.\n\n“I don't think that's particularly relevant.”\n\n“It's enormously fucking relevant, Frederick.”\n\nThe agreement stated that Freddy had given his consent to participate in a private initiative. In exchange, he would receive financial compensation of two hundred thousand pounds.\n\nHowever, the organisation was not required to disclose the nature of the initiative until the agreement became legally binding.\n\nEddie found this rather suspicious.\n\n“Who gave you this?”\n\n“John.”\n\n“John who?”\n\n“Just John.”\n\n“Excellent. That's reassuring.”\n\nFreddy explained that the details were strictly confidential. Apparently, revealing the identity of the organisation would constitute a breach of contract.\n\nEddie turned to the next page.\n\n“Who's the beneficiary?”\n\n“Me, presumably.”\n\n“No, Freddy. It says here that you're the asset.”\n\nSilence.\n\nFreddy stopped chewing.\n\n“What's the difference?”\n\n“The difference,” Eddie replied, “is that you've somehow managed to become the fucking product.”\n\n---\n\nAt nine fifteen, Susie arrived.\n\nShe examined the document for approximately thirty seconds before placing it back on the table.\n\n“Right. There are several discrepancies here.”\n\n“Such as?” Eddie asked.\n\n“For a start, this organisation doesn't appear to exist.”\n\nFreddy was visibly reluctant to accept this conclusion.\n\n“John said they were internationally recognised.”\n\n“By whom?”\n\n“International people.”\n\nSusie stared at him.\n\n“Fucking hell.”\n\nShe pointed to a particular clause.\n\n“If you fail to comply with their instructions, you could be held liable for any financial losses resulting from your withdrawal.”\n\n“Can we revoke his consent?” Eddie asked.\n\n“Possibly. But someone has gone to considerable trouble to make this agreement difficult to terminate.”\n\nThe signature at the bottom appeared to have been fabricated.\n\nThere was also substantial documentary evidence suggesting that the organisation had access to Freddy's medical history, financial records and private correspondence.\n\nSomeone had clearly attempted to manipulate him.\n\nThe question was why.\n\n“What was their incentive?” Eddie asked.\n\nSusie turned another page.\n\n“I don't think this is about money.”\n\n---\n\nFreddy suddenly remembered something.\n\n“Oh! There was a psychological assessment.”\n\nEddie looked up.\n\n“A what?”\n\n“They wanted to establish whether I was particularly susceptible to coercion.”\n\n“And what did they conclude?”\n\n“That I wasn't.”\n\nSusie began laughing.\n\nEddie did not.\n\n“Did they tell you that before or after you signed the contract?”\n\nFreddy thought about it.\n\n“After.”\n\n“Brilliant.”\n\nThe doorbell rang.\n\nThree men in dark suits were standing outside.\n\nThe man in the middle presented a document stating that they were legally authorised to enforce the agreement and arrange Freddy's immediate transfer.\n\n“Transfer to where?” Eddie asked.\n\n“That's classified.”\n\n“Under whose authority?”\n\n“I'm afraid we cannot provide that information.”\n\nSusie requested a preliminary investigation to verify their credentials.\n\nThe man smiled.\n\n“That won't be necessary. Your brother understands the implications of his decision.”\n\nFreddy raised his hand.\n\n“Actually, I have a question.”\n\nEveryone turned towards him.\n\n“Will I still be able to attend my own birthday party?”\n\nThe man's expression changed.\n\n“Mr Horniman, I think you've misunderstood the fundamental premise of this arrangement.”\n\nHe removed a second document from his briefcase.\n\nIt was a formal declaration of independence.\n\nEddie read the first paragraph.\n\nThen he read it again.\n\n“Freddy.”\n\n“Yes?”\n\n“Why does this document describe you as the sovereign ruler of a newly established state?”\n\nFreddy looked genuinely offended.\n\n“Well, obviously, Eddie. I told you it was an investment opportunity.”\n\nSusie slowly turned towards him.\n\n“How many citizens does this country have?”\n\nFreddy smiled.\n\n“Four.”\n\n“And who are they?”\n\nThere was a brief pause.\n\n“Well. That's the other thing I wanted to discuss with you.”",
     "summary": [
       "Freddy 簽了一份神祕合約，預期拿到二十萬英鎊。",
@@ -1223,8 +1223,8 @@ export const SEED_LESSONS = [
     "schemaVersion": "2.0",
     "kind": "cinema",
     "id": "ep02",
-    "series": "THE ROYAL DELUSION",
-    "episode": "EP.02",
+    "series": "THE GENTLEMEN｜THE ROYAL DELUSION",
+    "episode": "TG-EP02",
     "title": "The Taxpayer Who Didn't Consent",
     "tracks": [
       "TOEIC",
@@ -1857,7 +1857,7 @@ export const SEED_LESSONS = [
     "kind": "cinema",
     "id": "experiment-01",
     "series": "THE EXPERIMENT",
-    "episode": "EP.01",
+    "episode": "EXP-EP01",
     "title": "The Thirteenth Participant",
     "tracks": [
       "TOEIC",
@@ -2479,7 +2479,7 @@ export const SEED_LESSONS = [
     "kind": "cinema",
     "id": "press-lab-001",
     "series": "PRESS LAB｜自編仿外刊",
-    "episode": "001",
+    "episode": "LAB-001",
     "title": "The Economic Disaster of a Four-Person Kingdom｜自編仿外刊",
     "sourceName": "ChatGPT 原創虛構教材（非真實外刊）",
     "tracks": [
@@ -3126,7 +3126,7 @@ export const SEED_LESSONS = [
     "kind": "press",
     "id": "press-oecd-ai-20260119",
     "series": "OECD · EDUCATION & SKILLS",
-    "episode": "2026-01-19",
+    "episode": "PRESS-001",
     "title": "AI in Education: Better Answers or Better Learning? (adapted reading)",
     "tracks": [
       "TOEIC",
@@ -3749,8 +3749,8 @@ export const SEED_LESSONS = [
   },
   {
     "id": "ep03",
-    "series": "THE ROYAL DELUSION",
-    "episode": "EP.03",
+    "series": "THE GENTLEMEN｜THE ROYAL DELUSION",
+    "episode": "TG-EP03",
     "title": "The Embassy in the Garden Shed",
     "tracks": [
       "TOEIC",
@@ -4397,7 +4397,7 @@ export const SEED_LESSONS = [
   {
     "id": "experiment-02",
     "series": "THE EXPERIMENT",
-    "episode": "EP.02",
+    "episode": "EXP-EP02",
     "title": "The Memory That Hadn't Happened Yet",
     "tracks": [
       "IELTS",
@@ -5058,6 +5058,2032 @@ export const SEED_LESSONS = [
         ],
         "answer": 0,
         "explain": "紀錄描述尚未發生的訪談。"
+      }
+    ]
+  },
+  {
+    "id": "ep04",
+    "kind": "cinema",
+    "series": "THE GENTLEMEN｜THE ROYAL DELUSION",
+    "episode": "TG-EP04",
+    "title": "The Government That Went into Administration",
+    "tracks": [
+      "TOEIC",
+      "IELTS"
+    ],
+    "article": "Susie arrived with a solicitor and a substantial dossier on Crown Services Limited. The solicitor explained that the company was facing litigation from several former clients. Its financial statements suggested that it had become dependent on short-term borrowing, and its creditors were threatening to initiate bankruptcy proceedings.\n\nFreddy looked concerned.\n\n“Does that mean they can't afford my coronation?”\n\n“It means they may attempt to liquidate your assets,” the solicitor replied.\n\n“Excellent. I've always liked liquidity.”\n\nEddie put his head in his hands.\n\nThe solicitor clarified that the kingdom itself was not a recognised legal entity. Freddy's supposed diplomatic status offered no protection from prosecution. If Crown Services had misrepresented its authority, the contract might be void. However, the company was already attempting to obtain an injunction to prevent the estate from disposing of certain property.\n\nSusie suggested that they scrutinise the financial arrangements. An intermediary had directed a deposit into an escrow account, but the account was subject to restrictions. The company had requested an advance payment supposedly intended to cover the cost of due diligence.\n\n“Due diligence?” Freddy repeated. “I thought that was the name of their accountant.”\n\n---\n\nThe solicitor conducted an inventory of the documents. She discovered a schedule of outstanding obligations, including a purported licence to operate an international airport. The licence referred to a piece of land currently occupied by chickens.\n\nA consultant had provided an inflated valuation of the property, creating an incentive for the company to acquire it at a discount. The proposal also contained a provision requiring the estate to indemnify Crown Services against certain losses.\n\nEddie objected to the arrangement. He insisted that any settlement must include a waiver of future claims and a binding guarantee that the company would surrender its interest in the estate.\n\nThe solicitor recommended a thorough investigation into the company's shareholders and its affiliated businesses. There was a possibility that the organisation had concealed its ultimate ownership through a complex corporate structure. If the allegations were substantiated, the regulator could impose penalties.\n\nFreddy suggested a press conference to reassure his citizens.\n\n“Which citizens?” Susie asked.\n\n“The loyal ones.”\n\n“There are four of us. One of them is currently threatening to sue you.”\n\n---\n\nA courier delivered a notification stating that Crown Services had appointed an administrator. The administrator would assess the firm's assets and liabilities, negotiate with creditors and decide whether restructuring was feasible.\n\nEddie hoped the arrangement would bring the dispute to an end. Unfortunately, the notification included a request for the estate to honour an undertaking that Freddy had allegedly made during a telephone conversation.\n\nThe solicitor asked whether any recording of the conversation existed.\n\nFreddy produced his phone. The recording contained forty minutes of Freddy discussing national anthems, followed by a brief conversation about a guarantee. The exact wording was ambiguous, but Freddy appeared to have offered a personal commitment.\n\nThe solicitor warned that the enforceability of the undertaking would depend on the circumstances. She recommended that Freddy refrain from making further statements without advice.\n\n“Fine,” Freddy said. “I'll delegate all future communications.”\n\n“To whom?”\n\n“My newly appointed communications director.”\n\nA knock came at the door.\n\nThe man outside introduced himself as the administrator's liaison.\n\nHe was carrying a suitcase, a clipboard and a framed portrait of Freddy.\n\n“Your Majesty,” he said, “I'm here to discuss the transition.”\n\nEddie looked at Susie.\n\n“Please tell me he isn't our fifth citizen.”",
+    "summary": [
+      "律師揭露 Crown Services 面臨訴訟、債權人追討及破產風險。",
+      "合約涉及保證、補償、估價與資產處置，Freddy 的口頭承諾可能又惹上麻煩。",
+      "公司進入管理程序，一位聯絡人帶著 Freddy 的肖像來談交接。"
+    ],
+    "phrases": [
+      [
+        "be subject to",
+        "受到……限制",
+        "The account is subject to restrictions."
+      ],
+      [
+        "dispose of",
+        "處分、處置",
+        "The firm cannot dispose of the property."
+      ],
+      [
+        "due diligence",
+        "盡職調查",
+        "Investors conducted due diligence."
+      ],
+      [
+        "indemnify against",
+        "保障免受……損失",
+        "The clause indemnifies the company against losses."
+      ],
+      [
+        "bring to an end",
+        "使……結束",
+        "The settlement brought the dispute to an end."
+      ],
+      [
+        "refrain from",
+        "避免、克制",
+        "Please refrain from making statements."
+      ],
+      [
+        "depend on",
+        "取決於",
+        "Enforceability depends on the circumstances."
+      ],
+      [
+        "in the event of",
+        "若發生……",
+        "In the event of bankruptcy, obtain advice."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "solicitor",
+        "pos": "n.",
+        "en": "a lawyer who advises clients",
+        "zh": "事務律師",
+        "coll": "consult a solicitor",
+        "example": "Susie arrived with a solicitor and a substantial dossier on Crown Services Limited.",
+        "forms": []
+      },
+      {
+        "word": "dossier",
+        "pos": "n.",
+        "en": "a collection of documents about a subject",
+        "zh": "檔案、資料彙編",
+        "coll": "compile a dossier",
+        "example": "Susie arrived with a solicitor and a substantial dossier on Crown Services Limited.",
+        "forms": []
+      },
+      {
+        "word": "litigation",
+        "pos": "n.",
+        "en": "the process of taking legal action",
+        "zh": "訴訟",
+        "coll": "civil litigation",
+        "example": "The solicitor explained that the company was facing litigation from several former clients.",
+        "forms": []
+      },
+      {
+        "word": "creditor",
+        "pos": "n.",
+        "en": "a person or organisation owed money",
+        "zh": "債權人",
+        "coll": "repay creditors",
+        "example": "Its financial statements suggested that it had become dependent on short-term borrowing, and its creditors were threatening to initiate bankruptcy proceedings.",
+        "forms": []
+      },
+      {
+        "word": "initiate",
+        "pos": "v.",
+        "en": "start a process",
+        "zh": "發起、啟動",
+        "coll": "initiate proceedings",
+        "example": "Its financial statements suggested that it had become dependent on short-term borrowing, and its creditors were threatening to initiate bankruptcy proceedings.",
+        "forms": []
+      },
+      {
+        "word": "bankruptcy",
+        "pos": "n.",
+        "en": "a legal process for dealing with unpaid debts",
+        "zh": "破產",
+        "coll": "file for bankruptcy",
+        "example": "Its financial statements suggested that it had become dependent on short-term borrowing, and its creditors were threatening to initiate bankruptcy proceedings.",
+        "forms": []
+      },
+      {
+        "word": "proceedings",
+        "pos": "n.",
+        "en": "formal legal actions or steps",
+        "zh": "法律程序",
+        "coll": "legal proceedings",
+        "example": "Its financial statements suggested that it had become dependent on short-term borrowing, and its creditors were threatening to initiate bankruptcy proceedings.",
+        "forms": []
+      },
+      {
+        "word": "liquidate",
+        "pos": "v.",
+        "en": "sell assets to raise cash",
+        "zh": "清算、變現",
+        "coll": "liquidate assets",
+        "example": "” “It means they may attempt to liquidate your assets,” the solicitor replied.",
+        "forms": []
+      },
+      {
+        "word": "liquidity",
+        "pos": "n.",
+        "en": "availability of cash or easily converted assets",
+        "zh": "流動性",
+        "coll": "maintain liquidity",
+        "example": "I've always liked liquidity.",
+        "forms": []
+      },
+      {
+        "word": "entity",
+        "pos": "n.",
+        "en": "a distinct organisation or thing",
+        "zh": "實體、法人",
+        "coll": "legal entity",
+        "example": "The solicitor clarified that the kingdom itself was not a recognised legal entity.",
+        "forms": []
+      },
+      {
+        "word": "misrepresent",
+        "pos": "v.",
+        "en": "describe something falsely",
+        "zh": "不實陳述",
+        "coll": "misrepresent authority",
+        "example": "If Crown Services had misrepresented its authority, the contract might be void.",
+        "forms": []
+      },
+      {
+        "word": "void",
+        "pos": "adj.",
+        "en": "having no legal effect",
+        "zh": "無效的",
+        "coll": "declare a contract void",
+        "example": "If Crown Services had misrepresented its authority, the contract might be void.",
+        "forms": []
+      },
+      {
+        "word": "injunction",
+        "pos": "n.",
+        "en": "a court order requiring or prohibiting an action",
+        "zh": "禁制令、法院命令",
+        "coll": "obtain an injunction",
+        "example": "However, the company was already attempting to obtain an injunction to prevent the estate from disposing of certain property.",
+        "forms": []
+      },
+      {
+        "word": "dispose",
+        "pos": "v.",
+        "en": "get rid of or sell something",
+        "zh": "處置、處分",
+        "coll": "dispose of property",
+        "example": "However, the company was already attempting to obtain an injunction to prevent the estate from disposing of certain property.",
+        "forms": []
+      },
+      {
+        "word": "escrow",
+        "pos": "n.",
+        "en": "money or property held by a third party until conditions are met",
+        "zh": "第三方託管",
+        "coll": "escrow account",
+        "example": "An intermediary had directed a deposit into an escrow account, but the account was subject to restrictions.",
+        "forms": []
+      },
+      {
+        "word": "advance",
+        "pos": "adj./n.",
+        "en": "paid or made before the usual time",
+        "zh": "預先的、預付款",
+        "coll": "advance payment",
+        "example": "The company had requested an advance payment supposedly intended to cover the cost of due diligence.",
+        "forms": []
+      },
+      {
+        "word": "due diligence",
+        "pos": "n.",
+        "en": "careful investigation before a decision",
+        "zh": "盡職調查",
+        "coll": "conduct due diligence",
+        "example": "The company had requested an advance payment supposedly intended to cover the cost of due diligence.",
+        "forms": []
+      },
+      {
+        "word": "inventory",
+        "pos": "n.",
+        "en": "a complete list of goods or items",
+        "zh": "清冊、存貨",
+        "coll": "conduct an inventory",
+        "example": "” --- The solicitor conducted an inventory of the documents.",
+        "forms": []
+      },
+      {
+        "word": "purported",
+        "pos": "adj.",
+        "en": "claimed to be true but not established",
+        "zh": "聲稱的、據稱的",
+        "coll": "purported licence",
+        "example": "She discovered a schedule of outstanding obligations, including a purported licence to operate an international airport.",
+        "forms": []
+      },
+      {
+        "word": "valuation",
+        "pos": "n.",
+        "en": "an estimate of financial value",
+        "zh": "估價",
+        "coll": "property valuation",
+        "example": "A consultant had provided an inflated valuation of the property, creating an incentive for the company to acquire it at a discount.",
+        "forms": []
+      },
+      {
+        "word": "inflate",
+        "pos": "v.",
+        "en": "increase something beyond a reasonable level",
+        "zh": "誇大、抬高",
+        "coll": "inflate prices",
+        "example": "A consultant had provided an inflated valuation of the property, creating an incentive for the company to acquire it at a discount.",
+        "forms": []
+      },
+      {
+        "word": "provision",
+        "pos": "n.",
+        "en": "a condition or rule in a legal document",
+        "zh": "條文、規定",
+        "coll": "contractual provision",
+        "example": "The proposal also contained a provision requiring the estate to indemnify Crown Services against certain losses.",
+        "forms": []
+      },
+      {
+        "word": "indemnify",
+        "pos": "v.",
+        "en": "protect someone against financial loss",
+        "zh": "賠償、使免受損失",
+        "coll": "indemnify against losses",
+        "example": "The proposal also contained a provision requiring the estate to indemnify Crown Services against certain losses.",
+        "forms": []
+      },
+      {
+        "word": "settlement",
+        "pos": "n.",
+        "en": "an agreement resolving a dispute",
+        "zh": "和解、結算",
+        "coll": "reach a settlement",
+        "example": "He insisted that any settlement must include a waiver of future claims and a binding guarantee that the company would surrender its interest in the estate.",
+        "forms": []
+      },
+      {
+        "word": "waiver",
+        "pos": "n.",
+        "en": "a voluntary giving up of a right",
+        "zh": "放棄權利",
+        "coll": "waiver of claims",
+        "example": "He insisted that any settlement must include a waiver of future claims and a binding guarantee that the company would surrender its interest in the estate.",
+        "forms": []
+      },
+      {
+        "word": "surrender",
+        "pos": "v.",
+        "en": "give up possession or rights",
+        "zh": "交出、放棄",
+        "coll": "surrender rights",
+        "example": "He insisted that any settlement must include a waiver of future claims and a binding guarantee that the company would surrender its interest in the estate.",
+        "forms": []
+      },
+      {
+        "word": "shareholder",
+        "pos": "n.",
+        "en": "a person owning shares in a company",
+        "zh": "股東",
+        "coll": "major shareholders",
+        "example": "The solicitor recommended a thorough investigation into the company's shareholders and its affiliated businesses.",
+        "forms": []
+      },
+      {
+        "word": "affiliated",
+        "pos": "adj.",
+        "en": "officially connected with an organisation",
+        "zh": "隸屬、關聯的",
+        "coll": "affiliated companies",
+        "example": "The solicitor recommended a thorough investigation into the company's shareholders and its affiliated businesses.",
+        "forms": []
+      },
+      {
+        "word": "allegation",
+        "pos": "n.",
+        "en": "a claim of wrongdoing not yet proven",
+        "zh": "指控",
+        "coll": "investigate allegations",
+        "example": "If the allegations were substantiated, the regulator could impose penalties.",
+        "forms": []
+      },
+      {
+        "word": "substantiate",
+        "pos": "v.",
+        "en": "support a claim with evidence",
+        "zh": "證實、提出佐證",
+        "coll": "substantiate allegations",
+        "example": "If the allegations were substantiated, the regulator could impose penalties.",
+        "forms": []
+      },
+      {
+        "word": "administrator",
+        "pos": "n.",
+        "en": "a person appointed to manage an organisation",
+        "zh": "管理人",
+        "coll": "appoint an administrator",
+        "example": "” --- A courier delivered a notification stating that Crown Services had appointed an administrator.",
+        "forms": []
+      },
+      {
+        "word": "restructuring",
+        "pos": "n.",
+        "en": "reorganising an organisation or its finances",
+        "zh": "重整",
+        "coll": "corporate restructuring",
+        "example": "The administrator would assess the firm's assets and liabilities, negotiate with creditors and decide whether restructuring was feasible.",
+        "forms": []
+      },
+      {
+        "word": "feasible",
+        "pos": "adj.",
+        "en": "possible and practical",
+        "zh": "可行的",
+        "coll": "financially feasible",
+        "example": "The administrator would assess the firm's assets and liabilities, negotiate with creditors and decide whether restructuring was feasible.",
+        "forms": []
+      },
+      {
+        "word": "undertaking",
+        "pos": "n.",
+        "en": "a formal promise or commitment",
+        "zh": "承諾、保證",
+        "coll": "give an undertaking",
+        "example": "Unfortunately, the notification included a request for the estate to honour an undertaking that Freddy had allegedly made during a telephone conversation.",
+        "forms": []
+      },
+      {
+        "word": "enforceability",
+        "pos": "n.",
+        "en": "ability to be legally enforced",
+        "zh": "可執行性",
+        "coll": "contract enforceability",
+        "example": "The solicitor warned that the enforceability of the undertaking would depend on the circumstances.",
+        "forms": []
+      },
+      {
+        "word": "refrain",
+        "pos": "v.",
+        "en": "avoid doing something",
+        "zh": "避免、克制",
+        "coll": "refrain from commenting",
+        "example": "She recommended that Freddy refrain from making further statements without advice.",
+        "forms": []
+      },
+      {
+        "word": "liaison",
+        "pos": "n.",
+        "en": "a person or connection linking groups",
+        "zh": "聯絡人、聯繫",
+        "coll": "act as a liaison",
+        "example": "The man outside introduced himself as the administrator's liaison.",
+        "forms": []
+      },
+      {
+        "word": "substantial",
+        "pos": "adj.",
+        "en": "large; considerable",
+        "zh": "大量的；重大的",
+        "coll": "substantial evidence; substantial financial reward",
+        "example": "Susie arrived with a solicitor and a substantial dossier on Crown Services Limited.",
+        "forms": []
+      },
+      {
+        "word": "scrutinise",
+        "pos": "v.",
+        "en": "examine very carefully",
+        "zh": "仔細審查",
+        "coll": "scrutinise an agreement",
+        "example": "Susie suggested that they scrutinise the financial arrangements.",
+        "forms": []
+      },
+      {
+        "word": "intermediary",
+        "pos": "n.",
+        "en": "someone acting between two parties",
+        "zh": "中間人",
+        "coll": "act as an intermediary",
+        "example": "An intermediary had directed a deposit into an escrow account, but the account was subject to restrictions.",
+        "forms": []
+      },
+      {
+        "word": "incentive",
+        "pos": "n.",
+        "en": "something that encourages action",
+        "zh": "誘因、激勵措施",
+        "coll": "create incentives",
+        "example": "A consultant had provided an inflated valuation of the property, creating an incentive for the company to acquire it at a discount.",
+        "forms": [
+          "incentives"
+        ]
+      },
+      {
+        "word": "impose",
+        "pos": "v.",
+        "en": "officially introduce or force something on someone",
+        "zh": "強制實施；徵收；施加",
+        "coll": "impose a tax on; impose a fine",
+        "example": "If the allegations were substantiated, the regulator could impose penalties.",
+        "forms": []
+      },
+      {
+        "word": "penalty",
+        "pos": "n.",
+        "en": "punishment for breaking a rule",
+        "zh": "罰款、處罰",
+        "coll": "financial penalty",
+        "example": "The contract includes a financial penalty.",
+        "forms": [
+          "penalties"
+        ]
+      },
+      {
+        "word": "dispute",
+        "pos": "v./n.",
+        "en": "challenge or disagree with a claim",
+        "zh": "質疑、爭議",
+        "coll": "dispute a charge",
+        "example": "Eddie hoped the arrangement would bring the dispute to an end.",
+        "forms": [
+          "disputed",
+          "disputes"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:ep04:past-modal",
+        "title": "may have + p.p.：推測過去",
+        "rule": "may have + 過去分詞表示過去可能發生的事。",
+        "example": "The company may have misrepresented its authority.",
+        "note": "不代表事實已經確認。"
+      },
+      {
+        "id": "gr:ep04:condition",
+        "title": "if 條件句與假設",
+        "rule": "if 子句可表示條件，主句以 could 表可能結果。",
+        "example": "If the allegations were substantiated, the regulator could impose penalties.",
+        "note": "could 表可能，不等於必然。"
+      },
+      {
+        "id": "gr:ep04:participles",
+        "title": "過去分詞縮減修飾",
+        "rule": "過去分詞片語可修飾名詞，常含被動意思。",
+        "example": "The solicitor examined the land occupied by chickens.",
+        "note": "相當於 the land that was occupied by chickens."
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "injunction",
+        "q": "A court order prohibiting a company from selling property is an ____.",
+        "options": [
+          "inventory",
+          "injunction",
+          "undertaking",
+          "valuation"
+        ],
+        "answer": 1,
+        "explain": "injunction 是法院禁制令。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "liquidity",
+        "q": "A firm with sufficient cash to pay its immediate bills has adequate ____.",
+        "options": [
+          "litigation",
+          "restructuring",
+          "valuation",
+          "liquidity"
+        ],
+        "answer": 3,
+        "explain": "liquidity 是流動性。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "indemnify",
+        "q": "The insurance contract promises to ____ the client against specified financial losses.",
+        "options": [
+          "indemnify",
+          "misrepresent",
+          "initiate",
+          "liquidate"
+        ],
+        "answer": 0,
+        "explain": "indemnify against = 保障免受損失。"
+      },
+      {
+        "id": "q4",
+        "type": "同義改寫",
+        "word": "purported",
+        "q": "The purported licence was examined by a solicitor. What does purported suggest?",
+        "options": [
+          "It was already cancelled.",
+          "It was issued yesterday.",
+          "Its claimed status was not established.",
+          "It had no expiry date."
+        ],
+        "answer": 2,
+        "explain": "purported 表聲稱但尚未證實。"
+      },
+      {
+        "id": "q5",
+        "type": "片語",
+        "word": "refrain",
+        "q": "Visitors are asked to refrain ____ taking photographs.",
+        "options": [
+          "of",
+          "from",
+          "for",
+          "with"
+        ],
+        "answer": 1,
+        "explain": "refrain from + V-ing。"
+      },
+      {
+        "id": "q6",
+        "type": "文法",
+        "word": "",
+        "q": "The company may ____ its authority before the agreement was signed.",
+        "options": [
+          "misrepresented",
+          "misrepresenting",
+          "to misrepresent",
+          "have misrepresented"
+        ],
+        "answer": 3,
+        "explain": "may have + p.p. 推測過去。"
+      },
+      {
+        "id": "q7",
+        "type": "詞彙",
+        "word": "waiver",
+        "q": "A document voluntarily giving up a right to bring future claims is a ____.",
+        "options": [
+          "waiver",
+          "dossier",
+          "liaison",
+          "inventory"
+        ],
+        "answer": 0,
+        "explain": "waiver = 放棄權利。"
+      },
+      {
+        "id": "q8",
+        "type": "詞彙",
+        "word": "creditor",
+        "q": "Who is owed money by a borrower?",
+        "options": [
+          "A solicitor.",
+          "A shareholder in another firm.",
+          "A creditor.",
+          "A liaison."
+        ],
+        "answer": 2,
+        "explain": "creditor 是債權人。"
+      },
+      {
+        "id": "q9",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why was the airport licence suspicious in the story?",
+        "options": [
+          "It had been approved by the solicitor.",
+          "It referred to land occupied by chickens.",
+          "It listed a foreign airport.",
+          "It was issued after the hearing."
+        ],
+        "answer": 1,
+        "explain": "執照指向養雞的土地。"
+      },
+      {
+        "id": "q10",
+        "type": "閱讀",
+        "word": "",
+        "q": "What did the administrator intend to evaluate?",
+        "options": [
+          "Only the estate's architecture.",
+          "The national anthem.",
+          "The number of chickens.",
+          "The firm's assets and liabilities."
+        ],
+        "answer": 3,
+        "explain": "管理人評估資產與負債。"
+      },
+      {
+        "id": "q11",
+        "type": "詞彙",
+        "word": "substantiate",
+        "q": "A journalist must ____ a serious allegation before presenting it as fact.",
+        "options": [
+          "substantiate",
+          "dispose",
+          "surrender",
+          "refrain"
+        ],
+        "answer": 0,
+        "explain": "substantiate = 提出佐證。"
+      },
+      {
+        "id": "q12",
+        "type": "同義改寫",
+        "word": "feasible",
+        "q": "The administrator must determine whether restructuring is feasible. What is being assessed?",
+        "options": [
+          "Whether it is already completed.",
+          "Whether it is publicly advertised.",
+          "Whether it is practically possible.",
+          "Whether it has been prohibited."
+        ],
+        "answer": 2,
+        "explain": "feasible = practically possible。"
+      }
+    ]
+  },
+  {
+    "id": "experiment-03",
+    "kind": "cinema",
+    "series": "THE EXPERIMENT",
+    "episode": "EXP-EP03",
+    "title": "The Photograph That Remembered Her",
+    "tracks": [
+      "IELTS",
+      "TOEFL"
+    ],
+    "article": "Daniel waited for Evelyn to answer. She finally admitted that she recognised the phrasing in the file, although she could not remember writing it. The discovery prompted a reassessment of the experiment's underlying assumptions. Perhaps the record was not a prediction but an artefact of some earlier process.\n\nThey established a chronology of the incidents and examined the sequence of file creation. A forensic specialist identified an irregularity in the system's archive: several documents had been assigned the same cryptographic signature despite having different contents. She recommended an independent authentication procedure.\n\n“Can we determine whether they were altered?” Daniel asked.\n\n“Only if we can obtain an intact copy,” the specialist replied. “The available files have an uncertain lineage.”\n\nEvelyn instructed Daniel to partition the dataset and preserve a redundant copy in a separate location. She also requested an independent observer who would have no prior exposure to the participants' accounts. The aim was to eliminate the possibility of contamination through shared information.\n\n---\n\nAt nine the following morning, an unfamiliar researcher arrived at the laboratory. She introduced herself as Dr Miriam Hale and presented a sealed photograph. Her credentials were genuine, but her institutional affiliation could not be confirmed.\n\nThe photograph depicted thirteen people sitting around a table. Twelve were recognisable as the participants. The remaining person appeared to be Evelyn.\n\nDaniel examined the image. Evelyn's expression was strangely detached, and there was a scar on her left hand that was absent in reality.\n\nHale claimed that the image had been recovered from a discontinued longitudinal study. The original investigation had examined the persistence of autobiographical memory under controlled conditions. Participants had undergone repeated exposure to identical scenarios, while researchers recorded changes in their perceptions.\n\nA review of the archival material revealed that the project had been abandoned following an ethical controversy. The researchers had failed to establish an adequate distinction between genuine recollection and reconstructed memory. Their findings had been criticised for methodological shortcomings.\n\nEvelyn asked whether the results had been independently validated. Hale admitted that the evidence was inconclusive. However, she believed that the anomalies warranted further inquiry.\n\n---\n\nThe team devised a new procedure. Participants would independently describe the photograph before being told anything about its origin. Their responses would be coded using a predefined framework, and the analysis would be conducted by researchers unaware of the original hypothesis.\n\nDaniel noticed a striking discrepancy in the responses. Some participants described an identical scar, while others mentioned a distinctive necklace. None had been shown a photograph that contained a necklace.\n\nHale suggested that the participants were reconstructing the missing information. Evelyn considered an alternative explanation: the participants might be reacting to an implicit association rather than recalling a specific event.\n\nThe researchers discussed the limitations of their measurements. A robust interpretation would require reliable indicators of memory accuracy and a transparent rationale for excluding competing explanations. Even a reproducible pattern would not demonstrate that the memories corresponded to actual events.\n\nThen Daniel received an automated notification. The system had created a duplicate of the photograph.\n\nIn the new version, the thirteenth person was no longer Evelyn.\n\nIt was Daniel.\n\nHe examined the accompanying annotation. It consisted of a single sentence:\n\nThe observer has become the participant.\n\nEvelyn told him not to draw premature conclusions.\n\nBut Daniel had already noticed something else.\n\nIn the photograph, he was holding the same sealed envelope that was currently lying on the desk.",
+    "summary": [
+      "團隊追查檔案時間順序與來源，尋找可獨立驗證的證據。",
+      "陌生研究員帶來十三人合照，過去的記憶研究存在倫理與方法問題。",
+      "新的照片中第十三人變成 Daniel，觀察者與受試者的界線再次出現異常。"
+    ],
+    "phrases": [
+      [
+        "rather than",
+        "而非",
+        "The record may be an artefact rather than a prediction."
+      ],
+      [
+        "in the absence of",
+        "在缺乏……的情況下",
+        "In the absence of an intact copy, authentication is difficult."
+      ],
+      [
+        "prior exposure to",
+        "先前接觸過……",
+        "Observers had no prior exposure to the accounts."
+      ],
+      [
+        "under controlled conditions",
+        "在受控條件下",
+        "The study took place under controlled conditions."
+      ],
+      [
+        "draw a conclusion",
+        "得出結論",
+        "Do not draw a premature conclusion."
+      ],
+      [
+        "be unaware of",
+        "不知道……",
+        "The researchers were unaware of the hypothesis."
+      ],
+      [
+        "give rise to",
+        "引發",
+        "Shared information can give rise to bias."
+      ],
+      [
+        "correspond to",
+        "與……相符",
+        "Memories may not correspond to actual events."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "reassessment",
+        "pos": "n.",
+        "en": "a new evaluation of something",
+        "zh": "重新評估",
+        "coll": "conduct a reassessment",
+        "example": "The discovery prompted a reassessment of the experiment's underlying assumptions.",
+        "forms": []
+      },
+      {
+        "word": "underlying",
+        "pos": "adj.",
+        "en": "forming the basic cause or foundation",
+        "zh": "根本的、潛在的",
+        "coll": "underlying assumptions",
+        "example": "The discovery prompted a reassessment of the experiment's underlying assumptions.",
+        "forms": []
+      },
+      {
+        "word": "artefact",
+        "pos": "n.",
+        "en": "an object or effect produced by a process",
+        "zh": "人工產物、實驗假象",
+        "coll": "measurement artefact",
+        "example": "Perhaps the record was not a prediction but an artefact of some earlier process.",
+        "forms": []
+      },
+      {
+        "word": "chronology",
+        "pos": "n.",
+        "en": "the order of events in time",
+        "zh": "時間順序",
+        "coll": "establish a chronology",
+        "example": "They established a chronology of the incidents and examined the sequence of file creation.",
+        "forms": []
+      },
+      {
+        "word": "sequence",
+        "pos": "n.",
+        "en": "an ordered series of events or items",
+        "zh": "順序、序列",
+        "coll": "sequence of events",
+        "example": "They established a chronology of the incidents and examined the sequence of file creation.",
+        "forms": []
+      },
+      {
+        "word": "forensic",
+        "pos": "adj.",
+        "en": "relating to scientific investigation of evidence",
+        "zh": "鑑識的",
+        "coll": "forensic examination",
+        "example": "A forensic specialist identified an irregularity in the system's archive: several documents had been assigned the same cryptographic signature despite having different contents.",
+        "forms": []
+      },
+      {
+        "word": "archive",
+        "pos": "n.",
+        "en": "a collection of historical records",
+        "zh": "檔案庫",
+        "coll": "digital archive",
+        "example": "A forensic specialist identified an irregularity in the system's archive: several documents had been assigned the same cryptographic signature despite having different contents.",
+        "forms": []
+      },
+      {
+        "word": "cryptographic",
+        "pos": "adj.",
+        "en": "relating to secure encoding of information",
+        "zh": "密碼學的",
+        "coll": "cryptographic signature",
+        "example": "A forensic specialist identified an irregularity in the system's archive: several documents had been assigned the same cryptographic signature despite having different contents.",
+        "forms": []
+      },
+      {
+        "word": "authentication",
+        "pos": "n.",
+        "en": "checking whether something is genuine",
+        "zh": "身分驗證、真偽驗證",
+        "coll": "authentication procedure",
+        "example": "She recommended an independent authentication procedure.",
+        "forms": []
+      },
+      {
+        "word": "intact",
+        "pos": "adj.",
+        "en": "complete and undamaged",
+        "zh": "完整無損的",
+        "coll": "intact copy",
+        "example": "“Only if we can obtain an intact copy,” the specialist replied.",
+        "forms": []
+      },
+      {
+        "word": "lineage",
+        "pos": "n.",
+        "en": "the origin and successive history of something",
+        "zh": "來源脈絡、譜系",
+        "coll": "data lineage",
+        "example": "“The available files have an uncertain lineage.",
+        "forms": []
+      },
+      {
+        "word": "partition",
+        "pos": "v./n.",
+        "en": "divide into separate parts",
+        "zh": "分割、分區",
+        "coll": "partition a dataset",
+        "example": "” Evelyn instructed Daniel to partition the dataset and preserve a redundant copy in a separate location.",
+        "forms": []
+      },
+      {
+        "word": "redundant",
+        "pos": "adj.",
+        "en": "extra or duplicated for backup or reliability",
+        "zh": "冗餘的、備援的",
+        "coll": "redundant copy",
+        "example": "” Evelyn instructed Daniel to partition the dataset and preserve a redundant copy in a separate location.",
+        "forms": []
+      },
+      {
+        "word": "observer",
+        "pos": "n.",
+        "en": "a person watching or recording events",
+        "zh": "觀察者",
+        "coll": "independent observer",
+        "example": "She also requested an independent observer who would have no prior exposure to the participants' accounts.",
+        "forms": []
+      },
+      {
+        "word": "exposure",
+        "pos": "n.",
+        "en": "contact with or experience of something",
+        "zh": "接觸、暴露",
+        "coll": "prior exposure",
+        "example": "She also requested an independent observer who would have no prior exposure to the participants' accounts.",
+        "forms": []
+      },
+      {
+        "word": "credentials",
+        "pos": "n.",
+        "en": "qualifications or evidence of identity",
+        "zh": "資格證明",
+        "coll": "verify credentials",
+        "example": "Her credentials were genuine, but her institutional affiliation could not be confirmed.",
+        "forms": []
+      },
+      {
+        "word": "affiliation",
+        "pos": "n.",
+        "en": "an official connection with a group",
+        "zh": "隸屬關係",
+        "coll": "institutional affiliation",
+        "example": "Her credentials were genuine, but her institutional affiliation could not be confirmed.",
+        "forms": []
+      },
+      {
+        "word": "depict",
+        "pos": "v.",
+        "en": "show or represent in an image",
+        "zh": "描繪",
+        "coll": "depict a scene",
+        "example": "The photograph depicted thirteen people sitting around a table.",
+        "forms": []
+      },
+      {
+        "word": "detached",
+        "pos": "adj.",
+        "en": "emotionally uninvolved or separated",
+        "zh": "疏離的、分離的",
+        "coll": "detached expression",
+        "example": "Evelyn's expression was strangely detached, and there was a scar on her left hand that was absent in reality.",
+        "forms": []
+      },
+      {
+        "word": "discontinued",
+        "pos": "adj.",
+        "en": "no longer continued or available",
+        "zh": "已中止的",
+        "coll": "discontinued study",
+        "example": "Hale claimed that the image had been recovered from a discontinued longitudinal study.",
+        "forms": []
+      },
+      {
+        "word": "longitudinal",
+        "pos": "adj.",
+        "en": "studying changes over a period of time",
+        "zh": "縱貫的、長期追蹤的",
+        "coll": "longitudinal study",
+        "example": "Hale claimed that the image had been recovered from a discontinued longitudinal study.",
+        "forms": []
+      },
+      {
+        "word": "persistence",
+        "pos": "n.",
+        "en": "continued existence over time",
+        "zh": "持續存在、持久性",
+        "coll": "persistence of memory",
+        "example": "The original investigation had examined the persistence of autobiographical memory under controlled conditions.",
+        "forms": []
+      },
+      {
+        "word": "autobiographical",
+        "pos": "adj.",
+        "en": "relating to one's own life history",
+        "zh": "自傳式的",
+        "coll": "autobiographical memory",
+        "example": "The original investigation had examined the persistence of autobiographical memory under controlled conditions.",
+        "forms": []
+      },
+      {
+        "word": "perception",
+        "pos": "n.",
+        "en": "the way something is understood or experienced",
+        "zh": "感知、看法",
+        "coll": "visual perception",
+        "example": "Participants had undergone repeated exposure to identical scenarios, while researchers recorded changes in their perceptions.",
+        "forms": []
+      },
+      {
+        "word": "archival",
+        "pos": "adj.",
+        "en": "relating to stored historical records",
+        "zh": "檔案資料的",
+        "coll": "archival material",
+        "example": "A review of the archival material revealed that the project had been abandoned following an ethical controversy.",
+        "forms": []
+      },
+      {
+        "word": "controversy",
+        "pos": "n.",
+        "en": "public disagreement or debate",
+        "zh": "爭議",
+        "coll": "ethical controversy",
+        "example": "A review of the archival material revealed that the project had been abandoned following an ethical controversy.",
+        "forms": []
+      },
+      {
+        "word": "reconstruct",
+        "pos": "v.",
+        "en": "build or form again from available information",
+        "zh": "重建",
+        "coll": "reconstruct memories",
+        "example": "The researchers had failed to establish an adequate distinction between genuine recollection and reconstructed memory.",
+        "forms": []
+      },
+      {
+        "word": "shortcoming",
+        "pos": "n.",
+        "en": "a fault or weakness",
+        "zh": "缺點、不足",
+        "coll": "methodological shortcomings",
+        "example": "Their findings had been criticised for methodological shortcomings.",
+        "forms": []
+      },
+      {
+        "word": "validate",
+        "pos": "v.",
+        "en": "check that something is sound or valid",
+        "zh": "驗證有效性",
+        "coll": "validate findings",
+        "example": "Evelyn asked whether the results had been independently validated.",
+        "forms": []
+      },
+      {
+        "word": "inconclusive",
+        "pos": "adj.",
+        "en": "not leading to a definite conclusion",
+        "zh": "無定論的",
+        "coll": "inconclusive evidence",
+        "example": "Hale admitted that the evidence was inconclusive.",
+        "forms": []
+      },
+      {
+        "word": "warrant",
+        "pos": "v.",
+        "en": "justify or make necessary",
+        "zh": "值得、使有必要",
+        "coll": "warrant investigation",
+        "example": "However, she believed that the anomalies warranted further inquiry.",
+        "forms": []
+      },
+      {
+        "word": "predefined",
+        "pos": "adj.",
+        "en": "decided before something takes place",
+        "zh": "預先定義的",
+        "coll": "predefined framework",
+        "example": "Their responses would be coded using a predefined framework, and the analysis would be conducted by researchers unaware of the original hypothesis.",
+        "forms": []
+      },
+      {
+        "word": "distinctive",
+        "pos": "adj.",
+        "en": "clearly different or recognisable",
+        "zh": "獨特的",
+        "coll": "distinctive feature",
+        "example": "Some participants described an identical scar, while others mentioned a distinctive necklace.",
+        "forms": []
+      },
+      {
+        "word": "implicit",
+        "pos": "adj.",
+        "en": "suggested but not directly stated",
+        "zh": "隱含的",
+        "coll": "implicit association",
+        "example": "Evelyn considered an alternative explanation: the participants might be reacting to an implicit association rather than recalling a specific event.",
+        "forms": []
+      },
+      {
+        "word": "robust",
+        "pos": "adj.",
+        "en": "strong and reliable under changing conditions",
+        "zh": "穩健的",
+        "coll": "robust interpretation",
+        "example": "A robust interpretation would require reliable indicators of memory accuracy and a transparent rationale for excluding competing explanations.",
+        "forms": []
+      },
+      {
+        "word": "rationale",
+        "pos": "n.",
+        "en": "the reasoning behind a decision",
+        "zh": "理據、理由",
+        "coll": "the rationale for",
+        "example": "A robust interpretation would require reliable indicators of memory accuracy and a transparent rationale for excluding competing explanations.",
+        "forms": []
+      },
+      {
+        "word": "reproducible",
+        "pos": "adj.",
+        "en": "able to be obtained again under comparable conditions",
+        "zh": "可重現的",
+        "coll": "reproducible results",
+        "example": "Even a reproducible pattern would not demonstrate that the memories corresponded to actual events.",
+        "forms": []
+      },
+      {
+        "word": "annotation",
+        "pos": "n.",
+        "en": "an explanatory note attached to something",
+        "zh": "註解、標註",
+        "coll": "image annotation",
+        "example": "He examined the accompanying annotation.",
+        "forms": []
+      },
+      {
+        "word": "premature",
+        "pos": "adj.",
+        "en": "occurring before the appropriate time",
+        "zh": "過早的",
+        "coll": "premature conclusion",
+        "example": "Evelyn told him not to draw premature conclusions.",
+        "forms": []
+      },
+      {
+        "word": "discrepancy",
+        "pos": "n.",
+        "en": "a mismatch between things that should agree",
+        "zh": "不一致；差異",
+        "coll": "a discrepancy between A and B",
+        "example": "Daniel noticed a striking discrepancy in the responses.",
+        "forms": []
+      },
+      {
+        "word": "hypothesis",
+        "pos": "n.",
+        "en": "a testable proposed explanation",
+        "zh": "假說",
+        "coll": "test a hypothesis",
+        "example": "Their responses would be coded using a predefined framework, and the analysis would be conducted by researchers unaware of the original hypothesis.",
+        "forms": []
+      },
+      {
+        "word": "anomaly",
+        "pos": "n.",
+        "en": "something that differs from what is expected",
+        "zh": "異常現象",
+        "coll": "detect an anomaly",
+        "example": "The analyst detected an anomaly.",
+        "forms": [
+          "anomalies"
+        ]
+      },
+      {
+        "word": "evidence",
+        "pos": "n.",
+        "en": "information supporting a claim",
+        "zh": "證據",
+        "coll": "insufficient evidence; documentary evidence",
+        "example": "Hale admitted that the evidence was inconclusive.",
+        "forms": []
+      },
+      {
+        "word": "recall",
+        "pos": "n./v.",
+        "en": "remembering previously learned information",
+        "zh": "回想、回憶",
+        "coll": "free recall",
+        "example": "Evelyn considered an alternative explanation: the participants might be reacting to an implicit association rather than recalling a specific event.",
+        "forms": [
+          "recalled"
+        ]
+      },
+      {
+        "word": "methodology",
+        "pos": "n.",
+        "en": "the system of methods used in research",
+        "zh": "研究方法體系",
+        "coll": "review methodology",
+        "example": "Evelyn reviewed the methodology.",
+        "forms": []
+      },
+      {
+        "word": "implication",
+        "pos": "n.",
+        "en": "possible effect or consequence",
+        "zh": "潛在影響、意涵",
+        "coll": "practical implications",
+        "example": "“What are the implications?",
+        "forms": [
+          "implications"
+        ]
+      },
+      {
+        "word": "contaminate",
+        "pos": "v.",
+        "en": "make impure or compromise validity",
+        "zh": "污染",
+        "coll": "contaminate data",
+        "example": "Had the interviews inadvertently contaminated the participants' memories?",
+        "forms": []
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:experiment-03:despite",
+        "title": "despite + 名詞／V-ing",
+        "rule": "despite 是介系詞，後接名詞或動名詞；although 後接完整子句。",
+        "example": "The documents had the same signature despite having different contents.",
+        "note": "having different contents 為 V-ing 結構。"
+      },
+      {
+        "id": "gr:experiment-03:relative",
+        "title": "關係子句中的 who",
+        "rule": "who 指人並可在關係子句作主詞。",
+        "example": "They requested an observer who would have no prior exposure to the accounts.",
+        "note": "主句的受詞 an observer 為先行詞。"
+      },
+      {
+        "id": "gr:experiment-03:even",
+        "title": "even + 名詞片語：讓步強調",
+        "rule": "even 可強調出乎預期的條件或事物。",
+        "example": "Even a reproducible pattern would not demonstrate that the memories were accurate.",
+        "note": "可重現不等於因果或真實性已獲證明。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "provenance",
+        "q": "The records had an uncertain lineage. What information was missing?",
+        "options": [
+          "Their font size.",
+          "Their file extension.",
+          "Their origin and successive history.",
+          "Their display resolution."
+        ],
+        "answer": 2,
+        "explain": "lineage 指來源及沿革。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "intact",
+        "q": "Investigators needed an ____ copy that had not been damaged or altered.",
+        "options": [
+          "intact",
+          "implicit",
+          "premature",
+          "detached"
+        ],
+        "answer": 0,
+        "explain": "intact = 完整無損。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "longitudinal",
+        "q": "A study that follows the same participants over several years is described as ____.",
+        "options": [
+          "forensic",
+          "longitudinal",
+          "archival",
+          "cryptographic"
+        ],
+        "answer": 1,
+        "explain": "longitudinal 是長期追蹤研究。"
+      },
+      {
+        "id": "q4",
+        "type": "詞彙",
+        "word": "inconclusive",
+        "q": "The available evidence did not establish a definite answer, so the results were ____.",
+        "options": [
+          "robust",
+          "reproducible",
+          "distinctive",
+          "inconclusive"
+        ],
+        "answer": 3,
+        "explain": "inconclusive = 無定論。"
+      },
+      {
+        "id": "q5",
+        "type": "文法",
+        "word": "",
+        "q": "The study continued ____ receiving criticism from the committee.",
+        "options": [
+          "although",
+          "because",
+          "despite",
+          "whereas"
+        ],
+        "answer": 2,
+        "explain": "despite 接 V-ing。"
+      },
+      {
+        "id": "q6",
+        "type": "同義改寫",
+        "word": "warrant",
+        "q": "The unexpected pattern warrants further inquiry. What does this mean?",
+        "options": [
+          "It justifies further investigation.",
+          "It ends the investigation.",
+          "It proves the hypothesis.",
+          "It prohibits further research."
+        ],
+        "answer": 0,
+        "explain": "warrant = justify。"
+      },
+      {
+        "id": "q7",
+        "type": "詞彙",
+        "word": "authentication",
+        "q": "The specialist checked whether the document was genuine through an ____ procedure.",
+        "options": [
+          "annotation",
+          "authentication",
+          "partition",
+          "reassessment"
+        ],
+        "answer": 1,
+        "explain": "authentication = 真偽驗證。"
+      },
+      {
+        "id": "q8",
+        "type": "詞彙",
+        "word": "implicit",
+        "q": "The association was suggested indirectly rather than stated outright. It was ____.",
+        "options": [
+          "intact",
+          "archival",
+          "longitudinal",
+          "implicit"
+        ],
+        "answer": 3,
+        "explain": "implicit = suggested but not directly stated。"
+      },
+      {
+        "id": "q9",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why did the researchers request an independent observer?",
+        "options": [
+          "To accelerate the server.",
+          "To increase the number of photographs.",
+          "To reduce the risk of shared-information contamination.",
+          "To replace all participants."
+        ],
+        "answer": 2,
+        "explain": "避免觀察者先前接觸資訊造成污染。"
+      },
+      {
+        "id": "q10",
+        "type": "閱讀",
+        "word": "",
+        "q": "What changed in the duplicate photograph?",
+        "options": [
+          "Daniel replaced Evelyn as the thirteenth person.",
+          "The laboratory disappeared.",
+          "All twelve participants vanished.",
+          "The photograph became a video."
+        ],
+        "answer": 0,
+        "explain": "第十三人變成 Daniel。"
+      },
+      {
+        "id": "q11",
+        "type": "詞彙",
+        "word": "rationale",
+        "q": "The authors explained the ____ for excluding several competing explanations.",
+        "options": [
+          "chronology",
+          "rationale",
+          "affiliation",
+          "annotation"
+        ],
+        "answer": 1,
+        "explain": "rationale = reasoning behind a decision。"
+      },
+      {
+        "id": "q12",
+        "type": "詞彙",
+        "word": "premature",
+        "q": "Reaching a conclusion before collecting adequate evidence would be ____.",
+        "options": [
+          "detached",
+          "redundant",
+          "predefined",
+          "premature"
+        ],
+        "answer": 3,
+        "explain": "premature = 過早的。"
+      }
+    ]
+  },
+  {
+    "id": "press-iea-energy-ai-20250410",
+    "kind": "press",
+    "series": "IEA · TECHNOLOGY & ENERGY",
+    "episode": "PRESS-002",
+    "title": "The Electricity Behind Artificial Intelligence",
+    "sourceName": "International Energy Agency (IEA) — Energy and AI (adapted study reading)",
+    "sourceUrl": "https://www.iea.org/reports/energy-and-ai",
+    "publishedAt": "2025-04-10",
+    "tracks": [
+      "IELTS",
+      "TOEFL",
+      "TOEIC"
+    ],
+    "article": "Source-based reading: adapted from the IEA's Energy and AI report, published on 10 April 2025. The opening overview summarises the report; the classroom case that follows is hypothetical and is not an IEA forecast.\n\nArtificial intelligence depends on physical infrastructure. The IEA's 2025 report examines the interaction between growing data-centre electricity demand and the potential for AI to improve energy systems. The report uses modelling to explore possible future demand and discusses energy security, emissions and affordability. Its central question is not simply how much power computers consume, but how energy systems might respond to technological change.\n\nThe topic has implications for businesses, public authorities and consumers. Planning requires attention to uncertainty, rather than assuming that a single projection is inevitable.\n\n---\n\nA hypothetical planning case\n\nImagine a region in which a technology company proposes a new computing facility. The proposed site has excellent fibre connectivity, but its electricity supply is constrained. The utility must determine whether the existing grid can accommodate the additional load without compromising reliability.\n\nThe project requires considerable capital investment. Its developers must procure equipment, negotiate power contracts and secure financing. The construction timetable may depend on the availability of transformers and other components. A bottleneck in the supply chain could delay the commissioning of the facility.\n\nThe planning committee examines the feasibility of several options. One involves upgrading transmission infrastructure to increase capacity. Another involves deploying on-site storage to mitigate fluctuations in demand. A third involves scheduling certain computational workloads during periods of surplus electricity.\n\nEach option involves a trade-off. Storage may improve resilience but requires upfront expenditure. Expanding the grid may alleviate congestion, although construction can face delays. Flexible workloads may reduce peak demand, but some services require continuous availability.\n\n---\n\nEnvironmental and economic considerations\n\nThe committee also evaluates the project's environmental footprint. Electricity generation produces different levels of emissions depending on the energy mix. A transition towards renewable sources could reduce some impacts, but intermittent generation creates additional challenges for balancing supply and demand.\n\nTo compare alternatives, analysts establish a reference scenario and conduct a sensitivity analysis. They consider how changes in energy prices, equipment costs and efficiency might affect the overall viability of the project.\n\nAn optimistic scenario assumes that improvements in computing efficiency will offset some growth in electricity use. A pessimistic scenario assumes that demand will escalate faster than expected. Neither scenario is a prediction of what must happen; each illustrates the consequences of particular assumptions.\n\nThe committee therefore recommends a diversified strategy. It proposes phased investment, regular monitoring and transparent disclosure of the project's resource requirements. The company must demonstrate that its projected benefits justify the associated costs.\n\nThe hypothetical case illustrates a broader analytical skill: when reading a report about emerging technology, distinguish between observed data, modelled projections and policy recommendations. A headline may emphasise a dramatic estimate, whereas the underlying analysis may contain a wide range of possible outcomes.\n\nSource: International Energy Agency, Energy and AI (2025). Classroom example and wording are independently written.",
+    "summary": [
+      "IEA 2025 報告討論 AI 資料中心用電與能源系統的雙向關係；不是即時新聞。",
+      "後半為自編假想案例：企業規劃資料中心，須比較電網容量、儲能、供應鏈與成本。",
+      "練習區分觀測資料、模型推估與政策建議，理解不同情境的假設與不確定性。"
+    ],
+    "phrases": [
+      [
+        "depend on",
+        "取決於",
+        "The timetable depends on component availability."
+      ],
+      [
+        "secure financing",
+        "取得融資",
+        "The company must secure financing."
+      ],
+      [
+        "at the expense of",
+        "以犧牲……為代價",
+        "Reliability should not improve at the expense of safety."
+      ],
+      [
+        "peak demand",
+        "尖峰需求",
+        "Flexible workloads may reduce peak demand."
+      ],
+      [
+        "energy mix",
+        "能源組合",
+        "Emissions depend on the energy mix."
+      ],
+      [
+        "rather than",
+        "而不是",
+        "Compare alternatives rather than assuming one outcome."
+      ],
+      [
+        "in response to",
+        "因應……",
+        "Utilities upgrade capacity in response to demand."
+      ],
+      [
+        "distinguish between",
+        "區分",
+        "Distinguish between projections and observed data."
+      ]
+    ],
+    "schemaVersion": "2.0",
+    "words": [
+      {
+        "word": "infrastructure",
+        "pos": "n.",
+        "en": "basic physical systems supporting an activity",
+        "zh": "基礎設施",
+        "coll": "digital infrastructure",
+        "example": "Artificial intelligence depends on physical infrastructure.",
+        "forms": []
+      },
+      {
+        "word": "interaction",
+        "pos": "n.",
+        "en": "mutual influence between things",
+        "zh": "交互作用",
+        "coll": "interaction between systems",
+        "example": "The IEA's 2025 report examines the interaction between growing data-centre electricity demand and the potential for AI to improve energy systems.",
+        "forms": []
+      },
+      {
+        "word": "modelling",
+        "pos": "n.",
+        "en": "representing a system to analyse it",
+        "zh": "建模、模型分析",
+        "coll": "energy modelling",
+        "example": "The report uses modelling to explore possible future demand and discusses energy security, emissions and affordability.",
+        "forms": []
+      },
+      {
+        "word": "emission",
+        "pos": "n.",
+        "en": "a substance released into the environment",
+        "zh": "排放",
+        "coll": "carbon emissions",
+        "example": "The report uses modelling to explore possible future demand and discusses energy security, emissions and affordability.",
+        "forms": []
+      },
+      {
+        "word": "affordability",
+        "pos": "n.",
+        "en": "the ability to be paid for at reasonable cost",
+        "zh": "可負擔性",
+        "coll": "energy affordability",
+        "example": "The report uses modelling to explore possible future demand and discusses energy security, emissions and affordability.",
+        "forms": []
+      },
+      {
+        "word": "projection",
+        "pos": "n.",
+        "en": "an estimate of a future outcome",
+        "zh": "推估、預測值",
+        "coll": "demand projection",
+        "example": "Planning requires attention to uncertainty, rather than assuming that a single projection is inevitable.",
+        "forms": []
+      },
+      {
+        "word": "inevitable",
+        "pos": "adj.",
+        "en": "certain to happen",
+        "zh": "不可避免的",
+        "coll": "inevitable consequence",
+        "example": "Planning requires attention to uncertainty, rather than assuming that a single projection is inevitable.",
+        "forms": []
+      },
+      {
+        "word": "facility",
+        "pos": "n.",
+        "en": "a building or place for a particular purpose",
+        "zh": "設施",
+        "coll": "computing facility",
+        "example": "--- A hypothetical planning case Imagine a region in which a technology company proposes a new computing facility.",
+        "forms": []
+      },
+      {
+        "word": "connectivity",
+        "pos": "n.",
+        "en": "ability to connect to networks",
+        "zh": "連線能力",
+        "coll": "fibre connectivity",
+        "example": "The proposed site has excellent fibre connectivity, but its electricity supply is constrained.",
+        "forms": []
+      },
+      {
+        "word": "constrained",
+        "pos": "adj.",
+        "en": "limited by available resources or conditions",
+        "zh": "受限制的",
+        "coll": "constrained supply",
+        "example": "The proposed site has excellent fibre connectivity, but its electricity supply is constrained.",
+        "forms": []
+      },
+      {
+        "word": "utility",
+        "pos": "n.",
+        "en": "a company providing services such as electricity",
+        "zh": "公用事業公司",
+        "coll": "electric utility",
+        "example": "The utility must determine whether the existing grid can accommodate the additional load without compromising reliability.",
+        "forms": []
+      },
+      {
+        "word": "grid",
+        "pos": "n.",
+        "en": "a network distributing electricity",
+        "zh": "電網",
+        "coll": "electricity grid",
+        "example": "The utility must determine whether the existing grid can accommodate the additional load without compromising reliability.",
+        "forms": []
+      },
+      {
+        "word": "reliability",
+        "pos": "n.",
+        "en": "the ability to operate dependably",
+        "zh": "可靠性",
+        "coll": "system reliability",
+        "example": "The utility must determine whether the existing grid can accommodate the additional load without compromising reliability.",
+        "forms": []
+      },
+      {
+        "word": "capital",
+        "pos": "n.",
+        "en": "money or assets used for investment",
+        "zh": "資本",
+        "coll": "capital investment",
+        "example": "The project requires considerable capital investment.",
+        "forms": []
+      },
+      {
+        "word": "procure",
+        "pos": "v.",
+        "en": "obtain or buy something needed",
+        "zh": "採購、取得",
+        "coll": "procure equipment",
+        "example": "Its developers must procure equipment, negotiate power contracts and secure financing.",
+        "forms": []
+      },
+      {
+        "word": "financing",
+        "pos": "n.",
+        "en": "the provision of money for a project",
+        "zh": "融資",
+        "coll": "secure financing",
+        "example": "Its developers must procure equipment, negotiate power contracts and secure financing.",
+        "forms": []
+      },
+      {
+        "word": "transformer",
+        "pos": "n.",
+        "en": "a device changing electrical voltage",
+        "zh": "變壓器",
+        "coll": "power transformer",
+        "example": "The construction timetable may depend on the availability of transformers and other components.",
+        "forms": []
+      },
+      {
+        "word": "bottleneck",
+        "pos": "n.",
+        "en": "a limiting point that slows a process",
+        "zh": "瓶頸",
+        "coll": "supply-chain bottleneck",
+        "example": "A bottleneck in the supply chain could delay the commissioning of the facility.",
+        "forms": []
+      },
+      {
+        "word": "commissioning",
+        "pos": "n.",
+        "en": "bringing equipment or a facility into operation",
+        "zh": "試運轉、投運",
+        "coll": "facility commissioning",
+        "example": "A bottleneck in the supply chain could delay the commissioning of the facility.",
+        "forms": []
+      },
+      {
+        "word": "feasibility",
+        "pos": "n.",
+        "en": "the practical possibility of doing something",
+        "zh": "可行性",
+        "coll": "feasibility study",
+        "example": "The planning committee examines the feasibility of several options.",
+        "forms": []
+      },
+      {
+        "word": "transmission",
+        "pos": "n.",
+        "en": "the sending or transport of energy or signals",
+        "zh": "輸電、傳輸",
+        "coll": "transmission infrastructure",
+        "example": "One involves upgrading transmission infrastructure to increase capacity.",
+        "forms": []
+      },
+      {
+        "word": "deploy",
+        "pos": "v.",
+        "en": "put something into practical use",
+        "zh": "部署",
+        "coll": "deploy storage",
+        "example": "Another involves deploying on-site storage to mitigate fluctuations in demand.",
+        "forms": []
+      },
+      {
+        "word": "mitigate",
+        "pos": "v.",
+        "en": "make a problem less severe",
+        "zh": "緩解",
+        "coll": "mitigate fluctuations",
+        "example": "Another involves deploying on-site storage to mitigate fluctuations in demand.",
+        "forms": []
+      },
+      {
+        "word": "fluctuation",
+        "pos": "n.",
+        "en": "a rise and fall or variation",
+        "zh": "波動",
+        "coll": "demand fluctuations",
+        "example": "Another involves deploying on-site storage to mitigate fluctuations in demand.",
+        "forms": []
+      },
+      {
+        "word": "workload",
+        "pos": "n.",
+        "en": "the amount of work a system must handle",
+        "zh": "工作負載",
+        "coll": "computational workload",
+        "example": "A third involves scheduling certain computational workloads during periods of surplus electricity.",
+        "forms": []
+      },
+      {
+        "word": "surplus",
+        "pos": "n.",
+        "en": "an amount beyond what is needed",
+        "zh": "剩餘、盈餘",
+        "coll": "surplus electricity",
+        "example": "A third involves scheduling certain computational workloads during periods of surplus electricity.",
+        "forms": []
+      },
+      {
+        "word": "trade-off",
+        "pos": "n.",
+        "en": "a balance involving a sacrifice for a benefit",
+        "zh": "權衡、取捨",
+        "coll": "cost trade-off",
+        "example": "Each option involves a trade-off.",
+        "forms": []
+      },
+      {
+        "word": "resilience",
+        "pos": "n.",
+        "en": "ability to withstand or recover from disruption",
+        "zh": "韌性",
+        "coll": "grid resilience",
+        "example": "Storage may improve resilience but requires upfront expenditure.",
+        "forms": []
+      },
+      {
+        "word": "upfront",
+        "pos": "adj./adv.",
+        "en": "required or paid at the beginning",
+        "zh": "預先的、前期的",
+        "coll": "upfront cost",
+        "example": "Storage may improve resilience but requires upfront expenditure.",
+        "forms": []
+      },
+      {
+        "word": "alleviate",
+        "pos": "v.",
+        "en": "make something less severe",
+        "zh": "減輕",
+        "coll": "alleviate congestion",
+        "example": "Expanding the grid may alleviate congestion, although construction can face delays.",
+        "forms": []
+      },
+      {
+        "word": "congestion",
+        "pos": "n.",
+        "en": "overcrowding or excessive use of capacity",
+        "zh": "壅塞",
+        "coll": "grid congestion",
+        "example": "Expanding the grid may alleviate congestion, although construction can face delays.",
+        "forms": []
+      },
+      {
+        "word": "footprint",
+        "pos": "n.",
+        "en": "the environmental impact of an activity",
+        "zh": "足跡、環境影響",
+        "coll": "environmental footprint",
+        "example": "--- Environmental and economic considerations The committee also evaluates the project's environmental footprint.",
+        "forms": []
+      },
+      {
+        "word": "renewable",
+        "pos": "adj.",
+        "en": "naturally replenished",
+        "zh": "再生的",
+        "coll": "renewable energy",
+        "example": "A transition towards renewable sources could reduce some impacts, but intermittent generation creates additional challenges for balancing supply and demand.",
+        "forms": []
+      },
+      {
+        "word": "intermittent",
+        "pos": "adj.",
+        "en": "stopping and starting at intervals",
+        "zh": "間歇性的",
+        "coll": "intermittent generation",
+        "example": "A transition towards renewable sources could reduce some impacts, but intermittent generation creates additional challenges for balancing supply and demand.",
+        "forms": []
+      },
+      {
+        "word": "scenario",
+        "pos": "n.",
+        "en": "a description of a possible situation",
+        "zh": "情境",
+        "coll": "reference scenario",
+        "example": "To compare alternatives, analysts establish a reference scenario and conduct a sensitivity analysis.",
+        "forms": []
+      },
+      {
+        "word": "viability",
+        "pos": "n.",
+        "en": "ability to succeed or remain workable",
+        "zh": "可行性、存續能力",
+        "coll": "economic viability",
+        "example": "They consider how changes in energy prices, equipment costs and efficiency might affect the overall viability of the project.",
+        "forms": []
+      },
+      {
+        "word": "escalate",
+        "pos": "v.",
+        "en": "increase or become more serious",
+        "zh": "升高、加劇",
+        "coll": "escalate rapidly",
+        "example": "A pessimistic scenario assumes that demand will escalate faster than expected.",
+        "forms": []
+      },
+      {
+        "word": "diversified",
+        "pos": "adj.",
+        "en": "spread across different types or sources",
+        "zh": "多元化的",
+        "coll": "diversified strategy",
+        "example": "The committee therefore recommends a diversified strategy.",
+        "forms": []
+      },
+      {
+        "word": "phased",
+        "pos": "adj.",
+        "en": "carried out in stages",
+        "zh": "分階段的",
+        "coll": "phased investment",
+        "example": "It proposes phased investment, regular monitoring and transparent disclosure of the project's resource requirements.",
+        "forms": []
+      },
+      {
+        "word": "implication",
+        "pos": "n.",
+        "en": "possible effect or consequence",
+        "zh": "潛在影響、意涵",
+        "coll": "practical implications",
+        "example": "The topic has implications for businesses, public authorities and consumers.",
+        "forms": [
+          "implications"
+        ]
+      },
+      {
+        "word": "expenditure",
+        "pos": "n.",
+        "en": "spending; money spent",
+        "zh": "支出；開銷",
+        "coll": "government expenditure; total expenditure",
+        "example": "Storage may improve resilience but requires upfront expenditure.",
+        "forms": []
+      },
+      {
+        "word": "offset",
+        "pos": "v./n.",
+        "en": "balance or reduce an effect",
+        "zh": "抵銷、彌補",
+        "coll": "offset costs",
+        "example": "An optimistic scenario assumes that improvements in computing efficiency will offset some growth in electricity use.",
+        "forms": [
+          "offsetting"
+        ]
+      },
+      {
+        "word": "accommodate",
+        "pos": "v.",
+        "en": "adjust to meet someone's needs",
+        "zh": "配合、容納",
+        "coll": "accommodate different needs",
+        "example": "The utility must determine whether the existing grid can accommodate the additional load without compromising reliability.",
+        "forms": [
+          "accommodation"
+        ]
+      },
+      {
+        "word": "compromise",
+        "pos": "v./n.",
+        "en": "weaken or put at risk; a mutual agreement",
+        "zh": "危及、損害；妥協",
+        "coll": "compromise data integrity",
+        "example": "Any subsequent modification could compromise the evidential value of the file.",
+        "forms": [
+          "compromised"
+        ]
+      },
+      {
+        "word": "sensitivity",
+        "pos": "n.",
+        "en": "ability to detect or respond to changes",
+        "zh": "敏感度",
+        "coll": "sensitivity to interference",
+        "example": "To compare alternatives, analysts establish a reference scenario and conduct a sensitivity analysis.",
+        "forms": []
+      },
+      {
+        "word": "projected",
+        "pos": "adj.",
+        "en": "estimated for the future",
+        "zh": "預估的",
+        "coll": "projected revenue",
+        "example": "The company must demonstrate that its projected benefits justify the associated costs.",
+        "forms": [
+          "project",
+          "projection"
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "id": "gr:press-iea-energy-ai-20250410:not-simply",
+        "title": "not simply A, but B",
+        "rule": "not simply ... but ... 用於從 A 延伸至更關鍵的 B。",
+        "example": "The question is not simply how much power computers consume, but how systems might respond.",
+        "note": "兩個 how 子句平行。"
+      },
+      {
+        "id": "gr:press-iea-energy-ai-20250410:although",
+        "title": "although 讓步子句",
+        "rule": "although 後接完整子句，表示雖然。",
+        "example": "Expanding the grid may alleviate congestion, although construction can face delays.",
+        "note": "注意主從句的對比。"
+      },
+      {
+        "id": "gr:press-iea-energy-ai-20250410:depending",
+        "title": "depending on：視……而定",
+        "rule": "depending on + 名詞表示結果取決於某個條件。",
+        "example": "Generation produces different levels of emissions depending on the energy mix.",
+        "note": "常見於描述情境與條件差異。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "bottleneck",
+        "q": "A shortage of transformers that delays an entire construction project is a supply-chain ____.",
+        "options": [
+          "surplus",
+          "projection",
+          "bottleneck",
+          "footprint"
+        ],
+        "answer": 2,
+        "explain": "bottleneck = 限制整體流程的瓶頸。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "mitigate",
+        "q": "Storage may help ____ the impact of sudden increases in electricity demand.",
+        "options": [
+          "mitigate",
+          "escalate",
+          "procure",
+          "deploy"
+        ],
+        "answer": 0,
+        "explain": "mitigate = reduce severity。"
+      },
+      {
+        "id": "q3",
+        "type": "詞彙",
+        "word": "intermittent",
+        "q": "A source that produces power at irregular intervals is described as ____.",
+        "options": [
+          "inevitable",
+          "intermittent",
+          "diversified",
+          "constrained"
+        ],
+        "answer": 1,
+        "explain": "intermittent = 間歇性的。"
+      },
+      {
+        "id": "q4",
+        "type": "同義改寫",
+        "word": "resilience",
+        "q": "A resilient electricity system can best be described as one that ____.",
+        "options": [
+          "never requires investment.",
+          "always uses a single source.",
+          "has no peak demand.",
+          "can withstand and recover from disruptions."
+        ],
+        "answer": 3,
+        "explain": "resilience 是承受與復原能力。"
+      },
+      {
+        "id": "q5",
+        "type": "詞彙",
+        "word": "trade-off",
+        "q": "A decision that improves reliability but increases costs involves a ____.",
+        "options": [
+          "projection",
+          "transformer",
+          "trade-off",
+          "surplus"
+        ],
+        "answer": 2,
+        "explain": "trade-off = 權衡取捨。"
+      },
+      {
+        "id": "q6",
+        "type": "文法",
+        "word": "",
+        "q": "Grid expansion may reduce congestion, ____ construction may take several years.",
+        "options": [
+          "although",
+          "despite",
+          "during",
+          "unless"
+        ],
+        "answer": 0,
+        "explain": "although 接完整讓步子句。"
+      },
+      {
+        "id": "q7",
+        "type": "詞彙",
+        "word": "procure",
+        "q": "Before construction, the firm must ____ the required equipment from suppliers.",
+        "options": [
+          "alleviate",
+          "procure",
+          "escalate",
+          "mitigate"
+        ],
+        "answer": 1,
+        "explain": "procure = obtain or purchase。"
+      },
+      {
+        "id": "q8",
+        "type": "詞彙",
+        "word": "viability",
+        "q": "The analysis assesses whether the project can succeed economically over time. It examines its ____.",
+        "options": [
+          "connectivity",
+          "footprint",
+          "fluctuation",
+          "viability"
+        ],
+        "answer": 3,
+        "explain": "viability 是長期可行性、存續能力。"
+      },
+      {
+        "id": "q9",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why does the hypothetical committee compare multiple scenarios?",
+        "options": [
+          "To prove that one forecast must occur.",
+          "To avoid collecting any data.",
+          "To explore how different assumptions affect outcomes.",
+          "To remove all uncertainty from the market."
+        ],
+        "answer": 2,
+        "explain": "不同假設會導致不同結果。"
+      },
+      {
+        "id": "q10",
+        "type": "閱讀",
+        "word": "",
+        "q": "Which option may help reduce peak demand in the hypothetical case?",
+        "options": [
+          "Scheduling flexible computing work during periods of surplus electricity.",
+          "Operating all equipment only at peak hours.",
+          "Removing all storage systems.",
+          "Ignoring supply-chain constraints."
+        ],
+        "answer": 0,
+        "explain": "將可彈性調度工作移到供電富餘時段。"
+      },
+      {
+        "id": "q11",
+        "type": "詞彙",
+        "word": "phased",
+        "q": "An investment programme carried out in successive stages is described as ____.",
+        "options": [
+          "upfront",
+          "phased",
+          "intermittent",
+          "inevitable"
+        ],
+        "answer": 1,
+        "explain": "phased = 分階段實施。"
+      },
+      {
+        "id": "q12",
+        "type": "同義改寫",
+        "word": "projection",
+        "q": "A projection in an energy report is best understood as ____.",
+        "options": [
+          "a verified historical event.",
+          "a binding legal obligation.",
+          "a measurement of past demand only.",
+          "an estimate of a possible future outcome."
+        ],
+        "answer": 3,
+        "explain": "projection = 未來推估，不是已發生事實。"
       }
     ]
   }
