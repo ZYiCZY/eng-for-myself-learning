@@ -118,6 +118,7 @@ export function normalizeLesson(raw) {
     sourceUrl: String(raw.sourceUrl || '').trim(),
     publishedAt: String(raw.publishedAt || '').trim(),
     tracks,
+    topics: Array.isArray(raw.topics) ? [...new Set(raw.topics.map(t => String(t).trim()).filter(Boolean))] : [],
     article: typeof raw.article === 'string' ? raw.article : '',
     summary: Array.isArray(raw.summary) ? raw.summary.map(s => String(s ?? '').trim()).filter(Boolean) : [],
     words: Array.isArray(raw.words) ? raw.words.map(normalizeWord).filter(Boolean) : [],
