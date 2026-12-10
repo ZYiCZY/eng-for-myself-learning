@@ -1,5 +1,5 @@
-import { LEVEL_LABELS } from './store.js?v=20261210-pack18';
-import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261210-pack18';
+import { LEVEL_LABELS } from './store.js?v=20261210-pack21';
+import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261210-pack21';
 
 export const esc = s =>
   String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -60,7 +60,15 @@ export function highlightArticleParagraph(lesson, paragraph, highlightEnabled) {
   return out + esc(paragraph.slice(last));
 }
 
-export function renderHome(store) {
+const TRACK_NAMES = { TOEIC:'TOEIC 多益', IELTS:'IELTS 雅思', TOEFL:'TOEFL 托福', EVERYDAY:'日常英文', ACADEMIC:'學術英文', 'BRITISH ENGLISH':'英式英文' };
+const tagName = t => TRACK_NAMES[t] || t;
+function renderStudyTags(lesson, includeTopics = true) {
+  return `<div class="row mt-sm" style="gap:5px">
+    ${(lesson.tracks || []).map(t => `<span class="tag">${esc(tagName(t))}</span>`).join('')}
+    ${includeTopics ? (lesson.topics || []).map(t => `<span class="tag neutral">${esc(t)}</span>`).join('') : ''}
+  </div>`;
+}
+export function renderHome(store, uiState = {}) {
   const curriculum = store.getCurriculum();
   const progress = store.getProgress();
   const active = store.getActiveLesson();
@@ -76,6 +84,11 @@ export function renderHome(store) {
   const cinemaLessons = curriculum.lessons.filter(l => !isPressReading(l));
   const pressLessons = curriculum.lessons.filter(isPressReading);
   const pendingUnverified = progress.unverifiedNotes.filter(n => n.status === 'unverified');
+  const trackOptions = [...new Set(curriculum.lessons.flatMap(l => l.tracks || []))];
+  const topicOptions = [...new Set(curriculum.lessons.flatMap(l => l.topics || []))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+  const track = trackOptions.includes(uiState.lessonTrack) ? uiState.lessonTrack : 'all';
+  const topic = topicOptions.includes(uiState.lessonTopic) ? uiState.lessonTopic : 'all';
+  const filteredLessons = curriculum.lessons.filter(l => (track === 'all' || (l.tracks || []).includes(track)) && (topic === 'all' || (l.topics || []).includes(topic)));
 
   return `
     <section class="hero-card">
@@ -157,7 +170,14 @@ export function renderHome(store) {
           <h2>我的教材庫</h2>
           <button type="button" class="btn sm" data-nav="data">+ 匯入 JSON</button>
         </div>
-        ${curriculum.lessons.map(l => {
+        <div class="stack mt-sm">
+          <label class="small muted" for="lessonTrackSelect">學習方向</label>
+          <select id="lessonTrackSelect" class="field" style="width:100%"><option value="all">全部學習方向</option>${trackOptions.map(t=>`<option value="${esc(t)}" ${track===t?'selected':''}>${esc(tagName(t))}</option>`).join('')}</select>
+          <label class="small muted" for="lessonTopicSelect">跨領域主題</label>
+          <select id="lessonTopicSelect" class="field" style="width:100%"><option value="all">全部主題</option>${topicOptions.map(t=>`<option value="${esc(t)}" ${topic===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
+          <p class="small muted mb-0">符合條件：${filteredLessons.length} / ${curriculum.lessons.length} 篇 · 考試標籤為練習方向，非官方考題。</p>
+        </div>
+        ${filteredLessons.length ? filteredLessons.map(l => {
           const rd = progress.reading[l.id];
           const split = store.getLessonVocabularySplit(l.id);
           return `<div class="list-row row between">
@@ -166,11 +186,12 @@ export function renderHome(store) {
                 <span class="tag ${isPressReading(l) ? 'warn' : ''}">${esc(l.episode || l.id)}</span>
                 <strong>${esc(l.title)}</strong>
               </div>
+              ${renderStudyTags(l)}
               <div class="small muted mt-sm">${split.fresh.length} 新詞 · ${split.review.length} 複習詞 · ${l.phrases.length} 片語 · ${l.grammar.length} 文法 · ${l.quiz.length} 題 · ${rd?.done ? '已完成閱讀' : `自評 ${rd?.understanding ?? '—'}%`}</div>
             </div>
             <button type="button" class="btn sm" data-open-lesson="${esc(l.id)}" data-target-view="${isPressReading(l) ? 'press' : 'cinema'}">開啟</button>
           </div>`;
-        }).join('')}
+        }).join('') : '<p class="small muted mt-md">沒有符合條件的教材，請切換篩選條件。</p>'}
       </section>
 
       <section class="card">
@@ -207,10 +228,9 @@ function renderReadingWorkspace(store, lesson, uiState) {
             <div class="eyebrow">${esc(lesson.series || (lesson.kind === 'press' ? 'PRESS' : 'CINEMA'))} · ${esc(lesson.episode || lesson.id)}</div>
             <h1>${esc(lesson.title)}</h1>
           </div>
-          <div class="row">
-            ${(lesson.tracks || []).map(t => `<span class="tag neutral">${esc(t)}</span>`).join('')}
-          </div>
         </div>
+        ${renderStudyTags(lesson)}
+        <p class="small muted mt-sm mb-0">學習方向標籤代表適合練習的英文能力；非官方試題或難度認證。</p>
 
         ${isLabReading(lesson) ? '<div class="callout"><strong>自編仿外刊｜非真實新聞</strong> · 人物、案例及事件為學習用虛構內容。</div>' : ''}
         ${lesson.sourceUrl && /^https?:\/\//i.test(lesson.sourceUrl) ? `
@@ -856,7 +876,7 @@ export function renderAnalytics(store) {
 export function renderData(store, uiState) {
   const p = uiState.importPreview;
   const chatPrompt = `請依 English Cinematic Universe Schema v${SCHEMA_VERSION} 產出合法 JSON（只輸出 JSON，不要加註解）：
-- 新集數或外刊：包含 schemaVersion: "2.0", kind ("cinema" 或 "press"), id（穩定唯一 ID 如 "ep02"）, series, episode, title, tracks, article, summary[], words[{word,pos,en,zh,coll,example,forms}], phrases[[phrase,zh,example]], grammar[{id,title,rule,example,note}], quiz[{id,type,word,q,options[4],answer(0-3),explain}]。若為外刊（kind: "press"）須附 sourceName、sourceUrl、publishedAt。
+- 新集數或外刊：包含 schemaVersion: "2.0", kind ("cinema" 或 "press"), id（穩定唯一 ID 如 "ep02"）, series, episode, title, tracks（TOEIC、IELTS、TOEFL、EVERYDAY、ACADEMIC、BRITISH ENGLISH，可複選）, topics（可選，繁中主題陣列）, article, summary[], words[{word,pos,en,zh,coll,example,forms}], phrases[[phrase,zh,example]], grammar[{id,title,rule,example,note}], quiz[{id,type,word,q,options[4],answer(0-3),explain}]。若為外刊（kind: "press"）須附 sourceName、sourceUrl、publishedAt。
 - 既有關卡增補單字或題目：包含 schemaVersion: "2.0", mode: "merge", id: "ep01", words: [...], quiz: [...]（題號 id 須不重複，例如 q13、q14）。`;
 
   return `
