@@ -1039,3 +1039,81 @@ dialog.word-modal::backdrop {
     gap: 8px;
   }
 }
+
+
+/* Responsive containment: long JSON, URLs and native file inputs must not
+   determine the width of the whole page (especially in iOS WebKit). */
+.main-wrap, .main-content, .reading-container, .quiz-box,
+.card, .hero-card, .stat-card, .track-card, .word-card,
+.grid-2, .word-grid, .stat-grid, .track-grid, .stack, .row {
+  min-width: 0;
+}
+.grid-2 > *, .word-grid > *, .stat-grid > *, .track-grid > *,
+.row > *, .stack > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.card, .callout, .word-card, .word-example, .quiz-question, .quiz-option {
+  overflow-wrap: anywhere;
+}
+.btn, .field, .word-hit {
+  max-width: 100%;
+  min-width: 0;
+}
+.btn {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.field[type="file"] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+pre.schema-pre {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.callout a, .card code, .article-body, .word-lemma {
+  overflow-wrap: anywhere;
+}
+.word-card-head {
+  flex-wrap: wrap;
+}
+@media (max-width: 900px) {
+  .app-shell { display: block; width: 100%; max-width: 100%; }
+  .main-wrap { width: 100%; max-width: 100%; margin-left: 0; }
+  .main-content { width: 100%; min-width: 0; max-width: 100%; padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-bar-title { flex: 1; min-width: 0; text-align: center; }
+  .mobile-bar > .btn { flex-shrink: 0; }
+  .mobile-tabbar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mobile-tabbar button { min-width: 0; min-height: 44px; }
+}
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .main-content { padding: 12px 12px calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .grid-2, .word-grid, .track-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .card { padding: 16px 14px; margin-bottom: 14px; }
+  .card .card { padding: 12px 10px; }
+  .hero-card { padding: 20px 16px; }
+  h1 { font-size: clamp(23px, 6vw, 28px); }
+  h2 { font-size: 19px; line-height: 1.4; }
+  .article-body { font-size: 17px; line-height: 1.85; }
+  .row { gap: 8px; }
+  .btn, .btn.sm { min-height: 44px; padding: 8px 12px; }
+  .field { font-size: 16px; min-height: 44px; }
+  textarea.code-field { font-size: 16px; }
+  .row > label { max-width: 100%; }
+  .row > select.field, .row > input[type="file"].field { flex: 1 1 100%; width: 100%; }
+  #importFileInput, #restoreFileInput { width: 100%; }
+  .btn[data-act="exportFull"], .btn[data-act="exportCurriculum"],
+  .btn[data-act="exportProgress"], .btn[data-act="restoreBackup"],
+  .btn[data-act="resetProgress"], .btn[data-act="previewImport"],
+  .btn[data-copy-text], a.btn[href*="SCHEMA_v2"] { flex: 1 1 100%; width: 100%; }
+  .bar-row { grid-template-columns: minmax(0, 76px) minmax(0, 1fr) minmax(0, 64px); }
+  dialog.word-modal { width: calc(100% - 24px); max-width: 500px; max-height: 85dvh; padding: 16px; overflow-y: auto; }
+}
