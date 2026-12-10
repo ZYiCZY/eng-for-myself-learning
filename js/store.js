@@ -1,10 +1,10 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261210-pack18';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261210-pack21';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
   normalizeWordKey,
   previewCurriculumImport
-} from './schema.js?v=20261210-pack18';
+} from './schema.js?v=20261210-pack21';
 
 export const CURRICULUM_KEY = 'ecu_curriculum_v2';
 export const PROGRESS_KEY = 'ecu_progress_v2';
@@ -308,6 +308,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
             sourceUrl: raw.sourceUrl ? String(raw.sourceUrl).trim() : existing.sourceUrl,
             publishedAt: raw.publishedAt ? String(raw.publishedAt).trim() : existing.publishedAt,
             tracks: Array.isArray(raw.tracks) ? [...new Set([...existing.tracks, ...raw.tracks])] : existing.tracks,
+            topics: Array.isArray(raw.topics) ? [...new Set([...(existing.topics || []), ...raw.topics.map(t => String(t).trim()).filter(Boolean)])] : (existing.topics || []),
             article: typeof raw.article === 'string' && raw.article.trim() ? raw.article : existing.article,
             summary: Array.isArray(raw.summary) && raw.summary.length ? raw.summary : existing.summary,
             words: [...wordMap.values()],
@@ -531,6 +532,15 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     for (const lesson of curriculum.lessons) {
       const raw = byId.get(lesson.id);
       if (!raw) continue;
+      // Metadata only: add built-in study tags without replacing personal/imported tags.
+      for (const field of ['tracks', 'topics']) {
+        const previous = Array.isArray(lesson[field]) ? lesson[field] : [];
+        const next = [...new Set([...previous, ...(Array.isArray(raw[field]) ? raw[field] : [])])];
+        if (!Array.isArray(lesson[field]) || JSON.stringify(previous) !== JSON.stringify(next)) {
+          lesson[field] = next;
+          changed = true;
+        }
+      }
       for (const field of ['series', 'episode', 'sourceName', 'sourceUrl', 'publishedAt']) {
         if (raw[field] && lesson[field] !== raw[field]) {
           lesson[field] = raw[field];
