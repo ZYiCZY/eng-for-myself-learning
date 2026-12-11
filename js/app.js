@@ -1,11 +1,11 @@
-import { createStore } from './store.js?v=20261210-v3';
+import { createStore } from './store.js?v=20261211-quest1';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
-} from './schema.js?v=20261210-v3';
-import { speakText, stopSpeaking } from './speech.js?v=20261210-v3';
+} from './schema.js?v=20261211-quest1';
+import { speakText, stopSpeaking } from './speech.js?v=20261211-quest1';
 import {
   NAV_ITEMS,
   renderAnalytics,
@@ -19,13 +19,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261210-v3';
+} from './renderers.js?v=20261211-quest1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261210-v3';
+} from './extra-views.js?v=20261211-quest1';
 import {
   deleteBook,
   getDictCacheCount,
@@ -34,13 +34,13 @@ import {
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261210-v3';
+} from './novels.js?v=20261211-quest1';
 import {
   advanceBattleTurn,
   createBattleSession,
   resolveBattleTurn,
   useBattleHint
-} from './game.js?v=20261210-v3';
+} from './game.js?v=20261211-quest1';
 
 const store = createStore();
 
