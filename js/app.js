@@ -1,7 +1,7 @@
-import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios1';
-import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab } from './skill-lab.js?v=20261212-studios1';
+import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios2';
+import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-studios2';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-studios1';
-import { getJourney, saveJourney } from './journey.js?v=20261212-skills1';
+import { getJourney, saveJourney } from './journey.js?v=20261212-studios2';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-studios1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-art2';
 import { bilingualCount, installBilingual } from './dictionary.js?v=20261211-discovery1';
@@ -26,13 +26,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-studios1';
+} from './renderers.js?v=20261212-studios2';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261212-studios1';
+} from './extra-views.js?v=20261212-studios2';
 import {
   deleteBook,
   getDictCacheCount,
@@ -75,7 +75,7 @@ const uiState = {
   examTrack:'all', examCount:10,
   examType: 'all',
   quizSession: null,
-  skillSessions:{}, studioLesson:null, studioLevel:'original', studioSentence:0, studioFocus:false, studioTimer:null, outputId:null, novelSearch:'', novelFocus:false, campaignId:null,
+  skillSessions:{}, matchSession:null, studioLesson:null, studioLevel:'original', studioSentence:0, studioFocus:false, studioTimer:null, outputId:null, novelSearch:'', novelFocus:false, campaignId:null,
   reviewRevealed: false,
   importText: '',
   importPreview: null,
@@ -245,7 +245,7 @@ function render() {
     exam: () => renderExam(store, uiState),
     toeic: () => renderSkillLab('toeic',uiState.skillSessions.toeic,store),
     listening: () => renderSkillLab('listening',uiState.skillSessions.listening,store),
-    recall: () => renderSkillLab('recall',uiState.skillSessions.recall,store),
+    recall: () => uiState.matchSession?renderMatch(uiState.matchSession):renderSkillLab('recall',uiState.skillSessions.recall,store),
     studio: () => renderReadingStudio(store,uiState),
     british: () => renderSkillLab('british',uiState.skillSessions.british,store)+(!uiState.skillSessions.british?renderOutput('british',uiState.outputId)+`<section class="card"><h2>俱樂部閱讀室</h2><p>BRIT-001 · A Completely Ordinary Cup of Tea</p><button class="btn primary" data-open-lesson="british-001" data-target-view="cinema" data-scroll-reading="true">讀茶會故事 →</button></section>`:''),
     ielts: () => renderSkillLab('ielts',uiState.skillSessions.ielts,store)+(!uiState.skillSessions.ielts?renderOutput('ielts',uiState.outputId):''),
@@ -322,6 +322,14 @@ document.addEventListener('click', async e => {
 
   const d = btn.dataset;
 
+  if(d.matchStart!==undefined){const next=makeMatch(store);if(!next){showToast('可配對詞彙不足。');return;}if(uiState.matchSession&&uiState.matchSession.matched.length<uiState.matchSession.words.length&&!window.confirm('重新開始配對？已作答紀錄保留。'))return;uiState.matchSession=next;navigate('recall');return;}
+  if(d.matchExit!==undefined){uiState.matchSession=null;render();return;}
+  if(uiState.view==='recall'&&uiState.matchSession){const s=uiState.matchSession;
+    if(d.matchWord!==undefined&&!s.matched.includes(d.matchWord)){s.word=d.matchWord;render();return;}
+    if(d.matchDefinition!==undefined&&!s.matched.includes(d.matchDefinition)){s.definition=d.matchDefinition;render();return;}
+    if(d.matchCheck!==undefined){const record=gradeMatch(s);if(record&&!savePractice(record))showToast('配對結果保存失敗');render();return;}
+  }
+  if(d.journeyRoute){if(!saveJourney({route:d.journeyRoute}))showToast('路線保存失敗');render();return;}
   if(d.openStudio){uiState.studioLesson=d.openStudio;uiState.studioLevel='original';uiState.studioSentence=0;uiState.studioTimer=null;navigate('studio');return;}
   if(d.studioLevel&&uiState.view==='studio'){uiState.studioLevel=d.studioLevel;uiState.studioSentence=0;uiState.studioTimer=null;render();return;}
   if(d.studioFocus!==undefined&&uiState.view==='studio'){uiState.studioFocus=d.studioFocus==='1';uiState.studioTimer=null;render();return;}
@@ -348,7 +356,7 @@ document.addEventListener('click', async e => {
     const old=uiState.skillSessions[view];if(old&&old.index<old.items.length&&old.index>0&&!window.confirm('重新開始此輪？已提交的作答仍保留。'))return;
     stopSpeaking();const session=makePractice(mode,store);
     if(!session.items.length){showToast('目前沒有可練習的詞彙。');return;}
-    uiState.skillSessions[view]=session;navigate(view);return;
+    if(view==='recall')uiState.matchSession=null;uiState.skillSessions[view]=session;navigate(view);return;
   }
   if(['toeic','listening','recall','british','ielts','toefl'].includes(uiState.view)){
     const s=uiState.skillSessions[uiState.view],q=s?.items[s.index];
@@ -654,7 +662,7 @@ document.addEventListener('click', async e => {
     case 'startBookQuest': {
       const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);
       if(!book)break;
-      uiState.gameDungeon='novel';uiState.gameMonster='slime';uiState.gameBookTitle=book.title;uiState.battleSession=null;
+      uiState.gameDungeon='novel';uiState.gameMonster='slime';uiState.gameBookTitle=book.title;uiState.battleSession=null;uiState.campaignId=null;
       navigate('game');
       break;
     }
