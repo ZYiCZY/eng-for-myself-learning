@@ -22,13 +22,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261211-discovery1';
+} from './renderers.js?v=20261211-discovery2';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261211-discovery1';
+} from './extra-views.js?v=20261211-discovery2';
 import {
   deleteBook,
   getDictCacheCount,
@@ -42,8 +42,9 @@ import {
   advanceBattleTurn,
   createBattleSession,
   resolveBattleTurn,
-  useBattleHint
-} from './game.js?v=20261211-quest1';
+  useBattleHint,
+  relicAction
+} from './game.js?v=20261211-discovery2';
 
 const store = createStore();
 
@@ -435,6 +436,7 @@ document.addEventListener('click', async e => {
     }
     return;
   }
+  if(d.relic){const res=relicAction(d.relic);if(!res.ok)showToast(res.error);else showToast('收藏裝備已更新');render();return;}
   if (d.quest) {
     uiState.gameDungeon=d.quest;
     uiState.gameMonster=d.questMonster||'slime';
