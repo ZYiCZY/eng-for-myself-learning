@@ -285,7 +285,7 @@ export function renderGameArena(store, uiState) {
             <div class="eyebrow">${battle.won ? 'VICTORY · 討伐成功' : 'DEFEAT · 暫時撤退'}</div>
             <h1>${battle.won ? `🏆 擊敗了 ${esc(battle.monster.name)}！` : `🛡️ ${esc(battle.monster.name)} 逃走了，再接再厲！`}</h1>
             <p>本場答對 <strong>${battle.correctCount} / ${battle.answeredCount}</strong> 題 · 最高連擊 <strong>${battle.maxCombo}x</strong> · 獲得 <strong>+${battle.earnedXp} XP</strong> 與 <strong>+${battle.earnedGold} 金幣</strong>！ · 使用提示 ${battle.hintsUsed} 次</p>
-            ${battle.wrongWords.length ? `<div class="callout" style="color:#1e2621">本場答錯的單字（${esc([...new Set(battle.wrongWords)].join(', '))}）已自動標記「不熟」並加入 Review 間隔複習清單！</div>` : ''}
+            ${battle.wrongWords.length ? `<div class="callout">本場答錯的單字（${esc([...new Set(battle.wrongWords)].join(', '))}）已自動標記「不熟」並加入 Review 間隔複習清單！</div>` : ''}
             <div class="row mt-md">
               <button type="button" class="btn primary" data-act="rematchBattle">再戰一場 →</button>
               <button type="button" class="btn ghost" data-act="exitBattle">返回冒險大廳</button>

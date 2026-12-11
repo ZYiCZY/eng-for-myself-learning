@@ -28,7 +28,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261211-responsive3';
+} from './extra-views.js?v=20261211-ipadfix1';
 import {
   deleteBook,
   getDictCacheCount,
@@ -128,7 +128,7 @@ function navigate(view) {
   uiState.view = view;
   closeDrawer();
   render();
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  window.scrollTo(0, 0);
 }
 
 function startQuiz(mode) {
@@ -610,7 +610,7 @@ document.addEventListener('click', async e => {
       if (d.act === 'novelFontUp') book.fontSize = Math.min(28, (book.fontSize || 18) + 2);
       await saveBook(book);
       render();
-      if (d.act === 'novelPrevCh' || d.act === 'novelNextCh') window.scrollTo({ top: 0, behavior: 'instant' });
+      if (d.act === 'novelPrevCh' || d.act === 'novelNextCh') window.scrollTo(0, 0);
       break;
     }
     case 'saveNovelWord': {
@@ -880,7 +880,7 @@ document.addEventListener('change', async e => {
       book.currentChapter = Number(t.value) || 0;
       await saveBook(book);
       render();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
     }
   } else if (t.id === 'novelFileInput') {
     const file = t.files?.[0];
