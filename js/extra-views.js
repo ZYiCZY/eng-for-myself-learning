@@ -1,5 +1,5 @@
 import { esc } from './renderers.js?v=20261210-v3';
-import { DUNGEONS, MONSTERS, getLevelInfo, loadGameProfile } from './game.js?v=20261210-v3';
+import { DUNGEONS, MONSTERS, WORLDS, getLevelInfo, loadGameProfile } from './game.js?v=20261210-v3';
 import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261210-v3';
 
 export function getPosterForSeries(series = '', isPress = false) {
@@ -38,6 +38,7 @@ export function renderNovels(store, uiState) {
     const chapter = activeBook.chapters[chIdx] || { title: 'Chapter 1', text: '' };
     const fontSize = activeBook.fontSize || 18;
     const paras = chapter.text.split(/\n+/).map(p => p.trim()).filter(Boolean);
+    const bookmark = activeBook.bookmarks?.[chIdx];
 
     return `
       <div class="reading-container">
@@ -62,13 +63,17 @@ export function renderNovels(store, uiState) {
             <button type="button" class="btn primary sm" data-act="openNovelGrammarModal">＋ 記錄小說文法</button>
           </div>
 
+          <div class="row mt-sm">
+            ${bookmark !== undefined ? '<button type="button" class="btn sm" data-act="jumpNovelBookmark">回到本章書籤 →</button>' : '<span class="small muted">點段落旁的書籤按鈕即可記錄閱讀位置。</span>'}
+            <button type="button" class="btn sm" data-act="startBookQuest">本書單字冒險 →</button>
+          </div>
           <p class="small muted mt-sm mb-0">點選文中任意英文單字即可立即查字典（優先查本機詞庫與快取，並提供劍橋英漢雙解連結），還可直接加入「小說單字」或選取整句加入「小說文法」。</p>
         </section>
 
         <section class="card">
           <h2 style="margin-bottom:14px">${esc(chapter.title)}</h2>
           <article class="article-body novel-body" style="font-size:${fontSize}px">
-            ${paras.map(p => `<p>${tokenizeNovelParagraph(p)}</p>`).join('') || '<p class="muted">本章無文字內容。</p>'}
+            ${paras.map((p,i) => `<div class="novel-paragraph" id="novel-p-${i}"><button type="button" class="btn sm novel-bookmark" data-bookmark-paragraph="${i}" aria-label="標記段落 ${i+1}">${bookmark===i?'★':'☆'}</button><p>${tokenizeNovelParagraph(p)}</p></div>`).join('') || '<p class="muted">本章無文字內容。</p>'}
           </article>
           <div class="row between mt-md">
             <button type="button" class="btn" data-act="novelPrevCh" ${chIdx === 0 ? 'disabled' : ''}>← 上一章</button>
@@ -95,7 +100,7 @@ export function renderNovels(store, uiState) {
     <div class="grid-2">
       <section class="card">
         <h2>1. 匯入英文小說（EPUB / PDF / TXT）</h2>
-        <p class="small muted">檔案僅在你的瀏覽器本機解析並存入 IndexedDB，不會上傳至任何伺服器。</p>
+        <p class="small muted">檔案僅在你的瀏覽器本機解析並存入 IndexedDB；書籍內容不會上傳。EPUB/PDF 初次解析需網路下載解析套件；掃描 PDF、DRM 檔案不支援。線上查字時會傳送查詢單字。</p>
         <div class="stack mt-sm">
           <input type="file" id="novelFileInput" class="field" accept=".epub,.pdf,.txt,application/epub+zip,application/pdf,text/plain">
           ${uiState.novelLoading ? `<div class="callout info mb-0">正在解析電子書章節，請稍候...</div>` : ''}
@@ -275,7 +280,7 @@ export function renderGameArena(store, uiState) {
           <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/game-arena.jpg')">
             <div class="eyebrow">${battle.won ? 'VICTORY · 討伐成功' : 'DEFEAT · 暫時撤退'}</div>
             <h1>${battle.won ? `🏆 擊敗了 ${esc(battle.monster.name)}！` : `🛡️ ${esc(battle.monster.name)} 逃走了，再接再厲！`}</h1>
-            <p>本場答對 <strong>${battle.correctCount} / ${battle.questions.length}</strong> 題 · 最高連擊 <strong>${battle.maxCombo}x</strong> · 獲得 <strong>+${battle.earnedXp} XP</strong> 與 <strong>+${battle.earnedGold} 金幣</strong>！</p>
+            <p>本場答對 <strong>${battle.correctCount} / ${battle.answeredCount}</strong> 題 · 最高連擊 <strong>${battle.maxCombo}x</strong> · 獲得 <strong>+${battle.earnedXp} XP</strong> 與 <strong>+${battle.earnedGold} 金幣</strong>！ · 使用提示 ${battle.hintsUsed} 次</p>
             ${battle.wrongWords.length ? `<div class="callout" style="color:#1e2621">本場答錯的單字（${esc([...new Set(battle.wrongWords)].join(', '))}）已自動標記「不熟」並加入 Review 間隔複習清單！</div>` : ''}
             <div class="row mt-md">
               <button type="button" class="btn primary" data-act="rematchBattle">再戰一場 →</button>
@@ -323,6 +328,7 @@ export function renderGameArena(store, uiState) {
             <span class="tag">${esc(q.type || '挑戰')}</span>
             ${q.sourceLabel ? `<span class="tag neutral">${esc(q.sourceLabel)}</span>` : ''}
           </div>
+          ${q.passage ? `<details class="quest-passage" open><summary>任務閱讀資料（點擊展開／收合）</summary><div style="white-space:pre-wrap">${esc(q.passage)}</div></details>` : ''}
           <p class="quiz-question">${esc(q.q)}</p>
 
           <div role="radiogroup" aria-label="戰鬥作答選項">
@@ -335,9 +341,9 @@ export function renderGameArena(store, uiState) {
               } else if (isChosen) {
                 cls = 'chosen';
               }
-              return `<button type="button" role="radio" aria-checked="${idx === battle.selected ? 'true' : 'false'}" class="quiz-option ${cls}" data-battle-option="${idx}" ${battle.graded ? 'disabled' : ''}>
+              return `<button type="button" role="radio" aria-checked="${idx === battle.selected ? 'true' : 'false'}" class="quiz-option ${cls}" data-battle-option="${idx}" ${battle.graded || battle.eliminated.includes(idx) ? 'disabled' : ''}>
                 <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
-                <span>${esc(opt)}</span>
+                <span>${battle.eliminated.includes(idx) ? "— 已排除 —" : esc(opt)}</span>
                 ${isChosen ? '<span class="quiz-option-check">✓ 鎖定</span>' : ''}
               </button>`;
             }).join('')}
@@ -354,6 +360,7 @@ export function renderGameArena(store, uiState) {
             </div>
           ` : `
             <div class="row between mt-md">
+              <button type="button" class="btn sm" data-act="battleHint" ${profile.gold<15||battle.eliminated.length?'disabled':''}>神諭提示 · 15 金幣</button>
               <button type="button" class="btn primary" data-act="battleAttack" ${battle.selected === null ? 'disabled' : ''}>⚔️ 發動攻擊！</button>
               <button type="button" class="btn" data-act="exitBattle">離開副本</button>
             </div>
@@ -367,7 +374,7 @@ export function renderGameArena(store, uiState) {
     <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/game-arena.jpg')">
       <div class="eyebrow">GAME ARENA · RPG STUDY DUNGEON</div>
       <h1>冒險打怪學習區</h1>
-      <p>直接連動你現有的 <strong>21 篇劇集外刊、709+ 單字與小說單字</strong>！答對發動連擊與暴擊討伐怪物，答錯自動送進 Review 複習清單，邊玩邊把英文刻進腦裡。</p>
+      <p>直接連動你現有的 <strong>${store.getCurriculum().lessons.length} 篇教材、${store.getMasterVocabulary().length} 個詞彙（含小說單字）</strong>！答對發動連擊與暴擊討伐怪物，答錯自動送進 Review 複習清單，邊玩邊把英文刻進腦裡。</p>
       <div class="row">
         <span class="tag ok">勇者 Lv.${lvl.level}</span>
         <span class="tag warn">XP ${profile.xp} / ${lvl.nextLevelXp}</span>
@@ -377,40 +384,24 @@ export function renderGameArena(store, uiState) {
       <div class="reading-progress mt-sm" style="max-width:340px;background:rgba(255,255,255,0.2)"><span style="width:${lvl.pct}%;background:#e8c77b"></span></div>
     </section>
 
-    <div class="grid-2">
-      <section class="card">
-        <h2>步驟一：選擇副本教材</h2>
-        <div class="stack mt-sm">
-          ${DUNGEONS.map(d => `
-            <button type="button" class="quiz-option ${uiState.gameDungeon === d.id ? 'chosen' : ''}" data-select-dungeon="${esc(d.id)}" style="margin:0">
-              <div>
-                <strong>${esc(d.label)}</strong>
-                ${d.id === 'novel' ? `<span class="tag neutral" style="margin-left:6px">${novelWordCount} 小說詞</span>` : ''}
-                <div class="small muted mt-sm">${esc(d.desc)}</div>
-              </div>
-              ${uiState.gameDungeon === d.id ? '<span class="quiz-option-check">✓</span>' : ''}
-            </button>
-          `).join('')}
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>步驟二：選擇討伐怪物</h2>
-        <div class="stack mt-sm">
-          ${MONSTERS.map(m => `
-            <button type="button" class="quiz-option ${uiState.gameMonster === m.id ? 'chosen' : ''}" data-select-monster="${esc(m.id)}" style="margin:0">
-              <span style="font-size:26px;line-height:1">${m.emoji}</span>
-              <div>
-                <strong>Lv.${m.level} ${esc(m.name)}</strong> <span class="small muted">${esc(m.enName)}</span>
-                <div class="small muted">${m.questions} 回合 · HP ${m.maxHp} · 獎勵 +${m.xpReward} XP / +${m.goldReward} 金幣</div>
-              </div>
-              ${uiState.gameMonster === m.id ? '<span class="quiz-option-check">✓</span>' : ''}
-            </button>
-          `).join('')}
-        </div>
-        <button type="button" class="btn primary mt-md" style="width:100%;padding:12px" data-act="startBattle">⚔️ 進入副本開始打怪！</button>
-      </section>
+    <div class="quest-worlds">
+    ${WORLDS.map(w=>`<section class="quest-world ${w.id}">
+      <div class="eyebrow">ADVENTURE ROUTE</div><h2>${esc(w.title)}</h2><p>${esc(w.desc)}</p>
+      <div class="quest-path">${w.quests.map(q=>`<button type="button" class="quest-node ${uiState.gameDungeon===q.id?'selected':''}" data-quest="${esc(q.id)}" data-quest-monster="${esc(q.monster)}">
+        <span class="quest-icon">${q.icon}</span><span><strong>${esc(q.name)}</strong><small>${esc(q.desc)}</small><small>${profile.clearedQuests?.[q.id]?'已通關 '+profile.clearedQuests[q.id]+' 次':'尚未通關'}</small></span></button>`).join('')}</div>
+    </section>`).join('')}
     </div>
+    <section class="card mt-md">
+      <h2>出發前的準備</h2>
+      <p class="small muted">任務：${esc(DUNGEONS.find(d=>d.id===uiState.gameDungeon)?.label||'自由練習')} · 魔法學院與希臘神話靈感的自創遊戲，非官方作品。</p>
+      <div class="row">
+      ${MONSTERS.map(m=>`<button type="button" class="btn ${uiState.gameMonster===m.id?'selected':''}" data-select-monster="${esc(m.id)}">${m.emoji} ${esc(m.name)} · ${m.questions} 題</button>`).join('')}
+      </div>
+      ${uiState.gameDungeon==='novel'? `<label class="small">小說來源<select class="field" id="gameBookSelect"><option value="">全部已收錄小說字</option>${[...new Set(store.getNovelWords().map(w=>w.bookTitle).filter(Boolean))].map(t=>`<option value="${esc(t)}" ${uiState.gameBookTitle===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>` : ''}
+      <p class="small muted mt-sm">答錯收錄至複習；教材題同步正式作答紀錄。神諭提示可花 15 金幣排除兩個錯誤選項。</p>
+      <button type="button" class="btn primary" data-act="startBattle">接受任務 · 開始冒險 →</button>
+      <button type="button" class="btn sm" data-select-dungeon="vocab">詞彙自由練習</button>
+    </section>
 
     ${profile.recentBattles.length ? `
       <section class="card">
