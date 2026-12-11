@@ -1497,3 +1497,33 @@ dialog.schema-modal {
 @media(max-width:640px){.discovery-panel{padding:14px}.discovery-grid{grid-template-columns:1fr}.discovery-tile{min-height:110px;padding:15px}.mission-passage{font-size:16px;padding:13px}}
 
 .guild-relics{padding:20px}.relic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.relic-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-alt);text-align:center}.relic-card.equipped{outline:2px solid #b99a61;outline-offset:2px}.relic-icon{font:52px Georgia,serif;display:grid;place-items:center;min-height:85px;border-radius:9px;background:radial-gradient(ellipse at center,#b3925866,#233c37 72%);color:#f5d59a}.relic-card small{color:var(--muted)}.relic-card p{font-size:13px;line-height:1.5;min-height:3em}.relic-card button{margin-top:auto}.guild-relics h2{margin-bottom:0}@media(max-width:640px){.guild-relics{padding:14px}.relic-grid{grid-template-columns:1fr}.relic-card{text-align:left}.relic-icon{min-height:65px}}
+
+/* Responsive navigation: support narrow iPad windows and mobile landscape. */
+@media(min-width:1101px){.drawer-backdrop,.drawer-backdrop.open{display:none!important;pointer-events:none}.sidebar{transform:none!important;visibility:visible}}
+@media(max-width:1100px){.app-shell{display:block;width:100%;max-width:100%}.sidebar{width:min(300px,calc(100vw - 40px));transform:translateX(-105%);visibility:hidden;pointer-events:none;z-index:101;padding-top:max(16px,env(safe-area-inset-top))}.sidebar.open{transform:translateX(0);visibility:visible;pointer-events:auto}.nav-list{min-height:0;flex:1 1 auto;overscroll-behavior:contain}.drawer-close-btn{display:inline-flex;min-width:40px;min-height:40px}.drawer-backdrop{z-index:100;pointer-events:none}.drawer-backdrop.open{display:block;pointer-events:auto}.main-wrap{margin-left:0;width:100%;max-width:100%}.topbar{display:none}.mobile-bar{display:flex;z-index:60;min-width:0;padding:8px 12px}.mobile-bar-title{flex:1;min-width:0}.mobile-bar .btn{flex-shrink:0;min-height:42px}.mobile-tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:60}.mobile-tabbar button{min-height:44px;min-width:0}.main-content{padding:14px clamp(10px,2vw,22px) calc(85px + env(safe-area-inset-bottom));max-width:100%}.back-to-top{bottom:calc(76px + env(safe-area-inset-bottom))}}
+/* Keep episode and editorial covers in their native landscape aspect ratio, even in split view. */
+.press-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));align-items:stretch}
+.press-tile{display:flex;min-width:0}
+.press-art{display:block;width:100%;height:auto;min-height:0;aspect-ratio:640/380;flex:none}
+.press-art img,.press-reading-cover img{width:100%;height:100%;object-fit:contain}
+.press-reading-cover{aspect-ratio:640/380;max-height:none;background:#263f47}
+.press-title{overflow-wrap:anywhere}
+.series-poster-banner{min-height:clamp(105px,19vw,175px);background-position:center;background-size:cover}
+.press-gallery-body{min-width:0}
+.monster-art{height:auto;min-height:0;aspect-ratio:640/420}
+.monster-art img{object-fit:contain}
+.collection-grid,.exam-mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px;margin:14px 0}
+.collection-stat,.exam-mode{min-width:0;border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--surface);color:var(--ink);text-align:left;font:inherit}
+.collection-stat small,.exam-mode small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+.collection-stat strong{display:block;font:700 28px var(--font-serif);color:var(--brand);margin-top:5px}
+.exam-mode strong{display:block;font:700 17px var(--font-serif);margin-bottom:5px}
+.collection-stat.selected,.exam-mode.selected{outline:2px solid var(--accent);outline-offset:1px;background:var(--brand-soft)}
+.collection-word{border-top:4px solid var(--line-strong)}.collection-word.level-0{border-top-color:var(--bad)}.collection-word.level-1{border-top-color:var(--warn)}.collection-word.level-2{border-top-color:var(--brand)}.collection-word.level-3{border-top-color:var(--ok)}
+.learning-hero{min-height:150px}
+.illustrated-book{display:flex;flex-direction:column;gap:12px;min-width:0}
+.book-jacket{width:100%;max-width:220px;aspect-ratio:3/4;margin:0 auto;padding:20px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:#f1e4c9;background:radial-gradient(ellipse at top,#6f745c,#203d37 75%);border:4px double #c2a76d;border-radius:4px 9px 9px 4px;box-shadow:inset 6px 0 #182c28,4px 6px 10px #0003;overflow:hidden}
+.book-jacket strong{font:600 clamp(15px,2vw,22px) var(--font-serif);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.book-jacket small,.book-jacket-mark{font-size:10px;letter-spacing:.07em;overflow-wrap:anywhere}.book-jacket-ornament{font-size:31px;color:#e7ca8b}
+@media(max-width:760px){.press-gallery{grid-template-columns:minmax(0,1fr)}.press-tile-body{padding:13px}.press-art-label{font-size:10px}.press-art-status{font-size:10px}.monster-card{display:flex}.monster-art{min-height:0;height:auto;aspect-ratio:640/420}.monster-grid{grid-template-columns:minmax(0,1fr)}.series-poster-banner{min-height:115px}.collection-grid,.exam-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.book-jacket{max-width:180px}.learning-hero{min-height:130px}}
+@media(max-width:360px){.collection-grid,.exam-mode-grid{gap:7px}.collection-stat,.exam-mode{padding:10px}.mobile-bar{gap:5px;padding-inline:8px}.mobile-bar-title{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
