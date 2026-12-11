@@ -1,6 +1,6 @@
-import { esc } from './renderers.js?v=20261210-v3';
-import { DUNGEONS, MONSTERS, WORLDS, getLevelInfo, loadGameProfile } from './game.js?v=20261210-v3';
-import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261210-v3';
+import { esc } from './renderers.js?v=20261211-quest1';
+import { DUNGEONS, MONSTERS, WORLDS, getLevelInfo, loadGameProfile } from './game.js?v=20261211-quest1';
+import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261211-quest1';
 
 export function getPosterForSeries(series = '', isPress = false) {
   const s = String(series || '').toUpperCase();
