@@ -1,4 +1,4 @@
-import { esc } from './renderers.js?v=20261211-quest1';
+import { esc } from './renderers.js?v=20261211-bestiary2';
 import { DUNGEONS, MONSTERS, WORLDS, getLevelInfo, loadGameProfile } from './game.js?v=20261211-quest1';
 import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261211-quest1';
 
@@ -268,6 +268,12 @@ export function renderNovelGrammarModal(selectedSentence, bookTitle) {
   `;
 }
 
+const monsterArt = m => './assets/monsters/' + (['slime','gargoyle','dragon'].includes(m.id) ? m.id : 'slime') + '.svg';
+const monsterLore = {
+  slime: {rank:'I · INITIATE', detail:'在迷霧中辨認詞義，適合快速熱身。',place:'迷霧古林'},
+  gargoyle: {rank:'II · ADEPT', detail:'穿越石門守衛的考驗，進行中等長度的試煉。',place:'誓約石殿'},
+  dragon: {rank:'III · LEGEND', detail:'面對最長的戰鬥，在連續挑戰中維持專注。',place:'星穹龍塔'}
+};
 export function renderGameArena(store, uiState) {
   const profile = loadGameProfile();
   const lvl = getLevelInfo(profile.xp);
@@ -310,7 +316,7 @@ export function renderGameArena(store, uiState) {
           </div>
 
           <div class="monster-hud mt-md">
-            <div class="monster-avatar">${battle.monster.emoji}</div>
+            <div class="monster-avatar illustrated-monster"><img src="${monsterArt(battle.monster)}" alt="${esc(battle.monster.name)}" width="640" height="420"></div>
             <div style="flex:1;min-width:180px">
               <div class="row between">
                 <strong style="font-size:18px;color:#fff">${esc(battle.monster.name)} <span style="font-weight:400;opacity:.8;font-size:13px">${esc(battle.monster.enName)}</span></strong>
@@ -372,8 +378,8 @@ export function renderGameArena(store, uiState) {
   }
 
   return `
-    <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/game-arena.jpg')">
-      <div class="eyebrow">GAME ARENA · RPG STUDY DUNGEON</div>
+    <section class="hero-card hero-poster adventure-hero" style="--hero-img:url('./assets/posters/game-arena.jpg')">
+      <div class="eyebrow">THE CHRONICLES OF LANGUAGE · ADVENTURE GUILD</div>
       <h1>冒險打怪學習區</h1>
       <p>直接連動你現有的 <strong>${store.getCurriculum().lessons.length} 篇教材、${store.getMasterVocabulary().length} 個詞彙（含小說單字）</strong>！答對發動連擊與暴擊討伐怪物，答錯自動送進 Review 複習清單，邊玩邊把英文刻進腦裡。</p>
       <div class="row">
@@ -385,6 +391,7 @@ export function renderGameArena(store, uiState) {
       <div class="reading-progress mt-sm" style="max-width:340px;background:rgba(255,255,255,0.2)"><span style="width:${lvl.pct}%;background:#e8c77b"></span></div>
     </section>
 
+    <div class="adventure-section-head route-heading"><div class="eyebrow">CHAPTER I · CHOOSE YOUR PATH</div><h2>選擇你的冒險路線</h2></div>
     <div class="quest-worlds">
     ${WORLDS.map(w=>`<section class="quest-world ${w.id}">
       <div class="eyebrow">ADVENTURE ROUTE</div><h2>${esc(w.title)}</h2><p>${esc(w.desc)}</p>
@@ -392,16 +399,30 @@ export function renderGameArena(store, uiState) {
         <span class="quest-icon">${q.icon}</span><span><strong>${esc(q.name)}</strong><small>${esc(q.desc)}</small><small>${profile.clearedQuests?.[q.id]?'已通關 '+profile.clearedQuests[q.id]+' 次':'尚未通關'}</small></span></button>`).join('')}</div>
     </section>`).join('')}
     </div>
-    <section class="card mt-md">
-      <h2>出發前的準備</h2>
-      <p class="small muted">任務：${esc(DUNGEONS.find(d=>d.id===uiState.gameDungeon)?.label||'自由練習')} · 魔法學院與希臘神話靈感的自創遊戲，非官方作品。</p>
-      <div class="row">
-      ${MONSTERS.map(m=>`<button type="button" class="btn ${uiState.gameMonster===m.id?'selected':''}" data-select-monster="${esc(m.id)}">${m.emoji} ${esc(m.name)} · ${m.questions} 題</button>`).join('')}
+    <section class="card mt-md adventure-prep">
+      <div class="adventure-section-head"><div class="eyebrow">CHAPTER II · BESTIARY</div><h2>出發前的準備</h2><p class="small muted">選擇你的對手，完成試煉並獲取獎勵。</p></div>
+      <div class="adventure-mission"><span>目前任務</span><strong>${esc(DUNGEONS.find(d=>d.id===uiState.gameDungeon)?.label||'自由練習')}</strong></div>
+      <div class="monster-grid" role="group" aria-label="選擇怪物">
+      ${MONSTERS.map(m=>`<button type="button" class="monster-card monster-${esc(m.id)} ${uiState.gameMonster===m.id?'selected':''}" data-select-monster="${esc(m.id)}" aria-pressed="${uiState.gameMonster===m.id}">
+        <span class="monster-art"><img src="${monsterArt(m)}" alt="" width="640" height="420" loading="eager"><span class="monster-rank">${monsterLore[m.id].rank}</span><span class="monster-place">${monsterLore[m.id].place}</span></span>
+        <span class="monster-copy">
+          <span class="monster-name">${esc(m.name)}</span>
+          <span class="monster-english">${esc(m.enName)}</span>
+          <span class="monster-stars" aria-label="戰鬥規模 ${m.level} / 3">${'✦'.repeat(m.level)}${'✧'.repeat(3-m.level)} <span>戰鬥規模</span></span>
+          <span class="monster-lore">${monsterLore[m.id].detail}</span>
+          <span class="monster-stats"><span><small>回合上限</small><b>${m.questions}</b></span><span><small>怪物 HP</small><b>${m.maxHp}</b></span></span>
+          <span class="monster-reward"><small>勝利基礎獎勵</small><span><b>+${m.xpReward} XP</b><b>+${m.goldReward} 金幣</b></span></span>
+          <span class="monster-select-label">${uiState.gameMonster===m.id?'✓ 已選擇':'選擇對手 →'}</span>
+        </span></button>`).join('')}
       </div>
+      <p class="small muted mt-sm">對手決定戰鬥規模與基礎獎勵；實際題型由上方任務決定。題庫不足時回合可能減少。</p>
       ${uiState.gameDungeon==='novel'? `<label class="small">小說來源<select class="field" id="gameBookSelect"><option value="">全部已收錄小說字</option>${[...new Set(store.getNovelWords().flatMap(w=>[...(w.bookTitles||[]),w.bookTitle]).filter(Boolean))].map(t=>`<option value="${esc(t)}" ${uiState.gameBookTitle===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>` : ''}
       <p class="small muted mt-sm">答錯收錄至複習；教材題同步正式作答紀錄。神諭提示可花 15 金幣排除兩個錯誤選項。</p>
-      <button type="button" class="btn primary" data-act="startBattle">接受任務 · 開始冒險 →</button>
-      <button type="button" class="btn sm" data-select-dungeon="vocab">詞彙自由練習</button>
+      <div class="adventure-actions">
+        <button type="button" class="btn adventure-start" data-act="startBattle">⚔ 接受任務 · 開始冒險 →</button>
+        <button type="button" class="btn" data-select-dungeon="vocab">詞彙自由練習</button>
+      </div>
+      <p class="small muted mt-sm">魔法學院與希臘神話靈感的原創冒險，非官方作品。</p>
     </section>
 
     ${profile.recentBattles.length ? `
