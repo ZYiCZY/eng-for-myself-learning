@@ -1,11 +1,11 @@
-import { createStore } from './store.js?v=20261210-ux2';
+import { createStore } from './store.js?v=20261210-v3';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
-} from './schema.js?v=20261210-ux2';
-import { speakText, stopSpeaking } from './speech.js?v=20261210-ux2';
+} from './schema.js?v=20261210-v3';
+import { speakText, stopSpeaking } from './speech.js?v=20261210-v3';
 import {
   NAV_ITEMS,
   renderAnalytics,
@@ -19,7 +19,27 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261210-ux2';
+} from './renderers.js?v=20261210-v3';
+import {
+  renderGameArena,
+  renderNovelGrammarModal,
+  renderNovelLookupModal,
+  renderNovels
+} from './extra-views.js?v=20261210-v3';
+import {
+  deleteBook,
+  getDictCacheCount,
+  importOfflineDictionaryFile,
+  listBooks,
+  lookupNovelWord,
+  parseNovelFile,
+  saveBook
+} from './novels.js?v=20261210-v3';
+import {
+  advanceBattleTurn,
+  createBattleSession,
+  resolveBattleTurn
+} from './game.js?v=20261210-v3';
 
 const store = createStore();
 
@@ -45,7 +65,15 @@ const uiState = {
   reviewRevealed: false,
   importText: '',
   importPreview: null,
-  modalWordKey: null
+  modalWordKey: null,
+  novelBooks: [],
+  activeBookId: null,
+  novelLoading: false,
+  novelError: '',
+  dictCacheCount: 0,
+  gameDungeon: 'vocab',
+  gameMonster: 'slime',
+  battleSession: null
 };
 
 const $ = id => document.getElementById(id);
@@ -192,6 +220,8 @@ function render() {
     home: () => renderHome(store, uiState),
     cinema: () => renderCinema(store, uiState),
     press: () => renderPress(store, uiState),
+    novels: () => renderNovels(store, uiState),
+    game: () => renderGameArena(store, uiState),
     vocab: () => renderVocab(store, uiState),
     grammar: () => renderGrammar(store, uiState),
     exam: () => renderExam(store, uiState),
@@ -305,6 +335,56 @@ document.addEventListener('click', async e => {
     return;
   }
 
+  if (d.openBook) {
+    uiState.activeBookId = d.openBook;
+    navigate('novels');
+    return;
+  }
+
+  if (d.deleteBook) {
+    if (window.confirm('確定要從本機書庫移除這本小說嗎？（已收錄的小說單字與文法會保留）')) {
+      await deleteBook(d.deleteBook);
+      if (uiState.activeBookId === d.deleteBook) uiState.activeBookId = null;
+      await refreshNovelLibrary();
+      showToast('已從書庫移除書籍');
+    }
+    return;
+  }
+
+  if (d.novelLookup) {
+    const activeBook = uiState.novelBooks.find(b => b.id === uiState.activeBookId);
+    const paraText = btn.closest('p')?.textContent?.trim() || '';
+    const modal = $('novelModal');
+    if (modal) {
+      modal.innerHTML = '<div class="empty-box">查詢字典中...</div>';
+      if (!modal.open) modal.showModal();
+      const result = await lookupNovelWord(d.novelLookup, store);
+      uiState.dictCacheCount = await getDictCacheCount();
+      if (result) {
+        modal.innerHTML = renderNovelLookupModal(result, paraText.slice(0, 260), activeBook?.title || '');
+      }
+    }
+    return;
+  }
+
+  if (d.selectDungeon) {
+    uiState.gameDungeon = d.selectDungeon;
+    render();
+    return;
+  }
+
+  if (d.selectMonster) {
+    uiState.gameMonster = d.selectMonster;
+    render();
+    return;
+  }
+
+  if (d.battleOption !== undefined && uiState.battleSession && !uiState.battleSession.graded) {
+    uiState.battleSession.selected = Number(d.battleOption);
+    render();
+    return;
+  }
+
   if (d.quizOption !== undefined && uiState.quizSession && !uiState.quizSession.graded) {
     uiState.quizSession.selected = Number(d.quizOption);
     render();
@@ -405,6 +485,101 @@ document.addEventListener('click', async e => {
     }
     case 'closeSchemaModal':
       $('schemaModal')?.close();
+      break;
+    case 'closeNovelModal':
+      $('novelModal')?.close();
+      break;
+    case 'closeBook':
+      uiState.activeBookId = null;
+      render();
+      break;
+    case 'novelPrevCh':
+    case 'novelNextCh':
+    case 'novelFontDown':
+    case 'novelFontUp': {
+      const book = uiState.novelBooks.find(b => b.id === uiState.activeBookId);
+      if (!book) break;
+      if (d.act === 'novelPrevCh' && book.currentChapter > 0) book.currentChapter--;
+      if (d.act === 'novelNextCh' && book.currentChapter < book.chapters.length - 1) book.currentChapter++;
+      if (d.act === 'novelFontDown') book.fontSize = Math.max(14, (book.fontSize || 18) - 2);
+      if (d.act === 'novelFontUp') book.fontSize = Math.min(28, (book.fontSize || 18) + 2);
+      await saveBook(book);
+      render();
+      if (d.act === 'novelPrevCh' || d.act === 'novelNextCh') window.scrollTo({ top: 0, behavior: 'instant' });
+      break;
+    }
+    case 'saveNovelWord': {
+      const word = d.word || '';
+      const bookTitle = d.bookTitle || '';
+      const pos = $('nwPos')?.value || '';
+      const zh = $('nwZh')?.value || '';
+      const en = $('nwEn')?.value || '';
+      const coll = $('nwColl')?.value || '';
+      const example = $('nwExample')?.value || '';
+      const categories = [...document.querySelectorAll('input[name="nwCat"]:checked')].map(el => el.value);
+      const res = store.addNovelWord({ word, pos, en, zh, coll, example, bookTitle, categories });
+      if (res.ok) {
+        $('novelModal')?.close();
+        showToast(`已將「${word}」加入小說單字並同步至詞庫！`);
+        render();
+      } else {
+        showToast(res.error);
+      }
+      break;
+    }
+    case 'openNovelGrammarModal': {
+      const activeBook = uiState.novelBooks.find(b => b.id === uiState.activeBookId);
+      const selected = String(window.getSelection?.()?.toString() || '').trim();
+      const modal = $('novelModal');
+      if (modal) {
+        modal.innerHTML = renderNovelGrammarModal(selected, activeBook?.title || '');
+        if (!modal.open) modal.showModal();
+      }
+      break;
+    }
+    case 'saveNovelGrammar': {
+      const title = $('ngTitle')?.value || '';
+      const rule = $('ngRule')?.value || '';
+      const example = $('ngExample')?.value || '';
+      const note = $('ngNote')?.value || '';
+      const res = store.addNovelGrammar({ title, rule, example, note, bookTitle: d.bookTitle || '' });
+      if (res.ok) {
+        $('novelModal')?.close();
+        showToast('已儲存小說文法並同步至 Grammar Lab！');
+        render();
+      } else {
+        showToast(res.error);
+      }
+      break;
+    }
+    case 'startBattle':
+    case 'rematchBattle': {
+      const res = createBattleSession(store, uiState.gameDungeon, uiState.gameMonster);
+      if (!res.ok) {
+        showToast(res.error);
+      } else {
+        uiState.battleSession = res.session;
+        document.activeElement?.blur?.();
+        render();
+      }
+      break;
+    }
+    case 'battleAttack':
+      if (uiState.battleSession) {
+        resolveBattleTurn(uiState.battleSession, store);
+        render();
+      }
+      break;
+    case 'battleNext':
+      if (uiState.battleSession) {
+        advanceBattleTurn(uiState.battleSession);
+        document.activeElement?.blur?.();
+        render();
+      }
+      break;
+    case 'exitBattle':
+      uiState.battleSession = null;
+      render();
       break;
     case 'goDataWithPressExample':
       uiState.importText = JSON.stringify(EXAMPLE_PRESS_ARTICLE, null, 2);
@@ -597,6 +772,43 @@ document.addEventListener('change', async e => {
   } else if (t.id === 'examTypeSelect') {
     uiState.examType = t.value;
     render();
+  } else if (t.id === 'novelChapterSelect') {
+    const book = uiState.novelBooks.find(b => b.id === uiState.activeBookId);
+    if (book) {
+      book.currentChapter = Number(t.value) || 0;
+      await saveBook(book);
+      render();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  } else if (t.id === 'novelFileInput') {
+    const file = t.files?.[0];
+    if (!file) return;
+    uiState.novelLoading = true;
+    uiState.novelError = '';
+    render();
+    try {
+      const book = await parseNovelFile(file);
+      await saveBook(book);
+      uiState.novelLoading = false;
+      uiState.activeBookId = book.id;
+      await refreshNovelLibrary();
+      showToast(`已成功匯入《${book.title}》（共 ${book.chapters.length} 章）`);
+    } catch (err) {
+      uiState.novelLoading = false;
+      uiState.novelError = err.message || '匯入小說失敗';
+      render();
+    }
+  } else if (t.id === 'offlineDictInput') {
+    const file = t.files?.[0];
+    if (!file) return;
+    try {
+      const count = await importOfflineDictionaryFile(file);
+      uiState.dictCacheCount = await getDictCacheCount();
+      render();
+      showToast(`已匯入 ${count} 筆離線字典詞條至本機快取！`);
+    } catch (err) {
+      showToast(err.message || '離線字典匯入失敗');
+    }
   } else if (t.id === 'importFileInput') {
     const file = t.files?.[0];
     if (!file) return;
@@ -612,6 +824,12 @@ document.addEventListener('change', async e => {
   }
 });
 
+async function refreshNovelLibrary() {
+  uiState.novelBooks = await listBooks();
+  uiState.dictCacheCount = await getDictCacheCount();
+  render();
+}
+
 window.addEventListener('scroll', () => {
   const bar = $('readProgressBar');
   if (bar) {
@@ -626,3 +844,4 @@ window.addEventListener('scroll', () => {
 });
 
 render();
+refreshNovelLibrary();

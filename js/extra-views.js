@@ -1,0 +1,431 @@
+import { esc } from './renderers.js?v=20261210-v3';
+import { DUNGEONS, MONSTERS, getLevelInfo, loadGameProfile } from './game.js?v=20261210-v3';
+import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261210-v3';
+
+export function getPosterForSeries(series = '', isPress = false) {
+  const s = String(series || '').toUpperCase();
+  if (s.includes('ROYAL DELUSION') || s.includes('GENTLEMEN')) return './assets/posters/royal-delusion.jpg';
+  if (s.includes('EXPERIMENT')) return './assets/posters/the-experiment.jpg';
+  if (s.includes('EVERYDAY') || s.includes('獨立短篇')) return './assets/posters/everyday-stories.jpg';
+  if (isPress || s.includes('PRESS') || s.includes('OECD') || s.includes('IEA') || s.includes('NIST') || s.includes('UNEP') || s.includes('BIS')) {
+    return './assets/posters/press-editorial.jpg';
+  }
+  return './assets/posters/royal-delusion.jpg';
+}
+
+function tokenizeNovelParagraph(para) {
+  const re = /([A-Za-z][A-Za-z'-]*)/g;
+  let out = '';
+  let last = 0;
+  for (const m of para.matchAll(re)) {
+    out += esc(para.slice(last, m.index));
+    const word = m[1];
+    out += `<button type="button" class="novel-word" data-novel-lookup="${esc(word)}">${esc(word)}</button>`;
+    last = m.index + word.length;
+  }
+  return out + esc(para.slice(last));
+}
+
+export function renderNovels(store, uiState) {
+  const books = uiState.novelBooks || [];
+  const activeBook = books.find(b => b.id === uiState.activeBookId) || null;
+  const novelWords = store.getNovelWords();
+  const novelGrammar = store.getNovelGrammar();
+  const dictCount = uiState.dictCacheCount || 0;
+
+  if (activeBook) {
+    const chIdx = Math.max(0, Math.min(activeBook.chapters.length - 1, activeBook.currentChapter || 0));
+    const chapter = activeBook.chapters[chIdx] || { title: 'Chapter 1', text: '' };
+    const fontSize = activeBook.fontSize || 18;
+    const paras = chapter.text.split(/\n+/).map(p => p.trim()).filter(Boolean);
+
+    return `
+      <div class="reading-container">
+        <section class="card">
+          <div class="row between">
+            <div>
+              <div class="eyebrow">NOVEL READER · ${esc(activeBook.format.toUpperCase())}</div>
+              <h1>${esc(activeBook.title)}</h1>
+              <p class="small muted mb-0">${esc(activeBook.author)} · 第 ${chIdx + 1} / ${activeBook.chapters.length} 章</p>
+            </div>
+            <button type="button" class="btn sm" data-act="closeBook">← 返回書庫</button>
+          </div>
+
+          <div class="row mt-md">
+            <select id="novelChapterSelect" class="field" aria-label="選擇章節" style="flex:1;min-width:180px">
+              ${activeBook.chapters.map((c, idx) => `<option value="${idx}" ${idx === chIdx ? 'selected' : ''}>${idx + 1}. ${esc(c.title)}</option>`).join('')}
+            </select>
+            <button type="button" class="btn sm" data-act="novelPrevCh" ${chIdx === 0 ? 'disabled' : ''}>← 上一章</button>
+            <button type="button" class="btn sm" data-act="novelNextCh" ${chIdx >= activeBook.chapters.length - 1 ? 'disabled' : ''}>下一章 →</button>
+            <button type="button" class="btn sm" data-act="novelFontDown" aria-label="縮小字體">A−</button>
+            <button type="button" class="btn sm" data-act="novelFontUp" aria-label="放大字體">A+</button>
+            <button type="button" class="btn primary sm" data-act="openNovelGrammarModal">＋ 記錄小說文法</button>
+          </div>
+
+          <p class="small muted mt-sm mb-0">點選文中任意英文單字即可立即查字典（優先查本機詞庫與快取，並提供劍橋英漢雙解連結），還可直接加入「小說單字」或選取整句加入「小說文法」。</p>
+        </section>
+
+        <section class="card">
+          <h2 style="margin-bottom:14px">${esc(chapter.title)}</h2>
+          <article class="article-body novel-body" style="font-size:${fontSize}px">
+            ${paras.map(p => `<p>${tokenizeNovelParagraph(p)}</p>`).join('') || '<p class="muted">本章無文字內容。</p>'}
+          </article>
+          <div class="row between mt-md">
+            <button type="button" class="btn" data-act="novelPrevCh" ${chIdx === 0 ? 'disabled' : ''}>← 上一章</button>
+            <span class="small muted">${chIdx + 1} / ${activeBook.chapters.length}</span>
+            <button type="button" class="btn primary" data-act="novelNextCh" ${chIdx >= activeBook.chapters.length - 1 ? 'disabled' : ''}>下一章 →</button>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  return `
+    <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/everyday-stories.jpg')">
+      <div class="eyebrow">NOVEL LIBRARY & DICTIONARY READER</div>
+      <h1>Novel 小說書庫與點字閱讀器</h1>
+      <p>匯入無 DRM 的 <strong>EPUB、PDF 或 TXT</strong> 英文小說，點任意單字即查解釋與劍橋雙解，一鍵收錄進「小說單字」與「小說文法」，自動連動詞庫、間隔複習與打怪副本！</p>
+      <div class="row">
+        <span class="tag ok">已收錄小說單字：${novelWords.length} 詞</span>
+        <span class="tag neutral">已收錄小說文法：${novelGrammar.length} 筆</span>
+        <span class="tag neutral">本機字典快取：${dictCount} 詞</span>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>1. 匯入英文小說（EPUB / PDF / TXT）</h2>
+        <p class="small muted">檔案僅在你的瀏覽器本機解析並存入 IndexedDB，不會上傳至任何伺服器。</p>
+        <div class="stack mt-sm">
+          <input type="file" id="novelFileInput" class="field" accept=".epub,.pdf,.txt,application/epub+zip,application/pdf,text/plain">
+          ${uiState.novelLoading ? `<div class="callout info mb-0">正在解析電子書章節，請稍候...</div>` : ''}
+          ${uiState.novelError ? `<div class="callout bad mb-0">${esc(uiState.novelError)}</div>` : ''}
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. 離線字典快取管理（選填）</h2>
+        <p class="small muted">查字順序：<strong>① ECU 709+ 累計詞庫</strong> → <strong>② 本機離線快取字典（目前 ${dictCount} 詞）</strong> → <strong>③ 線上英英字典（查過自動存本機離線）＋ 劍橋英漢雙解連結</strong>。</p>
+        <label class="small" for="offlineDictInput"><strong>匯入自備離線字典（CSV / JSON）</strong></label>
+        <div class="row mt-sm">
+          <input type="file" id="offlineDictInput" class="field" accept=".csv,.txt,.json">
+        </div>
+        <p class="small muted mt-sm mb-0">CSV 欄位格式：<code>單字,詞性,中文解釋,英英解釋,例句</code>（例如 ECDICT 或自編詞表）。</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="row between">
+        <h2>我的書架（${books.length} 本）</h2>
+        <div class="row">
+          <button type="button" class="btn sm" data-act="openNovelGrammarModal">＋ 手動新增小說文法</button>
+          <button type="button" class="btn sm" data-nav="vocab">查看小說單字 →</button>
+        </div>
+      </div>
+      ${books.length ? `
+        <div class="grid-2 mt-sm">
+          ${books.map(b => `
+            <div class="book-shelf-card">
+              <div>
+                <div class="row between">
+                  <span class="tag">${esc(b.format.toUpperCase())}</span>
+                  <span class="small muted">${b.chapters.length} 章 · 讀至第 ${(b.currentChapter || 0) + 1} 章</span>
+                </div>
+                <h3 class="mt-sm">${esc(b.title)}</h3>
+                <p class="small muted mb-0">${esc(b.author || '')}</p>
+              </div>
+              <div class="row between mt-md">
+                <button type="button" class="btn primary sm" data-open-book="${esc(b.id)}">開始閱讀 →</button>
+                <button type="button" class="btn danger sm" data-delete-book="${esc(b.id)}">移除</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : `
+        <div class="empty-box">
+          書架還是空的！從上方選擇一本 <code>.epub</code>、<code>.pdf</code> 或 <code>.txt</code> 英文小說即可開始閱讀並點字收集單字與文法。
+        </div>
+      `}
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="row between">
+          <h2>最近收錄的小說單字（${novelWords.length}）</h2>
+          <button type="button" class="btn sm" data-nav="vocab">前往詞庫</button>
+        </div>
+        ${novelWords.slice(0, 6).map(w => `
+          <div class="list-row row between">
+            <div>
+              <strong>${esc(w.word)}</strong> <span class="small muted">${esc(w.pos)}</span>
+              ${(w.categories || []).map(c => `<span class="tag neutral" style="margin-left:4px">${esc(c)}</span>`).join('')}
+              <div class="small muted mt-sm">${esc(w.zh || w.en)}</div>
+            </div>
+            <button type="button" class="btn sm" data-speak="${esc(w.word)}">🔊</button>
+          </div>
+        `).join('') || '<p class="small muted">尚未收錄小說單字。在閱讀小說時點選任何單字即可加入！</p>'}
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <h2>最近收錄的小說文法（${novelGrammar.length}）</h2>
+          <button type="button" class="btn sm" data-nav="grammar">前往 Grammar Lab</button>
+        </div>
+        ${novelGrammar.slice(0, 5).map(g => `
+          <div class="list-row">
+            <div class="row between">
+              <strong>${esc(g.title)}</strong>
+              <span class="tag neutral">${esc(g.bookTitle || '小說文法')}</span>
+            </div>
+            <div class="small muted mt-sm">${esc(g.rule)}</div>
+            <div class="word-example mt-sm">${esc(g.example)}</div>
+          </div>
+        `).join('') || '<p class="small muted">尚未收錄小說文法。閱讀小說時點「＋ 記錄小說文法」即可存入並連動至 Grammar Lab！</p>'}
+      </section>
+    </div>
+  `;
+}
+
+export function renderNovelLookupModal(data, contextSentence, bookTitle) {
+  return `
+    <div class="row between">
+      <div class="row">
+        <span class="tag">${esc(data.pos || '單字查詢')}</span>
+        <span class="tag neutral">${esc(data.source || '')}</span>
+      </div>
+      <button type="button" class="modal-close" data-act="closeNovelModal" aria-label="關閉">×</button>
+    </div>
+
+    <div class="row between mt-sm">
+      <div>
+        <h2 style="font-family:var(--font-serif);font-size:30px;margin:0">${esc(data.word)}</h2>
+        ${data.phonetic ? `<div class="small muted">${esc(data.phonetic)}</div>` : ''}
+      </div>
+      <div class="row">
+        <button type="button" class="btn sm" data-speak="${esc(data.word)}">🔊 發音</button>
+        <a class="btn sm" href="${esc(data.cambridgeUrl)}" target="_blank" rel="noopener noreferrer">劍橋英漢雙解 ↗</a>
+      </div>
+    </div>
+
+    ${data.en ? `<p class="word-en mt-sm" style="margin-bottom:4px">${esc(data.en)}</p>` : ''}
+    ${data.zh ? `<p class="word-zh" style="margin-bottom:8px">${esc(data.zh)}</p>` : ''}
+
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    <h3 style="margin-bottom:8px">加入「小說單字」與其他分類</h3>
+    <div class="stack">
+      <div class="row">
+        <input id="nwPos" class="field" placeholder="詞性 (如 v., adj.)" value="${esc(data.pos || '')}" style="width:120px">
+        <input id="nwZh" class="field" placeholder="繁體中文解釋（可參考劍橋填入）" value="${esc(data.zh || '')}" style="flex:1;min-width:160px">
+      </div>
+      <input id="nwEn" class="field" placeholder="英英解釋" value="${esc(data.en || '')}">
+      <input id="nwColl" class="field" placeholder="常見搭配詞（選填）" value="${esc(data.coll || '')}">
+      <textarea id="nwExample" class="field" style="min-height:68px" placeholder="小說原句例句">${esc(contextSentence || data.example || '')}</textarea>
+      <div>
+        <div class="small muted" style="margin-bottom:6px">同時加入分類標籤（小說單字必選，可複選其他類別）：</div>
+        <div class="row" style="gap:8px">
+          ${NOVEL_EXTRA_CATEGORIES.map(cat => `
+            <label class="small" style="display:inline-flex;align-items:center;gap:4px">
+              <input type="checkbox" name="nwCat" value="${esc(cat)}" ${cat === '小說單字' ? 'checked disabled' : ''}>
+              ${esc(cat)}
+            </label>
+          `).join('')}
+        </div>
+      </div>
+      <div class="row between mt-sm">
+        <button type="button" class="btn primary" data-act="saveNovelWord" data-word="${esc(data.word)}" data-book-title="${esc(bookTitle || '')}">＋ 儲存至詞庫（小說單字）</button>
+        <button type="button" class="btn" data-act="closeNovelModal">關閉</button>
+      </div>
+    </div>
+  `;
+}
+
+export function renderNovelGrammarModal(selectedSentence, bookTitle) {
+  return `
+    <div class="row between">
+      <div>
+        <div class="eyebrow">NOVEL GRAMMAR NOTE</div>
+        <h2 style="margin-bottom:0">新增小說文法筆記</h2>
+      </div>
+      <button type="button" class="modal-close" data-act="closeNovelModal" aria-label="關閉">×</button>
+    </div>
+    <p class="small muted mt-sm">儲存後將同步顯示於 <strong>Grammar Lab（小說文法分類）</strong>，方便複習與搜尋。</p>
+    <div class="stack mt-sm">
+      <input id="ngTitle" class="field" placeholder="文法主題（例如：倒裝句、分詞構句、假設語氣）">
+      <input id="ngRule" class="field" placeholder="核心規則簡述（例如：否定副詞置句首須倒裝）">
+      <textarea id="ngExample" class="field" placeholder="貼上小說裡的英文原句...">${esc(selectedSentence || '')}</textarea>
+      <input id="ngNote" class="field" placeholder="補充心得或中文翻譯（選填）">
+      <div class="row between mt-sm">
+        <button type="button" class="btn primary" data-act="saveNovelGrammar" data-book-title="${esc(bookTitle || '')}">儲存至 Grammar Lab</button>
+        <button type="button" class="btn" data-act="closeNovelModal">取消</button>
+      </div>
+    </div>
+  `;
+}
+
+export function renderGameArena(store, uiState) {
+  const profile = loadGameProfile();
+  const lvl = getLevelInfo(profile.xp);
+  const battle = uiState.battleSession;
+  const novelWordCount = store.getNovelWords().length;
+
+  if (battle) {
+    if (battle.finished) {
+      return `
+        <div class="quiz-box">
+          <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/game-arena.jpg')">
+            <div class="eyebrow">${battle.won ? 'VICTORY · 討伐成功' : 'DEFEAT · 暫時撤退'}</div>
+            <h1>${battle.won ? `🏆 擊敗了 ${esc(battle.monster.name)}！` : `🛡️ ${esc(battle.monster.name)} 逃走了，再接再厲！`}</h1>
+            <p>本場答對 <strong>${battle.correctCount} / ${battle.questions.length}</strong> 題 · 最高連擊 <strong>${battle.maxCombo}x</strong> · 獲得 <strong>+${battle.earnedXp} XP</strong> 與 <strong>+${battle.earnedGold} 金幣</strong>！</p>
+            ${battle.wrongWords.length ? `<div class="callout" style="color:#1e2621">本場答錯的單字（${esc([...new Set(battle.wrongWords)].join(', '))}）已自動標記「不熟」並加入 Review 間隔複習清單！</div>` : ''}
+            <div class="row mt-md">
+              <button type="button" class="btn primary" data-act="rematchBattle">再戰一場 →</button>
+              <button type="button" class="btn ghost" data-act="exitBattle">返回冒險大廳</button>
+              <button type="button" class="btn ghost" data-nav="review">前往複習錯詞</button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    const q = battle.questions[battle.index];
+    const monsterHpPct = Math.round((battle.monsterHp / battle.monster.maxHp) * 100);
+    const hearts = '❤️'.repeat(battle.playerHp) + '🖤'.repeat(Math.max(0, battle.playerMaxHp - battle.playerHp));
+    const isCorrect = battle.graded && battle.selected === q.answer;
+
+    return `
+      <div class="quiz-box">
+        <section class="battle-stage ${battle.lastHitType}" style="--hero-img:url('./assets/posters/game-arena.jpg')">
+          <div class="row between">
+            <span class="tag ok">勇者 Lv.${lvl.level} · ${hearts}</span>
+            <div class="row">
+              ${battle.combo >= 2 ? `<span class="tag warn">🔥 ${battle.combo}x COMBO</span>` : ''}
+              <span class="tag neutral">第 ${battle.index + 1} / ${battle.questions.length} 回合</span>
+            </div>
+          </div>
+
+          <div class="monster-hud mt-md">
+            <div class="monster-avatar">${battle.monster.emoji}</div>
+            <div style="flex:1;min-width:180px">
+              <div class="row between">
+                <strong style="font-size:18px;color:#fff">${esc(battle.monster.name)} <span style="font-weight:400;opacity:.8;font-size:13px">${esc(battle.monster.enName)}</span></strong>
+                <span style="color:#f5d89a;font-weight:700">HP ${battle.monsterHp} / ${battle.monster.maxHp}</span>
+              </div>
+              <div class="hp-track mt-sm"><div class="hp-fill" style="width:${monsterHpPct}%"></div></div>
+              <div class="battle-log mt-sm">${esc(battle.lastEvent)}</div>
+            </div>
+          </div>
+        </section>
+
+        ${battle.notice ? `<div class="callout info">${esc(battle.notice)}</div>` : ''}
+
+        <section class="card">
+          <div class="row between">
+            <span class="tag">${esc(q.type || '挑戰')}</span>
+            ${q.sourceLabel ? `<span class="tag neutral">${esc(q.sourceLabel)}</span>` : ''}
+          </div>
+          <p class="quiz-question">${esc(q.q)}</p>
+
+          <div role="radiogroup" aria-label="戰鬥作答選項">
+            ${q.options.map((opt, idx) => {
+              let cls = '';
+              const isChosen = !battle.graded && idx === battle.selected;
+              if (battle.graded) {
+                if (idx === q.answer) cls = 'good';
+                else if (idx === battle.selected) cls = 'bad';
+              } else if (isChosen) {
+                cls = 'chosen';
+              }
+              return `<button type="button" role="radio" aria-checked="${idx === battle.selected ? 'true' : 'false'}" class="quiz-option ${cls}" data-battle-option="${idx}" ${battle.graded ? 'disabled' : ''}>
+                <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
+                <span>${esc(opt)}</span>
+                ${isChosen ? '<span class="quiz-option-check">✓ 鎖定</span>' : ''}
+              </button>`;
+            }).join('')}
+          </div>
+
+          ${battle.graded ? `
+            <div class="callout ${isCorrect ? 'ok' : 'bad'} mt-md">
+              <strong>${isCorrect ? '⚔️ 攻擊命中！' : `🛡️ 格擋失敗（正解：${String.fromCharCode(65 + q.answer)}）`}</strong>
+              <p class="mt-sm mb-0" style="white-space:pre-line">${esc(q.explain)}</p>
+            </div>
+            <div class="row between mt-md">
+              <button type="button" class="btn primary" data-act="battleNext">${battle.monsterHp <= 0 || battle.playerHp <= 0 || battle.index + 1 >= battle.questions.length ? '結算戰利品 →' : '下一回合 →'}</button>
+              <button type="button" class="btn" data-act="exitBattle">撤退</button>
+            </div>
+          ` : `
+            <div class="row between mt-md">
+              <button type="button" class="btn primary" data-act="battleAttack" ${battle.selected === null ? 'disabled' : ''}>⚔️ 發動攻擊！</button>
+              <button type="button" class="btn" data-act="exitBattle">離開副本</button>
+            </div>
+          `}
+        </section>
+      </div>
+    `;
+  }
+
+  return `
+    <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/game-arena.jpg')">
+      <div class="eyebrow">GAME ARENA · RPG STUDY DUNGEON</div>
+      <h1>冒險打怪學習區</h1>
+      <p>直接連動你現有的 <strong>21 篇劇集外刊、709+ 單字與小說單字</strong>！答對發動連擊與暴擊討伐怪物，答錯自動送進 Review 複習清單，邊玩邊把英文刻進腦裡。</p>
+      <div class="row">
+        <span class="tag ok">勇者 Lv.${lvl.level}</span>
+        <span class="tag warn">XP ${profile.xp} / ${lvl.nextLevelXp}</span>
+        <span class="tag neutral">🪙 ${profile.gold} 金幣</span>
+        <span class="tag neutral">🏆 討伐 ${profile.defeatedCount} 隻 · 最高連擊 ${profile.bestCombo}x</span>
+      </div>
+      <div class="reading-progress mt-sm" style="max-width:340px;background:rgba(255,255,255,0.2)"><span style="width:${lvl.pct}%;background:#e8c77b"></span></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>步驟一：選擇副本教材</h2>
+        <div class="stack mt-sm">
+          ${DUNGEONS.map(d => `
+            <button type="button" class="quiz-option ${uiState.gameDungeon === d.id ? 'chosen' : ''}" data-select-dungeon="${esc(d.id)}" style="margin:0">
+              <div>
+                <strong>${esc(d.label)}</strong>
+                ${d.id === 'novel' ? `<span class="tag neutral" style="margin-left:6px">${novelWordCount} 小說詞</span>` : ''}
+                <div class="small muted mt-sm">${esc(d.desc)}</div>
+              </div>
+              ${uiState.gameDungeon === d.id ? '<span class="quiz-option-check">✓</span>' : ''}
+            </button>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>步驟二：選擇討伐怪物</h2>
+        <div class="stack mt-sm">
+          ${MONSTERS.map(m => `
+            <button type="button" class="quiz-option ${uiState.gameMonster === m.id ? 'chosen' : ''}" data-select-monster="${esc(m.id)}" style="margin:0">
+              <span style="font-size:26px;line-height:1">${m.emoji}</span>
+              <div>
+                <strong>Lv.${m.level} ${esc(m.name)}</strong> <span class="small muted">${esc(m.enName)}</span>
+                <div class="small muted">${m.questions} 回合 · HP ${m.maxHp} · 獎勵 +${m.xpReward} XP / +${m.goldReward} 金幣</div>
+              </div>
+              ${uiState.gameMonster === m.id ? '<span class="quiz-option-check">✓</span>' : ''}
+            </button>
+          `).join('')}
+        </div>
+        <button type="button" class="btn primary mt-md" style="width:100%;padding:12px" data-act="startBattle">⚔️ 進入副本開始打怪！</button>
+      </section>
+    </div>
+
+    ${profile.recentBattles.length ? `
+      <section class="card">
+        <h2>近期討伐戰績</h2>
+        ${profile.recentBattles.map(b => `
+          <div class="list-row row between small">
+            <div>
+              <span class="tag ${b.won ? 'ok' : 'bad'}">${b.won ? '🏆 勝利' : '🛡️ 撤退'}</span>
+              <strong style="margin-left:6px">${esc(b.monster)}</strong>
+              <span class="muted">· 答對 ${esc(b.score)} · +${b.xp} XP</span>
+            </div>
+            <span class="muted">${esc(b.date)}</span>
+          </div>
+        `).join('')}
+      </section>
+    ` : ''}
+  `;
+}

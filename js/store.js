@@ -1,10 +1,10 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261210-ux2';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261210-v3';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
   normalizeWordKey,
   previewCurriculumImport
-} from './schema.js?v=20261210-ux2';
+} from './schema.js?v=20261210-v3';
 
 export const CURRICULUM_KEY = 'ecu_curriculum_v2';
 export const PROGRESS_KEY = 'ecu_progress_v2';
@@ -44,6 +44,8 @@ export function createInitialProgress() {
       }
     },
     attempts: [],
+    novelWords: [],
+    novelGrammar: [],
     unverifiedNotes: [
       {
         id: 'baseline-ep01-q1',
@@ -114,6 +116,8 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       ...(progress.settings || {})
     };
     progress.reading = progress.reading || {};
+    progress.novelWords = Array.isArray(progress.novelWords) ? progress.novelWords : [];
+    progress.novelGrammar = Array.isArray(progress.novelGrammar) ? progress.novelGrammar : [];
     progress.unverifiedNotes = Array.isArray(progress.unverifiedNotes)
       ? progress.unverifiedNotes
       : createInitialProgress().unverifiedNotes;
@@ -376,7 +380,114 @@ export function createStore(storageAdapter = getDefaultStorage()) {
           }
         }
       }
+
+      // Merge user-collected Novel Words (小說單字) into the unified master vocabulary bank
+      for (const nw of progress.novelWords || []) {
+        const key = normalizeWordKey(nw.word);
+        if (!key) continue;
+        const cats = Array.isArray(nw.categories) && nw.categories.length ? nw.categories : ['小說單字'];
+        const sourceRef = {
+          lessonId: 'novel-vocab',
+          kind: 'novel',
+          label: nw.bookTitle ? `小說｜${nw.bookTitle}` : '小說單字',
+          title: nw.bookTitle || '小說閱讀收集'
+        };
+        if (!map.has(key)) {
+          map.set(key, {
+            id: `w:${key}`,
+            word: nw.word,
+            key,
+            pos: nw.pos || 'n./v.',
+            en: nw.en || '',
+            zh: nw.zh || '',
+            coll: nw.coll || '',
+            example: nw.example || '',
+            forms: [],
+            isNovel: true,
+            categories: [...new Set(['小說單字', ...cats])],
+            sources: [sourceRef],
+            examples: nw.example ? [{ text: nw.example, source: sourceRef.label }] : [],
+            state: this.getWordState(key)
+          });
+        } else {
+          const entry = map.get(key);
+          entry.isNovel = true;
+          entry.categories = [...new Set([...(entry.categories || []), '小說單字', ...cats])];
+          if (!entry.sources.some(s => s.label === sourceRef.label)) {
+            entry.sources.push(sourceRef);
+          }
+          if (nw.example && !entry.examples.some(e => e.text === nw.example)) {
+            entry.examples.push({ text: nw.example, source: sourceRef.label });
+          }
+          if (nw.zh && !entry.zh) entry.zh = nw.zh;
+          if (nw.en && !entry.en) entry.en = nw.en;
+        }
+      }
+
       return [...map.values()];
+    },
+    getNovelWords() {
+      return progress.novelWords || [];
+    },
+    addNovelWord({ word, pos = '', en = '', zh = '', coll = '', example = '', bookTitle = '', categories = ['小說單字'] }) {
+      const cleanWord = String(word || '').trim();
+      const key = normalizeWordKey(cleanWord);
+      if (!key) return { ok: false, error: '請輸入單字' };
+      const cleanCats = [...new Set(['小說單字', ...(Array.isArray(categories) ? categories : []).filter(Boolean)])];
+      const existingIdx = progress.novelWords.findIndex(w => normalizeWordKey(w.word) === key);
+      const item = {
+        id: `nw:${key}`,
+        word: cleanWord,
+        pos: String(pos).trim(),
+        en: String(en).trim(),
+        zh: String(zh).trim(),
+        coll: String(coll).trim(),
+        example: String(example).trim(),
+        bookTitle: String(bookTitle).trim(),
+        categories: cleanCats,
+        savedAt: new Date().toISOString()
+      };
+      if (existingIdx >= 0) {
+        progress.novelWords[existingIdx] = {
+          ...progress.novelWords[existingIdx],
+          ...item,
+          categories: [...new Set([...(progress.novelWords[existingIdx].categories || []), ...cleanCats])]
+        };
+      } else {
+        progress.novelWords.unshift(item);
+      }
+      this.markWordSeen(key);
+      saveProgress();
+      return { ok: true, item };
+    },
+    removeNovelWord(word) {
+      const key = normalizeWordKey(word);
+      progress.novelWords = (progress.novelWords || []).filter(w => normalizeWordKey(w.word) !== key);
+      saveProgress();
+    },
+    getNovelGrammar() {
+      return progress.novelGrammar || [];
+    },
+    addNovelGrammar({ title, rule, example, note = '', bookTitle = '' }) {
+      const cleanTitle = String(title || '').trim();
+      const cleanExample = String(example || '').trim();
+      if (!cleanTitle || !cleanExample) return { ok: false, error: '請填寫文法標題與小說例句' };
+      const item = {
+        id: `ng_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        title: cleanTitle,
+        rule: String(rule || '').trim() || '小說語境句型筆記',
+        example: cleanExample,
+        note: String(note || '').trim(),
+        bookTitle: String(bookTitle || '').trim(),
+        savedAt: new Date().toISOString()
+      };
+      progress.novelGrammar.unshift(item);
+      saveProgress();
+      return { ok: true, item };
+    },
+    removeNovelGrammar(id) {
+      progress.novelGrammar = (progress.novelGrammar || []).filter(g => g.id !== id);
+      saveProgress();
     },
     getDueWords(now = Date.now()) {
       return this.getMasterVocabulary().filter(v => v.state.seen && v.state.dueAt <= now);

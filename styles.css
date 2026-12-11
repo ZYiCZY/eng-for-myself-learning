@@ -1250,3 +1250,143 @@ dialog.schema-modal {
   overflow-y: auto;
 }
 
+/* Series Poster & Hero Cover Art */
+.hero-poster {
+  background-image: linear-gradient(100deg, rgba(16, 44, 34, 0.93) 0%, rgba(16, 44, 34, 0.78) 56%, rgba(16, 44, 34, 0.56) 100%), var(--hero-img);
+  background-size: cover;
+  background-position: center;
+}
+
+.series-poster-block {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  margin-top: 12px;
+}
+
+.series-poster-banner {
+  position: relative;
+  height: 112px;
+  background-image: linear-gradient(95deg, rgba(15, 42, 33, 0.88) 0%, rgba(15, 42, 33, 0.45) 65%, rgba(15, 42, 33, 0.25) 100%), var(--poster-img);
+  background-size: cover;
+  background-position: center;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #ffffff;
+}
+
+.series-poster-banner .eyebrow {
+  color: #d6e6dc;
+  margin-bottom: 2px;
+}
+
+.series-poster-banner h3 {
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  margin: 0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.series-poster-body {
+  padding: 12px 14px;
+}
+
+/* Novel Reader */
+.novel-word {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0 1px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.novel-word:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.book-shelf-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Game Arena RPG Battle Stage */
+.battle-stage {
+  background-image: linear-gradient(125deg, rgba(14, 37, 29, 0.92) 0%, rgba(14, 37, 29, 0.72) 100%), var(--hero-img);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #235442;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  color: #ffffff;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.battle-stage.hit {
+  box-shadow: 0 0 0 3px rgba(126, 194, 160, 0.55);
+}
+
+.battle-stage.crit {
+  box-shadow: 0 0 0 4px rgba(232, 199, 123, 0.8);
+}
+
+.battle-stage.hurt {
+  box-shadow: 0 0 0 4px rgba(227, 134, 124, 0.75);
+}
+
+.monster-hud {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.monster-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  flex: none;
+}
+
+.hp-track {
+  height: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d95d4c, #e8b054);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.battle-log {
+  font-size: 13.5px;
+  color: #e6efe9;
+  background: rgba(0, 0, 0, 0.28);
+  padding: 7px 11px;
+  border-radius: 8px;
+}
+
+

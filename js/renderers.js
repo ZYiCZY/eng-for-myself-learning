@@ -1,5 +1,6 @@
-import { LEVEL_LABELS } from './store.js?v=20261210-ux2';
-import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261210-ux2';
+import { LEVEL_LABELS } from './store.js?v=20261210-v3';
+import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261210-v3';
+import { getPosterForSeries } from './extra-views.js?v=20261210-v3';
 
 export const esc = s =>
   String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -14,12 +15,14 @@ export const NAV_ITEMS = [
   { id: 'home', label: '首頁總覽', mobile: true, short: '首頁' },
   { id: 'cinema', label: 'Cinema 劇集閱讀', mobile: true, short: '劇集' },
   { id: 'press', label: 'Press 外刊閱讀', mobile: false, short: '外刊' },
-  { id: 'vocab', label: 'Vocabulary 詞庫', mobile: true, short: '詞庫' },
+  { id: 'novels', label: 'Novel 小說書庫', mobile: true, short: '小說' },
+  { id: 'game', label: 'Game Arena 打怪', mobile: true, short: '打怪' },
+  { id: 'vocab', label: 'Vocabulary 詞庫', mobile: false, short: '詞庫' },
   { id: 'grammar', label: 'Grammar Lab', mobile: false, short: '文法' },
   { id: 'exam', label: 'Exam Centre', mobile: true, short: '測驗' },
   { id: 'review', label: 'Review 間隔複習', mobile: false, short: '複習' },
   { id: 'analytics', label: 'Analytics 分析', mobile: false, short: '分析' },
-  { id: 'data', label: '資料與匯入', mobile: true, short: '匯入' }
+  { id: 'data', label: '資料與匯入', mobile: false, short: '匯入' }
 ];
 
 // LAB is stored as cinema for Schema v2.0 compatibility, but belongs in Press.
@@ -91,15 +94,16 @@ export function renderHome(store, uiState = {}) {
   const filteredLessons = curriculum.lessons.filter(l => (track === 'all' || (l.tracks || []).includes(track)) && (topic === 'all' || (l.topics || []).includes(topic)));
 
   return `
-    <section class="hero-card">
+    <section class="hero-card hero-poster" style="--hero-img:url('${esc(getPosterForSeries(active.series, isPressReading(active)))}')">
       <div class="hero-watermark">${esc((active.episode || '01').replace(/[^\d]/g, '') || '01')}</div>
       <div class="eyebrow">${esc(active.series || 'ENGLISH CINEMATIC UNIVERSE')} · ${esc(active.episode || active.id)}</div>
       <h1>${esc(active.title)}</h1>
-      <p>以劇集與外刊語境累積高頻字彙、片語與文法，搭配單題即時解析與間隔複習。教材庫與個人紀錄完全分離，零外部 AI 金鑰依賴。</p>
+      <p>以劇集、外刊與英文小說語境累積高頻字彙、片語與文法，搭配單題解析、間隔複習與 RPG 冒險打怪副本。教材庫與個人紀錄完全分離。</p>
       <div class="row">
         <button type="button" class="btn primary" data-open-lesson="${esc(active.id)}" data-target-view="${isPressReading(active) ? 'press' : 'cinema'}">繼續閱讀 ${esc(active.episode || '')} →</button>
-        <button type="button" class="btn ghost" data-nav="exam">進入 Exam Centre</button>
-        <button type="button" class="btn ghost" data-nav="data">匯入新集數 / 題目</button>
+        <button type="button" class="btn ghost" data-nav="game">⚔️ 冒險打怪區</button>
+        <button type="button" class="btn ghost" data-nav="novels">📚 小說書庫</button>
+        <button type="button" class="btn ghost" data-nav="exam">Exam Centre</button>
       </div>
     </section>
 
@@ -352,18 +356,22 @@ export function renderCinema(store, uiState) {
   return `
     <div class="card">
       <div class="row between">
-        <div class="row">
-          <strong class="small">依系列選擇教材：</strong>
-          ${[...new Set(lessons.map(l => l.series || '獨立閱讀'))].map(series => `
-            <div class="mt-sm" style="width:100%">
-              <div class="small muted" style="margin-bottom:6px"><strong>${esc(series)}</strong></div>
-              <div class="row" style="flex-wrap:wrap;gap:6px">
-                ${lessons.filter(l => (l.series || '獨立閱讀') === series).sort(byEpisode).map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="cinema">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
-              </div>
-            </div>`).join('')}
-        </div>
+        <strong class="small">依系列選擇劇集（共 ${lessons.length} 集）</strong>
         <button type="button" class="btn sm" data-nav="data">+ 匯入新集數</button>
       </div>
+      ${[...new Set(lessons.map(l => l.series || '獨立閱讀'))].map(series => {
+        const items = lessons.filter(l => (l.series || '獨立閱讀') === series).sort(byEpisode);
+        return `
+          <div class="series-poster-block">
+            <div class="series-poster-banner" style="--poster-img:url('${esc(getPosterForSeries(series, false))}')">
+              <div class="eyebrow">CINEMA SERIES · ${items.length} EPISODES</div>
+              <h3>${esc(series)}</h3>
+            </div>
+            <div class="series-poster-body row" style="flex-wrap:wrap;gap:6px">
+              ${items.map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="cinema">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
+            </div>
+          </div>`;
+      }).join('')}
     </div>
     ${renderReadingWorkspace(store, active, uiState)}
   `;
@@ -388,17 +396,23 @@ export function renderPress(store, uiState) {
   return `
     <div class="card">
       <div class="row between">
-        <div class="row">
-          <strong class="small">獨立閱讀教材（${pressLessons.length}）：</strong>
-          ${[['PRESS｜真實來源改寫',pressLessons.filter(l => !isLabReading(l))],['LAB｜自編仿外刊',pressLessons.filter(isLabReading)]].map(([label,items]) => items.length ? `
-            <div class="mt-sm" style="width:100%">
+        <strong class="small">獨立閱讀與外刊教材（共 ${pressLessons.length} 篇）</strong>
+        <button type="button" class="btn sm" data-nav="data">+ 匯入外刊</button>
+      </div>
+      <div class="series-poster-block">
+        <div class="series-poster-banner" style="--poster-img:url('./assets/posters/press-editorial.jpg')">
+          <div class="eyebrow">GLOBAL PRESS & EDITORIAL LAB</div>
+          <h3>真實外刊改寫與自編仿外刊</h3>
+        </div>
+        <div class="series-poster-body stack">
+          ${[['PRESS｜真實來源改寫', pressLessons.filter(l => !isLabReading(l))], ['LAB｜自編仿外刊', pressLessons.filter(isLabReading)]].map(([label, items]) => items.length ? `
+            <div>
               <div class="small muted" style="margin-bottom:6px"><strong>${esc(label)}（${items.length}）</strong></div>
               <div class="row" style="flex-wrap:wrap;gap:6px">
                 ${items.sort(byEpisode).map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="press">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
               </div>
             </div>` : '').join('')}
         </div>
-        <button type="button" class="btn sm" data-nav="data">+ 匯入外刊</button>
       </div>
     </div>
     ${renderReadingWorkspace(store, active, uiState)}
@@ -412,7 +426,12 @@ export function renderVocab(store, uiState) {
   const q = uiState.vocabSearch.trim().toLowerCase();
 
   const filtered = master.filter(v => {
-    if (uiState.vocabSource !== 'all' && !v.sources.some(s => s.lessonId === uiState.vocabSource)) {
+    if (uiState.vocabSource === 'novel-vocab') {
+      if (!v.isNovel) return false;
+    } else if (uiState.vocabSource.startsWith('cat:')) {
+      const targetCat = uiState.vocabSource.slice(4);
+      if (!(v.categories || []).includes(targetCat)) return false;
+    } else if (uiState.vocabSource !== 'all' && !v.sources.some(s => s.lessonId === uiState.vocabSource)) {
       return false;
     }
     if (uiState.vocabFilter === 'new' && v.state.seen) return false;
@@ -420,12 +439,13 @@ export function renderVocab(store, uiState) {
     if (uiState.vocabFilter === 'due' && !(v.state.seen && v.state.dueAt <= now)) return false;
     if (uiState.vocabFilter === 'mastered' && !(v.state.seen && v.state.level === 3)) return false;
     if (q) {
-      const hay = [v.word, v.en, v.zh, v.coll, ...(v.forms || [])].join(' ').toLowerCase();
+      const hay = [v.word, v.en, v.zh, v.coll, ...(v.forms || []), ...(v.categories || [])].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
+  const novelCount = master.filter(v => v.isNovel).length;
   const vocabLimit = uiState.vocabLimit || 40;
   const visibleVocab = filtered.slice(0, vocabLimit);
   const remainingVocab = Math.max(0, filtered.length - visibleVocab.length);
@@ -435,14 +455,14 @@ export function renderVocab(store, uiState) {
       <div class="row between">
         <div>
           <div class="eyebrow">CUMULATIVE VOCABULARY BANK</div>
-          <h1>累計詞庫（跨集自動去重）</h1>
-          <p class="small muted mb-0">以單字原型（lemma）跨集去重，保留所有出現來源與統一的間隔複習熟練度。英英解釋優先。</p>
+          <h1>累計詞庫（跨集自動去重 · 含小說單字）</h1>
+          <p class="small muted mb-0">以單字原型（lemma）跨集去重，保留所有劇集、外刊與小說來源標籤與統一的間隔複習熟練度。</p>
         </div>
         <button type="button" class="btn sm ${uiState.vocabMask ? 'selected' : ''}" data-act="toggleVocabMask">${uiState.vocabMask ? '遮蔽釋義：開（自測模式）' : '遮蔽釋義：關'}</button>
       </div>
 
       <div class="row mt-md">
-        <input id="vocabSearchInput" class="field" placeholder="搜尋單字、英英、中文、搭配詞..." value="${esc(uiState.vocabSearch)}" style="flex:1;min-width:200px">
+        <input id="vocabSearchInput" class="field" placeholder="搜尋單字、英英、中文、搭配詞或分類..." value="${esc(uiState.vocabSearch)}" style="flex:1;min-width:200px">
         <select id="vocabFilterSelect" class="field" aria-label="熟練度篩選">
           <option value="all" ${uiState.vocabFilter === 'all' ? 'selected' : ''}>全部狀態 (${master.length})</option>
           <option value="new" ${uiState.vocabFilter === 'new' ? 'selected' : ''}>未評定</option>
@@ -450,8 +470,9 @@ export function renderVocab(store, uiState) {
           <option value="due" ${uiState.vocabFilter === 'due' ? 'selected' : ''}>今日待複習</option>
           <option value="mastered" ${uiState.vocabFilter === 'mastered' ? 'selected' : ''}>會使用</option>
         </select>
-        <select id="vocabSourceSelect" class="field" aria-label="來源篩選">
-          <option value="all" ${uiState.vocabSource === 'all' ? 'selected' : ''}>全部來源</option>
+        <select id="vocabSourceSelect" class="field" aria-label="來源與分類篩選">
+          <option value="all" ${uiState.vocabSource === 'all' ? 'selected' : ''}>全部來源與分類</option>
+          <option value="novel-vocab" ${uiState.vocabSource === 'novel-vocab' ? 'selected' : ''}>📚 小說單字（${novelCount} 詞）</option>
           ${lessons.map(l => `<option value="${esc(l.id)}" ${uiState.vocabSource === l.id ? 'selected' : ''}>${esc(l.episode || l.id)} · ${esc(l.title)}</option>`).join('')}
         </select>
         <span class="small muted">顯示 ${visibleVocab.length} / ${filtered.length} 詞</span>
@@ -475,7 +496,8 @@ export function renderVocab(store, uiState) {
             </div>
 
             <div class="row">
-              ${v.sources.map(s => `<span class="tag neutral">${esc(s.label)}</span>`).join('')}
+              ${v.sources.map(s => `<span class="tag ${s.kind === 'novel' ? 'warn' : 'neutral'}">${esc(s.label)}</span>`).join('')}
+              ${(v.categories || []).filter(c => c !== '小說單字').map(c => `<span class="tag">${esc(c)}</span>`).join('')}
               <button type="button" class="btn sm" data-speak="${esc(v.word)}">🔊 發音</button>
               ${uiState.vocabMask ? `<button type="button" class="btn sm" data-reveal-word="${esc(v.key)}">${revealed ? '隱藏釋義' : '翻開釋義'}</button>` : ''}
             </div>
@@ -506,18 +528,28 @@ export function renderVocab(store, uiState) {
 
 export function renderGrammar(store, uiState) {
   const lessons = store.getCurriculum().lessons;
-  const targetLessons = uiState.grammarSource === 'all'
-    ? lessons
-    : lessons.filter(l => l.id === uiState.grammarSource);
+  const novelGrammar = store.getNovelGrammar();
+  const isNovelOnly = uiState.grammarSource === 'novel-grammar';
+  const targetLessons = isNovelOnly
+    ? []
+    : (uiState.grammarSource === 'all' ? lessons : lessons.filter(l => l.id === uiState.grammarSource));
 
   const q = (uiState.grammarSearch || '').trim().toLowerCase();
 
-  const grammarItems = targetLessons
-    .flatMap(l => (l.grammar || []).map(g => ({ lesson: l, g })))
-    .filter(({ lesson, g }) => {
-      if (!q) return true;
-      return [g.title, g.rule, g.example, g.note, lesson.episode, lesson.title].join(' ').toLowerCase().includes(q);
-    });
+  const novelGrammarItems = (uiState.grammarSource === 'all' || isNovelOnly)
+    ? novelGrammar.map(g => ({
+        lesson: { id: 'novel-grammar', episode: g.bookTitle ? `小說｜${g.bookTitle}` : '小說文法', title: g.bookTitle || '小說文法', isNovel: true },
+        g
+      }))
+    : [];
+
+  const grammarItems = [
+    ...novelGrammarItems,
+    ...targetLessons.flatMap(l => (l.grammar || []).map(g => ({ lesson: l, g })))
+  ].filter(({ lesson, g }) => {
+    if (!q) return true;
+    return [g.title, g.rule, g.example, g.note, lesson.episode, lesson.title].join(' ').toLowerCase().includes(q);
+  });
 
   // Deduplicate / collapse repeated collocations across episodes into cross-references
   const phraseMap = new Map();
@@ -569,7 +601,8 @@ export function renderGrammar(store, uiState) {
       <div class="row mt-md">
         <input id="grammarSearchInput" class="field" placeholder="搜尋文法主題、規則、片語、中文或例句..." value="${esc(uiState.grammarSearch || '')}" style="flex:1;min-width:200px">
         <select id="grammarSourceSelect" class="field" aria-label="篩選單元">
-          <option value="all" ${uiState.grammarSource === 'all' ? 'selected' : ''}>全部單元（${lessons.length} 篇）</option>
+          <option value="all" ${uiState.grammarSource === 'all' ? 'selected' : ''}>全部單元（${lessons.length} 篇＋小說文法 ${novelGrammar.length} 筆）</option>
+          <option value="novel-grammar" ${uiState.grammarSource === 'novel-grammar' ? 'selected' : ''}>📚 小說文法（${novelGrammar.length} 筆）</option>
           ${lessons.map(l => `<option value="${esc(l.id)}" ${uiState.grammarSource === l.id ? 'selected' : ''}>${esc(l.episode || l.id)} · ${esc(l.title)}</option>`).join('')}
         </select>
       </div>

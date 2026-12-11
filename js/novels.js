@@ -1,0 +1,394 @@
+const DB_NAME = 'ecu_novels_db_v1';
+const DB_VERSION = 1;
+const STORE_BOOKS = 'books';
+const STORE_DICT = 'dictCache';
+
+export const NOVEL_EXTRA_CATEGORIES = ['小說單字', '日常口語', 'TOEIC', 'IELTS', 'TOEFL', '文學表達'];
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined') {
+      reject(new Error('此瀏覽器不支援 IndexedDB 本機書庫儲存。'));
+      return;
+    }
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_BOOKS)) {
+        db.createObjectStore(STORE_BOOKS, { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains(STORE_DICT)) {
+        db.createObjectStore(STORE_DICT, { keyPath: 'word' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error('開啟本機書庫失敗'));
+  });
+}
+
+function txRun(storeName, mode, fn) {
+  return openDB().then(
+    db =>
+      new Promise((resolve, reject) => {
+        const tx = db.transaction(storeName, mode);
+        const st = tx.objectStore(storeName);
+        const req = fn(st);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      })
+  );
+}
+
+export async function listBooks() {
+  try {
+    const all = await txRun(STORE_BOOKS, 'readonly', st => st.getAll());
+    return (all || []).sort((a, b) => String(b.addedAt || '').localeCompare(String(a.addedAt || '')));
+  } catch {
+    return [];
+  }
+}
+
+export async function saveBook(book) {
+  await txRun(STORE_BOOKS, 'readwrite', st => st.put(book));
+  return book;
+}
+
+export async function deleteBook(id) {
+  await txRun(STORE_BOOKS, 'readwrite', st => st.delete(id));
+}
+
+export async function getDictCacheCount() {
+  try {
+    return (await txRun(STORE_DICT, 'readonly', st => st.count())) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+export async function getCachedDictWord(word) {
+  const key = String(word || '').trim().toLowerCase();
+  if (!key) return null;
+  try {
+    return (await txRun(STORE_DICT, 'readonly', st => st.get(key))) || null;
+  } catch {
+    return null;
+  }
+}
+
+export async function putCachedDictWord(entry) {
+  const key = String(entry?.word || '').trim().toLowerCase();
+  if (!key) return;
+  try {
+    await txRun(STORE_DICT, 'readwrite', st =>
+      st.put({ ...entry, word: key, cachedAt: new Date().toISOString() })
+    );
+  } catch {
+    // ignore cache write failure
+  }
+}
+
+export async function importOfflineDictionaryFile(file) {
+  const text = await file.text();
+  const entries = [];
+  if (file.name.toLowerCase().endsWith('.json')) {
+    const data = JSON.parse(text);
+    const list = Array.isArray(data) ? data : Object.values(data || {});
+    for (const item of list) {
+      const w = String(item.word || '').trim().toLowerCase();
+      if (!w) continue;
+      entries.push({
+        word: w,
+        pos: String(item.pos || '').trim(),
+        en: String(item.en || item.definition || '').trim(),
+        zh: String(item.zh || item.translation || item.meaning || '').trim(),
+        example: String(item.example || '').trim(),
+        source: '離線字典檔'
+      });
+    }
+  } else {
+    // CSV / TSV: word,pos,zh,en (or word,zh)
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    for (let i = 0; i < lines.length; i++) {
+      const cols = parseSimpleCsvLine(lines[i]);
+      if (cols.length < 2) continue;
+      const w = cols[0].trim().toLowerCase();
+      if (!w || w === 'word' || w === '單字') continue;
+      const isThreePlus = cols.length >= 3;
+      entries.push({
+        word: w,
+        pos: isThreePlus ? cols[1].trim() : '',
+        zh: isThreePlus ? cols[2].trim() : cols[1].trim(),
+        en: cols[3] ? cols[3].trim() : '',
+        example: cols[4] ? cols[4].trim() : '',
+        source: '離線字典檔'
+      });
+    }
+  }
+
+  if (!entries.length) {
+    throw new Error('找不到可匯入的字典詞條（支援 CSV: 單字,詞性,中文,英英 或 JSON）。');
+  }
+
+  const db = await openDB();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_DICT, 'readwrite');
+    const st = tx.objectStore(STORE_DICT);
+    const now = new Date().toISOString();
+    for (const e of entries) {
+      st.put({ ...e, cachedAt: now });
+    }
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+
+  return entries.length;
+}
+
+function parseSimpleCsvLine(line) {
+  const out = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      out.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+function cleanHtmlToParagraphs(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('script, style, nav, svg').forEach(el => el.remove());
+  const blocks = [...doc.querySelectorAll('h1, h2, h3, h4, p, li, blockquote')];
+  const paras = blocks
+    .map(el => (el.textContent || '').replace(/\s+/g, ' ').trim())
+    .filter(t => t.length > 0);
+  if (paras.length) return paras.join('\n\n');
+  return (doc.body?.textContent || '').replace(/\s+\n/g, '\n').trim();
+}
+
+export async function parseNovelFile(file) {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  const baseTitle = file.name.replace(/\.[^.]+$/, '');
+
+  if (ext === 'txt') {
+    const raw = await file.text();
+    const parts = raw.split(/\n{3,}|(?=^Chapter\s+\d+)/gim).map(s => s.trim()).filter(Boolean);
+    const chapters = parts.length
+      ? parts.map((text, idx) => ({ title: `Section ${idx + 1}`, text }))
+      : [{ title: 'Full Text', text: raw.trim() }];
+    return {
+      id: `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      title: baseTitle,
+      author: 'TXT 匯入',
+      format: 'txt',
+      chapters,
+      currentChapter: 0,
+      fontSize: 18,
+      addedAt: new Date().toISOString()
+    };
+  }
+
+  if (ext === 'epub') {
+    const { default: JSZip } = await import('https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm');
+    const zip = await JSZip.loadAsync(await file.arrayBuffer());
+
+    const containerFile = zip.file('META-INF/container.xml');
+    if (!containerFile) throw new Error('無效的 EPUB 檔案（缺少 container.xml）。');
+    const containerXml = new DOMParser().parseFromString(await containerFile.async('text'), 'application/xml');
+    const opfPath = containerXml.querySelector('rootfile')?.getAttribute('full-path');
+    if (!opfPath) throw new Error('無法讀取 EPUB 目錄（rootfile）。');
+
+    const opfFile = zip.file(opfPath);
+    if (!opfFile) throw new Error(`找不到 OPF 檔案：${opfPath}`);
+    const opfDoc = new DOMParser().parseFromString(await opfFile.async('text'), 'application/xml');
+    const baseDir = opfPath.includes('/') ? opfPath.slice(0, opfPath.lastIndexOf('/') + 1) : '';
+
+    const title = opfDoc.querySelector('title')?.textContent?.trim() || baseTitle;
+    const author = opfDoc.querySelector('creator')?.textContent?.trim() || '未知作者';
+
+    const manifest = new Map();
+    opfDoc.querySelectorAll('manifest > item').forEach(it => {
+      manifest.set(it.getAttribute('id'), it.getAttribute('href'));
+    });
+
+    const spineIds = [...opfDoc.querySelectorAll('spine > itemref')]
+      .map(el => el.getAttribute('idref'))
+      .filter(Boolean);
+
+    const chapters = [];
+    for (let i = 0; i < spineIds.length; i++) {
+      const href = manifest.get(spineIds[i]);
+      if (!href) continue;
+      const decodedHref = decodeURIComponent(href.split('#')[0]);
+      const fullPath = baseDir + decodedHref;
+      const entry = zip.file(fullPath) || zip.file(decodedHref);
+      if (!entry) continue;
+      const html = await entry.async('text');
+      const text = cleanHtmlToParagraphs(html);
+      if (text.length < 30) continue;
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const heading = doc.querySelector('h1, h2, h3, title')?.textContent?.trim();
+      chapters.push({
+        title: heading && heading.length < 90 ? heading : `Chapter ${chapters.length + 1}`,
+        text
+      });
+    }
+
+    if (!chapters.length) {
+      throw new Error('EPUB 檔案中沒有可讀取的文字章節（可能為加密 DRM 或純圖片檔）。');
+    }
+
+    return {
+      id: `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      title,
+      author,
+      format: 'epub',
+      chapters,
+      currentChapter: 0,
+      fontSize: 18,
+      addedAt: new Date().toISOString()
+    };
+  }
+
+  if (ext === 'pdf') {
+    const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs';
+    const data = new Uint8Array(await file.arrayBuffer());
+    const pdf = await pdfjs.getDocument({ data }).promise;
+    const totalPages = pdf.numPages;
+
+    const pages = [];
+    for (let p = 1; p <= totalPages; p++) {
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      const lines = tc.items.map(it => it.str || '').join(' ').replace(/\s+/g, ' ').trim();
+      if (lines) pages.push({ page: p, text: lines });
+    }
+
+    if (!pages.length) {
+      throw new Error('PDF 內沒有可擷取的文字（掃描圖片型 PDF 無法直接解析文字）。');
+    }
+
+    // Group every 5 pages into a readable section
+    const chunkSize = totalPages > 12 ? 5 : 1;
+    const chapters = [];
+    for (let i = 0; i < pages.length; i += chunkSize) {
+      const slice = pages.slice(i, i + chunkSize);
+      const startP = slice[0].page;
+      const endP = slice[slice.length - 1].page;
+      chapters.push({
+        title: startP === endP ? `Page ${startP}` : `Pages ${startP}–${endP}`,
+        text: slice.map(x => x.text).join('\n\n')
+      });
+    }
+
+    return {
+      id: `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      title: baseTitle,
+      author: `PDF · ${totalPages} 頁`,
+      format: 'pdf',
+      chapters,
+      currentChapter: 0,
+      fontSize: 18,
+      addedAt: new Date().toISOString()
+    };
+  }
+
+  throw new Error('目前支援 .epub、.pdf 與 .txt 檔案。');
+}
+
+export function getCambridgeUrl(word) {
+  const clean = encodeURIComponent(String(word || '').trim().toLowerCase());
+  return `https://dictionary.cambridge.org/dictionary/english-chinese-traditional/${clean}`;
+}
+
+export async function lookupNovelWord(rawWord, store) {
+  const clean = String(rawWord || '').replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '').trim();
+  const key = clean.toLowerCase();
+  if (!key) return null;
+
+  // 1. Check ECU master vocabulary (709+ words + saved novel words)
+  const existing = store.getMasterVocabulary().find(
+    v => v.key === key || (v.forms || []).some(f => f.toLowerCase() === key)
+  );
+  if (existing) {
+    return {
+      word: existing.word,
+      pos: existing.pos,
+      phonetic: '',
+      en: existing.en,
+      zh: existing.zh,
+      coll: existing.coll || '',
+      example: existing.example || existing.examples?.[0]?.text || '',
+      source: 'ECU 累計詞庫（本機離線）',
+      alreadyInBank: true,
+      cambridgeUrl: getCambridgeUrl(existing.word)
+    };
+  }
+
+  // 2. Check IndexedDB offline dictionary cache
+  const cached = await getCachedDictWord(key);
+  if (cached) {
+    return {
+      ...cached,
+      source: `${cached.source || '本機快取字典'}（離線）`,
+      alreadyInBank: false,
+      cambridgeUrl: getCambridgeUrl(cached.word)
+    };
+  }
+
+  // 3. Query Free Dictionary API (no API key required) & cache locally
+  try {
+    const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
+    if (resp.ok) {
+      const json = await resp.json();
+      const first = Array.isArray(json) ? json[0] : null;
+      const meaning = first?.meanings?.[0];
+      const def = meaning?.definitions?.[0];
+      if (first && def) {
+        const result = {
+          word: first.word || clean,
+          pos: meaning.partOfSpeech || '',
+          phonetic: first.phonetic || first.phonetics?.find(p => p.text)?.text || '',
+          en: def.definition || '',
+          zh: '',
+          coll: '',
+          example: def.example || '',
+          source: 'Free Dictionary API（已快取至本機）',
+          alreadyInBank: false,
+          cambridgeUrl: getCambridgeUrl(first.word || clean)
+        };
+        await putCachedDictWord(result);
+        return result;
+      }
+    }
+  } catch {
+    // Offline or network error
+  }
+
+  return {
+    word: clean,
+    pos: '',
+    phonetic: '',
+    en: '',
+    zh: '',
+    coll: '',
+    example: '',
+    source: '尚未收錄（可點劍橋字典查詢並手動填入存檔）',
+    alreadyInBank: false,
+    cambridgeUrl: getCambridgeUrl(clean)
+  };
+}
