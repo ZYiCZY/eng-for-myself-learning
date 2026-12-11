@@ -1,0 +1,64 @@
+// Device backups contain private data, never uploaded. Existing records win conflicts.
+const TYPE='ecu-device-backup', VERSION=1;
+const KEYS={curriculum:'ecu_curriculum_v2',progress:'ecu_progress_v2',game:'ecu_game_v1',missions:'ecu_story_missions_v1',journey:'ecu_daily_journey_v1'};
+const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const safeKey=k=>typeof k==='string'&&k.length>0&&!['__proto__','constructor','prototype'].includes(k);
+const copy=x=>JSON.parse(JSON.stringify(x));
+const date=x=>Date.parse(x)||0;
+function read(storage,key){const s=storage.getItem(key);return s===null?null:JSON.parse(s);}
+function union(local=[],incoming=[],key=x=>x.id){
+ const out=[...local], seen=new Set(local.map(key));
+ for(const x of incoming){const k=key(x);if(!seen.has(k)){out.push(x);seen.add(k);}}
+ return out;
+}
+function recordMerge(local={},incoming={},preferIncoming=()=>false){
+ const out={...local};for(const [k,v] of Object.entries(incoming)){if(!safeKey(k))continue;if(!Object.hasOwn(out,k)||preferIncoming(out[k],v))out[k]=v;}return out;
+}
+function validLesson(l){return obj(l)&&safeKey(l.id)&&typeof l.title==='string'&&typeof l.article==='string'&&['words','quiz','grammar','phrases','summary','tracks'].every(k=>Array.isArray(l[k]))&&l.words.every(w=>obj(w)&&typeof w.word==='string')&&l.quiz.every(q=>obj(q)&&safeKey(q.id)&&Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);}
+function validProgress(p){return obj(p)&&obj(p.wordStates)&&obj(p.reading)&&Array.isArray(p.attempts)&&Object.values(p.wordStates).every(w=>obj(w)&&Number.isInteger(w.level)&&w.level>=0&&w.level<=3)&&Object.values(p.reading).every(r=>obj(r))&&p.attempts.every(a=>obj(a)&&typeof a.lessonId==='string'&&typeof a.questionId==='string'&&typeof a.correct==='boolean')&&['novelWords','novelGrammar','unverifiedNotes'].every(k=>p[k]===undefined||Array.isArray(p[k])&&p[k].every(obj));}
+function validBook(b){return obj(b)&&safeKey(b.id)&&typeof b.title==='string'&&['txt','epub','pdf'].includes(b.format)&&Array.isArray(b.chapters)&&b.chapters.length>0&&b.chapters.every(c=>obj(c)&&typeof c.title==='string'&&typeof c.text==='string')&&Number.isInteger(b.currentChapter)&&b.currentChapter>=0&&b.currentChapter<b.chapters.length&&(!b.bookmarks||obj(b.bookmarks)&&Object.entries(b.bookmarks).every(([k,v])=>/^\d+$/.test(k)&&Number(k)<b.chapters.length&&Number.isInteger(v)&&v>=0));}
+function validGame(g){return g===null||obj(g)&&['xp','gold','defeatedCount','bestCombo'].every(k=>Number.isFinite(g[k])&&g[k]>=0)&&Array.isArray(g.recentBattles)&&(!g.relics||Array.isArray(g.relics));}
+function validRecordMap(x){return x===null||obj(x)&&Object.values(x).every(obj);}
+export async function makeDeviceBackup(store,storage,listBooks){
+ if(!store.isStorageOK)throw Error('主要資料儲存異常，請勿還原；可先個別匯出資料。');
+ return copy({exportType:TYPE,backupVersion:VERSION,exportedAt:new Date().toISOString(),curriculum:store.getCurriculum(),progress:store.getProgress(),game:read(storage,KEYS.game),missions:read(storage,KEYS.missions),journey:read(storage,KEYS.journey),books:await listBooks()});
+}
+export function parseDeviceBackup(raw){
+ const b=typeof raw==='string'?JSON.parse(raw):raw;
+ if(!obj(b)||b.exportType!==TYPE||b.backupVersion!==VERSION)throw Error('不支援此裝置備份版本。');
+ if(!obj(b.curriculum)||!Array.isArray(b.curriculum.lessons)||!b.curriculum.lessons.length||!b.curriculum.lessons.every(validLesson)||new Set(b.curriculum.lessons.map(l=>l.id)).size!==b.curriculum.lessons.length||!validProgress(b.progress))throw Error('教材或學習紀錄格式不完整。');
+ if(!Array.isArray(b.books)||!b.books.every(validBook)||new Set(b.books.map(x=>x.id)).size!==b.books.length||!validGame(b.game)||!validRecordMap(b.missions)||!validRecordMap(b.journey))throw Error('書庫、RPG 或附加紀錄格式不完整。');
+ return b;
+}
+export function planDeviceMerge(local,incoming){
+ const b=parseDeviceBackup(incoming), p=local.progress, q=b.progress;
+ const lessons=union(local.curriculum.lessons,b.curriculum.lessons);
+ const existingLesson=new Map(local.curriculum.lessons.map(l=>[l.id,l]));
+ const lessonConflicts=b.curriculum.lessons.filter(l=>existingLesson.has(l.id)&&JSON.stringify(existingLesson.get(l.id))!==JSON.stringify(l)).length;
+ // Keep existing rated words and notes; only the untouched initial placeholder may be replaced.
+ const wordStates=recordMerge(p.wordStates,q.wordStates);
+ const reading=recordMerge(p.reading,q.reading,(a,z)=>!a.updatedAt&&!!z.updatedAt);
+ const attempts=union(p.attempts,q.attempts,a=>a.attemptId||JSON.stringify(a)).sort((a,z)=>date(a.timestamp)-date(z.timestamp));
+ const novelWords=union(p.novelWords||[],q.novelWords||[],a=>String(a.word||'').toLowerCase().trim());
+ const novelGrammar=union(p.novelGrammar||[],q.novelGrammar||[],a=>a.id||JSON.stringify(a));
+ const unverifiedNotes=union(p.unverifiedNotes||[],q.unverifiedNotes||[],a=>a.id||JSON.stringify(a)).map(n=>attempts.some(a=>a.lessonId===n.lessonId&&a.questionId===n.questionId)?{...n,status:'superseded_by_verified_attempt'}:n);
+ const progress={...p,wordStates,reading,attempts,novelWords,novelGrammar,unverifiedNotes};
+ const bookMap=new Map(local.books.map(x=>[x.id,x])),newBooks=[];let skippedBooks=0;
+ for(const book of b.books){
+   const old=bookMap.get(book.id)||local.books.find(x=>x.title===book.title&&x.format===book.format&&x.chapters.length===book.chapters.length&&x.chapters.every((c,i)=>c.text===book.chapters[i].text));
+   if(!old){newBooks.push(book);bookMap.set(book.id,book);}else skippedBooks++;
+ }
+ const gameConflict=local.game!==null&&b.game!==null&&JSON.stringify(local.game)!==JSON.stringify(b.game);
+ return {values:{curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{})},books:newBooks,summary:{lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
+}
+export async function applyDeviceMerge(storage,plan,addBooks){
+ const prev=new Map(),written=[];
+ for(const [k,v] of Object.entries(plan.values)){if(v===null)continue;const key=KEYS[k];if(key)prev.set(key,storage.getItem(key));}
+ try{
+  for(const [k,v] of Object.entries(plan.values)){if(v===null)continue;const key=KEYS[k];if(key){storage.setItem(key,JSON.stringify(v));written.push(key);}}
+  await addBooks(plan.books);
+ }catch(e){
+  let rollback=true;for(const key of written.reverse()){try{const raw=prev.get(key);if(raw===null)storage.removeItem(key);else storage.setItem(key,raw);}catch{rollback=false;}}
+  throw Error((rollback?'合併未完成；主要本機資料已回復。':'合併失敗且部分資料可能已寫入，請保留備份。')+' '+e.message);
+ }
+}
