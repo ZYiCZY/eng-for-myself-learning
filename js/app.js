@@ -1,3 +1,5 @@
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-journey1';
+import { getJourney, saveJourney } from './journey.js?v=20261212-journey1';
 import { getEpisodeCover } from './episode-covers.js?v=20261211-art2';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-art2';
 import { bilingualCount, installBilingual } from './dictionary.js?v=20261211-discovery1';
@@ -22,7 +24,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261211-art2';
+} from './renderers.js?v=20261212-journey1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -34,10 +36,12 @@ import {
   getDictCacheCount,
   importOfflineDictionaryFile,
   listBooks,
+  listBooksStrict,
+  addBackupBooks,
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261211-discovery1';
+} from './novels.js?v=20261212-journey1';
 import {
   advanceBattleTurn,
   createBattleSession,
@@ -71,6 +75,7 @@ const uiState = {
   reviewRevealed: false,
   importText: '',
   importPreview: null,
+  deviceBackupPreview:null, deviceBackupIncoming:null, backupBusy:false,
   modalWordKey: null,
   novelBooks: [],
   activeBookId: null,
@@ -285,6 +290,7 @@ window.addEventListener('pagehide',()=>{stopPronRecording();releasePronStream();
  
 // Event Delegation
 document.addEventListener('click', async e => {
+  if(uiState.backupBusy)return;
   const btn = e.target.closest('button');
   if (!btn) return;
 
@@ -304,6 +310,9 @@ document.addEventListener('click', async e => {
 
   const d = btn.dataset;
 
+  if(d.journeyMode){if(!saveJourney({mode:Number(d.journeyMode)}))showToast('無法保存每日設定');render();return;}
+  if(d.journeyToggle){const state=getJourney();if(!saveJourney({done:{[d.journeyToggle]:!state.done[d.journeyToggle]}}))showToast('無法保存每日紀錄');render();return;}
+  if(d.journeyExam){uiState.examTrack='TOEIC';uiState.examScope='all';uiState.examType=d.journeyExam;uiState.examCount=5;uiState.quizSession=null;startQuiz('all');return;}
   if(d.vocabQuick){uiState.vocabFilter=d.vocabQuick;uiState.vocabLimit=40;render();return;}
   if(d.examTrack){uiState.examTrack=d.examTrack;uiState.examScope='all';render();return;}
   if(d.examQuick){uiState.examType='文法';uiState.examTrack='all';uiState.examScope='all';uiState.quizSession=null;navigate('exam');return;}
@@ -763,10 +772,13 @@ document.addEventListener('click', async e => {
       }
       break;
     }
-    case 'exportFull':
-      downloadJson(store.exportFullBackup(), `ecu-full-backup-${new Date().toISOString().slice(0, 10)}.json`);
-      showToast('已下載完整備份');
+    case 'exportFull': {
+      uiState.backupBusy=true;
+      try{const backup=await makeDeviceBackup(store,localStorage,listBooksStrict);downloadJson(backup,`ecu-device-backup-${new Date().toISOString().slice(0,10)}.json`);showToast('已建立裝置備份下載');}
+      catch(err){showToast('備份失敗：'+err.message);}
+      finally{uiState.backupBusy=false;}
       break;
+    }
     case 'exportCurriculum':
       downloadJson(store.exportCurriculum(), `ecu-curriculum-${new Date().toISOString().slice(0, 10)}.json`);
       showToast('已下載教材庫備份');
@@ -783,7 +795,13 @@ document.addEventListener('click', async e => {
       }
       try {
         const text = await file.text();
-        if (!window.confirm('確定要還原這份備份嗎？對應的本機資料將被取代。')) return;
+        const parsed=JSON.parse(text);
+        if(parsed.exportType==='ecu-device-backup'){
+          const incoming=parseDeviceBackup(parsed);
+          const local=await makeDeviceBackup(store,localStorage,listBooksStrict);
+          uiState.deviceBackupIncoming=incoming;uiState.deviceBackupPreview=planDeviceMerge(local,incoming).summary;render();return;
+        }
+        if (!window.confirm('這是舊版備份，還原會取代對應的本機資料。建議先匯出完整裝置備份。仍要還原嗎？')) return;
         const res = store.restoreBackup(text);
         if (res.ok) {
           uiState.quizSession = null;
@@ -795,6 +813,22 @@ document.addEventListener('click', async e => {
       } catch (err) {
         showToast(`讀取備份失敗：${err.message}`);
       }
+      break;
+    }
+    case 'cancelDeviceBackup':
+      uiState.deviceBackupIncoming=null;uiState.deviceBackupPreview=null;render();break;
+    case 'confirmDeviceBackup': {
+      if(!uiState.deviceBackupIncoming)return;
+      uiState.backupBusy=true;
+      const app=$('app');if(app)app.inert=true;
+      try{
+        const local=await makeDeviceBackup(store,localStorage,listBooksStrict),plan=planDeviceMerge(local,uiState.deviceBackupIncoming);
+        if(JSON.stringify(plan.summary)!==JSON.stringify(uiState.deviceBackupPreview)){uiState.deviceBackupPreview=plan.summary;showToast('本機資料已改變，請重新確認預覽。');render();break;}
+        await applyDeviceMerge(localStorage,plan,addBackupBooks);
+        uiState.deviceBackupIncoming=null;uiState.deviceBackupPreview=null;
+        window.location.reload();
+      }catch(err){showToast(err.message);}
+      finally{uiState.backupBusy=false;if(app)app.inert=false;}
       break;
     }
     case 'resetProgress':
@@ -835,6 +869,7 @@ document.addEventListener('input', e => {
 
 document.addEventListener('change', async e => {
   const t = e.target;
+  if(uiState.backupBusy)return;
   if (t.id === 'lessonTrackSelect') {
     uiState.lessonTrack = t.value;
     render();
