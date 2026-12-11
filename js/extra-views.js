@@ -1,6 +1,7 @@
-import { esc, getPosterForSeries } from './ui-shared.js?v=20261211-art2';
-import { DUNGEONS, MONSTERS, WORLDS, RELICS, getLevelInfo, loadGameProfile } from './game.js?v=20261211-discovery2';
-import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261211-discovery1';
+import { novelResume, novelNote, chapterSearch } from './studios.js?v=20261212-studios1';
+import { esc, getPosterForSeries } from './ui-shared.js?v=20261212-studios1';
+import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261212-studios1';
+import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261212-studios1';
 
 export { getPosterForSeries };
 
@@ -29,10 +30,10 @@ export function renderNovels(store, uiState) {
     const chapter = activeBook.chapters[chIdx] || { title: 'Chapter 1', text: '' };
     const fontSize = activeBook.fontSize || 18;
     const paras = chapter.text.split(/\n+/).map(p => p.trim()).filter(Boolean);
-    const bookmark = activeBook.bookmarks?.[chIdx];
+    const bookmark = activeBook.bookmarks?.[chIdx];const resume=novelResume(activeBook.id,chIdx),hits=chapterSearch(activeBook,uiState.novelSearch);
 
     return `
-      <div class="reading-container">
+      <div class="reading-container ${uiState.novelFocus?'novel-focus':''}">
         <section class="card">
           <div class="row between">
             <div>
@@ -56,16 +57,19 @@ export function renderNovels(store, uiState) {
 
           <div class="row mt-sm">
             ${bookmark !== undefined ? '<button type="button" class="btn sm" data-act="jumpNovelBookmark">回到本章書籤 →</button>' : '<span class="small muted">點段落旁的書籤按鈕即可記錄閱讀位置。</span>'}
+            <button type="button" class="btn sm" data-novel-focus>${uiState.novelFocus?'退出專注版':'專注閱讀'}</button>
+            ${Number.isInteger(resume)?'<button class="btn sm" data-novel-resume>上次閱讀位置 →</button>':''}
             <button type="button" class="btn sm" data-act="startBookQuest">本書單字冒險 →</button>
             <button type="button" class="btn sm" data-act="openPronunciation" data-novel-record="true">跟讀錄音（選取文字／書籤段落）</button>
           </div>
+          <details class="mt-sm" ${uiState.novelSearch?'open':''}><summary>搜尋本章（不搜尋後面章節）</summary><div class="row"><input type="search" id="novelSearchInput" class="field" value="${esc(uiState.novelSearch||'')}" placeholder="輸入單字／片語"><button class="btn sm" data-novel-search>搜尋</button></div>${uiState.novelSearch?`<p class="small muted">最多顯示 50 筆相符段落；搜尋本章可能看到未讀段落。</p>${hits.map(h=>`<button class="btn sm" data-novel-jump="${h.i}">第 ${h.i+1} 段</button>`).join('')||'沒有符合段落'}`:''}</details>
           <p class="small muted mt-sm mb-0">點選文中任意英文單字即可立即查字典（優先查本機詞庫與快取，並提供劍橋英漢雙解連結），還可直接加入「小說單字」或選取整句加入「小說文法」。</p>
         </section>
 
         <section class="card">
           <h2 style="margin-bottom:14px">${esc(chapter.title)}</h2>
           <article class="article-body novel-body" style="font-size:${fontSize}px">
-            ${paras.map((p,i) => `<div class="novel-paragraph" id="novel-p-${i}"><button type="button" class="btn sm novel-bookmark" data-bookmark-paragraph="${i}" aria-label="標記段落 ${i+1}">${bookmark===i?'★':'☆'}</button><p>${tokenizeNovelParagraph(p)}</p></div>`).join('') || '<p class="muted">本章無文字內容。</p>'}
+            ${paras.map((p,i) => `<div class="novel-paragraph" id="novel-p-${i}"><button type="button" class="btn sm novel-bookmark" data-bookmark-paragraph="${i}" aria-label="標記段落 ${i+1}">${bookmark===i?'★':'☆'}</button><p>${tokenizeNovelParagraph(p)}</p><div class="novel-note-tools"><button class="btn sm" data-novel-note="${i}">${novelNote(activeBook.id,chIdx,i)?'編輯筆記':'＋段落筆記'}</button>${novelNote(activeBook.id,chIdx,i)?`<span class="novel-note-text">${esc(novelNote(activeBook.id,chIdx,i))}</span>`:''}</div></div>`).join('') || '<p class="muted">本章無文字內容。</p>'}
           </article>
           <div class="row between mt-md">
             <button type="button" class="btn" data-act="novelPrevCh" ${chIdx === 0 ? 'disabled' : ''}>← 上一章</button>
@@ -128,7 +132,7 @@ export function renderNovels(store, uiState) {
         <div class="grid-2 mt-sm">
           ${books.map(b => `
             <div class="book-shelf-card illustrated-book">
-              <div class="book-jacket" aria-hidden="true"><span class="book-jacket-mark">ECU LIBRARY</span><strong>${esc(b.title)}</strong><small>${esc(b.author||'PRIVATE COLLECTION')}</small><span class="book-jacket-ornament">✧</span></div>
+              ${/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.coverData||'')?`<div class="book-jacket imported-cover"><img src="${esc(b.coverData)}" alt="${esc(b.title)}" loading="lazy"></div>`:`<div class="book-jacket" aria-hidden="true"><span class="book-jacket-mark">ECU LIBRARY</span><strong>${esc(b.title)}</strong><small>${esc(b.author||'PRIVATE COLLECTION')}</small><span class="book-jacket-ornament">✧</span></div>`}
               <div>
                 <div class="row between">
                   <span class="tag">${esc(b.format.toUpperCase())}</span>
@@ -388,6 +392,8 @@ export function renderGameArena(store, uiState) {
       <div class="reading-progress mt-sm" style="max-width:340px;background:rgba(255,255,255,0.2)"><span style="width:${lvl.pct}%;background:#e8c77b"></span></div>
     </section>
 
+    <section class="card hero-builder"><div class="eyebrow">THE HERO'S IDENTITY</div><h2>${profile.hero?esc(profile.hero.name)+' · 冒險者':'創建你的冒險者'}</h2><p class="small muted">原創魔法學院／半神世界。角色與夥伴是外觀身份，不改變英語能力判定。</p><div class="hero-form"><label>角色名稱<input class="field" id="heroName" maxlength="30" value="${esc(profile.hero?.name||'')}" placeholder="Your name"></label><label>學院／神祇<select class="field" id="heroAffiliation">${Object.entries(HERO_PATHS).map(([world,paths])=>`<optgroup label="${world==='academy'?'魔法學院':'半神營地'}">${paths.map(path=>`<option value="${esc(world+'|'+path)}" ${profile.hero?.path===path?'selected':''}>${esc(path)}</option>`).join('')}</optgroup>`).join('')}</select></label><label>冒險夥伴<select class="field" id="heroPet">${HERO_PETS.map(p=>`<option ${p===profile.hero?.pet?'selected':''}>${esc(p)}</option>`).join('')}</select></label></div><button class="btn primary mt-sm" data-hero-save>保存角色</button><h3 class="mt-md">技能樹 · 實際通關累積</h3><div class="hero-skills">${[['weak','Lexicon 記憶魔法'],['grammar','Syntax 句型施術'],['toeic','Hermes 信使閱讀'],['mixed','Oracle 綜合神諭']].map(([id,label])=>`<div class="hero-skill"><strong>${label}</strong><span>${profile.clearedQuests?.[id]||0} 次通關</span><small>${profile.clearedQuests?.[id]?'已解鎖徽章':'完成對應試煉解鎖'}</small></div>`).join('')}</div></section>
+    <section class="card"><div class="eyebrow">THE LOST PAGE · CAMPAIGN I</div><h2>主線故事：失落的書頁</h2><p class="small muted">四章依序解鎖；普通自由打怪仍可隨時玩。成功挑戰主線指定怪物才會推進劇情。</p><div class="campaign-grid">${campaignProgress(profile).map(ch=>`<article class="campaign-card ${ch.available?'':'locked'}"><span class="tag">${ch.done?'已通關':ch.available?'可探索':'尚未解鎖'}</span><h3>${esc(ch.title)}</h3>${ch.available?`<p>${esc(ch.npc)}</p><small>${esc(ch.zh)}</small><button class="btn primary" data-campaign="${ch.id}">${ch.done?'重玩章節':'接受主線任務'} →</button>`:'<p class="small muted">先完成上一章才能閱讀新線索。</p>'}</article>`).join('')}</div></section>
     <section class="card guild-relics"><div class="eyebrow">THE GUILD · RELIC COLLECTION</div><div class="row between"><h2>冒險者的收藏與商店</h2><span class="tag">金幣 ${profile.gold}</span></div>
       <p class="small muted">永久收藏，可切換一件裝備。裝備不會改變答錯的紀錄，答錯仍會進入複習。</p><div class="relic-grid">${RELICS.map(item=>{const owned=(profile.relics||[]).includes(item.id),equipped=profile.equippedRelic===item.id;return `<div class="relic-card ${equipped?'equipped':''}"><div class="relic-icon">${item.symbol}</div><strong>${esc(item.zh)}</strong><small>${esc(item.name)}</small><p>${esc(item.desc)}</p><button type="button" class="btn sm" data-relic="${item.id}" ${!owned&&profile.gold<item.cost?'disabled':''}>${equipped?'卸下裝備':owned?'裝備收藏':item.cost+' 金幣 · 購買並裝備'}</button></div>`}).join('')}</div>
       <div class="row mt-md"><span class="tag neutral">收藏 ${(profile.relics||[]).length}/${RELICS.length}</span><span class="tag neutral">通關路線 ${Object.keys(profile.clearedQuests||{}).filter(k=>profile.clearedQuests[k]>0).length}/9</span><span class="tag neutral">${profile.defeatedCount>=1?'已解鎖：初次勝利':'待解鎖：初次勝利'}</span><span class="tag neutral">${profile.bestCombo>=3?'已解鎖：三連擊':'待解鎖：三連擊'}</span></div>
@@ -402,7 +408,7 @@ export function renderGameArena(store, uiState) {
     </div>
     <section class="card mt-md adventure-prep">
       <div class="adventure-section-head"><div class="eyebrow">CHAPTER II · BESTIARY</div><h2>出發前的準備</h2><p class="small muted">選擇你的對手，完成試煉並獲取獎勵。</p></div>
-      <div class="adventure-mission"><span>目前任務</span><strong>${esc(DUNGEONS.find(d=>d.id===uiState.gameDungeon)?.label||'自由練習')}</strong></div>
+      <div class="adventure-mission" id="campaignSelection"><span>${uiState.campaignId?'主線任務已選':'目前任務'}</span><strong>${esc(DUNGEONS.find(d=>d.id===uiState.gameDungeon)?.label||'自由練習')}</strong></div>
       <div class="monster-grid" role="group" aria-label="選擇怪物">
       ${MONSTERS.map(m=>`<button type="button" class="monster-card monster-${esc(m.id)} ${uiState.gameMonster===m.id?'selected':''}" data-select-monster="${esc(m.id)}" aria-pressed="${uiState.gameMonster===m.id}">
         <span class="monster-art"><img src="${monsterArt(m)}" alt="" width="640" height="420" loading="eager"><span class="monster-rank">${monsterLore[m.id].rank}</span><span class="monster-place">${monsterLore[m.id].place}</span></span>
