@@ -33,8 +33,12 @@ function txRun(storeName, mode, fn) {
         const tx = db.transaction(storeName, mode);
         const st = tx.objectStore(storeName);
         const req = fn(st);
-        req.onsuccess = () => resolve(req.result);
+        let result;
+        req.onsuccess = () => { result=req.result; };
         req.onerror = () => reject(req.error);
+        tx.oncomplete = () => { db.close(); resolve(result); };
+        tx.onabort = () => { db.close(); reject(tx.error||new Error('本機儲存中斷')); };
+        tx.onerror = () => { db.close(); reject(tx.error||new Error('本機儲存失敗')); };
       })
   );
 }
@@ -185,6 +189,7 @@ export async function parseNovelFile(file) {
 
   if (ext === 'txt') {
     const raw = await file.text();
+    if(!raw.trim())throw new Error('TXT 檔案沒有可閱讀的文字。');
     const parts = raw.split(/\n{3,}|(?=^Chapter\s+\d+)/gim).map(s => s.trim()).filter(Boolean);
     const chapters = parts.length
       ? parts.map((text, idx) => ({ title: `Section ${idx + 1}`, text }))
