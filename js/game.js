@@ -39,11 +39,22 @@ export const MONSTERS = [
   }
 ];
 
+// Original fantasy study routes inspired by magical-school and Greek mythology adventures.
+export const WORLDS = [
+  {id:'academy',title:'ARCANE ACADEMY · 魔法學院',desc:'破解咒語、修復古籍、通過魔法考驗。',quests:[
+    {id:'weak',name:'禁書區的遺忘咒',desc:'優先挑戰待複習與不熟的單字',monster:'slime',icon:'📚'},
+    {id:'grammar',name:'魔咒教室',desc:'文法、片語與句型施法考驗',monster:'gargoyle',icon:'🪄'},
+    {id:'ielts',name:'預言之塔',desc:'IELTS 標籤教材的閱讀與同義改寫',monster:'dragon',icon:'🔮'},
+    {id:'novel',name:'會說話的藏書閣',desc:'從已收錄的小說單字出題，不讀後續劇情',monster:'slime',icon:'📖'}]},
+  {id:'olympus',title:'OLYMPIAN CAMP · 半神營地',desc:'接受神諭，穿越迷宮並完成英雄試煉。',quests:[
+    {id:'toeic',name:'赫耳墨斯的限時信使',desc:'TOEIC 標籤教材的文法、片語與閱讀',monster:'gargoyle',icon:'⚡'},
+    {id:'toefl',name:'雅典娜的智慧迷宮',desc:'TOEFL 標籤學術教材的閱讀與推論',monster:'dragon',icon:'🏛️'},
+    {id:'everyday',name:'凡人世界的偽裝任務',desc:'日常情境、生活英文與英式對話',monster:'slime',icon:'🧭'},
+    {id:'mixed',name:'奧林匹斯山最終試煉',desc:'五大題型與跨領域綜合挑戰',monster:'dragon',icon:'🐉'}]}
+];
 export const DUNGEONS = [
-  { id: 'vocab', label: '🗡️ 詞彙討伐戰', desc: '從 709+ 累計詞庫（含小說單字）動態生成英英／繁中四選一題！' },
-  { id: 'grammar', label: '📜 文法與片語破陣', desc: '直接使用全站文法與片語題庫實戰對決！' },
-  { id: 'mixed', label: '🎬 劇集外刊全能副本', desc: '隨機混合 21 篇教材的五大題型，全方位檢驗！' },
-  { id: 'novel', label: '📚 小說單字專屬副本', desc: '優先使用你在小說閱讀器收集的「小說單字」出題！' }
+  { id:'vocab',label:'詞彙自由練習',desc:'從累計詞庫中抽取單字。' },
+  ...WORLDS.flatMap(w=>w.quests.map(q=>({id:q.id,label:q.name,desc:q.desc})))
 ];
 
 function defaultGameProfile() {
@@ -52,7 +63,8 @@ function defaultGameProfile() {
     gold: 0,
     defeatedCount: 0,
     bestCombo: 0,
-    recentBattles: []
+    recentBattles: [],
+    clearedQuests: {}
   };
 }
 
@@ -96,7 +108,7 @@ function buildVocabBattleQuestions(pool, allVocab, count) {
   const distractorsPool = allVocab.filter(v => v.word && (v.zh || v.en));
   if (usable.length < 4 && distractorsPool.length < 4) return [];
 
-  const picked = shuffle(usable).slice(0, count);
+  const picked = usable.slice(0, count);
   return picked.map((target, idx) => {
     const others = shuffle(distractorsPool.filter(v => v.key !== target.key)).slice(0, 3);
     const askMeaning = idx % 2 === 0;
@@ -128,7 +140,7 @@ function buildVocabBattleQuestions(pool, allVocab, count) {
   });
 }
 
-export function createBattleSession(store, dungeonId, monsterId) {
+export function createBattleSession(store, dungeonId, monsterId, bookTitle = '') {
   const monster = MONSTERS.find(m => m.id === monsterId) || MONSTERS[0];
   const lessons = store.getCurriculum().lessons;
   const masterVocab = store.getMasterVocabulary();
@@ -136,31 +148,26 @@ export function createBattleSession(store, dungeonId, monsterId) {
   let questions = [];
   let notice = '';
 
-  if (dungeonId === 'vocab') {
-    questions = buildVocabBattleQuestions(masterVocab, masterVocab, monster.questions);
+  const weakFirst = pool => shuffle(pool).sort((a,b) => {
+    const score = v => v.state?.seen && v.state?.dueAt > 0 && v.state.dueAt <= Date.now() ? 3 : v.state?.seen && v.state.level <= 1 ? 2 : !v.state?.seen ? 1 : 0;
+    return score(b)-score(a);
+  });
+  if (dungeonId === 'vocab' || dungeonId === 'weak') {
+    questions = buildVocabBattleQuestions(dungeonId === 'weak' ? weakFirst(masterVocab) : shuffle(masterVocab), masterVocab, monster.questions);
   } else if (dungeonId === 'novel') {
-    const novelOnly = masterVocab.filter(v => v.isNovel);
-    if (novelOnly.length >= monster.questions) {
-      questions = buildVocabBattleQuestions(novelOnly, masterVocab, monster.questions);
-    } else {
-      const combined = [...novelOnly, ...shuffle(masterVocab.filter(v => !v.isNovel)).slice(0, monster.questions - novelOnly.length)];
-      questions = buildVocabBattleQuestions(combined, masterVocab, monster.questions);
-      notice = novelOnly.length === 0
-        ? '你尚未收錄小說單字，本場自動以精選累計詞庫支援開戰！到「Novel 小說書庫」點字收錄後就會優先出現。'
-        : `本場已放入全部 ${novelOnly.length} 個小說單字，並由累計詞庫補足其餘題數。`;
-    }
-  } else if (dungeonId === 'grammar') {
-    const grammarPool = lessons.flatMap(l =>
-      (l.quiz || [])
-        .filter(q => q.type === '文法' || q.type === '片語')
-        .map(q => ({ ...q, sourceLabel: l.episode || l.id }))
-    );
-    questions = shuffle(grammarPool).slice(0, monster.questions);
+    const novelOnly = masterVocab.filter(v => v.isNovel && (!bookTitle || v.sources?.some(s=>s.kind==='novel'&&s.title===bookTitle)));
+    questions = buildVocabBattleQuestions(weakFirst(novelOnly), masterVocab, monster.questions);
+    notice = bookTitle ? '本場只考這本書已收錄的單字。' : '本場只考已收錄的小說單字。';
+    if (!questions.length) return {ok:false,error:'這本書尚未收錄可出題的單字；先在閱讀器點字儲存，再回來挑戰。'};
   } else {
-    const allQuiz = lessons.flatMap(l =>
-      (l.quiz || []).map(q => ({ ...q, sourceLabel: l.episode || l.id }))
-    );
-    questions = shuffle(allQuiz).slice(0, monster.questions);
+    const tracks = {toeic:'TOEIC',ielts:'IELTS',toefl:'TOEFL',everyday:'EVERYDAY'};
+    const track = tracks[dungeonId];
+    const pool = lessons.filter(l=>!track||l.tracks?.includes(track)).flatMap(l=>(l.quiz||[])
+      .filter(q=>dungeonId==='grammar'?['文法','片語'].includes(q.type):dungeonId==='toeic'?['文法','片語','閱讀'].includes(q.type):['ielts','toefl'].includes(dungeonId)?['閱讀','同義改寫'].includes(q.type):true)
+      .map(q=>({...q,lessonId:l.id,sourceLabel:l.episode||l.id,passage:q.type==='閱讀'?l.article:''})));
+    const recent = new Map((store.getProgress?.().attempts||[]).map(a=>[a.lessonId+'::'+a.questionId,a.correct]));
+    questions = shuffle(pool).sort((a,b)=>Number(recent.get(b.lessonId+'::'+b.id)===false)-Number(recent.get(a.lessonId+'::'+a.id)===false)).slice(0,monster.questions);
+    if (track) notice = track+' 標籤教材練習（非官方模擬試題）；優先出最近答錯的題目。';
   }
 
   if (!questions.length) {
@@ -171,6 +178,7 @@ export function createBattleSession(store, dungeonId, monsterId) {
     ok: true,
     session: {
       dungeonId,
+      bookTitle,
       monster,
       notice,
       questions,
@@ -183,6 +191,9 @@ export function createBattleSession(store, dungeonId, monsterId) {
       combo: 0,
       maxCombo: 0,
       correctCount: 0,
+      answeredCount: 0,
+      hintsUsed: 0,
+      eliminated: [],
       lastEvent: monster.taunt,
       lastHitType: 'idle',
       finished: false,
@@ -197,6 +208,8 @@ export function resolveBattleTurn(session, store) {
   const q = session.questions[session.index];
   const isCorrect = session.selected === q.answer;
   session.graded = true;
+  session.answeredCount++;
+  if(q.lessonId) store.recordQuizAttempt({lessonId:q.lessonId,questionId:q.id,type:q.type,word:q.word,selected:session.selected,correct:isCorrect,source:'game-arena'});
 
   if (isCorrect) {
     session.correctCount++;
@@ -225,7 +238,7 @@ export function resolveBattleTurn(session, store) {
 }
 
 export function advanceBattleTurn(session) {
-  if (!session) return session;
+  if (!session || session.finished || !session.graded) return session;
   if (session.monsterHp <= 0) {
     session.finished = true;
     session.won = true;
@@ -240,6 +253,7 @@ export function advanceBattleTurn(session) {
     session.selected = null;
     session.graded = false;
     session.lastHitType = 'idle';
+    session.eliminated = [];
   }
 
   if (session.finished) {
@@ -250,13 +264,16 @@ export function advanceBattleTurn(session) {
     const earnedGold = session.won ? session.monster.goldReward : Math.max(10, session.correctCount * 5);
     profile.xp += earnedXp;
     profile.gold += earnedGold;
-    if (session.won) profile.defeatedCount += 1;
+    if (session.won) {
+      profile.defeatedCount += 1;
+      profile.clearedQuests = {...(profile.clearedQuests||{}),[session.dungeonId]:(profile.clearedQuests?.[session.dungeonId]||0)+1};
+    }
     profile.bestCombo = Math.max(profile.bestCombo, session.maxCombo);
     profile.recentBattles.unshift({
       monster: session.monster.name,
       dungeon: session.dungeonId,
       won: session.won,
-      score: `${session.correctCount}/${session.questions.length}`,
+      score: `${session.correctCount}/${session.answeredCount}`,
       xp: earnedXp,
       date: new Date().toISOString().slice(0, 10)
     });
@@ -267,4 +284,19 @@ export function advanceBattleTurn(session) {
   }
 
   return session;
+}
+
+export function useBattleHint(session) {
+  if (!session || session.finished || session.graded || session.eliminated.length) return {ok:false,error:'本回合已使用提示或已作答。'};
+  const profile=loadGameProfile();
+  if(profile.gold<15)return {ok:false,error:'需要 15 金幣。'};
+  const q=session.questions[session.index];
+  const wrong=q.options.map((_,i)=>i).filter(i=>i!==q.answer);
+  if(wrong.length<2)return {ok:false,error:'此題無法使用提示。'};
+  session.eliminated=shuffle(wrong).slice(0,2);
+  if(session.eliminated.includes(session.selected))session.selected=null;
+  session.hintsUsed++;
+  profile.gold-=15;
+  saveGameProfile(profile);
+  return {ok:true};
 }
