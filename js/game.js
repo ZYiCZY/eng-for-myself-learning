@@ -57,6 +57,12 @@ export const DUNGEONS = [
   ...WORLDS.flatMap(w=>w.quests.map(q=>({id:q.id,label:q.name,desc:q.desc})))
 ];
 
+export const RELICS=[
+{id:'ward',name:'Aegis of Athena',zh:'雅典娜的守護盾',symbol:'⛨',cost:70,desc:'每場戰鬥增加 1 點初始生命值。'},
+{id:'oracle',name:'Oracle Lantern',zh:'神諭提燈',symbol:'✧',cost:100,desc:'每場戰鬥第一次神諭提示免費。'},
+{id:'laurel',name:'Golden Laurel',zh:'金色桂冠',symbol:'♛',cost:45,desc:'角色收藏外觀，不改變答題或獎勵。'}
+];
+export function relicAction(id){const item=RELICS.find(r=>r.id===id);if(!item)return {ok:false,error:'未知收藏'};const p=loadGameProfile();const owned=Array.isArray(p.relics)?p.relics:[];if(!owned.includes(id)){if(p.gold<item.cost)return {ok:false,error:'金幣不足'};p.gold-=item.cost;p.relics=[...owned,id];}p.equippedRelic=p.equippedRelic===id?'':id;return saveGameProfile(p)?{ok:true}:{ok:false,error:'本機存檔失敗'};}
 function defaultGameProfile() {
   return {
     xp: 0,
@@ -64,7 +70,7 @@ function defaultGameProfile() {
     defeatedCount: 0,
     bestCombo: 0,
     recentBattles: [],
-    clearedQuests: {}
+    clearedQuests: {}, relics: [], equippedRelic: ''
   };
 }
 
@@ -80,9 +86,9 @@ export function loadGameProfile() {
 
 export function saveGameProfile(profile) {
   try {
-    localStorage.setItem(GAME_KEY, JSON.stringify(profile));
+    localStorage.setItem(GAME_KEY, JSON.stringify(profile));return true;
   } catch {
-    // ignore
+    return false;
   }
 }
 
@@ -142,6 +148,7 @@ function buildVocabBattleQuestions(pool, allVocab, count) {
 
 export function createBattleSession(store, dungeonId, monsterId, bookTitle = '') {
   const monster = MONSTERS.find(m => m.id === monsterId) || MONSTERS[0];
+  const profile=loadGameProfile();const relic=(profile.relics||[]).includes(profile.equippedRelic)?profile.equippedRelic:'';
   const lessons = store.getCurriculum().lessons;
   const masterVocab = store.getMasterVocabulary();
 
@@ -186,8 +193,9 @@ export function createBattleSession(store, dungeonId, monsterId, bookTitle = '')
       selected: null,
       graded: false,
       monsterHp: monster.maxHp,
-      playerHp: 4,
-      playerMaxHp: 4,
+      playerHp: relic==='ward'?5:4,
+      playerMaxHp: relic==='ward'?5:4,
+      equippedRelic:relic, freeHint:relic==='oracle',
       combo: 0,
       maxCombo: 0,
       correctCount: 0,
@@ -289,14 +297,14 @@ export function advanceBattleTurn(session) {
 export function useBattleHint(session) {
   if (!session || session.finished || session.graded || session.eliminated.length) return {ok:false,error:'本回合已使用提示或已作答。'};
   const profile=loadGameProfile();
-  if(profile.gold<15)return {ok:false,error:'需要 15 金幣。'};
+  const free=Boolean(session.freeHint);
+  if(!free&&profile.gold<15)return {ok:false,error:'需要 15 金幣。'};
   const q=session.questions[session.index];
   const wrong=q.options.map((_,i)=>i).filter(i=>i!==q.answer);
   if(wrong.length<2)return {ok:false,error:'此題無法使用提示。'};
   session.eliminated=shuffle(wrong).slice(0,2);
   if(session.eliminated.includes(session.selected))session.selected=null;
   session.hintsUsed++;
-  profile.gold-=15;
-  saveGameProfile(profile);
+  if(free)session.freeHint=false;else{profile.gold-=15;if(!saveGameProfile(profile)){session.eliminated=[];session.hintsUsed--;return {ok:false,error:'金幣存檔失敗'};}}
   return {ok:true};
 }
