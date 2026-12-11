@@ -1553,3 +1553,16 @@ dialog.schema-modal {
 .backup-preview{overflow-wrap:anywhere}.backup-preview p{margin:8px 0}
 @media(max-width:640px){.journey-panel{padding:14px}.journey-task{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}.journey-check{width:44px;height:44px}.journey-task .btn{grid-column:2/-1;width:100%;min-height:44px}.journey-modes .btn{flex:1;min-height:44px}.journey-count strong{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.journey-bar span{transition:none}}
+
+/* Specialist studios — preserve the painterly WebP artwork. */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:16px 0}
+.skill-mode{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;min-width:0;padding:20px;border:1px solid var(--line-strong);background:var(--surface-alt);color:var(--ink);border-radius:12px;font:inherit;cursor:pointer}
+.skill-mode strong{font:700 21px var(--font-serif);line-height:1.4}.skill-mode small{font-size:13px;color:var(--muted);line-height:1.55}.skill-cta{margin-top:auto;padding-top:10px;font-weight:700;color:var(--brand)}
+.skill-mode:hover,.skill-mode:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skill-document{white-space:pre-wrap;background:var(--surface-alt);border:1px solid var(--line);border-radius:10px;padding:15px;line-height:1.8;margin:12px 0;overflow-wrap:anywhere}.skill-document h3{font:700 16px var(--font-serif);margin:0 0 8px}.skill-document summary{cursor:pointer;white-space:normal}
+.skill-option{text-align:left;white-space:normal;min-height:46px;line-height:1.5;overflow-wrap:anywhere}.skill-option.skill-correct{background:var(--ok-soft);color:var(--ok);border-color:var(--ok);opacity:1}.skill-option.skill-wrong{background:var(--bad-soft);color:var(--bad);border-color:var(--bad);opacity:1}
+.skill-audio,.skill-clue{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;background:var(--surface-alt)}.skill-audio strong{letter-spacing:.12em;font-size:12px}.skill-clue h3{font-size:20px;line-height:1.5;margin:12px 0}
+#skillInput{width:100%;max-width:100%;font-size:16px;resize:vertical}
+.skill-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.skill-results>div{padding:12px;background:var(--surface-alt);border-radius:9px;min-width:0}.skill-results small{display:block;color:var(--muted)}.skill-results strong{font:700 clamp(18px,3vw,28px) var(--font-serif)}
+.dictation-diff{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dictation-diff span{padding:4px 7px;border:1px solid var(--line);border-radius:5px;font-size:13px;overflow-wrap:anywhere}.diff-match{color:var(--ok)}.diff-missing,.diff-replace,.diff-extra{background:var(--bad-soft);color:var(--bad)}
+@media(max-width:640px){.skill-grid{grid-template-columns:minmax(0,1fr)}.skill-mode{padding:15px;min-height:120px}.skill-document,.skill-audio,.skill-clue{padding:12px}.skill-results{gap:5px}.skill-results>div{padding:8px}.skill-results small{font-size:11px}.skill-option{min-height:48px}}
