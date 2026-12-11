@@ -1,7 +1,8 @@
+import { getEpisodeCover } from './episode-covers.js?v=20261211-discovery1';
 import { getPressCover } from './press-covers.js?v=20261211-press-gallery';
-import { LEVEL_LABELS } from './store.js?v=20261211-quest1';
+import { LEVEL_LABELS } from './store.js?v=20261211-discovery1';
 import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261211-quest1';
-import { getPosterForSeries } from './extra-views.js?v=20261211-press-gallery';
+import { getPosterForSeries } from './extra-views.js?v=20261211-discovery1';
 
 export const esc = s =>
   String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -18,6 +19,7 @@ export const NAV_ITEMS = [
   { id: 'press', label: 'Press 外刊閱讀', mobile: false, short: '外刊' },
   { id: 'novels', label: 'Novel 小說書庫', mobile: true, short: '小說' },
   { id: 'game', label: 'Game Arena 打怪', mobile: true, short: '打怪' },
+  { id: 'missions', label: 'Story Quests 劇情任務', mobile: false, short: '任務' },
   { id: 'vocab', label: 'Vocabulary 詞庫', mobile: false, short: '詞庫' },
   { id: 'grammar', label: 'Grammar Lab', mobile: false, short: '文法' },
   { id: 'exam', label: 'Exam Centre', mobile: true, short: '測驗' },
@@ -105,9 +107,13 @@ export function renderHome(store, uiState = {}) {
         <button type="button" class="btn ghost" data-nav="game">⚔️ 冒險打怪區</button>
         <button type="button" class="btn ghost" data-nav="novels">📚 小說書庫</button>
         <button type="button" class="btn ghost" data-nav="exam">Exam Centre</button>
+        <button type="button" class="btn ghost" data-nav="missions">劇情調查與英文輸出 →</button>
       </div>
     </section>
 
+    <section class="card discovery-panel"><div class="eyebrow">YOUR NEXT ADVENTURE</div><h2>今天想怎麼學英文？</h2><div class="discovery-grid">
+      ${[['cinema','追一集英文劇','懸疑、英式幽默、生活故事','royal-delusion'],['press','探索今日議題','科技、金融、永續、心理學','press-editorial'],['missions','解謎與情境任務','A2–B1 銜接、雙篇信件、英文輸出','the-experiment'],['game','進入冒險世界','複習弱詞與英文技能','game-arena']].map(([id,title,desc,img])=>`<button class="discovery-tile" data-nav="${id}" style="--tile-bg:url(./assets/posters/${img}.jpg)"><strong>${title}</strong><span>${desc}</span></button>`).join('')}
+    </div></section>
     <section class="stat-grid" aria-label="學習摘要指標">
       <div class="stat-card">
         <div class="stat-label">累計詞彙（跨集去重）</div>
@@ -247,7 +253,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
             <h1>${esc(lesson.title)}</h1>
           </div>
         </div>
-        ${isPressReading(lesson)&&getPressCover(lesson.episode)?`<div class="press-reading-cover"><img src="${esc(getPressCover(lesson.episode).src)}" alt="" width="640" height="380"><span>${esc(getPressCover(lesson.episode).label)}</span></div>`:''}
+        ${(()=>{const cover=isPressReading(lesson)?getPressCover(lesson.episode):getEpisodeCover(lesson.episode);return cover?`<div class="press-reading-cover"><img src="${esc(cover.src)}" alt="" width="640" height="380"><span>${esc(cover.label)}</span></div>`:''})()}
         ${renderStudyTags(lesson)}
         <p class="small muted mt-sm mb-0">學習方向標籤代表適合練習的英文能力；非官方試題或難度認證。</p>
 
@@ -370,9 +376,9 @@ export function renderCinema(store, uiState) {
               <div class="eyebrow">CINEMA SERIES · ${items.length} EPISODES</div>
               <h3>${esc(series)}</h3>
             </div>
-            <div class="series-poster-body row" style="flex-wrap:wrap;gap:6px">
-              ${items.map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="cinema">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
-            </div>
+            <div class="series-poster-body press-gallery-body"><div class="press-gallery">
+              ${items.map(l => renderPressCard(store,l,active.id,'cinema')).join('')}
+            </div></div>
           </div>`;
       }).join('')}
     </div>
@@ -380,19 +386,19 @@ export function renderCinema(store, uiState) {
   `;
 }
 
-function renderPressCard(store, lesson, activeId) {
-  const cover=getPressCover(lesson.episode);
+function renderPressCard(store, lesson, activeId, view='press') {
+  const cover=view==='cinema'?getEpisodeCover(lesson.episode):getPressCover(lesson.episode);
   const rd=store.getProgress().reading[lesson.id];
   const n=lesson.article?.trim().split(/\s+/).filter(Boolean).length||0;
   const mins=Math.max(1,Math.ceil(n/100));
   const current=lesson.id===activeId;
-  return `<button type="button" class="press-tile ${current?'selected':''}" data-open-lesson="${esc(lesson.id)}" data-target-view="press" data-scroll-reading="true" aria-pressed="${current}">
-    <span class="press-art"><img src="${esc(cover?.src||'./assets/posters/press-editorial.jpg')}" alt="" width="640" height="380" loading="lazy">
+  return `<button type="button" class="press-tile ${current?'selected':''}" data-open-lesson="${esc(lesson.id)}" data-target-view="${view}" data-scroll-reading="true" aria-pressed="${current}">
+    <span class="press-art"><img src="${esc(cover?.src||getPosterForSeries(lesson.series,view==='press'))}" alt="" width="640" height="380" loading="lazy">
       <span class="press-art-label">${esc(cover?.label||(isLabReading(lesson)?'EDITORIAL LAB':'GLOBAL PRESS'))}</span>
       <span class="press-art-status">${rd?.done?'✓ 已完成':rd?.notes||rd?.understanding!==undefined?'閱讀紀錄已建立':'未標記完成'}</span>
     </span>
     <span class="press-tile-body">
-      <span class="press-kicker">${esc(lesson.episode||lesson.id)} · ${isLabReading(lesson)?'自編案例':'真實來源改寫'}</span>
+      <span class="press-kicker">${esc(lesson.episode||lesson.id)} · ${view==='cinema'?'劇集／獨立短篇':isLabReading(lesson)?'自編案例':'真實來源改寫'}</span>
       <strong class="press-title">${esc(lesson.title)}</strong>
       ${cover?.teaser?`<span class="press-teaser">${esc(cover.teaser)}</span>`:''}
       <span class="press-tile-topics">${(lesson.topics||[]).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
