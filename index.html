@@ -62,6 +62,18 @@
 
   <dialog class="word-modal" id="wordModal" aria-label="單字詳情"></dialog>
   <dialog class="word-modal" id="novelModal" aria-label="小說查字與筆記"></dialog>
+  <dialog class="word-modal" id="pronunciationModal" aria-label="Pronunciation Studio 跟讀錄音">
+    <h2>Pronunciation Studio · 跟讀錄音</h2>
+    <p class="small muted">練習文字可自行修改。錄音留在本次網頁，未自動上傳或永久保存；請下載音檔後再離開。此處不做假造的自動發音評分。</p>
+    <label for="pronunciationText">本次跟讀文字</label>
+    <textarea class="field" id="pronunciationText" rows="6" style="width:100%"></textarea>
+    <div class="row mt-sm"><button type="button" class="btn" data-act="pronModel">聽示範朗讀</button><button type="button" class="btn" data-act="stopSpeak">停止示範</button></div>
+    <div class="row mt-sm"><button type="button" class="btn primary" data-act="pronStart" id="pronStart">開始錄音</button><button type="button" class="btn" data-act="pronStop" id="pronStop" disabled>停止錄音</button></div>
+    <p id="pronStatus" class="small muted" aria-live="polite">尚未錄音</p>
+    <audio id="pronPlayback" controls style="width:100%;max-width:100%" hidden></audio>
+    <div class="row mt-sm"><button type="button" class="btn" data-act="pronDownload" id="pronDownload" disabled>下載錄音</button><button type="button" class="btn" data-act="pronText">下載跟讀原文</button><button type="button" class="btn" data-act="pronClose">關閉</button></div>
+    <p class="small muted">將音檔及原文傳給 ChatGPT；若可取得原始音訊，再請它針對清晰度、重音、語調、連音與流暢度評估。朗讀分數非正式 IELTS 口說分數。</p>
+  </dialog>
   <dialog class="word-modal schema-modal" id="schemaModal" aria-label="JSON Schema v2.0 規格"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
