@@ -2,7 +2,7 @@ import { getEpisodeCover } from './episode-covers.js?v=20261211-discovery1';
 import { getPressCover } from './press-covers.js?v=20261211-press-gallery';
 import { LEVEL_LABELS } from './store.js?v=20261211-discovery1';
 import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261211-quest1';
-import { getPosterForSeries } from './extra-views.js?v=20261211-discovery1';
+import { getPosterForSeries } from './extra-views.js?v=20261211-discovery2';
 
 export const esc = s =>
   String(s ?? '').replace(/[&<>"']/g, c => ({
