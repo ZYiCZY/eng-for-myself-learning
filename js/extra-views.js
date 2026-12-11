@@ -1,6 +1,6 @@
-import { esc } from './renderers.js?v=20261211-press-gallery';
+import { esc } from './renderers.js?v=20261211-discovery1';
 import { DUNGEONS, MONSTERS, WORLDS, getLevelInfo, loadGameProfile } from './game.js?v=20261211-quest1';
-import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261211-quest1';
+import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261211-discovery1';
 
 export function getPosterForSeries(series = '', isPress = false) {
   const s = String(series || '').toUpperCase();
@@ -110,13 +110,18 @@ export function renderNovels(store, uiState) {
       </section>
 
       <section class="card">
-        <h2>2. 離線字典快取管理（選填）</h2>
-        <p class="small muted">查字順序：<strong>① ECU 709+ 累計詞庫</strong> → <strong>② 本機離線快取字典（目前 ${dictCount} 詞）</strong> → <strong>③ 線上英英字典（查過自動存本機離線）＋ 劍橋英漢雙解連結</strong>。</p>
+        <h2>2. Dictionary Library 英漢字典</h2>
+        <div class="dict-install-panel"><div class="eyebrow">ECDICT · OFFLINE DICTIONARY</div><h3>安裝英漢字典（不需要金鑰）</h3><p class="small">已安裝 ${uiState.bilingualCount||0} 筆英漢詞條。首次安裝需下載大型原始 CSV，背景篩選高頻及考試詞彙，再存入本機。查詢時優先嘗試 OpenCC 台灣繁體轉換。</p>
+        <button type="button" class="btn primary" data-act="installBilingual" ${uiState.dictInstalling?'disabled':''}>${uiState.dictInstalling?'正在安裝…':'一鍵安裝 ECDICT'}</button>
+        <p class="small muted" id="dictInstallStatus" role="status">${esc(uiState.dictInstallStatus||'未開始安裝')}</p>
+        <label class="small" for="ecdictFileInput">若自動下載失敗，可手動選取原始 ECDICT CSV：</label><input type="file" id="ecdictFileInput" class="field" accept=".csv" ${uiState.dictInstalling?'disabled':''}>
+        <p class="small muted"><a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT 來源及 MIT 授權</a> · <a href="https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict.csv" target="_blank" rel="noopener">原始 CSV</a> · <a href="https://github.com/nk2028/opencc-js" target="_blank" rel="noopener">OpenCC</a></p></div>
+        <p class="small muted">查字順序：<strong>① ECU 709+ 累計詞庫</strong> → <strong>② 本機離線快取字典（目前 ${dictCount} 詞）與 ECDICT</strong> → <strong>③ 線上英英字典（查過自動存本機離線）＋ 劍橋英漢雙解連結</strong>。</p>
         <label class="small" for="offlineDictInput"><strong>匯入自備離線字典（CSV / JSON）</strong></label>
         <div class="row mt-sm">
           <input type="file" id="offlineDictInput" class="field" accept=".csv,.txt,.json">
         </div>
-        <p class="small muted mt-sm mb-0">CSV 欄位格式：<code>單字,詞性,中文解釋,英英解釋,例句</code>（例如 ECDICT 或自編詞表）。</p>
+        <p class="small muted mt-sm mb-0">CSV 欄位格式：<code>單字,詞性,中文解釋,英英解釋,例句</code>（自編詞表；原始 ECDICT CSV 使用上方專屬安裝）。</p>
       </section>
     </div>
 
@@ -214,7 +219,7 @@ export function renderNovelLookupModal(data, contextSentence, bookTitle) {
     </div>
 
     ${data.en ? `<p class="word-en mt-sm" style="margin-bottom:4px">${esc(data.en)}</p>` : ''}
-    ${data.zh ? `<p class="word-zh" style="margin-bottom:8px">${esc(data.zh)}</p>` : ''}
+    ${data.zh ? `<p class="word-zh" style="margin-bottom:8px;white-space:pre-wrap">${esc(data.zh)}</p>` : '<p class="small muted">此字暫無中文釋義。可安裝英漢字典，或使用上方劍橋繁中連結。</p>'}
 
     <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
     <h3 style="margin-bottom:8px">加入「小說單字」與其他分類</h3>
