@@ -242,6 +242,41 @@ function render() {
   `;
 }
 
+// Local-only pronunciation recorder. No AI API or scoring claims.
+let pronRecorder=null, pronStream=null, pronBlob=null, pronUrl='', pronChunks=[], pronPending=false, pronStarted=0, pronReference='';
+const pronModal=()=>document.getElementById('pronunciationModal');
+function pronStatus(t){const el=$('pronStatus');if(el)el.textContent=t;}
+function releasePronStream(){pronStream?.getTracks().forEach(t=>t.stop());pronStream=null;}
+function clearPronAudio(){if(pronUrl)URL.revokeObjectURL(pronUrl);pronUrl='';pronBlob=null;$('pronPlayback').removeAttribute('src');$('pronPlayback').hidden=true;$('pronDownload').disabled=true;}
+function downloadPronFile(blob,name){const url=URL.createObjectURL(blob), el=document.createElement('a');el.href=url;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+async function startPronRecording(){
+  if(pronPending||pronRecorder?.state==='recording')return;
+  if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){pronStatus('此瀏覽器不支援錄音。可用手機語音備忘錄錄製後上傳。');return;}
+  pronPending=true;$('pronStart').disabled=true;pronStatus('等待麥克風授權…');stopSpeaking();
+  try{
+    pronStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(!pronModal()?.open){releasePronStream();return;}
+    clearPronAudio();pronChunks=[];pronReference=$('pronunciationText').value;
+    const formats=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+    const chosen=formats.find(t=>MediaRecorder.isTypeSupported?.(t));
+    pronRecorder=chosen?new MediaRecorder(pronStream,{mimeType:chosen}):new MediaRecorder(pronStream);
+    const recorder=pronRecorder;
+    recorder.ondataavailable=e=>{if(e.data?.size)pronChunks.push(e.data);};
+    recorder.onstop=()=>{releasePronStream();const type=recorder.mimeType||pronChunks[0]?.type||'audio/webm';pronBlob=new Blob(pronChunks,{type});pronChunks=[];
+      $('pronStart').disabled=false;$('pronStop').disabled=true;
+      if(!pronBlob.size){pronStatus('沒有錄到音訊，請重試。');return;}
+      pronUrl=URL.createObjectURL(pronBlob);const player=$('pronPlayback');player.src=pronUrl;player.hidden=false;$('pronDownload').disabled=false;
+      pronStatus('已完成約 '+Math.round((Date.now()-pronStarted)/1000)+' 秒錄音；可播放或下載。');};
+    recorder.onerror=()=>{releasePronStream();$('pronStart').disabled=false;$('pronStop').disabled=true;pronStatus('錄音失敗，請重新嘗試。');};
+    recorder.start();pronStarted=Date.now();$('pronStop').disabled=false;pronStatus('錄音中…');
+  }catch(err){releasePronStream();pronStatus('無法錄音：'+(err.message||'請確認麥克風權限'));}
+  finally{pronPending=false;if(pronRecorder?.state!=='recording')$('pronStart').disabled=false;}
+}
+function stopPronRecording(){if(pronRecorder?.state==='recording'){pronRecorder.stop();$('pronStop').disabled=true;pronStatus('正在處理音檔…');}}
+pronModal()?.addEventListener('close',()=>{stopPronRecording();stopSpeaking();});
+pronModal()?.addEventListener('cancel',e=>{if(pronRecorder?.state==='recording'||pronPending){e.preventDefault();pronStatus('請先停止錄音，再關閉視窗。');}});
+window.addEventListener('pagehide',()=>{stopPronRecording();releasePronStream();});
+ 
 // Event Delegation
 document.addEventListener('click', async e => {
   const btn = e.target.closest('button');
@@ -453,6 +488,25 @@ document.addEventListener('click', async e => {
       uiState.showSummary = !uiState.showSummary;
       render();
       break;
+    case 'openPronunciation': {
+      const dialog=pronModal();if(!dialog)break;
+      if(pronRecorder?.state==='recording'||pronPending){showToast('請先結束目前錄音');break;}
+      const lesson=store.getLesson(d.lessonId);
+      const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);
+      let text=String(window.getSelection()?.toString()||'').trim();
+      if(!text&&d.novelRecord&&book){const paras=(book.chapters[book.currentChapter||0]?.text||'').split(/\n+/).map(p=>p.trim()).filter(Boolean);text=paras[book.bookmarks?.[book.currentChapter||0]??0]||'';}
+      if(!text&&lesson)text=lesson.article.trim().split(/\n\s*\n/).filter(Boolean)[0]||lesson.article;
+      if(pronBlob){showToast('已有未下載的錄音；可在錄音視窗中下載或重新錄製。');}
+      if(!pronBlob)$('pronunciationText').value=text;
+      if(!dialog.open)dialog.showModal();
+      break;
+    }
+    case 'pronModel': {const s=store.getProgress().settings;const r=speakText($('pronunciationText').value,{accent:s.accent,rate:s.speechRate});if(!r.ok)pronStatus(r.error);break;}
+    case 'pronStart': if(pronBlob&&!window.confirm('重新錄製將取代目前音檔，確定嗎？'))break;await startPronRecording();break;
+    case 'pronStop': stopPronRecording();break;
+    case 'pronDownload': if(pronBlob){const ext=pronBlob.type.includes('mp4')?'m4a':pronBlob.type.includes('ogg')?'ogg':'webm';downloadPronFile(pronBlob,'ecu-pronunciation.'+ext);}break;
+    case 'pronText': downloadPronFile(new Blob([pronBlob?pronReference:$('pronunciationText').value],{type:'text/plain;charset=utf-8'}),'ecu-pronunciation.txt');break;
+    case 'pronClose': if(pronRecorder?.state==='recording'||pronPending){pronStatus('請先停止錄音。');break;}pronModal()?.close();break;
     case 'speakArticle': {
       const lesson = store.getLesson(d.lessonId);
       const s = store.getProgress().settings;
