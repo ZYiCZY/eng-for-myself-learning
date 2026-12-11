@@ -19,13 +19,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261211-quest1';
+} from './renderers.js?v=20261211-bestiary2';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261211-quest1';
+} from './extra-views.js?v=20261211-bestiary2';
 import {
   deleteBook,
   getDictCacheCount,
