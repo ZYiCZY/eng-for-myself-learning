@@ -1515,8 +1515,8 @@ dialog.schema-modal {
 .press-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));align-items:stretch}
 .press-tile{display:flex;min-width:0}
 .press-art{display:block;width:100%;height:auto;min-height:0;aspect-ratio:640/380;flex:none}
-.press-art img,.press-reading-cover img{width:100%;height:100%;object-fit:contain}
-.press-reading-cover{aspect-ratio:640/380;max-height:none;background:#263f47}
+.press-art img,.press-reading-cover img{width:100%;height:100%;object-fit:cover}
+.press-reading-cover{aspect-ratio:640/380;max-height:none;background:#162b24}
 .press-title{overflow-wrap:anywhere}
 .series-poster-banner{min-height:clamp(105px,19vw,175px);background-position:center;background-size:cover}
 .press-gallery-body{min-width:0}

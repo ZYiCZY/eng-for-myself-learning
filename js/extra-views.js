@@ -1,4 +1,4 @@
-import { esc, getPosterForSeries } from './ui-shared.js?v=20261211-responsive3';
+import { esc, getPosterForSeries } from './ui-shared.js?v=20261211-art2';
 import { DUNGEONS, MONSTERS, WORLDS, RELICS, getLevelInfo, loadGameProfile } from './game.js?v=20261211-discovery2';
 import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261211-discovery1';
 
@@ -78,7 +78,7 @@ export function renderNovels(store, uiState) {
   }
 
   return `
-    <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/everyday-stories.jpg')">
+    <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/everyday-stories.webp')">
       <div class="eyebrow">NOVEL LIBRARY & DICTIONARY READER</div>
       <h1>Novel 小說書庫與點字閱讀器</h1>
       <p>匯入無 DRM 的 <strong>EPUB、PDF 或 TXT</strong> 英文小說，點任意單字即查解釋與劍橋雙解，一鍵收錄進「小說單字」與「小說文法」，自動連動詞庫、間隔複習與打怪副本！</p>
@@ -281,7 +281,7 @@ export function renderGameArena(store, uiState) {
     if (battle.finished) {
       return `
         <div class="quiz-box">
-          <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/game-arena.jpg')">
+          <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/game-arena.webp')">
             <div class="eyebrow">${battle.won ? 'VICTORY · 討伐成功' : 'DEFEAT · 暫時撤退'}</div>
             <h1>${battle.won ? `🏆 擊敗了 ${esc(battle.monster.name)}！` : `🛡️ ${esc(battle.monster.name)} 逃走了，再接再厲！`}</h1>
             <p>本場答對 <strong>${battle.correctCount} / ${battle.answeredCount}</strong> 題 · 最高連擊 <strong>${battle.maxCombo}x</strong> · 獲得 <strong>+${battle.earnedXp} XP</strong> 與 <strong>+${battle.earnedGold} 金幣</strong>！ · 使用提示 ${battle.hintsUsed} 次</p>
@@ -303,7 +303,7 @@ export function renderGameArena(store, uiState) {
 
     return `
       <div class="quiz-box">
-        <section class="battle-stage ${battle.lastHitType}" style="--hero-img:url('./assets/posters/game-arena.jpg')">
+        <section class="battle-stage ${battle.lastHitType}" style="--hero-img:url('./assets/posters/game-arena.webp')">
           <div class="row between">
             <span class="tag ok">勇者 Lv.${lvl.level} · ${hearts}</span>
             <div class="row">
@@ -375,7 +375,7 @@ export function renderGameArena(store, uiState) {
   }
 
   return `
-    <section class="hero-card hero-poster adventure-hero" style="--hero-img:url('./assets/posters/game-arena.jpg')">
+    <section class="hero-card hero-poster adventure-hero" style="--hero-img:url('./assets/posters/game-arena.webp')">
       <div class="eyebrow">THE CHRONICLES OF LANGUAGE · ADVENTURE GUILD</div>
       <h1>冒險打怪學習區</h1>
       <p>直接連動你現有的 <strong>${store.getCurriculum().lessons.length} 篇教材、${store.getMasterVocabulary().length} 個詞彙（含小說單字）</strong>！答對發動連擊與暴擊討伐怪物，答錯自動送進 Review 複習清單，邊玩邊把英文刻進腦裡。</p>

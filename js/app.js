@@ -1,5 +1,5 @@
-import { getEpisodeCover } from './episode-covers.js?v=20261211-discovery1';
-import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-discovery1';
+import { getEpisodeCover } from './episode-covers.js?v=20261211-art2';
+import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-art2';
 import { bilingualCount, installBilingual } from './dictionary.js?v=20261211-discovery1';
 import { createStore } from './store.js?v=20261211-discovery1';
 import {
@@ -22,13 +22,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261211-responsive3';
+} from './renderers.js?v=20261211-art2';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261211-ipadfix1';
+} from './extra-views.js?v=20261211-art2';
 import {
   deleteBook,
   getDictCacheCount,

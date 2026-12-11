@@ -1,8 +1,8 @@
-import { getEpisodeCover } from './episode-covers.js?v=20261211-discovery1';
-import { getPressCover } from './press-covers.js?v=20261211-press-gallery';
+import { getEpisodeCover } from './episode-covers.js?v=20261211-art2';
+import { getPressCover } from './press-covers.js?v=20261211-art2';
 import { LEVEL_LABELS } from './store.js?v=20261211-discovery1';
 import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261211-quest1';
-import { getPosterForSeries } from './ui-shared.js?v=20261211-responsive3';
+import { getPosterForSeries } from './ui-shared.js?v=20261211-art2';
 
 export const esc = s =>
   String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -112,7 +112,7 @@ export function renderHome(store, uiState = {}) {
     </section>
 
     <section class="card discovery-panel"><div class="eyebrow">YOUR NEXT ADVENTURE</div><h2>今天想怎麼學英文？</h2><div class="discovery-grid">
-      ${[['cinema','追一集英文劇','懸疑、英式幽默、生活故事','royal-delusion'],['press','探索今日議題','科技、金融、永續、心理學','press-editorial'],['missions','解謎與情境任務','A2–B1 銜接、雙篇信件、英文輸出','the-experiment'],['game','進入冒險世界','複習弱詞與英文技能','game-arena']].map(([id,title,desc,img])=>`<button class="discovery-tile" data-nav="${id}" style="--tile-bg:url(./assets/posters/${img}.jpg)"><strong>${title}</strong><span>${desc}</span></button>`).join('')}
+      ${[['cinema','追一集英文劇','懸疑、英式幽默、生活故事','royal-delusion'],['press','探索今日議題','科技、金融、永續、心理學','press-editorial'],['missions','解謎與情境任務','A2–B1 銜接、雙篇信件、英文輸出','the-experiment'],['game','進入冒險世界','複習弱詞與英文技能','game-arena']].map(([id,title,desc,img])=>`<button class="discovery-tile" data-nav="${id}" style="--tile-bg:url(./assets/posters/${img}.webp)"><strong>${title}</strong><span>${desc}</span></button>`).join('')}
     </div></section>
     <section class="stat-grid" aria-label="學習摘要指標">
       <div class="stat-card">
@@ -253,7 +253,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
             <h1>${esc(lesson.title)}</h1>
           </div>
         </div>
-        ${(()=>{const cover=isPressReading(lesson)?getPressCover(lesson.episode):getEpisodeCover(lesson.episode);return cover?`<div class="press-reading-cover"><img src="${esc(cover.src)}" alt="" width="640" height="380"><span>${esc(cover.label)}</span></div>`:''})()}
+        ${(()=>{const cover=isPressReading(lesson)?getPressCover(lesson.episode):getEpisodeCover(lesson.episode);return cover?`<div class="press-reading-cover"><img src="${esc(cover.src)}" alt="" width="640" height="380" decoding="async" fetchpriority="high"><span>${esc(cover.label)}</span></div>`:''})()}
         ${renderStudyTags(lesson)}
         <p class="small muted mt-sm mb-0">學習方向標籤代表適合練習的英文能力；非官方試題或難度認證。</p>
 
@@ -393,7 +393,7 @@ function renderPressCard(store, lesson, activeId, view='press') {
   const mins=Math.max(1,Math.ceil(n/100));
   const current=lesson.id===activeId;
   return `<button type="button" class="press-tile ${current?'selected':''}" data-open-lesson="${esc(lesson.id)}" data-target-view="${view}" data-scroll-reading="true" aria-pressed="${current}">
-    <span class="press-art"><img src="${esc(cover?.src||getPosterForSeries(lesson.series,view==='press'))}" alt="" width="640" height="380" loading="lazy">
+    <span class="press-art"><img src="${esc(cover?.src||getPosterForSeries(lesson.series,view==='press'))}" alt="" width="640" height="380" loading="lazy" decoding="async">
       <span class="press-art-label">${esc(cover?.label||(isLabReading(lesson)?'EDITORIAL LAB':'GLOBAL PRESS'))}</span>
       <span class="press-art-status">${rd?.done?'✓ 已完成':rd?.notes||rd?.understanding!==undefined?'閱讀紀錄已建立':'未標記完成'}</span>
     </span>
@@ -430,7 +430,7 @@ export function renderPress(store, uiState) {
         <strong class="small">獨立閱讀與外刊教材（共 ${pressLessons.length} 篇）</strong>
         <button type="button" class="btn sm" data-nav="data">+ 匯入外刊</button>
       </div>
-      ${[['PRESS｜真實來源改寫','GLOBAL PRESS','./assets/posters/press-editorial.jpg',pressLessons.filter(l=>!isLabReading(l))],['LAB｜自編仿外刊','EDITORIAL LAB','./assets/posters/editorial-lab.svg',pressLessons.filter(isLabReading)]].map(([label,eng,img,items])=>items.length?`
+      ${[['PRESS｜真實來源改寫','GLOBAL PRESS','./assets/posters/press-editorial.webp',pressLessons.filter(l=>!isLabReading(l))],['LAB｜自編仿外刊','EDITORIAL LAB','./assets/posters/editorial-lab.webp',pressLessons.filter(isLabReading)]].map(([label,eng,img,items])=>items.length?`
         <div class="series-poster-block">
           <div class="series-poster-banner" style="--poster-img:url('${img}')"><div class="eyebrow">${eng} · ${items.length} ARTICLES</div><h3>${label}</h3></div>
           <div class="series-poster-body press-gallery-body"><div class="press-gallery">${items.sort(byEpisode).map(l=>renderPressCard(store,l,active.id)).join('')}</div></div>
@@ -472,7 +472,7 @@ export function renderVocab(store, uiState) {
   const remainingVocab = Math.max(0, filtered.length - visibleVocab.length);
 
   return `
-    <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/royal-delusion.jpg')"><div class="eyebrow">THE LEXICON · WORD COLLECTION</div><h1>Vocabulary 詞彙收藏館</h1><p>把每個遇見的英文單字變成你的收藏，從認得一路到能使用。</p><div class="row"><button class="btn primary" data-nav="review">開始記憶複習 →</button><button class="btn ghost" data-nav="game">詞彙冒險</button></div></section>
+    <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/royal-delusion.webp')"><div class="eyebrow">THE LEXICON · WORD COLLECTION</div><h1>Vocabulary 詞彙收藏館</h1><p>把每個遇見的英文單字變成你的收藏，從認得一路到能使用。</p><div class="row"><button class="btn primary" data-nav="review">開始記憶複習 →</button><button class="btn ghost" data-nav="game">詞彙冒險</button></div></section>
     <div class="collection-grid">${[['all','全部詞彙',master.length],['new','尚未評定',master.filter(v=>!v.state.seen).length],['due','今日待複習',master.filter(v=>v.state.seen&&v.state.dueAt<=now).length],['mastered','會使用',master.filter(v=>v.state.seen&&v.state.level===3).length]].map(([key,label,count])=>`<button class="collection-stat ${uiState.vocabFilter===key?'selected':''}" data-vocab-quick="${key}"><small>${label}</small><strong>${count}</strong></button>`).join('')}</div>
     <section class="card">
       <div class="row between">
@@ -611,7 +611,7 @@ export function renderGrammar(store, uiState) {
   const remPhrases = Math.max(0, phraseItems.length - visiblePhrases.length);
 
   return `
-    <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/editorial-lab.svg')"><div class="eyebrow">SPELLBOOK · GRAMMAR LAB</div><h1>Grammar 句型魔法書</h1><p>從故事、外刊和小說拆解句型，再用實際例句驗證規則。</p><div class="row"><button class="btn primary" data-exam-quick="grammar">文法挑戰 →</button><button class="btn ghost" data-nav="missions">情境任務</button></div></section>
+    <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/grammar-lab.webp')"><div class="eyebrow">SPELLBOOK · GRAMMAR LAB</div><h1>Grammar 句型魔法書</h1><p>從故事、外刊和小說拆解句型，再用實際例句驗證規則。</p><div class="row"><button class="btn primary" data-exam-quick="grammar">文法挑戰 →</button><button class="btn ghost" data-nav="missions">情境任務</button></div></section>
     <section class="card">
       <div class="row between">
         <div>
@@ -702,7 +702,7 @@ export function renderExam(store, uiState) {
     const wrongCount = store.getLatestMistakes().length;
 
     return `
-      <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/the-experiment.jpg')"><div class="eyebrow">THE EXAM CHAMBER</div><h1>Exam Centre 英文訓練場</h1><p>選擇考試方向，短輪次專注挑戰。所有原有題目與作答紀錄保留。</p></section>
+      <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/the-experiment.webp')"><div class="eyebrow">THE EXAM CHAMBER</div><h1>Exam Centre 英文訓練場</h1><p>選擇考試方向，短輪次專注挑戰。所有原有題目與作答紀錄保留。</p></section>
       <div class="exam-mode-grid">${[['all','綜合英文','全部現有教材'],['TOEIC','TOEIC','職場與商務英文'],['IELTS','IELTS','議題與閱讀理解'],['TOEFL','TOEFL','學術英文'],['EVERYDAY','日常英文','生活與對話']].map(([key,label,desc])=>`<button class="exam-mode ${(uiState.examTrack||'all')===key?'selected':''}" data-exam-track="${key}"><strong>${label}</strong><small>${desc}</small></button>`).join('')}</div>
       <div class="quiz-box">
         <section class="card">
@@ -826,7 +826,7 @@ export function renderReview(store, uiState) {
   const currentDue = due[0] || null;
 
   return `
-    <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/game-arena.jpg')"><div class="eyebrow">MEMORY VAULT · REVIEW</div><h1>記憶寶庫</h1><p>你的到期詞彙與錯題都在這裡，逐一翻開回想，把陌生變成熟悉。</p><div class="row"><span class="tag neutral">待複習 ${due.length} 詞</span><span class="tag neutral">錯題 ${mistakes.length} 題</span></div></section>
+    <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/game-arena.webp')"><div class="eyebrow">MEMORY VAULT · REVIEW</div><h1>記憶寶庫</h1><p>你的到期詞彙與錯題都在這裡，逐一翻開回想，把陌生變成熟悉。</p><div class="row"><span class="tag neutral">待複習 ${due.length} 詞</span><span class="tag neutral">錯題 ${mistakes.length} 題</span></div></section>
     <section class="card">
       <div class="eyebrow">SPACED REPETITION & MISTAKE NOTEBOOK</div>
       <h1>間隔複習與錯題本</h1>
