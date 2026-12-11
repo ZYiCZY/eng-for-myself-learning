@@ -1,4 +1,7 @@
-import { createStore } from './store.js?v=20261211-quest1';
+import { getEpisodeCover } from './episode-covers.js?v=20261211-discovery1';
+import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-discovery1';
+import { bilingualCount, installBilingual } from './dictionary.js?v=20261211-discovery1';
+import { createStore } from './store.js?v=20261211-discovery1';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
@@ -19,13 +22,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261211-press-gallery';
+} from './renderers.js?v=20261211-discovery1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261211-press-gallery';
+} from './extra-views.js?v=20261211-discovery1';
 import {
   deleteBook,
   getDictCacheCount,
@@ -34,7 +37,7 @@ import {
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261211-quest1';
+} from './novels.js?v=20261211-discovery1';
 import {
   advanceBattleTurn,
   createBattleSession,
@@ -72,6 +75,10 @@ const uiState = {
   novelLoading: false,
   novelError: '',
   dictCacheCount: 0,
+  bilingualCount: 0,
+  dictInstalling:false,
+  dictInstallStatus:'',
+  missionId:null, missionStep:0, missionCorrect:0, missionAnswer:null,
   gameDungeon: 'weak',
   gameBookTitle: '',
   gameMonster: 'slime',
@@ -104,6 +111,7 @@ function applyTheme() {
   const theme = store.getProgress().settings.theme || 'light';
   const isDark = theme === 'dark';
   document.documentElement.dataset.theme = theme;
+  try{localStorage.setItem('ecu_theme_hint',theme);}catch{}
   const sidebarBtn = $('themeToggle');
   if (sidebarBtn) sidebarBtn.textContent = isDark ? '☀️ 切換淺色模式' : '🌙 切換深色模式';
   const mobileBtn = $('mobileThemeToggle');
@@ -224,6 +232,7 @@ function render() {
     press: () => renderPress(store, uiState),
     novels: () => renderNovels(store, uiState),
     game: () => renderGameArena(store, uiState),
+    missions: () => renderMissions(uiState,getEpisodeCover),
     vocab: () => renderVocab(store, uiState),
     grammar: () => renderGrammar(store, uiState),
     exam: () => renderExam(store, uiState),
@@ -232,7 +241,7 @@ function render() {
     data: () => renderData(store, uiState)
   };
 
-  const content = (viewMap[uiState.view] || viewMap.home)();
+  let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
@@ -312,6 +321,14 @@ document.addEventListener('click', async e => {
     return;
   }
 
+  if (d.missionStart) {
+    uiState.missionId=d.missionStart;uiState.missionStep=0;uiState.missionCorrect=0;uiState.missionAnswer=null;render();window.scrollTo({top:0});return;
+  }
+  if (d.missionBack!==undefined) {uiState.missionId=null;render();return;}
+  if (d.missionOption!==undefined) {const m=MISSIONS.find(q=>q.id===uiState.missionId),step=m?.steps[uiState.missionStep];if(step&&uiState.missionAnswer===null){uiState.missionAnswer=Number(d.missionOption);if(uiState.missionAnswer===step.answer)uiState.missionCorrect++;render();}return;}
+  if (d.missionNext!==undefined) {const m=MISSIONS.find(q=>q.id===uiState.missionId);if(m&&uiState.missionAnswer!==null){uiState.missionStep++;uiState.missionAnswer=null;if(uiState.missionStep===m.steps.length&&!saveMissionLog(m.id,{completed:true,score:uiState.missionCorrect,total:m.steps.length}))showToast('任務結果未能儲存');render();}return;}
+  if (d.missionSave) {const output=$('missionOutput')?.value||'';showToast(saveMissionLog(d.missionSave,{output})?'已儲存英文輸出筆記':'儲存失敗');return;}
+  if(d.act==='installBilingual'){await startDictionaryInstall();return;}
   if (d.openLesson) {
     store.setActiveLesson(d.openLesson);
     navigate(d.targetView || 'cinema');
@@ -800,6 +817,8 @@ document.addEventListener('click', async e => {
 
 $('drawerBackdrop')?.addEventListener('click', closeDrawer);
 
+let searchRenderTimer;
+function scheduleSearchRender(id,pos){clearTimeout(searchRenderTimer);const view=uiState.view;searchRenderTimer=setTimeout(()=>{if(uiState.view!==view)return;render();const el=$(id);if(el){el.focus();el.setSelectionRange(pos,pos);}},160);}
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'understandingRange') {
@@ -809,23 +828,13 @@ document.addEventListener('input', e => {
     const pos = t.selectionStart;
     uiState.vocabSearch = t.value;
     uiState.vocabLimit = 40;
-    render();
-    const el = $('vocabSearchInput');
-    if (el) {
-      el.focus();
-      el.setSelectionRange(pos, pos);
-    }
+    scheduleSearchRender('vocabSearchInput',pos);
   } else if (t.id === 'grammarSearchInput') {
     const pos = t.selectionStart;
     uiState.grammarSearch = t.value;
     uiState.grammarLimit = 15;
     uiState.phraseLimit = 24;
-    render();
-    const el = $('grammarSearchInput');
-    if (el) {
-      el.focus();
-      el.setSelectionRange(pos, pos);
-    }
+    scheduleSearchRender('grammarSearchInput',pos);
   } else if (t.id === 'importJsonText') {
     uiState.importText = t.value;
   }
@@ -898,6 +907,7 @@ document.addEventListener('change', async e => {
       uiState.novelError = err.message || '匯入小說失敗';
       render();
     }
+  } else if(t.id==='ecdictFileInput'){if(t.files?.[0])await startDictionaryInstall(t.files[0]);
   } else if (t.id === 'offlineDictInput') {
     const file = t.files?.[0];
     if (!file) return;
@@ -924,10 +934,17 @@ document.addEventListener('change', async e => {
   }
 });
 
+async function startDictionaryInstall(file){
+  if(uiState.dictInstalling)return;
+  uiState.dictInstalling=true;uiState.dictInstallStatus='準備安裝…';render();
+  const update=message=>{uiState.dictInstallStatus=message;const el=$('dictInstallStatus');if(el)el.textContent=message;};
+  try{const count=await installBilingual(file,update);uiState.bilingualCount=await bilingualCount();update('安裝完成，本次處理 '+count.toLocaleString()+' 筆詞條。');showToast('英漢字典已安裝');}
+  catch(err){update('安裝失敗：'+(err.message||'請嘗試手動匯入原始 CSV'));}
+  finally{uiState.dictInstalling=false;if(uiState.view==='novels'&&!uiState.activeBookId)render();}
+}
 async function refreshNovelLibrary() {
-  uiState.novelBooks = await listBooks();
-  uiState.dictCacheCount = await getDictCacheCount();
-  render();
+  [uiState.novelBooks,uiState.dictCacheCount,uiState.bilingualCount]=await Promise.all([listBooks(),getDictCacheCount(),bilingualCount()]);
+  if(uiState.view==='novels')render();
 }
 
 window.addEventListener('scroll', () => {
@@ -944,4 +961,4 @@ window.addEventListener('scroll', () => {
 });
 
 render();
-refreshNovelLibrary();
+refreshNovelLibrary().catch(err=>console.warn('本機書庫載入失敗',err));
