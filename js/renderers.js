@@ -1,4 +1,4 @@
-import { renderJourney } from './journey.js?v=20261212-journey1';
+import { renderJourney } from './journey.js?v=20261212-skills1';
 import { getEpisodeCover } from './episode-covers.js?v=20261211-art2';
 import { getPressCover } from './press-covers.js?v=20261211-art2';
 import { LEVEL_LABELS } from './store.js?v=20261211-discovery1';
@@ -24,6 +24,9 @@ export const NAV_ITEMS = [
   { id: 'vocab', label: 'Vocabulary 詞庫', mobile: false, short: '詞庫' },
   { id: 'grammar', label: 'Grammar Lab', mobile: false, short: '文法' },
   { id: 'exam', label: 'Exam Centre', mobile: true, short: '測驗' },
+  { id: 'toeic', label: 'TOEIC 閱讀救援', mobile: false, short: '多益' },
+  { id: 'listening', label: 'Listening Lab 聽力', mobile: false, short: '聽力' },
+  { id: 'recall', label: 'Word Summoning 拼字', mobile: false, short: '拼字' },
   { id: 'review', label: 'Review 間隔複習', mobile: false, short: '複習' },
   { id: 'analytics', label: 'Analytics 分析', mobile: false, short: '分析' },
   { id: 'data', label: '資料與匯入', mobile: false, short: '匯入' }
@@ -113,6 +116,7 @@ export function renderHome(store, uiState = {}) {
     </section>
 
     ${renderJourney(store)}
+    <section class="card"><div class="eyebrow">SKILL STUDIOS · NEW</div><h2>練英文的新玩法</h2><div class="discovery-grid">${[['toeic','TOEIC 閱讀救援','Part 5–7 · 多篇閱讀','press-editorial'],['listening','聽力實驗室','盲聽 · 聽寫 · 逐字稿','the-experiment'],['recall','拼字召喚','從詞庫主動回想','game-arena']].map(([id,title,desc,img])=>`<button class="discovery-tile" data-nav="${id}" style="--tile-bg:url(./assets/posters/${img}.webp)"><strong>${title}</strong><span>${desc}</span></button>`).join('')}</div></section>
     <section class="card discovery-panel"><div class="eyebrow">YOUR NEXT ADVENTURE</div><h2>今天想怎麼學英文？</h2><div class="discovery-grid">
       ${[['cinema','追一集英文劇','懸疑、英式幽默、生活故事','royal-delusion'],['press','探索今日議題','科技、金融、永續、心理學','press-editorial'],['missions','解謎與情境任務','A2–B1 銜接、雙篇信件、英文輸出','the-experiment'],['game','進入冒險世界','複習弱詞與英文技能','game-arena']].map(([id,title,desc,img])=>`<button class="discovery-tile" data-nav="${id}" style="--tile-bg:url(./assets/posters/${img}.webp)"><strong>${title}</strong><span>${desc}</span></button>`).join('')}
     </div></section>
@@ -705,6 +709,7 @@ export function renderExam(store, uiState) {
 
     return `
       <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/the-experiment.webp')"><div class="eyebrow">THE EXAM CHAMBER</div><h1>Exam Centre 英文訓練場</h1><p>選擇考試方向，短輪次專注挑戰。所有原有題目與作答紀錄保留。</p></section>
+      <section class="card"><div class="eyebrow">SPECIALIST STUDIOS</div><h2>專項練習</h2><div class="row"><button class="btn primary" data-nav="toeic">TOEIC Part 5 / 6 / 7 →</button><button class="btn" data-nav="listening">盲聽與聽寫 →</button><button class="btn" data-nav="recall">單字主動回想 →</button></div><p class="small muted">獨立原創題庫與作答紀錄，既有文章測驗仍可在下方使用。</p></section>
       <div class="exam-mode-grid">${[['all','綜合英文','全部現有教材'],['TOEIC','TOEIC','職場與商務英文'],['IELTS','IELTS','議題與閱讀理解'],['TOEFL','TOEFL','學術英文'],['EVERYDAY','日常英文','生活與對話']].map(([key,label,desc])=>`<button class="exam-mode ${(uiState.examTrack||'all')===key?'selected':''}" data-exam-track="${key}"><strong>${label}</strong><small>${desc}</small></button>`).join('')}</div>
       <div class="quiz-box">
         <section class="card">
@@ -1110,7 +1115,7 @@ export function renderData(store, uiState) {
       <section class="card">
         <h2>2. 分離匯出與備份還原</h2>
         <div class="callout">
-          <strong>裝置備份：</strong>教材、學習紀錄、RPG、劇情任務、每日旅程及已解析的小說與書籤都會納入。小說原始 EPUB/PDF 檔、離線字典、未下載錄音與進行中的戰鬥不包含。備份含私人內容，請勿公開上傳。
+          <strong>裝置備份：</strong>教材、學習紀錄、RPG、劇情任務、每日旅程、新專項作答及已解析的小說與書籤都會納入。小說原始 EPUB/PDF 檔、離線字典、未下載錄音與進行中的戰鬥不包含。備份含私人內容，請勿公開上傳。
         </div>
         <div class="stack mt-sm">
           <div class="row">
@@ -1124,7 +1129,7 @@ export function renderData(store, uiState) {
             <input type="file" id="restoreFileInput" class="field" accept=".json,application/json">
             <button type="button" class="btn" data-act="restoreBackup">檢查備份／預覽合併</button>
           </div>
-          ${uiState.deviceBackupPreview?`<div class="callout info backup-preview"><strong>裝置備份合併預覽</strong><p>新增教材 ${uiState.deviceBackupPreview.lessons} 篇 · 單字紀錄 ${uiState.deviceBackupPreview.words} 筆 · 作答 ${uiState.deviceBackupPreview.attempts} 筆 · 新閱讀紀錄 ${uiState.deviceBackupPreview.reading} 筆 · 新書籍 ${uiState.deviceBackupPreview.books} 本</p><p>同 ID 教材差異 ${uiState.deviceBackupPreview.lessonConflicts} 篇：保留本機內文與既有題目，補入 ${uiState.deviceBackupPreview.addedMaterial} 筆缺少的單字／片語／文法／題目。已存在書籍 ${uiState.deviceBackupPreview.skippedBooks} 本保留本機書籤與內容。相同詞彙、閱讀、劇情或每日紀錄以本機為優先；未評定的初始閱讀自評可能由真實備份紀錄替代。RPG：${uiState.deviceBackupPreview.gameConflict?'兩份存檔不同，保留本機（不相加）':uiState.deviceBackupPreview.gameImported?'將加入備份的 RPG 存檔':'無衝突或無新增存檔'}。</p><p>建議先匯出本機備份。確認後會重新載入網站。</p><div class="row"><button type="button" class="btn primary" data-act="confirmDeviceBackup">確認安全合併</button><button type="button" class="btn" data-act="cancelDeviceBackup">取消</button></div></div>`:''}
+          ${uiState.deviceBackupPreview?`<div class="callout info backup-preview"><strong>裝置備份合併預覽</strong><p>新增教材 ${uiState.deviceBackupPreview.lessons} 篇 · 單字紀錄 ${uiState.deviceBackupPreview.words} 筆 · 作答 ${uiState.deviceBackupPreview.attempts} 筆 · 新閱讀紀錄 ${uiState.deviceBackupPreview.reading} 筆 · 專項作答 ${uiState.deviceBackupPreview.skillAttempts||0} 筆 · 新書籍 ${uiState.deviceBackupPreview.books} 本</p><p>同 ID 教材差異 ${uiState.deviceBackupPreview.lessonConflicts} 篇：保留本機內文與既有題目，補入 ${uiState.deviceBackupPreview.addedMaterial} 筆缺少的單字／片語／文法／題目。已存在書籍 ${uiState.deviceBackupPreview.skippedBooks} 本保留本機書籤與內容。相同詞彙、閱讀、劇情或每日紀錄以本機為優先；未評定的初始閱讀自評可能由真實備份紀錄替代。RPG：${uiState.deviceBackupPreview.gameConflict?'兩份存檔不同，保留本機（不相加）':uiState.deviceBackupPreview.gameImported?'將加入備份的 RPG 存檔':'無衝突或無新增存檔'}。</p><p>建議先匯出本機備份。確認後會重新載入網站。</p><div class="row"><button type="button" class="btn primary" data-act="confirmDeviceBackup">確認安全合併</button><button type="button" class="btn" data-act="cancelDeviceBackup">取消</button></div></div>`:''}
           <p class="small muted">舊版教材／進度備份仍可讀取，但舊版還原是取代對應資料，不是安全合併，將另外提示。</p>
           <div class="row mt-sm">
             <button type="button" class="btn danger sm" data-act="resetProgress">僅重設個人學習紀錄（保留教材）</button>
