@@ -1,6 +1,6 @@
-import { readingStats, studioLog } from './studios.js?v=20261212-studios1';
-import { practiceHistory } from './skill-lab.js?v=20261212-studios1';
-import { renderJourney } from './journey.js?v=20261212-skills1';
+import { readingStats, studioLog } from './studios.js?v=20261212-studios2';
+import { practiceHistory } from './skill-lab.js?v=20261212-studios2';
+import { renderJourney } from './journey.js?v=20261212-studios2';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-studios1';
 import { getPressCover } from './press-covers.js?v=20261212-studios1';
 import { LEVEL_LABELS } from './store.js?v=20261212-studios1';
