@@ -47,7 +47,7 @@ export const WORLDS = [
     {id:'ielts',name:'預言之塔',desc:'IELTS 標籤教材的閱讀與同義改寫',monster:'dragon',icon:'🔮'},
     {id:'novel',name:'會說話的藏書閣',desc:'從已收錄的小說單字出題，不讀後續劇情',monster:'slime',icon:'📖'}]},
   {id:'olympus',title:'OLYMPIAN CAMP · 半神營地',desc:'接受神諭，穿越迷宮並完成英雄試煉。',quests:[
-    {id:'toeic',name:'赫耳墨斯的限時信使',desc:'TOEIC 標籤教材的文法、片語與閱讀',monster:'gargoyle',icon:'⚡'},
+    {id:'toeic',name:'赫耳墨斯的信使試煉',desc:'TOEIC 標籤教材的文法、片語與閱讀',monster:'gargoyle',icon:'⚡'},
     {id:'toefl',name:'雅典娜的智慧迷宮',desc:'TOEFL 標籤學術教材的閱讀與推論',monster:'dragon',icon:'🏛️'},
     {id:'everyday',name:'凡人世界的偽裝任務',desc:'日常情境、生活英文與英式對話',monster:'slime',icon:'🧭'},
     {id:'mixed',name:'奧林匹斯山最終試煉',desc:'五大題型與跨領域綜合挑戰',monster:'dragon',icon:'🐉'}]}
@@ -156,7 +156,7 @@ export function createBattleSession(store, dungeonId, monsterId, bookTitle = '')
     questions = buildVocabBattleQuestions(dungeonId === 'weak' ? weakFirst(masterVocab) : shuffle(masterVocab), masterVocab, monster.questions);
   } else if (dungeonId === 'novel') {
     const novelOnly = masterVocab.filter(v => v.isNovel && (!bookTitle || v.sources?.some(s=>s.kind==='novel'&&s.title===bookTitle)));
-    questions = buildVocabBattleQuestions(weakFirst(novelOnly), masterVocab, monster.questions);
+    questions = buildVocabBattleQuestions(weakFirst(novelOnly).map(v=>({...v,example:''})), masterVocab, monster.questions);
     notice = bookTitle ? '本場只考這本書已收錄的單字。' : '本場只考已收錄的小說單字。';
     if (!questions.length) return {ok:false,error:'這本書尚未收錄可出題的單字；先在閱讀器點字儲存，再回來挑戰。'};
   } else {
