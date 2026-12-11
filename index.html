@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>English Cinematic Universe 英文學習中心</title>
   <meta name="description" content="追劇式英文學習中心：Cinema 劇集閱讀、Press 外刊、跨集去重詞庫、Grammar Lab、Exam Centre、間隔複習與可擴充 JSON 教材匯入。">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ecu_theme_hint')||'light'}catch(e){}</script>
+  <style>html{background:#f5f3ed;color:#22352c}html[data-theme=dark]{background:#121d18;color:#e4ebe4}body{margin:0;background:inherit;color:inherit}.ecu-loading{padding:24px;max-width:700px;margin:20px auto;font:15px system-ui,sans-serif}.ecu-loading h2{font-size:24px}.ecu-loading-line{height:6px;width:100%;border-radius:8px;background:#8cae95;opacity:.6;animation:ecu-load 1.4s ease-in-out infinite alternate}@keyframes ecu-load{from{opacity:.25}to{opacity:.9}}@media(prefers-reduced-motion:reduce){.ecu-loading-line{animation:none}}</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261211-press-gallery">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./styles.css?v=20261211-discovery1">
 </head>
 <body>
   <div class="app-shell">
@@ -52,7 +54,7 @@
         </div>
       </div>
 
-      <main class="main-content" id="app" aria-live="polite"></main>
+      <main class="main-content" id="app" aria-live="polite"><section class="ecu-loading" id="ecuLoading"><div>ENGLISH CINEMATIC UNIVERSE</div><h2>正在開啟你的學習世界</h2><p>讀取本機教材與學習紀錄，不會清除資料。</p><div class="ecu-loading-line"></div><p id="ecuLoadHint" hidden>若畫面一直沒有更新，可重新整理或檢查網路。</p></section></main>
     </div>
 
     <nav class="mobile-tabbar" id="mobileTabbar" aria-label="行動快捷導覽"></nav>
@@ -77,6 +79,7 @@
   <dialog class="word-modal schema-modal" id="schemaModal" aria-label="JSON Schema v2.0 規格"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=20261211-press-gallery"></script>
+  <script>setTimeout(()=>{const el=document.getElementById('ecuLoadHint');if(el)el.hidden=false},6000);</script>
+  <script type="module" src="./js/app.js?v=20261211-discovery1" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
 </body>
 </html>
