@@ -1,4 +1,4 @@
-import { novelResume, novelNote, chapterSearch } from './studios.js?v=20261212-studios1';
+import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261212-studios2';
 import { esc, getPosterForSeries } from './ui-shared.js?v=20261212-studios1';
 import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261212-studios1';
 import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261212-studios1';
@@ -30,7 +30,7 @@ export function renderNovels(store, uiState) {
     const chapter = activeBook.chapters[chIdx] || { title: 'Chapter 1', text: '' };
     const fontSize = activeBook.fontSize || 18;
     const paras = chapter.text.split(/\n+/).map(p => p.trim()).filter(Boolean);
-    const bookmark = activeBook.bookmarks?.[chIdx];const resume=novelResume(activeBook.id,chIdx),hits=chapterSearch(activeBook,uiState.novelSearch);
+    const bookmark = activeBook.bookmarks?.[chIdx];const log=studioLog(),resume=novelResume(activeBook.id,chIdx,log),hits=chapterSearch(activeBook,uiState.novelSearch);
 
     return `
       <div class="reading-container ${uiState.novelFocus?'novel-focus':''}">
@@ -69,7 +69,7 @@ export function renderNovels(store, uiState) {
         <section class="card">
           <h2 style="margin-bottom:14px">${esc(chapter.title)}</h2>
           <article class="article-body novel-body" style="font-size:${fontSize}px">
-            ${paras.map((p,i) => `<div class="novel-paragraph" id="novel-p-${i}"><button type="button" class="btn sm novel-bookmark" data-bookmark-paragraph="${i}" aria-label="標記段落 ${i+1}">${bookmark===i?'★':'☆'}</button><p>${tokenizeNovelParagraph(p)}</p><div class="novel-note-tools"><button class="btn sm" data-novel-note="${i}">${novelNote(activeBook.id,chIdx,i)?'編輯筆記':'＋段落筆記'}</button>${novelNote(activeBook.id,chIdx,i)?`<span class="novel-note-text">${esc(novelNote(activeBook.id,chIdx,i))}</span>`:''}</div></div>`).join('') || '<p class="muted">本章無文字內容。</p>'}
+            ${paras.map((p,i) => `<div class="novel-paragraph" id="novel-p-${i}"><button type="button" class="btn sm novel-bookmark" data-bookmark-paragraph="${i}" aria-label="標記段落 ${i+1}">${bookmark===i?'★':'☆'}</button><p>${tokenizeNovelParagraph(p)}</p><div class="novel-note-tools"><button class="btn sm" data-novel-note="${i}">${novelNote(activeBook.id,chIdx,i,log)?'編輯筆記':'＋段落筆記'}</button>${novelNote(activeBook.id,chIdx,i,log)?`<span class="novel-note-text">${esc(novelNote(activeBook.id,chIdx,i,log))}</span>`:''}</div></div>`).join('') || '<p class="muted">本章無文字內容。</p>'}
           </article>
           <div class="row between mt-md">
             <button type="button" class="btn" data-act="novelPrevCh" ${chIdx === 0 ? 'disabled' : ''}>← 上一章</button>
