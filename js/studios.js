@@ -43,6 +43,6 @@ export function readingStats(){
  const last=log.slice().sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt))).slice(0,10);
  return {sessions:log.length,words:log.reduce((n,x)=>n+x.words,0),seconds:log.reduce((n,x)=>n+x.seconds,0),last};
 }
-export function novelResume(bookId,chapter){return studioLog()['resume:'+bookId+':'+chapter]?.paragraph;}
-export function novelNote(bookId,chapter,i){return studioLog()['novel-note:'+bookId+':'+chapter+':'+i]?.text||'';}
+export function novelResume(bookId,chapter,log=studioLog()){return log['resume:'+bookId+':'+chapter]?.paragraph;}
+export function novelNote(bookId,chapter,i,log=studioLog()){return log['novel-note:'+bookId+':'+chapter+':'+i]?.text||'';}
 export function chapterSearch(book,term){const q=String(term||'').trim().toLowerCase();if(!q)return [];return (book.chapters[book.currentChapter||0]?.text||'').split(/\n+/).map(p=>p.trim()).filter(Boolean).map((p,i)=>({i,p})).filter(x=>x.p.toLowerCase().includes(q)).slice(0,50);}
