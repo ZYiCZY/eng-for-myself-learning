@@ -1,6 +1,6 @@
 // Device backups contain private data, never uploaded. Existing records win conflicts.
 const TYPE='ecu-device-backup', VERSION=1;
-const KEYS={curriculum:'ecu_curriculum_v2',progress:'ecu_progress_v2',game:'ecu_game_v1',missions:'ecu_story_missions_v1',journey:'ecu_daily_journey_v1'};
+const KEYS={curriculum:'ecu_curriculum_v2',progress:'ecu_progress_v2',game:'ecu_game_v1',missions:'ecu_story_missions_v1',journey:'ecu_daily_journey_v1',skills:'ecu_skill_practice_v1'};
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const safeKey=k=>typeof k==='string'&&k.length>0&&!['__proto__','constructor','prototype'].includes(k);
 const copy=x=>JSON.parse(JSON.stringify(x));
@@ -21,13 +21,13 @@ function validGame(g){return g===null||obj(g)&&['xp','gold','defeatedCount','bes
 function validRecordMap(x){return x===null||obj(x)&&Object.values(x).every(obj);}
 export async function makeDeviceBackup(store,storage,listBooks){
  if(!store.isStorageOK)throw Error('主要資料儲存異常，請勿還原；可先個別匯出資料。');
- return copy({exportType:TYPE,backupVersion:VERSION,exportedAt:new Date().toISOString(),curriculum:store.getCurriculum(),progress:store.getProgress(),game:read(storage,KEYS.game),missions:read(storage,KEYS.missions),journey:read(storage,KEYS.journey),books:await listBooks()});
+ return copy({exportType:TYPE,backupVersion:VERSION,exportedAt:new Date().toISOString(),curriculum:store.getCurriculum(),progress:store.getProgress(),game:read(storage,KEYS.game),missions:read(storage,KEYS.missions),journey:read(storage,KEYS.journey),skills:read(storage,KEYS.skills),books:await listBooks()});
 }
 export function parseDeviceBackup(raw){
  const b=typeof raw==='string'?JSON.parse(raw):raw;
  if(!obj(b)||b.exportType!==TYPE||b.backupVersion!==VERSION)throw Error('不支援此裝置備份版本。');
  if(!obj(b.curriculum)||!Array.isArray(b.curriculum.lessons)||!b.curriculum.lessons.length||!b.curriculum.lessons.every(validLesson)||new Set(b.curriculum.lessons.map(l=>l.id)).size!==b.curriculum.lessons.length||!validProgress(b.progress))throw Error('教材或學習紀錄格式不完整。');
- if(!Array.isArray(b.books)||!b.books.every(validBook)||new Set(b.books.map(x=>x.id)).size!==b.books.length||!validGame(b.game)||!validRecordMap(b.missions)||!validRecordMap(b.journey))throw Error('書庫、RPG 或附加紀錄格式不完整。');
+ if(!Array.isArray(b.books)||!b.books.every(validBook)||new Set(b.books.map(x=>x.id)).size!==b.books.length||!validGame(b.game)||!validRecordMap(b.missions)||!validRecordMap(b.journey)||!validRecordMap(b.skills??null))throw Error('書庫、RPG 或附加紀錄格式不完整。');
  return b;
 }
 export function planDeviceMerge(local,incoming){
@@ -60,7 +60,7 @@ export function planDeviceMerge(local,incoming){
    if(!old){newBooks.push(book);bookMap.set(book.id,book);}else skippedBooks++;
  }
  const gameConflict=local.game!==null&&b.game!==null&&JSON.stringify(local.game)!==JSON.stringify(b.game);
- return {values:{curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{})},books:newBooks,summary:{lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,addedMaterial,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
+ return {values:{curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{}),skills:recordMerge(local.skills||{},b.skills||{})},books:newBooks,summary:{skillAttempts:Object.keys(recordMerge(local.skills||{},b.skills||{})).length-Object.keys(local.skills||{}).length,lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,addedMaterial,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
 }
 export async function applyDeviceMerge(storage,plan,addBooks){
  const prev=new Map(),written=[];
