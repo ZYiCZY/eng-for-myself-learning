@@ -22,13 +22,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261211-discovery2';
+} from './renderers.js?v=20261211-responsive3';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261211-discovery2';
+} from './extra-views.js?v=20261211-responsive3';
 import {
   deleteBook,
   getDictCacheCount,
@@ -65,6 +65,7 @@ const uiState = {
   grammarLimit: 15,
   phraseLimit: 24,
   examScope: 'all',
+  examTrack:'all', examCount:10,
   examType: 'all',
   quizSession: null,
   reviewRevealed: false,
@@ -121,10 +122,7 @@ function applyTheme() {
   if (desktopBtn) desktopBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
 }
 
-function closeDrawer() {
-  $('sidebar')?.classList.remove('open');
-  $('drawerBackdrop')?.classList.remove('open');
-}
+function closeDrawer() {window.ecuSetDrawer?.(false);}
 
 function navigate(view) {
   uiState.view = view;
@@ -153,7 +151,7 @@ function startQuiz(mode) {
       : lessons.filter(l => l.id === uiState.examScope);
 
     const attemptedKeys = new Set(progress.attempts.map(a => `${a.lessonId}::${a.questionId}`));
-    items = scopeLessons
+    items = scopeLessons.filter(l=>uiState.examTrack==='all'||l.tracks?.includes(uiState.examTrack))
       .flatMap(lesson => (lesson.quiz || []).map(q => ({ lesson, q })))
       .filter(item => uiState.examType === 'all' || item.q.type === uiState.examType)
       .filter(item => mode !== 'unanswered' || !attemptedKeys.has(`${item.lesson.id}::${item.q.id}`));
@@ -164,8 +162,9 @@ function startQuiz(mode) {
     return;
   }
 
+  if(uiState.examCount>0)items=items.slice(0,uiState.examCount);
   uiState.quizSession = {
-    items,
+    items, startedAt:Date.now(),
     index: 0,
     selected: null,
     graded: false,
@@ -211,11 +210,8 @@ function renderNav() {
     </button>`;
   }).join('');
 
-  $('mobileTabbar').innerHTML = NAV_ITEMS.filter(i => i.mobile).map(item => `
-    <button type="button" class="${uiState.view === item.id ? 'active' : ''}" data-nav="${item.id}">
-      <span>${item.short}</span>
-    </button>
-  `).join('');
+  $('mobileTabbar').innerHTML = NAV_ITEMS.filter(i=>['home','cinema','novels','exam'].includes(i.id)).map(item=>`
+    <button type="button" class="${uiState.view===item.id?'active':''}" data-nav="${item.id}"><span>${item.short}</span></button>`).join('')+'<button type="button" id="moreMenuBtn" aria-label="開啟完整選單" aria-expanded="false"><span>☰ 更多</span></button>';
 
   const currentItem = NAV_ITEMS.find(i => i.id === uiState.view);
   $('breadcrumb').textContent = `English Cinematic Universe 英文學習中心 / ${currentItem?.label || ''}`;
@@ -292,16 +288,7 @@ document.addEventListener('click', async e => {
   const btn = e.target.closest('button');
   if (!btn) return;
 
-  if (btn.id === 'menuBtn') {
-    $('sidebar')?.classList.toggle('open');
-    $('drawerBackdrop')?.classList.toggle('open');
-    return;
-  }
-
-  if (btn.id === 'closeDrawerBtn') {
-    closeDrawer();
-    return;
-  }
+  if (['menuBtn','moreMenuBtn','closeDrawerBtn'].includes(btn.id)) return;
 
   if (btn.id === 'backToTopBtn') {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -317,6 +304,9 @@ document.addEventListener('click', async e => {
 
   const d = btn.dataset;
 
+  if(d.vocabQuick){uiState.vocabFilter=d.vocabQuick;uiState.vocabLimit=40;render();return;}
+  if(d.examTrack){uiState.examTrack=d.examTrack;uiState.examScope='all';render();return;}
+  if(d.examQuick){uiState.examType='文法';uiState.examTrack='all';uiState.examScope='all';uiState.quizSession=null;navigate('exam');return;}
   if (d.nav) {
     navigate(d.nav);
     return;
@@ -722,6 +712,7 @@ document.addEventListener('click', async e => {
     case 'quizNext':
       if (uiState.quizSession) {
         uiState.quizSession.index++;
+        if(uiState.quizSession.index>=uiState.quizSession.items.length)uiState.quizSession.finishedAt=Date.now();
         uiState.quizSession.selected = null;
         uiState.quizSession.graded = false;
         document.activeElement?.blur?.();
@@ -873,6 +864,7 @@ document.addEventListener('change', async e => {
     uiState.grammarLimit = 15;
     uiState.phraseLimit = 24;
     render();
+  } else if(t.id==='examCountSelect'){uiState.examCount=Number(t.value);render();
   } else if (t.id === 'examScopeSelect') {
     uiState.examScope = t.value;
     render();
@@ -963,4 +955,5 @@ window.addEventListener('scroll', () => {
 });
 
 render();
+window.ecuAppReady=true;
 refreshNovelLibrary().catch(err=>console.warn('本機書庫載入失敗',err));
