@@ -221,7 +221,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       };
       saveProgress();
     },
-    recordQuizAttempt({ lessonId, questionId, type, word, selected, correct, now = Date.now() }) {
+    recordQuizAttempt({ lessonId, questionId, type, word, selected, correct, source = 'site-exam', now = Date.now() }) {
       const attempt = {
         attemptId: `att_${now}_${Math.random().toString(36).slice(2, 7)}`,
         lessonId,
@@ -231,7 +231,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
         selected,
         correct: Boolean(correct),
         verified: true,
-        source: 'site-exam',
+        source,
         timestamp: new Date(now).toISOString(),
         date: new Date(now).toISOString().slice(0, 10)
       };
