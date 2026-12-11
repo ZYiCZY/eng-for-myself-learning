@@ -1,0 +1,119 @@
+// Original practice items; not official TOEIC questions or score conversion.
+const q=(id,stem,options,answer,why,skill)=>({id,stem,options,answer,why,skill});
+export const P5=[
+q('p5-01','The updated schedule will be sent to all employees ______.',['automatic','automatically','automation','automate'],1,'修飾動詞 will be sent 用副詞 automatically。','詞性'),
+q('p5-02','______ the heavy rain, all deliveries arrived on time.',['Although','Because','Despite','While'],2,'Despite + 名詞片語；Although + 完整子句。','連接詞'),
+q('p5-03','Each of the applicants ______ required to submit two references.',['are','have','were','is'],3,'Each 是單數主詞；each of + 複數名詞不改變主詞的單數。','主動詞一致'),
+q('p5-04','The hotel offers complimentary breakfast ______ guests staying two or more nights.',['for','during','among','until'],0,'offer something for/to someone；此處 for 表示適用對象。complimentary = free。','介系詞'),
+q('p5-05','Please contact the supplier if you require ______ information.',['far','further','furthest','furthermore'],1,'further information = additional information；further 在此為形容詞。','詞性與搭配'),
+q('p5-06','The report was accurate; ______, it was submitted after the deadline.',['therefore','moreover','however','similarly'],2,'內容準確但逾期，前後轉折用 however。','轉折'),
+q('p5-07','Neither of the two proposed locations ______ enough parking space.',['provide','providing','have provided','provides'],3,'正式文法題中 neither of + 複數名詞作單數主詞，且本句缺完整動詞。','不定代名詞'),
+q('p5-08','The team is responsible for ______ the equipment before the event.',['inspecting','inspect','inspected','inspection'],0,'for 是介系詞，接動名詞 inspecting；後面直接接受詞 the equipment。','動名詞'),
+q('p5-09','We have not received ______ confirmation from the venue.',['some','any','many','several'],1,'否定句常用 any；confirmation 在此可作不可數名詞。','限定詞'),
+q('p5-10','The new printer is considerably ______ than the previous model.',['efficient','efficiency','more efficient','most efficient'],2,'than 引導比較，considerably 修飾比較級 more efficient。','比較級'),
+q('p5-11','Employees must complete the training ______ they are given access to the system.',['unless','despite','because of','before'],3,'先完成訓練，再取得權限：before + 子句。','連接詞'),
+q('p5-12','The company plans to ______ additional funds to staff training next year.',['allocate','expenditure','liable','exempt'],0,'allocate funds to = 分配資金給……；plan to + 原形動詞。','字彙搭配')
+];
+const p6={title:'A Change to the Training Schedule',docs:[['Internal email','To: All staff\nSubject: Friday training\n\nOur scheduled workshop has been postponed because the instructor is unavailable. It will now take place on Monday at 10 a.m. in Room 302. (1) ______, the registration deadline remains Friday at noon.\n\nPlease complete the online form (2) ______ you have not already done so. Participants who have registered do not need to register again. (3) ______\n\nFor additional questions, contact the training coordinator. We appreciate your (4) ______.']],items:[
+q('p6-01','(1) ______',['However','Therefore','Similarly','For example'],0,'時間改了，但報名期限不變，轉折用 However。','段落轉折'),
+q('p6-02','(2) ______',['despite','if','during','unless of'],1,'if you have not already done so = 如果尚未填表。','條件句'),
+q('p6-03','(3) Which sentence fits best?',['The building was built in 1992.','The instructor prefers tea.','Your existing registration will be transferred to the new date.','The workshop ended yesterday.'],2,'承接已報名者不需重報，說明報名會移至新日期。','句子插入'),
+q('p6-04','(4) ______',['understand','understandable','understood','understanding'],3,'your 後需名詞；appreciate your understanding = 感謝體諒。','詞性')
+]};
+const p7a={title:'The Room That Changed',docs:[['Email 1 · 8:45 a.m.','From: Nina, Event Coordinator\nTo: Project Team\n\nTomorrow’s supplier briefing starts at 10 a.m. in Conference Room B. Please bring the revised cost estimate. Lunch will be provided for registered attendees.'],['Email 2 · 3:10 p.m.','From: Facilities Office\nTo: Project Team\n\nConference Room B will be closed tomorrow for maintenance. The briefing has been moved to Room D. Its start time and other arrangements are unchanged. Anyone with dietary requirements should notify Nina by 5 p.m. today.']],items:[
+q('p7-01','Where should the team attend the briefing?',['Room B','Room D','Facilities Office','The lunch area'],1,'第二封信更新地點；Room D 是最新安排。','跨篇定位'),
+q('p7-02','What should participants still bring?',['A registration form','A maintenance report','The revised cost estimate','A lunch menu'],2,'第一封的 revised cost estimate，第二封說其他安排不變。','跨篇定位'),
+q('p7-03','Who should be contacted about dietary requirements?',['The supplier','The maintenance team','All registered attendees','Nina'],3,'第二封信明確要求通知 Nina。','細節')
+]};
+const p7b={title:'The Missing Delivery',docs:[['Order confirmation','Order #4817 — Greenleaf Office Supplies\nItem: 20 desk lamps\nDelivery: 12 June\nContact: Olivia Chen\nA delivery fee of £12 has been paid.'],['Customer email · 12 June','Dear Greenleaf,\nOnly 15 lamps arrived this morning. We need all 20 for a training room opening on 15 June. Please send the missing items before then.\nOlivia'],['Supplier reply · 13 June','Dear Olivia,\nWe apologise for the shortage. The remaining five lamps will arrive on 14 June at no additional charge. We will also refund the original delivery fee within five business days.']],items:[
+q('p7-04','How many lamps were missing?',['5','12','15','20'],0,'訂 20，收到 15，缺 5；第三篇也確認 remaining five。','跨篇數量'),
+q('p7-05','When will the remaining lamps arrive?',['12 June','14 June','15 June','Five business days later'],1,'退款需要五個工作日，補貨則是 14 June。','日期辨析'),
+q('p7-06','What additional action will Greenleaf take?',['Cancel the order','Charge another delivery fee','Refund £12','Postpone the opening'],2,'第一篇運費 £12，第三篇承諾退原運費。','跨篇定位')
+]};
+export const LISTEN=[
+{title:'The delayed train',transcript:'Attention, passengers travelling to London. The 9:20 service has been delayed by twenty minutes. Please remain on platform four. Passengers with connecting trains should speak to a member of staff.',items:[
+q('ls-01','When is the train now expected to depart?',['9:00','9:20','9:40','10:20'],2,'9:20 延遲二十分鐘，預計 9:40。','時間'),
+q('ls-02','What should passengers with connecting trains do?',['Change platforms','Speak to a member of staff','Buy another ticket','Wait outside'],1,'connecting trains 的旅客應詢問工作人員。','細節')]},
+{title:'A message from the office',transcript:'Hello, this is Maya from the recruitment team. I am calling to confirm your interview on Thursday at half past two. Please bring a copy of your CV. If you need to reschedule, email us by Wednesday afternoon.',items:[
+q('ls-03','Why is Maya calling?',['To cancel a meeting','To confirm an interview','To offer a job','To request payment'],1,'confirm your interview 是來電目的。','主旨'),
+q('ls-04','What should the listener bring?',['A passport','A laptop','A copy of their CV','A payment receipt'],2,'bring a copy of your CV = 帶履歷副本。','細節')]},
+{title:'Research seminar',transcript:'Good afternoon, everyone. Our research seminar will focus on the effects of sleep on memory. Participants will complete a short test before and after a rest period. The results will help us evaluate whether the rest period improves recall.',items:[
+q('ls-05','What is the topic of the seminar?',['Sleep and memory','Financial planning','Computer networks','Travel habits'],0,'effects of sleep on memory。','主旨'),
+q('ls-06','Why will participants take two tests?',['To select a research assistant','To compare memory before and after rest','To check their attendance','To measure travel time'],1,'before and after a rest period，評估休息是否改善回想。','推論')]}
+];
+export const DICTATION=[
+['dt-01','Please submit the revised report before Friday.'],
+['dt-02','The organisation refused to disclose the confidential information.'],
+['dt-03','The meeting has been postponed until further notice.'],
+['dt-04','Although the evidence was limited, the researchers continued their investigation.'],
+['dt-05','The company will allocate additional resources to employee training.'],
+['dt-06','There is a discrepancy between the two financial records.']
+];
+const KEY='ecu_skill_practice_v1';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normal=x=>String(x??'').toLowerCase().trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+const tokens=x=>normal(x).match(/[a-z0-9]+(?:'[a-z]+)?/g)||[];
+export function compareDictation(expected,typed){
+ const a=tokens(expected),b=tokens(typed),dp=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+ for(let i=0;i<=a.length;i++)dp[i][0]=i;for(let j=0;j<=b.length;j++)dp[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+Number(a[i-1]!==b[j-1]));
+ let i=a.length,j=b.length;const changes=[];
+ while(i||j){if(i&&j&&a[i-1]===b[j-1]){changes.push({kind:'match',expected:a[--i],actual:b[--j]});}
+ else if(i&&j&&dp[i][j]===dp[i-1][j-1]+1){changes.push({kind:'replace',expected:a[--i],actual:b[--j]});}
+ else if(i&&dp[i][j]===dp[i-1][j]+1){changes.push({kind:'missing',expected:a[--i],actual:''});}
+ else{changes.push({kind:'extra',expected:'',actual:b[--j]});}}
+ return {correct:dp[a.length][b.length]===0,accuracy:Math.max(0,Math.round((1-dp[a.length][b.length]/Math.max(1,a.length))*100)),changes:changes.reverse()};
+}
+export function practiceHistory(storage=localStorage){try{const data=JSON.parse(storage.getItem(KEY)||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{};}catch{return {};}}
+export function savePractice(record,storage=localStorage){try{const all=practiceHistory(storage);all[record.id]=record;storage.setItem(KEY,JSON.stringify(all));return true;}catch{return false;}}
+const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]];}return v;};
+const attach=(set,kind)=>set.items.map(z=>({...z,kind,group:set.title,docs:set.docs,transcript:set.transcript}));
+export function makePractice(mode,store,history=practiceHistory()){
+ const latest=new Map(Object.values(history).sort((a,b)=>String(a.at).localeCompare(String(b.at))).map(a=>[a.questionId,a.correct]));
+ const prioritise=list=>shuffle(list).sort((a,b)=>Number(latest.get(b.id)===false)-Number(latest.get(a.id)===false));
+ let items=[],target=0;
+ if(mode==='part5'){items=prioritise(P5).slice(0,10);target=300;}
+ if(mode==='part6'){items=attach(p6,'reading');target=240;}
+ if(mode==='part7'){items=[...attach(p7a,'reading'),...attach(p7b,'reading')];target=480;}
+ if(mode==='listening'){items=LISTEN.flatMap(s=>attach(s,'listening'));target=0;}
+ if(mode==='dictation')items=prioritise(DICTATION.map(([id,expected])=>({id,expected,kind:'dictation',skill:'聽寫'}))).slice(0,5);
+ if(mode==='recall'){const now=Date.now();const rank=w=>w.state?.seen&&w.state.dueAt<=now?3:w.state?.seen&&w.state.level<=1?2:!w.state?.seen?1:0;items=shuffle(store.getMasterVocabulary().filter(w=>w.word&&w.zh&&w.en&&/^[a-z][a-z '-]{1,40}$/i.test(w.word))).sort((a,b)=>rank(b)-rank(a)).slice(0,10).map(w=>({id:'word:'+w.key,expected:w.word,word:w.word,kind:'recall',skill:'主動回想',zh:w.zh,en:w.en,pos:w.pos}));}
+ return {mode,items,index:0,result:null,results:[],hint:false,plays:0,target,started:Date.now(),finishedAt:0,sessionId:'skill-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)};
+}
+export function gradePractice(s,input,now=Date.now()){
+ if(!s||s.result||s.index>=s.items.length)return null;const q=s.items[s.index];
+ let result;
+ if(q.kind==='dictation')result=compareDictation(q.expected,input);
+ else if(q.kind==='recall')result={correct:normal(input)===normal(q.expected)};
+ else{if(!Number.isInteger(input)||input<0||input>=q.options.length)return null;result={correct:input===q.answer};}
+ s.result={...result,input,hint:s.hint};
+ const record={id:s.sessionId+'-'+s.index,questionId:q.id,mode:s.mode,skill:q.skill,correct:result.correct,hint:s.hint,plays:s.plays,at:new Date(now).toISOString()};
+ if(result.accuracy!==undefined)record.accuracy=result.accuracy;
+ s.results.push(record);return record;
+}
+export function advancePractice(s,now=Date.now()){
+ if(!s?.result)return false;s.index++;s.result=null;s.hint=false;s.plays=0;if(s.index>=s.items.length)s.finishedAt=now;return true;
+}
+const MODES={part5:['Part 5 · 句子填空','10 題｜5 分鐘建議目標','文法、詞性、連接詞、字彙'],part6:['Part 6 · 段落填空','4 題｜4 分鐘建議目標','連貫與句子插入'],part7:['Part 7 · 多篇閱讀','6 題｜8 分鐘建議目標','雙篇、三篇文件連結'],listening:['Blind Listening · 盲聽','3 組音訊／6 題','不先顯示原文'],dictation:['Dictation · 聽寫','5 句／輪','漏字、錯字、額外字詞比對'],recall:['Word Summoning · 拼字召喚','最多 10 詞／輪','優先到期與不熟詞彙']};
+export function renderSkillLab(view,s,store){
+ const modes=view==='listening'?['listening','dictation']:view==='recall'?['recall']:['part5','part6','part7'];
+ const title=view==='listening'?'Listening Lab 聽力實驗室':view==='recall'?'Word Summoning 詞彙召喚':'TOEIC Reading Rescue 多益閱讀救援';
+ const picture=view==='listening'?'the-experiment':view==='recall'?'game-arena':'press-editorial';
+ const history=Object.values(practiceHistory()).filter(x=>modes.includes(x.mode));
+ const hero='<section class="hero-card hero-poster learning-hero" style="--hero-img:url(./assets/posters/'+picture+'.webp)"><div class="eyebrow">SKILL STUDIO · '+esc(view.toUpperCase())+'</div><h1>'+title+'</h1><p>原創練習 · 本機保存 · 不需要 API 金鑰</p></section>';
+ if(!s||!modes.includes(s.mode))return hero+'<section class="card"><div class="row between"><h2>選擇挑戰</h2><span class="tag neutral">已作答 '+history.length+' 次</span></div><div class="skill-grid">'+modes.map(m=>'<button type="button" class="skill-mode" data-skill-start="'+m+'"><span class="eyebrow">'+esc(MODES[m][1])+'</span><strong>'+esc(MODES[m][0])+'</strong><small>'+esc(MODES[m][2])+'</small><span class="skill-cta">開始挑戰 →</span></button>').join('')+'</div><p class="small muted">多益為自編題，非官方模擬考或分數預測。聽力使用裝置合成語音，音色、可用性依瀏覽器；不代表真人考試音檔。拼字答對不等於已精熟，熟練度由你另行自評。</p></section>';
+ if(s.index>=s.items.length){
+ const total=s.results.length,correct=s.results.filter(x=>x.correct).length,unassisted=s.results.filter(x=>x.correct&&!x.hint).length;
+ const scripts=[...new Map(s.items.filter(x=>x.transcript).map(x=>[x.group,x.transcript]))];
+ const errors=s.results.filter(x=>!x.correct);
+ return hero+'<section class="card"><div class="eyebrow">MISSION COMPLETE</div><h2>本輪挑戰完成</h2><div class="skill-results"><div><small>正確</small><strong>'+correct+'/'+total+'</strong></div><div><small>無提示正確</small><strong>'+unassisted+'/'+total+'</strong></div><div><small>經過時間</small><strong>'+Math.round((s.finishedAt-s.started)/1000)+' 秒</strong></div></div>'+ (s.mode==='dictation'?'<p>平均字詞準確率：'+Math.round(s.results.reduce((n,x)=>n+(x.accuracy||0),0)/Math.max(1,total))+'%</p>':'')+'<h3>本輪需加強</h3><p>'+esc(errors.length?errors.map(x=>x.skill).join('、'):'本輪沒有錯題')+'</p>'+scripts.map(([t,v])=>'<details class="skill-document"><summary>'+esc(t)+' · 逐字稿</summary><p>'+esc(v)+'</p></details>').join('')+'<div class="row mt-md"><button class="btn primary" data-skill-start="'+s.mode+'">再挑戰</button><button class="btn" data-skill-exit>返回大廳</button></div></section>';
+ }
+ const q=s.items[s.index],r=s.result, isText=['recall','dictation'].includes(q.kind);
+ const docs=(q.docs||[]).map(([t,v])=>'<article class="skill-document"><h3>'+esc(t)+'</h3><div>'+esc(v)+'</div></article>').join('');
+ const sound=['listening','dictation'].includes(q.kind)?'<div class="skill-audio"><strong>LISTEN FIRST</strong><p>先讀題，再播放。可以重播；逐字稿在適當時機揭曉。</p><div class="row"><button type="button" class="btn primary" data-skill-play>▶ 播放音訊</button><button type="button" class="btn" data-act="stopSpeak">停止</button></div><small class="muted" id="skillPlays">本題播放請求：'+s.plays+' 次</small></div>':'';
+ const prompt=q.kind==='recall'?'<div class="skill-clue"><span class="tag">'+esc(q.pos||'Vocabulary')+'</span><h3>'+esc(q.en)+'</h3><p>'+esc(q.zh)+'</p>'+(s.hint?'<p>提示：'+esc(q.expected[0])+' 開頭，'+q.expected.length+' 個字元。</p>':'')+'</div>':q.kind==='dictation'?'<h3>請輸入聽到的完整句子。</h3>':'<h3>'+esc(q.stem)+'</h3>';
+ const controls=isText?'<label for="skillInput" class="small">你的英文答案</label><textarea id="skillInput" class="field" rows="'+(q.kind==='dictation'?3:2)+'" autocomplete="off" autocapitalize="off" spellcheck="false" '+(r?'disabled':'')+' placeholder="Type in English...">'+esc(r?.input??s.draft??'')+'</textarea>'+(!r?'<div class="row mt-sm">'+(q.kind==='recall'&&!s.hint?'<button class="btn" data-skill-hint>召喚提示</button>':'')+'<button class="btn primary" data-skill-submit>確認答案</button></div>':''):
+ '<div class="stack">'+q.options.map((o,i)=>'<button class="btn skill-option '+(r&&i===q.answer?'skill-correct':r&&i===r.input?'skill-wrong':'')+'" data-skill-choice="'+i+'" '+(r?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')+'</div>';
+ const feedback=r?'<div class="callout '+(r.correct?'ok':'bad')+' mt-md"><strong>'+(r.correct?'答對了':'需要再練習')+'</strong>'+(q.kind==='dictation'?'<p>'+esc(q.expected)+'</p><p>字詞準確率 '+r.accuracy+'%（忽略大小寫及標點）</p><div class="dictation-diff">'+r.changes.map(c=>'<span class="diff-'+c.kind+'">'+esc(c.kind==='match'?c.expected:c.kind==='missing'?'漏：'+c.expected:c.kind==='extra'?'多：'+c.actual:c.actual+' → '+c.expected)+'</span>').join('')+'</div>':q.kind==='recall'?'<p>答案：<strong>'+esc(q.expected)+'</strong></p><p>熟練度自評（可不評）：</p><div class="row">'+['不熟','認得','熟悉','會使用'].map((x,i)=>'<button type="button" class="btn sm '+(s.rated===i?'selected':'')+'" data-skill-rate="'+i+'">'+x+'</button>').join('')+'</div>':'<p>'+esc(q.why)+'</p>')+'</div><button class="btn primary mt-sm" data-skill-next>下一題 →</button>':'';
+ return hero+'<section class="card"><div class="row between"><div><div class="eyebrow">'+esc(MODES[s.mode][0])+'</div><h2>第 '+(s.index+1)+' / '+s.items.length+' 題</h2></div><button class="btn sm" data-skill-exit>退出本輪</button></div><div class="journey-bar"><span style="width:'+Math.round(s.index/s.items.length*100)+'%"></span></div>'+(s.target?'<p class="small muted">建議時間 '+Math.round(s.target/60)+' 分鐘 · 已用 <span id="skillElapsed">'+Math.floor((Date.now()-s.started)/1000)+'</span> 秒（不強制交卷）</p>':'')+docs+sound+prompt+controls+feedback+'</section>';
+}
