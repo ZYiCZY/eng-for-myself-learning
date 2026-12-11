@@ -1,5 +1,6 @@
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-journey2';
-import { getJourney, saveJourney } from './journey.js?v=20261212-journey1';
+import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab } from './skill-lab.js?v=20261212-skills1';
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-skills1';
+import { getJourney, saveJourney } from './journey.js?v=20261212-skills1';
 import { getEpisodeCover } from './episode-covers.js?v=20261211-art2';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-art2';
 import { bilingualCount, installBilingual } from './dictionary.js?v=20261211-discovery1';
@@ -24,7 +25,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-journey2';
+} from './renderers.js?v=20261212-skills1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -72,6 +73,7 @@ const uiState = {
   examTrack:'all', examCount:10,
   examType: 'all',
   quizSession: null,
+  skillSessions:{},
   reviewRevealed: false,
   importText: '',
   importPreview: null,
@@ -130,6 +132,7 @@ function applyTheme() {
 function closeDrawer() {window.ecuSetDrawer?.(false);}
 
 function navigate(view) {
+  if(uiState.view==='listening'&&view!=='listening')stopSpeaking();
   uiState.view = view;
   closeDrawer();
   render();
@@ -238,6 +241,9 @@ function render() {
     vocab: () => renderVocab(store, uiState),
     grammar: () => renderGrammar(store, uiState),
     exam: () => renderExam(store, uiState),
+    toeic: () => renderSkillLab('toeic',uiState.skillSessions.toeic,store),
+    listening: () => renderSkillLab('listening',uiState.skillSessions.listening,store),
+    recall: () => renderSkillLab('recall',uiState.skillSessions.recall,store),
     review: () => renderReview(store, uiState),
     analytics: () => renderAnalytics(store),
     data: () => renderData(store, uiState)
@@ -310,9 +316,33 @@ document.addEventListener('click', async e => {
 
   const d = btn.dataset;
 
+  if(d.skillStart){
+    const mode=d.skillStart,view=['part5','part6','part7'].includes(mode)?'toeic':['listening','dictation'].includes(mode)?'listening':mode==='recall'?'recall':'';
+    if(!view)return;
+    const old=uiState.skillSessions[view];if(old&&old.index<old.items.length&&old.index>0&&!window.confirm('重新開始此輪？已提交的作答仍保留。'))return;
+    stopSpeaking();const session=makePractice(mode,store);
+    if(!session.items.length){showToast('目前沒有可練習的詞彙。');return;}
+    uiState.skillSessions[view]=session;navigate(view);return;
+  }
+  if(['toeic','listening','recall'].includes(uiState.view)){
+    const s=uiState.skillSessions[uiState.view],q=s?.items[s.index];
+    if(d.skillExit!==undefined){if(s&&s.index<s.items.length&&!window.confirm('退出本輪？已提交的作答仍保留。'))return;stopSpeaking();delete uiState.skillSessions[uiState.view];render();return;}
+    if(d.skillPlay!==undefined&&q){const settings=store.getProgress().settings;const res=speakText(q.transcript||q.expected,{accent:settings.accent,rate:settings.speechRate});if(!res.ok)showToast(res.error);else{s.plays++;const label=$('skillPlays');if(label)label.textContent='本題播放請求：'+s.plays+' 次';}return;}
+    if(d.skillHint!==undefined&&q&&!s.result&&q.kind==='recall'){s.draft=$('skillInput')?.value||'';s.hint=true;render();return;}
+    if((d.skillChoice!==undefined||d.skillSubmit!==undefined)&&q){
+      const input=d.skillChoice!==undefined?Number(d.skillChoice):$('skillInput')?.value||'';
+      if(['listening','dictation'].includes(q.kind)&&s.plays===0){showToast('請先播放音訊再作答。');return;}
+      const record=gradePractice(s,input);
+      if(!record){showToast('請輸入有效答案。');return;}
+      if(!savePractice(record))showToast('本輪已批改，但本機紀錄保存失敗。');
+      stopSpeaking();render();return;
+    }
+    if(d.skillRate!==undefined&&s?.result&&q?.kind==='recall'&&s.rated==null){const level=Number(d.skillRate);if(Number.isInteger(level)&&level>=0&&level<=3){store.rateWord(q.word,level);s.rated=level;if(!store.isStorageOK)showToast('熟練度儲存失敗');render();}return;}
+    if(d.skillNext!==undefined&&s){stopSpeaking();if(advancePractice(s))render();return;}
+  }
   if(d.journeyMode){if(!saveJourney({mode:Number(d.journeyMode)}))showToast('無法保存每日設定');render();return;}
   if(d.journeyToggle){const state=getJourney();if(!saveJourney({done:{[d.journeyToggle]:!state.done[d.journeyToggle]}}))showToast('無法保存每日紀錄');render();return;}
-  if(d.journeyExam){uiState.examTrack='TOEIC';uiState.examScope='all';uiState.examType=d.journeyExam;uiState.examCount=5;uiState.quizSession=null;startQuiz('all');return;}
+  if(d.journeyExam){const mode=d.journeyExam==='閱讀'?'part7':'part5';const old=uiState.skillSessions.toeic;if(old&&old.index<old.items.length&&old.mode===mode){navigate('toeic');return;}if(old&&old.index<old.items.length&&!window.confirm('切換專項會結束未完成的練習，已提交紀錄保留。'))return;uiState.skillSessions.toeic=makePractice(mode,store);navigate('toeic');return;}
   if(d.vocabQuick){uiState.vocabFilter=d.vocabQuick;uiState.vocabLimit=40;render();return;}
   if(d.examTrack){uiState.examTrack=d.examTrack;uiState.examScope='all';render();return;}
   if(d.examQuick){uiState.examType='文法';uiState.examTrack='all';uiState.examScope='all';uiState.quizSession=null;navigate('exam');return;}
@@ -990,5 +1020,6 @@ window.addEventListener('scroll', () => {
 });
 
 render();
+setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));},1000);
 window.ecuAppReady=true;
 refreshNovelLibrary().catch(err=>console.warn('本機書庫載入失敗',err));
