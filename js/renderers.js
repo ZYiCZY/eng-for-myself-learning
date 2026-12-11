@@ -270,6 +270,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
           <button type="button" class="btn sm ${uiState.showSummary ? 'selected' : ''}" data-act="toggleSummary">${uiState.showSummary ? '隱藏中文摘要' : '顯示中文摘要'}</button>
           <button type="button" class="btn sm" data-act="speakArticle" data-lesson-id="${esc(lesson.id)}">▶ 朗讀全文</button>
           <button type="button" class="btn sm" data-act="stopSpeak">■ 停止</button>
+          <button type="button" class="btn sm" data-act="openPronunciation" data-lesson-id="${esc(lesson.id)}">跟讀錄音</button>
           <select id="accentSelect" class="field" aria-label="朗讀口音" style="padding:5px 9px;font-size:12.5px">
             <option value="en-GB" ${progress.settings.accent === 'en-GB' ? 'selected' : ''}>英式 (UK)</option>
             <option value="en-US" ${progress.settings.accent === 'en-US' ? 'selected' : ''}>美式 (US)</option>
