@@ -10,11 +10,11 @@ export function journeyTasks(store,mode){
  const reading=!p.reading[active.id]?.done?active:all.find(l=>!p.reading[l.id]?.done)||active;
  const press=reading.kind==='press'||/^LAB-/i.test(reading.episode||'')||/^press-lab-/i.test(reading.id||'');
  const tasks=[
- {id:'review',name:'記憶寶庫',desc:due?due+' 詞到期，先複習其中一小批。':'回想已學過的詞，或挑選新的單字。',min:mode===15?5:mode===30?8:12,nav:due?'review':'vocab'},
- {id:'toeic',name:'TOEIC 文法救援',desc:'5 道現有 TOEIC 標籤文法題；不是正式模擬考。'+(mistakes?' 全站另有 '+mistakes+' 道待訂正題。':''),min:mode===15?5:mode===30?8:12,exam:'文法'},
+ {id:'review',name:'記憶寶庫',desc:due?due+' 詞到期，先複習其中一小批。':'回想已學過的詞，或挑選新的單字。',min:mode===15?5:mode===30?8:12,nav:due?'review':'recall'},
+ {id:'toeic',name:'TOEIC 文法救援',desc:'10 道自編 Part 5 文法與詞彙題；不是正式模擬考。'+(mistakes?' 全站另有 '+mistakes+' 道待訂正題。':''),min:mode===15?5:mode===30?8:12,exam:'文法'},
  {id:'reading',name:'今天的閱讀篇章',desc:reading.title,min:mode===15?5:mode===30?8:15,lesson:reading.id,view:press?'press':'cinema'},
  {id:'output',name:'用英文說出來',desc:'進入劇情任務，練習情境對話或英文重述。',min:mode===30?6:10,nav:'missions'},
- {id:'readingExam',name:'TOEIC 閱讀定位',desc:'5 道現有閱讀題，查看文章再作答。',min:11,exam:'閱讀'}
+ {id:'readingExam',name:'TOEIC 閱讀定位',desc:'6 道自編雙篇／三篇閱讀題，練習跨篇定位。',min:11,exam:'閱讀'}
  ];
  return tasks.slice(0,mode===15?3:mode===30?4:5);
 }
