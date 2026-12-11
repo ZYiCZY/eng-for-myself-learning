@@ -44,6 +44,21 @@ function txRun(storeName, mode, fn) {
   );
 }
 
+// Unlike the display-only listBooks fallback, backup reads must report failures.
+export async function listBooksStrict() {
+  return (await txRun(STORE_BOOKS,'readonly',st=>st.getAll()))||[];
+}
+export async function addBackupBooks(books) {
+  if(!books.length)return;
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE_BOOKS,'readwrite'),st=tx.objectStore(STORE_BOOKS);
+    tx.oncomplete=()=>{db.close();resolve();};
+    tx.onabort=()=>{db.close();reject(tx.error||new Error('書庫合併中斷'));};
+    tx.onerror=()=>{ /* transaction abort handler reports failure */ };
+    try{for(const b of books)st.add(b);}catch(err){try{tx.abort();}catch{}}
+  });
+}
 export async function listBooks() {
   try {
     const all = await txRun(STORE_BOOKS, 'readonly', st => st.getAll());
