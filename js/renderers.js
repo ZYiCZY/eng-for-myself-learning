@@ -1,6 +1,7 @@
+import { getPressCover } from './press-covers.js?v=20261211-press-gallery';
 import { LEVEL_LABELS } from './store.js?v=20261211-quest1';
 import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261211-quest1';
-import { getPosterForSeries } from './extra-views.js?v=20261211-bestiary2';
+import { getPosterForSeries } from './extra-views.js?v=20261211-press-gallery';
 
 export const esc = s =>
   String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -246,6 +247,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
             <h1>${esc(lesson.title)}</h1>
           </div>
         </div>
+        ${isPressReading(lesson)&&getPressCover(lesson.episode)?`<div class="press-reading-cover"><img src="${esc(getPressCover(lesson.episode).src)}" alt="" width="640" height="380"><span>${esc(getPressCover(lesson.episode).label)}</span></div>`:''}
         ${renderStudyTags(lesson)}
         <p class="small muted mt-sm mb-0">學習方向標籤代表適合練習的英文能力；非官方試題或難度認證。</p>
 
@@ -378,6 +380,28 @@ export function renderCinema(store, uiState) {
   `;
 }
 
+function renderPressCard(store, lesson, activeId) {
+  const cover=getPressCover(lesson.episode);
+  const rd=store.getProgress().reading[lesson.id];
+  const n=lesson.article?.trim().split(/\s+/).filter(Boolean).length||0;
+  const mins=Math.max(1,Math.ceil(n/100));
+  const current=lesson.id===activeId;
+  return `<button type="button" class="press-tile ${current?'selected':''}" data-open-lesson="${esc(lesson.id)}" data-target-view="press" data-scroll-reading="true" aria-pressed="${current}">
+    <span class="press-art"><img src="${esc(cover?.src||'./assets/posters/press-editorial.jpg')}" alt="" width="640" height="380" loading="lazy">
+      <span class="press-art-label">${esc(cover?.label||(isLabReading(lesson)?'EDITORIAL LAB':'GLOBAL PRESS'))}</span>
+      <span class="press-art-status">${rd?.done?'✓ 已完成':rd?.notes||rd?.understanding!==undefined?'閱讀紀錄已建立':'未標記完成'}</span>
+    </span>
+    <span class="press-tile-body">
+      <span class="press-kicker">${esc(lesson.episode||lesson.id)} · ${isLabReading(lesson)?'自編案例':'真實來源改寫'}</span>
+      <strong class="press-title">${esc(lesson.title)}</strong>
+      ${cover?.teaser?`<span class="press-teaser">${esc(cover.teaser)}</span>`:''}
+      <span class="press-tile-topics">${(lesson.topics||[]).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
+      <span class="press-tile-meta">約 ${n} 字 · 預估初讀 ${mins} 分鐘</span>
+      <span class="press-tile-cta">${current?'正在閱讀 →':'開始閱讀 →'}</span>
+    </span>
+  </button>`;
+}
+
 export function renderPress(store, uiState) {
   const pressLessons = store.getCurriculum().lessons.filter(isPressReading);
   if (!pressLessons.length) {
@@ -405,12 +429,12 @@ export function renderPress(store, uiState) {
           <div class="eyebrow">GLOBAL PRESS & EDITORIAL LAB</div>
           <h3>真實外刊改寫與自編仿外刊</h3>
         </div>
-        <div class="series-poster-body stack">
+        <div class="series-poster-body stack press-gallery-body">
           ${[['PRESS｜真實來源改寫', pressLessons.filter(l => !isLabReading(l))], ['LAB｜自編仿外刊', pressLessons.filter(isLabReading)]].map(([label, items]) => items.length ? `
             <div>
               <div class="small muted" style="margin-bottom:6px"><strong>${esc(label)}（${items.length}）</strong></div>
-              <div class="row" style="flex-wrap:wrap;gap:6px">
-                ${items.sort(byEpisode).map(l => `<button type="button" class="btn sm ${l.id === active.id ? 'selected' : ''}" data-open-lesson="${esc(l.id)}" data-target-view="press">${esc(l.episode || l.id)} · ${esc(l.title)}</button>`).join('')}
+              <div class="press-gallery">
+                ${items.sort(byEpisode).map(l => renderPressCard(store,l,active.id)).join('')}
               </div>
             </div>` : '').join('')}
         </div>
