@@ -1390,3 +1390,20 @@ dialog.schema-modal {
 }
 
 
+
+/* Dual-world adventure and paragraph bookmarks */
+.quest-worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.quest-world{border-radius:18px;padding:22px;color:#f6edda;min-width:0;border:1px solid #bba572;background:radial-gradient(ellipse at top right,#496453,#182d29 65%);}
+.quest-world.olympus{background:radial-gradient(ellipse at top right,#8b714d,#263b4c 65%);}
+.quest-world h2,.quest-world p,.quest-world .eyebrow{color:#f6edda}
+.quest-path{display:grid;gap:12px;border-left:1px dashed #d3bd80;padding-left:12px}
+.quest-node{display:flex;align-items:center;text-align:left;gap:12px;width:100%;min-width:0;padding:12px;border-radius:12px;border:1px solid #bdad82;background:#faf6e9;color:#263a31;cursor:pointer;white-space:normal}
+.quest-node.selected{outline:3px solid #f3c665;outline-offset:2px}
+.quest-node small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:#51615a;overflow-wrap:anywhere}
+.quest-icon{font-size:26px;flex:none}
+.quest-passage{padding:12px;border:1px solid var(--line,#bba572);border-radius:10px;margin:12px 0}
+.quest-passage div{max-height:45vh;overflow:auto;font-size:16px;line-height:1.7}
+.novel-paragraph{position:relative;min-width:0;scroll-margin-top:85px;padding-left:32px}
+.novel-paragraph .novel-bookmark{position:absolute;left:0;top:2px;padding:2px 5px;min-width:26px;min-height:32px}
+.novel-paragraph p{margin-top:0}
+@media(max-width:640px){.quest-worlds{grid-template-columns:minmax(0,1fr);gap:12px}.quest-world{padding:15px}.quest-node{min-height:64px}.monster-hud>div{min-width:0!important}.novel-paragraph{padding-left:34px}.novel-paragraph .novel-bookmark{min-height:44px}.quest-passage div{max-height:40vh}}
