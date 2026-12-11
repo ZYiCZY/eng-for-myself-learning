@@ -123,12 +123,15 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       : createInitialProgress().unverifiedNotes;
   }
 
+  let masterCache = null;
   function saveCurriculum() {
+    masterCache=null;
     curriculum.updatedAt = new Date().toISOString();
     writeKey(CURRICULUM_KEY, curriculum);
   }
 
   function saveProgress() {
+    masterCache=null;
     progress.updatedAt = new Date().toISOString();
     writeKey(PROGRESS_KEY, progress);
   }
@@ -347,6 +350,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       return { fresh: [], review: [] };
     },
     getMasterVocabulary() {
+      if(masterCache)return masterCache.slice();
       const map = new Map();
       for (const lesson of curriculum.lessons) {
         for (const w of lesson.words) {
@@ -421,7 +425,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
         }
       }
 
-      return [...map.values()];
+      masterCache=[...map.values()];return masterCache.slice();
     },
     getNovelWords() {
       return progress.novelWords || [];
