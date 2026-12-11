@@ -57,6 +57,20 @@ export const DUNGEONS = [
   ...WORLDS.flatMap(w=>w.quests.map(q=>({id:q.id,label:q.name,desc:q.desc})))
 ];
 
+export const HERO_PATHS={academy:['星辰院 · Astronomy','古籍院 · Archives','魔藥院 · Alchemy'],olympus:['雅典娜 · Athena','赫耳墨斯 · Hermes','波塞冬 · Poseidon']};
+export const HERO_PETS=['雪鴞 · Snowy owl','渡鴉 · Raven','翼馬 · Pegasus','狐狸 · Fox'];
+export const CAMPAIGN=[
+{id:'arrival',title:'I · 禁書區來信',quest:'weak',monster:'slime',npc:'Archivist: A missing page has scattered its words across the academy. Recover them before the bell.',zh:'圖書館的失落書頁需要你找回詞彙。'},
+{id:'gate',title:'II · 守衛的誓約',quest:'grammar',monster:'gargoyle',npc:'Guardian: The gate responds only to a correctly formed sentence. Choose your words with care.',zh:'石門守衛要求以正確句型通過。'},
+{id:'message',title:'III · 神諭信使',quest:'toeic',monster:'gargoyle',npc:'Hermes: A message was delivered to the wrong chamber. Read the details before you act.',zh:'神諭被送錯地方，必須仔細閱讀資訊。'},
+{id:'tower',title:'IV · 星穹龍塔',quest:'mixed',monster:'dragon',npc:'Oracle: Two worlds are waiting. Bring together all you have learned.',zh:'雙世界的最終綜合試煉。'}
+];
+export function updateHero({name,world,path,pet}){
+ const clean=String(name||'').trim().slice(0,30);
+ if(!clean||!HERO_PATHS[world]?.includes(path)||!HERO_PETS.includes(pet))return {ok:false,error:'請填寫角色名稱並選擇陣營、學院／神祇與夥伴。'};
+ const p=loadGameProfile();p.hero={name:clean,world,path,pet};return saveGameProfile(p)?{ok:true}:{ok:false,error:'角色儲存失敗'};
+}
+export function campaignProgress(profile){const clears=profile.campaignCleared||{};let unlocked=true;return CAMPAIGN.map(c=>{const done=Boolean(clears[c.id]),available=unlocked;unlocked=unlocked&&done;return {...c,done,available};});}
 export const RELICS=[
 {id:'ward',name:'Aegis of Athena',zh:'雅典娜的守護盾',symbol:'⛨',cost:70,desc:'每場戰鬥增加 1 點初始生命值。'},
 {id:'oracle',name:'Oracle Lantern',zh:'神諭提燈',symbol:'✧',cost:100,desc:'每場戰鬥第一次神諭提示免費。'},
@@ -70,7 +84,7 @@ function defaultGameProfile() {
     defeatedCount: 0,
     bestCombo: 0,
     recentBattles: [],
-    clearedQuests: {}, relics: [], equippedRelic: ''
+    clearedQuests: {}, relics: [], equippedRelic: '', hero:null, campaignCleared:{}
   };
 }
 
@@ -274,6 +288,7 @@ export function advanceBattleTurn(session) {
     profile.gold += earnedGold;
     if (session.won) {
       profile.defeatedCount += 1;
+      const chapter=campaignProgress(profile).find(c=>c.id===session.campaignId&&c.available&&c.quest===session.dungeonId&&c.monster===session.monster.id);if(chapter)profile.campaignCleared={...(profile.campaignCleared||{}),[chapter.id]:true};
       profile.clearedQuests = {...(profile.clearedQuests||{}),[session.dungeonId]:(profile.clearedQuests?.[session.dungeonId]||0)+1};
     }
     profile.bestCombo = Math.max(profile.bestCombo, session.maxCombo);
