@@ -1,5 +1,5 @@
-import { esc } from './renderers.js?v=20261211-discovery1';
-import { DUNGEONS, MONSTERS, WORLDS, getLevelInfo, loadGameProfile } from './game.js?v=20261211-quest1';
+import { esc } from './renderers.js?v=20261211-discovery2';
+import { DUNGEONS, MONSTERS, WORLDS, RELICS, getLevelInfo, loadGameProfile } from './game.js?v=20261211-discovery2';
 import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261211-discovery1';
 
 export function getPosterForSeries(series = '', isPress = false) {
@@ -372,7 +372,7 @@ export function renderGameArena(store, uiState) {
             </div>
           ` : `
             <div class="row between mt-md">
-              <button type="button" class="btn sm" data-act="battleHint" ${profile.gold<15||battle.eliminated.length?'disabled':''}>神諭提示 · 15 金幣</button>
+              <button type="button" class="btn sm" data-act="battleHint" ${(!battle.freeHint&&profile.gold<15)||battle.eliminated.length?'disabled':''}>神諭提示 · ${battle.freeHint?'本場首次免費':'15 金幣'}</button>
               <button type="button" class="btn primary" data-act="battleAttack" ${battle.selected === null ? 'disabled' : ''}>⚔️ 發動攻擊！</button>
               <button type="button" class="btn" data-act="exitBattle">離開副本</button>
             </div>
@@ -396,6 +396,10 @@ export function renderGameArena(store, uiState) {
       <div class="reading-progress mt-sm" style="max-width:340px;background:rgba(255,255,255,0.2)"><span style="width:${lvl.pct}%;background:#e8c77b"></span></div>
     </section>
 
+    <section class="card guild-relics"><div class="eyebrow">THE GUILD · RELIC COLLECTION</div><div class="row between"><h2>冒險者的收藏與商店</h2><span class="tag">金幣 ${profile.gold}</span></div>
+      <p class="small muted">永久收藏，可切換一件裝備。裝備不會改變答錯的紀錄，答錯仍會進入複習。</p><div class="relic-grid">${RELICS.map(item=>{const owned=(profile.relics||[]).includes(item.id),equipped=profile.equippedRelic===item.id;return `<div class="relic-card ${equipped?'equipped':''}"><div class="relic-icon">${item.symbol}</div><strong>${esc(item.zh)}</strong><small>${esc(item.name)}</small><p>${esc(item.desc)}</p><button type="button" class="btn sm" data-relic="${item.id}" ${!owned&&profile.gold<item.cost?'disabled':''}>${equipped?'卸下裝備':owned?'裝備收藏':item.cost+' 金幣 · 購買並裝備'}</button></div>`}).join('')}</div>
+      <div class="row mt-md"><span class="tag neutral">收藏 ${(profile.relics||[]).length}/${RELICS.length}</span><span class="tag neutral">通關路線 ${Object.keys(profile.clearedQuests||{}).filter(k=>profile.clearedQuests[k]>0).length}/9</span><span class="tag neutral">${profile.defeatedCount>=1?'已解鎖：初次勝利':'待解鎖：初次勝利'}</span><span class="tag neutral">${profile.bestCombo>=3?'已解鎖：三連擊':'待解鎖：三連擊'}</span></div>
+    </section>
     <div class="adventure-section-head route-heading"><div class="eyebrow">CHAPTER I · CHOOSE YOUR PATH</div><h2>選擇你的冒險路線</h2></div>
     <div class="quest-worlds">
     ${WORLDS.map(w=>`<section class="quest-world ${w.id}">
