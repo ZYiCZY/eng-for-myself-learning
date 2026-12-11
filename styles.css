@@ -1537,3 +1537,19 @@ dialog.schema-modal {
 @media(max-width:760px){.press-gallery{grid-template-columns:minmax(0,1fr)}.press-tile-body{padding:13px}.press-art-label{font-size:10px}.press-art-status{font-size:10px}.monster-card{display:flex}.monster-art{min-height:0;height:auto;aspect-ratio:640/420}.monster-grid{grid-template-columns:minmax(0,1fr)}.series-poster-banner{min-height:115px}.collection-grid,.exam-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.book-jacket{max-width:180px}.learning-hero{min-height:130px}}
 @media(max-width:360px){.collection-grid,.exam-mode-grid{gap:7px}.collection-stat,.exam-mode{padding:10px}.mobile-bar{gap:5px;padding-inline:8px}.mobile-bar-title{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
+
+/* Daily Journey — reuse the current painterly artwork and theme, no extra image downloads. */
+.journey-panel{padding:22px;min-width:0;background:var(--surface);border:1px solid var(--line)}
+.journey-heading{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.journey-heading h2{font-family:var(--font-serif);margin:5px 0;font-size:clamp(21px,3vw,28px)}
+.journey-count{flex:none;text-align:right;min-width:74px}.journey-count strong{font:700 28px var(--font-serif);display:block}.journey-count small{font-size:10px;color:var(--muted)}
+.journey-modes{margin:12px 0;gap:8px}
+.journey-bar{height:8px;background:var(--surface-alt);border-radius:12px;overflow:hidden;margin:12px 0}
+.journey-bar span{display:block;height:100%;background:#739c82;transition:width .15s}
+.journey-list{display:grid;gap:0}.journey-task{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.journey-task-copy{min-width:0;overflow-wrap:anywhere}.journey-task-copy strong{display:block}.journey-task-copy small{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px}
+.journey-check{border:1px solid var(--line);background:var(--surface-alt);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:19px;cursor:pointer}
+.journey-check.checked{background:#416b55;color:#fff;border-color:#416b55}.journey-time{font-size:11px;color:var(--muted);white-space:nowrap}.journey-task .btn{white-space:normal}
+.backup-preview{overflow-wrap:anywhere}.backup-preview p{margin:8px 0}
+@media(max-width:640px){.journey-panel{padding:14px}.journey-task{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}.journey-check{width:44px;height:44px}.journey-task .btn{grid-column:2/-1;width:100%;min-height:44px}.journey-modes .btn{flex:1;min-height:44px}.journey-count strong{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.journey-bar span{transition:none}}
