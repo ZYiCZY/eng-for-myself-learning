@@ -386,12 +386,11 @@ export function createStore(storageAdapter = getDefaultStorage()) {
         const key = normalizeWordKey(nw.word);
         if (!key) continue;
         const cats = Array.isArray(nw.categories) && nw.categories.length ? nw.categories : ['小說單字'];
-        const sourceRef = {
-          lessonId: 'novel-vocab',
-          kind: 'novel',
-          label: nw.bookTitle ? `小說｜${nw.bookTitle}` : '小說單字',
-          title: nw.bookTitle || '小說閱讀收集'
-        };
+        const titles = [...new Set([...(nw.bookTitles || []), nw.bookTitle].filter(Boolean))];
+        const refs = (titles.length ? titles : ['']).map(title=>({
+          lessonId:'novel-vocab',kind:'novel',label:title?`小說｜${title}`:'小說單字',title:title||'小說閱讀收集'
+        }));
+        const sourceRef = refs.find(ref=>ref.title===nw.bookTitle)||refs[0];
         if (!map.has(key)) {
           map.set(key, {
             id: `w:${key}`,
@@ -405,7 +404,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
             forms: [],
             isNovel: true,
             categories: [...new Set(['小說單字', ...cats])],
-            sources: [sourceRef],
+            sources: refs,
             examples: nw.example ? [{ text: nw.example, source: sourceRef.label }] : [],
             state: this.getWordState(key)
           });
@@ -413,9 +412,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
           const entry = map.get(key);
           entry.isNovel = true;
           entry.categories = [...new Set([...(entry.categories || []), '小說單字', ...cats])];
-          if (!entry.sources.some(s => s.label === sourceRef.label)) {
-            entry.sources.push(sourceRef);
-          }
+          for(const ref of refs) if(!entry.sources.some(s=>s.label===ref.label)) entry.sources.push(ref);
           if (nw.example && !entry.examples.some(e => e.text === nw.example)) {
             entry.examples.push({ text: nw.example, source: sourceRef.label });
           }
@@ -444,6 +441,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
         coll: String(coll).trim(),
         example: String(example).trim(),
         bookTitle: String(bookTitle).trim(),
+        bookTitles: [...new Set([...(progress.novelWords[existingIdx]?.bookTitles||[]),progress.novelWords[existingIdx]?.bookTitle,String(bookTitle).trim()].filter(Boolean))],
         categories: cleanCats,
         savedAt: new Date().toISOString()
       };
