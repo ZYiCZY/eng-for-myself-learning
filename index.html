@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./styles.css?v=20261211-discovery2">
+  <link rel="stylesheet" href="./styles.css?v=20261211-responsive3">
 </head>
 <body>
   <div class="app-shell">
@@ -25,7 +25,7 @@
           <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="關閉選單">✕</button>
         </div>
       </div>
-      <nav class="nav-list" id="sidebarNav"></nav>
+      <nav class="nav-list" id="sidebarNav"><button type="button" class="nav-btn" data-nav="home">首頁總覽</button><button type="button" class="nav-btn" data-nav="cinema">Cinema 劇集閱讀</button><button type="button" class="nav-btn" data-nav="press">Press 外刊閱讀</button><button type="button" class="nav-btn" data-nav="novels">Novel 小說書庫</button><button type="button" class="nav-btn" data-nav="game">Game Arena 打怪</button><button type="button" class="nav-btn" data-nav="missions">Story Quests 劇情任務</button><button type="button" class="nav-btn" data-nav="vocab">Vocabulary 詞庫</button><button type="button" class="nav-btn" data-nav="grammar">Grammar Lab</button><button type="button" class="nav-btn" data-nav="exam">Exam Centre</button><button type="button" class="nav-btn" data-nav="review">Review 間隔複習</button><button type="button" class="nav-btn" data-nav="analytics">Analytics 分析</button><button type="button" class="nav-btn" data-nav="data">資料與匯入</button></nav>
       <div class="sidebar-footer">
         <button type="button" class="theme-btn" id="themeToggle" data-toggle-theme>切換深色模式</button>
         <div class="sidebar-meta">
@@ -57,7 +57,7 @@
       <main class="main-content" id="app" aria-live="polite"><section class="ecu-loading" id="ecuLoading"><div>ENGLISH CINEMATIC UNIVERSE</div><h2>正在開啟你的學習世界</h2><p>讀取本機教材與學習紀錄，不會清除資料。</p><div class="ecu-loading-line"></div><p id="ecuLoadHint" hidden>若畫面一直沒有更新，可重新整理或檢查網路。</p></section></main>
     </div>
 
-    <nav class="mobile-tabbar" id="mobileTabbar" aria-label="行動快捷導覽"></nav>
+    <nav class="mobile-tabbar" id="mobileTabbar" aria-label="行動快捷導覽"><button data-nav="home">首頁</button><button data-nav="cinema">劇集</button><button data-nav="novels">小說</button><button data-nav="exam">測驗</button><button id="moreMenuBtn" aria-expanded="false">☰ 更多</button></nav>
   </div>
 
   <button type="button" class="back-to-top" id="backToTopBtn" aria-label="回到頂部" hidden>↑ 頂部</button>
@@ -79,7 +79,17 @@
   <dialog class="word-modal schema-modal" id="schemaModal" aria-label="JSON Schema v2.0 規格"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>setTimeout(()=>{const el=document.getElementById('ecuLoadHint');if(el)el.hidden=false},6000);</script>
-  <script type="module" src="./js/app.js?v=20261211-discovery2" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
+  <script>
+  // Drawer controls work independently of the application module.
+  (function(){const narrow=matchMedia('(max-width:1100px)');const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('drawerBackdrop');
+    window.ecuSetDrawer=function(open){open=Boolean(open)&&narrow.matches;sidebar.classList.toggle('open',open);overlay.classList.toggle('open',open);document.getElementById('menuBtn')?.setAttribute('aria-expanded',String(open));document.getElementById('moreMenuBtn')?.setAttribute('aria-expanded',String(open));};
+    document.addEventListener('click',function(e){const b=e.target.closest?.('button');if(b&&['menuBtn','moreMenuBtn','closeDrawerBtn'].includes(b.id)){e.preventDefault();e.stopImmediatePropagation();window.ecuSetDrawer(b.id==='closeDrawerBtn'?false:!sidebar.classList.contains('open'));return;}if(e.target===overlay){window.ecuSetDrawer(false);return;}if(b?.dataset.nav&&!window.ecuAppReady){window.ecuSetDrawer(false);const hint=document.getElementById('ecuLoadHint');if(hint){hint.hidden=false;hint.textContent='主程式尚未啟動，請重新整理。學習紀錄不會被清除。';}}},true);
+    const resize=()=>window.ecuSetDrawer(false);if(narrow.addEventListener)narrow.addEventListener('change',resize);else narrow.addListener(resize);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')window.ecuSetDrawer(false);});window.ecuSetDrawer(false);
+    window.addEventListener('error',e=>{if(!window.ecuAppReady){const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;}});
+    setTimeout(()=>{const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;},6000);
+  })();
+  </script>
+  <script type="module" src="./js/app.js?v=20261211-responsive3" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
 </body>
 </html>
