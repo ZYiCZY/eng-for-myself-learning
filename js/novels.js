@@ -245,6 +245,17 @@ export async function parseNovelFile(file) {
       manifest.set(it.getAttribute('id'), it.getAttribute('href'));
     });
 
+    // EPUB cover is optional and only raster images are accepted (no active SVG).
+    let coverData='';
+    try{
+      const coverId=opfDoc.querySelector('meta[name="cover"]')?.getAttribute('content');
+      const coverItem=[...opfDoc.querySelectorAll('manifest > item')].find(it=>(it.getAttribute('properties')||'').split(/\s+/).includes('cover-image')||(coverId&&it.getAttribute('id')===coverId));
+      const mime=coverItem?.getAttribute('media-type')||'';
+      if(['image/jpeg','image/png','image/webp'].includes(mime)){
+        const href=decodeURIComponent((coverItem.getAttribute('href')||'').split('#')[0]),entry=zip.file(baseDir+href)||zip.file(href);
+        if(entry){const bytes=await entry.async('uint8array');if(bytes.length<=1500000){const data=await entry.async('base64');coverData='data:'+mime+';base64,'+data;}}
+      }
+    }catch{}
     const spineIds = [...opfDoc.querySelectorAll('spine > itemref')]
       .map(el => el.getAttribute('idref'))
       .filter(Boolean);
@@ -277,6 +288,7 @@ export async function parseNovelFile(file) {
       title,
       author,
       format: 'epub',
+      coverData,
       chapters,
       currentChapter: 0,
       fontSize: 18,
