@@ -1407,3 +1407,52 @@ dialog.schema-modal {
 .novel-paragraph .novel-bookmark{position:absolute;left:0;top:2px;padding:2px 5px;min-width:26px;min-height:32px}
 .novel-paragraph p{margin-top:0}
 @media(max-width:640px){.quest-worlds{grid-template-columns:minmax(0,1fr);gap:12px}.quest-world{padding:15px}.quest-node{min-height:64px}.monster-hud>div{min-width:0!important}.novel-paragraph{padding-left:34px}.novel-paragraph .novel-bookmark{min-height:44px}.quest-passage div{max-height:40vh}}
+
+/* Illustrated adventure bestiary: strictly scoped to the game UI. */
+.adventure-hero {border:1px solid #c0a56e; min-height:190px; padding:25px 28px; background-image:linear-gradient(105deg,rgba(10,31,35,.93),rgba(15,41,45,.73) 58%,rgba(14,39,47,.42)),var(--hero-img);}
+.adventure-hero .eyebrow {color:#e6ce93;letter-spacing:.12em;}
+.adventure-hero h1 {color:#fff2d4; text-shadow:0 2px 12px #152b2c;}
+.adventure-section-head .eyebrow {color:var(--muted);letter-spacing:.12em;font-size:11px;}
+.adventure-section-head h2 {font-family:var(--font-serif);font-size:clamp(21px,3vw,28px);margin:5px 0 7px;}
+.route-heading {margin:26px 0 0;}
+.quest-world {position:relative;overflow:hidden;box-shadow:0 8px 22px rgba(12,30,32,.12);background:linear-gradient(145deg,#273f3e,#172e2f);}
+.quest-world.olympus {background:linear-gradient(145deg,#68513a,#243b4d);}
+.quest-node {background:rgba(250,246,233,.97);border-radius:10px;transition:transform .16s,box-shadow .16s;}
+.quest-node.selected {outline:2px solid #f3c665;outline-offset:2px;background:#fff8df;}
+.quest-node:hover {transform:translateY(-1px);}
+.adventure-prep {padding:22px;min-width:0;}
+.adventure-mission {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 13px;margin:14px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt);}
+.adventure-mission span {font-size:12px;color:var(--muted);}
+.monster-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;min-width:0;}
+.monster-card {appearance:none;display:flex;flex-direction:column;text-align:left;font:inherit;min-width:0;max-width:100%;width:100%;padding:0;border:1px solid #b7a47d;border-radius:13px;overflow:hidden;background:var(--surface-alt);color:var(--ink);cursor:pointer;box-shadow:0 4px 12px rgba(10,25,28,.08);transition:transform .18s,border-color .18s,box-shadow .18s;}
+.monster-card:hover {transform:translateY(-3px);box-shadow:0 7px 18px rgba(10,25,28,.16);}
+.monster-card:focus-visible {outline:3px solid #b18a45;outline-offset:3px;}
+.monster-card.selected {border-color:#b18a45;outline:2px solid #b18a45;outline-offset:2px;box-shadow:0 5px 20px rgba(167,124,57,.2);}
+.monster-art {position:relative;display:block;aspect-ratio:640/420;overflow:hidden;background:#182b3d;}
+.monster-art img {display:block;width:100%;height:100%;object-fit:cover;}
+.monster-rank,.monster-place {position:absolute;color:#f7e9c8;background:rgba(15,29,42,.86);font-size:10px;letter-spacing:.08em;padding:5px 8px;border:1px solid #aa976a;border-radius:5px;}
+.monster-rank {top:10px;left:10px;}
+.monster-place {right:10px;bottom:10px;}
+.monster-copy {display:flex;flex-direction:column;gap:7px;padding:14px;width:100%;flex:1;min-width:0;}
+.monster-name {font-family:var(--font-serif);font-weight:700;font-size:clamp(17px,2vw,23px);line-height:1.35;}
+.monster-english {font-size:11px;letter-spacing:.04em;color:var(--muted);}
+.monster-stars {color:#af7b29;font-size:17px;letter-spacing:2px;}
+.monster-stars span {font-size:11px;color:var(--muted);letter-spacing:0;}
+.monster-lore {font-size:13px;line-height:1.55;min-height:3.1em;overflow-wrap:anywhere;}
+.monster-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:4px 0;}
+.monster-stats>span {padding:9px;border:1px solid var(--line);border-radius:7px;min-width:0;}
+.monster-stats small,.monster-reward small {display:block;color:var(--muted);font-size:11px;}
+.monster-stats b {display:block;font-size:20px;font-variant-numeric:tabular-nums;}
+.monster-reward {display:block;border-top:1px solid var(--line);padding-top:9px;}
+.monster-reward>span {display:flex;flex-wrap:wrap;gap:5px 12px;font-size:13px;line-height:1.6;}
+.monster-reward b {color:var(--ink);}
+.monster-select-label {display:block;text-align:center;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:9px 5px;font-weight:700;font-size:13px;margin-top:auto;}
+.monster-card.selected .monster-select-label {background:#294d41;color:#fff2d4;border-color:#294d41;}
+.adventure-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:15px;}
+.adventure-actions .adventure-start {background:linear-gradient(125deg,#e6cb83,#bc8a43);border:1px solid #a77c3f;color:#20332e;font-weight:800;min-height:48px;padding:12px 22px;}
+.monster-avatar.illustrated-monster {width:clamp(110px,22vw,186px);height:auto;aspect-ratio:640/420;overflow:hidden;border:1px solid #b7a47d;border-radius:12px;}
+.illustrated-monster img {display:block;width:100%;height:100%;object-fit:cover;}
+@media(max-width:1050px){.monster-grid{gap:10px}.monster-copy{padding:11px}}
+@media(max-width:720px){.monster-grid{grid-template-columns:minmax(0,1fr);gap:14px}.monster-card{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);align-items:stretch}.monster-art{height:100%;aspect-ratio:auto;min-height:180px}.monster-art img{object-fit:cover}.monster-rank,.monster-place{font-size:9px;padding:4px;left:5px;right:auto;max-width:calc(100% - 10px)}.monster-place{bottom:5px}.monster-copy{gap:5px;padding:11px}.monster-lore{min-height:0}.monster-name{font-size:18px}.monster-stats>span{padding:5px}.monster-stats b{font-size:17px}.adventure-prep{padding:15px}.adventure-hero{padding:20px 16px}.adventure-actions>*{flex:1 1 100%}}
+@media(max-width:370px){.monster-card{display:flex}.monster-art{min-height:0;height:auto;aspect-ratio:640/420}.monster-copy{padding:12px}.monster-rank,.monster-place{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.monster-card,.quest-node{transition:none}.monster-card:hover,.quest-node:hover{transform:none}}
