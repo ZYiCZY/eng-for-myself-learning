@@ -83,8 +83,8 @@ export function makePractice(mode,store,history=practiceHistory()){
 export function gradePractice(s,input,now=Date.now()){
  if(!s||s.result||s.index>=s.items.length)return null;const q=s.items[s.index];
  let result;
- if(q.kind==='dictation')result=compareDictation(q.expected,input);
- else if(q.kind==='recall')result={correct:normal(input)===normal(q.expected)};
+ if(q.kind==='dictation'){if(typeof input!=='string'||!input.trim()||input.length>1500)return null;result=compareDictation(q.expected,input);}
+ else if(q.kind==='recall'){if(typeof input!=='string'||!input.trim()||input.length>1500)return null;result={correct:normal(input)===normal(q.expected)};}
  else{if(!Number.isInteger(input)||input<0||input>=q.options.length)return null;result={correct:input===q.answer};}
  s.result={...result,input,hint:s.hint};
  const record={id:s.sessionId+'-'+s.index,questionId:q.id,mode:s.mode,skill:q.skill,correct:result.correct,hint:s.hint,plays:s.plays,at:new Date(now).toISOString()};
@@ -92,7 +92,7 @@ export function gradePractice(s,input,now=Date.now()){
  s.results.push(record);return record;
 }
 export function advancePractice(s,now=Date.now()){
- if(!s?.result)return false;s.index++;s.result=null;s.hint=false;s.plays=0;if(s.index>=s.items.length)s.finishedAt=now;return true;
+ if(!s?.result)return false;s.index++;s.result=null;s.hint=false;s.plays=0;s.draft='';s.rated=null;if(s.index>=s.items.length)s.finishedAt=now;return true;
 }
 const MODES={part5:['Part 5 · 句子填空','10 題｜5 分鐘建議目標','文法、詞性、連接詞、字彙'],part6:['Part 6 · 段落填空','4 題｜4 分鐘建議目標','連貫與句子插入'],part7:['Part 7 · 多篇閱讀','6 題｜8 分鐘建議目標','雙篇、三篇文件連結'],listening:['Blind Listening · 盲聽','3 組音訊／6 題','不先顯示原文'],dictation:['Dictation · 聽寫','5 句／輪','漏字、錯字、額外字詞比對'],recall:['Word Summoning · 拼字召喚','最多 10 詞／輪','優先到期與不熟詞彙']};
 export function renderSkillLab(view,s,store){
@@ -114,6 +114,6 @@ export function renderSkillLab(view,s,store){
  const prompt=q.kind==='recall'?'<div class="skill-clue"><span class="tag">'+esc(q.pos||'Vocabulary')+'</span><h3>'+esc(q.en)+'</h3><p>'+esc(q.zh)+'</p>'+(s.hint?'<p>提示：'+esc(q.expected[0])+' 開頭，'+q.expected.length+' 個字元。</p>':'')+'</div>':q.kind==='dictation'?'<h3>請輸入聽到的完整句子。</h3>':'<h3>'+esc(q.stem)+'</h3>';
  const controls=isText?'<label for="skillInput" class="small">你的英文答案</label><textarea id="skillInput" class="field" rows="'+(q.kind==='dictation'?3:2)+'" autocomplete="off" autocapitalize="off" spellcheck="false" '+(r?'disabled':'')+' placeholder="Type in English...">'+esc(r?.input??s.draft??'')+'</textarea>'+(!r?'<div class="row mt-sm">'+(q.kind==='recall'&&!s.hint?'<button class="btn" data-skill-hint>召喚提示</button>':'')+'<button class="btn primary" data-skill-submit>確認答案</button></div>':''):
  '<div class="stack">'+q.options.map((o,i)=>'<button class="btn skill-option '+(r&&i===q.answer?'skill-correct':r&&i===r.input?'skill-wrong':'')+'" data-skill-choice="'+i+'" '+(r?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')+'</div>';
- const feedback=r?'<div class="callout '+(r.correct?'ok':'bad')+' mt-md"><strong>'+(r.correct?'答對了':'需要再練習')+'</strong>'+(q.kind==='dictation'?'<p>'+esc(q.expected)+'</p><p>字詞準確率 '+r.accuracy+'%（忽略大小寫及標點）</p><div class="dictation-diff">'+r.changes.map(c=>'<span class="diff-'+c.kind+'">'+esc(c.kind==='match'?c.expected:c.kind==='missing'?'漏：'+c.expected:c.kind==='extra'?'多：'+c.actual:c.actual+' → '+c.expected)+'</span>').join('')+'</div>':q.kind==='recall'?'<p>答案：<strong>'+esc(q.expected)+'</strong></p><p>熟練度自評（可不評）：</p><div class="row">'+['不熟','認得','熟悉','會使用'].map((x,i)=>'<button type="button" class="btn sm '+(s.rated===i?'selected':'')+'" data-skill-rate="'+i+'">'+x+'</button>').join('')+'</div>':'<p>'+esc(q.why)+'</p>')+'</div><button class="btn primary mt-sm" data-skill-next>下一題 →</button>':'';
+ const feedback=r?'<div class="callout '+(r.correct?'ok':'bad')+' mt-md"><strong>'+(r.correct?'答對了':'需要再練習')+'</strong>'+(q.kind==='dictation'?'<p>'+esc(q.expected)+'</p><p>字詞準確率 '+r.accuracy+'%（忽略大小寫及標點）</p><div class="dictation-diff">'+r.changes.map(c=>'<span class="diff-'+c.kind+'">'+esc(c.kind==='match'?c.expected:c.kind==='missing'?'漏：'+c.expected:c.kind==='extra'?'多：'+c.actual:c.actual+' → '+c.expected)+'</span>').join('')+'</div>':q.kind==='recall'?'<p>答案：<strong>'+esc(q.expected)+'</strong></p><p>熟練度自評（可不評）：</p><div class="row">'+['不熟','認得','熟悉','會使用'].map((x,i)=>'<button type="button" class="btn sm '+(s.rated===i?'selected':'')+'" data-skill-rate="'+i+'" '+(s.rated!==null&&s.rated!==undefined?'disabled':'')+'>'+x+'</button>').join('')+'</div>':'<p>'+esc(q.why)+'</p>')+'</div><button class="btn primary mt-sm" data-skill-next>下一題 →</button>':'';
  return hero+'<section class="card"><div class="row between"><div><div class="eyebrow">'+esc(MODES[s.mode][0])+'</div><h2>第 '+(s.index+1)+' / '+s.items.length+' 題</h2></div><button class="btn sm" data-skill-exit>退出本輪</button></div><div class="journey-bar"><span style="width:'+Math.round(s.index/s.items.length*100)+'%"></span></div>'+(s.target?'<p class="small muted">建議時間 '+Math.round(s.target/60)+' 分鐘 · 已用 <span id="skillElapsed">'+Math.floor((Date.now()-s.started)/1000)+'</span> 秒（不強制交卷）</p>':'')+docs+sound+prompt+controls+feedback+'</section>';
 }
