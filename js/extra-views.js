@@ -66,6 +66,7 @@ export function renderNovels(store, uiState) {
           <div class="row mt-sm">
             ${bookmark !== undefined ? '<button type="button" class="btn sm" data-act="jumpNovelBookmark">回到本章書籤 →</button>' : '<span class="small muted">點段落旁的書籤按鈕即可記錄閱讀位置。</span>'}
             <button type="button" class="btn sm" data-act="startBookQuest">本書單字冒險 →</button>
+            <button type="button" class="btn sm" data-act="openPronunciation" data-novel-record="true">跟讀錄音（選取文字／書籤段落）</button>
           </div>
           <p class="small muted mt-sm mb-0">點選文中任意英文單字即可立即查字典（優先查本機詞庫與快取，並提供劍橋英漢雙解連結），還可直接加入「小說單字」或選取整句加入「小說文法」。</p>
         </section>
@@ -397,7 +398,7 @@ export function renderGameArena(store, uiState) {
       <div class="row">
       ${MONSTERS.map(m=>`<button type="button" class="btn ${uiState.gameMonster===m.id?'selected':''}" data-select-monster="${esc(m.id)}">${m.emoji} ${esc(m.name)} · ${m.questions} 題</button>`).join('')}
       </div>
-      ${uiState.gameDungeon==='novel'? `<label class="small">小說來源<select class="field" id="gameBookSelect"><option value="">全部已收錄小說字</option>${[...new Set(store.getNovelWords().map(w=>w.bookTitle).filter(Boolean))].map(t=>`<option value="${esc(t)}" ${uiState.gameBookTitle===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>` : ''}
+      ${uiState.gameDungeon==='novel'? `<label class="small">小說來源<select class="field" id="gameBookSelect"><option value="">全部已收錄小說字</option>${[...new Set(store.getNovelWords().flatMap(w=>[...(w.bookTitles||[]),w.bookTitle]).filter(Boolean))].map(t=>`<option value="${esc(t)}" ${uiState.gameBookTitle===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>` : ''}
       <p class="small muted mt-sm">答錯收錄至複習；教材題同步正式作答紀錄。神諭提示可花 15 金幣排除兩個錯誤選項。</p>
       <button type="button" class="btn primary" data-act="startBattle">接受任務 · 開始冒險 →</button>
       <button type="button" class="btn sm" data-select-dungeon="vocab">詞彙自由練習</button>
