@@ -19,13 +19,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261211-bestiary2';
+} from './renderers.js?v=20261211-press-gallery';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261211-bestiary2';
+} from './extra-views.js?v=20261211-press-gallery';
 import {
   deleteBook,
   getDictCacheCount,
@@ -315,6 +315,7 @@ document.addEventListener('click', async e => {
   if (d.openLesson) {
     store.setActiveLesson(d.openLesson);
     navigate(d.targetView || 'cinema');
+    if(d.scrollReading) requestAnimationFrame(()=>document.querySelector('.reading-container')?.scrollIntoView({block:'start',behavior:'auto'}));
     return;
   }
 
