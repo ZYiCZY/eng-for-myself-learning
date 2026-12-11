@@ -1,3 +1,4 @@
+import { renderJourney } from './journey.js?v=20261212-journey1';
 import { getEpisodeCover } from './episode-covers.js?v=20261211-art2';
 import { getPressCover } from './press-covers.js?v=20261211-art2';
 import { LEVEL_LABELS } from './store.js?v=20261211-discovery1';
@@ -111,6 +112,7 @@ export function renderHome(store, uiState = {}) {
       </div>
     </section>
 
+    ${renderJourney(store)}
     <section class="card discovery-panel"><div class="eyebrow">YOUR NEXT ADVENTURE</div><h2>今天想怎麼學英文？</h2><div class="discovery-grid">
       ${[['cinema','追一集英文劇','懸疑、英式幽默、生活故事','royal-delusion'],['press','探索今日議題','科技、金融、永續、心理學','press-editorial'],['missions','解謎與情境任務','A2–B1 銜接、雙篇信件、英文輸出','the-experiment'],['game','進入冒險世界','複習弱詞與英文技能','game-arena']].map(([id,title,desc,img])=>`<button class="discovery-tile" data-nav="${id}" style="--tile-bg:url(./assets/posters/${img}.webp)"><strong>${title}</strong><span>${desc}</span></button>`).join('')}
     </div></section>
@@ -131,8 +133,8 @@ export function renderHome(store, uiState = {}) {
         <div class="stat-sub">正式正確率：${verifiedRate}</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">EP.01 閱讀自評</div>
-        <div class="stat-value">${progress.reading[active.id]?.understanding ?? 55}%</div>
+        <div class="stat-label">${esc(active.episode||active.id)} 閱讀自評</div>
+        <div class="stat-value">${progress.reading[active.id]?.understanding !== undefined ? esc(progress.reading[active.id].understanding)+'%' : '—'}</div>
         <div class="stat-sub">主觀自評（與測驗分開）</div>
       </div>
     </section>
@@ -1108,11 +1110,11 @@ export function renderData(store, uiState) {
       <section class="card">
         <h2>2. 分離匯出與備份還原</h2>
         <div class="callout">
-          <strong>備份提醒：</strong>所有學習紀錄皆保存於此瀏覽器的本機儲存（<code>localStorage</code>）。清除瀏覽器快取／網站資料或更換裝置前，請先匯出備份檔保存。
+          <strong>裝置備份：</strong>教材、學習紀錄、RPG、劇情任務、每日旅程及已解析的小說與書籤都會納入。小說原始 EPUB/PDF 檔、離線字典、未下載錄音與進行中的戰鬥不包含。備份含私人內容，請勿公開上傳。
         </div>
         <div class="stack mt-sm">
           <div class="row">
-            <button type="button" class="btn primary" data-act="exportFull">匯出完整備份（教材＋紀錄）</button>
+            <button type="button" class="btn primary" data-act="exportFull">匯出完整裝置備份</button>
             <button type="button" class="btn" data-act="exportCurriculum">僅匯出教材庫</button>
             <button type="button" class="btn" data-act="exportProgress">僅匯出個人學習紀錄</button>
           </div>
@@ -1120,8 +1122,10 @@ export function renderData(store, uiState) {
           <label class="small"><strong>還原備份檔（.json）</strong></label>
           <div class="row">
             <input type="file" id="restoreFileInput" class="field" accept=".json,application/json">
-            <button type="button" class="btn" data-act="restoreBackup">還原備份</button>
+            <button type="button" class="btn" data-act="restoreBackup">檢查備份／預覽合併</button>
           </div>
+          ${uiState.deviceBackupPreview?`<div class="callout info backup-preview"><strong>裝置備份合併預覽</strong><p>新增教材 ${uiState.deviceBackupPreview.lessons} 篇 · 單字紀錄 ${uiState.deviceBackupPreview.words} 筆 · 作答 ${uiState.deviceBackupPreview.attempts} 筆 · 新閱讀紀錄 ${uiState.deviceBackupPreview.reading} 筆 · 新書籍 ${uiState.deviceBackupPreview.books} 本</p><p>同 ID 教材差異 ${uiState.deviceBackupPreview.lessonConflicts} 篇、已存在書籍 ${uiState.deviceBackupPreview.skippedBooks} 本均保留本機版本。相同詞彙、閱讀、劇情或每日紀錄以本機為優先；未評定的初始閱讀自評可能由真實備份紀錄替代。RPG：${uiState.deviceBackupPreview.gameConflict?'兩份存檔不同，保留本機（不相加）':uiState.deviceBackupPreview.gameImported?'將加入備份的 RPG 存檔':'無衝突或無新增存檔'}。</p><p>建議先匯出本機備份。確認後會重新載入網站。</p><div class="row"><button type="button" class="btn primary" data-act="confirmDeviceBackup">確認安全合併</button><button type="button" class="btn" data-act="cancelDeviceBackup">取消</button></div></div>`:''}
+          <p class="small muted">舊版教材／進度備份仍可讀取，但舊版還原是取代對應資料，不是安全合併，將另外提示。</p>
           <div class="row mt-sm">
             <button type="button" class="btn danger sm" data-act="resetProgress">僅重設個人學習紀錄（保留教材）</button>
           </div>
