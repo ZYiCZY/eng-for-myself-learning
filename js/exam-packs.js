@@ -34,7 +34,7 @@ export const IELTS_LISTEN=[
 const notice='Library Notice\nFrom 4 March, the east entrance will be closed for repairs. Students may use the west entrance between 8 a.m. and 10 p.m. Book returns remain available at both entrances. For assistance, email library staff.';
 const passage='In urban areas, trees can reduce local temperatures by providing shade and releasing water vapour. However, the cooling effect varies with species, soil moisture and the layout of surrounding buildings. A city planning team should therefore assess local conditions before choosing where to plant trees. A single measurement taken in one park cannot establish the cooling effect across an entire city.';
 export const TOEFL_READING=[
-{ id:'tr-01',kind:'text',stem:'Complete the missing letters: Researchers need reliable evi____ (4 letters) before drawing conclusions.',expected:'dence',accept:['dence','evidence'],skill:'Complete the Words'},
+{ id:'tr-01',kind:'text',stem:'Complete the missing letters: Researchers need reliable evi_____ (5 letters) before drawing conclusions.',expected:'dence',accept:['dence','evidence'],skill:'Complete the Words'},
 { id:'tr-02',kind:'text',stem:'Complete the missing letters: The results were con____ent (4 letters) across all three trials.',expected:'sist',accept:['sist','consistent'],skill:'Complete the Words'},
 q('tr-03','Which entrance should students use to enter the library?',['East','West','Both','Neither'],1,'The west entrance remains open.','Read in Daily Life',{docs:[['Campus notice',notice]]}),
 q('tr-04','What remains available at the east entrance?',['Reading rooms','Book returns','Staff offices','New books'],1,'Book returns remain available at both entrances.','Read in Daily Life',{docs:[['Campus notice',notice]]}),
@@ -51,4 +51,14 @@ export const TOEFL_BUILD=[
 {id:'tb-02',kind:'text',stem:'Arrange the chunks: [the experiment] [because] [was postponed] [the equipment failed]',expected:'The experiment was postponed because the equipment failed.',accept:['the experiment was postponed because the equipment failed','because the equipment failed the experiment was postponed','because the equipment failed, the experiment was postponed'],skill:'Build a Sentence'},
 {id:'tb-03',kind:'text',stem:'Arrange the chunks: [will receive] [students who register early] [a confirmation email]',expected:'Students who register early will receive a confirmation email.',accept:['students who register early will receive a confirmation email'],skill:'Build a Sentence'}
 ];
-export const EXTRA_PACKS={british:BRITISH,ieltsReading:IELTS_READING,ieltsListening:IELTS_LISTEN,toeflReading:TOEFL_READING,toeflListening:TOEFL_LISTEN,toeflBuild:TOEFL_BUILD};
+const COLLOCATIONS=[
+q('co-01','The company needs to ____ a decision before Friday.',['do','make','take up','pay'],1,'make a decision = decide。','搭配詞'),
+q('co-02','Please ____ attention to the change in the schedule.',['make','give up','pay','take off'],2,'pay attention to = notice carefully。','搭配詞'),
+q('co-03','The researchers ____ an experiment to test their hypothesis.',['conducted','committed','caught','delivered'],0,'conduct an experiment = carry out an experiment。','搭配詞'),
+q('co-04','We need to ____ the deadline if the equipment arrives late.',['catch','meet up','give','extend'],3,'extend a deadline = give more time。','搭配詞'),
+q('co-05','“The bank will charge a fee.” What does charge mean?',['Run forward','Ask someone to pay','Power a battery','Accuse someone of a crime'],1,'charge 在 fee 的語境是收費。','一字多義'),
+q('co-06','“I need to charge my phone.” What does charge mean?',['Ask for payment','Accuse someone','Put electrical energy into it','Run forward'],2,'charge a phone = recharge its battery。','一字多義'),
+q('co-07','“The shop runs a loyalty programme.” What does runs mean?',['Operates','Moves quickly on foot','Flows','Extends in length'],0,'run a business/programme = operate。','一字多義'),
+q('co-08','“The ticket is valid until Friday.” What does valid mean?',['Expensive','Unusual','Returned','Officially acceptable or usable'],3,'valid ticket = usable ticket within its conditions。','一字多義')
+];
+export const EXTRA_PACKS={collocation:COLLOCATIONS,british:BRITISH,ieltsReading:IELTS_READING,ieltsListening:IELTS_LISTEN,toeflReading:TOEFL_READING,toeflListening:TOEFL_LISTEN,toeflBuild:TOEFL_BUILD};
