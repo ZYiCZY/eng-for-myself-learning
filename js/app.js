@@ -1,4 +1,4 @@
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-journey1';
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-journey2';
 import { getJourney, saveJourney } from './journey.js?v=20261212-journey1';
 import { getEpisodeCover } from './episode-covers.js?v=20261211-art2';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-art2';
@@ -24,7 +24,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-journey1';
+} from './renderers.js?v=20261212-journey2';
 import {
   renderGameArena,
   renderNovelGrammarModal,
