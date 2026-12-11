@@ -1,5 +1,5 @@
 // Verified verbatim built-in curriculum lessons from user-provided JSON files
-export const SEED_VERSION = '2026-12-10-pack21';
+export const SEED_VERSION = '2026-12-12-pack26';
 export const EP01_RAW = {
   "id": "ep01",
   "series": "THE ROYAL DELUSION",
@@ -13731,6 +13731,2541 @@ export const SEED_LESSONS = [
         ],
         "answer": 3,
         "explain": "同時評估成功率與風險處理。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": "2.0",
+    "kind": "cinema",
+    "id": "ep06",
+    "series": "THE GENTLEMEN｜THE ROYAL DELUSION",
+    "episode": "TG-EP06",
+    "title": "The Kingdom That Failed Its Audit",
+    "article": "The morning after the consortium's proposal, Eddie requested an independent audit. Freddy arrived in a velvet waistcoat, carrying a biscuit tin marked TREASURY.\n\n“Where are the receipts?” Susie asked.\n\n“In chronological order,” Freddy replied, opening the tin. “Mostly.”\n\nThe auditor examined the ledger. Several entries were illegible. A mysterious surcharge had been imposed on the residents, while an extravagant banquet had been classified as a charitable donation. There was no invoice for the ceremonial throne, but Freddy had recorded its depreciation on the back of a menu.\n\nThe auditor asked for documentary proof of ownership. Freddy produced a handwritten certificate, signed by himself and witnessed by a bewildered gardener.\n\n“Splendid,” Eddie said. “Our entire jurisdiction rests on a man with a lawnmower.”\n\nSusie examined the consortium's proposed amendments. A provision granted the investors unrestricted access to the estate's accounts. Another permitted them to appoint an interim administrator in the event of insolvency. The ambiguity of the wording concerned her.\n\nJohn's representative arrived to discuss the transaction. He described the proposed arrangement as a straightforward consolidation. He promised to waive certain charges if Eddie accepted a binding timetable. Susie requested a written clarification of the indemnity. The representative responded with a vague assurance.\n\n“I'm afraid that won't do,” she said.\n\nFreddy interrupted. He had devised a scheme to improve liquidity by selling commemorative stamps. He predicted a lucrative market among collectors, although the stamps bore no denomination and were not recognised by any postal authority.\n\nThe auditor's expression became increasingly sombre. She identified a duplicate payment, an unauthorised withdrawal and a discrepancy between the closing balance and the bank statement. She recommended a reconciliation before further disbursement.\n\nFreddy suggested that the accounts could be rectified by moving the decimal point.\n\n“No,” said Eddie.\n\n“Just a little?”\n\n“No.”\n\nThe representative offered to defer the negotiations until the audit was complete. Eddie accepted the postponement, on the condition that no further expenditure was authorised without Susie's approval.\n\nAs the auditor prepared to leave, she discovered a sealed envelope beneath the ledger. It contained a prospectus for a subsidiary company, accompanied by a signed undertaking.\n\nThe proposed beneficiary was the kingdom's first overseas branch.\n\nFreddy beamed.\n\n“Ah. Yes. I forgot to mention the embassy in Belgium.”\n\nEddie stared at him.\n\n“Belgium?”\n\n“Well, technically, it's a shed in Brussels.”",
+    "summary": [
+      "John 的代表帶來附加條件，Eddie 要求獨立稽核。",
+      "Freddy 的會計帳冊荒謬至極，稽核發現多筆問題。",
+      "最後出現另一個未經討論的海外計畫。"
+    ],
+    "tracks": [
+      "TOEIC",
+      "IELTS",
+      "BRITISH ENGLISH",
+      "EVERYDAY"
+    ],
+    "topics": [
+      "會計",
+      "商業",
+      "英式幽默"
+    ],
+    "words": [
+      {
+        "word": "waistcoat",
+        "pos": "n.",
+        "en": "a sleeveless garment worn over a shirt",
+        "zh": "背心",
+        "coll": "velvet waistcoat",
+        "example": "Freddy arrived in a velvet waistcoat, carrying a biscuit tin marked TREASURY.",
+        "forms": []
+      },
+      {
+        "word": "biscuit",
+        "pos": "n.",
+        "en": "a small sweet baked snack",
+        "zh": "餅乾",
+        "coll": "biscuit tin",
+        "example": "Freddy arrived in a velvet waistcoat, carrying a biscuit tin marked TREASURY.",
+        "forms": []
+      },
+      {
+        "word": "treasury",
+        "pos": "n.",
+        "en": "a place or department managing public money",
+        "zh": "國庫",
+        "coll": "national treasury",
+        "example": "Freddy arrived in a velvet waistcoat, carrying a biscuit tin marked TREASURY.",
+        "forms": []
+      },
+      {
+        "word": "chronological",
+        "pos": "adj.",
+        "en": "ordered by time",
+        "zh": "按時間順序的",
+        "coll": "chronological order",
+        "example": "“In chronological order,” Freddy replied, opening the tin.",
+        "forms": []
+      },
+      {
+        "word": "auditor",
+        "pos": "n.",
+        "en": "a person who checks accounts",
+        "zh": "稽核人員",
+        "coll": "independent auditor",
+        "example": "The auditor examined the ledger.",
+        "forms": []
+      },
+      {
+        "word": "ledger",
+        "pos": "n.",
+        "en": "a book or record of financial transactions",
+        "zh": "分類帳",
+        "coll": "financial ledger",
+        "example": "The auditor examined the ledger.",
+        "forms": []
+      },
+      {
+        "word": "illegible",
+        "pos": "adj.",
+        "en": "too unclear to read",
+        "zh": "難以辨讀的",
+        "coll": "illegible handwriting",
+        "example": "Several entries were illegible.",
+        "forms": []
+      },
+      {
+        "word": "surcharge",
+        "pos": "n.",
+        "en": "an extra charge",
+        "zh": "附加費",
+        "coll": "impose a surcharge",
+        "example": "A mysterious surcharge had been imposed on the residents, while an extravagant banquet had been classified as a charitable donation.",
+        "forms": []
+      },
+      {
+        "word": "extravagant",
+        "pos": "adj.",
+        "en": "spending more than necessary",
+        "zh": "奢侈的",
+        "coll": "extravagant banquet",
+        "example": "A mysterious surcharge had been imposed on the residents, while an extravagant banquet had been classified as a charitable donation.",
+        "forms": []
+      },
+      {
+        "word": "banquet",
+        "pos": "n.",
+        "en": "a large formal meal",
+        "zh": "宴會",
+        "coll": "formal banquet",
+        "example": "A mysterious surcharge had been imposed on the residents, while an extravagant banquet had been classified as a charitable donation.",
+        "forms": []
+      },
+      {
+        "word": "charitable",
+        "pos": "adj.",
+        "en": "intended to help people in need",
+        "zh": "慈善的",
+        "coll": "charitable donation",
+        "example": "A mysterious surcharge had been imposed on the residents, while an extravagant banquet had been classified as a charitable donation.",
+        "forms": []
+      },
+      {
+        "word": "depreciation",
+        "pos": "n.",
+        "en": "a decrease in an asset's value over time",
+        "zh": "折舊",
+        "coll": "record depreciation",
+        "example": "There was no invoice for the ceremonial throne, but Freddy had recorded its depreciation on the back of a menu.",
+        "forms": []
+      },
+      {
+        "word": "ceremonial",
+        "pos": "adj.",
+        "en": "used in a formal ceremony",
+        "zh": "儀式用的",
+        "coll": "ceremonial throne",
+        "example": "There was no invoice for the ceremonial throne, but Freddy had recorded its depreciation on the back of a menu.",
+        "forms": []
+      },
+      {
+        "word": "documentary",
+        "pos": "adj.",
+        "en": "provided by documents",
+        "zh": "文件證明的",
+        "coll": "documentary proof",
+        "example": "The auditor asked for documentary proof of ownership.",
+        "forms": []
+      },
+      {
+        "word": "bewildered",
+        "pos": "adj.",
+        "en": "very confused",
+        "zh": "困惑的",
+        "coll": "bewildered expression",
+        "example": "Freddy produced a handwritten certificate, signed by himself and witnessed by a bewildered gardener.",
+        "forms": []
+      },
+      {
+        "word": "lawnmower",
+        "pos": "n.",
+        "en": "a machine for cutting grass",
+        "zh": "割草機",
+        "coll": "use a lawnmower",
+        "example": "“Our entire jurisdiction rests on a man with a lawnmower.”",
+        "forms": []
+      },
+      {
+        "word": "jurisdiction",
+        "pos": "n.",
+        "en": "legal authority over an area",
+        "zh": "管轄權",
+        "coll": "legal jurisdiction",
+        "example": "“Our entire jurisdiction rests on a man with a lawnmower.”",
+        "forms": []
+      },
+      {
+        "word": "amendment",
+        "pos": "n.",
+        "en": "a change to a legal document",
+        "zh": "修正條款",
+        "coll": "proposed amendment",
+        "example": "Susie examined the consortium's proposed amendments.",
+        "forms": []
+      },
+      {
+        "word": "unrestricted",
+        "pos": "adj.",
+        "en": "not limited",
+        "zh": "不受限制的",
+        "coll": "unrestricted access",
+        "example": "A provision granted the investors unrestricted access to the estate's accounts.",
+        "forms": []
+      },
+      {
+        "word": "interim",
+        "pos": "adj.",
+        "en": "temporary until a permanent solution",
+        "zh": "暫時的",
+        "coll": "interim administrator",
+        "example": "Another permitted them to appoint an interim administrator in the event of insolvency.",
+        "forms": []
+      },
+      {
+        "word": "insolvency",
+        "pos": "n.",
+        "en": "inability to pay debts",
+        "zh": "無力清償",
+        "coll": "event of insolvency",
+        "example": "Another permitted them to appoint an interim administrator in the event of insolvency.",
+        "forms": []
+      },
+      {
+        "word": "consolidation",
+        "pos": "n.",
+        "en": "combining things into a single whole",
+        "zh": "整合；合併",
+        "coll": "business consolidation",
+        "example": "He described the proposed arrangement as a straightforward consolidation.",
+        "forms": []
+      },
+      {
+        "word": "waive",
+        "pos": "v.",
+        "en": "give up a right or charge",
+        "zh": "免除；放棄",
+        "coll": "waive a fee",
+        "example": "He promised to waive certain charges if Eddie accepted a binding timetable.",
+        "forms": []
+      },
+      {
+        "word": "indemnity",
+        "pos": "n.",
+        "en": "protection against financial loss",
+        "zh": "賠償保障",
+        "coll": "written indemnity",
+        "example": "Susie requested a written clarification of the indemnity.",
+        "forms": []
+      },
+      {
+        "word": "liquidity",
+        "pos": "n.",
+        "en": "ability to obtain cash quickly",
+        "zh": "流動性",
+        "coll": "improve liquidity",
+        "example": "He had devised a scheme to improve liquidity by selling commemorative stamps.",
+        "forms": []
+      },
+      {
+        "word": "commemorative",
+        "pos": "adj.",
+        "en": "made to remember an event",
+        "zh": "紀念性的",
+        "coll": "commemorative stamps",
+        "example": "He had devised a scheme to improve liquidity by selling commemorative stamps.",
+        "forms": []
+      },
+      {
+        "word": "denomination",
+        "pos": "n.",
+        "en": "the stated value of money or stamps",
+        "zh": "面額",
+        "coll": "stamp denomination",
+        "example": "He predicted a lucrative market among collectors, although the stamps bore no denomination and were not recognised by any postal authority.",
+        "forms": []
+      },
+      {
+        "word": "sombre",
+        "pos": "adj.",
+        "en": "serious or sad",
+        "zh": "嚴肅陰沉的",
+        "coll": "sombre expression",
+        "example": "The auditor's expression became increasingly sombre.",
+        "forms": []
+      },
+      {
+        "word": "withdrawal",
+        "pos": "n.",
+        "en": "taking money out of an account",
+        "zh": "提款",
+        "coll": "unauthorised withdrawal",
+        "example": "She identified a duplicate payment, an unauthorised withdrawal and a discrepancy between the closing balance and the bank statement.",
+        "forms": []
+      },
+      {
+        "word": "reconciliation",
+        "pos": "n.",
+        "en": "checking that two sets of accounts agree",
+        "zh": "對帳",
+        "coll": "bank reconciliation",
+        "example": "She recommended a reconciliation before further disbursement.",
+        "forms": []
+      },
+      {
+        "word": "disbursement",
+        "pos": "n.",
+        "en": "a payment of money",
+        "zh": "款項撥付",
+        "coll": "authorise disbursement",
+        "example": "She recommended a reconciliation before further disbursement.",
+        "forms": []
+      },
+      {
+        "word": "rectify",
+        "pos": "v.",
+        "en": "correct a mistake",
+        "zh": "糾正",
+        "coll": "rectify an error",
+        "example": "rectify an error",
+        "forms": []
+      },
+      {
+        "word": "decimal",
+        "pos": "n.",
+        "en": "a number using a decimal point",
+        "zh": "小數",
+        "coll": "decimal point",
+        "example": "Freddy suggested that the accounts could be rectified by moving the decimal point.",
+        "forms": []
+      },
+      {
+        "word": "defer",
+        "pos": "v.",
+        "en": "delay until a later time",
+        "zh": "延期",
+        "coll": "defer negotiations",
+        "example": "The representative offered to defer the negotiations until the audit was complete.",
+        "forms": []
+      },
+      {
+        "word": "postponement",
+        "pos": "n.",
+        "en": "an act of delaying something",
+        "zh": "延期",
+        "coll": "accept a postponement",
+        "example": "Eddie accepted the postponement, on the condition that no further expenditure was authorised without Susie's approval.",
+        "forms": []
+      },
+      {
+        "word": "prospectus",
+        "pos": "n.",
+        "en": "a document describing an investment",
+        "zh": "公開說明書",
+        "coll": "investment prospectus",
+        "example": "It contained a prospectus for a subsidiary company, accompanied by a signed undertaking.",
+        "forms": []
+      },
+      {
+        "word": "subsidiary",
+        "pos": "n.",
+        "en": "a company controlled by another company",
+        "zh": "子公司",
+        "coll": "subsidiary company",
+        "example": "It contained a prospectus for a subsidiary company, accompanied by a signed undertaking.",
+        "forms": []
+      },
+      {
+        "word": "undertaking",
+        "pos": "n.",
+        "en": "a formal promise",
+        "zh": "正式承諾",
+        "coll": "signed undertaking",
+        "example": "It contained a prospectus for a subsidiary company, accompanied by a signed undertaking.",
+        "forms": []
+      },
+      {
+        "word": "throne",
+        "pos": "n.",
+        "en": "a ceremonial seat for a ruler",
+        "zh": "王座",
+        "coll": "ceremonial throne",
+        "example": "There was no invoice for the ceremonial throne, but Freddy had recorded its depreciation on the back of a menu.",
+        "forms": []
+      },
+      {
+        "word": "gardener",
+        "pos": "n.",
+        "en": "a person who looks after a garden",
+        "zh": "園丁",
+        "coll": "estate gardener",
+        "example": "Freddy produced a handwritten certificate, signed by himself and witnessed by a bewildered gardener.",
+        "forms": []
+      },
+      {
+        "word": "audit",
+        "pos": "n.",
+        "en": "a formal check of records",
+        "zh": "稽核",
+        "coll": "independent audit",
+        "example": "The morning after the consortium's proposal, Eddie requested an independent audit.",
+        "forms": []
+      }
+    ],
+    "phrases": [
+      [
+        "I'm afraid that won't do",
+        "恐怕這樣不行",
+        "I'm afraid that won't do."
+      ],
+      [
+        "on the condition that",
+        "條件是",
+        "Eddie accepted on the condition that Susie approved."
+      ],
+      [
+        "in the event of",
+        "萬一",
+        "In the event of insolvency, an administrator may be appointed."
+      ]
+    ],
+    "grammar": [
+      {
+        "title": "條件與正式條款",
+        "rule": "on the condition that + 子句",
+        "example": "Eddie accepted on the condition that no further expenditure was authorised.",
+        "note": "正式條件不等於已發生的事件。"
+      },
+      {
+        "title": "過去完成式",
+        "rule": "had + p.p. 表示更早發生的事件",
+        "example": "Freddy had recorded its depreciation on the back of a menu.",
+        "note": "相對於稽核當時更早。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "詞彙",
+        "word": "waive",
+        "q": "The representative offered to ____ certain charges.",
+        "options": [
+          "collect",
+          "waive",
+          "duplicate",
+          "increase"
+        ],
+        "answer": 1,
+        "explain": "waive = give up a charge."
+      },
+      {
+        "id": "q2",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why did Susie reject the representative's assurance?",
+        "options": [
+          "It was written in French.",
+          "It lacked a clear written indemnity.",
+          "It concerned a train.",
+          "It was a refund."
+        ],
+        "answer": 1,
+        "explain": "她要求書面 clarification，對方只給 vague assurance。"
+      },
+      {
+        "id": "q3",
+        "type": "文法",
+        "word": "",
+        "q": "The audit was completed ____ further payments were approved.",
+        "options": [
+          "before",
+          "despite",
+          "during",
+          "because of"
+        ],
+        "answer": 0,
+        "explain": "before + 子句。"
+      },
+      {
+        "id": "q4",
+        "type": "同義改寫",
+        "word": "rectify",
+        "q": "Which is closest to rectify?",
+        "options": [
+          "conceal",
+          "repeat",
+          "correct",
+          "delay"
+        ],
+        "answer": 2,
+        "explain": "rectify = correct."
+      },
+      {
+        "id": "q5",
+        "type": "片語",
+        "word": "",
+        "q": "What does 'I'm afraid that won't do' imply here?",
+        "options": [
+          "She is frightened.",
+          "She politely rejects the offer.",
+          "She accepts it.",
+          "She is confused."
+        ],
+        "answer": 1,
+        "explain": "委婉拒絕。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": "2.0",
+    "kind": "cinema",
+    "id": "experiment-05",
+    "series": "THE EXPERIMENT",
+    "episode": "EXP-EP05",
+    "title": "The Interview with Tomorrow",
+    "article": "Evelyn stopped the video before Daniel could finish his introduction. She documented the anomaly in a notebook rather than relying on the terminal. The timestamp had been embedded in the recording, but its authenticity was uncertain.\n\nDaniel insisted on inspecting the original footage. He noticed a subtle irregularity: the clock behind Evelyn was running backwards. The discrepancy could have resulted from a deliberate alteration, but the sequence of movements appeared coherent.\n\nHale proposed a controlled replication. The team would record a short interview under standardised conditions, then compare its acoustic features with those of the mysterious attachment. An external observer would monitor the procedure to minimise expectancy effects.\n\nThey recruited a technician who had no prior knowledge of the incident. He was instructed to generate a random sequence of numbers and conceal it from the investigators. This would provide a verifiable benchmark for subsequent predictions.\n\nThe interview began. Daniel answered mundane questions about his education, his childhood and his preferred breakfast. Evelyn maintained a neutral demeanour, avoiding leading questions or suggestive gestures. The technician recorded each response independently.\n\nAt the end, Hale examined the transcription. A sentence appeared that Daniel had not uttered. It was grammatically intact but semantically incongruous: “The witness is missing from the observation room.”\n\nThe technician checked the microphones. There was no detectable interference. Hale considered whether the sentence might be an artefact of the automated transcription process. She compared the waveform with the original audio and found a faint secondary voice.\n\nEvelyn requested a spectrogram. The voice had an unusual frequency distribution. It sounded familiar, although an identification based solely on auditory resemblance would be unreliable.\n\nThe team established two competing hypotheses. Either an undisclosed recording had contaminated the data, or the terminal was producing information from an event that had not yet occurred. They agreed that extraordinary claims required rigorous corroboration.\n\nDaniel suggested testing the prediction prospectively rather than retrospectively. They locked the observation room, maintained continuous surveillance and recorded all personnel movements. Any deviation from the protocol would be documented.\n\nAt 11:59, the technician generated the concealed sequence. He placed the paper in a transparent container and photographed its seal.\n\nThe terminal produced a new transcript.\n\nIt contained the exact sequence, followed by a single additional instruction:\n\n“Do not open the observation room.”\n\nHale looked at the security monitor.\n\nThe room was empty.\n\nExcept that its door was now open.",
+    "summary": [
+      "團隊用受控複製和隨機序列驗證神祕影片。",
+      "錄音與逐字稿不一致，引出兩個競爭假說。",
+      "一份新逐字稿讓觀察室成為新的疑點。"
+    ],
+    "tracks": [
+      "IELTS",
+      "TOEFL",
+      "ACADEMIC"
+    ],
+    "topics": [
+      "心理學",
+      "研究方法",
+      "懸疑"
+    ],
+    "words": [
+      {
+        "word": "authenticity",
+        "pos": "n.",
+        "en": "the quality of being genuine",
+        "zh": "真實性",
+        "coll": "verify authenticity",
+        "example": "The timestamp had been embedded in the recording, but its authenticity was uncertain.",
+        "forms": []
+      },
+      {
+        "word": "footage",
+        "pos": "n.",
+        "en": "recorded video material",
+        "zh": "影像素材",
+        "coll": "original footage",
+        "example": "Daniel insisted on inspecting the original footage.",
+        "forms": []
+      },
+      {
+        "word": "subtle",
+        "pos": "adj.",
+        "en": "not easy to notice",
+        "zh": "細微的",
+        "coll": "subtle irregularity",
+        "example": "He noticed a subtle irregularity: the clock behind Evelyn was running backwards.",
+        "forms": []
+      },
+      {
+        "word": "irregularity",
+        "pos": "n.",
+        "en": "something not following a normal pattern",
+        "zh": "異常",
+        "coll": "detect an irregularity",
+        "example": "He noticed a subtle irregularity: the clock behind Evelyn was running backwards.",
+        "forms": []
+      },
+      {
+        "word": "alteration",
+        "pos": "n.",
+        "en": "a change made to something",
+        "zh": "變動；竄改",
+        "coll": "deliberate alteration",
+        "example": "The discrepancy could have resulted from a deliberate alteration, but the sequence of movements appeared coherent.",
+        "forms": []
+      },
+      {
+        "word": "coherent",
+        "pos": "adj.",
+        "en": "logical and consistent",
+        "zh": "連貫的",
+        "coll": "coherent sequence",
+        "example": "The discrepancy could have resulted from a deliberate alteration, but the sequence of movements appeared coherent.",
+        "forms": []
+      },
+      {
+        "word": "replication",
+        "pos": "n.",
+        "en": "repeating a study or process",
+        "zh": "重複驗證",
+        "coll": "controlled replication",
+        "example": "Hale proposed a controlled replication.",
+        "forms": []
+      },
+      {
+        "word": "standardised",
+        "pos": "adj.",
+        "en": "made consistent according to a standard",
+        "zh": "標準化的",
+        "coll": "standardised conditions",
+        "example": "The team would record a short interview under standardised conditions, then compare its acoustic features with those of the mysterious attachment.",
+        "forms": []
+      },
+      {
+        "word": "acoustic",
+        "pos": "adj.",
+        "en": "related to sound",
+        "zh": "聲學的",
+        "coll": "acoustic features",
+        "example": "The team would record a short interview under standardised conditions, then compare its acoustic features with those of the mysterious attachment.",
+        "forms": []
+      },
+      {
+        "word": "expectancy",
+        "pos": "n.",
+        "en": "the state of expecting something",
+        "zh": "預期",
+        "coll": "expectancy effects",
+        "example": "An external observer would monitor the procedure to minimise expectancy effects.",
+        "forms": []
+      },
+      {
+        "word": "technician",
+        "pos": "n.",
+        "en": "a person trained in technical work",
+        "zh": "技術人員",
+        "coll": "laboratory technician",
+        "example": "They recruited a technician who had no prior knowledge of the incident.",
+        "forms": []
+      },
+      {
+        "word": "verifiable",
+        "pos": "adj.",
+        "en": "able to be checked as true",
+        "zh": "可驗證的",
+        "coll": "verifiable benchmark",
+        "example": "This would provide a verifiable benchmark for subsequent predictions.",
+        "forms": []
+      },
+      {
+        "word": "benchmark",
+        "pos": "n.",
+        "en": "a standard used for comparison",
+        "zh": "基準",
+        "coll": "establish a benchmark",
+        "example": "This would provide a verifiable benchmark for subsequent predictions.",
+        "forms": []
+      },
+      {
+        "word": "subsequent",
+        "pos": "adj.",
+        "en": "happening later",
+        "zh": "後續的",
+        "coll": "subsequent predictions",
+        "example": "This would provide a verifiable benchmark for subsequent predictions.",
+        "forms": []
+      },
+      {
+        "word": "mundane",
+        "pos": "adj.",
+        "en": "ordinary and not exciting",
+        "zh": "平凡的",
+        "coll": "mundane questions",
+        "example": "Daniel answered mundane questions about his education, his childhood and his preferred breakfast.",
+        "forms": []
+      },
+      {
+        "word": "demeanour",
+        "pos": "n.",
+        "en": "a person's outward behaviour",
+        "zh": "舉止",
+        "coll": "neutral demeanour",
+        "example": "Evelyn maintained a neutral demeanour, avoiding leading questions or suggestive gestures.",
+        "forms": []
+      },
+      {
+        "word": "suggestive",
+        "pos": "adj.",
+        "en": "likely to make someone think of an idea",
+        "zh": "暗示性的",
+        "coll": "suggestive gestures",
+        "example": "Evelyn maintained a neutral demeanour, avoiding leading questions or suggestive gestures.",
+        "forms": []
+      },
+      {
+        "word": "transcription",
+        "pos": "n.",
+        "en": "a written record of speech",
+        "zh": "逐字轉錄",
+        "coll": "automated transcription",
+        "example": "At the end, Hale examined the transcription.",
+        "forms": []
+      },
+      {
+        "word": "utter",
+        "pos": "v.",
+        "en": "say aloud",
+        "zh": "說出",
+        "coll": "utter a sentence",
+        "example": "A sentence appeared that Daniel had not uttered.",
+        "forms": []
+      },
+      {
+        "word": "semantically",
+        "pos": "adv.",
+        "en": "in relation to meaning",
+        "zh": "語義上",
+        "coll": "semantically incongruous",
+        "example": "It was grammatically intact but semantically incongruous: “The witness is missing from the observation room.”",
+        "forms": []
+      },
+      {
+        "word": "incongruous",
+        "pos": "adj.",
+        "en": "not fitting the situation",
+        "zh": "不協調的",
+        "coll": "incongruous statement",
+        "example": "It was grammatically intact but semantically incongruous: “The witness is missing from the observation room.”",
+        "forms": []
+      },
+      {
+        "word": "detectable",
+        "pos": "adj.",
+        "en": "able to be noticed or found",
+        "zh": "可偵測的",
+        "coll": "detectable interference",
+        "example": "There was no detectable interference.",
+        "forms": []
+      },
+      {
+        "word": "artefact",
+        "pos": "n.",
+        "en": "a misleading result caused by a process",
+        "zh": "測量假象",
+        "coll": "transcription artefact",
+        "example": "Hale considered whether the sentence might be an artefact of the automated transcription process.",
+        "forms": []
+      },
+      {
+        "word": "waveform",
+        "pos": "n.",
+        "en": "the shape of a signal over time",
+        "zh": "波形",
+        "coll": "audio waveform",
+        "example": "She compared the waveform with the original audio and found a faint secondary voice.",
+        "forms": []
+      },
+      {
+        "word": "faint",
+        "pos": "adj.",
+        "en": "weak or difficult to hear or see",
+        "zh": "微弱的",
+        "coll": "faint voice",
+        "example": "She compared the waveform with the original audio and found a faint secondary voice.",
+        "forms": []
+      },
+      {
+        "word": "spectrogram",
+        "pos": "n.",
+        "en": "a visual representation of sound frequencies",
+        "zh": "頻譜圖",
+        "coll": "analyse a spectrogram",
+        "example": "Evelyn requested a spectrogram.",
+        "forms": []
+      },
+      {
+        "word": "auditory",
+        "pos": "adj.",
+        "en": "related to hearing",
+        "zh": "聽覺的",
+        "coll": "auditory resemblance",
+        "example": "It sounded familiar, although an identification based solely on auditory resemblance would be unreliable.",
+        "forms": []
+      },
+      {
+        "word": "resemblance",
+        "pos": "n.",
+        "en": "a similarity in appearance or sound",
+        "zh": "相似性",
+        "coll": "auditory resemblance",
+        "example": "It sounded familiar, although an identification based solely on auditory resemblance would be unreliable.",
+        "forms": []
+      },
+      {
+        "word": "solely",
+        "pos": "adv.",
+        "en": "only",
+        "zh": "僅僅",
+        "coll": "based solely on",
+        "example": "It sounded familiar, although an identification based solely on auditory resemblance would be unreliable.",
+        "forms": []
+      },
+      {
+        "word": "undisclosed",
+        "pos": "adj.",
+        "en": "not made known",
+        "zh": "未揭露的",
+        "coll": "undisclosed recording",
+        "example": "Either an undisclosed recording had contaminated the data, or the terminal was producing information from an event that had not yet occurred.",
+        "forms": []
+      },
+      {
+        "word": "contaminate",
+        "pos": "v.",
+        "en": "make something impure or unreliable",
+        "zh": "污染",
+        "coll": "contaminate data",
+        "example": "Either an undisclosed recording had contaminated the data, or the terminal was producing information from an event that had not yet occurred.",
+        "forms": []
+      },
+      {
+        "word": "extraordinary",
+        "pos": "adj.",
+        "en": "very unusual",
+        "zh": "非同尋常的",
+        "coll": "extraordinary claims",
+        "example": "They agreed that extraordinary claims required rigorous corroboration.",
+        "forms": []
+      },
+      {
+        "word": "corroboration",
+        "pos": "n.",
+        "en": "additional evidence that supports a claim",
+        "zh": "佐證",
+        "coll": "rigorous corroboration",
+        "example": "They agreed that extraordinary claims required rigorous corroboration.",
+        "forms": []
+      },
+      {
+        "word": "prospectively",
+        "pos": "adv.",
+        "en": "by looking forward in time",
+        "zh": "前瞻性地",
+        "coll": "test prospectively",
+        "example": "Daniel suggested testing the prediction prospectively rather than retrospectively.",
+        "forms": []
+      },
+      {
+        "word": "retrospectively",
+        "pos": "adv.",
+        "en": "by looking back at past events",
+        "zh": "回溯性地",
+        "coll": "analyse retrospectively",
+        "example": "Daniel suggested testing the prediction prospectively rather than retrospectively.",
+        "forms": []
+      },
+      {
+        "word": "surveillance",
+        "pos": "n.",
+        "en": "close observation",
+        "zh": "監控",
+        "coll": "continuous surveillance",
+        "example": "They locked the observation room, maintained continuous surveillance and recorded all personnel movements.",
+        "forms": []
+      },
+      {
+        "word": "deviation",
+        "pos": "n.",
+        "en": "a departure from a planned method",
+        "zh": "偏離",
+        "coll": "protocol deviation",
+        "example": "Any deviation from the protocol would be documented.",
+        "forms": []
+      },
+      {
+        "word": "personnel",
+        "pos": "n.",
+        "en": "the people working in an organisation",
+        "zh": "人員",
+        "coll": "personnel movements",
+        "example": "They locked the observation room, maintained continuous surveillance and recorded all personnel movements.",
+        "forms": []
+      },
+      {
+        "word": "embedded",
+        "pos": "adj.",
+        "en": "fixed inside something",
+        "zh": "嵌入的",
+        "coll": "embedded timestamp",
+        "example": "The timestamp had been embedded in the recording, but its authenticity was uncertain.",
+        "forms": []
+      },
+      {
+        "word": "timestamp",
+        "pos": "n.",
+        "en": "a record of date and time",
+        "zh": "時間戳記",
+        "coll": "embedded timestamp",
+        "example": "The timestamp had been embedded in the recording, but its authenticity was uncertain.",
+        "forms": []
+      },
+      {
+        "word": "backwards",
+        "pos": "adv.",
+        "en": "in the reverse direction",
+        "zh": "反向地",
+        "coll": "run backwards",
+        "example": "He noticed a subtle irregularity: the clock behind Evelyn was running backwards.",
+        "forms": []
+      }
+    ],
+    "phrases": [
+      [
+        "rather than",
+        "而非",
+        "She documented the anomaly rather than relying on the terminal."
+      ],
+      [
+        "based solely on",
+        "僅根據",
+        "Identification based solely on resemblance is unreliable."
+      ],
+      [
+        "in advance",
+        "預先",
+        "Specify the protocol in advance."
+      ]
+    ],
+    "grammar": [
+      {
+        "title": "Either ... or ...",
+        "rule": "兩種可能之間的選擇",
+        "example": "Either a recording had contaminated the data, or the terminal was producing information.",
+        "note": "注意平行結構。"
+      },
+      {
+        "title": "might have + p.p.",
+        "rule": "對過去事件的不確定推測",
+        "example": "The sentence might have resulted from an error.",
+        "note": "不等於已證實。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why recruit a technician without prior knowledge?",
+        "options": [
+          "To reduce bias",
+          "To change the date",
+          "To delete the footage",
+          "To repair the door"
+        ],
+        "answer": 0,
+        "explain": "避免先前知情造成干擾。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "corroboration",
+        "q": "Corroboration is closest to ____.",
+        "options": [
+          "contradiction",
+          "additional supporting evidence",
+          "a random number",
+          "a deadline"
+        ],
+        "answer": 1,
+        "explain": "corroboration = additional support."
+      },
+      {
+        "id": "q3",
+        "type": "文法",
+        "word": "",
+        "q": "The voice might ____ recorded earlier.",
+        "options": [
+          "be have",
+          "has been",
+          "have been",
+          "having been"
+        ],
+        "answer": 2,
+        "explain": "might have been + p.p.。"
+      },
+      {
+        "id": "q4",
+        "type": "閱讀",
+        "word": "",
+        "q": "What remained uncertain after the audio check?",
+        "options": [
+          "Whether the team had a notebook",
+          "Whether the clock existed",
+          "Whether the door was locked before",
+          "The source and identity of the secondary voice"
+        ],
+        "answer": 3,
+        "explain": "聲音來源及身份仍不確定。"
+      },
+      {
+        "id": "q5",
+        "type": "同義改寫",
+        "word": "solely",
+        "q": "Based solely on means based ____.",
+        "options": [
+          "only on",
+          "far from",
+          "partly on",
+          "despite"
+        ],
+        "answer": 0,
+        "explain": "solely = only。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": "2.0",
+    "kind": "cinema",
+    "id": "story-003",
+    "series": "EVERYDAY STORIES",
+    "episode": "STORY-003",
+    "title": "An Interview with a Very Unhelpful Umbrella",
+    "article": "Maya had an interview at a bookshop in Edinburgh. She wanted a part-time vacancy because her rent had gone up. She printed her résumé, checked the postcode and put on a smart cardigan.\n\nUnfortunately, her umbrella broke in the wind. By the time she reached the shop, her fringe was wet and her shoes were soaked.\n\n“Lovely weather, isn't it?” the shopkeeper said.\n\nMaya looked at the rain.\n\n“Absolutely delightful.”\n\nThe shopkeeper, whose name was Ruth, offered her a towel. Maya apologised for her appearance, but Ruth told her not to worry. She explained that reliability mattered more than a flawless outfit.\n\nThey sat beside a shelf of second-hand novels. Ruth asked Maya about her availability, previous experience and willingness to work at weekends. Maya had worked as a volunteer at a library, where she had helped visitors find books and organise returns.\n\n“I'm flexible on Saturdays,” she said, “but I'm afraid I'm unavailable on Sundays.”\n\n“Fair enough,” Ruth replied.\n\nRuth described the duties: unpack deliveries, arrange displays, respond to enquiries and operate the till. During busy periods, Maya would also need to handle a queue of customers. Ruth emphasised that she should ask for assistance rather than pretend to know everything.\n\nThen came an unexpected practical task. A customer wanted a refund for a damaged paperback. The receipt was missing, and the customer sounded frustrated.\n\nMaya listened carefully. She acknowledged the inconvenience, checked the shop's refund policy and offered to consult the supervisor. She did not make a promise she could not keep.\n\n“That's a sensible approach,” Ruth said.\n\nAt the end of the interview, Ruth explained the hourly wage, probation period and staff discount. She would contact the shortlisted candidates by Thursday.\n\nMaya thanked her and picked up her umbrella.\n\n“Would you like to borrow a spare?” Ruth asked.\n\n“That would be brilliant.”\n\nThe umbrella had a cheerful pattern of yellow ducks. Maya decided that looking slightly ridiculous was preferable to getting drenched again.\n\nOutside, the rain had finally stopped.\n\n“Well,” Maya muttered, “that's typical.”",
+    "summary": [
+      "Maya 雨天面試，學習自然英式寒暄。",
+      "談及可上班時間、職務及客訴處理。",
+      "她用有禮貌且務實的方式完成面試。"
+    ],
+    "tracks": [
+      "TOEIC",
+      "IELTS",
+      "EVERYDAY",
+      "BRITISH ENGLISH"
+    ],
+    "topics": [
+      "求職",
+      "留學生活",
+      "英式幽默"
+    ],
+    "words": [
+      {
+        "word": "vacancy",
+        "pos": "n.",
+        "en": "an available job",
+        "zh": "職缺",
+        "coll": "part-time vacancy",
+        "example": "She wanted a part-time vacancy because her rent had gone up.",
+        "forms": []
+      },
+      {
+        "word": "résumé",
+        "pos": "n.",
+        "en": "a summary of work and education",
+        "zh": "履歷",
+        "coll": "print a résumé",
+        "example": "She printed her résumé, checked the postcode and put on a smart cardigan.",
+        "forms": []
+      },
+      {
+        "word": "postcode",
+        "pos": "n.",
+        "en": "a code identifying a postal area",
+        "zh": "郵遞區號",
+        "coll": "check the postcode",
+        "example": "She printed her résumé, checked the postcode and put on a smart cardigan.",
+        "forms": []
+      },
+      {
+        "word": "cardigan",
+        "pos": "n.",
+        "en": "a knitted jacket with an open front",
+        "zh": "開襟毛衣",
+        "coll": "smart cardigan",
+        "example": "She printed her résumé, checked the postcode and put on a smart cardigan.",
+        "forms": []
+      },
+      {
+        "word": "fringe",
+        "pos": "n.",
+        "en": "hair hanging over the forehead",
+        "zh": "瀏海（英）",
+        "coll": "wet fringe",
+        "example": "By the time she reached the shop, her fringe was wet and her shoes were soaked.",
+        "forms": []
+      },
+      {
+        "word": "soaked",
+        "pos": "adj.",
+        "en": "very wet",
+        "zh": "濕透的",
+        "coll": "soaked shoes",
+        "example": "By the time she reached the shop, her fringe was wet and her shoes were soaked.",
+        "forms": []
+      },
+      {
+        "word": "shopkeeper",
+        "pos": "n.",
+        "en": "a person who owns or runs a shop",
+        "zh": "店主",
+        "coll": "local shopkeeper",
+        "example": "“Lovely weather, isn't it?” the shopkeeper said.",
+        "forms": []
+      },
+      {
+        "word": "delightful",
+        "pos": "adj.",
+        "en": "very pleasant",
+        "zh": "令人愉快的",
+        "coll": "delightful weather",
+        "example": "“Absolutely delightful.”",
+        "forms": []
+      },
+      {
+        "word": "towel",
+        "pos": "n.",
+        "en": "a cloth used for drying",
+        "zh": "毛巾",
+        "coll": "offer a towel",
+        "example": "The shopkeeper, whose name was Ruth, offered her a towel.",
+        "forms": []
+      },
+      {
+        "word": "flawless",
+        "pos": "adj.",
+        "en": "without any faults",
+        "zh": "無瑕的",
+        "coll": "flawless outfit",
+        "example": "She explained that reliability mattered more than a flawless outfit.",
+        "forms": []
+      },
+      {
+        "word": "outfit",
+        "pos": "n.",
+        "en": "a set of clothes worn together",
+        "zh": "一套服裝",
+        "coll": "smart outfit",
+        "example": "She explained that reliability mattered more than a flawless outfit.",
+        "forms": []
+      },
+      {
+        "word": "availability",
+        "pos": "n.",
+        "en": "the times when someone is free",
+        "zh": "可配合時間",
+        "coll": "check availability",
+        "example": "Ruth asked Maya about her availability, previous experience and willingness to work at weekends.",
+        "forms": []
+      },
+      {
+        "word": "willingness",
+        "pos": "n.",
+        "en": "readiness to do something",
+        "zh": "意願",
+        "coll": "willingness to work",
+        "example": "Ruth asked Maya about her availability, previous experience and willingness to work at weekends.",
+        "forms": []
+      },
+      {
+        "word": "volunteer",
+        "pos": "n.",
+        "en": "a person who works without pay",
+        "zh": "志工",
+        "coll": "work as a volunteer",
+        "example": "Maya had worked as a volunteer at a library, where she had helped visitors find books and organise returns.",
+        "forms": []
+      },
+      {
+        "word": "unavailable",
+        "pos": "adj.",
+        "en": "not free or able to be used",
+        "zh": "無空的；不可用的",
+        "coll": "unavailable on Sundays",
+        "example": "“I'm flexible on Saturdays,” she said, “but I'm afraid I'm unavailable on Sundays.”",
+        "forms": []
+      },
+      {
+        "word": "unpack",
+        "pos": "v.",
+        "en": "take things out of a package",
+        "zh": "拆箱",
+        "coll": "unpack deliveries",
+        "example": "Ruth described the duties: unpack deliveries, arrange displays, respond to enquiries and operate the till.",
+        "forms": []
+      },
+      {
+        "word": "enquiry",
+        "pos": "n.",
+        "en": "a request for information",
+        "zh": "詢問（英）",
+        "coll": "respond to enquiries",
+        "example": "respond to enquiries",
+        "forms": []
+      },
+      {
+        "word": "till",
+        "pos": "n.",
+        "en": "a machine or drawer for taking payments",
+        "zh": "收銀機（英）",
+        "coll": "operate the till",
+        "example": "Ruth described the duties: unpack deliveries, arrange displays, respond to enquiries and operate the till.",
+        "forms": []
+      },
+      {
+        "word": "queue",
+        "pos": "n.",
+        "en": "a line of people waiting",
+        "zh": "排隊人群",
+        "coll": "handle a queue",
+        "example": "During busy periods, Maya would also need to handle a queue of customers.",
+        "forms": []
+      },
+      {
+        "word": "emphasise",
+        "pos": "v.",
+        "en": "give special importance to something",
+        "zh": "強調",
+        "coll": "emphasise reliability",
+        "example": "Ruth emphasised that she should ask for assistance rather than pretend to know everything.",
+        "forms": []
+      },
+      {
+        "word": "assistance",
+        "pos": "n.",
+        "en": "help",
+        "zh": "協助",
+        "coll": "ask for assistance",
+        "example": "Ruth emphasised that she should ask for assistance rather than pretend to know everything.",
+        "forms": []
+      },
+      {
+        "word": "paperback",
+        "pos": "n.",
+        "en": "a book with a soft cover",
+        "zh": "平裝書",
+        "coll": "damaged paperback",
+        "example": "A customer wanted a refund for a damaged paperback.",
+        "forms": []
+      },
+      {
+        "word": "frustrated",
+        "pos": "adj.",
+        "en": "annoyed because something is difficult",
+        "zh": "挫折的",
+        "coll": "frustrated customer",
+        "example": "The receipt was missing, and the customer sounded frustrated.",
+        "forms": []
+      },
+      {
+        "word": "inconvenience",
+        "pos": "n.",
+        "en": "trouble caused by a problem",
+        "zh": "不便",
+        "coll": "acknowledge inconvenience",
+        "example": "She acknowledged the inconvenience, checked the shop's refund policy and offered to consult the supervisor.",
+        "forms": []
+      },
+      {
+        "word": "supervisor",
+        "pos": "n.",
+        "en": "a person who oversees work",
+        "zh": "主管",
+        "coll": "consult the supervisor",
+        "example": "She acknowledged the inconvenience, checked the shop's refund policy and offered to consult the supervisor.",
+        "forms": []
+      },
+      {
+        "word": "sensible",
+        "pos": "adj.",
+        "en": "showing good practical judgement",
+        "zh": "明智的",
+        "coll": "sensible approach",
+        "example": "“That's a sensible approach,” Ruth said.",
+        "forms": []
+      },
+      {
+        "word": "hourly",
+        "pos": "adj.",
+        "en": "calculated for each hour",
+        "zh": "每小時的",
+        "coll": "hourly wage",
+        "example": "At the end of the interview, Ruth explained the hourly wage, probation period and staff discount.",
+        "forms": []
+      },
+      {
+        "word": "wage",
+        "pos": "n.",
+        "en": "money paid for work",
+        "zh": "工資",
+        "coll": "hourly wage",
+        "example": "At the end of the interview, Ruth explained the hourly wage, probation period and staff discount.",
+        "forms": []
+      },
+      {
+        "word": "probation",
+        "pos": "n.",
+        "en": "a trial period in a new job",
+        "zh": "試用期",
+        "coll": "probation period",
+        "example": "At the end of the interview, Ruth explained the hourly wage, probation period and staff discount.",
+        "forms": []
+      },
+      {
+        "word": "shortlisted",
+        "pos": "adj.",
+        "en": "selected for further consideration",
+        "zh": "入圍的",
+        "coll": "shortlisted candidates",
+        "example": "She would contact the shortlisted candidates by Thursday.",
+        "forms": []
+      },
+      {
+        "word": "spare",
+        "pos": "adj.",
+        "en": "extra and available if needed",
+        "zh": "備用的",
+        "coll": "spare umbrella",
+        "example": "“Would you like to borrow a spare?” Ruth asked.",
+        "forms": []
+      },
+      {
+        "word": "cheerful",
+        "pos": "adj.",
+        "en": "happy or bright",
+        "zh": "愉快的",
+        "coll": "cheerful pattern",
+        "example": "The umbrella had a cheerful pattern of yellow ducks.",
+        "forms": []
+      },
+      {
+        "word": "duck",
+        "pos": "n.",
+        "en": "a water bird",
+        "zh": "鴨子",
+        "coll": "yellow ducks",
+        "example": "The umbrella had a cheerful pattern of yellow ducks.",
+        "forms": []
+      },
+      {
+        "word": "ridiculous",
+        "pos": "adj.",
+        "en": "very silly",
+        "zh": "荒謬的",
+        "coll": "look ridiculous",
+        "example": "Maya decided that looking slightly ridiculous was preferable to getting drenched again.",
+        "forms": []
+      },
+      {
+        "word": "preferable",
+        "pos": "adj.",
+        "en": "better or more desirable",
+        "zh": "較可取的",
+        "coll": "preferable to",
+        "example": "Maya decided that looking slightly ridiculous was preferable to getting drenched again.",
+        "forms": []
+      },
+      {
+        "word": "drenched",
+        "pos": "adj.",
+        "en": "completely wet",
+        "zh": "濕透的",
+        "coll": "get drenched",
+        "example": "Maya decided that looking slightly ridiculous was preferable to getting drenched again.",
+        "forms": []
+      },
+      {
+        "word": "mutter",
+        "pos": "v.",
+        "en": "speak quietly and unclearly",
+        "zh": "低聲嘟囔",
+        "coll": "mutter under one's breath",
+        "example": "“Well,” Maya muttered, “that's typical.”",
+        "forms": []
+      },
+      {
+        "word": "typical",
+        "pos": "adj.",
+        "en": "expected in a familiar situation",
+        "zh": "典型的；果然如此",
+        "coll": "that's typical",
+        "example": "“Well,” Maya muttered, “that's typical.”",
+        "forms": []
+      },
+      {
+        "word": "umbrella",
+        "pos": "n.",
+        "en": "an object that protects against rain",
+        "zh": "雨傘",
+        "coll": "borrow an umbrella",
+        "example": "Unfortunately, her umbrella broke in the wind.",
+        "forms": []
+      },
+      {
+        "word": "second-hand",
+        "pos": "adj.",
+        "en": "previously owned",
+        "zh": "二手的",
+        "coll": "second-hand novels",
+        "example": "They sat beside a shelf of second-hand novels.",
+        "forms": []
+      },
+      {
+        "word": "discount",
+        "pos": "n.",
+        "en": "a reduction in price",
+        "zh": "折扣",
+        "coll": "staff discount",
+        "example": "At the end of the interview, Ruth explained the hourly wage, probation period and staff discount.",
+        "forms": []
+      }
+    ],
+    "phrases": [
+      [
+        "Fair enough",
+        "好吧／有道理",
+        "“I'm unavailable on Sundays.” “Fair enough.”"
+      ],
+      [
+        "I'm afraid ...",
+        "恐怕……（委婉表達）",
+        "I'm afraid I'm unavailable on Sundays."
+      ],
+      [
+        "That would be brilliant",
+        "那太好了",
+        "That would be brilliant."
+      ]
+    ],
+    "grammar": [
+      {
+        "title": "委婉拒絕",
+        "rule": "I'm afraid + 子句，語氣較柔和",
+        "example": "I'm afraid I'm unavailable on Sundays.",
+        "note": "可再提出替代時間。"
+      },
+      {
+        "title": "preferable to",
+        "rule": "preferable to + 名詞或 V-ing",
+        "example": "Looking ridiculous was preferable to getting drenched.",
+        "note": "to 是介系詞。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why did Maya want the job?",
+        "options": [
+          "Her rent increased.",
+          "She lost a passport.",
+          "She owned the shop.",
+          "She was moving to London."
+        ],
+        "answer": 0,
+        "explain": "租金上漲。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "till",
+        "q": "At a shop, a till is used to ____.",
+        "options": [
+          "dry clothes",
+          "take payments",
+          "borrow books",
+          "check weather"
+        ],
+        "answer": 1,
+        "explain": "till = cash register。"
+      },
+      {
+        "id": "q3",
+        "type": "片語",
+        "word": "",
+        "q": "Fair enough means ____.",
+        "options": [
+          "I am furious.",
+          "I have no money.",
+          "That is reasonable.",
+          "Please leave."
+        ],
+        "answer": 2,
+        "explain": "接受對方的說法。"
+      },
+      {
+        "id": "q4",
+        "type": "閱讀",
+        "word": "",
+        "q": "What did Maya do about the refund?",
+        "options": [
+          "Promised a full refund immediately",
+          "Ignored the customer",
+          "Asked the customer to leave",
+          "Checked the policy and offered to consult a supervisor"
+        ],
+        "answer": 3,
+        "explain": "她沒有做無法兌現的承諾。"
+      },
+      {
+        "id": "q5",
+        "type": "文法",
+        "word": "",
+        "q": "I am available ____ Saturdays.",
+        "options": [
+          "on",
+          "in",
+          "at",
+          "during of"
+        ],
+        "answer": 0,
+        "explain": "星期幾用 on。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": "2.0",
+    "kind": "cinema",
+    "id": "british-001",
+    "series": "BRITISH ENGLISH CLUB",
+    "episode": "BRIT-001",
+    "title": "A Completely Ordinary Cup of Tea",
+    "article": "At a student flat in York, Oliver invited his new neighbour, Lily, round for a cuppa. She found him in the kitchen, staring at a kettle that was making an alarming noise.\n\n“Everything all right?” she asked.\n\n“Oh, it's a minor inconvenience,” he said. “The kettle appears to be staging a rebellion.”\n\nLily unplugged it. Oliver looked relieved.\n\n“Cheers. Fancy a biscuit?”\n\n“Go on, then.”\n\nHe opened a cupboard. A packet of biscuits had been reduced to crumbs.\n\n“That's a bit disappointing,” he said.\n\n“Only a bit?”\n\n“Well, I don't want to be dramatic.”\n\nLily suggested popping to the corner shop. Oliver hesitated. It was pouring outside, and he was knackered after a long shift.\n\n“I'm not terribly keen,” he admitted. “Could we leave it for tomorrow?”\n\n“Of course. No worries.”\n\nTheir flatmate Ben arrived, holding a parcel. He announced that he had accidentally ordered forty tea towels instead of four. The seller had refused to exchange them because they were personalised.\n\n“Forty?” Lily said.\n\n“Yes. They're embroidered with my initials.”\n\n“That's rather impressive.”\n\nBen grinned. “I thought so.”\n\n“She was being sarcastic,” Oliver explained.\n\n“Oh.”\n\nBen asked whether either of them wanted to buy a towel. Oliver looked at the enormous pile.\n\n“I think I'll pass, thanks.”\n\nLily added, “I'm sorted for towels, but good luck.”\n\nBen sighed. “I'm absolutely gutted.”\n\n“Don't be daft,” Oliver said gently. “We'll find a use for them.”\n\nThey decided to donate some to the communal kitchen, keep a few for cleaning and use the rest to wrap birthday presents. Ben reckoned it was a decent solution, although he was still annoyed about the expense.\n\n“Right,” said Lily. “Shall we make tea in a saucepan?”\n\nOliver nodded.\n\n“Not ideal. But we'll muddle through.”\n\nTen minutes later, they finally had three mugs of tea. It tasted faintly of yesterday's soup.\n\nBen took a sip.\n\n“That's actually not too bad.”\n\nLily laughed. “A glowing endorsement.”\n\nIn this conversation, the friends use understatement, playful exaggeration, indirect refusals and sarcasm. These informal expressions depend on tone, relationship and context: the same words can sound friendly or rude in another situation.",
+    "summary": [
+      "Oliver 的熱水壺壞了，Ben 又買錯四十條茶巾。",
+      "學習英式非正式口語、輕描淡寫、諷刺和委婉拒絕。",
+      "詞語是否友善取決於語氣、關係與情境，不是所有英國人都這樣說話。"
+    ],
+    "tracks": [
+      "EVERYDAY",
+      "BRITISH ENGLISH",
+      "IELTS"
+    ],
+    "topics": [
+      "英式幽默",
+      "日常口語",
+      "語用"
+    ],
+    "words": [
+      {
+        "word": "cuppa",
+        "pos": "n.",
+        "en": "an informal cup of tea",
+        "zh": "一杯茶（英式口語）",
+        "coll": "fancy a cuppa",
+        "example": "At a student flat in York, Oliver invited his new neighbour, Lily, round for a cuppa.",
+        "forms": []
+      },
+      {
+        "word": "kettle",
+        "pos": "n.",
+        "en": "a container used to boil water",
+        "zh": "熱水壺",
+        "coll": "electric kettle",
+        "example": "She found him in the kitchen, staring at a kettle that was making an alarming noise.",
+        "forms": []
+      },
+      {
+        "word": "alarming",
+        "pos": "adj.",
+        "en": "causing worry",
+        "zh": "令人擔憂的",
+        "coll": "alarming noise",
+        "example": "She found him in the kitchen, staring at a kettle that was making an alarming noise.",
+        "forms": []
+      },
+      {
+        "word": "rebellion",
+        "pos": "n.",
+        "en": "resistance against authority",
+        "zh": "叛亂",
+        "coll": "stage a rebellion",
+        "example": "“The kettle appears to be staging a rebellion.”",
+        "forms": []
+      },
+      {
+        "word": "unplug",
+        "pos": "v.",
+        "en": "disconnect a plug from power",
+        "zh": "拔掉插頭",
+        "coll": "unplug the kettle",
+        "example": "Lily unplugged it.",
+        "forms": []
+      },
+      {
+        "word": "relieved",
+        "pos": "adj.",
+        "en": "happy that a worry is gone",
+        "zh": "鬆了一口氣的",
+        "coll": "look relieved",
+        "example": "Oliver looked relieved.",
+        "forms": []
+      },
+      {
+        "word": "cheers",
+        "pos": "interj.",
+        "en": "informal thanks or goodbye",
+        "zh": "謝啦（英式口語）",
+        "coll": "cheers for that",
+        "example": "“Cheers.",
+        "forms": []
+      },
+      {
+        "word": "fancy",
+        "pos": "v.",
+        "en": "want or feel like something",
+        "zh": "想要（英式口語）",
+        "coll": "fancy a biscuit",
+        "example": "Fancy a biscuit?”",
+        "forms": []
+      },
+      {
+        "word": "crumb",
+        "pos": "n.",
+        "en": "a tiny piece of food",
+        "zh": "碎屑",
+        "coll": "biscuit crumbs",
+        "example": "A packet of biscuits had been reduced to crumbs.",
+        "forms": []
+      },
+      {
+        "word": "disappointing",
+        "pos": "adj.",
+        "en": "not as good as hoped",
+        "zh": "令人失望的",
+        "coll": "a bit disappointing",
+        "example": "“That's a bit disappointing,” he said.",
+        "forms": []
+      },
+      {
+        "word": "dramatic",
+        "pos": "adj.",
+        "en": "showing strong emotion or exaggeration",
+        "zh": "戲劇化的",
+        "coll": "be dramatic",
+        "example": "“Well, I don't want to be dramatic.”",
+        "forms": []
+      },
+      {
+        "word": "knackered",
+        "pos": "adj.",
+        "en": "extremely tired",
+        "zh": "累壞了（英式非正式）",
+        "coll": "absolutely knackered",
+        "example": "It was pouring outside, and he was knackered after a long shift.",
+        "forms": []
+      },
+      {
+        "word": "keen",
+        "pos": "adj.",
+        "en": "interested or enthusiastic",
+        "zh": "熱衷的",
+        "coll": "not terribly keen",
+        "example": "“I'm not terribly keen,” he admitted.",
+        "forms": []
+      },
+      {
+        "word": "flatmate",
+        "pos": "n.",
+        "en": "a person sharing a flat",
+        "zh": "合租室友",
+        "coll": "new flatmate",
+        "example": "Their flatmate Ben arrived, holding a parcel.",
+        "forms": []
+      },
+      {
+        "word": "parcel",
+        "pos": "n.",
+        "en": "a package sent or delivered",
+        "zh": "包裹",
+        "coll": "receive a parcel",
+        "example": "Their flatmate Ben arrived, holding a parcel.",
+        "forms": []
+      },
+      {
+        "word": "personalised",
+        "pos": "adj.",
+        "en": "made specially for a person",
+        "zh": "個人化的",
+        "coll": "personalised towels",
+        "example": "The seller had refused to exchange them because they were personalised.",
+        "forms": []
+      },
+      {
+        "word": "embroidered",
+        "pos": "adj.",
+        "en": "decorated with sewn patterns or letters",
+        "zh": "刺繡的",
+        "coll": "embroidered initials",
+        "example": "They're embroidered with my initials.”",
+        "forms": []
+      },
+      {
+        "word": "initials",
+        "pos": "n.",
+        "en": "first letters of a person's names",
+        "zh": "姓名縮寫",
+        "coll": "embroidered initials",
+        "example": "They're embroidered with my initials.”",
+        "forms": []
+      },
+      {
+        "word": "sarcastic",
+        "pos": "adj.",
+        "en": "using words to mock or mean the opposite",
+        "zh": "諷刺的",
+        "coll": "sarcastic comment",
+        "example": "“She was being sarcastic,” Oliver explained.",
+        "forms": []
+      },
+      {
+        "word": "sorted",
+        "pos": "adj.",
+        "en": "having what is needed or a problem solved",
+        "zh": "搞定的（非正式）",
+        "coll": "I'm sorted",
+        "example": "Lily added, “I'm sorted for towels, but good luck.”",
+        "forms": []
+      },
+      {
+        "word": "gutted",
+        "pos": "adj.",
+        "en": "extremely disappointed",
+        "zh": "失望透頂（英式非正式）",
+        "coll": "absolutely gutted",
+        "example": "“I'm absolutely gutted.”",
+        "forms": []
+      },
+      {
+        "word": "daft",
+        "pos": "adj.",
+        "en": "silly or foolish",
+        "zh": "傻的（英式非正式）",
+        "coll": "don't be daft",
+        "example": "“Don't be daft,” Oliver said gently.",
+        "forms": []
+      },
+      {
+        "word": "communal",
+        "pos": "adj.",
+        "en": "shared by a group",
+        "zh": "共用的",
+        "coll": "communal kitchen",
+        "example": "They decided to donate some to the communal kitchen, keep a few for cleaning and use the rest to wrap birthday presents.",
+        "forms": []
+      },
+      {
+        "word": "reckon",
+        "pos": "v.",
+        "en": "think or believe",
+        "zh": "認為（非正式）",
+        "coll": "I reckon",
+        "example": "Ben reckoned it was a decent solution, although he was still annoyed about the expense.",
+        "forms": []
+      },
+      {
+        "word": "saucepan",
+        "pos": "n.",
+        "en": "a deep cooking pan with a handle",
+        "zh": "長柄鍋",
+        "coll": "heat water in a saucepan",
+        "example": "“Shall we make tea in a saucepan?”",
+        "forms": []
+      },
+      {
+        "word": "muddle",
+        "pos": "v.",
+        "en": "manage with difficulty and imperfectly",
+        "zh": "勉強應付",
+        "coll": "muddle through",
+        "example": "But we'll muddle through.”",
+        "forms": []
+      },
+      {
+        "word": "mug",
+        "pos": "n.",
+        "en": "a large cup with a handle",
+        "zh": "馬克杯",
+        "coll": "a mug of tea",
+        "example": "Ten minutes later, they finally had three mugs of tea.",
+        "forms": []
+      },
+      {
+        "word": "sip",
+        "pos": "n.",
+        "en": "a small amount of drink taken at once",
+        "zh": "一小口",
+        "coll": "take a sip",
+        "example": "Ben took a sip.",
+        "forms": []
+      },
+      {
+        "word": "glowing",
+        "pos": "adj.",
+        "en": "expressing strong praise",
+        "zh": "熱烈讚揚的",
+        "coll": "glowing endorsement",
+        "example": "“A glowing endorsement.”",
+        "forms": []
+      },
+      {
+        "word": "understatement",
+        "pos": "n.",
+        "en": "describing something as less serious than it is",
+        "zh": "輕描淡寫",
+        "coll": "British understatement",
+        "example": "In this conversation, the friends use understatement, playful exaggeration, indirect refusals and sarcasm.",
+        "forms": []
+      },
+      {
+        "word": "playful",
+        "pos": "adj.",
+        "en": "intended for fun",
+        "zh": "俏皮的",
+        "coll": "playful exaggeration",
+        "example": "In this conversation, the friends use understatement, playful exaggeration, indirect refusals and sarcasm.",
+        "forms": []
+      },
+      {
+        "word": "exaggeration",
+        "pos": "n.",
+        "en": "making something seem greater than it is",
+        "zh": "誇張",
+        "coll": "playful exaggeration",
+        "example": "In this conversation, the friends use understatement, playful exaggeration, indirect refusals and sarcasm.",
+        "forms": []
+      },
+      {
+        "word": "indirect",
+        "pos": "adj.",
+        "en": "not expressed directly",
+        "zh": "間接的",
+        "coll": "indirect refusal",
+        "example": "In this conversation, the friends use understatement, playful exaggeration, indirect refusals and sarcasm.",
+        "forms": []
+      },
+      {
+        "word": "sarcasm",
+        "pos": "n.",
+        "en": "mocking language often using opposite meaning",
+        "zh": "反諷",
+        "coll": "detect sarcasm",
+        "example": "In this conversation, the friends use understatement, playful exaggeration, indirect refusals and sarcasm.",
+        "forms": []
+      },
+      {
+        "word": "tone",
+        "pos": "n.",
+        "en": "the attitude expressed in the voice or writing",
+        "zh": "語氣",
+        "coll": "friendly tone",
+        "example": "These informal expressions depend on tone, relationship and context: the same words can sound friendly or rude in another situation.",
+        "forms": []
+      },
+      {
+        "word": "rude",
+        "pos": "adj.",
+        "en": "not polite",
+        "zh": "粗魯的",
+        "coll": "sound rude",
+        "example": "These informal expressions depend on tone, relationship and context: the same words can sound friendly or rude in another situation.",
+        "forms": []
+      },
+      {
+        "word": "pouring",
+        "pos": "adj.",
+        "en": "raining heavily",
+        "zh": "下大雨的",
+        "coll": "pouring outside",
+        "example": "It was pouring outside, and he was knackered after a long shift.",
+        "forms": []
+      },
+      {
+        "word": "towel",
+        "pos": "n.",
+        "en": "cloth for drying",
+        "zh": "毛巾",
+        "coll": "tea towel",
+        "example": "He announced that he had accidentally ordered forty tea towels instead of four.",
+        "forms": []
+      },
+      {
+        "word": "neighbour",
+        "pos": "n.",
+        "en": "someone living nearby",
+        "zh": "鄰居",
+        "coll": "new neighbour",
+        "example": "At a student flat in York, Oliver invited his new neighbour, Lily, round for a cuppa.",
+        "forms": []
+      },
+      {
+        "word": "cupboard",
+        "pos": "n.",
+        "en": "a storage cabinet",
+        "zh": "櫥櫃",
+        "coll": "open a cupboard",
+        "example": "He opened a cupboard.",
+        "forms": []
+      },
+      {
+        "word": "wrap",
+        "pos": "v.",
+        "en": "cover something in paper or cloth",
+        "zh": "包裝",
+        "coll": "wrap presents",
+        "example": "They decided to donate some to the communal kitchen, keep a few for cleaning and use the rest to wrap birthday presents.",
+        "forms": []
+      }
+    ],
+    "phrases": [
+      [
+        "Fancy a ...?",
+        "想來點……嗎？",
+        "Fancy a cuppa?"
+      ],
+      [
+        "Go on, then.",
+        "那就來吧。",
+        "“Fancy a biscuit?” “Go on, then.”"
+      ],
+      [
+        "I'm not terribly keen.",
+        "我沒有很想（委婉）。",
+        "I'm not terribly keen on going out."
+      ],
+      [
+        "I think I'll pass, thanks.",
+        "我想先不用了，謝謝。",
+        "I think I'll pass, thanks."
+      ],
+      [
+        "No worries.",
+        "沒問題。",
+        "No worries."
+      ],
+      [
+        "Not ideal.",
+        "不是很理想（可輕描淡寫）。",
+        "Not ideal. But we'll muddle through."
+      ]
+    ],
+    "grammar": [
+      {
+        "title": "Fancy + 名詞／V-ing",
+        "rule": "非正式邀請",
+        "example": "Fancy a cuppa? / Fancy going out?",
+        "note": "較正式可用 Would you like ...?"
+      },
+      {
+        "title": "I'm afraid / not terribly keen",
+        "rule": "柔化拒絕",
+        "example": "I'm not terribly keen. Could we leave it for tomorrow?",
+        "note": "提供替代方案更自然。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why was Oliver reluctant to go to the shop?",
+        "options": [
+          "He was tired and it was raining.",
+          "He hated biscuits.",
+          "He had forty kettles.",
+          "He was going to work."
+        ],
+        "answer": 0,
+        "explain": "knackered + pouring。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "gutted",
+        "q": "I'm absolutely gutted means I am ____.",
+        "options": [
+          "very hungry",
+          "very disappointed",
+          "very wealthy",
+          "very late"
+        ],
+        "answer": 1,
+        "explain": "gutted = extremely disappointed，非正式。"
+      },
+      {
+        "id": "q3",
+        "type": "閱讀",
+        "word": "",
+        "q": "What did Lily mean by 'That's rather impressive'?",
+        "options": [
+          "She wanted to order towels.",
+          "She truly admired the purchase.",
+          "She was teasing Ben.",
+          "She disliked tea."
+        ],
+        "answer": 2,
+        "explain": "Oliver 說明她在反諷。"
+      },
+      {
+        "id": "q4",
+        "type": "片語",
+        "word": "",
+        "q": "Which is a friendly informal refusal?",
+        "options": [
+          "Go on, then.",
+          "Fancy one?",
+          "Cheers!",
+          "I think I'll pass, thanks."
+        ],
+        "answer": 3,
+        "explain": "pass = politely decline。"
+      },
+      {
+        "id": "q5",
+        "type": "文法",
+        "word": "",
+        "q": "Fancy ____ to the shop?",
+        "options": [
+          "going",
+          "go",
+          "to going",
+          "went"
+        ],
+        "answer": 0,
+        "explain": "fancy + V-ing。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": "2.0",
+    "kind": "cinema",
+    "id": "press-lab-006",
+    "series": "PRESS LAB｜自編外刊",
+    "episode": "LAB-006",
+    "title": "The Streaming Service That Couldn't Find Its Audience",
+    "article": "A fictional streaming company called Northstar launched a recommendation system to improve audience retention. Its designers assumed that viewers wanted more of whatever they had watched before. The algorithm therefore ranked titles according to historical preferences, completion rates and predicted engagement.\n\nInitially, the new system appeared successful. Viewers spent longer browsing, and the company reported a modest increase in subscriptions. However, customer interviews revealed a paradox: many users felt that the catalogue had become narrower, even though the library contained more titles than ever.\n\nA marketing analyst proposed that the recommendations were creating a feedback loop. By repeatedly promoting familiar genres, the system increased their visibility, which in turn generated more interactions. Less prominent categories received fewer impressions and consequently less data.\n\nThe team distinguished between retention and satisfaction. A user might remain on the platform because cancelling a subscription was inconvenient, not because the service was indispensable. Similarly, prolonged browsing could indicate indecision rather than enthusiasm.\n\nTo investigate the problem, Northstar conducted a small randomised trial. One group received conventional recommendations; another group saw a curated selection that deliberately included unfamiliar genres. The researchers measured viewing behaviour, voluntary survey responses and subsequent cancellation rates.\n\nThe trial revealed a trade-off. Novel recommendations sometimes reduced immediate clicks but helped certain viewers discover appealing programmes. The effect varied considerably across demographic groups, making an aggregate average potentially misleading.\n\nThe company introduced adjustable discovery settings, allowing users to choose between familiar content and exploration. It also clarified the rationale behind recommendations and offered an accessible mechanism for correcting inaccurate preferences.\n\nThe design team acknowledged limitations. Survey participation was voluntary, meaning that respondents might differ systematically from non-respondents. Short observation windows could exaggerate temporary changes, while confounding factors such as seasonal releases might affect demand.\n\nThe fictional case illustrates a wider principle: information systems should optimise measurable objectives without losing sight of the underlying human experience. A metric is a proxy, not necessarily a complete representation of what users value.",
+    "summary": [
+      "虛構串流平台的推薦系統造成類型曝光偏差。",
+      "研究區分留存、滿意度和瀏覽時間。",
+      "討論隨機試驗、代理指標及使用者自主設定。"
+    ],
+    "tracks": [
+      "TOEIC",
+      "IELTS",
+      "TOEFL",
+      "ACADEMIC"
+    ],
+    "topics": [
+      "資訊管理",
+      "行銷",
+      "媒體"
+    ],
+    "words": [
+      {
+        "word": "streaming",
+        "pos": "n.",
+        "en": "playing media directly over the internet",
+        "zh": "串流",
+        "coll": "streaming service",
+        "example": "A fictional streaming company called Northstar launched a recommendation system to improve audience retention.",
+        "forms": []
+      },
+      {
+        "word": "retention",
+        "pos": "n.",
+        "en": "keeping customers over time",
+        "zh": "留存",
+        "coll": "audience retention",
+        "example": "A fictional streaming company called Northstar launched a recommendation system to improve audience retention.",
+        "forms": []
+      },
+      {
+        "word": "rank",
+        "pos": "v.",
+        "en": "put in order of importance",
+        "zh": "排序",
+        "coll": "rank titles",
+        "example": "The algorithm therefore ranked titles according to historical preferences, completion rates and predicted engagement.",
+        "forms": []
+      },
+      {
+        "word": "historical",
+        "pos": "adj.",
+        "en": "related to past events",
+        "zh": "歷史的",
+        "coll": "historical preferences",
+        "example": "The algorithm therefore ranked titles according to historical preferences, completion rates and predicted engagement.",
+        "forms": []
+      },
+      {
+        "word": "engagement",
+        "pos": "n.",
+        "en": "active involvement or interaction",
+        "zh": "參與度",
+        "coll": "predicted engagement",
+        "example": "The algorithm therefore ranked titles according to historical preferences, completion rates and predicted engagement.",
+        "forms": []
+      },
+      {
+        "word": "modest",
+        "pos": "adj.",
+        "en": "not very large",
+        "zh": "小幅的",
+        "coll": "modest increase",
+        "example": "Viewers spent longer browsing, and the company reported a modest increase in subscriptions.",
+        "forms": []
+      },
+      {
+        "word": "subscription",
+        "pos": "n.",
+        "en": "regular payment for access",
+        "zh": "訂閱",
+        "coll": "cancel a subscription",
+        "example": "Viewers spent longer browsing, and the company reported a modest increase in subscriptions.",
+        "forms": []
+      },
+      {
+        "word": "paradox",
+        "pos": "n.",
+        "en": "a situation that seems contradictory",
+        "zh": "悖論",
+        "coll": "reveal a paradox",
+        "example": "However, customer interviews revealed a paradox: many users felt that the catalogue had become narrower, even though the library contained more titles than ever.",
+        "forms": []
+      },
+      {
+        "word": "catalogue",
+        "pos": "n.",
+        "en": "a list or collection of available items",
+        "zh": "目錄",
+        "coll": "content catalogue",
+        "example": "However, customer interviews revealed a paradox: many users felt that the catalogue had become narrower, even though the library contained more titles than ever.",
+        "forms": []
+      },
+      {
+        "word": "loop",
+        "pos": "n.",
+        "en": "a process that repeats itself",
+        "zh": "迴圈",
+        "coll": "feedback loop",
+        "example": "A marketing analyst proposed that the recommendations were creating a feedback loop.",
+        "forms": []
+      },
+      {
+        "word": "genre",
+        "pos": "n.",
+        "en": "a category of art or entertainment",
+        "zh": "類型",
+        "coll": "familiar genres",
+        "example": "By repeatedly promoting familiar genres, the system increased their visibility, which in turn generated more interactions.",
+        "forms": []
+      },
+      {
+        "word": "visibility",
+        "pos": "n.",
+        "en": "how easily something can be seen",
+        "zh": "能見度",
+        "coll": "increase visibility",
+        "example": "By repeatedly promoting familiar genres, the system increased their visibility, which in turn generated more interactions.",
+        "forms": []
+      },
+      {
+        "word": "prominent",
+        "pos": "adj.",
+        "en": "easily noticed or important",
+        "zh": "顯眼的",
+        "coll": "prominent categories",
+        "example": "Less prominent categories received fewer impressions and consequently less data.",
+        "forms": []
+      },
+      {
+        "word": "impression",
+        "pos": "n.",
+        "en": "an occasion when content is shown to a user",
+        "zh": "曝光次數",
+        "coll": "receive impressions",
+        "example": "Less prominent categories received fewer impressions and consequently less data.",
+        "forms": []
+      },
+      {
+        "word": "consequently",
+        "pos": "adv.",
+        "en": "as a result",
+        "zh": "因此",
+        "coll": "consequently less data",
+        "example": "Less prominent categories received fewer impressions and consequently less data.",
+        "forms": []
+      },
+      {
+        "word": "satisfaction",
+        "pos": "n.",
+        "en": "the feeling that needs have been met",
+        "zh": "滿意度",
+        "coll": "customer satisfaction",
+        "example": "The team distinguished between retention and satisfaction.",
+        "forms": []
+      },
+      {
+        "word": "inconvenient",
+        "pos": "adj.",
+        "en": "causing difficulty or trouble",
+        "zh": "不方便的",
+        "coll": "inconvenient process",
+        "example": "A user might remain on the platform because cancelling a subscription was inconvenient, not because the service was indispensable.",
+        "forms": []
+      },
+      {
+        "word": "indispensable",
+        "pos": "adj.",
+        "en": "absolutely necessary",
+        "zh": "不可或缺的",
+        "coll": "indispensable service",
+        "example": "A user might remain on the platform because cancelling a subscription was inconvenient, not because the service was indispensable.",
+        "forms": []
+      },
+      {
+        "word": "prolonged",
+        "pos": "adj.",
+        "en": "lasting longer than usual",
+        "zh": "長時間的",
+        "coll": "prolonged browsing",
+        "example": "Similarly, prolonged browsing could indicate indecision rather than enthusiasm.",
+        "forms": []
+      },
+      {
+        "word": "indecision",
+        "pos": "n.",
+        "en": "difficulty deciding",
+        "zh": "猶豫不決",
+        "coll": "indicate indecision",
+        "example": "Similarly, prolonged browsing could indicate indecision rather than enthusiasm.",
+        "forms": []
+      },
+      {
+        "word": "enthusiasm",
+        "pos": "n.",
+        "en": "strong interest or excitement",
+        "zh": "熱忱",
+        "coll": "show enthusiasm",
+        "example": "Similarly, prolonged browsing could indicate indecision rather than enthusiasm.",
+        "forms": []
+      },
+      {
+        "word": "conventional",
+        "pos": "adj.",
+        "en": "following usual methods",
+        "zh": "傳統的",
+        "coll": "conventional recommendations",
+        "example": "One group received conventional recommendations; another group saw a curated selection that deliberately included unfamiliar genres.",
+        "forms": []
+      },
+      {
+        "word": "curated",
+        "pos": "adj.",
+        "en": "carefully selected",
+        "zh": "精選的",
+        "coll": "curated selection",
+        "example": "One group received conventional recommendations; another group saw a curated selection that deliberately included unfamiliar genres.",
+        "forms": []
+      },
+      {
+        "word": "deliberately",
+        "pos": "adv.",
+        "en": "on purpose",
+        "zh": "刻意地",
+        "coll": "deliberately include",
+        "example": "One group received conventional recommendations; another group saw a curated selection that deliberately included unfamiliar genres.",
+        "forms": []
+      },
+      {
+        "word": "trade-off",
+        "pos": "n.",
+        "en": "a balance between competing benefits",
+        "zh": "權衡",
+        "coll": "identify a trade-off",
+        "example": "The trial revealed a trade-off.",
+        "forms": []
+      },
+      {
+        "word": "appealing",
+        "pos": "adj.",
+        "en": "attractive or interesting",
+        "zh": "有吸引力的",
+        "coll": "appealing programmes",
+        "example": "Novel recommendations sometimes reduced immediate clicks but helped certain viewers discover appealing programmes.",
+        "forms": []
+      },
+      {
+        "word": "demographic",
+        "pos": "adj.",
+        "en": "related to population characteristics",
+        "zh": "人口統計的",
+        "coll": "demographic groups",
+        "example": "The effect varied considerably across demographic groups, making an aggregate average potentially misleading.",
+        "forms": []
+      },
+      {
+        "word": "aggregate",
+        "pos": "adj.",
+        "en": "combined into a total",
+        "zh": "總體的",
+        "coll": "aggregate average",
+        "example": "The effect varied considerably across demographic groups, making an aggregate average potentially misleading.",
+        "forms": []
+      },
+      {
+        "word": "adjustable",
+        "pos": "adj.",
+        "en": "able to be changed",
+        "zh": "可調整的",
+        "coll": "adjustable settings",
+        "example": "The company introduced adjustable discovery settings, allowing users to choose between familiar content and exploration.",
+        "forms": []
+      },
+      {
+        "word": "exploration",
+        "pos": "n.",
+        "en": "the act of discovering new things",
+        "zh": "探索",
+        "coll": "content exploration",
+        "example": "The company introduced adjustable discovery settings, allowing users to choose between familiar content and exploration.",
+        "forms": []
+      },
+      {
+        "word": "rationale",
+        "pos": "n.",
+        "en": "the reasons behind a decision",
+        "zh": "理由；理論依據",
+        "coll": "clarify the rationale",
+        "example": "It also clarified the rationale behind recommendations and offered an accessible mechanism for correcting inaccurate preferences.",
+        "forms": []
+      },
+      {
+        "word": "accessible",
+        "pos": "adj.",
+        "en": "easy to reach or use",
+        "zh": "易使用的",
+        "coll": "accessible mechanism",
+        "example": "It also clarified the rationale behind recommendations and offered an accessible mechanism for correcting inaccurate preferences.",
+        "forms": []
+      },
+      {
+        "word": "respondent",
+        "pos": "n.",
+        "en": "a person who answers a survey",
+        "zh": "受訪者",
+        "coll": "survey respondents",
+        "example": "Survey participation was voluntary, meaning that respondents might differ systematically from non-respondents.",
+        "forms": []
+      },
+      {
+        "word": "systematically",
+        "pos": "adv.",
+        "en": "in a regular or structured way",
+        "zh": "系統性地",
+        "coll": "differ systematically",
+        "example": "Survey participation was voluntary, meaning that respondents might differ systematically from non-respondents.",
+        "forms": []
+      },
+      {
+        "word": "confounding",
+        "pos": "adj.",
+        "en": "making a relationship hard to interpret",
+        "zh": "混淆的",
+        "coll": "confounding factors",
+        "example": "Short observation windows could exaggerate temporary changes, while confounding factors such as seasonal releases might affect demand.",
+        "forms": []
+      },
+      {
+        "word": "seasonal",
+        "pos": "adj.",
+        "en": "related to a particular season",
+        "zh": "季節性的",
+        "coll": "seasonal releases",
+        "example": "Short observation windows could exaggerate temporary changes, while confounding factors such as seasonal releases might affect demand.",
+        "forms": []
+      },
+      {
+        "word": "optimise",
+        "pos": "v.",
+        "en": "make as effective as possible",
+        "zh": "最佳化",
+        "coll": "optimise objectives",
+        "example": "The fictional case illustrates a wider principle: information systems should optimise measurable objectives without losing sight of the underlying human experience.",
+        "forms": []
+      },
+      {
+        "word": "measurable",
+        "pos": "adj.",
+        "en": "able to be measured",
+        "zh": "可衡量的",
+        "coll": "measurable objectives",
+        "example": "The fictional case illustrates a wider principle: information systems should optimise measurable objectives without losing sight of the underlying human experience.",
+        "forms": []
+      },
+      {
+        "word": "underlying",
+        "pos": "adj.",
+        "en": "forming the basic cause or reason",
+        "zh": "根本的",
+        "coll": "underlying experience",
+        "example": "The fictional case illustrates a wider principle: information systems should optimise measurable objectives without losing sight of the underlying human experience.",
+        "forms": []
+      },
+      {
+        "word": "proxy",
+        "pos": "n.",
+        "en": "an indirect measure of something",
+        "zh": "代理指標",
+        "coll": "metric as a proxy",
+        "example": "A metric is a proxy, not necessarily a complete representation of what users value.",
+        "forms": []
+      },
+      {
+        "word": "representation",
+        "pos": "n.",
+        "en": "a depiction or description of something",
+        "zh": "表徵",
+        "coll": "complete representation",
+        "example": "A metric is a proxy, not necessarily a complete representation of what users value.",
+        "forms": []
+      },
+      {
+        "word": "viewer",
+        "pos": "n.",
+        "en": "a person who watches something",
+        "zh": "觀眾",
+        "coll": "viewer behaviour",
+        "example": "Its designers assumed that viewers wanted more of whatever they had watched before.",
+        "forms": []
+      },
+      {
+        "word": "browsing",
+        "pos": "n.",
+        "en": "looking through available items",
+        "zh": "瀏覽",
+        "coll": "prolonged browsing",
+        "example": "Viewers spent longer browsing, and the company reported a modest increase in subscriptions.",
+        "forms": []
+      },
+      {
+        "word": "algorithm",
+        "pos": "n.",
+        "en": "a set of rules for solving a problem",
+        "zh": "演算法",
+        "coll": "recommendation algorithm",
+        "example": "The algorithm therefore ranked titles according to historical preferences, completion rates and predicted engagement.",
+        "forms": []
+      }
+    ],
+    "phrases": [
+      [
+        "in turn",
+        "進而",
+        "Visibility in turn generated more interactions."
+      ],
+      [
+        "rather than",
+        "而非",
+        "Browsing could indicate indecision rather than enthusiasm."
+      ],
+      [
+        "lose sight of",
+        "忽略",
+        "Do not lose sight of human experience."
+      ]
+    ],
+    "grammar": [
+      {
+        "title": "not because ... but / rather ...",
+        "rule": "區分原因與其他解釋",
+        "example": "A user might remain not because the service was indispensable, but because cancelling was inconvenient.",
+        "note": "觀察到的結果不等於因果。"
+      },
+      {
+        "title": "分詞構句",
+        "rule": "V-ing 表示結果或補充",
+        "example": "The effect varied, making an average misleading.",
+        "note": "making 補充前句造成的結果。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why could prolonged browsing be misleading?",
+        "options": [
+          "It could mean indecision.",
+          "It proves satisfaction.",
+          "It always leads to cancellation.",
+          "It means the library is smaller."
+        ],
+        "answer": 0,
+        "explain": "瀏覽時間長可能是難以選擇。"
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "proxy",
+        "q": "A proxy is ____.",
+        "options": [
+          "a cancellation",
+          "an indirect measure",
+          "a new genre",
+          "a customer complaint"
+        ],
+        "answer": 1,
+        "explain": "proxy = indirect measure。"
+      },
+      {
+        "id": "q3",
+        "type": "閱讀",
+        "word": "",
+        "q": "What was changed in the experiment?",
+        "options": [
+          "The subscription fee",
+          "The city of the company",
+          "The recommendation selection",
+          "The survey language"
+        ],
+        "answer": 2,
+        "explain": "兩組看到不同推薦內容。"
+      },
+      {
+        "id": "q4",
+        "type": "文法",
+        "word": "",
+        "q": "The trial found a trade-off, ____ the average harder to interpret.",
+        "options": [
+          "make",
+          "made",
+          "to making",
+          "making"
+        ],
+        "answer": 3,
+        "explain": "分詞構句。"
+      },
+      {
+        "id": "q5",
+        "type": "同義改寫",
+        "word": "indispensable",
+        "q": "Indispensable is closest to ____.",
+        "options": [
+          "essential",
+          "optional",
+          "temporary",
+          "inaccurate"
+        ],
+        "answer": 0,
+        "explain": "indispensable = essential。"
       }
     ]
   }
