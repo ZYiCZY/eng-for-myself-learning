@@ -1,4 +1,4 @@
-import { esc } from './renderers.js?v=20261211-bestiary2';
+import { esc } from './renderers.js?v=20261211-press-gallery';
 import { DUNGEONS, MONSTERS, WORLDS, getLevelInfo, loadGameProfile } from './game.js?v=20261211-quest1';
 import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261211-quest1';
 
