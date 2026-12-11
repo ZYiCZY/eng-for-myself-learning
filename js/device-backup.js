@@ -32,14 +32,25 @@ export function parseDeviceBackup(raw){
 }
 export function planDeviceMerge(local,incoming){
  const b=parseDeviceBackup(incoming), p=local.progress, q=b.progress;
- const lessons=union(local.curriculum.lessons,b.curriculum.lessons);
  const existingLesson=new Map(local.curriculum.lessons.map(l=>[l.id,l]));
+ const incomingLesson=new Map(b.curriculum.lessons.map(l=>[l.id,l]));
+ let addedMaterial=0;
+ const lessons=local.curriculum.lessons.map(l=>{
+   const other=incomingLesson.get(l.id);if(!other)return l;
+   const merged={...l};
+   for(const [field,key] of [['words',w=>String(w.word).trim().toLowerCase()],['quiz',q=>q.id],['grammar',g=>g.id||g.title],['phrases',p=>p.id||p.phrase||p[0]]]){
+     const old=l[field]||[],next=union(old,other[field]||[],key);addedMaterial+=next.length-old.length;merged[field]=next;
+   }
+   return merged;
+ }).concat(b.curriculum.lessons.filter(l=>!existingLesson.has(l.id)));
  const lessonConflicts=b.curriculum.lessons.filter(l=>existingLesson.has(l.id)&&JSON.stringify(existingLesson.get(l.id))!==JSON.stringify(l)).length;
  // Keep existing rated words and notes; only the untouched initial placeholder may be replaced.
  const wordStates=recordMerge(p.wordStates,q.wordStates);
  const reading=recordMerge(p.reading,q.reading,(a,z)=>!a.updatedAt&&!!z.updatedAt);
  const attempts=union(p.attempts,q.attempts,a=>a.attemptId||JSON.stringify(a)).sort((a,z)=>date(a.timestamp)-date(z.timestamp));
- const novelWords=union(p.novelWords||[],q.novelWords||[],a=>String(a.word||'').toLowerCase().trim());
+ const wordKey=a=>String(a.word||'').toLowerCase().trim();
+ const otherWords=new Map((q.novelWords||[]).map(w=>[wordKey(w),w]));
+ const novelWords=union((p.novelWords||[]).map(w=>{const z=otherWords.get(wordKey(w));if(!z)return w;return {...w,bookTitles:[...new Set([...(w.bookTitles||[]),w.bookTitle,...(z.bookTitles||[]),z.bookTitle].filter(Boolean))],categories:[...new Set([...(w.categories||[]),...(z.categories||[])])]};}),q.novelWords||[],wordKey);
  const novelGrammar=union(p.novelGrammar||[],q.novelGrammar||[],a=>a.id||JSON.stringify(a));
  const unverifiedNotes=union(p.unverifiedNotes||[],q.unverifiedNotes||[],a=>a.id||JSON.stringify(a)).map(n=>attempts.some(a=>a.lessonId===n.lessonId&&a.questionId===n.questionId)?{...n,status:'superseded_by_verified_attempt'}:n);
  const progress={...p,wordStates,reading,attempts,novelWords,novelGrammar,unverifiedNotes};
@@ -49,7 +60,7 @@ export function planDeviceMerge(local,incoming){
    if(!old){newBooks.push(book);bookMap.set(book.id,book);}else skippedBooks++;
  }
  const gameConflict=local.game!==null&&b.game!==null&&JSON.stringify(local.game)!==JSON.stringify(b.game);
- return {values:{curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{})},books:newBooks,summary:{lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
+ return {values:{curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{})},books:newBooks,summary:{lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,addedMaterial,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
 }
 export async function applyDeviceMerge(storage,plan,addBooks){
  const prev=new Map(),written=[];
