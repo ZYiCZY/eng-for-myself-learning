@@ -38,7 +38,8 @@ import {
 import {
   advanceBattleTurn,
   createBattleSession,
-  resolveBattleTurn
+  resolveBattleTurn,
+  useBattleHint
 } from './game.js?v=20261210-v3';
 
 const store = createStore();
@@ -71,7 +72,8 @@ const uiState = {
   novelLoading: false,
   novelError: '',
   dictCacheCount: 0,
-  gameDungeon: 'vocab',
+  gameDungeon: 'weak',
+  gameBookTitle: '',
   gameMonster: 'slime',
   battleSession: null
 };
@@ -338,6 +340,9 @@ document.addEventListener('click', async e => {
   if (d.openBook) {
     uiState.activeBookId = d.openBook;
     navigate('novels');
+    const book=uiState.novelBooks.find(b=>b.id===d.openBook);
+    const i=book?.bookmarks?.[book.currentChapter||0];
+    if(i!==undefined)document.getElementById('novel-p-'+i)?.scrollIntoView({block:'start'});
     return;
   }
 
@@ -367,6 +372,23 @@ document.addEventListener('click', async e => {
     return;
   }
 
+  if (d.bookmarkParagraph !== undefined) {
+    const book = uiState.novelBooks.find(b=>b.id===uiState.activeBookId);
+    if (book) {
+      const i=Number(d.bookmarkParagraph);
+      book.bookmarks={...(book.bookmarks||{}),[book.currentChapter||0]:i};
+      try { await saveBook(book); showToast('段落書籤已儲存'); render(); document.getElementById('novel-p-'+i)?.scrollIntoView({block:'start'}); }
+      catch(err){showToast('書籤儲存失敗：'+err.message);}
+    }
+    return;
+  }
+  if (d.quest) {
+    uiState.gameDungeon=d.quest;
+    uiState.gameMonster=d.questMonster||'slime';
+    uiState.gameBookTitle='';
+    render();
+    return;
+  }
   if (d.selectDungeon) {
     uiState.gameDungeon = d.selectDungeon;
     render();
@@ -489,6 +511,25 @@ document.addEventListener('click', async e => {
     case 'closeNovelModal':
       $('novelModal')?.close();
       break;
+    case 'jumpNovelBookmark': {
+      const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);
+      const i=book?.bookmarks?.[book.currentChapter||0];
+      if(i!==undefined)document.getElementById('novel-p-'+i)?.scrollIntoView({block:'start'});
+      break;
+    }
+    case 'startBookQuest': {
+      const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);
+      if(!book)break;
+      uiState.gameDungeon='novel';uiState.gameMonster='slime';uiState.gameBookTitle=book.title;uiState.battleSession=null;
+      navigate('game');
+      break;
+    }
+    case 'battleHint': {
+      const res=useBattleHint(uiState.battleSession);
+      if(!res.ok)showToast(res.error);
+      render();
+      break;
+    }
     case 'closeBook':
       uiState.activeBookId = null;
       render();
@@ -554,7 +595,7 @@ document.addEventListener('click', async e => {
     }
     case 'startBattle':
     case 'rematchBattle': {
-      const res = createBattleSession(store, uiState.gameDungeon, uiState.gameMonster);
+      const res = createBattleSession(store, uiState.gameDungeon, uiState.gameMonster, uiState.gameBookTitle);
       if (!res.ok) {
         showToast(res.error);
       } else {
@@ -772,6 +813,9 @@ document.addEventListener('change', async e => {
   } else if (t.id === 'examTypeSelect') {
     uiState.examType = t.value;
     render();
+  } else if (t.id === 'gameBookSelect') {
+    uiState.gameBookTitle=t.value;
+    render();
   } else if (t.id === 'novelChapterSelect') {
     const book = uiState.novelBooks.find(b => b.id === uiState.activeBookId);
     if (book) {
@@ -788,11 +832,12 @@ document.addEventListener('change', async e => {
     render();
     try {
       const book = await parseNovelFile(file);
-      await saveBook(book);
+      const existing = uiState.novelBooks.find(b=>b.format===book.format && b.title===book.title && b.chapters.length===book.chapters.length && b.chapters.every((c,i)=>c.text===book.chapters[i].text));
+      if(!existing) await saveBook(book);
       uiState.novelLoading = false;
-      uiState.activeBookId = book.id;
+      uiState.activeBookId = (existing||book).id;
       await refreshNovelLibrary();
-      showToast(`已成功匯入《${book.title}》（共 ${book.chapters.length} 章）`);
+      showToast(existing?'已開啟原有書籍，保留進度與書籤':`已成功匯入《${book.title}》（共 ${book.chapters.length} 章）`);
     } catch (err) {
       uiState.novelLoading = false;
       uiState.novelError = err.message || '匯入小說失敗';
