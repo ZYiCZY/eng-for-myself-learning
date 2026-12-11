@@ -1484,3 +1484,14 @@ dialog.schema-modal {
 @media(max-width:640px){.press-gallery-body{padding:9px;gap:18px}.press-gallery{grid-template-columns:minmax(0,1fr);gap:13px}.press-tile{display:grid;grid-template-columns:minmax(0,38%) minmax(0,62%)}.press-art{height:100%;aspect-ratio:auto;min-height:170px}.press-art-label{font-size:8px;top:5px;left:5px;max-width:calc(100% - 10px);overflow-wrap:anywhere}.press-art-status{font-size:9px;bottom:5px;right:5px}.press-tile-body{padding:11px;gap:6px}.press-title{font-size:15px}.press-teaser{font-size:12px}.press-reading-cover{aspect-ratio:640/380}}
 @media(max-width:370px){.press-tile{display:flex}.press-art{min-height:0;aspect-ratio:640/380}.press-title{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.press-tile{transition:none}.press-tile:hover{transform:none}}
+
+/* Discovery edition: visual shortcuts, scenario tasks and dictionary installation. */
+.discovery-panel{padding:22px}
+.discovery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.discovery-tile{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:5px;min-height:145px;min-width:0;padding:18px;border:1px solid #a89160;border-radius:12px;cursor:pointer;color:#f9eddb;background:linear-gradient(0deg,#132a24ee,#172e2b55),var(--tile-bg) center/cover;background-size:cover;font:inherit}
+.discovery-tile strong{font-family:var(--font-serif);font-size:20px}.discovery-tile span{font-size:12px;color:#e2e8dd}
+.discovery-tile:focus-visible{outline:3px solid #c8ab6c;outline-offset:2px}
+.mission-passage{white-space:pre-wrap;line-height:1.85;padding:16px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--line);font-size:17px;margin:12px 0}
+.mission-option{text-align:left;white-space:normal;min-height:44px}
+.dict-install-panel{padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--surface-alt);margin:12px 0}.dict-install-panel input{width:100%;max-width:100%;margin-top:8px}.dict-install-panel a{overflow-wrap:anywhere}
+@media(max-width:640px){.discovery-panel{padding:14px}.discovery-grid{grid-template-columns:1fr}.discovery-tile{min-height:110px;padding:15px}.mission-passage{font-size:16px;padding:13px}}
