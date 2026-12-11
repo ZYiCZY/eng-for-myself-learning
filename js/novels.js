@@ -1,3 +1,4 @@
+import { lookupBilingual, traditional } from './dictionary.js?v=20261211-discovery1';
 const DB_NAME = 'ecu_novels_db_v1';
 const DB_VERSION = 1;
 const STORE_BOOKS = 'books';
@@ -346,18 +347,24 @@ export async function lookupNovelWord(rawWord, store) {
 
   // 2. Check IndexedDB offline dictionary cache
   const cached = await getCachedDictWord(key);
-  if (cached) {
+  if (cached?.zh) {
+    const converted=await traditional(cached.zh);
     return {
       ...cached,
-      source: `${cached.source || '本機快取字典'}（離線）`,
+      zh:converted.text,
+      source: `${cached.source || '本機快取字典'}（離線；${converted.converted?'繁體轉換':'原始中文'}）`,
       alreadyInBank: false,
       cambridgeUrl: getCambridgeUrl(cached.word)
     };
   }
 
+  const bilingual=await lookupBilingual(key);
+  if(bilingual)return {...bilingual,alreadyInBank:false,cambridgeUrl:getCambridgeUrl(bilingual.word)};
+  if(cached)return {...cached,alreadyInBank:false,cambridgeUrl:getCambridgeUrl(cached.word)};
   // 3. Query Free Dictionary API (no API key required) & cache locally
   try {
-    const resp = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`);
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),5000);
+    let resp;try{resp=await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`,{signal:controller.signal});}finally{clearTimeout(timeout);}
     if (resp.ok) {
       const json = await resp.json();
       const first = Array.isArray(json) ? json[0] : null;
