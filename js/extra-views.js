@@ -1,17 +1,8 @@
-import { esc } from './renderers.js?v=20261211-discovery2';
+import { esc, getPosterForSeries } from './ui-shared.js?v=20261211-responsive3';
 import { DUNGEONS, MONSTERS, WORLDS, RELICS, getLevelInfo, loadGameProfile } from './game.js?v=20261211-discovery2';
 import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261211-discovery1';
 
-export function getPosterForSeries(series = '', isPress = false) {
-  const s = String(series || '').toUpperCase();
-  if (s.includes('ROYAL DELUSION') || s.includes('GENTLEMEN')) return './assets/posters/royal-delusion.jpg';
-  if (s.includes('EXPERIMENT')) return './assets/posters/the-experiment.jpg';
-  if (s.includes('EVERYDAY') || s.includes('獨立短篇')) return './assets/posters/everyday-stories.jpg';
-  if (isPress || s.includes('PRESS') || s.includes('OECD') || s.includes('IEA') || s.includes('NIST') || s.includes('UNEP') || s.includes('BIS')) {
-    return './assets/posters/press-editorial.jpg';
-  }
-  return './assets/posters/royal-delusion.jpg';
-}
+export { getPosterForSeries };
 
 function tokenizeNovelParagraph(para) {
   const re = /([A-Za-z][A-Za-z'-]*)/g;
@@ -136,17 +127,18 @@ export function renderNovels(store, uiState) {
       ${books.length ? `
         <div class="grid-2 mt-sm">
           ${books.map(b => `
-            <div class="book-shelf-card">
+            <div class="book-shelf-card illustrated-book">
+              <div class="book-jacket" aria-hidden="true"><span class="book-jacket-mark">ECU LIBRARY</span><strong>${esc(b.title)}</strong><small>${esc(b.author||'PRIVATE COLLECTION')}</small><span class="book-jacket-ornament">✧</span></div>
               <div>
                 <div class="row between">
                   <span class="tag">${esc(b.format.toUpperCase())}</span>
                   <span class="small muted">${b.chapters.length} 章 · 讀至第 ${(b.currentChapter || 0) + 1} 章</span>
                 </div>
                 <h3 class="mt-sm">${esc(b.title)}</h3>
-                <p class="small muted mb-0">${esc(b.author || '')}</p>
+                <p class="small muted mb-0">${esc(b.author || '')}</p><div class="reading-progress mt-sm"><span style="width:${Math.round(((b.currentChapter||0)+1)/Math.max(1,b.chapters.length)*100)}%"></span></div><p class="small muted">章節位置（非已完成百分比）</p>
               </div>
               <div class="row between mt-md">
-                <button type="button" class="btn primary sm" data-open-book="${esc(b.id)}">開始閱讀 →</button>
+                <button type="button" class="btn primary sm" data-open-book="${esc(b.id)}">${b.currentChapter||Object.keys(b.bookmarks||{}).length?'繼續閱讀':'開始閱讀'} →</button>
                 <button type="button" class="btn danger sm" data-delete-book="${esc(b.id)}">移除</button>
               </div>
             </div>
