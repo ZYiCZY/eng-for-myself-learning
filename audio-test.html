@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ECU 真人音訊測試</title><style>body{font:16px system-ui,sans-serif;background:#f3f1e9;color:#203a32;padding:18px;max-width:720px;margin:auto}section{background:white;border:1px solid #aebbb2;border-radius:12px;padding:16px;margin:14px 0}audio{width:100%}button,a{font-size:16px}p{line-height:1.6}button{padding:10px}small{overflow-wrap:anywhere}</style><h1>真人錄音測試</h1><p>此頁不使用主站播放器、不需要登入、不使用合成語音。請直接按三角形。若本站檔尚未建立，可試外部原檔。每個音訊獨立顯示載入及播放狀態。</p><a href="./?v=20261212-human3#human-audio">返回真人原聲庫</a><main id="tests"></main><script type="module">
+import {HUMAN_AUDIO} from './js/human-audio-catalog.js?v=20261212-human3';
+const main=document.getElementById('tests');
+for(const id of ['schedule-gb','schedule-us','northwind-gb']){
+ const r=HUMAN_AUDIO.find(x=>x.id===id),s=document.createElement('section');
+ const h=document.createElement('h2');h.textContent=r.text+' · '+r.accent;s.append(h);
+ for(const [label,url] of [['本站 MP3',r.mirror],['GitHub MP3 副本',r.rawMirror],['Wikimedia MP3',r.url],['Wikimedia 原始 Ogg',r.fallback]]){
+ const p=document.createElement('p');p.textContent=label;const a=document.createElement('audio');a.controls=true;a.preload='none';a.src=url;const status=document.createElement('small');status.textContent='尚未按播放';
+ for(const event of ['loadstart','loadedmetadata','playing','waiting','ended','error'])a.addEventListener(event,()=>{status.textContent=event==='error'?'載入失敗，媒體錯誤 '+(a.error?.code||'?'):event==='playing'?'開始播放':event==='loadedmetadata'?'已載入 '+a.duration.toFixed(2)+' 秒':event==='ended'?'播放完畢':event==='waiting'?'等待資料':'載入中'});
+ a.addEventListener('play',()=>{for(const other of document.querySelectorAll('audio'))if(other!==a)other.pause()});p.append(document.createElement('br'),a,status);s.append(p);
+ }
+ const a=document.createElement('a');a.href=r.sourceUrl;a.textContent='錄音來源與授權：'+r.credit;a.target='_blank';a.rel='noopener';s.append(a);main.append(s);
+}
+</script></html>
