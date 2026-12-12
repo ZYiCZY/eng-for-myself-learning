@@ -2,9 +2,9 @@ import {getAccent} from './human-audio.js?v=20261212-v71';
 import { readingStats, studioLog } from './studios.js?v=20261212-studios2';
 import { practiceHistory } from './skill-lab.js?v=20261212-v71';
 import { renderJourney } from './journey.js?v=20261212-studios2';
-import { getEpisodeCover } from './episode-covers.js?v=20261212-v71';
+import { getEpisodeCover } from './episode-covers.js?v=20261212-v80';
 import { getPressCover } from './press-covers.js?v=20261212-v71';
-import { LEVEL_LABELS } from './store.js?v=20261212-v71';
+import { LEVEL_LABELS } from './store.js?v=20261212-v80';
 import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261211-quest1';
 import { getPosterForSeries } from './ui-shared.js?v=20261212-academy2';
 

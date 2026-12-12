@@ -1,4 +1,4 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261212-v71';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261212-v80';
 import { IPA_MAP } from './ipa-map.js?v=20261212-v71';
 import {
   SCHEMA_VERSION,

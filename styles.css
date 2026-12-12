@@ -1833,3 +1833,152 @@ html,body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
 .friend-gift-tag{display:inline-block;margin-top:-4px;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:600;background:rgba(25,52,42,.86);color:#fff4d4;white-space:nowrap;border:1px solid rgba(238,214,154,.55)}
 .friend-spot-card{border:1.5px solid #c5ad7b;background:linear-gradient(180deg,var(--surface),var(--surface-alt))}
 @media(max-width:680px){.friend-res-grid,.acting-grid{grid-template-columns:1fr}.friend-gift-item{width:13%}.friend-gift-tag{font-size:9px}}
+
+/* V8.0: Chloe's Interactive iPhone 16 Simulator */
+.iphone16-stage{display:flex;flex-direction:column;align-items:center;gap:14px;margin:14px 0 24px}
+.iphone16-quickstrip{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.iphone16-bezel{width:min(100%,460px);padding:11px;border-radius:48px;background:linear-gradient(145deg,#353a40,#181b1f 48%,#2d3238);box-shadow:0 22px 48px rgba(10,16,14,.32),inset 0 0 0 2px rgba(255,255,255,.16),inset 0 0 0 4px rgba(0,0,0,.45);position:relative}
+.iphone16-screen{border-radius:38px;overflow:hidden;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;min-height:680px;border:1px solid rgba(255,255,255,.08)}
+.iphone16-screen.ip-theme-home{background:linear-gradient(175deg,#213830 0%,#3a5b4e 46%,#708977 78%,#cdbda0 100%);color:#fff}
+.iphone16-screen.ip-theme-netflix{background:#121214;color:#f4f4f5}
+.iphone16-status{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 20px 8px;font-size:12px;font-weight:700;letter-spacing:.02em;position:relative;z-index:4}
+.iphone16-island{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#090a0c;color:#f5f6f7;font-size:11px;font-weight:600;max-width:58%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.iphone16-island-cam{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3e6087,#0d1522 70%);border:1px solid rgba(255,255,255,.18);flex:0 0 auto}
+.iphone16-island-txt{overflow:hidden;text-overflow:ellipsis}
+.iphone16-signals{display:inline-flex;align-items:center;gap:5px;font-size:11px}
+.iphone16-bat{display:inline-flex;align-items:center;width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;padding:1px;position:relative}
+.iphone16-bat::after{content:'';position:absolute;right:-3.5px;top:2.5px;width:2px;height:4px;border-radius:0 1px 1px 0;background:currentColor}
+.iphone16-bat>span{display:block;width:82%;height:100%;border-radius:1px;background:#34c759}
+.iphone16-viewport{flex:1;display:flex;flex-direction:column;min-width:0}
+.iphone16-homewrap{padding:10px 0 9px;display:flex;justify-content:center;background:inherit}
+.iphone16-homebar{width:132px;height:5px;border-radius:999px;border:0;background:currentColor;opacity:.42;cursor:pointer;transition:opacity .15s,transform .15s}
+.iphone16-homebar:hover{opacity:.85;transform:scaleX(1.06)}
+
+/* Home Screen */
+.ip-homescreen{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:10px 18px 14px;gap:18px;background:radial-gradient(circle at 80% 15%,rgba(242,220,165,.24),transparent 52%),radial-gradient(circle at 18% 82%,rgba(18,45,35,.35),transparent 55%)}
+.ip-widget-clock{text-align:center;padding:14px 12px;border-radius:22px;background:rgba(15,29,24,.34);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);color:#fff}
+.ip-widget-date{font-size:12px;letter-spacing:.04em;opacity:.88}
+.ip-widget-bigtime{font-family:var(--font-serif);font-size:44px;font-weight:700;line-height:1.05;margin:3px 0}
+.ip-widget-sub{font-size:11.5px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ip-app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px;padding:4px 0}
+.ip-app-tile{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;cursor:pointer;min-width:0}
+.ip-app-icon{position:relative;width:56px;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:800;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .14s ease}
+.ip-app-tile:hover .ip-app-icon{transform:translateY(-2px) scale(1.04)}
+.ip-app-label{font-size:11px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ip-badge{position:absolute;top:-5px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ff3b30;color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.ip-ic-ig{background:linear-gradient(135deg,#f9ce34,#ee2a7b 52%,#6228d7)}
+.ip-ic-threads{background:linear-gradient(135deg,#2c2f36,#0a0b0d)}
+.ip-ic-netflix{background:linear-gradient(145deg,#19191b,#070708);color:#e50914;font-family:Georgia,serif;font-size:30px}
+.ip-ic-yt{background:linear-gradient(145deg,#ff2d20,#c80f07)}
+.ip-ic-gmail{background:linear-gradient(145deg,#ffffff,#f0f2f5);color:#ea4335;font-size:26px}
+.ip-ic-music{background:linear-gradient(145deg,#fc5c7d,#fa233b)}
+.ip-ic-maps{background:linear-gradient(145deg,#42c979,#1d8a55)}
+.ip-ic-camera{background:linear-gradient(145deg,#66707a,#343a40)}
+.ip-ic-msg{background:linear-gradient(145deg,#52e268,#1db941)}
+.ip-ic-phone{background:linear-gradient(145deg,#35d65c,#149e39)}
+.ip-ic-cal{background:linear-gradient(145deg,#ffffff,#eceef2);color:#d93025}
+.ip-ic-homes{background:linear-gradient(145deg,#487462,#234436)}
+.ip-dock{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px 12px;border-radius:26px;background:rgba(255,255,255,.22);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.26)}
+
+/* Inner App Chrome */
+.ip-appbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ip-theme-netflix .ip-appbar{background:#16161a;border-bottom-color:rgba(255,255,255,.12);color:#fff}
+.ip-back-btn{border:0;background:transparent;color:var(--brand);font-weight:700;font-size:13.5px;cursor:pointer;padding:4px 6px;border-radius:8px}
+.ip-theme-netflix .ip-back-btn{color:#ff5b5b}
+.ip-appbar-title{text-align:center;flex:1;min-width:0}
+.ip-appbar-title strong{display:block;font-size:15px;line-height:1.2}
+.ip-appbar-title small{display:block;font-size:11px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ip-appbar-right{min-width:44px;text-align:right}
+.ip-segbar{display:flex;gap:6px;padding:8px 12px;background:var(--surface-alt);border-bottom:1px solid var(--line)}
+.ip-seg{flex:1;padding:6px 8px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer}
+.ip-seg.active{background:var(--surface);border-color:var(--line);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.ip-body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:12px}
+
+/* Instagram */
+.ip-ig-stories{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
+.ip-ig-story{flex:0 0 auto;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--ink);width:58px}
+.ip-ig-ring{padding:2.5px;border-radius:50%;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);display:inline-flex}
+.ip-ig-story.active .ip-ig-ring{box-shadow:0 0 0 2.5px var(--brand)}
+.ip-ig-ring .island-avatar{width:44px;height:44px;border:2px solid var(--surface);border-radius:50%;overflow:hidden}
+.ip-ig-story small{font-size:10.5px;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ip-story-card,.ip-ig-post,.ip-thread-card,.ip-ig-person,.ip-mail-view{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.ip-story-head,.ip-ig-post-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ip-story-img,.ip-ig-photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block;background:#202b26}
+.ip-story-caption{font-family:var(--font-serif);font-size:15px;margin:9px 0 4px}
+.ip-ig-author{background:none;border:0;padding:0;display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer;color:var(--ink)}
+.ip-ig-author small{display:block;font-size:11px;color:var(--muted)}
+.ip-ig-actions{display:flex;gap:10px;align-items:center;margin:8px 0 4px}
+.ip-icon-act{border:1px solid var(--line);background:var(--surface-alt);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+.ip-icon-act.liked{background:#ffe6eb;border-color:#f28da2;color:#c9184a}
+.ip-ig-cap,.ip-thread-text{margin:4px 0 6px;font-size:13.8px;line-height:1.55}
+.ip-ig-reply-box{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ip-reply-chip{text-align:left;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-alt);color:var(--ink);font-size:12.5px;cursor:pointer;transition:border-color .15s}
+.ip-reply-chip:hover{border-color:var(--brand)}
+.ip-ig-comment{margin-top:8px;padding:9px 10px;border-radius:10px;background:var(--surface-alt);font-size:12.8px;line-height:1.5}
+.ip-ig-people{display:flex;flex-direction:column;gap:10px}
+.ip-vocab-tip{padding:7px 10px;border-radius:9px;background:var(--accent-soft);font-size:12px;color:var(--ink)}
+
+/* Phone Call & Contacts */
+.ip-contact-list{display:flex;flex-direction:column;gap:8px}
+.ip-contact-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ip-call-screen{align-items:center;text-align:center;padding:22px 16px}
+.ip-call-portrait img,.ip-call-portrait svg{width:116px;height:146px;object-fit:cover;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.ip-call-quote{margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:var(--surface-alt);font-family:var(--font-serif);font-size:15.5px;line-height:1.6}
+.ip-hangup-btn{margin-top:16px;padding:10px 22px;border-radius:999px;border:0;background:#e03131;color:#fff;font-weight:700;cursor:pointer}
+
+/* Gmail */
+.ip-mail-row{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}
+.ip-mail-row.unread{border-left:4px solid var(--brand);background:var(--surface-alt)}
+.ip-mail-meta{flex:1;min-width:0}
+.ip-mail-subj{font-size:13.2px;font-weight:700;margin:2px 0}
+.ip-mail-body{white-space:pre-wrap;font-family:var(--font-serif);font-size:14.2px;line-height:1.68;margin:0;padding:10px 12px;border-radius:10px;background:var(--surface-alt);color:var(--ink)}
+
+/* Netflix Dark Theme */
+.ip-nf-wrap{display:flex;flex-direction:column;gap:12px;padding:12px 14px 16px}
+.ip-nf-hero{padding:14px;border-radius:14px;background:linear-gradient(135deg,#2a080c,#18181d 70%);border:1px solid rgba(229,9,20,.38);color:#fff}
+.ip-nf-logo{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#e50914;margin-bottom:4px}
+.ip-nf-hero h3{margin:0;color:#fff;font-size:17px}
+.ip-nf-seg{background:#1c1c21;border-radius:12px;border:1px solid rgba(255,255,255,.12);padding:5px}
+.ip-nf-seg .ip-seg{color:#d4d4d8}
+.ip-nf-seg .ip-seg.active{background:#e50914;color:#fff;border-color:#e50914}
+.ip-nf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ip-nf-card{border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;background:#1d1d22;color:#fff;text-align:left;padding:0;cursor:pointer;display:flex;flex-direction:column}
+.ip-nf-card:hover{border-color:#e50914}
+.ip-nf-thumb{position:relative;aspect-ratio:16/10;background:#0e0e11;overflow:hidden}
+.ip-nf-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ip-nf-ep{position:absolute;bottom:6px;left:6px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font-size:10px;font-weight:700}
+.ip-nf-done{position:absolute;top:6px;right:6px;padding:2px 7px;border-radius:6px;background:#198754;color:#fff;font-size:10px;font-weight:700}
+.ip-nf-meta{padding:8px 9px;display:flex;flex-direction:column;gap:3px}
+.ip-nf-meta strong{font-size:12.5px;line-height:1.3;color:#fff}
+.ip-nf-meta small{font-size:10.8px;color:#b4b4bd}
+
+/* YouTube, Music, Maps, Camera */
+.ip-yt-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);color:var(--ink);text-align:left;padding:0;cursor:pointer}
+.ip-yt-thumb{position:relative;aspect-ratio:16/9;background:#1a2420}
+.ip-yt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ip-yt-thumb span{position:absolute;bottom:8px;right:8px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;font-weight:600}
+.ip-yt-info{padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.ip-music-now{padding:14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--surface-alt),var(--surface));text-align:center}
+.ip-music-cover{width:100%;max-width:260px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 auto 10px;display:block;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.ip-music-audio{width:100%;margin-top:10px}
+.ip-music-list{display:flex;flex-direction:column;gap:6px}
+.ip-track-row{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.ip-track-row.active{border-color:var(--brand);background:var(--accent-soft)}
+.ip-track-num{width:22px;text-align:center;font-weight:700;color:var(--brand)}
+.ip-track-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.ip-map-banner{padding:12px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--line)}
+.ip-cam-finder{position:relative;border-radius:14px;overflow:hidden;border:2px solid #222;background:#111}
+.ip-cam-finder img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.ip-cam-overlay{position:absolute;top:8px;left:10px;right:10px;display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.ip-shutter-btn{padding:10px 22px;border-radius:999px;border:2px solid var(--brand);background:var(--brand);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.ip-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ip-photo-card{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.ip-photo-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ip-photo-card figcaption{padding:6px 8px;display:flex;flex-direction:column;gap:2px;font-size:11px}
+
+@media(max-width:520px){
+  .iphone16-bezel{padding:7px;border-radius:36px}
+  .iphone16-screen{border-radius:30px;min-height:600px}
+  .ip-app-icon{width:50px;height:50px;font-size:22px}
+  .ip-nf-grid{grid-template-columns:1fr}
+}

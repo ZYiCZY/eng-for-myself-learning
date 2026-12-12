@@ -1,7 +1,8 @@
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
 import {studioLog,saveStudio} from './studios.js?v=20261212-v72';
 import {portraitArt as portrait} from './portrait-art.js?v=20261212-figma1';
-import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261212-v77';
+import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261212-v80';
+import {renderIPhone16,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261212-v80';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
 const KEY='island:life:v1';
@@ -246,7 +247,7 @@ function furnitureLayer(s,selectedId=''){
  }).join('');
 }
 const ROOM_THEMES={
- studio:{name:'🛏 溫莎主臥室',en:'Windsor Sage Bedroom',furnished:true,img:'./assets/rooms/windsor-bedroom-furnished.webp?v=20261212-v78',desc:'精裝水彩主臥室：原木床鋪、石砌壁爐、海景拱窗、波斯地毯與閱讀椅已融為一體，可再添購小貓、茶點與黑膠等軟裝小物！',spots:{sleep:[38,63],novels:[82,42],listening:[20,44],diary:[61,60],review:[74,72]}},
+ studio:{name:'🛏 溫莎主臥室',en:'Windsor Sage Bedroom',furnished:true,img:'./assets/rooms/windsor-bedroom-furnished.webp?v=20261212-v80',desc:'100% 純手繪水彩主臥室：四柱床、石砌壁爐、海景拱窗、波斯地毯與睡覺小貓融為一體，也可隨心再添購桌飾與小物！',spots:{sleep:[38,63],novels:[82,42],listening:[20,44],diary:[61,60],review:[74,72]}},
  manor:{name:'🛋 溫莎雙窗客廳',en:'Windsor Green Salon',furnished:true,img:'./assets/rooms/windsor-salon-furnished.webp?v=20261212-v78',desc:'精裝水彩客廳：墨綠絲絨沙發、雕花茶几、英式茶具、古典鋼琴與雙拱窗日光，與朋友住宅同級精緻度！',spots:{sleep:[16,56],novels:[24,34],diary:[49,60],listening:[76,36],review:[83,58]}},
  study:{name:'📚 象牙私人書房',en:'Windsor Ivory Study',furnished:true,img:'./assets/rooms/windsor-study-furnished.webp?v=20261212-v78',desc:'精裝水彩書房（沒有床！）：雙座橡木書牆、古典寫字桌、閱讀檯燈與窗邊綠植，專心讀書寫筆記。',spots:{novels:[34,42],diary:[52,62],review:[69,44],listening:[82,56],sleep:[18,46]}},
  breakfast:{name:'☕ 溫莎晨光餐廳',en:'Windsor Breakfast Room',furnished:true,img:'./assets/rooms/windsor-breakfast-room.webp?v=20261212-v78',desc:'精裝英式晨光餐廳：木桌吐司茶壺、窗邊軟墊座與青花瓷餐櫃，清晨喝茶複習最療癒！',spots:{review:[48,54],listening:[74,48],diary:[24,58],novels:[37,32],sleep:[84,62]}},
@@ -349,7 +350,7 @@ const CAREER_TASKS={
 function careerProgress(s,place){const days=Object.entries(s.jobs).filter(([k,v])=>k.endsWith(':'+place)&&v?.done).length;return {days,rank:days>=10?'Senior':days>=4?'Experienced':days>=1?'Junior':'Trainee',bonus:days>=10?8:days>=4?4:0};}
 function shiftTasks(s,place){const list=CAREER_TASKS[place];if(!list)return [];const start=(s.day-1)%list.length;return [0,1,2].map(i=>list[(start+i)%list.length]);}
 export function islandState(log=studioLog()){
- const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);const mappedTheme=s.roomTheme==='cottage'?'study':s.roomTheme;return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:180,mood:s.mood||'curious',roomTheme:ROOM_THEMES[mappedTheme]?mappedTheme:'studio',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},homeActivities:s.homeActivities||{},guestOffers:s.guestOffers||{},outfit:['casual','school','camp','evening','coat'].includes(s.outfit)?s.outfit:'casual',choices:s.choices||{},followChoices:s.followChoices||{},visited:s.visited||{},jobs:s.jobs||{},items:[...new Set([...(Array.isArray(s.items)?s.items:[]),...starterItems])],decor:s.decor&&typeof s.decor==='object'?s.decor:{},roomDecor:s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{},dailyEp:s.dailyEp&&typeof s.dailyEp==='object'?s.dailyEp:{},furnCat:typeof s.furnCat==='string'?s.furnCat:'all',friendRooms:s.friendRooms?.Cassian==='bedroom' && !s.nottRoomsUpdated?{...s.friendRooms,Cassian:'cassian-bedroom'}:(s.friendRooms&&typeof s.friendRooms==='object'?s.friendRooms:{}),nottRoomsUpdated:true,friendGifts:s.friendGifts&&typeof s.friendGifts==='object'?s.friendGifts:{},friendEvents:s.friendEvents&&typeof s.friendEvents==='object'?s.friendEvents:{},friendVisits:s.friendVisits&&typeof s.friendVisits==='object'?s.friendVisits:{},friendActiveSpot:s.friendActiveSpot&&typeof s.friendActiveSpot==='object'?s.friendActiveSpot:{},friendGatherings:s.friendGatherings&&typeof s.friendGatherings==='object'?s.friendGatherings:{},friendOpenDoor:s.friendOpenDoor&&typeof s.friendOpenDoor==='object'?s.friendOpenDoor:{},catName:typeof s.catName==='string'?s.catName:'',freddyClean:Boolean(s.freddyClean),freddyTidyRewarded:Boolean(s.freddyTidyRewarded),journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
+ const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);const mappedTheme=s.roomTheme==='cottage'?'study':s.roomTheme;return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:180,mood:s.mood||'curious',roomTheme:ROOM_THEMES[mappedTheme]?mappedTheme:'studio',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},homeActivities:s.homeActivities||{},guestOffers:s.guestOffers||{},outfit:['casual','school','camp','evening','coat'].includes(s.outfit)?s.outfit:'casual',choices:s.choices||{},followChoices:s.followChoices||{},visited:s.visited||{},jobs:s.jobs||{},items:[...new Set([...(Array.isArray(s.items)?s.items:[]),...starterItems])],decor:s.decor&&typeof s.decor==='object'?s.decor:{},roomDecor:s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{},dailyEp:s.dailyEp&&typeof s.dailyEp==='object'?s.dailyEp:{},furnCat:typeof s.furnCat==='string'?s.furnCat:'all',friendRooms:s.friendRooms?.Cassian==='bedroom' && !s.nottRoomsUpdated?{...s.friendRooms,Cassian:'cassian-bedroom'}:(s.friendRooms&&typeof s.friendRooms==='object'?s.friendRooms:{}),nottRoomsUpdated:true,friendGifts:s.friendGifts&&typeof s.friendGifts==='object'?s.friendGifts:{},friendEvents:s.friendEvents&&typeof s.friendEvents==='object'?s.friendEvents:{},friendVisits:s.friendVisits&&typeof s.friendVisits==='object'?s.friendVisits:{},friendActiveSpot:s.friendActiveSpot&&typeof s.friendActiveSpot==='object'?s.friendActiveSpot:{},friendGatherings:s.friendGatherings&&typeof s.friendGatherings==='object'?s.friendGatherings:{},friendOpenDoor:s.friendOpenDoor&&typeof s.friendOpenDoor==='object'?s.friendOpenDoor:{},igLikes:s.igLikes&&typeof s.igLikes==='object'?s.igLikes:{},igReplies:s.igReplies&&typeof s.igReplies==='object'?s.igReplies:{},threadLikes:s.threadLikes&&typeof s.threadLikes==='object'?s.threadLikes:{},threadReplies:s.threadReplies&&typeof s.threadReplies==='object'?s.threadReplies:{},gmailRead:s.gmailRead&&typeof s.gmailRead==='object'?s.gmailRead:{},phonePhotos:Array.isArray(s.phonePhotos)?s.phonePhotos.slice(-24):[],musicTrack:typeof s.musicTrack==='string'&&MUSIC_TRACKS.some(t=>t.id===s.musicTrack)?s.musicTrack:'clair-de-lune',catName:typeof s.catName==='string'?s.catName:'',freddyClean:Boolean(s.freddyClean),freddyTidyRewarded:Boolean(s.freddyTidyRewarded),journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
 }
 const put=(s,save)=>save(KEY,s);
 const dk=s=>String(s.day)+':';
@@ -621,6 +622,51 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  push(s,'邀請 '+host+' 到溫莎小屋作客');
  freezeInbox(s);return put(s,save)?{ok:true,enterHome:true,message:'🏡 已邀請 '+host+' 一起回到溫莎小屋作客！'}:false;
  }
+ else if(action==='ig-like'){
+ const post=IG_POSTS.find(x=>x.id===value);if(!post)return false;
+ const liked=!s.igLikes[value];s.igLikes={...s.igLikes,[value]:liked};
+ message=liked?'♥ 已對 @'+post.author+' 的 IG 貼文按讚！':'已收回按讚';
+ }
+ else if(action==='ig-reply'){
+ const [id,raw]=String(value).split('|'),idx=Number(raw),post=IG_POSTS.find(x=>x.id===id);
+ if(!post||!Number.isInteger(idx)||!post.replies[idx]||Object.hasOwn(s.igReplies,id))return false;
+ s.igReplies={...s.igReplies,[id]:idx};
+ s.relations[post.author]=(s.relations[post.author]||0)+1;
+ const d=s.social[post.author]||{};s.social={...s.social,[post.author]:{...d,rapport:(Number(d.rapport)||0)+1}};
+ push(s,'在 IG 留言給 '+post.author);
+ message='💬 已回覆 '+post.author+' 的 IG 貼文（日常互動 +1）！';
+ }
+ else if(action==='thread-like'){
+ const post=THREADS_POSTS.find(x=>x.id===value);if(!post)return false;
+ const liked=!s.threadLikes[value];s.threadLikes={...s.threadLikes,[value]:liked};
+ message=liked?'♥ 已按讚！':'已收回按讚';
+ }
+ else if(action==='thread-reply'){
+ const [id,raw]=String(value).split('|'),idx=Number(raw),post=THREADS_POSTS.find(x=>x.id===id);
+ if(!post||!Number.isInteger(idx)||!post.replies[idx]||Object.hasOwn(s.threadReplies,id))return false;
+ s.threadReplies={...s.threadReplies,[id]:idx};
+ s.relations[post.author]=(s.relations[post.author]||0)+1;
+ const d=s.social[post.author]||{};s.social={...s.social,[post.author]:{...d,rapport:(Number(d.rapport)||0)+1}};
+ push(s,'在 '+(post.platform==='x'?'X':'Threads')+' 回覆 '+post.author);
+ message='✨ 已回覆 '+post.author+'（日常互動 +1）！';
+ }
+ else if(action==='gmail-read'){
+ const mail=GMAIL_INBOX.find(x=>x.id===value);if(!mail)return false;
+ s.gmailRead={...s.gmailRead,[value]:true};
+ }
+ else if(action==='phone-snap'){
+ const [img,label]=String(value).split('|');if(!img)return false;
+ const notes=['Golden hour on English Island.','A quiet moment worth remembering.','Captured on Chloe’s iPhone 16.','Another lovely afternoon at Windsor.'];
+ const entry={img,label:label||'English Island',day:s.day,time:clockText(s.minute),note:notes[(s.phonePhotos.length)%notes.length]};
+ s.phonePhotos=[...s.phonePhotos.slice(-23),entry];
+ push(s,'用 iPhone 16 拍下「'+entry.label+'」');
+ message='📸 喀嚓！已存進 iPhone 16 相簿！';
+ }
+ else if(action==='phone-music'){
+ const track=MUSIC_TRACKS.find(t=>t.id===value);if(!track)return false;
+ s.musicTrack=track.id;
+ message='🎵 已切換曲目：'+track.title;
+ }
  else if(action==='ticket'){if(s.place!=='cinema'||!value||s.tickets[value])return false;s.tickets[value]=true;push(s,'收藏電影票根 '+value);}
  else return false;
  freezeInbox(s);return put(s,save)?{ok:true,message}:false;
@@ -861,7 +907,7 @@ export function renderIsland(store,ui={},log=studioLog()){
  const s=islandState(log),p=LOCS.find(x=>x.id===s.place),mode=ui.islandMode||'map',messages=deliveredMessages(s),unread=messages.filter(([key])=>!s.read[key]).length,here=Object.keys(P).filter(n=>npcLocation(n,s)===s.place),due=store.getDueWords().length;
  const timePanel=ui.islandClock?renderClockPanel(s,ui):'';
  const head='<section class="island-header card"><div class="island-profile">'+portrait('Chloe')+'<div><div class="eyebrow">ENGLISH ISLAND · DAILY LIFE</div><h1>Welcome home, Chloe.</h1><p>Day '+s.day+' · '+clockText(s.minute)+' · '+['早晨','下午','晚上'][s.slot]+' · £'+s.cash+'</p><div class="row" style="gap:10px;align-items:center"><span class="small muted">穿搭：'+e({casual:'日常便服',school:'學院制服',camp:'混血營服裝',evening:'晚間禮服',coat:'羊毛外套'}[s.outfit])+'</span><label class="small muted" style="gap:6px">心情 <select class="field" id="islandMood" style="padding:4px 8px;font-size:13px">'+['curious','relaxed','tired','excited'].map(x=>'<option '+(s.mood===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div></div></div>'
-  +'<div class="island-nav">'+b('data-island-mode="map"','島嶼地圖',mode==='map'?'primary':'')+b('data-island-mode="phone"','手機'+(unread?' ('+unread+')':''),mode==='phone'?'primary':'')+b('data-island-mode="diary"','日記',mode==='diary'?'primary':'')+b('data-island-mode="calendar"','行事曆',mode==='calendar'?'primary':'')+b('data-island-mode="homes"','拜訪朋友',mode==='homes'?'primary':'')+b('data-island-mode="career"','職業與薪資',mode==='career'?'primary':'')+b('data-daily-deck','今日詞卡'+(due?' ('+due+'待複習)':''))+b('data-entry="game"','冒險世界')+'</div>'
+  +'<div class="island-nav">'+b('data-island-mode="map"','島嶼地圖',mode==='map'?'primary':'')+b('data-island-mode="phone"','📱 iPhone 16'+(unread?' ('+unread+')':''),mode==='phone'?'primary':'')+b('data-island-mode="diary"','日記',mode==='diary'?'primary':'')+b('data-island-mode="calendar"','行事曆',mode==='calendar'?'primary':'')+b('data-island-mode="homes"','拜訪朋友',mode==='homes'?'primary':'')+b('data-island-mode="career"','職業與薪資',mode==='career'?'primary':'')+b('data-daily-deck','今日詞卡'+(due?' ('+due+'待複習)':''))+b('data-entry="game"','冒險世界')+'</div>'
   +timePanel
   +'<details class="island-controls-drawer" '+(ui.islandClock?'open':'')+'><summary>⚙ 時間調整、語言顯示與重設日常存檔（Day '+s.day+' · '+clockText(s.minute)+'）</summary><div class="mt-sm">'
   +'<div class="row">'+b('data-island-clock="open"','推進時間 '+clockText(s.minute))+b('data-island-clock="set"','手動調時')+b('data-island-action="day1"','↩ 調回 Day 1（只改時間）')+b('data-island-action="undo-time" '+(s.clockUndo.length?'':'disabled'),'↶ 復原時間')+'</div>'
@@ -875,10 +921,7 @@ export function renderIsland(store,ui={},log=studioLog()){
  if(mode==='bookshelves')return head+b('data-island-mode="map"','← 返回島嶼')+renderNovelShelves(ui);
  if(mode==='career')return head+'<section class="card"><h2>職業中心 · £'+s.cash+'</h2><p>挑選今天想工作的地點，不需要完成其他職業才可開始。</p>'+Object.entries(CAREER_ROLES).map(([id,role])=>{const p=careerProgress(s,id),r=s.jobs[dk(s)+id];return '<article class="card"><h3>'+e(role.name)+'</h3><p>'+e(role.role)+' · '+e(p.rank)+' · 完成 '+p.days+' 班 · '+(r?.done?'今日已完成':'今日可工作')+'</p><p>每班 £'+(role.pay+p.bonus)+'</p>'+b('data-island-action="go" data-island-value="'+id+'"','前往工作','primary')+'</article>';}).join('')+'</section>';
  if(mode==='phone'){
- if(ui.islandChat==='contacts'||String(ui.islandChat||'').startsWith('contact:'))return head+b('data-island-chat=""','← 手機主頁')+renderContacts(s,ui);
- if(String(ui.islandChat||'').startsWith('group'))return head+renderGroups(s,ui);
- const selected=findMessage(s,ui.islandChat);
- return head+'<section class="card island-phone"><div class="eyebrow">ISLAND MESSAGES</div><h2>手機訊息</h2>'+b('data-island-chat="contacts"','聯絡人 · '+Object.keys(P).length+' 位')+'<p class="small muted">朋友會在島嶼時間的不同時段傳來訊息；妳不必手動觸發。時間仍由妳決定。</p>'+(selected?b('data-island-chat=""','← 全部訊息')+conversation(selected.ev,s,'msg',selected):messages.map(([key,info])=>{const ev=EVENTS.find(x=>x.id===info.id);return '<button class="island-message" data-island-chat="'+e(key)+'">'+avatar(ev.n)+'<span><strong>'+e(ev.n)+(s.read[key]?'':' · 未讀')+'</strong><small>Day '+info.day+' · '+clockText(info.minute)+' · '+e(ev.t)+'</small></span><span>›</span></button>';}).join(''))+'</section>'+renderGroups(s,ui);
+  return head+renderIPhone16({store,s,ui,P,LOCS,EVENTS,deliveredMessages,findMessage,conversation,renderContacts,renderGroups,npcLocation,portrait,avatar,npc,translation,clockText,b,ROOM_THEMES,RESIDENCES});
  }
  if(mode==='diary')return head+'<section class="card"><h2>我的島嶼日記</h2><p>今日到期詞彙 '+due+' · 已收藏 '+s.items.length+' 件家具 · 電影票根 '+Object.keys(s.tickets).length+' 張</p>'+b('data-entry="analytics"','完整學習分析')+b('data-entry="data"','資料與備份')+'<h3>今日回憶</h3>'+s.journal.filter(x=>x.day===s.day).map(x=>'<p>'+e((Number.isInteger(x.minute)?clockText(x.minute):['早晨','下午','晚上'][x.slot])+' · '+x.text)+'</p>').join('')+'<details><summary>過往日記</summary>'+s.journal.filter(x=>x.day!==s.day).slice().reverse().map(x=>'<p>Day '+x.day+' · '+e(x.text)+'</p>').join('')+'</details><h3>朋友關係</h3><p class="small muted">Day 1 是生活故事的起點，不是初次相識。關係背景始終保留；互動數值僅紀錄本次生活中的新增互動。</p><div class="island-people">'+Object.keys(P).map(n=>npc(n,s)).join('')+'</div></section>';
  let actions='';

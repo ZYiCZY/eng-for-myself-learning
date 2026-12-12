@@ -16,7 +16,11 @@ const data = {
   'EXP-EP05': ['THE INTERVIEW', '神祕影片背後的聲音需要重新驗證。', './assets/posters/the-experiment.webp'],
   'STORY-003': ['THE JOB INTERVIEW', '雨天面試，一把不合作的雨傘。', './assets/posters/everyday-stories.webp'],
   'BRIT-001': ['A CUPPA', '壞掉的熱水壺、四十條茶巾與英式幽默。', './assets/covers/story-001.webp'],
-  'STORY-002': ['THE MISSED TRAIN', '一次週末旅行變成一連串需要英文求助的意外。', './assets/covers/story-002.webp']
+  'STORY-002': ['THE MISSED TRAIN', '一次週末旅行變成一連串需要英文求助的意外。', './assets/covers/story-002.webp'],
+  'FILM-01': ['FEATURE FILM · COMPLETE', '維多利亞車站雨夜拿錯的一把英式長傘，竟藏著一封改變人生的回信（單部完結）。', './assets/covers/story-002.webp'],
+  'FILM-02': ['FEATURE FILM · COMPLETE', '布萊頓海邊碼頭末班車前兩小時，久別重逢的兩人重新解開十年前的誤會（單部完結）。', './assets/rooms/friends/percy-terrace.webp'],
+  'CROWN-EP01': ['BAKER STREET & BEYOND · S1E01', '倫敦古書店拍賣會驚現偽造首版初印本，偵探系英式新劇正式開播！', './assets/rooms/friends/hermione-study.webp'],
+  'HARBOUR-EP01': ['PACIFIC DAYLIGHT · S1E01', '美國西岸小鎮深夜廣播突然播放三十年未解密碼，美式懸疑新劇第一集！', './assets/rooms/friends/riven-living.webp']
 };
 
 export function getEpisodeCover(episode) {

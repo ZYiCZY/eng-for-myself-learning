@@ -1,5 +1,5 @@
 // Verified verbatim built-in curriculum lessons from user-provided JSON files
-export const SEED_VERSION = '2026-12-12-pack29';
+export const SEED_VERSION = '2026-12-12-v80';
 export const EP01_RAW = {
   "id": "ep01",
   "series": "THE ROYAL DELUSION",
@@ -17532,6 +17532,771 @@ export const SEED_LESSONS = [
       ],
       "answer": 1,
       "explain": "official scrutiny = 官方嚴密審查。"
+    }
+  ]
+}
+,
+{
+  "id": "film-001",
+  "episode": "FILM-01",
+  "series": "FEATURE FILMS｜單部完結電影",
+  "kind": "cinema",
+  "title": "The Umbrella at Victoria Station",
+  "zhTitle": "維多利亞車站的傘（單部完結電影）",
+  "level": "B2",
+  "tags": [
+    "電影",
+    "單部完結",
+    "英式英文",
+    "IELTS"
+  ],
+  "summary": "一部完整結局的倫敦雨夜小品電影：Clara 在維多利亞車站拿錯一把古董傘，意外發現藏在傘柄裡的手繪建築藍圖，展開一場趕在愛丁堡末班車前歸還失物的浪漫解謎之旅。",
+  "article": "Rain hammered against the glass roof of Victoria Station as Clara sprinted toward Platform 12, clutching her grandfather's walnut-handled umbrella. At the ticket barrier she collided gently with a tall man in a charcoal overcoat; both umbrellas clattered onto the wet tiles. With two minutes to spare, they exchanged hasty apologies, scooped up what they assumed were their own handles, and vanished into opposite crowds.\n\nTen minutes later, aboard the rattling District Line, Clara noticed a tiny silver compass inlaid beneath the curved handle—certainly not her grandfather's. Twisting the brass cap out of sheer curiosity, she slid out a tightly rolled strip of tracing paper: a hand-drawn architectural elevation of a glass conservatory, stamped 'Final Submission — 21:00, Edinburgh Sleeper' and signed 'J. Ashford'.\n\nInstead of heading home, Clara stepped off at Westminster and hurried along the rain-slicked Embankment toward the studio address scribbled in the margin. When she arrived breathless at the lit Georgian townhouse, Julian Ashford was frantically emptying coat stands with her grandfather's umbrella propped against his desk. Seeing the rolled blueprint dry and intact, his composure melted into genuine astonishment.\n\nThey walked back to Victoria together under a single shared umbrella, trading dry London humour as the rain softened to mist. Before boarding the Edinburgh sleeper, Julian folded a quick sketch of the station clock onto the back of a café receipt and pressed it into her hand. 'Next time it rains in London,' he promised, 'check the handle first.' The train slid quietly out into the night, and Clara walked home smiling, both umbrellas—and one unexpected chapter—neatly resolved.",
+  "words": [
+    {
+      "word": "collide",
+      "pos": "v.",
+      "en": "to hit someone or something accidentally while moving",
+      "zh": "碰撞；相撞",
+      "coll": "collide with",
+      "example": "At the ticket barrier she collided gently with a tall man in a charcoal overcoat."
+    },
+    {
+      "word": "hasty",
+      "pos": "adj.",
+      "en": "done too quickly without enough thought or care",
+      "zh": "倉促的；匆忙的",
+      "coll": "hasty apology",
+      "example": "They exchanged hasty apologies and vanished into opposite crowds."
+    },
+    {
+      "word": "curiosity",
+      "pos": "n.",
+      "en": "a strong desire to know or learn something",
+      "zh": "好奇心",
+      "coll": "out of sheer curiosity",
+      "example": "Twisting the brass cap out of sheer curiosity, she slid out a rolled strip of paper."
+    },
+    {
+      "word": "intact",
+      "pos": "adj.",
+      "en": "complete and not damaged",
+      "zh": "完好無損的",
+      "coll": "remain intact",
+      "example": "Seeing the rolled blueprint dry and intact, his composure melted into astonishment."
+    },
+    {
+      "word": "astonishment",
+      "pos": "n.",
+      "en": "a feeling of very great surprise",
+      "zh": "驚訝；詫異",
+      "coll": "genuine astonishment",
+      "example": "His composure melted into genuine astonishment."
+    },
+    {
+      "word": "frantically",
+      "pos": "adv.",
+      "en": "in an anxious, hurried, and panicking way",
+      "zh": "焦急慌忙地",
+      "coll": "search frantically",
+      "example": "Julian was frantically emptying coat stands when she arrived."
+    },
+    {
+      "word": "margin",
+      "pos": "n.",
+      "en": "the empty space around the edge of a printed or written page",
+      "zh": "頁邊空白",
+      "coll": "scribbled in the margin",
+      "example": "She hurried toward the studio address scribbled in the margin."
+    },
+    {
+      "word": "resolve",
+      "pos": "v.",
+      "en": "to settle or bring a problem or story to a clear end",
+      "zh": "解決；圓滿收尾",
+      "coll": "neatly resolved",
+      "example": "Both umbrellas—and one unexpected chapter—were neatly resolved."
+    }
+  ],
+  "phrases": [
+    {
+      "phrase": "with two minutes to spare",
+      "zh": "只剩兩分鐘餘裕",
+      "example": "With two minutes to spare, they exchanged hasty apologies."
+    },
+    {
+      "phrase": "out of sheer curiosity",
+      "zh": "純粹出於好奇",
+      "example": "She twisted the brass cap out of sheer curiosity."
+    },
+    {
+      "phrase": "melt into",
+      "zh": "逐漸融化／轉變為（某種情緒）",
+      "example": "His composure melted into genuine astonishment."
+    },
+    {
+      "phrase": "trade dry humour",
+      "zh": "互相拋接英式冷幽默",
+      "example": "They walked back to Victoria trading dry London humour."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Participle Clause for Simultaneous Action（現在分詞構句表伴隨動作）",
+      "rule": "V-ing ..., S + V 表示兩個同時發生或緊接發生的動作。",
+      "example": "Twisting the brass cap out of sheer curiosity, she slid out a tightly rolled strip of tracing paper.",
+      "note": "讓敘事畫面感更流暢，電影小說與雅思寫作都常用。"
+    },
+    {
+      "title": "Parenthetical Em-Dash（破折號插入補充說明）",
+      "rule": "使用 — ... — 在句中自然插入反差或情感註解。",
+      "example": "Both umbrellas—and one unexpected chapter—were neatly resolved.",
+      "note": "適合營造電影旁白的餘韻與節奏。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "閱讀",
+      "word": "",
+      "q": "How did Clara realise she had taken the wrong umbrella?",
+      "options": [
+        "It was broken in the rain.",
+        "She noticed a tiny silver compass inlaid beneath the handle.",
+        "Julian called her phone immediately.",
+        "The fabric was bright red."
+      ],
+      "answer": 1,
+      "explain": "她在車上發現傘柄下方鑲著一只小銀羅盤，確認不是祖父的傘。"
+    },
+    {
+      "id": "q2",
+      "type": "詞彙",
+      "word": "intact",
+      "q": "Fortunately, the architectural blueprint stayed dry and ____ inside the handle.",
+      "options": [
+        "hasty",
+        "intact",
+        "frantic",
+        "ambiguous"
+      ],
+      "answer": 1,
+      "explain": "intact = 完好無損的。"
+    },
+    {
+      "id": "q3",
+      "type": "片語",
+      "word": "",
+      "q": "She opened the hidden brass cap ____ sheer curiosity.",
+      "options": [
+        "out of",
+        "in spite",
+        "over to",
+        "apart from"
+      ],
+      "answer": 0,
+      "explain": "out of sheer curiosity = 純粹出於好奇。"
+    },
+    {
+      "id": "q4",
+      "type": "詞彙",
+      "word": "frantically",
+      "q": "When Clara arrived, Julian was ____ searching his studio for the missing blueprint.",
+      "options": [
+        "calmly",
+        "frantically",
+        "intactly",
+        "barely"
+      ],
+      "answer": 1,
+      "explain": "frantically = 焦急慌忙地。"
+    },
+    {
+      "id": "q5",
+      "type": "閱讀",
+      "word": "",
+      "q": "How does the film end?",
+      "options": [
+        "Julian misses his train to Edinburgh.",
+        "Clara keeps the blueprint as a souvenir.",
+        "Julian returns her umbrella, gives her a sketch, and boards his train.",
+        "They argue over who dropped the umbrella."
+      ],
+      "answer": 2,
+      "explain": "兩人互換回雨傘並同行回車站，Julian 留下車站時鐘素描後順利搭上夜車，單部電影完整收尾。"
+    }
+  ]
+},
+{
+  "id": "film-002",
+  "episode": "FILM-02",
+  "series": "FEATURE FILMS｜單部完結電影",
+  "kind": "cinema",
+  "title": "Last Train from Brighton Pier",
+  "zhTitle": "布萊頓碼頭末班車（單部完結電影）",
+  "level": "B2",
+  "tags": [
+    "電影",
+    "單部完結",
+    "日常",
+    "英式英文"
+  ],
+  "summary": "一部完整完結的海岸溫情電影：多年未見的兩位童年好友在布萊頓碼頭的舊物拍賣會重逢，為了搶標已故航海導師留下的黃銅望遠鏡互相抬價，最後在海風與末班車上解開多年心結。",
+  "article": "Salt spray drifted over Brighton Pier as the estate auctioneer lifted Lot 44: a dented brass maritime telescope. From the back row, Hannah raised her paddle briskly—only to freeze when a familiar voice across the aisle immediately outbid her by fifty pounds. It was Sam, her childhood sailing partner, whom she had not spoken to since their stubborn argument four summers ago.\n\nNeither was willing to concede. The bidding escalated rapidly from ninety pounds to two hundred and forty, drawing amused murmurs from the seaside crowd. When the gavel finally slammed down in Hannah's favour, she felt an unexpected pang of guilt rather than triumph.\n\nOutside on the windswept boardwalk, Sam caught up with her carrying two paper cones of hot chips. 'Before you gloat,' he said with a crooked grin, 'I only wanted to bid so I could mail it to your flat in London. Captain Ellis always said you were the better navigator.' Hannah stared at the brass tube in her hands, suddenly realising how foolish their four-year silence had been.\n\nThey split the chips on a timber bench overlooking the darkening Channel, laughing at old misadventures until the station bell warned of the last train to Victoria. As the carriage rattled inland, Hannah unscrewed the spare lens cap and handed it to Sam. 'Shared custody,' she announced. 'You bring the lens cap next summer, and I'll bring the telescope.'",
+  "words": [
+    {
+      "word": "outbid",
+      "pos": "v.",
+      "en": "to offer more money than someone else at an auction",
+      "zh": "出價高於；競標勝過",
+      "coll": "outbid someone by",
+      "example": "A familiar voice across the aisle immediately outbid her by fifty pounds."
+    },
+    {
+      "word": "concede",
+      "pos": "v.",
+      "en": "to admit defeat or reluctantly allow something",
+      "zh": "讓步；承認失敗",
+      "coll": "refuse to concede",
+      "example": "Neither was willing to concede as the bidding escalated."
+    },
+    {
+      "word": "escalate",
+      "pos": "v.",
+      "en": "to become greater, more intense, or more serious rapidly",
+      "zh": "迅速升級；攀升",
+      "coll": "escalate rapidly",
+      "example": "The bidding escalated rapidly from ninety pounds to two hundred and forty."
+    },
+    {
+      "word": "triumph",
+      "pos": "n.",
+      "en": "a great victory or feeling of success",
+      "zh": "勝利；得意感",
+      "coll": "a pang of guilt rather than triumph",
+      "example": "She felt an unexpected pang of guilt rather than triumph."
+    },
+    {
+      "word": "gloat",
+      "pos": "v.",
+      "en": "to show selfish delight over your own success or someone else's misfortune",
+      "zh": "沾沾自喜；幸災樂禍",
+      "coll": "before you gloat",
+      "example": "Before you gloat, I only wanted to bid so I could mail it to your flat."
+    },
+    {
+      "word": "navigator",
+      "pos": "n.",
+      "en": "a person who directs the route of a ship or aircraft",
+      "zh": "領航員；航海者",
+      "coll": "the better navigator",
+      "example": "Captain Ellis always said you were the better navigator."
+    },
+    {
+      "word": "misadventure",
+      "pos": "n.",
+      "en": "an unfortunate or amusing minor mishap",
+      "zh": "小倒楣事；曲折趣事",
+      "coll": "old misadventures",
+      "example": "They sat laughing at old misadventures until the station bell rang."
+    },
+    {
+      "word": "custody",
+      "pos": "n.",
+      "en": "the protective care or ownership of someone or something",
+      "zh": "保管權；共同持有",
+      "coll": "shared custody",
+      "example": "Shared custody, she announced, handing him the spare lens cap."
+    }
+  ],
+  "phrases": [
+    {
+      "phrase": "in someone's favour",
+      "zh": "對某人有利／由某人得標",
+      "example": "The gavel finally slammed down in Hannah's favour."
+    },
+    {
+      "phrase": "a pang of guilt",
+      "zh": "一陣內疚感",
+      "example": "She felt an unexpected pang of guilt rather than triumph."
+    },
+    {
+      "phrase": "catch up with",
+      "zh": "追上；敘舊",
+      "example": "Sam caught up with her carrying two paper cones of hot chips."
+    },
+    {
+      "phrase": "shared custody",
+      "zh": "共同保管（這裡是幽默比喻）",
+      "example": "Shared custody: you keep the lens cap and I'll keep the telescope."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "only to + V（不料卻…；意外轉折）",
+      "rule": "主句 + only to + 原形動詞，表示緊接著發生令人意外的結果。",
+      "example": "Hannah raised her paddle briskly—only to freeze when a familiar voice outbid her.",
+      "note": "寫故事與戲劇轉折時非常道地的高分句型。"
+    },
+    {
+      "title": "neither + be willing to（兩者都不願…）",
+      "rule": "neither 指「兩者皆非」，接單數動詞。",
+      "example": "Neither was willing to concede.",
+      "note": "簡潔有力地描寫雙方僵持。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "閱讀",
+      "word": "",
+      "q": "Why had Sam been bidding against Hannah at the auction?",
+      "options": [
+        "He wanted to sell the telescope for profit.",
+        "He planned to win it and mail it to Hannah.",
+        "He didn't recognise her across the room.",
+        "He wanted to annoy the auctioneer."
+      ],
+      "answer": 1,
+      "explain": "Sam 其實打算標下來寄給 Hannah，因為船長說過她是更好的領航員。"
+    },
+    {
+      "id": "q2",
+      "type": "詞彙",
+      "word": "escalate",
+      "q": "The price began to ____ quickly once both friends kept raising their paddles.",
+      "options": [
+        "concede",
+        "escalate",
+        "unscrew",
+        "drift"
+      ],
+      "answer": 1,
+      "explain": "escalate = 迅速攀升、升級。"
+    },
+    {
+      "id": "q3",
+      "type": "詞彙",
+      "word": "gloat",
+      "q": "Sam joked, 'Before you ____, let me tell you why I was bidding.'",
+      "options": [
+        "gloat",
+        "navigate",
+        "outbid",
+        "rattle"
+      ],
+      "answer": 0,
+      "explain": "gloat = 沾沾自喜、得意洋洋。"
+    },
+    {
+      "id": "q4",
+      "type": "文法",
+      "word": "",
+      "q": "She reached the pier early, ____ discover that the auction had already started.",
+      "options": [
+        "only to",
+        "for to",
+        "only by",
+        "so that"
+      ],
+      "answer": 0,
+      "explain": "only to + V 表示出乎意料的結果轉折。"
+    },
+    {
+      "id": "q5",
+      "type": "閱讀",
+      "word": "",
+      "q": "What does Hannah give Sam on the train back to London?",
+      "options": [
+        "The auction paddle",
+        "The spare lens cap as a promise to meet again",
+        "Her train ticket",
+        "A map of Brighton"
+      ],
+      "answer": 1,
+      "explain": "她把備用鏡頭蓋交給 Sam，笑稱「共同保管」，約定明年夏天再見。"
+    }
+  ]
+},
+{
+  "id": "crown-ep01",
+  "episode": "CROWN-EP01",
+  "series": "BAKER STREET & BEYOND｜英倫懸疑影集",
+  "kind": "cinema",
+  "title": "S1E01 · The Forged First Edition",
+  "zhTitle": "貝克街暗影 S1E01：偽造初版書",
+  "level": "B2–C1",
+  "tags": [
+    "影集",
+    "懸疑",
+    "英式英文",
+    "IELTS",
+    "TOEIC"
+  ],
+  "summary": "全新英倫懸疑影集第一季首播！古籍修復師 Eleanor 在梅費爾拍賣晚宴上，發現一本喊價九萬英鎊的福爾摩斯初版書藏著不該存在的現代墨水痕跡，而原書主人在當晚神秘失聯。",
+  "article": "Under the crystal chandeliers of Mayfair's oldest auction house, rare-book restorer Eleanor Vance leaned closer to Display Case Three. The star item—an allegedly pristine 1892 first edition of 'The Adventures of Sherlock Holmes'—had already attracted an opening reserve of ninety thousand pounds.\n\nSomething in the margin, however, refused to settle her nerves. Through her pocket loupe, Eleanor detected a faint cobalt sheen along the binding thread: a synthetic pigment not manufactured until 1954. Someone had not merely repaired the volume; they had fabricated its provenance from cover to cover.\n\nBefore she could alert the curator, a suave collector named Alistair Finch stepped beside her, swirling a glass of champagne. 'Magnificent craftsmanship, isn't it, Miss Vance?' he murmured smoothly. 'Though I do find that people who scrutinise margins too closely tend to ruin pleasant evenings.'\n\nWhen Eleanor returned to her Marylebone workshop at midnight, a wax-sealed envelope lay slipped beneath her door. Inside was a single torn page from a genuinely 1892 edition—and a typed line reading: 'Look behind the plate on page 147 before tomorrow's gavel falls.' Episode One ended with Eleanor switching on her desk lamp, realising the forged book was only the decoy.",
+  "words": [
+    {
+      "word": "allegedly",
+      "pos": "adv.",
+      "en": "said to be true without firm proof yet",
+      "zh": "據稱；號稱",
+      "coll": "allegedly pristine",
+      "example": "The allegedly pristine 1892 first edition had already attracted a high reserve."
+    },
+    {
+      "word": "pristine",
+      "pos": "adj.",
+      "en": "in its original clean, perfect condition",
+      "zh": "簇新完好的；原始無瑕的",
+      "coll": "pristine condition",
+      "example": "The catalogue described the book as being in pristine condition."
+    },
+    {
+      "word": "synthetic",
+      "pos": "adj.",
+      "en": "made artificially by chemical processes rather than naturally",
+      "zh": "人造的；合成的",
+      "coll": "synthetic pigment",
+      "example": "She detected a synthetic pigment not manufactured until 1954."
+    },
+    {
+      "word": "provenance",
+      "pos": "n.",
+      "en": "the documented history of ownership and origin of an artwork or book",
+      "zh": "出處來源；流傳紀錄",
+      "coll": "fabricate its provenance",
+      "example": "They had fabricated its provenance from cover to cover."
+    },
+    {
+      "word": "suave",
+      "pos": "adj.",
+      "en": "charming, confident, and polished in manner (sometimes suspiciously so)",
+      "zh": "老練圓滑的；溫文爾雅的",
+      "coll": "a suave collector",
+      "example": "A suave collector stepped beside her, swirling a glass of champagne."
+    },
+    {
+      "word": "scrutinise",
+      "pos": "v.",
+      "en": "to examine something very carefully and critically",
+      "zh": "仔細審視；細查",
+      "coll": "scrutinise closely",
+      "example": "People who scrutinise margins too closely tend to ruin pleasant evenings."
+    },
+    {
+      "word": "curator",
+      "pos": "n.",
+      "en": "a person in charge of a museum, gallery, or rare collection",
+      "zh": "策展人；館藏負責人",
+      "coll": "alert the curator",
+      "example": "Before she could alert the curator, Finch stepped beside her."
+    },
+    {
+      "word": "decoy",
+      "pos": "n.",
+      "en": "something used to distract attention away from the real target",
+      "zh": "誘餌；幌子",
+      "example": "Eleanor realised the forged book was only the decoy."
+    }
+  ],
+  "phrases": [
+    {
+      "phrase": "from cover to cover",
+      "zh": "從頭到尾（整本書）",
+      "example": "They had fabricated its provenance from cover to cover."
+    },
+    {
+      "phrase": "settle one's nerves",
+      "zh": "讓某人安心／平復緊張",
+      "example": "Something in the margin refused to settle her nerves."
+    },
+    {
+      "phrase": "tend to",
+      "zh": "往往會；傾向於",
+      "example": "People who scrutinise too closely tend to ruin pleasant evenings."
+    },
+    {
+      "phrase": "before the gavel falls",
+      "zh": "在拍賣落槌之前",
+      "example": "Look behind the plate before tomorrow's gavel falls."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Not merely ...; they had ...（不僅僅是…而是…）",
+      "rule": "not merely A; (but) B 用於強調程度更深的事實，常見於高階敘事與社論。",
+      "example": "Someone had not merely repaired the volume; they had fabricated its provenance.",
+      "note": "比 not only ... but also 更具英式書面精緻感。"
+    },
+    {
+      "title": "Past Perfect for Earlier Forgery（過去完成式標示先發生的動作）",
+      "rule": "在過去式主敘事中，用 had + p.p. 表示「早在這之前就已完成」。",
+      "example": "They had fabricated its provenance before the gala began.",
+      "note": "推理與案件時間線必備時態。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "閱讀",
+      "word": "",
+      "q": "What clue proved the 1892 edition on display was a forgery?",
+      "options": [
+        "The title was misspelled.",
+        "A synthetic pigment not invented until 1954 appeared on the thread.",
+        "Alistair Finch confessed immediately.",
+        "The cover was missing."
+      ],
+      "answer": 1,
+      "explain": "她用放大鏡發現裝訂線上出現 1954 年才問世的人造合成顏料。"
+    },
+    {
+      "id": "q2",
+      "type": "詞彙",
+      "word": "provenance",
+      "q": "Auction houses must verify the ____ of every rare manuscript before sale.",
+      "options": [
+        "decoy",
+        "provenance",
+        "chandelier",
+        "gavel"
+      ],
+      "answer": 1,
+      "explain": "provenance = 文物／古書的來源出處與流傳紀錄。"
+    },
+    {
+      "id": "q3",
+      "type": "詞彙",
+      "word": "scrutinise",
+      "q": "Finch subtly warned Eleanor not to ____ the book too closely.",
+      "options": [
+        "fabricate",
+        "scrutinise",
+        "swirl",
+        "concede"
+      ],
+      "answer": 1,
+      "explain": "scrutinise = 仔細檢查審視。"
+    },
+    {
+      "id": "q4",
+      "type": "詞彙",
+      "word": "decoy",
+      "q": "The mysterious note suggested that the forged book was merely a ____.",
+      "options": [
+        "curator",
+        "decoy",
+        "margin",
+        "pigment"
+      ],
+      "answer": 1,
+      "explain": "decoy = 幌子、誘餌。"
+    },
+    {
+      "id": "q5",
+      "type": "閱讀",
+      "word": "",
+      "q": "What does Eleanor find at her workshop at midnight?",
+      "options": [
+        "A cheque for ninety thousand pounds",
+        "A wax-sealed envelope containing a genuine 1892 page and a clue",
+        "A note from the police",
+        "Her missing loupe"
+      ],
+      "answer": 1,
+      "explain": "她在門縫下發現一封火漆信，裡面有一頁真正的 1892 年書頁與第 147 頁插畫背後的線索。"
+    }
+  ]
+},
+{
+  "id": "harbour-ep01",
+  "episode": "HARBOUR-EP01",
+  "series": "PACIFIC DAYLIGHT｜美式懸疑影集",
+  "kind": "cinema",
+  "title": "S1E01 · The Midnight Broadcast",
+  "zhTitle": "太平洋日光 S1E01：午夜廣播",
+  "level": "B2",
+  "tags": [
+    "影集",
+    "美式英文",
+    "懸疑",
+    "TOEFL"
+  ],
+  "summary": "全新美式口音海岸懸疑影集試播集！俄勒岡海濱電台的菜鳥製作人 Maya 深夜值班時，接到一通神祕聽眾來電——對方竟然一字不差唸出十二小時後才會發布的緊急警報！",
+  "article": "At 11:48 p.m., the studio of KPDL Coastal Radio smelled of burnt coffee and Pacific fog. Junior producer Maya Chen was double-checking tomorrow's shipping forecast when Line Two flickered amber—odd, because the overnight call-in desk was supposed to be disconnected.\n\nCurious, Maya punched the button and slid up the fader. 'You're on the air with KPDL—who's calling?' For three seconds there was only the rhythmic hiss of coastal static. Then a calm, unmistakable voice spoke: 'Write this down, Maya. At 11:15 tomorrow morning, the Cedar Point buoy will register a sudden barometric drop and Ferry Seven will lose rudder power. Tell Harbor Control to hold the crossing.'\n\nBefore Maya could ask how the caller knew her name, the line went dead. Checking the call log, she froze: the timestamp didn't show an external phone number at all—it showed an internal relay originating from the old lighthouse tower that had been decommissioned in 1998.\n\nAt 11:14 the next morning, Maya stood gripping the harbour railing beside reluctant Coast Guard officer Daniel Cruz. When the emergency siren split the fog sixty seconds later, Daniel slowly turned to stare at her crumpled notepad. 'Okay,' he breathed. 'You have my attention. What else did the voice say?'",
+  "words": [
+    {
+      "word": "forecast",
+      "pos": "n.",
+      "en": "a prediction of future weather or events based on data",
+      "zh": "預報；預測",
+      "coll": "shipping forecast",
+      "example": "Maya was double-checking tomorrow's shipping forecast."
+    },
+    {
+      "word": "flicker",
+      "pos": "v.",
+      "en": "to shine or flash unsteadily",
+      "zh": "閃爍；微弱跳動",
+      "coll": "flicker amber",
+      "example": "Line Two flickered amber even though the desk was disconnected."
+    },
+    {
+      "word": "static",
+      "pos": "n.",
+      "en": "crackling electrical noise on a radio or phone line",
+      "zh": "雜訊；靜電干擾聲",
+      "coll": "coastal static",
+      "example": "For three seconds there was only the rhythmic hiss of coastal static."
+    },
+    {
+      "word": "unmistakable",
+      "pos": "adj.",
+      "en": "clear and impossible to confuse with anything else",
+      "zh": "清楚無誤的；辨識度極高的",
+      "coll": "an unmistakable voice",
+      "example": "A calm, unmistakable voice spoke through the static."
+    },
+    {
+      "word": "register",
+      "pos": "v.",
+      "en": "to detect and record a measurement on an instrument",
+      "zh": "測得；顯示數值",
+      "coll": "register a sudden drop",
+      "example": "The buoy will register a sudden barometric drop."
+    },
+    {
+      "word": "originate",
+      "pos": "v.",
+      "en": "to come from or start at a particular place",
+      "zh": "源自；發自",
+      "coll": "originate from",
+      "example": "The relay originated from the old lighthouse tower."
+    },
+    {
+      "word": "decommission",
+      "pos": "v.",
+      "en": "to officially take equipment or a building out of service",
+      "zh": "停用；除役",
+      "coll": "decommissioned in 1998",
+      "example": "The lighthouse tower had been decommissioned in 1998."
+    },
+    {
+      "word": "crumpled",
+      "pos": "adj.",
+      "en": "crushed into untidy creases or wrinkles",
+      "zh": "皺巴巴的",
+      "coll": "crumpled notepad",
+      "example": "Daniel slowly turned to stare at her crumpled notepad."
+    }
+  ],
+  "phrases": [
+    {
+      "phrase": "on the air",
+      "zh": "正在廣播直播中",
+      "example": "You're on the air with KPDL—who's calling?"
+    },
+    {
+      "phrase": "go dead",
+      "zh": "（電話或線路）突然斷訊",
+      "example": "Before Maya could ask another question, the line went dead."
+    },
+    {
+      "phrase": "hold the crossing",
+      "zh": "暫緩渡輪航次",
+      "example": "Tell Harbor Control to hold the crossing."
+    },
+    {
+      "phrase": "have someone's attention",
+      "zh": "引起某人的高度注意",
+      "example": "Okay, you have my attention. What else did the voice say?"
+    }
+  ],
+  "grammar": [
+    {
+      "title": "be supposed to + V（照理應該…，暗指與預期相反）",
+      "rule": "was/were supposed to + 原形動詞，表示原本應該如此但實際上卻不是。",
+      "example": "The overnight call-in desk was supposed to be disconnected.",
+      "note": "美式影集口語與托福聽力高頻結構。"
+    },
+    {
+      "title": "Before S + could + V（還沒來得及…就…）",
+      "rule": "Before + 主詞 + could + 原形動詞，表達動作被打斷的緊湊節奏。",
+      "example": "Before Maya could ask how the caller knew her name, the line went dead.",
+      "note": "懸疑劇轉場超常用的句型。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "閱讀",
+      "word": "",
+      "q": "Why was Maya surprised when Line Two lit up at 11:48 p.m.?",
+      "options": [
+        "She had already gone home.",
+        "The overnight call-in desk was supposed to be disconnected.",
+        "The radio station was closed for holidays.",
+        "Daniel Cruz rarely called at night."
+      ],
+      "answer": 1,
+      "explain": "深夜扣應專線照理應該已經切斷，燈號卻突然閃起。"
+    },
+    {
+      "id": "q2",
+      "type": "詞彙",
+      "word": "decommission",
+      "q": "The mysterious relay came from a lighthouse tower that had been ____ in 1998.",
+      "options": [
+        "flickered",
+        "decommissioned",
+        "registered",
+        "crumpled"
+      ],
+      "answer": 1,
+      "explain": "decommission = 正式停用、除役。"
+    },
+    {
+      "id": "q3",
+      "type": "片語",
+      "word": "",
+      "q": "Before she could ask who was speaking, the phone line suddenly ____.",
+      "options": [
+        "went dead",
+        "went on the air",
+        "held the crossing",
+        "originated"
+      ],
+      "answer": 0,
+      "explain": "the line went dead = 電話線路突然斷掉。"
+    },
+    {
+      "id": "q4",
+      "type": "詞彙",
+      "word": "register",
+      "q": "The caller warned that the buoy would ____ a sudden barometric drop.",
+      "options": [
+        "gloat",
+        "register",
+        "concede",
+        "scrutinise"
+      ],
+      "answer": 1,
+      "explain": "register = （儀器）測得、顯示數值。"
+    },
+    {
+      "id": "q5",
+      "type": "閱讀",
+      "word": "",
+      "q": "What convinced Officer Daniel Cruz to take Maya seriously?",
+      "options": [
+        "He recognised the caller's voice.",
+        "The emergency siren went off right at 11:15 as predicted.",
+        "Maya showed him the old lighthouse keys.",
+        "The ferry company called him first."
+      ],
+      "answer": 1,
+      "explain": "隔天 11:15 緊急警報準時響起，讓原本半信半疑的 Daniel 立刻震驚改觀。"
     }
   ]
 }
