@@ -1,4 +1,4 @@
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio} from './human-audio.js?v=20261212-human1';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-human1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-v61';
 import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-human1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v61';
@@ -466,7 +466,7 @@ document.addEventListener('click', async e => {
 
   if(d.scenarioOpen){const u=getUnit(d.scenarioOpen);if(!u||u.view!==uiState.view)return;stopSpeaking();uiState.scenarioIds[u.view]=u.id;render();window.scrollTo(0,0);return;}
   if(d.scenarioExit!==undefined){uiState.examPanels[uiState.view]='scenarios';stopSpeaking();delete uiState.scenarioIds[uiState.view];render();window.scrollTo(0,0);return;}
-  if(d.scenarioPlay){const u=getUnit(d.scenarioPlay);if(u?.id!==uiState.scenarioIds[uiState.view]||!u.audio)return;const r=await speakText(u.audio,{accent:store.getProgress().settings.accent,rate:store.getProgress().settings.speechRate,hidden:true});if(!r.ok){showToast(r.error);return;}if(u.id!==uiState.scenarioIds[uiState.view])return;if(!notePlay(u.id))showToast('播放紀錄保存失敗');const draft=$('scenarioAnswerInput')?.value;render();if(draft!==undefined&&$('scenarioAnswerInput'))$('scenarioAnswerInput').value=draft;return;}
+  if(d.scenarioPlay){const u=getUnit(d.scenarioPlay);if(u?.id!==uiState.scenarioIds[uiState.view]||!u.audio)return;const r=await speakText(u.audio,{accent:getAccent(),rate:store.getProgress().settings.speechRate,hidden:true,onStarted:()=>{if(u.id!==uiState.scenarioIds[uiState.view])return;if(!notePlay(u.id))showToast('播放紀錄保存失敗');const draft=$('scenarioAnswerInput')?.value;render();if(draft!==undefined&&$('scenarioAnswerInput'))$('scenarioAnswerInput').value=draft;}});if(!r.ok)showToast(r.error);return;}
   if(d.scenarioAnswer!==undefined||d.scenarioFill!==undefined){if(d.scenarioId!==uiState.scenarioIds[uiState.view])return;const r=submitScenario(d.scenarioId,Number(d.scenarioIndex),d.scenarioFill!==undefined?$('scenarioAnswerInput')?.value:d.scenarioAnswer);if(!r){showToast('請先完成作答或確認本機儲存');return;}if(r==='practice-failed')showToast('任務已儲存，但練習紀錄保存失敗');stopSpeaking();render();requestAnimationFrame(()=>document.getElementById('scenarioQuestion')?.scrollIntoView({block:'start'}));return;}
   if(d.scenarioRestart){if(d.scenarioRestart!==uiState.scenarioIds[uiState.view])return;if(!window.confirm('重新挑戰？過去作答紀錄仍保留。'))return;if(!restartScenario(d.scenarioRestart))showToast('重設失敗');else{stopSpeaking();render();window.scrollTo(0,0);}return;}
   if(d.scenarioSave){if(d.scenarioSave!==uiState.scenarioIds[uiState.view])return;const checks=[...document.querySelectorAll('[data-scenario-check]:checked')].map(x=>Number(x.dataset.scenarioCheck)),reviewed=d.scenarioReviewed==='true';if(reviewed&&!($('scenarioDraft')?.value||'').trim()&&!checks.length){showToast('請先寫草稿或完成至少一項自評');return;}if(saveScenarioOutput(d.scenarioSave,$('scenarioDraft')?.value,checks,reviewed)){showToast(reviewed?'已標記自評':'草稿已保存');render();}else showToast('儲存失敗');return;}
@@ -540,7 +540,7 @@ document.addEventListener('click', async e => {
   if(['toeic','listening','recall','british','ielts','toefl'].includes(uiState.view)){
     const s=uiState.skillSessions[uiState.view],q=s?.items[s.index];
     if(d.skillExit!==undefined){if(s&&s.index<s.items.length&&!window.confirm('退出本輪？已提交的作答仍保留。'))return;stopSpeaking();delete uiState.skillSessions[uiState.view];render();return;}
-    if(d.skillPlay!==undefined&&q){const settings=store.getProgress().settings;const res=await speakText(q.transcript||q.expected,{accent:settings.accent,rate:s.audioRate||settings.speechRate,hidden:true});if(!res.ok)showToast(res.error);else if(uiState.skillSessions[uiState.view]===s&&s.items[s.index]===q){s.plays++;const label=$('skillPlays');if(label)label.textContent='本題成功開始播放：'+s.plays+' 次';}return;}
+    if(d.skillPlay!==undefined&&q){const settings=store.getProgress().settings;const res=await speakText(q.transcript||q.expected,{accent:getAccent(),rate:s.audioRate||settings.speechRate,hidden:true,onStarted:()=>{if(uiState.skillSessions[uiState.view]===s&&s.items[s.index]===q){s.plays++;const label=$('skillPlays');if(label)label.textContent='本題成功開始播放：'+s.plays+' 次';}}});if(!res.ok)showToast(res.error);return;}
     if(d.skillHint!==undefined&&q&&!s.result&&q.kind==='recall'){s.draft=$('skillInput')?.value||'';s.hint=true;render();return;}
     if((d.skillChoice!==undefined||d.skillSubmit!==undefined)&&q){
       const input=d.skillChoice!==undefined?Number(d.skillChoice):$('skillInput')?.value||'';
@@ -770,6 +770,7 @@ document.addEventListener('click', async e => {
       break;
     }
     case 'pronModel': {const s=store.getProgress().settings;const r=await speakText($('pronunciationText').value,{accent:s.accent,rate:s.speechRate});if(!r.ok)pronStatus(r.error);break;}
+    case 'pronCompare': {if(!pronBlob){pronStatus('請先錄音');break;}if(pronReference!==$('pronunciationText').value){pronStatus('目前文字與錄音文字不同，請恢復原文或重新錄音。');break;}$('pronPlayback').pause();const r=await playPronComparison(pronReference,pronBlob);if(!r.ok)pronStatus(r.error);break;}
     case 'pronSaveLocal': {if(!pronBlob){pronStatus('請先錄音');break;}try{await saveLocalAudio({text:pronReference||$('pronunciationText').value,accent:'unknown',speaker:'本人',credit:'本人錄製',license:'私人練習，不公開',kind:'personal',ownConfirmed:true,filename:pronBlob.type.includes('mp4')?'ecu-recording.m4a':'ecu-recording.webm'},pronBlob);pronStatus('已儲存在本機真人音訊庫，可播放、匯出或刪除。');}catch(err){pronStatus(err.message||'儲存失敗');}break;}
     case 'pronStart': if(pronBlob&&!window.confirm('重新錄製將取代目前音檔，確定嗎？'))break;await startPronRecording();break;
     case 'pronStop': stopPronRecording();break;
@@ -1261,7 +1262,7 @@ window.addEventListener('scroll', () => {
 
 if(location.hash==='#world-map'){uiState.view='game';uiState.guildTab='map';}else if(location.hash==='#human-audio')uiState.view='listening';
 render();
-bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast});
+bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
 window.addEventListener('hashchange',()=>{if(location.hash==='#world-map'){uiState.guildTab='map';uiState.expeditionOpen=false;navigate('game');}else if(location.hash==='#human-audio'){navigate('listening');}});
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));},1000);
 window.ecuAppReady=true;
