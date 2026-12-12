@@ -16,7 +16,7 @@ import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenar
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261212-cases1';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v60';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
-import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios2';
+import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-library5';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-human3';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-studios1';
 import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261212-studios2';
@@ -44,7 +44,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-sims1';
+} from './renderers.js?v=20261212-library5';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -158,7 +158,7 @@ function readReaderPanels(){try{return JSON.parse(localStorage.getItem('ecu_read
 function closeDrawer() {window.ecuSetDrawer?.(false);}
 
 function navigate(view) {
-  if(uiState.view!==view){stopSpeaking();if(uiState.view==='studio')uiState.studioTimer=null;if(['british','ielts','toefl'].includes(uiState.view))uiState.outputId=null;}
+  if(uiState.view!==view){clearReaderSelection();stopSpeaking();if(uiState.view==='studio')uiState.studioTimer=null;if(['british','ielts','toefl'].includes(uiState.view))uiState.outputId=null;}
   uiState.view = view;
   if(view==='novels')void prepareBuiltInDictionary();
   const suffix=['cinema','press'].includes(view)&&uiState.readingId?'/'+encodeURIComponent(uiState.readingId):'';
@@ -626,7 +626,7 @@ document.addEventListener('click', async e => {
   if (d.missionSave) {const output=$('missionOutput')?.value||'';showToast(saveMissionLog(d.missionSave,{output})?'已儲存英文輸出筆記':'儲存失敗');return;}
   if(d.act==='installBilingual'){await startDictionaryInstall();return;}
   if(d.act==='openGlobalDictionary'){
-    closeDrawer();const m=$('novelModal');m.innerHTML='<div class="row between"><h2>The Lexicon · 全站字典</h2><button class="modal-close" data-act="closeNovelModal" aria-label="關閉">×</button></div><p class="small muted">不用離開目前課程。輸入單字或片語即可查詢。</p><div class="row"><input id="globalDictQuery" class="field" type="search" placeholder="英文單字 / 片語" style="flex:1;min-width:120px"><button class="btn primary" data-act="globalDictSearch">查詢</button></div><div id="globalDictResult" class="mt-md" aria-live="polite"></div>';if(!m.open)m.showModal();$('globalDictQuery')?.focus();return;
+    closeDrawer();const m=$('novelModal');m.innerHTML='<div class="row between"><h2>The Lexicon · 全站字典</h2><button class="modal-close" data-act="closeNovelModal" aria-label="關閉">×</button></div><p class="small muted">不用離開目前課程。輸入單字或片語即可查詢。</p><div class="row"><input id="globalDictQuery" class="field" type="search" placeholder="英文單字 / 片語" style="flex:1;min-width:120px"><button class="btn primary" data-act="globalDictSearch">查詢</button></div><div id="globalDictResult" class="mt-md" aria-live="polite"></div>';if(!m.open)m.showModal();const input=$('globalDictQuery');if(input){const selected=String(window.getSelection?.()?.toString()||'').trim();if(selected&&selected.length<=120)input.value=selected;input.focus();}return;
   }
   if(d.act==='globalDictSearch'){
     const word=($('globalDictQuery')?.value||'').trim(),out=$('globalDictResult');if(!word||word.length>120||!/[a-z]/i.test(word)||!out){showToast('請輸入英文單字或片語');return;}out.textContent='查詢中…';const request=String(Date.now())+Math.random();out.dataset.request=request;try{const result=await lookupNovelWord(word,store);if(out.dataset.request!==request||!out.isConnected)return;out.innerHTML=result?renderNovelLookupModal(result,'','',true):'<p>未找到詞條</p>';}catch{if(out.dataset.request===request)out.textContent='查詢失敗，請重試。';}return;
@@ -751,7 +751,7 @@ document.addEventListener('click', async e => {
     navigate('novels');
     const book=uiState.novelBooks.find(b=>b.id===d.openBook);
     const i=book?(novelResume(book.id,book.currentChapter||0)??book.bookmarks?.[book.currentChapter||0]):undefined;
-    if(i!==undefined)document.getElementById('novel-p-'+i)?.scrollIntoView({block:'start'});
+    if(i!==undefined&&i>0)restoreReaderPara(i);
     return;
   }
 
@@ -1008,7 +1008,7 @@ document.addEventListener('click', async e => {
     }
     case 'openNovelGrammarModal': {
       const activeBook = uiState.novelBooks.find(b => b.id === uiState.activeBookId);
-      const selected = (uiState.readerSelection?.text||String(window.getSelection?.()?.toString() || '')).trim();
+      const selected = ((activeBook&&uiState.view==='novels'?uiState.readerSelection?.text:'')||String(window.getSelection?.()?.toString() || '')).trim();
       const modal = $('novelModal');
       if (modal) {
         modal.innerHTML = renderNovelGrammarModal(selected, activeBook?.title || '');
