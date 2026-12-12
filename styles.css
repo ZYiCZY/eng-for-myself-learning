@@ -1782,6 +1782,13 @@ html,body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
 .room-decor-card small{font-size:11.5px;color:var(--muted);line-height:1.4}
 .room-decor-badge{margin-top:auto;padding-top:6px;font-size:11.5px;font-weight:600;color:var(--brand)}
 .room-decor-card.locked .room-decor-badge{color:var(--muted);font-weight:500}
+.room-decor-thumb{width:76px;height:76px;object-fit:contain;margin:0 auto 4px;display:block;filter:drop-shadow(0 4px 8px rgba(18,32,26,.22))}
+.room-furniture-layer{position:absolute;z-index:3;aspect-ratio:1;background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 6px 10px rgba(10,20,16,.48));transition:left .14s ease,top .14s ease,width .14s ease,filter .16s ease}
+.room-furniture-layer img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none}
+.room-furniture-layer:hover{filter:drop-shadow(0 8px 14px rgba(10,20,16,.6)) brightness(1.06)}
+.room-furniture-layer.editing-active{z-index:5;outline:2.5px dashed #f6de9c;outline-offset:4px;border-radius:12px;background:rgba(246,222,156,.14);filter:drop-shadow(0 0 12px rgba(246,222,156,.55)) drop-shadow(0 6px 12px rgba(0,0,0,.55))}
+.room-stage.decor-editing{cursor:crosshair;box-shadow:0 0 0 3px rgba(243,223,170,.65),0 12px 30px rgba(15,32,26,.28)}
+.room-decor-editor{border:1.5px solid #c5ad7b;background:var(--surface-alt)}
 .ticket-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .ticket-stub{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:1.5px dashed #b99752;background:var(--accent-soft);color:var(--ink);font-size:12.5px;font-weight:600}
-@media(max-width:680px){.room-stage{aspect-ratio:4/3;min-height:270px}.room-hotspot{padding:5px 8px;font-size:11px;min-height:34px}.room-stats-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.room-placed-chips{justify-content:flex-start}.room-decor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.room-stage{aspect-ratio:4/3;min-height:270px}.room-hotspot{padding:5px 8px;font-size:11px;min-height:34px}.room-stats-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.room-placed-chips{justify-content:flex-start}.room-decor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.room-decor-thumb{width:64px;height:64px}}

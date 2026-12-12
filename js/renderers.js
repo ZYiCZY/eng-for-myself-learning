@@ -1,10 +1,10 @@
-import {paragraphTranslation} from './reading-support.js?v=20261212-portraits1';
+import {paragraphTranslation} from './reading-support.js?v=20261212-sims1';
 import {getAccent} from './human-audio.js?v=20261212-human3';
 import { readingStats, studioLog } from './studios.js?v=20261212-studios2';
 import { practiceHistory } from './skill-lab.js?v=20261212-studios2';
 import { renderJourney } from './journey.js?v=20261212-studios2';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-academy2';
-import { getPressCover } from './press-covers.js?v=20261212-studios1';
+import { getPressCover } from './press-covers.js?v=20261212-sims1';
 import { LEVEL_LABELS } from './store.js?v=20261212-academy2';
 import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261211-quest1';
 import { getPosterForSeries } from './ui-shared.js?v=20261212-academy2';

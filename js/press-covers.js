@@ -9,7 +9,7 @@ const covers = {
   'LAB-002': ['SUPPLY CHAIN', '一個比咖啡還便宜的零件，竟然讓整條產線停擺。', './assets/covers/lab-002.webp'],
   'LAB-003': ['SMART MANUFACTURING', '當數位分身要求停掉一台正常機器，究竟誰才是對的？', './assets/covers/lab-003.webp'],
   'LAB-004': ['COGNITION × AI', '遊戲分數進步了，真的代表認知能力也變好了嗎？', './assets/covers/lab-004.webp'],
-  'LAB-006': ['STREAMING × RECOMMENDATIONS', '更多點擊是否真的代表更滿意？', './assets/posters/editorial-lab.webp'],
+  'LAB-006': ['STREAMING × RECOMMENDATIONS', '更多點擊是否真的代表更滿意？', './assets/covers/lab-006.webp?v=20261212-sims1'],
   'LAB-005': ['AI AGENTS × WORK', '三個同名的 Alex，一個擅自決定的 AI，事情開始失控。', './assets/covers/lab-005.webp']
 };
 
