@@ -1,3 +1,4 @@
+import {bookIdentity} from './book-identity.js?v=20261212-library2';
 import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-watercolor1';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-human3';
@@ -19,7 +20,7 @@ import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge 
 import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261212-studios2';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-academy2';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-art2';
-import { bilingualCount, installBilingual } from './dictionary.js?v=20261212-library1';
+import { bilingualCount, installBilingual, bundledDictionary } from './dictionary.js?v=20261212-library2';
 import { createStore } from './store.js?v=20261212-life2';
 import {
   EXAMPLE_NEW_EPISODE,
@@ -47,7 +48,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261212-library1';
+} from './extra-views.js?v=20261212-library2';
 import {
   deleteBook,
   getDictCacheCount,
@@ -58,7 +59,7 @@ import {
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261212-library1';
+} from './novels.js?v=20261212-library2';
 import {
   advanceBattleTurn,
   createBattleSession,
@@ -102,7 +103,7 @@ const uiState = {
   novelLoading: false,
   novelError: '',
   dictCacheCount: 0,
-  bilingualCount: 0,
+  bilingualCount: 0, bundleCount:0,
   dictInstalling:false,
   dictInstallStatus:'',
   missionId:null, missionStep:0, missionCorrect:0, missionAnswer:null,
@@ -156,6 +157,7 @@ function closeDrawer() {window.ecuSetDrawer?.(false);}
 function navigate(view) {
   if(uiState.view!==view){stopSpeaking();if(uiState.view==='studio')uiState.studioTimer=null;if(['british','ielts','toefl'].includes(uiState.view))uiState.outputId=null;}
   uiState.view = view;
+  if(view==='novels')void prepareBuiltInDictionary();
   const suffix=['cinema','press'].includes(view)&&uiState.readingId?'/'+encodeURIComponent(uiState.readingId):'';
   const target='#/'+view+suffix;if(location.hash!==target)history.pushState(null,'',target);
   closeDrawer();
@@ -619,12 +621,12 @@ document.addEventListener('click', async e => {
   if(d.editBook){
     const b=uiState.novelBooks.find(x=>x.id===d.editBook);if(!b)return;
     const modal=$('novelModal');modal.innerHTML='<div class="row between"><h2>編輯書籍資訊</h2><button class="modal-close" data-act="closeNovelModal" aria-label="關閉">×</button></div><p class="small muted">只調整顯示資訊，保留原始書名、書籤、閱讀紀錄與已收錄詞彙。</p><div class="stack"><label>正式書名<input id="bookEditTitle" class="field" maxlength="300"></label><label>作者<input id="bookEditAuthor" class="field" maxlength="200"></label><p id="bookEditSource" class="small muted"></p><label>更換封面（JPEG、PNG、WebP，1.5 MB 以內）<input type="file" id="bookEditCover" class="field" accept="image/jpeg,image/png,image/webp"></label><label class="small"><input type="checkbox" id="bookRestoreCover"> 恢復匯入時封面</label><button class="btn primary" id="bookEditSave" data-act="saveBookInfo">儲存修改</button></div>';
-    $('bookEditTitle').value=b.displayTitle||b.title;$('bookEditAuthor').value=b.displayAuthor||b.author||'';$('bookEditSource').textContent='原始書名：'+b.title+' · 原始作者：'+(b.author||'未知')+(b.sourceFileName?' · 檔案：'+b.sourceFileName:'');$('bookEditSave').dataset.bookId=b.id;if(!modal.open)modal.showModal();return;
+    const identity=bookIdentity(b);$('bookEditTitle').value=identity.title;$('bookEditAuthor').value=identity.author==='作者未提供'?'':identity.author;$('bookEditSource').textContent='原始書名：'+b.title+' · 原始作者：'+(b.author||'未知')+(b.sourceFileName?' · 檔案：'+b.sourceFileName:'');$('bookEditSave').dataset.bookId=b.id;if(!modal.open)modal.showModal();return;
   }
   if(d.act==='saveBookInfo'){
     const b=uiState.novelBooks.find(x=>x.id===d.bookId);if(!b)return;
     const title=$('bookEditTitle')?.value.trim(),author=$('bookEditAuthor')?.value.trim(),file=$('bookEditCover')?.files?.[0];if(!title){showToast('請填寫正式書名');return;}
-    const next={...b,displayTitle:title,displayAuthor:author||'未知作者'};
+    const next={...b,displayTitle:title,displayAuthor:author||null};
     try{
       if(!('sourceCoverData' in next))next.sourceCoverData=b.coverData||'';
       if(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>1500000)throw Error('封面須為 JPEG、PNG 或 WebP，且不超過 1.5 MB');next.coverData=await new Promise((ok,bad)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=bad;reader.readAsDataURL(file);});}
@@ -1281,9 +1283,17 @@ document.addEventListener('change', async e => {
   }
 });
 
+let autoDictionaryStarted=false;
+async function prepareBuiltInDictionary(){
+ const manifest=await bundledDictionary();
+ if(manifest){uiState.bundleCount=manifest.wordCount;uiState.dictInstallStatus='內建繁體字典已就緒，查詢自動載入。';if(uiState.view==='novels'&&!uiState.activeBookId&&!$('novelModal')?.open)render();return;}
+ if(autoDictionaryStarted||uiState.dictInstalling)return;
+ if((await bilingualCount())>=180000){uiState.dictInstallStatus='本機完整字典已可使用。';if(uiState.view==='novels'&&!uiState.activeBookId)render();return;}
+ autoDictionaryStarted=true;await startDictionaryInstall();
+}
 async function startDictionaryInstall(file){
   if(uiState.dictInstalling)return;
-  uiState.dictInstalling=true;uiState.dictInstallStatus='準備安裝…';render();
+  uiState.dictInstalling=true;uiState.dictInstallStatus='準備自動下載字典…';render();
   const update=message=>{uiState.dictInstallStatus=message;const el=$('dictInstallStatus');if(el)el.textContent=message;};
   try{const count=await installBilingual(file,update);uiState.bilingualCount=await bilingualCount();update('安裝完成，本次處理 '+count.toLocaleString()+' 筆釋義；目前共有 '+uiState.bilingualCount.toLocaleString()+' 個查詢詞條。');showToast('英漢字典已安裝');}
   catch(err){update('安裝失敗：'+(err.message||'請嘗試手動匯入原始 CSV'));}
@@ -1293,6 +1303,7 @@ async function refreshNovelLibrary() {
   [uiState.novelBooks,uiState.dictCacheCount,uiState.bilingualCount]=await Promise.all([listBooks(),getDictCacheCount(),bilingualCount()]);
   uiState.novelLibraryLoading=false;uiState.novelLibraryError=false;
   if(['novels','home'].includes(uiState.view))render();
+  if(uiState.view==='novels')void prepareBuiltInDictionary();
 }
 
 let novelScrollTimer=null;
