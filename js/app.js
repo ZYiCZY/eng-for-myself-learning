@@ -1,4 +1,5 @@
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v38';
+import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable } from './interactive-stories.js?v=20261212-v41';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v41';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios2';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-studios2';
@@ -63,7 +64,7 @@ const uiState = {
   lessonTopic: 'all',
   highlight: true,
   showSummary: false,
-  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,
+  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,storyId:null,
   vocabSearch: '',
   vocabFilter: 'all',
   vocabSource: 'all',
@@ -247,8 +248,8 @@ function render() {
     novels: () => renderNovels(store, uiState),
     game: () => renderGameArena(store, uiState),
     missions: () => renderMissions(uiState,getEpisodeCover),
-    vocab: () => uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
-    grammar: () => uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
+    vocab: () => uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyId,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
+    grammar: () => uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyId,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => renderSkillLab('toeic',uiState.skillSessions.toeic,store),
     listening: () => renderSkillLab('listening',uiState.skillSessions.listening,store),
@@ -266,7 +267,7 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V3.9 · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V4.1 · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
@@ -330,6 +331,11 @@ document.addEventListener('click', async e => {
   }
 
   const d = btn.dataset;
+  if(d.storyOpen){const c=CASES.find(x=>x.id===d.storyOpen&&x.arc===d.storyArc);if(!c||!caseAvailable(c)){showToast('先完成前一個案件');return;}uiState.storyId=c.id;uiState.learningGame=null;if(c.arc==='lex')uiState.lexMode='story';else uiState.academyMode='story';navigate(c.arc==='lex'?'vocab':'grammar');return;}
+  if(d.storyClue){if(d.storyId!==uiState.storyId)return;if(!investigate(d.storyId,d.storyClue)){showToast('線索未能儲存');return;}render();return;}
+  if(d.storyAnswer!==undefined){if(d.storyId!==uiState.storyId)return;const result=answerCase(d.storyId,Number(d.storyQuestion),Number(d.storyAnswer));if(!result){showToast('推論未能儲存，請核對線索或重試');return;}if(result==='practice-failed')showToast('案件已儲存，但練習紀錄保存失敗');render();requestAnimationFrame(()=>document.getElementById('storyVerdict')?.scrollIntoView({block:'start'}));return;}
+  if(d.storyProfile!==undefined){if(savePlayer($('academyPlayerName')?.value,$('academyPlayerHouse')?.value)){showToast('學生檔案已儲存');render();}else showToast('檔案儲存失敗');return;}
+
 
   if(d.lexMode){uiState.lexMode=d.lexMode;uiState.learningGame=null;render();window.scrollTo(0,0);return;}
   if(d.lexDeck){const next=startDeck(store,d.lexDeck);if(!next.words.length){showToast('這個收藏還沒有詞彙');return;}uiState.lexDeck=next;uiState.lexMode='deck';render();window.scrollTo(0,0);return;}
