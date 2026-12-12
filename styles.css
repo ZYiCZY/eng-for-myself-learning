@@ -1642,3 +1642,13 @@ html,body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
 .campus-map-room h3{color:inherit;font-family:var(--font-serif);margin:0}.campus-map-room p{color:inherit;margin:8px 0 16px}.campus-map-room .btn{margin-top:auto;min-height:44px}
 #academyPlayerName,#academyPlayerHouse{display:block;max-width:100%;min-height:44px;margin-top:4px;font-size:16px}
 @media(max-width:640px){.story-evidence,.campus-map{grid-template-columns:minmax(0,1fr)}.campus-map-room{min-height:180px}.story-line{font-size:19px}.story-verdict{scroll-margin-top:68px}}
+
+/* V4.2–4.4 mission control */
+.scenario-hub{margin-bottom:20px}.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin-top:16px}
+.scenario-tile{display:flex;flex-direction:column;gap:9px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-alt)}
+.scenario-tile h3{font-family:var(--font-serif);font-size:19px;line-height:1.4;margin:0}.scenario-tile p{margin:0;overflow-wrap:anywhere}.scenario-tile small{color:var(--muted)}.scenario-tile .btn{margin-top:auto;min-height:44px}
+.scenario-doc{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px;margin:12px 0;background:var(--surface-alt)}
+.scenario-doc h3{font-size:14px;letter-spacing:.035em;margin-bottom:8px}.scenario-doc p,.scenario-prompt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;margin:8px 0}
+#scenarioQuestion{scroll-margin-top:78px}#scenarioDraft{display:block;width:100%;max-width:100%;font-size:16px;line-height:1.7;resize:vertical}
+#scenarioAnswerInput{display:block;width:min(100%,420px);margin:8px 0 14px;min-height:44px;font-size:16px}
+@media(max-width:640px){.scenario-grid{grid-template-columns:minmax(0,1fr)}.scenario-tile{padding:14px}.scenario-doc{padding:12px}}
