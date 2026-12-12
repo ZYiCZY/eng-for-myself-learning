@@ -1710,3 +1710,6 @@ html,body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
 .hub-tile>span:nth-child(2){min-width:0;flex:1}.hub-tile strong{display:block;font-size:17px;line-height:1.45}.hub-tile small{display:block;color:var(--muted);font-size:12px;line-height:1.55;margin-top:4px;overflow-wrap:anywhere}.hub-chevron{font-size:23px;color:var(--muted)}
 .mobile-tabbar .tab-symbol{display:block;font-size:20px;line-height:1.05}.mobile-tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.1}
 @media(max-width:640px){.hub-grid{grid-template-columns:minmax(0,1fr);gap:8px}.hub-tile{min-height:76px;padding:11px;gap:10px}.hub-icon{width:44px;height:44px;flex-basis:44px}.hub-tile strong{font-size:16px}.context-nav .btn{min-height:44px}}
+
+/* Collapsible secondary navigation groups. */
+.nav-group>summary{cursor:pointer;list-style:none;min-height:38px;display:flex;align-items:center;justify-content:space-between}.nav-group>summary::-webkit-details-marker{display:none}.nav-group>summary::after{content:'+';font-size:15px}.nav-group[open]>summary::after{content:'−'}.nav-group>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
