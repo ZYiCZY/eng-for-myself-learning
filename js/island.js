@@ -409,6 +409,7 @@ function renderHomeRoom(s,store,due,ui={}){
    +furnitureLayer(s)+hotspots
    +'<div class="room-caption"><div class="room-caption-copy"><strong>'+e(timeMeta[1])+'</strong><small>'+e(s.lang==='english'?theme.en:timeMeta[2])+'</small></div><div class="room-placed-chips">'+placedChips+'</div></div>'
   +'</div>'
+  +(ui.islandDecor&&s.items.includes(ui.islandDecor)&&Object.hasOwn(FURNITURE,ui.islandDecor)?'<section class="card"><h3>調整 '+e(SHOP.find(x=>x[0]===ui.islandDecor)[1])+'</h3><p class="small muted">點擊方向鍵移動；收納後可再次擺出。</p><div class="row">'+[['up','↑ 上'],['left','← 左'],['down','↓ 下'],['right','→ 右']].map(([d,t])=>b('data-island-action="decor-move" data-island-value="'+ui.islandDecor+'|'+d+'"',t,'sm')).join('')+b('data-island-action="decor-toggle" data-island-value="'+ui.islandDecor+'"',decorPosition(s,ui.islandDecor).hidden?'擺出':'收納','sm')+b('data-island-action="decor-reset" data-island-value="'+ui.islandDecor+'"','恢復原位','sm')+'</div></section>':'')
   +'<div class="room-stats-bar">'
    +'<div class="room-stat-box"><small>房間佈置</small><strong>'+shownShop.length+' / '+ownedShop.length+' 件擺出'+'</strong></div>'
    +'<div class="room-stat-box"><small>電影票根牆</small><strong>'+tickets.length+' 張</strong></div>'
