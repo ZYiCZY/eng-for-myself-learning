@@ -1,0 +1,48 @@
+// V6.0 information architecture: existing page IDs stay valid; only entry hierarchy changes.
+const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const GROUPS=[
+{id:'home',label:'今日',icon:'⌂',items:[['home','今日學習'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
+{id:'learn',label:'學習',icon:'✦',items:[['learn','學習中心'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','聽力與聽寫'],['british','英式英文']]},
+{id:'reading',label:'閱讀',icon:'▤',items:[['reading','閱讀中心'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
+{id:'exams',label:'考試',icon:'▣',items:[['exams','考試中心'],['toeic','TOEIC 多益'],['ielts','IELTS 雅思'],['toefl','TOEFL 托福'],['exam','教材綜合題庫']]},
+{id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['missions','情境任務']]},
+{id:'settings',label:'管理',icon:'⚙',items:[['data','教材匯入、設定與備份']]}
+];
+export const groupOfView=view=>GROUPS.find(g=>g.items.some(([id])=>id===view));
+export const viewLabel=view=>groupOfView(view)?.items.find(([id])=>id===view)?.[1]||'今日學習';
+const button=(attrs,title,cls='')=>'<button type="button" class="btn '+cls+'" '+attrs+'>'+e(title)+'</button>';
+const tile=(attrs,t,desc,icon)=>'<button type="button" class="hub-tile" '+attrs+'><span class="hub-icon" aria-hidden="true">'+e(icon)+'</span><span><strong>'+e(t)+'</strong><small>'+e(desc)+'</small></span><span aria-hidden="true" class="hub-chevron">›</span></button>';
+export function groupedNav(view,due=0){
+ return GROUPS.map(g=>'<div class="nav-group"><div class="nav-group-label">'+e(g.icon+' '+g.label)+'</div>'+g.items.map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</div>').join('');
+}
+export function mobileNav(view){const g=groupOfView(view);return GROUPS.slice(0,5).map(x=>'<button type="button" data-entry="'+x.id+'" class="'+(g?.id===x.id?'active':'')+'" '+(g?.id===x.id?'aria-current="page"':'')+'><span class="tab-symbol" aria-hidden="true">'+e(x.icon)+'</span><span>'+e(x.label)+'</span></button>').join('');}
+export function hubBar(view){const group=groupOfView(view);if(!group||group.id===view||view==='data')return '';return '<div class="context-nav">'+button('data-entry="'+group.id+'"','← '+group.label+'中心')+'<span>'+e(viewLabel(view))+'</span></div>';}
+const heading=(eyebrow,title,desc)=>'<section class="card hub-heading"><div class="eyebrow">'+eyebrow+'</div><h1>'+e(title)+'</h1><p>'+e(desc)+'</p></section>';
+export function renderHub(view,store){
+ const due=store.getDueWords().length;
+ const content={
+ learn:['SKILL WORKSHOP','學習中心','先選想練的能力，再進入教材或遊戲。',[
+ ['vocab','詞彙','新詞與到期詞卡、收藏、故事單字','Aa'],['grammar','文法學院','課程、診斷、推理與句型遊戲','✦'],['recall','詞彙小遊戲','拼字、配對、聽音與搭配','◇'],['listening','聽力訓練','盲聽、聽寫、逐字稿','♫'],['british','英式英文','反諷、幽默、語氣與自然對話','☕']]],
+ reading:['READING LIBRARY','閱讀中心','依來源選擇閱讀，閱讀後可回想該篇詞彙。',[
+ ['cinema','劇集故事','連續故事、英文原文及情境詞彙','▸'],['press','外刊研究室','新聞、學術與專題精讀','▤'],['novels','我的小說書架','匯入 EPUB／PDF／TXT，收藏已讀單字','▥'],['studio','閱讀工作室','逐句理解、跟讀、閱讀計時','¶']]],
+ exams:['EXAM CENTRE','考試中心','多益、雅思、托福分開，不用先找練習工具。',[
+ ['toeic','TOEIC 多益','目標 870 · Part 5–7、聽力、限時閱讀','870'],['ielts','IELTS 雅思','目標各科 6.5 · 閱讀、聽力、口說、寫作','6.5'],['toefl','TOEFL 托福','學術閱讀、聽力、口說與寫作','T'],['exam','教材綜合題庫','按教材、題型、考試標籤篩選','▣']]]
+ }[view];if(!content)return '';
+ return heading(...content.slice(0,3))+'<div class="hub-grid">'+content[3].map(([id,t,d,i])=>tile('data-entry="'+id+'"',t,d,i)).join('')+'</div>'+(view==='learn'?'<section class="card"><h2>記憶寶庫</h2><p>'+due+' 詞已到期。</p>'+button('data-entry="review"','回顧單字與錯題')+'</section>':'');
+}
+export function renderDashboard(store,journey,resumes=[]){
+ const due=store.getDueWords().length,wrong=store.getLatestMistakes().length;
+ return '<section class="hero-card hero-poster quick-home" style="--hero-img:url(./assets/posters/royal-delusion.webp)"><div class="eyebrow">ENGLISH CINEMATIC UNIVERSE · V6.0</div><h1>Welcome, Chloe.</h1><p>今天先完成一段學習旅程，或回到上次的冒險。</p><div class="row">'+button('data-daily-deck','開始混合詞卡','primary')+button('data-entry="review"','記憶寶庫 · '+due+' 詞')+'</div></section>'+
+ (resumes.length?'<section class="card"><h2>接續上次</h2><div class="hub-grid">'+resumes.map(x=>tile(x.attrs,x.title,x.desc,'↗')).join('')+'</div></section>':'')+
+ journey+'<section class="card"><h2>選擇學習方式</h2><div class="hub-grid">'+[['learn','學習','詞彙、文法、聽力與英式英文','✦'],['reading','閱讀','劇集、外刊、小說與閱讀室','▤'],['exams','考試','TOEIC / IELTS / TOEFL','▣'],['game','冒險','組隊、任務、打怪與裝備','⚔']].map(([id,t,d,i])=>tile('data-entry="'+id+'"',t,d,i)).join('')+'</div></section><section class="card"><h2>學習紀錄</h2><div class="row">'+button('data-entry="review"','到期 '+due+' 詞 · 原題錯題 '+wrong)+button('data-memory-map','弱點地圖')+button('data-entry="overview"','完整教材總覽')+button('data-entry="data"','資料與備份')+'</div></section>';
+}
+export function renderAcademyHub(status,log={}){
+ const next=status.find(x=>x.available&&!x.done),passed=status.filter(x=>x.done).length;
+ return heading('GRAMMAR ACADEMY','文法學院','學習文法有三條路：上課、探索故事、練習技能。')+
+ '<section class="card"><h2>正式文法課程</h2><p>已通關 '+passed+'/'+status.length+' 章。</p><div class="row">'+(next?button('data-academy-start="'+next.id+'"','繼續：'+next.zh,'primary'):'')+button('data-academy-mode="courses"','所有課程與自由練習')+button('data-academy-start="diagnostic"','文法診斷')+'</div></section>'+
+ '<div class="hub-grid">'+tile('data-academy-mode="world"','雙世界探索','霍格沃茲與混血營的地點任務','⌂')+tile('data-academy-mode="vn-hub"','連續劇情','學院第三季 · 分支視覺小說','▸')+tile('data-academy-mode="stories"','夜間調查局','蒐集證據，再提交推論','◇')+tile('data-academy-mode="cast"','角色與隊伍','Chloe 與三位同行夥伴','♟')+'</div><section class="card"><h2>句型訓練</h2><div class="row">'+button('data-learning-game="forge"','句子組裝')+button('data-learning-game="detective"','文法偵探')+button('data-learning-game="evolution"','句型進化')+button('data-academy-mode="library"','文法與片語書庫')+'</div></section><details class="card"><summary>學院檔案與舊校園地圖</summary><div class="row mt-md">'+button('data-academy-mode="map"','學生檔案與宿舍')+button('data-academy-mode="campus"','教授及角色名錄')+button('data-academy-mode="journal"','無劇透案件筆記')+button('data-open-lesson="academy-prologue" data-target-view="cinema"','閱讀序章')+'</div></details>';
+}
+export function renderGuildHub(profile,raid,raidProfile,hasClassic=false){
+ return heading('ADVENTURER’S GUILD','冒險者公會','Chloe 與隊友的冒險。戰鬥、隊伍、裝備各有專屬入口。')+
+ '<section class="card"><h2>繼續冒險</h2><div class="row">'+(raid?button('data-expedition-resume',raid.done?'上次遠征結果':'繼續 Boss 遠征','primary'):'')+(hasClassic?button('data-guild-tab="classic"','回到原本的戰鬥','primary'):'')+button('data-party-config','同行隊友')+'</div><p class="small muted">原公會 XP '+(profile.xp||0)+' · 金幣 '+(profile.gold||0)+' · 遠征勝利 '+Object.values(raidProfile.wins||{}).reduce((a,b)=>a+(Number(b)||0),0)+' 次（兩種戰績獨立）。</p></section><div class="hub-grid">'+tile('data-guild-tab="raid"','Boss 遠征','六種 Boss、技能施法、組隊支援','⚔')+tile('data-guild-tab="classic"','自由打怪與原主線','從你的詞庫與教材抽題，累積 XP、金幣','◆')+tile('data-guild-tab="forge"','裝備與成就','鍛造、戰利品、怪物圖鑑、技能樹','✧')+tile('data-entry="missions"','情境任務','原有故事關卡與英文輸出','▤')+tile('data-travel-world="hogwarts"','雙世界探索','角色日常與地點任務','⌂')+'</div>';
+}
