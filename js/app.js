@@ -219,7 +219,7 @@ function renderNav() {
   const dueCount = store.getDueWords().length;
   const wrongCount = store.getLatestMistakes().length;
 
-  $('sidebarNav').innerHTML = NAV_ITEMS.map(item => {
+  const sidebarHtml = NAV_ITEMS.map(item => {
     let badge = '';
     if (item.id === 'review' && (dueCount + wrongCount) > 0) {
       badge = `<span class="nav-badge">${dueCount + wrongCount}</span>`;
@@ -230,8 +230,12 @@ function renderNav() {
     </button>`;
   }).join('');
 
-  $('mobileTabbar').innerHTML = NAV_ITEMS.filter(i=>['home','cinema','novels','exam'].includes(i.id)).map(item=>`
+  const sidebarNav=$('sidebarNav');if(sidebarNav.dataset.rendered!==sidebarHtml){const y=sidebarNav.scrollTop;sidebarNav.innerHTML=sidebarHtml;sidebarNav.dataset.rendered=sidebarHtml;sidebarNav.scrollTop=y;}
+
+  const tabHtml = NAV_ITEMS.filter(i=>['home','cinema','novels','exam'].includes(i.id)).map(item=>`
     <button type="button" class="${uiState.view===item.id?'active':''}" data-nav="${item.id}"><span>${item.short}</span></button>`).join('')+'<button type="button" id="moreMenuBtn" aria-label="開啟完整選單" aria-expanded="false"><span>☰ 更多</span></button>';
+
+  const tabs=$('mobileTabbar');if(tabs.dataset.rendered!==tabHtml){tabs.innerHTML=tabHtml;tabs.dataset.rendered=tabHtml;}
 
   const currentItem = NAV_ITEMS.find(i => i.id === uiState.view);
   $('breadcrumb').textContent = `English Cinematic Universe 英文學習中心 / ${currentItem?.label || ''}`;
