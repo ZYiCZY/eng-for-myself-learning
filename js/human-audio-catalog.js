@@ -1,5 +1,5 @@
 // Human recordings only. Commons metadata reviewed 2026-12-12; MP3 transcodes listed completed.
-const licenses={cc0:['CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/'],by:['CC BY 3.0 US','https://creativecommons.org/licenses/by/3.0/us/'],sa:['CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/']};
+const licenses={pd:['Public domain (author release)','https://commons.wikimedia.org/wiki/Template:PD-self'],cc0:['CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/'],by:['CC BY 3.0 US','https://creativecommons.org/licenses/by/3.0/us/'],sa:['CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/']};
 function commons(id,text,accent,file,hash,speaker,credit,lic,kind='word',ipa='',extra={}){
  const name=encodeURIComponent(file),dir=hash[0]+'/'+hash+'/'+name;
  return {id,text,accent,speaker,credit,license:licenses[lic][0],licenseUrl:licenses[lic][1],source:'Wikimedia Commons',sourceUrl:'https://commons.wikimedia.org/wiki/File:'+name,url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/'+dir+'/'+name+'.mp3',fallback:'https://upload.wikimedia.org/wikipedia/commons/'+dir,kind,ipa,pos:'',sense:'',human:true,status:'source-reviewed',...extra};
@@ -10,6 +10,10 @@ commons('schedule-gb','schedule','en-GB','En-uk-schedule.ogg','ba','Soundguys (R
 commons('schedule-us','schedule','en-US','En-us-schedule.ogg','14',dv,dv,'sa','word','/ˈskedʒuːl/'),
 commons('discrepancy-us','discrepancy','en-US','En-us-discrepancy.ogg','f5',dv,dv,'sa','word','/dɪˈskrepənsi/',{pos:'noun'}),
 commons('assess-us','assess','en-US','En-us-assess.ogg','39',dv,dv,'sa','word','/əˈses/',{pos:'verb'}),
+commons('revenue-us','revenue','en-US','En-us-revenue.ogg','da',dv,dv,'sa','word','/ˈrevənuː/',{pos:'noun'}),
+commons('evidence-us','evidence','en-US','En-us-evidence.ogg','c5',dv,dv,'sa','word','/ˈevɪdəns/',{pos:'noun'}),
+commons('confidential-us','confidential','en-US','En-us-confidential.ogg','95','Neskaya','Neskaya','sa','word','/ˌkɑːnfɪˈdenʃəl/',{pos:'adjective'}),
+commons('complimentary-us','complimentary','en-US','En-us-complimentary.ogg','c2','DroEsperanto','DroEsperanto','pd','word','/ˌkɑːmpləˈmentəri/',{pos:'adjective'}),
 commons('hello-gb','hello','en-GB','En-uk-hello.ogg','48',judith,shtooka,'by','word','/həˈləʊ/'),
 commons('how-gb','How are you?','en-GB','En-uk-How_are_you.ogg','6e',judith,shtooka,'by','phrase'),
 commons('how-us','How are you?','en-US','En-us-how_are_you.ogg','0a',dv,dv,'sa','phrase'),
