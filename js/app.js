@@ -1,5 +1,6 @@
+import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v46';
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-v44';
-import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable } from './interactive-stories.js?v=20261212-v41';
+import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable } from './interactive-stories.js?v=20261212-v46';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v41';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios2';
@@ -65,7 +66,7 @@ const uiState = {
   lessonTopic: 'all',
   highlight: true,
   showSummary: false,
-  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,storyId:null,scenarioIds:{},
+  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,storyIds:{},scenarioIds:{},adaptiveOpen:false,
   vocabSearch: '',
   vocabFilter: 'all',
   vocabSource: 'all',
@@ -243,14 +244,14 @@ function render() {
   renderNav();
 
   const viewMap = {
-    home: () => renderHome(store, uiState),
+    home: () => renderMemory(store,{compact:true})+renderHome(store, uiState),
     cinema: () => renderCinema(store, uiState),
     press: () => renderPress(store, uiState),
     novels: () => renderNovels(store, uiState),
     game: () => renderGameArena(store, uiState),
     missions: () => renderMissions(uiState,getEpisodeCover),
-    vocab: () => uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyId,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
-    grammar: () => uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyId,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
+    vocab: () => uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
+    grammar: () => uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => uiState.scenarioIds.toeic?renderScenario(uiState.scenarioIds.toeic):( (!uiState.skillSessions.toeic?scenarioHub('toeic'):'') + renderSkillLab('toeic',uiState.skillSessions.toeic,store) ),
     listening: () => renderSkillLab('listening',uiState.skillSessions.listening,store),
@@ -259,8 +260,8 @@ function render() {
     british: () => uiState.scenarioIds.british?renderScenario(uiState.scenarioIds.british):( (!uiState.skillSessions.british?scenarioHub('british'):'') + renderSkillLab('british',uiState.skillSessions.british,store)+(!uiState.skillSessions.british?renderOutput('british',uiState.outputId)+`<section class="card"><h2>俱樂部閱讀室</h2><p>BRIT-001 · A Completely Ordinary Cup of Tea</p><button class="btn primary" data-open-lesson="british-001" data-target-view="cinema" data-scroll-reading="true">讀茶會故事 →</button></section>`:'') ),
     ielts: () => uiState.scenarioIds.ielts?renderScenario(uiState.scenarioIds.ielts):( (!uiState.skillSessions.ielts?scenarioHub('ielts'):'') + renderSkillLab('ielts',uiState.skillSessions.ielts,store)+(!uiState.skillSessions.ielts?renderOutput('ielts',uiState.outputId):'') ),
     toefl: () => renderSkillLab('toefl',uiState.skillSessions.toefl,store)+(!uiState.skillSessions.toefl?renderOutput('toefl',uiState.outputId):''),
-    review: () => renderReview(store, uiState),
-    analytics: () => renderAnalytics(store),
+    review: () => renderStoryWords(store)+renderReview(store, uiState),
+    analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
     data: () => renderData(store, uiState)
   };
 
@@ -268,7 +269,7 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V4.4 · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V4.6 · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
@@ -332,6 +333,16 @@ document.addEventListener('click', async e => {
   }
 
   const d = btn.dataset;
+  if(d.memoryMap!==undefined){uiState.adaptiveOpen=false;navigate('analytics');return;}
+  if(d.adaptiveOpen!==undefined){uiState.adaptiveOpen=true;navigate('analytics');return;}
+  if(d.adaptiveExit!==undefined){uiState.adaptiveOpen=false;render();window.scrollTo(0,0);return;}
+  if(d.adaptiveStart!==undefined){const current=adaptiveState();if(current.ids.length&&!current.done&&!window.confirm('開始新重測？已提交的作答會保留。'))return;if(!startAdaptive(buildMemory(store),d.adaptiveGroup||'')){showToast('目前沒有可推薦的變化題');return;}uiState.adaptiveOpen=true;navigate('analytics');return;}
+  if(d.adaptiveAnswer!==undefined){if(uiState.view!=='analytics'||!uiState.adaptiveOpen)return;const result=gradeAdaptive(Number(d.adaptiveIndex),Number(d.adaptiveAnswer));if(!result){showToast('作答未能保存');return;}if(result==='practice-failed')showToast('本輪已保存，但技能紀錄保存失敗');render();requestAnimationFrame(()=>document.getElementById('adaptiveQuestion')?.scrollIntoView({block:'start'}));return;}
+  if(d.storyCollect){const c=CASES.find(x=>x.id===d.storyId&&x.arc==='lex'),ev=c?.evidence.find(x=>x.id===d.storyCollect);if(uiState.view!=='vocab'||uiState.storyIds.lex!==c?.id||!ev?.word)return;
+    const saved=saveStudio('story-word:'+c.id+':'+ev.id,{kind:'story-word',word:ev.word,line:ev.line,clue:ev.clue,source:c.title});
+    if(!saved){showToast('故事詞彙保存失敗');return;}const entry=store.getMasterVocabulary().find(w=>w.key===normalizeWordKey(ev.word));
+    if(entry){store.markWordSeen(entry.key);showToast(store.isStorageOK?'已收藏至詞彙足跡；可在記憶寶庫複習':'例句已保存，但詞庫更新可能失敗');render();openWordModal(entry.key);}else{showToast('例句已保存至詞彙足跡；可做跨情境練習');render();}return;}
+
   if(d.scenarioOpen){const u=getUnit(d.scenarioOpen);if(!u||u.view!==uiState.view)return;stopSpeaking();uiState.scenarioIds[u.view]=u.id;render();window.scrollTo(0,0);return;}
   if(d.scenarioExit!==undefined){stopSpeaking();delete uiState.scenarioIds[uiState.view];render();window.scrollTo(0,0);return;}
   if(d.scenarioPlay){const u=getUnit(d.scenarioPlay);if(u?.id!==uiState.scenarioIds[uiState.view]||!u.audio)return;const r=speakText(u.audio,{accent:store.getProgress().settings.accent,rate:store.getProgress().settings.speechRate});if(!r.ok){showToast(r.error);return;}if(!notePlay(u.id))showToast('播放紀錄保存失敗');const draft=$('scenarioAnswerInput')?.value;render();if(draft!==undefined&&$('scenarioAnswerInput'))$('scenarioAnswerInput').value=draft;return;}
@@ -339,9 +350,9 @@ document.addEventListener('click', async e => {
   if(d.scenarioRestart){if(d.scenarioRestart!==uiState.scenarioIds[uiState.view])return;if(!window.confirm('重新挑戰？過去作答紀錄仍保留。'))return;if(!restartScenario(d.scenarioRestart))showToast('重設失敗');else{stopSpeaking();render();window.scrollTo(0,0);}return;}
   if(d.scenarioSave){if(d.scenarioSave!==uiState.scenarioIds[uiState.view])return;const checks=[...document.querySelectorAll('[data-scenario-check]:checked')].map(x=>Number(x.dataset.scenarioCheck)),reviewed=d.scenarioReviewed==='true';if(reviewed&&!($('scenarioDraft')?.value||'').trim()&&!checks.length){showToast('請先寫草稿或完成至少一項自評');return;}if(saveScenarioOutput(d.scenarioSave,$('scenarioDraft')?.value,checks,reviewed)){showToast(reviewed?'已標記自評':'草稿已保存');render();}else showToast('儲存失敗');return;}
 
-  if(d.storyOpen){const c=CASES.find(x=>x.id===d.storyOpen&&x.arc===d.storyArc);if(!c||!caseAvailable(c)){showToast('先完成前一個案件');return;}uiState.storyId=c.id;uiState.learningGame=null;if(c.arc==='lex')uiState.lexMode='story';else uiState.academyMode='story';navigate(c.arc==='lex'?'vocab':'grammar');return;}
-  if(d.storyClue){if(d.storyId!==uiState.storyId)return;if(!investigate(d.storyId,d.storyClue)){showToast('線索未能儲存');return;}render();return;}
-  if(d.storyAnswer!==undefined){if(d.storyId!==uiState.storyId)return;const result=answerCase(d.storyId,Number(d.storyQuestion),Number(d.storyAnswer));if(!result){showToast('推論未能儲存，請核對線索或重試');return;}if(result==='practice-failed')showToast('案件已儲存，但練習紀錄保存失敗');render();requestAnimationFrame(()=>document.getElementById('storyVerdict')?.scrollIntoView({block:'start'}));return;}
+  if(d.storyOpen){const c=CASES.find(x=>x.id===d.storyOpen&&x.arc===d.storyArc);if(!c||!caseAvailable(c)){showToast('先完成前一個案件');return;}uiState.storyIds[c.arc]=c.id;uiState.learningGame=null;if(c.arc==='lex')uiState.lexMode='story';else uiState.academyMode='story';navigate(c.arc==='lex'?'vocab':'grammar');return;}
+  if(d.storyClue){if(d.storyId!==uiState.storyIds[uiState.view==='vocab'?'lex':'academy'])return;if(!investigate(d.storyId,d.storyClue)){showToast('線索未能儲存');return;}render();return;}
+  if(d.storyAnswer!==undefined){if(d.storyId!==uiState.storyIds[uiState.view==='vocab'?'lex':'academy'])return;const result=answerCase(d.storyId,Number(d.storyQuestion),Number(d.storyAnswer));if(!result){showToast('推論未能儲存，請核對線索或重試');return;}if(result==='practice-failed')showToast('案件已儲存，但練習紀錄保存失敗');render();requestAnimationFrame(()=>document.getElementById('storyVerdict')?.scrollIntoView({block:'start'}));return;}
   if(d.storyProfile!==undefined){if(savePlayer($('academyPlayerName')?.value,$('academyPlayerHouse')?.value)){showToast('學生檔案已儲存');render();}else showToast('檔案儲存失敗');return;}
 
 
@@ -360,7 +371,7 @@ document.addEventListener('click', async e => {
     if(d.academyAnswer!==undefined){const rec=gradeClass(s,Number(d.academyAnswer));if(rec&&!savePractice(rec))showToast('作答未能保存');render();return;}
     if(d.academyNext!==undefined&&s.result){s.index++;s.result=null;if(s.index===s.items.length&&!finishClass(s))showToast('課程結果保存失敗');render();return;}
   }
-  if(d.learningGame){const s=startLearningGame(d.learningGame,Number(d.gameRound)||0);if(!s)return;s.origin=['connections','family','collocation'].includes(s.mode)?'vocab':'grammar';uiState.learningGame=s;navigate(s.origin);return;}
+  if(d.learningGame){const s=startLearningGame(d.learningGame,Number(d.gameRound)||0);if(!s)return;s.origin=['connections','family','collocation'].includes(s.mode)?'vocab':'grammar';uiState.learningGame=s;if(s.origin==='vocab')uiState.lexMode='home';else uiState.academyMode='home';navigate(s.origin);return;}
   if(uiState.learningGame?.origin===uiState.view){
     const s=uiState.learningGame;
     if(d.puzzleExit!==undefined){uiState.learningGame=null;render();return;}
@@ -423,7 +434,7 @@ document.addEventListener('click', async e => {
   }
   if(d.journeyMode){if(!saveJourney({mode:Number(d.journeyMode)}))showToast('無法保存每日設定');render();return;}
   if(d.journeyToggle){const state=getJourney();if(!saveJourney({done:{[d.journeyToggle]:!state.done[d.journeyToggle]}}))showToast('無法保存每日紀錄');render();return;}
-  if(d.journeyExam){const mode=d.journeyExam==='閱讀'?'part7':'part5';const old=uiState.skillSessions.toeic;if(old&&old.index<old.items.length&&old.mode===mode){navigate('toeic');return;}if(old&&old.index<old.items.length&&!window.confirm('切換專項會結束未完成的練習，已提交紀錄保留。'))return;uiState.skillSessions.toeic=makePractice(mode,store);navigate('toeic');return;}
+  if(d.journeyExam){const mode=d.journeyExam==='閱讀'?'part7':'part5';const old=uiState.skillSessions.toeic;if(old&&old.index<old.items.length&&old.mode===mode){delete uiState.scenarioIds.toeic;navigate('toeic');return;}if(old&&old.index<old.items.length&&!window.confirm('切換專項會結束未完成的練習，已提交紀錄保留。'))return;delete uiState.scenarioIds.toeic;uiState.skillSessions.toeic=makePractice(mode,store);navigate('toeic');return;}
   if(d.vocabQuick){uiState.vocabFilter=d.vocabQuick;uiState.vocabLimit=40;render();return;}
   if(d.examTrack){uiState.examTrack=d.examTrack;uiState.examScope='all';render();return;}
   if(d.examQuick){uiState.examType='文法';uiState.examTrack='all';uiState.examScope='all';uiState.quizSession=null;navigate('exam');return;}
