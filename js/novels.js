@@ -1,4 +1,4 @@
-import { lookupBilingual, traditional } from './dictionary.js?v=20261212-library2';
+import { lookupBilingual, traditional } from './dictionary.js?v=20261212-library3';
 const DB_NAME = 'ecu_novels_db_v1';
 const DB_VERSION = 1;
 const STORE_BOOKS = 'books';
