@@ -1,10 +1,11 @@
-import { CLASSES, academyStatus } from './academy.js?v=20261212-academy2';
+import { CLASSES, academyStatus } from './academy.js?v=20261212-v60';
 import { practiceHistory, savePractice } from './skill-lab.js?v=20261212-studios2';
 const GAME_KEY = 'ecu_game_v1';
 
 export const MONSTERS = [
   {
     id: 'slime',
+    region:'hogwarts',
     name: '模糊史萊姆',
     enName: 'Ambiguity Slime',
     level: 1,
@@ -17,6 +18,7 @@ export const MONSTERS = [
   },
   {
     id: 'gargoyle',
+    region:'camp',
     name: '條款石像鬼',
     enName: 'Clause Gargoyle',
     level: 2,
@@ -29,6 +31,7 @@ export const MONSTERS = [
   },
   {
     id: 'dragon',
+    region:'frontier',
     name: '句法主權巨龍',
     enName: 'Sovereign Syntax Dragon',
     level: 3,
@@ -38,7 +41,15 @@ export const MONSTERS = [
     xpReward: 220,
     goldReward: 160,
     taunt: '「唯有真正駕馭語境與詞彙的人，才能通過書庫聖殿！」'
-  }
+  },
+  {id:'wisp',name:'遺忘幽火',enName:'Memory Wisp',level:1,emoji:'✧',maxHp:120,questions:5,xpReward:55,goldReward:35,taunt:'「昨天學會的字，今天還記得嗎？」',region:'hogwarts',detail:'第一次錯答時回復 15% HP。',place:'禁林邊界',mechanic:'regen'},
+  {id:'raven',name:'詭語渡鴉',enName:'Riddle Raven',level:1,emoji:'◆',maxHp:180,questions:6,xpReward:75,goldReward:50,taunt:'「一個小小的字，就能改變整句話。」',region:'hogwarts',detail:'每第三回合錯答時反擊 2 HP。',place:'圖書館屋頂',mechanic:'ambush'},
+  {id:'mimic',name:'幻形寶箱',enName:'Lexical Mimic',level:2,emoji:'▣',maxHp:260,questions:8,xpReward:115,goldReward:80,taunt:'「這個字的另一個意思，你知道嗎？」',region:'hogwarts',detail:'首次錯答時回復 15% HP。',place:'地下金庫',mechanic:'regen'},
+  {id:'wolf',name:'月影魔狼',enName:'Moonshadow Wolf',level:2,emoji:'◈',maxHp:300,questions:8,xpReward:135,goldReward:90,taunt:'「別被句子表面騙了。」',region:'camp',detail:'每第三回合錯答時反擊 2 HP。',place:'混血營森林',mechanic:'ambush'},
+  {id:'siren',name:'迷音塞壬',enName:'Siren of Ambiguity',level:2,emoji:'♫',maxHp:320,questions:9,xpReward:145,goldReward:100,taunt:'「聽起來合理，不代表它是真的。」',region:'camp',detail:'第一次錯答時回復 15% HP。',place:'海岸洞穴',mechanic:'regen'},
+  {id:'minotaur',name:'迷宮牛頭怪',enName:'Minotaur of Inference',level:3,emoji:'♜',maxHp:420,questions:11,xpReward:200,goldReward:145,taunt:'「用證據選擇道路。」',region:'frontier',detail:'血量降至一半後，錯答反擊 2 HP。',place:'地下迷宮',mechanic:'rage'},
+  {id:'chimera',name:'三首奇美拉',enName:'Chimera of Context',level:3,emoji:'✷',maxHp:490,questions:12,xpReward:240,goldReward:175,taunt:'「詞彙、文法、語境——三者缺一不可。」',region:'frontier',detail:'血量降至一半後，錯答反擊 2 HP。',place:'星穹山脈',mechanic:'rage'},
+  {id:'phoenix',name:'重生火鳳凰',enName:'Phoenix of Recall',level:3,emoji:'✦',maxHp:460,questions:12,xpReward:230,goldReward:165,taunt:'「忘掉的知識，還可以重新找回來。」',region:'frontier',detail:'首次錯答時回復 15% HP。',place:'熔岩神殿',mechanic:'regen'}
 ];
 
 // Original fantasy study routes inspired by magical-school and Greek mythology adventures.
@@ -224,7 +235,7 @@ export function createBattleSession(store, dungeonId, monsterId, bookTitle = '')
       lastHitType: 'idle',
       finished: false,
       won: false,
-      wrongWords: []
+      wrongWords: [], regenerated:false, phase:1
     }
   };
 }
@@ -252,15 +263,18 @@ export function resolveBattleTurn(session, store) {
       : `🗡️ 命中！對 ${session.monster.name} 造成 ${damage} 點傷害！`;
   } else {
     session.combo = 0;
-    session.playerHp = Math.max(0, session.playerHp - 1);
+    const m=session.monster,damage=m.mechanic==='rage'&&session.monsterHp<=m.maxHp/2||m.mechanic==='ambush'&&(session.index+1)%3===0?2:1;
+    session.playerHp = Math.max(0, session.playerHp - damage);
     session.lastHitType = 'hurt';
-    session.lastEvent = `💥 回答失誤！${session.monster.name} 反擊造成 1 點生命傷害！`;
+    session.lastEvent = `💥 回答失誤！${session.monster.name} 反擊造成 ${damage} 點生命傷害！`;
+    if(m.mechanic==='regen'&&!session.regenerated){const heal=Math.min(m.maxHp-session.monsterHp,Math.ceil(m.maxHp*.15));session.monsterHp+=heal;session.regenerated=true;if(heal)session.lastEvent+=` 回復 ${heal} HP！`;}
     if (q.word) {
       session.wrongWords.push(q.word);
       store.rateWord(q.word, 0); // Mark weak so it flows straight into Review queue!
     }
   }
 
+  if(session.monster.mechanic==='rage'&&session.monsterHp>0&&session.monsterHp<=session.monster.maxHp/2&&session.phase!==2){session.phase=2;session.lastEvent+=' · 進入狂暴階段！';}
   return session;
 }
 
@@ -274,7 +288,7 @@ export function advanceBattleTurn(session) {
     session.won = false;
   } else if (session.index + 1 >= session.questions.length) {
     session.finished = true;
-    session.won = session.correctCount >= Math.ceil(session.questions.length * 0.6);
+    session.won = false; // Victory requires reducing the monster HP to zero.
   } else {
     session.index++;
     session.selected = null;
