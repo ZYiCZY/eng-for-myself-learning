@@ -193,6 +193,11 @@ export function createStore(storageAdapter = getDefaultStorage()) {
         saveProgress();
       }
     },
+    undoNewWord(word,seenAt) {
+      const key=normalizeWordKey(word), cur=progress.wordStates[key];
+      if(!cur?.seen||cur.seenAt!==seenAt||cur.reviewCount||cur.lastReviewedAt)return false;
+      delete progress.wordStates[key];saveProgress();return storageOK;
+    },
     rateWord(word, level, { isDelayedReview = false, now = Date.now() } = {}) {
       const key = normalizeWordKey(word);
       if (!key) return;
@@ -425,7 +430,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
         }
       }
 
-      masterCache=[...map.values()];return masterCache.slice();
+      masterCache=[...map.values()].map(v=>({...v,coll:[...new Map(String(v.coll||'').split(/\s*[;；]\s*/).filter(Boolean).map(x=>[x.trim().toLowerCase(),x.trim()])).values()].join('; '),examples:[...new Map((v.examples||[]).map(x=>[String(x.text||'').trim().toLowerCase(),x])).values()]}));return masterCache.slice();
     },
     getNovelWords() {
       return progress.novelWords || [];
