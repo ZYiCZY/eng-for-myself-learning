@@ -4,7 +4,7 @@ import {
   normalizeLesson,
   normalizeWordKey,
   previewCurriculumImport
-} from './schema.js?v=20261211-quest1';
+} from './schema.js?v=20261212-life2';
 
 export const CURRICULUM_KEY = 'ecu_curriculum_v2';
 export const PROGRESS_KEY = 'ecu_progress_v2';
@@ -285,6 +285,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
               wordMap.set(nw.key, {
                 ...prev,
                 ...nw,
+                ipa: nw.ipa||prev.ipa||'',
                 forms: [...new Set([...(prev.forms || []), ...(nw.forms || [])])]
               });
             } else {
@@ -322,6 +323,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
             tracks: Array.isArray(raw.tracks) ? [...new Set([...existing.tracks, ...raw.tracks])] : existing.tracks,
             topics: Array.isArray(raw.topics) ? [...new Set([...(existing.topics || []), ...raw.topics.map(t => String(t).trim()).filter(Boolean)])] : (existing.topics || []),
             article: typeof raw.article === 'string' && raw.article.trim() ? raw.article : existing.article,
+            translations: Array.isArray(raw.translations)?raw.translations.map(x=>String(x??'')):(typeof raw.article==='string'&&raw.article.trim()&&raw.article!==existing.article?[]:existing.translations||[]),
             summary: Array.isArray(raw.summary) && raw.summary.length ? raw.summary : existing.summary,
             words: [...wordMap.values()],
             phrases: [...phraseMap.values()],
@@ -379,6 +381,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
             if (!entry.sources.some(s => s.lessonId === lesson.id)) {
               entry.sources.push(sourceRef);
             }
+            if(w.ipa&&!entry.ipa)entry.ipa=w.ipa;
             entry.forms = [...new Set([...(entry.forms || []), ...(w.forms || [])])];
             if (w.example && !entry.examples.some(e => e.text === w.example)) {
               entry.examples.push({ text: w.example, source: sourceRef.label });
