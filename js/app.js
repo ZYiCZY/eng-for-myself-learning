@@ -1,4 +1,4 @@
-import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-v60';
+import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-v60a';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v59';
 import {renderCast,saveCast,decorateAcademy} from './academy-cast.js?v=20261212-v59';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear} from './expedition.js?v=20261212-v60';
@@ -37,7 +37,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-v60';
+} from './renderers.js?v=20261212-v60a';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -303,7 +303,7 @@ function mixedDailyDeck(){
 }
 
 function render() {
-  if(uiState.view==='toeic'&&uiState.timedOpen)checkTimedDeadline();
+  checkTimedDeadline();
   applyTheme();
   renderNav();
 
@@ -1256,4 +1256,4 @@ document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el
 
 document.addEventListener('toggle',e=>{if(e.target.id==='homeLibrary')uiState.homeExpanded=e.target.open;},true);
 
-setInterval(()=>{if(uiState.view!=='toeic'||!uiState.timedOpen)return;const t=timedState();if(!t||t.done)return;if(checkTimedDeadline()){render();return;}const el=$('timedRemaining');if(el){const n=Math.max(0,Math.ceil((t.deadline-Date.now())/1000));el.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}},1000);
+setInterval(()=>{const t=timedState();if(!t||t.done)return;if(checkTimedDeadline()){if(uiState.view==='toeic'&&uiState.timedOpen)render();return;}if(uiState.view!=='toeic'||!uiState.timedOpen)return;const el=$('timedRemaining');if(el){const n=Math.max(0,Math.ceil((t.deadline-Date.now())/1000));el.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}},1000);
