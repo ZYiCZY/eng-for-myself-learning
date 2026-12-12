@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="preload" as="image" type="image/webp" href="./assets/posters/royal-delusion.webp" fetchpriority="high">
-  <link rel="stylesheet" href="./styles.css?v=20261212-human2">
+  <link rel="stylesheet" href="./styles.css?v=20261212-human3">
 </head>
 <body>
   <div class="app-shell">
@@ -20,7 +20,7 @@
       <div class="brand">
         <div class="brand-row">
           <div>
-            <div class="brand-eyebrow">ECU STUDY HUB · V6.1 Human Voice</div>
+            <div class="brand-eyebrow">ECU STUDY HUB · V6.1 Human Voice Fix</div>
             <div class="brand-title">English Cinematic Universe</div>
             <div class="brand-sub">英文學習中心 · 本機私有紀錄</div>
           </div>
@@ -83,7 +83,7 @@
     <label>全站發音模式 <select id="humanPlayerAccent" class="field"></select></label>
     <h3 id="humanAudioLabel">選擇錄音</h3><p id="humanAudioMetadata" class="small muted"></p>
     <audio id="humanAudioElement" controls preload="none" playsinline></audio>
-    <p id="humanAudioStatus" role="status" class="small muted"></p><p id="humanAudioPosition"></p>
+    <p class="small"><a href="./audio-test.html" target="_blank" rel="noopener">無聲音？直接測試真人音檔</a></p><p id="humanAudioStatus" role="status" class="small muted"></p><p id="humanAudioPosition"></p>
     <div class="row human-controls"><button type="button" class="btn" data-human-prev>上一條</button><button type="button" class="btn" data-human-next>下一條</button><button type="button" class="btn" data-human-stop>停止</button><button type="button" class="btn" id="humanAudioOriginal" data-human-original hidden>試原始 Ogg 檔</button></div>
     <label>播放速度 <select id="humanAudioRate" class="field"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
     <div class="row human-controls"><button class="btn" type="button" data-human-loop>單段循環</button><button class="btn" type="button" data-human-a>設 A</button><button class="btn" type="button" data-human-b>設 B</button><button class="btn" type="button" data-human-clear-ab>清除 A–B</button><button class="btn" type="button" data-human-shuffle>隨機</button><button class="btn" type="button" data-human-walk>走路模式</button></div>
@@ -117,6 +117,6 @@
     setTimeout(()=>{const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;},6000);
   })();
   </script>
-  <script type="module" src="./js/app.js?v=20261212-human2" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
+  <script type="module" src="./js/app.js?v=20261212-human3" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
 </body>
 </html>
