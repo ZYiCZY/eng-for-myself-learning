@@ -1,6 +1,6 @@
 import {creatureArt} from './creature-art.js?v=20261212-v61';
-import {castConfig,portrait} from './academy-cast.js?v=20261212-v61';
-import {SUPPORT} from './two-worlds.js?v=20261212-v61';
+import {castConfig,portrait} from './academy-cast.js?v=20261212-life3';
+import {SUPPORT} from './two-worlds.js?v=20261212-life3';
 // V5.2 expedition: independent battle engine using genuine learning evidence.
 import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
 import {practiceHistory,savePractice} from './skill-lab.js?v=20261212-studios2';
