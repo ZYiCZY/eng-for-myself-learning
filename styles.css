@@ -1713,3 +1713,20 @@ html,body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
 
 /* Collapsible secondary navigation groups. */
 .nav-group>summary{cursor:pointer;list-style:none;min-height:38px;display:flex;align-items:center;justify-content:space-between}.nav-group>summary::-webkit-details-marker{display:none}.nav-group>summary::after{content:'+';font-size:15px}.nav-group[open]>summary::after{content:'−'}.nav-group>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* V6.1 atlas and live party art */
+.cast-preview{display:flex;justify-content:center;width:100%}.cast-slot strong,.cast-slot small{display:block}
+.cast-portrait[data-character]{transition:filter .15s ease}
+.atlas-header h1{margin:6px 0 8px}.atlas-statline{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.atlas-statline>span{border:1px solid var(--line);padding:7px 10px;border-radius:8px;font-size:12px;color:var(--muted)}
+.atlas-party{display:flex;gap:8px;margin-top:12px}.atlas-party .cast-portrait{width:50px;flex:none}
+.atlas-map{position:relative;isolation:isolate;width:100%;aspect-ratio:900/520;min-height:310px;overflow:hidden;background:#1b3833;border:1px solid #a38d61;border-radius:14px;box-shadow:0 8px 24px #132b2624}
+.atlas-landscape{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.atlas-pin{position:absolute;left:var(--pin-x);top:var(--pin-y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:44px;min-height:44px;border:0;background:transparent;color:#f8eac6;cursor:pointer;z-index:2;padding:0}
+.atlas-pin-dot{display:grid;place-items:center;width:31px;height:31px;border:2px solid #d6bf87;background:#233f36;border-radius:50%;font-size:19px;box-shadow:0 3px 9px #0007}
+.atlas-pin-label{display:block;white-space:nowrap;background:#142b26ed;border:1px solid #9caa8070;padding:3px 6px;border-radius:5px;font-size:12px;font-weight:600;color:#f9edce}
+.atlas-pin.selected{z-index:3}.atlas-pin.selected .atlas-pin-dot{background:#d9bc78;color:#17392d;box-shadow:0 0 0 5px #e8d09b38}.atlas-pin.visited:not(.selected) .atlas-pin-dot{color:#a1dfb5}
+.atlas-pin:focus-visible{outline:2px solid #f7dca0;outline-offset:5px;border-radius:8px}
+.atlas-region-legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.atlas-encounters{display:grid;gap:9px;margin:16px 0}.atlas-encounter{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt);min-width:0}.atlas-encounter>img,.atlas-npc{width:90px;flex:0 0 90px;border-radius:8px;overflow:hidden}.atlas-npc .cast-portrait{width:54px;margin:auto}.atlas-encounter>div:not(.atlas-npc){flex:1;min-width:0}.atlas-encounter strong,.atlas-encounter small{display:block}.atlas-encounter small{color:var(--muted);overflow-wrap:anywhere;line-height:1.5}.atlas-encounter .btn{min-height:44px;flex-shrink:0}
+.raid-card-art{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}.raid-creature-art{width:min(240px,100%);border:1px solid #bfa16f;border-radius:10px;display:block;margin:10px 0}
+@media(max-width:640px){.atlas-map{min-height:325px;aspect-ratio:1.25}.atlas-pin-dot{width:26px;height:26px;font-size:15px}.atlas-pin-label{font-size:10px;padding:2px 4px}.atlas-encounter{gap:8px;padding:8px}.atlas-encounter>img,.atlas-npc{width:62px;flex-basis:62px}.atlas-encounter .btn{font-size:12px;padding:8px}.cast-grid .cast-slot{display:flex;text-align:center}}
