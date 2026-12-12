@@ -318,15 +318,10 @@ function renderReadingWorkspace(store, lesson, uiState) {
       </section>
 
       <section class="card">
-        <h2>本篇詞彙：新學與複習分開</h2>
-        <p class="small muted">依教材庫首次收錄順序分類；新增詞不包含前篇已收錄的同一單字。個人是否已熟記仍以熟練度紀錄為準。</p>
-        ${[[ '新增詞彙', split.fresh ], [ '舊詞複習', split.review ]].map(([label, words]) => `
-          <details class="mt-md" ${label === '新增詞彙' ? 'open' : ''}>
-            <summary><strong>${label}（${words.length}）</strong></summary>
-            <div class="row mt-sm" style="flex-wrap:wrap;gap:6px">
-              ${words.map(w => `<button type="button" class="btn sm" data-open-word="${esc(w.word)}" data-lesson-id="${esc(lesson.id)}">${esc(w.word)}</button>`).join('') || '<span class="small muted">無</span>'}
-            </div>
-          </details>`).join('')}
+        <h2>本篇詞彙 · 混合學習</h2>
+        <p class="small muted">新詞與已收錄詞在同一個流程回想；也可以直接點字查看解釋。</p>
+        <div class="row"><button class="btn primary" data-reading-deck>本篇詞卡 →</button></div>
+        <details class="mt-md"><summary>完整本篇詞彙（${(split.fresh.length+split.review.length)} 詞）</summary><div class="row mt-sm" style="flex-wrap:wrap;gap:6px">${[...split.fresh,...split.review].map(w=>`<button type="button" class="btn sm" data-open-word="${esc(w.word)}" data-lesson-id="${esc(lesson.id)}">${esc(w.word)}</button>`).join('')||'<span class="small muted">無</span>'}</div></details>
       </section>
 
       ${lesson.phrases?.length ? `
