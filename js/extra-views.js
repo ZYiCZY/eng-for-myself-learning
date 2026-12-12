@@ -22,8 +22,11 @@ function tokenizeNovelParagraph(para) {
 }
 
 export function renderNovels(store, uiState) {
-  const books = [...(uiState.novelBooks || []),SAMPLE_BOOK].filter((b,i,a)=>a.findIndex(x=>x.id===b.id)===i);
-  const activeBook = books.find(b => b.id === uiState.activeBookId) || null;
+  const allBooks = uiState.novelBooks || [];
+  const books = allBooks.filter(b=>b.id!==SAMPLE_BOOK.id);
+  const activeBook = allBooks.find(b => b.id === uiState.activeBookId) || null;
+  const displayTitle=b=>b.displayTitle||b.title;
+  const displayAuthor=b=>b.displayAuthor||b.author;
   const novelWords = store.getNovelWords();
   const novelGrammar = store.getNovelGrammar();
   const dictCount = uiState.dictCacheCount || 0;
@@ -41,8 +44,8 @@ export function renderNovels(store, uiState) {
           <div class="row between">
             <div>
               <div class="eyebrow">NOVEL READER · ${esc(activeBook.format.toUpperCase())}</div>
-              <h1>${esc(activeBook.title)}</h1>
-              <p class="small muted mb-0">${esc(activeBook.author)} · 第 ${chIdx + 1} / ${activeBook.chapters.length} 章</p>
+              <h1>${esc(displayTitle(activeBook))}</h1>
+              <p class="small muted mb-0">${esc(displayAuthor(activeBook))} · 第 ${chIdx + 1} / ${activeBook.chapters.length} 章</p>
             </div>
             <button type="button" class="btn sm" data-act="closeBook">← 返回書庫</button>
           </div>
@@ -87,7 +90,7 @@ export function renderNovels(store, uiState) {
   return `
     <section class="hero-card hero-poster" style="--hero-img:url('./assets/posters/everyday-stories.webp')">
       <div class="eyebrow">NOVEL LIBRARY & DICTIONARY READER</div>
-      <h1>Novel 小說書庫與點字閱讀器</h1>
+      <h1>The Grand Library · 英文原著圖書館</h1>
       <p>匯入無 DRM 的 <strong>EPUB、PDF 或 TXT</strong> 英文小說，點任意單字即查解釋與劍橋雙解，一鍵收錄進「小說單字」與「小說文法」，自動連動詞庫、間隔複習與打怪副本！</p>
       <div class="row">
         <span class="tag ok">已收錄小說單字：${novelWords.length} 詞</span>
@@ -109,12 +112,12 @@ export function renderNovels(store, uiState) {
 
       <section class="card">
         <h2>2. Dictionary Library 英漢字典</h2>
-        <div class="dict-install-panel"><div class="eyebrow">ECDICT · OFFLINE DICTIONARY</div><h3>安裝英漢字典（不需要金鑰）</h3><p class="small">已安裝 ${uiState.bilingualCount||0} 筆英漢詞條。首次安裝需下載大型原始 CSV，背景篩選高頻及考試詞彙，再存入本機。查詢時優先嘗試 OpenCC 台灣繁體轉換。</p>
-        <button type="button" class="btn primary" data-act="installBilingual" ${uiState.dictInstalling?'disabled':''}>${uiState.dictInstalling?'正在安裝…':'一鍵安裝 ECDICT'}</button>
+        <div class="dict-install-panel"><div class="eyebrow">ECDICT · OFFLINE DICTIONARY</div><h3>安裝英漢字典（不需要金鑰）</h3><p class="small">已安裝 ${uiState.bilingualCount||0} 筆英漢詞條。完整安裝不再篩除低頻詞。推薦直接選取你自己的繁體字典 ZIP 或 ecdict-tw.csv（約 21 萬筆釋義）；相同單字的多義會合併，不會清除既有字典。原始 ECDICT 使用 OpenCC 繁轉。</p>
+        <button type="button" class="btn primary" data-act="installBilingual" ${uiState.dictInstalling?'disabled':''}>${uiState.dictInstalling?'正在安裝…':'下載完整 ECDICT'}</button>
         <p class="small muted" id="dictInstallStatus" role="status">${esc(uiState.dictInstallStatus||'未開始安裝')}</p>
-        <label class="small" for="ecdictFileInput">若自動下載失敗，可手動選取原始 ECDICT CSV：</label><input type="file" id="ecdictFileInput" class="field" accept=".csv" ${uiState.dictInstalling?'disabled':''}>
+        <label class="small" for="ecdictFileInput">推薦：選取英文互動學習中心 ZIP、繁體 ecdict-tw.csv 或原始 ECDICT CSV：</label><input type="file" id="ecdictFileInput" class="field" accept=".csv,.zip" ${uiState.dictInstalling?'disabled':''}>
         <p class="small muted"><a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT 來源及 MIT 授權</a> · <a href="https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict.csv" target="_blank" rel="noopener">原始 CSV</a> · <a href="https://github.com/nk2028/opencc-js" target="_blank" rel="noopener">OpenCC</a></p></div>
-        <p class="small muted">查字順序：<strong>① ECU ${store.getMasterVocabulary().length} 去重累計詞庫</strong> → <strong>② 本機離線快取字典（目前 ${dictCount} 詞）與 ECDICT</strong> → <strong>③ 線上英英字典（查過自動存本機離線）＋ 劍橋英漢雙解連結</strong>。</p>
+        <div class="row mt-sm"><input id="libraryDictQuery" type="search" class="field" style="flex:1;min-width:120px" placeholder="輸入英文單字或片語"><button type="button" class="btn primary" data-act="libraryDictionarySearch">查詢字典</button></div><p class="small muted">查字順序：<strong>① ECU ${store.getMasterVocabulary().length} 去重累計詞庫</strong> → <strong>② 本機離線快取字典（目前 ${dictCount} 詞）與 ECDICT</strong> → <strong>③ 線上英英字典（查過自動存本機離線）＋ 劍橋英漢雙解連結</strong>。</p>
         <label class="small" for="offlineDictInput"><strong>匯入自備離線字典（CSV / JSON）</strong></label>
         <div class="row mt-sm">
           <input type="file" id="offlineDictInput" class="field" accept=".csv,.txt,.json">
@@ -125,7 +128,7 @@ export function renderNovels(store, uiState) {
 
     <section class="card">
       <div class="row between">
-        <h2>我的書架（${books.length} 本（含原創試讀））</h2>
+        <h2>我的原著藏書（${books.length} 本）</h2>
         <div class="row">
           <button type="button" class="btn sm" data-act="openNovelGrammarModal">＋ 手動新增小說文法</button>
           <button type="button" class="btn sm" data-nav="vocab">查看小說單字 →</button>
@@ -135,18 +138,18 @@ export function renderNovels(store, uiState) {
         <div class="grid-2 mt-sm">
           ${books.map(b => `
             <div class="book-shelf-card illustrated-book">
-              ${/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.coverData||'')?`<div class="book-jacket imported-cover"><img src="${esc(b.coverData)}" alt="${esc(b.title)}" loading="lazy"></div>`:`<div class="book-jacket" aria-hidden="true"><span class="book-jacket-mark">ECU LIBRARY</span><strong>${esc(b.title)}</strong><small>${esc(b.author||'PRIVATE COLLECTION')}</small><span class="book-jacket-ornament">✧</span></div>`}
+              ${/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.coverData||'')?`<div class="book-jacket imported-cover"><img src="${esc(b.coverData)}" alt="${esc(displayTitle(b))}" loading="lazy"></div>`:`<div class="book-jacket" aria-hidden="true"><span class="book-jacket-mark">ECU LIBRARY</span><strong>${esc(displayTitle(b))}</strong><small>${esc(displayAuthor(b)||'PRIVATE COLLECTION')}</small><span class="book-jacket-ornament">✧</span></div>`}
               <div>
                 <div class="row between">
                   <span class="tag">${esc(b.format.toUpperCase())}</span>
                   <span class="small muted">${b.chapters.length} 章 · 讀至第 ${(b.currentChapter || 0) + 1} 章</span>
                 </div>
-                <h3 class="mt-sm">${esc(b.title)}</h3>
-                <p class="small muted mb-0">${esc(b.author || '')}</p><div class="reading-progress mt-sm"><span style="width:${Math.round(((b.currentChapter||0)+1)/Math.max(1,b.chapters.length)*100)}%"></span></div><p class="small muted">章節位置（非已完成百分比）</p>
+                <h3 class="mt-sm">${esc(displayTitle(b))}</h3>
+                <p class="small muted mb-0">${esc(displayAuthor(b)||'')}</p><div class="reading-progress mt-sm"><span style="width:${Math.round(((b.currentChapter||0)+1)/Math.max(1,b.chapters.length)*100)}%"></span></div><p class="small muted">章節位置（非已完成百分比）</p>
               </div>
               <div class="row between mt-md">
                 <button type="button" class="btn primary sm" data-open-book="${esc(b.id)}">${b.currentChapter||Object.keys(b.bookmarks||{}).length?'繼續閱讀':'開始閱讀'} →</button>
-                <button type="button" class="btn danger sm" data-delete-book="${esc(b.id)}">移除</button>
+                <button type="button" class="btn sm" data-edit-book="${esc(b.id)}">編輯書籍</button><button type="button" class="btn danger sm" data-delete-book="${esc(b.id)}">移除</button>
               </div>
             </div>
           `).join('')}
@@ -158,6 +161,7 @@ export function renderNovels(store, uiState) {
       `}
     </section>
 
+    <section class="card"><div class="eyebrow">ECU ORIGINAL · 原創試讀</div><div class="row between"><div><h3>The Letter at Number Seven</h3><p class="small muted">原創練習故事，與私人原著藏書分開。</p></div><button type="button" class="btn sm" data-open-book="${esc(SAMPLE_BOOK.id)}">開啟試讀 →</button></div></section>
     <div class="grid-2">
       <section class="card">
         <div class="row between">
@@ -196,7 +200,7 @@ export function renderNovels(store, uiState) {
   `;
 }
 
-export function renderNovelLookupModal(data, contextSentence, bookTitle) {
+export function renderNovelLookupModal(data, contextSentence, bookTitle, standalone=false) {
   return `
     <div class="row between">
       <div class="row">
@@ -220,7 +224,8 @@ export function renderNovelLookupModal(data, contextSentence, bookTitle) {
     ${data.en ? `<p class="word-en mt-sm" style="margin-bottom:4px">${esc(data.en)}</p>` : ''}
     ${data.zh ? `<p class="word-zh" style="margin-bottom:8px;white-space:pre-wrap">${esc(data.zh)}</p>` : '<p class="small muted">此字暫無中文釋義。可安裝英漢字典，或使用上方劍橋繁中連結。</p>'}
 
-    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+    ${data.matchedAs?`<p class="small muted">原形匹配：${esc(data.matchedAs)}</p>`:""}
+    ${standalone?`<button type="button" class="btn" data-act="closeNovelModal">關閉</button>`:`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
     <h3 style="margin-bottom:8px">加入「小說單字」與其他分類</h3>
     <div class="stack">
       <div class="row">
@@ -245,7 +250,7 @@ export function renderNovelLookupModal(data, contextSentence, bookTitle) {
         <button type="button" class="btn primary" data-act="saveNovelWord" data-word="${esc(data.word)}" data-book-title="${esc(bookTitle || '')}">＋ 儲存至詞庫（小說單字）</button>
         <button type="button" class="btn" data-act="closeNovelModal">關閉</button>
       </div>
-    </div>
+    </div>`}
   `;
 }
 
