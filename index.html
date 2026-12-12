@@ -20,7 +20,7 @@
       <div class="brand">
         <div class="brand-row">
           <div>
-            <div class="brand-eyebrow">ECU STUDY HUB · V6.9.1 · Library & Dictionary</div>
+            <div class="brand-eyebrow">ECU STUDY HUB · V6.10 · Reading Journal</div>
             <div class="brand-title">English Cinematic Universe</div>
             <div class="brand-sub">英文學習中心 · 本機私有紀錄</div>
           </div>
@@ -43,6 +43,7 @@
         <button type="button" class="btn sm" id="menuBtn" aria-label="開啟選單">☰ 選單</button>
         <div class="mobile-bar-title" id="mobileTitle">English Cinematic Universe</div>
         <div class="row" style="gap:6px;flex-wrap:nowrap">
+          <button type="button" class="btn sm" data-act="openGlobalDictionary" aria-label="開啟全站字典">字典</button>
           <button type="button" class="btn sm" id="mobileThemeToggle" data-toggle-theme aria-label="切換深淺色模式">🌙</button>
           <button type="button" class="btn sm" data-nav="data">匯入</button>
         </div>
@@ -52,6 +53,7 @@
         <div class="breadcrumb" id="breadcrumb">English Cinematic Universe 英文學習中心 / 首頁</div>
         <div class="row">
           <span class="tag neutral" id="storageBadge">本機儲存正常</span>
+          <button type="button" class="btn sm" data-act="openGlobalDictionary" aria-label="開啟全站字典">查字典</button>
           <button type="button" class="btn sm" id="desktopThemeToggle" data-toggle-theme aria-label="切換深淺色模式">🌙 深色</button>
         </div>
       </div>
@@ -117,6 +119,6 @@
     setTimeout(()=>{const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;},6000);
   })();
   </script>
-  <script type="module" src="./js/app.js?v=20261212-library2" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
+  <script type="module" src="./js/app.js?v=20261212-library3" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
 </body>
 </html>
