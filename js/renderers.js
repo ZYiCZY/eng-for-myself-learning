@@ -1,4 +1,4 @@
-import {getAccent} from './human-audio.js?v=20261212-human2';
+import {getAccent} from './human-audio.js?v=20261212-human3';
 import { readingStats, studioLog } from './studios.js?v=20261212-studios2';
 import { practiceHistory } from './skill-lab.js?v=20261212-studios2';
 import { renderJourney } from './journey.js?v=20261212-studios2';
