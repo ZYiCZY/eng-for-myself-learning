@@ -54,3 +54,20 @@ export function installBilingual(file,onStatus){
     w.postMessage({file:file||null,url:ECDICT_URL});
   });
 }
+
+export async function installFullOffline(onStatus){
+ const m=await bundledDictionary();if(!m)throw Error('目前無法取得內建字典資料');
+ const d=await db();let done=0,total=0;
+ try{
+  for(const id of m.shards){
+   const shard=await bundledShard(m,id);if(!shard)throw Error('分批下載中斷；已保存的詞條不會刪除，再次下載可繼續補齊。');
+   const rows=Object.entries(shard);
+   for(let i=0;i<rows.length;i+=1000){
+    const batch=rows.slice(i,i+1000);
+    await new Promise((resolve,reject)=>{const tx=d.transaction(STORE,'readwrite'),st=tx.objectStore(STORE);for(const [word,v] of batch){if(!Array.isArray(v)||!v[0])continue;const req=st.get(word);req.onsuccess=()=>{const old=req.result;if(old?.traditional&&old.zh){st.put({...old,zh:old.zh===v[0]?old.zh:old.zh.includes(v[0])?old.zh:old.zh+'\n\n'+v[0],en:old.en||v[1]||'',pos:old.pos||v[2]||'',phonetic:old.phonetic||v[3]||''});}else{st.put({word,zh:v[0],en:v[1]||'',pos:v[2]||'',phonetic:v[3]||'',traditional:true,source:'ECDICT 內建繁體字典'});}};}tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error('儲存空間不足'));tx.onerror=()=>reject(tx.error||Error('儲存失敗'));});
+    total+=batch.length;
+   }done++;onStatus?.('已儲存 '+total.toLocaleString()+' / '+m.wordCount.toLocaleString()+' 詞條 · '+done+'/'+m.shards.length+' 批');
+  }
+  return total;
+ }finally{d.close();}
+}
