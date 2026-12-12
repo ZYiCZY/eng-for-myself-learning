@@ -1,4 +1,4 @@
-import {paragraphTranslation} from './reading-support.js?v=20261212-life3';
+import {paragraphTranslation} from './reading-support.js?v=20261212-portraits1';
 import {getAccent} from './human-audio.js?v=20261212-human3';
 import { readingStats, studioLog } from './studios.js?v=20261212-studios2';
 import { practiceHistory } from './skill-lab.js?v=20261212-studios2';

@@ -1,5 +1,5 @@
 import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
-import {islandState,translation} from './island.js?v=20261212-life3';
+import {islandState,translation} from './island.js?v=20261212-portraits1';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function paragraphKey(scope,id,chapter,i){return 'translation:'+scope+':'+encodeURIComponent(id)+':'+chapter+':'+i;}
 export function saveParagraphTranslation(scope,id,chapter,i,original,zh,save=saveStudio){if(!['lesson','novel'].includes(scope)||!id||!Number.isInteger(i)||i<0||!original.trim())return false;return save(paragraphKey(scope,id,chapter,i),{kind:'translation',original,zh:String(zh).trim().slice(0,20000)});}

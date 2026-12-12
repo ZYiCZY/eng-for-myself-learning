@@ -1,11 +1,11 @@
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-life3';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-life3';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-portraits1';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-portraits1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-human3';
-import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-life3';
+import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-portraits1';
 import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-life1';
-import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-life3';
-import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261212-life3';
-import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear} from './expedition.js?v=20261212-life3';
+import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-portraits1';
+import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261212-portraits1';
+import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear} from './expedition.js?v=20261212-portraits1';
 import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261212-v55';
 import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v59';
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v55';
@@ -41,13 +41,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-life3';
+} from './renderers.js?v=20261212-portraits1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261212-life3';
+} from './extra-views.js?v=20261212-portraits1';
 import {
   deleteBook,
   getDictCacheCount,
