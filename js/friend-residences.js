@@ -19,6 +19,24 @@ const spot = (id, label, x, y, title, line, zh, reply, replyZh, learnNote, accen
   id, label, x, y, title, line, zh, reply, replyZh, learnNote, accent, dramatic
 });
 
+const weasleyRooms = [
+  room('workshop', '共享客廳與實驗室', 'Shared Living Workshop', '雙胞胎共用的熱鬧創意客廳：惡作劇商品、點心、唱片與奇怪包裹！'),
+  room('fred-room', 'Fred 的私人房間', "Fred's Private Room", '貼滿鬼點子藍圖與大膽配色的 Fred 專屬房間。', 'fred-fred-room'),
+  room('george-room', 'George 的私人房間', "George's Private Room", '稍微整齊一點、藏著精密零件與帳本的 George 房間。', 'fred-george-room'),
+  room('loft', '秘密包裹閣樓', 'Parcel Loft', '堆滿待測新奇商品與實驗筆記的閣樓。', 'fred-loft'),
+];
+
+const nottRooms = [
+  room('golden-salon', '暖金客廳', 'Golden Salon', '與 Theodore 相同的雙生拱窗建築骨架，卻換上橄欖綠、奶油白與金色晨光。'),
+  room('archive', '靜謐書齋', 'The Quiet Archive', '煙灰護牆板、皮革扶手椅、古籍書牆與黑膠唱盤。', 'theodore-archive'),
+  room('reading-alcove', '古籍典藏角', 'Rare Folio Alcove', '珍本古籍與手寫私人筆記，條理井然。', 'theodore-reading-alcove'),
+  room('study', '書架與收藏角', 'Porcelain & Folio Corner', '家族古董家具擺得舒展開闊，處處是溫潤瓷器與藏書。', 'cassian-study'),
+  room('window-bay', '日光窗台', 'Morning Window Bay', '薄紗窗簾映出柔和光斑。', 'cassian-window-bay'),
+  room('courtyard', '霧氣中庭窗景', 'Misty Courtyard', '拱窗外是安靜石板庭院與爬藤。', 'theodore-courtyard'),
+  room('bedroom', 'Theodore 的臥室', 'Bedroom', '黑綠與煙灰低飽和色系，極度沉靜。', 'theodore-bedroom'),
+  room('cassian-bedroom', 'Cassian 的臥室', 'Sunlit Bedroom', '溫暖亞麻與蜂蜜橡木色調。', 'cassian-bedroom'),
+];
+
 export const RESIDENCES = {
   Draco: {
     name: 'The Silver Manor',
@@ -317,11 +335,11 @@ export const RESIDENCES = {
     }
   },
   Theodore: {
-    name: 'The Quiet Archive',
-    zh: '靜謐典藏室',
+    name: 'Nott House',
+    zh: '諾特家・典藏宅邸',
     style: '低調英式暗黑學術風 · 安靜而有秩序',
     palette: ['#4b5553', '#49382d', '#25352f', '#8b7e6d'],
-    img: './assets/rooms/friends/theodore-archive.webp',
+    img: './assets/rooms/friends/cassian-archive.webp',
     accent: 'en-GB',
     learningFocus: '內斂觀察、古典詞彙與精準語意辨析',
     gatherPartner: 'Cassian',
@@ -329,12 +347,7 @@ export const RESIDENCES = {
       en: "Come in quietly. The courtyard rain is just starting, and I've kept the room peaceful for reading.",
       zh: '安靜進來吧。中庭剛開始飄雨，我把房間維持在最適合閱讀的安靜狀態。'
     },
-    rooms: [
-      room('archive', '靜謐書齋', 'The Quiet Archive', '煙灰護牆板、皮革扶手椅、古籍書牆與黑膠唱盤。'),
-      room('reading-alcove', '古籍典藏角', 'Rare Folio Alcove', '珍本古籍與手寫私人筆記，條理井然。', 'theodore-reading-alcove'),
-      room('bedroom', '臥室', 'Bedroom', '黑綠與煙灰低飽和色系，極度沉靜。', 'theodore-bedroom'),
-      room('courtyard', '霧氣中庭窗景', 'Misty Courtyard', '拱窗外是安靜石板庭院與爬藤。', 'theodore-courtyard')
-    ],
+    rooms: nottRooms,
     objects: [
       spot('leather-chair', '🪑 皮革扶手椅與老檯燈', 35, 62, '古董檯燈與私人筆記',
         "People mistake silence for emptiness. Usually it's the only time you can actually hear what a sentence means.",
@@ -351,8 +364,8 @@ export const RESIDENCES = {
     ]
   },
   Cassian: {
-    name: 'The Golden Archive',
-    zh: '暖金典藏館',
+    name: 'Nott House',
+    zh: '諾特家・典藏宅邸',
     style: '與 Theodore 共享雙生家族建築美學，但更明亮溫暖親近',
     palette: ['#cfa45a', '#7c8b68', '#f4efe3', '#8b6540'],
     img: './assets/rooms/friends/cassian-archive.webp',
@@ -363,12 +376,7 @@ export const RESIDENCES = {
       en: "There you are, Chloe. Come sit by the sunlit window — I opened the curtains just for the morning light.",
       zh: '妳來了，Chloe。來陽光灑進來的窗邊坐吧——我特地拉開窗簾迎晨光。'
     },
-    rooms: [
-      room('golden-salon', '暖金客廳', 'Golden Salon', '與 Theodore 相同的雙生拱窗建築骨架，卻換上橄欖綠、奶油白與金色晨光。'),
-      room('study', '書架與收藏角', 'Porcelain & Folio Corner', '家族古董家具擺得舒展開闊，處處是溫潤瓷器與藏書。', 'cassian-study'),
-      room('bedroom', '臥室', 'Sunlit Bedroom', '溫暖亞麻與蜂蜜橡木色調。', 'cassian-bedroom'),
-      room('window-bay', '日光窗台', 'Morning Window Bay', '薄紗窗簾映出柔和光斑。', 'cassian-window-bay')
-    ],
+    rooms: nottRooms,
     objects: [
       spot('camel-chair', '☀️ 暖金日光扶手椅與茶具', 31, 63, '陽光茶角與家族瓷器',
         "Same family bones as Theo's archive, completely different atmosphere. Amazing what opening a curtain and moving two chairs can do.",
@@ -453,8 +461,8 @@ export const RESIDENCES = {
     ]
   },
   Fred: {
-    name: 'The Mischief House',
-    zh: '惡作劇工坊宅（Fred 視角）',
+    name: 'Weasley House',
+    zh: '衛斯理家・惡作劇工坊宅',
     style: '熱鬧、荒謬、充滿創意的雙胞胎住宅與實驗工作室',
     palette: ['#b96436', '#c94c2c', '#295544', '#dfb14d'],
     img: './assets/rooms/friends/mischief-house.webp',
@@ -465,12 +473,7 @@ export const RESIDENCES = {
       en: "Welcome to headquarters, Windsor! Step over the ticking parcel — it's probably harmless. Mostly harmless.",
       zh: '歡迎來到總部，溫莎！跨過那個滴答響的包裹——它大概是無害的。大致無害。'
     },
-    rooms: [
-      room('workshop', '共享客廳與實驗室', 'Shared Living Workshop', '雙胞胎共用的熱鬧創意客廳：惡作劇商品、點心、唱片與奇怪包裹！'),
-      room('fred-room', 'Fred 的私人房間', "Fred's Private Room", '貼滿鬼點子藍圖與大膽配色的 Fred 專屬房間。', 'fred-fred-room'),
-      room('george-room', 'George 的私人房間', "George's Private Room", '稍微整齊一點、藏著精密零件與帳本的 George 房間。', 'fred-george-room'),
-      room('loft', '秘密包裹閣樓', 'Parcel Loft', '堆滿待測新奇商品與實驗筆記的閣樓。', 'fred-loft')
-    ],
+    rooms: weasleyRooms,
     objects: [
       spot('mischief-gadgets', '🎁 惡作劇商品與雙關遊戲', 68, 72, '未完成發明與搞笑包裹',
         "Alright, Windsor, pitch time: if we sell a quill that corrects bad grammar by making a sarcastic cough, what do we call it? 'The Proof-Rude'?",
@@ -487,8 +490,8 @@ export const RESIDENCES = {
     ]
   },
   George: {
-    name: 'The Mischief House',
-    zh: '惡作劇工坊宅（George 視角）',
+    name: 'Weasley House',
+    zh: '衛斯理家・惡作劇工坊宅',
     style: '與 Fred 共享創意工坊住宅，但更有條理、幽默細心',
     palette: ['#b96436', '#6d7f4b', '#c94c2c', '#dfb14d'],
     img: './assets/rooms/friends/mischief-house.webp',
@@ -499,12 +502,7 @@ export const RESIDENCES = {
       en: "Ah, Chloe — glad it's you. Fred just tried to test something in the hallway, so I've moved the tea safely over here.",
       zh: '啊，Chloe——太好了是妳。Fred 剛剛又想在走廊試新發明，所以我先把茶移到安全區了。'
     },
-    rooms: [
-      room('workshop', '共享客廳與實驗室', 'Shared Living Workshop', '雙胞胎共用的熱鬧客廳，George 負責把危險包裹貼上清楚標籤。'),
-      room('george-room', 'George 的私人房間', "George's Private Room", '比 Fred 整齊半個檔次，桌上攤開改良設計圖與熱茶。', 'fred-george-room'),
-      room('fred-room', 'Fred 的私人房間', "Fred's Private Room", '永遠充滿驚喜（與驚嚇）的兄弟房。', 'fred-fred-room'),
-      room('loft', '實驗筆記室', 'Invention Notes', '記滿兩人成功與失敗紀錄的厚厚筆記本。', 'george-loft')
-    ],
+    rooms: weasleyRooms,
     objects: [
       spot('george-notes', '📓 實驗筆記與雙關命名', 24, 38, '雙胞胎研發筆記',
         "Fred handles the dramatic explosions; I handle making sure we still have a roof afterwards. Fancy helping us name our next line of study-break sweets?",
@@ -899,7 +897,11 @@ export function giftRoom(res, gift) {
 export function visitSpots(name, room) {
   const res = RESIDENCES[name];
   const [line, translation] = visitVoices[name];
-  return [...res.objects,
+  const objects = res.objects.filter(obj => obj.id !== 'george-notes');
+  if (res.rooms === weasleyRooms && room.id === 'loft') {
+    objects.push(RESIDENCES.George.objects.find(obj => obj.id === 'george-notes'));
+  }
+  return [...objects,
     spot('room-'+room.id,'🔎 看看四周',24,48,room.zh,room.en,room.zh,'',room.desc,'空間詞彙：'+room.en,res.accent),
     spot('visit-chat','💬 和 '+name+' 聊聊',72,57,'拜訪閒聊',line,translation,'','','跟讀這句話，留意主人停頓的位置。',res.accent)
   ];
