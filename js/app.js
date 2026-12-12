@@ -1,7 +1,8 @@
+import { getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v50';
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v46';
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-v44';
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable } from './interactive-stories.js?v=20261212-v46';
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v41';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v50';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios2';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-studios2';
@@ -66,7 +67,7 @@ const uiState = {
   lessonTopic: 'all',
   highlight: true,
   showSummary: false,
-  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,storyIds:{},scenarioIds:{},adaptiveOpen:false,
+  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,storyIds:{},scenarioIds:{},adaptiveOpen:false,vnIds:{},homeExpanded:false,
   vocabSearch: '',
   vocabFilter: 'all',
   vocabSource: 'all',
@@ -248,14 +249,14 @@ function render() {
   renderNav();
 
   const viewMap = {
-    home: () => renderMemory(store,{compact:true})+renderHome(store, uiState),
+    home: () => renderQuickHome(store)+renderMemory(store,{compact:true})+'<details class="card home-library" id="homeLibrary" '+(uiState.homeExpanded?'open':'')+'><summary>完整教材總覽、每日計畫與統計</summary>'+renderHome(store,uiState)+'</details>',
     cinema: () => renderCinema(store, uiState),
     press: () => renderPress(store, uiState),
     novels: () => renderNovels(store, uiState),
     game: () => renderGameArena(store, uiState),
     missions: () => renderMissions(uiState,getEpisodeCover),
-    vocab: () => uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
-    grammar: () => uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
+    vocab: () => uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
+    grammar: () => uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => uiState.scenarioIds.toeic?renderScenario(uiState.scenarioIds.toeic):( (!uiState.skillSessions.toeic?scenarioHub('toeic'):'') + renderSkillLab('toeic',uiState.skillSessions.toeic,store) ),
     listening: () => renderSkillLab('listening',uiState.skillSessions.listening,store),
@@ -273,7 +274,7 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V4.6 · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V5.0 · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
@@ -337,6 +338,14 @@ document.addEventListener('click', async e => {
   }
 
   const d = btn.dataset;
+  if(d.world){if(!['grammar','vocab','toeic','ielts','british','novels'].includes(d.world))return;uiState.learningGame=null;if(d.world==='grammar')uiState.academyMode='home';if(d.world==='vocab')uiState.lexMode='home';navigate(d.world);return;}
+  if(d.vnOpen){const ep=getNovelEpisode(d.vnOpen);if(!ep||!vnAvailable(ep)){showToast('先完成前一集');return;}uiState.vnIds[ep.arc]=ep.id;uiState.learningGame=null;if(ep.arc==='academy')uiState.academyMode='vn';else uiState.lexMode='vn';navigate(ep.arc==='academy'?'grammar':'vocab');return;}
+  if(d.vnChoice!==undefined||d.vnAnswer!==undefined){const arc=uiState.view==='grammar'?'academy':uiState.view==='vocab'?'lex':'';if(!arc||uiState.vnIds[arc]!==d.vnId)return;const result=d.vnChoice!==undefined?vnChoose(d.vnId,d.vnNode,Number(d.vnChoice)):vnAnswer(d.vnId,d.vnNode,Number(d.vnAnswer));if(!result){showToast('劇情進度未能保存');return;}if(result==='practice-failed')showToast('劇情已保存，但作答紀錄保存失敗');stopSpeaking();render();window.scrollTo(0,0);return;}
+  if(d.vnRestart){const arc=uiState.view==='grammar'?'academy':uiState.view==='vocab'?'lex':'';if(!arc||uiState.vnIds[arc]!==d.vnRestart)return;if(!window.confirm('重玩本集？本集路線將重設，既有通關與作答紀錄保留。'))return;if(vnRestart(d.vnRestart)){stopSpeaking();render();window.scrollTo(0,0);}else showToast('重設失敗');return;}
+  if(d.vnWord!==undefined){const ep=getNovelEpisode(d.vnId),arc=uiState.view==='vocab'?'lex':'';if(!ep||ep.arc!==arc||uiState.vnIds[arc]!==ep.id)return;const w=vnWords(ep.id,d.vnNode)[Number(d.vnWord)];if(!w)return;const [word,en,zh,coll]=w,example=ep.nodes[d.vnNode].lines.find(x=>x.line.toLowerCase().includes(word.toLowerCase()))?.line||coll;const k=normalizeWordKey(word);let existing=store.getMasterVocabulary().find(x=>x.key===k);
+    if(!existing){const res=store.addNovelWord({word,en,zh,coll,example,bookTitle:ep.title,categories:['學術視覺小說','劇情詞彙']});if(!res.ok||!store.isStorageOK){showToast('詞庫保存失敗');return;}}else store.markWordSeen(k);
+    if(!saveStudio('story-word:vn:'+ep.id+':'+d.vnNode+':'+k,{kind:'story-word',word,line:example,clue:en+' · '+zh,source:ep.title}))showToast('詞庫已更新，故事例句未能保存');else showToast('已收藏到詞庫與詞彙足跡');render();openWordModal(k);return;}
+
   if(d.memoryMap!==undefined){uiState.adaptiveOpen=false;navigate('analytics');return;}
   if(d.adaptiveOpen!==undefined){uiState.adaptiveOpen=true;navigate('analytics');return;}
   if(d.adaptiveExit!==undefined){uiState.adaptiveOpen=false;render();window.scrollTo(0,0);return;}
@@ -1147,3 +1156,5 @@ window.ecuAppReady=true;
 refreshNovelLibrary().catch(err=>console.warn('本機書庫載入失敗',err));
 
 document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el=document.getElementById('scenarioWords'),v=e.target.value.trim();if(el)el.textContent=v?v.split(/\s+/).length:0;}});
+
+document.addEventListener('toggle',e=>{if(e.target.id==='homeLibrary')uiState.homeExpanded=e.target.open;},true);
