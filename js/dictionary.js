@@ -13,9 +13,35 @@ export async function traditional(text){
     return {text:convert(text),converted:true};
   }catch{return {text,converted:false};}
 }
+
+// Bundled dictionary: the website fetches the required shard automatically, then caches its entries.
+// Raw GitHub is a fallback if Pages has not published an Actions-generated file yet.
+const bundledBases=[new URL('../dict/generated/',import.meta.url).href,'https://raw.githubusercontent.com/ZYiCZY/eng-for-myself-learning/main/dict/generated/'];
+let bundlePromise=null,bundleAt=0;
+const shardPromises=new Map();
+async function jsonAt(base,path){const c=new AbortController(),timer=setTimeout(()=>c.abort(),6000);try{const r=await fetch(base+path,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}}
+export async function bundledDictionary(){
+ if(bundlePromise&&Date.now()-bundleAt<60000)return bundlePromise;
+ bundleAt=Date.now();bundlePromise=(async()=>{for(const base of bundledBases){try{const m=await jsonAt(base,'manifest.json');if(m.version===1&&m.wordCount>0&&Array.isArray(m.shards))return {...m,base};}catch{}}return null;})();return bundlePromise;
+}
+function shardKey(w){const p=w.slice(0,2);return /^[a-z]{1,2}$/.test(p)?p:'_other';}
+async function bundledShard(m,id){
+ if(!m?.shards.includes(id))return null;
+ const key=m.base+id;
+ if(!shardPromises.has(key)){if(shardPromises.size>=12)shardPromises.delete(shardPromises.keys().next().value);shardPromises.set(key,jsonAt(m.base,id+'.json').catch(()=>{shardPromises.delete(key);return null;}));}
+ return shardPromises.get(key);
+}
+async function cacheBundled(entry){try{const d=await db();await new Promise((ok,bad)=>{const tx=d.transaction(STORE,'readwrite'),st=tx.objectStore(STORE),req=st.get(entry.word);req.onsuccess=()=>{if(!req.result)st.put(entry);};tx.oncomplete=ok;tx.onabort=()=>bad(tx.error);tx.onerror=()=>bad(tx.error);});d.close();}catch{}}
+
 export async function lookupBilingual(word){
   try{const key=String(word).trim().toLowerCase().replace(/\s+/g,' '), candidates=[key,key.replace(/ies$/,'y'),key.replace(/es$/,''),key.replace(/s$/,''),key.replace(/ed$/,''),key.replace(/d$/,''),key.replace(/ing$/,''),key.replace(/ing$/,'e')];
-    for(const k of [...new Set(candidates)]){if(!k)continue;const r=await get(k);if(r){const t=r.traditional?{text:r.zh,converted:true}:await traditional(r.zh);return {...r,zh:t.text,source:'ECDICT 英漢字典（'+(r.traditional?'台灣繁體原檔':t.converted?'繁體轉換':'原始中文；繁轉暫不可用')+'）',matchedAs:k===key?'':k};}}
+    const keys=[...new Set(candidates)].filter(Boolean);
+    // Exact locally available entries are instantaneous; no download required for previous lookups.
+    let exact;try{exact=await get(key);}catch{}
+    if(exact){const t=exact.traditional?{text:exact.zh,converted:true}:await traditional(exact.zh);return {...exact,zh:t.text,source:'ECDICT 本機英漢字典（'+(t.converted?'繁體':'原始中文')+'）',matchedAs:''};}
+    const m=await bundledDictionary();
+    if(m){for(const k of keys){const shard=await bundledShard(m,shardKey(k)),v=shard&&Object.prototype.hasOwnProperty.call(shard,k)?shard[k]:null;if(Array.isArray(v)&&v[0]){const result={word:k,zh:v[0],en:v[1]||'',pos:v[2]||'',phonetic:v[3]||'',traditional:true,source:'ECDICT 內建繁體字典',matchedAs:k===key?'':k};await cacheBundled(result);return result;}}}
+    for(const k of keys.slice(1)){let r;try{r=await get(k);}catch{}if(r){const t=r.traditional?{text:r.zh,converted:true}:await traditional(r.zh);return {...r,zh:t.text,source:'ECDICT 本機英漢字典（'+(t.converted?'繁體':'原始中文')+'）',matchedAs:k};}}
   }catch{}return null;
 }
 export function installBilingual(file,onStatus){
