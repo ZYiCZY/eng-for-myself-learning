@@ -1,3 +1,5 @@
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-academy1';
+import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios2';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-studios2';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-studios1';
@@ -26,13 +28,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-studios2';
+} from './renderers.js?v=20261212-academy1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261212-studios2';
+} from './extra-views.js?v=20261212-academy1';
 import {
   deleteBook,
   getDictCacheCount,
@@ -61,6 +63,7 @@ const uiState = {
   lessonTopic: 'all',
   highlight: true,
   showSummary: false,
+  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,
   vocabSearch: '',
   vocabFilter: 'all',
   vocabSource: 'all',
@@ -240,8 +243,8 @@ function render() {
     novels: () => renderNovels(store, uiState),
     game: () => renderGameArena(store, uiState),
     missions: () => renderMissions(uiState,getEpisodeCover),
-    vocab: () => renderVocab(store, uiState),
-    grammar: () => renderGrammar(store, uiState),
+    vocab: () => uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
+    grammar: () => uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => renderSkillLab('toeic',uiState.skillSessions.toeic,store),
     listening: () => renderSkillLab('listening',uiState.skillSessions.listening,store),
@@ -322,6 +325,30 @@ document.addEventListener('click', async e => {
 
   const d = btn.dataset;
 
+  if(d.lexMode){uiState.lexMode=d.lexMode;render();window.scrollTo(0,0);return;}
+  if(d.lexDeck){const next=startDeck(store,d.lexDeck);if(!next.words.length){showToast('這個收藏還沒有詞彙');return;}uiState.lexDeck=next;uiState.lexMode='deck';render();window.scrollTo(0,0);return;}
+  if(uiState.view==='vocab'&&uiState.lexMode==='deck'&&uiState.lexDeck){
+    const s=uiState.lexDeck,w=store.getMasterVocabulary().find(x=>x.key===s.words[s.index]);
+    if(d.lexFlip!==undefined&&w){s.flip=!s.flip;render();return;}
+    if(d.lexMove!==undefined){s.index=Math.max(0,Math.min(s.words.length,s.index+Number(d.lexMove)));s.flip=false;stopSpeaking();render();return;}
+    if(d.lexRate!==undefined&&w&&s.flip&&!Object.hasOwn(s.rated,w.key)){const level=Number(d.lexRate);if(Number.isInteger(level)&&level>=0&&level<=3){store.rateWord(w.word,level);if(store.isStorageOK)s.rated[w.key]=level;else showToast('熟練度儲存失敗');render();}return;}
+  }
+  if(d.academyMode){uiState.academyMode=d.academyMode;render();window.scrollTo(0,0);return;}
+  if(d.academyStart||d.academyStudy){const id=d.academyStart||d.academyStudy,study=Boolean(d.academyStudy);if(id!=='diagnostic'&&!study&&!academyStatus().some(c=>c.id===id&&c.available)){showToast('先完成上一章');return;}const session=startClass(id,id==='diagnostic',study);if(!session)return;uiState.academySession=session;uiState.academyMode='class';uiState.learningGame=null;render();window.scrollTo(0,0);return;}
+  if(uiState.view==='grammar'&&uiState.academyMode==='class'&&uiState.academySession){
+    const s=uiState.academySession;
+    if(d.academyAnswer!==undefined){const rec=gradeClass(s,Number(d.academyAnswer));if(rec&&!savePractice(rec))showToast('作答未能保存');render();return;}
+    if(d.academyNext!==undefined&&s.result){s.index++;s.result=null;if(s.index===s.items.length&&!finishClass(s))showToast('課程結果保存失敗');render();return;}
+  }
+  if(d.learningGame){const s=startLearningGame(d.learningGame,Number(d.gameRound)||0);if(!s)return;s.origin=['connections','family','collocation'].includes(s.mode)?'vocab':'grammar';uiState.learningGame=s;navigate(s.origin);return;}
+  if(uiState.learningGame?.origin===uiState.view){
+    const s=uiState.learningGame;
+    if(d.puzzleExit!==undefined){uiState.learningGame=null;render();return;}
+    if(d.puzzlePick!==undefined){puzzlePick(s,d.puzzlePick);render();return;}
+    if(d.puzzleClear!==undefined&&!s.result){s.picked=[];s.feedback='';render();return;}
+    if(d.puzzleGrade!==undefined){const rec=gradePuzzle(s,$('puzzleInput')?.value||'');if(!rec){showToast('請完成選取或輸入答案');return;}if(!savePractice(rec))showToast('作答未能保存');render();return;}
+    if(d.puzzleNext!==undefined&&s.result){s.index++;s.result=null;s.picked=[];render();return;}
+  }
   if(d.matchStart!==undefined){const next=makeMatch(store);if(!next){showToast('可配對詞彙不足。');return;}if(uiState.matchSession&&uiState.matchSession.matched.length<uiState.matchSession.words.length&&!window.confirm('重新開始配對？已作答紀錄保留。'))return;uiState.matchSession=next;navigate('recall');return;}
   if(d.matchExit!==undefined){uiState.matchSession=null;render();return;}
   if(uiState.view==='recall'&&uiState.matchSession){const s=uiState.matchSession;
