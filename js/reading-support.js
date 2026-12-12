@@ -1,0 +1,12 @@
+import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
+import {islandState,translation} from './island.js?v=20261212-life1';
+const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function paragraphKey(scope,id,chapter,i){return 'translation:'+scope+':'+encodeURIComponent(id)+':'+chapter+':'+i;}
+export function saveParagraphTranslation(scope,id,chapter,i,original,zh,save=saveStudio){if(!['lesson','novel'].includes(scope)||!id||!Number.isInteger(i)||i<0||!original.trim())return false;return save(paragraphKey(scope,id,chapter,i),{kind:'translation',original,zh:String(zh).trim().slice(0,20000)});}
+export function paragraphTranslation(scope,id,chapter,i,original,provided='',log=studioLog()){
+ const mode=islandState(log).lang;if(mode==='english')return '';
+ const entry=log[paragraphKey(scope,id,chapter,i)],personal=entry?.original===original?entry.zh:'',zh=personal||provided;
+ const body=zh?translation(zh,mode,personal?'查看本機中文翻譯':'查看中文翻譯'):'<details class="translation-fold"><summary>中文翻譯（尚未提供）</summary><p class="small muted">本段沒有已核對譯文，可貼入自己的翻譯；不會用摘要冒充完整翻譯。</p></details>';
+ return body+'<button type="button" class="btn sm translation-edit" data-translation-scope="'+scope+'" data-translation-id="'+e(id)+'" data-translation-chapter="'+chapter+'" data-translation-index="'+i+'">'+(personal?'編輯本機譯文':'＋貼入中文譯文')+'</button>';
+}
+export const SAMPLE_BOOK={id:'island-sample-v1',title:'The Letter at Number Seven',author:'English Island · 原創試讀',format:'txt',currentChapter:0,fontSize:18,chapters:[{title:'Chapter 1 · The Wrong Door',text:"Chloe had barely unpacked her suitcase when a letter slipped through the letterbox. The envelope was addressed to Number Seven, but she lived at Number Nine.\n\nShe crossed the street and knocked on the blue door. A young man appeared, holding a mug of tea and looking thoroughly unimpressed.\n\n\"I don't suppose you're expecting a mysterious letter?\" Chloe asked. He glanced at the envelope. \"How considerate of the universe. I was beginning to think today might be uneventful.\"\n\nThe envelope contained a receipt, a photograph of the island's old cinema, and a note: The screening has been postponed. Do not trust the new schedule. Chloe looked at the photograph again. There was someone standing in the window.",translations:['克洛伊才剛把行李箱打開，一封信便從信箱投遞口滑了進來。信封寫著七號，但她住在九號。','她穿過街道，敲了敲藍色的門。一個年輕男子出現，手裡拿著茶，神情十分不以為然。','「你該不會正在等一封神秘信件吧？」克洛伊問。他瞥了眼信封。「宇宙真體貼。我本來還以為今天會平淡無事呢。」','信封裡有一張收據、一張島上舊電影院的照片，以及一張紙條：放映已延期。不要相信新時刻表。克洛伊再次看向照片。窗邊站著一個人。']}]};
