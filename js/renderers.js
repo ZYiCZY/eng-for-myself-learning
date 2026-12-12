@@ -380,19 +380,22 @@ export function renderCinema(store, uiState) {
         <strong class="small">依系列選擇劇集（共 ${lessons.length} 集）</strong>
         <button type="button" class="btn sm" data-nav="data">+ 匯入新集數</button>
       </div>
-      ${[...new Set(lessons.map(l => l.series || '獨立閱讀'))].map(series => {
-        const items = lessons.filter(l => (l.series || '獨立閱讀') === series).sort(byEpisode);
-        return `
-          <div class="series-poster-block">
-            <div class="series-poster-banner" style="--poster-img:url('${esc(getPosterForSeries(series, false))}')">
-              <div class="eyebrow">CINEMA SERIES · ${items.length} EPISODES</div>
-              <h3>${esc(series)}</h3>
-            </div>
-            <div class="series-poster-body press-gallery-body"><div class="press-gallery">
-              ${items.map(l => renderPressCard(store,l,active.id,'cinema')).join('')}
-            </div></div>
-          </div>`;
-      }).join('')}
+      ${(() => {
+        const normSeries = s => (s === 'EVERYDAY STORIES' ? 'EVERYDAY STORIES｜獨立短篇' : (s || '獨立閱讀'));
+        return [...new Set(lessons.map(l => normSeries(l.series)))].map(series => {
+          const items = lessons.filter(l => normSeries(l.series) === series).sort(byEpisode);
+          return `
+            <div class="series-poster-block">
+              <div class="series-poster-banner" style="--poster-img:url('${esc(getPosterForSeries(series, false))}')">
+                <div class="eyebrow">CINEMA SERIES · ${items.length} EPISODES</div>
+                <h3>${esc(series)}</h3>
+              </div>
+              <div class="series-poster-body press-gallery-body"><div class="press-gallery">
+                ${items.map(l => renderPressCard(store,l,active.id,'cinema')).join('')}
+              </div></div>
+            </div>`;
+        }).join('');
+      })()}
     </div>
     ${renderReadingWorkspace(store, active, uiState)}
   `;
@@ -1153,7 +1156,7 @@ export function renderData(store, uiState) {
         <div class="row mt-sm">
           <button type="button" class="btn primary sm" data-copy-text="${esc(chatPrompt)}">複製給教學聊天室</button>
           <button type="button" class="btn sm" data-act="openSchemaModal">查看完整 Schema v2.0 規格</button>
-          <a class="btn sm" href="./docs/SCHEMA_v2.md" target="_blank" rel="noopener noreferrer">原始 Markdown ↗</a>
+          <a class="btn sm" href="https://github.com/ZYiCZY/eng-for-myself-learning/blob/main/docs/SCHEMA_v2.md" target="_blank" rel="noopener noreferrer">原始 Markdown ↗</a>
         </div>
       </section>
     </div>
@@ -1208,7 +1211,7 @@ export function renderSchemaModalContent() {
     <p class="small muted"><code>詞彙</code>、<code>文法</code>、<code>片語</code>、<code>閱讀</code>、<code>同義改寫</code>；<code>answer</code> 為 0–3 整數索引，前端於作答後才顯示正解與 <code>explain</code>。</p>
 
     <div class="row between mt-md">
-      <a class="btn sm" href="./docs/SCHEMA_v2.md" target="_blank" rel="noopener noreferrer">開新分頁檢視原始 Markdown ↗</a>
+      <a class="btn sm" href="https://github.com/ZYiCZY/eng-for-myself-learning/blob/main/docs/SCHEMA_v2.md" target="_blank" rel="noopener noreferrer">開新分頁檢視原始 Markdown ↗</a>
       <button type="button" class="btn primary sm" data-act="closeSchemaModal">關閉視窗</button>
     </div>
   `;

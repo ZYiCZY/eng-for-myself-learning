@@ -28,7 +28,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-academy2';
+} from './renderers.js?v=20261212-v39';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -133,6 +133,10 @@ function applyTheme() {
   const desktopBtn = $('desktopThemeToggle');
   if (desktopBtn) desktopBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
 }
+
+let scrollRaf = 0;
+let lastReadPct = -1;
+let lastTopBtnHidden = null;
 
 function closeDrawer() {window.ecuSetDrawer?.(false);}
 
@@ -262,10 +266,12 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V3.8 · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V3.9 · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
+  lastReadPct = -1;
+  lastTopBtnHidden = null;
 }
 
 // Local-only pronunciation recorder. No AI API or scoring claims.
@@ -1079,17 +1085,31 @@ async function refreshNovelLibrary() {
 let novelScrollTimer=null;
 window.addEventListener('scroll', () => {
   if(uiState.view==='novels'&&uiState.activeBookId&&!uiState.backupBusy&&!novelScrollTimer){const id=uiState.activeBookId;novelScrollTimer=setTimeout(()=>{novelScrollTimer=null;if(uiState.view!=='novels'||uiState.activeBookId!==id||uiState.backupBusy)return;const book=uiState.novelBooks.find(b=>b.id===id),nodes=document.querySelectorAll('.novel-paragraph');if(!book||!nodes.length)return;const y=Math.min(160,window.innerHeight*0.3);let lo=0,hi=nodes.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(nodes[mid].getBoundingClientRect().bottom<y)lo=mid+1;else hi=mid;}const rect=nodes[lo].getBoundingClientRect();if(rect.bottom>0&&rect.top<window.innerHeight){const ch=book.currentChapter||0;if(novelResume(id,ch)!==lo)saveStudio('resume:'+id+':'+ch,{kind:'resume',paragraph:lo});}},650);}
-  const bar = $('readProgressBar');
-  if (bar) {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / maxScroll) * 100)));
-    bar.style.width = `${pct}%`;
-  }
-  const topBtn = $('backToTopBtn');
-  if (topBtn) {
-    topBtn.hidden = window.scrollY < 450;
-  }
-});
+  if (scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => {
+    scrollRaf = 0;
+    const y = window.scrollY;
+    const bar = $('readProgressBar');
+    if (bar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, Math.round((y / maxScroll) * 100)));
+      if (pct !== lastReadPct) {
+        lastReadPct = pct;
+        bar.style.width = `${pct}%`;
+      }
+    } else {
+      lastReadPct = -1;
+    }
+    const topBtn = $('backToTopBtn');
+    if (topBtn) {
+      const hide = y < 450;
+      if (hide !== lastTopBtnHidden) {
+        lastTopBtnHidden = hide;
+        topBtn.hidden = hide;
+      }
+    }
+  });
+}, { passive: true });
 
 render();
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));},1000);
