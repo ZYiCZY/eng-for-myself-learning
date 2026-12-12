@@ -141,6 +141,14 @@ const GROUP_REPLIES={
  Susie:{plans:groupLine("Send me the details and I'll let you know.","把細節傳給我，我再跟妳說。"),joke:groupLine("Then let's not make it worse.","那就別讓事情更糟。"),help:groupLine("Sure. Keep it brief and tell me what happened.","可以。簡單告訴我發生什麼事。"),chat:groupLine("I've been sorting out a few things. All under control.","我一直在處理幾件事。一切都在掌握中。")}
 };
 for(const [n,zh,accent,schedule,color,relation,t,z,word,en,meaning,a,az,ar,arz,b,bz,br,brz,chat,chatz] of EXTRA_CHARACTERS){GROUP_REPLIES[n]={plans:groupLine("Let me check my schedule. I'll get back to you.","我看一下行程，晚點回覆妳。"),joke:groupLine("That sounds remarkably familiar.","聽起來異常熟悉。"),help:groupLine("Tell me what you need. I'll see what I can do.","告訴我妳需要什麼，我看看能做什麼。"),chat:groupLine(chat,chatz)};}
+const PRIVATE_TOPICS={
+ catchup:{t:"Hey, how's your day going?",z:'嘿，今天過得怎麼樣？',k:'chat',trait:'familiarity'},
+ help:{t:"Could I get your opinion on something?",z:'可以聽聽你對一件事的看法嗎？',k:'help',trait:'trust'},
+ tease:{t:"I suspect you're causing trouble again.",z:'我懷疑你又在惹麻煩了。',k:'joke',trait:'rapport'},
+ plans:{t:"Are you free to hang out later?",z:'你晚點有空一起出去嗎？',k:'plans',trait:'rapport'}
+};
+const SOCIAL_BASE={Draco:[96,91,96],Harry:[94,94,92],Ron:[100,96,97],Hermione:[95,95,93],Percy:[92,92,94],Annabeth:[93,95,92],Luke:[98,97,96],Jason:[98,95,94]};
+const relationshipStats=(s,n)=>{const base=SOCIAL_BASE[n]||(/^Rowan$|^Vale$|^Moss$/.test(n)?[70,80,65]:[82,82,80]);const d=s.social[n]||{};return Object.fromEntries(['familiarity','trust','rapport'].map((k,i)=>[k,Math.max(0,Math.min(100,base[i]+(Number(d[k])||0)))]));};
 const GROUP=[['Freddy',"Does anyone here understand tax law?","這裡有人懂稅法嗎？"],['Hermione',"Why?","為什麼？"],['Eddie',"Oh, for God's sake.","噢，老天啊。"],['Ron',"This is going to be brilliant.","這下精彩了。"],['Draco',"Windsor, don't encourage him.","溫莎，別鼓勵他。"],['Percy',"Wait, what's tax law?","等等，稅法是什麼？"],['Annabeth',"Percy.","波西。"]];
 const SHOP=[
 ['lamp','閱讀檯燈','reading lamp',35,'🪔','書桌暖光'],
@@ -159,7 +167,7 @@ study:{name:'午夜燭光書齋',en:'Candlelit Arch Study',img:'./assets/posters
 };
 const WORK={cafe:{pay:18,q:"A customer asks, 'Could I have a complimentary refill?' What do they mean?",zh:'客人詢問 complimentary refill，是什麼意思？',opts:['A free refill','A smaller cup','A different drink'],z:['免費續杯','較小的杯子','另一種飲料'],a:0,why:'complimentary = free of charge（免費贈送的）。'},press:{pay:32,q:"The witness claims the report is inaccurate. Which headline is most responsible?",zh:'證人聲稱報告不準確。哪個標題最負責任？',opts:['Report is definitely false','Witness disputes report accuracy','Everyone lied'],z:['報告肯定是假的','證人對報告準確性提出異議','所有人都在說謊'],a:1,why:'dispute = question or challenge；將說法歸於證人，不把未證實指控當事實。'}};
 export function islandState(log=studioLog()){
- const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:100,mood:s.mood||'curious',roomTheme:ROOM_THEMES[s.roomTheme]?s.roomTheme:'cottage',relations:s.relations||{},choices:s.choices||{},visited:s.visited||{},jobs:s.jobs||{},items:Array.isArray(s.items)?s.items:[],journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
+ const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:100,mood:s.mood||'curious',roomTheme:ROOM_THEMES[s.roomTheme]?s.roomTheme:'cottage',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},choices:s.choices||{},visited:s.visited||{},jobs:s.jobs||{},items:Array.isArray(s.items)?s.items:[],journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
 }
 const put=(s,save)=>save(KEY,s);
 const dk=s=>String(s.day)+':';
@@ -212,6 +220,34 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  else if(action==='invite'){const msg=findMessage(s,value),meta=msg&&inviteMeta[msg.ev.id];if(!msg||!meta||s.appointments[msg.key])return false;const day=s.minute>meta.minute?s.day+1:s.day;s.appointments[msg.key]={...meta,n:msg.ev.n,day,status:'planned'};push(s,'接受 '+msg.ev.n+' 的邀約');message='已加入行事曆：Day '+day+' '+clockText(meta.minute);}
  else if(action==='cancel-invite'){const a=s.appointments[value];if(!a||a.status!=='planned')return false;a.status='cancelled';push(s,'取消 '+a.n+' 的邀約');message='邀約已取消';}
  else if(action==='attend'){const a=s.appointments[value];if(!a||a.status!=='planned'||a.day!==s.day||s.place!==a.place||Math.abs(s.minute-a.minute)>90)return false;a.status='done';s.relations[a.n]=(s.relations[a.n]||0)+2;push(s,'與 '+a.n+' 完成 '+a.title);message='赴約完成，日常互動 +2；已記入日記。';}
+ else if(action==='private-reply'){
+ const [n,topic]=String(value).split('|');if(!Object.hasOwn(P,n)||!Object.hasOwn(PRIVATE_TOPICS,topic))return false;
+ const t=PRIVATE_TOPICS[topic],history=s.privateThreads[n]||[];if(history.length>=150)return false;
+ if(history.some(h=>h.day===s.day&&h.topic===topic))return false;
+ const reply=GROUP_REPLIES[n][t.k];s.privateThreads={...s.privateThreads,[n]:[...history,{day:s.day,minute:s.minute,topic,lines:[{n:'Chloe',t:t.t,z:t.z},{n,...reply}]}]};
+ const d=s.social[n]||{};s.social={...s.social,[n]:{...d,[t.trait]:(Number(d[t.trait])||0)+1}};
+ push(s,'主動聯絡 '+n);message='已傳送訊息';
+ }
+ else if(action==='personal-invite'){
+ let v;try{v=JSON.parse(value)}catch{return false;}
+ const n=v?.name,place=v?.place,day=Number(v?.day),minute=Number(v?.minute);
+ if(!Object.hasOwn(P,n)||!['cafe','cinema','library','market','beach'].includes(place)||!Number.isInteger(day)||day<s.day||day>s.day+7||!Number.isInteger(minute)||minute<540||minute>1200||(day===s.day&&minute<=s.minute))return false;
+ const active=Object.values(s.appointments).filter(a=>a.status==='planned'&&a.day===day&&Math.abs(a.minute-minute)<120);
+ if(active.length)return false;
+ const id='personal:'+n+':'+day+':'+minute;if(Object.hasOwn(s.appointments,id))return false;
+ const p=LOCS.find(x=>x.id===place);const title='Meet '+n+' at '+p.en,zh='與 '+n+' 相約 '+p.name;
+ const reply=GROUP_REPLIES[n].plans;
+ s.appointments={...s.appointments,[id]:{n,place,day,minute,title,zh,status:'planned',personal:true,reply}};
+ const history=s.privateThreads[n]||[];if(history.length>=150)return false;
+ s.privateThreads={...s.privateThreads,[n]:[...history,{day:s.day,minute:s.minute,topic:'invite',lines:[{n:'Chloe',t:'Would you like to meet me at '+p.en+' on Day '+day+' at '+clockText(minute)+'?',z:zh+' · Day '+day+' '+clockText(minute)},{n,t:"That works for me. See you then!",z:'這時間我可以，到時見！'}]}]};
+ push(s,'主動邀約 '+n);message='邀約已加入行事曆';
+ }
+ else if(action==='group-edit'){
+ let v;try{v=JSON.parse(value)}catch{return false;}
+ const g=Object.hasOwn(s.groups,v?.id)?s.groups[v.id]:null,name=String(v?.name||'').trim().slice(0,40),members=Array.isArray(v?.members)?[...new Set(v.members.filter(n=>Object.hasOwn(P,n)))]:[];
+ if(!g||!name||members.length<2)return false;
+ s.groups={...s.groups,[v.id]:{...g,name,members}};push(s,'更新群組 '+name);message='已更新群組名稱與成員';return put(s,save)?{ok:true,message,groupId:v.id}:false;
+ }
  else if(action==='group-create'){
   let draft;try{draft=JSON.parse(value);}catch{return false;}
   const members=Array.isArray(draft?.members)?[...new Set(draft.members.filter(n=>Object.hasOwn(P,n)))]:[];
@@ -243,20 +279,24 @@ export function translation(text,lang='assist',label='查看中文翻譯'){if(!t
 const langs=s=>'<label class="island-language">語言輔助 <select id="islandLanguage" class="field">'+[['assist','按需翻譯'],['english','全英文'],['bilingual','中英雙語']].map(([k,t])=>'<option value="'+k+'" '+(s.lang===k?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
 const avatar=n=>'<span class="island-avatar">'+portrait(n)+'</span>';
 const npc=(n,s)=>'<span class="island-person">'+avatar(n)+'<span><strong>'+e(n)+'</strong><small>'+e(P[n]?.accent||'')+' · '+e(RELATION_BASE[n]||'熟識的朋友')+' · 日常互動 +'+(s.relations[n]||0)+'</small></span></span>';
+function renderPrivate(s,n){
+ const history=s.privateThreads[n]||[],stats=relationshipStats(s,n);
+ return '<h3>人物關係</h3><div class="island-social-stats">'+Object.entries(stats).map(([k,v])=>'<label style="display:block;margin:8px 0">'+e({familiarity:'熟悉程度',trust:'信任',rapport:'默契'}[k])+' · '+v+' / 100 <progress value="'+v+'" max="100" style="width:100%"></progress></label>').join('')+'</div><p class="small muted">初始數值是本作設定，不是從零攻略；不同互動會增加不同維度。</p><h3>主動傳訊息</h3>'+(history.length?history.map(h=>'<p class="small muted">Day '+h.day+' · '+clockText(h.minute)+'</p>'+h.lines.map(l=>'<div class="island-group-line">'+avatar(l.n)+'<div class="island-bubble '+(l.n==='Chloe'?'self':'')+'">'+e(l.t)+translation(l.z,s.lang)+'</div></div>').join('')).join(''):'<p>妳可以先傳訊息，不必等對方找妳。</p>')+Object.entries(PRIVATE_TOPICS).map(([k,t])=>'<div class="island-option">'+b('data-island-action="private-reply" data-island-value="'+e(n)+'|'+k+'" '+(history.some(h=>h.day===s.day&&h.topic===k)?'disabled':''),t.t)+translation(t.z,s.lang,'選項中文')+'</div>').join('')+'<details class="mt-sm"><summary>主動邀約 · 自選地點與時間</summary><label>地點 <select id="islandInvitePlace" class="field">'+LOCS.filter(p=>['cafe','cinema','library','market','beach'].includes(p.id)).map(p=>'<option value="'+e(p.id)+'">'+e(p.name)+'</option>').join('')+'</select></label><label>日期 <select id="islandInviteDay" class="field">'+Array.from({length:8},(_,i)=>'<option value="'+(s.day+i)+'">Day '+(s.day+i)+'</option>').join('')+'</select></label><label>時間 <input id="islandInviteTime" type="time" class="field" min="09:00" max="20:00" value="19:00"></label>'+b('data-island-action="personal-invite" data-island-value="'+e(n)+'"','傳送邀約','primary')+'<p class="small muted">目前為預編邀約情境；不可與已排定行程衝突。</p></details>';
+}
 function renderContacts(s,ui){
  const key=String(ui.islandChat||'');const n=key.startsWith('contact:')?key.slice(8):'';
  if(Object.hasOwn(P,n)){
  const p=P[n],messages=deliveredMessages(s).filter(([id,v])=>EVENTS.some(ev=>ev.id===v.id&&ev.n===n));
- return '<section class="card"><div class="row">'+b('data-island-chat="contacts"','← 聯絡人')+'</div><h2>'+e(p.zh)+' · '+e(n)+'</h2>'+npc(n,s)+'<p>目前位置：'+e(LOCS.find(x=>x.id===npcLocation(n,s))?.name||'私人時間／休息')+'</p><h3>常去的地點（實際作息依日期和邀約調整）</h3><p>'+p.schedule.map(x=>e(LOCS.find(l=>l.id===x)?.name||x)).join(' · ')+'</p><h3>私訊紀錄</h3>'+(messages.length?messages.map(([id,v])=>b('data-island-chat="'+e(id)+'"','Day '+v.day+' · '+clockText(v.minute)+' · '+EVENTS.find(ev=>ev.id===v.id).t)).join(''):'<p>目前沒有收到這位朋友的訊息；可在島上碰面。</p>')+'</section>';
+ return '<section class="card"><div class="row">'+b('data-island-chat="contacts"','← 聯絡人')+'</div><h2>'+e(p.zh)+' · '+e(n)+'</h2>'+npc(n,s)+'<p>目前位置：'+e(LOCS.find(x=>x.id===npcLocation(n,s))?.name||'私人時間／休息')+'</p><h3>常去的地點（實際作息依日期和邀約調整）</h3><p>'+p.schedule.map(x=>e(LOCS.find(l=>l.id===x)?.name||x)).join(' · ')+'</p><h3>私訊紀錄</h3>'+(messages.length?messages.map(([id,v])=>b('data-island-chat="'+e(id)+'"','Day '+v.day+' · '+clockText(v.minute)+' · '+EVENTS.find(ev=>ev.id===v.id).t)).join('') :'<p>目前沒有收到這位朋友的訊息；可在島上碰面。</p>')+renderPrivate(s,n)+'</section>';
  }
  return '<section class="card"><h2>聯絡人 · '+Object.keys(P).length+' 位</h2><div class="island-people">'+Object.keys(P).map(n=>'<button type="button" class="island-message" data-island-chat="contact:'+e(n)+'">'+avatar(n)+'<span><strong>'+e(P[n].zh)+' · '+e(n)+'</strong><small>'+e(RELATION_BASE[n])+'</small></span></button>').join('')+'</div></section>';
 }
 function renderGroups(s,ui){
  const current=String(ui.islandChat||''),groups=Object.entries(s.groups);
- const id=current.startsWith('group:')?current.slice(6):'',g=Object.hasOwn(s.groups,id)?s.groups[id]:null;
+ const editing=current.startsWith('group-edit:'),id=editing?current.slice(11):current.startsWith('group:')?current.slice(6):'',g=Object.hasOwn(s.groups,id)?s.groups[id]:null;
  const back=b('data-island-chat=""','← 全部訊息');
- if(current==='group-new')return '<section class="card"><h2>建立新群組</h2>'+back+'<label>群組名稱 <input class="field" id="islandGroupName" maxlength="40" placeholder="自己取名字"></label><p>選擇至少兩位朋友（克洛伊會自動加入）</p><div class="island-people">'+Object.keys(P).map(n=>'<label class="island-person"><input type="checkbox" data-island-group-member value="'+e(n)+'">'+avatar(n)+'<span>'+e(n)+'<small>'+e(RELATION_BASE[n])+'</small></span></label>').join('')+'</div>'+b('data-island-action="group-create"','建立群組','primary')+'</section>';
- if(g)return '<section class="card"><div class="row">'+back+'</div><h2>'+e(g.name)+'</h2><p>Chloe · '+g.members.map(e).join(' · ')+'</p><p class="small muted">Day '+g.day+' 建立 · 原創情境對話練習，非即時 AI 聊天。</p>'+(g.history||[]).map(h=>'<p class="small muted">Day '+h.day+' · '+clockText(h.minute)+'</p>'+h.lines.map(l=>'<div class="island-group-line">'+(l.n==='Chloe'?avatar('Chloe'):npc(l.n,s))+'<div class="island-bubble '+(l.n==='Chloe'?'self':'')+'">'+e(l.t)+translation(l.z,s.lang)+'</div></div>').join('')).join('')+((g.history||[]).length>=120?'<p>本群組已達對話保存上限，可建立新群組繼續。</p>':'<h3>想聊什麼？</h3>'+Object.entries(GROUP_OPTIONS).map(([k,o])=>'<div class="island-option">'+b('data-island-action="group-reply" data-island-value="'+e(id)+'|'+k+'"',o.t)+translation(o.z,s.lang,'選項中文')+'</div>').join(''))+'</section>';
+ if(current==='group-new'||editing&&g)return '<section class="card"><h2>'+(editing?'管理群組':'建立新群組')+'</h2>'+back+'<label>群組名稱 <input class="field" id="islandGroupName" maxlength="40" value="'+e(editing?g.name:'')+'" placeholder="自己取名字"></label><p>選擇至少兩位朋友（克洛伊會自動加入）</p><div class="island-people">'+Object.keys(P).map(n=>'<label class="island-person"><input type="checkbox" data-island-group-member value="'+e(n)+'" '+(editing&&g.members.includes(n)?'checked':'')+'>'+avatar(n)+'<span>'+e(n)+'<small>'+e(RELATION_BASE[n])+'</small></span></label>').join('')+'</div>'+b(editing?'data-island-action="group-edit" data-island-value="'+e(id)+'"':'data-island-action="group-create"',editing?'儲存群組變更':'建立群組','primary')+'</section>';
+ if(g)return '<section class="card"><div class="row">'+back+b('data-island-chat="group-edit:'+e(id)+'"','管理名稱與成員')+'</div><h2>'+e(g.name)+'</h2><p>Chloe · '+g.members.map(e).join(' · ')+'</p><p class="small muted">Day '+g.day+' 建立 · 原創情境對話練習，非即時 AI 聊天。</p>'+(g.history||[]).map(h=>'<p class="small muted">Day '+h.day+' · '+clockText(h.minute)+'</p>'+h.lines.map(l=>'<div class="island-group-line">'+(l.n==='Chloe'?avatar('Chloe'):npc(l.n,s))+'<div class="island-bubble '+(l.n==='Chloe'?'self':'')+'">'+e(l.t)+translation(l.z,s.lang)+'</div></div>').join('')).join('')+((g.history||[]).length>=120?'<p>本群組已達對話保存上限，可建立新群組繼續。</p>':'<h3>想聊什麼？</h3>'+Object.entries(GROUP_OPTIONS).map(([k,o])=>'<div class="island-option">'+b('data-island-action="group-reply" data-island-value="'+e(id)+'|'+k+'"',o.t)+translation(o.z,s.lang,'選項中文')+'</div>').join(''))+'</section>';
  if(current==='group-legacy')return '<section class="card"><h2>舊群組紀錄</h2>'+back+GROUP.map(([n,t,z])=>'<div class="island-group-line">'+npc(n,s)+'<div class="island-bubble">'+e(t)+translation(z,s.lang)+'</div></div>').join('')+Object.entries(s.group).map(([d,k])=>'<p>Day '+e(d.replace(':',''))+' · '+e({joke:"This group needs a lawyer.",help:"Let's check the facts first.",quiet:"I'm going back to bed."}[k]||k)+'</p>').join('')+'</section>';
  return '<section class="card"><h2>我的群組</h2>'+b('data-island-chat="group-new"','＋ 自己建立群組','primary')+(groups.length?groups.map(([key,g])=>'<button type="button" class="island-message" data-island-chat="group:'+e(key)+'"><span><strong>'+e(g.name)+'</strong><small>Chloe · '+g.members.map(e).join(' · ')+'</small></span><span>›</span></button>').join(''):'<p>還沒有自訂群組。妳決定想邀請誰。</p>')+(Object.keys(s.group).length?b('data-island-chat="group-legacy"','查看舊群組紀錄'):'')+'</section>';
 }
@@ -332,6 +372,7 @@ export function renderIsland(store,ui={},log=studioLog()){
  if(mode==='calendar')return head+renderAppointments(s);
  if(mode==='phone'){
  if(ui.islandChat==='contacts'||String(ui.islandChat||'').startsWith('contact:'))return head+b('data-island-chat=""','← 手機主頁')+renderContacts(s,ui);
+ if(String(ui.islandChat||'').startsWith('group'))return head+renderGroups(s,ui);
  const selected=findMessage(s,ui.islandChat);
  return head+'<section class="card island-phone"><div class="eyebrow">ISLAND MESSAGES</div><h2>手機訊息</h2>'+b('data-island-chat="contacts"','聯絡人 · '+Object.keys(P).length+' 位')+'<p class="small muted">朋友會在島嶼時間的不同時段傳來訊息；妳不必手動觸發。時間仍由妳決定。</p>'+(selected?b('data-island-chat=""','← 全部訊息')+conversation(selected.ev,s,'msg',selected):messages.map(([key,info])=>{const ev=EVENTS.find(x=>x.id===info.id);return '<button class="island-message" data-island-chat="'+e(key)+'">'+avatar(ev.n)+'<span><strong>'+e(ev.n)+(s.read[key]?'':' · 未讀')+'</strong><small>Day '+info.day+' · '+clockText(info.minute)+' · '+e(ev.t)+'</small></span><span>›</span></button>';}).join(''))+'</section>'+renderGroups(s,ui);
  }
