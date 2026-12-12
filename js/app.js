@@ -1,11 +1,12 @@
-import {renderCast,saveCast,decorateAcademy} from './academy-cast.js?v=20261212-v55';
-import {renderExpedition,expeditionState,startExpedition,expeditionAnswer,castSpell,settleExpedition} from './expedition.js?v=20261212-v55';
+import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v59';
+import {renderCast,saveCast,decorateAcademy} from './academy-cast.js?v=20261212-v59';
+import {renderExpedition,expeditionState,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear} from './expedition.js?v=20261212-v59';
 import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261212-v55';
-import { getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v55';
+import { getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v59';
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v55';
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-v55';
-import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable } from './interactive-stories.js?v=20261212-v46';
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v55';
+import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable } from './interactive-stories.js?v=20261212-v59';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v59';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios2';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-studios2';
@@ -280,7 +281,7 @@ function render() {
     game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.battleSession?renderGameArena(store,uiState):renderExpedition(store)+renderGameArena(store, uiState),
     missions: () => renderMissions(uiState,getEpisodeCover),
     vocab: () => uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
-    grammar: () => uiState.academyMode==='cast'?'<button class="btn" data-academy-mode="home">← 返回學院</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
+    grammar: () => uiState.academyMode==='world'?'<button class="btn" data-academy-mode="home">← 學院大廳</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-academy-mode="home">← 返回學院</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => uiState.timedOpen?renderTimed(true):uiState.scenarioIds.toeic?renderScenario(uiState.scenarioIds.toeic):( (!uiState.skillSessions.toeic?renderTimed()+scenarioHub('toeic'):'') + renderSkillLab('toeic',uiState.skillSessions.toeic,store) ),
     listening: () => renderSkillLab('listening',uiState.skillSessions.listening,store),
@@ -301,7 +302,7 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V5.5 · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V5.9 · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
@@ -365,6 +366,13 @@ document.addEventListener('click', async e => {
   }
 
   const d = btn.dataset;
+  if(d.partyConfig!==undefined){uiState.academyMode='cast';uiState.learningGame=null;navigate('grammar');return;}
+  if(d.travelWorld){if(!travelWorld(d.travelWorld,d.travelPlace||'')){showToast('地點未能保存');return;}uiState.academyMode='world';uiState.learningGame=null;navigate('grammar');return;}
+  if(d.worldAnswer!==undefined){if(uiState.view!=='grammar'||uiState.academyMode!=='world')return;const r=visitAnswer(d.worldPlace,Number(d.worldAnswer));if(r!==true)showToast(r?'地點已保存，但作答紀錄保存失敗':'作答未能保存');render();return;}
+  if(d.companionSupport){if(uiState.view!=='game'||!uiState.expeditionOpen)return;if(!useCompanion(d.companionSupport))showToast('本場已用過、尚未完成一回合或效果無法疊加');render();return;}
+  if(d.gearCraft){if(uiState.view!=='game'||uiState.expeditionOpen)return;showToast(craftGear(d.gearCraft)?'合成成功，已裝備':'材料不足、已擁有或存檔失敗');render();return;}
+  if(d.gearEquip){if(uiState.view!=='game'||uiState.expeditionOpen)return;showToast(equipGear(d.gearEquip)?'裝備已更新':'裝備更新失敗');render();return;}
+
   if(d.castSave!==undefined){const names=[0,1,2].map(i=>$('castSlot'+i)?.value);if(saveCast(names)){showToast('隊友配置已儲存');render();}else showToast('請選擇三位不同隊友，或檢查本機儲存');return;}
   if(d.expeditionStart){const old=expeditionState();if(old?.done&&!settleExpedition()){showToast('戰績尚未保存，請先重試');return;}if(old&&!old.done&&!window.confirm('開始新遠征？先前已提交的作答保留。'))return;if(!startExpedition(d.expeditionStart)){showToast('尚未解鎖或無法存檔');return;}uiState.expeditionOpen=true;render();window.scrollTo(0,0);return;}
   if(d.expeditionResume!==undefined){if(expeditionState()?.done&&!settleExpedition())showToast('戰績保存失敗');uiState.expeditionOpen=true;render();window.scrollTo(0,0);return;}
