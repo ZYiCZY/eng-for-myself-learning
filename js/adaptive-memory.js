@@ -17,14 +17,14 @@ const groups=[
 ['advanced','進階句構',['advanced','exam','eastwing','倒裝','強調'],'grammar'],
 ['cross','跨篇閱讀與同義改寫',['part7-cross-document','part7-location','part7-paraphrase','跨篇','跨篇定位','跨篇數量','雙篇','同義改寫','日期辨析'],'toeic'],
 ['listening','聽力定位與聽寫',['listening-main','listening-detail','聽寫','聽音辨字'],'listening'],
-['tfng','IELTS 原文證據',['ielts-tfng','true/false/not given','t/f/ng'],'ielts'],
+['tfng','IELTS 原文證據與段落主旨',['ielts-tfng','true/false/not given','t/f/ng'],'ielts'],
 ['ielts-audio','IELTS 筆記填空',['ielts-listening-time','ielts-listening-number','ielts-listening-spelling'],'ielts'],
 ['british','英式語境與語氣',['sarcasm','understatement','polite-refusal','british-slang','register','indirect-request','pragmatics','polite-request'],'british'],
 ['finance','商業財務詞彙',['discrepancy','liable','fabricate','breach','allocate','expenditure','revenue','deficit'],'vocab'],
 ['academic-vocab','學術與外刊詞彙',['academic-vocab','substantial','assess','susceptible','confidential','comply','revoke','accountability'],'vocab']
 ];
 const norm=x=>String(x??'').trim().toLowerCase();
-function groupOf(r){const s=norm(r.skill);return groups.find(g=>g[2].some(t=>s===norm(t)))?.[0]||({part7:'cross',listening:'listening',dictation:'listening',ieltsReading:'tfng',ieltsListening:'ielts-audio',british:'british','story-vocab':'finance'}[r.mode])||null;}
+function groupOf(r){const s=norm(r.skill);return groups.find(g=>g[0]===s||g[2].some(t=>s===norm(t)))?.[0]||({part7:'cross',listening:'listening',dictation:'listening',ieltsReading:'tfng',ieltsListening:'ielts-audio',british:'british','story-vocab':'finance'}[r.mode])||null;}
 const Q=(id,group,context,stem,options,answer,why)=>({id,group,context,stem,options,answer,why});
 export const TRANSFERS=[
 Q('time-a','time','Asterwick 鐘塔','By the time Mira reached the library, the caretaker ____ the door.',['locks','had locked','will lock','has lock'],1,'較早的過去事件用 had + p.p.。'),
