@@ -1,4 +1,4 @@
-import { lookupBilingual, traditional } from './dictionary.js?v=20261212-library1';
+import { lookupBilingual, traditional } from './dictionary.js?v=20261212-library2';
 const DB_NAME = 'ecu_novels_db_v1';
 const DB_VERSION = 1;
 const STORE_BOOKS = 'books';
@@ -238,7 +238,8 @@ export async function parseNovelFile(file) {
     const opfDoc = new DOMParser().parseFromString(await opfFile.async('text'), 'application/xml');
     const baseDir = opfPath.includes('/') ? opfPath.slice(0, opfPath.lastIndexOf('/') + 1) : '';
 
-    const meta = name=>[...opfDoc.getElementsByTagNameNS('*',name)].find(n=>n.textContent?.trim())?.textContent?.trim()||'';
+    const metadata=opfDoc.getElementsByTagNameNS('*','metadata')[0]||opfDoc;
+    const meta = name=>[...metadata.getElementsByTagNameNS('*',name)].find(n=>n.textContent?.trim())?.textContent?.trim()||'';
     const title = meta('title') || baseTitle;
     const author = meta('creator') || '未知作者';
 
@@ -289,6 +290,7 @@ export async function parseNovelFile(file) {
       id: `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       title,
       author,
+      sourceTitle:title,sourceAuthor:author,
       format: 'epub',
       sourceFileName:file.name,
       coverData,
@@ -338,6 +340,7 @@ export async function parseNovelFile(file) {
       id: `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       title: pdfTitle,
       author: pdfAuthor,
+      sourceTitle:pdfTitle,sourceAuthor:pdfAuthor,
       sourceFileName:file.name,
       totalPages,
       format: 'pdf',
