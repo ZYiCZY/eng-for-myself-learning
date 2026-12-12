@@ -14,17 +14,23 @@ export const CAST=[
 ['Cassian','卡西安','毒舌與可靠','#352e2d','#7c8890','#4d655b','short'],
 ['Theodore','西奧多','觀察與分析','#3e322d','#747e87','#485f55','short'],
 ['Clarisse','克蕾莎','戰鬥與執行','#6e4936','#78644e','#943f37','long'],
+['Adrian','艾德里安','研究與支援','#493f34','#687b88','#61596b','short'],
+['Jason','傑森','天空與領導','#c8b783','#638399','#61718c','short'],
+['Fred','弗雷德','創意與惡作劇','#a64c2a','#795e4c','#965645','short'],
+['George','喬治','機智與支援','#a64c2a','#795e4c','#82644d','short'],
 ['Rowan','Rowan 教授','時態與句構','#8b8d87','#798b81','#45604e','short'],
 ['Vale','Vale 教授','文法與證據','#544a40','#716d60','#505876','glasses'],
 ['Moss','Moss 教授','魔藥與假設語氣','#9a633e','#607d73','#6d5942','long']
 ];
 const slots=['Iris','Theo','Mira'],defaults=['Annabeth','Percy','Hermione'],key='academy:cast';
+export const COMPANIONS=CAST.filter(c=>!['Chloe','Rowan','Vale','Moss'].includes(c[0]));
+export const PLAYER='Chloe';
 export function castConfig(log=studioLog()){
  const names=log[key]?.names;
- return Array.isArray(names)&&names.length===3&&new Set(names).size===3&&names.every(n=>CAST.slice(0,12).some(c=>c[0]===n))?names:defaults.slice();
+ if(!Array.isArray(names))return defaults.slice();const valid=[...new Set(names.filter(n=>COMPANIONS.some(c=>c[0]===n)))];return [...new Set([...valid,...defaults])].slice(0,3);
 }
 export function saveCast(names,save=saveStudio){
- if(!Array.isArray(names)||names.length!==3||new Set(names).size!==3||!names.every(n=>CAST.slice(0,12).some(c=>c[0]===n)))return false;
+ if(!Array.isArray(names)||names.length!==3||new Set(names).size!==3||!names.every(n=>COMPANIONS.some(c=>c[0]===n)))return false;
  return save(key,{kind:'academy-cast',names});
 }
 export function aliasAcademy(html,log=studioLog()){
@@ -39,9 +45,9 @@ export function portrait(name){
 }
 export function renderCast(log=studioLog()){
  const names=castConfig(log);
- return '<section class="card"><div class="eyebrow">CASTING ROOM · AU</div><h2>自訂學院隊友</h2><p>以熟悉的魔法世界與混血營角色作為學習 AU；保留既有劇情與通關，角色性格目前依原關卡情境改編。三個位置不可重複。</p><div class="cast-grid">'+names.map((name,i)=>'<article class="scenario-tile">'+portrait(name)+'<label>隊友 '+(i+1)+' · '+['策略／推理','冒險／行動','研究／證據'][i]+'<select class="field" id="castSlot'+i+'">'+CAST.slice(0,12).map(c=>'<option value="'+c[0]+'" '+(name===c[0]?'selected':'')+'>'+e(c[0]+' · '+c[1])+'</option>').join('')+'</select></label></article>').join('')+'</div><button type="button" class="btn primary" data-cast-save>儲存隊友配置</button><h3>教授群</h3><div class="cast-grid">'+CAST.slice(12).map(c=>'<article class="scenario-tile">'+portrait(c[0])+'<strong>'+e(c[1])+'</strong><small>'+e(c[2])+'</small></article>').join('')+'</div><p class="small muted">立繪為原創簡化向量插畫，不是官方演員照片；私人角色參考圖沒有上傳。</p></section>';
+ return '<section class="card"><div class="eyebrow">CASTING ROOM · AU</div><h2>Chloe Windsor · 克洛伊·溫莎</h2><div class="row">'+portrait('Chloe')+'<div><strong>你就是 Chloe</strong><p>玩家固定為克洛伊，不能選自己當隊友。</p></div></div><h3>選擇你的三位隊友</h3><p>以熟悉的魔法世界與混血營角色作為學習 AU；保留既有劇情與通關，角色性格目前依原關卡情境改編。三個位置不可重複。</p><div class="cast-grid">'+names.map((name,i)=>'<article class="scenario-tile">'+portrait(name)+'<label>隊友 '+(i+1)+' · '+['策略／推理','冒險／行動','研究／證據'][i]+'<select class="field" id="castSlot'+i+'">'+COMPANIONS.map(c=>'<option value="'+c[0]+'" '+(name===c[0]?'selected':'')+'>'+e(c[0]+' · '+c[1])+'</option>').join('')+'</select></label></article>').join('')+'</div><button type="button" class="btn primary" data-cast-save>儲存隊友配置</button><h3>教授群</h3><div class="cast-grid">'+CAST.filter(c=>['Rowan','Vale','Moss'].includes(c[0])).map(c=>'<article class="scenario-tile">'+portrait(c[0])+'<strong>'+e(c[1])+'</strong><small>'+e(c[2])+'</small></article>').join('')+'</div><p class="small muted">立繪為原創簡化向量插畫，不是官方演員照片；私人角色參考圖沒有上傳。</p></section>';
 }
 export function decorateAcademy(html,log=studioLog()){
  const out=aliasAcademy(html,log);
- return out.replace(/<div class="eyebrow">(Annabeth|Percy|Hermione|Harry|Draco|Ron|Luke|Chloe|Lucian|Cassian|Theodore|Clarisse|Professor Rowan|Professor Vale|Professor Moss)<\/div>/g,(m,n)=>'<div class="vn-speaker">'+portrait(n.replace('Professor ',''))+m+'</div>');
+ return out.replace(/<div class="eyebrow">(Annabeth|Percy|Hermione|Harry|Draco|Ron|Luke|Chloe|Lucian|Cassian|Theodore|Clarisse|Adrian|Jason|Fred|George|Professor Rowan|Professor Vale|Professor Moss)<\/div>/g,(m,n)=>'<div class="vn-speaker">'+portrait(n.replace('Professor ',''))+m+'</div>');
 }
