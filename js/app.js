@@ -1,4 +1,4 @@
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-library1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-house2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-human3';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-figma1';
@@ -97,7 +97,7 @@ const uiState = {
   importPreview: null,
   deviceBackupPreview:null, deviceBackupIncoming:null, backupBusy:false,
   modalWordKey: null,
-  novelBooks: [],novelLibraryLoading:true,
+  novelBooks: [],novelLibraryLoading:true,novelLibraryError:false,
   activeBookId: null,
   novelLoading: false,
   novelError: '',
@@ -431,7 +431,7 @@ document.addEventListener('click', async e => {
   if(d.islandClock){if(uiState.view!=='home')return;const act=d.islandClock;if(['open','sleep','set'].includes(act)){const now=islandState();uiState.islandClock=act;uiState.islandStep=15;uiState.islandSetDay=now.day;uiState.islandSetTime=String(Math.floor(now.minute/60)).padStart(2,'0')+':'+String(now.minute%60).padStart(2,'0');}else if(act==='cancel'){uiState.islandClock=null;}else if(act==='commit'&&uiState.islandClock){const before=islandState(),parts=uiState.islandSetTime.split(':').map(Number),r=islandAction(uiState.islandClock==='sleep'?'sleep':uiState.islandClock==='set'?'set-time':'time',uiState.islandClock==='set'?uiState.islandSetDay+'|'+(parts[0]*60+parts[1]):String(uiState.islandStep));if(!r){showToast('時間未變更');return;}uiState.islandClock=null;if(islandState().day!==before.day)uiState.islandChat='';showToast(r.message);}const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.islandStep!==undefined){if(uiState.view==='home'&&uiState.islandClock==='open'&&[15,30,60].includes(Number(d.islandStep))){uiState.islandStep=Number(d.islandStep);const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));}return;}
   if(d.islandMode){uiState.islandMode=d.islandMode;uiState.islandChat='';if(uiState.view!=='home')navigate('home');else{render();window.scrollTo(0,0);}return;}
-  if(d.islandChat!==undefined){uiState.islandChat=d.islandChat;if(d.islandChat&&!d.islandChat.startsWith('group')&&!d.islandChat.startsWith('contact'))islandAction('read',d.islandChat);render();return;}
+  if(d.islandChat!==undefined){uiState.islandMode='phone';uiState.islandChat=d.islandChat;if(d.islandChat&&!d.islandChat.startsWith('group')&&!d.islandChat.startsWith('contact'))islandAction('read',d.islandChat);render();return;}
   if(d.islandAction){if(uiState.view!=='home')return;if(['time','sleep','set-time'].includes(d.islandAction))return;if(d.islandAction==='restart-day1'&&!window.confirm('從 Day 1 09:00 重新開始日常？金錢、對話與島嶼事件將重新開始，但角色原有關係背景不變；目前日常會成為唯一備用存檔，原有英文學習紀錄不受影響。'))return;let islandValue=d.islandValue||'';if(['group-create','group-edit'].includes(d.islandAction)){const name=$('islandGroupName')?.value.trim()||'',members=[...document.querySelectorAll('[data-island-group-member]:checked')].map(x=>x.value);if(!name||members.length<2){showToast('請輸入群組名稱，並選擇至少兩位朋友。');return;}islandValue=JSON.stringify({name,members,id:d.islandValue||''});}if(d.islandAction==='personal-invite'){const parts=($('islandInviteTime')?.value||'').split(':').map(Number);islandValue=JSON.stringify({name:d.islandValue,place:$('islandInvitePlace')?.value,day:Number($('islandInviteDay')?.value),minute:parts[0]*60+parts[1]});}const r=islandAction(d.islandAction,islandValue);if(!r){showToast('操作尚未完成或已完成');return;}if(r.groupId){uiState.islandChat='group:'+r.groupId;uiState.islandMode='phone';}if(r.decorId)uiState.islandDecor=r.decorId;if(r.decorDone)uiState.islandDecor=null;if(r.message)showToast(r.message);if(d.islandAction==='go')uiState.islandMode='map';if(['undo-time','day1','restart-day1','restore-run'].includes(d.islandAction)){uiState.islandClock=null;uiState.islandChat='';uiState.islandSetDay=null;uiState.islandSetTime='';uiState.islandDecor=null;}const beginning=['day1','restart-day1','restore-run'].includes(d.islandAction);if(beginning)uiState.islandMode='map';const y=beginning?0:window.scrollY;render();if(d.islandAction==='go')requestAnimationFrame(()=>document.querySelector('.island-map')?.nextElementSibling?.scrollIntoView({block:'start'}));else if(r.decorId)requestAnimationFrame(()=>document.querySelector('.room-stage')?.scrollIntoView({block:'start'}));else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.islandWord){const w=islandWord(d.islandWord);if(!w)return;const key=normalizeWordKey(w.word),existing=store.getMasterVocabulary().find(x=>x.key===key);if(existing){if(!store.getWordState(key).seen){store.markWordSeen(key);uiState.lastEnroll={key,seenAt:store.getWordState(key).seenAt};showToast('已加入記憶寶庫');}openWordModal(key);if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}const r=store.addNovelWord(w);if(r.ok&&store.isStorageOK){showToast('已加入詞庫及記憶寶庫');openWordModal(key);}else showToast('詞彙儲存失敗');return;}
   if(d.enrollWord){const key=normalizeWordKey(d.enrollWord),before=store.getWordState(key);if(!before.seen){store.markWordSeen(key);const now=store.getWordState(key);if(store.isStorageOK&&now.seen){uiState.lastEnroll={key,seenAt:now.seenAt};showToast('已加入 Memory Vault · 可在查詞視窗復原');}}refreshModalIfOpen();render();if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}
@@ -1269,7 +1269,7 @@ async function startDictionaryInstall(file){
 }
 async function refreshNovelLibrary() {
   [uiState.novelBooks,uiState.dictCacheCount,uiState.bilingualCount]=await Promise.all([listBooks(),getDictCacheCount(),bilingualCount()]);
-  uiState.novelLibraryLoading=false;
+  uiState.novelLibraryLoading=false;uiState.novelLibraryError=false;
   if(['novels','home'].includes(uiState.view))render();
 }
 
@@ -1309,7 +1309,7 @@ bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessi
 window.addEventListener('hashchange',()=>routeFromHash());window.addEventListener('popstate',()=>routeFromHash());
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));},1000);
 window.ecuAppReady=true;
-refreshNovelLibrary().catch(err=>{uiState.novelLibraryLoading=false;console.warn('本機書庫載入失敗',err);if(uiState.view==='home')render();});
+refreshNovelLibrary().catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);if(uiState.view==='home')render();});
 
 document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el=document.getElementById('scenarioWords'),v=e.target.value.trim();if(el)el.textContent=v?v.split(/\s+/).length:0;}});
 
