@@ -1,5 +1,5 @@
 // Verified verbatim built-in curriculum lessons from user-provided JSON files
-export const SEED_VERSION = '2026-12-12-pack26';
+export const SEED_VERSION = '2026-12-12-pack27';
 export const EP01_RAW = {
   "id": "ep01",
   "series": "THE ROYAL DELUSION",
@@ -16266,6 +16266,622 @@ export const SEED_LESSONS = [
         ],
         "answer": 0,
         "explain": "indispensable = essential。"
+      }
+    ]
+  },
+  {
+    "schemaVersion": "2.0",
+    "kind": "cinema",
+    "id": "academy-prologue",
+    "series": "ASTERWICK ACADEMY",
+    "episode": "AST-EP00",
+    "title": "The Owl That Refused to Cooperate",
+    "tracks": [
+      "EVERYDAY",
+      "IELTS",
+      "TOEFL",
+      "BRITISH ENGLISH"
+    ],
+    "topics": [
+      "奇幻",
+      "校園",
+      "英式幽默"
+    ],
+    "article": "Iris arrived at Asterwick Academy carrying a battered suitcase, a rolled parchment and a remarkably uncooperative owl. A magnificent entrance hall had appeared in the brochure. Instead, she found a narrow archway and a notice warning newcomers not to provoke the portraits.\n\nA prefect in a scarlet robe introduced himself as Theo. He was supposed to escort the students to their dormitories, but he had misplaced the orientation schedule. “A trivial setback,” he declared, with considerable composure. “The academy is merely testing our initiative.”\n\nThe staircase shifted abruptly. Theo grabbed the banister. Iris noticed an inscription carved into the stone: NO ENTRY WITHOUT A VALID PERMIT. An enchanted lantern flickered above a corridor, illuminating a row of dusty alcoves. A chime sounded.\n\nProfessor Rowan appeared with a brass compass and a stack of enrolment forms. He explained the three houses: Astronomy valued curiosity, Archives valued precision, and Alchemy valued experimentation. Students could collaborate regardless of their affiliation.\n\nProfessor Vale checked their credentials. She refused to issue a temporary pass until Theo supplied the missing documentation. He attempted to persuade her that the forms were unnecessary.\n\n“An admirable attempt at persuasion,” she said. “Unfortunately, the answer is still no.”\n\nProfessor Moss emerged from a chamber with soot on his sleeve. His levitation charm sent the compass towards the ceiling, where it refused to descend. Rowan asked him to refrain from experimenting near the registration desk.\n\nEventually, Iris unpacked her belongings and inspected the wardrobe in her dormitory. A velvet pouch lay beneath a blanket. Inside was an unfamiliar medallion bearing the emblem of an owl.\n\nShe considered reporting it to the warden. Before she could leave, a whisper came from the windowsill. Her owl had returned, clutching a fragment of parchment in its beak.\n\nThe handwriting was barely legible. Someone had omitted the main verb in the final sentence. The message referred to a sealed chamber and a peculiar symbol. Iris decided to preserve the fragment rather than speculate about its origin.\n\nOutside, the courtyard grew quiet. A shadow passed beneath the archway. Perhaps orientation was going to be more interesting than she had anticipated.",
+    "summary": [
+      "Iris 入學時遇到不合作的貓頭鷹與混亂的迎新流程。",
+      "三位教授及三個學院登場。",
+      "一張缺少主要動詞的紙條成為線索。"
+    ],
+    "words": [
+      {
+        "word": "battered",
+        "pos": "adj.",
+        "en": "damaged by repeated use",
+        "zh": "破舊的",
+        "coll": "a battered suitcase",
+        "example": "Iris arrived at Asterwick Academy carrying a battered suitcase, a rolled parchment and a remarkably uncooperative owl.",
+        "forms": []
+      },
+      {
+        "word": "parchment",
+        "pos": "n.",
+        "en": "old-style writing material",
+        "zh": "羊皮紙",
+        "coll": "a rolled parchment",
+        "example": "Iris arrived at Asterwick Academy carrying a battered suitcase, a rolled parchment and a remarkably uncooperative owl.",
+        "forms": []
+      },
+      {
+        "word": "uncooperative",
+        "pos": "adj.",
+        "en": "unwilling to help",
+        "zh": "不合作的",
+        "coll": "an uncooperative owl",
+        "example": "Iris arrived at Asterwick Academy carrying a battered suitcase, a rolled parchment and a remarkably uncooperative owl.",
+        "forms": []
+      },
+      {
+        "word": "magnificent",
+        "pos": "adj.",
+        "en": "very impressive",
+        "zh": "宏偉的",
+        "coll": "a magnificent hall",
+        "example": "A magnificent entrance hall had appeared in the brochure.",
+        "forms": []
+      },
+      {
+        "word": "archway",
+        "pos": "n.",
+        "en": "an opening shaped like an arch",
+        "zh": "拱門",
+        "coll": "a narrow archway",
+        "example": "Instead, she found a narrow archway and a notice warning newcomers not to provoke the portraits.",
+        "forms": []
+      },
+      {
+        "word": "newcomer",
+        "pos": "n.",
+        "en": "someone who recently arrived",
+        "zh": "新來者",
+        "coll": "welcome newcomers",
+        "example": "Instead, she found a narrow archway and a notice warning newcomers not to provoke the portraits.",
+        "forms": []
+      },
+      {
+        "word": "provoke",
+        "pos": "v.",
+        "en": "cause a reaction",
+        "zh": "激怒；引發",
+        "coll": "provoke a reaction",
+        "example": "Instead, she found a narrow archway and a notice warning newcomers not to provoke the portraits.",
+        "forms": []
+      },
+      {
+        "word": "prefect",
+        "pos": "n.",
+        "en": "a student with supervisory duties",
+        "zh": "級長",
+        "coll": "a school prefect",
+        "example": "A prefect in a scarlet robe introduced himself as Theo.",
+        "forms": []
+      },
+      {
+        "word": "scarlet",
+        "pos": "adj.",
+        "en": "bright red",
+        "zh": "鮮紅色的",
+        "coll": "a scarlet robe",
+        "example": "A prefect in a scarlet robe introduced himself as Theo.",
+        "forms": []
+      },
+      {
+        "word": "robe",
+        "pos": "n.",
+        "en": "a long loose garment",
+        "zh": "長袍",
+        "coll": "a scarlet robe",
+        "example": "A prefect in a scarlet robe introduced himself as Theo.",
+        "forms": []
+      },
+      {
+        "word": "escort",
+        "pos": "v.",
+        "en": "accompany someone",
+        "zh": "護送",
+        "coll": "escort students",
+        "example": "He was supposed to escort the students to their dormitories, but he had misplaced the orientation schedule.",
+        "forms": []
+      },
+      {
+        "word": "dormitory",
+        "pos": "n.",
+        "en": "a building or room for sleeping",
+        "zh": "宿舍",
+        "coll": "student dormitory",
+        "example": "Eventually, Iris unpacked her belongings and inspected the wardrobe in her dormitory.",
+        "forms": []
+      },
+      {
+        "word": "misplace",
+        "pos": "v.",
+        "en": "put something in the wrong place",
+        "zh": "放錯地方",
+        "coll": "misplace a schedule",
+        "example": "He was supposed to escort the students to their dormitories, but he had misplaced the orientation schedule.",
+        "forms": []
+      },
+      {
+        "word": "orientation",
+        "pos": "n.",
+        "en": "an introduction to a new place",
+        "zh": "迎新導覽",
+        "coll": "orientation schedule",
+        "example": "He was supposed to escort the students to their dormitories, but he had misplaced the orientation schedule.",
+        "forms": []
+      },
+      {
+        "word": "trivial",
+        "pos": "adj.",
+        "en": "not very important",
+        "zh": "微不足道的",
+        "coll": "a trivial setback",
+        "example": "“A trivial setback,” he declared, with considerable composure.",
+        "forms": []
+      },
+      {
+        "word": "setback",
+        "pos": "n.",
+        "en": "a problem that delays progress",
+        "zh": "挫折",
+        "coll": "a temporary setback",
+        "example": "“A trivial setback,” he declared, with considerable composure.",
+        "forms": []
+      },
+      {
+        "word": "composure",
+        "pos": "n.",
+        "en": "the ability to remain calm",
+        "zh": "鎮定",
+        "coll": "maintain composure",
+        "example": "“A trivial setback,” he declared, with considerable composure.",
+        "forms": []
+      },
+      {
+        "word": "initiative",
+        "pos": "n.",
+        "en": "ability to act without being told",
+        "zh": "主動性",
+        "coll": "show initiative",
+        "example": "“The academy is merely testing our initiative.”",
+        "forms": []
+      },
+      {
+        "word": "abruptly",
+        "pos": "adv.",
+        "en": "suddenly and unexpectedly",
+        "zh": "突然地",
+        "coll": "shift abruptly",
+        "example": "The staircase shifted abruptly.",
+        "forms": []
+      },
+      {
+        "word": "banister",
+        "pos": "n.",
+        "en": "a handrail on a staircase",
+        "zh": "樓梯扶手",
+        "coll": "grab the banister",
+        "example": "Theo grabbed the banister.",
+        "forms": []
+      },
+      {
+        "word": "inscription",
+        "pos": "n.",
+        "en": "words carved or written on a surface",
+        "zh": "銘文",
+        "coll": "a carved inscription",
+        "example": "Iris noticed an inscription carved into the stone: NO ENTRY WITHOUT A VALID PERMIT.",
+        "forms": []
+      },
+      {
+        "word": "permit",
+        "pos": "n.",
+        "en": "a document giving permission",
+        "zh": "許可證",
+        "coll": "a valid permit",
+        "example": "Iris noticed an inscription carved into the stone: NO ENTRY WITHOUT A VALID PERMIT.",
+        "forms": []
+      },
+      {
+        "word": "enchanted",
+        "pos": "adj.",
+        "en": "affected by magic",
+        "zh": "施了魔法的",
+        "coll": "an enchanted lantern",
+        "example": "An enchanted lantern flickered above a corridor, illuminating a row of dusty alcoves.",
+        "forms": []
+      },
+      {
+        "word": "flicker",
+        "pos": "v.",
+        "en": "shine unsteadily",
+        "zh": "閃爍",
+        "coll": "the lantern flickers",
+        "example": "An enchanted lantern flickered above a corridor, illuminating a row of dusty alcoves.",
+        "forms": []
+      },
+      {
+        "word": "illuminate",
+        "pos": "v.",
+        "en": "light up",
+        "zh": "照亮",
+        "coll": "illuminate a corridor",
+        "example": "An enchanted lantern flickered above a corridor, illuminating a row of dusty alcoves.",
+        "forms": []
+      },
+      {
+        "word": "alcove",
+        "pos": "n.",
+        "en": "a small recessed area",
+        "zh": "壁凹",
+        "coll": "dusty alcoves",
+        "example": "An enchanted lantern flickered above a corridor, illuminating a row of dusty alcoves.",
+        "forms": []
+      },
+      {
+        "word": "chime",
+        "pos": "n.",
+        "en": "a ringing sound",
+        "zh": "鐘聲",
+        "coll": "a chime sounded",
+        "example": "A chime sounded.",
+        "forms": []
+      },
+      {
+        "word": "brass",
+        "pos": "n.",
+        "en": "a yellow metal",
+        "zh": "黃銅",
+        "coll": "a brass compass",
+        "example": "Professor Rowan appeared with a brass compass and a stack of enrolment forms.",
+        "forms": []
+      },
+      {
+        "word": "enrolment",
+        "pos": "n.",
+        "en": "registration at a school",
+        "zh": "註冊入學",
+        "coll": "enrolment forms",
+        "example": "Professor Rowan appeared with a brass compass and a stack of enrolment forms.",
+        "forms": []
+      },
+      {
+        "word": "precision",
+        "pos": "n.",
+        "en": "the quality of being exact",
+        "zh": "精確性",
+        "coll": "value precision",
+        "example": "He explained the three houses: Astronomy valued curiosity, Archives valued precision, and Alchemy valued experimentation.",
+        "forms": []
+      },
+      {
+        "word": "experimentation",
+        "pos": "n.",
+        "en": "trying new methods",
+        "zh": "實驗探索",
+        "coll": "value experimentation",
+        "example": "He explained the three houses: Astronomy valued curiosity, Archives valued precision, and Alchemy valued experimentation.",
+        "forms": []
+      },
+      {
+        "word": "affiliation",
+        "pos": "n.",
+        "en": "connection to a group",
+        "zh": "隸屬關係",
+        "coll": "house affiliation",
+        "example": "Students could collaborate regardless of their affiliation.",
+        "forms": []
+      },
+      {
+        "word": "credentials",
+        "pos": "n.",
+        "en": "documents showing qualifications or identity",
+        "zh": "資格證明",
+        "coll": "check credentials",
+        "example": "Professor Vale checked their credentials.",
+        "forms": []
+      },
+      {
+        "word": "persuasion",
+        "pos": "n.",
+        "en": "the act of convincing someone",
+        "zh": "說服",
+        "coll": "an attempt at persuasion",
+        "example": "“An admirable attempt at persuasion,” she said.",
+        "forms": []
+      },
+      {
+        "word": "admirable",
+        "pos": "adj.",
+        "en": "deserving respect",
+        "zh": "值得讚賞的",
+        "coll": "an admirable attempt",
+        "example": "“An admirable attempt at persuasion,” she said.",
+        "forms": []
+      },
+      {
+        "word": "soot",
+        "pos": "n.",
+        "en": "black powder from burning",
+        "zh": "煤煙灰",
+        "coll": "soot on a sleeve",
+        "example": "Professor Moss emerged from a chamber with soot on his sleeve.",
+        "forms": []
+      },
+      {
+        "word": "levitation",
+        "pos": "n.",
+        "en": "floating above the ground",
+        "zh": "懸浮",
+        "coll": "a levitation charm",
+        "example": "His levitation charm sent the compass towards the ceiling, where it refused to descend.",
+        "forms": []
+      },
+      {
+        "word": "descend",
+        "pos": "v.",
+        "en": "move downwards",
+        "zh": "下降",
+        "coll": "refuse to descend",
+        "example": "His levitation charm sent the compass towards the ceiling, where it refused to descend.",
+        "forms": []
+      },
+      {
+        "word": "refrain",
+        "pos": "v.",
+        "en": "avoid doing something",
+        "zh": "克制；避免",
+        "coll": "refrain from experimenting",
+        "example": "Rowan asked him to refrain from experimenting near the registration desk.",
+        "forms": []
+      },
+      {
+        "word": "belongings",
+        "pos": "n.",
+        "en": "personal possessions",
+        "zh": "個人物品",
+        "coll": "unpack belongings",
+        "example": "Eventually, Iris unpacked her belongings and inspected the wardrobe in her dormitory.",
+        "forms": []
+      },
+      {
+        "word": "wardrobe",
+        "pos": "n.",
+        "en": "a cupboard for clothes",
+        "zh": "衣櫃",
+        "coll": "inspect the wardrobe",
+        "example": "Eventually, Iris unpacked her belongings and inspected the wardrobe in her dormitory.",
+        "forms": []
+      },
+      {
+        "word": "pouch",
+        "pos": "n.",
+        "en": "a small soft bag",
+        "zh": "小袋",
+        "coll": "a velvet pouch",
+        "example": "A velvet pouch lay beneath a blanket.",
+        "forms": []
+      },
+      {
+        "word": "medallion",
+        "pos": "n.",
+        "en": "a round decorative medal",
+        "zh": "圓形吊飾",
+        "coll": "an unfamiliar medallion",
+        "example": "Inside was an unfamiliar medallion bearing the emblem of an owl.",
+        "forms": []
+      },
+      {
+        "word": "emblem",
+        "pos": "n.",
+        "en": "a symbol representing a group",
+        "zh": "徽記",
+        "coll": "a house emblem",
+        "example": "Inside was an unfamiliar medallion bearing the emblem of an owl.",
+        "forms": []
+      },
+      {
+        "word": "warden",
+        "pos": "n.",
+        "en": "a person responsible for a place",
+        "zh": "管理員",
+        "coll": "report to the warden",
+        "example": "She considered reporting it to the warden.",
+        "forms": []
+      },
+      {
+        "word": "windowsill",
+        "pos": "n.",
+        "en": "the ledge at the bottom of a window",
+        "zh": "窗臺",
+        "coll": "on the windowsill",
+        "example": "Before she could leave, a whisper came from the windowsill.",
+        "forms": []
+      },
+      {
+        "word": "clutch",
+        "pos": "v.",
+        "en": "hold tightly",
+        "zh": "緊抓",
+        "coll": "clutch a fragment",
+        "example": "Her owl had returned, clutching a fragment of parchment in its beak.",
+        "forms": []
+      },
+      {
+        "word": "fragment",
+        "pos": "n.",
+        "en": "a small incomplete part",
+        "zh": "碎片",
+        "coll": "a fragment of parchment",
+        "example": "Her owl had returned, clutching a fragment of parchment in its beak.",
+        "forms": []
+      },
+      {
+        "word": "beak",
+        "pos": "n.",
+        "en": "the hard mouth of a bird",
+        "zh": "鳥喙",
+        "coll": "in its beak",
+        "example": "Her owl had returned, clutching a fragment of parchment in its beak.",
+        "forms": []
+      },
+      {
+        "word": "legible",
+        "pos": "adj.",
+        "en": "clear enough to read",
+        "zh": "清晰可辨的",
+        "coll": "barely legible",
+        "example": "The handwriting was barely legible.",
+        "forms": []
+      },
+      {
+        "word": "omit",
+        "pos": "v.",
+        "en": "leave out",
+        "zh": "省略",
+        "coll": "omit a verb",
+        "example": "Someone had omitted the main verb in the final sentence.",
+        "forms": []
+      },
+      {
+        "word": "speculate",
+        "pos": "v.",
+        "en": "form an idea without enough evidence",
+        "zh": "推測",
+        "coll": "speculate about its origin",
+        "example": "Iris decided to preserve the fragment rather than speculate about its origin.",
+        "forms": []
+      },
+      {
+        "word": "courtyard",
+        "pos": "n.",
+        "en": "an open area surrounded by buildings",
+        "zh": "庭院",
+        "coll": "a quiet courtyard",
+        "example": "Outside, the courtyard grew quiet.",
+        "forms": []
+      },
+      {
+        "word": "anticipate",
+        "pos": "v.",
+        "en": "expect something",
+        "zh": "預期",
+        "coll": "anticipate a problem",
+        "example": "Perhaps orientation was going to be more interesting than she had anticipated.",
+        "forms": []
+      }
+    ],
+    "phrases": [
+      [
+        "regardless of",
+        "不論",
+        "Students could collaborate regardless of their affiliation."
+      ],
+      [
+        "refrain from",
+        "避免；克制",
+        "Refrain from experimenting near the registration desk."
+      ],
+      [
+        "rather than",
+        "而不是",
+        "Preserve the fragment rather than speculate about its origin."
+      ]
+    ],
+    "grammar": [
+      {
+        "title": "詞性與主要動詞",
+        "rule": "完整英文陳述句通常需要主詞與限定動詞。",
+        "example": "The staircase shifted abruptly.",
+        "note": "shifted 是主要動詞；abruptly 是副詞。"
+      },
+      {
+        "title": "過去完成式",
+        "rule": "had + p.p. 表示相對另一個過去事件更早完成的事。",
+        "example": "He had misplaced the orientation schedule.",
+        "note": "放錯時間表發生在介紹之前。"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "type": "閱讀",
+        "word": "",
+        "q": "Why was Theo unable to follow the orientation schedule?",
+        "options": [
+          "He misplaced it.",
+          "He refused to join.",
+          "Iris stole it.",
+          "The owl destroyed it."
+        ],
+        "answer": 0,
+        "explain": "Theo had misplaced the schedule."
+      },
+      {
+        "id": "q2",
+        "type": "詞彙",
+        "word": "composure",
+        "q": "Composure is closest to ____.",
+        "options": [
+          "confusion",
+          "calmness",
+          "permission",
+          "anger"
+        ],
+        "answer": 1,
+        "explain": "composure = the ability to remain calm."
+      },
+      {
+        "id": "q3",
+        "type": "文法",
+        "word": "",
+        "q": "The lantern flickered ____.",
+        "options": [
+          "sudden",
+          "suddenness",
+          "suddenly",
+          "suddening"
+        ],
+        "answer": 2,
+        "explain": "副詞修飾 flickered。"
+      },
+      {
+        "id": "q4",
+        "type": "片語",
+        "word": "refrain",
+        "q": "Professor Rowan asked Moss to refrain ____ experimenting.",
+        "options": [
+          "at",
+          "to",
+          "with",
+          "from"
+        ],
+        "answer": 3,
+        "explain": "refrain from + V-ing。"
+      },
+      {
+        "id": "q5",
+        "type": "閱讀",
+        "word": "",
+        "q": "What was unusual about the final message?",
+        "options": [
+          "It lacked a main verb.",
+          "It was written by Rowan.",
+          "It explained everything.",
+          "It contained no writing."
+        ],
+        "answer": 0,
+        "explain": "末句省略主要動詞。"
       }
     ]
   }
