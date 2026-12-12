@@ -181,52 +181,70 @@ const SHOP=[
 const FURN_VER='20261212-sims2';
 const furnImg=id=>'./assets/furniture/'+id+'.webp?v='+FURN_VER;
 const FURNITURE={
- sofa:{x:48,y:67,w:31,z:4},
- bed:{x:38,y:66,w:34,z:4},
- desk:{x:74,y:64,w:25,z:4},
- armchair:{x:24,y:70,w:21,z:5},
- table:{x:50,y:78,w:20,z:5},
- shelf:{x:82,y:50,w:23,z:3},
- rug:{x:50,y:79,w:38,z:1},
- floorlamp:{x:16,y:58,w:15,z:4},
- lamp:{x:74,y:52,w:12,z:7},
- mirror:{x:89,y:58,w:15,z:4},
- plant:{x:12,y:72,w:15,z:5},
- tea:{x:52,y:71,w:11,z:8},
- cake:{x:46,y:71,w:12,z:8},
- mug:{x:71,y:56,w:8,z:8},
- poster:{x:48,y:28,w:17,z:2},
- coat:{x:90,y:62,w:15,z:4},
- cat:{x:35,y:80,w:13,z:7},
- owl:{x:26,y:48,w:13,z:6},
- piano:{x:76,y:60,w:25,z:4},
- vinyl:{x:20,y:54,w:15,z:6}
+ sofa:{x:48,y:68,w:29,z:4},
+ bed:{x:36,y:68,w:31,z:4},
+ desk:{x:74,y:68,w:23,z:4},
+ armchair:{x:24,y:73,w:18,z:5},
+ table:{x:50,y:79,w:18,z:5},
+ shelf:{x:82,y:54,w:20,z:3},
+ rug:{x:50,y:81,w:38,z:1,flat:true},
+ floorlamp:{x:16,y:62,w:11,z:4},
+ lamp:{x:72,y:56,w:9,z:7},
+ mirror:{x:89,y:60,w:12,z:4},
+ plant:{x:16,y:74,w:11,z:5},
+ tea:{x:50,y:73,w:9,z:8},
+ cake:{x:50,y:73,w:10,z:8},
+ mug:{x:61,y:59,w:6,z:8},
+ poster:{x:50,y:31,w:14,z:2},
+ coat:{x:90,y:64,w:12,z:4},
+ cat:{x:44,y:82,w:11,z:7},
+ owl:{x:61,y:44,w:10,z:6},
+ piano:{x:76,y:62,w:21,z:4},
+ vinyl:{x:24,y:74,w:11,z:6}
+};
+const STRUCTURAL_FURN=new Set(['bed','sofa','desk','shelf','piano','rug','table','armchair','floorlamp']);
+const ROOM_LAYOUTS={
+ studio:{cat:{x:52,y:82},owl:{x:62,y:42},vinyl:{x:25,y:75},cake:{x:61,y:56},tea:{x:61,y:56},mug:{x:59,y:57},lamp:{x:63,y:54},plant:{x:22,y:76},mirror:{x:91,y:64},coat:{x:11,y:68},poster:{x:45,y:32}},
+ manor:{cat:{x:38,y:84},owl:{x:14,y:45},vinyl:{x:84,y:75},cake:{x:50,y:73},tea:{x:50,y:73},mug:{x:47,y:74},lamp:{x:83,y:63},plant:{x:88,y:74},mirror:{x:89,y:59},coat:{x:10,y:66},poster:{x:50,y:31}},
+ study:{cat:{x:52,y:85},owl:{x:17,y:44},vinyl:{x:26,y:75},cake:{x:52,y:60},tea:{x:52,y:60},mug:{x:58,y:58},lamp:{x:45,y:58},plant:{x:20,y:74},mirror:{x:91,y:62},coat:{x:11,y:67},poster:{x:52,y:30}},
+ conservatory:{rug:{x:50,y:81},sofa:{x:50,y:68},table:{x:50,y:78},tea:{x:50,y:72},cake:{x:54,y:72},armchair:{x:27,y:74},floorlamp:{x:18,y:64},plant:{x:78,y:73},cat:{x:37,y:83},owl:{x:72,y:46},vinyl:{x:82,y:75},desk:{x:75,y:69},shelf:{x:84,y:55},piano:{x:24,y:65}},
+ loft:{rug:{x:52,y:82},bed:{x:34,y:69},sofa:{x:56,y:70},table:{x:54,y:80},desk:{x:77,y:70},shelf:{x:85,y:56},armchair:{x:26,y:76},floorlamp:{x:18,y:66},lamp:{x:74,y:58},plant:{x:66,y:68},cat:{x:46,y:84},owl:{x:60,y:44},vinyl:{x:22,y:78},piano:{x:78,y:64}}
 };
 const activeRoomMap=s=>{
  const theme=ROOM_THEMES[s.roomTheme]?s.roomTheme:'studio';
  const byRoom=s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{};
  if(byRoom[theme]&&typeof byRoom[theme]==='object')return byRoom[theme];
- return theme==='studio'?(s.decor||{}):{};
+ return {};
 };
 const decorPosition=(s,id)=>{
- const f=FURNITURE[id],p=activeRoomMap(s)[id]||{};
+ const themeKey=ROOM_THEMES[s.roomTheme]?s.roomTheme:'studio';
+ const theme=ROOM_THEMES[themeKey];
+ const f=FURNITURE[id],preset=ROOM_LAYOUTS[themeKey]?.[id]||{},p=activeRoomMap(s)[id]||{};
+ const hasCustom=Object.keys(p).length>0;
+ const defaultHidden=theme.furnished
+  ? STRUCTURAL_FURN.has(id)
+  : (themeKey==='conservatory'&&id==='bed');
  const scale=Number.isFinite(p.scale)?Math.max(0.55,Math.min(1.6,p.scale)):1;
  const z=Number.isFinite(p.z)?Math.max(1,Math.min(12,Math.round(p.z))):(f.z||4);
- return {x:Number.isFinite(p.x)?Math.max(6,Math.min(94,p.x)):f.x,y:Number.isFinite(p.y)?Math.max(10,Math.min(90,p.y)):f.y,scale,z,flip:p.flip===true,hidden:p.hidden===true};
+ const x=Number.isFinite(p.x)?Math.max(6,Math.min(94,p.x)):(preset.x??f.x);
+ const y=Number.isFinite(p.y)?Math.max(10,Math.min(90,p.y)):(preset.y??f.y);
+ const hidden=typeof p.hidden==='boolean'?p.hidden:(hasCustom?false:defaultHidden);
+ return {x,y,scale,z,flip:p.flip===true,hidden};
 };
 function furnitureLayer(s,selectedId=''){
  return SHOP.filter(x=>s.items.includes(x[0])&&!decorPosition(s,x[0]).hidden).map(([id,zh])=>{
-  const f=FURNITURE[id],p=decorPosition(s,id),active=selectedId===id,w=(f.w*p.scale).toFixed(1),tr='translate(-50%,-50%)'+(p.flip?' scaleX(-1)':'');
-  return '<button type="button" class="room-furniture-layer'+(active?' editing-active':'')+'" data-island-action="decor-select" data-island-value="'+id+'" title="'+e(zh)+' · 點選調整位置" aria-label="'+e(zh)+' · 點選調整位置" style="left:'+p.x+'%;top:'+p.y+'%;width:'+w+'%;z-index:'+(active?20:p.z)+';transform:'+tr+'"><img src="'+furnImg(id)+'" alt="'+e(zh)+'" width="380" height="380" decoding="async" draggable="false"></button>';
+  const f=FURNITURE[id],p=decorPosition(s,id),active=selectedId===id,w=(f.w*p.scale).toFixed(1);
+  const tr='translate(-50%,-50%)'+(p.flip?' scaleX(-1)':'')+(f.flat?' scaleY(0.44)':'');
+  const ySort=f.flat?1:(p.z*2+Math.round(p.y/20));
+  return '<button type="button" class="room-furniture-layer'+(f.flat?' room-furn-flat':'')+(id==='poster'?' room-furn-wall':'')+(active?' editing-active':'')+'" data-island-action="decor-select" data-island-value="'+id+'" title="'+e(zh)+' · 點選調整位置" aria-label="'+e(zh)+' · 點選調整位置" style="left:'+p.x+'%;top:'+p.y+'%;width:'+w+'%;z-index:'+(active?40:ySort)+';transform:'+tr+'"><img src="'+furnImg(id)+'" alt="'+e(zh)+'" width="380" height="380" decoding="async" draggable="false"></button>';
  }).join('');
 }
 const ROOM_THEMES={
- studio:{name:'灰綠古典臥室',en:'Sage Bedroom',img:'./assets/rooms/windsor-sage-bedroom.webp?v=20261212-sims2',desc:'淺灰綠護牆板、人字木地板、大拱窗與開放壁爐，最適合自由佈置臥室與書桌',spots:{sleep:[38,63],novels:[82,42],listening:[20,44],diary:[61,60],review:[74,72]}},
- manor:{name:'英式雙窗客廳',en:'Green Salon',img:'./assets/rooms/windsor-green-salon.webp?v=20261212-sims2',desc:'雙拱窗、古典壁爐與寬敞木地板，適合擺沙發、波斯地毯、茶几與鋼琴',spots:{sleep:[16,56],novels:[24,34],diary:[49,60],listening:[76,36],review:[83,58]}},
- conservatory:{name:'陽光溫室花房',en:'Sunlit Conservatory',img:'./assets/rooms/windsor-conservatory.webp?v=20261212-sims2',desc:'維多利亞玻璃花房與玫瑰庭園，暖石磚空地板最適合擺設下午茶桌椅與貓咪',spots:{sleep:[16,54],novels:[24,38],diary:[50,62],listening:[74,40],review:[84,60]}},
- loft:{name:'英倫暖木閣樓',en:'Attic Study Loft',img:'./assets/rooms/windsor-attic-loft.webp?v=20261212-sims2',desc:'斜屋頂木橫樑、天窗陽光與紅磚壁爐，極具英倫書房與小窩感',spots:{sleep:[24,62],novels:[82,44],diary:[52,60],listening:[68,38],review:[78,72]}},
- study:{name:'米白私人圖書室',en:'Ivory Library',img:'./assets/rooms/windsor-ivory-library.webp?v=20261212-sims2',desc:'米白牆面與大片開闊空間，適合擺放多座書櫃、寫字桌與貓頭鷹棲木',spots:{novels:[15,42],diary:[32,60],review:[53,46],listening:[75,52],sleep:[85,32]}},
- cottage:{name:'溫莎陽光書房',en:'Windsor Studio',img:'./assets/rooms/windsor-studio.webp?v=20261212-sims2',desc:'溫潤奶油灰綠書房，經典空房畫布',spots:{sleep:[20,44],diary:[47,54],listening:[67,36],novels:[84,30],review:[80,62]}}
+ studio:{name:'🛏 溫莎主臥室',en:'Windsor Sage Bedroom',furnished:true,img:'./assets/rooms/windsor-bedroom-furnished.webp?v=20261212-v73',desc:'精裝水彩主臥室：原木床鋪、石砌壁爐、海景拱窗、波斯地毯與閱讀椅已融為一體，可再添購小貓、茶點與黑膠等軟裝小物！',spots:{sleep:[38,63],novels:[82,42],listening:[20,44],diary:[61,60],review:[74,72]}},
+ manor:{name:'🛋 溫莎雙窗客廳',en:'Windsor Green Salon',furnished:true,img:'./assets/rooms/windsor-salon-furnished.webp?v=20261212-v73',desc:'精裝水彩客廳：墨綠絲絨沙發、雕花茶几、英式茶具、古典鋼琴與雙拱窗日光，與朋友住宅同級精緻度！',spots:{sleep:[16,56],novels:[24,34],diary:[49,60],listening:[76,36],review:[83,58]}},
+ study:{name:'📚 象牙私人書房',en:'Windsor Ivory Study',furnished:true,img:'./assets/rooms/windsor-study-furnished.webp?v=20261212-v73',desc:'精裝水彩書房（絕對沒有床！）：雙座橡木書牆、古典寫字桌、閱讀檯燈與窗邊綠植，專心讀書寫筆記。',spots:{novels:[34,42],diary:[52,62],review:[69,44],listening:[82,56],sleep:[18,46]}},
+ conservatory:{name:'🌿 陽光溫室花房',en:'Sunlit Conservatory',furnished:false,img:'./assets/rooms/windsor-conservatory.webp?v=20261212-sims2',desc:'自由佈置空房：維多利亞玻璃花房與玫瑰庭園，隨妳自由擺放下午茶桌椅、沙發與小貓！',spots:{sleep:[16,54],novels:[24,38],diary:[50,62],listening:[74,40],review:[84,60]}},
+ loft:{name:'🪵 英倫暖木閣樓',en:'Attic Study Loft',furnished:false,img:'./assets/rooms/windsor-attic-loft.webp?v=20261212-sims2',desc:'自由佈置空房：斜屋頂木橫樑、天窗陽光與紅磚壁爐，打造妳專屬的英倫閣樓小窩！',spots:{sleep:[24,62],novels:[82,44],diary:[52,60],listening:[68,38],review:[78,72]}}
 };
 
 // 5-day continuous playable mini-episodes where NPCs remember yesterday's choice and award £ cash for Windsor House furniture!
@@ -324,7 +342,7 @@ const CAREER_TASKS={
 function careerProgress(s,place){const days=Object.entries(s.jobs).filter(([k,v])=>k.endsWith(':'+place)&&v?.done).length;return {days,rank:days>=10?'Senior':days>=4?'Experienced':days>=1?'Junior':'Trainee',bonus:days>=10?8:days>=4?4:0};}
 function shiftTasks(s,place){const list=CAREER_TASKS[place];if(!list)return [];const start=(s.day-1)%list.length;return [0,1,2].map(i=>list[(start+i)%list.length]);}
 export function islandState(log=studioLog()){
- const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:180,mood:s.mood||'curious',roomTheme:ROOM_THEMES[s.roomTheme]?s.roomTheme:'studio',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},homeActivities:s.homeActivities||{},guestOffers:s.guestOffers||{},outfit:['casual','school','camp','evening','coat'].includes(s.outfit)?s.outfit:'casual',choices:s.choices||{},followChoices:s.followChoices||{},visited:s.visited||{},jobs:s.jobs||{},items:Array.isArray(s.items)?s.items:[],decor:s.decor&&typeof s.decor==='object'?s.decor:{},roomDecor:s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{},dailyEp:s.dailyEp&&typeof s.dailyEp==='object'?s.dailyEp:{},furnCat:typeof s.furnCat==='string'?s.furnCat:'all',friendRooms:s.friendRooms&&typeof s.friendRooms==='object'?s.friendRooms:{},friendGifts:s.friendGifts&&typeof s.friendGifts==='object'?s.friendGifts:{},friendEvents:s.friendEvents&&typeof s.friendEvents==='object'?s.friendEvents:{},friendVisits:s.friendVisits&&typeof s.friendVisits==='object'?s.friendVisits:{},friendActiveSpot:s.friendActiveSpot&&typeof s.friendActiveSpot==='object'?s.friendActiveSpot:{},friendGatherings:s.friendGatherings&&typeof s.friendGatherings==='object'?s.friendGatherings:{},friendOpenDoor:s.friendOpenDoor&&typeof s.friendOpenDoor==='object'?s.friendOpenDoor:{},freddyClean:Boolean(s.freddyClean),freddyTidyRewarded:Boolean(s.freddyTidyRewarded),journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
+ const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);const mappedTheme=s.roomTheme==='cottage'?'study':s.roomTheme;return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:180,mood:s.mood||'curious',roomTheme:ROOM_THEMES[mappedTheme]?mappedTheme:'studio',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},homeActivities:s.homeActivities||{},guestOffers:s.guestOffers||{},outfit:['casual','school','camp','evening','coat'].includes(s.outfit)?s.outfit:'casual',choices:s.choices||{},followChoices:s.followChoices||{},visited:s.visited||{},jobs:s.jobs||{},items:Array.isArray(s.items)?s.items:[],decor:s.decor&&typeof s.decor==='object'?s.decor:{},roomDecor:s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{},dailyEp:s.dailyEp&&typeof s.dailyEp==='object'?s.dailyEp:{},furnCat:typeof s.furnCat==='string'?s.furnCat:'all',friendRooms:s.friendRooms&&typeof s.friendRooms==='object'?s.friendRooms:{},friendGifts:s.friendGifts&&typeof s.friendGifts==='object'?s.friendGifts:{},friendEvents:s.friendEvents&&typeof s.friendEvents==='object'?s.friendEvents:{},friendVisits:s.friendVisits&&typeof s.friendVisits==='object'?s.friendVisits:{},friendActiveSpot:s.friendActiveSpot&&typeof s.friendActiveSpot==='object'?s.friendActiveSpot:{},friendGatherings:s.friendGatherings&&typeof s.friendGatherings==='object'?s.friendGatherings:{},friendOpenDoor:s.friendOpenDoor&&typeof s.friendOpenDoor==='object'?s.friendOpenDoor:{},freddyClean:Boolean(s.freddyClean),freddyTidyRewarded:Boolean(s.freddyTidyRewarded),journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
 }
 const put=(s,save)=>save(KEY,s);
 const dk=s=>String(s.day)+':';
@@ -468,6 +486,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  else if(action==='decor-select'){if(s.place!=='home'||!s.items.includes(value)||!Object.hasOwn(FURNITURE,value))return false;return {ok:true,decorId:value};}
  else if(action==='decor-done'){return {ok:true,decorDone:true,message:'已完成房間佈置'};}
  else if(action==='decor-cat'){if(!['all','大件家具','燈飾地毯','擺飾茶點','寵物與音樂'].includes(value))return false;s.furnCat=value;}
+ else if(action==='decor-reset-room'){if(s.place!=='home')return false;const theme=ROOM_THEMES[s.roomTheme]?s.roomTheme:'studio';const next={...s.roomDecor};delete next[theme];s.roomDecor=next;if(theme==='studio')s.decor={};message='✨ 已還原「'+ROOM_THEMES[theme].name+'」的預設整齊擺位！';}
  else if(action==='decor-move'||action==='decor-place'||action==='decor-scale'||action==='decor-flip'||action==='decor-z'||action==='decor-toggle'||action==='decor-reset'){
  if(s.place!=='home')return false;const [id,arg1,arg2]=String(value).split('|');if(!s.items.includes(id)||!Object.hasOwn(FURNITURE,id))return false;
  const theme=ROOM_THEMES[s.roomTheme]?s.roomTheme:'studio';
@@ -731,23 +750,24 @@ function renderHomeRoom(s,store,due,ui={}){
  }).join('');
  const themeTabs=Object.entries(ROOM_THEMES).map(([k,t])=>b('data-island-action="room-theme" data-island-value="'+k+'" aria-pressed="'+(k===themeKey)+'"',t.name,k===themeKey?'primary':'')).join('');
  const editorBar=editingItem?(()=>{const p=decorPosition(s,editingId);return '<section class="card room-decor-editor"><div class="row between"><div><strong>🪄 模擬市民佈置中：'+e(editingItem[1])+'</strong><p class="small muted mb-0">直接點擊上方房間畫面的任意位置就能立刻擺放！地毯可「移到後層」壓在沙發下面，茶點可「移到前層」擺在桌上。</p></div>'+b('data-island-action="decor-done"','✓ 完成佈置','primary sm')+'</div><div class="row mt-sm">'+[['up','↑ 上'],['left','← 左'],['down','↓ 下'],['right','→ 右']].map(([d,t])=>b('data-island-action="decor-move" data-island-value="'+editingId+'|'+d+'"',t,'sm')).join('')+b('data-island-action="decor-scale" data-island-value="'+editingId+'|down"','－ 縮小','sm')+b('data-island-action="decor-scale" data-island-value="'+editingId+'|up"','＋ 放大 ('+Math.round(p.scale*100)+'%)','sm')+b('data-island-action="decor-flip" data-island-value="'+editingId+'"','⇄ 翻轉','sm')+b('data-island-action="decor-z" data-island-value="'+editingId+'|front"','⬆ 移前 (層'+p.z+')','sm')+b('data-island-action="decor-z" data-island-value="'+editingId+'|back"','⬇ 移後','sm')+b('data-island-action="decor-toggle" data-island-value="'+editingId+'"',p.hidden?'擺出':'收納','sm')+b('data-island-action="decor-reset" data-island-value="'+editingId+'"','重設','sm')+'</div></section>';})():'';
- return '<div class="windsor-home">'
-  +'<div class="room-switcher"><small class="muted">🏡 切換房間（每間空房皆可獨立佈置家具，像模擬市民一樣打造臥室、客廳、溫室與閣樓！）</small><div class="room-switcher-tabs">'+themeTabs+'</div></div>'
+  return '<div class="windsor-home">'
+  +'<div class="room-switcher"><small class="muted">🏡 切換房間（主臥室、雙窗客廳與象牙書房已精裝水彩家具，可直接加買擺飾與寵物；溫室花房與暖木閣樓保留自由佈置空間！）</small><div class="room-switcher-tabs">'+themeTabs+'</div></div>'
   +'<div class="room-stage '+timeClass+(editingId?' decor-editing':'')+'" data-room-canvas="1">'
    +'<img class="room-stage-img" src="'+theme.img+'" alt="'+e(theme.name)+'" loading="eager" decoding="async">'
+   +furnitureLayer(s,editingId)
    +'<div class="room-stage-veil"></div>'
    +'<div class="room-topbar"><span class="room-pill">'+(editingItem?'🪄 點擊房間任意處擺放「'+e(editingItem[1])+'」':timeMeta[0]+' · '+clockText(s.minute))+'</span><span class="room-pill">🏡 '+e(theme.name)+'</span></div>'
-   +furnitureLayer(s,editingId)+hotspots
-   +'<div class="room-caption"><div class="room-caption-copy"><strong>'+e(timeMeta[1])+'</strong><small>'+e(s.lang==='english'?theme.en:timeMeta[2])+'</small></div><div class="room-placed-chips">'+placedChips+'</div></div>'
+   +hotspots
+   +'<div class="room-caption"><div class="room-caption-copy"><strong>'+e(timeMeta[1])+'</strong><small>'+e(s.lang==='english'?theme.en:theme.desc)+'</small></div><div class="room-placed-chips">'+placedChips+'</div></div>'
   +'</div>'
   +editorBar
   +'<div class="room-stats-bar">'
-   +'<div class="room-stat-box"><small>本房已擺出</small><strong>'+shownShop.length+' / '+ownedShop.length+' 件</strong></div>'
+   +'<div class="room-stat-box"><small>本房額外擺飾</small><strong>'+shownShop.length+' / '+ownedShop.length+' 件</strong></div>'
    +'<div class="room-stat-box"><small>家具收藏</small><strong>'+ownedShop.length+' / '+SHOP.length+' 件</strong></div>'
    +'<div class="room-stat-box"><small>到期複習</small><strong>'+due+' 詞</strong></div>'
    +'<div class="room-stat-box"><small>裝潢現金</small><strong>£'+s.cash+'</strong></div>'
   +'</div>'
-  +'<div class="room-cabinet"><div class="room-cabinet-head"><div><h3>🪑 模擬市民建造／購買型錄（20 件手繪透明家具）</h3><small class="muted">在家直接購買並擺進房間！點「擺放／調整」後可點擊房間任意位置移動、縮放、翻轉與調整圖層前後（目前：'+e(theme.name)+'）</small></div><span class="tag ok">現金 £'+s.cash+'</span></div><div class="row mt-sm" style="gap:6px">'+cats.map(([k,t])=>b('data-island-action="decor-cat" data-island-value="'+k+'"',t,cat===k?'primary sm':'sm')).join('')+'</div><div class="room-decor-grid">'+decorCards+'</div></div>'
+  +'<div class="room-cabinet"><div class="room-cabinet-head"><div><h3>🪑 軟裝與家具型錄（20 件手繪透明家具）</h3><small class="muted">'+(theme.furnished?'本房為精裝水彩房：大件家具已內建於水彩場景，購買小貓、茶點、黑膠與檯燈會自動落在合適位置，點「擺出」也可自由加擺其他家具！':'本房為自由佈置空房：買好的家具會自動排好不重疊，點「擺放／調整」後可直接點擊房間移動、縮放與翻轉！')+'（目前：'+e(theme.name)+'）</small></div><div class="row" style="gap:6px">'+b('data-island-action="decor-reset-room"','✨ 還原整齊預設擺位','sm')+'<span class="tag ok">現金 £'+s.cash+'</span></div></div><div class="row mt-sm" style="gap:6px">'+cats.map(([k,t])=>b('data-island-action="decor-cat" data-island-value="'+k+'"',t,cat===k?'primary sm':'sm')).join('')+'</div><div class="room-decor-grid">'+decorCards+'</div></div>'
   +'<div class="row">'+b('data-entry="review"','起床複習 · '+due+' 詞','primary')+b('data-daily-deck','今日混合詞卡')+b('data-island-mode="bookshelves"','私人藏書室')+b('data-entry="listening"','真人原聲電台')+b('data-island-mode="diary"','日記')+b('data-guild-tab="forge"','冒險收藏')+b('data-island-clock="sleep"','睡覺（預覽）')+'</div>'
   +renderWardrobe(s)+renderHomeSocial(s)+renderNovelShelves(ui)
   +'<div class="room-cabinet"><div class="room-cabinet-head"><div><h3>電影票根紀念牆</h3><small class="muted">收藏你讀完的 Cinema 劇集票根</small></div>'+b('data-island-action="go" data-island-value="cinema"','前往電影院 →','sm')+'</div><div class="ticket-wall">'+ticketCards+'</div></div>'
