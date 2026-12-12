@@ -1652,3 +1652,14 @@ html,body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
 #scenarioQuestion{scroll-margin-top:78px}#scenarioDraft{display:block;width:100%;max-width:100%;font-size:16px;line-height:1.7;resize:vertical}
 #scenarioAnswerInput{display:block;width:min(100%,420px);margin:8px 0 14px;min-height:44px;font-size:16px}
 @media(max-width:640px){.scenario-grid{grid-template-columns:minmax(0,1fr)}.scenario-tile{padding:14px}.scenario-doc{padding:12px}}
+
+/* V4.5–4.6: responsive memory dashboard and accessible touch targets */
+.memory-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.memory-stats>div{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt);min-width:0}
+.memory-stats strong{display:block;font:600 clamp(22px,4vw,32px)/1.2 var(--font-serif)}
+.memory-stats small{color:var(--muted);overflow-wrap:anywhere}
+.memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.memory-grid .scenario-tile .journey-bar{margin:0}
+#adaptiveQuestion{scroll-margin-top:78px}
+#adaptiveQuestion .skill-option,.memory-hub .btn{min-height:44px}
+@media(max-width:640px){.memory-grid{grid-template-columns:minmax(0,1fr)}.memory-stats{gap:6px}.memory-stats>div{padding:9px}.memory-hub .row .btn{flex:1 1 100%}}
