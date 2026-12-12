@@ -1,4 +1,3 @@
-import {paragraphTranslation} from './reading-support.js?v=20261212-sims1';
 import {getAccent} from './human-audio.js?v=20261212-human3';
 import { readingStats, studioLog } from './studios.js?v=20261212-studios2';
 import { practiceHistory } from './skill-lab.js?v=20261212-studios2';
@@ -236,7 +235,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
           <button type="button" class="btn sm ${uiState.showSummary ? 'selected' : ''}" data-act="toggleSummary">${uiState.showSummary ? '隱藏中文摘要' : '顯示中文摘要'}</button>
           <button type="button" class="btn sm" data-act="speakArticle" data-lesson-id="${esc(lesson.id)}">▶ 朗讀全文</button>
           <button type="button" class="btn sm" data-act="stopSpeak">■ 停止</button>
-          <button type="button" class="btn sm" data-act="openPronunciation" data-lesson-id="${esc(lesson.id)}">跟讀錄音</button><button type="button" class="btn sm" data-open-studio="${esc(lesson.id)}">沉浸閱讀工作室 →</button>
+          <button type="button" class="btn sm" data-act="openGlobalDictionary">查字典</button><button type="button" class="btn sm" data-act="openPronunciation" data-lesson-id="${esc(lesson.id)}">跟讀錄音</button><button type="button" class="btn sm" data-open-studio="${esc(lesson.id)}">沉浸閱讀工作室 →</button>
           <select id="accentSelect" class="field" aria-label="真人發音口音" style="padding:5px 9px;font-size:12.5px">
             ${[['en-GB','英式 (UK)'],['en-US','美式 (US)'],['compare','英美比較'],['mixed','多口音']].map(([v,t])=>`<option value="${v}" ${getAccent()===v?'selected':''}>${t}</option>`).join('')}
           </select>
@@ -255,9 +254,9 @@ function renderReadingWorkspace(store, lesson, uiState) {
         <p class="small muted mb-0">閱讀建議：先流暢讀完語境，遇到卡住的高亮詞再點擊查看英英解釋、繁中、搭配詞與發音。</p>
       </section>
 
-      <section class="card">
-        <article class="article-body">
-          ${lesson.article.split(/\n\s*\n/).map((p,i) => p.trim() === '---' ? '<hr>' : `<div class="reading-paragraph"><p>${highlightArticleParagraph(lesson, p, uiState.highlight)}</p>${paragraphTranslation('lesson',lesson.id,0,i,p,lesson.translations?.[i]||'')}</div>`).join('')}
+      <section class="card reader-page" data-paper="auto">
+        <article class="article-body novel-body lesson-reader-text">
+          ${lesson.article.split(/\n\s*\n/).map((p,i) => p.trim() === '---' ? '<hr>' : `<div class="reading-paragraph"><p>${highlightArticleParagraph(lesson, p, uiState.highlight)}</p></div>`).join('')}
         </article>
         <div class="eyebrow mt-md">END OF ${esc(lesson.episode || lesson.id)}</div>
       </section>
@@ -266,12 +265,11 @@ function renderReadingWorkspace(store, lesson, uiState) {
         <h2>本篇詞彙 · 混合學習</h2>
         <p class="small muted">新詞與已收錄詞在同一個流程回想；也可以直接點字查看解釋。</p>
         <div class="row"><button class="btn primary" data-reading-deck>本篇詞卡 →</button></div>
-        <details class="mt-md"><summary>完整本篇詞彙（${(split.fresh.length+split.review.length)} 詞）</summary><div class="row mt-sm" style="flex-wrap:wrap;gap:6px">${[...split.fresh,...split.review].map(w=>`<button type="button" class="btn sm" data-open-word="${esc(w.word)}" data-lesson-id="${esc(lesson.id)}">${esc(w.word)}</button>`).join('')||'<span class="small muted">無</span>'}</div></details>
+        <details class="mt-md" data-reader-panel="lesson-vocab" ${uiState.readerPanels?.["lesson-vocab"]===false?"":"open"}><summary>完整本篇詞彙（${(split.fresh.length+split.review.length)} 詞）</summary><div class="row mt-sm" style="flex-wrap:wrap;gap:6px">${[...split.fresh,...split.review].map(w=>`<button type="button" class="btn sm" data-open-word="${esc(w.word)}" data-lesson-id="${esc(lesson.id)}">${esc(w.word)}</button>`).join('')||'<span class="small muted">無</span>'}</div></details>
       </section>
 
       ${lesson.phrases?.length ? `
-        <section class="card">
-          <h2>本篇核心片語（${lesson.phrases.length}）</h2>
+        <details class="card reader-panel" data-reader-panel="lesson-phrases" ${uiState.readerPanels?.["lesson-phrases"]===false?"":"open"}><summary>本篇核心片語（${lesson.phrases.length}）</summary><div class="reader-panel-content">
           ${lesson.phrases.map(p => `
             <div class="list-row row between">
               <div>
@@ -281,7 +279,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
               <button type="button" class="btn sm" data-speak="${esc(p.phrase)}">🔊</button>
             </div>
           `).join('')}
-        </section>
+        </div></details>
       ` : ''}
 
       <section class="card">
