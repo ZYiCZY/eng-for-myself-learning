@@ -1,7 +1,7 @@
 import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261212-library4';
 import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261212-library4';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
-import {paragraphTranslation,SAMPLE_BOOK} from './reading-support.js?v=20261212-portraits1';
+import {SAMPLE_BOOK} from './reading-support.js?v=20261212-portraits1';
 import {creatureArt} from './creature-art.js?v=20261212-v61';
 import {castConfig,portrait} from './academy-cast.js?v=20261212-figma1';
 import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261212-studios2';
@@ -19,7 +19,7 @@ function tokenizeNovelParagraph(para) {
   for (const m of para.matchAll(re)) {
     out += esc(para.slice(last, m.index));
     const word = m[1];
-    out += `<button type="button" class="novel-word" data-novel-lookup="${esc(word)}">${esc(word)}</button>`;
+    out += `<span class="reader-token" data-reader-word="${esc(word)}">${esc(word)}</span>`;
     last = m.index + word.length;
   }
   return out + esc(para.slice(last));
@@ -34,6 +34,7 @@ export function renderNovels(store, uiState) {
   const novelWords = store.getNovelWords();
   const novelGrammar = store.getNovelGrammar();
   const dictCount = uiState.dictCacheCount || 0;
+  const panel=(key)=>uiState.readerPanels?.[key]===false?"":"open";
 
   if (activeBook) {
     const chIdx = Math.max(0, Math.min(activeBook.chapters.length - 1, activeBook.currentChapter || 0));
@@ -44,53 +45,16 @@ export function renderNovels(store, uiState) {
 
     const labels=chapterLabels(activeBook),label=labels[chIdx],progress=readingProgress(activeBook,chIdx,resume??bookmark??0,log);
     return `
-      <div class="reading-container ${uiState.novelFocus?'novel-focus':''}">
-        <section class="card">
-          <div class="row between">
-            <div>
-              <div class="eyebrow">NOVEL READER · ${esc(activeBook.format.toUpperCase())}</div>
-              <h1>${esc(displayTitle(activeBook))}</h1>
-              <p class="small muted mb-0">作者：${esc(displayAuthor(activeBook))} · 第 ${chIdx + 1} / ${activeBook.chapters.length} 章</p>
-            </div>
-            <button type="button" class="btn sm" data-act="closeBook">← 返回書庫</button>
-          </div>
-
-          <details class="mt-md" id="novelToc"><summary>章節目錄 · ${esc(label.tag)} · ${esc(label.label)}</summary><div class="row mt-sm"><select id="novelChapterSelect" class="field" aria-label="選擇章節" style="flex:1;min-width:180px">
-              ${labels.map((c,idx)=>`<option value="${idx}" ${idx===chIdx?'selected':''}>［${esc(c.tag)}］${esc(c.label)}</option>`).join('')}
-            </select></div><div style="max-height:280px;overflow:auto" class="stack mt-sm">${labels.map((c,idx)=>`<button class="btn sm ${idx===chIdx?"primary":""}" data-novel-goto="${idx}" style="text-align:left;white-space:normal">${esc(c.tag)} · ${esc(c.label)}${chapterRecord(activeBook,idx,log).completed&&c.kind==="body"?" ✓":""}</button>`).join("")}</div></details><div class="row mt-sm">
-            <button type="button" class="btn sm" data-act="novelPrevCh" ${chIdx === 0 ? 'disabled' : ''}>← 上一章</button>
-            <button type="button" class="btn sm" data-act="novelNextCh" ${chIdx >= activeBook.chapters.length - 1 ? 'disabled' : ''}>下一章 →</button>
-            <button type="button" class="btn sm" data-act="novelFontDown" aria-label="縮小字體">A−</button>
-            <button type="button" class="btn sm" data-act="novelFontUp" aria-label="放大字體">A+</button>
-            <button type="button" class="btn primary sm" data-act="openNovelGrammarModal">＋ 記錄小說文法</button>
-          </div>
-
-          <div class="row mt-sm"><span class="tag neutral">${esc(label.tag)} · ${esc(label.label)}</span><span class="tag neutral" id="novelLocalProgress">本章位置 ${progress.local}%</span><span class="tag neutral" id="novelGlobalProgress">全書位置 ${progress.position}%</span><span class="tag ok">已讀 ${progress.completed}/${progress.total} · ${progress.pct}%</span></div><details class="mt-sm"><summary>章節管理、行距及正文起點</summary><div class="row mt-sm"><label>章節分類<select class="field" id="novelKind"><option value="auto" ${!activeBook.chapterKinds?.[chIdx]?"selected":""}>自動</option>${[["body","正文"],["front","前置頁"],["part","分部"],["back","附錄"]].map(([v,t])=>`<option value="${v}" ${activeBook.chapterKinds?.[chIdx]===v?"selected":""}>${t}</option>`).join("")}</select></label><button class="btn sm" data-act="setNovelBodyStart">${activeBook.bodyStart===chIdx?"取消正文起點":"設為正文起點"}</button><button class="btn sm" data-act="renameNovelChapter">修改章節名稱</button><label>行距<select class="field" id="novelLineHeight">${[1.5,1.8,2,2.2].map(v=>`<option value="${v}" ${(activeBook.lineHeight||1.8)===v?"selected":""}>${v}</option>`).join("")}</select></label></div><p class="small muted">原始章名：${esc(label.original||"未提供")}。分類及名稱修改不改動正文或書籤。</p></details>
-          <div class="row mt-sm">
-            ${bookmark !== undefined ? '<button type="button" class="btn sm" data-act="jumpNovelBookmark">回到本章書籤 →</button>' : '<span class="small muted">點段落旁的書籤按鈕即可記錄閱讀位置。</span>'}
-            <button type="button" class="btn sm" data-act="saveNovelPosition">記住目前位置</button><button type="button" class="btn sm" data-act="lookupNovelSelection">查選取片語</button><button type="button" class="btn sm" data-novel-focus>${uiState.novelFocus?'退出專注版':'專注閱讀'}</button>
-            ${Number.isInteger(resume)?'<button class="btn sm" data-novel-resume>上次閱讀位置 →</button>':''}
-            <button type="button" class="btn sm" data-act="startBookQuest">本書單字冒險 →</button>
-            <button type="button" class="btn sm" data-act="openPronunciation" data-novel-record="true">跟讀錄音（選取文字／書籤段落）</button>
-          </div>
-          <details class="mt-sm" ${uiState.novelSearch?'open':''}><summary>搜尋本章（不搜尋後面章節）</summary><div class="row"><input type="search" id="novelSearchInput" class="field" value="${esc(uiState.novelSearch||'')}" placeholder="輸入單字／片語"><button class="btn sm" data-novel-search>搜尋</button></div>${uiState.novelSearch?`<p class="small muted">最多顯示 50 筆相符段落；搜尋本章可能看到未讀段落。</p>${hits.map(h=>`<button class="btn sm" data-novel-jump="${h.i}">第 ${h.i+1} 段</button>`).join('')||'沒有符合段落'}`:''}</details>
-          <p class="small muted mt-sm mb-0">點選文中任意英文單字即可立即查字典（優先查本機詞庫與快取，並提供劍橋英漢雙解連結），還可直接加入「小說單字」或選取整句加入「小說文法」。</p>
-        </section>
-
-        ${label.kind==="body"?`<details class="card"><summary>閱讀進度與本章練習 · ${progress.completed}/${progress.total}</summary>${renderChapterStudy(activeBook,chIdx,log)}</details>`:""}
-        <section class="card">
-          <h2 style="margin-bottom:14px">${esc(label.label)}</h2>
-          <article class="article-body novel-body" style="font-size:${fontSize}px;line-height:${Number(activeBook.lineHeight)||1.8}">
-            ${paras.map((p,i) => `<div class="novel-paragraph" id="novel-p-${i}"><button type="button" class="btn sm novel-bookmark" data-bookmark-paragraph="${i}" aria-label="標記段落 ${i+1}">${bookmark===i?'★':'☆'}</button><p>${tokenizeNovelParagraph(p)}</p>${paragraphTranslation('novel',activeBook.id,chIdx,i,p,chapter.translations?.[i]||'')}<details class="novel-note-tools"><summary class="small muted">段落筆記</summary><button class="btn sm" data-novel-note="${i}">${novelNote(activeBook.id,chIdx,i,log)?'編輯筆記':'＋段落筆記'}</button>${novelNote(activeBook.id,chIdx,i,log)?`<span class="novel-note-text">${esc(novelNote(activeBook.id,chIdx,i,log))}</span>`:''}</details></div>`).join('') || '<p class="muted">本章無文字內容。</p>'}
-          </article>
-          <div class="row between mt-md">
-            <button type="button" class="btn" data-act="novelPrevCh" ${chIdx === 0 ? 'disabled' : ''}>← 上一章</button>
-            ${label.kind==="body"?`<button type="button" class="btn sm" data-act="markNovelRead">${chapterRecordLabel(activeBook,chIdx,log)}</button>`:""}
-            <button type="button" class="btn primary" data-act="novelNextCh" ${chIdx >= activeBook.chapters.length - 1 ? 'disabled' : ''}>下一章 →</button>
-          </div>
-        </section>
-      </div>
-    `;
+      <div class="reader-library reading-container ${uiState.novelFocus?'reader-immersive':''}">
+        <header class="reader-top" id="readerTop"><div class="reader-top-row"><button class="btn sm" data-act="closeBook">← 書庫</button><div class="reader-book-name"><strong>${esc(displayTitle(activeBook))}</strong><small>${esc(displayAuthor(activeBook))}</small></div><button class="btn sm" data-novel-focus>${uiState.novelFocus?"退出專注":"專注閱讀"}</button></div><div class="reader-top-row"><span class="reader-current">${esc(label.tag)} · ${esc(label.label)}</span><span id="novelGlobalProgress">全書 ${progress.position}%</span><span id="novelLocalProgress">本章 ${progress.local}%</span></div><div class="reader-top-row"><button class="btn sm" data-act="saveNovelPosition">記住目前位置</button><button class="btn sm" data-act="resumeManualNovel">回到續讀位置</button><span class="small muted">已讀正文 ${progress.completed}/${progress.total} · ${progress.pct}%</span></div></header>
+        <details class="reader-panel" data-reader-panel="toc" ${panel("toc")}><summary>章節目錄 <span class="small muted">${chIdx+1}/${labels.length}</span></summary><div class="reader-panel-content"><div class="row"><select id="novelChapterSelect" class="field" aria-label="選擇章節" style="flex:1;min-width:0">${labels.map((c,idx)=>`<option value="${idx}" ${idx===chIdx?"selected":""}>［${esc(c.tag)}］${esc(c.label)}</option>`).join("")}</select></div><div class="reader-toc">${labels.map((c,idx)=>`<button class="reader-toc-item ${idx===chIdx?"selected":""}" data-novel-goto="${idx}" ${idx===chIdx?'aria-current="page"':""}><span>${esc(c.tag)}</span><strong>${esc(c.label)}</strong>${chapterRecord(activeBook,idx,log).completed&&c.kind==="body"?" ✓":""}</button>`).join("")}</div></div></details>
+        <details class="reader-panel" data-reader-panel="settings" ${panel("settings")}><summary>閱讀設定</summary><div class="reader-panel-content"><div class="row"><button class="btn sm" data-act="novelFontDown">A−</button><button class="btn sm" data-act="novelFontUp">A+</button><span class="small muted">${fontSize}px</span><label>行距 <select class="field" id="novelLineHeight">${[1.5,1.8,2,2.2].map(v=>`<option value="${v}" ${(activeBook.lineHeight||1.8)===v?"selected":""}>${v}</option>`).join("")}</select></label><label>紙張 <select class="field" id="novelPaper">${[["auto","跟隨網站"],["paper","米白"],["white","白色"],["night","夜間"]].map(([v,t])=>`<option value="${v}" ${(activeBook.readerPaper||"auto")===v?"selected":""}>${t}</option>`).join("")}</select></label><label><input type="checkbox" id="novelTapLookup" ${activeBook.tapLookup!==false?"checked":""}> 點字查詢</label></div><div class="row"><label>本章分類 <select class="field" id="novelKind"><option value="auto" ${!activeBook.chapterKinds?.[chIdx]?"selected":""}>自動</option>${[["body","正文"],["front","前置頁"],["part","分部"],["back","附錄"]].map(([v,t])=>`<option value="${v}" ${activeBook.chapterKinds?.[chIdx]===v?"selected":""}>${t}</option>`).join("")}</select></label><button class="btn sm" data-act="setNovelBodyStart">${activeBook.bodyStart===chIdx?"取消正文起點":"設為正文起點"}</button><button class="btn sm" data-act="renameNovelChapter">修改章節名稱</button></div><p class="small muted">原始章名：${esc(label.original||"未提供")} · 原文閱讀不顯示逐段中文。</p></div></details>
+        <details class="reader-panel" data-reader-panel="tools" ${panel("tools")}><summary>查字、句型與本章工具</summary><div class="reader-panel-content"><div class="row"><input type="search" id="novelSearchInput" class="field" value="${esc(uiState.novelSearch||"")}" placeholder="搜尋本章單字／片語"><button class="btn sm" data-novel-search>搜尋本章</button></div>${uiState.novelSearch?`<div class="row">${hits.map(h=>`<button class="btn sm" data-novel-jump="${h.i}">第 ${h.i+1} 段</button>`).join("")||"沒有符合段落"}</div>`:""}<div class="row"><button class="btn sm" data-act="lookupNovelSelection">查選取片語</button><button class="btn sm" data-act="openNovelGrammarModal">記錄小說句型</button><button class="btn sm" data-act="openPronunciation" data-novel-record="true">跟讀錄音</button><button class="btn sm" data-act="startBookQuest">本書單字冒險</button></div><p class="small muted">點字查詢；長按選取片語或整句，閱讀下方工具列會出現。段落筆記及既有翻譯資料仍保留，但翻譯不再顯示。</p></div></details>
+        <section class="reader-page" data-paper="${esc(["auto","paper","white","night"].includes(activeBook.readerPaper)?activeBook.readerPaper:"auto")}"><div class="reader-chapter-label">${esc(label.tag)}</div><h2 id="readerChapterTitle">${esc(label.label)}</h2><article id="novelReaderText" class="article-body novel-body" data-tap="${activeBook.tapLookup!==false}" style="font-size:${Math.min(28,Math.max(14,Number(fontSize)||18))}px;line-height:${[1.5,1.8,2,2.2].includes(Number(activeBook.lineHeight))?Number(activeBook.lineHeight):1.8}">${paras.map((p,i)=>`<div class="novel-paragraph reader-paragraph" id="novel-p-${i}" data-reader-index="${i}"><p>${tokenizeNovelParagraph(p)}</p>${bookmark===i?'<span class="reader-mark">書籤</span>':""}${novelNote(activeBook.id,chIdx,i,log)?`<button class="reader-note-link" data-novel-note="${i}">已存筆記</button>`:""}</div>`).join("")||'<p class="muted">本章無文字內容。</p>'}</article><div class="row between reader-page-end"><button class="btn" data-act="novelPrevCh" ${chIdx===0?"disabled":""}>← 上一章</button>${label.kind==="body"?`<button class="btn sm" data-act="markNovelRead">${chapterRecordLabel(activeBook,chIdx,log)}</button>`:""}<button class="btn primary" data-act="novelNextCh" ${chIdx>=labels.length-1?"disabled":""}>下一章 →</button></div></section>
+        ${label.kind==="body"?`<details class="reader-panel" data-reader-panel="study" ${panel("study")}><summary>閱讀進度與本章練習</summary><div class="reader-panel-content">${renderChapterStudy(activeBook,chIdx,log)}</div></details>`:""}
+        <div class="reader-selection" id="readerSelection" hidden><div class="row between"><strong id="readerSelectedText"></strong><button class="btn sm" data-act="clearReaderSelection">×</button></div><div class="row"><button class="btn primary sm" data-act="lookupNovelSelection">查字／加入單字</button><button class="btn sm" data-act="openNovelGrammarModal">加入句型／文法</button><button class="btn sm" data-act="noteReaderSelection">段落筆記</button><button class="btn sm" data-act="bookmarkReaderSelection">書籤</button></div></div>
+        <nav class="reader-bottom" aria-label="閱讀導覽"><button class="btn sm" data-act="novelPrevCh" ${chIdx===0?"disabled":""}>上一章</button><button class="btn sm" data-reader-jump-panel="toc">章節目錄</button><button class="btn sm" data-act="novelNextCh" ${chIdx>=labels.length-1?"disabled":""}>下一章</button><button class="btn sm" data-reader-jump-panel="settings">閱讀設定</button></nav>
+      </div>`;
   }
 
   return `
@@ -105,7 +69,7 @@ export function renderNovels(store, uiState) {
       </div>
     </section>
 
-    <section class="card"><h2>匯入電子書</h2><div class="grid-2">
+    <details class="card" data-reader-panel="import" ${panel("import")}><summary>匯入電子書</summary><div class="grid-2 mt-sm">
       <section>
         <h3>1. 匯入英文小說（EPUB / PDF / TXT）</h3>
         <p class="small muted">檔案僅在你的瀏覽器本機解析並存入 IndexedDB；書籍內容不會上傳。EPUB/PDF 初次解析需網路下載解析套件；掃描 PDF、DRM 檔案不支援。線上查字時會傳送查詢單字。</p>
@@ -116,7 +80,7 @@ export function renderNovels(store, uiState) {
         </div>
       </section>
 
-      <details><summary>字典設定與離線下載</summary>
+      <details data-reader-panel="dictionary" ${panel("dictionary")}><summary>字典設定與離線下載</summary>
         <div class="dict-install-panel"><div class="eyebrow">ECDICT · OFFLINE DICTIONARY</div><h3>內建繁體英漢字典</h3><p class="small">${uiState.bundleCount?`內建字典共 ${uiState.bundleCount.toLocaleString()} 個單字與片語。`:"正在確認內建字典資料。"} 本機已有 ${(uiState.bilingualCount||0).toLocaleString()} 個詞條。查詢會自動載入繁體資料，不必自行上傳。</p>
         <button type="button" class="btn primary" data-act="installBilingual" ${uiState.dictInstalling?'disabled':''}>${uiState.dictInstalling?'正在安裝…':'備用：下載完整字典'}</button>
         <button type="button" class="btn" data-act="installFullOffline" ${uiState.dictInstalling?"disabled":""}>下載完整繁體離線字典（選用）</button><p class="small muted">首次完整下載需要網路、足夠儲存空間與較長時間；一般查詢不必下載。</p><p class="small muted" id="dictInstallStatus" role="status">${esc(uiState.dictInstallStatus||'自動載入，無需匯入')}</p>
@@ -129,7 +93,7 @@ export function renderNovels(store, uiState) {
         </div>
         <p class="small muted mt-sm mb-0">CSV 欄位格式：<code>單字,詞性,中文解釋,英英解釋,例句</code>（自編詞表；原始 ECDICT CSV 使用上方專屬安裝）。</p>
       </details>
-    </div></section>
+    </div></details>
 
     <section class="card">
       <div class="row between">
