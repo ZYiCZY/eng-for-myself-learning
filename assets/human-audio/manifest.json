@@ -1,0 +1,122 @@
+{
+  "schedule-gb": {
+    "file": "schedule-gb.mp3",
+    "bytes": 44568,
+    "seconds": 4.133,
+    "sha256": "fccab8b172f067cc226b48c0aa4b37ebd2bdd0468a1f86582f7c596829daedd4",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/ba/En-uk-schedule.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "schedule-us": {
+    "file": "schedule-us.mp3",
+    "bytes": 9089,
+    "seconds": 0.766,
+    "sha256": "3e1b76b023f2560d78fd9a99b2fa3bddb32c871c5eec8c9545b54208c99b7297",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/14/En-us-schedule.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "discrepancy-us": {
+    "file": "discrepancy-us.mp3",
+    "bytes": 11910,
+    "seconds": 1.022,
+    "sha256": "324ce64cdd5ab3e259fb08f4c012ede63364978217d09a7e19397c7de9393ab2",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f5/En-us-discrepancy.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "assess-us": {
+    "file": "assess-us.mp3",
+    "bytes": 12902,
+    "seconds": 1.2,
+    "sha256": "310330b489c17412d8003324766f33775fd1748ccdef00ad4165359d5178ca19",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/39/En-us-assess.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "revenue-us": {
+    "file": "revenue-us.mp3",
+    "bytes": 11492,
+    "seconds": 1.05,
+    "sha256": "d17541bebd2de0adba715d243f9925d4308c7478564db842ae080e2d56acb912",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/da/En-us-revenue.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "evidence-us": {
+    "file": "evidence-us.mp3",
+    "bytes": 9978,
+    "seconds": 0.813,
+    "sha256": "27a1db7b326eb63a09f14df4ae78170b9a577d5cafe9bef77cac0c5d3cd5bb11",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c5/En-us-evidence.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "confidential-us": {
+    "file": "confidential-us.mp3",
+    "bytes": 16864,
+    "seconds": 1.55,
+    "sha256": "ad1d8f471b95c67985e705a27b01fb076e8bd71b519fc3fa50d49d21d71310d8",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/95/En-us-confidential.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "complimentary-us": {
+    "file": "complimentary-us.mp3",
+    "bytes": 17488,
+    "seconds": 1.5,
+    "sha256": "1b55d3260ade4383822b023fa0ae8f34444d9b59bed6e59b6238eaadea64ca8f",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c2/En-us-complimentary.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "hello-gb": {
+    "file": "hello-gb.mp3",
+    "bytes": 11381,
+    "seconds": 1.1,
+    "sha256": "183fc15b1de38e461def5d1d756b7c4d2e967b0ac263351d3eca89d117af4251",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/48/En-uk-hello.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "how-gb": {
+    "file": "how-gb.mp3",
+    "bytes": 12892,
+    "seconds": 1.3,
+    "sha256": "09fe57ecbaf0b8db3b4b71d842515ad523c386348133a08a55f5fa9507f92ced",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/6e/En-uk-How_are_you.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "how-us": {
+    "file": "how-us.mp3",
+    "bytes": 13132,
+    "seconds": 0.801,
+    "sha256": "b9eef13b24147436f4a3b14c50285694247feb0e0687f4e8d4c6cc342044475e",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/0a/En-us-how_are_you.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "thanks-gb": {
+    "file": "thanks-gb.mp3",
+    "bytes": 13096,
+    "seconds": 1.25,
+    "sha256": "90ecdbb97345233f249cae035f2de0d7a58dc1c0842ec17cd0817e1f6296885b",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/96/En-uk-thank_you.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "thanks-us": {
+    "file": "thanks-us.mp3",
+    "bytes": 11701,
+    "seconds": 0.843,
+    "sha256": "e06bc51c9783bc07db107abb81d812b1d38df6d32606d882de54ed6087683a30",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/bc/En-us-thank_you_1.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "morning-gb": {
+    "file": "morning-gb.mp3",
+    "bytes": 13906,
+    "seconds": 1.35,
+    "sha256": "51c5206f02775da2e62a3b9742a39a70bd295ad82c8f70abc2f5e09c6b3260f3",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/2d/En-uk-good_morning.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  },
+  "northwind-gb": {
+    "file": "northwind-gb.mp3",
+    "bytes": 351452,
+    "seconds": 36.427,
+    "sha256": "17f3c927db68e2f6ae0a4336bb69634c0fe7e167c61e6783345825752ac7bc4d",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Recording_of_speaker_of_British_English_%28Received_Pronunciation%29.ogg",
+    "conversion": "Original Ogg transcoded to MP3; no speech generation or other edits."
+  }
+}
