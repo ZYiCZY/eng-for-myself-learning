@@ -1,4 +1,4 @@
-import { EXTRA_PACKS } from './exam-packs.js?v=20261212-v70';
+import { EXTRA_PACKS } from './exam-packs.js?v=20261212-v71';
 // Original practice items; not official TOEIC questions or score conversion.
 const q=(id,stem,options,answer,why,skill)=>({id,stem,options,answer,why,skill});
 export const P5=[
@@ -98,7 +98,7 @@ export function gradePractice(s,input,now=Date.now()){
 export function advancePractice(s,now=Date.now()){
  if(!s?.result)return false;s.index++;s.result=null;s.hint=false;s.plays=0;s.draft='';s.rated=null;if(s.index>=s.items.length)s.finishedAt=now;return true;
 }
-const MODES={british:['British English Club · 情境挑戰','12 個真實生活語境','幽默、反諷、俚語、委婉拒絕'],ieltsReading:['Academic Reading · T/F/NG','5 題','證據定位、False vs Not given'],ieltsListening:['Listening · 筆記填空','4 題','時間、費用與字詞拼寫'],toeflReading:['Reading · 2026 題型','6 題','Complete the Words、生活及學術閱讀'],toeflListening:['Listening · 2026 題型','3 題','回應、公告、學術聽力'],toeflBuild:['Writing · Build a Sentence','3 題','重組句子'],listenWord:['聽音辨字','最多 8 詞','聽英語拼寫單字'],collocation:['搭配詞與一字多義','8 題','用語境分辨同一單字不同用法'],part5:['Part 5 · 句子填空','10 題｜5 分鐘建議目標','文法、詞性、連接詞、字彙'],part6:['Part 6 · 段落填空','4 題｜4 分鐘建議目標','連貫與句子插入'],part7:['Part 7 · 多篇閱讀','6 題｜8 分鐘建議目標','雙篇、三篇文件連結'],listening:['Blind Listening · 盲聽','3 組音訊／6 題','不先顯示原文'],dictation:['Dictation · 聽寫','5 句／輪','漏字、錯字、額外字詞比對'],recall:['Word Summoning · 拼字召喚','最多 10 詞／輪','優先到期與不熟詞彙']};
+const MODES={british:['British English Club · 情境挑戰','12 個真實生活語境 · 🇬🇧 英式','幽默、反諷、俚語、委婉拒絕'],ieltsReading:['Academic Reading · T/F/NG','5 題','證據定位、False vs Not given'],ieltsListening:['Listening · 筆記填空','4 題 · 🇬🇧 英式','時間、費用與字詞拼寫'],toeflReading:['Reading · 2026 題型','6 題','Complete the Words、生活及學術閱讀'],toeflListening:['Listening · 2026 美式聽力','7 題 · 🇺🇸 美式口音','校園對話、公告、海洋與心理學講座'],toeflBuild:['Writing · Build a Sentence','3 題','重組句子'],listenWord:['聽音辨字','最多 8 詞','聽英語拼寫單字'],collocation:['搭配詞與一字多義','8 題','用語境分辨同一單字不同用法'],part5:['Part 5 · 句子填空','10 題｜5 分鐘建議目標','文法、詞性、連接詞、字彙'],part6:['Part 6 · 段落填空','4 題｜4 分鐘建議目標','連貫與句子插入'],part7:['Part 7 · 多篇閱讀','6 題｜8 分鐘建議目標','雙篇、三篇文件連結'],listening:['Blind Listening · 盲聽','3 組音訊／6 題','不先顯示原文'],dictation:['Dictation · 聽寫','5 句／輪','漏字、錯字、額外字詞比對'],recall:['Word Summoning · 拼字召喚','最多 10 詞／輪','優先到期與不熟詞彙']};
 export function renderSkillLab(view,s,store){
  const modes=view==='listening'?['listening','dictation']:view==='recall'?['recall','listenWord','collocation']:view==='british'?['british']:view==='ielts'?['ieltsReading','ieltsListening']:view==='toefl'?['toeflReading','toeflListening','toeflBuild']:['part5','part6','part7'];
  const title=view==='british'?'British English Club 英式英文俱樂部':view==='ielts'?'IELTS Academic 雅思訓練中心':view==='toefl'?'TOEFL iBT 托福訓練中心':view==='listening'?'Listening Lab 聽力實驗室':view==='recall'?'Word Summoning 詞彙召喚':'TOEIC Reading Rescue 多益閱讀救援';

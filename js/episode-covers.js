@@ -12,6 +12,7 @@ const data = {
   'EXP-EP04': ['THE PERSONNEL FILE', 'Daniel 開始懷疑自己進入實驗室之前的記憶。', './assets/covers/exp-ep04.webp'],
   'STORY-001': ['THE PECULIAR FLAT', '留學租屋、奇怪的櫥櫃，還有一位異常淡定的室友。', './assets/covers/story-001.webp'],
   'TG-EP06': ['THE AUDIT', 'Freddy 的帳本終於遇上獨立稽核。', './assets/posters/royal-delusion.webp'],
+  'TG-EP07': ['THE UNINVITED AUDITOR', 'Freddy 剛請來假稅務天才，英國稅務局的真審計員就敲門了。', './assets/covers/tg-ep02.webp'],
   'EXP-EP05': ['THE INTERVIEW', '神祕影片背後的聲音需要重新驗證。', './assets/posters/the-experiment.webp'],
   'STORY-003': ['THE JOB INTERVIEW', '雨天面試，一把不合作的雨傘。', './assets/posters/everyday-stories.webp'],
   'BRIT-001': ['A CUPPA', '壞掉的熱水壺、四十條茶巾與英式幽默。', './assets/covers/story-001.webp'],

@@ -1,6 +1,6 @@
 // V5.6–5.8: Chloe is the protagonist. Original study-AU dialogue, travel and companion support.
 import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
-import {savePractice} from './skill-lab.js?v=20261212-v70';
+import {savePractice} from './skill-lab.js?v=20261212-v71';
 import {COMPANIONS,castConfig,portrait} from './academy-cast.js?v=20261212-figma1';
 import {loadGameProfile,saveGameProfile} from './game.js?v=20261212-v70';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -1,5 +1,5 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261212-v70';
-import { IPA_MAP } from './ipa-map.js?v=20261212-v70';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261212-v71';
+import { IPA_MAP } from './ipa-map.js?v=20261212-v71';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
@@ -105,6 +105,22 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     writeKey(CURRICULUM_KEY, curriculum);
   } else {
     curriculum.lessons = curriculum.lessons.map(normalizeLesson);
+    if (curriculum.seedVersion !== SEED_VERSION) {
+      const existingIds = new Set(curriculum.lessons.map(l => l.id));
+      let added = 0;
+      for (const seedLesson of SEED_LESSONS) {
+        if (!existingIds.has(seedLesson.id)) {
+          curriculum.lessons.push(normalizeLesson(seedLesson));
+          existingIds.add(seedLesson.id);
+          added++;
+        }
+      }
+      curriculum.seedVersion = SEED_VERSION;
+      if (added > 0) {
+        curriculum.updatedAt = new Date().toISOString();
+      }
+      writeKey(CURRICULUM_KEY, curriculum);
+    }
   }
 
   let progress = readKey(PROGRESS_KEY);
