@@ -296,6 +296,7 @@ function render() {
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
   if(uiState.view==='grammar')content=decorateAcademy(content);
+  if(uiState.view==='vocab'&&uiState.lexMode==='deck'&&uiState.lexDeck?.id==='reading')content='<button class="btn" data-reading-return>← 返回原閱讀來源</button>'+content;
   if(['cinema','press','studio','novels'].includes(uiState.view))content=renderReadingBridge()+content;
   $('app').innerHTML = `
     ${content}
@@ -366,7 +367,7 @@ document.addEventListener('click', async e => {
   const d = btn.dataset;
   if(d.castSave!==undefined){const names=[0,1,2].map(i=>$('castSlot'+i)?.value);if(saveCast(names)){showToast('隊友配置已儲存');render();}else showToast('請選擇三位不同隊友，或檢查本機儲存');return;}
   if(d.expeditionStart){const old=expeditionState();if(old?.done&&!settleExpedition()){showToast('戰績尚未保存，請先重試');return;}if(old&&!old.done&&!window.confirm('開始新遠征？先前已提交的作答保留。'))return;if(!startExpedition(d.expeditionStart)){showToast('尚未解鎖或無法存檔');return;}uiState.expeditionOpen=true;render();window.scrollTo(0,0);return;}
-  if(d.expeditionResume!==undefined){uiState.expeditionOpen=true;render();window.scrollTo(0,0);return;}
+  if(d.expeditionResume!==undefined){if(expeditionState()?.done&&!settleExpedition())showToast('戰績保存失敗');uiState.expeditionOpen=true;render();window.scrollTo(0,0);return;}
   if(d.expeditionExit!==undefined){uiState.expeditionOpen=false;render();window.scrollTo(0,0);return;}
   if(d.expeditionAnswer!==undefined){if(uiState.view!=='game'||!uiState.expeditionOpen)return;const result=expeditionAnswer(Number(d.expeditionIndex),Number(d.expeditionAnswer));if(!result){showToast('作答未能保存');return;}if(result!==true)showToast('戰鬥已保存，但部分作答或戰績保存失敗');render();return;}
   if(d.expeditionSpell){if(uiState.view!=='game'||!uiState.expeditionOpen)return;if(!castSpell(d.expeditionSpell,store))showToast('技能未解鎖、魔力不足或效果已啟用');render();return;}
@@ -376,9 +377,10 @@ document.addEventListener('click', async e => {
   if(d.timedPick!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!timedPick(Number(d.timedIndex),Number(d.timedPick)))checkTimedDeadline();render();return;}
   if(d.timedMove!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!timedMove(Number(d.timedMove)))checkTimedDeadline();render();return;}
   if(d.timedFinish!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!window.confirm('確定交卷？交卷後不能更改答案。'))return;const result=finishTimed();if(result!==true)showToast('部分作答或結果保存失敗，請檢查');render();window.scrollTo(0,0);return;}
-  if(d.readingDeck!==undefined){const words=readingWords();if(!words.length){showToast('此來源尚無已收錄單字');return;}uiState.lexDeck={id:'reading',rated:{},words:words.slice(0,40).map(w=>w.key),index:0,flip:false};uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}
+  if(d.readingReturn!==undefined){if(['cinema','press','studio','novels'].includes(uiState.readingReturn))navigate(uiState.readingReturn);return;}
+  if(d.readingDeck!==undefined){const words=readingWords();if(!words.length){showToast('此來源尚無已收錄單字');return;}uiState.readingReturn=uiState.view;uiState.lexDeck={id:'reading',rated:{},words:words.slice(0,40).map(w=>w.key),index:0,flip:false};uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}
 
-  if(d.world){if(!['grammar','vocab','toeic','ielts','british','novels','toefl','game','press'].includes(d.world))return;uiState.learningGame=null;if(d.world==='grammar')uiState.academyMode='home';if(d.world==='vocab')uiState.lexMode='home';if(d.world==='game')uiState.expeditionOpen=false;navigate(d.world);return;}
+  if(d.world){if(!['grammar','vocab','toeic','ielts','british','novels','toefl','game','press'].includes(d.world))return;uiState.learningGame=null;if(d.world==='grammar')uiState.academyMode='home';if(d.world==='vocab')uiState.lexMode='home';if(d.world==='game')uiState.expeditionOpen=false;if(d.world==='toeic'){uiState.timedOpen=false;delete uiState.scenarioIds.toeic;}navigate(d.world);return;}
   if(d.vnOpen){const ep=getNovelEpisode(d.vnOpen);if(!ep||!vnAvailable(ep)){showToast('先完成前一集');return;}uiState.vnIds[ep.arc]=ep.id;uiState.learningGame=null;if(ep.arc==='academy')uiState.academyMode='vn';else uiState.lexMode='vn';navigate(ep.arc==='academy'?'grammar':'vocab');return;}
   if(d.vnChoice!==undefined||d.vnAnswer!==undefined){const arc=uiState.view==='grammar'?'academy':uiState.view==='vocab'?'lex':'';if(!arc||uiState.vnIds[arc]!==d.vnId)return;const result=d.vnChoice!==undefined?vnChoose(d.vnId,d.vnNode,Number(d.vnChoice)):vnAnswer(d.vnId,d.vnNode,Number(d.vnAnswer));if(!result){showToast('劇情進度未能保存');return;}if(result==='practice-failed')showToast('劇情已保存，但作答紀錄保存失敗');stopSpeaking();render();window.scrollTo(0,0);return;}
   if(d.vnRestart){const arc=uiState.view==='grammar'?'academy':uiState.view==='vocab'?'lex':'';if(!arc||uiState.vnIds[arc]!==d.vnRestart)return;if(!window.confirm('重玩本集？本集路線將重設，既有通關與作答紀錄保留。'))return;if(vnRestart(d.vnRestart)){stopSpeaking();render();window.scrollTo(0,0);}else showToast('重設失敗');return;}
