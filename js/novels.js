@@ -1,4 +1,4 @@
-import { lookupBilingual, traditional } from './dictionary.js?v=20261211-discovery1';
+import { lookupBilingual, traditional } from './dictionary.js?v=20261212-library1';
 const DB_NAME = 'ecu_novels_db_v1';
 const DB_VERSION = 1;
 const STORE_BOOKS = 'books';
@@ -214,6 +214,7 @@ export async function parseNovelFile(file) {
       id: `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       title: baseTitle,
       author: 'TXT 匯入',
+      sourceFileName:file.name,
       format: 'txt',
       chapters,
       currentChapter: 0,
@@ -237,8 +238,9 @@ export async function parseNovelFile(file) {
     const opfDoc = new DOMParser().parseFromString(await opfFile.async('text'), 'application/xml');
     const baseDir = opfPath.includes('/') ? opfPath.slice(0, opfPath.lastIndexOf('/') + 1) : '';
 
-    const title = opfDoc.querySelector('title')?.textContent?.trim() || baseTitle;
-    const author = opfDoc.querySelector('creator')?.textContent?.trim() || '未知作者';
+    const meta = name=>[...opfDoc.getElementsByTagNameNS('*',name)].find(n=>n.textContent?.trim())?.textContent?.trim()||'';
+    const title = meta('title') || baseTitle;
+    const author = meta('creator') || '未知作者';
 
     const manifest = new Map();
     opfDoc.querySelectorAll('manifest > item').forEach(it => {
@@ -288,6 +290,7 @@ export async function parseNovelFile(file) {
       title,
       author,
       format: 'epub',
+      sourceFileName:file.name,
       coverData,
       chapters,
       currentChapter: 0,
@@ -302,6 +305,9 @@ export async function parseNovelFile(file) {
     const data = new Uint8Array(await file.arrayBuffer());
     const pdf = await pdfjs.getDocument({ data }).promise;
     const totalPages = pdf.numPages;
+    let info={};try{info=(await pdf.getMetadata())?.info||{};}catch{}
+    const pdfTitle=String(info.Title||'').trim()||baseTitle;
+    const pdfAuthor=String(info.Author||'').trim()||'未知作者';
 
     const pages = [];
     for (let p = 1; p <= totalPages; p++) {
@@ -330,8 +336,10 @@ export async function parseNovelFile(file) {
 
     return {
       id: `book_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-      title: baseTitle,
-      author: `PDF · ${totalPages} 頁`,
+      title: pdfTitle,
+      author: pdfAuthor,
+      sourceFileName:file.name,
+      totalPages,
       format: 'pdf',
       chapters,
       currentChapter: 0,
@@ -350,7 +358,7 @@ export function getCambridgeUrl(word) {
 
 export async function lookupNovelWord(rawWord, store) {
   const clean = String(rawWord || '').replace(/^[^a-zA-Z]+|[^a-zA-Z'-]+$/g, '').trim();
-  const key = clean.toLowerCase();
+  const key = clean.toLowerCase().replace(/\s+/g,' ');
   if (!key) return null;
 
   // 1. Check ECU master vocabulary (709+ words + saved novel words)
@@ -358,12 +366,13 @@ export async function lookupNovelWord(rawWord, store) {
     v => v.key === key || (v.forms || []).some(f => f.toLowerCase() === key)
   );
   if (existing) {
+    const full=await lookupBilingual(key);
     return {
       word: existing.word,
       pos: existing.pos,
-      phonetic: '',
-      en: existing.en,
-      zh: existing.zh,
+      phonetic: full?.phonetic||'',
+      en: existing.en||full?.en||'',
+      zh: full?.zh && full.zh!==existing.zh ? [existing.zh,full.zh].filter(Boolean).join('\n\n') : existing.zh||full?.zh||'',
       coll: existing.coll || '',
       example: existing.example || existing.examples?.[0]?.text || '',
       source: 'ECU 累計詞庫（本機離線）',
@@ -374,6 +383,8 @@ export async function lookupNovelWord(rawWord, store) {
 
   // 2. Check IndexedDB offline dictionary cache
   const cached = await getCachedDictWord(key);
+  const bilingual=await lookupBilingual(key);
+  if(bilingual)return {...bilingual,alreadyInBank:false,cambridgeUrl:getCambridgeUrl(bilingual.word)};
   if (cached?.zh) {
     const converted=await traditional(cached.zh);
     return {
@@ -385,8 +396,6 @@ export async function lookupNovelWord(rawWord, store) {
     };
   }
 
-  const bilingual=await lookupBilingual(key);
-  if(bilingual)return {...bilingual,alreadyInBank:false,cambridgeUrl:getCambridgeUrl(bilingual.word)};
   if(cached)return {...cached,alreadyInBank:false,cambridgeUrl:getCambridgeUrl(cached.word)};
   // 3. Query Free Dictionary API (no API key required) & cache locally
   try {
