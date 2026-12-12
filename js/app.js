@@ -1,3 +1,4 @@
+import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261212-library4';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library3';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
 import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-watercolor1';
@@ -49,7 +50,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261212-library3';
+} from './extra-views.js?v=20261212-library4';
 import {
   deleteBook,
   getDictCacheCount,
@@ -60,7 +61,7 @@ import {
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261212-library3';
+} from './novels.js?v=20261212-library4';
 import {
   advanceBattleTurn,
   createBattleSession,
@@ -351,7 +352,7 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V6.10 Reading Journal · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V6.11 Reader Library · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
@@ -633,8 +634,11 @@ document.addEventListener('click', async e => {
     try{const q=await navigator.storage?.estimate?.();if(q)lines.push('網站儲存用量（瀏覽器估計）：'+Math.round((q.usage||0)/1048576)+' MB / '+Math.round((q.quota||0)/1048576)+' MB');else lines.push('瀏覽器未提供儲存用量');}catch{lines.push('無法取得容量估計');}
     lines.push('未修改任何書籍或學習紀錄。');if(el.isConnected)el.textContent=lines.join('\n');return;
   }
+  if(['setNovelBodyStart','renameNovelChapter'].includes(d.act)){
+    const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!b)return;const ch=b.currentChapter||0;const next={...b};if(d.act==='setNovelBodyStart')next.bodyStart=b.bodyStart===ch?null:ch;else{const v=window.prompt('修改目前章節名稱（留空恢復自動辨識）',chapterLabels(b)[ch].label);if(v===null)return;next.chapterNames={...b.chapterNames};if(v.trim())next.chapterNames[ch]=v.trim().slice(0,200);else delete next.chapterNames[ch];}try{await saveBook(next);uiState.novelBooks=uiState.novelBooks.map(x=>x.id===b.id?next:x);const y=window.scrollY;render();window.scrollTo(0,y);showToast('已更新章節資訊');}catch(err){showToast('儲存失敗：'+err.message);}return;
+  }
   if(['markNovelRead','addNovelQuestion','saveNovelQuestion','startNovelStudy','nextNovelStudy'].includes(d.act)||d.studyPick!==undefined){
-    const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);if(!book)return;const ch=book.currentChapter||0,m=$('novelModal'),log=studioLog();
+    const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);if(!book)return;const ch=book.currentChapter||0,m=$('novelModal'),log=studioLog();if(chapterKind(book,ch)!=='body'){showToast('非正文區段不列入閱讀測驗');return;}
     if(d.act==='markNovelRead'){if(markRead(book,ch,log,saveStudio)){const y=window.scrollY;render();window.scrollTo(0,y);showToast('已更新本章已讀狀態');}else showToast('儲存失敗');return;}
     if(d.act==='addNovelQuestion'){m.innerHTML=renderQuestionEditor();if(!m.open)m.showModal();return;}
     if(d.act==='saveNovelQuestion'){const q={prompt:$('nsPrompt')?.value||'',options:[0,1,2,3].map(i=>$('nsOption'+i)?.value||''),answer:Number($('nsAnswer')?.value),explanation:$('nsExplanation')?.value||''};if(addQuestion(book,ch,log,saveStudio,q)){m.close();render();showToast('已保存本章閱讀題');}else showToast('請填寫題目、四個不同選項及正解');return;}
@@ -1261,6 +1265,8 @@ document.addEventListener('change', async e => {
   } else if (t.id === 'gameBookSelect') {
     uiState.gameBookTitle=t.value;
     render();
+  } else if (t.id === 'novelKind'||t.id==='novelLineHeight') {
+    const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!b)return;const ch=b.currentChapter||0,next={...b};if(t.id==='novelKind'){next.chapterKinds={...b.chapterKinds};if(t.value==='auto')delete next.chapterKinds[ch];else if(['body','front','part','back'].includes(t.value))next.chapterKinds[ch]=t.value;}else next.lineHeight=[1.5,1.8,2,2.2].includes(Number(t.value))?Number(t.value):1.8;try{await saveBook(next);uiState.novelBooks=uiState.novelBooks.map(x=>x.id===b.id?next:x);const y=window.scrollY;render();window.scrollTo(0,y);}catch(err){showToast('儲存失敗：'+err.message);}
   } else if (t.id === 'novelChapterSelect') {
     const book = uiState.novelBooks.find(b => b.id === uiState.activeBookId);
     if (book) {
@@ -1279,6 +1285,7 @@ document.addEventListener('change', async e => {
       const book = await parseNovelFile(file);
       const existing = uiState.novelBooks.find(b=>b.format===book.format && b.chapters.length===book.chapters.length && b.chapters.every((c,i)=>c.text===book.chapters[i].text));
       if(!existing) await saveBook(book);
+      else {const chapters=existing.chapters.map((c,i)=>({...c,tocTitle:book.chapters[i].tocTitle||c.tocTitle,headingTitle:book.chapters[i].headingTitle||c.headingTitle,sourcePath:book.chapters[i].sourcePath||c.sourcePath}));await saveBook({...existing,chapters,sourceFileName:book.sourceFileName||existing.sourceFileName});}
       uiState.novelLoading = false;
       uiState.activeBookId = (existing||book).id;
       await refreshNovelLibrary();
