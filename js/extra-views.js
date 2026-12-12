@@ -1,6 +1,8 @@
+import {creatureArt} from './creature-art.js?v=20261212-v61';
+import {castConfig,portrait} from './academy-cast.js?v=20261212-v61';
 import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261212-studios2';
 import { esc, getPosterForSeries } from './ui-shared.js?v=20261212-academy2';
-import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261212-academy2';
+import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261212-v61';
 import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261212-studios1';
 
 export { getPosterForSeries };
@@ -269,7 +271,7 @@ export function renderNovelGrammarModal(selectedSentence, bookTitle) {
   `;
 }
 
-const monsterArt = m => './assets/monsters/' + (['slime','gargoyle','dragon'].includes(m.id) ? m.id : 'slime') + '.svg';
+const monsterArt = m => creatureArt(m.id);
 const monsterLore = {
   slime: {rank:'I · INITIATE', detail:'在迷霧中辨認詞義，適合快速熱身。',place:'迷霧古林'},
   gargoyle: {rank:'II · ADEPT', detail:'穿越石門守衛的考驗，進行中等長度的試煉。',place:'誓約石殿'},
@@ -309,7 +311,7 @@ export function renderGameArena(store, uiState) {
       <div class="quiz-box">
         <section class="battle-stage ${battle.lastHitType}" style="--hero-img:url('./assets/posters/game-arena.webp')">
           <div class="row between">
-            <span class="tag ok">勇者 Lv.${lvl.level} · ${hearts}</span>
+            <span class="tag ok">Chloe Lv.${lvl.level} · ${hearts}</span>
             <div class="row">
               ${battle.combo >= 2 ? `<span class="tag warn">🔥 ${battle.combo}x COMBO</span>` : ''}
               <span class="tag neutral">第 ${battle.index + 1} / ${battle.questions.length} 回合</span>
@@ -324,7 +326,7 @@ export function renderGameArena(store, uiState) {
                 <span style="color:#f5d89a;font-weight:700">HP ${battle.monsterHp} / ${battle.monster.maxHp}</span>
               </div>
               <div class="hp-track mt-sm"><div class="hp-fill" style="width:${monsterHpPct}%"></div></div>
-              <div class="battle-log mt-sm">${esc(battle.lastEvent)}</div>
+              <div class="battle-log mt-sm">${esc(battle.lastEvent)}</div>${battle.monster.detail?`<small class="muted">${esc(battle.monster.detail)}</small>`:''}
             </div>
           </div>
         </section>
@@ -393,7 +395,7 @@ export function renderGameArena(store, uiState) {
     </section>
 
     <section class="card"><div class="eyebrow">ASTERWICK · ACADEMY GATE</div><h2>魔法學院的銀色鑰匙</h2><p>在文法學院完成課程與案件，補強錯誤主題，再返回公會挑戰原有怪物。學院紀錄獨立保存，不會重設冒險者等級。</p><div class="row"><button class="btn primary" data-nav="grammar">進入文法學院 →</button><button class="btn" data-nav="vocab">探索詞彙世界 →</button></div></section>
-    <section class="card hero-builder"><div class="eyebrow">THE HERO'S IDENTITY</div><h2>Chloe Windsor · 冒險者</h2><p class="small muted">玩家固定為 Chloe；在此設定舊主線的陣營與寵物。組隊支援在公會的 Boss 遠征配置。</p><div class="hero-form"><label>角色名稱<input class="field" id="heroName" readonly maxlength="30" value="Chloe Windsor"></label><label>學院／神祇<select class="field" id="heroAffiliation">${Object.entries(HERO_PATHS).map(([world,paths])=>`<optgroup label="${world==='academy'?'魔法學院':'半神營地'}">${paths.map(path=>`<option value="${esc(world+'|'+path)}" ${profile.hero?.path===path?'selected':''}>${esc(path)}</option>`).join('')}</optgroup>`).join('')}</select></label><label>冒險夥伴<select class="field" id="heroPet">${HERO_PETS.map(p=>`<option ${p===profile.hero?.pet?'selected':''}>${esc(p)}</option>`).join('')}</select></label></div><button class="btn primary mt-sm" data-hero-save>保存角色</button><h3 class="mt-md">原主線通關徽章</h3><div class="hero-skills">${[['weak','Lexicon 記憶魔法'],['grammar','Syntax 句型施術'],['toeic','Hermes 信使閱讀'],['mixed','Oracle 綜合神諭']].map(([id,label])=>`<div class="hero-skill"><strong>${label}</strong><span>${profile.clearedQuests?.[id]||0} 次通關</span><small>${profile.clearedQuests?.[id]?'已解鎖徽章':'完成對應試煉解鎖'}</small></div>`).join('')}</div></section>
+    <section class="card hero-builder"><div class="eyebrow">THE HERO'S IDENTITY</div><h2>Chloe Windsor · 冒險者</h2><div class="party-strip">${castConfig().map(n=>`<div>${portrait(n)}<strong>${esc(n)}</strong></div>`).join('')}</div><button class="btn" data-party-config>更換同行隊友</button><p class="small muted">玩家固定為 Chloe；在此設定舊主線的陣營與寵物。組隊支援在公會的 Boss 遠征配置。</p><div class="hero-form"><label>角色名稱<input class="field" id="heroName" readonly maxlength="30" value="Chloe Windsor"></label><label>學院／神祇<select class="field" id="heroAffiliation">${Object.entries(HERO_PATHS).map(([world,paths])=>`<optgroup label="${world==='academy'?'魔法學院':'半神營地'}">${paths.map(path=>`<option value="${esc(world+'|'+path)}" ${profile.hero?.path===path?'selected':''}>${esc(path)}</option>`).join('')}</optgroup>`).join('')}</select></label><label>冒險夥伴<select class="field" id="heroPet">${HERO_PETS.map(p=>`<option ${p===profile.hero?.pet?'selected':''}>${esc(p)}</option>`).join('')}</select></label></div><button class="btn primary mt-sm" data-hero-save>保存角色</button><h3 class="mt-md">原主線通關徽章</h3><div class="hero-skills">${[['weak','Lexicon 記憶魔法'],['grammar','Syntax 句型施術'],['toeic','Hermes 信使閱讀'],['mixed','Oracle 綜合神諭']].map(([id,label])=>`<div class="hero-skill"><strong>${label}</strong><span>${profile.clearedQuests?.[id]||0} 次通關</span><small>${profile.clearedQuests?.[id]?'已解鎖徽章':'完成對應試煉解鎖'}</small></div>`).join('')}</div></section>
     <section class="card"><div class="eyebrow">THE LOST PAGE · CAMPAIGN I</div><h2>主線故事：失落的書頁</h2><p class="small muted">四章依序解鎖；普通自由打怪仍可隨時玩。成功挑戰主線指定怪物才會推進劇情。</p><div class="campaign-grid">${campaignProgress(profile).map(ch=>`<article class="campaign-card ${ch.available?'':'locked'}"><span class="tag">${ch.done?'已通關':ch.available?'可探索':'尚未解鎖'}</span><h3>${esc(ch.title)}</h3>${ch.available?`<p>${esc(ch.npc)}</p><small>${esc(ch.zh)}</small><button class="btn primary" data-campaign="${ch.id}">${ch.done?'重玩章節':'接受主線任務'} →</button>`:'<p class="small muted">先完成上一章才能閱讀新線索。</p>'}</article>`).join('')}</div></section>
     <section class="card guild-relics"><div class="eyebrow">THE GUILD · RELIC COLLECTION</div><div class="row between"><h2>冒險者的收藏與商店</h2><span class="tag">金幣 ${profile.gold}</span></div>
       <p class="small muted">永久收藏，可切換一件裝備。裝備不會改變答錯的紀錄，答錯仍會進入複習。</p><div class="relic-grid">${RELICS.map(item=>{const owned=(profile.relics||[]).includes(item.id),equipped=profile.equippedRelic===item.id;return `<div class="relic-card ${equipped?'equipped':''}"><div class="relic-icon">${item.symbol}</div><strong>${esc(item.zh)}</strong><small>${esc(item.name)}</small><p>${esc(item.desc)}</p><button type="button" class="btn sm" data-relic="${item.id}" ${!owned&&profile.gold<item.cost?'disabled':''}>${equipped?'卸下裝備':owned?'裝備收藏':item.cost+' 金幣 · 購買並裝備'}</button></div>`}).join('')}</div>
@@ -408,16 +410,16 @@ export function renderGameArena(store, uiState) {
     </section>`).join('')}
     </div>
     <section class="card mt-md adventure-prep">
-      <div class="adventure-section-head"><div class="eyebrow">CHAPTER II · BESTIARY</div><h2>出發前的準備</h2><p class="small muted">選擇你的對手，完成試煉並獲取獎勵。</p></div>
+      <div class="adventure-section-head"><div class="eyebrow">CHAPTER II · BESTIARY</div><h2>出發前的準備</h2><p class="small muted">共 ${MONSTERS.length} 種普通怪物，依戰鬥規模選擇對手。</p></div>
       <div class="adventure-mission" id="campaignSelection"><span>${uiState.campaignId?'主線任務已選':'目前任務'}</span><strong>${esc(DUNGEONS.find(d=>d.id===uiState.gameDungeon)?.label||'自由練習')}</strong></div>
-      <div class="monster-grid" role="group" aria-label="選擇怪物">
+      <div class="row mt-sm"><button class="btn" data-guild-tab="map">世界地圖與地區遭遇</button></div><div class="monster-grid" role="group" aria-label="選擇怪物">
       ${MONSTERS.map(m=>`<button type="button" class="monster-card monster-${esc(m.id)} ${uiState.gameMonster===m.id?'selected':''}" data-select-monster="${esc(m.id)}" aria-pressed="${uiState.gameMonster===m.id}">
-        <span class="monster-art"><img src="${monsterArt(m)}" alt="" width="640" height="420" loading="eager"><span class="monster-rank">${monsterLore[m.id].rank}</span><span class="monster-place">${monsterLore[m.id].place}</span></span>
+        <span class="monster-art"><img src="${monsterArt(m)}" alt="" width="640" height="420" loading="lazy" decoding="async"><span class="monster-rank">${(monsterLore[m.id]?.rank||['','I · INITIATE','II · ADEPT','III · LEGEND'][m.level])}</span><span class="monster-place">${(monsterLore[m.id]?.place||m.place)}</span></span>
         <span class="monster-copy">
           <span class="monster-name">${esc(m.name)}</span>
           <span class="monster-english">${esc(m.enName)}</span>
           <span class="monster-stars" aria-label="戰鬥規模 ${m.level} / 3">${'✦'.repeat(m.level)}${'✧'.repeat(3-m.level)} <span>戰鬥規模</span></span>
-          <span class="monster-lore">${monsterLore[m.id].detail}</span>
+          <span class="monster-lore">${(monsterLore[m.id]?.detail||m.detail)}</span>
           <span class="monster-stats"><span><small>回合上限</small><b>${m.questions}</b></span><span><small>怪物 HP</small><b>${m.maxHp}</b></span></span>
           <span class="monster-reward"><small>勝利基礎獎勵</small><span><b>+${m.xpReward} XP</b><b>+${m.goldReward} 金幣</b></span></span>
           <span class="monster-select-label">${uiState.gameMonster===m.id?'✓ 已選擇':'選擇對手 →'}</span>
