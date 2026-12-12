@@ -107,25 +107,7 @@ export function renderHome(store, uiState = {}) {
   const filteredLessons = curriculum.lessons.filter(l => (track === 'all' || (l.tracks || []).includes(track)) && (topic === 'all' || (l.topics || []).includes(topic)));
 
   return `
-    <section class="hero-card hero-poster" style="--hero-img:url('${esc(getPosterForSeries(active.series, isPressReading(active)))}')">
-      <div class="hero-watermark">${esc((active.episode || '01').replace(/[^\d]/g, '') || '01')}</div>
-      <div class="eyebrow">${esc(active.series || 'ENGLISH CINEMATIC UNIVERSE')} · ${esc(active.episode || active.id)}</div>
-      <h1>${esc(active.title)}</h1>
-      <p>以劇集、外刊與英文小說語境累積高頻字彙、片語與文法，搭配單題解析、間隔複習與 RPG 冒險打怪副本。教材庫與個人紀錄完全分離。</p>
-      <div class="row">
-        <button type="button" class="btn primary" data-open-lesson="${esc(active.id)}" data-target-view="${isPressReading(active) ? 'press' : 'cinema'}">繼續閱讀 ${esc(active.episode || '')} →</button>
-        <button type="button" class="btn ghost" data-nav="game">⚔️ 冒險打怪區</button>
-        <button type="button" class="btn ghost" data-nav="novels">📚 小說書庫</button>
-        <button type="button" class="btn ghost" data-nav="exam">Exam Centre</button>
-        <button type="button" class="btn ghost" data-nav="missions">劇情調查與英文輸出 →</button>
-      </div>
-    </section>
-
-    ${renderJourney(store)}
-    <section class="card"><div class="eyebrow">SKILL STUDIOS · NEW</div><h2>練英文的新玩法</h2><div class="discovery-grid">${[['toeic','TOEIC 閱讀救援','Part 5–7 · 多篇閱讀','press-editorial'],['listening','聽力實驗室','盲聽 · 聽寫 · 逐字稿','the-experiment'],['recall','拼字召喚','從詞庫主動回想','game-arena'],['studio','沉浸式閱讀','分級導讀、逐句朗讀','the-experiment'],['british','British English Club','英式幽默與自然對話','everyday-stories'],['ielts','IELTS Academic','閱讀、聽力、口說與寫作','press-editorial'],['toefl','TOEFL iBT','2026 新制練習','editorial-lab']].map(([id,title,desc,img])=>`<button class="discovery-tile" data-nav="${id}" style="--tile-bg:url(./assets/posters/${img}.webp)"><strong>${title}</strong><span>${desc}</span></button>`).join('')}</div></section>
-    <section class="card discovery-panel"><div class="eyebrow">YOUR NEXT ADVENTURE</div><h2>今天想怎麼學英文？</h2><div class="discovery-grid">
-      ${[['cinema','追一集英文劇','懸疑、英式幽默、生活故事','royal-delusion'],['press','探索今日議題','科技、金融、永續、心理學','press-editorial'],['missions','解謎與情境任務','A2–B1 銜接、雙篇信件、英文輸出','the-experiment'],['game','進入冒險世界','複習弱詞與英文技能','game-arena']].map(([id,title,desc,img])=>`<button class="discovery-tile" data-nav="${id}" style="--tile-bg:url(./assets/posters/${img}.webp)"><strong>${title}</strong><span>${desc}</span></button>`).join('')}
-    </div></section>
+    <section class="card hub-heading"><div class="eyebrow">LIBRARY OVERVIEW</div><h1>完整教材總覽</h1><p>查找所有教材、檢視閱讀紀錄與每日新詞設定。其他功能已整合至各自的學習中心。</p></section>
     <section class="stat-grid" aria-label="學習摘要指標">
       <div class="stat-card">
         <div class="stat-label">累計詞彙（跨集去重）</div>
@@ -146,44 +128,6 @@ export function renderHome(store, uiState = {}) {
         <div class="stat-label">${esc(active.episode||active.id)} 閱讀自評</div>
         <div class="stat-value">${progress.reading[active.id]?.understanding !== undefined ? esc(progress.reading[active.id].understanding)+'%' : '—'}</div>
         <div class="stat-sub">主觀自評（與測驗分開）</div>
-      </div>
-    </section>
-
-    <section aria-label="學習模組捷徑">
-      <h2>學習路線</h2>
-      <div class="track-grid">
-        <div class="track-card">
-          <div>
-            <span class="tag">CINEMA</span>
-            <h3 class="mt-sm">劇集閱讀</h3>
-            <p class="small muted">點字查英英解釋、繁中、搭配詞、例句與朗讀（目前 ${cinemaLessons.length} 集）。</p>
-          </div>
-          <button type="button" class="btn sm" data-nav="cinema">開始劇集閱讀</button>
-        </div>
-        <div class="track-card amber">
-          <div>
-            <span class="tag warn">PRESS</span>
-            <h3 class="mt-sm">外刊精讀</h3>
-            <p class="small muted">附原文來源連結，對齊 IELTS / TOEFL 學術與時事語境（目前 ${pressLessons.length} 篇）。</p>
-          </div>
-          <button type="button" class="btn sm" data-nav="press">前往外刊區</button>
-        </div>
-        <div class="track-card sage">
-          <div>
-            <span class="tag ok">EXAM CENTRE</span>
-            <h3 class="mt-sm">五大題型實戰</h3>
-            <p class="small muted">詞彙、文法、片語、閱讀理解、同義改寫；一次一題、答後解析。</p>
-          </div>
-          <button type="button" class="btn sm" data-nav="exam">開始測驗</button>
-        </div>
-        <div class="track-card terra">
-          <div>
-            <span class="tag neutral">GRAMMAR & SRS</span>
-            <h3 class="mt-sm">文法與間隔複習</h3>
-            <p class="small muted">依延遲回想自動提醒複習節奏，整理錯題與核心句型。</p>
-          </div>
-          <button type="button" class="btn sm" data-nav="review">進入複習</button>
-        </div>
       </div>
     </section>
 
