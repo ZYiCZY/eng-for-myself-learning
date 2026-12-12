@@ -1,5 +1,6 @@
 // Illustrated painterly episode covers (640x380 WebP) and spoiler-free hooks.
 const data = {
+  'AST-EP00': ['THE FIRST LETTER', '魔法學院迎新，一張不完整的神祕紙條。', './assets/posters/grammar-lab.webp'],
   'TG-EP01': ['THE CONTRACT', 'Freddy 簽了一份奇怪的合約，Eddie 發現他可能把自己賣了。', './assets/covers/tg-ep01.webp'],
   'TG-EP02': ['THE TAX BILL', '四人王國的納稅問題，正式進入荒謬的財政階段。', './assets/covers/tg-ep02.webp'],
   'TG-EP03': ['THE EMBASSY', '花園工具間成了外交使館，一份協議卻可能改變莊園的命運。', './assets/covers/tg-ep03.webp'],
