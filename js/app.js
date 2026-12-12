@@ -5,12 +5,12 @@ import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atla
 import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-life1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-figma1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261212-figma1';
-import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear} from './expedition.js?v=20261212-figma1';
+import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261212-tactics1';
 import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261212-v55';
 import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v59';
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v55';
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-human3';
-import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable } from './interactive-stories.js?v=20261212-v59';
+import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261212-cases1';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v60';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios2';
@@ -456,6 +456,7 @@ document.addEventListener('click', async e => {
   if(d.expeditionResume!==undefined){if(expeditionState()?.done&&!settleExpedition())showToast('戰績保存失敗');uiState.expeditionOpen=true;uiState.guildTab='raid';render();window.scrollTo(0,0);return;}
   if(d.expeditionExit!==undefined){uiState.expeditionOpen=false;uiState.guildTab=uiState.atlasReturn?'map':'raid';uiState.atlasReturn=false;render();window.scrollTo(0,0);return;}
   if(d.expeditionAnswer!==undefined){if(uiState.view!=='game'||!uiState.expeditionOpen)return;const result=expeditionAnswer(Number(d.expeditionIndex),Number(d.expeditionAnswer));if(!result){showToast('作答未能保存');return;}if(result!==true)showToast('戰鬥已保存，但部分作答或戰績保存失敗');render();return;}
+  if(d.expeditionTactic){if(uiState.view!=='game'||!uiState.expeditionOpen)return;if(!selectTactic(d.expeditionTactic))showToast('戰鬥姿態未能儲存');const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.expeditionSpell){if(uiState.view!=='game'||!uiState.expeditionOpen)return;if(!castSpell(d.expeditionSpell,store))showToast('技能未解鎖、魔力不足或效果已啟用');render();return;}
   if(d.timedStart){const old=timedState();if(old&&!old.done&&Date.now()>=old.deadline)finishTimed();const active=timedState();if(active&&!active.done&&!window.confirm('放棄未交卷的本輪練習？'))return;if(!startTimed(d.timedStart)){showToast('限時練習保存失敗');return;}uiState.timedOpen=true;render();window.scrollTo(0,0);return;}
   if(d.timedResume!==undefined){uiState.timedOpen=true;checkTimedDeadline();render();window.scrollTo(0,0);return;}
@@ -493,6 +494,7 @@ document.addEventListener('click', async e => {
 
   if(d.storyOpen){const c=CASES.find(x=>x.id===d.storyOpen&&x.arc===d.storyArc);if(!c||!caseAvailable(c)){showToast('先完成前一個案件');return;}uiState.storyIds[c.arc]=c.id;uiState.learningGame=null;if(c.arc==='lex')uiState.lexMode='story';else uiState.academyMode='story';navigate(c.arc==='lex'?'vocab':'grammar');return;}
   if(d.storyClue){if(d.storyId!==uiState.storyIds[uiState.view==='vocab'?'lex':'academy'])return;if(!investigate(d.storyId,d.storyClue)){showToast('線索未能儲存');return;}render();return;}
+  if(d.storyCite){if(d.storyId!==uiState.storyIds[uiState.view==='vocab'?'lex':'academy'])return;if(!citeCaseEvidence(d.storyId,Number(d.storyQuestion),d.storyCite)){showToast('證據未能儲存');return;}const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.storyAnswer!==undefined){if(d.storyId!==uiState.storyIds[uiState.view==='vocab'?'lex':'academy'])return;const result=answerCase(d.storyId,Number(d.storyQuestion),Number(d.storyAnswer));if(!result){showToast('推論未能儲存，請核對線索或重試');return;}if(result==='practice-failed')showToast('案件已儲存，但練習紀錄保存失敗');render();requestAnimationFrame(()=>document.getElementById('storyVerdict')?.scrollIntoView({block:'start'}));return;}
   if(d.storyProfile!==undefined){if(savePlayer($('academyPlayerName')?.value,$('academyPlayerHouse')?.value)){showToast('學生檔案已儲存');render();}else showToast('檔案儲存失敗');return;}
 
