@@ -1,6 +1,9 @@
-import { getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v50';
+import {renderCast,saveCast,decorateAcademy} from './academy-cast.js?v=20261212-v55';
+import {renderExpedition,expeditionState,startExpedition,expeditionAnswer,castSpell,settleExpedition} from './expedition.js?v=20261212-v55';
+import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261212-v55';
+import { getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v55';
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v50';
-import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-v44';
+import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-v55';
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable } from './interactive-stories.js?v=20261212-v46';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v50';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
@@ -67,7 +70,7 @@ const uiState = {
   lessonTopic: 'all',
   highlight: true,
   showSummary: false,
-  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,storyIds:{},scenarioIds:{},adaptiveOpen:false,vnIds:{},homeExpanded:false,
+  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,storyIds:{},scenarioIds:{},adaptiveOpen:false,vnIds:{},homeExpanded:false,expeditionOpen:false,timedOpen:false,
   vocabSearch: '',
   vocabFilter: 'all',
   vocabSource: 'all',
@@ -244,7 +247,28 @@ function renderNav() {
   $('storageBadge').textContent = store.isStorageOK ? '本機儲存正常（私有）' : '本機儲存受限，請匯出備份';
 }
 
+
+function readingWords(){
+ const all=store.getMasterVocabulary(),view=uiState.view;
+ let pool=[];
+ if(view==='novels'){const book=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!book)return [];pool=all.filter(w=>w.isNovel&&w.sources?.some(s=>s.kind==='novel'&&s.title===book.title));}
+ else{const id=view==='studio'?(uiState.studioLesson||store.getActiveLesson()?.id):store.getActiveLesson()?.id;pool=all.filter(w=>w.sources?.some(s=>s.lessonId===id));}
+ const rank=w=>w.state?.seen&&w.state.dueAt<=Date.now()?3:w.state?.seen&&w.state.level<=1?2:!w.state?.seen?1:0;
+ return pool.sort((a,b)=>rank(b)-rank(a));
+}
+function renderReadingBridge(){
+ const words=readingWords();if(!words.length)return '';
+ const due=words.filter(w=>w.state?.seen&&w.state.dueAt<=Date.now()).length;
+ return '<section class="card reading-bridge"><div class="row between"><div><div class="eyebrow">READ → RECALL → RETURN</div><h3>這個閱讀來源的詞彙</h3><p class="small muted">'+words.length+' 詞 · '+due+' 待複習；僅使用既有詞條，小說不讀未讀章節。</p></div><button class="btn primary" data-reading-deck>本篇詞卡 →</button></div></section>';
+}
+function checkTimedDeadline(){
+ const s=timedState();if(!s||s.done)return false;
+ if(Date.now()>=s.deadline){const r=finishTimed();if(!r){showToast('時間到，但交卷保存失敗');return false;}if(r==='practice-failed')showToast('已交卷，但部分作答紀錄保存失敗');return true;}
+ return false;
+}
+
 function render() {
+  if(uiState.view==='toeic'&&uiState.timedOpen)checkTimedDeadline();
   applyTheme();
   renderNav();
 
@@ -253,12 +277,12 @@ function render() {
     cinema: () => renderCinema(store, uiState),
     press: () => renderPress(store, uiState),
     novels: () => renderNovels(store, uiState),
-    game: () => renderGameArena(store, uiState),
+    game: () => uiState.expeditionOpen?renderExpedition(store,true):renderExpedition(store)+renderGameArena(store, uiState),
     missions: () => renderMissions(uiState,getEpisodeCover),
     vocab: () => uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
-    grammar: () => uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
+    grammar: () => uiState.academyMode==='cast'?'<button class="btn" data-academy-mode="home">← 返回學院</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
-    toeic: () => uiState.scenarioIds.toeic?renderScenario(uiState.scenarioIds.toeic):( (!uiState.skillSessions.toeic?scenarioHub('toeic'):'') + renderSkillLab('toeic',uiState.skillSessions.toeic,store) ),
+    toeic: () => uiState.timedOpen?renderTimed(true):uiState.scenarioIds.toeic?renderScenario(uiState.scenarioIds.toeic):( (!uiState.skillSessions.toeic?renderTimed()+scenarioHub('toeic'):'') + renderSkillLab('toeic',uiState.skillSessions.toeic,store) ),
     listening: () => renderSkillLab('listening',uiState.skillSessions.listening,store),
     recall: () => uiState.matchSession?renderMatch(uiState.matchSession):renderSkillLab('recall',uiState.skillSessions.recall,store),
     studio: () => renderReadingStudio(store,uiState),
@@ -271,10 +295,12 @@ function render() {
   };
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
+  if(uiState.view==='grammar')content=decorateAcademy(content);
+  if(['cinema','press','studio','novels'].includes(uiState.view))content=renderReadingBridge()+content;
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V5.0 · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V5.5 · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
@@ -338,7 +364,21 @@ document.addEventListener('click', async e => {
   }
 
   const d = btn.dataset;
-  if(d.world){if(!['grammar','vocab','toeic','ielts','british','novels'].includes(d.world))return;uiState.learningGame=null;if(d.world==='grammar')uiState.academyMode='home';if(d.world==='vocab')uiState.lexMode='home';navigate(d.world);return;}
+  if(d.castSave!==undefined){const names=[0,1,2].map(i=>$('castSlot'+i)?.value);if(saveCast(names)){showToast('隊友配置已儲存');render();}else showToast('請選擇三位不同隊友，或檢查本機儲存');return;}
+  if(d.expeditionStart){const old=expeditionState();if(old?.done&&!settleExpedition()){showToast('戰績尚未保存，請先重試');return;}if(old&&!old.done&&!window.confirm('開始新遠征？先前已提交的作答保留。'))return;if(!startExpedition(d.expeditionStart)){showToast('尚未解鎖或無法存檔');return;}uiState.expeditionOpen=true;render();window.scrollTo(0,0);return;}
+  if(d.expeditionResume!==undefined){uiState.expeditionOpen=true;render();window.scrollTo(0,0);return;}
+  if(d.expeditionExit!==undefined){uiState.expeditionOpen=false;render();window.scrollTo(0,0);return;}
+  if(d.expeditionAnswer!==undefined){if(uiState.view!=='game'||!uiState.expeditionOpen)return;const result=expeditionAnswer(Number(d.expeditionIndex),Number(d.expeditionAnswer));if(!result){showToast('作答未能保存');return;}if(result!==true)showToast('戰鬥已保存，但部分作答或戰績保存失敗');render();return;}
+  if(d.expeditionSpell){if(uiState.view!=='game'||!uiState.expeditionOpen)return;if(!castSpell(d.expeditionSpell,store))showToast('技能未解鎖、魔力不足或效果已啟用');render();return;}
+  if(d.timedStart){const old=timedState();if(old&&!old.done&&Date.now()>=old.deadline)finishTimed();const active=timedState();if(active&&!active.done&&!window.confirm('放棄未交卷的本輪練習？'))return;if(!startTimed(d.timedStart)){showToast('限時練習保存失敗');return;}uiState.timedOpen=true;render();window.scrollTo(0,0);return;}
+  if(d.timedResume!==undefined){uiState.timedOpen=true;checkTimedDeadline();render();window.scrollTo(0,0);return;}
+  if(d.timedExit!==undefined){uiState.timedOpen=false;render();window.scrollTo(0,0);return;}
+  if(d.timedPick!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!timedPick(Number(d.timedIndex),Number(d.timedPick)))checkTimedDeadline();render();return;}
+  if(d.timedMove!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!timedMove(Number(d.timedMove)))checkTimedDeadline();render();return;}
+  if(d.timedFinish!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!window.confirm('確定交卷？交卷後不能更改答案。'))return;const result=finishTimed();if(result!==true)showToast('部分作答或結果保存失敗，請檢查');render();window.scrollTo(0,0);return;}
+  if(d.readingDeck!==undefined){const words=readingWords();if(!words.length){showToast('此來源尚無已收錄單字');return;}uiState.lexDeck={id:'reading',rated:{},words:words.slice(0,40).map(w=>w.key),index:0,flip:false};uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}
+
+  if(d.world){if(!['grammar','vocab','toeic','ielts','british','novels','toefl','game','press'].includes(d.world))return;uiState.learningGame=null;if(d.world==='grammar')uiState.academyMode='home';if(d.world==='vocab')uiState.lexMode='home';if(d.world==='game')uiState.expeditionOpen=false;navigate(d.world);return;}
   if(d.vnOpen){const ep=getNovelEpisode(d.vnOpen);if(!ep||!vnAvailable(ep)){showToast('先完成前一集');return;}uiState.vnIds[ep.arc]=ep.id;uiState.learningGame=null;if(ep.arc==='academy')uiState.academyMode='vn';else uiState.lexMode='vn';navigate(ep.arc==='academy'?'grammar':'vocab');return;}
   if(d.vnChoice!==undefined||d.vnAnswer!==undefined){const arc=uiState.view==='grammar'?'academy':uiState.view==='vocab'?'lex':'';if(!arc||uiState.vnIds[arc]!==d.vnId)return;const result=d.vnChoice!==undefined?vnChoose(d.vnId,d.vnNode,Number(d.vnChoice)):vnAnswer(d.vnId,d.vnNode,Number(d.vnAnswer));if(!result){showToast('劇情進度未能保存');return;}if(result==='practice-failed')showToast('劇情已保存，但作答紀錄保存失敗');stopSpeaking();render();window.scrollTo(0,0);return;}
   if(d.vnRestart){const arc=uiState.view==='grammar'?'academy':uiState.view==='vocab'?'lex':'';if(!arc||uiState.vnIds[arc]!==d.vnRestart)return;if(!window.confirm('重玩本集？本集路線將重設，既有通關與作答紀錄保留。'))return;if(vnRestart(d.vnRestart)){stopSpeaking();render();window.scrollTo(0,0);}else showToast('重設失敗');return;}
@@ -425,7 +465,7 @@ document.addEventListener('click', async e => {
     const mode=d.skillStart,view=['part5','part6','part7'].includes(mode)?'toeic':['listening','dictation'].includes(mode)?'listening':['recall','listenWord','collocation'].includes(mode)?'recall':mode==='british'?'british':mode.startsWith('ielts')?'ielts':mode.startsWith('toefl')?'toefl':'';
     if(!view)return;
     const old=uiState.skillSessions[view];if(old&&old.index<old.items.length&&old.index>0&&!window.confirm('重新開始此輪？已提交的作答仍保留。'))return;
-    delete uiState.scenarioIds[view];stopSpeaking();const session=makePractice(mode,store);
+    delete uiState.scenarioIds[view];if(view==='toeic')uiState.timedOpen=false;stopSpeaking();const session=makePractice(mode,store);
     if(!session.items.length){showToast('目前沒有可練習的詞彙。');return;}
     if(view==='recall')uiState.matchSession=null;uiState.skillSessions[view]=session;navigate(view);return;
   }
@@ -447,7 +487,7 @@ document.addEventListener('click', async e => {
   }
   if(d.journeyMode){if(!saveJourney({mode:Number(d.journeyMode)}))showToast('無法保存每日設定');render();return;}
   if(d.journeyToggle){const state=getJourney();if(!saveJourney({done:{[d.journeyToggle]:!state.done[d.journeyToggle]}}))showToast('無法保存每日紀錄');render();return;}
-  if(d.journeyExam){const mode=d.journeyExam==='閱讀'?'part7':'part5';const old=uiState.skillSessions.toeic;if(old&&old.index<old.items.length&&old.mode===mode){delete uiState.scenarioIds.toeic;navigate('toeic');return;}if(old&&old.index<old.items.length&&!window.confirm('切換專項會結束未完成的練習，已提交紀錄保留。'))return;delete uiState.scenarioIds.toeic;uiState.skillSessions.toeic=makePractice(mode,store);navigate('toeic');return;}
+  if(d.journeyExam){const mode=d.journeyExam==='閱讀'?'part7':'part5';const old=uiState.skillSessions.toeic;if(old&&old.index<old.items.length&&old.mode===mode){delete uiState.scenarioIds.toeic;uiState.timedOpen=false;navigate('toeic');return;}if(old&&old.index<old.items.length&&!window.confirm('切換專項會結束未完成的練習，已提交紀錄保留。'))return;delete uiState.scenarioIds.toeic;uiState.timedOpen=false;uiState.skillSessions.toeic=makePractice(mode,store);navigate('toeic');return;}
   if(d.vocabQuick){uiState.vocabFilter=d.vocabQuick;uiState.vocabLimit=40;render();return;}
   if(d.examTrack){uiState.examTrack=d.examTrack;uiState.examScope='all';render();return;}
   if(d.examQuick){uiState.examType='文法';uiState.examTrack='all';uiState.examScope='all';uiState.quizSession=null;navigate('exam');return;}
@@ -1158,3 +1198,5 @@ refreshNovelLibrary().catch(err=>console.warn('本機書庫載入失敗',err));
 document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el=document.getElementById('scenarioWords'),v=e.target.value.trim();if(el)el.textContent=v?v.split(/\s+/).length:0;}});
 
 document.addEventListener('toggle',e=>{if(e.target.id==='homeLibrary')uiState.homeExpanded=e.target.open;},true);
+
+setInterval(()=>{if(uiState.view!=='toeic'||!uiState.timedOpen)return;const t=timedState();if(!t||t.done)return;if(checkTimedDeadline()){render();return;}const el=$('timedRemaining');if(el){const n=Math.max(0,Math.ceil((t.deadline-Date.now())/1000));el.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}},1000);
