@@ -1,7 +1,7 @@
 // V5.3 original timed TOEIC-style practice; raw accuracy only, no score conversion.
 import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
 import {P5,savePractice} from './skill-lab.js?v=20261212-studios2';
-import {UNITS} from './scenario-missions.js?v=20261212-v44';
+import {UNITS} from './scenario-missions.js?v=20261212-v55';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</button>';
 const q=(id,stem,options,answer,why,skill)=>({id,stem,options,answer,why,skill,part:5});
@@ -44,9 +44,9 @@ q('r1','Where will the seminar take place?',['Hall A','Hall C','The registration
 q('r5','What is the room charge for the entire stay?',['£90','£180','£192','£198'],1,'£90 × 2，升等不增加房費。','part7-cross-document'),q('r6','What has become free for one guest?',['The shuttle','One night','Breakfast on both mornings','All hotel services'],2,'complimentary breakfast。','part7-paraphrase'),q('r7','How much does the optional shuttle cost?',['£0','£12','£18','£90'],2,'第一份 £18，第二份說仍付費。','part7-cross-document'),q('r8','Which detail was not changed?',['Room category','Breakfast charge for one guest','Shuttle charge','Nothing'],2,'shuttle remains an optional paid service。','part7-cross-document')]}
 ];
 const reading=R.flatMap(r=>r.qs.map(x=>({...x,id:'p57-'+x.id,part:7,docs:r.docs})));
-const part5=[...P5.map(x=>({...x,part:5})),...EXTRA,...(UNITS.find(x=>x.id==='contract')?.qs||[]).map((x,i)=>({...x,id:'p5-contract-'+i,part:5}))];
-const part6=(UNITS.find(x=>x.id==='notice')?.qs||[]).map((x,i)=>({...x,id:'p6-notice-'+i,part:6,docs:UNITS.find(u=>u.id==='notice').docs}));
-const part7=[...reading,...(UNITS.find(x=>x.id==='shipment')?.qs||[]).map((x,i)=>({...x,id:'p7-shipment-'+i,part:7,docs:UNITS.find(u=>u.id==='shipment').docs}))];
+const part5=[...P5.map(x=>({...x,part:5})),...EXTRA,...(UNITS.find(x=>x.id==='contract')?.qs||[]).map((x,i)=>({...x,id:'scenario:contract:'+i,part:5}))];
+const part6=(UNITS.find(x=>x.id==='notice')?.qs||[]).map((x,i)=>({...x,id:'scenario:notice:'+i,part:6,docs:UNITS.find(u=>u.id==='notice').docs}));
+const part7=[...reading,...(UNITS.find(x=>x.id==='shipment')?.qs||[]).map((x,i)=>({...x,id:'scenario:shipment:'+i,part:7,docs:UNITS.find(u=>u.id==='shipment').docs}))];
 export const BANK=[...part5,...part6,...part7];
 const key='timed:toeic';
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
@@ -70,7 +70,7 @@ export function finishTimed(log=studioLog(),save=saveStudio,practice=savePractic
 const clock=t=>{t=Math.max(0,Math.ceil(t/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');};
 export function renderTimed(active=false,log=studioLog(),now=Date.now()){
  const s=timedState(log);
- if(!active||!s)return '<section class="card"><div class="eyebrow">TOEIC · TIMED READING LAB</div><h2>限時模擬訓練</h2><p>目前 '+BANK.length+' 道可抽取原創／既有題。這是縮短版閱讀訓練，非完整官方模考，不換算分數。</p><div class="row">'+(s&&!s.done?b('data-timed-resume','接續限時作答','primary'):'')+b('data-timed-start="p5"','Part 5 · 30 題 / 15 分鐘','primary')+b('data-timed-start="reading"','Part 5–7 · 30 題 / 30 分鐘','primary')+'</div></section>';
+ if(!active||!s)return '<section class="card"><div class="eyebrow">TOEIC · TIMED READING LAB</div><h2>限時模擬訓練</h2><p>目前 '+BANK.length+' 道可抽取原創／既有題。這是縮短版閱讀訓練，非完整官方模考，不換算分數。</p><div class="row">'+(s?b('data-timed-resume',s.done?'查看上次結果':'接續限時作答','primary'):'')+b('data-timed-start="p5"','Part 5 · 30 題 / 15 分鐘','primary')+b('data-timed-start="reading"','Part 5–7 · 30 題 / 30 分鐘','primary')+'</div></section>';
  const q=BANK.find(x=>x.id===s.ids[s.index]),back=b('data-timed-exit','← 回多益中心');
  if(s.done)return back+'<section class="card"><h2>原始答對 '+s.correct+' / '+s.ids.length+'</h2><p>未答 '+(s.ids.length-Object.keys(s.answers).length)+' 題；不換算 TOEIC 分數。</p>'+s.ids.map((id,i)=>{const x=BANK.find(q=>q.id===id);return '<details class="academy-help"><summary>'+(s.answers[i]===x.answer?'✓':'✗')+' '+e(x.stem)+'</summary><p>你的答案：'+e(x.options[s.answers[i]]||'未作答')+'</p><p>正解：'+e(x.options[x.answer])+'</p><p>'+e(x.why)+'</p></details>';}).join('')+'</section>';
  return back+'<section class="card"><div class="row between"><h2>Part '+q.part+' · '+(s.index+1)+'/'+s.ids.length+'</h2><strong id="timedRemaining" aria-live="off">'+clock(s.deadline-now)+'</strong></div><p>已答 '+Object.keys(s.answers).length+' 題。倒數包含離開本頁的時間；交卷才顯示答案。</p>'+ (q.docs||[]).map(([n,t])=>'<article class="scenario-doc"><h3>'+e(n)+'</h3><p>'+e(t.replace(/\\n/g,'\n'))+'</p></article>').join('')+'<h3>'+e(q.stem)+'</h3><div class="stack">'+q.options.map((x,i)=>b('data-timed-pick="'+i+'" data-timed-index="'+s.index+'"',x,s.answers[s.index]===i?'selected':'skill-option')).join('')+'</div><div class="row mt-md">'+b('data-timed-move="'+(s.index-1)+'" '+(s.index===0?'disabled':''),'上一題')+b('data-timed-move="'+(s.index+1)+'" '+(s.index===s.ids.length-1?'disabled':''),'下一題')+b('data-timed-finish','交卷','primary')+'</div><div class="timed-grid">'+s.ids.map((_,i)=>b('data-timed-move="'+i+'"',String(i+1),i===s.index?'selected':Object.hasOwn(s.answers,i)?'answered':'')).join('')+'</div></section>';
