@@ -1,3 +1,4 @@
+import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261212-acting1';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261212-library4';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library4';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
@@ -5,7 +6,7 @@ import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-v71';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-figma1';
-import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-v70';
+import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-acting1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v70';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261212-figma1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261212-tactics1';
@@ -275,7 +276,7 @@ function checkTimedDeadline(){
 
 
 function enterPage(view){
- if(!['home','learn','reading','exams','overview',...NAV_ITEMS.map(x=>x.id)].includes(view))return;
+ if(!['home','learn','reading','exams','overview','acting',...NAV_ITEMS.map(x=>x.id)].includes(view))return;
  // Explicit menu selection returns to that area's lobby, not a stale exercise.
  // In-memory sessions and persistent attempts remain available from resume controls.
  if(view==='cinema'||view==='press'){uiState.readingId=null;uiState.readingSearch='';}
@@ -303,7 +304,7 @@ function examPanel(view){
  if(view==='toeic')options=btn('data-exam-panel="timed"','限時閱讀','30 題 Part 5 或 Part 5–7')+btn('data-exam-panel="skills"','Part 5–7 專項','快速練習與逐題解析')+btn('data-exam-panel="scenarios" data-scenario-filter="all"','情境任務','商業文件、公告、短篇聽力')+btn('data-entry="listening"','聽力與聽寫','盲聽、聽寫與逐字稿');
  if(view==='ielts')options=[['reading','Reading 閱讀','證據定位、段落主旨'],['audio','Listening 聽力','筆記填空、日期與拼寫'],['speaking','Speaking 口說','Part 1–3 與追問、錄音'],['writing','Writing 寫作','Task 1 / 2、範文與草稿']].map(([f,t,d])=>btn('data-exam-panel="scenarios" data-scenario-filter="'+f+'"',t,d)).join('')+btn('data-exam-panel="skills"','短篇題庫','舊版閱讀、聽力快速練習')+btn('data-exam-panel="output"','其他輸出教材','原有口說與寫作工具');
  if(view==='toefl')options=btn('data-exam-panel="skills"','閱讀、聽力與句子重組','原有 2026 題型練習')+btn('data-exam-panel="output"','口說與寫作','原有輸出任務');
- if(view==='british')options=btn('data-exam-panel="scenarios" data-scenario-filter="all"','情境對話','茶會、邀約、室友談判')+btn('data-exam-panel="skills"','短題挑戰','反諷、語域與俚語')+btn('data-exam-panel="output"','口語輸出','自然回應與跟讀')+btn('data-open-lesson="british-001" data-target-view="cinema"','茶會故事','原有英式閱讀教材');
+ if(view==='british')options=btn('data-entry="acting"','短篇劇場 · 情緒口說','角色對話、情緒與真人故事')+btn('data-exam-panel="scenarios" data-scenario-filter="all"','情境對話','茶會、邀約、室友談判')+btn('data-exam-panel="skills"','短題挑戰','反諷、語域與俚語')+btn('data-exam-panel="output"','口語輸出','自然回應與跟讀')+btn('data-open-lesson="british-001" data-target-view="cinema"','茶會故事','原有英式閱讀教材');
  const t=timedState(),resume=(view==='toeic'&&t&&!t.done?'<button class="btn primary" data-timed-resume>繼續限時作答</button>':'')+(s?'<button class="btn" data-exam-panel="skills">'+(s.index<s.items.length?'繼續專項練習':'查看上次專項結果')+'</button>':'');
  return '<section class="card hub-heading"><div class="eyebrow">'+view.toUpperCase()+'</div><h1>'+title+'</h1><p>'+desc+'</p><div class="row">'+resume+'</div></section><div class="hub-grid">'+options+'</div>';
 }
@@ -331,7 +332,8 @@ function render() {
   renderNav();
 
   const viewMap = {
-    home: () => renderIsland(store,uiState)+'<details class="card"><summary>今日學習進度與續讀捷徑</summary>'+renderDashboard(store,renderJourney(store),dashboardResumes())+'</details>',
+    acting: () => renderActing(uiState),
+    home: () => '<section class="card"><div class="row"><button class="btn primary" data-entry="acting">短篇劇場 · 情緒口說 →</button></div></section>'+renderIsland(store,uiState)+'<details class="card"><summary>今日學習進度與續讀捷徑</summary>'+renderDashboard(store,renderJourney(store),dashboardResumes())+'</details>',
     overview: () => renderHome(store,uiState),
     learn: () => renderHub('learn',store),
     reading: () => renderHub('reading',store),
@@ -347,7 +349,7 @@ function render() {
     toeic: () => examPanel('toeic'),
     listening: () => uiState.skillSessions.listening?renderSkillLab('listening',uiState.skillSessions.listening,store):renderSkillLab('listening',null,store)+'<details class="card"><summary>真人原聲錄音庫與自訂音檔</summary>'+renderHumanLibrary(store.getMasterVocabulary())+'</details>',
     recall: () => uiState.matchSession?renderMatch(uiState.matchSession):renderSkillLab('recall',uiState.skillSessions.recall,store),
-    studio: () => renderReadingStudio(store,uiState),
+    studio: () => '<section class="card"><button class="btn primary" data-entry="acting">短篇劇場 · 情緒口說 →</button></section>'+renderReadingStudio(store,uiState),
     british: () => examPanel('british'),
     ielts: () => examPanel('ielts'),
     toefl: () => examPanel('toefl'),
@@ -473,6 +475,8 @@ document.addEventListener('click', async e => {
     const old=expeditionState();if(old?.done&&!settleExpedition()){showToast('戰績保存失敗');return;}if(old&&!old.done&&!window.confirm('開始新遠征？先前已提交的作答保留。'))return;
     if(!startExpedition(d.atlasBoss)){showToast('Boss 尚未解鎖或存檔失敗');return;}uiState.atlasReturn=true;uiState.guildTab='raid';uiState.expeditionOpen=true;navigate('game');return;}
 
+  if(uiState.view==='acting'&&d.stageDone){if(stageDone(d.stageDone)){showToast('已記錄一輪朗讀');render();}else showToast('練習紀錄未保存');return;}
+  if(uiState.view==='acting'&&stageAction(d,uiState)){stopSpeaking();const y=window.scrollY;render();if(d.stageOpen||d.stageHome!==undefined||d.stageLibrary!==undefined)window.scrollTo(0,0);else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.entry){enterPage(d.entry);return;}
   if(d.resumeTimed!==undefined){uiState.timedOpen=true;uiState.examPanels.toeic='timed';navigate('toeic');return;}
   if(d.resumeRaid!==undefined){uiState.expeditionOpen=true;uiState.guildTab='raid';navigate('game');return;}
@@ -885,6 +889,7 @@ document.addEventListener('click', async e => {
       const lesson=store.getLesson(d.lessonId);
       const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);
       let text=String(window.getSelection()?.toString()||'').trim();
+      if(d.stageRecord){text=stageText(d.stageRecord,d.stageLine);}
       if(d.studioRecord){const l=store.getLesson(uiState.studioLesson)||store.getActiveLesson();const lines=studioSentences(studioText(l,uiState.studioLevel));text=lines[uiState.studioSentence||0]||'';}
       if(d.scenarioRecord){text=$('scenarioDraft')?.value||'';}
       if(d.outputId&&!d.scenarioRecord){const p=OUTPUTS.find(x=>x.id===d.outputId);text=p?.kind==='repeat'?p.prompt:($('studioOutput')?.value||'');}
@@ -1410,7 +1415,7 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(['cinema','press'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(isPressReading(x)?'press':'cinema')===view);uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
+function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview','acting',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(['cinema','press'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(isPressReading(x)?'press':'cinema')===view);uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
 routeFromHash(true);
 render();
 bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
