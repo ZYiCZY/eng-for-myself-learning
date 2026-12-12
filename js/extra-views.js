@@ -1,3 +1,4 @@
+import {paragraphTranslation,SAMPLE_BOOK} from './reading-support.js?v=20261212-life1';
 import {creatureArt} from './creature-art.js?v=20261212-v61';
 import {castConfig,portrait} from './academy-cast.js?v=20261212-v61';
 import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261212-studios2';
@@ -21,7 +22,7 @@ function tokenizeNovelParagraph(para) {
 }
 
 export function renderNovels(store, uiState) {
-  const books = uiState.novelBooks || [];
+  const books = [...(uiState.novelBooks || []),SAMPLE_BOOK].filter((b,i,a)=>a.findIndex(x=>x.id===b.id)===i);
   const activeBook = books.find(b => b.id === uiState.activeBookId) || null;
   const novelWords = store.getNovelWords();
   const novelGrammar = store.getNovelGrammar();
@@ -71,7 +72,7 @@ export function renderNovels(store, uiState) {
         <section class="card">
           <h2 style="margin-bottom:14px">${esc(chapter.title)}</h2>
           <article class="article-body novel-body" style="font-size:${fontSize}px">
-            ${paras.map((p,i) => `<div class="novel-paragraph" id="novel-p-${i}"><button type="button" class="btn sm novel-bookmark" data-bookmark-paragraph="${i}" aria-label="標記段落 ${i+1}">${bookmark===i?'★':'☆'}</button><p>${tokenizeNovelParagraph(p)}</p><div class="novel-note-tools"><button class="btn sm" data-novel-note="${i}">${novelNote(activeBook.id,chIdx,i,log)?'編輯筆記':'＋段落筆記'}</button>${novelNote(activeBook.id,chIdx,i,log)?`<span class="novel-note-text">${esc(novelNote(activeBook.id,chIdx,i,log))}</span>`:''}</div></div>`).join('') || '<p class="muted">本章無文字內容。</p>'}
+            ${paras.map((p,i) => `<div class="novel-paragraph" id="novel-p-${i}"><button type="button" class="btn sm novel-bookmark" data-bookmark-paragraph="${i}" aria-label="標記段落 ${i+1}">${bookmark===i?'★':'☆'}</button><p>${tokenizeNovelParagraph(p)}</p>${paragraphTranslation('novel',activeBook.id,chIdx,i,p,chapter.translations?.[i]||'')}<div class="novel-note-tools"><button class="btn sm" data-novel-note="${i}">${novelNote(activeBook.id,chIdx,i,log)?'編輯筆記':'＋段落筆記'}</button>${novelNote(activeBook.id,chIdx,i,log)?`<span class="novel-note-text">${esc(novelNote(activeBook.id,chIdx,i,log))}</span>`:''}</div></div>`).join('') || '<p class="muted">本章無文字內容。</p>'}
           </article>
           <div class="row between mt-md">
             <button type="button" class="btn" data-act="novelPrevCh" ${chIdx === 0 ? 'disabled' : ''}>← 上一章</button>
@@ -113,7 +114,7 @@ export function renderNovels(store, uiState) {
         <p class="small muted" id="dictInstallStatus" role="status">${esc(uiState.dictInstallStatus||'未開始安裝')}</p>
         <label class="small" for="ecdictFileInput">若自動下載失敗，可手動選取原始 ECDICT CSV：</label><input type="file" id="ecdictFileInput" class="field" accept=".csv" ${uiState.dictInstalling?'disabled':''}>
         <p class="small muted"><a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT 來源及 MIT 授權</a> · <a href="https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict.csv" target="_blank" rel="noopener">原始 CSV</a> · <a href="https://github.com/nk2028/opencc-js" target="_blank" rel="noopener">OpenCC</a></p></div>
-        <p class="small muted">查字順序：<strong>① ECU 709+ 累計詞庫</strong> → <strong>② 本機離線快取字典（目前 ${dictCount} 詞）與 ECDICT</strong> → <strong>③ 線上英英字典（查過自動存本機離線）＋ 劍橋英漢雙解連結</strong>。</p>
+        <p class="small muted">查字順序：<strong>① ECU ${store.getMasterVocabulary().length} 去重累計詞庫</strong> → <strong>② 本機離線快取字典（目前 ${dictCount} 詞）與 ECDICT</strong> → <strong>③ 線上英英字典（查過自動存本機離線）＋ 劍橋英漢雙解連結</strong>。</p>
         <label class="small" for="offlineDictInput"><strong>匯入自備離線字典（CSV / JSON）</strong></label>
         <div class="row mt-sm">
           <input type="file" id="offlineDictInput" class="field" accept=".csv,.txt,.json">
@@ -124,7 +125,7 @@ export function renderNovels(store, uiState) {
 
     <section class="card">
       <div class="row between">
-        <h2>我的書架（${books.length} 本）</h2>
+        <h2>我的書架（${books.length} 本（含原創試讀））</h2>
         <div class="row">
           <button type="button" class="btn sm" data-act="openNovelGrammarModal">＋ 手動新增小說文法</button>
           <button type="button" class="btn sm" data-nav="vocab">查看小說單字 →</button>
