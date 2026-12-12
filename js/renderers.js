@@ -1,3 +1,4 @@
+import {paragraphTranslation} from './reading-support.js?v=20261212-life1';
 import {getAccent} from './human-audio.js?v=20261212-human3';
 import { readingStats, studioLog } from './studios.js?v=20261212-studios2';
 import { practiceHistory } from './skill-lab.js?v=20261212-studios2';
@@ -256,7 +257,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
 
       <section class="card">
         <article class="article-body">
-          ${lesson.article.split(/\n\s*\n/).map(p => p.trim() === '---' ? '<hr>' : `<p>${highlightArticleParagraph(lesson, p, uiState.highlight)}</p>`).join('')}
+          ${lesson.article.split(/\n\s*\n/).map((p,i) => p.trim() === '---' ? '<hr>' : `<div class="reading-paragraph"><p>${highlightArticleParagraph(lesson, p, uiState.highlight)}</p>${paragraphTranslation('lesson',lesson.id,0,i,p,lesson.translations?.[i]||'')}</div>`).join('')}
         </article>
         <div class="eyebrow mt-md">END OF ${esc(lesson.episode || lesson.id)}</div>
       </section>
@@ -312,17 +313,22 @@ export function renderCinema(store, uiState) {
   if (!lessons.length) {
     return `<section class="card empty-box"><h2>尚無劇集教材</h2><p>請前往「資料與匯入」加入劇集 JSON。</p><button type="button" class="btn primary" data-nav="data">前往匯入</button></section>`;
   }
-  const active = lessons.find(l => l.id === store.getProgress().activeLessonId) || lessons[0];
+  const selected = lessons.find(l=>l.id===uiState.readingId);
+  if(selected){const i=lessons.indexOf(selected);return '<div class="row reading-nav"><button class="btn" data-reading-list="cinema">← 返回目錄</button>'+[lessons[i-1],lessons[i+1]].map((l,j)=>l?'<button class="btn" data-open-lesson="'+esc(l.id)+'" data-target-view="cinema">'+(j?'下一篇 →':'← 上一篇')+'</button>':'').join('')+'<span class="small muted">'+(i+1)+' / '+lessons.length+'</span></div>'+renderReadingWorkspace(store,selected,uiState);}
+  const query=String(uiState.readingSearch||'').trim().toLowerCase();
+  const active={id:''};
+  const matches=lessons.filter(l=>[l.title,l.series,l.episode,...(l.topics||[])].join(' ').toLowerCase().includes(query));
   return `
     <div class="card">
+      <div class="row"><input type="search" class="field" id="readingSearchInput" value="${esc(uiState.readingSearch||'')}" placeholder="搜尋標題、系列、主題"><button class="btn" data-reading-search>搜尋</button><button class="btn" data-reading-clear>清除</button></div><p class="small muted">符合 ${matches.length} 篇</p>
       <div class="row between">
         <strong class="small">依系列選擇劇集（共 ${lessons.length} 集）</strong>
         <button type="button" class="btn sm" data-nav="data">+ 匯入新集數</button>
       </div>
       ${(() => {
         const normSeries = s => (s === 'EVERYDAY STORIES' ? 'EVERYDAY STORIES｜獨立短篇' : (s || '獨立閱讀'));
-        return [...new Set(lessons.map(l => normSeries(l.series)))].map(series => {
-          const items = lessons.filter(l => normSeries(l.series) === series).sort(byEpisode);
+        return [...new Set(matches.map(l => normSeries(l.series)))].map(series => {
+          const items = matches.filter(l => normSeries(l.series) === series).sort(byEpisode);
           return `
             <div class="series-poster-block">
               <div class="series-poster-banner" style="--poster-img:url('${esc(getPosterForSeries(series, false))}')">
@@ -336,7 +342,7 @@ export function renderCinema(store, uiState) {
         }).join('');
       })()}
     </div>
-    ${renderReadingWorkspace(store, active, uiState)}
+    ${matches.length?'':'<div class="card empty-box">沒有符合的教材，請調整搜尋。</div>'}
   `;
 }
 
@@ -377,20 +383,25 @@ export function renderPress(store, uiState) {
       </section>
     `;
   }
-  const active = pressLessons.find(l => l.id === store.getProgress().activeLessonId) || pressLessons[0];
+  const selected = pressLessons.find(l=>l.id===uiState.readingId);
+  if(selected){const i=pressLessons.indexOf(selected);return '<div class="row reading-nav"><button class="btn" data-reading-list="press">← 返回目錄</button>'+[pressLessons[i-1],pressLessons[i+1]].map((l,j)=>l?'<button class="btn" data-open-lesson="'+esc(l.id)+'" data-target-view="press">'+(j?'下一篇 →':'← 上一篇')+'</button>':'').join('')+'<span class="small muted">'+(i+1)+' / '+pressLessons.length+'</span></div>'+renderReadingWorkspace(store,selected,uiState);}
+  const query=String(uiState.readingSearch||'').trim().toLowerCase();
+  const active={id:''};
+  const matches=pressLessons.filter(l=>[l.title,l.series,l.episode,...(l.topics||[])].join(' ').toLowerCase().includes(query));
   return `
     <div class="card">
+      <div class="row"><input type="search" class="field" id="readingSearchInput" value="${esc(uiState.readingSearch||'')}" placeholder="搜尋標題、系列、主題"><button class="btn" data-reading-search>搜尋</button><button class="btn" data-reading-clear>清除</button></div><p class="small muted">符合 ${matches.length} 篇</p>
       <div class="row between">
         <strong class="small">獨立閱讀與外刊教材（共 ${pressLessons.length} 篇）</strong>
         <button type="button" class="btn sm" data-nav="data">+ 匯入外刊</button>
       </div>
-      ${[['PRESS｜真實來源改寫','GLOBAL PRESS','./assets/posters/press-editorial.webp',pressLessons.filter(l=>!isLabReading(l))],['LAB｜自編仿外刊','EDITORIAL LAB','./assets/posters/editorial-lab.webp',pressLessons.filter(isLabReading)]].map(([label,eng,img,items])=>items.length?`
+      ${[['PRESS｜真實來源改寫','GLOBAL PRESS','./assets/posters/press-editorial.webp',matches.filter(l=>!isLabReading(l))],['LAB｜自編仿外刊','EDITORIAL LAB','./assets/posters/editorial-lab.webp',matches.filter(isLabReading)]].map(([label,eng,img,items])=>items.length?`
         <div class="series-poster-block">
           <div class="series-poster-banner" style="--poster-img:url('${img}')"><div class="eyebrow">${eng} · ${items.length} ARTICLES</div><h3>${label}</h3></div>
           <div class="series-poster-body press-gallery-body"><div class="press-gallery">${items.sort(byEpisode).map(l=>renderPressCard(store,l,active.id)).join('')}</div></div>
         </div>`:'').join('')}
     </div>
-    ${renderReadingWorkspace(store, active, uiState)}
+    ${matches.length?'':'<div class="card empty-box">沒有符合的教材，請調整搜尋。</div>'}
   `;
 }
 
@@ -432,8 +443,8 @@ export function renderVocab(store, uiState) {
       <div class="row between">
         <div>
           <div class="eyebrow">CUMULATIVE VOCABULARY BANK</div>
-          <h1>累計詞庫（跨集自動去重 · 含小說單字）</h1>
-          <p class="small muted mb-0">以單字原型（lemma）跨集去重，保留所有劇集、外刊與小說來源標籤與統一的間隔複習熟練度。</p>
+          <h2>累計詞庫（跨集自動去重 · 含小說單字）</h2>
+          <p class="small muted mb-0">以單字原型（lemma）跨集去重，保留所有劇集、外刊與小說來源標籤與統一的間隔複習熟練度。各分類可重疊，分類加總不等於去重總數。</p>
         </div>
         <button type="button" class="btn sm ${uiState.vocabMask ? 'selected' : ''}" data-act="toggleVocabMask">${uiState.vocabMask ? '遮蔽釋義：開（自測模式）' : '遮蔽釋義：關'}</button>
       </div>
@@ -487,7 +498,7 @@ export function renderVocab(store, uiState) {
             ` : `<div class="callout info mb-0">先回想這個字的英文釋義與用法，再點「翻開釋義」核對。</div>`}
 
             <div class="mt-sm">
-              ${renderLevelButtons(v.word, v.state)}
+              <button class="btn sm" data-open-word="${esc(v.word)}">查看詞義與收錄</button>
             </div>
           </article>
         `;
@@ -784,7 +795,7 @@ export function renderReview(store, uiState) {
     <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/game-arena.webp')"><div class="eyebrow">MEMORY VAULT · REVIEW</div><h1>記憶寶庫</h1><p>你的到期詞彙與錯題都在這裡，逐一翻開回想，把陌生變成熟悉。</p><div class="row"><span class="tag neutral">待複習 ${due.length} 詞</span><span class="tag neutral">錯題 ${mistakes.length} 題</span></div></section>
     <section class="card">
       <div class="eyebrow">SPACED REPETITION & MISTAKE NOTEBOOK</div>
-      <h1>間隔複習與錯題本</h1>
+      <h2>間隔複習與錯題本</h2>
       <div class="callout info mb-0">
         <strong>排程規則：</strong>不熟（立即重測）· 認得（+1 天）· 熟悉（+3 天）· 會使用（+7 天）。<br>
         <strong>延遲回想建議：</strong>${esc(pacing.message)}
@@ -1166,9 +1177,9 @@ export function renderWordModalContent(wordEntry, state) {
       <button type="button" class="modal-close" data-act="closeModal" aria-label="關閉">×</button>
     </div>
     <h2 style="font-family:var(--font-serif);font-size:32px;margin:8px 0 4px">${esc(wordEntry.word)}</h2>
-    ${wordEntry.forms?.length ? `<p class="small muted">詞形變化：${esc(wordEntry.forms.join(', '))}</p>` : ''}
+    ${wordEntry.ipa||wordEntry.phonetic?`<p class="small muted">${esc(wordEntry.ipa||wordEntry.phonetic)}</p>`:`<p class="small muted">IPA 尚未收錄 · <a target="_blank" rel="noopener" href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(wordEntry.word)}">查詢音標</a></p>`}${wordEntry.forms?.length ? `<p class="small muted">詞形變化：${esc(wordEntry.forms.join(', '))}</p>` : ''}
     <p class="word-en" style="font-size:16px;margin-bottom:4px">${esc(wordEntry.en)}</p>
-    <p class="word-zh" style="margin-bottom:12px">${esc(wordEntry.zh)}</p>
+    <details class="translation-fold"><summary>中文釋義</summary><p class="word-zh">${esc(wordEntry.zh)}</p></details>
     ${wordEntry.coll ? `<div style="margin-bottom:12px"><div class="small muted">固定搭配</div><span class="word-coll mt-sm">${esc(wordEntry.coll)}</span></div>` : ''}
     <div style="margin-bottom:14px">
       <div class="small muted">例句</div>
@@ -1179,8 +1190,7 @@ export function renderWordModalContent(wordEntry, state) {
       <button type="button" class="btn sm" data-speak="${esc(wordEntry.example || wordEntry.examples?.[0]?.text || '')}">🔊 真人例句（如有）</button>
     </div>
     <div>
-      <div class="small muted" style="margin-bottom:6px">自評熟練度（將自動排入間隔複習）</div>
-      ${renderLevelButtons(wordEntry.word, state)}
+      <p class="small muted">${state.seen?"已加入記憶寶庫；熟練度請到複習模式評定。":"查詞不會自動修改學習紀錄。"}</p>${state.seen?'<button class="btn sm" data-act="closeModal">關閉</button>':`<button class="btn primary" data-enroll-word="${esc(wordEntry.word)}">＋加入記憶寶庫</button>`}<button class="btn sm" data-undo-word="${esc(wordEntry.word)}" hidden id="undoEnrollWord">復原剛才加入</button>
     </div>
   `;
 }
