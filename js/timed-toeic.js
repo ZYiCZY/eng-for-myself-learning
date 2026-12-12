@@ -1,7 +1,7 @@
 // V5.3 original timed TOEIC-style practice; raw accuracy only, no score conversion.
 import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
-import {P5,savePractice} from './skill-lab.js?v=20261212-studios2';
-import {UNITS} from './scenario-missions.js?v=20261212-v55';
+import {P5,savePractice} from './skill-lab.js?v=20261212-v70';
+import {UNITS} from './scenario-missions.js?v=20261212-v70';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</button>';
 const q=(id,stem,options,answer,why,skill)=>({id,stem,options,answer,why,skill,part:5});

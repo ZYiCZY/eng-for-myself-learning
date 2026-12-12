@@ -1,5 +1,5 @@
-import { CLASSES, academyStatus } from './academy.js?v=20261212-v60';
-import { practiceHistory, savePractice } from './skill-lab.js?v=20261212-studios2';
+import { CLASSES, academyStatus } from './academy.js?v=20261212-v70';
+import { practiceHistory, savePractice } from './skill-lab.js?v=20261212-v70';
 const GAME_KEY = 'ecu_game_v1';
 
 export const MONSTERS = [

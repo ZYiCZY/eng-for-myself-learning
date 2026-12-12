@@ -1,6 +1,6 @@
 // V5.0 original visual novels. Branches, language gates and progress are local.
 import { studioLog, saveStudio } from './studios.js?v=20261212-studios2';
-import { savePractice } from './skill-lab.js?v=20261212-studios2';
+import { savePractice } from './skill-lab.js?v=20261212-v70';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(attr,t,k='')=>'<button type="button" class="btn '+k+'" '+attr+'>'+e(t)+'</button>';
 const L=(speaker,line,zh)=>({speaker,line,zh});

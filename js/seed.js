@@ -19,7 +19,7 @@ export const EP01_RAW = {
       "en": "strange or unusual",
       "zh": "奇怪的、異常的",
       "coll": "peculiar behaviour",
-      "example": "Freddy has a peculiar idea of investment.",
+      "example": "There had been several peculiar incidents involving his brother over the years.",
       "forms": []
     },
     {
@@ -388,7 +388,7 @@ export const EP01_RAW = {
       "q": "Susie asked John to reveal the identity of the organisation, but he refused to ____ any information.",
       "options": [
         "justify",
-        "conceal",
+        "endorse",
         "disclose",
         "verify"
       ],
@@ -629,7 +629,7 @@ export const SEED_LESSONS = [
         "en": "strange or unusual",
         "zh": "奇怪的、異常的",
         "coll": "peculiar behaviour",
-        "example": "Freddy has a peculiar idea of investment.",
+        "example": "There had been several peculiar incidents involving his brother over the years.",
         "forms": []
       },
       {
@@ -998,7 +998,7 @@ export const SEED_LESSONS = [
         "q": "Susie asked John to reveal the identity of the organisation, but he refused to ____ any information.",
         "options": [
           "justify",
-          "conceal",
+          "endorse",
           "disclose",
           "verify"
         ],

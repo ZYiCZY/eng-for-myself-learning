@@ -6,7 +6,7 @@ import {creatureArt} from './creature-art.js?v=20261212-v61';
 import {castConfig,portrait} from './academy-cast.js?v=20261212-figma1';
 import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261212-studios2';
 import { esc, getPosterForSeries } from './ui-shared.js?v=20261212-academy2';
-import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261212-v61';
+import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261212-v70';
 import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261212-studios1';
 
 export { getPosterForSeries };

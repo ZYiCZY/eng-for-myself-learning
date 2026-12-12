@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="preload" as="image" type="image/webp" href="./assets/posters/royal-delusion.webp" fetchpriority="high">
-  <link rel="stylesheet" href="./styles.css?v=20261212-watercolor1">
+  <link rel="stylesheet" href="./styles.css?v=20261212-v70">
   <link rel="stylesheet" href="./reader-library.css?v=20261212-library5b">
 </head>
 <body>
@@ -21,7 +21,7 @@
       <div class="brand">
         <div class="brand-row">
           <div>
-            <div class="brand-eyebrow">ECU STUDY HUB · V6.12 · Reading Room</div>
+            <div class="brand-eyebrow">ECU STUDY HUB</div>
             <div class="brand-title">English Cinematic Universe</div>
             <div class="brand-sub">英文學習中心 · 本機私有紀錄</div>
           </div>
@@ -32,7 +32,7 @@
       <div class="sidebar-footer">
         <button type="button" class="theme-btn" id="themeToggle" data-toggle-theme>切換深色模式</button>
         <div class="sidebar-meta">
-          教材與個人學習紀錄分離儲存於瀏覽器本機，不串接外部 AI API。清除瀏覽器資料前請先匯出備份。
+          個人學習紀錄保存於瀏覽器本機。清除瀏覽器資料前請先到「管理」匯出備份。
         </div>
       </div>
     </aside>
@@ -120,6 +120,6 @@
     setTimeout(()=>{const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;},6000);
   })();
   </script>
-  <script type="module" src="./js/app.js?v=20261212-library5b" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
+  <script type="module" src="./js/app.js?v=20261212-v70" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
 </body>
 </html>

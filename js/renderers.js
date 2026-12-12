@@ -1,10 +1,10 @@
-import {getAccent} from './human-audio.js?v=20261212-human3';
+import {getAccent} from './human-audio.js?v=20261212-v70';
 import { readingStats, studioLog } from './studios.js?v=20261212-studios2';
-import { practiceHistory } from './skill-lab.js?v=20261212-studios2';
+import { practiceHistory } from './skill-lab.js?v=20261212-v70';
 import { renderJourney } from './journey.js?v=20261212-studios2';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-academy2';
 import { getPressCover } from './press-covers.js?v=20261212-sims1';
-import { LEVEL_LABELS } from './store.js?v=20261212-academy2';
+import { LEVEL_LABELS } from './store.js?v=20261212-v70';
 import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261211-quest1';
 import { getPosterForSeries } from './ui-shared.js?v=20261212-academy2';
 
@@ -44,11 +44,12 @@ export const isLabReading = l => /^LAB-/i.test(l.episode || '') || /^press-lab-/
 export const isPressReading = l => l.kind === 'press' || isLabReading(l);
 const byEpisode = (a,b) => String(a.episode || a.id).localeCompare(String(b.episode || b.id), undefined, { numeric: true });
 
+const LEVEL_NEXT = ['重測', '+1天', '+3天', '+7天'];
 export function renderLevelButtons(word, state, { isDelayedReview = false } = {}) {
   return `<div class="row" role="group" aria-label="熟練度評級">
     ${LEVEL_LABELS.map((label, idx) => {
       const selected = state.seen && state.level === idx;
-      return `<button type="button" class="btn sm ${selected ? 'selected' : ''}" data-rate-word="${esc(word)}" data-level="${idx}" data-delayed="${isDelayedReview ? '1' : '0'}">${label}</button>`;
+      return `<button type="button" class="btn sm ${selected ? 'selected' : ''}" data-rate-word="${esc(word)}" data-level="${idx}" data-delayed="${isDelayedReview ? '1' : '0'}">${label} · ${LEVEL_NEXT[idx]}</button>`;
     }).join('')}
   </div>`;
 }
@@ -79,8 +80,16 @@ export function highlightArticleParagraph(lesson, paragraph, highlightEnabled) {
 
 const TRACK_NAMES = { TOEIC:'TOEIC 多益', IELTS:'IELTS 雅思', TOEFL:'TOEFL 托福', EVERYDAY:'日常英文', ACADEMIC:'學術英文', 'BRITISH ENGLISH':'英式英文' };
 const tagName = t => TRACK_NAMES[t] || t;
+export function inferLessonLevel(lesson) {
+  const code = String(lesson.episode || lesson.id || '').toUpperCase();
+  if (/^(BRIT|STORY)/.test(code)) return 'B1 進階';
+  if (/^(PRESS|LAB)/.test(code)) return 'C1 高階';
+  if (/^(EXP)/.test(code)) return 'B2–C1 學術';
+  return 'B2 中高階';
+}
 function renderStudyTags(lesson, includeTopics = true) {
   return `<div class="row mt-sm" style="gap:5px">
+    <span class="tag ok">${esc(inferLessonLevel(lesson))}</span>
     ${(lesson.tracks || []).map(t => `<span class="tag">${esc(tagName(t))}</span>`).join('')}
     ${includeTopics ? (lesson.topics || []).map(t => `<span class="tag neutral">${esc(t)}</span>`).join('') : ''}
   </div>`;
@@ -259,6 +268,16 @@ function renderReadingWorkspace(store, lesson, uiState) {
           ${lesson.article.split(/\n\s*\n/).map((p,i) => p.trim() === '---' ? '<hr>' : `<div class="reading-paragraph"><p>${highlightArticleParagraph(lesson, p, uiState.highlight)}</p></div>`).join('')}
         </article>
         <div class="eyebrow mt-md">END OF ${esc(lesson.episode || lesson.id)}</div>
+        ${lesson.quiz?.length ? `
+          <div class="callout info mt-md">
+            <strong>讀完了嗎？馬上驗收理解程度</strong>
+            <p class="small muted mt-sm mb-0">做完本篇 ${lesson.quiz.length} 題理解與詞彙檢核，確認剛才真的看懂而不是只看過。</p>
+            <div class="row mt-sm">
+              <button type="button" class="btn primary sm" data-start-lesson-quiz="${esc(lesson.id)}">開始本篇理解測驗（${lesson.quiz.length} 題）→</button>
+              <button type="button" class="btn sm" data-reading-deck>複習本篇詞卡 →</button>
+            </div>
+          </div>
+        ` : ''}
       </section>
 
       <section class="card">
@@ -476,6 +495,7 @@ export function renderVocab(store, uiState) {
               <div>
                 <h3 class="word-lemma">${esc(v.word)}</h3>
                 <span class="small muted">${esc(v.pos)}</span>
+                ${v.ipa ? `<span class="small muted"> · ${esc(v.ipa)}</span>` : ''}
                 ${v.forms?.length ? `<span class="small muted"> · ${esc(v.forms.join(', '))}</span>` : ''}
               </div>
               <span class="tag ${statusCls}">${statusLabel}</span>
@@ -537,22 +557,24 @@ export function renderGrammar(store, uiState) {
     return [g.title, g.rule, g.example, g.note, lesson.episode, lesson.title].join(' ').toLowerCase().includes(q);
   });
 
-  // Deduplicate / collapse repeated collocations across episodes into cross-references
+  // Deduplicate / collapse repeated collocations across episodes (normalizing leading be/to)
   const phraseMap = new Map();
   for (const l of targetLessons) {
     for (const p of l.phrases || []) {
-      const key = String(p.phrase || '').trim().toLowerCase();
+      const raw = String(p.phrase || '').trim();
+      const key = raw.toLowerCase().replace(/^(?:be|to)\s+/, '');
       if (!key) continue;
       const label = l.episode || l.id;
       if (!phraseMap.has(key)) {
         phraseMap.set(key, {
-          phrase: p.phrase,
+          phrase: raw,
           zh: p.zh,
           sources: [label],
           examples: p.example ? [{ text: p.example, source: label }] : []
         });
       } else {
         const entry = phraseMap.get(key);
+        if (raw.length > entry.phrase.length) entry.phrase = raw;
         if (!entry.sources.includes(label)) entry.sources.push(label);
         if (p.example && !entry.examples.some(e => e.text === p.example)) {
           entry.examples.push({ text: p.example, source: label });
@@ -606,7 +628,7 @@ export function renderGrammar(store, uiState) {
               <span class="tag">${esc(lesson.episode || lesson.id)}</span>
               <strong style="margin-left:6px;font-size:16px">${esc(g.title)}</strong>
             </div>
-            <button type="button" class="btn sm" data-speak="${esc(g.example)}">🔊 真人例句（如有）</button>
+            <button type="button" class="btn sm" data-speak="${esc(g.example)}">🔊 朗讀例句</button>
           </div>
           <p class="mt-sm" style="margin-bottom:6px">${esc(g.rule)}</p>
           <div class="word-example">${esc(g.example)}</div>
@@ -758,15 +780,22 @@ export function renderExam(store, uiState) {
             return `<button type="button" role="radio" aria-checked="${idx === session.selected ? 'true' : 'false'}" class="quiz-option ${cls}" data-quiz-option="${idx}" ${session.graded ? 'disabled' : ''}>
               <span class="opt-letter">${String.fromCharCode(65 + idx)}</span>
               <span>${esc(opt)}</span>
-              ${isChosen ? '<span class="quiz-option-check">✓ 已選</span>' : ''}
+              ${session.graded && idx === q.answer ? '<span class="quiz-option-check">✓ 正解</span>' : session.graded && idx === session.selected ? '<span class="quiz-option-check">✕ 你的選擇</span>' : isChosen ? '<span class="quiz-option-check">✓ 已選</span>' : ''}
             </button>`;
           }).join('')}
         </div>
 
         ${session.graded ? `
           <div class="callout ${isCorrect ? 'ok' : 'bad'} mt-md">
-            <strong>${isCorrect ? '✓ 答對了！' : `× 這題答錯了（正確答案：${String.fromCharCode(65 + q.answer)}）`}</strong>
+            <strong>${isCorrect ? '✓ 答對了！' : `✕ 這題答錯了（正確答案：${String.fromCharCode(65 + q.answer)}）`}</strong>
             <p class="mt-sm mb-0">${esc(q.explain)}</p>
+            ${q.word ? (() => {
+              const ws = store.getWordState(q.word);
+              return `<div class="row mt-sm">${ws.seen
+                ? `<span class="small muted">✓「${esc(q.word)}」已在記憶寶庫中</span>`
+                : `<button type="button" class="btn sm" data-enroll-word="${esc(q.word)}">＋將「${esc(q.word)}」加入記憶寶庫</button>`}
+                <button type="button" class="btn sm" data-open-word="${esc(q.word)}">查看單字卡</button></div>`;
+            })() : ''}
           </div>
           <div class="row between mt-md">
             <button type="button" class="btn primary" data-act="quizNext">${session.index + 1 < session.items.length ? '下一題 →' : '查看本輪成績 →'}</button>
@@ -812,7 +841,8 @@ export function renderReview(store, uiState) {
               <span class="tag neutral">${esc(currentDue.pos)}</span>
               <span class="small muted">來源：${esc(currentDue.sources.map(s => s.label).join(', '))}</span>
             </div>
-            <h3 style="font-family:var(--font-serif);font-size:30px;margin:10px 0 8px">${esc(currentDue.word)}</h3>
+            <h3 style="font-family:var(--font-serif);font-size:30px;margin:10px 0 4px">${esc(currentDue.word)}</h3>
+            ${currentDue.ipa ? `<p class="small muted" style="margin:0 0 8px">${esc(currentDue.ipa)}</p>` : ''}
             ${uiState.reviewRevealed ? `
               <p class="word-en" style="margin-bottom:4px">${esc(currentDue.en)}</p>
               <p class="word-zh" style="margin-bottom:8px">${esc(currentDue.zh)}</p>
@@ -1184,8 +1214,8 @@ export function renderWordModalContent(wordEntry, state) {
       ${(wordEntry.examples?.length ? wordEntry.examples : [{ text: wordEntry.example }]).map(ex => `<div class="word-example mt-sm">${esc(ex.text)}</div>`).join('')}
     </div>
     <div class="row" style="margin-bottom:16px">
-      <button type="button" class="btn sm" data-speak="${esc(wordEntry.word)}" data-audio-pos="${esc(wordEntry.pos||'')}">🔊 真人單字發音</button>
-      <button type="button" class="btn sm" data-speak="${esc(wordEntry.example || wordEntry.examples?.[0]?.text || '')}">🔊 真人例句（如有）</button>
+      <button type="button" class="btn sm" data-speak="${esc(wordEntry.word)}" data-audio-pos="${esc(wordEntry.pos||'')}">🔊 單字發音</button>
+      <button type="button" class="btn sm" data-speak="${esc(wordEntry.example || wordEntry.examples?.[0]?.text || '')}">🔊 例句發音</button>
     </div>
     <div>
       <p class="small muted">${state.seen?"已加入記憶寶庫；熟練度請到複習模式評定。":"查詞不會自動修改學習紀錄。"}</p>${state.seen?'<button class="btn sm" data-act="closeModal">關閉</button>':`<button class="btn primary" data-enroll-word="${esc(wordEntry.word)}">＋加入記憶寶庫</button>`}<button class="btn sm" data-undo-word="${esc(wordEntry.word)}" hidden id="undoEnrollWord">復原剛才加入</button>

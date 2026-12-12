@@ -1,7 +1,8 @@
 // V5.6–5.8: Chloe is the protagonist. Original study-AU dialogue, travel and companion support.
 import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
-import {savePractice} from './skill-lab.js?v=20261212-studios2';
+import {savePractice} from './skill-lab.js?v=20261212-v70';
 import {COMPANIONS,castConfig,portrait} from './academy-cast.js?v=20261212-figma1';
+import {loadGameProfile,saveGameProfile} from './game.js?v=20261212-v70';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</button>';
 // Each companion has independent lines and one support type. No relationship or ability claims about canon.
@@ -31,19 +32,44 @@ export const PLACES=[
 {id:'hermes',world:'camp',title:'赫耳墨斯小屋',en:'Hermes Cabin',art:'royal-delusion',comp:'Luke',intro:'路克請你確認兩張補給清單。',line:'There is a discrepancy between the two supply records.',zh:'兩份補給紀錄不一致。',q:'What does discrepancy mean?',opts:['A difference between records that should agree','A confirmed delivery','A request for assistance','An extra payment'],a:0,why:'discrepancy = a difference between things that should match。',skill:'finance'}
 ];
 const key=id=>'world-visit:'+id;
+function markAtlasVisited(world,log=studioLog(),save=saveStudio){
+ const nodeId=world==='camp'?'camp':'castle';
+ const old=log['world:atlas']||{};
+ const visited=Array.isArray(old.visited)?old.visited:[];
+ save('world:atlas',{kind:'world-atlas',node:old.node||nodeId,visited:[...new Set([...visited,nodeId])]});
+}
 export function worldState(log=studioLog()){const p=log['world:player']||{};return {world:p.world==='camp'?'camp':'hogwarts',place:PLACES.some(x=>x.id===p.place&&x.world===p.world)?p.place:''};}
-export function travelWorld(world,place='',save=saveStudio){if(!['hogwarts','camp'].includes(world)||place&&!PLACES.some(x=>x.id===place&&x.world===world))return false;return save('world:player',{kind:'world-player',name:'Chloe Windsor',world,place});}
+export function travelWorld(world,place='',save=saveStudio){
+ if(!['hogwarts','camp'].includes(world)||place&&!PLACES.some(x=>x.id===place&&x.world===world))return false;
+ markAtlasVisited(world,studioLog(),save);
+ return save('world:player',{kind:'world-player',name:'Chloe Windsor',world,place});
+}
 export function visitAnswer(id,choice,log=studioLog(),save=saveStudio,practice=savePractice){
  const p=PLACES.find(x=>x.id===id),w=worldState(log);if(!p||w.place!==id||!Number.isInteger(choice)||choice<0||choice>=p.opts.length)return false;
  const prior=log[key(id)]||{},ok=choice===p.a,attempts=(prior.attempts||0)+1;
- if(!save(key(id),{kind:'world-visit',attempts,last:choice,correct:ok,done:!!prior.done||ok}))return false;
+ let earnedXp=0,earnedGold=0;
+ if(ok&&!prior.rewarded){
+  const prof=loadGameProfile();
+  earnedXp=25;earnedGold=20;
+  prof.xp=(prof.xp||0)+earnedXp;
+  prof.gold=(prof.gold||0)+earnedGold;
+  saveGameProfile(prof);
+ }
+ markAtlasVisited(p.world,log,save);
+ if(!save(key(id),{kind:'world-visit',attempts,last:choice,correct:ok,done:!!prior.done||ok,rewarded:!!prior.rewarded||ok,lastEarnedXp:earnedXp,lastEarnedGold:earnedGold}))return false;
  return practice({id:'world:'+id+':'+Date.now()+':'+Math.random().toString(36).slice(2,8),questionId:'world:'+id,mode:'adaptive',skill:p.skill,correct:ok,hint:false,plays:0,at:new Date().toISOString()})?true:'practice-failed';
 }
 export function renderWorld(log=studioLog()){
  const w=worldState(log),p=PLACES.find(x=>x.id===w.place),party=castConfig(log);
- const worldButtons='<div class="row">'+b('data-travel-world="hogwarts"','霍格沃茲',w.world==='hogwarts'?'primary':'')+b('data-travel-world="camp"','混血營',w.world==='camp'?'primary':'')+b('data-party-config','更換同行隊友')+b('data-guild-tab="map"','世界地圖')+'</div>';
- let out='<section class="hero-card hero-poster" style="--hero-img:url(./assets/posters/'+(w.world==='camp'?'game-arena':'grammar-lab')+'.webp)"><div class="eyebrow">CHLOE WINDSOR · TWO WORLDS</div><h1>'+ (w.world==='camp'?'混血營':'霍格沃茲')+'</h1><p>玩家：克洛伊·溫莎 · 原創學習 AU</p>'+worldButtons+'</section><section class="card"><h2>同行隊友</h2><div class="party-strip">'+party.map(n=>'<div>'+portrait(n)+'<strong>'+e(n)+'</strong><small>'+e(SUPPORT[n]?.name||'')+'</small></div>').join('')+'</div><p class="small muted">同行配置可用於遠征；地點 NPC 不受隊友選擇限制。</p></section>';
- if(!p)return out+'<div class="memory-grid">'+PLACES.filter(x=>x.world===w.world).map(x=>'<article class="scenario-tile world-place" style="--place-art:url(./assets/posters/'+x.art+'.webp)"><div class="world-place-art"></div><h3>'+e(x.title)+'</h3><p>'+e(x.en)+' · '+e(x.comp)+'</p><small>'+ (log[key(x.id)]?.done?'已完成語言任務':'尚未完成')+'</small>'+b('data-travel-world="'+w.world+'" data-travel-place="'+x.id+'"','探索 →','primary')+'</article>').join('')+'</div>';
+ const completedCount=PLACES.filter(x=>log[key(x.id)]?.done).length;
+ const worldButtons='<div class="row">'+b('data-travel-world="hogwarts"','霍格沃茲',w.world==='hogwarts'?'primary':'')+b('data-travel-world="camp"','混血營',w.world==='camp'?'primary':'')+b('data-party-config','更換同行隊友')+b('data-guild-tab="map"','← 返回世界地圖')+'</div>';
+ let out='<section class="hero-card hero-poster" style="--hero-img:url(./assets/posters/'+(w.world==='camp'?'game-arena':'grammar-lab')+'.webp)"><div class="eyebrow">CHLOE WINDSOR · WORLD EXPLORATION</div><h1>'+ (w.world==='camp'?'混血營 · 地點任務':'霍格沃茲 · 地點任務')+'</h1><p>已完成 '+completedCount+' / '+PLACES.length+' 個地點任務 · 首次答對可獲 +25 XP 與 +20 金幣</p>'+worldButtons+'</section><section class="card"><h2>同行隊友</h2><div class="party-strip">'+party.map(n=>'<div>'+portrait(n)+'<strong>'+e(n)+'</strong><small>'+e(SUPPORT[n]?.name||'')+'</small></div>').join('')+'</div><p class="small muted">同行配置可用於遠征；地點 NPC 不受隊友選擇限制。</p></section>';
+ if(!p)return out+'<div class="memory-grid">'+PLACES.filter(x=>x.world===w.world).map(x=>'<article class="scenario-tile world-place" style="--place-art:url(./assets/posters/'+x.art+'.webp)"><div class="world-place-art"></div><h3>'+e(x.title)+'</h3><p>'+e(x.en)+' · '+e(x.comp)+'</p><small>'+ (log[key(x.id)]?.done?'✓ 已完成語言任務':'尚未完成')+'</small>'+b('data-travel-world="'+w.world+'" data-travel-place="'+x.id+'"','探索 →','primary')+'</article>').join('')+'</div>';
  const r=log[key(p.id)]||{},c=SUPPORT[p.comp];
- return out+b('data-travel-world="'+w.world+'"','← 返回地圖')+'<section class="card"><h2>'+e(p.title)+'</h2><p>'+e(p.intro)+'</p><div class="vn-line"><div class="vn-speaker">'+portrait(p.comp)+'<strong>'+e(p.comp)+'</strong></div><p>'+e(c.hello)+'</p><p>'+e(p.line)+'</p>'+b('data-speak="'+e(c.hello+' '+p.line)+'"','聽角色對話')+'<details><summary>中文線索</summary><p>'+e(p.zh)+'</p></details></div><h3>'+e(p.q)+'</h3><div class="stack">'+p.opts.map((x,i)=>b('data-world-answer="'+i+'" data-world-place="'+p.id+'"',x,'skill-option')).join('')+'</div>'+(r.attempts?'<div class="callout '+(r.correct?'ok':'bad')+'"><strong>'+e(r.correct?c.right:c.wrong)+'</strong><p>'+e(p.why)+'</p></div>':'')+'</section>';
+ const nextPlace=PLACES.find(x=>x.id!==p.id&&x.world===p.world&&!log[key(x.id)]?.done)||PLACES.find(x=>x.id!==p.id&&!log[key(x.id)]?.done)||PLACES.find(x=>x.id!==p.id&&x.world===p.world);
+ return out+'<div class="row mb-sm">'+b('data-guild-tab="map"','← 返回世界地圖')+b('data-travel-world="'+w.world+'"','查看同區地點')+'</div><section class="card"><h2>'+e(p.title)+'</h2><p>'+e(p.intro)+'</p><div class="vn-line"><div class="vn-speaker">'+portrait(p.comp)+'<strong>'+e(p.comp)+'</strong></div><p>'+e(c.hello)+'</p><p>'+e(p.line)+'</p>'+b('data-speak="'+e(c.hello+' '+p.line)+'"','🔊 聽角色對話')+'<details><summary>中文線索</summary><p>'+e(p.zh)+'</p></details></div><h3>'+e(p.q)+'</h3><div class="stack">'+p.opts.map((x,i)=>{
+  const cls=r.attempts?(i===p.a&&r.correct?'skill-option skill-correct':i===r.last&&!r.correct?'skill-option skill-wrong':'skill-option'):'skill-option';
+  const mark=r.attempts?(i===p.a&&r.correct?'✓ ':i===r.last&&!r.correct?'✕ ':''):'';
+  return b('data-world-answer="'+i+'" data-world-place="'+p.id+'"',mark+x,cls);
+ }).join('')+'</div>'+(r.attempts?'<div class="callout '+(r.correct?'ok':'bad')+' mt-md"><strong>'+(r.correct?'✓ ':'✕ ')+e(r.correct?c.right:c.wrong)+'</strong>'+(r.correct&&r.lastEarnedXp?'<p class="small"><strong>獲得獎勵：+'+r.lastEarnedXp+' XP · +'+r.lastEarnedGold+' 金幣</strong></p>':r.correct?'<p class="small muted">已完成此地點任務（首次通關獎勵已領取）。</p>':'')+'<p>'+e(p.why)+'</p></div><div class="row mt-md">'+(nextPlace?b('data-travel-world="'+nextPlace.world+'" data-travel-place="'+nextPlace.id+'"','下一個地點：'+nextPlace.title+' →','primary'):'')+b('data-guild-tab="map"','← 返回世界地圖')+'</div>':'')+'</section>';
 }

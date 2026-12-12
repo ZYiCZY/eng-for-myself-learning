@@ -1,4 +1,5 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261212-academy2';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261212-v70';
+import { IPA_MAP } from './ipa-map.js?v=20261212-v70';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
@@ -245,9 +246,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       };
       progress.attempts.push(attempt);
 
-      if (word) {
-        this.markWordSeen(word, now);
-      }
+      // Do not silently auto-enroll words on quiz attempts; the learner can opt in explicitly from feedback.
 
       // If this supersedes an unverified baseline note (e.g. ep01::q1), mark it verified-superseded
       for (const note of progress.unverifiedNotes) {
@@ -433,7 +432,23 @@ export function createStore(storageAdapter = getDefaultStorage()) {
         }
       }
 
-      masterCache=[...map.values()].map(v=>({...v,coll:[...new Map(String(v.coll||'').split(/\s*[;；]\s*/).filter(Boolean).map(x=>[x.trim().toLowerCase(),x.trim()])).values()].join('; '),examples:[...new Map((v.examples||[]).map(x=>[String(x.text||'').trim().toLowerCase(),x])).values()]}));return masterCache.slice();
+      const dedupColl = raw => {
+        const seen = new Map();
+        for (const item of String(raw || '').split(/\s*[;；]\s*/).map(x => x.trim()).filter(Boolean)) {
+          const normKey = item.toLowerCase().replace(/^(?:be|to)\s+/, '');
+          if (!seen.has(normKey) || item.length > seen.get(normKey).length) {
+            seen.set(normKey, item);
+          }
+        }
+        return [...seen.values()].join('; ');
+      };
+      masterCache = [...map.values()].map(v => ({
+        ...v,
+        ipa: v.ipa || v.phonetic || IPA_MAP[v.key] || '',
+        coll: dedupColl(v.coll),
+        examples: [...new Map((v.examples || []).map(x => [String(x.text || '').trim().toLowerCase(), x])).values()]
+      }));
+      return masterCache.slice();
     },
     getNovelWords() {
       return progress.novelWords || [];

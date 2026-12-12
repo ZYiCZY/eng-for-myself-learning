@@ -1,36 +1,36 @@
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261212-library4';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library4';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-watercolor1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-v70';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-human3';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-v70';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-figma1';
-import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-life1';
-import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-figma1';
+import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-v70';
+import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v70';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261212-figma1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261212-tactics1';
 import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261212-v55';
 import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v59';
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v55';
-import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-human3';
+import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-v70';
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261212-cases1';
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v60';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v70';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-library5';
-import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-human3';
+import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-v70';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-studios1';
 import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261212-studios2';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-academy2';
-import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-art2';
+import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261212-v70';
 import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261212-library3';
-import { createStore } from './store.js?v=20261212-life2';
+import { createStore } from './store.js?v=20261212-v70';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
 } from './schema.js?v=20261212-life2';
-import { speakText, stopSpeaking } from './speech.js?v=20261212-human3';
+import { speakText, stopSpeaking } from './speech.js?v=20261212-v70';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -44,7 +44,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-library5';
+} from './renderers.js?v=20261212-v70';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -69,7 +69,7 @@ import {
   useBattleHint,
   relicAction,
   updateHero, campaignProgress, loadGameProfile, MONSTERS
-} from './game.js?v=20261212-v61';
+} from './game.js?v=20261212-v70';
 
 const store = createStore();
 
@@ -159,6 +159,7 @@ function closeDrawer() {window.ecuSetDrawer?.(false);}
 
 function navigate(view) {
   if(uiState.view!==view){clearReaderSelection();stopSpeaking();if(uiState.view==='studio')uiState.studioTimer=null;if(['british','ielts','toefl'].includes(uiState.view))uiState.outputId=null;}
+  ['wordModal','humanAudioDialog','novelModal'].forEach(id=>{const d=$(id);if(d?.open)d.close();});
   uiState.view = view;
   if(view==='novels')void prepareBuiltInDictionary();
   const suffix=['cinema','press'].includes(view)&&uiState.readingId?'/'+encodeURIComponent(uiState.readingId):'';
@@ -166,6 +167,15 @@ function navigate(view) {
   closeDrawer();
   render();
   window.scrollTo(0, 0);
+}
+
+function shuffleList(arr) {
+  const out = arr.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }
 
 function startQuiz(mode) {
@@ -199,6 +209,7 @@ function startQuiz(mode) {
     return;
   }
 
+  items = shuffleList(items);
   if(uiState.examCount>0)items=items.slice(0,uiState.examCount);
   uiState.quizSession = {
     items, startedAt:Date.now(),
@@ -307,7 +318,7 @@ function dashboardResumes(){
  return out;
 }
 function mixedDailyDeck(){
- const all=store.getMasterVocabulary(),now=Date.now(),due=all.filter(w=>w.state?.seen&&w.state.dueAt<=now),fresh=all.filter(w=>!w.state?.seen);
+ const all=store.getMasterVocabulary(),now=Date.now(),due=shuffleList(all.filter(w=>w.state?.seen&&w.state.dueAt<=now)),fresh=shuffleList(all.filter(w=>!w.state?.seen));
  const goal=Math.max(1,Math.min(50,Number(store.getProgress().settings.dailyNewWordGoal)||40));
  const result=[],review=due.slice(0,Math.min(due.length,goal)),newWords=fresh.slice(0,goal);
  while(newWords.length||review.length){if(newWords.length)result.push(newWords.shift().key);if(review.length)result.push(review.shift().key);if(newWords.length)result.push(newWords.shift().key);}
@@ -320,7 +331,7 @@ function render() {
   renderNav();
 
   const viewMap = {
-    home: () => renderIsland(store,uiState)+'<details class="card"><summary>原有學習旅程與進度總覽</summary>'+renderDashboard(store,renderJourney(store),dashboardResumes())+'</details>',
+    home: () => renderIsland(store,uiState)+'<details class="card"><summary>今日學習進度與續讀捷徑</summary>'+renderDashboard(store,renderJourney(store),dashboardResumes())+'</details>',
     overview: () => renderHome(store,uiState),
     learn: () => renderHub('learn',store),
     reading: () => renderHub('reading',store),
@@ -328,13 +339,13 @@ function render() {
     cinema: () => renderCinema(store, uiState),
     press: () => renderPress(store, uiState),
     novels: () => renderNovels(store, uiState),
-    game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.guildTab==='map'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderAtlas():uiState.guildTab==='classic'?'<button class="btn" data-guild-tab="'+(uiState.atlasReturn?'map':'home')+'">← '+(uiState.atlasReturn?'返回地圖':'返回公會')+'</button>'+renderGameArena(store,uiState):uiState.guildTab==='raid'||uiState.guildTab==='forge'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderExpedition(store,false,undefined,uiState.guildTab):renderGuildHub(loadGameProfile(),expeditionState(),expeditionProfile(),!!uiState.battleSession),
+    game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.guildTab==='world'?renderWorld():uiState.guildTab==='map'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderAtlas():uiState.guildTab==='classic'?'<button class="btn" data-guild-tab="'+(uiState.atlasReturn?'map':'home')+'">← '+(uiState.atlasReturn?'返回地圖':'返回公會')+'</button>'+renderGameArena(store,uiState):uiState.guildTab==='raid'||uiState.guildTab==='forge'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderExpedition(store,false,undefined,uiState.guildTab):renderGuildHub(loadGameProfile(),expeditionState(),expeditionProfile(),!!uiState.battleSession),
     missions: () => renderMissions(uiState,getEpisodeCover),
     vocab: () => uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
     grammar: () => uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-guild-tab="map">← 返回世界地圖</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-party-back>← 返回'+(uiState.partyReturn?'原頁':'學院')+'</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => examPanel('toeic'),
-    listening: () => uiState.skillSessions.listening?renderSkillLab('listening',uiState.skillSessions.listening,store):renderHumanLibrary(store.getMasterVocabulary())+'<details class="card"><summary>原有聽力與聽寫教材（部分待真人錄製）</summary>'+renderSkillLab('listening',null,store)+'</details>',
+    listening: () => uiState.skillSessions.listening?renderSkillLab('listening',uiState.skillSessions.listening,store):renderSkillLab('listening',null,store)+'<details class="card"><summary>真人原聲錄音庫與自訂音檔</summary>'+renderHumanLibrary(store.getMasterVocabulary())+'</details>',
     recall: () => uiState.matchSession?renderMatch(uiState.matchSession):renderSkillLab('recall',uiState.skillSessions.recall,store),
     studio: () => renderReadingStudio(store,uiState),
     british: () => examPanel('british'),
@@ -342,7 +353,7 @@ function render() {
     toefl: () => examPanel('toefl'),
     review: () => renderStoryWords(store)+renderReview(store, uiState),
     analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
-    data: () => '<section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>iPad / 裝置儲存診斷</h2><p>檢查書庫、學習紀錄、備份格式、儲存用量與字典資料；不修改或輸出正文及封面。</p><button class="btn primary" data-act="deviceHealth">執行診斷</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
+    data: () => '<section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
   };
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
@@ -356,8 +367,8 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V6.12 · Reading Room · Schema v2.0</span>
-      <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
+      <span>English Cinematic Universe 英文學習中心</span>
+      <span>個人學習紀錄保存在瀏覽器本機 · 記得定期匯出備份</span>
     </footer>
   `;
   lastReadPct = -1;
@@ -444,8 +455,8 @@ document.addEventListener('click', async e => {
   if(d.islandMode){uiState.islandMode=d.islandMode;uiState.islandChat='';if(uiState.view!=='home')navigate('home');else{render();window.scrollTo(0,0);}return;}
   if(d.islandChat!==undefined){uiState.islandMode='phone';uiState.islandChat=d.islandChat;if(d.islandChat&&!d.islandChat.startsWith('group')&&!d.islandChat.startsWith('contact'))islandAction('read',d.islandChat);render();return;}
   if(d.islandAction){if(uiState.view!=='home')return;if(['time','sleep','set-time'].includes(d.islandAction))return;if(d.islandAction==='restart-day1'&&!window.confirm('從 Day 1 09:00 重新開始日常？金錢、對話與島嶼事件將重新開始，但角色原有關係背景不變；目前日常會成為唯一備用存檔，原有英文學習紀錄不受影響。'))return;let islandValue=d.islandValue||'';if(['group-create','group-edit'].includes(d.islandAction)){const name=$('islandGroupName')?.value.trim()||'',members=[...document.querySelectorAll('[data-island-group-member]:checked')].map(x=>x.value);if(!name||members.length<2){showToast('請輸入群組名稱，並選擇至少兩位朋友。');return;}islandValue=JSON.stringify({name,members,id:d.islandValue||''});}if(d.islandAction==='personal-invite'){const parts=($('islandInviteTime')?.value||'').split(':').map(Number);islandValue=JSON.stringify({name:d.islandValue,place:$('islandInvitePlace')?.value,day:Number($('islandInviteDay')?.value),minute:parts[0]*60+parts[1]});}const r=islandAction(d.islandAction,islandValue);if(!r){showToast('操作尚未完成或已完成');return;}if(r.groupId){uiState.islandChat='group:'+r.groupId;uiState.islandMode='phone';}if(r.decorId)uiState.islandDecor=r.decorId;if(r.decorDone)uiState.islandDecor=null;if(r.message)showToast(r.message);if(d.islandAction==='go')uiState.islandMode='map';if(['undo-time','day1','restart-day1','restore-run'].includes(d.islandAction)){uiState.islandClock=null;uiState.islandChat='';uiState.islandSetDay=null;uiState.islandSetTime='';uiState.islandDecor=null;}const beginning=['day1','restart-day1','restore-run'].includes(d.islandAction);if(beginning)uiState.islandMode='map';const y=beginning?0:window.scrollY;render();if(d.islandAction==='go')requestAnimationFrame(()=>document.querySelector('.island-map')?.nextElementSibling?.scrollIntoView({block:'start'}));else if(r.decorId)requestAnimationFrame(()=>document.querySelector('.room-stage')?.scrollIntoView({block:'start'}));else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
-  if(d.islandWord){const w=islandWord(d.islandWord);if(!w)return;const key=normalizeWordKey(w.word),existing=store.getMasterVocabulary().find(x=>x.key===key);if(existing){if(!store.getWordState(key).seen){store.markWordSeen(key);uiState.lastEnroll={key,seenAt:store.getWordState(key).seenAt};showToast('已加入記憶寶庫');}openWordModal(key);if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}const r=store.addNovelWord(w);if(r.ok&&store.isStorageOK){showToast('已加入詞庫及記憶寶庫');openWordModal(key);}else showToast('詞彙儲存失敗');return;}
-  if(d.enrollWord){const key=normalizeWordKey(d.enrollWord),before=store.getWordState(key);if(!before.seen){store.markWordSeen(key);const now=store.getWordState(key);if(store.isStorageOK&&now.seen){uiState.lastEnroll={key,seenAt:now.seenAt};showToast('已加入 Memory Vault · 可在查詞視窗復原');}}refreshModalIfOpen();render();if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}
+  if(d.islandWord){const w=islandWord(d.islandWord);if(!w)return;const key=normalizeWordKey(w.word),existing=store.getMasterVocabulary().find(x=>x.key===key);if(existing){openWordModal(key);return;}const r=store.addNovelWord(w);if(r.ok&&store.isStorageOK){showToast('已加入詞庫，可再決定是否加入記憶寶庫');openWordModal(key);}else showToast('詞彙儲存失敗');return;}
+  if(d.enrollWord){const key=normalizeWordKey(d.enrollWord),before=store.getWordState(key);if(!before.seen){store.markWordSeen(key);const now=store.getWordState(key);if(store.isStorageOK&&now.seen){uiState.lastEnroll={key,seenAt:now.seenAt};showToast('已加入記憶寶庫 · 可在查詞視窗復原');}}refreshModalIfOpen();render();if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}
   if(d.undoWord){const key=normalizeWordKey(d.undoWord),prev=uiState.lastEnroll;if(prev?.key===key&&store.undoNewWord(key,prev.seenAt)){uiState.lastEnroll=null;showToast('已復原剛才加入');refreshModalIfOpen();render();}else showToast('已有新複習紀錄或無法復原');return;}
   if(d.readingList){uiState.readingId=null;uiState.readingSearch='';navigate(d.readingList);return;}
   if(d.readingSearch!==undefined||d.readingClear!==undefined){uiState.readingSearch=d.readingClear!==undefined?'':($('readingSearchInput')?.value||'');render();return;}
@@ -466,14 +477,14 @@ document.addEventListener('click', async e => {
   if(d.resumeTimed!==undefined){uiState.timedOpen=true;uiState.examPanels.toeic='timed';navigate('toeic');return;}
   if(d.resumeRaid!==undefined){uiState.expeditionOpen=true;uiState.guildTab='raid';navigate('game');return;}
   if(d.resumeReading!==undefined){const l=store.getActiveLesson();if(l){uiState.readingId=l.id;navigate(isPressReading(l)?'press':'cinema');requestAnimationFrame(()=>document.querySelector('.reading-container')?.scrollIntoView({block:'start'}));}return;}
-  if(d.guildTab){if(!['home','classic','raid','forge','map'].includes(d.guildTab))return;uiState.guildTab=d.guildTab;uiState.atlasReturn=false;uiState.expeditionOpen=false;navigate('game');return;}
+  if(d.guildTab){if(!['home','classic','raid','forge','map','world'].includes(d.guildTab))return;uiState.guildTab=d.guildTab;uiState.atlasReturn=false;uiState.expeditionOpen=false;navigate('game');return;}
   if(d.examPanel){if(!['home','skills','timed','scenarios','output'].includes(d.examPanel))return;uiState.examPanels[uiState.view]=d.examPanel;uiState.scenarioFilter=d.scenarioFilter||'all';delete uiState.scenarioIds[uiState.view];uiState.timedOpen=false;uiState.outputId=null;render();window.scrollTo(0,0);return;}
   if(d.dailyDeck!==undefined){const existing=uiState.lexDeck;if(existing?.id==='daily'&&existing.index<existing.words.length){uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}const next=mixedDailyDeck();if(!next.words.length){showToast('目前沒有新詞或到期詞彙');return;}uiState.lexDeck=next;uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}
 
   if(d.partyConfig!==undefined){uiState.partyReturn={view:uiState.view,tab:uiState.guildTab,mode:uiState.academyMode};uiState.academyMode='cast';uiState.learningGame=null;navigate('grammar');return;}
   if(d.partyBack!==undefined){const prev=uiState.partyReturn;uiState.partyReturn=null;uiState.academyMode=prev?.view==='grammar'?prev.mode:'home';if(prev?.view==='game')uiState.guildTab=prev.tab;navigate(prev?.view||'grammar');return;}
-  if(d.travelWorld){if(uiState.view==='game'&&uiState.guildTab==='map')uiState.atlasReturn=true;if(!travelWorld(d.travelWorld,d.travelPlace||'')){showToast('地點未能保存');return;}uiState.academyMode='world';uiState.learningGame=null;navigate('grammar');return;}
-  if(d.worldAnswer!==undefined){if(uiState.view!=='grammar'||uiState.academyMode!=='world')return;const r=visitAnswer(d.worldPlace,Number(d.worldAnswer));if(r!==true)showToast(r?'地點已保存，但作答紀錄保存失敗':'作答未能保存');render();return;}
+  if(d.travelWorld){if(uiState.view==='game'&&uiState.guildTab==='map')uiState.atlasReturn=true;if(!travelWorld(d.travelWorld,d.travelPlace||'')){showToast('地點未能保存');return;}uiState.guildTab='world';uiState.expeditionOpen=false;uiState.learningGame=null;navigate('game');return;}
+  if(d.worldAnswer!==undefined){if(!((uiState.view==='game'&&uiState.guildTab==='world')||(uiState.view==='grammar'&&uiState.academyMode==='world')))return;const r=visitAnswer(d.worldPlace,Number(d.worldAnswer));if(r!==true)showToast(r?'地點已保存，但作答紀錄保存失敗':'作答未能保存');render();return;}
   if(d.companionSupport){if(uiState.view!=='game'||!uiState.expeditionOpen)return;if(!useCompanion(d.companionSupport))showToast('本場已用過、尚未完成一回合或效果無法疊加');render();return;}
   if(d.gearCraft){if(uiState.view!=='game'||uiState.expeditionOpen)return;showToast(craftGear(d.gearCraft)?'合成成功，已裝備':'材料不足、已擁有或存檔失敗');render();return;}
   if(d.gearEquip){if(uiState.view!=='game'||uiState.expeditionOpen)return;showToast(equipGear(d.gearEquip)?'裝備已更新':'裝備更新失敗');render();return;}
@@ -592,8 +603,8 @@ document.addEventListener('click', async e => {
   }
   if(['toeic','listening','recall','british','ielts','toefl'].includes(uiState.view)){
     const s=uiState.skillSessions[uiState.view],q=s?.items[s.index];
-    if(d.skillExit!==undefined){if(s&&s.index<s.items.length&&!window.confirm('退出本輪？已提交的作答仍保留。'))return;stopSpeaking();delete uiState.skillSessions[uiState.view];render();return;}
-    if(d.skillPlay!==undefined&&q){const settings=store.getProgress().settings;const res=await speakText(q.transcript||q.expected,{accent:getAccent(),rate:s.audioRate||settings.speechRate,hidden:true,onStarted:()=>{if(uiState.skillSessions[uiState.view]===s&&s.items[s.index]===q){s.plays++;const label=$('skillPlays');if(label)label.textContent='本題成功開始播放：'+s.plays+' 次';}}});if(!res.ok)showToast(res.error);return;}
+    if(d.skillExit!==undefined){stopSpeaking();delete uiState.skillSessions[uiState.view];showToast('已結束本輪（已提交的作答已保留）');render();return;}
+    if(d.skillPlay!==undefined&&q){const settings=store.getProgress().settings;const res=await speakText(q.transcript||q.expected,{accent:getAccent(),rate:s.audioRate||settings.speechRate,hidden:true,onStarted:()=>{if(uiState.skillSessions[uiState.view]===s&&s.items[s.index]===q){s.plays++;const label=$('skillPlays');if(label)label.textContent='本題已播放：'+s.plays+' 次';}}});if(!res.ok)showToast(res.error);return;}
     if(d.skillHint!==undefined&&q&&!s.result&&q.kind==='recall'){s.draft=$('skillInput')?.value||'';s.hint=true;render();return;}
     if((d.skillChoice!==undefined||d.skillSubmit!==undefined)&&q){
       const input=d.skillChoice!==undefined?Number(d.skillChoice):$('skillInput')?.value||'';
