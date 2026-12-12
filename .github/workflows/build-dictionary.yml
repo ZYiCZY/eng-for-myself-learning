@@ -1,0 +1,32 @@
+name: Build bundled dictionary
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-dictionary.py'
+      - '.github/workflows/build-dictionary.yml'
+permissions:
+  contents: write
+concurrency:
+  group: ecu-bundled-dictionary
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install opencc-python-reimplemented==0.1.7
+      - run: python scripts/build-dictionary.py
+      - name: Commit generated dictionary
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dict/generated
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Generate bundled Traditional Chinese dictionary'
+          git pull --rebase origin main
+          git push origin HEAD:main
