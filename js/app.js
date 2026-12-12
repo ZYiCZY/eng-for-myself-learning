@@ -1,4 +1,4 @@
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-life2';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-life3';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-life2';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-human3';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-v61';
@@ -71,7 +71,7 @@ import {
 const store = createStore();
 
 const uiState = {
-  view: 'home',islandMode:'map',islandChat:'',readingId:null,readingSearch:'',lastEnroll:null,
+  view: 'home',islandMode:'map',islandChat:'',islandClock:null,islandStep:15,readingId:null,readingSearch:'',lastEnroll:null,
   lessonTrack: 'all',
   lessonTopic: 'all',
   highlight: true,
@@ -263,7 +263,7 @@ function enterPage(view){
  // Explicit menu selection returns to that area's lobby, not a stale exercise.
  // In-memory sessions and persistent attempts remain available from resume controls.
  if(view==='cinema'||view==='press'){uiState.readingId=null;uiState.readingSearch='';}
- if(view==='home'){uiState.islandMode='map';uiState.islandChat='';}
+ if(view==='home'){uiState.islandMode='map';uiState.islandChat='';uiState.islandClock=null;}
  if(view==='grammar'){uiState.academyMode='home';uiState.learningGame=null;}
  if(view==='vocab'){uiState.lexMode='home';uiState.learningGame=null;}
  if(view==='listening'&&uiState.skillSessions.listening?.finishedAt)delete uiState.skillSessions.listening;if(view==='game'){uiState.guildTab='map';uiState.expeditionOpen=false;uiState.atlasReturn=false;}
@@ -348,7 +348,7 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V6.2 English Island · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V6.3 Island Life · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
@@ -412,9 +412,11 @@ document.addEventListener('click', async e => {
   }
 
   const d = btn.dataset;
+  if(d.islandClock){if(uiState.view!=='home')return;const act=d.islandClock;if(act==='open'||act==='sleep'){uiState.islandClock=act;uiState.islandStep=15;}else if(act==='cancel'){uiState.islandClock=null;}else if(act==='commit'&&uiState.islandClock){const before=islandState(),r=islandAction(uiState.islandClock==='sleep'?'sleep':'time',String(uiState.islandStep));if(!r){showToast('時間未變更');return;}uiState.islandClock=null;if(islandState().day!==before.day)uiState.islandChat='';showToast(r.message);}const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));return;}
+  if(d.islandStep!==undefined){if(uiState.view==='home'&&uiState.islandClock==='open'&&[15,30,60].includes(Number(d.islandStep))){uiState.islandStep=Number(d.islandStep);const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));}return;}
   if(d.islandMode){uiState.islandMode=d.islandMode;uiState.islandChat='';if(uiState.view!=='home')navigate('home');else{render();window.scrollTo(0,0);}return;}
   if(d.islandChat!==undefined){uiState.islandChat=d.islandChat;if(d.islandChat&&d.islandChat!=='group')islandAction('read',d.islandChat);render();return;}
-  if(d.islandAction){if(uiState.view!=='home')return;const r=islandAction(d.islandAction,d.islandValue||'');if(!r){showToast('操作尚未完成或已完成');return;}if(r.message)showToast(r.message);if(d.islandAction==='go')uiState.islandMode='map';if(['time','sleep'].includes(d.islandAction))uiState.islandChat='';const y=window.scrollY;render();if(d.islandAction==='go')requestAnimationFrame(()=>document.querySelector('.island-map')?.nextElementSibling?.scrollIntoView({block:'start'}));else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
+  if(d.islandAction){if(uiState.view!=='home')return;if(['time','sleep'].includes(d.islandAction))return;const r=islandAction(d.islandAction,d.islandValue||'');if(!r){showToast('操作尚未完成或已完成');return;}if(r.message)showToast(r.message);if(d.islandAction==='go')uiState.islandMode='map';if(d.islandAction==='undo-time'){uiState.islandClock=null;uiState.islandChat='';}const y=window.scrollY;render();if(d.islandAction==='go')requestAnimationFrame(()=>document.querySelector('.island-map')?.nextElementSibling?.scrollIntoView({block:'start'}));else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.islandWord){const w=islandWord(d.islandWord);if(!w)return;const key=normalizeWordKey(w.word),existing=store.getMasterVocabulary().find(x=>x.key===key);if(existing){if(!store.getWordState(key).seen){store.markWordSeen(key);uiState.lastEnroll={key,seenAt:store.getWordState(key).seenAt};showToast('已加入記憶寶庫');}openWordModal(key);if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}const r=store.addNovelWord(w);if(r.ok&&store.isStorageOK){showToast('已加入詞庫及記憶寶庫');openWordModal(key);}else showToast('詞彙儲存失敗');return;}
   if(d.enrollWord){const key=normalizeWordKey(d.enrollWord),before=store.getWordState(key);if(!before.seen){store.markWordSeen(key);const now=store.getWordState(key);if(store.isStorageOK&&now.seen){uiState.lastEnroll={key,seenAt:now.seenAt};showToast('已加入 Memory Vault · 可在查詞視窗復原');}}refreshModalIfOpen();render();if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}
   if(d.undoWord){const key=normalizeWordKey(d.undoWord),prev=uiState.lastEnroll;if(prev?.key===key&&store.undoNewWord(key,prev.seenAt)){uiState.lastEnroll=null;showToast('已復原剛才加入');refreshModalIfOpen();render();}else showToast('已有新複習紀錄或無法復原');return;}
