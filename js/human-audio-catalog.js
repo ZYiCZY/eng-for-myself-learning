@@ -2,7 +2,7 @@
 const licenses={pd:['Public domain (author release)','https://commons.wikimedia.org/wiki/Template:PD-self'],cc0:['CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/'],by:['CC BY 3.0 US','https://creativecommons.org/licenses/by/3.0/us/'],sa:['CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/']};
 function commons(id,text,accent,file,hash,speaker,credit,lic,kind='word',ipa='',extra={}){
  const name=encodeURIComponent(file),dir=hash[0]+'/'+hash+'/'+name;
- return {id,text,accent,speaker,credit,license:licenses[lic][0],licenseUrl:licenses[lic][1],source:'Wikimedia Commons',sourceUrl:'https://commons.wikimedia.org/wiki/File:'+name,url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/'+dir+'/'+name+'.mp3',fallback:'https://upload.wikimedia.org/wikipedia/commons/'+dir,kind,ipa,pos:'',sense:'',human:true,status:'source-reviewed',...extra};
+ return {id,text,accent,speaker,credit,license:licenses[lic][0],licenseUrl:licenses[lic][1],mirror:'./assets/human-audio/'+id+'.mp3',rawMirror:'https://raw.githubusercontent.com/ZYiCZY/eng-for-myself-learning/main/assets/human-audio/'+id+'.mp3',source:'Wikimedia Commons',sourceUrl:'https://commons.wikimedia.org/wiki/File:'+name,url:'https://upload.wikimedia.org/wikipedia/commons/transcoded/'+dir+'/'+name+'.mp3',fallback:'https://upload.wikimedia.org/wikipedia/commons/'+dir,kind,ipa,pos:'',sense:'',human:true,status:'source-reviewed',...extra};
 }
 const judith='Judith Franck (London, England)',shtooka='Association Shtooka; Judith Franck',dv='Dvortygirl';
 export const HUMAN_AUDIO=[
