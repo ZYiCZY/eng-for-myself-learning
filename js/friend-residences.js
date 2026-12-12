@@ -14,7 +14,7 @@ export const FRIEND_GIFTS = [
   { id: 'cat', zh: '毛線貓咪靠墊', en: 'Cosy Cat Cushion', cost: 30, sprite: 'cat', pos: [30, 82] }
 ];
 
-const room = (id, zh, en, desc, tint = '') => ({ id, zh, en, desc, tint });
+const room = (id, zh, en, desc, artwork = '') => ({ id, zh, en, desc, artwork });
 const spot = (id, label, x, y, title, line, zh, reply, replyZh, learnNote, accent = 'en-GB', dramatic = false) => ({
   id, label, x, y, title, line, zh, reply, replyZh, learnNote, accent, dramatic
 });
@@ -35,10 +35,10 @@ export const RESIDENCES = {
     },
     rooms: [
       room('salon', '古典客廳', 'Classical Drawing Room', '深墨綠護牆板、銀灰石壁爐與整齊的胡桃木茶几，窗外是薄霧英式花園。'),
-      room('study', '私人書房', 'Private Study', '古老藏書與整齊排列的信件，桌面一塵不染。', 'brightness(.93) contrast(1.05)'),
-      room('bedroom', '臥室', 'Bedroom', '銀灰與象牙白寢具，克制而安靜的私人空間。', 'brightness(.95) saturate(.88)'),
-      room('conservatory', '玻璃花房', 'Glass Conservatory', '玻璃穹頂下養著耐寒植物，能聽見細雨打在玻璃上的聲音。', 'hue-rotate(-8deg) brightness(1.04)'),
-      room('terrace', '戶外露台', 'Stone Terrace', '可遠眺莊園草坪與夜空星象的石造露台。', 'brightness(.90) saturate(.92)')
+      room('study', '私人書房', 'Private Study', '古老藏書與整齊排列的信件，桌面一塵不染。', 'draco-study'),
+      room('bedroom', '臥室', 'Bedroom', '銀灰與象牙白寢具，克制而安靜的私人空間。', 'draco-bedroom'),
+      room('conservatory', '玻璃花房', 'Glass Conservatory', '玻璃穹頂下養著耐寒植物，能聽見細雨打在玻璃上的聲音。', 'draco-conservatory'),
+      room('terrace', '戶外露台', 'Stone Terrace', '可遠眺莊園草坪與夜空星象的石造露台。', 'draco-terrace')
     ],
     objects: [
       spot('starchart', '🔭 天文星圖', 37, 36, '古老黃銅天文星圖',
@@ -82,10 +82,10 @@ export const RESIDENCES = {
     },
     rooms: [
       room('hearth', '壁爐客廳', 'Hearth Living Room', '燃著暖火的石砌壁爐、鋪著格紋毛毯的老沙發與窗台打盹的貓。'),
-      room('kitchen', '鄉村廚房', 'Country Kitchen', '木質流理台飄著燉湯與烤吐司香氣，隨時能一起煮飯。', 'brightness(1.04) saturate(1.06)'),
-      room('cinema-lounge', '電影休息室', 'Film Lounge', '堆滿經典電影收藏與抱枕的小放映角，最受歡迎的電影夜基地。', 'brightness(.88) contrast(1.06)'),
-      room('bedroom', '臥室', 'Bedroom', '溫暖原木與森林綠被單，窗外看得見小花園。', 'brightness(.96)'),
-      room('garden', '小花園', 'Cottage Garden', '種著迷迭香與野花的英式小後院。', 'hue-rotate(-10deg) brightness(1.05)')
+      room('kitchen', '鄉村廚房', 'Country Kitchen', '木質流理台飄著燉湯與烤吐司香氣，隨時能一起煮飯。', 'harry-kitchen'),
+      room('cinema-lounge', '電影休息室', 'Film Lounge', '堆滿經典電影收藏與抱枕的小放映角，最受歡迎的電影夜基地。', 'harry-cinema-lounge'),
+      room('bedroom', '臥室', 'Bedroom', '溫暖原木與森林綠被單，窗外看得見小花園。', 'harry-bedroom'),
+      room('garden', '小花園', 'Cottage Garden', '種著迷迭香與野花的英式小後院。', 'harry-garden')
     ],
     objects: [
       spot('hearth-photos', '🖼️ 壁爐與朋友合照', 20, 42, '壁爐架上的朋友合照',
@@ -129,9 +129,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('living', '熱鬧客廳', 'Lively Living Room', '擺著巫師棋盤、零食碗、海報和寫滿字條的軟木留言板。'),
-      room('kitchen', '家庭廚房', 'Family Kitchen', '永遠有熱茶、果醬吐司和剛烤好的派。', 'brightness(1.03) saturate(1.08)'),
-      room('bedroom', '臥室', 'Bedroom', '貼著魁地奇海報、微微凌亂卻很親切的房間。', 'brightness(.95)'),
-      room('yard', '後院草坪', 'Back Garden', '適合午後聊八卦與多人聚會的陽光草地。', 'hue-rotate(-8deg) brightness(1.05)')
+      room('kitchen', '家庭廚房', 'Family Kitchen', '永遠有熱茶、果醬吐司和剛烤好的派。', 'ron-kitchen'),
+      room('bedroom', '臥室', 'Bedroom', '貼著魁地奇海報、微微凌亂卻很親切的房間。', 'ron-bedroom'),
+      room('yard', '後院草坪', 'Back Garden', '適合午後聊八卦與多人聚會的陽光草地。', 'ron-yard')
     ],
     objects: [
       spot('wizard-chess', '♟️ 巫師棋與零食', 26, 75, '棋局進行中的巫師棋桌',
@@ -169,9 +169,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('library', '私人圖書室', 'Private Library', '頂天橡木書架與滑梯，滿載英文小說、期刊與分類研究資料。'),
-      room('study', '書房', 'Writing Study', '寬敞橡木書桌、羽毛筆、報紙剪報與手寫文法筆記。', 'brightness(.97) contrast(1.04)'),
-      room('tearoom', '陽光茶室', 'Sunlit Tea Nook', '拱形窗邊酒紅坐墊與骨瓷茶具，最適合邊喝茶邊討論文章。', 'brightness(1.05) saturate(1.05)'),
-      room('bedroom', '臥室', 'Bedroom', '象牙白與鼠尾草綠交織的清爽臥室。', 'brightness(.96)')
+      room('study', '書房', 'Writing Study', '寬敞橡木書桌、羽毛筆、報紙剪報與手寫文法筆記。', 'hermione-writing-study'),
+      room('tearoom', '陽光茶室', 'Sunlit Tea Nook', '拱形窗邊酒紅坐墊與骨瓷茶具，最適合邊喝茶邊討論文章。', 'hermione-tearoom'),
+      room('bedroom', '臥室', 'Bedroom', '象牙白與鼠尾草綠交織的清爽臥室。', 'hermione-bedroom')
     ],
     objects: [
       spot('tall-shelves', '📚 高聳書架與英文小說', 38, 36, '分類整齊的高聳書架',
@@ -209,10 +209,10 @@ export const RESIDENCES = {
     },
     rooms: [
       room('sea-living', '海景客廳', 'Ocean-View Living Room', '法式落地窗直接通往海景露台與沙灘小徑，滿室清爽海風。'),
-      room('kitchen', '開放式廚房', 'Open Coastal Kitchen', '淺色漂流木中島，專門研發各種藍色鬆餅與海鹽點心。', 'brightness(1.04) saturate(1.06)'),
-      room('terrace', '海景露台', 'Sea-View Terrace', '木質甲板與躺椅，聽著海浪聲最容易放鬆。', 'brightness(1.06) hue-rotate(-5deg)'),
-      room('bedroom', '臥室', 'Coastal Bedroom', '白亞麻窗簾隨海風輕飄，窗台放著貝殼與海玻璃。', 'brightness(.96)'),
-      room('beach-path', '通往海灘的小徑', 'Path to the Beach', '穿過沙丘與海草就能踩進溫涼海水的小路。', 'brightness(1.07) saturate(1.1)')
+      room('kitchen', '開放式廚房', 'Open Coastal Kitchen', '淺色漂流木中島，專門研發各種藍色鬆餅與海鹽點心。', 'percy-kitchen'),
+      room('terrace', '海景露台', 'Sea-View Terrace', '木質甲板與躺椅，聽著海浪聲最容易放鬆。', 'percy-terrace'),
+      room('bedroom', '臥室', 'Coastal Bedroom', '白亞麻窗簾隨海風輕飄，窗台放著貝殼與海玻璃。', 'percy-bedroom'),
+      room('beach-path', '通往海灘的小徑', 'Path to the Beach', '穿過沙丘與海草就能踩進溫涼海水的小路。', 'percy-beach-path')
     ],
     objects: [
       spot('sea-glass', '🐚 窗台海玻璃與貝殼', 26, 48, '裝滿海玻璃的透明玻璃罐',
@@ -250,9 +250,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('studio', '建築工作區', 'Drafting Loft', '古典凹槽壁柱、天窗採光、大型繪圖桌與微縮希臘神殿模型。'),
-      room('living', '客廳角落', 'Reading Corner', '深藍單人扶手椅與希臘神話藏書架。', 'brightness(.97)'),
-      room('archive', '地圖與策略角', 'Strategy Corner', '釘著路線圖、建築比例尺與冒險筆記。', 'contrast(1.05)'),
-      room('bedroom', '臥室', 'Loft Bedroom', '石灰白與淡金點綴的俐落臥室。', 'brightness(.95)')
+      room('living', '客廳角落', 'Reading Corner', '深藍單人扶手椅與希臘神話藏書架。', 'annabeth-living'),
+      room('archive', '地圖與策略角', 'Strategy Corner', '釘著路線圖、建築比例尺與冒險筆記。', 'annabeth-archive'),
+      room('bedroom', '臥室', 'Loft Bedroom', '石灰白與淡金點綴的俐落臥室。', 'annabeth-bedroom')
     ],
     objects: [
       spot('drafting-table', '📐 大型工作桌與平面圖', 38, 72, '手繪平面圖與建築模型',
@@ -284,10 +284,10 @@ export const RESIDENCES = {
     },
     rooms: [
       room('living', '暖燈客廳', 'Amber Living Room', '森林綠護牆板、復古世界地圖、舊皮箱與溫暖壁爐。'),
-      room('map-room', '地圖與收藏室', 'Map & Keepsake Room', '貼滿各地明信片、裝備收藏與朋友信件的專屬空間。', 'contrast(1.05) brightness(.95)'),
-      room('kitchen', '廚房', 'Quiet Kitchen', '木質餐桌與溫熱茶壺，讓人卸下防備的角落。', 'brightness(1.02)'),
-      room('bedroom', '臥室', 'Bedroom', '深木色與暖灰織品，安穩而有歸屬感。', 'brightness(.92)'),
-      room('night-terrace', '夜間露台', 'Evening Terrace', '望向松林與暮色的木造露台，最適合深夜談心。', 'brightness(.84) hue-rotate(8deg)')
+      room('map-room', '地圖與收藏室', 'Map & Keepsake Room', '貼滿各地明信片、裝備收藏與朋友信件的專屬空間。', 'luke-map-room'),
+      room('kitchen', '廚房', 'Quiet Kitchen', '木質餐桌與溫熱茶壺，讓人卸下防備的角落。', 'luke-kitchen'),
+      room('bedroom', '臥室', 'Bedroom', '深木色與暖灰織品，安穩而有歸屬感。', 'luke-bedroom'),
+      room('night-terrace', '夜間露台', 'Evening Terrace', '望向松林與暮色的木造露台，最適合深夜談心。', 'luke-night-terrace')
     ],
     objects: [
       spot('travel-map', '🗺️ 釘滿明信片的旅行地圖', 32, 32, '旅行地圖與明信片',
@@ -331,9 +331,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('archive', '靜謐書齋', 'The Quiet Archive', '煙灰護牆板、皮革扶手椅、古籍書牆與黑膠唱盤。'),
-      room('reading-alcove', '古籍典藏角', 'Rare Folio Alcove', '珍本古籍與手寫私人筆記，條理井然。', 'brightness(.91) contrast(1.06)'),
-      room('bedroom', '臥室', 'Bedroom', '黑綠與煙灰低飽和色系，極度沉靜。', 'brightness(.90)'),
-      room('courtyard', '霧氣中庭窗景', 'Misty Courtyard', '拱窗外是安靜石板庭院與爬藤。', 'brightness(.95) saturate(.85)')
+      room('reading-alcove', '古籍典藏角', 'Rare Folio Alcove', '珍本古籍與手寫私人筆記，條理井然。', 'theodore-reading-alcove'),
+      room('bedroom', '臥室', 'Bedroom', '黑綠與煙灰低飽和色系，極度沉靜。', 'theodore-bedroom'),
+      room('courtyard', '霧氣中庭窗景', 'Misty Courtyard', '拱窗外是安靜石板庭院與爬藤。', 'theodore-courtyard')
     ],
     objects: [
       spot('leather-chair', '🪑 皮革扶手椅與老檯燈', 35, 62, '古董檯燈與私人筆記',
@@ -365,9 +365,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('golden-salon', '暖金客廳', 'Golden Salon', '與 Theodore 相同的雙生拱窗建築骨架，卻換上橄欖綠、奶油白與金色晨光。'),
-      room('study', '書架與收藏角', 'Porcelain & Folio Corner', '家族古董家具擺得舒展開闊，處處是溫潤瓷器與藏書。', 'brightness(1.03)'),
-      room('bedroom', '臥室', 'Sunlit Bedroom', '溫暖亞麻與蜂蜜橡木色調。', 'brightness(.97)'),
-      room('window-bay', '日光窗台', 'Morning Window Bay', '薄紗窗簾映出柔和光斑。', 'brightness(1.05) saturate(1.06)')
+      room('study', '書架與收藏角', 'Porcelain & Folio Corner', '家族古董家具擺得舒展開闊，處處是溫潤瓷器與藏書。', 'cassian-study'),
+      room('bedroom', '臥室', 'Sunlit Bedroom', '溫暖亞麻與蜂蜜橡木色調。', 'cassian-bedroom'),
+      room('window-bay', '日光窗台', 'Morning Window Bay', '薄紗窗簾映出柔和光斑。', 'cassian-window-bay')
     ],
     objects: [
       spot('camel-chair', '☀️ 暖金日光扶手椅與茶具', 31, 63, '陽光茶角與家族瓷器',
@@ -399,9 +399,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('midnight-salon', '午夜沙龍', 'Midnight Salon', '午夜藍護牆板、銀色燭台、星月拱窗與深色綠植，靜謐而浪漫。'),
-      room('myth-study', '神話古籍室', 'Mythology Archive', '整牆神話古籍、黑曜石標本與古老星圖卷軸。', 'brightness(.92) contrast(1.06)'),
-      room('bedroom', '臥室', 'Nocturnal Bedroom', '深藍絲絨與銀線刺繡，安靜卻不陰冷。', 'brightness(.90)'),
-      room('moon-window', '月光窗景', 'Moonlit Window', '仰望靜謐星空的弧形窗景。', 'hue-rotate(6deg) brightness(.96)')
+      room('myth-study', '神話古籍室', 'Mythology Archive', '整牆神話古籍、黑曜石標本與古老星圖卷軸。', 'lucian-myth-study'),
+      room('bedroom', '臥室', 'Nocturnal Bedroom', '深藍絲絨與銀線刺繡，安靜卻不陰冷。', 'lucian-bedroom'),
+      room('moon-window', '月光窗景', 'Moonlit Window', '仰望靜謐星空的弧形窗景。', 'lucian-moon-window')
     ],
     objects: [
       spot('obsidian-shelf', '🖤 黑曜石與神話古籍', 37, 46, '神話典籍與黑曜石收藏',
@@ -433,9 +433,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('amber-parlour', '琥珀客廳', 'Amber Parlour', '琥珀金日光、暖白護牆板、綠植與溫潤茶香，開朗又成熟。'),
-      room('journal-desk', '觀察筆記書桌', 'Field Journal Desk', '擺滿手繪素描、旅遊筆記與自然標本小收藏。', 'brightness(1.02)'),
-      room('bedroom', '臥室', 'Bedroom', '暖白與胡桃木交織的舒適臥室。', 'brightness(.96)'),
-      room('balcony', '植物陽台', 'Botanical Balcony', '陽光充足的綠植小陽台。', 'hue-rotate(-8deg) brightness(1.05)')
+      room('journal-desk', '觀察筆記書桌', 'Field Journal Desk', '擺滿手繪素描、旅遊筆記與自然標本小收藏。', 'adrian-journal-desk'),
+      room('bedroom', '臥室', 'Bedroom', '暖白與胡桃木交織的舒適臥室。', 'adrian-bedroom'),
+      room('balcony', '植物陽台', 'Botanical Balcony', '陽光充足的綠植小陽台。', 'adrian-balcony')
     ],
     objects: [
       spot('amber-tea', '🫖 陽光茶桌', 52, 68, '午後茶桌與田野筆記',
@@ -467,9 +467,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('workshop', '共享客廳與實驗室', 'Shared Living Workshop', '雙胞胎共用的熱鬧創意客廳：惡作劇商品、點心、唱片與奇怪包裹！'),
-      room('fred-room', 'Fred 的私人房間', "Fred's Private Room", '貼滿鬼點子藍圖與大膽配色的 Fred 專屬房間。', 'saturate(1.12) brightness(1.02)'),
-      room('george-room', 'George 的私人房間', "George's Private Room", '稍微整齊一點、藏著精密零件與帳本的 George 房間。', 'hue-rotate(-10deg) brightness(.98)'),
-      room('loft', '秘密包裹閣樓', 'Parcel Loft', '堆滿待測新奇商品與實驗筆記的閣樓。', 'brightness(.92) contrast(1.06)')
+      room('fred-room', 'Fred 的私人房間', "Fred's Private Room", '貼滿鬼點子藍圖與大膽配色的 Fred 專屬房間。', 'fred-fred-room'),
+      room('george-room', 'George 的私人房間', "George's Private Room", '稍微整齊一點、藏著精密零件與帳本的 George 房間。', 'fred-george-room'),
+      room('loft', '秘密包裹閣樓', 'Parcel Loft', '堆滿待測新奇商品與實驗筆記的閣樓。', 'fred-loft')
     ],
     objects: [
       spot('mischief-gadgets', '🎁 惡作劇商品與雙關遊戲', 68, 72, '未完成發明與搞笑包裹',
@@ -501,9 +501,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('workshop', '共享客廳與實驗室', 'Shared Living Workshop', '雙胞胎共用的熱鬧客廳，George 負責把危險包裹貼上清楚標籤。'),
-      room('george-room', 'George 的私人房間', "George's Private Room", '比 Fred 整齊半個檔次，桌上攤開改良設計圖與熱茶。', 'hue-rotate(-10deg) brightness(.98)'),
-      room('fred-room', 'Fred 的私人房間', "Fred's Private Room", '永遠充滿驚喜（與驚嚇）的兄弟房。', 'saturate(1.12) brightness(1.02)'),
-      room('loft', '實驗筆記室', 'Invention Notes', '記滿兩人成功與失敗紀錄的厚厚筆記本。', 'brightness(.93)')
+      room('george-room', 'George 的私人房間', "George's Private Room", '比 Fred 整齊半個檔次，桌上攤開改良設計圖與熱茶。', 'fred-george-room'),
+      room('fred-room', 'Fred 的私人房間', "Fred's Private Room", '永遠充滿驚喜（與驚嚇）的兄弟房。', 'fred-fred-room'),
+      room('loft', '實驗筆記室', 'Invention Notes', '記滿兩人成功與失敗紀錄的厚厚筆記本。', 'george-loft')
     ],
     objects: [
       spot('george-notes', '📓 實驗筆記與雙關命名', 24, 38, '雙胞胎研發筆記',
@@ -535,9 +535,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('lodge', '主客廳與壁爐', 'Main Lodge', '深紅與古銅色調，兼顧訓練架、戰利品與超舒服的沙發暖爐。'),
-      room('gear-corner', '裝備與戰利品區', 'Gear & Trophy Wall', '擦得發亮的裝備、冒險紀錄與朋友送的禮物。', 'contrast(1.06) brightness(.94)'),
-      room('private-den', '私人休息室', 'Private Den', '出乎意料舒適安靜的私人閱讀與休息角。', 'brightness(.96) saturate(.92)'),
-      room('porch', '木屋露台', 'Timber Porch', '吹晚風舒緩筋骨的木造露台。', 'brightness(.90)')
+      room('gear-corner', '裝備與戰利品區', 'Gear & Trophy Wall', '擦得發亮的裝備、冒險紀錄與朋友送的禮物。', 'clarisse-gear-corner'),
+      room('private-den', '私人休息室', 'Private Den', '出乎意料舒適安靜的私人閱讀與休息角。', 'clarisse-private-den'),
+      room('porch', '木屋露台', 'Timber Porch', '吹晚風舒緩筋骨的木造露台。', 'clarisse-porch')
     ],
     objects: [
       spot('trophies', '🛡️ 戰利品與冒險紀錄', 26, 36, '壁爐上的戰利品與冒險紀錄',
@@ -569,9 +569,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('pavilion', '晴空客廳', 'Sky Pavilion', '天空藍、象牙白與淡金色柱廊，明亮開闊而令人心靜。'),
-      room('roman-study', '羅馬書房', 'Classical Study', '羅馬神話典籍、舊營地紀念品與路線地圖。', 'contrast(1.04)'),
-      room('sky-window', '天空觀景窗', 'Sky Window Alcove', '視野最好的高拱窗，陽光灑滿整片橡木地板。', 'brightness(1.06)'),
-      room('bedroom', '臥室', 'Bedroom', '清爽整齊的藍白臥室。', 'brightness(.96)')
+      room('roman-study', '羅馬書房', 'Classical Study', '羅馬神話典籍、舊營地紀念品與路線地圖。', 'jason-roman-study'),
+      room('sky-window', '天空觀景窗', 'Sky Window Alcove', '視野最好的高拱窗，陽光灑滿整片橡木地板。', 'jason-sky-window'),
+      room('bedroom', '臥室', 'Bedroom', '清爽整齊的藍白臥室。', 'jason-bedroom')
     ],
     objects: [
       spot('sky-view', '☁️ 天空觀景窗與地圖', 68, 42, '高拱天空窗與行前地圖',
@@ -603,10 +603,10 @@ export const RESIDENCES = {
     },
     rooms: [
       room('drawing', '正式客廳', 'Formal Drawing Room', '深綠護牆板、胡桃木古董家具、英式銀茶具與古典鋼琴。'),
-      room('study', '私人書房', 'Estate Study', '整齊歸檔的商業文件與莊園管理紀錄。', 'brightness(.93) contrast(1.06)'),
-      room('dining', '莊園餐廳', 'Formal Dining Room', '可舉行多人正式晚餐與英式社交對談的典雅長桌。', 'hue-rotate(-6deg) brightness(.96)'),
-      room('boardroom', '會議室', 'Estate Meeting Room', '談判與審閱契約的嚴謹空間。', 'saturate(.88) contrast(1.06)'),
-      room('garden', '莊園花園', 'Estate Grounds', '清晨散步與午後對談的英式庭園。', 'brightness(1.05) hue-rotate(-8deg)')
+      room('study', '私人書房', 'Estate Study', '整齊歸檔的商業文件與莊園管理紀錄。', 'eddie-study'),
+      room('dining', '莊園餐廳', 'Formal Dining Room', '可舉行多人正式晚餐與英式社交對談的典雅長桌。', 'eddie-dining'),
+      room('boardroom', '會議室', 'Estate Meeting Room', '談判與審閱契約的嚴謹空間。', 'eddie-boardroom'),
+      room('garden', '莊園花園', 'Estate Grounds', '清晨散步與午後對談的英式庭園。', 'eddie-garden')
     ],
     objects: [
       spot('estate-tea', '🫖 莊園正式茶桌與餐廳', 50, 68, '英式茶具與正式晚宴籌備',
@@ -639,9 +639,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('disaster-salon', '華麗災難客廳', 'The Beautiful Disaster Salon', '昂貴家具配上歪斜畫框、隨手丟的外套與神秘帳單——幫他整理後真的會變整齊！'),
-      room('chaos-study', '帳單與奇異收藏室', 'Questionable Acquisitions Room', '塞滿「絕佳投資」與沒拆封收據的書房。', 'contrast(1.06) brightness(.95)'),
-      room('bedroom', '豪宅臥室', 'Master Bedroom', '天鵝絨床單與散落的高級襯衫。', 'brightness(.94)'),
-      room('terrace', '露台', 'Mansion Terrace', 'Freddy 躲著不接 Eddie 電話的專用露台。', 'brightness(1.02)')
+      room('chaos-study', '帳單與奇異收藏室', 'Questionable Acquisitions Room', '塞滿「絕佳投資」與沒拆封收據的書房。', 'freddy-chaos-study'),
+      room('bedroom', '豪宅臥室', 'Master Bedroom', '天鵝絨床單與散落的高級襯衫。', 'freddy-bedroom'),
+      room('terrace', '露台', 'Mansion Terrace', 'Freddy 躲著不接 Eddie 電話的專用露台。', 'freddy-terrace')
     ],
     objects: [
       spot('mystery-bills', '📜 桌上的神秘帳單', 51, 74, '不知從哪冒出來的帳單與餅乾罐收據',
@@ -673,9 +673,9 @@ export const RESIDENCES = {
     },
     rooms: [
       room('office-salon', '私人辦公與客廳', 'Private Office & Salon', '深藍護牆板、黃銅檯燈、整齊工作文件與俐落現代英式品味。'),
-      room('coffee-bar', '咖啡吧角', 'Espresso Bar', '講究的義式咖啡器具與骨瓷杯。', 'brightness(1.03)'),
-      room('law-shelf', '商業與法律書牆', 'Commercial & Legal Library', '精裝商法、談判案例與外刊專題。', 'contrast(1.06) brightness(.95)'),
-      room('bedroom', '臥室', 'Bedroom', '炭灰與奶油白極簡優雅空間。', 'brightness(.94)')
+      room('coffee-bar', '咖啡吧角', 'Espresso Bar', '講究的義式咖啡器具與骨瓷杯。', 'susie-coffee-bar'),
+      room('law-shelf', '商業與法律書牆', 'Commercial & Legal Library', '精裝商法、談判案例與外刊專題。', 'susie-law-shelf'),
+      room('bedroom', '臥室', 'Bedroom', '炭灰與奶油白極簡優雅空間。', 'susie-bedroom')
     ],
     objects: [
       spot('legal-files', '💼 整齊的工作文件與契約', 46, 66, '法律與談判草案',
@@ -707,8 +707,8 @@ export const RESIDENCES = {
     },
     rooms: [
       room('velvet-salon', '絲絨客廳', 'Velvet Parlour', '古典穿衣鏡、絲絨沙發、精選大衣與精緻茶點。'),
-      room('wardrobe', '穿搭間', 'Dressing Room', '陳列著當季剪裁大衣與絲巾配件。', 'brightness(1.03) saturate(1.05)'),
-      room('bedroom', '臥室', 'Bedroom', '香檳色與梅子絲絨交織的典雅臥室。', 'brightness(.95)')
+      room('wardrobe', '穿搭間', 'Dressing Room', '陳列著當季剪裁大衣與絲巾配件。', 'pansy-wardrobe'),
+      room('bedroom', '臥室', 'Bedroom', '香檳色與梅子絲絨交織的典雅臥室。', 'pansy-bedroom')
     ],
     objects: [
       spot('velvet-mirror', '🪞 古董穿衣鏡與穿搭', 22, 48, '倫敦穿搭品味與詞彙',
@@ -740,8 +740,8 @@ export const RESIDENCES = {
     },
     rooms: [
       room('harbour-study', '港灣書房', 'Harbour Study', '霧藍色護牆板、靠窗書桌、整牆檔案與港灣海景。'),
-      room('living', '客廳', 'Quiet Lounge', '沉靜低調的休息區，聽得見遠方海鷗聲。', 'brightness(.96)'),
-      room('bedroom', '臥室', 'Bedroom', '石板藍與原木色調的簡潔臥室。', 'brightness(.92)')
+      room('living', '客廳', 'Quiet Lounge', '沉靜低調的休息區，聽得見遠方海鷗聲。', 'riven-living'),
+      room('bedroom', '臥室', 'Bedroom', '石板藍與原木色調的簡潔臥室。', 'riven-bedroom')
     ],
     objects: [
       spot('harbour-desk', '📑 港灣調查檔案桌', 28, 66, '線索整理與冷靜推理',
@@ -818,7 +818,9 @@ export function renderFriendResidence(name, s, P, npc, avatar, translation, btn,
   const activeRoom = res.rooms.find(r => r.id === activeRoomId) || res.rooms[0];
   const timeClass = ['room-time-morning', 'room-time-afternoon', 'room-time-evening'][s.slot] || 'room-time-morning';
   const timeLabel = ['☀️ 早晨窗光', '🌤 午後暖光', '🌙 夜色燈火'][s.slot] || '☀️ 日間窗光';
-  const baseImg = (name === 'Freddy' && s.freddyClean && res.tidyImg) ? res.tidyImg : res.img;
+  const baseImg = activeRoom.artwork
+    ? './assets/rooms/friends/' + activeRoom.artwork + '.webp'
+    : (name === 'Freddy' && s.freddyClean && res.tidyImg ? res.tidyImg : res.img);
   const visits = Number(s.friendVisits?.[name] || 0);
   const gifts = Array.isArray(s.friendGifts?.[name]) ? s.friendGifts[name] : [];
   const activeEventKey = s.friendActiveSpot?.[name] || '';
@@ -901,7 +903,7 @@ export function renderFriendResidence(name, s, P, npc, avatar, translation, btn,
     + '</div>'
     + '<div class="room-switcher"><small class="muted">🚪 切換房間（' + esc(activeRoom.zh) + ' · ' + esc(activeRoom.en) + '）：' + esc(activeRoom.desc) + '</small><div class="room-switcher-tabs">' + roomTabs + '</div></div>'
     + '<div class="room-stage ' + timeClass + '">'
-    + '<img class="room-stage-img" src="' + esc(baseImg) + '" alt="' + esc(res.name) + '" style="' + (activeRoom.tint ? 'filter:' + activeRoom.tint : '') + '" loading="eager" decoding="async">'
+    + '<img class="room-stage-img" src="' + esc(baseImg) + '" alt="' + esc(res.zh + ' · ' + activeRoom.zh) + '" loading="eager" decoding="async">'
     + '<div class="room-stage-veil"></div>'
     + '<div class="room-topbar"><span class="room-pill">' + timeLabel + ' · ' + clockText(s.minute) + '</span><span class="room-pill">🏠 ' + esc(res.name) + ' · ' + esc(activeRoom.zh) + '</span></div>'
     + giftSprites
