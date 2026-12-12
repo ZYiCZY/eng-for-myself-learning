@@ -1,7 +1,8 @@
-import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-v60a';
-import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v59';
-import {renderCast,saveCast,decorateAcademy} from './academy-cast.js?v=20261212-v59';
-import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear} from './expedition.js?v=20261212-v60';
+import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-v61';
+import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-v61';
+import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v61';
+import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261212-v61';
+import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear} from './expedition.js?v=20261212-v61';
 import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261212-v55';
 import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v59';
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v55';
@@ -43,7 +44,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261212-v60';
+} from './extra-views.js?v=20261212-v61';
 import {
   deleteBook,
   getDictCacheCount,
@@ -61,8 +62,8 @@ import {
   resolveBattleTurn,
   useBattleHint,
   relicAction,
-  updateHero, campaignProgress, loadGameProfile
-} from './game.js?v=20261212-academy2';
+  updateHero, campaignProgress, loadGameProfile, MONSTERS
+} from './game.js?v=20261212-v61';
 
 const store = createStore();
 
@@ -72,7 +73,7 @@ const uiState = {
   lessonTopic: 'all',
   highlight: true,
   showSummary: false,
-  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,storyIds:{},scenarioIds:{},adaptiveOpen:false,vnIds:{},homeExpanded:false,expeditionOpen:false,timedOpen:false,guildTab:'home',examPanels:{},returnScroll:0,
+  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,storyIds:{},scenarioIds:{},adaptiveOpen:false,vnIds:{},homeExpanded:false,expeditionOpen:false,timedOpen:false,guildTab:'home',atlasReturn:false,partyReturn:null,examPanels:{},returnScroll:0,
   vocabSearch: '',
   vocabFilter: 'all',
   vocabSource: 'all',
@@ -259,7 +260,7 @@ function enterPage(view){
  // In-memory sessions and persistent attempts remain available from resume controls.
  if(view==='grammar'){uiState.academyMode='home';uiState.learningGame=null;}
  if(view==='vocab'){uiState.lexMode='home';uiState.learningGame=null;}
- if(view==='game'){uiState.guildTab='home';uiState.expeditionOpen=false;}
+ if(view==='game'){uiState.guildTab='home';uiState.expeditionOpen=false;uiState.atlasReturn=false;}
  if(['toeic','ielts','british','toefl'].includes(view)){uiState.examPanels[view]='home';delete uiState.scenarioIds[view];if(view==='toeic')uiState.timedOpen=false;uiState.outputId=null;}
  if(view==='analytics')uiState.adaptiveOpen=false;
  navigate(view);
@@ -316,10 +317,10 @@ function render() {
     cinema: () => renderCinema(store, uiState),
     press: () => renderPress(store, uiState),
     novels: () => renderNovels(store, uiState),
-    game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.guildTab==='classic'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderGameArena(store,uiState):uiState.guildTab==='raid'||uiState.guildTab==='forge'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderExpedition(store,false,undefined,uiState.guildTab):renderGuildHub(loadGameProfile(),expeditionState(),expeditionProfile(),!!uiState.battleSession),
+    game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.guildTab==='map'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderAtlas():uiState.guildTab==='classic'?'<button class="btn" data-guild-tab="'+(uiState.atlasReturn?'map':'home')+'">← '+(uiState.atlasReturn?'返回地圖':'返回公會')+'</button>'+renderGameArena(store,uiState):uiState.guildTab==='raid'||uiState.guildTab==='forge'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderExpedition(store,false,undefined,uiState.guildTab):renderGuildHub(loadGameProfile(),expeditionState(),expeditionProfile(),!!uiState.battleSession),
     missions: () => renderMissions(uiState,getEpisodeCover),
     vocab: () => uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
-    grammar: () => uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-academy-mode="home">← 學院大廳</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-academy-mode="home">← 返回學院</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
+    grammar: () => uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-academy-mode="home">← 學院大廳</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-party-back>← 返回'+(uiState.partyReturn?'原頁':'學院')+'</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => examPanel('toeic'),
     listening: () => renderSkillLab('listening',uiState.skillSessions.listening,store),
@@ -341,7 +342,7 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V6.0 · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V6.1 · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
@@ -405,25 +406,34 @@ document.addEventListener('click', async e => {
   }
 
   const d = btn.dataset;
+  if(d.atlasNode){if(uiState.view!=='game'||uiState.guildTab!=='map')return;if(!selectAtlasNode(d.atlasNode))showToast('地圖位置保存失敗');render();return;}
+  if(d.atlasEncounter){if(uiState.view!=='game'||uiState.guildTab!=='map')return;const node=NODES.find(n=>n.id===atlasState().node),m=MONSTERS.find(x=>x.id===d.atlasEncounter);if(!m||!node?.monsters.includes(m.id))return;
+    if(uiState.battleSession&&!uiState.battleSession.finished&&!window.confirm('目前有未完成的普通戰鬥，確定切換？已提交紀錄保留。'))return;
+    uiState.battleSession=null;uiState.campaignId=null;uiState.gameMonster=m.id;uiState.gameDungeon=['slime','wisp','mimic','phoenix'].includes(m.id)?'weak':REGIONS.find(r=>r.id===node.region).dungeon;uiState.gameBookTitle='';uiState.atlasReturn=true;uiState.guildTab='classic';uiState.expeditionOpen=false;navigate('game');requestAnimationFrame(()=>$('campaignSelection')?.scrollIntoView({block:'start'}));return;}
+  if(d.atlasBoss){if(uiState.view!=='game'||uiState.guildTab!=='map')return;const node=NODES.find(n=>n.id===atlasState().node);if(!node?.bosses.includes(d.atlasBoss))return;
+    const old=expeditionState();if(old?.done&&!settleExpedition()){showToast('戰績保存失敗');return;}if(old&&!old.done&&!window.confirm('開始新遠征？先前已提交的作答保留。'))return;
+    if(!startExpedition(d.atlasBoss)){showToast('Boss 尚未解鎖或存檔失敗');return;}uiState.atlasReturn=true;uiState.guildTab='raid';uiState.expeditionOpen=true;navigate('game');return;}
+
   if(d.entry){enterPage(d.entry);return;}
   if(d.resumeTimed!==undefined){uiState.timedOpen=true;uiState.examPanels.toeic='timed';navigate('toeic');return;}
   if(d.resumeRaid!==undefined){uiState.expeditionOpen=true;uiState.guildTab='raid';navigate('game');return;}
   if(d.resumeReading!==undefined){const l=store.getActiveLesson();if(l){navigate(isPressReading(l)?'press':'cinema');requestAnimationFrame(()=>document.querySelector('.reading-container')?.scrollIntoView({block:'start'}));}return;}
-  if(d.guildTab){if(!['home','classic','raid','forge'].includes(d.guildTab))return;uiState.guildTab=d.guildTab;uiState.expeditionOpen=false;navigate('game');return;}
+  if(d.guildTab){if(!['home','classic','raid','forge','map'].includes(d.guildTab))return;uiState.guildTab=d.guildTab;uiState.atlasReturn=false;uiState.expeditionOpen=false;navigate('game');return;}
   if(d.examPanel){if(!['home','skills','timed','scenarios','output'].includes(d.examPanel))return;uiState.examPanels[uiState.view]=d.examPanel;uiState.scenarioFilter=d.scenarioFilter||'all';delete uiState.scenarioIds[uiState.view];uiState.timedOpen=false;uiState.outputId=null;render();window.scrollTo(0,0);return;}
   if(d.dailyDeck!==undefined){const existing=uiState.lexDeck;if(existing?.id==='daily'&&existing.index<existing.words.length){uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}const next=mixedDailyDeck();if(!next.words.length){showToast('目前沒有新詞或到期詞彙');return;}uiState.lexDeck=next;uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}
 
-  if(d.partyConfig!==undefined){uiState.academyMode='cast';uiState.learningGame=null;navigate('grammar');return;}
-  if(d.travelWorld){if(!travelWorld(d.travelWorld,d.travelPlace||'')){showToast('地點未能保存');return;}uiState.academyMode='world';uiState.learningGame=null;navigate('grammar');return;}
+  if(d.partyConfig!==undefined){uiState.partyReturn={view:uiState.view,tab:uiState.guildTab,mode:uiState.academyMode};uiState.academyMode='cast';uiState.learningGame=null;navigate('grammar');return;}
+  if(d.partyBack!==undefined){const prev=uiState.partyReturn;uiState.partyReturn=null;uiState.academyMode=prev?.view==='grammar'?prev.mode:'home';if(prev?.view==='game')uiState.guildTab=prev.tab;navigate(prev?.view||'grammar');return;}
+  if(d.travelWorld){if(uiState.view==='game'&&uiState.guildTab==='map')uiState.atlasReturn=true;if(!travelWorld(d.travelWorld,d.travelPlace||'')){showToast('地點未能保存');return;}uiState.academyMode='world';uiState.learningGame=null;navigate('grammar');return;}
   if(d.worldAnswer!==undefined){if(uiState.view!=='grammar'||uiState.academyMode!=='world')return;const r=visitAnswer(d.worldPlace,Number(d.worldAnswer));if(r!==true)showToast(r?'地點已保存，但作答紀錄保存失敗':'作答未能保存');render();return;}
   if(d.companionSupport){if(uiState.view!=='game'||!uiState.expeditionOpen)return;if(!useCompanion(d.companionSupport))showToast('本場已用過、尚未完成一回合或效果無法疊加');render();return;}
   if(d.gearCraft){if(uiState.view!=='game'||uiState.expeditionOpen)return;showToast(craftGear(d.gearCraft)?'合成成功，已裝備':'材料不足、已擁有或存檔失敗');render();return;}
   if(d.gearEquip){if(uiState.view!=='game'||uiState.expeditionOpen)return;showToast(equipGear(d.gearEquip)?'裝備已更新':'裝備更新失敗');render();return;}
 
-  if(d.castSave!==undefined){const names=[0,1,2].map(i=>$('castSlot'+i)?.value);if(saveCast(names)){showToast('隊友配置已儲存');render();}else showToast('請選擇三位不同隊友，或檢查本機儲存');return;}
+  if(d.castSave!==undefined){const names=[0,1,2].map(i=>$('castSlot'+i)?.value);if(saveCast(names)){showToast('隊伍已確認');render();}else showToast('請選擇三位不同隊友，或檢查本機儲存');return;}
   if(d.expeditionStart){const old=expeditionState();if(old?.done&&!settleExpedition()){showToast('戰績尚未保存，請先重試');return;}if(old&&!old.done&&!window.confirm('開始新遠征？先前已提交的作答保留。'))return;if(!startExpedition(d.expeditionStart)){showToast('尚未解鎖或無法存檔');return;}uiState.expeditionOpen=true;uiState.guildTab='raid';render();window.scrollTo(0,0);return;}
   if(d.expeditionResume!==undefined){if(expeditionState()?.done&&!settleExpedition())showToast('戰績保存失敗');uiState.expeditionOpen=true;uiState.guildTab='raid';render();window.scrollTo(0,0);return;}
-  if(d.expeditionExit!==undefined){uiState.expeditionOpen=false;uiState.guildTab='raid';render();window.scrollTo(0,0);return;}
+  if(d.expeditionExit!==undefined){uiState.expeditionOpen=false;uiState.guildTab=uiState.atlasReturn?'map':'raid';uiState.atlasReturn=false;render();window.scrollTo(0,0);return;}
   if(d.expeditionAnswer!==undefined){if(uiState.view!=='game'||!uiState.expeditionOpen)return;const result=expeditionAnswer(Number(d.expeditionIndex),Number(d.expeditionAnswer));if(!result){showToast('作答未能保存');return;}if(result!==true)showToast('戰鬥已保存，但部分作答或戰績保存失敗');render();return;}
   if(d.expeditionSpell){if(uiState.view!=='game'||!uiState.expeditionOpen)return;if(!castSpell(d.expeditionSpell,store))showToast('技能未解鎖、魔力不足或效果已啟用');render();return;}
   if(d.timedStart){const old=timedState();if(old&&!old.done&&Date.now()>=old.deadline)finishTimed();const active=timedState();if(active&&!active.done&&!window.confirm('放棄未交卷的本輪練習？'))return;if(!startTimed(d.timedStart)){showToast('限時練習保存失敗');return;}uiState.timedOpen=true;render();window.scrollTo(0,0);return;}
@@ -1110,6 +1120,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', async e => {
   const t = e.target;
   if(uiState.backupBusy)return;
+  if(/^castSlot[0-2]$/.test(t.id)){const slot=Number(t.id.slice(-1)),y=window.scrollY;const names=changeCast(slot,t.value);if(!names)showToast('隊友更新失敗，保留原配置');else showToast('隊伍已更新');render();requestAnimationFrame(()=>{window.scrollTo(0,y);$('castSlot'+slot)?.focus({preventScroll:true});});return;}
   if(t.id==='studioLessonSelect'){uiState.studioLesson=t.value;uiState.studioLevel='original';uiState.studioSentence=0;uiState.studioTimer=null;stopSpeaking();render();}
   else if(t.id==='skillRateSelect'){const s=uiState.skillSessions[uiState.view];if(s)s.audioRate=Number(t.value);}
   else if (t.id === 'lessonTrackSelect') {
