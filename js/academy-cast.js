@@ -1,4 +1,4 @@
-import {portraitArt} from './portrait-art.js?v=20261212-portraits1';
+import {portraitArt} from './portrait-art.js?v=20261212-figma1';
 // V5.1 custom cast: presentation aliases only; chapter IDs and saved relations stay intact.
 import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

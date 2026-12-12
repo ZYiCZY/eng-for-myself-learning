@@ -1,7 +1,7 @@
 // V5.6–5.8: Chloe is the protagonist. Original study-AU dialogue, travel and companion support.
 import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
 import {savePractice} from './skill-lab.js?v=20261212-studios2';
-import {COMPANIONS,castConfig,portrait} from './academy-cast.js?v=20261212-portraits1';
+import {COMPANIONS,castConfig,portrait} from './academy-cast.js?v=20261212-figma1';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</button>';
 // Each companion has independent lines and one support type. No relationship or ability claims about canon.

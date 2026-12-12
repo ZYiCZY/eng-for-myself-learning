@@ -1,0 +1,3 @@
+# Figma portrait release 1
+
+24 PNG portrait crops exported directly from the current Figma design. The 22 existing in-game characters use these portraits; Pansy and Riven are staged assets, not newly added NPCs. The previous WebP set is retained. This is a first-release set of base portraits, not a final approval of every face. Rejected Chloe orange-shirt, Wounded Goddess and expression V2 images are deliberately excluded. Expression V1 is preserved in Figma. Future outfit and expression variants must be reviewed for character identity before publication. Never use another character as a fallback.

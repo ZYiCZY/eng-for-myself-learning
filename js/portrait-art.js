@@ -1,4 +1,4 @@
-// Cinematic semi-realistic WebP character portraits for all 22 ECU cast members.
+// Figma portrait release 1. Prior WebP portraits remain untouched as backup.
 const e = v => String(v ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;',
   '<': '&lt;',
@@ -7,7 +7,7 @@ const e = v => String(v ?? '').replace(/[&<>"']/g, c => ({
   "'": '&#39;'
 }[c]));
 
-const PORTRAIT_VER = '20261212-portraits1';
+const PORTRAIT_VER = '20261212-figma1';
 
 export const PORTRAIT_FILES = {
   Chloe: 'chloe',
@@ -31,7 +31,9 @@ export const PORTRAIT_FILES = {
   Susie: 'susie',
   Rowan: 'rowan',
   Vale: 'vale',
-  Moss: 'moss'
+  Moss: 'moss',
+  Pansy: 'pansy',
+  Riven: 'riven'
 };
 
 const LOWER_MAP = Object.fromEntries(
@@ -47,13 +49,13 @@ function resolveCharacter(name) {
 
 export function portraitUrl(name) {
   const hit = resolveCharacter(name);
-  return hit ? `./assets/portraits/${hit.slug}.webp?v=${PORTRAIT_VER}` : '';
+  return hit ? `./assets/portraits/figma-v1/${hit.slug}.png?v=${PORTRAIT_VER}` : '';
 }
 
 export function portraitArt(name) {
   const hit = resolveCharacter(name);
   if (!hit) return '';
-  const src = `./assets/portraits/${hit.slug}.webp?v=${PORTRAIT_VER}`;
+  const src = `./assets/portraits/figma-v1/${hit.slug}.png?v=${PORTRAIT_VER}`;
   const loading = hit.slug === 'chloe' ? 'eager' : 'lazy';
   return `<img class="cast-portrait portrait-v2 portrait-photo" data-character="${e(hit.canonical)}" src="${src}" alt="${e(hit.canonical)} 角色肖像" width="360" height="480" loading="${loading}" decoding="async">`;
 }
