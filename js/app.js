@@ -1,4 +1,4 @@
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-house2';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-watercolor1';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-human3';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-figma1';
