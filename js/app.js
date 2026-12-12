@@ -1,4 +1,4 @@
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-sims1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-library1';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-human3';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-figma1';
@@ -97,7 +97,7 @@ const uiState = {
   importPreview: null,
   deviceBackupPreview:null, deviceBackupIncoming:null, backupBusy:false,
   modalWordKey: null,
-  novelBooks: [],
+  novelBooks: [],novelLibraryLoading:true,
   activeBookId: null,
   novelLoading: false,
   novelError: '',
@@ -1269,7 +1269,8 @@ async function startDictionaryInstall(file){
 }
 async function refreshNovelLibrary() {
   [uiState.novelBooks,uiState.dictCacheCount,uiState.bilingualCount]=await Promise.all([listBooks(),getDictCacheCount(),bilingualCount()]);
-  if(uiState.view==='novels')render();
+  uiState.novelLibraryLoading=false;
+  if(['novels','home'].includes(uiState.view))render();
 }
 
 let novelScrollTimer=null;
@@ -1308,7 +1309,7 @@ bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessi
 window.addEventListener('hashchange',()=>routeFromHash());window.addEventListener('popstate',()=>routeFromHash());
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));},1000);
 window.ecuAppReady=true;
-refreshNovelLibrary().catch(err=>console.warn('本機書庫載入失敗',err));
+refreshNovelLibrary().catch(err=>{uiState.novelLibraryLoading=false;console.warn('本機書庫載入失敗',err);if(uiState.view==='home')render();});
 
 document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el=document.getElementById('scenarioWords'),v=e.target.value.trim();if(el)el.textContent=v?v.split(/\s+/).length:0;}});
 
