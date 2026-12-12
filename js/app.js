@@ -1,13 +1,13 @@
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-academy1';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-academy2';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios2';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-studios2';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-studios1';
 import { getJourney, saveJourney } from './journey.js?v=20261212-studios2';
-import { getEpisodeCover } from './episode-covers.js?v=20261212-studios1';
+import { getEpisodeCover } from './episode-covers.js?v=20261212-academy2';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-art2';
 import { bilingualCount, installBilingual } from './dictionary.js?v=20261211-discovery1';
-import { createStore } from './store.js?v=20261212-studios1';
+import { createStore } from './store.js?v=20261212-academy2';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
@@ -28,13 +28,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-academy1';
+} from './renderers.js?v=20261212-academy2';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261212-academy1';
+} from './extra-views.js?v=20261212-academy2';
 import {
   deleteBook,
   getDictCacheCount,
@@ -53,7 +53,7 @@ import {
   useBattleHint,
   relicAction,
   updateHero, campaignProgress, loadGameProfile
-} from './game.js?v=20261212-studios1';
+} from './game.js?v=20261212-academy2';
 
 const store = createStore();
 
