@@ -89,7 +89,7 @@
     <div class="row human-controls"><button class="btn" type="button" data-human-loop>單段循環</button><button class="btn" type="button" data-human-a>設 A</button><button class="btn" type="button" data-human-b>設 B</button><button class="btn" type="button" data-human-clear-ab>清除 A–B</button><button class="btn" type="button" data-human-shuffle>隨機</button><button class="btn" type="button" data-human-walk>走路模式</button></div>
     <div class="row" id="humanAudioAlternatives"></div>
     <details id="humanAudioTranscript" hidden><summary>顯示逐字稿</summary><div id="humanAudioText"></div></details>
-    <p class="small muted">原聲慢速維持音高取決於瀏覽器支援。iOS 自動播放、鎖屏及背景播放可能受裝置限制。若播放失敗，請自行按播放器播放或開啟來源頁。</p>
+    <details id="humanAudioDictation" hidden><summary>聽寫練習</summary><div class="row"><button type="button" class="btn" data-human-dictation-hide>隱藏原文</button><button type="button" class="btn" data-human-dictation-reveal>恢復原文</button></div><label>聽到的英文<input id="humanDictationInput" class="field" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button type="button" class="btn" data-human-dictation>核對</button><p id="humanDictationResult" role="status"></p></details><p class="small muted">原聲慢速維持音高取決於瀏覽器支援。iOS 自動播放、鎖屏及背景播放可能受裝置限制。若播放失敗，請自行按播放器播放或開啟來源頁。</p>
   </dialog>
   <dialog class="word-modal human-dialog" id="humanImportDialog" aria-label="匯入私人真人音訊">
     <div class="row between"><h2>匯入合法真人錄音</h2><button class="btn" type="button" data-human-import-close>關閉</button></div>
