@@ -1,5 +1,5 @@
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-v61';
-import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-v61';
+import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-v61a';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v61';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261212-v61';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear} from './expedition.js?v=20261212-v61';
@@ -406,7 +406,7 @@ document.addEventListener('click', async e => {
   }
 
   const d = btn.dataset;
-  if(d.atlasNode){if(uiState.view!=='game'||uiState.guildTab!=='map')return;if(!selectAtlasNode(d.atlasNode))showToast('地圖位置保存失敗');render();return;}
+  if(d.atlasNode){if(uiState.view!=='game'||uiState.guildTab!=='map')return;const y=window.scrollY;if(!selectAtlasNode(d.atlasNode))showToast('地圖位置保存失敗');render();requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.atlasEncounter){if(uiState.view!=='game'||uiState.guildTab!=='map')return;const node=NODES.find(n=>n.id===atlasState().node),m=MONSTERS.find(x=>x.id===d.atlasEncounter);if(!m||!node?.monsters.includes(m.id))return;
     if(uiState.battleSession&&!uiState.battleSession.finished&&!window.confirm('目前有未完成的普通戰鬥，確定切換？已提交紀錄保留。'))return;
     uiState.battleSession=null;uiState.campaignId=null;uiState.gameMonster=m.id;uiState.gameDungeon=['slime','wisp','mimic','phoenix'].includes(m.id)?'weak':REGIONS.find(r=>r.id===node.region).dungeon;uiState.gameBookTitle='';uiState.atlasReturn=true;uiState.guildTab='classic';uiState.expeditionOpen=false;navigate('game');requestAnimationFrame(()=>$('campaignSelection')?.scrollIntoView({block:'start'}));return;}
@@ -484,7 +484,7 @@ document.addEventListener('click', async e => {
     if(d.lexMove!==undefined){s.index=Math.max(0,Math.min(s.words.length,s.index+Number(d.lexMove)));s.flip=false;stopSpeaking();render();return;}
     if(d.lexRate!==undefined&&w&&s.flip&&!Object.hasOwn(s.id==='daily'?s.slotRatings:s.rated,s.id==='daily'?s.index:w.key)){const level=Number(d.lexRate);if(Number.isInteger(level)&&level>=0&&level<=3){store.rateWord(w.word,level);if(store.isStorageOK){s.rated[w.key]=level;if(s.id==='daily')s.slotRatings[s.index]=level;if(s.id==='daily'&&level===0&&!s.retried.includes(w.key)&&!s.retry.includes(w.key)){s.retry.push(w.key);s.words.push(w.key);}if(s.id==='daily'&&s.retry.includes(w.key)&&s.words.lastIndexOf(w.key)===s.index)s.retried.push(w.key);}else showToast('熟練度儲存失敗');render();}return;}
   }
-  if(d.academyMode){uiState.academyMode=d.academyMode;uiState.learningGame=null;navigate('grammar');return;}
+  if(d.academyMode){if(d.academyMode==='cast')uiState.partyReturn=null;uiState.academyMode=d.academyMode;uiState.learningGame=null;navigate('grammar');return;}
   if(d.academyStart||d.academyStudy){const id=d.academyStart||d.academyStudy,study=Boolean(d.academyStudy);if(id!=='diagnostic'&&!study&&!academyStatus().some(c=>c.id===id&&c.available)){showToast('先完成上一章');return;}const session=startClass(id,id==='diagnostic',study);if(!session)return;uiState.academySession=session;uiState.academyMode='class';uiState.learningGame=null;navigate('grammar');return;}
   if(uiState.view==='grammar'&&uiState.academyMode==='class'&&uiState.academySession){
     const s=uiState.academySession;
