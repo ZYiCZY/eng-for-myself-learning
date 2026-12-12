@@ -2,7 +2,7 @@
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const GROUPS=[
 {id:'home',label:'今日',icon:'⌂',items:[['home','今日學習'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
-{id:'learn',label:'學習',icon:'✦',items:[['learn','學習中心'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','聽力與聽寫'],['british','英式英文']]},
+{id:'learn',label:'學習',icon:'✦',items:[['learn','學習中心'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','真人原聲與聽寫'],['british','英式英文']]},
 {id:'reading',label:'閱讀',icon:'▤',items:[['reading','閱讀中心'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
 {id:'exams',label:'考試',icon:'▣',items:[['exams','考試中心'],['toeic','TOEIC 多益'],['ielts','IELTS 雅思'],['toefl','TOEFL 托福'],['exam','教材綜合題庫']]},
 {id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['missions','情境任務']]},
@@ -22,7 +22,7 @@ export function renderHub(view,store){
  const due=store.getDueWords().length;
  const content={
  learn:['SKILL WORKSHOP','學習中心','先選想練的能力，再進入教材或遊戲。',[
- ['vocab','詞彙','新詞與到期詞卡、收藏、故事單字','Aa'],['grammar','文法學院','課程、診斷、推理與句型遊戲','✦'],['recall','詞彙小遊戲','拼字、配對、聽音與搭配','◇'],['listening','聽力訓練','盲聽、聽寫、逐字稿','♫'],['british','英式英文','反諷、幽默、語氣與自然對話','☕']]],
+ ['vocab','詞彙','新詞與到期詞卡、收藏、故事單字','Aa'],['grammar','文法學院','課程、診斷、推理與句型遊戲','✦'],['recall','詞彙小遊戲','拼字、配對、聽音與搭配','◇'],['listening','真人原聲','英美真人錄音、聽力與聽寫','♫'],['british','英式英文','反諷、幽默、語氣與自然對話','☕']]],
  reading:['READING LIBRARY','閱讀中心','依來源選擇閱讀，閱讀後可回想該篇詞彙。',[
  ['cinema','劇集故事','連續故事、英文原文及情境詞彙','▸'],['press','外刊研究室','新聞、學術與專題精讀','▤'],['novels','我的小說書架','匯入 EPUB／PDF／TXT，收藏已讀單字','▥'],['studio','閱讀工作室','逐句理解、跟讀、閱讀計時','¶']]],
  exams:['EXAM CENTRE','考試中心','多益、雅思、托福分開，不用先找練習工具。',[
@@ -32,7 +32,7 @@ export function renderHub(view,store){
 }
 export function renderDashboard(store,journey,resumes=[]){
  const due=store.getDueWords().length,wrong=store.getLatestMistakes().length;
- return '<section class="hero-card hero-poster quick-home" style="--hero-img:url(./assets/posters/royal-delusion.webp)"><div class="eyebrow">ENGLISH CINEMATIC UNIVERSE · V6.1</div><h1>Welcome, Chloe.</h1><p>今天先完成一段學習旅程，或回到上次的冒險。</p><div class="row">'+button('data-daily-deck','開始混合詞卡','primary')+button('data-entry="review"','記憶寶庫 · '+due+' 詞')+'</div></section>'+
+ return '<section class="hero-card hero-poster quick-home" style="--hero-img:url(./assets/posters/royal-delusion.webp)"><div class="eyebrow">ENGLISH CINEMATIC UNIVERSE · V6.1 HUMAN VOICE</div><h1>Welcome, Chloe.</h1><p>今天先完成一段學習旅程，或回到上次的冒險。</p><div class="row">'+button('data-daily-deck','開始混合詞卡','primary')+button('data-entry="review"','記憶寶庫 · '+due+' 詞')+button('data-guild-tab="map"','世界地圖')+button('data-entry="listening"','真人原聲')+'</div></section>'+
  (resumes.length?'<section class="card"><h2>接續上次</h2><div class="hub-grid">'+resumes.map(x=>tile(x.attrs,x.title,x.desc,'↗')).join('')+'</div></section>':'')+
  journey+'<section class="card"><h2>選擇學習方式</h2><div class="hub-grid">'+[['learn','學習','詞彙、文法、聽力與英式英文','✦'],['reading','閱讀','劇集、外刊、小說與閱讀室','▤'],['exams','考試','TOEIC / IELTS / TOEFL','▣'],['game','冒險','組隊、任務、打怪與裝備','⚔']].map(([id,t,d,i])=>tile('data-entry="'+id+'"',t,d,i)).join('')+'</div></section><section class="card"><h2>學習紀錄</h2><div class="row">'+button('data-entry="review"','到期 '+due+' 詞 · 原題錯題 '+wrong)+button('data-memory-map','弱點地圖')+button('data-entry="overview"','完整教材總覽')+button('data-entry="data"','資料與備份')+'</div></section>';
 }
