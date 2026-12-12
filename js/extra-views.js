@@ -1,3 +1,4 @@
+import {bookIdentity} from './book-identity.js?v=20261212-library2';
 import {paragraphTranslation,SAMPLE_BOOK} from './reading-support.js?v=20261212-portraits1';
 import {creatureArt} from './creature-art.js?v=20261212-v61';
 import {castConfig,portrait} from './academy-cast.js?v=20261212-figma1';
@@ -25,8 +26,8 @@ export function renderNovels(store, uiState) {
   const allBooks = uiState.novelBooks || [];
   const books = allBooks.filter(b=>b.id!==SAMPLE_BOOK.id);
   const activeBook = allBooks.find(b => b.id === uiState.activeBookId) || null;
-  const displayTitle=b=>b.displayTitle||b.title;
-  const displayAuthor=b=>b.displayAuthor||b.author;
+  const displayTitle=b=>bookIdentity(b).title;
+  const displayAuthor=b=>bookIdentity(b).author;
   const novelWords = store.getNovelWords();
   const novelGrammar = store.getNovelGrammar();
   const dictCount = uiState.dictCacheCount || 0;
@@ -45,7 +46,7 @@ export function renderNovels(store, uiState) {
             <div>
               <div class="eyebrow">NOVEL READER · ${esc(activeBook.format.toUpperCase())}</div>
               <h1>${esc(displayTitle(activeBook))}</h1>
-              <p class="small muted mb-0">${esc(displayAuthor(activeBook))} · 第 ${chIdx + 1} / ${activeBook.chapters.length} 章</p>
+              <p class="small muted mb-0">作者：${esc(displayAuthor(activeBook))} · 第 ${chIdx + 1} / ${activeBook.chapters.length} 章</p>
             </div>
             <button type="button" class="btn sm" data-act="closeBook">← 返回書庫</button>
           </div>
@@ -95,7 +96,7 @@ export function renderNovels(store, uiState) {
       <div class="row">
         <span class="tag ok">已收錄小說單字：${novelWords.length} 詞</span>
         <span class="tag neutral">已收錄小說文法：${novelGrammar.length} 筆</span>
-        <span class="tag neutral">本機字典快取：${dictCount} 詞</span>
+        <span class="tag neutral">內建字典：${uiState.bundleCount?uiState.bundleCount.toLocaleString()+" 詞":"確認中"}</span><span class="tag neutral">本機字典：${(uiState.bilingualCount||0).toLocaleString()} 詞</span>
       </div>
     </section>
 
@@ -112,12 +113,12 @@ export function renderNovels(store, uiState) {
 
       <section class="card">
         <h2>2. Dictionary Library 英漢字典</h2>
-        <div class="dict-install-panel"><div class="eyebrow">ECDICT · OFFLINE DICTIONARY</div><h3>安裝英漢字典（不需要金鑰）</h3><p class="small">已安裝 ${uiState.bilingualCount||0} 筆英漢詞條。完整安裝不再篩除低頻詞。推薦直接選取你自己的繁體字典 ZIP 或 ecdict-tw.csv（約 21 萬筆釋義）；相同單字的多義會合併，不會清除既有字典。原始 ECDICT 使用 OpenCC 繁轉。</p>
-        <button type="button" class="btn primary" data-act="installBilingual" ${uiState.dictInstalling?'disabled':''}>${uiState.dictInstalling?'正在安裝…':'下載完整 ECDICT'}</button>
-        <p class="small muted" id="dictInstallStatus" role="status">${esc(uiState.dictInstallStatus||'未開始安裝')}</p>
-        <label class="small" for="ecdictFileInput">推薦：選取英文互動學習中心 ZIP、繁體 ecdict-tw.csv 或原始 ECDICT CSV：</label><input type="file" id="ecdictFileInput" class="field" accept=".csv,.zip" ${uiState.dictInstalling?'disabled':''}>
+        <div class="dict-install-panel"><div class="eyebrow">ECDICT · OFFLINE DICTIONARY</div><h3>內建繁體英漢字典</h3><p class="small">${uiState.bundleCount?`內建字典共 ${uiState.bundleCount.toLocaleString()} 個單字與片語。`:"正在確認內建字典資料。"} 本機已有 ${(uiState.bilingualCount||0).toLocaleString()} 個詞條。查詢會自動載入繁體資料，不必自行上傳。</p>
+        <button type="button" class="btn primary" data-act="installBilingual" ${uiState.dictInstalling?'disabled':''}>${uiState.dictInstalling?'正在安裝…':'備用：下載完整字典'}</button>
+        <p class="small muted" id="dictInstallStatus" role="status">${esc(uiState.dictInstallStatus||'自動載入，無需匯入')}</p>
+        <label class="small" for="ecdictFileInput">選用：匯入其他自備字典 ZIP / CSV（非必要）：</label><input type="file" id="ecdictFileInput" class="field" accept=".csv,.zip" ${uiState.dictInstalling?'disabled':''}>
         <p class="small muted"><a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT 來源及 MIT 授權</a> · <a href="https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict.csv" target="_blank" rel="noopener">原始 CSV</a> · <a href="https://github.com/nk2028/opencc-js" target="_blank" rel="noopener">OpenCC</a></p></div>
-        <div class="row mt-sm"><input id="libraryDictQuery" type="search" class="field" style="flex:1;min-width:120px" placeholder="輸入英文單字或片語"><button type="button" class="btn primary" data-act="libraryDictionarySearch">查詢字典</button></div><p class="small muted">查字順序：<strong>① ECU ${store.getMasterVocabulary().length} 去重累計詞庫</strong> → <strong>② 本機離線快取字典（目前 ${dictCount} 詞）與 ECDICT</strong> → <strong>③ 線上英英字典（查過自動存本機離線）＋ 劍橋英漢雙解連結</strong>。</p>
+        <div class="row mt-sm"><input id="libraryDictQuery" type="search" class="field" style="flex:1;min-width:120px" placeholder="輸入英文單字或片語"><button type="button" class="btn primary" data-act="libraryDictionarySearch">查詢字典</button></div><p class="small muted">查字順序：<strong>① ECU ${store.getMasterVocabulary().length} 去重累計詞庫</strong> → <strong>② 內建 ECDICT 與本機快取</strong> → <strong>③ 線上英英字典（查過自動存本機離線）＋ 劍橋英漢雙解連結</strong>。</p>
         <label class="small" for="offlineDictInput"><strong>匯入自備離線字典（CSV / JSON）</strong></label>
         <div class="row mt-sm">
           <input type="file" id="offlineDictInput" class="field" accept=".csv,.txt,.json">
@@ -145,7 +146,7 @@ export function renderNovels(store, uiState) {
                   <span class="small muted">${b.chapters.length} 章 · 讀至第 ${(b.currentChapter || 0) + 1} 章</span>
                 </div>
                 <h3 class="mt-sm">${esc(displayTitle(b))}</h3>
-                <p class="small muted mb-0">${esc(displayAuthor(b)||'')}</p><div class="reading-progress mt-sm"><span style="width:${Math.round(((b.currentChapter||0)+1)/Math.max(1,b.chapters.length)*100)}%"></span></div><p class="small muted">章節位置（非已完成百分比）</p>
+                <p class="small muted mb-0">作者：${esc(displayAuthor(b))}</p><div class="reading-progress mt-sm"><span style="width:${Math.round(((b.currentChapter||0)+1)/Math.max(1,b.chapters.length)*100)}%"></span></div><p class="small muted">章節位置（非已完成百分比）</p>
               </div>
               <div class="row between mt-md">
                 <button type="button" class="btn primary sm" data-open-book="${esc(b.id)}">${b.currentChapter||Object.keys(b.bookmarks||{}).length?'繼續閱讀':'開始閱讀'} →</button>
