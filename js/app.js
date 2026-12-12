@@ -39,7 +39,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-v60a';
+} from './renderers.js?v=20261212-human1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -1261,7 +1261,7 @@ window.addEventListener('scroll', () => {
 
 if(location.hash==='#world-map'){uiState.view='game';uiState.guildTab='map';}else if(location.hash==='#human-audio')uiState.view='listening';
 render();
-bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();},onNotify:showToast});
+bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast});
 window.addEventListener('hashchange',()=>{if(location.hash==='#world-map'){uiState.guildTab='map';uiState.expeditionOpen=false;navigate('game');}else if(location.hash==='#human-audio'){navigate('listening');}});
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));},1000);
 window.ecuAppReady=true;
