@@ -1,2 +1,2 @@
 // Compatibility entry point: all existing pronunciation requests now use human recordings only.
-export { isSpeechSupported, stopSpeaking, speakText } from './human-audio.js?v=20261212-human1';
+export { isSpeechSupported, stopSpeaking, speakText } from './human-audio.js?v=20261212-human2';
