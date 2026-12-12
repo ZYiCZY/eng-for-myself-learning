@@ -1,3 +1,4 @@
+import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library3';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
 import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-watercolor1';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
@@ -20,7 +21,7 @@ import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge 
 import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261212-studios2';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-academy2';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-art2';
-import { bilingualCount, installBilingual, bundledDictionary } from './dictionary.js?v=20261212-library2';
+import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261212-library3';
 import { createStore } from './store.js?v=20261212-life2';
 import {
   EXAMPLE_NEW_EPISODE,
@@ -48,7 +49,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261212-library2';
+} from './extra-views.js?v=20261212-library3';
 import {
   deleteBook,
   getDictCacheCount,
@@ -59,7 +60,7 @@ import {
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261212-library2';
+} from './novels.js?v=20261212-library3';
 import {
   advanceBattleTurn,
   createBattleSession,
@@ -339,7 +340,7 @@ function render() {
     toefl: () => examPanel('toefl'),
     review: () => renderStoryWords(store)+renderReview(store, uiState),
     analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
-    data: () => renderData(store, uiState)
+    data: () => '<section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>iPad / 裝置儲存診斷</h2><p>檢查書庫、學習紀錄、備份格式、儲存用量與字典資料；不修改或輸出正文及封面。</p><button class="btn primary" data-act="deviceHealth">執行診斷</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
   };
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
@@ -350,7 +351,7 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · V6.3 Island Life · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V6.10 Reading Journal · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
@@ -612,6 +613,37 @@ document.addEventListener('click', async e => {
   if (d.missionNext!==undefined) {const m=MISSIONS.find(q=>q.id===uiState.missionId);if(m&&uiState.missionAnswer!==null){uiState.missionStep++;uiState.missionAnswer=null;if(uiState.missionStep===m.steps.length&&!saveMissionLog(m.id,{completed:true,score:uiState.missionCorrect,total:m.steps.length}))showToast('任務結果未能儲存');render();}return;}
   if (d.missionSave) {const output=$('missionOutput')?.value||'';showToast(saveMissionLog(d.missionSave,{output})?'已儲存英文輸出筆記':'儲存失敗');return;}
   if(d.act==='installBilingual'){await startDictionaryInstall();return;}
+  if(d.act==='openGlobalDictionary'){
+    closeDrawer();const m=$('novelModal');m.innerHTML='<div class="row between"><h2>The Lexicon · 全站字典</h2><button class="modal-close" data-act="closeNovelModal" aria-label="關閉">×</button></div><p class="small muted">不用離開目前課程。輸入單字或片語即可查詢。</p><div class="row"><input id="globalDictQuery" class="field" type="search" placeholder="英文單字 / 片語" style="flex:1;min-width:120px"><button class="btn primary" data-act="globalDictSearch">查詢</button></div><div id="globalDictResult" class="mt-md" aria-live="polite"></div>';if(!m.open)m.showModal();$('globalDictQuery')?.focus();return;
+  }
+  if(d.act==='globalDictSearch'){
+    const word=($('globalDictQuery')?.value||'').trim(),out=$('globalDictResult');if(!word||word.length>120||!/[a-z]/i.test(word)||!out){showToast('請輸入英文單字或片語');return;}out.textContent='查詢中…';const request=String(Date.now())+Math.random();out.dataset.request=request;try{const result=await lookupNovelWord(word,store);if(out.dataset.request!==request||!out.isConnected)return;out.innerHTML=result?renderNovelLookupModal(result,'','',true):'<p>未找到詞條</p>';}catch{if(out.dataset.request===request)out.textContent='查詢失敗，請重試。';}return;
+  }
+  if(d.act==='installFullOffline'){
+    if(uiState.dictInstalling)return;if(!window.confirm('完整字典會下載大量資料並佔用裝置空間。建議接上 Wi-Fi，確定下載？'))return;
+    uiState.dictInstalling=true;uiState.dictInstallStatus='準備下載完整繁體字典…';render();const update=message=>{uiState.dictInstallStatus=message;if($('dictInstallStatus'))$('dictInstallStatus').textContent=message;};
+    try{const n=await installFullOffline(update);uiState.bilingualCount=await bilingualCount();update('完整繁體字典下載完成：'+n.toLocaleString()+' 筆；本機 '+uiState.bilingualCount.toLocaleString()+' 詞。');showToast('離線字典已下載');}catch(err){update('下載未完成：'+err.message);}finally{uiState.dictInstalling=false;if(uiState.view==='novels'&&!uiState.activeBookId)render();}return;
+  }
+  if(d.act==='deviceHealth'){
+    const el=$('deviceHealthResult');if(!el)return;el.textContent='檢查中…';const lines=[];
+    lines.push('主要學習資料：'+(store.isStorageOK?'正常':'異常'));
+    try{const books=await listBooksStrict();lines.push('本機書庫：可讀取 '+books.length+' 本 / '+books.reduce((n,b)=>n+(b.chapters?.length||0),0)+' 章');const bad=books.filter(b=>!b.id||!b.chapters?.length||b.chapters.some(c=>typeof c.text!=='string')).length;lines.push('書籍結構異常：'+bad+' 本');}catch(err){lines.push('書庫讀取失敗：'+err.message);}
+    try{const backup=await makeDeviceBackup(store,localStorage,listBooksStrict);parseDeviceBackup(JSON.stringify(backup));lines.push('裝置備份：JSON 往返驗證通過');}catch(err){lines.push('備份驗證失敗：'+err.message);}
+    try{const n=await bilingualCount(),m=await bundledDictionary();lines.push('本機英漢詞條：'+n.toLocaleString());lines.push('內建字典：'+(m?m.wordCount.toLocaleString()+' 詞':'目前無法取得資料清單'));}catch{lines.push('字典讀取失敗');}
+    try{const q=await navigator.storage?.estimate?.();if(q)lines.push('網站儲存用量（瀏覽器估計）：'+Math.round((q.usage||0)/1048576)+' MB / '+Math.round((q.quota||0)/1048576)+' MB');else lines.push('瀏覽器未提供儲存用量');}catch{lines.push('無法取得容量估計');}
+    lines.push('未修改任何書籍或學習紀錄。');if(el.isConnected)el.textContent=lines.join('\n');return;
+  }
+  if(['markNovelRead','addNovelQuestion','saveNovelQuestion','startNovelStudy','nextNovelStudy'].includes(d.act)||d.studyPick!==undefined){
+    const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);if(!book)return;const ch=book.currentChapter||0,m=$('novelModal'),log=studioLog();
+    if(d.act==='markNovelRead'){if(markRead(book,ch,log,saveStudio)){const y=window.scrollY;render();window.scrollTo(0,y);showToast('已更新本章已讀狀態');}else showToast('儲存失敗');return;}
+    if(d.act==='addNovelQuestion'){m.innerHTML=renderQuestionEditor();if(!m.open)m.showModal();return;}
+    if(d.act==='saveNovelQuestion'){const q={prompt:$('nsPrompt')?.value||'',options:[0,1,2,3].map(i=>$('nsOption'+i)?.value||''),answer:Number($('nsAnswer')?.value),explanation:$('nsExplanation')?.value||''};if(addQuestion(book,ch,log,saveStudio,q)){m.close();render();showToast('已保存本章閱讀題');}else showToast('請填寫題目、四個不同選項及正解');return;}
+    if(d.act==='startNovelStudy'){const questions=eligibleQuestions(book,ch,log);if(!questions.length){showToast('請先標記本章已讀，並確認有題目');return;}uiState.novelStudy={bookId:book.id,ch,questions,index:0,pick:null,correct:0};m.innerHTML=renderStudyQuiz(uiState.novelStudy);if(!m.open)m.showModal();return;}
+    const session=uiState.novelStudy;if(!session||session.bookId!==book.id||session.ch!==ch)return;
+    if(d.studyPick!==undefined){const pick=Number(d.studyPick),q=session.questions[session.index];if(!q||session.pick!==null||!Number.isInteger(pick)||pick<0||pick>3)return;if(!recordStudy(book,ch,log,saveStudio,q,pick)){showToast('作答未能保存');return;}session.pick=pick;session.correct+=Number(pick===q.answer);}
+    else if(d.act==='nextNovelStudy'&&session.pick!==null){session.index++;session.pick=null;}
+    m.innerHTML=renderStudyQuiz(session);return;
+  }
   if(d.act==='libraryDictionarySearch'){
     const word=($('libraryDictQuery')?.value||'').trim();
     if(!word||word.length>120||!/[a-z]/i.test(word)){showToast('請輸入英文單字或片語');return;}
@@ -1089,7 +1121,7 @@ document.addEventListener('click', async e => {
     }
     case 'exportFull': {
       uiState.backupBusy=true;
-      try{const backup=await makeDeviceBackup(store,localStorage,listBooksStrict);downloadJson(backup,`ecu-device-backup-${new Date().toISOString().slice(0,10)}.json`);showToast('已建立裝置備份下載');}
+      try{const backup=await makeDeviceBackup(store,localStorage,listBooksStrict);parseDeviceBackup(JSON.stringify(backup));downloadJson(backup,`ecu-device-backup-${new Date().toISOString().slice(0,10)}.json`);showToast('已建立裝置備份下載');}
       catch(err){showToast('備份失敗：'+err.message);}
       finally{uiState.backupBusy=false;}
       break;
