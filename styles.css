@@ -344,7 +344,8 @@ a {
   width: 100%;
   margin: 0 auto;
   padding: 18px 32px 64px;
-  overflow-x: clip;
+  /* Keep the document as the vertical scroll container on WebKit. */
+  overflow: visible;
 }
 
 /* Typography */
@@ -1590,3 +1591,27 @@ dialog.schema-modal {
 .lex-card{overflow:hidden;padding:0;max-width:760px;margin:14px auto}.lex-art{display:flex;align-items:flex-end;justify-content:space-between;padding:18px;color:#fff;font-size:13px;gap:8px;min-height:110px}.lex-content{padding:clamp(15px,4vw,32px);text-align:center}.lex-content h1{font-size:clamp(30px,6vw,52px);overflow-wrap:anywhere}.lex-example{font:400 clamp(17px,3vw,24px)/1.7 var(--font-serif);margin:18px 0}.lex-definition{margin:16px 0;padding:18px;background:var(--surface-alt);border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}.lex-content .row{justify-content:center;flex-wrap:wrap}
 .puzzle-room{max-width:860px;margin:15px auto}.connection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}.connection-grid .btn{min-width:0;min-height:56px;white-space:normal;overflow-wrap:anywhere;padding:8px;font-weight:600}.solved-group{padding:12px;text-align:center;background:var(--brand-soft);border:1px solid var(--line);border-radius:10px;margin:8px 0}.solved-group p{margin:4px 0 0}.puzzle-assembly{min-height:85px;display:flex;flex-wrap:wrap;gap:8px;padding:14px;margin:14px 0;border:2px dashed var(--line-strong);border-radius:10px}.puzzle-room .row{flex-wrap:wrap}.puzzle-room textarea{max-width:100%;font-size:16px}
 @media(max-width:640px){.academy-grid{grid-template-columns:minmax(0,1fr)}.academy-copy{padding:14px}.connection-grid{gap:5px}.connection-grid .btn{font-size:13px;padding:6px;min-height:52px}.lex-content .btn,.academy-copy .btn,.puzzle-room .btn{min-height:44px;white-space:normal}.lex-art{padding:12px}.puzzle-assembly{padding:9px;gap:5px}}
+
+/* V3.7 — document scrolling and safe-area layout (iOS / iPadOS WebKit).
+   Keep window.scrollY, native find, novel bookmarks and scrollIntoView aligned. */
+html,body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
+.app-shell,.main-wrap,.main-content{height:auto;max-height:none;overflow:visible}
+.main-content{flex:1 0 auto;min-height:0}
+.drawer-backdrop:not(.open){display:none!important;pointer-events:none!important}
+@media(max-width:1100px){
+  .main-wrap{display:block;min-height:100vh;min-height:100dvh}
+  .mobile-bar{position:sticky;top:0;min-height:56px;max-height:none;flex:none;touch-action:pan-y}
+  .main-content{display:block;overflow:visible;padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  .mobile-tabbar{touch-action:manipulation}
+  html{scroll-padding-top:76px;scroll-padding-bottom:100px}
+  .nav-list{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+}
+.academy-campus .academy-copy{gap:10px}
+.academy-campus .academy-copy .btn{align-self:flex-start}
+.academy-campus .academy-art{aspect-ratio:640/300}
+.academy-journal{padding-left:1.4em}
+.academy-journal li{margin:12px 0}
+.academy-help{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt)}
+.academy-help summary{cursor:pointer;font-weight:600}
+.academy-help p{margin:8px 0}
+.academy-dialogue{font-family:var(--font-serif);line-height:1.85;margin:12px 0}
