@@ -20,7 +20,8 @@ const groups=[
 ['tfng','IELTS 原文證據',['ielts-tfng','true/false/not given','t/f/ng'],'ielts'],
 ['ielts-audio','IELTS 筆記填空',['ielts-listening-time','ielts-listening-number','ielts-listening-spelling'],'ielts'],
 ['british','英式語境與語氣',['sarcasm','understatement','polite-refusal','british-slang','register','indirect-request','pragmatics','polite-request'],'british'],
-['finance','商業財務詞彙',['discrepancy','liable','fabricate','breach','allocate','expenditure','revenue','deficit'],'vocab']
+['finance','商業財務詞彙',['discrepancy','liable','fabricate','breach','allocate','expenditure','revenue','deficit'],'vocab'],
+['academic-vocab','學術與外刊詞彙',['academic-vocab','substantial','assess','susceptible','confidential','comply','revoke','accountability'],'vocab']
 ];
 const norm=x=>String(x??'').trim().toLowerCase();
 function groupOf(r){const s=norm(r.skill);return groups.find(g=>g[2].some(t=>s===norm(t)))?.[0]||({part7:'cross',listening:'listening',dictation:'listening',ieltsReading:'tfng',ieltsListening:'ielts-audio',british:'british','story-vocab':'finance'}[r.mode])||null;}
@@ -50,7 +51,10 @@ Q('finance-d','finance','學院研究倫理','The assistant was accused of tryin
 Q('finance-e','finance','Freddy 的律師信','Unauthorised disclosure may constitute a ____ of contract.',['breach','revenue','deficit','beneficiary'],0,'breach of contract = 違反合約。'),
 Q('finance-f','finance','學院預算','The council agreed to ____ more funding to the library.',['revoke','allocate','fabricate','breach'],1,'allocate funds to = 分配資金給。'),
 Q('finance-g','finance','研究機構財報','The report lists the money spent on equipment as capital ____.',['revenue','beneficiary','expenditure','clause'],2,'expenditure = money spent。'),
-Q('finance-h','finance','Freddy 的公司','Income generated from subscription sales is classified as ____.',['deficit','revenue','liability','breach'],1,'revenue = income generated through business activities。')
+Q('finance-h','finance','Freddy 的公司','Income generated from subscription sales is classified as ____.',['deficit','revenue','liability','breach'],1,'revenue = income generated through business activities。'),
+Q('academic-a','academic-vocab','研究倫理','The researchers must ____ the potential risks before recruiting volunteers.',['revoke','assess','fabricate','breach'],1,'assess = evaluate or judge。'),
+Q('academic-b','academic-vocab','資料保護公告','All staff must ____ the new confidentiality policy.',['comply with','comply to','liable for','revoke with'],0,'comply with a policy = 遵守政策。'),
+Q('academic-c','academic-vocab','外刊研究報告','Small samples may be more ____ to random variation.',['substantial','susceptible','confidential','exempt'],1,'susceptible to = 容易受……影響。')
 ];
 const key='adaptive:session';
 export function buildMemory(store,history=practiceHistory(),now=Date.now()){
@@ -93,7 +97,7 @@ export function gradeAdaptive(index,choice,log=studioLog(),save=saveStudio,pract
  return practice({id:'adaptive:'+s.run+':'+index,questionId:'transfer:'+q.id,mode:'adaptive',skill:q.group,correct,hint:false,plays:0,at:new Date().toISOString()})?true:'practice-failed';
 }
 const dest=s=>s.view==='grammar'?'grammar':s.view;
-export function renderStoryWords(store,log=studioLog()){const entries=Object.values(log).filter(x=>x?.kind==='story-word');if(!entries.length)return '';const words=new Set(store.getMasterVocabulary().map(w=>w.key));return '<section class="card"><div class="eyebrow">STORY WORD TRAIL</div><h2>劇情詞彙足跡</h2><p>收錄你主動收藏的故事例句。熟練度與測驗正確率分開。</p><div class="memory-grid">'+entries.map(x=>'<article class="scenario-tile"><h3>'+e(x.word)+'</h3><p>'+e(x.line)+'</p><small>'+e(x.source)+'</small><p>'+e(x.clue)+'</p>'+(words.has(norm(x.word))?b('data-open-word="'+e(x.word)+'"','開啟詞庫／評定熟練度'):b('data-adaptive-start data-adaptive-group="finance"','跨情境練習'))+'</article>').join('')+'</div></section>';}
+export function renderStoryWords(store,log=studioLog()){const entries=Object.values(log).filter(x=>x?.kind==='story-word');if(!entries.length)return '';const words=new Set(store.getMasterVocabulary().map(w=>w.key));return '<section class="card"><div class="eyebrow">STORY WORD TRAIL</div><h2>劇情詞彙足跡</h2><p>收錄你主動收藏的故事例句。熟練度與測驗正確率分開。</p><div class="memory-grid">'+entries.map(x=>'<article class="scenario-tile"><h3>'+e(x.word)+'</h3><p>'+e(x.line)+'</p><small>'+e(x.source)+'</small><p>'+e(x.clue)+'</p>'+(words.has(norm(x.word))?b('data-open-word="'+e(x.word)+'"','開啟詞庫／評定熟練度'):b('data-nav="vocab"','回到詞彙世界'))+'</article>').join('')+'</div></section>';}
 export function renderMemory(store,{compact=false}={}){
  const m=buildMemory(store),s=adaptiveState(),dueSkills=m.skills.filter(x=>x.due),sample=m.skills.filter(x=>x.total>0),fresh=recommend(m),pending=s.ids.length&&!s.done;
  const headline='<section class="card memory-hub"><div class="eyebrow">FIELDNOTES · ADAPTIVE MEMORY</div><h2>今日學習冒險</h2><p>根據實際作答、到期詞彙及跨情境重測推薦，不把讀過故事或自評當成測驗答對。</p><div class="memory-stats"><div><strong>'+m.due.length+'</strong><small>到期詞彙</small></div><div><strong>'+dueSkills.length+'</strong><small>到期技能</small></div><div><strong>'+m.legacy+'</strong><small>原題庫待訂正</small></div></div><div class="row">'+(pending?b('data-adaptive-open','接續跨域重測 →','primary'):fresh.length?b('data-adaptive-start','開始推薦重測 →','primary'):'<span class="muted">目前沒有推薦的到期或未測變化題。</span>')+b('data-nav="review"','詞彙與原題錯題本')+(compact?b('data-memory-map','完整弱點地圖'):'')+'</div></section>';
