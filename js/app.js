@@ -1,5 +1,5 @@
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-life1';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-life1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-life2';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-life2';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-human3';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-v61';
 import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-life1';
@@ -20,13 +20,13 @@ import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261212-
 import { getEpisodeCover } from './episode-covers.js?v=20261212-academy2';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261211-art2';
 import { bilingualCount, installBilingual } from './dictionary.js?v=20261211-discovery1';
-import { createStore } from './store.js?v=20261212-life1';
+import { createStore } from './store.js?v=20261212-life2';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
-} from './schema.js?v=20261211-quest1';
+} from './schema.js?v=20261212-life2';
 import { speakText, stopSpeaking } from './speech.js?v=20261212-human3';
 import {
   NAV_ITEMS, isPressReading,
@@ -41,13 +41,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-life1';
+} from './renderers.js?v=20261212-life2';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261212-life1';
+} from './extra-views.js?v=20261212-life2';
 import {
   deleteBook,
   getDictCacheCount,
@@ -415,7 +415,7 @@ document.addEventListener('click', async e => {
   if(d.islandMode){uiState.islandMode=d.islandMode;uiState.islandChat='';if(uiState.view!=='home')navigate('home');else{render();window.scrollTo(0,0);}return;}
   if(d.islandChat!==undefined){uiState.islandChat=d.islandChat;if(d.islandChat&&d.islandChat!=='group')islandAction('read',d.islandChat);render();return;}
   if(d.islandAction){if(uiState.view!=='home')return;const r=islandAction(d.islandAction,d.islandValue||'');if(!r){showToast('操作尚未完成或已完成');return;}if(r.message)showToast(r.message);if(d.islandAction==='go')uiState.islandMode='map';if(['time','sleep'].includes(d.islandAction))uiState.islandChat='';const y=window.scrollY;render();if(d.islandAction==='go')requestAnimationFrame(()=>document.querySelector('.island-map')?.nextElementSibling?.scrollIntoView({block:'start'}));else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
-  if(d.islandWord){const w=islandWord(d.islandWord);if(!w)return;const key=normalizeWordKey(w.word),existing=store.getMasterVocabulary().find(x=>x.key===key);if(existing){openWordModal(key);return;}const r=store.addNovelWord(w);if(r.ok&&store.isStorageOK){showToast('已加入詞庫及記憶寶庫');openWordModal(key);}else showToast('詞彙儲存失敗');return;}
+  if(d.islandWord){const w=islandWord(d.islandWord);if(!w)return;const key=normalizeWordKey(w.word),existing=store.getMasterVocabulary().find(x=>x.key===key);if(existing){if(!store.getWordState(key).seen){store.markWordSeen(key);uiState.lastEnroll={key,seenAt:store.getWordState(key).seenAt};showToast('已加入記憶寶庫');}openWordModal(key);if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}const r=store.addNovelWord(w);if(r.ok&&store.isStorageOK){showToast('已加入詞庫及記憶寶庫');openWordModal(key);}else showToast('詞彙儲存失敗');return;}
   if(d.enrollWord){const key=normalizeWordKey(d.enrollWord),before=store.getWordState(key);if(!before.seen){store.markWordSeen(key);const now=store.getWordState(key);if(store.isStorageOK&&now.seen){uiState.lastEnroll={key,seenAt:now.seenAt};showToast('已加入 Memory Vault · 可在查詞視窗復原');}}refreshModalIfOpen();render();if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}
   if(d.undoWord){const key=normalizeWordKey(d.undoWord),prev=uiState.lastEnroll;if(prev?.key===key&&store.undoNewWord(key,prev.seenAt)){uiState.lastEnroll=null;showToast('已復原剛才加入');refreshModalIfOpen();render();}else showToast('已有新複習紀錄或無法復原');return;}
   if(d.readingList){uiState.readingId=null;uiState.readingSearch='';navigate(d.readingList);return;}
@@ -1280,7 +1280,7 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(['cinema','press'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(isPressReading(x)?'press':'cinema')===view);uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
+function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(['cinema','press'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(isPressReading(x)?'press':'cinema')===view);uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
 routeFromHash(true);
 render();
 bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
