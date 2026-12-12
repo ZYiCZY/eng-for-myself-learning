@@ -378,6 +378,18 @@ function renderClockPanel(s,ui){
  return '<section class="island-clock-panel"><div class="eyebrow">TIME CONTROL · PREVIEW</div><h3>'+(sleep?'睡到隔天 09:00':adjust?'調整日期與時間':'選擇要經過的時間')+'</h3><div class="island-clock-display"><div><small>現在</small><strong>'+e(dayLabel(s))+'</strong></div><span>→</span><div><small>確認後</small><strong>'+e(next?dayLabel(next):'請輸入有效時間')+'</strong></div></div>'+controls+'<p class="small muted">'+(leaving.length?'離開目前地點：'+leaving.join('、')+'。 ':'')+(arriving.length?'將抵達：'+arriving.join('、')+'。 ':'')+(next&&!leaving.length&&!arriving.length?'目前地點的 NPC 暫無變動。':'')+'</p><div class="row">'+b('data-island-clock="cancel"','取消（不改時間）')+b('data-island-clock="commit" '+(!next?'disabled':''),sleep?'確認睡覺':adjust?'確認調整':'確認前進 '+step+' 分鐘','primary')+'</div></section>';
 }
 
+// The real IndexedDB library is the source of truth. Do not duplicate or save novel text in the island record.
+const SHELF_CAPACITY=12;
+function bookShelfData(books=[]){
+ const unique=[...new Map(books.filter(b=>b&&typeof b.id==='string'&&b.id).map(b=>[b.id,b])).values()];
+ const cases=[];for(let i=0;i<unique.length;i+=SHELF_CAPACITY)cases.push(unique.slice(i,i+SHELF_CAPACITY));return {books:unique,cases};
+}
+function renderNovelShelves(ui={}){
+ const {books,cases}=bookShelfData(ui.novelBooks||[]),palette=['#34594c','#784f42','#31485f','#80704a','#625171','#496a71','#9a6c44','#54643f'];
+ if(ui.novelLibraryLoading)return '<section class="room-cabinet"><h3>Windsor Library</h3><p>正在讀取本機小說書庫…</p></section>';
+ const spine=(book,i)=>{const title=String(book.title||'Untitled'),hash=[...book.id].reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,0),color=palette[hash%palette.length],chapters=Array.isArray(book.chapters)?book.chapters.length:0;return '<button type="button" data-open-book="'+e(book.id)+'" class="windsor-book-spine" style="--spine:'+color+';--spine-height:'+(98+hash%24)+'px" title="'+e(title)+'" aria-label="閱讀 '+e(title)+'"><span class="windsor-spine-title">'+e(title)+'</span><small>'+e(String(book.format||'BOOK').toUpperCase())+'</small></button>';};
+ return '<section class="room-cabinet" id="windsorLibrary"><div class="room-cabinet-head"><div><div class="eyebrow">WINDSOR PRIVATE LIBRARY</div><h3>我的私人藏書室</h3><p class="small muted">'+books.length+' 本藏書 · '+Math.max(1,cases.length)+' 座書架 · 每座最多 '+SHELF_CAPACITY+' 本</p></div>'+b('data-entry="novels"','匯入／管理小說','primary sm')+'</div><p class="small muted">每本匯入的 EPUB／PDF 或其他支援格式都對應一本可點擊的書；書架滿了就自動增加下一座。書名過長可在下方清單查看。</p>'+(books.length?'<div class="windsor-library-grid">'+cases.map((set,i)=>'<article class="windsor-bookcase"><div class="windsor-case-label">BOOKCASE '+String(i+1).padStart(2,'0')+' · '+set.length+'/'+SHELF_CAPACITY+'</div>'+[0,1].map(row=>'<div class="windsor-shelf-row">'+set.slice(row*6,row*6+6).map(spine).join('')+'</div>').join('')+'</article>').join('')+'</div><details><summary>所有藏書 · '+books.length+' 本</summary><div class="stack">'+books.map(book=>b('data-open-book="'+e(book.id)+'"',book.title||'Untitled')).join('')+'</div></details>':'<div class="windsor-library-grid"><article class="windsor-bookcase"><div class="windsor-case-label">BOOKCASE 01 · 0/12</div><div class="windsor-shelf-row"></div><div class="windsor-shelf-row"></div></article></div><p>現在書架是空的，匯入第一本小說後就會出現第一本書。</p>')+'</section>';
+}
 function renderHomeRoom(s,store,due,ui={}){
  const themeKey=ROOM_THEMES[s.roomTheme]?s.roomTheme:'studio',theme=ROOM_THEMES[themeKey];
  const timeClass=['room-time-morning','room-time-afternoon','room-time-evening'][s.slot]||'room-time-morning';
@@ -390,7 +402,7 @@ function renderHomeRoom(s,store,due,ui={}){
  const editingItem=editingId?SHOP.find(x=>x[0]===editingId):null;
  const sp=theme.spots;
  const hotspots=editingId?'':[
-  {attr:'data-entry="novels"',label:'📖 小說書架',pos:sp.novels},
+  {attr:'data-island-mode="bookshelves"',label:'📖 小說書架 · '+bookShelfData(ui.novelBooks||[]).books.length+' 本',pos:sp.novels},
   {attr:'data-entry="review"',label:'✨ 複習 '+due+' 詞',pos:sp.review},
   {attr:'data-entry="listening"',label:'📻 原聲電台',pos:sp.listening},
   {attr:'data-island-mode="diary"',label:'📓 島嶼日記',pos:sp.diary},
@@ -427,7 +439,8 @@ function renderHomeRoom(s,store,due,ui={}){
    +'<div class="room-stat-box"><small>到期複習詞彙</small><strong>'+due+' 詞</strong></div>'
    +'<div class="room-stat-box"><small>手邊現金</small><strong>£'+s.cash+'</strong></div>'
   +'</div>'
-  +'<div class="row">'+b('data-entry="review"','起床複習 · '+due+' 詞','primary')+b('data-daily-deck','今日混合詞卡')+b('data-entry="novels"','小說書架')+b('data-entry="listening"','真人原聲電台')+b('data-island-mode="diary"','日記')+b('data-guild-tab="forge"','冒險收藏')+b('data-island-clock="sleep"','睡覺（預覽）')+'</div>'
+  +'<div class="row">'+b('data-entry="review"','起床複習 · '+due+' 詞','primary')+b('data-daily-deck','今日混合詞卡')+b('data-island-mode="bookshelves"','私人藏書室')+b('data-entry="listening"','真人原聲電台')+b('data-island-mode="diary"','日記')+b('data-guild-tab="forge"','冒險收藏')+b('data-island-clock="sleep"','睡覺（預覽）')+'</div>'
+  +renderNovelShelves(ui)
   +'<div class="room-cabinet"><div class="room-cabinet-head"><div><h3>傢俱與房間擺設型錄</h3><small class="muted">全套手繪水彩透明家具：點「擺放／調整」後可直接點房間任意處移動、縮放或水平翻轉（目前風格：'+e(theme.desc)+'）</small></div>'+b('data-island-action="go" data-island-value="market"','前往市集添購 →','sm')+'</div><div class="room-decor-grid">'+decorCards+'</div></div>'
   +'<div class="room-cabinet"><div class="room-cabinet-head"><div><h3>電影票根紀念牆</h3><small class="muted">收藏你讀完的 Cinema 劇集票根</small></div>'+b('data-island-action="go" data-island-value="cinema"','前往電影院 →','sm')+'</div><div class="ticket-wall">'+ticketCards+'</div></div>'
  +'</div>';
@@ -438,6 +451,7 @@ export function renderIsland(store,ui={},log=studioLog()){
  const timePanel=ui.islandClock?renderClockPanel(s,ui):'';
  const head='<section class="island-header card"><div class="island-profile">'+portrait('Chloe')+'<div><div class="eyebrow">ENGLISH ISLAND · DAILY LIFE</div><h1>Welcome home, Chloe.</h1><p>Day '+s.day+' · '+clockText(s.minute)+' · '+['早晨','下午','晚上'][s.slot]+' · £'+s.cash+'</p><label>心情 <select class="field" id="islandMood">'+['curious','relaxed','tired','excited'].map(x=>'<option '+(s.mood===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div></div><div class="island-nav">'+b('data-island-mode="map"','島嶼地圖')+b('data-island-mode="phone"','手機 '+unread+' 則未讀')+b('data-island-mode="diary"','日記')+b('data-island-mode="calendar"','行事曆')+b('data-island-mode="career"','職業與薪資')+b('data-island-clock="open"','時間 '+clockText(s.minute))+b('data-island-clock="set"','手動調時')+b('data-island-action="day1"','↩ 調回 Day 1（只改時間）')+b('data-island-action="undo-time" '+(s.clockUndo.length?'':'disabled'),'↶ 復原時間')+b('data-entry="game"','冒險世界')+'</div>'+timePanel+'<div class="row mt-sm">'+b('data-island-action="restart-day1"','從 Day 1 重新開始日常','primary')+(log[KEY]?.previousRun?b('data-island-action="restore-run"','切回另一份日常存檔（Day '+Math.max(1,Number(log[KEY].previousRun.day)||1)+'）'):'')+'</div><p class="small muted">重新開始會開啟全新 Day 1 · 09:00（訊息、日常互動增量、金錢與島嶼事件重新開始；原有角色關係背景不變），保留上一份日常存檔及全站英文學習進度；切回存檔可在兩份進度之間交換。再次重新開始會替換較早的備用存檔。單純調時不重置事件。</p>'+langs(s)+'<p class="small muted">時間由你控制，移動、聊天、閱讀不自動扣時間；可選 15／30／60 分鐘，調時不影響事件和學習紀錄。</p></section>';
  if(mode==='calendar')return head+renderAppointments(s);
+ if(mode==='bookshelves')return head+b('data-island-mode="map"','← 返回島嶼')+renderNovelShelves(ui);
  if(mode==='career')return head+'<section class="card"><h2>職業中心 · £'+s.cash+'</h2><p>挑選今天想工作的地點，不需要完成其他職業才可開始。</p>'+Object.entries(CAREER_ROLES).map(([id,role])=>{const p=careerProgress(s,id),r=s.jobs[dk(s)+id];return '<article class="card"><h3>'+e(role.name)+'</h3><p>'+e(role.role)+' · '+e(p.rank)+' · 完成 '+p.days+' 班 · '+(r?.done?'今日已完成':'今日可工作')+'</p><p>每班 £'+(role.pay+p.bonus)+'</p>'+b('data-island-action="go" data-island-value="'+id+'"','前往工作','primary')+'</article>';}).join('')+'</section>';
  if(mode==='phone'){
  if(ui.islandChat==='contacts'||String(ui.islandChat||'').startsWith('contact:'))return head+b('data-island-chat=""','← 手機主頁')+renderContacts(s,ui);
