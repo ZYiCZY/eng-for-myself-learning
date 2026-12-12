@@ -7,15 +7,15 @@ const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</but
 const DAY=86400000;
 const groups=[
 ['time','時態與時間線',['time','時態','past perfect','mirror'],'grammar'],
-['agreement','主動詞一致',['agreement','part5-agreement','主動詞一致','主詞動詞一致'],'grammar'],
-['wordform','詞性與句構',['parts','part5-wordform','詞性','詞性家族','word form'],'toeic'],
+['agreement','主動詞一致',['agreement','part5-agreement','主動詞一致','主詞動詞一致','不定代名詞'],'grammar'],
+['wordform','詞性與句構',['parts','part5-wordform','詞性','詞性家族','詞性與搭配','word form'],'toeic'],
 ['quantifiers','限定詞與可數性',['nouns','part5-quantifiers','限定詞','可數不可數'],'grammar'],
-['links','連接詞與段落銜接',['links','part5-connectors','part6-connectors','part6-coherence','連接詞','段落銜接'],'toeic'],
+['links','連接詞與段落銜接',['links','part5-connectors','part6-connectors','part6-coherence','連接詞','段落銜接','轉折','段落轉折','句子插入'],'toeic'],
 ['voice','被動語態與間接問句',['voice','被動語態','間接問句'],'grammar'],
-['condition','假設語氣與推測',['condition','portrait','假設語氣','情態動詞'],'grammar'],
+['condition','假設語氣與推測',['condition','portrait','假設語氣','情態動詞','條件句'],'grammar'],
 ['verbals','動詞搭配與比較',['verbals','動名詞','不定詞','比較級'],'grammar'],
 ['advanced','進階句構',['advanced','exam','eastwing','倒裝','強調'],'grammar'],
-['cross','跨篇閱讀與同義改寫',['part7-cross-document','part7-location','part7-paraphrase','跨篇','雙篇','同義改寫'],'toeic'],
+['cross','跨篇閱讀與同義改寫',['part7-cross-document','part7-location','part7-paraphrase','跨篇','跨篇定位','跨篇數量','雙篇','同義改寫','日期辨析'],'toeic'],
 ['listening','聽力定位與聽寫',['listening-main','listening-detail','聽寫','聽音辨字'],'listening'],
 ['tfng','IELTS 原文證據',['ielts-tfng','true/false/not given','t/f/ng'],'ielts'],
 ['ielts-audio','IELTS 筆記填空',['ielts-listening-time','ielts-listening-number','ielts-listening-spelling'],'ielts'],
@@ -23,7 +23,7 @@ const groups=[
 ['finance','商業財務詞彙',['discrepancy','liable','fabricate','breach','allocate','expenditure','revenue','deficit'],'vocab']
 ];
 const norm=x=>String(x??'').trim().toLowerCase();
-function groupOf(r){const s=norm(r.skill);return groups.find(g=>g[2].some(t=>s===norm(t)))?.[0]||({part5:'wordform',part6:'links',part7:'cross',listening:'listening',dictation:'listening',ieltsReading:'tfng',ieltsListening:'ielts-audio',british:'british','story-vocab':'finance'}[r.mode])||null;}
+function groupOf(r){const s=norm(r.skill);return groups.find(g=>g[2].some(t=>s===norm(t)))?.[0]||({part7:'cross',listening:'listening',dictation:'listening',ieltsReading:'tfng',ieltsListening:'ielts-audio',british:'british','story-vocab':'finance'}[r.mode])||null;}
 const Q=(id,group,context,stem,options,answer,why)=>({id,group,context,stem,options,answer,why});
 export const TRANSFERS=[
 Q('time-a','time','Asterwick 鐘塔','By the time Mira reached the library, the caretaker ____ the door.',['locks','had locked','will lock','has lock'],1,'較早的過去事件用 had + p.p.。'),
@@ -60,7 +60,7 @@ export function buildMemory(store,history=practiceHistory(),now=Date.now()){
  const skills=groups.map(([id,label,,view])=>{
   const all=by.get(id).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));const latest=new Map(all.map(r=>[r.questionId,r]));
   const distinct=[...latest.values()],last=all.at(-1),wrong=distinct.filter(r=>!r.correct||r.hint).length,correct=distinct.filter(r=>r.correct&&!r.hint).length;
-  let streak=0;for(let i=all.length-1;i>=0&&all[i].correct&&!all[i].hint;i--)streak++;
+  let streak=0;const streakIds=new Set();for(let i=all.length-1;i>=0&&all[i].correct&&!all[i].hint;i--){if(!streakIds.has(all[i].questionId)){streakIds.add(all[i].questionId);streak++;}}
   const interval=streak===0?0:streak===1?1:streak===2?3:7;
   const dueAt=last?Date.parse(last.at)+interval*DAY:null;
   return {id,label,view,total:distinct.length,attempts:all.length,wrong,correct,streak,dueAt,due:dueAt!==null&&dueAt<=now,rate:distinct.length?Math.round(100*correct/distinct.length):null};
@@ -93,11 +93,12 @@ export function gradeAdaptive(index,choice,log=studioLog(),save=saveStudio,pract
  return practice({id:'adaptive:'+s.run+':'+index,questionId:'transfer:'+q.id,mode:'adaptive',skill:q.group,correct,hint:false,plays:0,at:new Date().toISOString()})?true:'practice-failed';
 }
 const dest=s=>s.view==='grammar'?'grammar':s.view;
+export function renderStoryWords(store,log=studioLog()){const entries=Object.values(log).filter(x=>x?.kind==='story-word');if(!entries.length)return '';const words=new Set(store.getMasterVocabulary().map(w=>w.key));return '<section class="card"><div class="eyebrow">STORY WORD TRAIL</div><h2>劇情詞彙足跡</h2><p>收錄你主動收藏的故事例句。熟練度與測驗正確率分開。</p><div class="memory-grid">'+entries.map(x=>'<article class="scenario-tile"><h3>'+e(x.word)+'</h3><p>'+e(x.line)+'</p><small>'+e(x.source)+'</small><p>'+e(x.clue)+'</p>'+(words.has(norm(x.word))?b('data-open-word="'+e(x.word)+'"','開啟詞庫／評定熟練度'):b('data-adaptive-start data-adaptive-group="finance"','跨情境練習'))+'</article>').join('')+'</div></section>';}
 export function renderMemory(store,{compact=false}={}){
  const m=buildMemory(store),s=adaptiveState(),dueSkills=m.skills.filter(x=>x.due),sample=m.skills.filter(x=>x.total>0),fresh=recommend(m),pending=s.ids.length&&!s.done;
  const headline='<section class="card memory-hub"><div class="eyebrow">FIELDNOTES · ADAPTIVE MEMORY</div><h2>今日學習冒險</h2><p>根據實際作答、到期詞彙及跨情境重測推薦，不把讀過故事或自評當成測驗答對。</p><div class="memory-stats"><div><strong>'+m.due.length+'</strong><small>到期詞彙</small></div><div><strong>'+dueSkills.length+'</strong><small>到期技能</small></div><div><strong>'+m.legacy+'</strong><small>原題庫待訂正</small></div></div><div class="row">'+(pending?b('data-adaptive-open','接續跨域重測 →','primary'):fresh.length?b('data-adaptive-start','開始推薦重測 →','primary'):'<span class="muted">目前沒有推薦的到期或未測變化題。</span>')+b('data-nav="review"','詞彙與原題錯題本')+(compact?b('data-memory-map','完整弱點地圖'):'')+'</div></section>';
  if(compact)return headline;
- return headline+'<section class="card"><div class="eyebrow">SKILL MAP</div><h2>個人弱點地圖</h2><p class="small muted">每個技能以不同題目的最新一次結果計算；提示後答對不算獨立答對。技能排程依連續無提示答對次數為立即、1、3、7 天，非正式考試能力換算。少於3個不同題目標示樣本不足。</p><div class="memory-grid">'+m.skills.map(x=>'<article class="scenario-tile"><h3>'+e(x.label)+'</h3><small>'+(!x.total?'尚未測量':x.total<3?'樣本不足 · '+x.total+' 題':x.correct+'/'+x.total+' 最近答對')+'</small>'+(x.total?'<div class="journey-bar"><div style="height:100%;background:var(--brand);width:'+x.rate+'%"></div></div><p>'+x.correct+'/'+x.total+' 題 · '+(x.due?'已到期':x.dueAt?'下次 '+new Date(x.dueAt).toLocaleDateString('zh-TW'):'')+'</p>':'<p>先做短任務，建立實際紀錄。</p>')+(TRANSFERS.some(q=>q.group===x.id)?b('data-adaptive-start data-adaptive-group="'+x.id+'"','跨情境變化題','primary'):b('data-nav="'+dest(x)+'"','進入專項練習','primary'))+'</article>').join('')+'</div><p class="small muted">未能精確歸類的舊作答仍保留在原分析頁，不強行猜測技能。</p></section>';
+ return headline+renderStoryWords(store)+'<section class="card"><div class="eyebrow">SKILL MAP</div><h2>個人弱點地圖</h2><p class="small muted">每個技能以不同題目的最新一次結果計算；提示後答對不算獨立答對。技能排程依連續無提示答對的不同題目數為立即、1、3、7 天，非正式考試能力換算。少於3個不同題目標示樣本不足。</p><div class="memory-grid">'+m.skills.map(x=>'<article class="scenario-tile"><h3>'+e(x.label)+'</h3><small>'+(!x.total?'尚未測量':x.total<3?'樣本不足 · '+x.total+' 題':x.correct+'/'+x.total+' 最近答對')+'</small>'+(x.total?'<div class="journey-bar"><div style="height:100%;background:var(--brand);width:'+x.rate+'%"></div></div><p>'+x.correct+'/'+x.total+' 題 · '+(x.due?'已到期':x.dueAt?'下次 '+new Date(x.dueAt).toLocaleDateString('zh-TW'):'')+'</p>':'<p>先做短任務，建立實際紀錄。</p>')+(TRANSFERS.some(q=>q.group===x.id)?b('data-adaptive-start data-adaptive-group="'+x.id+'"','跨情境變化題','primary'):b('data-nav="'+dest(x)+'"','進入專項練習','primary'))+'</article>').join('')+'</div><p class="small muted">未能精確歸類的舊作答仍保留在原分析頁，不強行猜測技能。</p></section>';
 }
 export function renderAdaptive(log=studioLog()){
  const s=adaptiveState(log),i=s.answers.length,q=TRANSFERS.find(x=>x.id===s.ids[i]),prev=TRANSFERS.find(x=>x.id===s.ids[i-1]),last=s.answers[i-1],back=b('data-adaptive-exit','← 返回弱點地圖');
