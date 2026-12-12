@@ -50,6 +50,7 @@ export function stopSpeaking(){serial++;cleanMedia();current=null;queue=[];ab=[n
 export function isSpeechSupported(){return typeof Audio!=='undefined'}
 function update(){
  if(!current)return;
+ $('humanAudioDictation').hidden=blind||current.kind==='listening'||current.kind==='personal';$('humanDictationInput').value='';$('humanDictationResult').textContent='';
  $('humanAudioLabel').textContent=blind?'聽力作答 · 真人音檔':current.text+' · '+current.accent;
  $('humanAudioMetadata').innerHTML=blind?'作答期間隱藏來源及逐字稿。':esc(current.speaker)+' · '+esc(current.credit)+' · '+esc(current.license)+(current.ipa?' · '+esc(current.ipa):'')+(current.pos?' · '+esc(current.pos):'')+(current.sense?' · '+esc(current.sense):'')+(validURL(current.sourceUrl)?' · <a target="_blank" rel="noopener" href="'+esc(current.sourceUrl)+'">來源</a>':'')+(validURL(current.licenseUrl)?' · <a target="_blank" rel="noopener" href="'+esc(current.licenseUrl)+'">授權</a>':'')+(current.status==='user-attested'?' · 由匯入者自行確認':' · Commons 來源資料已核對');
  $('humanAudioTranscript').hidden=blind;$('humanAudioTranscript').open=false;
@@ -77,23 +78,23 @@ export async function speakText(text,{accent=getAccent(),rate=1,sense='',pos='',
  const result=matchAudio(text,{accent:preferred,rate,sense,pos,kind});lastRequest={text:String(text||''),hidden};
  if(result.items.length)return setQueue(result.items,{rate,hidden});
  stopSpeaking();show();blind=hidden;$('humanAudioLabel').textContent=hidden?'此聽力題待真人錄製':String(text||'');$('humanAudioMetadata').textContent=result.error;
- $('humanAudioTranscript').hidden=true;$('humanAudioOriginal').hidden=true;$('humanAudioPosition').textContent='0 / 0';
+ $('humanAudioTranscript').hidden=true;$('humanAudioDictation').hidden=true;$('humanAudioOriginal').hidden=true;$('humanAudioPosition').textContent='0 / 0';
  $('humanAudioAlternatives').innerHTML=result.alternatives.length?result.alternatives.map(x=>'<button type="button" class="btn" data-human-choice="'+esc(x.id)+'">'+esc(x.accent+' · '+x.speaker+(x.sense?' · '+x.sense:''))+'</button>').join(''):'';
  if(!hidden)$('humanAudioAlternatives').innerHTML+='<button type="button" class="btn" data-human-import>匯入相符真人錄音</button>';
  notify(result.error);return {ok:false,error:result.error};
 }
-export async function playHumanId(id,hidden=false){const x=allAudio().find(a=>a.id===id);return x?setQueue([x],{hidden}):{ok:false,error:'找不到錄音'};}
+export async function playHumanId(id,hidden=false){const x=allAudio().find(a=>a.id===id);if(x)lastRequest={text:x.text,hidden};return x?setQueue([x],{hidden}):{ok:false,error:'找不到錄音'};}
 export function audioCoverage(words=[]){
  const publicItems=HUMAN_AUDIO,groups=new Map();for(const x of publicItems.filter(x=>x.kind==='word'||x.kind==='phrase')){const k=norm(x.text);if(!groups.has(k))groups.set(k,new Set());groups.get(k).add(x.accent)}
  const target=new Set(words.map(w=>norm(w.word||w)).filter(Boolean));
- return {gb:publicItems.filter(x=>x.accent==='en-GB').length,us:publicItems.filter(x=>x.accent==='en-US').length,both:[...groups.values()].filter(s=>s.has('en-GB')&&s.has('en-US')).length,wordBoth:publicItems.filter(x=>x.kind==='word'&&x.accent==='en-GB'&&publicItems.some(y=>y.kind==='word'&&norm(y.text)===norm(x.text)&&y.accent==='en-US')).length,words:groups.size,example:publicItems.filter(x=>x.kind==='sentence'||x.kind==='phrase').length,listening:publicItems.filter(x=>x.kind==='listening').length,matched:[...target].filter(x=>groups.has(x)).length,missing:[...target].filter(x=>!groups.has(x)).length,local:local.length};
+ return {gb:publicItems.filter(x=>x.accent==='en-GB').length,us:publicItems.filter(x=>x.accent==='en-US').length,both:[...groups.values()].filter(s=>s.has('en-GB')&&s.has('en-US')).length,wordBoth:publicItems.filter(x=>x.kind==='word'&&x.accent==='en-GB'&&publicItems.some(y=>y.kind==='word'&&norm(y.text)===norm(x.text)&&y.accent==='en-US')).length,words:groups.size,example:publicItems.filter(x=>x.kind==='sentence').length,phrases:publicItems.filter(x=>x.kind==='phrase').length,listening:publicItems.filter(x=>x.kind==='listening').length,matched:[...target].filter(x=>groups.has(x)).length,missing:[...target].filter(x=>!groups.has(x)).length,local:local.length};
 }
 const btn=(a,t)=>'<button type="button" class="btn" '+a+'>'+esc(t)+'</button>';
 const accentOptions=()=>modes.map(v=>'<option value="'+v+'" '+(v===getAccent()?'selected':'')+'>'+({ 'en-GB':'British English','en-US':'American English',compare:'Accent Comparison',mixed:'Mixed Accents'}[v])+'</option>').join('');
 export function renderHumanLibrary(words=[]){
  const c=audioCoverage(words);
  const rows=HUMAN_AUDIO.map(x=>'<article class="human-row"><div><strong>'+esc(x.text)+'</strong><small>'+esc(x.accent+' · '+x.speaker+' · '+x.license)+'</small><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener">原始來源與授權</a></div>'+btn('data-human-id="'+x.id+'"','播放')+'</article>').join('');
- return '<section class="card"><h1>Human Audio Library · 真人原聲</h1><p>所有音訊均以 HTML5 Audio 播放。沒有完全相符的錄音就標示待錄製，沒有合成語音備援。</p><label>全站口音 <select id="humanAccent" class="field">'+accentOptions()+'</select></label><p>來源已核對：英式 '+c.gb+' 檔、美式 '+c.us+' 檔；英美皆有 '+c.wordBoth+' 個單字（含片語共 '+c.both+' 組）；片語 '+c.example+' 檔，長篇聽力 '+c.listening+' 檔。現有詞庫有 '+c.matched+' 個匹配、'+c.missing+' 個尚無公開錄音；個人匯入 '+c.local+' 檔。播放可用性需由瀏覽器確認。</p><div class="row">'+btn('data-human-playlist="all"','原聲連播')+btn('data-human-playlist="compare"','英美交替')+btn('data-human-import','匯入私人音檔')+'</div><h2>真人聽力小課</h2><p>先播放，再答題。36 秒 RP 原聲；不是官方 IELTS / TOEIC 題目。</p>'+btn('data-human-lesson="northwind"','開始英式聽力')+'<h2>公開錄音庫</h2>'+rows+'<h2>私人音檔（僅本機）</h2>'+local.map(x=>'<article class="human-row"><div><strong>'+esc(x.text)+'</strong><small>'+esc(x.accent+' · '+x.speaker+' · '+x.license+' · '+x.status)+'</small></div>'+btn('data-human-id="'+x.id+'"','播放')+btn('data-human-export="'+x.id+'"','匯出')+btn('data-human-delete="'+x.id+'"','刪除')+'</article>').join('')+'<p><a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">Cambridge Dictionary 站外發音查詢</a>（不抓取或重新發布音檔）</p></section>';
+ return '<section class="card"><h1>Human Audio Library · 真人原聲</h1><p>所有音訊均以 HTML5 Audio 播放。沒有完全相符的錄音就標示待錄製，沒有合成語音備援。</p><label>全站口音 <select id="humanAccent" class="field">'+accentOptions()+'</select></label><p>來源已核對：英式 '+c.gb+' 檔、美式 '+c.us+' 檔；英美皆有 '+c.wordBoth+' 個單字（含片語共 '+c.both+' 組）；片語 '+c.phrases+' 檔，原教材完全匹配例句 '+c.example+' 檔，長篇聽力 '+c.listening+' 檔。現有詞庫有 '+c.matched+' 個匹配、'+c.missing+' 個尚無公開錄音；個人匯入 '+c.local+' 檔。播放可用性需由瀏覽器確認。</p><div class="row">'+btn('data-human-playlist="all"','原聲連播')+btn('data-human-playlist="compare"','英美交替')+btn('data-human-import','匯入私人音檔')+'</div><h2>真人聽力小課</h2><p>先播放，再答題。36 秒 RP 原聲；不是官方 IELTS / TOEIC 題目。</p>'+btn('data-human-lesson="northwind"','開始英式聽力')+'<h2>公開錄音庫</h2>'+rows+'<h2>私人音檔（僅本機）</h2>'+local.map(x=>'<article class="human-row"><div><strong>'+esc(x.text)+'</strong><small>'+esc(x.accent+' · '+x.speaker+' · '+x.license+' · '+x.status)+'</small></div>'+btn('data-human-id="'+x.id+'"','播放')+btn('data-human-export="'+x.id+'"','匯出')+btn('data-human-delete="'+x.id+'"','刪除')+'</article>').join('')+'<p><a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">Cambridge Dictionary 站外發音查詢</a>（不抓取或重新發布音檔）</p></section>';
 }
 let lessonActive=false,lessonPlayed=false,lessonAnswers={};
 function renderLesson(){const l=HUMAN_LESSONS[0],d=$('humanLessonDialog');$('humanLessonBody').innerHTML='<h2>'+esc(l.title)+'</h2><p>'+esc(l.desc)+'</p>'+btn('data-human-lesson-play','播放原聲')+'<p id="humanLessonState">'+(lessonPlayed?'已開始播放；請先聽完再答題。':'尚未成功開始播放。')+'</p>'+l.questions.map((q,i)=>'<section class="card"><h3>'+esc(q.q)+'</h3>'+q.opts.map((o,j)=>btn('data-human-lesson-answer="'+i+':'+j+'" '+(!lessonPlayed||Object.hasOwn(lessonAnswers,i)?'disabled':''),o)).join('')+(Object.hasOwn(lessonAnswers,i)?'<p>'+esc(lessonAnswers[i]===q.a?'正確：'+q.why:'正解：'+q.opts[q.a]+'。'+q.why)+'</p>':'')+'</section>').join('')+(Object.keys(lessonAnswers).length===l.questions.length?btn('data-human-id="northwind-gb"','查看原聲與字幕'):'');if(!d.open)d.showModal()}
@@ -101,7 +102,7 @@ function showImport(){const d=$('humanImportDialog');if(!d.open){if(lastRequest&
 function download(row){const u=URL.createObjectURL(row.blob),a=document.createElement('a');a.href=u;a.download=row.filename||'recording';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 export function bindHumanAudio({onChange=()=>{},onNotify=()=>{}}={}){
  report=onNotify;init();void loadLocalAudio().then(()=>onChange());
- document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='humanAccent'||t.id==='humanPlayerAccent'){if(setAccent(t.value)){stopSpeaking();onChange();$('humanPlayerAccent').value=getAccent();notify('全站口音已更新。')}else notify('口音設定未保存。')}if(t.id==='humanAudioRate'&&player)player.playbackRate=Number(t.value)});
+ document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='humanAccent'||t.id==='humanPlayerAccent'){if(setAccent(t.value)){const req=lastRequest;stopSpeaking();onChange();$('humanPlayerAccent').value=getAccent();if(t.id==='humanPlayerAccent'&&req&&!req.hidden)void speakText(req.text);else notify('全站口音已更新。')}else notify('口音設定未保存。')}if(t.id==='humanAudioRate'&&player)player.playbackRate=Number(t.value)});
  $('humanPlayerAccent').innerHTML=accentOptions();
  document.addEventListener('click',async ev=>{const el=ev.target.closest?.('button');if(!el)return;const d=el.dataset;
  if(!Object.keys(d).some(k=>k.startsWith('human')))return;
@@ -109,7 +110,7 @@ export function bindHumanAudio({onChange=()=>{},onNotify=()=>{}}={}){
  try{
  if(d.humanId){await playHumanId(d.humanId);}
  else if(d.humanChoice){const x=allAudio().find(a=>a.id===d.humanChoice);if(x)await setQueue([x],{hidden:blind});}
- else if(d.humanPlaylist){let items=d.humanPlaylist==='compare'?['schedule','how are you','thank you'].flatMap(x=>matchAudio(x,{accent:'compare'}).items):HUMAN_AUDIO.filter(x=>x.kind!=='listening'&&(getAccent()==='compare'||getAccent()==='mixed'||x.accent===getAccent()));if(items.length)await setQueue(items);}
+ else if(d.humanPlaylist){lastRequest=null;let items=d.humanPlaylist==='compare'?['schedule','how are you','thank you'].flatMap(x=>matchAudio(x,{accent:'compare'}).items):HUMAN_AUDIO.filter(x=>x.kind!=='listening'&&(getAccent()==='compare'||getAccent()==='mixed'||x.accent===getAccent()));if(items.length)await setQueue(items);}
  else if(d.humanClose!==undefined){$('humanAudioDialog').close()}
  else if(d.humanStop!==undefined){stopSpeaking();}
  else if(d.humanPrev!==undefined){await playIndex(Math.max(0,index-1))}
@@ -121,6 +122,7 @@ export function bindHumanAudio({onChange=()=>{},onNotify=()=>{}}={}){
  else if(d.humanClearAB!==undefined){ab=[null,null];notify('A–B 已取消')}
  else if(d.humanShuffle!==undefined){shuffle=!shuffle;const remaining=queue.slice(index+1);for(let i=remaining.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[remaining[i],remaining[j]]=[remaining[j],remaining[i]]}queue=[...queue.slice(0,index+1),...remaining];notify('已隨機排列剩餘錄音')}
  else if(d.humanWalk!==undefined){walking=!walking;notify(walking?'走路模式：播放清單循環。背景／鎖屏依裝置限制。':'已關閉走路模式')}
+ else if(d.humanDictation!==undefined&&current&&!blind){const value=$('humanDictationInput').value;const ok=norm(value)===norm(current.text);$('humanDictationResult').textContent=ok?'正確。':'再聽一次。可展開逐字稿核對。';}
  else if(d.humanImport!==undefined){showImport()}
  else if(d.humanImportClose!==undefined){$('humanImportDialog').close()}
  else if(d.humanSave!==undefined){const f=$('humanFile').files[0];if(!f)throw Error('請選擇音檔');if(!/\.(mp3|m4a|wav|ogg|oga|webm|flac|aac)$/i.test(f.name)&&!f.type.startsWith('audio/'))throw Error('請選擇音訊格式');await saveLocalAudio({text:$('humanImportText').value,accent:$('humanImportAccent').value,speaker:$('humanSpeaker').value,credit:$('humanCredit').value,license:$('humanLicense').value,sourceUrl:$('humanSource').value,transcript:$('humanImportText').value,kind:$('humanKind').value,ipa:$('humanIPA').value,pos:$('humanPOS').value,sense:$('humanSense').value,lessonId:$('humanLessonId').value,ownConfirmed:$('humanConfirm').checked,filename:f.name},f);$('humanImportDialog').close();notify('真人音檔已保存在本機。');onChange()}
