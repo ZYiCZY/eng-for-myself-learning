@@ -1806,3 +1806,27 @@ html,body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
 
 /* Figma watercolor assets: 600 × 720 empty cabinet, two independently populated shelves. */
 .windsor-library-room{background:linear-gradient(#fff0,#fff0),url('./assets/rooms/windsor-ivory-library.png?v=20261212-watercolor1') center center/cover;border:1px solid #b7aa8d;border-radius:12px;padding:12px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.windsor-library-room .windsor-bookcase{position:relative;aspect-ratio:5/6;width:100%;max-width:420px;justify-self:center;background: url('./assets/rooms/windsor-oak-bookcase.png?v=20261212-watercolor1') center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;padding:0;isolation:isolate}.windsor-library-room .windsor-case-label{position:absolute;left:17%;right:17%;top:3%;text-align:center;color:#493829;background:#f3e8d3e6;letter-spacing:.04em;border-radius:4px;font-size:clamp(8px,1.5vw,11px);padding:3px 1px}.windsor-library-room .windsor-shelf-row{position:absolute;left:24%;width:52%;top:20%;height:27.2%;min-height:0;gap:2%;padding:0;background:none;border:0;box-shadow:none;align-items:flex-end}.windsor-library-room .windsor-shelf-row:last-child{top:51%;height:27.8%}.windsor-library-room .windsor-book-spine{flex:0 1 15%;width:15%;max-width:none;height:86%;min-height:0;padding:3px 1px;box-shadow:1px 1px 2px #0005;border:1px solid #e7d9b65c;background:linear-gradient(90deg,#0004,transparent 20%,#fff1 65%,#0002),var(--spine)}.windsor-library-room .windsor-book-spine:nth-child(3n){height:74%}.windsor-library-room .windsor-book-spine:nth-child(3n+1){height:91%}.windsor-library-room .windsor-spine-title{font-size:clamp(7px,1.35vw,11px);max-height:80%;overflow:hidden}.windsor-library-room .windsor-book-spine small{font-size:7px}.windsor-library-room .windsor-book-spine:hover{transform:translateY(-3px)}
+
+/* V7.2: THE ACTING LAB transcripts & Friends' Watercolor Residences */
+.acting-transcript-box{margin:8px 0 0;padding:12px 15px;border-left:3.5px solid var(--brand);border-radius:10px;background:var(--surface-alt);font-family:var(--font-serif);font-size:15.5px;line-height:1.72;color:var(--ink);white-space:pre-wrap}
+.acting-script-text{margin:0;font-family:var(--font-serif);font-size:15px;line-height:1.7;color:var(--ink)}
+.acting-script-editor{font-family:var(--font-serif);font-size:15.5px;line-height:1.68;min-height:132px}
+.acting-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px;margin-top:12px}
+.acting-scene-card{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface);display:flex;flex-direction:column;gap:4px;min-width:0}
+.friend-res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:10px}
+.friend-res-card{padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.friend-res-thumb{position:relative;aspect-ratio:16/9;background:#22302a;overflow:hidden}
+.friend-res-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .28s ease}
+.friend-res-card:hover .friend-res-thumb img{transform:scale(1.03)}
+.friend-res-status{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;backdrop-filter:blur(6px)}
+.friend-res-status.home{background:rgba(24,68,51,.88);color:#fff6dc;border:1px solid rgba(236,214,158,.65)}
+.friend-res-status.away{background:rgba(25,28,32,.78);color:#eef1ef;border:1px solid rgba(255,255,255,.28)}
+.friend-res-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:4px;flex:1}
+.friend-res-title{font-family:var(--font-serif);font-size:16px;color:var(--ink);margin-top:4px}
+.res-swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,0,0,.22);flex:0 0 auto}
+.friend-obj-hotspot.active{background:rgba(232,199,123,.95);color:#182b23;border-color:#fff;box-shadow:0 0 0 3px rgba(232,199,123,.45),0 6px 16px rgba(0,0,0,.35)}
+.friend-gift-item{position:absolute;left:var(--fx);top:var(--fy);width:var(--fw,9%);transform:translate(-50%,-50%) scale(var(--fscale,1));z-index:var(--fz,20);pointer-events:auto;text-align:center}
+.friend-gift-item img{width:100%;height:auto;display:block;filter:drop-shadow(0 5px 8px rgba(10,20,16,.45))}
+.friend-gift-tag{display:inline-block;margin-top:-4px;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:600;background:rgba(25,52,42,.86);color:#fff4d4;white-space:nowrap;border:1px solid rgba(238,214,154,.55)}
+.friend-spot-card{border:1.5px solid #c5ad7b;background:linear-gradient(180deg,var(--surface),var(--surface-alt))}
+@media(max-width:680px){.friend-res-grid,.acting-grid{grid-template-columns:1fr}.friend-gift-item{width:13%}.friend-gift-tag{font-size:9px}}

@@ -1,6 +1,7 @@
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
-import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
+import {studioLog,saveStudio} from './studios.js?v=20261212-v72';
 import {portraitArt as portrait} from './portrait-art.js?v=20261212-figma1';
+import {RESIDENCES,FRIEND_GIFTS,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261212-v72';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
 const KEY='island:life:v1';
@@ -46,7 +47,7 @@ const RELATION_BASE={
 const EXTRA_CHARACTERS=[["Theodore","西奧多","英式",["library","cafe","library"],"#485f55","熟識的魔法世界友人","I found a rather peculiar note in the library. Care to have a look?","我在圖書館找到一張很奇怪的紙條。想看看嗎？","peculiar","strange or unusual","奇怪的","Show me the note.","給我看看紙條。","I thought you might be interested.","我就知道妳可能會感興趣。","I'll investigate after lunch.","午餐後我再調查。","Take your time. I've made a copy.","慢慢來，我已經複印了一份。","A note in the library. I suspect it's relevant.","圖書館的一張紙條，我懷疑它很重要。"],["Cassian","卡西安","英式",["cafe","library","cinema"],"#4d655b","熟識的魔法世界友人","Theo has been unusually quiet. That's rarely a good sign.","西奧多今天異常安靜。這很少是好兆頭。","unusually","in an uncommon way","異常地","Should we be concerned?","我們該擔心嗎？","I'd say moderately concerned.","我會說，適度擔心。","Let's ask him directly.","我們直接問他吧。","How terribly practical of you.","妳真是出奇地務實。","Theo's been up to something. Again.","西奧多又在搞什麼了。"],["Adrian","艾德里安","英式",["press","library","cafe"],"#61596b","熟識的魔法世界友人","I've compiled a list of useful sources. Shall we compare them?","我整理了一份有用的資料來源。一起比較嗎？","compile","collect and arrange information","彙編","Let's check the most reliable source.","先看最可靠的來源。","Agreed. Quality matters.","同意，品質很重要。","Send me the list.","把清單傳給我。","Of course. I'll add my notes.","當然，我會附上筆記。","I've been comparing research notes.","我一直在比較研究筆記。"],["Fred","弗雷德","英式",["market","cafe","cinema"],"#965645","熟識的韋斯萊家友人","George and I have devised a completely harmless experiment.","喬治和我設計了一個完全無害的實驗。","devise","invent or plan something","設計；想出","Define harmless.","定義一下無害。","What a wonderfully inconvenient question.","真是個巧妙又麻煩的問題。","What's the experiment?","是什麼實驗？","You'll want to see it in person.","妳會想親眼看看的。","George and I have a new idea. Obviously.","喬治和我有個新點子，這還用說。"],["George","喬治","英式",["market","market","cinema"],"#82644d","熟識的韋斯萊家友人","Fred insists it's a prototype. I call it a financial risk.","弗雷德堅稱那是原型。我稱它為財務風險。","prototype","an early model of something","原型","How much did it cost?","花了多少錢？","Now that's a rather sensitive question.","這可是一個相當敏感的問題。","Let's see the prototype.","讓我看看原型。","Excellent. Keep a safe distance.","太好了，保持安全距離。","Our latest prototype is still in one piece.","我們最新的原型還完好無損。"],["Lucian","路西安","美式",["library","beach","cafe"],"#4d465e","熟識的半神世界友人","Something about that report doesn't add up. Let's look at the evidence.","那份報告有些地方說不通。我們來看證據吧。","add up","make sense","說得通","Which part seems inconsistent?","哪一部分不一致？","The timeline, for a start.","首先是時間線。","I'll read it with you.","我和你一起讀。","Good. Two perspectives might help.","好，兩個觀點可能會有幫助。","I've been checking a rather odd report.","我正在查一份相當奇怪的報告。"],["Clarisse","克蕾莎","美式",["beach","market","beach"],"#943f37","熟識的半神世界夥伴","I'm heading out to train. Don't tell me you're skipping practice.","我要出去訓練了。別告訴我妳要翹掉練習。","skip","not do something planned","跳過；略過","I'm coming with you.","我跟妳一起去。","Good. Try to keep up.","很好，試著跟上。","I've got some work first.","我得先完成一些事。","Fine. Don't take all day.","好吧，別花一整天。","Training. Somebody's got to stay sharp.","訓練啊，總得有人保持敏銳。"],["Jason","傑森","美式",["beach","library","market"],"#61718c","同父異母弟弟 · 家人","Hey, want to grab something to eat before we head out?","嘿，出門前要不要先吃點東西？","grab","get something quickly","快速取得；吃點東西","Sure, let's go.","好啊，走吧。","Great. I'll meet you at the market.","太好了，市集見。","Give me a few minutes.","給我幾分鐘。","No rush. I'll be around.","不急，我就在附近。","Just checking what everyone's up to.","只是看看大家在做什麼。"],["Pansy","潘西","英式",["market","cafe","cinema"],"#72576b","熟識的魔法世界友人","There's an opening at the market. I'd rather not go on my own.","市集有新店開幕。我不太想一個人去。","opening","the start of a new business or event","開幕","I'll come with you.","我陪妳去。","Good. I was hoping you'd say that.","很好，我就希望妳這麼說。","What sort of shop?","什麼樣的店？","Something worth a quick look, apparently.","據說值得去看一眼。","The market has a new shop, apparently.","市集好像開了間新店。"],["Riven","Riven","英式",["library","press","market"],"#576b6c","熟識的島上角色","I've noticed a discrepancy in the schedule. Have you got a moment?","我發現時程表有一處出入。妳有空嗎？","discrepancy","a difference between things that should agree","差異；不一致","Let's compare the schedules.","我們比較兩份時程表。","That seems sensible.","這樣很合理。","Send me the details.","把細節傳給我。","I'll send them over.","我會傳給妳。","I've been looking at the schedules.","我一直在查看時程表。"],["Rowan","Rowan 教授","英式",["library","library","cafe"],"#45604e","文法學院教授 · 時態與句構","If the clock had stopped before midnight, what would that imply?","如果時鐘在午夜前就停止了，那意味著什麼？","imply","suggest something without saying it directly","暗示","The sequence of events matters.","事件發生的順序很重要。","Precisely. Keep the timeline in mind.","正是如此，記住時間線。","May I examine the evidence?","我可以檢查證據嗎？","Certainly. Take your time.","當然，慢慢來。","I've been preparing a lesson on time.","我正在準備一堂有關時間的課。"],["Vale","Vale 教授","英式",["library","press","library"],"#505876","文法學院教授 · 文法與證據","We must distinguish what we know from what we merely assume.","我們必須區分已知事實與單純的假設。","distinguish","recognise a difference","區分","Let's examine the evidence.","我們來檢視證據。","An excellent starting point.","很好的起點。","What's the main assumption?","主要的假設是什麼？","That's exactly the right question.","這正是該問的問題。","I've been reviewing the evidence.","我一直在檢視證據。"],["Moss","Moss 教授","英式",["market","library","cafe"],"#6d5942","文法學院教授 · 假設語氣","Suppose the mixture were to change colour. What might that suggest?","假設混合物變色，那可能意味著什麼？","suppose","imagine that something is true","假設","It might indicate a reaction.","可能表示發生了反應。","A reasonable hypothesis.","合理的假設。","Could we test it?","我們可以測試嗎？","Indeed. Carefully, though.","當然，不過要小心。","I've been preparing a hypothetical experiment.","我正在準備一個假設實驗。"]];
 for(const [n,zh,accent,schedule,color,relation] of EXTRA_CHARACTERS){P[n]={zh,accent,schedule,color};RELATION_BASE[n]=relation;}
 const HOME_NAMES=['Draco','Harry','Ron','Hermione','Percy','Annabeth','Luke','Eddie','Freddy','Susie','Theodore','Cassian','Adrian','Lucian','Clarisse','Jason','Pansy','Fred','George','Riven'];
-const HOME_LOCATIONS=HOME_NAMES.map(n=>({id:'house-'+n,name:P[n].zh+' 的住處',en:n+"'s home",host:n,desc:'在預約或對方有空時拜訪，可以聊天、共讀或喝茶。'}));
+const HOME_LOCATIONS=HOME_NAMES.map(n=>{const r=RESIDENCES[n];return {id:'house-'+n,name:r?P[n].zh+' · '+r.zh:P[n].zh+' 的住處',en:r?r.name:n+"'s home",host:n,desc:r?r.style:'在預約或對方有空時拜訪，可以聊天、共讀或喝茶。'};});
 LOCS.push(...HOME_LOCATIONS);
 const line=(t,z)=>({t,z});
 const opt=(t,z,r,rz,delta=1)=>({t,z,r,rz,delta});
@@ -323,7 +324,7 @@ const CAREER_TASKS={
 function careerProgress(s,place){const days=Object.entries(s.jobs).filter(([k,v])=>k.endsWith(':'+place)&&v?.done).length;return {days,rank:days>=10?'Senior':days>=4?'Experienced':days>=1?'Junior':'Trainee',bonus:days>=10?8:days>=4?4:0};}
 function shiftTasks(s,place){const list=CAREER_TASKS[place];if(!list)return [];const start=(s.day-1)%list.length;return [0,1,2].map(i=>list[(start+i)%list.length]);}
 export function islandState(log=studioLog()){
- const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:180,mood:s.mood||'curious',roomTheme:ROOM_THEMES[s.roomTheme]?s.roomTheme:'studio',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},homeActivities:s.homeActivities||{},guestOffers:s.guestOffers||{},outfit:['casual','school','camp','evening','coat'].includes(s.outfit)?s.outfit:'casual',choices:s.choices||{},followChoices:s.followChoices||{},visited:s.visited||{},jobs:s.jobs||{},items:Array.isArray(s.items)?s.items:[],decor:s.decor&&typeof s.decor==='object'?s.decor:{},roomDecor:s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{},dailyEp:s.dailyEp&&typeof s.dailyEp==='object'?s.dailyEp:{},furnCat:typeof s.furnCat==='string'?s.furnCat:'all',journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
+ const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:180,mood:s.mood||'curious',roomTheme:ROOM_THEMES[s.roomTheme]?s.roomTheme:'studio',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},homeActivities:s.homeActivities||{},guestOffers:s.guestOffers||{},outfit:['casual','school','camp','evening','coat'].includes(s.outfit)?s.outfit:'casual',choices:s.choices||{},followChoices:s.followChoices||{},visited:s.visited||{},jobs:s.jobs||{},items:Array.isArray(s.items)?s.items:[],decor:s.decor&&typeof s.decor==='object'?s.decor:{},roomDecor:s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{},dailyEp:s.dailyEp&&typeof s.dailyEp==='object'?s.dailyEp:{},furnCat:typeof s.furnCat==='string'?s.furnCat:'all',friendRooms:s.friendRooms&&typeof s.friendRooms==='object'?s.friendRooms:{},friendGifts:s.friendGifts&&typeof s.friendGifts==='object'?s.friendGifts:{},friendEvents:s.friendEvents&&typeof s.friendEvents==='object'?s.friendEvents:{},friendVisits:s.friendVisits&&typeof s.friendVisits==='object'?s.friendVisits:{},friendActiveSpot:s.friendActiveSpot&&typeof s.friendActiveSpot==='object'?s.friendActiveSpot:{},friendGatherings:s.friendGatherings&&typeof s.friendGatherings==='object'?s.friendGatherings:{},friendOpenDoor:s.friendOpenDoor&&typeof s.friendOpenDoor==='object'?s.friendOpenDoor:{},freddyClean:Boolean(s.freddyClean),freddyTidyRewarded:Boolean(s.freddyTidyRewarded),journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
 }
 const put=(s,save)=>save(KEY,s);
 const dk=s=>String(s.day)+':';
@@ -334,7 +335,7 @@ const rememberClock=s=>{s.clockUndo=[...s.clockUndo.slice(-11),clockSnapshot(s)]
 const followIds=['draco-invite','freddy-follow','eddie-follow','percy-follow','hermione-follow'];
 const MESSAGE_TIMES=[540,600,750,960,1140];
 const currentEvents=s=>{const first=Object.keys(P).map(n=>EVENTS.find(x=>x.n===n)).filter(Boolean),shift=(s.day-1)*5%first.length;return MESSAGE_TIMES.map((minute,i)=>{const base=first[(shift+i)%first.length],follow=EVENTS.find(x=>followIds.includes(x.id)&&x.n===base.n);const opened=[base,follow].filter(Boolean).find(x=>s.inbox[dk(s)+x.id]||s.read[dk(s)+x.id]||Object.hasOwn(s.choices,dk(s)+'msg:'+x.id));return {ev:opened||((s.relations[base.n]||0)>=3&&follow?follow:base),minute};});};
-export function npcLocation(name,s){const p=P[name];if(!p)return 'home';const m=s.minute??[540,840,1140][s.slot];const [morning,afternoon,evening]=p.schedule;const shift=(s.day-1)%3;const routes=[morning,afternoon,evening];const appointment=Object.values(s.appointments||{}).find(a=>a.n===name&&['planned','done'].includes(a.status)&&a.day===s.day&&Math.abs(m-a.minute)<=90);if(appointment)return appointment.place;if(HOME_NAMES.includes(name)&&m>=1200&&m<1350)return 'house-'+name;if(m<420||m>=1350)return 'offsite';if(m<600)return routes[shift%3];if(m<720)return routes[(shift+1)%3];if(m<900)return routes[(shift+1)%3];if(m<1020)return routes[shift%3];if(m<1170)return routes[(shift+2)%3];return routes[(shift+2)%3];}
+export function npcLocation(name,s){const p=P[name];if(!p)return 'home';const m=s.minute??[540,840,1140][s.slot];const [morning,afternoon,evening]=p.schedule;const shift=(s.day-1)%3;const routes=[morning,afternoon,evening];const appointment=Object.values(s.appointments||{}).find(a=>a.n===name&&['planned','done'].includes(a.status)&&a.day===s.day&&Math.abs(m-a.minute)<=90);if(appointment)return appointment.place;const hIdx=HOME_NAMES.indexOf(name);if(hIdx>=0&&s.friendOpenDoor?.[dk(s)+name])return 'house-'+name;if(hIdx>=0&&m>=1140&&m<1350)return 'house-'+name;if(hIdx>=0&&m>=480&&m<660&&((hIdx+s.day)%3===0))return 'house-'+name;if(hIdx>=0&&m>=810&&m<990&&((hIdx+s.day)%3===1))return 'house-'+name;if(m<420||m>=1350)return 'offsite';if(m<600)return routes[shift%3];if(m<720)return routes[(shift+1)%3];if(m<900)return routes[(shift+1)%3];if(m<1020)return routes[shift%3];if(m<1170)return routes[(shift+2)%3];return routes[(shift+2)%3];}
 
 const inviteMeta={
 'draco-invite':{place:'cinema',minute:1140,title:'Dinner & cinema',zh:'晚餐與電影'},
@@ -365,7 +366,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
   return put({...next,previousRun:s},save)?{ok:true,message:action==='restart-day1'?'全新 Day 1 · 09:00；舊日常存檔可切回，英文學習紀錄不變。':'已切回另一份日常存檔；目前進度也已保留。'}:false;
  }
  freezeInbox(s);
- if(action==='go'){const dest=LOCS.find(x=>x.id===value);if(!dest||dest.host&&npcLocation(dest.host,s)!==dest.id)return false;s.place=value;s.visited[dk(s)+value]=true;push(s,'造訪 '+LOCS.find(x=>x.id===value).name);}
+ if(action==='go'){const dest=LOCS.find(x=>x.id===value);if(!dest||dest.host&&npcLocation(dest.host,s)!==dest.id)return false;const prevPlace=s.place;s.place=value;s.visited[dk(s)+value]=true;if(dest.host&&prevPlace!==value){s.friendVisits={...s.friendVisits,[dest.host]:(Number(s.friendVisits[dest.host])||0)+1};}push(s,'造訪 '+dest.name);}
  else if(action==='time'||action==='sleep'||action==='set-time'||action==='day1'){const next=previewClock(s,action,value);if(!next)return false;rememberClock(s);if(next.day>s.day){freezeInbox({...s,minute:1439});}Object.assign(s,next);message=action==='day1'?'已回到 Day 1 · 09:00（原有學習、金錢、物品與日常互動皆保留）':'已調整時間至 '+dayLabel(s)+'，可復原。';}
  else if(action==='undo-time'){const prev=s.clockUndo.pop();if(!prev||!Number.isInteger(prev.minute)||prev.minute<0||prev.minute>=1440||!Number.isInteger(prev.day)||prev.day<1)return false;s.day=prev.day;s.minute=prev.minute;s.slot=slotOf(prev.minute);s.place=LOCS.some(p=>p.id===prev.place)?prev.place:s.place;message='已恢復 '+dayLabel(s)+'；學習、金錢與對話紀錄不倒退。';}
  else if(action==='lang'){if(!['assist','english','bilingual'].includes(value))return false;s.lang=value;}
@@ -509,6 +510,85 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  s.dailyEp={...s.dailyEp,[ep.id]:{picks,done,tag,dayCompleted:done?s.day:prev.dayCompleted||0}};
  message=done?'🎉 完成今日劇集！獲得 +£'+earned+' 家具基金，NPC 明天會記得妳的選擇！':'已回應劇情，繼續下一幕！';
  }
+ else if(action==='friend-request-visit'){
+ const host=String(value||'');const res=RESIDENCES[host];
+ if(!res||!HOME_NAMES.includes(host))return false;
+ s.friendOpenDoor={...s.friendOpenDoor,[dk(s)+host]:true};
+ const destId='house-'+host;const prevPlace=s.place;s.place=destId;s.visited[dk(s)+destId]=true;
+ if(prevPlace!==destId){s.friendVisits={...s.friendVisits,[host]:(Number(s.friendVisits[host])||0)+1};}
+ const hist=s.privateThreads[host]||[];
+ if(hist.length<150){s.privateThreads={...s.privateThreads,[host]:[...hist,{day:s.day,minute:s.minute,topic:'visit',lines:[{n:'Chloe',t:"Are you free if I drop by "+res.name+" for a bit?",z:'我現在方便順道去'+res.zh+'坐一下嗎？'},{n:host,t:res.greeting.en,z:res.greeting.zh}]}]};}
+ push(s,'傳訊相約拜訪 '+host+' · '+res.zh);
+ freezeInbox(s);return put(s,save)?{ok:true,enterHome:true,message:host+' 回訊歡迎妳來！已進入 '+res.zh}:false;
+ }
+ else if(action==='friend-room'){
+ const [host,roomId]=String(value).split('|');const res=RESIDENCES[host];
+ if(!res||!res.rooms.some(r=>r.id===roomId))return false;
+ s.friendRooms={...s.friendRooms,[host]:roomId};
+ const r=res.rooms.find(x=>x.id===roomId);
+ message='已切換至 '+res.zh+' · '+r.zh;
+ }
+ else if(action==='friend-spot'){
+ const [host,spotId]=String(value).split('|');const res=RESIDENCES[host];const obj=res?.objects?.find(o=>o.id===spotId);
+ if(!res||!obj)return false;
+ s.friendActiveSpot={...s.friendActiveSpot,[host]:spotId};
+ const seen=Array.isArray(s.friendEvents[host])?s.friendEvents[host]:[];
+ if(!seen.includes(spotId)){
+  s.friendEvents={...s.friendEvents,[host]:[...seen,spotId]};
+  s.relations[host]=(s.relations[host]||0)+1;
+  const d=s.social[host]||{};s.social={...s.social,[host]:{...d,familiarity:(Number(d.familiarity)||0)+1}};
+  push(s,'在 '+res.zh+' 與 '+host+' 互動：'+obj.title);
+  message='互動完成（日常互動 +1）！可點擊「🎭 送到短篇劇場／跟讀錄音」練習這段台詞。';
+ } else {
+  message='再次查看「'+obj.title+'」';
+ }
+ }
+ else if(action==='friend-gift'){
+ const [host,giftId]=String(value).split('|');const res=RESIDENCES[host];const g=FRIEND_GIFTS.find(x=>x.id===giftId);
+ if(!res||!g)return false;
+ const cur=Array.isArray(s.friendGifts[host])?s.friendGifts[host]:[];
+ if(cur.includes(giftId)||s.cash<g.cost)return false;
+ s.cash-=g.cost;
+ s.friendGifts={...s.friendGifts,[host]:[...cur,giftId]};
+ s.relations[host]=(s.relations[host]||0)+2;
+ const d=s.social[host]||{};s.social={...s.social,[host]:{...d,familiarity:(Number(d.familiarity)||0)+2,trust:(Number(d.trust)||0)+1}};
+ push(s,'送給 '+host+'「'+g.zh+'」，已擺進 '+res.zh);
+ message='🎁 '+host+' 把「'+g.zh+'」擺進 '+res.zh+' 了！（日常互動 +2）';
+ }
+ else if(action==='freddy-tidy'){
+ const clean=value==='clean';
+ s.freddyClean=clean;
+ if(clean&&!s.freddyTidyRewarded){
+  s.freddyTidyRewarded=true;s.cash+=25;s.relations.Freddy=(s.relations.Freddy||0)+2;
+  push(s,'幫 Freddy 整理了華麗災難豪宅（+£25）');
+  message='✨ 豪宅瞬間變整齊了！Freddy 感動地塞給妳 £25 感謝費！';
+ } else {
+  message=clean?'✨ 豪宅已恢復整齊狀態！':'🌪️ 還原 Freddy 原本的華麗災難現場！';
+ }
+ }
+ else if(action==='friend-gather'){
+ const [host,guest]=String(value).split('|');const res=RESIDENCES[host];
+ if(!res||!P[guest])return false;
+ const gk=dk(s)+host;
+ if(!s.friendGatherings[gk]){
+  s.friendGatherings={...s.friendGatherings,[gk]:{host,guest,day:s.day,minute:s.minute,lines:buildGatherDialogue(host,guest,res)}};
+  s.relations[host]=(s.relations[host]||0)+1;s.relations[guest]=(s.relations[guest]||0)+1;
+  const d1=s.social[host]||{},d2=s.social[guest]||{};
+  s.social={...s.social,[host]:{...d1,rapport:(Number(d1.rapport)||0)+1},[guest]:{...d2,rapport:(Number(d2.rapport)||0)+1}};
+  push(s,'在 '+res.zh+' 與 '+host+'、'+guest+' 一起聚會');
+  message='✨ '+guest+' 加入了 '+res.zh+' 的聚會！';
+ } else {
+  message=guest+' 已經在現場一起聊天囉！';
+ }
+ }
+ else if(action==='friend-invite-home'){
+ const host=String(value||'');if(!P[host])return false;
+ const id='visit-home:'+s.day+':'+host;
+ s.appointments={...s.appointments,[id]:{n:host,place:'home',day:s.day,minute:s.minute,title:host+' visits Windsor House',zh:'邀請 '+host+' 來溫莎小屋作客',status:'planned',personal:true}};
+ s.place='home';s.visited[dk(s)+'home']=true;
+ push(s,'邀請 '+host+' 到溫莎小屋作客');
+ freezeInbox(s);return put(s,save)?{ok:true,enterHome:true,message:'🏡 已邀請 '+host+' 一起回到溫莎小屋作客！'}:false;
+ }
  else if(action==='ticket'){if(s.place!=='cinema'||!value||s.tickets[value])return false;s.tickets[value]=true;push(s,'收藏電影票根 '+value);}
  else return false;
  freezeInbox(s);return put(s,save)?{ok:true,message}:false;
@@ -580,7 +660,7 @@ function renderHomeSocial(s){
  const offer=guestOffer(s),visitors=Object.keys(P).filter(n=>npcLocation(n,s)==='home'),loc=LOCS.find(x=>x.id===s.place),people=loc?.host?[loc.host].filter(n=>npcLocation(n,s)===s.place):visitors;
  return '<section class="room-cabinet"><h3>'+(loc?.host?'一起度過時間':'Home visits · 居家社交')+'</h3><p class="small muted">透過聯絡人安排來訪或拜訪；在家時也可能收到朋友主動串門邀請。</p>'+(!loc?.host?b('data-island-mode="homes"','拜訪朋友家')+b('data-island-mode="phone"','邀請朋友 · 手機'):'')+(s.place==='home'&&offer&&!s.guestOffers[offer.id]?'<div class="card">'+npc(offer.n,s)+'<div class="island-bubble">'+e(offer.t)+translation(offer.z,s.lang)+'</div><div class="row">'+b('data-island-action="guest-offer" data-island-value="accept"','歡迎來訪','primary')+b('data-island-action="guest-offer" data-island-value="later"','改天再來')+'</div></div>':'')+people.map(n=>'<article class="card">'+npc(n,s)+'<div class="row">'+Object.entries(HOME_ACTIVITIES).map(([id,a])=>{const done=s.homeActivities[dk(s)+n+':'+id],locked=a.item&&s.place==='home'&&!s.items.includes(a.item);return b('data-island-action="home-activity" data-island-value="'+n+'|'+id+'" '+(done||locked?'disabled':''),done?'✓ '+a.name:locked?a.name+'（需購買家具）':a.name);}).join('')+'</div>'+Object.values(s.homeActivities).filter(h=>h.n===n&&h.day===s.day&&h.place===s.place).map(h=>h.lines.map(l=>'<div class="island-group-line">'+avatar(l.n)+'<div class="island-bubble '+(l.n==='Chloe'?'self':'')+'">'+e(l.t)+translation(l.z,s.lang)+'</div></div>').join('')).join('')+'</article>').join('')+(!people.length?'<p>目前沒有朋友在這裡，先安排一個邀約吧。</p>':'')+'</section>';
 }
-function renderHomes(s){return '<section class="card"><h2>朋友的住處</h2><p>晚上 20:00–22:30 通常是私人時間；只有朋友實際在家或已安排邀約才可進入。</p><div class="island-people">'+HOME_LOCATIONS.map(p=>{const available=npcLocation(p.host,s)===p.id;return '<article class="card">'+npc(p.host,s)+'<p>'+(available?'目前在家':'目前不在家')+'</p>'+b('data-island-action="go" data-island-value="'+p.id+'" '+(available?'':'disabled'),'拜訪')+b('data-island-chat="contact:'+p.host+'"','聯絡')+'</article>';}).join('')+'</div></section>';}
+function renderHomes(s){return renderFriendDirectory(s,P,HOME_NAMES,LOCS,npc,npcLocation,b);}
 function renderWardrobe(s){const sets={casual:'日常便服',school:'魔法學院制服',camp:'混血營服裝',evening:'晚間禮服',coat:'羊毛外套'};return '<section class="room-cabinet"><h3>衣櫃 · Wardrobe</h3>'+portrait('Chloe')+'<p>目前穿搭設定：'+e(sets[s.outfit])+'</p><div class="row">'+Object.entries(sets).map(([id,t])=>b('data-island-action="outfit" data-island-value="'+id+'" '+(id==='coat'&&!s.items.includes('coat')?'disabled':'')+' aria-pressed="'+(s.outfit===id)+'"',t,s.outfit===id?'primary':'')).join('')+'</div><p class="small muted">目前只保存穿搭設定。服裝立繪尚未在 Figma 核准，仍使用既有克洛伊肖像，不會擅自更換臉或衣服圖片。</p></section>';}
 function renderNovelShelves(ui={}){
  const {books,cases}=bookShelfData(ui.novelBooks||[]),palette=['#34594c','#784f42','#31485f','#80704a','#625171','#496a71','#9a6c44','#54643f'];
@@ -700,7 +780,7 @@ export function renderIsland(store,ui={},log=studioLog()){
  if(mode==='diary')return head+'<section class="card"><h2>我的島嶼日記</h2><p>今日到期詞彙 '+due+' · 已收藏 '+s.items.length+' 件家具 · 電影票根 '+Object.keys(s.tickets).length+' 張</p>'+b('data-entry="analytics"','完整學習分析')+b('data-entry="data"','資料與備份')+'<h3>今日回憶</h3>'+s.journal.filter(x=>x.day===s.day).map(x=>'<p>'+e((Number.isInteger(x.minute)?clockText(x.minute):['早晨','下午','晚上'][x.slot])+' · '+x.text)+'</p>').join('')+'<details><summary>過往日記</summary>'+s.journal.filter(x=>x.day!==s.day).slice().reverse().map(x=>'<p>Day '+x.day+' · '+e(x.text)+'</p>').join('')+'</details><h3>朋友關係</h3><p class="small muted">Day 1 是生活故事的起點，不是初次相識。關係背景始終保留；互動數值僅紀錄本次生活中的新增互動。</p><div class="island-people">'+Object.keys(P).map(n=>npc(n,s)).join('')+'</div></section>';
  let actions='';
  if(p.id==='home')actions=renderHomeRoom(s,store,due,ui);
- if(p.host)actions=renderHomeSocial(s)+b('data-island-action="go" data-island-value="home"','回自己的家');
+ if(p.host)actions=renderFriendResidence(p.host,s,P,npc,avatar,translation,b,clockText)+renderHomeSocial(s);
  if(p.id==='cafe')actions='<div class="row">'+b('data-entry="british"','英式英文俱樂部')+b('data-entry="missions"','原有咖啡廳／情境任務')+'</div>';
  if(p.id==='cinema')actions='<div class="row">'+b('data-entry="cinema"','前往電影場次','primary')+b('data-entry="studio"','電影精讀工作室')+'</div><p class="small muted">完成閱讀後回島可收藏票根（同一集不重複）。</p>'+store.getCurriculum().lessons.filter(l=>store.getProgress().reading[l.id]?.done&&l.kind!=='press'&&!/^press-lab-|^LAB-/i.test(l.id+' '+l.episode)).slice(0,20).map(l=>b('data-island-action="ticket" data-island-value="'+e(l.id)+'"',s.tickets[l.id]?'已收藏 '+l.episode:'收藏票根 '+l.episode)).join('');
  if(p.id==='press')actions='<div class="row">'+b('data-entry="press"','今日頭版與 PRESS LAB','primary')+b('data-entry="exam"','編輯練習題庫')+'</div>';

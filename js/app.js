@@ -1,9 +1,9 @@
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261212-library4';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library4';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-v71';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261212-v72';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison} from './human-audio.js?v=20261212-v71';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261212-v72';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261212-figma1';
 import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-v70';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v70';
@@ -16,7 +16,7 @@ import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenar
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261212-cases1';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v70';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
-import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-library5';
+import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-v72';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-v71';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-studios1';
 import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261212-studios2';
@@ -30,7 +30,7 @@ import {
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
 } from './schema.js?v=20261212-life2';
-import { speakText, stopSpeaking } from './speech.js?v=20261212-v71';
+import { speakText, stopSpeaking } from './speech.js?v=20261212-v72';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -345,7 +345,7 @@ function render() {
     grammar: () => uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-guild-tab="map">← 返回世界地圖</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-party-back>← 返回'+(uiState.partyReturn?'原頁':'學院')+'</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => examPanel('toeic'),
-    listening: () => uiState.skillSessions.listening?renderSkillLab('listening',uiState.skillSessions.listening,store):renderSkillLab('listening',null,store)+'<details class="card"><summary>真人原聲錄音庫與自訂音檔</summary>'+renderHumanLibrary(store.getMasterVocabulary())+'</details>',
+    listening: () => uiState.skillSessions.listening?renderSkillLab('listening',uiState.skillSessions.listening,store):renderSkillLab('listening',null,store)+renderHumanLibrary(store.getMasterVocabulary()),
     recall: () => uiState.matchSession?renderMatch(uiState.matchSession):renderSkillLab('recall',uiState.skillSessions.recall,store),
     studio: () => renderReadingStudio(store,uiState),
     british: () => examPanel('british'),
@@ -376,13 +376,70 @@ function render() {
   if(readerActive&&uiState.readerSelection)showReaderSelection();
 }
 
-// Local-only pronunciation recorder. No AI API or scoring claims.
-let pronRecorder=null, pronStream=null, pronBlob=null, pronUrl='', pronChunks=[], pronPending=false, pronStarted=0, pronReference='';
+// Local-only pronunciation & Acting Lab recorder. No AI API or fake scoring claims.
+let pronRecorder=null, pronStream=null, pronBlob=null, pronUrl='', pronChunks=[], pronPending=false, pronStarted=0, pronReference='', pronHumanId=null, pronSceneTitle='';
 const pronModal=()=>document.getElementById('pronunciationModal');
 function pronStatus(t){const el=$('pronStatus');if(el)el.textContent=t;}
 function releasePronStream(){pronStream?.getTracks().forEach(t=>t.stop());pronStream=null;}
 function clearPronAudio(){if(pronUrl)URL.revokeObjectURL(pronUrl);pronUrl='';pronBlob=null;$('pronPlayback').removeAttribute('src');$('pronPlayback').hidden=true;$('pronDownload').disabled=true;}
 function downloadPronFile(blob,name){const url=URL.createObjectURL(blob), el=document.createElement('a');el.href=url;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+function applyPronSceneMeta({title='',cast='',tone='',focus='',zh='',accent='en-GB',humanAudioId=null}={}){
+  pronHumanId=humanAudioId||null;
+  pronSceneTitle=title||'';
+  const accSel=$('pronAccentSelect');
+  if(accSel&&(accent==='en-GB'||accent==='en-US'))accSel.value=accent;
+  const meta=$('pronSceneMeta');
+  if(meta){
+    if(title||tone||focus||humanAudioId){
+      meta.hidden=false;
+      meta.innerHTML='<strong>'+(humanAudioId?'🎙 合法真人原聲可對照':'🔊 瀏覽器示範語音')+'</strong>'+(title?' · '+title:'')+(cast?'（'+cast+'）':'')+(tone?'<div class="small mt-sm">語氣：'+tone+'</div>':'')+(focus?'<div class="small">練習焦點：'+focus+'</div>':'');
+    } else {
+      meta.hidden=true;meta.innerHTML='';
+    }
+  }
+  const zhWrap=$('pronSceneZh'), zhBody=$('pronSceneZhBody');
+  if(zhWrap&&zhBody){
+    if(zh){zhWrap.hidden=false;zhWrap.open=false;zhBody.textContent=zh;}
+    else {zhWrap.hidden=true;zhBody.textContent='';}
+  }
+  const mBtn=$('pronModelBtn');
+  if(mBtn)mBtn.textContent=humanAudioId?'▶ 聽真人原聲':'🔊 聽示範語音';
+}
+function populatePronSelect(selectedId='custom'){
+  const sel=$('pronScriptSelect');if(!sel)return;
+  const scripts=getActingScripts();
+  sel.innerHTML='<option value="custom"'+(selectedId==='custom'?' selected':'')+'>✎ 自訂／目前帶入的台詞</option>'+scripts.map(sc=>'<option value="'+sc.id+'"'+(selectedId===sc.id?' selected':'')+'>'+(sc.humanAudioId?'🎙 ':'🎭 ')+sc.title+'</option>').join('');
+}
+function openActingStudio({actingId='',text='',accent='',humanAudioId=null,title='',zh='',tone='',focus=''}={}){
+  const dialog=pronModal();if(!dialog)return;
+  if(pronRecorder?.state==='recording'||pronPending){showToast('請先結束目前錄音');return;}
+  const scripts=getActingScripts();
+  const preset=actingId?scripts.find(x=>x.id===actingId):null;
+  populatePronSelect(preset?preset.id:'custom');
+  const nextText=preset?preset.text:text;
+  const nextAccent=preset?preset.accent:(accent==='en-US'?'en-US':'en-GB');
+  const nextHuman=preset?preset.humanAudioId:humanAudioId;
+  applyPronSceneMeta(preset||{title,accent:nextAccent,humanAudioId:nextHuman,zh,tone,focus});
+  if(pronBlob){showToast('已有未下載的錄音；可在錄音視窗中下載或重新錄製。');}
+  else if(nextText){$('pronunciationText').value=nextText;}
+  if(!dialog.open)dialog.showModal();
+}
+function buildAiFeedbackPrompt(text){
+  const acc=$('pronAccentSelect')?.value==='en-US'?'American English (美式英語)':'British English (英式英語 / RP)';
+  const scene=pronSceneTitle?`練習場景：${pronSceneTitle}\n`:'';
+  return `請幫我評估這段英文朗讀錄音的發音與語調（目標口音：${acc}）。\n${scene}原文逐字稿：\n"""\n${String(text||'').trim()}\n"""\n\n請依序給我具體且友善的繁體中文建議：\n1. 發音清晰度：哪些母音、子音或字尾收音需要調整（請標出具體單字）？\n2. 單字重音與句子節奏：重音位置是否自然？\n3. 語調起伏與斷句（Intonation & Pausing）：哪裡該升調、降調或稍作停頓？\n4. 連音與弱讀（Connected Speech）：如何讀起來更像自然母語者？\n5. 角色情緒與語氣：這段台詞的語氣表現與改進示範。`;
+}
+$('pronScriptSelect')?.addEventListener('change',e=>{
+  const id=e.target.value;
+  const sc=getActingScripts().find(x=>x.id===id);
+  if(sc){
+    $('pronunciationText').value=sc.text;
+    applyPronSceneMeta(sc);
+    pronStatus('已載入劇本「'+sc.title+'」，可直接跟讀錄音。');
+  } else {
+    applyPronSceneMeta({accent:$('pronAccentSelect')?.value||'en-GB'});
+  }
+});
 async function startPronRecording(){
   if(pronPending||pronRecorder?.state==='recording')return;
   if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){pronStatus('此瀏覽器不支援錄音。可用手機語音備忘錄錄製後上傳。');return;}
@@ -400,9 +457,9 @@ async function startPronRecording(){
       $('pronStart').disabled=false;$('pronStop').disabled=true;
       if(!pronBlob.size){pronStatus('沒有錄到音訊，請重試。');return;}
       pronUrl=URL.createObjectURL(pronBlob);const player=$('pronPlayback');player.src=pronUrl;player.hidden=false;$('pronDownload').disabled=false;
-      pronStatus('已完成約 '+Math.round((Date.now()-pronStarted)/1000)+' 秒錄音；可播放或下載。');};
+      pronStatus('已完成約 '+Math.round((Date.now()-pronStarted)/1000)+' 秒錄音；可立即播放、下載音檔，再按「複製 AI 評分指令＋逐字稿」！');};
     recorder.onerror=()=>{releasePronStream();$('pronStart').disabled=false;$('pronStop').disabled=true;pronStatus('錄音失敗，請重新嘗試。');};
-    recorder.start();pronStarted=Date.now();$('pronStop').disabled=false;pronStatus('錄音中…');
+    recorder.start();pronStarted=Date.now();$('pronStop').disabled=false;pronStatus('錄音中…照著上方逐字稿自然朗讀即可！');
   }catch(err){releasePronStream();pronStatus('無法錄音：'+(err.message||'請確認麥克風權限'));}
   finally{pronPending=false;if(pronRecorder?.state!=='recording')$('pronStart').disabled=false;}
 }
@@ -454,7 +511,7 @@ document.addEventListener('click', async e => {
   if(d.islandStep!==undefined){if(uiState.view==='home'&&uiState.islandClock==='open'&&[15,30,60].includes(Number(d.islandStep))){uiState.islandStep=Number(d.islandStep);const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));}return;}
   if(d.islandMode){uiState.islandMode=d.islandMode;uiState.islandChat='';if(uiState.view!=='home')navigate('home');else{render();window.scrollTo(0,0);}return;}
   if(d.islandChat!==undefined){uiState.islandMode='phone';uiState.islandChat=d.islandChat;if(d.islandChat&&!d.islandChat.startsWith('group')&&!d.islandChat.startsWith('contact'))islandAction('read',d.islandChat);render();return;}
-  if(d.islandAction){if(uiState.view!=='home')return;if(['time','sleep','set-time'].includes(d.islandAction))return;if(d.islandAction==='restart-day1'&&!window.confirm('從 Day 1 09:00 重新開始日常？金錢、對話與島嶼事件將重新開始，但角色原有關係背景不變；目前日常會成為唯一備用存檔，原有英文學習紀錄不受影響。'))return;let islandValue=d.islandValue||'';if(['group-create','group-edit'].includes(d.islandAction)){const name=$('islandGroupName')?.value.trim()||'',members=[...document.querySelectorAll('[data-island-group-member]:checked')].map(x=>x.value);if(!name||members.length<2){showToast('請輸入群組名稱，並選擇至少兩位朋友。');return;}islandValue=JSON.stringify({name,members,id:d.islandValue||''});}if(d.islandAction==='personal-invite'){const parts=($('islandInviteTime')?.value||'').split(':').map(Number);islandValue=JSON.stringify({name:d.islandValue,place:$('islandInvitePlace')?.value,day:Number($('islandInviteDay')?.value),minute:parts[0]*60+parts[1]});}const r=islandAction(d.islandAction,islandValue);if(!r){showToast('操作尚未完成或已完成');return;}if(r.groupId){uiState.islandChat='group:'+r.groupId;uiState.islandMode='phone';}if(r.decorId)uiState.islandDecor=r.decorId;if(r.decorDone)uiState.islandDecor=null;if(r.message)showToast(r.message);if(d.islandAction==='go')uiState.islandMode='map';if(['undo-time','day1','restart-day1','restore-run'].includes(d.islandAction)){uiState.islandClock=null;uiState.islandChat='';uiState.islandSetDay=null;uiState.islandSetTime='';uiState.islandDecor=null;}const beginning=['day1','restart-day1','restore-run'].includes(d.islandAction);if(beginning)uiState.islandMode='map';const y=beginning?0:window.scrollY;render();if(d.islandAction==='go')requestAnimationFrame(()=>document.querySelector('.island-map')?.nextElementSibling?.scrollIntoView({block:'start'}));else if(r.decorId)requestAnimationFrame(()=>document.querySelector('.room-stage')?.scrollIntoView({block:'start'}));else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
+  if(d.islandAction){if(uiState.view!=='home')return;if(['time','sleep','set-time'].includes(d.islandAction))return;if(d.islandAction==='restart-day1'&&!window.confirm('從 Day 1 09:00 重新開始日常？金錢、對話與島嶼事件將重新開始，但角色原有關係背景不變；目前日常會成為唯一備用存檔，原有英文學習紀錄不受影響。'))return;let islandValue=d.islandValue||'';if(['group-create','group-edit'].includes(d.islandAction)){const name=$('islandGroupName')?.value.trim()||'',members=[...document.querySelectorAll('[data-island-group-member]:checked')].map(x=>x.value);if(!name||members.length<2){showToast('請輸入群組名稱，並選擇至少兩位朋友。');return;}islandValue=JSON.stringify({name,members,id:d.islandValue||''});}if(d.islandAction==='personal-invite'){const parts=($('islandInviteTime')?.value||'').split(':').map(Number);islandValue=JSON.stringify({name:d.islandValue,place:$('islandInvitePlace')?.value,day:Number($('islandInviteDay')?.value),minute:parts[0]*60+parts[1]});}const r=islandAction(d.islandAction,islandValue);if(!r){showToast('操作尚未完成或已完成');return;}if(r.groupId){uiState.islandChat='group:'+r.groupId;uiState.islandMode='phone';}if(r.decorId)uiState.islandDecor=r.decorId;if(r.decorDone)uiState.islandDecor=null;if(r.message)showToast(r.message);if(d.islandAction==='go'||r.enterHome)uiState.islandMode='map';if(['undo-time','day1','restart-day1','restore-run'].includes(d.islandAction)){uiState.islandClock=null;uiState.islandChat='';uiState.islandSetDay=null;uiState.islandSetTime='';uiState.islandDecor=null;}const beginning=['day1','restart-day1','restore-run'].includes(d.islandAction);if(beginning)uiState.islandMode='map';const y=beginning?0:window.scrollY;render();if(d.islandAction==='go'||r.enterHome)requestAnimationFrame(()=>(document.querySelector('.friend-residence,.windsor-home')||document.querySelector('.island-map')?.nextElementSibling)?.scrollIntoView({block:'start'}));else if(r.decorId)requestAnimationFrame(()=>document.querySelector('.room-stage')?.scrollIntoView({block:'start'}));else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.islandWord){const w=islandWord(d.islandWord);if(!w)return;const key=normalizeWordKey(w.word),existing=store.getMasterVocabulary().find(x=>x.key===key);if(existing){openWordModal(key);return;}const r=store.addNovelWord(w);if(r.ok&&store.isStorageOK){showToast('已加入詞庫，可再決定是否加入記憶寶庫');openWordModal(key);}else showToast('詞彙儲存失敗');return;}
   if(d.enrollWord){const key=normalizeWordKey(d.enrollWord),before=store.getWordState(key);if(!before.seen){store.markWordSeen(key);const now=store.getWordState(key);if(store.isStorageOK&&now.seen){uiState.lastEnroll={key,seenAt:now.seenAt};showToast('已加入記憶寶庫 · 可在查詞視窗復原');}}refreshModalIfOpen();render();if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}
   if(d.undoWord){const key=normalizeWordKey(d.undoWord),prev=uiState.lastEnroll;if(prev?.key===key&&store.undoNewWord(key,prev.seenAt)){uiState.lastEnroll=null;showToast('已復原剛才加入');refreshModalIfOpen();render();}else showToast('已有新複習紀錄或無法復原');return;}
@@ -724,7 +781,9 @@ document.addEventListener('click', async e => {
 
   if (d.speak) {
     const s = store.getProgress().settings;
-    const va = uiState.view==='toefl'?{accent:'en-US',forceAccent:true}:(uiState.view==='british'||uiState.view==='ielts')?{accent:'en-GB',forceAccent:true}:{accent:getAccent(),forceAccent:false};
+    const va = (d.speakAccent==='en-US'||d.speakAccent==='en-GB')
+      ? {accent:d.speakAccent,forceAccent:true}
+      : uiState.view==='toefl'?{accent:'en-US',forceAccent:true}:(uiState.view==='british'||uiState.view==='ielts')?{accent:'en-GB',forceAccent:true}:{accent:getAccent(),forceAccent:false};
     const res = await speakText(d.speak, { ...va, rate: s.speechRate, sense:d.audioSense||'',pos:d.audioPos||'' });
     if (!res.ok) showToast(res.error);
     return;
@@ -880,28 +939,50 @@ document.addEventListener('click', async e => {
       render();
       break;
     case 'openPronunciation': {
-      const dialog=pronModal();if(!dialog)break;
-      if(pronRecorder?.state==='recording'||pronPending){showToast('請先結束目前錄音');break;}
       const lesson=store.getLesson(d.lessonId);
       const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);
-      let text=String(window.getSelection()?.toString()||'').trim();
-      if(d.studioRecord){const l=store.getLesson(uiState.studioLesson)||store.getActiveLesson();const lines=studioSentences(studioText(l,uiState.studioLevel));text=lines[uiState.studioSentence||0]||'';}
-      if(d.scenarioRecord){text=$('scenarioDraft')?.value||'';}
-      if(d.outputId&&!d.scenarioRecord){const p=OUTPUTS.find(x=>x.id===d.outputId);text=p?.kind==='repeat'?p.prompt:($('studioOutput')?.value||'');}
-      if(!text&&d.novelRecord&&book){const paras=(book.chapters[book.currentChapter||0]?.text||'').split(/\n+/).map(p=>p.trim()).filter(Boolean);text=paras[book.bookmarks?.[book.currentChapter||0]??0]||'';}
-      if(!text&&lesson)text=lesson.article.trim().split(/\n\s*\n/).filter(Boolean)[0]||lesson.article;
-      if(pronBlob){showToast('已有未下載的錄音；可在錄音視窗中下載或重新錄製。');}
-      if(!pronBlob)$('pronunciationText').value=text;
-      if(!dialog.open)dialog.showModal();
+      let text=d.shadowText||String(window.getSelection()?.toString()||'').trim();
+      let accent=d.shadowAccent||(uiState.view==='toefl'?'en-US':'en-GB');
+      let humanAudioId=d.shadowHuman||null;
+      let title=d.shadowTitle||'';
+      let zh=d.shadowZh||'';
+      if(d.actingId){openActingStudio({actingId:d.actingId});break;}
+      if(d.studioRecord){const l=store.getLesson(uiState.studioLesson)||store.getActiveLesson();const lines=studioSentences(studioText(l,uiState.studioLevel));text=lines[uiState.studioSentence||0]||'';title=l?.title||'閱讀工作室跟讀';}
+      if(d.scenarioRecord){text=$('scenarioDraft')?.value||'';title='情境口說草稿';}
+      if(d.outputId&&!d.scenarioRecord){const p=OUTPUTS.find(x=>x.id===d.outputId);text=p?.kind==='repeat'?p.prompt:($('studioOutput')?.value||p?.model||'');title=p?.title||'英文輸出跟讀';accent=p?.view==='toefl'?'en-US':'en-GB';}
+      if(!text&&d.novelRecord&&book){const paras=(book.chapters[book.currentChapter||0]?.text||'').split(/\n+/).map(p=>p.trim()).filter(Boolean);text=paras[book.bookmarks?.[book.currentChapter||0]??0]||'';title=book.title||'小說朗讀';}
+      if(!text&&lesson){text=lesson.article.trim().split(/\n\s*\n/).filter(Boolean)[0]||lesson.article;title=lesson.title||lesson.episode||'教材跟讀';}
+      openActingStudio({text,accent,humanAudioId,title,zh});
       break;
     }
-    case 'pronModel': {const s=store.getProgress().settings;const r=await speakText($('pronunciationText').value,{accent:s.accent,rate:s.speechRate});if(!r.ok)pronStatus(r.error);break;}
+    case 'pronModel': {
+      const text=$('pronunciationText').value;
+      const accent=$('pronAccentSelect')?.value||'en-GB';
+      const rate=Number($('pronRateSelect')?.value)||store.getProgress().settings.speechRate||1;
+      const preset=getActingScripts().find(x=>x.id===$('pronScriptSelect')?.value);
+      if(pronHumanId&&(!preset||preset.text.trim()===text.trim())){
+        const r=await playHumanId(pronHumanId);
+        if(!r.ok)pronStatus(r.error);else pronStatus('播放合法真人原聲中…');
+        break;
+      }
+      const r=await speakText(text,{accent,forceAccent:true,rate});
+      if(!r.ok)pronStatus(r.error);else pronStatus('播放示範語音中（'+(accent==='en-US'?'美式':'英式')+' · '+rate+'×）…');
+      break;
+    }
+    case 'pronCopyPrompt': {
+      const text=pronBlob?pronReference:$('pronunciationText').value;
+      if(!String(text||'').trim()){pronStatus('請先選擇或輸入要跟讀的逐字稿。');break;}
+      const promptText=buildAiFeedbackPrompt(text);
+      try{await navigator.clipboard.writeText(promptText);pronStatus('已複製「AI 發音語調評分指令＋逐字稿」！把剛下載的錄音檔一起貼給 AI 即可獲得講評。');showToast('已複製 AI 發音評分指令＋逐字稿');}
+      catch{pronStatus('瀏覽器限制自動複製，請改按「下載逐字稿 (.txt)」取得完整評分指令與原文。');showToast('請改按「下載逐字稿 (.txt)」');}
+      break;
+    }
     case 'pronCompare': {if(!pronBlob){pronStatus('請先錄音');break;}if(pronReference!==$('pronunciationText').value){pronStatus('目前文字與錄音文字不同，請恢復原文或重新錄音。');break;}$('pronPlayback').pause();const r=await playPronComparison(pronReference,pronBlob);if(!r.ok)pronStatus(r.error);break;}
     case 'pronSaveLocal': {if(!pronBlob){pronStatus('請先錄音');break;}try{await saveLocalAudio({text:pronReference||$('pronunciationText').value,accent:'unknown',speaker:'本人',credit:'本人錄製',license:'私人練習，不公開',kind:'personal',ownConfirmed:true,filename:pronBlob.type.includes('mp4')?'ecu-recording.m4a':'ecu-recording.webm'},pronBlob);pronStatus('已儲存在本機真人音訊庫，可播放、匯出或刪除。');}catch(err){pronStatus(err.message||'儲存失敗');}break;}
     case 'pronStart': if(pronBlob&&!window.confirm('重新錄製將取代目前音檔，確定嗎？'))break;await startPronRecording();break;
     case 'pronStop': stopPronRecording();break;
-    case 'pronDownload': if(pronBlob){const ext=pronBlob.type.includes('mp4')?'m4a':pronBlob.type.includes('ogg')?'ogg':'webm';downloadPronFile(pronBlob,'ecu-pronunciation.'+ext);}break;
-    case 'pronText': downloadPronFile(new Blob([pronBlob?pronReference:$('pronunciationText').value],{type:'text/plain;charset=utf-8'}),'ecu-pronunciation.txt');break;
+    case 'pronDownload': if(pronBlob){const ext=pronBlob.type.includes('mp4')?'m4a':pronBlob.type.includes('ogg')?'ogg':'webm';downloadPronFile(pronBlob,'ecu-acting-recording.'+ext);}break;
+    case 'pronText': {const text=pronBlob?pronReference:$('pronunciationText').value;downloadPronFile(new Blob([buildAiFeedbackPrompt(text)+'\n'],{type:'text/plain;charset=utf-8'}),'ecu-acting-transcript-and-ai-prompt.txt');break;}
     case 'pronClose': if(pronRecorder?.state==='recording'||pronPending){pronStatus('請先停止錄音。');break;}pronModal()?.close();break;
     case 'speakArticle': {
       const lesson = store.getLesson(d.lessonId);
@@ -1413,7 +1494,7 @@ window.addEventListener('scroll', () => {
 function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(['cinema','press'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(isPressReading(x)?'press':'cinema')===view);uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
 routeFromHash(true);
 render();
-bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
+bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onShadow:opts=>openActingStudio(opts),onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
 window.addEventListener('hashchange',()=>routeFromHash());window.addEventListener('popstate',()=>routeFromHash());
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));},1000);
 window.ecuAppReady=true;

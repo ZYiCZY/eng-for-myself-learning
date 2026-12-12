@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="preload" as="image" type="image/webp" href="./assets/posters/royal-delusion.webp" fetchpriority="high">
-  <link rel="stylesheet" href="./styles.css?v=20261212-v71">
+  <link rel="stylesheet" href="./styles.css?v=20261212-v72">
   <link rel="stylesheet" href="./reader-library.css?v=20261212-library5b">
 </head>
 <body>
@@ -69,17 +69,37 @@
 
   <dialog class="word-modal" id="wordModal" aria-label="單字詳情"></dialog>
   <dialog class="word-modal" id="novelModal" aria-label="小說查字與筆記"></dialog>
-  <dialog class="word-modal" id="pronunciationModal" aria-label="Pronunciation Studio 跟讀錄音">
-    <h2>Pronunciation Studio · 跟讀錄音</h2>
-    <p class="small muted">練習文字可自行修改。錄音不會自動上傳；可選擇儲存至本機音訊庫或下載。未收錄的示範文字會標示待真人錄製。此處不做假造的自動發音評分。</p>
-    <label for="pronunciationText">本次跟讀文字</label>
-    <textarea class="field" id="pronunciationText" rows="6" style="width:100%"></textarea>
-    <div class="row mt-sm"><button type="button" class="btn" data-act="pronModel">聽真人原聲</button><button type="button" class="btn" data-act="stopSpeak">停止示範</button></div>
-    <div class="row mt-sm"><button type="button" class="btn primary" data-act="pronStart" id="pronStart">開始錄音</button><button type="button" class="btn" data-act="pronStop" id="pronStop" disabled>停止錄音</button></div>
-    <p id="pronStatus" class="small muted" aria-live="polite">尚未錄音</p>
+  <dialog class="word-modal" id="pronunciationModal" aria-label="THE ACTING LAB · 短篇劇場與跟讀錄音室">
+    <div class="row between">
+      <div><div class="eyebrow">THE ACTING LAB · SHADOWING &amp; VOICE EXPORT</div><h2 style="margin:0">短篇劇場 · 跟讀錄音與 AI 評分匯出</h2></div>
+      <button type="button" class="btn sm" data-act="pronClose">關閉</button>
+    </div>
+    <p class="small muted mt-sm">照著逐字稿跟讀並錄音，完成後可一鍵「下載音檔」＋「複製 AI 發音語調評分指令」，直接丟給 ChatGPT / Gemini / Claude 幫你評估發音、重音與語調！錄音僅保留在本機。</p>
+    <div class="row mt-sm" style="gap:8px;align-items:flex-end">
+      <label class="small" style="flex:1;min-width:190px">選擇短篇劇場劇本 <select id="pronScriptSelect" class="field" style="width:100%"></select></label>
+      <label class="small">示範口音 <select id="pronAccentSelect" class="field"><option value="en-GB">🇬🇧 英式 (RP)</option><option value="en-US">🇺🇸 美式 (US)</option></select></label>
+      <label class="small">語速 <select id="pronRateSelect" class="field"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option></select></label>
+    </div>
+    <div id="pronSceneMeta" class="callout info mt-sm" hidden></div>
+    <details id="pronSceneZh" class="mt-sm" hidden><summary>展開中文對照（預設隱藏）</summary><p id="pronSceneZhBody" class="small mt-sm mb-0"></p></details>
+    <label for="pronunciationText" class="small mt-sm" style="display:block"><strong>本次跟讀逐字稿（可直接照讀或自行修改）</strong></label>
+    <textarea class="field acting-script-editor" id="pronunciationText" rows="6" style="width:100%"></textarea>
+    <div class="row mt-sm">
+      <button type="button" class="btn" data-act="pronModel" id="pronModelBtn">🔊 聽示範語音</button>
+      <button type="button" class="btn" data-act="stopSpeak">停止示範</button>
+      <button type="button" class="btn primary" data-act="pronStart" id="pronStart">🎙 開始錄音</button>
+      <button type="button" class="btn" data-act="pronStop" id="pronStop" disabled>⏹ 停止錄音</button>
+    </div>
+    <p id="pronStatus" class="small muted mt-sm" aria-live="polite">尚未錄音</p>
     <audio id="pronPlayback" controls style="width:100%;max-width:100%" hidden></audio>
-    <div class="row mt-sm"><button type="button" class="btn" data-act="pronDownload" id="pronDownload" disabled>下載錄音</button><button type="button" class="btn" data-act="pronCompare">依序聽原聲與我的錄音</button><button type="button" class="btn" data-act="pronSaveLocal">保存錄音至本機</button><button type="button" class="btn" data-act="pronText">下載跟讀原文</button><button type="button" class="btn" data-act="pronClose">關閉</button></div>
-    <p class="small muted">將音檔及原文傳給 ChatGPT；若可取得原始音訊，再請它針對清晰度、重音、語調、連音與流暢度評估。朗讀分數非正式 IELTS 口說分數。</p>
+    <div class="row mt-sm">
+      <button type="button" class="btn primary" data-act="pronDownload" id="pronDownload" disabled>⬇ 下載錄音檔</button>
+      <button type="button" class="btn primary" data-act="pronCopyPrompt" id="pronCopyPrompt">📋 複製 AI 評分指令＋逐字稿</button>
+      <button type="button" class="btn" data-act="pronText">⬇ 下載逐字稿 (.txt)</button>
+      <button type="button" class="btn" data-act="pronCompare">依序聽原聲與錄音</button>
+      <button type="button" class="btn" data-act="pronSaveLocal">保存至本機音訊庫</button>
+    </div>
+    <p class="small muted mt-sm">使用方式：① 下載錄音檔 → ② 點「複製 AI 評分指令＋逐字稿」 → ③ 把音檔與指令貼給支援語音輸入的 AI（如 ChatGPT / Gemini），即可獲得發音清晰度、重音、語調、連音與情緒張力的詳細建議。本網站不做假造的自動評分，且僅將有合法授權之錄音標示為真人原聲。</p>
   </dialog>
   <dialog class="word-modal human-dialog" id="humanAudioDialog" aria-label="真人音訊播放器">
     <div class="row between"><h2>Human Voice · 真人播放器</h2><button type="button" class="btn" data-human-close>關閉</button></div>
@@ -87,11 +107,11 @@
     <h3 id="humanAudioLabel">選擇錄音</h3><p id="humanAudioMetadata" class="small muted"></p>
     <audio id="humanAudioElement" controls preload="none" playsinline></audio>
     <p class="small"><a href="./audio-test.html" target="_blank" rel="noopener">無聲音？直接測試真人音檔</a></p><p id="humanAudioStatus" role="status" class="small muted"></p><p id="humanAudioPosition"></p>
-    <div class="row human-controls"><button type="button" class="btn" data-human-prev>上一條</button><button type="button" class="btn" data-human-next>下一條</button><button type="button" class="btn" data-human-stop>停止</button><button type="button" class="btn" id="humanAudioOriginal" data-human-original hidden>試原始 Ogg 檔</button></div>
+    <div class="row human-controls"><button type="button" class="btn" data-human-prev>上一條</button><button type="button" class="btn" data-human-next>下一條</button><button type="button" class="btn" data-human-stop>停止</button><button type="button" class="btn primary" id="humanAudioShadowBtn" data-human-shadow>🎙 照稿跟讀錄音</button><button type="button" class="btn" id="humanAudioOriginal" data-human-original hidden>試原始 Ogg 檔</button></div>
     <label>播放速度 <select id="humanAudioRate" class="field"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
     <div class="row human-controls"><button class="btn" type="button" data-human-loop>單段循環</button><button class="btn" type="button" data-human-a>設 A</button><button class="btn" type="button" data-human-b>設 B</button><button class="btn" type="button" data-human-clear-ab>清除 A–B</button><button class="btn" type="button" data-human-shuffle>隨機</button><button class="btn" type="button" data-human-walk>走路模式</button></div>
     <div class="row" id="humanAudioAlternatives"></div>
-    <details id="humanAudioTranscript" hidden><summary>顯示逐字稿</summary><div id="humanAudioText"></div></details>
+    <details id="humanAudioTranscript" open hidden><summary>逐字稿（可直接照著朗讀）</summary><div id="humanAudioText" class="acting-transcript-box"></div></details>
     <details id="humanAudioDictation" hidden><summary>聽寫練習</summary><div class="row"><button type="button" class="btn" data-human-dictation-hide>隱藏原文</button><button type="button" class="btn" data-human-dictation-reveal>恢復原文</button></div><label>聽到的英文<input id="humanDictationInput" class="field" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button type="button" class="btn" data-human-dictation>核對</button><p id="humanDictationResult" role="status"></p></details><p class="small muted">原聲慢速維持音高取決於瀏覽器支援。iOS 自動播放、鎖屏及背景播放可能受裝置限制。若播放失敗，請自行按播放器播放或開啟來源頁。</p>
   </dialog>
   <dialog class="word-modal human-dialog" id="humanImportDialog" aria-label="匯入私人真人音訊">
@@ -120,6 +140,6 @@
     setTimeout(()=>{const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;},6000);
   })();
   </script>
-  <script type="module" src="./js/app.js?v=20261212-v71" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
+  <script type="module" src="./js/app.js?v=20261212-v72" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
 </body>
 </html>
