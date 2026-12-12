@@ -153,7 +153,17 @@ function renderAppointments(s){const list=appointmentList(s);return '<section cl
 
 function eventAt(s,n){if(s.place==='cafe'&&n==='Draco')return EVENTS.find(x=>x.id==='cafe-leak');if(s.place==='press'&&n==='Eddie')return EVENTS.find(x=>x.id==='press-revision');const base=EVENTS.find(x=>x.n===n),follow=EVENTS.find(x=>followIds.includes(x.id)&&x.n===n);return [base,follow].filter(Boolean).find(x=>Object.hasOwn(s.choices,dk(s)+'meet:'+x.id))||((s.relations[n]||0)>=3&&follow?follow:base);}
 export function islandAction(action,value,log=studioLog(),save=saveStudio){
- const s=islandState(log);let message='';freezeInbox(s);
+ const s=islandState(log);let message='';
+ // Keep one recoverable alternate island save in the same local record. Other learning data is untouched.
+ if(action==='restart-day1'||action==='restore-run'){
+  const previous=log[KEY]?.previousRun;
+  if(action==='restore-run'&&(!previous||typeof previous!=='object'))return false;
+  const next=action==='restart-day1'?islandState({}):islandState({[KEY]:previous});
+  if(action==='restart-day1')next.lang=s.lang;
+  freezeInbox(next);
+  return put({...next,previousRun:s},save)?{ok:true,message:action==='restart-day1'?'全新 Day 1 · 09:00；舊日常存檔可切回，英文學習紀錄不變。':'已切回另一份日常存檔；目前進度也已保留。'}:false;
+ }
+ freezeInbox(s);
  if(action==='go'){if(!LOCS.some(x=>x.id===value))return false;s.place=value;s.visited[dk(s)+value]=true;push(s,'造訪 '+LOCS.find(x=>x.id===value).name);}
  else if(action==='time'||action==='sleep'||action==='set-time'||action==='day1'){const next=previewClock(s,action,value);if(!next)return false;rememberClock(s);Object.assign(s,next);message=action==='day1'?'已回到 Day 1 · 09:00（原有學習、金錢、物品與關係皆保留）':'已調整時間至 '+dayLabel(s)+'，可復原。';}
  else if(action==='undo-time'){const prev=s.clockUndo.pop();if(!prev||!Number.isInteger(prev.minute)||prev.minute<0||prev.minute>=1440||!Number.isInteger(prev.day)||prev.day<1)return false;s.day=prev.day;s.minute=prev.minute;s.slot=slotOf(prev.minute);s.place=LOCS.some(p=>p.id===prev.place)?prev.place:s.place;message='已恢復 '+dayLabel(s)+'；學習、金錢與對話紀錄不倒退。';}
@@ -245,7 +255,7 @@ function renderHomeRoom(s,store,due){
 export function renderIsland(store,ui={},log=studioLog()){
  const s=islandState(log),p=LOCS.find(x=>x.id===s.place),mode=ui.islandMode||'map',messages=deliveredMessages(s),unread=messages.filter(([key])=>!s.read[key]).length,here=Object.keys(P).filter(n=>npcLocation(n,s)===s.place),due=store.getDueWords().length;
  const timePanel=ui.islandClock?renderClockPanel(s,ui):'';
- const head='<section class="island-header card"><div class="island-profile">'+portrait('Chloe')+'<div><div class="eyebrow">ENGLISH ISLAND · DAILY LIFE</div><h1>Welcome home, Chloe.</h1><p>Day '+s.day+' · '+clockText(s.minute)+' · '+['早晨','下午','晚上'][s.slot]+' · £'+s.cash+'</p><label>心情 <select class="field" id="islandMood">'+['curious','relaxed','tired','excited'].map(x=>'<option '+(s.mood===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div></div><div class="island-nav">'+b('data-island-mode="map"','島嶼地圖')+b('data-island-mode="phone"','手機 '+unread+' 則未讀')+b('data-island-mode="diary"','日記')+b('data-island-mode="calendar"','行事曆')+b('data-island-clock="open"','時間 '+clockText(s.minute))+b('data-island-clock="set"','手動調時')+(s.day>1?b('data-island-action="day1"','↩ 回到 Day 1'):'')+b('data-island-action="undo-time" '+(s.clockUndo.length?'':'disabled'),'↶ 復原時間')+b('data-entry="game"','冒險世界')+'</div>'+timePanel+langs(s)+'<p class="small muted">時間完全由你控制，移動、聊天、閱讀不自動扣時間；每次可選 15／30／60 分鐘，也可隨時回到 Day 1 或較早時間，先預覽再確認。復原或回到 Day 1 不會回收已取得的學習、金錢、物品或關係紀錄。</p></section>';
+ const head='<section class="island-header card"><div class="island-profile">'+portrait('Chloe')+'<div><div class="eyebrow">ENGLISH ISLAND · DAILY LIFE</div><h1>Welcome home, Chloe.</h1><p>Day '+s.day+' · '+clockText(s.minute)+' · '+['早晨','下午','晚上'][s.slot]+' · £'+s.cash+'</p><label>心情 <select class="field" id="islandMood">'+['curious','relaxed','tired','excited'].map(x=>'<option '+(s.mood===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div></div><div class="island-nav">'+b('data-island-mode="map"','島嶼地圖')+b('data-island-mode="phone"','手機 '+unread+' 則未讀')+b('data-island-mode="diary"','日記')+b('data-island-mode="calendar"','行事曆')+b('data-island-clock="open"','時間 '+clockText(s.minute))+b('data-island-clock="set"','手動調時')+b('data-island-action="day1"','↩ 調回 Day 1（只改時間）')+b('data-island-action="undo-time" '+(s.clockUndo.length?'':'disabled'),'↶ 復原時間')+b('data-entry="game"','冒險世界')+'</div>'+timePanel+'<div class="row mt-sm">'+b('data-island-action="restart-day1"','從 Day 1 重新開始日常','primary')+(log[KEY]?.previousRun?b('data-island-action="restore-run"','切回另一份日常存檔（Day '+Math.max(1,Number(log[KEY].previousRun.day)||1)+'）'):'')+'</div><p class="small muted">重新開始會開啟全新 Day 1 · 09:00（訊息、關係、金錢與島嶼事件重新開始），保留上一份日常存檔及全站英文學習進度；切回存檔可在兩份進度之間交換。再次重新開始會替換較早的備用存檔。單純調時不重置事件。</p>'+langs(s)+'<p class="small muted">時間由你控制，移動、聊天、閱讀不自動扣時間；可選 15／30／60 分鐘，調時不影響事件和學習紀錄。</p></section>';
  if(mode==='calendar')return head+renderAppointments(s);
  if(mode==='phone'){
  const selected=findMessage(s,ui.islandChat);
