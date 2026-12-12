@@ -66,6 +66,7 @@ export function normalizeWord(w) {
     zh: String(w.zh || '').trim(),
     coll: String(w.coll || '').trim(),
     example: String(w.example || '').trim(),
+    ipa: String(w.ipa || w.phonetic || '').trim(),
     forms
   };
 }
@@ -120,6 +121,7 @@ export function normalizeLesson(raw) {
     tracks,
     topics: Array.isArray(raw.topics) ? [...new Set(raw.topics.map(t => String(t).trim()).filter(Boolean))] : [],
     article: typeof raw.article === 'string' ? raw.article : '',
+    translations: Array.isArray(raw.translations) ? raw.translations.map(x=>String(x??'')) : [],
     summary: Array.isArray(raw.summary) ? raw.summary.map(s => String(s ?? '').trim()).filter(Boolean) : [],
     words: Array.isArray(raw.words) ? raw.words.map(normalizeWord).filter(Boolean) : [],
     phrases: Array.isArray(raw.phrases) ? raw.phrases.map(normalizePhrase).filter(Boolean) : [],
