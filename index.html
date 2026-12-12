@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="preload" as="image" type="image/webp" href="./assets/posters/royal-delusion.webp" fetchpriority="high">
-  <link rel="stylesheet" href="./styles.css?v=20261212-v61a">
+  <link rel="stylesheet" href="./styles.css?v=20261212-human1">
 </head>
 <body>
   <div class="app-shell">
@@ -20,7 +20,7 @@
       <div class="brand">
         <div class="brand-row">
           <div>
-            <div class="brand-eyebrow">ECU STUDY HUB · V6.1</div>
+            <div class="brand-eyebrow">ECU STUDY HUB · V6.1 Human Voice</div>
             <div class="brand-title">English Cinematic Universe</div>
             <div class="brand-sub">英文學習中心 · 本機私有紀錄</div>
           </div>
@@ -68,16 +68,41 @@
   <dialog class="word-modal" id="novelModal" aria-label="小說查字與筆記"></dialog>
   <dialog class="word-modal" id="pronunciationModal" aria-label="Pronunciation Studio 跟讀錄音">
     <h2>Pronunciation Studio · 跟讀錄音</h2>
-    <p class="small muted">練習文字可自行修改。錄音留在本次網頁，未自動上傳或永久保存；請下載音檔後再離開。此處不做假造的自動發音評分。</p>
+    <p class="small muted">練習文字可自行修改。錄音不會自動上傳；可選擇儲存至本機音訊庫或下載。未收錄的示範文字會標示待真人錄製。此處不做假造的自動發音評分。</p>
     <label for="pronunciationText">本次跟讀文字</label>
     <textarea class="field" id="pronunciationText" rows="6" style="width:100%"></textarea>
-    <div class="row mt-sm"><button type="button" class="btn" data-act="pronModel">聽示範朗讀</button><button type="button" class="btn" data-act="stopSpeak">停止示範</button></div>
+    <div class="row mt-sm"><button type="button" class="btn" data-act="pronModel">聽真人原聲</button><button type="button" class="btn" data-act="stopSpeak">停止示範</button></div>
     <div class="row mt-sm"><button type="button" class="btn primary" data-act="pronStart" id="pronStart">開始錄音</button><button type="button" class="btn" data-act="pronStop" id="pronStop" disabled>停止錄音</button></div>
     <p id="pronStatus" class="small muted" aria-live="polite">尚未錄音</p>
     <audio id="pronPlayback" controls style="width:100%;max-width:100%" hidden></audio>
-    <div class="row mt-sm"><button type="button" class="btn" data-act="pronDownload" id="pronDownload" disabled>下載錄音</button><button type="button" class="btn" data-act="pronText">下載跟讀原文</button><button type="button" class="btn" data-act="pronClose">關閉</button></div>
+    <div class="row mt-sm"><button type="button" class="btn" data-act="pronDownload" id="pronDownload" disabled>下載錄音</button><button type="button" class="btn" data-act="pronSaveLocal">保存錄音至本機</button><button type="button" class="btn" data-act="pronText">下載跟讀原文</button><button type="button" class="btn" data-act="pronClose">關閉</button></div>
     <p class="small muted">將音檔及原文傳給 ChatGPT；若可取得原始音訊，再請它針對清晰度、重音、語調、連音與流暢度評估。朗讀分數非正式 IELTS 口說分數。</p>
   </dialog>
+  <dialog class="word-modal human-dialog" id="humanAudioDialog" aria-label="真人音訊播放器">
+    <div class="row between"><h2>Human Voice · 真人播放器</h2><button type="button" class="btn" data-human-close>關閉</button></div>
+    <label>全站發音模式 <select id="humanPlayerAccent" class="field"></select></label>
+    <h3 id="humanAudioLabel">選擇錄音</h3><p id="humanAudioMetadata" class="small muted"></p>
+    <audio id="humanAudioElement" controls preload="none" playsinline></audio>
+    <p id="humanAudioStatus" role="status" class="small muted"></p><p id="humanAudioPosition"></p>
+    <div class="row human-controls"><button type="button" class="btn" data-human-prev>上一條</button><button type="button" class="btn" data-human-next>下一條</button><button type="button" class="btn" data-human-stop>停止</button><button type="button" class="btn" id="humanAudioOriginal" data-human-original hidden>試原始 Ogg 檔</button></div>
+    <label>播放速度 <select id="humanAudioRate" class="field"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+    <div class="row human-controls"><button class="btn" type="button" data-human-loop>單段循環</button><button class="btn" type="button" data-human-a>設 A</button><button class="btn" type="button" data-human-b>設 B</button><button class="btn" type="button" data-human-clear-ab>清除 A–B</button><button class="btn" type="button" data-human-shuffle>隨機</button><button class="btn" type="button" data-human-walk>走路模式</button></div>
+    <div class="row" id="humanAudioAlternatives"></div>
+    <details id="humanAudioTranscript" hidden><summary>顯示逐字稿</summary><div id="humanAudioText"></div></details>
+    <p class="small muted">原聲慢速維持音高取決於瀏覽器支援。iOS 自動播放、鎖屏及背景播放可能受裝置限制。若播放失敗，請自行按播放器播放或開啟來源頁。</p>
+  </dialog>
+  <dialog class="word-modal human-dialog" id="humanImportDialog" aria-label="匯入私人真人音訊">
+    <div class="row between"><h2>匯入合法真人錄音</h2><button class="btn" type="button" data-human-import-close>關閉</button></div>
+    <p>音檔存入此裝置 IndexedDB，不上傳 GitHub。請確認真人、內容、口音與使用權；未確認口音選 unknown。</p>
+    <div class="human-form"><label>音檔（最多 100 MB）<input class="field" type="file" id="humanFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.webm,.flac"></label>
+    <label>對應文字／完整逐字稿<textarea class="field" id="humanImportText" rows="5"></textarea></label>
+    <label>口音<select class="field" id="humanImportAccent"><option value="unknown">未確認</option><option value="en-GB">British English</option><option value="en-US">American English</option><option value="other">其他已確認口音（填寫說話者欄）</option></select></label>
+    <label>說話者／口音說明<input class="field" id="humanSpeaker"></label><label>作者與來源說明<input class="field" id="humanCredit"></label><label>授權或使用權<input class="field" id="humanLicense"></label><label>原始來源網址（若有）<input class="field" id="humanSource" type="url"></label>
+    <label>類型<select class="field" id="humanKind"><option value="word">單字</option><option value="phrase">片語</option><option value="sentence" selected>句子／對話</option><option value="listening">聽力</option></select></label>
+    <label>IPA<input class="field" id="humanIPA"></label><label>詞性<input class="field" id="humanPOS"></label><label>義項／讀音識別（多音詞必填）<input class="field" id="humanSense"></label><label>教材／聽力題目 ID（選填）<input class="field" id="humanLessonId"></label>
+    <label><input type="checkbox" id="humanConfirm"> 我確認這是真人錄音、文字相符且我有合法使用權。</label></div><button type="button" class="btn primary" data-human-save>僅儲存至本機</button>
+  </dialog>
+  <dialog class="word-modal human-dialog" id="humanLessonDialog" aria-label="真人聽力小課"><div class="row"><button class="btn" type="button" data-human-lesson-close>關閉聽力課</button></div><div id="humanLessonBody"></div></dialog>
   <dialog class="word-modal schema-modal" id="schemaModal" aria-label="JSON Schema v2.0 規格"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -85,13 +110,13 @@
   // Drawer controls work independently of the application module.
   (function(){const narrow=matchMedia('(max-width:1100px)');const sidebar=document.getElementById('sidebar'),overlay=document.getElementById('drawerBackdrop');
     window.ecuSetDrawer=function(open){open=Boolean(open)&&narrow.matches;sidebar.classList.toggle('open',open);overlay.classList.toggle('open',open);document.getElementById('menuBtn')?.setAttribute('aria-expanded',String(open));document.getElementById('moreMenuBtn')?.setAttribute('aria-expanded',String(open));};
-    document.addEventListener('click',function(e){const b=e.target.closest?.('button');if(b&&['menuBtn','moreMenuBtn','closeDrawerBtn'].includes(b.id)){e.preventDefault();e.stopImmediatePropagation();window.ecuSetDrawer(b.id==='closeDrawerBtn'?false:!sidebar.classList.contains('open'));return;}if(e.target===overlay){window.ecuSetDrawer(false);return;}if(b?.dataset.nav&&!window.ecuAppReady){window.ecuSetDrawer(false);const hint=document.getElementById('ecuLoadHint');if(hint){hint.hidden=false;hint.textContent='主程式尚未啟動，請重新整理。學習紀錄不會被清除。';}}},true);
+    document.addEventListener('click',function(e){const b=e.target.closest?.('button');if(b&&['menuBtn','moreMenuBtn','closeDrawerBtn'].includes(b.id)){e.preventDefault();e.stopImmediatePropagation();window.ecuSetDrawer(b.id==='closeDrawerBtn'?false:!sidebar.classList.contains('open'));return;}if(e.target===overlay){window.ecuSetDrawer(false);return;}if((b?.dataset.nav||b?.dataset.entry||b?.dataset.guildTab)&&!window.ecuAppReady){window.ecuSetDrawer(false);const hint=document.getElementById('ecuLoadHint');if(hint){hint.hidden=false;hint.textContent='主程式尚未啟動，請重新整理。學習紀錄不會被清除。';}}},true);
     const resize=()=>window.ecuSetDrawer(false);if(narrow.addEventListener)narrow.addEventListener('change',resize);else narrow.addListener(resize);
     document.addEventListener('keydown',e=>{if(e.key==='Escape')window.ecuSetDrawer(false);});window.ecuSetDrawer(false);
     window.addEventListener('error',e=>{if(!window.ecuAppReady){const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;}});
     setTimeout(()=>{const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;},6000);
   })();
   </script>
-  <script type="module" src="./js/app.js?v=20261212-v61a" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
+  <script type="module" src="./js/app.js?v=20261212-human1" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
 </body>
 </html>
