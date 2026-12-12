@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="preload" as="image" type="image/webp" href="./assets/posters/royal-delusion.webp" fetchpriority="high">
-  <link rel="stylesheet" href="./styles.css?v=20261212-v59">
+  <link rel="stylesheet" href="./styles.css?v=20261212-v60">
 </head>
 <body>
   <div class="app-shell">
@@ -20,14 +20,14 @@
       <div class="brand">
         <div class="brand-row">
           <div>
-            <div class="brand-eyebrow">ECU STUDY HUB · V5.9</div>
+            <div class="brand-eyebrow">ECU STUDY HUB · V6.0</div>
             <div class="brand-title">English Cinematic Universe</div>
             <div class="brand-sub">英文學習中心 · 本機私有紀錄</div>
           </div>
           <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="關閉選單">✕</button>
         </div>
       </div>
-      <nav class="nav-list" id="sidebarNav"><button type="button" class="nav-btn" data-nav="home">首頁總覽</button><button type="button" class="nav-btn" data-nav="cinema">Cinema 劇集閱讀</button><button type="button" class="nav-btn" data-nav="press">Press 外刊閱讀</button><button type="button" class="nav-btn" data-nav="novels">Novel 小說書庫</button><button type="button" class="nav-btn" data-nav="game">Game Arena 打怪</button><button type="button" class="nav-btn" data-nav="missions">Story Quests 劇情任務</button><button type="button" class="nav-btn" data-nav="vocab">Vocabulary 詞庫</button><button type="button" class="nav-btn" data-nav="grammar">Grammar Lab</button><button type="button" class="nav-btn" data-nav="exam">Exam Centre</button><button type="button" class="nav-btn" data-nav="toeic">TOEIC 閱讀救援</button><button type="button" class="nav-btn" data-nav="listening">Listening Lab 聽力</button><button type="button" class="nav-btn" data-nav="recall">Word Summoning 詞彙遊戲</button><button type="button" class="nav-btn" data-nav="studio">Reading Studio 閱讀室</button><button type="button" class="nav-btn" data-nav="british">British English Club</button><button type="button" class="nav-btn" data-nav="ielts">IELTS Academic</button><button type="button" class="nav-btn" data-nav="toefl">TOEFL iBT</button><button type="button" class="nav-btn" data-nav="review">Review 間隔複習</button><button type="button" class="nav-btn" data-nav="analytics">Analytics 分析</button><button type="button" class="nav-btn" data-nav="data">資料與匯入</button></nav>
+      <nav class="nav-list" id="sidebarNav"><div class="nav-group"><div class="nav-group-label">⌂ 今日</div><button type="button" class="nav-btn active" data-entry="home" aria-current="page"><span>今日學習</span></button><button type="button" class="nav-btn " data-entry="review" ><span>記憶寶庫 · 複習與錯題</span></button><button type="button" class="nav-btn " data-entry="analytics" ><span>學習分析</span></button><button type="button" class="nav-btn " data-entry="overview" ><span>完整教材總覽</span></button></div><div class="nav-group"><div class="nav-group-label">✦ 學習</div><button type="button" class="nav-btn " data-entry="learn" ><span>學習中心</span></button><button type="button" class="nav-btn " data-entry="vocab" ><span>詞彙探索</span></button><button type="button" class="nav-btn " data-entry="grammar" ><span>文法學院</span></button><button type="button" class="nav-btn " data-entry="recall" ><span>拼字與搭配</span></button><button type="button" class="nav-btn " data-entry="listening" ><span>聽力與聽寫</span></button><button type="button" class="nav-btn " data-entry="british" ><span>英式英文</span></button></div><div class="nav-group"><div class="nav-group-label">▤ 閱讀</div><button type="button" class="nav-btn " data-entry="reading" ><span>閱讀中心</span></button><button type="button" class="nav-btn " data-entry="cinema" ><span>劇集故事</span></button><button type="button" class="nav-btn " data-entry="press" ><span>外刊研究室</span></button><button type="button" class="nav-btn " data-entry="novels" ><span>小說書架</span></button><button type="button" class="nav-btn " data-entry="studio" ><span>閱讀工作室</span></button></div><div class="nav-group"><div class="nav-group-label">▣ 考試</div><button type="button" class="nav-btn " data-entry="exams" ><span>考試中心</span></button><button type="button" class="nav-btn " data-entry="toeic" ><span>TOEIC 多益</span></button><button type="button" class="nav-btn " data-entry="ielts" ><span>IELTS 雅思</span></button><button type="button" class="nav-btn " data-entry="toefl" ><span>TOEFL 托福</span></button><button type="button" class="nav-btn " data-entry="exam" ><span>教材綜合題庫</span></button></div><div class="nav-group"><div class="nav-group-label">⚔ 冒險</div><button type="button" class="nav-btn " data-entry="game" ><span>冒險者公會</span></button><button type="button" class="nav-btn " data-entry="missions" ><span>情境任務</span></button></div><div class="nav-group"><div class="nav-group-label">⚙ 管理</div><button type="button" class="nav-btn " data-entry="data" ><span>教材匯入、設定與備份</span></button></div></nav>
       <div class="sidebar-footer">
         <button type="button" class="theme-btn" id="themeToggle" data-toggle-theme>切換深色模式</button>
         <div class="sidebar-meta">
@@ -59,7 +59,7 @@
       <main class="main-content" id="app" aria-live="polite"><section class="ecu-loading" id="ecuLoading"><div>ENGLISH CINEMATIC UNIVERSE</div><h2>正在開啟你的學習世界</h2><p>讀取本機教材與學習紀錄，不會清除資料。</p><div class="ecu-loading-line"></div><p id="ecuLoadHint" hidden>若畫面一直沒有更新，可重新整理或檢查網路。</p></section></main>
     </div>
 
-    <nav class="mobile-tabbar" id="mobileTabbar" aria-label="行動快捷導覽"><button data-nav="home">首頁</button><button data-nav="cinema">劇集</button><button data-nav="novels">小說</button><button data-nav="exam">測驗</button><button id="moreMenuBtn" aria-expanded="false">☰ 更多</button></nav>
+    <nav class="mobile-tabbar" id="mobileTabbar" aria-label="行動快捷導覽"><button type="button" data-entry="home" class="active" aria-current="page"><span class="tab-symbol" aria-hidden="true">⌂</span><span>今日</span></button><button type="button" data-entry="learn" class="" ><span class="tab-symbol" aria-hidden="true">✦</span><span>學習</span></button><button type="button" data-entry="reading" class="" ><span class="tab-symbol" aria-hidden="true">▤</span><span>閱讀</span></button><button type="button" data-entry="exams" class="" ><span class="tab-symbol" aria-hidden="true">▣</span><span>考試</span></button><button type="button" data-entry="game" class="" ><span class="tab-symbol" aria-hidden="true">⚔</span><span>冒險</span></button></nav>
   </div>
 
   <button type="button" class="back-to-top" id="backToTopBtn" aria-label="回到頂部" hidden>↑ 頂部</button>
@@ -92,6 +92,6 @@
     setTimeout(()=>{const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;},6000);
   })();
   </script>
-  <script type="module" src="./js/app.js?v=20261212-v59" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
+  <script type="module" src="./js/app.js?v=20261212-v60" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
 </body>
 </html>
