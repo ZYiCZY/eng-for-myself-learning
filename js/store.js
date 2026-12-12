@@ -1,4 +1,4 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261212-studios1';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261212-academy2';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
