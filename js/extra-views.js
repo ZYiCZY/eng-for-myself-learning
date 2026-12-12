@@ -1,5 +1,5 @@
 import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261212-library4';
-import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261212-library3';
+import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261212-library4';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
 import {paragraphTranslation,SAMPLE_BOOK} from './reading-support.js?v=20261212-portraits1';
 import {creatureArt} from './creature-art.js?v=20261212-v61';
@@ -55,10 +55,9 @@ export function renderNovels(store, uiState) {
             <button type="button" class="btn sm" data-act="closeBook">← 返回書庫</button>
           </div>
 
-          <div class="row mt-md">
-            <select id="novelChapterSelect" class="field" aria-label="選擇章節" style="flex:1;min-width:180px">
+          <details class="mt-md" id="novelToc"><summary>章節目錄 · ${esc(label.tag)} · ${esc(label.label)}</summary><div class="row mt-sm"><select id="novelChapterSelect" class="field" aria-label="選擇章節" style="flex:1;min-width:180px">
               ${labels.map((c,idx)=>`<option value="${idx}" ${idx===chIdx?'selected':''}>［${esc(c.tag)}］${esc(c.label)}</option>`).join('')}
-            </select>
+            </select></div><div style="max-height:280px;overflow:auto" class="stack mt-sm">${labels.map((c,idx)=>`<button class="btn sm ${idx===chIdx?"primary":""}" data-novel-goto="${idx}" style="text-align:left;white-space:normal">${esc(c.tag)} · ${esc(c.label)}${chapterRecord(activeBook,idx,log).completed&&c.kind==="body"?" ✓":""}</button>`).join("")}</div></details><div class="row mt-sm">
             <button type="button" class="btn sm" data-act="novelPrevCh" ${chIdx === 0 ? 'disabled' : ''}>← 上一章</button>
             <button type="button" class="btn sm" data-act="novelNextCh" ${chIdx >= activeBook.chapters.length - 1 ? 'disabled' : ''}>下一章 →</button>
             <button type="button" class="btn sm" data-act="novelFontDown" aria-label="縮小字體">A−</button>
@@ -66,10 +65,10 @@ export function renderNovels(store, uiState) {
             <button type="button" class="btn primary sm" data-act="openNovelGrammarModal">＋ 記錄小說文法</button>
           </div>
 
-          <div class="row mt-sm"><span class="tag neutral">${esc(label.tag)} · ${esc(label.label)}</span><span class="tag neutral">本章位置 ${progress.local}%</span><span class="tag neutral">全書位置 ${progress.position}%</span><span class="tag ok">已讀 ${progress.completed}/${progress.total} · ${progress.pct}%</span></div><details class="mt-sm"><summary>章節管理、行距及正文起點</summary><div class="row mt-sm"><label>章節分類<select class="field" id="novelKind"><option value="auto" ${!activeBook.chapterKinds?.[chIdx]?"selected":""}>自動</option>${[["body","正文"],["front","前置頁"],["part","分部"],["back","附錄"]].map(([v,t])=>`<option value="${v}" ${activeBook.chapterKinds?.[chIdx]===v?"selected":""}>${t}</option>`).join("")}</select></label><button class="btn sm" data-act="setNovelBodyStart">${activeBook.bodyStart===chIdx?"取消正文起點":"設為正文起點"}</button><button class="btn sm" data-act="renameNovelChapter">修改章節名稱</button><label>行距<select class="field" id="novelLineHeight">${[1.5,1.8,2,2.2].map(v=>`<option value="${v}" ${(activeBook.lineHeight||1.8)===v?"selected":""}>${v}</option>`).join("")}</select></label></div><p class="small muted">原始章名：${esc(label.original||"未提供")}。分類及名稱修改不改動正文或書籤。</p></details>
+          <div class="row mt-sm"><span class="tag neutral">${esc(label.tag)} · ${esc(label.label)}</span><span class="tag neutral" id="novelLocalProgress">本章位置 ${progress.local}%</span><span class="tag neutral" id="novelGlobalProgress">全書位置 ${progress.position}%</span><span class="tag ok">已讀 ${progress.completed}/${progress.total} · ${progress.pct}%</span></div><details class="mt-sm"><summary>章節管理、行距及正文起點</summary><div class="row mt-sm"><label>章節分類<select class="field" id="novelKind"><option value="auto" ${!activeBook.chapterKinds?.[chIdx]?"selected":""}>自動</option>${[["body","正文"],["front","前置頁"],["part","分部"],["back","附錄"]].map(([v,t])=>`<option value="${v}" ${activeBook.chapterKinds?.[chIdx]===v?"selected":""}>${t}</option>`).join("")}</select></label><button class="btn sm" data-act="setNovelBodyStart">${activeBook.bodyStart===chIdx?"取消正文起點":"設為正文起點"}</button><button class="btn sm" data-act="renameNovelChapter">修改章節名稱</button><label>行距<select class="field" id="novelLineHeight">${[1.5,1.8,2,2.2].map(v=>`<option value="${v}" ${(activeBook.lineHeight||1.8)===v?"selected":""}>${v}</option>`).join("")}</select></label></div><p class="small muted">原始章名：${esc(label.original||"未提供")}。分類及名稱修改不改動正文或書籤。</p></details>
           <div class="row mt-sm">
             ${bookmark !== undefined ? '<button type="button" class="btn sm" data-act="jumpNovelBookmark">回到本章書籤 →</button>' : '<span class="small muted">點段落旁的書籤按鈕即可記錄閱讀位置。</span>'}
-            <button type="button" class="btn sm" data-novel-focus>${uiState.novelFocus?'退出專注版':'專注閱讀'}</button>
+            <button type="button" class="btn sm" data-act="saveNovelPosition">記住目前位置</button><button type="button" class="btn sm" data-act="lookupNovelSelection">查選取片語</button><button type="button" class="btn sm" data-novel-focus>${uiState.novelFocus?'退出專注版':'專注閱讀'}</button>
             ${Number.isInteger(resume)?'<button class="btn sm" data-novel-resume>上次閱讀位置 →</button>':''}
             <button type="button" class="btn sm" data-act="startBookQuest">本書單字冒險 →</button>
             <button type="button" class="btn sm" data-act="openPronunciation" data-novel-record="true">跟讀錄音（選取文字／書籤段落）</button>
@@ -82,7 +81,7 @@ export function renderNovels(store, uiState) {
         <section class="card">
           <h2 style="margin-bottom:14px">${esc(label.label)}</h2>
           <article class="article-body novel-body" style="font-size:${fontSize}px;line-height:${Number(activeBook.lineHeight)||1.8}">
-            ${paras.map((p,i) => `<div class="novel-paragraph" id="novel-p-${i}"><button type="button" class="btn sm novel-bookmark" data-bookmark-paragraph="${i}" aria-label="標記段落 ${i+1}">${bookmark===i?'★':'☆'}</button><p>${tokenizeNovelParagraph(p)}</p>${paragraphTranslation('novel',activeBook.id,chIdx,i,p,chapter.translations?.[i]||'')}<div class="novel-note-tools"><button class="btn sm" data-novel-note="${i}">${novelNote(activeBook.id,chIdx,i,log)?'編輯筆記':'＋段落筆記'}</button>${novelNote(activeBook.id,chIdx,i,log)?`<span class="novel-note-text">${esc(novelNote(activeBook.id,chIdx,i,log))}</span>`:''}</div></div>`).join('') || '<p class="muted">本章無文字內容。</p>'}
+            ${paras.map((p,i) => `<div class="novel-paragraph" id="novel-p-${i}"><button type="button" class="btn sm novel-bookmark" data-bookmark-paragraph="${i}" aria-label="標記段落 ${i+1}">${bookmark===i?'★':'☆'}</button><p>${tokenizeNovelParagraph(p)}</p>${paragraphTranslation('novel',activeBook.id,chIdx,i,p,chapter.translations?.[i]||'')}<details class="novel-note-tools"><summary class="small muted">段落筆記</summary><button class="btn sm" data-novel-note="${i}">${novelNote(activeBook.id,chIdx,i,log)?'編輯筆記':'＋段落筆記'}</button>${novelNote(activeBook.id,chIdx,i,log)?`<span class="novel-note-text">${esc(novelNote(activeBook.id,chIdx,i,log))}</span>`:''}</details></div>`).join('') || '<p class="muted">本章無文字內容。</p>'}
           </article>
           <div class="row between mt-md">
             <button type="button" class="btn" data-act="novelPrevCh" ${chIdx === 0 ? 'disabled' : ''}>← 上一章</button>
@@ -148,10 +147,10 @@ export function renderNovels(store, uiState) {
               <div>
                 <div class="row between">
                   <span class="tag">${esc(b.format.toUpperCase())}</span>
-                  <span class="small muted">${b.chapters.length} 章 · 讀至第 ${(b.currentChapter || 0) + 1} 章</span>
+                  <span class="small muted">${b.chapters.length} 區段 · ${esc(chapterLabels(b)[b.currentChapter||0]?.label||"尚未閱讀")}</span>
                 </div>
                 <h3 class="mt-sm">${esc(displayTitle(b))}</h3>
-                <p class="small muted mb-0">作者：${esc(displayAuthor(b))}</p><div class="reading-progress mt-sm"><span style="width:${readingProgress(b,b.currentChapter||0,0,studioLog()).pct}%"></span></div><p class="small muted">已讀正文 ${readingProgress(b,b.currentChapter||0,0,studioLog()).completed} / ${readingProgress(b,b.currentChapter||0,0,studioLog()).total} 章</p>
+                <p class="small muted mb-0">作者：${esc(displayAuthor(b))}</p><p class="small muted">全書位置約 ${readingProgress(b,b.currentChapter||0,novelResume(b.id,b.currentChapter||0,studioLog())??0,studioLog()).position}%</p><div class="reading-progress mt-sm"><span style="width:${readingProgress(b,b.currentChapter||0,0,studioLog()).pct}%"></span></div><p class="small muted">已讀正文 ${readingProgress(b,b.currentChapter||0,0,studioLog()).completed} / ${readingProgress(b,b.currentChapter||0,0,studioLog()).total} 章</p>
               </div>
               <div class="row between mt-md">
                 <button type="button" class="btn primary sm" data-open-book="${esc(b.id)}">${b.currentChapter||Object.keys(b.bookmarks||{}).length?'繼續閱讀':'開始閱讀'} →</button>
