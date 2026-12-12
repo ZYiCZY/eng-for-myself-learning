@@ -1,9 +1,9 @@
-// V6.1 information architecture: existing page IDs stay valid; only entry hierarchy changes.
+// V6.2 information architecture: existing page IDs stay valid; only entry hierarchy changes.
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const GROUPS=[
-{id:'home',label:'今日',icon:'⌂',items:[['home','今日學習'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
-{id:'learn',label:'學習',icon:'✦',items:[['learn','學習中心'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','真人原聲與聽寫'],['british','英式英文']]},
-{id:'reading',label:'閱讀',icon:'▤',items:[['reading','閱讀中心'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
+{id:'home',label:'日常',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
+{id:'learn',label:'學習',icon:'✦',items:[['learn','專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','真人原聲與聽寫'],['british','英式英文']]},
+{id:'reading',label:'閱讀',icon:'▤',items:[['reading','閱讀書庫'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
 {id:'exams',label:'考試',icon:'▣',items:[['exams','考試中心'],['toeic','TOEIC 多益'],['ielts','IELTS 雅思'],['toefl','TOEFL 托福'],['exam','教材綜合題庫']]},
 {id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['missions','情境任務']]},
 {id:'settings',label:'管理',icon:'⚙',items:[['data','教材匯入、設定與備份']]}
@@ -15,8 +15,8 @@ const tile=(attrs,t,desc,icon)=>'<button type="button" class="hub-tile" '+attrs+
 export function groupedNav(view,due=0){
  return GROUPS.map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');
 }
-export function mobileNav(view){const g=groupOfView(view);return GROUPS.slice(0,5).map(x=>'<button type="button" data-entry="'+x.id+'" class="'+(g?.id===x.id?'active':'')+'" '+(g?.id===x.id?'aria-current="page"':'')+'><span class="tab-symbol" aria-hidden="true">'+e(x.icon)+'</span><span>'+e(x.label)+'</span></button>').join('');}
-export function hubBar(view){const group=groupOfView(view);if(!group||group.id===view||view==='data')return '';return '<div class="context-nav">'+button('data-entry="'+group.id+'"','← '+group.label+'中心')+'<span>'+e(viewLabel(view))+'</span></div>';}
+export function mobileNav(view){const g=groupOfView(view);return [GROUPS[0],GROUPS[4],GROUPS[2],GROUPS[3],GROUPS[1]].map(x=>'<button type="button" data-entry="'+x.id+'" class="'+(g?.id===x.id?'active':'')+'" '+(g?.id===x.id?'aria-current="page"':'')+'><span class="tab-symbol" aria-hidden="true">'+e(x.icon)+'</span><span>'+e(x.label)+'</span></button>').join('');}
+export function hubBar(view){const group=groupOfView(view);if(!group||group.id===view||view==='data')return '';return '<div class="context-nav">'+button('data-entry="home"','← 返回英語島')+'<span>'+e(viewLabel(view))+'</span></div>';}
 const heading=(eyebrow,title,desc)=>'<section class="card hub-heading"><div class="eyebrow">'+eyebrow+'</div><h1>'+e(title)+'</h1><p>'+e(desc)+'</p></section>';
 export function renderHub(view,store){
  const due=store.getDueWords().length;
