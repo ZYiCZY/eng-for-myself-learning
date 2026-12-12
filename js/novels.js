@@ -1,3 +1,4 @@
+import {resolveEpubPath} from './novel-chapters.js?v=20261212-library4';
 import { lookupBilingual, traditional } from './dictionary.js?v=20261212-library3';
 const DB_NAME = 'ecu_novels_db_v1';
 const DB_VERSION = 1;
@@ -230,7 +231,7 @@ export async function parseNovelFile(file) {
     const containerFile = zip.file('META-INF/container.xml');
     if (!containerFile) throw new Error('無效的 EPUB 檔案（缺少 container.xml）。');
     const containerXml = new DOMParser().parseFromString(await containerFile.async('text'), 'application/xml');
-    const opfPath = containerXml.querySelector('rootfile')?.getAttribute('full-path');
+    const opfPath = containerXml.getElementsByTagNameNS('*','rootfile')[0]?.getAttribute('full-path');
     if (!opfPath) throw new Error('無法讀取 EPUB 目錄（rootfile）。');
 
     const opfFile = zip.file(opfPath);
@@ -244,9 +245,24 @@ export async function parseNovelFile(file) {
     const author = meta('creator') || '未知作者';
 
     const manifest = new Map();
-    opfDoc.querySelectorAll('manifest > item').forEach(it => {
-      manifest.set(it.getAttribute('id'), it.getAttribute('href'));
-    });
+    const items=[...opfDoc.getElementsByTagNameNS('*','manifest')[0].getElementsByTagNameNS('*','item')];
+    items.forEach(it=>manifest.set(it.getAttribute('id'),it));
+    const tocLabels=new Map();
+    const put=(file,href,label)=>{const path=resolveEpubPath(file,href),name=String(label||'').replace(/\s+/g,' ').trim();if(path&&name&&!tocLabels.has(path))tocLabels.set(path,name);};
+    // EPUB3 navigation first, EPUB2 NCX as fallback. Relative paths use the TOC file's own directory.
+    for(const item of items.filter(it=>/\bnav\b/.test(it.getAttribute('properties')||''))){
+      const path=resolveEpubPath(opfPath,item.getAttribute('href')),entry=zip.file(path);if(!entry)continue;
+      const nav=new DOMParser().parseFromString(await entry.async('text'),'text/html');
+      const nodes=[...nav.querySelectorAll('nav')];const toc=nodes.find(n=>/\btoc\b/.test(n.getAttribute('epub:type')||'')||n.getAttribute('role')==='doc-toc')||nodes[0];
+      for(const a of toc?.querySelectorAll('a[href]')||[])put(path,a.getAttribute('href'),a.textContent);
+    }
+    for(const item of items.filter(it=>it.getAttribute('media-type')==='application/x-dtbncx+xml')){
+      const path=resolveEpubPath(opfPath,item.getAttribute('href')),entry=zip.file(path);if(!entry)continue;
+      const ncx=new DOMParser().parseFromString(await entry.async('text'),'application/xml');
+      for(const np of ncx.getElementsByTagNameNS('*','navPoint')){
+        const lab=np.getElementsByTagNameNS('*','navLabel')[0],content=np.getElementsByTagNameNS('*','content')[0];if(lab&&content)put(path,content.getAttribute('src'),lab.textContent);
+      }
+    }
 
     // EPUB cover is optional and only raster images are accepted (no active SVG).
     let coverData='';
@@ -259,27 +275,22 @@ export async function parseNovelFile(file) {
         if(entry){const bytes=await entry.async('uint8array');if(bytes.length<=1500000){const data=await entry.async('base64');coverData='data:'+mime+';base64,'+data;}}
       }
     }catch{}
-    const spineIds = [...opfDoc.querySelectorAll('spine > itemref')]
-      .map(el => el.getAttribute('idref'))
-      .filter(Boolean);
+    const spineIds = [...opfDoc.getElementsByTagNameNS('*','itemref')].filter(el=>el.getAttribute('linear')!=='no').map(el=>el.getAttribute('idref')).filter(Boolean);
 
     const chapters = [];
     for (let i = 0; i < spineIds.length; i++) {
-      const href = manifest.get(spineIds[i]);
-      if (!href) continue;
-      const decodedHref = decodeURIComponent(href.split('#')[0]);
-      const fullPath = baseDir + decodedHref;
-      const entry = zip.file(fullPath) || zip.file(decodedHref);
+      const item=manifest.get(spineIds[i]);const href=item?.getAttribute('href');
+      if(!href||/\bnav\b/.test(item.getAttribute('properties')||''))continue;
+      const fullPath=resolveEpubPath(opfPath,href);
+      const entry=zip.file(fullPath);
       if (!entry) continue;
       const html = await entry.async('text');
       const text = cleanHtmlToParagraphs(html);
       if (text.length < 30) continue;
       const doc = new DOMParser().parseFromString(html, 'text/html');
-      const heading = doc.querySelector('h1, h2, h3, title')?.textContent?.trim();
-      chapters.push({
-        title: heading && heading.length < 90 ? heading : `Chapter ${chapters.length + 1}`,
-        text
-      });
+      const heading=doc.body?.querySelector('h1,h2,h3,h4')?.textContent?.replace(/\s+/g,' ').trim();
+      const tocTitle=tocLabels.get(fullPath)||'';
+      chapters.push({id:spineIds[i],sourcePath:fullPath,tocTitle,headingTitle:heading&&heading.length<110?heading:'',title:tocTitle||(heading&&heading.length<110?heading:`Section ${chapters.length+1}`),text});
     }
 
     if (!chapters.length) {
