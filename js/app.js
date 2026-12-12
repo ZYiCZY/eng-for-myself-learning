@@ -1,4 +1,4 @@
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-academy2';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v38';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-studios2';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-studios2';
@@ -262,7 +262,7 @@ function render() {
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
-      <span>English Cinematic Universe 英文學習中心 · Schema v2.0</span>
+      <span>English Cinematic Universe 英文學習中心 · V3.8 · Schema v2.0</span>
       <span>教材與個人紀錄分離儲存於瀏覽器本機 · 不串接外部 AI API</span>
     </footer>
   `;
@@ -325,7 +325,7 @@ document.addEventListener('click', async e => {
 
   const d = btn.dataset;
 
-  if(d.lexMode){uiState.lexMode=d.lexMode;render();window.scrollTo(0,0);return;}
+  if(d.lexMode){uiState.lexMode=d.lexMode;uiState.learningGame=null;render();window.scrollTo(0,0);return;}
   if(d.lexDeck){const next=startDeck(store,d.lexDeck);if(!next.words.length){showToast('這個收藏還沒有詞彙');return;}uiState.lexDeck=next;uiState.lexMode='deck';render();window.scrollTo(0,0);return;}
   if(uiState.view==='vocab'&&uiState.lexMode==='deck'&&uiState.lexDeck){
     const s=uiState.lexDeck,w=store.getMasterVocabulary().find(x=>x.key===s.words[s.index]);
@@ -333,7 +333,7 @@ document.addEventListener('click', async e => {
     if(d.lexMove!==undefined){s.index=Math.max(0,Math.min(s.words.length,s.index+Number(d.lexMove)));s.flip=false;stopSpeaking();render();return;}
     if(d.lexRate!==undefined&&w&&s.flip&&!Object.hasOwn(s.rated,w.key)){const level=Number(d.lexRate);if(Number.isInteger(level)&&level>=0&&level<=3){store.rateWord(w.word,level);if(store.isStorageOK)s.rated[w.key]=level;else showToast('熟練度儲存失敗');render();}return;}
   }
-  if(d.academyMode){uiState.academyMode=d.academyMode;render();window.scrollTo(0,0);return;}
+  if(d.academyMode){uiState.academyMode=d.academyMode;uiState.learningGame=null;render();window.scrollTo(0,0);return;}
   if(d.academyStart||d.academyStudy){const id=d.academyStart||d.academyStudy,study=Boolean(d.academyStudy);if(id!=='diagnostic'&&!study&&!academyStatus().some(c=>c.id===id&&c.available)){showToast('先完成上一章');return;}const session=startClass(id,id==='diagnostic',study);if(!session)return;uiState.academySession=session;uiState.academyMode='class';uiState.learningGame=null;render();window.scrollTo(0,0);return;}
   if(uiState.view==='grammar'&&uiState.academyMode==='class'&&uiState.academySession){
     const s=uiState.academySession;
