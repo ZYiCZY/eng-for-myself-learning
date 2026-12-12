@@ -106,10 +106,24 @@ opt("I'll take a look later.","我晚點看看。","No problem. I'll save it for
 
 ];
 const GROUP=[['Freddy',"Does anyone here understand tax law?","這裡有人懂稅法嗎？"],['Hermione',"Why?","為什麼？"],['Eddie',"Oh, for God's sake.","噢，老天啊。"],['Ron',"This is going to be brilliant.","這下精彩了。"],['Draco',"Windsor, don't encourage him.","溫莎，別鼓勵他。"],['Percy',"Wait, what's tax law?","等等，稅法是什麼？"],['Annabeth',"Percy.","波西。"]];
-const SHOP=[['lamp','閱讀檯燈','reading lamp',35],['plant','盆栽','potted plant',24],['shelf','橡木書架','oak bookshelf',80],['mug','陶瓷馬克杯','ceramic mug',18],['coat','羊毛外套','wool coat',65]];
+const SHOP=[
+['lamp','閱讀檯燈','reading lamp',35,'🪔','書桌暖光'],
+['plant','盆栽','potted plant',24,'🌿','窗台綠意'],
+['shelf','橡木書架','oak bookshelf',80,'📚','主書牆'],
+['mug','陶瓷馬克杯','ceramic mug',18,'☕','茶几日常'],
+['coat','羊毛外套','wool coat',65,'🧥','玄關衣帽架'],
+['tea','英式茶具組','English tea set',42,'🫖','下午茶角'],
+['vinyl','黑膠唱片機','vintage turntable',95,'💿','邊桌音樂角'],
+['poster','復古電影海報','framed cinema poster',48,'🎬','畫框牆']
+];
+const ROOM_THEMES={
+cottage:{name:'英倫小公寓',en:'Morris Cottage Flat',img:'./assets/covers/story-001.webp',desc:'碎花壁紙、窗邊虎斑貓、橡木書櫃與冒煙紅茶',spots:{sleep:[20,44],diary:[47,54],listening:[67,36],novels:[84,30],review:[80,62]}},
+manor:{name:'溫莎莊園客廳',en:'Windsor Manor Salon',img:'./assets/posters/royal-delusion.webp',desc:'祖母綠絲絨長簾、壁爐暖火、皮質扶手椅與英式早茶桌',spots:{sleep:[16,56],novels:[24,34],diary:[49,60],listening:[76,36],review:[83,58]}},
+study:{name:'午夜燭光書齋',en:'Candlelit Arch Study',img:'./assets/posters/grammar-lab.webp',desc:'哥德拱窗、古籍書牆、提燈暖光與星圖筆記本',spots:{novels:[15,42],diary:[32,60],review:[53,46],listening:[75,52],sleep:[85,32]}}
+};
 const WORK={cafe:{pay:18,q:"A customer asks, 'Could I have a complimentary refill?' What do they mean?",zh:'客人詢問 complimentary refill，是什麼意思？',opts:['A free refill','A smaller cup','A different drink'],z:['免費續杯','較小的杯子','另一種飲料'],a:0,why:'complimentary = free of charge（免費贈送的）。'},press:{pay:32,q:"The witness claims the report is inaccurate. Which headline is most responsible?",zh:'證人聲稱報告不準確。哪個標題最負責任？',opts:['Report is definitely false','Witness disputes report accuracy','Everyone lied'],z:['報告肯定是假的','證人對報告準確性提出異議','所有人都在說謊'],a:1,why:'dispute = question or challenge；將說法歸於證人，不把未證實指控當事實。'}};
 export function islandState(log=studioLog()){
- const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:100,mood:s.mood||'curious',relations:s.relations||{},choices:s.choices||{},visited:s.visited||{},jobs:s.jobs||{},items:Array.isArray(s.items)?s.items:[],journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
+ const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:100,mood:s.mood||'curious',roomTheme:ROOM_THEMES[s.roomTheme]?s.roomTheme:'cottage',relations:s.relations||{},choices:s.choices||{},visited:s.visited||{},jobs:s.jobs||{},items:Array.isArray(s.items)?s.items:[],journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
 }
 const put=(s,save)=>save(KEY,s);
 const dk=s=>String(s.day)+':';
@@ -145,6 +159,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  else if(action==='undo-time'){const prev=s.clockUndo.pop();if(!prev||!Number.isInteger(prev.minute)||prev.minute<0||prev.minute>=1440||!Number.isInteger(prev.day)||prev.day<1)return false;s.day=prev.day;s.minute=prev.minute;s.slot=slotOf(prev.minute);s.place=LOCS.some(p=>p.id===prev.place)?prev.place:s.place;message='已恢復 '+dayLabel(s)+'；學習、金錢與對話紀錄不倒退。';}
  else if(action==='lang'){if(!['assist','english','bilingual'].includes(value))return false;s.lang=value;}
  else if(action==='mood'){if(!['curious','relaxed','tired','excited'].includes(value))return false;s.mood=value;}
+ else if(action==='room-theme'){if(!ROOM_THEMES[value])return false;s.roomTheme=value;message='已切換房間裝潢：'+ROOM_THEMES[value].name;}
  else if(action==='read'){const msg=findMessage(s,value);if(!msg)return false;s.read[msg.key]=true;}
  else if(action==='reply'){const [id,raw,channel,msgKey]=value.split('|'),i=Number(raw),ev=EVENTS.find(x=>x.id===id);if(!ev||!Number.isInteger(i)||!ev.choices[i]||!['msg','meet'].includes(channel))return false;const msg=channel==='msg'?findMessage(s,msgKey||id):null;if(channel==='msg'&&msg?.ev.id!==id)return false;if(channel==='meet'&&(npcLocation(ev.n,s)!==s.place||eventAt(s,ev.n)?.id!==id))return false;const k=channel==='msg'?msg.day+':msg:'+id:dk(s)+'meet:'+id;if(Object.hasOwn(s.choices,k))return false;s.choices[k]=i;if(msg)s.read[msg.key]=true;s.relations[ev.n]=(s.relations[ev.n]||0)+ev.choices[i].delta;push(s,'與 '+ev.n+' '+(channel==='msg'?'傳訊息':'聊天')+' · '+ev.word);message='已回覆；關係與今日紀錄已更新';}
  else if(action==='invite'){const msg=findMessage(s,value),meta=msg&&inviteMeta[msg.ev.id];if(!msg||!meta||s.appointments[msg.key])return false;const day=s.minute>meta.minute?s.day+1:s.day;s.appointments[msg.key]={...meta,n:msg.ev.n,day,status:'planned'};push(s,'接受 '+msg.ev.n+' 的邀約');message='已加入行事曆：Day '+day+' '+clockText(meta.minute);}
@@ -152,7 +167,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  else if(action==='attend'){const a=s.appointments[value];if(!a||a.status!=='planned'||a.day!==s.day||s.place!==a.place||Math.abs(s.minute-a.minute)>90)return false;a.status='done';s.relations[a.n]=(s.relations[a.n]||0)+2;push(s,'與 '+a.n+' 完成 '+a.title);message='赴約完成，關係 +2；已記入日記。';}
  else if(action==='group'){if(!['joke','help','quiet'].includes(value)||s.group[dk(s)])return false;s.group[dk(s)]=value;push(s,'參與群組聊天室');}
  else if(action==='work'){const w=WORK[s.place],i=Number(value),k=dk(s)+s.place;if(!w||!Number.isInteger(i)||!w.opts[i]||s.jobs[k]?.done)return false;const good=i===w.a;s.jobs[k]={last:i,done:good,attempts:(s.jobs[k]?.attempts||0)+1};if(good){s.cash+=w.pay;push(s,'完成 '+s.place+' 工作 · £'+w.pay);message='收到 £'+w.pay+' 薪資';}else message='工作尚未完成，可修正後再交付';}
- else if(action==='buy'){const item=SHOP.find(x=>x[0]===value);if(s.place!=='market'||!item||s.items.includes(value)||s.cash<item[3])return false;s.cash-=item[3];s.items.push(value);push(s,'購買 '+item[1]);message='已購買，回家查看收藏';}
+ else if(action==='buy'){const item=SHOP.find(x=>x[0]===value);if(s.place!=='market'||!item||s.items.includes(value)||s.cash<item[3])return false;s.cash-=item[3];s.items.push(value);push(s,'購買 '+item[1]);message='已購買「'+item[1]+'」，回家看看新擺設吧！';}
  else if(action==='ticket'){if(s.place!=='cinema'||!value||s.tickets[value])return false;s.tickets[value]=true;push(s,'收藏電影票根 '+value);}
  else return false;
  freezeInbox(s);return put(s,save)?{ok:true,message}:false;
@@ -177,6 +192,56 @@ function renderClockPanel(s,ui){
  return '<section class="island-clock-panel"><div class="eyebrow">TIME CONTROL · PREVIEW</div><h3>'+(sleep?'睡到隔天 09:00':adjust?'調整日期與時間':'選擇要經過的時間')+'</h3><div class="island-clock-display"><div><small>現在</small><strong>'+e(dayLabel(s))+'</strong></div><span>→</span><div><small>確認後</small><strong>'+e(next?dayLabel(next):'請輸入有效時間')+'</strong></div></div>'+controls+'<p class="small muted">'+(leaving.length?'離開目前地點：'+leaving.join('、')+'。 ':'')+(arriving.length?'將抵達：'+arriving.join('、')+'。 ':'')+(next&&!leaving.length&&!arriving.length?'目前地點的 NPC 暫無變動。':'')+'</p><div class="row">'+b('data-island-clock="cancel"','取消（不改時間）')+b('data-island-clock="commit" '+(!next?'disabled':''),sleep?'確認睡覺':adjust?'確認調整':'確認前進 '+step+' 分鐘','primary')+'</div></section>';
 }
 
+function renderHomeRoom(s,store,due){
+ const themeKey=ROOM_THEMES[s.roomTheme]?s.roomTheme:'cottage',theme=ROOM_THEMES[themeKey];
+ const timeClass=['room-time-morning','room-time-afternoon','room-time-evening'][s.slot]||'room-time-morning';
+ const timeMeta=[
+  ['☀️ 早晨陽光',"Good morning, Chloe. Tea is steeping — ready for a quick review?",'早安，克洛伊。茶剛泡好，趁早晨先翻幾張詞卡吧。'],
+  ['🌤 午後暖光',"Soft afternoon light across the shelves — ideal for reading a chapter.",'午後陽光灑在書櫃上，正好適合讀一兩章小說。'],
+  ['🌙 夜燈微光',"Lamps lit and sea breeze outside — unwind with radio or your diary.",'房間點起了暖燈，聽段原聲電台或寫下今天的日記吧。']
+ ][s.slot]||['☀️ 早晨陽光','Welcome back to Windsor House.','歡迎回到溫莎小屋。'];
+ const sp=theme.spots;
+ const hotspots=[
+  {attr:'data-entry="novels"',label:'📖 小說書架',pos:sp.novels},
+  {attr:'data-entry="review"',label:'✨ 複習 '+due+' 詞',pos:sp.review},
+  {attr:'data-entry="listening"',label:'📻 原聲電台',pos:sp.listening},
+  {attr:'data-island-mode="diary"',label:'📓 島嶼日記',pos:sp.diary},
+  {attr:'data-island-clock="sleep"',label:'🌙 睡覺休息',pos:sp.sleep}
+ ].map(h=>'<button type="button" class="room-hotspot" style="--rx:'+h.pos[0]+'%;--ry:'+h.pos[1]+'%" '+h.attr+'>'+e(h.label)+'</button>').join('');
+ const ownedShop=SHOP.filter(x=>s.items.includes(x[0]));
+ const placedChips=ownedShop.length
+  ? ownedShop.map(x=>'<span>'+x[4]+' '+e(x[1])+'</span>').join('')
+  : '<span>🛏 舒適床鋪</span><span>🪑 閱讀書桌</span><span>📚 初始書架</span>';
+ const tickets=Object.keys(s.tickets||{});
+ const ticketCards=tickets.length
+  ? tickets.map(id=>{const l=store.getCurriculum().lessons.find(x=>x.id===id);return '<span class="ticket-stub">🎟 '+e(l?.episode||id)+(l?.title?' · '+e(l.title):'')+'</span>';}).join('')
+  : '<p class="small muted mb-0">尚未收藏電影票根。去電影院讀完任一集劇集，就能回來把票根貼在牆上！</p>';
+ const decorCards=SHOP.map(([id,zh,en,cost,icon,zone])=>{
+  const owned=s.items.includes(id);
+  return '<article class="room-decor-card '+(owned?'owned':'locked')+'"><div class="room-decor-icon">'+icon+'</div><strong>'+e(zh)+'</strong><small>'+e(en)+' · '+e(zone)+'</small><span class="room-decor-badge">'+(owned?'✓ 已擺入房間':'市集 £'+cost)+'</span></article>';
+ }).join('');
+ const themeTabs=Object.entries(ROOM_THEMES).map(([k,t])=>b('data-island-action="room-theme" data-island-value="'+k+'" aria-pressed="'+(k===themeKey)+'"',t.name,k===themeKey?'primary':'')).join('');
+ return '<div class="windsor-home">'
+  +'<div class="room-switcher"><small class="muted">切換你的房間裝潢風格（免費即時更換）</small><div class="room-switcher-tabs">'+themeTabs+'</div></div>'
+  +'<div class="room-stage '+timeClass+'">'
+   +'<img class="room-stage-img" src="'+theme.img+'" alt="'+e(theme.name)+'" loading="eager" decoding="async">'
+   +'<div class="room-stage-veil"></div>'
+   +'<div class="room-topbar"><span class="room-pill">'+timeMeta[0]+' · '+clockText(s.minute)+'</span><span class="room-pill">🏡 '+e(theme.name)+'</span></div>'
+   +hotspots
+   +'<div class="room-caption"><div class="room-caption-copy"><strong>'+e(timeMeta[1])+'</strong><small>'+e(s.lang==='english'?theme.en:timeMeta[2])+'</small></div><div class="room-placed-chips">'+placedChips+'</div></div>'
+  +'</div>'
+  +'<div class="room-stats-bar">'
+   +'<div class="room-stat-box"><small>房間佈置</small><strong>'+ownedShop.length+' / '+SHOP.length+'</strong></div>'
+   +'<div class="room-stat-box"><small>電影票根牆</small><strong>'+tickets.length+' 張</strong></div>'
+   +'<div class="room-stat-box"><small>到期複習詞彙</small><strong>'+due+' 詞</strong></div>'
+   +'<div class="room-stat-box"><small>手邊現金</small><strong>£'+s.cash+'</strong></div>'
+  +'</div>'
+  +'<div class="row">'+b('data-entry="review"','起床複習 · '+due+' 詞','primary')+b('data-daily-deck','今日混合詞卡')+b('data-entry="novels"','小說書架')+b('data-entry="listening"','真人原聲電台')+b('data-island-mode="diary"','日記')+b('data-guild-tab="forge"','冒險收藏')+b('data-island-clock="sleep"','睡覺（預覽）')+'</div>'
+  +'<div class="room-cabinet"><div class="room-cabinet-head"><div><h3>傢俱與房間擺設陳列</h3><small class="muted">在市集購入後就會自動擺進你的房間（目前風格：'+e(theme.desc)+'）</small></div>'+b('data-island-action="go" data-island-value="market"','前往市集添購 →','sm')+'</div><div class="room-decor-grid">'+decorCards+'</div></div>'
+  +'<div class="room-cabinet"><div class="room-cabinet-head"><div><h3>電影票根紀念牆</h3><small class="muted">收藏你讀完的 Cinema 劇集票根</small></div>'+b('data-island-action="go" data-island-value="cinema"','前往電影院 →','sm')+'</div><div class="ticket-wall">'+ticketCards+'</div></div>'
+ +'</div>';
+}
+
 export function renderIsland(store,ui={},log=studioLog()){
  const s=islandState(log),p=LOCS.find(x=>x.id===s.place),mode=ui.islandMode||'map',messages=deliveredMessages(s),unread=messages.filter(([key])=>!s.read[key]).length,here=Object.keys(P).filter(n=>npcLocation(n,s)===s.place),due=store.getDueWords().length;
  const timePanel=ui.islandClock?renderClockPanel(s,ui):'';
@@ -188,12 +253,12 @@ export function renderIsland(store,ui={},log=studioLog()){
  }
  if(mode==='diary')return head+'<section class="card"><h2>我的島嶼日記</h2><p>今日到期詞彙 '+due+' · 已收藏 '+s.items.length+' 件物品 · 電影票根 '+Object.keys(s.tickets).length+' 張</p>'+b('data-entry="analytics"','完整學習分析')+b('data-entry="data"','資料與備份')+'<h3>今日回憶</h3>'+s.journal.filter(x=>x.day===s.day).map(x=>'<p>'+e((Number.isInteger(x.minute)?clockText(x.minute):['早晨','下午','晚上'][x.slot])+' · '+x.text)+'</p>').join('')+'<details><summary>過往日記</summary>'+s.journal.filter(x=>x.day!==s.day).slice().reverse().map(x=>'<p>Day '+x.day+' · '+e(x.text)+'</p>').join('')+'</details><h3>朋友關係</h3><div class="island-people">'+Object.keys(P).map(n=>npc(n,s)).join('')+'</div></section>';
  let actions='';
- if(p.id==='home')actions='<div class="island-room"><h3>我的房間</h3><div class="island-collection">'+(s.items.length?s.items.map(id=>'<span>'+e(SHOP.find(x=>x[0]===id)?.[1]||id)+'</span>').join(''):'<span>床</span><span>書桌</span><span>空書架</span>')+'</div></div><div class="row">'+b('data-entry="review"','起床複習 · '+due+' 詞','primary')+b('data-daily-deck','今日混合詞卡')+b('data-entry="novels"','小說書架')+b('data-entry="listening"','真人原聲電台')+b('data-island-mode="diary"','日記')+b('data-guild-tab="forge"','冒險收藏')+b('data-island-clock="sleep"','睡覺（預覽）')+'</div>';
+ if(p.id==='home')actions=renderHomeRoom(s,store,due);
  if(p.id==='cafe')actions='<div class="row">'+b('data-entry="british"','英式英文俱樂部')+b('data-entry="missions"','原有咖啡廳／情境任務')+'</div>';
  if(p.id==='cinema')actions='<div class="row">'+b('data-entry="cinema"','前往電影場次','primary')+b('data-entry="studio"','電影精讀工作室')+'</div><p class="small muted">完成閱讀後回島可收藏票根（同一集不重複）。</p>'+store.getCurriculum().lessons.filter(l=>store.getProgress().reading[l.id]?.done&&l.kind!=='press'&&!/^press-lab-|^LAB-/i.test(l.id+' '+l.episode)).slice(0,20).map(l=>b('data-island-action="ticket" data-island-value="'+e(l.id)+'"',s.tickets[l.id]?'已收藏 '+l.episode:'收藏票根 '+l.episode)).join('');
  if(p.id==='press')actions='<div class="row">'+b('data-entry="press"','今日頭版與 PRESS LAB','primary')+b('data-entry="exam"','編輯練習題庫')+'</div>';
  if(p.id==='library')actions='<div class="row">'+b('data-entry="novels"','小說書架','primary')+b('data-entry="studio"','逐句精讀')+b('data-entry="grammar"','文法學院')+'</div>';
- if(p.id==='market')actions='<div class="row">'+b('data-entry="vocab"','完整詞彙收藏')+b('data-entry="recall"','拼字與搭配')+'</div><div class="island-shop">'+SHOP.map(([id,zh,en,cost])=>'<article><strong>'+e(en)+'</strong>'+translation(zh,s.lang)+'<p>£'+cost+'</p>'+b('data-island-action="buy" data-island-value="'+id+'" '+(s.items.includes(id)||s.cash<cost?'disabled':''),s.items.includes(id)?'已擁有':s.cash<cost?'金額不足':'購買')+'</article>').join('')+'</div>';
+ if(p.id==='market')actions='<div class="row">'+b('data-entry="vocab"','完整詞彙收藏')+b('data-entry="recall"','拼字與搭配')+'</div><div class="island-shop">'+SHOP.map(([id,zh,en,cost,icon,zone])=>'<article><div style="font-size:24px;line-height:1.1;margin-bottom:4px">'+icon+'</div><strong>'+e(en)+'</strong>'+translation(zh+' · '+zone,s.lang)+'<p>£'+cost+'</p>'+b('data-island-action="buy" data-island-value="'+id+'" '+(s.items.includes(id)||s.cash<cost?'disabled':''),s.items.includes(id)?'已擁有 ✓':s.cash<cost?'金額不足':'購買擺入房間')+'</article>').join('')+'</div>';
  if(p.id==='beach')actions='<div class="row">'+b('data-entry="listening"','真人聽力')+b('data-entry="game"','前往冒險地圖')+'</div>';
  return head+map(s)+'<section class="card"><div class="eyebrow">'+e(p.en)+'</div><h2>'+e(p.name)+'</h2><p>'+e(p.desc)+'</p>'+actions+'</section>'+work(s)+'<section class="card"><h2>此刻在這裡的人</h2>'+(here.length?here.map(n=>conversation(eventAt(s,n),s,'meet')).join(''):'<p>這裡暫時沒有朋友，換個時間或地點就可能遇見他們。</p>')+'</section><details class="card"><summary>朋友今日行程</summary>'+Object.keys(P).map(n=>'<div class="island-schedule">'+npc(n,s)+'<small>'+e(LOCS.find(p=>p.id===npcLocation(n,s))?.name||'私人時間／休息')+'</small></div>').join('')+'</details><section class="card"><h2>直接學習（不用完成生活任務）</h2><div class="row">'+[['toeic','TOEIC'],['ielts','IELTS'],['toefl','TOEFL'],['vocab','單字'],['grammar','文法'],['data','備份']].map(([id,t])=>b('data-entry="'+id+'"',t)).join('')+'</div></section>';
 }
