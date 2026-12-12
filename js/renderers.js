@@ -1,3 +1,4 @@
+import {getAccent} from './human-audio.js?v=20261212-human1';
 import { readingStats, studioLog } from './studios.js?v=20261212-studios2';
 import { practiceHistory } from './skill-lab.js?v=20261212-studios2';
 import { renderJourney } from './journey.js?v=20261212-studios2';
@@ -235,9 +236,8 @@ function renderReadingWorkspace(store, lesson, uiState) {
           <button type="button" class="btn sm" data-act="speakArticle" data-lesson-id="${esc(lesson.id)}">▶ 朗讀全文</button>
           <button type="button" class="btn sm" data-act="stopSpeak">■ 停止</button>
           <button type="button" class="btn sm" data-act="openPronunciation" data-lesson-id="${esc(lesson.id)}">跟讀錄音</button><button type="button" class="btn sm" data-open-studio="${esc(lesson.id)}">沉浸閱讀工作室 →</button>
-          <select id="accentSelect" class="field" aria-label="朗讀口音" style="padding:5px 9px;font-size:12.5px">
-            <option value="en-GB" ${progress.settings.accent === 'en-GB' ? 'selected' : ''}>英式 (UK)</option>
-            <option value="en-US" ${progress.settings.accent === 'en-US' ? 'selected' : ''}>美式 (US)</option>
+          <select id="accentSelect" class="field" aria-label="真人發音口音" style="padding:5px 9px;font-size:12.5px">
+            ${[['en-GB','英式 (UK)'],['en-US','美式 (US)'],['compare','英美比較'],['mixed','多口音']].map(([v,t])=>`<option value="${v}" ${getAccent()===v?'selected':''}>${t}</option>`).join('')}
           </select>
         </div>
 
@@ -597,7 +597,7 @@ export function renderGrammar(store, uiState) {
               <span class="tag">${esc(lesson.episode || lesson.id)}</span>
               <strong style="margin-left:6px;font-size:16px">${esc(g.title)}</strong>
             </div>
-            <button type="button" class="btn sm" data-speak="${esc(g.example)}">🔊 朗讀例句</button>
+            <button type="button" class="btn sm" data-speak="${esc(g.example)}">🔊 真人例句（如有）</button>
           </div>
           <p class="mt-sm" style="margin-bottom:6px">${esc(g.rule)}</p>
           <div class="word-example">${esc(g.example)}</div>
@@ -1175,8 +1175,8 @@ export function renderWordModalContent(wordEntry, state) {
       ${(wordEntry.examples?.length ? wordEntry.examples : [{ text: wordEntry.example }]).map(ex => `<div class="word-example mt-sm">${esc(ex.text)}</div>`).join('')}
     </div>
     <div class="row" style="margin-bottom:16px">
-      <button type="button" class="btn sm" data-speak="${esc(wordEntry.word)}">🔊 朗讀單字</button>
-      <button type="button" class="btn sm" data-speak="${esc(wordEntry.example || wordEntry.examples?.[0]?.text || '')}">🔊 朗讀例句</button>
+      <button type="button" class="btn sm" data-speak="${esc(wordEntry.word)}" data-audio-pos="${esc(wordEntry.pos||'')}">🔊 真人單字發音</button>
+      <button type="button" class="btn sm" data-speak="${esc(wordEntry.example || wordEntry.examples?.[0]?.text || '')}">🔊 真人例句（如有）</button>
     </div>
     <div>
       <div class="small muted" style="margin-bottom:6px">自評熟練度（將自動排入間隔複習）</div>
