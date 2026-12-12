@@ -17,7 +17,7 @@
 .reader-toc-item span{color:var(--muted);font-size:11px;flex-shrink:0}
 .reader-toc-item strong{font-size:13px;overflow-wrap:anywhere}
 .reader-toc-item.selected{border:2px solid var(--accent);background:var(--accent-soft)}
-.reader-page{background:var(--reader-sheet);color:var(--reader-text);border:1px solid var(--reader-edge);border-radius:15px;padding:clamp(20px,5vw,60px) clamp(16px,5vw,64px);margin:16px 0;min-width:0;box-shadow:0 5px 24px #172b200d}
+.reader-page{background:var(--reader-sheet,var(--surface));color:var(--reader-text,var(--ink));border:1px solid var(--reader-edge,var(--line));border-radius:15px;padding:clamp(20px,5vw,60px) clamp(16px,5vw,64px);margin:16px 0;min-width:0;box-shadow:0 5px 24px #172b200d}
 .reader-page[data-paper="paper"]{--reader-sheet:#faf5e9;--reader-text:#302d25;--reader-edge:#ded4bc}
 .reader-page[data-paper="white"]{--reader-sheet:#fff;--reader-text:#242729;--reader-edge:#ddd}
 .reader-page[data-paper="night"]{--reader-sheet:#1c2525;--reader-text:#e7e4d7;--reader-edge:#3d4745}
@@ -40,3 +40,5 @@
 body.reader-active .main-content{padding-top:10px}
 @media(max-width:1100px){.reader-library .reader-top{top:56px}.reader-bottom{bottom:calc(65px + env(safe-area-inset-bottom,0px))}.reader-selection{bottom:calc(130px + env(safe-area-inset-bottom,0px))}.reader-page .reader-paragraph{scroll-margin-top:220px}}
 @media(max-width:520px){.reader-library{padding-bottom:52px}.reader-top-row{gap:5px}.reader-top-row .btn{padding:7px;font-size:11px;min-height:38px}.reader-top-row .reader-book-name{min-width:80px}.reader-page{padding:25px 17px}.reader-panel{padding:0 10px}.reader-toc-item{gap:7px}.reader-bottom .btn{font-size:11px}.reader-page .reader-paragraph{scroll-margin-top:245px}}
+
+.reader-page .lesson-reader-text,.reader-page .studio-article{line-height:1.85;font-size:18px}.reader-page .reading-paragraph{margin:0 0 1.05em}.reader-page .reading-paragraph p{margin:0;color:inherit}.reader-page .studio-article p{margin:0 0 1.05em;color:inherit}
