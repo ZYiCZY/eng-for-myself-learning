@@ -1,7 +1,7 @@
 // V5.6–5.8: Chloe is the protagonist. Original study-AU dialogue, travel and companion support.
 import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
 import {savePractice} from './skill-lab.js?v=20261212-studios2';
-import {COMPANIONS,castConfig,portrait} from './academy-cast.js?v=20261212-v59';
+import {COMPANIONS,castConfig,portrait} from './academy-cast.js?v=20261212-v61';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</button>';
 // Each companion has independent lines and one support type. No relationship or ability claims about canon.
@@ -41,7 +41,7 @@ export function visitAnswer(id,choice,log=studioLog(),save=saveStudio,practice=s
 }
 export function renderWorld(log=studioLog()){
  const w=worldState(log),p=PLACES.find(x=>x.id===w.place),party=castConfig(log);
- const worldButtons='<div class="row">'+b('data-travel-world="hogwarts"','霍格沃茲',w.world==='hogwarts'?'primary':'')+b('data-travel-world="camp"','混血營',w.world==='camp'?'primary':'')+b('data-academy-mode="cast"','更換同行隊友')+'</div>';
+ const worldButtons='<div class="row">'+b('data-travel-world="hogwarts"','霍格沃茲',w.world==='hogwarts'?'primary':'')+b('data-travel-world="camp"','混血營',w.world==='camp'?'primary':'')+b('data-party-config','更換同行隊友')+b('data-guild-tab="map"','世界地圖')+'</div>';
  let out='<section class="hero-card hero-poster" style="--hero-img:url(./assets/posters/'+(w.world==='camp'?'game-arena':'grammar-lab')+'.webp)"><div class="eyebrow">CHLOE WINDSOR · TWO WORLDS</div><h1>'+ (w.world==='camp'?'混血營':'霍格沃茲')+'</h1><p>玩家：克洛伊·溫莎 · 原創學習 AU</p>'+worldButtons+'</section><section class="card"><h2>同行隊友</h2><div class="party-strip">'+party.map(n=>'<div>'+portrait(n)+'<strong>'+e(n)+'</strong><small>'+e(SUPPORT[n]?.name||'')+'</small></div>').join('')+'</div><p class="small muted">同行配置可用於遠征；地點 NPC 不受隊友選擇限制。</p></section>';
  if(!p)return out+'<div class="memory-grid">'+PLACES.filter(x=>x.world===w.world).map(x=>'<article class="scenario-tile world-place" style="--place-art:url(./assets/posters/'+x.art+'.webp)"><div class="world-place-art"></div><h3>'+e(x.title)+'</h3><p>'+e(x.en)+' · '+e(x.comp)+'</p><small>'+ (log[key(x.id)]?.done?'已完成語言任務':'尚未完成')+'</small>'+b('data-travel-world="'+w.world+'" data-travel-place="'+x.id+'"','探索 →','primary')+'</article>').join('')+'</div>';
  const r=log[key(p.id)]||{},c=SUPPORT[p.comp];
