@@ -809,6 +809,102 @@ export function renderFriendDirectory(s, P, HOME_NAMES, LOCS, npc, npcLocation, 
     + '</section>';
 }
 
+const visitVoices = {
+  "Draco": [
+    "Mind the silver. It's older than either of us.",
+    "小心那件銀器。它的年紀比我們兩個都大。"
+  ],
+  "Harry": [
+    "That chair's yours. I'll put the kettle on.",
+    "那張椅子給你，我去燒水。"
+  ],
+  "Ron": [
+    "Last biscuit. Chess for it?",
+    "最後一塊餅乾。下盤棋決定？"
+  ],
+  "Hermione": [
+    "Give me a pencil. I think I can show you why.",
+    "借我一枝鉛筆，我應該可以畫給你看。"
+  ],
+  "Percy": [
+    "Anyone else smell the tide coming in?",
+    "只有我聞到漲潮的味道嗎？"
+  ],
+  "Annabeth": [
+    "Look at the joinery. Whoever built this understood weight.",
+    "看那個接榫。做這個的人很懂承重。"
+  ],
+  "Luke": [
+    "Take your time. I'll keep an eye on the door.",
+    "慢慢來，門口我看著。"
+  ],
+  "Theodore": [
+    "Listen. You can hear the paper turn from across the room.",
+    "聽。隔著整間房都聽得見翻頁聲。"
+  ],
+  "Cassian": [
+    "Turn the cup over. The maker signed the base.",
+    "把杯子翻過來。底下有工匠的落款。"
+  ],
+  "Lucian": [
+    "Leave the lamp low. The shadows suit the story.",
+    "燈暗一點吧。這故事配影子剛好。"
+  ],
+  "Adrian": [
+    "Hold this leaf to the light. See the veins?",
+    "把葉子朝光舉起來。看見葉脈了嗎？"
+  ],
+  "Fred": [
+    "I've had an idea. George calls that a warning.",
+    "我有個點子。George 管這句話叫警報。"
+  ],
+  "George": [
+    "Fred calls it a prototype. I've kept the receipt.",
+    "Fred 說那叫原型。我把收據留著了。"
+  ],
+  "Clarisse": [
+    "Pull up a chair. You've earned a breather.",
+    "拉張椅子來。你可以喘口氣了。"
+  ],
+  "Jason": [
+    "I'll take the seat by the door. Habit.",
+    "我坐靠門的位置。習慣了。"
+  ],
+  "Eddie": [
+    "We can spare ten minutes. I'll deal with the estate after tea.",
+    "十分鐘還抽得出來。莊園的事喝完茶我來處理。"
+  ],
+  "Freddy": [
+    "Before Eddie asks, this was an investment.",
+    "趁 Eddie 還沒問，我先聲明，這是一筆投資。"
+  ],
+  "Susie": [
+    "One espresso. Then tell me exactly what you're proposing.",
+    "先來杯濃縮。然後告訴我，你的提案到底是什麼。"
+  ],
+  "Pansy": [
+    "Sit by the window. That colour deserves better light.",
+    "坐窗邊。這顏色值得好一點的光線。"
+  ],
+  "Riven": [
+    "Hear the bell? The fishing boats are back.",
+    "聽見鐘聲了嗎？漁船回來了。"
+  ]
+};
+export function giftRoom(res, gift) {
+  const preference = {tea:/tea|kitchen|salon/i,cake:/kitchen|dining/i,mug:/study|desk|kitchen/i,plant:/garden|balcony|window|terrace/i,vinyl:/lounge|living|salon/i,lamp:/study|reading|desk/i,poster:/bedroom|private room/i,cat:/bedroom|den/i};
+  return res.rooms.find(r=>preference[gift.id]?.test(r.en)) || res.rooms[0];
+}
+
+export function visitSpots(name, room) {
+  const res = RESIDENCES[name];
+  const [line, translation] = visitVoices[name];
+  return [...res.objects,
+    spot('room-'+room.id,'🔎 看看四周',24,48,room.zh,room.en,room.zh,'',room.desc,'空間詞彙：'+room.en,res.accent),
+    spot('visit-chat','💬 和 '+name+' 聊聊',72,57,'拜訪閒聊',line,translation,'','','跟讀這句話，留意主人停頓的位置。',res.accent)
+  ];
+}
+
 export function renderFriendResidence(name, s, P, npc, avatar, translation, btn, clockText) {
   const res = RESIDENCES[name];
   if (!res) return '';
@@ -824,20 +920,21 @@ export function renderFriendResidence(name, s, P, npc, avatar, translation, btn,
   const visits = Number(s.friendVisits?.[name] || 0);
   const gifts = Array.isArray(s.friendGifts?.[name]) ? s.friendGifts[name] : [];
   const activeEventKey = s.friendActiveSpot?.[name] || '';
-  const activeObj = res.objects.find(o => o.id === activeEventKey) || null;
+  const spots = visitSpots(name, activeRoom);
+  const activeObj = spots.find(o => o.id === activeEventKey) || null;
   const seenEvents = s.friendEvents?.[name] || [];
   const gathering = s.friendGatherings?.[s.day + ':' + name] || null;
   const keepsakeReady = res.keepsakeUnlock && visits >= res.keepsakeUnlock.minVisits;
 
   const giftSprites = gifts.map((gid, idx) => {
     const g = FRIEND_GIFTS.find(x => x.id === gid);
-    if (!g) return '';
+    if (!g || giftRoom(res,g).id !== activeRoom.id) return '';
     const gx = Math.min(86, Math.max(14, g.pos[0] + (idx % 3 - 1) * 7));
     const gy = Math.min(84, Math.max(36, g.pos[1] + (idx % 2) * 4));
     return '<div class="room-decor-item friend-gift-item" style="--fx:' + gx + '%;--fy:' + gy + '%;--fw:9%;--fscale:1;--fz:' + (20 + idx) + '" title="妳送的禮物：' + esc(g.zh) + '"><img src="./assets/furniture/' + esc(g.sprite) + '.webp" alt="' + esc(g.zh) + '" loading="lazy" decoding="async"><span class="friend-gift-tag">🎁 ' + esc(g.zh) + '</span></div>';
   }).join('');
 
-  const objectHotspots = res.objects.map(obj => {
+  const objectHotspots = spots.map(obj => {
     const seen = seenEvents.includes(obj.id);
     const active = activeObj?.id === obj.id;
     return '<button type="button" class="room-hotspot friend-obj-hotspot ' + (active ? 'active' : '') + '" style="--rx:' + obj.x + '%;--ry:' + obj.y + '%" data-island-action="friend-spot" data-island-value="' + esc(name + '|' + obj.id) + '">' + (seen ? '✓ ' : '') + esc(obj.label) + '</button>';
@@ -948,7 +1045,6 @@ export function buildGatherDialogue(host, guest, res) {
   if (pairLines[rev]) return pairLines[rev];
   return [
     { n: 'Chloe', t: "Thanks for letting us turn " + res.name + " into tonight's hangout spot!", z: '謝謝讓我們把' + res.zh + '變成今晚的聚會基地！' },
-    { n: host, t: "Always room for good company — especially when the conversation stays lively.", z: '好朋友永遠有位子——尤其聊得這麼開心的時候。' },
-    { n: guest, t: "Glad I dropped by. Better tea here than anywhere else on the island.", z: '幸好我有過來。這裡的茶比島上任何地方都好喝。' }
+    ...[host, guest].map(n => ({n, t:visitVoices[n][0], z:visitVoices[n][1]}))
   ];
 }

@@ -1,7 +1,7 @@
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
 import {studioLog,saveStudio} from './studios.js?v=20261212-v72';
 import {portraitArt as portrait} from './portrait-art.js?v=20261212-figma1';
-import {RESIDENCES,FRIEND_GIFTS,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261212-v73';
+import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261212-v74';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
 const KEY='island:life:v1';
@@ -208,11 +208,16 @@ const activeRoomMap=s=>{
  if(byRoom[theme]&&typeof byRoom[theme]==='object')return byRoom[theme];
  return theme==='studio'?(s.decor||{}):{};
 };
+const starterRooms = {
+ studio:['bed','rug','lamp'], manor:['sofa','table','rug'], conservatory:['plant','table','armchair'],
+ loft:['desk','shelf','lamp'], study:['desk','shelf','armchair'], cottage:['desk','plant','rug']
+};
+const starterItems = [...new Set(Object.values(starterRooms).flat())];
 const decorPosition=(s,id)=>{
  const f=FURNITURE[id],p=activeRoomMap(s)[id]||{};
  const scale=Number.isFinite(p.scale)?Math.max(0.55,Math.min(1.6,p.scale)):1;
  const z=Number.isFinite(p.z)?Math.max(1,Math.min(12,Math.round(p.z))):(f.z||4);
- return {x:Number.isFinite(p.x)?Math.max(6,Math.min(94,p.x)):f.x,y:Number.isFinite(p.y)?Math.max(10,Math.min(90,p.y)):f.y,scale,z,flip:p.flip===true,hidden:p.hidden===true};
+ return {x:Number.isFinite(p.x)?Math.max(6,Math.min(94,p.x)):f.x,y:Number.isFinite(p.y)?Math.max(10,Math.min(90,p.y)):f.y,scale,z,flip:p.flip===true,hidden:p.hidden ?? (starterItems.includes(id) && !starterRooms[s.roomTheme].includes(id))};
 };
 function furnitureLayer(s,selectedId=''){
  return SHOP.filter(x=>s.items.includes(x[0])&&!decorPosition(s,x[0]).hidden).map(([id,zh])=>{
@@ -324,7 +329,7 @@ const CAREER_TASKS={
 function careerProgress(s,place){const days=Object.entries(s.jobs).filter(([k,v])=>k.endsWith(':'+place)&&v?.done).length;return {days,rank:days>=10?'Senior':days>=4?'Experienced':days>=1?'Junior':'Trainee',bonus:days>=10?8:days>=4?4:0};}
 function shiftTasks(s,place){const list=CAREER_TASKS[place];if(!list)return [];const start=(s.day-1)%list.length;return [0,1,2].map(i=>list[(start+i)%list.length]);}
 export function islandState(log=studioLog()){
- const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:180,mood:s.mood||'curious',roomTheme:ROOM_THEMES[s.roomTheme]?s.roomTheme:'studio',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},homeActivities:s.homeActivities||{},guestOffers:s.guestOffers||{},outfit:['casual','school','camp','evening','coat'].includes(s.outfit)?s.outfit:'casual',choices:s.choices||{},followChoices:s.followChoices||{},visited:s.visited||{},jobs:s.jobs||{},items:Array.isArray(s.items)?s.items:[],decor:s.decor&&typeof s.decor==='object'?s.decor:{},roomDecor:s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{},dailyEp:s.dailyEp&&typeof s.dailyEp==='object'?s.dailyEp:{},furnCat:typeof s.furnCat==='string'?s.furnCat:'all',friendRooms:s.friendRooms&&typeof s.friendRooms==='object'?s.friendRooms:{},friendGifts:s.friendGifts&&typeof s.friendGifts==='object'?s.friendGifts:{},friendEvents:s.friendEvents&&typeof s.friendEvents==='object'?s.friendEvents:{},friendVisits:s.friendVisits&&typeof s.friendVisits==='object'?s.friendVisits:{},friendActiveSpot:s.friendActiveSpot&&typeof s.friendActiveSpot==='object'?s.friendActiveSpot:{},friendGatherings:s.friendGatherings&&typeof s.friendGatherings==='object'?s.friendGatherings:{},friendOpenDoor:s.friendOpenDoor&&typeof s.friendOpenDoor==='object'?s.friendOpenDoor:{},freddyClean:Boolean(s.freddyClean),freddyTidyRewarded:Boolean(s.freddyTidyRewarded),journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
+ const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:180,mood:s.mood||'curious',roomTheme:ROOM_THEMES[s.roomTheme]?s.roomTheme:'studio',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},homeActivities:s.homeActivities||{},guestOffers:s.guestOffers||{},outfit:['casual','school','camp','evening','coat'].includes(s.outfit)?s.outfit:'casual',choices:s.choices||{},followChoices:s.followChoices||{},visited:s.visited||{},jobs:s.jobs||{},items:[...new Set([...(Array.isArray(s.items)?s.items:[]),...starterItems])],decor:s.decor&&typeof s.decor==='object'?s.decor:{},roomDecor:s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{},dailyEp:s.dailyEp&&typeof s.dailyEp==='object'?s.dailyEp:{},furnCat:typeof s.furnCat==='string'?s.furnCat:'all',friendRooms:s.friendRooms&&typeof s.friendRooms==='object'?s.friendRooms:{},friendGifts:s.friendGifts&&typeof s.friendGifts==='object'?s.friendGifts:{},friendEvents:s.friendEvents&&typeof s.friendEvents==='object'?s.friendEvents:{},friendVisits:s.friendVisits&&typeof s.friendVisits==='object'?s.friendVisits:{},friendActiveSpot:s.friendActiveSpot&&typeof s.friendActiveSpot==='object'?s.friendActiveSpot:{},friendGatherings:s.friendGatherings&&typeof s.friendGatherings==='object'?s.friendGatherings:{},friendOpenDoor:s.friendOpenDoor&&typeof s.friendOpenDoor==='object'?s.friendOpenDoor:{},freddyClean:Boolean(s.freddyClean),freddyTidyRewarded:Boolean(s.freddyTidyRewarded),journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
 }
 const put=(s,save)=>save(KEY,s);
 const dk=s=>String(s.day)+':';
@@ -529,7 +534,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  message='已切換至 '+res.zh+' · '+r.zh;
  }
  else if(action==='friend-spot'){
- const [host,spotId]=String(value).split('|');const res=RESIDENCES[host];const obj=res?.objects?.find(o=>o.id===spotId);
+ const [host,spotId]=String(value).split('|');const res=RESIDENCES[host];const obj=res && visitSpots(host,res.rooms.find(r=>r.id===s.friendRooms[host])||res.rooms[0]).find(o=>o.id===spotId);
  if(!res||!obj)return false;
  s.friendActiveSpot={...s.friendActiveSpot,[host]:spotId};
  const seen=Array.isArray(s.friendEvents[host])?s.friendEvents[host]:[];
@@ -553,7 +558,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  s.relations[host]=(s.relations[host]||0)+2;
  const d=s.social[host]||{};s.social={...s.social,[host]:{...d,familiarity:(Number(d.familiarity)||0)+2,trust:(Number(d.trust)||0)+1}};
  push(s,'送給 '+host+'「'+g.zh+'」，已擺進 '+res.zh);
- message='🎁 '+host+' 把「'+g.zh+'」擺進 '+res.zh+' 了！（日常互動 +2）';
+ message='🎁 '+host+' 把「'+g.zh+'」擺進 '+giftRoom(res,g).zh+' 了！（日常互動 +2）';
  }
  else if(action==='freddy-tidy'){
  const clean=value==='clean';
@@ -568,7 +573,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  }
  else if(action==='friend-gather'){
  const [host,guest]=String(value).split('|');const res=RESIDENCES[host];
- if(!res||!P[guest])return false;
+ if(!res||!RESIDENCES[guest])return false;
  const gk=dk(s)+host;
  if(!s.friendGatherings[gk]){
   s.friendGatherings={...s.friendGatherings,[gk]:{host,guest,day:s.day,minute:s.minute,lines:buildGatherDialogue(host,guest,res)}};
@@ -732,7 +737,7 @@ function renderHomeRoom(s,store,due,ui={}){
  const themeTabs=Object.entries(ROOM_THEMES).map(([k,t])=>b('data-island-action="room-theme" data-island-value="'+k+'" aria-pressed="'+(k===themeKey)+'"',t.name,k===themeKey?'primary':'')).join('');
  const editorBar=editingItem?(()=>{const p=decorPosition(s,editingId);return '<section class="card room-decor-editor"><div class="row between"><div><strong>🪄 模擬市民佈置中：'+e(editingItem[1])+'</strong><p class="small muted mb-0">直接點擊上方房間畫面的任意位置就能立刻擺放！地毯可「移到後層」壓在沙發下面，茶點可「移到前層」擺在桌上。</p></div>'+b('data-island-action="decor-done"','✓ 完成佈置','primary sm')+'</div><div class="row mt-sm">'+[['up','↑ 上'],['left','← 左'],['down','↓ 下'],['right','→ 右']].map(([d,t])=>b('data-island-action="decor-move" data-island-value="'+editingId+'|'+d+'"',t,'sm')).join('')+b('data-island-action="decor-scale" data-island-value="'+editingId+'|down"','－ 縮小','sm')+b('data-island-action="decor-scale" data-island-value="'+editingId+'|up"','＋ 放大 ('+Math.round(p.scale*100)+'%)','sm')+b('data-island-action="decor-flip" data-island-value="'+editingId+'"','⇄ 翻轉','sm')+b('data-island-action="decor-z" data-island-value="'+editingId+'|front"','⬆ 移前 (層'+p.z+')','sm')+b('data-island-action="decor-z" data-island-value="'+editingId+'|back"','⬇ 移後','sm')+b('data-island-action="decor-toggle" data-island-value="'+editingId+'"',p.hidden?'擺出':'收納','sm')+b('data-island-action="decor-reset" data-island-value="'+editingId+'"','重設','sm')+'</div></section>';})():'';
  return '<div class="windsor-home">'
-  +'<div class="room-switcher"><small class="muted">🏡 切換房間（每間空房皆可獨立佈置家具，像模擬市民一樣打造臥室、客廳、溫室與閣樓！）</small><div class="room-switcher-tabs">'+themeTabs+'</div></div>'
+  +'<div class="room-switcher"><small class="muted">🏡 切換房間（每間房皆可獨立佈置家具，像模擬市民一樣打造臥室、客廳、溫室與閣樓！）</small><div class="room-switcher-tabs">'+themeTabs+'</div></div>'
   +'<div class="room-stage '+timeClass+(editingId?' decor-editing':'')+'" data-room-canvas="1">'
    +'<img class="room-stage-img" src="'+theme.img+'" alt="'+e(theme.name)+'" loading="eager" decoding="async">'
    +'<div class="room-stage-veil"></div>'
