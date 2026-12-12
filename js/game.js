@@ -1,3 +1,5 @@
+import { CLASSES, academyStatus } from './academy.js?v=20261212-academy2';
+import { practiceHistory, savePractice } from './skill-lab.js?v=20261212-studios2';
 const GAME_KEY = 'ecu_game_v1';
 
 export const MONSTERS = [
@@ -187,7 +189,8 @@ export function createBattleSession(store, dungeonId, monsterId, bookTitle = '')
       .filter(q=>dungeonId==='grammar'?['文法','片語'].includes(q.type):dungeonId==='toeic'?['文法','片語','閱讀'].includes(q.type):['ielts','toefl'].includes(dungeonId)?['閱讀','同義改寫'].includes(q.type):true)
       .map(q=>({...q,lessonId:l.id,sourceLabel:l.episode||l.id,passage:q.type==='閱讀'?l.article:''})));
     const recent = new Map((store.getProgress?.().attempts||[]).map(a=>[a.lessonId+'::'+a.questionId,a.correct]));
-    questions = shuffle(pool).sort((a,b)=>Number(recent.get(b.lessonId+'::'+b.id)===false)-Number(recent.get(a.lessonId+'::'+a.id)===false)).slice(0,monster.questions);
+    if(dungeonId==='grammar'){const history=Object.values(practiceHistory()).filter(r=>['academy','grammar-study','grammar-diagnostic','academy-rpg','forge','detective','evolution'].includes(r.mode));const latest=new Map(history.sort((a,b)=>String(a.at).localeCompare(String(b.at))).map(r=>[r.skill,r.correct]));const candidates=academyStatus().filter(c=>c.done).flatMap(c=>c.qs.map((q,i)=>({id:'academy-rpg:'+c.id+':'+i,type:'文法',q:q.stem,options:q.options,answer:q.answer,explain:q.why,sourceLabel:'ASTERWICK · '+c.topic,academySkill:c.id,priority:latest.get(c.id)===false?2:1})));pool.push(...candidates);if(candidates.length)notice='已通關的學院文法題加入副本；最近答錯的主題優先。';}
+    questions = shuffle(pool).sort((a,b)=>(b.priority||0)-(a.priority||0)||Number(recent.get(b.lessonId+'::'+b.id)===false)-Number(recent.get(a.lessonId+'::'+a.id)===false)).slice(0,monster.questions);
     if (track) notice = track+' 標籤教材練習（非官方模擬試題）；優先出最近答錯的題目。';
   }
 
@@ -199,6 +202,7 @@ export function createBattleSession(store, dungeonId, monsterId, bookTitle = '')
     ok: true,
     session: {
       dungeonId,
+      uid:'battle-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),
       bookTitle,
       monster,
       notice,
@@ -231,6 +235,7 @@ export function resolveBattleTurn(session, store) {
   const isCorrect = session.selected === q.answer;
   session.graded = true;
   session.answeredCount++;
+  if(q.academySkill)savePractice({id:session.uid+'-'+session.index,questionId:q.id,mode:'academy-rpg',skill:q.academySkill,correct:isCorrect,hint:session.eliminated.length>0,plays:0,at:new Date().toISOString()});
   if(q.lessonId) store.recordQuizAttempt({lessonId:q.lessonId,questionId:q.id,type:q.type,word:q.word,selected:session.selected,correct:isCorrect,source:'game-arena'});
 
   if (isCorrect) {
