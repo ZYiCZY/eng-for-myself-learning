@@ -2,7 +2,7 @@ import {renderCast,saveCast,decorateAcademy} from './academy-cast.js?v=20261212-
 import {renderExpedition,expeditionState,startExpedition,expeditionAnswer,castSpell,settleExpedition} from './expedition.js?v=20261212-v55';
 import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261212-v55';
 import { getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v55';
-import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v50';
+import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v55';
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-v55';
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable } from './interactive-stories.js?v=20261212-v46';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v55';
@@ -277,7 +277,7 @@ function render() {
     cinema: () => renderCinema(store, uiState),
     press: () => renderPress(store, uiState),
     novels: () => renderNovels(store, uiState),
-    game: () => uiState.expeditionOpen?renderExpedition(store,true):renderExpedition(store)+renderGameArena(store, uiState),
+    game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.battleSession?renderGameArena(store,uiState):renderExpedition(store)+renderGameArena(store, uiState),
     missions: () => renderMissions(uiState,getEpisodeCover),
     vocab: () => uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
     grammar: () => uiState.academyMode==='cast'?'<button class="btn" data-academy-mode="home">← 返回學院</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
@@ -295,7 +295,7 @@ function render() {
   };
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
-  if(uiState.view==='grammar')content=decorateAcademy(content);
+  if(['grammar','game','analytics'].includes(uiState.view))content=decorateAcademy(content);
   if(uiState.view==='vocab'&&uiState.lexMode==='deck'&&uiState.lexDeck?.id==='reading')content='<button class="btn" data-reading-return>← 返回原閱讀來源</button>'+content;
   if(['cinema','press','studio','novels'].includes(uiState.view))content=renderReadingBridge()+content;
   $('app').innerHTML = `
