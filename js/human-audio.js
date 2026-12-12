@@ -1,4 +1,4 @@
-import {HUMAN_AUDIO,HUMAN_LESSONS} from './human-audio-catalog.js?v=20261212-human1';
+import {HUMAN_AUDIO,HUMAN_LESSONS} from './human-audio-catalog.js?v=20261212-human2';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x??'').normalize('NFC').trim().replace(/[‘’]/g,"'").replace(/\s+/g,' ').replace(/[.?!]+$/,'').toLowerCase();
 const modes=['en-GB','en-US','compare','mixed'];
@@ -36,10 +36,12 @@ export function matchAudio(text,{accent='en-GB',sense='',pos='',kind=''}={},reco
  let items=accent==='compare'?(distinct(gb[0],us[0])?[gb[0],us[0]]:[]):accent==='mixed'?[...safe.filter(x=>x.accent!=='unknown')]:safe.filter(x=>x.accent===accent);
  return {items,alternatives:safe,error:items.length?'':safe.length?'所選口音尚無對應錄音，請自行選擇其他可用錄音。':'尚待真人錄製：找不到與此文字完全相符的錄音。'};
 }
+function creditPlayback(){if(creditStart){const cb=creditStart;creditStart=null;try{cb();}catch(err){notify('音訊已播放，但學習紀錄更新失敗。');}}}
 function notify(s){if($('humanAudioStatus'))$('humanAudioStatus').textContent=s;report(s)}
 function init(){
  if(initialized)return;initialized=true;player=$('humanAudioElement');if(!player)return;
  player.preload='none';player.preservesPitch=true;if('webkitPreservesPitch'in player)player.webkitPreservesPitch=true;
+ player.addEventListener('playing',()=>{if(current)creditPlayback()});
  player.addEventListener('ended',()=>{if(loop){player.currentTime=ab[0]??0;player.play().catch(()=>notify('請手動按播放'));}else if(index+1<queue.length){void playIndex(index+1)}else if(walking&&queue.length){void playIndex(0)}else notify('播放完畢。')});
  player.addEventListener('timeupdate',()=>{if(ab[0]!==null&&ab[1]!==null&&player.currentTime>=ab[1])player.currentTime=ab[0]});
  player.addEventListener('error',()=>{if(current)notify('音檔載入失敗。可使用原始檔或來源頁，絕不改用合成語音。')});
@@ -66,7 +68,7 @@ async function playIndex(i,original=false){
  if(current.blob){blobURL=URL.createObjectURL(current.blob);url=blobURL}
  if(!url)return {ok:false,error:'音檔不存在。'};
  player.src=url;player.playbackRate=Number($('humanAudioRate')?.value)||1;
- try{await player.play();if(ticket!==serial)return {ok:false,error:'播放已取消。'};notify('真人錄音播放中。');if(creditStart){const cb=creditStart;creditStart=null;cb();}return {ok:true,id:current.id}}
+ try{await player.play();if(ticket!==serial)return {ok:false,error:'播放已取消。'};notify('真人錄音播放中。');creditPlayback();return {ok:true,id:current.id}}
  catch(err){if(ticket!==serial)return {ok:false,error:'播放已取消。'};const error='真人音檔未能開始播放（網路、格式或裝置限制）。請在播放器按播放；不會改用 TTS。';notify(error);return {ok:false,error}}
 }
 function setQueue(items,{rate=1,hidden=false}={}){
@@ -85,7 +87,7 @@ export async function speakText(text,{accent=getAccent(),rate=1,sense='',pos='',
  if(!hidden)$('humanAudioAlternatives').innerHTML+='<button type="button" class="btn" data-human-import>匯入相符真人錄音</button>';
  notify(result.error);return {ok:false,error:result.error};
 }
-export async function playHumanId(id,hidden=false){creditStart=null;const x=allAudio().find(a=>a.id===id);if(x)lastRequest={text:x.text,hidden};return x?setQueue([x],{hidden}):{ok:false,error:'找不到錄音'};}
+export async function playHumanId(id,hidden=false,onStarted=null){creditStart=onStarted;const x=allAudio().find(a=>a.id===id);if(x)lastRequest={text:x.text,hidden};return x?setQueue([x],{hidden}):{ok:false,error:'找不到錄音'};}
 export async function playPronComparison(text,blob,{rate=1}={}){const r=matchAudio(text,{accent:getAccent()});if(!r.items.length)return {ok:false,error:r.error};if(!(blob instanceof Blob)||!blob.size)return {ok:false,error:'先錄製自己的聲音'};creditStart=null;lastRequest=null;return setQueue([...r.items,{id:'self-current',text,kind:'personal',accent:'unknown',speaker:'本人',credit:'本機錄音',license:'私人練習',status:'user-attested',blob}],{rate});}
 export function audioCoverage(words=[]){
  const publicItems=HUMAN_AUDIO,groups=new Map();for(const x of publicItems.filter(x=>x.kind==='word'||x.kind==='phrase')){const k=norm(x.text);if(!groups.has(k))groups.set(k,new Set());groups.get(k).add(x.accent)}
@@ -134,7 +136,7 @@ export function bindHumanAudio({onChange=()=>{},onNotify=()=>{},onLessonAnswer=(
  else if(d.humanDelete){if(confirm('刪除此本機音檔？')){stopSpeaking();await deleteLocalAudio(d.humanDelete);onChange()}}
  else if(d.humanExport){const x=local.find(a=>a.id===d.humanExport);if(x)download(x)}
  else if(d.humanLesson){lessonActive=true;lessonPlayed=false;lessonAnswers={};renderLesson()}
- else if(d.humanLessonPlay!==undefined&&lessonActive){const r=await playHumanId('northwind-gb',true);if(r.ok){lessonPlayed=true;renderLesson()}}
+ else if(d.humanLessonPlay!==undefined&&lessonActive){await playHumanId('northwind-gb',true,()=>{if(lessonActive){lessonPlayed=true;renderLesson()}})}
  else if(d.humanLessonAnswer&&lessonActive&&lessonPlayed){const [i,j]=d.humanLessonAnswer.split(':').map(Number),q=HUMAN_LESSONS[0].questions[i];if(q&&j>=0&&j<q.opts.length&&!Object.hasOwn(lessonAnswers,i)){lessonAnswers[i]=j;recordLesson({questionId:'human:northwind:'+i,mode:'listening',skill:'listening-inference',correct:j===q.a});renderLesson()}}
  else if(d.humanLessonClose!==undefined){lessonActive=false;$('humanLessonDialog').close();stopSpeaking()}
  }catch(err){notify(err.message||'音訊操作失敗。')}
