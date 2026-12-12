@@ -1,0 +1,135 @@
+// English Island: local-only life simulation. Existing RPG and learning records remain independent.
+import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
+import {portrait} from './academy-cast.js?v=20261212-v61';
+const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
+const KEY='island:life:v1';
+export const LOCS=[
+{id:'home',name:'你的家',en:'Windsor House',x:22,y:24,art:'royal-delusion',desc:'早餐、日記、小說書架與收藏'},
+{id:'cafe',name:'咖啡廳',en:'Copper Kettle',x:52,y:42,art:'editorial-lab',desc:'聊天、點餐、打工與英式幽默'},
+{id:'cinema',name:'電影院',en:'Picture House',x:77,y:26,art:'royal-delusion',desc:'劇集海報牆與電影夜'},
+{id:'press',name:'報社',en:'The Island Gazette',x:76,y:72,art:'press-editorial',desc:'外刊、採訪與編輯工作'},
+{id:'library',name:'圖書館',en:'Reading Room',x:29,y:73,art:'the-experiment',desc:'小說書架、逐句精讀'},
+{id:'market',name:'市集',en:'Market Street',x:12,y:51,art:'editorial-lab',desc:'購物、搭配詞與生活用品'},
+{id:'beach',name:'海灘',en:'Sunset Cove',x:51,y:84,art:'game-arena',desc:'美式閒聊、散步與邀約'}
+];
+const P={
+Draco:{zh:'德拉科',accent:'英式',schedule:['cafe','library','cinema'],color:'#536e59'},
+Harry:{zh:'哈利',accent:'英式',schedule:['market','cafe','cinema'],color:'#687b69'},
+Ron:{zh:'羅恩',accent:'英式',schedule:['market','cafe','home'],color:'#b47e56'},
+Hermione:{zh:'赫敏',accent:'英式',schedule:['library','press','library'],color:'#9b765f'},
+Percy:{zh:'波西',accent:'美式',schedule:['beach','market','beach'],color:'#51829d'},
+Annabeth:{zh:'安娜貝絲',accent:'美式',schedule:['library','beach','cafe'],color:'#89826a'},
+Luke:{zh:'路克',accent:'美式',schedule:['beach','cafe','market'],color:'#a18a5d'},
+Eddie:{zh:'Eddie',accent:'英式',schedule:['cafe','press','cinema'],color:'#465c4b'},
+Freddy:{zh:'Freddy',accent:'英式',schedule:['home','press','cafe'],color:'#a78c69'},
+Susie:{zh:'Susie',accent:'英式',schedule:['press','market','cafe'],color:'#85647d'}
+};
+const line=(t,z)=>({t,z});
+const opt=(t,z,r,rz,delta=1)=>({t,z,r,rz,delta});
+const event=(id,n,t,z,word,en,zh,choices)=>({id,n,t,z,word,en,zh,choices});
+const EVENTS=[
+event('freddy-money','Freddy',"Before you say no, hear me out. There's a minor discrepancy in the accounts.","在妳拒絕之前先聽我說。帳目有一點點出入。",'discrepancy','a difference between things that should agree','不一致；差異',[
+opt("Define 'minor'.","先定義一下什麼叫一點點。","Well, it depends on how fond you are of six figures.","嗯，這取決於妳對六位數金額有多大的接受度。",2),
+opt("Have you told Eddie?","你告訴 Eddie 了嗎？","I was rather hoping you would do that.","我本來還挺希望妳替我說的。",1),
+opt("I'm staying out of this.","我不打算介入。","A perfectly reasonable decision. A devastating one, but reasonable.","完全合理的決定。雖然對我很殘酷，但合理。",0)]),
+event('eddie-warning','Eddie',"Whatever my brother tells you, don't agree to anything. He's being remarkably evasive.","不管我哥哥跟妳說什麼，都別答應。他今天特別閃爍其詞。",'evasive','avoiding a direct answer','閃爍其詞的',[
+opt("Too late. What happened?","太遲了。怎麼回事？","Of course it is. Meet me at the café.","果然。來咖啡廳找我。",2),
+opt("I'll let you handle it.","交給你處理吧。","A sensible approach. Thank you.","很明智的做法。謝謝。",1),
+opt("He seemed perfectly innocent.","他看起來完全無辜。","That is precisely what concerns me.","這恰恰是我擔心的地方。",0)]),
+event('draco-coffee','Draco',"Coffee? Unless you've got something considerably more important to do.","喝咖啡？除非妳有什麼重要得多的事情要做。",'considerably','to a large degree','相當程度地',[
+opt("Are you asking me out, Malfoy?","你在約我嗎，馬爾福？","Must you make everything so dramatic, Windsor?","溫莎，妳非得把一切都搞得那麼戲劇化嗎？",2),
+opt("Pick me up in ten minutes.","十分鐘後來接我。","Nine. Do try to be ready.","九分鐘。拜託妳準備好。",2),
+opt("I'm having a quiet morning.","我想安靜地度過早晨。","Naturally. Enjoy the peace while it lasts.","當然。趁平靜還在，好好享受吧。",0)]),
+event('percy-beach','Percy',"Wanna hit the beach? Annabeth says I need supervision, which is completely unfair.","想去海灘嗎？安娜貝絲說我需要有人監督，這太不公平了。",'supervision','watching and directing an activity','監督',[
+opt("What kind of snacks are we talking about?","我們在說什麼零食？","Blue cookies. Obviously.","藍色餅乾啊，這還用問。",2),
+opt("Is Annabeth coming too?","安娜貝絲也來嗎？","Yep. Apparently someone has to keep us alive.","對。顯然得有人確保我們活著。",1),
+opt("Rain check?","改天可以嗎？","Sure! Just text me when you're free.","當然！有空傳訊息給我。",0)]),
+event('hermione-library','Hermione',"I've found a rather intriguing discrepancy between the two articles. Fancy helping me investigate?","我發現兩篇文章之間有個相當耐人尋味的矛盾。想幫我調查嗎？",'intriguing','very interesting and mysterious','引人入勝的',[
+opt("Let's compare the evidence first.","先比較證據吧。","Exactly. We shouldn't jump to conclusions.","正是如此。我們不該妄下定論。",2),
+opt("Only if there is coffee.","有咖啡才行。","I'll make an exception this once.","這次我就破例。",1),
+opt("Can we do it tomorrow?","可以明天再做嗎？","Of course. I'll keep the notes.","當然。我會留著筆記。",0)]),
+event('ron-market','Ron',"Hypothetically, if someone bought twelve jars of jam by mistake, could they return them?","假設有人不小心買了十二罐果醬，他能退貨嗎？",'hypothetically','in an imagined situation','假設性地',[
+opt("Someone being you, I assume?","我猜那個人是你吧？","That's an astonishingly specific assumption.","這真是個驚人地具體的猜測。",2),
+opt("Have you got the receipt?","你有收據嗎？","Finally, someone practical!","終於有個務實的人了！",1),
+opt("Start a jam business.","開一家果醬公司吧。","Brilliant. You're my business partner now.","太棒了。妳現在是我的商業夥伴。",2)]),
+event('susie-press','Susie',"I've got a confidential document. I'd appreciate it if you kept this between us.","我有一份機密文件。如果妳能保密，我會很感激。",'confidential','intended to be kept secret','機密的',[
+opt("Understood. What do you need?","明白。妳需要什麼？","A second pair of eyes. Nothing more, for now.","幫我再確認一次。暫時就這樣。",2),
+opt("Does Eddie know?","Eddie 知道嗎？","He will, once I've verified the details.","等我確認細節後，他就會知道。",1),
+opt("I'd rather not get involved.","我不太想介入。","Fair enough. I'll respect that.","合理。我尊重妳的決定。",0)]),
+event('harry-cinema','Harry',"There's a late screening at the cinema. I thought we might go, if you're up for it.","電影院有晚場。我想如果妳有興趣，我們可以去。",'screening','a showing of a film','電影放映',[
+opt("Sounds good. Save me a seat.","聽起來不錯。幫我留個位子。","Done. I'll bring the popcorn.","沒問題。我帶爆米花。",2),
+opt("What are we watching?","我們要看什麼？","Something with fewer life-threatening situations, hopefully.","希望是個比較少危及生命情節的片子。",1),
+opt("Maybe another night.","也許改天晚上吧。","No worries. Whenever you're free.","沒關係。妳有空再說。",0)]),
+event('annabeth-plan','Annabeth',"The map is misleading. We should establish a route before we set off.","這張地圖會誤導人。我們應該先確定路線再出發。",'misleading','giving the wrong impression','容易誤導的',[
+opt("Let's check the landmarks.","先確認地標吧。","Good idea. Evidence before assumptions.","好主意。先看證據，再做假設。",2),
+opt("Percy probably has a shortcut.","波西大概知道捷徑。","That is exactly why we're making a plan.","這就是我們要先規劃的原因。",1),
+opt("I'll follow your lead.","我跟著妳走。","All right. Stay close.","好。跟緊一點。",1)]),
+event('luke-walk','Luke',"Hey, sweetheart. I've got a spare hour. Want to take a walk?","嘿，親愛的。我有一小時空檔。想散散步嗎？",'spare','available to use','多餘的；空閒的',[
+opt("Only if you tell me what's new.","你得告訴我最近發生什麼事。","Deal. I've got a few stories for you.","成交。我有幾個故事想說給妳聽。",2),
+opt("Let's get some fresh air.","我們去呼吸新鮮空氣吧。","That's exactly what I had in mind.","我正有此意。",1),
+opt("Not today, but thanks.","今天先不要，但謝謝。","Anytime. See you later.","隨時都可以。晚點見。",0)]),
+event('cafe-leak','Draco',"Well, this is absolutely delightful. An indoor waterfall was precisely what I wanted.","真是太美妙了。室內瀑布正是我一直想要的。（反諷）",'delightful','very pleasant or enjoyable','令人愉快的',[
+opt("Is that sarcasm, or have you lost your mind?","你在反諷，還是終於瘋了？","Charming. At least you understand sarcasm.","真迷人。至少妳懂反諷。",2),
+opt("Should we call someone?","我們該找人處理嗎？","Already did. Apparently it's not an emergency.","早就打了。顯然這不算緊急事件。",1),
+opt("I'll get us another table.","我去找另一張桌子。","A rare moment of practical genius.","難得的務實天才時刻。",1)]),
+event('press-revision','Eddie',"The headline is a little misleading. We need to distinguish evidence from speculation.","這標題有點誤導。我們需要區分證據和推測。",'speculation','ideas based on guesses rather than proof','推測',[
+opt("I'll qualify the claim.","我會把說法加上限制條件。","Excellent. Accuracy matters more than drama.","很好。準確比戲劇效果重要。",2),
+opt("Let's ask the editor for clarification.","問編輯確認一下吧。","Agreed. That would be prudent.","同意。那會比較審慎。",1),
+opt("I'll leave it to the editor.","我交給編輯處理。","Fair enough. Don't publish it yet.","也合理。先別發布。",0)])
+];
+const GROUP=[['Freddy',"Does anyone here understand tax law?","這裡有人懂稅法嗎？"],['Hermione',"Why?","為什麼？"],['Eddie',"Oh, for God's sake.","噢，老天啊。"],['Ron',"This is going to be brilliant.","這下精彩了。"],['Draco',"Windsor, don't encourage him.","溫莎，別鼓勵他。"],['Percy',"Wait, what's tax law?","等等，稅法是什麼？"],['Annabeth',"Percy.","波西。"]];
+const SHOP=[['lamp','閱讀檯燈','reading lamp',35],['plant','盆栽','potted plant',24],['shelf','橡木書架','oak bookshelf',80],['mug','陶瓷馬克杯','ceramic mug',18],['coat','羊毛外套','wool coat',65]];
+const WORK={cafe:{pay:18,q:"A customer asks, 'Could I have a complimentary refill?' What do they mean?",zh:'客人詢問 complimentary refill，是什麼意思？',opts:['A free refill','A smaller cup','A different drink'],z:['免費續杯','較小的杯子','另一種飲料'],a:0,why:'complimentary = free of charge（免費贈送的）。'},press:{pay:32,q:"The witness claims the report is inaccurate. Which headline is most responsible?",zh:'證人聲稱報告不準確。哪個標題最負責任？',opts:['Report is definitely false','Witness disputes report accuracy','Everyone lied'],z:['報告肯定是假的','證人對報告準確性提出異議','所有人都在說謊'],a:1,why:'dispute = question or challenge；將說法歸於證人，不把未證實指控當事實。'}};
+export function islandState(log=studioLog()){
+ const s=log[KEY]||{};return {day:Math.max(1,Number(s.day)||1),slot:Math.max(0,Math.min(2,Number(s.slot)||0)),place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:100,mood:s.mood||'curious',relations:s.relations||{},choices:s.choices||{},visited:s.visited||{},jobs:s.jobs||{},items:Array.isArray(s.items)?s.items:[],journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
+}
+const put=(s,save)=>save(KEY,s);
+const dk=s=>String(s.day)+':';
+const push=(s,text)=>{s.journal=[...s.journal.slice(-119),{day:s.day,slot:s.slot,text}]};
+const currentEvents=s=>{const first=EVENTS.slice(0,10),shift=(s.day-1)*3%10;return Array.from({length:5},(_,i)=>first[(shift+i)%10]);};
+export function npcLocation(name,s){const p=P[name];return p?.schedule[(s.slot+(s.day-1)%3)%3]||'home';}
+function eventAt(s,n){if(s.place==='cafe'&&n==='Draco')return EVENTS.find(x=>x.id==='cafe-leak');if(s.place==='press'&&n==='Eddie')return EVENTS.find(x=>x.id==='press-revision');return EVENTS.find(x=>x.n===n);}
+export function islandAction(action,value,log=studioLog(),save=saveStudio){
+ const s=islandState(log);let message='';
+ if(action==='go'){if(!LOCS.some(x=>x.id===value))return false;s.place=value;s.visited[dk(s)+value]=true;push(s,'造訪 '+LOCS.find(x=>x.id===value).name);}
+ else if(action==='time'){if(s.slot<2)s.slot++;else{s.day++;s.slot=0;s.place='home';}push(s,'進入'+['早晨','下午','晚上'][s.slot]);}
+ else if(action==='sleep'){s.day++;s.slot=0;s.place='home';push(s,'新的一天開始');}
+ else if(action==='lang'){if(!['assist','english','bilingual'].includes(value))return false;s.lang=value;}
+ else if(action==='mood'){if(!['curious','relaxed','tired','excited'].includes(value))return false;s.mood=value;}
+ else if(action==='read'){if(!currentEvents(s).some(x=>x.id===value))return false;s.read[dk(s)+value]=true;}
+ else if(action==='reply'){const [id,raw,channel]=value.split('|'),i=Number(raw),ev=EVENTS.find(x=>x.id===id);if(!ev||!Number.isInteger(i)||!ev.choices[i])return false;if(channel==='msg'&&!currentEvents(s).some(x=>x.id===id))return false;if(channel==='meet'&&(npcLocation(ev.n,s)!==s.place||eventAt(s,ev.n)?.id!==id))return false;const k=dk(s)+channel+':'+id;if(Object.hasOwn(s.choices,k))return false;s.choices[k]=i;s.read[dk(s)+id]=true;s.relations[ev.n]=(s.relations[ev.n]||0)+ev.choices[i].delta;push(s,'與 '+ev.n+' '+(channel==='msg'?'傳訊息':'聊天')+' · '+ev.word);message='已回覆；關係與今日紀錄已更新';}
+ else if(action==='group'){if(!['joke','help','quiet'].includes(value)||s.group[dk(s)])return false;s.group[dk(s)]=value;push(s,'參與群組聊天室');}
+ else if(action==='work'){const w=WORK[s.place],i=Number(value),k=dk(s)+s.place;if(!w||!Number.isInteger(i)||!w.opts[i]||s.jobs[k]?.done)return false;const good=i===w.a;s.jobs[k]={last:i,done:good,attempts:(s.jobs[k]?.attempts||0)+1};if(good){s.cash+=w.pay;push(s,'完成 '+s.place+' 工作 · £'+w.pay);message='收到 £'+w.pay+' 薪資';}else message='工作尚未完成，可修正後再交付';}
+ else if(action==='buy'){const item=SHOP.find(x=>x[0]===value);if(s.place!=='market'||!item||s.items.includes(value)||s.cash<item[3])return false;s.cash-=item[3];s.items.push(value);push(s,'購買 '+item[1]);message='已購買，回家查看收藏';}
+ else if(action==='ticket'){if(s.place!=='cinema'||!value||s.tickets[value])return false;s.tickets[value]=true;push(s,'收藏電影票根 '+value);}
+ else return false;
+ return put(s,save)?{ok:true,message}:false;
+}
+export function islandWord(id){const ev=EVENTS.find(x=>x.id===id);return ev?{word:ev.word,en:ev.en,zh:ev.zh,example:ev.t,bookTitle:'English Island · '+ev.n,categories:['日常英文','英語島']}:null;}
+export function translation(text,lang='assist',label='查看中文翻譯'){if(!text||lang==='english')return '';return lang==='bilingual'?'<p class="island-zh">'+e(text)+'</p>':'<details class="translation-fold"><summary>'+e(label)+'</summary><p>'+e(text)+'</p></details>';}
+const langs=s=>'<label class="island-language">語言輔助 <select id="islandLanguage" class="field">'+[['assist','按需翻譯'],['english','全英文'],['bilingual','中英雙語']].map(([k,t])=>'<option value="'+k+'" '+(s.lang===k?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
+const avatar=n=>['Eddie','Freddy','Susie'].includes(n)?'<span class="island-avatar initial" style="--npc-color:'+P[n].color+'">'+e(n[0])+'</span>':'<span class="island-avatar">'+portrait(n)+'</span>';
+const npc=(n,s)=>'<span class="island-person">'+avatar(n)+'<span><strong>'+e(n)+'</strong><small>'+e(P[n]?.accent||'')+' · 關係 '+(s.relations[n]||0)+'</small></span></span>';
+function conversation(ev,s,channel){const k=dk(s)+channel+':'+ev.id,i=s.choices[k],done=Number.isInteger(i)&&!!ev.choices[i];return '<article class="island-conversation">'+npc(ev.n,s)+'<div class="island-bubble">'+e(ev.t)+translation(ev.z,s.lang)+'</div>'+(done?'<div class="island-bubble self">'+e(ev.choices[i].t)+translation(ev.choices[i].z,s.lang)+'</div><div class="island-bubble">'+e(ev.choices[i].r)+translation(ev.choices[i].rz,s.lang)+'</div><small>本次對話已完成 · 關係 +'+ev.choices[i].delta+'</small>':'<p class="small muted">自由回覆，沒有唯一正解</p><div class="stack">'+ev.choices.map((o,j)=>'<div class="island-option">'+b('data-island-action="reply" data-island-value="'+ev.id+'|'+j+'|'+channel+'"',o.t)+translation(o.z,s.lang,'選項中文')+'</div>').join('')+'</div>')+'<details class="translation-fold"><summary>語言發現 · '+e(ev.word)+'</summary><p>'+e(ev.en)+' · '+e(ev.zh)+'</p>'+b('data-island-word="'+ev.id+'"','＋加入記憶寶庫')+'</details></article>';}
+const MAP='<svg class="island-land" viewBox="0 0 800 460" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="island-sea" width="34" height="24" patternUnits="userSpaceOnUse"><path d="M2 12 Q9 7 16 12 T32 12" stroke="#87b4ac" opacity=".22" fill="none"/></pattern></defs><rect width="800" height="460" fill="#294e50"/><rect width="800" height="460" fill="url(#island-sea)"/><path d="M82 105 Q112 25 222 30 Q300 9 407 42 Q558 12 679 59 Q766 112 738 204 Q797 296 707 365 Q625 427 529 402 Q389 455 277 404 Q135 431 76 349 Q21 299 52 212 Q20 151 82 105Z" fill="#d2bd8d" stroke="#ab9975" stroke-width="4"/><path d="M91 110 Q129 39 228 43 Q309 23 408 56 Q555 27 665 72 Q747 117 724 207 Q781 290 696 353 Q616 410 524 388 Q391 440 277 389 Q139 416 91 337 Q39 292 66 210 Q35 151 91 110Z" fill="#82996e"/><g stroke="#e7d8b3" stroke-width="10" fill="none" stroke-linecap="round"><path d="M176 110 L416 193 L616 120 M416 193 L608 331 M416 193 L232 336 L408 386 M176 110 L96 235 L232 336"/></g><g fill="#365f4b" stroke="#adba8d" stroke-width="2"><path d="M122 142 l18 -38 18 38 h-11 v14 h-14 v-14Z M325 113 l18 -38 18 38 h-11 v14 h-14 v-14Z M678 194 l18 -38 18 38 h-11 v14 h-14 v-14Z M327 309 l18 -38 18 38 h-11 v14 h-14 v-14Z"/></g><g fill="#b88e69" stroke="#654f41" stroke-width="2"><path d="M154 96 V68 L176 50 198 68 V96Z M596 109 V75 L616 61 636 75 V109Z M582 320 V286 H633 V320Z M395 179 V152 L416 138 438 152 V179Z"/></g><text x="400" y="20" text-anchor="middle" fill="#f1dfb8" font-family="serif" font-size="15" letter-spacing="4">ENGLISH ISLAND</text></svg>';
+function map(s){return '<div class="island-map">'+MAP+LOCS.map(p=>'<button class="island-pin '+(s.place===p.id?'selected':'')+'" style="--x:'+p.x+'%;--y:'+p.y+'%" data-island-action="go" data-island-value="'+p.id+'"><span>'+e(p.en)+'</span><small>'+e(p.name)+'</small></button>').join('')+'</div>';}
+function work(s){const w=WORK[s.place];if(!w)return '';const r=s.jobs[dk(s)+s.place];return '<section class="card"><div class="eyebrow">PART-TIME JOB · £'+w.pay+'</div><h2>今日工作</h2><p>'+e(w.q)+'</p>'+translation(w.zh,s.lang)+(r?.done?'<p>今日工作完成，薪資已入帳。'+e(w.why)+'</p>':w.opts.map((o,i)=>'<div class="island-option">'+b('data-island-action="work" data-island-value="'+i+'"',o)+translation(w.z[i],s.lang,'選項中文')+'</div>').join('')+(r?'<p class="callout">'+e(w.why)+'</p>':''))+'</section>';}
+export function renderIsland(store,ui={},log=studioLog()){
+ const s=islandState(log),p=LOCS.find(x=>x.id===s.place),mode=ui.islandMode||'map',messages=currentEvents(s),unread=messages.filter(x=>!s.read[dk(s)+x.id]).length,here=Object.keys(P).filter(n=>npcLocation(n,s)===s.place),due=store.getDueWords().length;
+ const head='<section class="island-header card"><div class="island-profile">'+portrait('Chloe')+'<div><div class="eyebrow">ENGLISH ISLAND · DAILY LIFE</div><h1>Welcome home, Chloe.</h1><p>Day '+s.day+' · '+['Morning 09:00','Afternoon 14:00','Evening 19:00'][s.slot]+' · £'+s.cash+'</p><label>心情 <select class="field" id="islandMood">'+['curious','relaxed','tired','excited'].map(x=>'<option '+(s.mood===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div></div><div class="island-nav">'+b('data-island-mode="map"','島嶼地圖')+b('data-island-mode="phone"','手機 '+unread+' 則未讀')+b('data-island-mode="diary"','日記')+b('data-island-action="time" data-island-value=""','推進時段')+b('data-entry="game"','冒險世界')+'</div>'+langs(s)+'<p class="small muted">時間只在你操作時推進；離線不扣錢、不錯過劇情。生活英鎊與冒險金幣分開。</p></section>';
+ if(mode==='phone'){
+ const selected=messages.find(x=>x.id===ui.islandChat);
+ return head+'<section class="card island-phone"><div class="eyebrow">ISLAND MESSAGES</div><h2>手機訊息</h2>'+(selected?b('data-island-chat=""','← 全部訊息')+conversation(selected,s,'msg'):messages.map(ev=>'<button class="island-message" data-island-chat="'+ev.id+'">'+avatar(ev.n)+'<span><strong>'+e(ev.n)+(s.read[dk(s)+ev.id]?'':' · 未讀')+'</strong><small>'+e(ev.t)+'</small></span><span>›</span></button>').join('')+b('data-island-chat="group"','Definitely Responsible Adults · 群組'))+'</section>'+(ui.islandChat==='group'?'<section class="card"><h2>Definitely Responsible Adults</h2>'+GROUP.map(([n,t,z])=>'<div class="island-group-line">'+npc(n,s)+'<div class="island-bubble">'+e(t)+translation(z,s.lang)+'</div></div>').join('')+(s.group[dk(s)]?'<div class="island-bubble self">'+e({joke:"This group needs a lawyer.",help:"Let's check the facts first.",quiet:"I'm going back to bed."}[s.group[dk(s)]])+'</div><p>群組已收到回覆。</p>':[['joke','This group needs a lawyer.','這群人需要律師。'],['help',"Let's check the facts first.",'先確認事實吧。'],['quiet',"I'm going back to bed.",'我要回去睡覺。']].map(([id,t,z])=>b('data-island-action="group" data-island-value="'+id+'"',t)+translation(z,s.lang)).join(''))+'</section>':'');
+ }
+ if(mode==='diary')return head+'<section class="card"><h2>我的島嶼日記</h2><p>今日到期詞彙 '+due+' · 已收藏 '+s.items.length+' 件物品 · 電影票根 '+Object.keys(s.tickets).length+' 張</p>'+b('data-entry="analytics"','完整學習分析')+b('data-entry="data"','資料與備份')+'<h3>今日回憶</h3>'+s.journal.filter(x=>x.day===s.day).map(x=>'<p>'+e(['早晨','下午','晚上'][x.slot]+' · '+x.text)+'</p>').join('')+'<details><summary>過往日記</summary>'+s.journal.filter(x=>x.day!==s.day).slice().reverse().map(x=>'<p>Day '+x.day+' · '+e(x.text)+'</p>').join('')+'</details><h3>朋友關係</h3><div class="island-people">'+Object.keys(P).map(n=>npc(n,s)).join('')+'</div></section>';
+ let actions='';
+ if(p.id==='home')actions='<div class="island-room"><h3>我的房間</h3><div class="island-collection">'+(s.items.length?s.items.map(id=>'<span>'+e(SHOP.find(x=>x[0]===id)?.[1]||id)+'</span>').join(''):'<span>床</span><span>書桌</span><span>空書架</span>')+'</div></div><div class="row">'+b('data-entry="review"','起床複習 · '+due+' 詞','primary')+b('data-daily-deck','今日混合詞卡')+b('data-entry="novels"','小說書架')+b('data-entry="listening"','真人原聲電台')+b('data-island-mode="diary"','日記')+b('data-guild-tab="forge"','冒險收藏')+b('data-island-action="sleep" data-island-value=""','睡覺 · 下一天')+'</div>';
+ if(p.id==='cafe')actions='<div class="row">'+b('data-entry="british"','英式英文俱樂部')+b('data-entry="missions"','原有咖啡廳／情境任務')+'</div>';
+ if(p.id==='cinema')actions='<div class="row">'+b('data-entry="cinema"','前往電影場次','primary')+b('data-entry="studio"','電影精讀工作室')+'</div><p class="small muted">完成閱讀後回島可收藏票根（同一集不重複）。</p>'+store.getCurriculum().lessons.filter(l=>store.getProgress().reading[l.id]?.done&&l.kind!=='press'&&!/^press-lab-|^LAB-/i.test(l.id+' '+l.episode)).slice(0,20).map(l=>b('data-island-action="ticket" data-island-value="'+e(l.id)+'"',s.tickets[l.id]?'已收藏 '+l.episode:'收藏票根 '+l.episode)).join('');
+ if(p.id==='press')actions='<div class="row">'+b('data-entry="press"','今日頭版與 PRESS LAB','primary')+b('data-entry="exam"','編輯練習題庫')+'</div>';
+ if(p.id==='library')actions='<div class="row">'+b('data-entry="novels"','小說書架','primary')+b('data-entry="studio"','逐句精讀')+b('data-entry="grammar"','文法學院')+'</div>';
+ if(p.id==='market')actions='<div class="row">'+b('data-entry="vocab"','完整詞彙收藏')+b('data-entry="recall"','拼字與搭配')+'</div><div class="island-shop">'+SHOP.map(([id,zh,en,cost])=>'<article><strong>'+e(en)+'</strong>'+translation(zh,s.lang)+'<p>£'+cost+'</p>'+b('data-island-action="buy" data-island-value="'+id+'" '+(s.items.includes(id)||s.cash<cost?'disabled':''),s.items.includes(id)?'已擁有':s.cash<cost?'金額不足':'購買')+'</article>').join('')+'</div>';
+ if(p.id==='beach')actions='<div class="row">'+b('data-entry="listening"','真人聽力')+b('data-entry="game"','前往冒險地圖')+'</div>';
+ return head+map(s)+'<section class="card"><div class="eyebrow">'+e(p.en)+'</div><h2>'+e(p.name)+'</h2><p>'+e(p.desc)+'</p>'+actions+'</section>'+work(s)+'<section class="card"><h2>此刻在這裡的人</h2>'+(here.length?here.map(n=>conversation(eventAt(s,n),s,'meet')).join(''):'<p>這裡暫時沒有朋友，換個時間或地點就可能遇見他們。</p>')+'</section><details class="card"><summary>朋友今日行程</summary>'+Object.keys(P).map(n=>'<div class="island-schedule">'+npc(n,s)+'<small>'+e(LOCS.find(p=>p.id===npcLocation(n,s))?.name)+'</small></div>').join('')+'</details><section class="card"><h2>直接學習（不用完成生活任務）</h2><div class="row">'+[['toeic','TOEIC'],['ielts','IELTS'],['toefl','TOEFL'],['vocab','單字'],['grammar','文法'],['data','備份']].map(([id,t])=>b('data-entry="'+id+'"',t)).join('')+'</div></section>';
+}
