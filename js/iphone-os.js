@@ -340,9 +340,9 @@ function statusBar(s, clockText, activeTrack) {
   </div>`;
 }
 
-function appTopBar(title, subtitle = '', extra = '') {
+function appTopBar(title, subtitle = '', extra = '', back = '') {
   return `<div class="ip-appbar">
-    <button type="button" class="ip-back-btn" data-phone-home="1">‹ 桌面</button>
+    <button type="button" class="ip-back-btn" ${back?`data-phone-app="ig" data-phone-sub="${esc(back)}"`:'data-phone-home="1"'}>‹ ${back?'返回':'桌面'}</button>
     <div class="ip-appbar-title"><strong>${esc(title)}</strong>${subtitle ? `<small>${esc(subtitle)}</small>` : ''}</div>
     <div class="ip-appbar-right">${extra}</div>
   </div>`;
@@ -423,7 +423,7 @@ function renderInstagram(ctx) {
   const tabs='<div class="ip-ig-mast"><strong>Instagram</strong><div><button data-phone-app="ig" data-phone-sub="compose" aria-label="新增">'+icon('plus')+'</button><button data-phone-app="ig" data-phone-sub="activity" aria-label="活動通知">'+icon('heart')+'</button><button data-phone-app="ig" data-phone-sub="dm" data-island-chat="contacts" aria-label="私訊">'+icon('send')+'</button></div></div>';
   const photo=(p,cls='ip-ig-photo')=>renderPhonePhoto(p,avatar,cls);
   if(sub==='activity'){const notices=ctx.notices.filter(n=>n.app==='ig');return '<div class="ip-ig-mast ip-ig-internal"><button type="button" data-phone-app="ig" data-phone-sub="feed" aria-label="返回動態牆">‹</button><strong>通知</strong></div><div class="ip-body ip-ig-activity">'+(notices.length?notices.map(n=>'<div class="ip-notice-row"><button type="button" class="ip-notice-main" data-phone-app="ig" data-phone-sub="'+esc(n.sub||'feed')+'" data-social-notice="'+esc(n.id)+'">'+(P[n.n]?avatar(n.n):'')+'<span><strong>'+esc(n.n)+'</strong><small>'+esc(n.text)+'</small></span></button></div>').join(''):'<p class="muted">目前沒有新活動。</p>')+'</div>'+nav;}
-  if(sub==='compose')return appTopBar('新增貼文','Instagram')+renderComposer(ctx)+nav;
+  if(sub==='compose')return appTopBar('新增貼文','Instagram','','feed')+renderComposer(ctx)+nav;
   const own=groups.find(g=>g.author==='Chloe'),storyButton=(g,mine=false)=>'<button class="ip-ig-story" data-phone-app="ig" data-phone-sub="storyid:'+esc(g.first.id)+'" data-story-seen="'+esc(g.first.id)+'"><span class="ip-ig-ring '+(g.close?'close ':'')+(mine?'own-active ':'')+(g.seen?'seen':'')+'">'+avatar(g.author)+(mine?'<i>+</i>':'')+'</span><small>'+esc(mine?'你的限動':g.author)+'</small></button>';
   const storiesRow='<div class="ip-ig-stories" aria-label="限時動態">'+(own?storyButton(own,true):'<button class="ip-ig-story" data-phone-app="ig" data-phone-sub="compose"><span class="ip-ig-ring own">'+avatar('Chloe')+'<i>+</i></span><small>你的限動</small></button>')+groups.filter(g=>g.author!=='Chloe').map(g=>storyButton(g)).join('')+'</div>';
   if(story){
@@ -433,11 +433,11 @@ function renderInstagram(ctx) {
   }
   if(sub.startsWith('profile:')&&(P[sub.slice(8)]||sub.slice(8)==='Chloe')){
     const n=sub.slice(8),prof=profile(n),mine=n==='Chloe',minePosts=posts.filter(p=>p.author===n||p.collabs?.includes(n)),isPrivate=mine?s.phoneSocial.settings.private:PRIVATE_ACCOUNTS.includes(n),st=stories.find(x=>x.author===n);
-    return appTopBar('@'+prof.handle,isPrivate?'私人帳號 · 已核准追蹤':'個人檔案')+'<div class="ip-body ip-profile"><div class="ip-profile-top">'+avatar(n)+'<div class="ip-profile-count"><span><strong>'+minePosts.length+'</strong>貼文</span><span><strong>'+esc(prof.followers)+'</strong>粉絲</span><span><strong>'+esc(prof.following)+'</strong>追蹤中</span></div></div><strong>'+esc(n==='Chloe'?'Chloe Windsor':P[n].zh)+'</strong><p>'+esc(prof.bio)+'</p><div class="row">'+(mine?'<button class="btn" data-phone-app="settings">編輯設定</button><button class="btn" data-phone-app="ig" data-phone-sub="archive">典藏</button><button class="btn" data-phone-app="ig" data-phone-sub="saved">收藏</button><button class="btn primary" data-phone-app="ig" data-phone-sub="compose">新增貼文</button>':'<button class="btn" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:'+esc(n)+'">傳送訊息</button>')+(st?'<button class="btn" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'" data-story-seen="'+esc(st.id)+'">限時動態</button>':'')+'</div>'+(mine&&highlights.length?'<h4>精選限動</h4><div class="ip-ig-stories">'+highlights.map(st=>'<button class="ip-ig-story" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'"><span class="ip-ig-ring">'+photo(st,'ip-profile-photo')+'</span><small>回憶</small></button>').join('')+'</div>':'')+'<div class="ip-profile-grid">'+(minePosts.map(p=>'<button data-phone-app="ig" data-phone-sub="post:'+esc(p.id)+'">'+photo(p,'ip-profile-photo')+'</button>').join('')||'<p>尚未發文</p>')+'</div></div>'+nav;
+    return appTopBar('@'+prof.handle,isPrivate?'私人帳號 · 已核准追蹤':'個人檔案','','feed')+'<div class="ip-body ip-profile"><div class="ip-profile-top">'+avatar(n)+'<div class="ip-profile-count"><span><strong>'+minePosts.length+'</strong>貼文</span><span><strong>'+esc(prof.followers)+'</strong>粉絲</span><span><strong>'+esc(prof.following)+'</strong>追蹤中</span></div></div><strong>'+esc(n==='Chloe'?'Chloe Windsor':P[n].zh)+'</strong><p>'+esc(prof.bio)+'</p><div class="row">'+(mine?'<button class="btn" data-phone-app="settings">編輯設定</button><button class="btn" data-phone-app="ig" data-phone-sub="archive">典藏</button><button class="btn" data-phone-app="ig" data-phone-sub="saved">收藏</button><button class="btn primary" data-phone-app="ig" data-phone-sub="compose">新增貼文</button>':'<button class="btn" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:'+esc(n)+'">傳送訊息</button>')+(st?'<button class="btn" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'" data-story-seen="'+esc(st.id)+'">限時動態</button>':'')+'</div>'+(mine&&highlights.length?'<h4>精選限動</h4><div class="ip-ig-stories">'+highlights.map(st=>'<button class="ip-ig-story" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'"><span class="ip-ig-ring">'+photo(st,'ip-profile-photo')+'</span><small>回憶</small></button>').join('')+'</div>':'')+'<div class="ip-profile-grid">'+(minePosts.map(p=>'<button data-phone-app="ig" data-phone-sub="post:'+esc(p.id)+'">'+photo(p,'ip-profile-photo')+'</button>').join('')||'<p>尚未發文</p>')+'</div></div>'+nav;
   }
-  if(sub==='archive'||sub==='saved'){const list=sub==='archive'?[...ownFeed(s,true),...s.phoneSocial.stories].filter(x=>s.phoneSocial.archive[x.id]):posts.filter(x=>s.phoneSocial.saved[x.id]);return appTopBar(sub==='archive'?'典藏':'已收藏')+'<div class="ip-body">'+(list.map(p=>'<article class="ip-ig-post">'+photo(p)+'<p>'+esc(p.caption||p.text)+'</p>'+(sub==='archive'?'<button class="btn" data-island-action="social-archive" data-island-value="'+esc(p.id)+'">移回個人檔案</button>':'<button class="btn" data-phone-app="ig" data-phone-sub="post:'+esc(p.id)+'">查看貼文</button>')+'</article>').join('')||'<p>尚未有內容。</p>')+'</div>'+nav;}
+  if(sub==='archive'||sub==='saved'){const list=sub==='archive'?[...ownFeed(s,true),...s.phoneSocial.stories].filter(x=>s.phoneSocial.archive[x.id]):posts.filter(x=>s.phoneSocial.saved[x.id]);return appTopBar(sub==='archive'?'典藏':'已收藏','','','profile:Chloe')+'<div class="ip-body">'+(list.map(p=>'<article class="ip-ig-post">'+photo(p)+'<p>'+esc(p.caption||p.text)+'</p>'+(sub==='archive'?'<button class="btn" data-island-action="social-archive" data-island-value="'+esc(p.id)+'">移回個人檔案</button>':'<button class="btn" data-phone-app="ig" data-phone-sub="post:'+esc(p.id)+'">查看貼文</button>')+'</article>').join('')||'<p>尚未有內容。</p>')+'</div>'+nav;}
   if (sub === 'people') {
-    return `${appTopBar('Instagram', '全島 23 位聯絡人 IG 帳號')}
+    return `${appTopBar('搜尋好友', '島內聯絡人帳號','','feed')}
       ${tabs}
       <div class="ip-body">
         <p class="small muted">點選朋友的頭像看限動、個人資料或私訊。</p>
@@ -553,7 +553,7 @@ function renderMessagesApp(ctx) {
         }).join('')}</div>`}
     <div class="mt-md">${renderGroups(s, ui)}</div>`;
   }
-  return `${appTopBar(ui.phoneApp==='ig'?'Instagram Direct':'訊息',ui.phoneApp==='ig'?'島內私訊 · 與訊息共用紀錄':'朋友與群組')}${ui.phoneApp==='ig'?'<div class="ip-segbar"><button class="ip-seg" data-phone-app="ig" data-phone-sub="feed">← 動態牆</button><button class="ip-seg active" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contacts">私訊</button></div>':''}
+  return `${appTopBar(ui.phoneApp==='ig'?'Instagram Direct':'訊息',ui.phoneApp==='ig'?'島內私訊 · 與訊息共用紀錄':'朋友與群組','',ui.phoneApp==='ig'?'feed':'')}${ui.phoneApp==='ig'?'<div class="ip-segbar"><button class="ip-seg" data-phone-app="ig" data-phone-sub="feed">← 動態牆</button><button class="ip-seg active" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contacts">私訊</button></div>':''}
     <div class="ip-body">${body}${chat.startsWith('contact:')||(/^group:/.test(chat))?`<div class="ip-free-compose ip-chat-compose"><input class="field" maxlength="1000" aria-label="輸入訊息" placeholder="Message…"><button type="button" data-island-action="phone-free-message" data-island-value="${esc(chat)}">↑</button></div>`:''}</div>`;
 }
 
