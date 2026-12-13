@@ -3,8 +3,8 @@ import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261212-library4';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library4';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-world1';
-import {mountMapHome} from './island-map-home.js?v=20261213-world1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-stable1';
+import {mountMapHome} from './island-map-home.js?v=20261213-stable1';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261213-stable1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-bestiary2';
@@ -531,6 +531,7 @@ document.addEventListener('click', async e => {
   }
 
   const d = btn.dataset;
+  if(d.sceneTalk){if(d.sceneTalk==='Chloe'){showToast('這是目前的你 · '+islandState().outfit);return;}const target=[...document.querySelectorAll('[data-scene-person]')].find(el=>el.dataset.scenePerson===d.sceneTalk);(target||document.getElementById('island-here-talk'))?.scrollIntoView({block:'start',behavior:'smooth'});return;}
   if(d.islandClock){if(uiState.view!=='home')return;const act=d.islandClock;if(['open','sleep','set'].includes(act)){const now=islandState();uiState.islandClock=act;uiState.islandStep=15;uiState.islandSetDay=now.day;uiState.islandSetTime=String(Math.floor(now.minute/60)).padStart(2,'0')+':'+String(now.minute%60).padStart(2,'0');}else if(act==='cancel'){uiState.islandClock=null;}else if(act==='commit'&&uiState.islandClock){const before=islandState(),parts=uiState.islandSetTime.split(':').map(Number),r=islandAction(uiState.islandClock==='sleep'?'sleep':uiState.islandClock==='set'?'set-time':'time',uiState.islandClock==='set'?uiState.islandSetDay+'|'+(parts[0]*60+parts[1]):String(uiState.islandStep));if(!r){showToast('時間未變更');return;}uiState.islandClock=null;if(islandState().day!==before.day)uiState.islandChat='';showToast(r.message);}const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.islandStep!==undefined){if(uiState.view==='home'&&uiState.islandClock==='open'&&[15,30,60].includes(Number(d.islandStep))){uiState.islandStep=Number(d.islandStep);const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));}return;}
   if(d.phoneHome!==undefined){uiState.islandMode='phone';uiState.phoneApp='home';uiState.phoneSub='';uiState.islandChat='';if(uiState.view!=='home')navigate('home');else{const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));}return;}
