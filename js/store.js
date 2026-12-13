@@ -13,10 +13,50 @@ export const DAY_MS = 86400000;
 export const SRS_INTERVALS_DAYS = [0, 1, 3, 7]; // 0: 不熟, 1: 認得, 2: 熟悉, 3: 會使用
 export const LEVEL_LABELS = ['不熟', '認得', '熟悉', '會使用'];
 
+// A separate sync marker is required: old clients set seedVersion before syncing.
+const SEED_SYNC_VERSION = SEED_VERSION + ':reconcile-1';
+const cloneSeed = x => JSON.parse(JSON.stringify(x));
+function reconcileBuiltin(curriculum) {
+  if (curriculum.seedSyncVersion === SEED_SYNC_VERSION) return curriculum;
+  const recovery = cloneSeed(curriculum.seedRecovery || {});
+  const existing = new Map(curriculum.lessons.map(l => [l.id,l]));
+  const seeds = SEED_LESSONS.map(normalizeLesson);
+  const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+  const result = seeds.map(next => {
+    const old = existing.get(next.id);
+    if (!old) return next;
+    existing.delete(next.id);
+    const saved = recovery[next.id] || {};
+    const merged = {...old,...next};
+    const fields = ['words','phrases','grammar','quiz'];
+    for (const [key,val] of Object.entries(next)) {
+      if (fields.includes(key) || key==='id' || key==='tracks' || key==='topics') continue;
+      if (old[key]!==undefined && !same(old[key],val) && !Object.hasOwn(saved,key)) saved[key]=cloneSeed(old[key]);
+    }
+    for (const field of ['tracks','topics']) merged[field]=[...new Set([...(next[field]||[]),...(old[field]||[])])];
+    for (const field of fields) {
+      const id = field==='words'?'key':'id';
+      const before = new Map((old[field]||[]).map(x=>[x[id],x]));
+      const canonical = new Map((next[field]||[]).map(x=>[x[id],x]));
+      const archived = saved[field] || {};
+      for (const [k,v] of canonical) {
+        if (before.has(k) && !same(before.get(k),v) && !Object.hasOwn(archived,k)) archived[k]=cloneSeed(before.get(k));
+        before.delete(k);
+      }
+      if (Object.keys(archived).length) saved[field]=archived;
+      merged[field]=[...canonical.values(),...before.values()];
+    }
+    if(Object.keys(saved).length) recovery[next.id]=saved;
+    return merged;
+  });
+  return {...curriculum,lessons:[...result,...existing.values()],seedVersion:SEED_VERSION,seedSyncVersion:SEED_SYNC_VERSION,seedRecovery:recovery,updatedAt:new Date().toISOString()};
+}
+
 export function createInitialCurriculum() {
   return {
     schemaVersion: SCHEMA_VERSION,
     seedVersion: SEED_VERSION,
+    seedSyncVersion: SEED_SYNC_VERSION,
     updatedAt: new Date().toISOString(),
     lessons: SEED_LESSONS.map(normalizeLesson)
   };
@@ -105,22 +145,8 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     writeKey(CURRICULUM_KEY, curriculum);
   } else {
     curriculum.lessons = curriculum.lessons.map(normalizeLesson);
-    if (curriculum.seedVersion !== SEED_VERSION) {
-      const existingIds = new Set(curriculum.lessons.map(l => l.id));
-      let added = 0;
-      for (const seedLesson of SEED_LESSONS) {
-        if (!existingIds.has(seedLesson.id)) {
-          curriculum.lessons.push(normalizeLesson(seedLesson));
-          existingIds.add(seedLesson.id);
-          added++;
-        }
-      }
-      curriculum.seedVersion = SEED_VERSION;
-      if (added > 0) {
-        curriculum.updatedAt = new Date().toISOString();
-      }
-      writeKey(CURRICULUM_KEY, curriculum);
-    }
+    const candidate = reconcileBuiltin(curriculum);
+    if (candidate !== curriculum && writeKey(CURRICULUM_KEY,candidate)) curriculum=candidate;
   }
 
   let progress = readKey(PROGRESS_KEY);
@@ -715,33 +741,6 @@ export function createStore(storageAdapter = getDefaultStorage()) {
   }
 
   reconcileSeedDisplayMetadata();
-  if (curriculum.seedVersion !== SEED_VERSION || SEED_LESSONS.some(raw => !curriculum.lessons.some(l => l.id === raw.id))) {
-    // Seed upgrades are additive: preserve locally imported/edited content and
-    // existing question IDs. Add missing lessons or missing material only.
-    const additions = SEED_LESSONS.map(raw => {
-      const incoming = normalizeLesson(raw);
-      const existing = curriculum.lessons.find(l => l.id === incoming.id);
-      if (!existing) return raw;
-      const absent = (list, current, key) => {
-        const present = new Set(current.map(x => x[key]));
-        return list.filter(x => !present.has(x[key]));
-      };
-      return {
-        schemaVersion: SCHEMA_VERSION, mode: 'merge', id: incoming.id,
-        series: incoming.series, episode: incoming.episode,
-        metadataChanged: existing.series !== incoming.series || existing.episode !== incoming.episode,
-        words: absent(incoming.words, existing.words, 'key'),
-        phrases: absent(incoming.phrases, existing.phrases, 'id'),
-        grammar: absent(incoming.grammar, existing.grammar, 'id'),
-        quiz: absent(incoming.quiz, existing.quiz, 'id')
-      };
-    }).filter(x => x.mode !== 'merge' || x.words.length || x.phrases.length || x.grammar.length || x.quiz.length || x.metadataChanged);
-    const result = additions.length ? api.applyImport({ schemaVersion: SCHEMA_VERSION, lessons: additions }) : { ok: true };
-    if (result.ok) {
-      curriculum.seedVersion = SEED_VERSION;
-      saveCurriculum();
-    }
-  }
 
   return api;
 }
