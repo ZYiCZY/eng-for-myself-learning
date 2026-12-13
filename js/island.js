@@ -643,7 +643,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  message='💬 已回覆 '+post.author+' 的 IG 貼文（日常互動 +1）！';
  }
  else if(action==='thread-like'){
- const post=THREADS_POSTS.find(x=>x.id===value);if(!post)return false;
+ const post=[...THREADS_POSTS,...s.phoneSocial.micro].find(x=>x.id===value);if(!post)return false;
  const liked=!s.threadLikes[value];s.threadLikes={...s.threadLikes,[value]:liked};
  message=liked?'♥ 已按讚！':'已收回按讚';
  }
