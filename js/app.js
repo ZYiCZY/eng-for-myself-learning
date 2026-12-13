@@ -3,8 +3,8 @@ import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261212-library4';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library4';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-map1';
-import {mountMapHome} from './island-map-home.js?v=20261213-map1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-map2';
+import {mountMapHome} from './island-map-home.js?v=20261213-map2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261212-v72';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-bestiary2';
@@ -17,7 +17,7 @@ import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRe
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v55';
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-v70';
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261212-cases1';
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261212-v70';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261213-map2';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-v72';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261212-v71';
@@ -26,7 +26,7 @@ import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261212-
 import { getEpisodeCover } from './episode-covers.js?v=20261212-v80';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261212-v70';
 import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261212-library3';
-import { createStore } from './store.js?v=20261212-v80';
+import { createStore } from './store.js?v=20261213-map2';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
@@ -631,7 +631,24 @@ document.addEventListener('click', async e => {
     const s=uiState.lexDeck,w=store.getMasterVocabulary().find(x=>x.key===s.words[s.index]);
     if(d.lexFlip!==undefined&&w){s.flip=!s.flip;render();return;}
     if(d.lexMove!==undefined){s.index=Math.max(0,Math.min(s.words.length,s.index+Number(d.lexMove)));s.flip=false;stopSpeaking();render();return;}
-    if(d.lexRate!==undefined&&w&&s.flip&&!Object.hasOwn(s.id==='daily'?s.slotRatings:s.rated,s.id==='daily'?s.index:w.key)){const level=Number(d.lexRate);if(Number.isInteger(level)&&level>=0&&level<=3){store.rateWord(w.word,level);if(store.isStorageOK){s.rated[w.key]=level;if(s.id==='daily')s.slotRatings[s.index]=level;if(s.id==='daily'&&level===0&&!s.retried.includes(w.key)&&!s.retry.includes(w.key)){s.retry.push(w.key);s.words.push(w.key);}if(s.id==='daily'&&s.retry.includes(w.key)&&s.words.lastIndexOf(w.key)===s.index)s.retried.push(w.key);}else showToast('熟練度儲存失敗');render();}return;}
+    if(d.lexUndo!==undefined){const u=s.undo;if(!u)return;if(!store.undoWordRating(u.word,u.before,u.after)){showToast('無法復原：這個單字可能已被重新評分，或儲存受限');return;}uiState.lexDeck={...u.deck,flip:true};stopSpeaking();render();showToast('已復原上次評分與複習日期');return;}
+    if(d.lexRate!==undefined&&w&&s.flip&&!Object.hasOwn(s.id==='daily'?s.slotRatings:s.rated,s.id==='daily'?s.index:w.key)){
+      const level=Number(d.lexRate);
+      if(Number.isInteger(level)&&level>=0&&level<=3){
+        const previous=store.getProgress().wordStates[w.key],before=previous?{...previous}:null;
+        const deck=JSON.parse(JSON.stringify({...s,undo:undefined}));
+        store.rateWord(w.word,level);
+        if(store.isStorageOK){
+          s.undo={word:w.word,before,after:{...store.getProgress().wordStates[w.key]},deck};
+          s.rated[w.key]=level;
+          if(s.id==='daily')s.slotRatings[s.index]=level;
+          if(s.id==='daily'&&level===0&&!s.retried.includes(w.key)&&!s.retry.includes(w.key)){s.retry.push(w.key);s.words.push(w.key);}
+          if(s.id==='daily'&&s.retry.includes(w.key)&&s.words.lastIndexOf(w.key)===s.index)s.retried.push(w.key);
+          s.index=Math.min(s.words.length,s.index+1);s.flip=false;stopSpeaking();
+        }else showToast('熟練度儲存失敗');
+        render();
+      }return;
+    }
   }
   if(d.academyMode){if(d.academyMode==='cast')uiState.partyReturn=null;uiState.academyMode=d.academyMode;uiState.learningGame=null;navigate('grammar');return;}
   if(d.academyStart||d.academyStudy){const id=d.academyStart||d.academyStudy,study=Boolean(d.academyStudy);if(id!=='diagnostic'&&!study&&!academyStatus().some(c=>c.id===id&&c.available)){showToast('先完成上一章');return;}const session=startClass(id,id==='diagnostic',study);if(!session)return;uiState.academySession=session;uiState.academyMode='class';uiState.learningGame=null;navigate('grammar');return;}
