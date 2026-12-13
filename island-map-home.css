@@ -215,3 +215,14 @@ html[data-theme="dark"] .em-joy-base{background:rgba(12,33,26,.74);border-color:
 .em-world .em-nearby-pill button{min-height:28px;padding:4px 10px;background:#e8c77b;color:#142b22;border:0;font-weight:700;font-size:12px}
 @media(min-width:700px){.em-joystick-dock{left:14px;right:auto;bottom:84px}}
 @media(max-width:480px){.em-joy-base{width:74px;height:74px}.em-joy-knob{width:32px;height:32px}.em-joystick-dock{right:8px;bottom:88px}}
+
+/* V8.3: Street NPC Dialogue Modal & Illustrated Indoor Scene Cast Overlay */
+.em-npc-dialog-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.em-npc-dialog-head img{width:52px;height:52px;border-radius:14px;object-fit:cover;object-position:center 18%;border:2px solid var(--accent);background:var(--surface-alt)}
+.em-npc-quote{padding:11px 13px;border-radius:12px;background:var(--surface-alt);border-left:3.5px solid var(--brand);font-family:var(--font-serif);font-size:15px;line-height:1.6;margin:0 0 8px}
+.room-pill-btn{cursor:pointer;border:1px solid rgba(232,199,123,.65);background:rgba(19,52,41,.92);color:#fff6dc;font-weight:700}
+.room-pill-btn:hover{background:#215241}
+.island-scene-cast{position:absolute;left:14px;right:14px;bottom:68px;z-index:8;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.island-scene-npc{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:999px;background:rgba(19,52,41,.9);color:#fff6dc;border:1.5px solid rgba(232,199,123,.65);text-decoration:none;font-size:12px;font-weight:700;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.island-scene-npc .island-avatar{width:30px;height:30px;border-radius:50%;overflow:hidden;border:1.5px solid #e8c77b}
+.island-scene-npc:hover{transform:translateY(-2px);background:#215241}

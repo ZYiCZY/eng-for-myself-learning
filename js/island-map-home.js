@@ -1,5 +1,5 @@
-// English Island map-first home with virtual joystick walking, strolling road NPCs,
-// friend portrait thumbnails, quest markers, and synced Light/Dark themes.
+// English Island map-first home: land-clamped virtual joystick walking, smooth camera follow,
+// clear indoor vs. outdoor NPC presence, direct street NPC dialogue, and Light/Dark theme sync.
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 import {miniature,miniatureNames} from './island-miniatures.js?v=20261213-pixel2';
 const W=900,H=1080;
@@ -16,19 +16,14 @@ const places=[
  ['exams','考試大廳','Exam Hall',77.22,71.30,'TOEIC、IELTS、TOEFL','exam'],
  ['beach','海灘','Sunset Cove',50.56,80.09,'散步、聽力與冒險','water']
 ];
-// Connected road patrols around each landmark so NPCs genuinely stroll along village paths.
+// Outdoor strolling routes along the village roads & beach promenade.
+const OUTDOOR_PLACES=new Set(['market','beach']);
 const ROAD_PATHS={
- home:[[22,22],[33,22],[33,28],[22,28]],
- academy:[[64,21],[76,21],[76,26],[64,26]],
- market:[[16,38],[29,38],[29,43],[16,43]],
- cafe:[[44,38],[59,38],[59,43],[44,43]],
- cinema:[[73,39],[85,39],[85,44],[73,44]],
- friends:[[14,56],[28,56],[28,61],[14,61]],
- library:[[40,57],[55,57],[55,62],[40,62]],
- press:[[71,58],[84,58],[84,63],[71,63]],
- mystery:[[15,76],[29,76],[29,81],[15,81]],
- exams:[[69,76],[83,76],[83,81],[69,81]],
- beach:[[39,85],[62,85],[57,89],[44,89]]
+ market:[[17,37],[31,37],[31,44],[17,44]],
+ beach:[[37,83],[63,83],[56,87],[44,87]],
+ strollA:[[34,26],[52,26],[52,44],[34,44]],
+ strollB:[[56,44],[71,44],[71,62],[56,62]],
+ strollC:[[32,62],[52,62],[52,77],[32,77]]
 };
 const requirements={cinema:[3,0],press:[5,1],library:[2,0],market:[3,0],beach:[5,0],exams:[10,2],mystery:[5,1]};
 const unlocked=(id,m,g)=>!requirements[id]||m>=requirements[id][0]&&g>=requirements[id][1];
@@ -38,6 +33,14 @@ const portraitThumb=name=>'<img src="./assets/portraits/figma-v1/'+esc(name.toLo
 const skyPref='ecu_island_sky_v1';
 let sky='auto';try{sky=localStorage.getItem(skyPref)==='game'?'game':'auto'}catch{}
 let view={zoom:1,x:0,y:0},audio=null,fx=false,active=null,playerPos=null;
+
+// Keep Chloe strictly on the island landmass (never walking out into the blue sea).
+function isOnIsland(x,y){
+ const dx=(x-50.5)/38.5, dy=(y-49.5)/38.0;
+ if(Math.pow(Math.abs(dx),2.5)+Math.pow(Math.abs(dy),2.5)>1)return false;
+ if(y<12||y>88.5||x<11.5||x>89.5)return false;
+ return true;
+}
 
 function skyData(gameMinute){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const real=Number(parts.find(p=>p.type==='hour').value)*60+Number(parts.find(p=>p.type==='minute').value);const m=sky==='game'?gameMinute:real;const phase=m<300||m>=1140?'night':m<420?'dawn':m<1020?'day':'dusk';return {phase,label:{night:'夜晚',dawn:'清晨',day:'白天',dusk:'黃昏'}[phase],clock:String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};}
 function dateLabel(){return new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric'}).format(new Date());}
@@ -51,19 +54,24 @@ export function renderMapHome(store,s,ctx){
  const anchor=id=>places.find(p=>p[0]===id)||places[0];
  const ch=anchor(currentPlace);
  const questNpc=!done&&ep?.cast?ep.cast:'';
- const startX=playerPos?playerPos.x:Math.max(8,Math.min(92,ch[3]-4.5));
- const startY=playerPos?playerPos.y:Math.max(12,Math.min(92,ch[4]+6.2));
+ let startX=playerPos?playerPos.x:Math.max(15,Math.min(85,ch[3]-4.5));
+ let startY=playerPos?playerPos.y:Math.max(15,Math.min(84,ch[4]+6.2));
+ if(!isOnIsland(startX,startY)){startX=50;startY=45;}
 
- const residents=places.map(p=>{
-   const list=visiblePeople.filter(n=>n.mapPlace===p[0]);
-   const path=ROAD_PATHS[p[0]]||[[p[3]-4,p[4]+6],[p[3]+4,p[4]+6]];
-   return list.map((n,i)=>{
-    const pt=path[i%path.length];
-    const x=Math.max(7,Math.min(93,pt[0]+((i%3)-1)*2.4));
-    const y=Math.max(12,Math.min(93,pt[1]+Math.floor(i/3)*2.6));
-    const hasQuest=n.name===questNpc;
-    return '<button type="button" class="em-resident em-npc-walker'+(hasQuest?' has-quest':'')+'" data-em-site="'+p[0]+'" data-npc-name="'+esc(n.name)+'" data-npc-place="'+p[0]+'" data-npc-idx="'+i+'" style="left:'+x+'%;top:'+y+'%;z-index:'+Math.round(y*10)+'" aria-label="'+esc(n.name)+' · '+esc(p[1])+'">'+(hasQuest?'<i class="em-quest-mark" title="今日劇情任務">!</i>':'')+miniature(n.name)+'<span class="em-name-tag">'+esc(n.name)+'</span></button>';
-   }).join('');
+ // Characters inside buildings stay INSIDE (shown on the building badge & inside the scene).
+ // Only outdoor residents (market / beach) + up to 3 strolling townies walk outside on the roads!
+ const outdoorPeople=visiblePeople.filter(n=>OUTDOOR_PLACES.has(n.mapPlace));
+ const extraStrollers=visiblePeople.filter(n=>!OUTDOOR_PLACES.has(n.mapPlace)&&n.name===questNpc);
+ const streetWalkers=[...outdoorPeople.slice(0,6),...extraStrollers];
+
+ const residents=streetWalkers.map((n,i)=>{
+  const pathKey=OUTDOOR_PLACES.has(n.mapPlace)?n.mapPlace:['strollA','strollB','strollC'][i%3];
+  const path=ROAD_PATHS[pathKey]||ROAD_PATHS.strollA;
+  const pt=path[i%path.length];
+  const x=Math.max(14,Math.min(86,pt[0]+((i%3)-1)*2.2));
+  const y=Math.max(16,Math.min(85,pt[1]+Math.floor(i/3)*2.0));
+  const hasQuest=n.name===questNpc;
+  return '<button type="button" class="em-resident em-npc-walker'+(hasQuest?' has-quest':'')+'" data-em-npc="'+esc(n.name)+'" data-npc-name="'+esc(n.name)+'" data-npc-path="'+pathKey+'" data-npc-idx="'+i+'" style="left:'+x+'%;top:'+y+'%;z-index:'+Math.round(y*10)+'" aria-label="與 '+esc(n.name)+' 對話">'+(hasQuest?'<i class="em-quest-mark" title="今日劇情任務">!</i>':'')+miniature(n.name)+'<span class="em-name-tag">'+esc(n.name)+'</span></button>';
  }).join('');
 
  const player='<button type="button" class="em-resident em-player" data-island-mode="scene" data-player-x="'+startX.toFixed(2)+'" data-player-y="'+startY.toFixed(2)+'" style="left:'+startX+'%;top:'+startY+'%;z-index:'+Math.round(startY*10+5)+'" aria-label="Chloe · 用搖桿自由散步">'+miniature('Chloe',s.outfit)+'<span class="em-name-tag">Chloe</span></button>';
@@ -71,17 +79,36 @@ export function renderMapHome(store,s,ctx){
  const task=done?(due?'複習 '+due+' 個到期單字':'完成下一堂文法課'):(ep?.zh||'今日情境劇情');
  const start=done?(due?'data-entry="review"':'data-entry="grammar"'):entry(next);
 
+ // Building pins show indoor friends' portrait thumbnails cleanly without crowding the street.
  const markers=places.map(([id,zh,en,x,y,desc,kind])=>{
   const open=unlocked(id,mastered,passed),ns=visiblePeople.filter(n=>n.mapPlace===id),count=id==='home'?due:id===next&&!done?1:0;
-  return '<div class="em-site '+(open?'':'locked')+'" style="left:'+x+'%;top:'+y+'%"><button type="button" class="em-pin '+(currentPlace===id?'current':'')+'" data-em-site="'+id+'" aria-label="'+esc(zh)+(open?'':' 尚未解鎖')+'"><i></i>'+esc(zh)+'<small>'+(open?(count||''):'🔒')+'</small></button>'+(ns.length?'<button type="button" class="em-npcs" data-em-site="'+id+'" aria-label="'+esc(ns.map(n=>n.name).join('、'))+'">'+ns.slice(0,3).map(n=>portraitThumb(n.name)).join('')+'<span>'+esc(ns[0].name)+(ns.length>1?' +'+(ns.length-1):'')+'</span></button>':'')+'</div>';
+  const indoorLabel=OUTDOOR_PLACES.has(id)?'':'室內 ';
+  return '<div class="em-site '+(open?'':'locked')+'" style="left:'+x+'%;top:'+y+'%"><button type="button" class="em-pin '+(currentPlace===id?'current':'')+'" data-em-site="'+id+'" aria-label="'+esc(zh)+(open?'':' 尚未解鎖')+'"><i></i>'+esc(zh)+'<small>'+(open?(count||''):'🔒')+'</small></button>'+(ns.length?'<button type="button" class="em-npcs" data-em-site="'+id+'" aria-label="'+esc(indoorLabel+ns.map(n=>n.name).join('、'))+'">'+ns.slice(0,3).map(n=>portraitThumb(n.name)).join('')+'<span>'+esc(ns[0].name)+(ns.length>1?' +'+(ns.length-1):'')+'</span></button>':'')+'</div>';
  }).join('');
 
  const lamps=places.map(p=>'<i class="em-lamp" style="left:'+(p[3]-2.5)+'%;top:'+(p[4]-4)+'%"></i>').join('');
  const directory='<section class="em-place-card em-directory" data-em-card="directory" hidden><h2>島嶼地點</h2><div class="em-directory-list">'+places.map(p=>'<button type="button" data-em-site="'+p[0]+'">'+esc(p[1])+(unlocked(p[0],mastered,passed)?' →':' 🔒')+'</button>').join('')+'</div><button type="button" data-em-close>關閉</button></section>';
  const cards=places.map(([id,zh,en,x,y,desc])=>{
   const open=unlocked(id,mastered,passed),r=requirements[id],ns=visiblePeople.filter(n=>n.mapPlace===id);
-  const faces=ns.length?'<div class="em-card-faces">'+ns.map(n=>'<span class="em-face-chip">'+portraitThumb(n.name)+'<strong>'+esc(n.name)+'</strong></span>').join('')+'</div>':'';
-  return '<section class="em-place-card" data-em-card="'+id+'" hidden><small>'+esc(en)+'</small><h2>'+esc(zh)+'</h2><p>'+esc(desc)+'</p>'+faces+(open?'<button type="button" class="em-primary" '+entry(id)+'>進入地點 →</button>':'<p>解鎖條件：熟悉單字 '+mastered+'/'+r[0]+'；通過文法 '+passed+'/'+r[1]+' 章</p><button type="button" class="em-primary" data-entry="review">前往複習</button>')+'<button type="button" data-em-close>關閉</button></section>';
+  const faces=ns.length?'<div class="em-card-faces">'+ns.map(n=>'<span class="em-face-chip">'+portraitThumb(n.name)+'<strong>'+esc(n.name)+'</strong></span>').join('')+'</div>':'<p class="small muted">目前裡面很安靜，可以獨自專心探索。</p>';
+  return '<section class="em-place-card" data-em-card="'+id+'" hidden><small>'+esc(en)+'</small><h2>'+esc(zh)+'</h2><p>'+esc(desc)+'</p>'+faces+(open?'<button type="button" class="em-primary" '+entry(id)+'>走進場景 →</button>':'<p>解鎖條件：熟悉單字 '+mastered+'/'+r[0]+'；通過文法 '+passed+'/'+r[1]+' 章</p><button type="button" class="em-primary" data-entry="review">前往複習</button>')+'<button type="button" data-em-close>關閉</button></section>';
+ }).join('');
+
+ // Direct street NPC conversation cards (when clicking a walking NPC on the road!).
+ const npcCards=streetWalkers.map(n=>{
+  const p=places.find(x=>x[0]===n.mapPlace)||places[0];
+  const accent=n.accent==='美式'?'en-US':'en-GB';
+  return '<section class="em-place-card em-npc-dialog" data-em-card="npc:'+esc(n.name)+'" hidden>'
+   +'<div class="em-npc-dialog-head">'+portraitThumb(n.name)+'<div><small>'+esc(n.accent||'英式')+' · 路遇 '+esc(n.zh||n.name)+'</small><h2 style="margin:0">'+esc(n.name)+'</h2></div></div>'
+   +'<div class="em-npc-quote">“'+esc(n.line||'Fancy meeting you on the road, Chloe!')+'”</div>'
+   +(n.zhLine?'<details class="translation-fold mb-sm"><summary>查看中文翻譯</summary><p>'+esc(n.zhLine)+'</p></details>':'')
+   +'<div class="row" style="gap:6px;margin-top:8px">'
+    +'<button type="button" data-speak="'+esc(n.line||'Fancy meeting you on the road, Chloe!')+'" data-speak-accent="'+accent+'">🔊 聽他講這句</button>'
+    +'<button type="button" class="em-primary" '+entry(p[0])+'>一起進 '+esc(p[1])+' 深聊 →</button>'
+    +'<button type="button" data-phone-app="messages" data-island-chat="contact:'+esc(n.name)+'">💬 傳私訊</button>'
+    +(n.hasHome?'<button type="button" data-island-action="friend-request-visit" data-island-value="'+esc(n.name)+'">🚪 去他家</button>':'')
+    +'<button type="button" data-em-close>先道別</button>'
+   +'</div></section>';
  }).join('');
 
  const isDark=(typeof document!=='undefined'&&document.documentElement?.dataset?.theme==='dark')||store.getProgress().settings?.theme==='dark';
@@ -94,7 +121,7 @@ export function renderMapHome(store,s,ctx){
   +'<div class="em-joystick-dock" aria-label="移動搖桿（支援手指拖曳或鍵盤方向鍵）"><div class="em-joy-base" data-em-joy><div class="em-joy-knob" data-em-knob></div></div><span class="em-joy-hint">搖桿走路</span></div>'
   +'<div class="em-nearby-pill" data-em-nearby hidden></div>'
   +'<div class="em-bottom"><div class="em-companion">附近：'+esc(companion)+' · 到期 '+due+' · 錯題 '+wrong+'</div><div class="em-tools"><button type="button" data-em-music>♫ 音樂'+(audio&&!audio.paused?'開':'關')+'</button><button type="button" data-em-fx>♪ 音效'+(fx?'開':'關')+'</button><button type="button" data-island-mode="homes">朋友家</button><button type="button" data-island-mode="calendar">行事曆</button><button type="button" data-island-mode="scene">目前地點</button><button type="button" data-em-site="directory">地點</button><button type="button" data-em-site="cast">居民 (24)</button></div></div>'
-  +'<div class="em-card-layer" hidden>'+directory+cards+'<section class="em-place-card" data-em-card="cast" hidden><h2>島上居民圖鑑（24 位像素小人）</h2><p>全部 24 位角色已換上透明去背 16-bit 像素小人，在地圖道路上也會自己散步！</p><div class="em-cast-grid">'+miniatureNames.map(n=>'<div>'+miniature(n,n==='Chloe'?s.outfit:'casual')+'<small>'+esc(n)+'</small></div>').join('')+'</div><button type="button" data-em-close>關閉</button></section></div></section>';
+  +'<div class="em-card-layer" hidden>'+directory+cards+npcCards+'<section class="em-place-card" data-em-card="cast" hidden><h2>島上居民圖鑑（24 位像素小人）</h2><p>在建築內的朋友會顯示於建築門牌與室內場景，在戶外散步的朋友可以直接在路上點開對話！</p><div class="em-cast-grid">'+miniatureNames.map(n=>'<div>'+miniature(n,n==='Chloe'?s.outfit:'casual')+'<small>'+esc(n)+'</small></div>').join('')+'</div><button type="button" data-em-close>關閉</button></section></div></section>';
 }
 
 function playTick(){if(!fx)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=620;g.gain.setValueAtTime(.025,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.10);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close();}catch{}}
@@ -105,31 +132,54 @@ export function mountMapHome(){
  active?.destroy();
  const viewport=root.querySelector('.em-viewport'),canvas=root.querySelector('.em-canvas'),layer=root.querySelector('.em-card-layer');
  const playerEl=root.querySelector('.em-player'),joyBase=root.querySelector('[data-em-joy]'),joyKnob=root.querySelector('[data-em-knob]'),nearbyEl=root.querySelector('[data-em-nearby]');
- let points=new Map(),gesture=null,moved=false,suppressUntil=0;
+ let points=new Map(),gesture=null,moved=false,suppressUntil=0,followCamera=false;
  const base=()=>Math.min(viewport.clientWidth/W,viewport.clientHeight/H);
  function paint(){const k=base()*view.zoom,limitX=Math.max(0,(W*k-viewport.clientWidth)/2),limitY=Math.max(0,(H*k-viewport.clientHeight)/2);canvas.style.setProperty('--em-label-factor',String(Math.min(1.85,Math.max(.85,.74/k))));view.x=Math.max(-limitX,Math.min(limitX,view.x));view.y=Math.max(-limitY,Math.min(limitY,view.y));canvas.style.transform='translate(-50%,-50%) translate('+view.x+'px,'+view.y+'px) scale('+k+')';}
- function zoom(delta){view.zoom=Math.max(.8,Math.min(3,view.zoom*delta));paint();}
+ function zoom(delta){followCamera=false;view.zoom=Math.max(.8,Math.min(3,view.zoom*delta));paint();}
  function close(){layer.hidden=true;layer.querySelectorAll('[data-em-card]').forEach(c=>c.hidden=true);}
  function show(id){close();const c=[...layer.querySelectorAll('[data-em-card]')].find(c=>c.dataset.emCard===id);if(c){layer.hidden=false;c.hidden=false;}}
 
- // Player position & virtual joystick + WASD/Arrow movement
+ // Player position, land collision clamping & smooth camera follow
  let px=Number(playerEl?.dataset.playerX)||22, py=Number(playerEl?.dataset.playerY)||22;
+ if(!isOnIsland(px,py)){px=50;py=45;}
  playerPos={x:px,y:py};
  let joyVec={x:0,y:0}, joyPtr=null;
  const keys=new Set();
 
+ const npcWalkers=[...root.querySelectorAll('.em-npc-walker')].map((el,i)=>{
+  const pathKey=el.dataset.npcPath||'strollA';
+  const path=ROAD_PATHS[pathKey]||ROAD_PATHS.strollA;
+  const startIdx=(Number(el.dataset.npcIdx)||i)%path.length;
+  const pt=path[startIdx];
+  return {el,name:el.dataset.npcName||'',path,seg:startIdx,x:pt[0],y:pt[1],speed:2.0+(i%4)*0.45,pause:0.5+(i%5)*0.6};
+ });
+
  function updateNearby(){
   if(!nearbyEl)return;
-  let nearest=null,best=999;
+  // Check nearby walking NPC first (for instant street talk!), then nearby building
+  let nearNpc=null, bestNpc=8.0;
+  for(const w of npcWalkers){
+   const d=Math.hypot(px-w.x,py-w.y);
+   if(d<bestNpc){bestNpc=d;nearNpc=w;}
+  }
+  if(nearNpc){
+   const key='npc:'+nearNpc.name;
+   if(nearbyEl.dataset.place!==key){
+    nearbyEl.dataset.place=key;
+    nearbyEl.innerHTML='<span>💬 遇見「'+esc(nearNpc.name)+'」</span><button type="button" data-em-npc="'+esc(nearNpc.name)+'">跟他說話 →</button>';
+   }
+   nearbyEl.hidden=false;
+   return;
+  }
+  let nearest=null,best=11.0;
   for(const p of places){
    const d=Math.hypot(px-p[3],py-p[4]);
    if(d<best){best=d;nearest=p;}
   }
-  if(nearest&&best<11.5){
-   const label='📍 走到「'+nearest[1]+'」';
+  if(nearest){
    if(nearbyEl.dataset.place!==nearest[0]){
     nearbyEl.dataset.place=nearest[0];
-    nearbyEl.innerHTML='<span>'+esc(label)+'</span><button type="button" data-em-site="'+nearest[0]+'">查看／進入 →</button>';
+    nearbyEl.innerHTML='<span>📍 走到「'+esc(nearest[1])+'」</span><button type="button" data-em-site="'+nearest[0]+'">走進場景 →</button>';
    }
    nearbyEl.hidden=false;
   } else {
@@ -149,7 +199,7 @@ export function mountMapHome(){
    joyVec={x:dx/maxR,y:dy/maxR};
   };
   const resetJoy=()=>{joyPtr=null;joyVec={x:0,y:0};joyKnob.style.transform='translate(0px,0px)';};
-  joyBase.addEventListener('pointerdown',e=>{e.stopPropagation();joyPtr=e.pointerId;try{joyBase.setPointerCapture(e.pointerId);}catch{}setJoy(e.clientX,e.clientY);});
+  joyBase.addEventListener('pointerdown',e=>{e.stopPropagation();joyPtr=e.pointerId;followCamera=true;try{joyBase.setPointerCapture(e.pointerId);}catch{}setJoy(e.clientX,e.clientY);});
   joyBase.addEventListener('pointermove',e=>{if(e.pointerId!==joyPtr)return;e.stopPropagation();setJoy(e.clientX,e.clientY);});
   joyBase.addEventListener('pointerup',e=>{if(e.pointerId===joyPtr)resetJoy();});
   joyBase.addEventListener('pointercancel',e=>{if(e.pointerId===joyPtr)resetJoy();});
@@ -159,6 +209,7 @@ export function mountMapHome(){
   if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'))return;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)){
    keys.add(e.key.toLowerCase());
+   followCamera=true;
    if(e.key.startsWith('Arrow'))e.preventDefault();
   }
  };
@@ -166,23 +217,13 @@ export function mountMapHome(){
  window.addEventListener('keydown',onKeyDown);
  window.addEventListener('keyup',onKeyUp);
 
- // Live road-patrolling NPC animation loop + player joystick loop
  const reducedMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- const npcWalkers=[...root.querySelectorAll('.em-npc-walker')].map((el,i)=>{
-  const place=el.dataset.npcPlace||'cafe';
-  const path=ROAD_PATHS[place]||[[48,40],[56,40]];
-  const startIdx=(Number(el.dataset.npcIdx)||i)%path.length;
-  const pt=path[startIdx];
-  return {el,path,seg:startIdx,x:pt[0],y:pt[1],speed:2.1+(i%4)*0.45,pause:0.5+(i%5)*0.6};
- });
-
  let rafId=0, lastTs=0;
  function tick(ts){
   if(!lastTs)lastTs=ts;
   const dt=Math.min(0.05,(ts-lastTs)/1000);
   lastTs=ts;
 
-  // Move Chloe with joystick or WASD/Arrows
   let vx=joyVec.x, vy=joyVec.y;
   if(keys.has('arrowleft')||keys.has('a'))vx-=1;
   if(keys.has('arrowright')||keys.has('d'))vx+=1;
@@ -192,21 +233,32 @@ export function mountMapHome(){
   if(playerEl){
    if(mag>0.12){
     const nx=vx/Math.max(1,mag), ny=vy/Math.max(1,mag);
-    px=Math.max(6,Math.min(94,px+nx*14.5*dt));
-    py=Math.max(11,Math.min(93,py+ny*12.5*dt));
+    const tryX=px+nx*14.5*dt, tryY=py+ny*12.5*dt;
+    // Slide cleanly along island coastline without entering blue water!
+    if(isOnIsland(tryX,tryY)){px=tryX;py=tryY;}
+    else if(isOnIsland(tryX,py)){px=tryX;}
+    else if(isOnIsland(px,tryY)){py=tryY;}
     playerPos={x:px,y:py};
     playerEl.style.left=px.toFixed(2)+'%';
     playerEl.style.top=py.toFixed(2)+'%';
     playerEl.style.zIndex=String(Math.round(py*10+5));
     playerEl.classList.add('is-walking');
     if(Math.abs(nx)>0.15)playerEl.classList.toggle('face-left',nx<0);
+    if(followCamera){
+     if(view.zoom<1.45)view.zoom+=(1.45-view.zoom)*Math.min(1,dt*5);
+     const k=base()*view.zoom;
+     const targetX=(50-px)/100*W*k, targetY=(50-py)/100*H*k;
+     const ease=Math.min(1,dt*7);
+     view.x+=(targetX-view.x)*ease;
+     view.y+=(targetY-view.y)*ease;
+     paint();
+    }
     updateNearby();
    } else {
     playerEl.classList.remove('is-walking');
    }
   }
 
-  // Smoothly stroll NPCs along village roads
   if(!reducedMotion){
    for(const w of npcWalkers){
     if(w.pause>0){w.pause-=dt;w.el.classList.remove('is-walking');continue;}
@@ -215,7 +267,7 @@ export function mountMapHome(){
     const dx=target[0]-w.x, dy=target[1]-w.y, dist=Math.hypot(dx,dy);
     if(dist<0.45){
      w.seg=nextIdx;
-     w.pause=1.4+(w.seg%3)*0.9;
+     w.pause=1.5+(w.seg%3)*0.9;
      w.el.classList.remove('is-walking');
     } else {
      const step=Math.min(dist,w.speed*dt);
@@ -234,13 +286,13 @@ export function mountMapHome(){
  updateNearby();
  rafId=requestAnimationFrame(tick);
 
- viewport.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;points.set(e.pointerId,{x:e.clientX,y:e.clientY});if(points.size===1){moved=false;gesture={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};}else if(points.size===2){const [a,b]=[...points.values()];gesture={dist:Math.hypot(a.x-b.x,a.y-b.y),zoom:view.zoom};}});
+ viewport.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;followCamera=false;points.set(e.pointerId,{x:e.clientX,y:e.clientY});if(points.size===1){moved=false;gesture={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};}else if(points.size===2){const [a,b]=[...points.values()];gesture={dist:Math.hypot(a.x-b.x,a.y-b.y),zoom:view.zoom};}});
  viewport.addEventListener('pointermove',e=>{if(!points.has(e.pointerId))return;points.set(e.pointerId,{x:e.clientX,y:e.clientY});if(points.size===2&&gesture?.dist){const [a,b]=[...points.values()];view.zoom=Math.max(.8,Math.min(3,gesture.zoom*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(1,gesture.dist)));moved=true;paint();}else if(points.size===1&&gesture?.x!==undefined){const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;if(Math.hypot(dx,dy)>7)moved=true;if(moved){try{viewport.setPointerCapture(e.pointerId)}catch{}view.x=gesture.vx+dx;view.y=gesture.vy+dy;paint();}}});
  function end(e){points.delete(e.pointerId);if(moved)suppressUntil=Date.now()+350;if(points.size===1){const a=[...points.values()][0];gesture={x:a.x,y:a.y,vx:view.x,vy:view.y};}else gesture=null;}
  viewport.addEventListener('pointerup',end);viewport.addEventListener('pointercancel',end);
  viewport.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
  function updateSky(){const v=skyData(Number(root.dataset.gameMinute));root.dataset.phase=v.phase;root.querySelector('[data-em-sky]').textContent='天空：'+(sky==='game'?'遊戲':'台北')+' '+v.clock+' · '+v.label;}
- root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b){if(e.target===layer)close();return;}const d=b.dataset;if(d.emSite){if(Date.now()<suppressUntil){e.preventDefault();return;}show(d.emSite);playTick();}else if(d.emClose!==undefined){close();}else if(d.emZoom){zoom(d.emZoom==='1'?1.25:.8);}else if(d.emCenter!==undefined){const k=base()*1.55;view={zoom:1.55,x:(50-px)/100*W*k,y:(50-py)/100*H*k};paint();}else if(d.emOverview!==undefined){view={zoom:1,x:0,y:0};paint();}else if(d.emMenu!==undefined){window.ecuSetDrawer?.(true);}else if(d.emSky!==undefined){sky=sky==='auto'?'game':'auto';try{localStorage.setItem(skyPref,sky)}catch{}updateSky();}else if(d.emFx!==undefined){fx=!fx;b.textContent='♪ 音效'+(fx?'開':'關');playTick();}else if(d.emMusic!==undefined){if(audio&&!audio.paused){audio.pause();b.textContent='♫ 音樂關';}else{try{audio=audio||new Audio('./assets/music/clair-de-lune.mp3');audio.loop=true;audio.volume=.24;await audio.play();b.textContent='♫ 音樂開';}catch{b.textContent='♫ 無法播放';}}} });
+ root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b){if(e.target===layer)close();return;}const d=b.dataset;if(d.emNpc){if(Date.now()<suppressUntil){e.preventDefault();return;}show('npc:'+d.emNpc);playTick();}else if(d.emSite){if(Date.now()<suppressUntil){e.preventDefault();return;}show(d.emSite);playTick();}else if(d.emClose!==undefined){close();}else if(d.emZoom){zoom(d.emZoom==='1'?1.25:.8);}else if(d.emCenter!==undefined){followCamera=true;const k=base()*1.55;view={zoom:1.55,x:(50-px)/100*W*k,y:(50-py)/100*H*k};paint();}else if(d.emOverview!==undefined){followCamera=false;view={zoom:1,x:0,y:0};paint();}else if(d.emMenu!==undefined){window.ecuSetDrawer?.(true);}else if(d.emSky!==undefined){sky=sky==='auto'?'game':'auto';try{localStorage.setItem(skyPref,sky)}catch{}updateSky();}else if(d.emFx!==undefined){fx=!fx;b.textContent='♪ 音效'+(fx?'開':'關');playTick();}else if(d.emMusic!==undefined){if(audio&&!audio.paused){audio.pause();b.textContent='♫ 音樂關';}else{try{audio=audio||new Audio('./assets/music/clair-de-lune.mp3');audio.loop=true;audio.volume=.24;await audio.play();b.textContent='♫ 音樂開';}catch{b.textContent='♫ 無法播放';}}} });
  const observer=typeof ResizeObserver==='function'?new ResizeObserver(paint):null;observer?.observe(viewport);paint();const timer=setInterval(updateSky,15000);
  active={destroy(){observer?.disconnect();clearInterval(timer);cancelAnimationFrame(rafId);window.removeEventListener('keydown',onKeyDown);window.removeEventListener('keyup',onKeyUp);}};
 }
