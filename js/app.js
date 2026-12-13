@@ -3,8 +3,8 @@ import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261212-library4';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library4';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-storybook1';
-import {mountMapHome} from './island-map-home.js?v=20261213-storybook1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-pixel1';
+import {mountMapHome} from './island-map-home.js?v=20261213-pixel1';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261212-v72';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-bestiary2';
@@ -149,6 +149,7 @@ function applyTheme() {
   if (sidebarBtn) sidebarBtn.textContent = isDark ? '☀️ 切換淺色模式' : '🌙 切換深色模式';
   const mobileBtn = $('mobileThemeToggle');
   if (mobileBtn) mobileBtn.textContent = isDark ? '☀️' : '🌙';
+  document.querySelectorAll('.em-profile [data-toggle-theme]').forEach(el => { el.textContent = isDark ? '☀️' : '🌙'; });
   const desktopBtn = $('desktopThemeToggle');
   if (desktopBtn) desktopBtn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
 }
@@ -754,7 +755,7 @@ document.addEventListener('click', async e => {
   }
   if(d.act==='deviceHealth'){
     const el=$('deviceHealthResult');if(!el)return;el.textContent='檢查中…';const lines=[];
-    lines.push('網站版本：20261213-storybook1');
+    lines.push('網站版本：20261213-pixel1');
     lines.push('主要學習資料：'+(store.isStorageOK?'正常':'異常'));
     try{const t=localStorage.getItem('ecu_last_full_backup_at_v1');lines.push('最近完整備份建立時間：'+(t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'尚無本機紀錄'));let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=new TextEncoder().encode(k+(localStorage.getItem(k)||'')).length;}lines.push('本機文字資料（UTF-8 估計）：'+(bytes/1024).toFixed(1)+' KiB；不含 IndexedDB 書籍與音訊');}catch{lines.push('無法讀取本機備份日期或文字資料容量');}
     try{const books=await listBooksStrict();lines.push('本機書庫：可讀取 '+books.length+' 本 / '+books.reduce((n,b)=>n+(b.chapters?.length||0),0)+' 章');const bad=books.filter(b=>!b.id||!b.chapters?.length||b.chapters.some(c=>typeof c.text!=='string')).length;lines.push('書籍結構異常：'+bad+' 本');}catch(err){lines.push('書庫讀取失敗：'+err.message);}
