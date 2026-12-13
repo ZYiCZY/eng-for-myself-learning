@@ -327,6 +327,7 @@ function mixedDailyDeck(){
 }
 
 function render() {
+  const oldPhone=document.querySelector('.iphone16-viewport'),oldPhoneKey=oldPhone?.dataset.phoneScreen,oldPhoneScroll=oldPhone?.scrollTop||0;
   checkTimedDeadline();
   applyTheme();
   renderNav();
@@ -375,6 +376,7 @@ function render() {
   `;
   lastReadPct = -1;
   lastTopBtnHidden = null;
+  const newPhone=document.querySelector('.iphone16-viewport');if(newPhone&&oldPhoneKey===newPhone.dataset.phoneScreen)newPhone.scrollTop=oldPhoneScroll;
   if(readerActive&&uiState.readerSelection)showReaderSelection();
 }
 
