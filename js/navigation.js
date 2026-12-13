@@ -3,7 +3,7 @@ const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 export const GROUPS=[
 {id:'home',label:'日常',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
 {id:'learn',label:'學習',icon:'✦',items:[['learn','專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','真人原聲與聽寫'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
-{id:'reading',label:'閱讀',icon:'▤',items:[['reading','閱讀書庫'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
+{id:'reading',label:'閱讀',icon:'▤',items:[['reading','閱讀書庫'],['cinema','劇集故事'],['mystery','懸疑推理解謎'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
 {id:'exams',label:'考試',icon:'▣',items:[['exams','考試中心'],['toeic','TOEIC 多益'],['ielts','IELTS 雅思'],['toefl','TOEFL 托福'],['exam','教材綜合題庫']]},
 {id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['missions','情境任務']]},
 {id:'settings',label:'管理',icon:'⚙',items:[['data','教材匯入、設定與備份']]}
@@ -24,7 +24,7 @@ export function renderHub(view,store){
  learn:['SKILL WORKSHOP','學習中心','先選想練的能力，再進入教材或遊戲。',[
  ['vocab','詞彙','新詞與到期詞卡、收藏、故事單字','Aa'],['grammar','文法學院','課程、診斷、推理與句型遊戲','✦'],['recall','詞彙小遊戲','拼字、配對、聽音與搭配','◇'],['listening','聽力與聽寫','盲聽、句子聽寫與真人原聲','♫'],['acting','短篇劇場 · 情緒口說','角色對話、情緒朗讀、真人故事原聲','✦'],['british','英式英文','反諷、幽默、語氣與自然對話','☕']]],
  reading:['READING LIBRARY','閱讀中心','依來源選擇閱讀，閱讀後可回想該篇詞彙。',[
- ['cinema','劇集故事','連續故事、英文原文及情境詞彙','▸'],['press','外刊研究室','新聞、學術與專題精讀','▤'],['novels','我的小說書架','匯入 EPUB／PDF／TXT，收藏已讀單字','▥'],['studio','閱讀工作室','逐句理解、跟讀、閱讀計時','¶'],['acting','短篇劇場','情境對話與真人故事','✦']]],
+ ['cinema','劇集故事','連續故事、英文原文及情境詞彙','▸'],['mystery','懸疑推理解謎','英美影集案件、證據牆與推論','◇'],['press','外刊研究室','新聞、學術與專題精讀','▤'],['novels','我的小說書架','匯入 EPUB／PDF／TXT，收藏已讀單字','▥'],['studio','閱讀工作室','逐句理解、跟讀、閱讀計時','¶'],['acting','短篇劇場','情境對話與真人故事','✦']]],
  exams:['EXAM CENTRE','考試中心','多益、雅思、托福分開，不用先找練習工具。',[
  ['toeic','TOEIC 多益','目標 870 · Part 5–7、聽力、限時閱讀','870'],['ielts','IELTS 雅思','目標各科 6.5 · 閱讀、聽力、口說、寫作','6.5'],['toefl','TOEFL 托福','學術閱讀、聽力、口說與寫作','T'],['exam','教材綜合題庫','按教材、題型、考試標籤篩選','▣']]]
  }[view];if(!content)return '';
