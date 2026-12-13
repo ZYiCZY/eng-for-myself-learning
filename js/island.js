@@ -2,8 +2,8 @@
 import {studioLog,saveStudio} from './studios.js?v=20261212-v72';
 import {portraitArt as portrait} from './portrait-art.js?v=20261212-figma1';
 import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261212-v80';
-import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261213-phone82';
-import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor} from './phone-social.js?v=20261213-phone82';
+import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261213-phone83';
+import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply} from './phone-social.js?v=20261213-phone83';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
 const KEY='island:life:v1';
@@ -659,6 +659,13 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  else if(action==='gmail-read'){
  const mail=GMAIL_INBOX.find(x=>x.id===value);if(!mail)return false;
  s.gmailRead={...s.gmailRead,[value]:true};
+ }
+ else if(action==='phone-free-message'){
+ let v;try{v=JSON.parse(value)}catch{return false;}const t=String(v.text||'').trim().slice(0,1000);if(!t)return false;
+ const target=String(v.target||'');const lines=[{n:'Chloe',t,z:''}];
+ if(target.startsWith('contact:')){const n=target.slice(8);if(!Object.hasOwn(P,n))return false;const hist=s.privateThreads[n]||[];if(hist.length>=150)return false;const [rt,rz]=naturalReply(n,t,s);lines.push({n,t:rt,z:rz});s.privateThreads={...s.privateThreads,[n]:[...hist,{day:s.day,minute:s.minute,topic:'free',lines}]};push(s,'傳訊給 '+n);}
+ else if(target.startsWith('group:')){const g=s.groups[target.slice(6)];if(!g||!Array.isArray(g.history)||g.history.length>=120)return false;const members=g.members.filter(n=>Object.hasOwn(P,n));if(!members.length)return false;const n=members[(s.day+g.history.length)%members.length],m=members.find(x=>x!==n),[rt,rz]=naturalReply(n,t,s);lines.push({n,t:rt,z:rz});if(m){const [mt,mz]=naturalReply(m,t,s);lines.push({n:m,t:mt,z:mz});}g.history.push({day:s.day,minute:s.minute,lines});push(s,'傳訊至群組 '+g.name);}
+ else return false;message='已傳送訊息';
  }
  else if(action.startsWith('social-')){const result=applyPhoneSocial(s,action,value,P,RESIDENCES);if(!result)return false;message=result;}
  else if(action==='phone-snap'){
