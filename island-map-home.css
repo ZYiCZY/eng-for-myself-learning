@@ -42,3 +42,9 @@ body.em-home .mobile-tabbar button{color:#e9dcc3;font-size:11px;min-width:0}
 body.em-home .mobile-tabbar button.active{background:#bda47733;color:#ffe1a7}
 @media(min-width:1101px){body.em-home .em-world{height:calc(100dvh - 78px)}body.em-home .mobile-tabbar{left:var(--sidebar-width,260px)}}
 @media(max-width:600px){.em-world{min-height:380px;height:calc(100dvh - 76px - env(safe-area-inset-bottom,0px))}.em-paper{max-width:72%;padding:9px 11px}.em-paper-head strong{font-size:16px}.em-paper p{font-size:13px}.em-profile{gap:5px}.em-world .em-pin{font-size:16px}.em-place-card{padding:14px}}
+
+.em-world .em-npcs{display:flex;align-items:center;gap:4px;min-height:30px;padding:2px 6px}
+.em-npcs img{width:25px;height:29px;object-fit:cover;object-position:center 17%;border-radius:8px;border:1px solid #b39a71;background:#d3c4a9}
+.em-directory-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 15px}
+.em-world .em-directory-list button{margin:0;text-align:left;white-space:normal}
+.em-place-card{max-height:calc(100% - 20px);overflow:auto;overscroll-behavior:contain}
