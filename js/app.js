@@ -1,9 +1,9 @@
-import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261213-phone84';
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261213-phone842';
 import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261212-v72';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261212-library4';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library4';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-phone841';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-phone842';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261212-v72';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-bestiary2';
@@ -332,11 +332,12 @@ function mixedDailyDeck(){
 const phoneImageCache=new Map();
 function hydratePhonePhotos(){
   const phone=document.querySelector('.iphone16-screen');if(!phone)return;
+  const native=new Set(['trio-cafe','ron-lunch','harry-movie','rainy-bookshop','diner-breakfast','chloe-bookshop','afternoon-tea','friends-dinner','blue-lemonade','cafe-candid','coffee-books','movie-night-preview']);
   for(const img of phone.querySelectorAll('img[src]')){
-    const path=img.getAttribute('src')||'';
-    if(!/^\.\/assets\/social\/[a-z0-9-]+\.svg(?:\?.*)?$/i.test(path))continue;
-    if(!phoneImageCache.has(path)){const pending=fetch(path,{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Image HTTP '+r.status);return r.text();}).then(raw=>{const m=raw.match(/data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)/);if(!m)throw Error('No raster image');const bin=atob(m[2]),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type:m[1]}));}).catch(err=>{phoneImageCache.delete(path);throw err;});phoneImageCache.set(path,pending);}
-    phoneImageCache.get(path).then(url=>{if(img.isConnected){img.src=url;img.loading='eager';}}).catch(()=>{if(img.isConnected){img.alt='照片暫時無法載入，重新整理後再試';}});
+    const path=img.getAttribute('src')||'',m=path.match(/^\.\/assets\/social\/([a-z0-9-]+)\.svg(?:\?.*)?$/i);
+    if(!m||!native.has(m[1]))continue;
+    img.loading='eager';img.addEventListener('error',()=>{img.alt='照片載入失敗，請重新整理';img.classList.add('ip-image-error');},{once:true});
+    img.src='./assets/social/'+m[1]+'.png?v=841';
   }
 }
 function render() {
