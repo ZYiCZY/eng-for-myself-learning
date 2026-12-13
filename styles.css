@@ -2095,3 +2095,20 @@ html[data-theme=dark] .iphone16-screen:not(.ip-theme-home):not(.ip-theme-netflix
 .ip-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
 .ip-photo-card{border:0;border-radius:0}.ip-photo-card figcaption{font-size:10px;padding:4px}
 @media(max-width:520px){.iphone16-stage{max-width:100%}.iphone16-screen.ip-theme-home{min-height:580px}.ip-homescreen{min-height:475px}.ip-ig-mast>strong{font-size:24px}.ip-fullstory{min-height:440px}.ip-ig-bottom button{min-height:38px}.ip-tag-grid{gap:4px}}
+
+/* Keep the simulated phone within the screen; internal scrolling preserves position. */
+.iphone16-screen{height:clamp(620px,82svh,790px);min-height:0!important}
+.iphone16-status,.iphone16-homewrap{flex:none}
+.iphone16-viewport{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.ip-homescreen{min-height:100%;box-sizing:border-box}
+.ip-ig-bottom{flex:none;position:sticky;bottom:0}
+.ip-micro-mast{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;color:var(--ink)}
+.ip-micro-mast button{border:0;background:none;color:inherit;font-size:26px;cursor:pointer}
+.ip-micro-logo{display:grid;place-items:center;width:35px;height:35px;color:var(--ink)}
+.ip-micro-logo svg{width:27px;height:27px}
+.ip-theme-threads .ip-thread-card{padding-left:3px;padding-right:3px}
+.ip-theme-x .ip-thread-card{padding-left:5px;padding-right:5px}
+.ip-theme-x .ip-social-head{justify-content:center;position:relative}.ip-theme-x .ip-social-head small{display:none}
+.ip-social-comments summary{font-size:12px;color:var(--muted);cursor:pointer;margin:6px 0}
+.ip-fullstory{min-height:100%;aspect-ratio:auto;flex:1}
+@media(max-width:520px){.iphone16-screen{height:clamp(535px,75svh,710px)}.iphone16-viewport{overscroll-behavior-y:auto}.ip-homescreen{padding:10px 12px;gap:8px}.ip-app-grid{gap:9px 4px}.ip-widget-clock{padding:9px}.ip-dock{padding:8px 4px;gap:4px}.ip-fullstory{min-height:100%}}
