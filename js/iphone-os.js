@@ -328,6 +328,7 @@ const CALL_GREETINGS = {
   Moss: { en: "Hello, Chloe dear! Suppose we practised a few elegant conditionals over tea this afternoon?", zh: '嗨，親愛的克洛伊！假設我們今天下午邊喝茶邊練幾個優雅的條件句如何？' }
 };
 
+for(const [n,[en,zh]] of Object.entries({"Draco":["Lottie? Everything alright?","Lottie？一切都好嗎？"],"Harry":["Hey, Cleo. You alright?","嘿，Cleo。妳還好嗎？"],"Ron":["Oi, Chloe! What's up?","喂，克洛伊！怎麼啦？"],"Hermione":["Hi! Give me a second, I'm just putting my book down. What's up?","嗨！等一下，我先把書放下。怎麼了？"],"Percy":["Hey, Princess! What's up?","嘿，Princess！怎麼啦？"],"Luke":["Hey, sweetheart. What's going on?","嘿，sweetheart。怎麼了？"],"Eddie":["Chloe. Is everything alright?","克洛伊。一切都好嗎？"],"Freddy":["Chloe! Hello! Right, before you ask, I'm absolutely fine.","克洛伊！嗨！好，在妳問之前，我完全沒事。"],"Susie":["Alright, darling? What's up?","還好嗎，親愛的？怎麼了？"],"Annabeth":["Hey. What's up?","嘿。怎麼啦？"],"Fred":["Cleo! If that's Mum, I'm not here.","Cleo！如果是媽媽，我不在。"],"George":["Hello, trouble. What's up?","妳好啊，麻煩精。怎麼啦？"],"Jason":["Hey, sis! Everything okay?","嘿，姊！一切都好嗎？"]}))CALL_GREETINGS[n]={en,zh};
 function statusBar(s, clockText, activeTrack) {
   const pillText = activeTrack ? 'English Island' : 'Chloe · iPhone 16';
   return `<div class="iphone16-status">
@@ -404,11 +405,12 @@ function renderInstagram(ctx) {
   const sub = ui.phoneSub || 'feed';
   const allNames = Object.keys(P);
   const storyName = sub.startsWith('story:') ? sub.slice(6) : '';
+  if(sub==='dm')return renderMessagesApp(ctx);
 
   const tabs = `<div class="ip-segbar">
     <button type="button" class="ip-seg ${sub === 'feed' || storyName ? 'active' : ''}" data-phone-app="ig" data-phone-sub="feed">動態牆</button>
     <button type="button" class="ip-seg ${sub === 'people' ? 'active' : ''}" data-phone-app="ig" data-phone-sub="people">好友</button>
-    <button type="button" class="ip-seg" data-phone-app="messages" data-island-chat="contacts">IG 私訊 / DM</button>
+    <button type="button" class="ip-seg" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contacts">私訊</button>
   </div>`;
 
   const storiesRow = `<div class="ip-ig-stories">
@@ -431,7 +433,7 @@ function renderInstagram(ctx) {
     return `<div class="ip-story-card">
       <div class="ip-story-head">
         <div class="row" style="gap:8px;align-items:center">${avatar(storyName)}<div><strong>@${esc(prof.handle)}</strong><div class="small muted">${esc(P[storyName].zh)} · ${esc(P[storyName].accent)} · 目前：${esc(locName)}</div></div></div>
-        <button type="button" class="btn sm" data-phone-app="ig" data-phone-sub="feed">關閉</button>
+        <div class="row"><button type="button" class="btn sm" data-phone-app="ig" data-phone-sub="story:${esc(allNames[(allNames.indexOf(storyName)+allNames.length-1)%allNames.length])}" aria-label="上一則限動">‹</button><button type="button" class="btn sm" data-phone-app="ig" data-phone-sub="story:${esc(allNames[(allNames.indexOf(storyName)+1)%allNames.length])}" aria-label="下一則限動">›</button><button type="button" class="btn sm" data-phone-app="ig" data-phone-sub="feed">關閉</button></div>
       </div>
       <img class="ip-story-img" src="${esc(prof.img)}" alt="${esc(storyName)}" loading="lazy" decoding="async">
       <p class="ip-story-caption">“${esc(prof.story)}”</p>
@@ -439,12 +441,16 @@ function renderInstagram(ctx) {
       <p class="small muted mb-0">Bio：${esc(prof.bio)} · ${esc(prof.followers)} followers</p>
       <div class="row mt-sm" style="gap:6px">
         <button type="button" class="btn sm" data-speak="${esc(prof.story)}" data-speak-accent="${accent}">語音示範</button>
-        <button type="button" class="btn sm primary" data-phone-app="messages" data-island-chat="contact:${esc(storyName)}">💬 傳 IG 私訊</button>
+        <button type="button" class="btn sm primary" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:${esc(storyName)}">💬 傳 IG 私訊</button>
         ${hasHome ? `<button type="button" class="btn sm" data-island-action="friend-request-visit" data-island-value="${esc(storyName)}">🚪 去他家</button>` : ''}
       </div>
     </div>`;
   })() : '';
 
+  if(sub.startsWith('profile:')&&P[sub.slice(8)]){
+    const n=sub.slice(8),prof=IG_PROFILES[n],posts=IG_POSTS.filter(p=>p.author===n);
+    return `${appTopBar('Instagram','@'+prof.handle)}${tabs}<div class="ip-body"><div class="ip-profile-top">${avatar(n)}<div><strong>@${esc(prof.handle)}</strong><p>${esc(prof.bio)}</p><small>${posts.length} posts · ${esc(prof.followers)} followers</small></div></div><div class="row"><button class="btn" data-phone-app="ig" data-phone-sub="story:${esc(n)}">限時動態</button><button class="btn primary" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:${esc(n)}">傳送訊息</button></div><div class="ip-profile-grid">${posts.map(p=>`<button type="button" data-phone-app="ig" data-phone-sub="post:${esc(p.id)}"><img src="${esc(p.img)}" alt="${esc(p.caption)}" loading="lazy"></button>`).join('')||'<p>尚未發文</p>'}</div><button class="btn sm" data-phone-app="ig" data-phone-sub="people">← 好友</button></div>`;
+  }
   if (sub === 'people') {
     return `${appTopBar('Instagram', '全島 23 位聯絡人 IG 帳號')}
       ${tabs}
@@ -461,8 +467,8 @@ function renderInstagram(ctx) {
               </div>
               <p class="small muted mt-sm mb-0">${esc(prof.bio)}</p>
               <div class="row mt-sm" style="gap:6px">
-                <button type="button" class="btn sm" data-phone-app="ig" data-phone-sub="story:${esc(n)}">看限動</button>
-                <button type="button" class="btn sm primary" data-phone-app="messages" data-island-chat="contact:${esc(n)}">私訊 DM</button>
+                <button type="button" class="btn sm" data-phone-app="ig" data-phone-sub="profile:${esc(n)}">個人檔案</button>
+                <button type="button" class="btn sm primary" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:${esc(n)}">私訊 DM</button>
                 ${hasHome ? `<button type="button" class="btn sm" data-island-action="friend-request-visit" data-island-value="${esc(n)}">🚪 拜訪</button>` : ''}
               </div>
             </article>`;
@@ -471,7 +477,7 @@ function renderInstagram(ctx) {
       </div>`;
   }
 
-  const feedHtml = IG_POSTS.map(post => {
+  const feedHtml = IG_POSTS.filter(p=>!sub.startsWith('post:')||p.id===sub.slice(5)).map(post => {
     const prof = IG_PROFILES[post.author] || { handle: post.author.toLowerCase() };
     const liked = Boolean(s.igLikes?.[post.id]);
     const pickedIdx = Number.isInteger(s.igReplies?.[post.id]) ? s.igReplies[post.id] : null;
@@ -479,13 +485,13 @@ function renderInstagram(ctx) {
     const accent = P[post.author]?.accent === '美式' ? 'en-US' : 'en-GB';
     return `<article class="ip-ig-post">
       <div class="ip-ig-post-head">
-        <button type="button" class="ip-ig-author" data-phone-app="ig" data-phone-sub="story:${esc(post.author)}">${avatar(post.author)}<span><strong>@${esc(prof.handle)}</strong><small>${esc(post.loc)} · ${esc(post.time)}</small></span></button>
+        <button type="button" class="ip-ig-author" data-phone-app="ig" data-phone-sub="profile:${esc(post.author)}">${avatar(post.author)}<span><strong>@${esc(prof.handle)}</strong><small>${esc(post.loc)} · ${esc(post.time)}</small></span></button>
         <button type="button" class="btn sm" data-speak="${esc(post.caption.replace(/#\S+/g, ''))}" data-speak-accent="${accent}">🔊</button>
       </div>
       <img class="ip-ig-photo" src="${esc(post.img)}" alt="${esc(post.loc)}" loading="lazy" decoding="async">
       <div class="ip-ig-actions">
         <button type="button" class="ip-icon-act ${liked ? 'liked' : ''}" data-island-action="ig-like" data-island-value="${esc(post.id)}">${liked ? '♥' : '♡'} ${post.likes + (liked ? 1 : 0)}</button>
-        <button type="button" class="ip-icon-act" data-phone-app="messages" data-island-chat="contact:${esc(post.author)}">✈ 傳給 ${esc(post.author)}</button>
+        <button type="button" class="ip-icon-act" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:${esc(post.author)}">✈ 傳給 ${esc(post.author)}</button>
       </div>
       <p class="ip-ig-cap"><strong>@${esc(prof.handle)}</strong> ${esc(post.caption)}</p>
       ${translation(post.zh, s.lang)}
@@ -503,7 +509,7 @@ function renderInstagram(ctx) {
   return `${appTopBar('Instagram', 'English Island · 23 位好友')}
     ${tabs}
     <div class="ip-body">
-      ${storiesRow}
+      ${sub.startsWith('post:')?'<button class="btn sm" data-phone-app="ig" data-phone-sub="feed">← 動態牆</button>':storiesRow}
       ${storyViewer}
       ${feedHtml}
     </div>`;
@@ -564,7 +570,7 @@ function renderMessagesApp(ctx) {
         }).join('')}</div>`}
     <div class="mt-md">${renderGroups(s, ui)}</div>`;
   }
-  return `${appTopBar('訊息 Messages', '既有簡訊、私訊與群組完整保留')}
+  return `${appTopBar(ui.phoneApp==='ig'?'Instagram Direct':'訊息',ui.phoneApp==='ig'?'島內私訊 · 與訊息共用紀錄':'朋友與群組')}${ui.phoneApp==='ig'?'<div class="ip-segbar"><button class="ip-seg" data-phone-app="ig" data-phone-sub="feed">← 動態牆</button><button class="ip-seg active" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contacts">私訊</button></div>':''}
     <div class="ip-body">${body}</div>`;
 }
 
