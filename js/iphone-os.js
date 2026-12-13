@@ -32,6 +32,8 @@ export const IG_PROFILES = {
   Moss: { handle: 'prof.moss', bio: 'Grammar Academy · Conditionals & Subtle Nuance.', followers: '1.7k', story: 'Were you to try inverted conditionals today, your IELTS writing would shine.', storyZh: '要是你今天試試倒裝條件句，雅思寫作會立刻發光。', img: './assets/rooms/windsor-conservatory.webp' }
 };
 
+const storyVoice={"Draco":["Someone's stolen my scarf. Again.","有人又把我的圍巾拿走了。"],"Harry":["Rainy afternoon. Think I'll put a film on.","下雨的午後，想找部電影來看。"],"Ron":["Mum's sent enough food for about twelve people. Not complaining.","媽媽寄來大概十二人份的食物。不抱怨。"],"Hermione":["Finally finished it. Rather annoyed by the ending, actually.","終於讀完了。其實對結局有點不滿。"],"Percy":["best part of my day 🌊","今天最棒的時刻。"],"Annabeth":["Still not happy with the stairs. Back to the drawing board.","樓梯還是不滿意。重新畫。"],"Luke":["Needed a little fresh air.","需要出來透透氣。"],"Eddie":["A rare five minutes of peace.","難得五分鐘的清靜。"],"Freddy":["Right. Small problem. Nothing we can't sort out.","好吧。小問題。我們一定能解決。"],"Susie":["Coffee. Phone off for ten minutes.","喝咖啡。手機關十分鐘。"],"Theodore":["Quiet, at last.","終於安靜了。"],"Cassian":["Theo says the lamp is too bright. Theo is wrong.","Theo 說燈太亮。他錯了。"],"Adrian":["Took the long way home.","繞了遠路回家。"],"Lucian":["Out for a bit.","出去一下。"],"Clarisse":["Leg day. Don't ask.","練腿日。別問。"],"Jason":["Actually got some sleep last night.","昨晚居然睡飽了。"],"Pansy":["Absolutely not leaving the house in this weather.","這種天氣絕對不出門。"],"Fred":["George says no. I say we try it.","George 說不行。我說試試看。"],"George":["For the record, I did say no.","先說好，我確實說過不行。"],"Riven":["Fog coming in.","起霧了。"],"Rowan":["An unusually quiet afternoon in the academy.","學院難得安靜的午後。"],"Vale":["Office hours tomorrow.","明天有辦公時間。"],"Moss":["Tea break.","喝茶休息。"]};
+for(const [n,[story,storyZh]] of Object.entries(storyVoice)){if(IG_PROFILES[n])Object.assign(IG_PROFILES[n],{story,storyZh});}
 export const IG_POSTS = [
   {
     id: 'ig-draco-1', author: 'Draco', loc: 'The Silver Manor · Glass Conservatory', time: '18m ago',
@@ -101,6 +103,7 @@ export const IG_POSTS = [
   }
 ];
 
+IG_POSTS.push(...[{"id":"ig-life-luke-1","author":"Luke","loc":"English Island","time":"Today","img":"./assets/rooms/friends/luke-map-room.webp","caption":"Found this tucked inside an old book. Funny what you end up keeping.","zh":"在舊書裡翻到這個。人留下的東西還真奇妙。","likes":12,"replies":[{"t":"Can I see it?","z":"可以看看嗎？","r":"Of course, sweetheart. Come by whenever.","rz":"當然，親愛的。有空就來。"}]},{"id":"ig-life-ron-1","author":"Ron","loc":"English Island","time":"Today","img":"./assets/rooms/friends/ron-cottage.webp","caption":"Apparently this is not what a tidy room looks like. Looks fine to me.","zh":"顯然這不叫整齊。我看挺好的。","likes":15,"replies":[{"t":"Ron. The floor.","z":"羅恩。看看地板。","r":"Oh, come off it. There's plenty of floor.","rz":"少來，地板空間多得很。"}]},{"id":"ig-life-annabeth-1","author":"Annabeth","loc":"English Island","time":"Today","img":"./assets/rooms/friends/annabeth-loft.webp","caption":"Three sketches later. Still going with the first one.","zh":"畫了三版。結果還是選第一版。","likes":18,"replies":[{"t":"Show me the first one?","z":"給我看看第一版？","r":"Sure. I want your opinion, actually.","rz":"好啊，其實我想聽聽妳的意見。"}]},{"id":"ig-life-theodore-1","author":"Theodore","loc":"English Island","time":"Today","img":"./assets/rooms/friends/theodore-archive.webp","caption":"No one has bothered me for forty minutes. A personal record.","zh":"四十分鐘沒人來煩我。個人紀錄。","likes":21,"replies":[{"t":"Should I ruin the record?","z":"我要打破你的紀錄嗎？","r":"You don't count.","rz":"妳不算。"}]},{"id":"ig-life-cassian-1","author":"Cassian","loc":"English Island","time":"Today","img":"./assets/rooms/friends/cassian-study.webp","caption":"A perfectly good afternoon to do absolutely nothing.","zh":"非常適合什麼都不做的下午。","likes":24,"replies":[{"t":"Room for one more?","z":"還有我的位子嗎？","r":"Always. I'll put the kettle on.","rz":"當然。我去燒水。"}]},{"id":"ig-life-lucian-1","author":"Lucian","loc":"English Island","time":"Today","img":"./assets/rooms/friends/lucian-midnight.webp","caption":"Leaving this here.","zh":"就放在這裡。","likes":27,"replies":[{"t":"Love the light.","z":"好喜歡這光線。","r":"Thought you might.","rz":"就知道妳可能會喜歡。"}]},{"id":"ig-life-adrian-1","author":"Adrian","loc":"English Island","time":"Today","img":"./assets/rooms/friends/adrian-journal-desk.webp","caption":"A little time to myself.","zh":"一點自己的時間。","likes":30,"replies":[{"t":"Looks peaceful.","z":"看起來很安靜。","r":"It is. You'd like it here.","rz":"是啊。妳會喜歡這裡的。"}]},{"id":"ig-life-clarisse-1","author":"Clarisse","loc":"English Island","time":"Today","img":"./assets/rooms/friends/clarisse-private-den.webp","caption":"Done for the day. Finally.","zh":"今天練完了。終於。","likes":33,"replies":[{"t":"Rest now?","z":"現在休息嗎？","r":"Yeah. You too, idiot.","rz":"對。妳也是，笨蛋。"}]},{"id":"ig-life-jason-1","author":"Jason","loc":"English Island","time":"Today","img":"./assets/rooms/friends/jason-roman-study.webp","caption":"Quiet morning. Might actually finish this book.","zh":"安靜的早晨。也許真的能把這本讀完。","likes":36,"replies":[{"t":"Proud of you, little brother.","z":"真為你驕傲，弟弟。","r":"I'm not THAT slow, Chloe.","rz":"我沒有那麼慢啦，克洛伊。"}]},{"id":"ig-life-pansy-1","author":"Pansy","loc":"English Island","time":"Today","img":"./assets/rooms/friends/pansy-wardrobe.webp","caption":"The coat stays. I don't care what anyone says.","zh":"這件外套留下。我不管別人怎麼說。","likes":39,"replies":[{"t":"Obviously. It's gorgeous.","z":"當然，超漂亮。","r":"Thank you. Someone with taste.","rz":"謝謝。終於有個有品味的人。"}]},{"id":"ig-life-fred-1","author":"Fred","loc":"English Island","time":"Today","img":"./assets/rooms/friends/fred-loft.webp","caption":"Not a word to Mum.","zh":"一個字都別跟媽媽說。","likes":42,"replies":[{"t":"Should I be concerned?","z":"我該擔心嗎？","r":"Not you, no. George, possibly.","rz":"妳不用。George 可能需要。"}]},{"id":"ig-life-george-1","author":"George","loc":"English Island","time":"Today","img":"./assets/rooms/friends/george-loft.webp","caption":"Before anyone asks, it was Fred's idea.","zh":"在大家問之前先說，是 Fred 的主意。","likes":45,"replies":[{"t":"And you helped?","z":"然後你幫忙了？","r":"I'm offended you'd even ask.","rz":"妳居然還問，我很受傷。"}]},{"id":"ig-life-eddie-1","author":"Eddie","loc":"English Island","time":"Today","img":"./assets/rooms/friends/eddie-dining.webp","caption":"Home for once.","zh":"難得在家。","likes":48,"replies":[{"t":"Enjoy the peace while it lasts.","z":"趁清靜還在好好享受。","r":"That's rather the plan.","rz":"我正有此意。"}]},{"id":"ig-life-riven-1","author":"Riven","loc":"English Island","time":"Today","img":"./assets/rooms/friends/riven-living.webp","caption":"The harbour looks different when it's quiet.","zh":"港口安靜下來時看起來不太一樣。","likes":51,"replies":[{"t":"Lovely view.","z":"風景真美。","r":"It is. Worth the walk.","rz":"的確。值得走一趟。"}]}]);
 export const THREADS_POSTS = [
   {
     id: 'th-1', platform: 'threads', author: 'Freddy', time: '12m',
@@ -192,6 +195,7 @@ export const THREADS_POSTS = [
   }
 ];
 
+THREADS_POSTS.push(...[{"id":"social-life-0","platform":"threads","author":"Fred","time":"Today","text":"George has asked me to make a public statement. I regret absolutely nothing.","zh":"George 要我公開聲明。我完全不後悔。","note":"regret nothing = 毫不後悔","likes":7,"replies":[{"t":"Fair enough. 😂","z":"有道理。"}]},{"id":"social-life-1","platform":"threads","author":"George","time":"Today","text":"For legal reasons, I was not in the room.","zh":"出於法律因素，我當時不在房間。","note":"for legal reasons = 出於法律原因","likes":9,"replies":[{"t":"Fair enough. 😂","z":"有道理。"}]},{"id":"social-life-2","platform":"threads","author":"Ron","time":"Today","text":"Why is everyone suddenly an expert on my breakfast?","zh":"為什麼大家突然都成了我的早餐專家？","note":"an expert on = 某事的專家","likes":11,"replies":[{"t":"Fair enough. 😂","z":"有道理。"}]},{"id":"social-life-3","platform":"threads","author":"Pansy","time":"Today","text":"Some of you have never learnt when to stop talking. Fascinating.","zh":"有些人從來沒學會什麼時候該閉嘴。真有趣。","note":"fascinating = 迷人的；此處反諷","likes":13,"replies":[{"t":"Fair enough. 😂","z":"有道理。"}]},{"id":"social-life-4","platform":"threads","author":"Harry","time":"Today","text":"One day we'll manage a film night without an argument over the snacks.","zh":"總有一天電影夜不會因為零食吵架。","note":"manage to = 設法做到","likes":15,"replies":[{"t":"Fair enough. 😂","z":"有道理。"}]},{"id":"social-life-5","platform":"threads","author":"Percy","time":"Today","text":"ok but who decided that breakfast has to stop at 11","zh":"好啦但到底誰規定早餐只能到十一點","note":"who decided = 誰規定","likes":17,"replies":[{"t":"Fair enough. 😂","z":"有道理。"}]},{"id":"social-life-6","platform":"threads","author":"Cassian","time":"Today","text":"Theo has read my message and chosen peace. By which I mean he hasn't replied.","zh":"Theo 已讀後選擇和平。意思是他沒回。","note":"by which I mean = 我的意思是","likes":19,"replies":[{"t":"Fair enough. 😂","z":"有道理。"}]},{"id":"social-life-7","platform":"x","author":"Annabeth","time":"Today","text":"A shortcut is not a shortcut if it takes twice as long.","zh":"如果花兩倍時間，那就不是捷徑。","note":"twice as long = 兩倍時間","likes":21,"replies":[{"t":"Fair enough.","z":"有道理。"}]},{"id":"social-life-8","platform":"x","author":"Theodore","time":"Today","text":"Silence remains vastly underrated.","zh":"安靜依然被嚴重低估。","note":"underrated = 被低估的","likes":23,"replies":[{"t":"Fair enough.","z":"有道理。"}]},{"id":"social-life-9","platform":"x","author":"Clarisse","time":"Today","text":"Practice at eight. Don't be late.","zh":"八點練習。別遲到。","note":"practice = 練習","likes":25,"replies":[{"t":"Fair enough.","z":"有道理。"}]},{"id":"social-life-10","platform":"x","author":"Jason","time":"Today","text":"Clear skies today. Good day to get outside.","zh":"今天晴空萬里。適合出門。","note":"get outside = 到戶外","likes":27,"replies":[{"t":"Fair enough.","z":"有道理。"}]},{"id":"social-life-11","platform":"x","author":"Susie","time":"Today","text":"If it's not in writing, don't count on it.","zh":"沒有白紙黑字就別指望。","note":"count on = 指望","likes":29,"replies":[{"t":"Fair enough.","z":"有道理。"}]},{"id":"social-life-12","platform":"x","author":"Eddie","time":"Today","text":"Turning my phone off for an hour. That is not an invitation to create a crisis.","zh":"手機關一小時。這不是邀請你們製造危機。","note":"invitation = 邀請","likes":31,"replies":[{"t":"Fair enough.","z":"有道理。"}]},{"id":"social-life-13","platform":"x","author":"Lucian","time":"Today","text":"Not everything needs an audience.","zh":"不是所有事情都需要觀眾。","note":"audience = 觀眾","likes":33,"replies":[{"t":"Fair enough.","z":"有道理。"}]}]);
 export const GMAIL_INBOX = [
   {
     id: 'mail-eddie', from: 'Eddie Horniman <eddie@halstead-estate.co.uk>', sender: 'Eddie', time: '09:15',
@@ -325,7 +329,7 @@ const CALL_GREETINGS = {
 };
 
 function statusBar(s, clockText, activeTrack) {
-  const pillText = activeTrack ? ('♪ ' + activeTrack.title.slice(0, 18) + (activeTrack.title.length > 18 ? '…' : '')) : 'Chloe · iPhone 16';
+  const pillText = activeTrack ? 'English Island' : 'Chloe · iPhone 16';
   return `<div class="iphone16-status">
     <span class="iphone16-time">${esc(clockText(s.minute))}</span>
     <span class="iphone16-island" title="Dynamic Island"><span class="iphone16-island-cam"></span><span class="iphone16-island-txt">${esc(pillText)}</span></span>
@@ -341,11 +345,24 @@ function appTopBar(title, subtitle = '', extra = '') {
   </div>`;
 }
 
+const iconPaths={
+ ig:'<rect x="4" y="4" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="16" r="5.8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="23.5" cy="8.8" r="1.8" fill="currentColor"/>',
+ threads:'<path d="M25 12c-1-6-4.6-9-9.4-9C8.7 3 5 8.2 5 16s4.1 13 11.1 13c6.5 0 10-3.8 10-8.2 0-4.9-4.1-7.8-10-7.8-4.1 0-6.2 2.1-6.2 4.7 0 2.7 2.3 4.6 5.4 4.6 4.8 0 6.9-4.8 6.1-10.3-.6-3.7-2.6-5.6-5.7-5.6-2.5 0-4.2 1-5.4 2.9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ x:'<path fill="currentColor" d="M5 4h6.4l6.2 8.3L24.8 4H28L19.1 14.2 29 28h-6.4l-7-9.7L7.1 28H3.8l10.3-11.8L5 4Zm4.7 2.4 14 19.2h2.6L12.2 6.4H9.7Z"/>',
+ msg:'<path fill="currentColor" d="M16 5C8.3 5 3 9.5 3 15.1c0 3.1 1.7 5.8 4.5 7.6L6 28l6.1-3.6c1.3.3 2.6.4 3.9.4 7.7 0 13-4.1 13-9.7S23.7 5 16 5Z"/>',
+ phone:'<path fill="currentColor" d="M8 3c-2 0-4 2-4 5 0 9 11 20 20 20 3 0 5-2 5-4l-6-4-3 3c-4-2-9-7-11-11l3-3-4-6Z"/>',
+ yt:'<rect x="2" y="6" width="28" height="20" rx="6" fill="currentColor"/><path d="m13 11 9 5-9 5Z" fill="#ff0033"/>',
+ camera:'<rect x="3" y="8" width="26" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m10 8 2-4h8l2 4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="16" cy="17.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.5"/>',
+ music:'<path fill="currentColor" d="M13 6 27 3v19a5 5 0 1 1-3-4.6V10l-8 2v13a5 5 0 1 1-3-4.6Z"/>',
+ gmail:'<path d="M3 26V7l13 10L29 7v19" stroke="#4285f4" stroke-width="5" fill="none"/><path d="M3 7l13 10L29 7" stroke="#ea4335" stroke-width="5" stroke-linejoin="round" fill="none"/><path d="M29 12v14" stroke="#34a853" stroke-width="5"/><path d="M3 12v14" stroke="#4285f4" stroke-width="5"/>'
+};
+const appGlyph=(cls,fallback)=>iconPaths[cls]?'<svg viewBox="0 0 32 32" aria-hidden="true" class="ip-vector-icon">'+iconPaths[cls]+'</svg>':fallback;
 function renderHomeScreen(ctx) {
   const { s, unreadMsg, unreadMail, activeTrack } = ctx;
   const apps = [
-    { id: 'ig', label: 'Instagram', glyph: '📸', cls: 'ig', badge: 23 },
-    { id: 'threads', label: 'Threads · X', glyph: '𝕏', cls: 'threads', badge: 0 },
+    { id: 'ig', label: 'Instagram', glyph: '', cls: 'ig', badge: 0 },
+    { id: 'threads', label: 'Threads', glyph: '', cls: 'threads', badge: 0 },
+    { id: 'x', label: 'X', glyph: '', cls: 'x', badge: 0 },
     { id: 'netflix', label: 'Netflix', glyph: 'N', cls: 'netflix', badge: 4 },
     { id: 'youtube', label: 'YouTube', glyph: '▶', cls: 'yt', badge: 0 },
     { id: 'gmail', label: 'Gmail', glyph: 'M', cls: 'gmail', badge: unreadMail },
@@ -362,22 +379,22 @@ function renderHomeScreen(ctx) {
     <div class="ip-widget-clock">
       <div class="ip-widget-date">${esc(dateLabel)}</div>
       <div class="ip-widget-bigtime">${esc(ctx.clockText(s.minute))}</div>
-      <div class="ip-widget-sub">🎧 正在播放：${esc(activeTrack.title)} · 點下方圖示開啟 App</div>
+      <div class="ip-widget-sub">音樂選曲：${esc(activeTrack.title)} · 點圖示開啟 App</div>
     </div>
     <div class="ip-app-grid">
       ${apps.map(a => {
         const attr = a.id === 'calendar' ? 'data-island-mode="calendar"' : a.id === 'homes' ? 'data-island-mode="homes"' : `data-phone-app="${a.id}"`;
         return `<button type="button" class="ip-app-tile" ${attr}>
-          <span class="ip-app-icon ip-ic-${a.cls}">${a.glyph}${a.badge ? `<span class="ip-badge">${a.badge}</span>` : ''}</span>
+          <span class="ip-app-icon ip-ic-${a.cls}">${appGlyph(a.cls,a.glyph)}${a.badge ? `<span class="ip-badge">${a.badge}</span>` : ''}</span>
           <span class="ip-app-label">${esc(a.label)}</span>
         </button>`;
       }).join('')}
     </div>
     <div class="ip-dock">
-      <button type="button" class="ip-app-tile" data-phone-app="phone" aria-label="電話"><span class="ip-app-icon ip-ic-phone">📞</span></button>
-      <button type="button" class="ip-app-tile" data-phone-app="messages" aria-label="訊息"><span class="ip-app-icon ip-ic-msg">💬${unreadMsg ? `<span class="ip-badge">${unreadMsg}</span>` : ''}</span></button>
-      <button type="button" class="ip-app-tile" data-phone-app="ig" aria-label="Instagram"><span class="ip-app-icon ip-ic-ig">📸</span></button>
-      <button type="button" class="ip-app-tile" data-phone-app="music" aria-label="音樂"><span class="ip-app-icon ip-ic-music">♫</span></button>
+      <button type="button" class="ip-app-tile" data-phone-app="phone" aria-label="電話"><span class="ip-app-icon ip-ic-phone">${appGlyph("phone","")}</span></button>
+      <button type="button" class="ip-app-tile" data-phone-app="messages" aria-label="訊息"><span class="ip-app-icon ip-ic-msg">${appGlyph("msg","")}${unreadMsg ? `<span class="ip-badge">${unreadMsg}</span>` : ''}</span></button>
+      <button type="button" class="ip-app-tile" data-phone-app="ig" aria-label="Instagram"><span class="ip-app-icon ip-ic-ig">${appGlyph("ig","")}</span></button>
+      <button type="button" class="ip-app-tile" data-phone-app="music" aria-label="音樂"><span class="ip-app-icon ip-ic-music">${appGlyph("music","")}</span></button>
     </div>
   </div>`;
 }
@@ -390,7 +407,7 @@ function renderInstagram(ctx) {
 
   const tabs = `<div class="ip-segbar">
     <button type="button" class="ip-seg ${sub === 'feed' || storyName ? 'active' : ''}" data-phone-app="ig" data-phone-sub="feed">動態牆</button>
-    <button type="button" class="ip-seg ${sub === 'people' ? 'active' : ''}" data-phone-app="ig" data-phone-sub="people">23 位好友</button>
+    <button type="button" class="ip-seg ${sub === 'people' ? 'active' : ''}" data-phone-app="ig" data-phone-sub="people">好友</button>
     <button type="button" class="ip-seg" data-phone-app="messages" data-island-chat="contacts">IG 私訊 / DM</button>
   </div>`;
 
@@ -421,7 +438,7 @@ function renderInstagram(ctx) {
       ${translation(prof.storyZh, s.lang)}
       <p class="small muted mb-0">Bio：${esc(prof.bio)} · ${esc(prof.followers)} followers</p>
       <div class="row mt-sm" style="gap:6px">
-        <button type="button" class="btn sm" data-speak="${esc(prof.story)}" data-speak-accent="${accent}">🔊 聽限動朗讀</button>
+        <button type="button" class="btn sm" data-speak="${esc(prof.story)}" data-speak-accent="${accent}">語音示範</button>
         <button type="button" class="btn sm primary" data-phone-app="messages" data-island-chat="contact:${esc(storyName)}">💬 傳 IG 私訊</button>
         ${hasHome ? `<button type="button" class="btn sm" data-island-action="friend-request-visit" data-island-value="${esc(storyName)}">🚪 去他家</button>` : ''}
       </div>
@@ -432,7 +449,7 @@ function renderInstagram(ctx) {
     return `${appTopBar('Instagram', '全島 23 位聯絡人 IG 帳號')}
       ${tabs}
       <div class="ip-body">
-        <p class="small muted">英美朋友最常用 IG 聯絡與看限動！點任一位好友就能看限動、傳私訊或約去他家作客。</p>
+        <p class="small muted">點選朋友的頭像看限動、個人資料或私訊。</p>
         <div class="ip-ig-people">
           ${allNames.map(n => {
             const prof = IG_PROFILES[n] || { handle: n.toLowerCase(), bio: '', followers: '1k' };
@@ -477,7 +494,7 @@ function renderInstagram(ctx) {
         <div class="mt-sm"><strong>@${esc(prof.handle)}</strong> ${esc(picked.r)}</div>
         ${translation(picked.rz, s.lang, '查看回覆中文')}
       </div>` : `<div class="ip-ig-reply-box">
-        <small class="muted">選一句英文留言（+1 角色互動）：</small>
+        <small class="muted">留言</small>
         ${post.replies.map((r, i) => `<button type="button" class="ip-reply-chip" data-island-action="ig-reply" data-island-value="${esc(post.id)}|${i}">${esc(r.t)}</button>`).join('')}
       </div>`}
     </article>`;
@@ -494,13 +511,10 @@ function renderInstagram(ctx) {
 
 function renderThreadsX(ctx) {
   const { s, ui, P, avatar, translation } = ctx;
-  const tab = ui.phoneSub === 'x' ? 'x' : 'threads';
+  const tab = ui.phoneApp === 'x' ? 'x' : 'threads';
   const posts = THREADS_POSTS.filter(p => p.platform === tab);
-  return `${appTopBar(tab === 'threads' ? 'Threads（脆）' : 'X（Twitter）', '英美日常吐槽＆口語小抄')}
-    <div class="ip-segbar">
-      <button type="button" class="ip-seg ${tab === 'threads' ? 'active' : ''}" data-phone-app="threads" data-phone-sub="threads">🌀 Threads（脆）</button>
-      <button type="button" class="ip-seg ${tab === 'x' ? 'active' : ''}" data-phone-app="threads" data-phone-sub="x">𝕏 X 動態</button>
-    </div>
+  return `${appTopBar(tab === 'threads' ? 'Threads' : 'X', tab === 'threads' ? '為你推薦 · 朋友日常' : 'Following · 島嶼動態')}
+    <div class="ip-social-head"><span>${tab==='threads'?'For you':'Following'}</span><small>English Island · 模擬社群</small></div>
     <div class="ip-body">
       ${posts.map(p => {
         const prof = IG_PROFILES[p.author] || { handle: p.author.toLowerCase() };
@@ -514,10 +528,10 @@ function renderThreadsX(ctx) {
           </div>
           <p class="ip-thread-text">${esc(p.text)}</p>
           ${translation(p.zh, s.lang)}
-          <div class="ip-vocab-tip">💡 道地語感：${esc(p.note)}</div>
+          <details class="ip-social-learn"><summary>語感筆記</summary><div class="ip-vocab-tip">${esc(p.note)}</div></details>
           <div class="row mt-sm" style="gap:8px">
             <button type="button" class="ip-icon-act ${liked ? 'liked' : ''}" data-island-action="thread-like" data-island-value="${esc(p.id)}">${liked ? '♥' : '♡'} ${p.likes + (liked ? 1 : 0)}</button>
-            <span class="small muted">${replyIdx !== null ? '✓ 已回覆 (+1 互動)' : '挑一句英文回應：'}</span>
+            <span class="small muted">${replyIdx !== null ? '已回覆' : '回覆'}</span>
           </div>
           ${replyIdx !== null
             ? `<div class="ip-ig-comment"><strong>@chloe.windsor</strong> ${esc(p.replies[replyIdx].t)}${translation(p.replies[replyIdx].z, s.lang, '中文')}</div>`
@@ -568,16 +582,16 @@ function renderPhoneDialer(ctx) {
         <div class="ip-call-quote">“${esc(g.en)}”</div>
         ${translation(g.zh, s.lang)}
         <div class="row mt-md" style="justify-content:center;gap:8px">
-          <button type="button" class="btn primary sm" data-speak="${esc(g.en)}" data-speak-accent="${accent}">🔊 聽對方說這句</button>
+          <button type="button" class="btn primary sm" data-speak="${esc(g.en)}" data-speak-accent="${accent}">播放語音示範</button>
           <button type="button" class="btn sm" data-act="openPronunciation" data-shadow-text="${esc(g.en)}" data-shadow-zh="${esc(g.zh)}" data-shadow-accent="${accent}" data-shadow-title="${esc(calling + ' 電話口說練習')}">🎙 跟讀錄音</button>
           ${RESIDENCES[calling] ? `<button type="button" class="btn sm" data-island-action="friend-request-visit" data-island-value="${esc(calling)}">🚪 去他家</button>` : ''}
         </div>
         <button type="button" class="ip-hangup-btn" data-phone-app="phone" data-phone-sub="">📵 結束通話</button>
       </div>`;
   }
-  return `${appTopBar('電話 Phone', '全島 23 位聯絡人直撥練聽力')}
+  return `${appTopBar('電話 Phone', '聯絡人 · 模擬通話')}
     <div class="ip-body">
-      <p class="small muted">點「📞 撥打」就能聽各位朋友用專屬英式／美式口音跟你打招呼，還能直接送到短篇劇場跟讀！</p>
+      <p class="small muted">點選聯絡人開始模擬通話。語音示範不代表角色的真人聲音。</p>
       <div class="ip-contact-list">
         ${Object.keys(P).map(n => `<div class="ip-contact-row">
           <div class="row" style="gap:8px;align-items:center">${avatar(n)}<div><strong>${esc(P[n].zh)} · ${esc(n)}</strong><div class="small muted">${esc(P[n].accent)} · @${esc(IG_PROFILES[n]?.handle || n.toLowerCase())}</div></div></div>
@@ -783,7 +797,7 @@ export function renderIPhone16(ctx) {
 
   let screen = '';
   if (app === 'ig') screen = renderInstagram(fullCtx);
-  else if (app === 'threads') screen = renderThreadsX(fullCtx);
+  else if (app === 'threads' || app === 'x') screen = renderThreadsX(fullCtx);
   else if (app === 'messages') screen = renderMessagesApp(fullCtx);
   else if (app === 'phone') screen = renderPhoneDialer(fullCtx);
   else if (app === 'gmail') screen = renderGmail(fullCtx);
@@ -796,7 +810,7 @@ export function renderIPhone16(ctx) {
 
   const quickBar = `<div class="iphone16-quickstrip">
     <span class="small muted">📱 Chloe 的 iPhone 16 · 快速切換：</span>
-    ${[['home','🏠 主畫面'],['ig','📸 IG (23人)'],['threads','🌀 脆 / X'],['netflix','🎬 Netflix'],['music','♫ 音樂 (5首)'],['messages','💬 訊息'+(unreadMsg?' ('+unreadMsg+')':'')],['gmail','✉ Gmail'+(unreadMail?' ('+unreadMail+')':'')],['phone','📞 電話'],['maps','🗺 地圖'],['camera','📷 相機']].map(([id,lbl])=>
+    ${[['home','🏠 主畫面'],['ig','Instagram'],['threads','Threads 脆'],['x','X'],['netflix','🎬 Netflix'],['music','♫ 音樂 (5首)'],['messages','💬 訊息'+(unreadMsg?' ('+unreadMsg+')':'')],['gmail','✉ Gmail'+(unreadMail?' ('+unreadMail+')':'')],['phone','📞 電話'],['maps','🗺 地圖'],['camera','📷 相機']].map(([id,lbl])=>
       `<button type="button" class="btn sm ${app===id?'primary':''}" data-phone-app="${id}">${lbl}</button>`
     ).join('')}
   </div>`;
