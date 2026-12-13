@@ -49,51 +49,9 @@ function init(){
 }
 function show(){init();if($('humanPlayerAccent'))$('humanPlayerAccent').value=getAccent();const d=$('humanAudioDialog');if(d&&!d.open)d.showModal()}
 function cleanMedia(){if(!player)return;player.pause();player.removeAttribute('src');player.load();if(blobURL){URL.revokeObjectURL(blobURL);blobURL=''}}
-let ttsTimer=null;
-function stopTTS(){if(ttsTimer){clearTimeout(ttsTimer);ttsTimer=null;}try{if(typeof window!=='undefined'&&'speechSynthesis'in window)window.speechSynthesis.cancel();}catch{}}
-function pickVoice(lang){
- try{
-  const voices=window.speechSynthesis?.getVoices?.()||[];
-  const target=lang==='en-US'?'en-us':'en-gb';
-  return voices.find(v=>v.lang?.toLowerCase()===target&&/natural|neural|daniel|serena|samantha|kate|oliver|google/i.test(v.name))
-   ||voices.find(v=>v.lang?.toLowerCase()===target)
-   ||voices.find(v=>v.lang?.toLowerCase().startsWith(target.slice(0,5)))
-   ||voices.find(v=>v.lang?.toLowerCase().startsWith('en'))
-   ||null;
- }catch{return null;}
-}
-function speakWithTTS(text,{accent='en-GB',rate=1,onStarted=null}={}){
- const clean=String(text||'').trim();
- if(!clean)return Promise.resolve({ok:false,error:'沒有可播放文字。'});
- if(typeof window==='undefined'||!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
-  return Promise.resolve({ok:false,error:'此瀏覽器不支援語音朗讀，請匯入真人音檔。'});
- }
- const ticket=++serial;stopTTS();cleanMedia();
- const d=$('humanAudioDialog');if(d?.open)d.close();
- const langs=accent==='compare'?['en-GB','en-US']:[accent==='en-US'?'en-US':'en-GB'];
- const safeRate=Math.max(0.5,Math.min(1.5,Number(rate)||1));
- let started=false;
- const fireStart=()=>{if(!started&&ticket===serial){started=true;if(ttsTimer){clearTimeout(ttsTimer);ttsTimer=null;}if(onStarted){try{onStarted();}catch{}}}};
- try{
-  const synth=window.speechSynthesis;
-  langs.forEach((lang,idx)=>{
-   const u=new SpeechSynthesisUtterance(clean);
-   u.lang=lang;u.rate=safeRate;
-   const voice=pickVoice(lang);if(voice)u.voice=voice;
-   if(idx===0){
-    u.onstart=fireStart;
-    u.onerror=()=>{if(ticket===serial)fireStart();};
-   }
-   synth.speak(u);
-  });
-  ttsTimer=setTimeout(fireStart,300);
-  return Promise.resolve({ok:true,mode:'tts'});
- }catch{
-  return Promise.resolve({ok:false,error:'瀏覽器語音播放失敗，請重試。'});
- }
-}
+function stopTTS(){try{if(typeof window!=='undefined'&&'speechSynthesis'in window)window.speechSynthesis.cancel();}catch{}}
 export function stopSpeaking(){serial++;creditStart=null;stopTTS();cleanMedia();current=null;queue=[];ab=[null,null];if($('humanAudioStatus'))$('humanAudioStatus').textContent='已停止。'}
-export function isSpeechSupported(){return typeof Audio!=='undefined'||(typeof window!=='undefined'&&'speechSynthesis'in window)}
+export function isSpeechSupported(){return typeof Audio!=='undefined'}
 function update(){
  if(!current)return;
  $('humanAudioMetadata').hidden=false;
@@ -132,8 +90,7 @@ async function playIndex(i,original=false){
      player.pause();
    }finally{clearTimeout(timer);}
  }
- const error='真人音檔來源暫時無法載入，已改用瀏覽器語音播放。';notify(error);
- return speakWithTTS(current.transcript||current.text,{accent:getAccent(),rate:Number($('humanAudioRate')?.value)||1,onStarted:creditPlayback});
+ const error='真人音檔來源暫時無法載入；未播放，不計入聽力紀錄。';creditStart=null;notify(error);return {ok:false,error};
 }
 function setQueue(items,{rate=1,hidden=false}={}){
  show();queue=[...items];blind=hidden;index=0;ab=[null,null];loop=false;
@@ -145,11 +102,10 @@ export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=
  const preferred=(forceAccent&&modes.includes(accent))?accent:getAccent();
  const result=matchAudio(text,{accent:preferred,rate,sense,pos,kind});lastRequest={text:String(text||''),hidden};
  if(result.items.length){creditStart=onStarted;return setQueue(result.items,{rate,hidden});}
- // Automatic Web Speech TTS fallback when no human recording exists — never pop an empty 0:00/0:00 player.
- return speakWithTTS(text,{accent:preferred,rate,onStarted});
+ stopSpeaking();return {ok:false,error:'尚無符合此詞句與口音的真人錄音。可匯入錄音或改用已有錄音的教材。'};
 }
 export async function playHumanId(id,hidden=false,onStarted=null){creditStart=onStarted;const x=allAudio().find(a=>a.id===id);if(x)lastRequest={text:x.transcript||x.text,hidden};return x?setQueue([x],{hidden}):{ok:false,error:'找不到錄音'};}
-export async function playPronComparison(text,blob,{rate=1}={}){const r=matchAudio(text,{accent:getAccent()});if(!r.items.length)return {ok:false,error:'此段落目前使用瀏覽器語音示範（無對應公開真人錄音）；請直接按上方播放示範再回放自己的錄音。'};if(!(blob instanceof Blob)||!blob.size)return {ok:false,error:'先錄製自己的聲音'};creditStart=null;lastRequest=null;return setQueue([...r.items,{id:'self-current',text,kind:'personal',accent:'unknown',speaker:'本人',credit:'本機錄音',license:'私人練習',status:'user-attested',blob}],{rate});}
+export async function playPronComparison(text,blob,{rate=1}={}){const r=matchAudio(text,{accent:getAccent()});if(!r.items.length)return {ok:false,error:'此段落尚無對應真人錄音，請匯入錄音或選擇已有真人示範的段落。'};if(!(blob instanceof Blob)||!blob.size)return {ok:false,error:'先錄製自己的聲音'};creditStart=null;lastRequest=null;return setQueue([...r.items,{id:'self-current',text,kind:'personal',accent:'unknown',speaker:'本人',credit:'本機錄音',license:'私人練習',status:'user-attested',blob}],{rate});}
 export function audioCoverage(words=[]){
  const publicItems=HUMAN_AUDIO,groups=new Map();for(const x of publicItems.filter(x=>x.kind==='word'||x.kind==='phrase')){const k=norm(x.text);if(!groups.has(k))groups.set(k,new Set());groups.get(k).add(x.accent)}
  const target=new Set(words.map(w=>norm(w.word||w)).filter(Boolean));
@@ -173,7 +129,7 @@ export function renderHumanLibrary(words=[]){
  const nw=HUMAN_AUDIO.find(x=>x.id==='northwind-gb');
  const rows=HUMAN_AUDIO.map(x=>'<article class="human-row"><div><strong>'+esc(x.text)+'</strong><small>'+(x.accent==='en-GB'?'🇬🇧 英式':'🇺🇸 美式')+' · '+esc(x.speaker)+' · '+esc(x.license)+'</small><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener">原始來源與授權</a></div><div class="row" style="gap:6px">'+btn('data-human-id="'+x.id+'"','▶ 播放真人','sm')+btn('data-act="openPronunciation" data-shadow-text="'+esc(x.transcript||x.text)+'" data-shadow-accent="'+esc(x.accent)+'" data-shadow-human="'+esc(x.id)+'"','🎙 跟讀','sm')+'</div></article>').join('');
  return renderActingLabSection()
-  +'<section class="card"><h1>真人原聲庫（共 '+c.total+' 檔真人錄音）</h1><p>已收錄 <strong>'+c.total+' 檔</strong>來自 Wikimedia Commons 的合法真人原聲（🇬🇧 英式 <strong>'+c.gb+' 檔</strong>、🇺🇸 美式 <strong>'+c.us+' 檔</strong>，其中 <strong>'+c.both+' 組</strong>同時有英美雙口音可對比；個人匯入 '+c.local+' 檔）。托福練習會自動切換美式口音，英式俱樂部與雅思使用英式口音；尚未收錄真人檔的詞句會自動用對應口音的瀏覽器語音朗讀，絕不將合成音標示為真人。</p><label>全站預設口音 <select id="humanAccent" class="field">'+accentOptions()+'</select></label><div class="row mt-sm">'+btn('data-human-playlist="all"','▶ 真人原聲連播')+btn('data-human-playlist="compare"','🇬🇧🇺🇸 英美交替對比')+btn('data-human-import','＋匯入私人真人音檔')+'</div>'
+  +'<section class="card"><h1>真人原聲庫（共 '+c.total+' 檔真人錄音）</h1><p>已收錄 <strong>'+c.total+' 檔</strong>來自 Wikimedia Commons 的合法真人原聲（🇬🇧 英式 <strong>'+c.gb+' 檔</strong>、🇺🇸 美式 <strong>'+c.us+' 檔</strong>，其中 <strong>'+c.both+' 組</strong>同時有英美雙口音可對比；個人匯入 '+c.local+' 檔）。托福練習會自動切換美式口音，英式俱樂部與雅思使用英式口音；尚未收錄真人檔的詞句會明確提示缺少錄音，不使用合成音替代。</p><label>全站預設口音 <select id="humanAccent" class="field">'+accentOptions()+'</select></label><div class="row mt-sm">'+btn('data-human-playlist="all"','▶ 真人原聲連播')+btn('data-human-playlist="compare"','🇬🇧🇺🇸 英美交替對比')+btn('data-human-import','＋匯入私人真人音檔')+'</div>'
   +(nw?'<div class="skill-document mt-md"><div class="row between"><div><div class="eyebrow">REAL RP HUMAN AUDIO · 36 SEC</div><h2 style="margin:0">The North Wind and the Sun · 英式真人原聲逐字稿</h2></div><span class="tag ok">🎙 真人 RP 錄音</span></div><blockquote class="acting-transcript-box mt-sm">'+esc(nw.transcript)+'</blockquote><p class="small muted">'+esc(nw.transcriptNote||'')+'</p><div class="row mt-sm">'+btn('data-human-id="northwind-gb"','▶ 播放真人原聲','primary')+btn('data-act="openPronunciation" data-acting-id="acting-northwind"','🎙 照稿跟讀與匯出 AI 評分','primary')+btn('data-human-lesson="northwind"','盲聽理解小測驗')+'</div></div>':'')
   +'<details class="mt-md"><summary>展開全部 '+c.total+' 檔公開真人錄音清單（每條皆可播放或直接跟讀錄音）</summary>'+rows+'</details><h2>私人音檔（僅本機）</h2>'+(local.length?local.map(x=>'<article class="human-row"><div><strong>'+esc(x.text)+'</strong><small>'+esc(x.accent+' · '+x.speaker+' · '+x.license+' · '+x.status)+'</small></div>'+btn('data-human-id="'+x.id+'"','播放','sm')+btn('data-human-export="'+x.id+'"','匯出','sm')+btn('data-human-delete="'+x.id+'"','刪除','sm')+'</article>').join(''):'<p class="small muted">尚未匯入私人音檔。</p>')+'<p class="small mt-sm"><a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">Cambridge Dictionary 站外發音查詢 ↗</a> · <a href="./audio-test.html" target="_blank" rel="noopener">播放器測試頁 ↗</a></p></section>';
 }
