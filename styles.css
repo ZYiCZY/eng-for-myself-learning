@@ -1982,3 +1982,34 @@ html,body{height:auto;min-height:100%;overflow:visible;touch-action:auto}
   .ip-app-icon{width:50px;height:50px;font-size:22px}
   .ip-nf-grid{grid-template-columns:1fr}
 }
+
+/* Phone 8.1: distinct social apps, accessible vector icons and reading-first mobile layout */
+.ip-app-icon .ip-vector-icon{width:62%;height:62%;display:block;flex:none}
+.ip-ic-ig{background:radial-gradient(circle at 27% 100%,#ffda75 0%,#fa923b 22%,#ec4470 45%,#c82bb2 69%,#6542cf 100%)}
+.ip-ic-threads,.ip-ic-x{background:#101010;color:white}
+.ip-ic-gmail{background:#fff;color:#4285f4}
+.ip-ic-yt{background:#ff0033;color:white}
+.ip-social-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.ip-social-head small{font-weight:400;color:var(--muted);font-size:11px}
+.ip-theme-threads .ip-thread-card,.ip-theme-x .ip-thread-card{border-width:0 0 1px;border-radius:0;box-shadow:none;padding:14px 4px;margin:0;background:transparent}
+.ip-theme-x .ip-social-head{border-bottom:2px solid #1d9bf0}
+.ip-social-learn{font-size:12px;margin-top:6px;color:var(--muted)}
+.ip-social-learn summary{cursor:pointer}
+.ip-profile-top{display:flex;align-items:center;gap:14px;padding:12px 0;min-width:0}
+.ip-profile-top .island-avatar{width:68px;height:68px;flex:0 0 68px;border-radius:50%;overflow:hidden}
+.ip-profile-top p{margin:5px 0;font-size:13px;overflow-wrap:anywhere}
+.ip-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:14px}
+.ip-profile-grid button{padding:0;border:0;background:var(--surface-alt);aspect-ratio:1;overflow:hidden;cursor:pointer}
+.ip-profile-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.iphone16-viewport,.iphone16-viewport .ip-body,.iphone16-viewport .card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.iphone16-viewport .island-group-line{display:flex;align-items:flex-end;gap:7px;margin:8px 0}
+.iphone16-viewport .island-group-line:has(.island-bubble.self){flex-direction:row-reverse}
+.iphone16-viewport .island-group-line .island-bubble{max-width:85%;min-width:0;border-radius:16px;padding:10px 12px;font-size:15px;line-height:1.5}
+.iphone16-viewport .island-bubble.self{background:#1677e9;color:white}
+.iphone16-viewport .island-bubble.self details,.iphone16-viewport .island-bubble.self .island-zh{color:inherit}
+.iphone16-viewport .island-group-line .island-avatar{flex:none}
+.iphone16-viewport .island-option .btn,.iphone16-viewport .ip-reply-chip{white-space:normal;text-align:left;line-height:1.4;min-height:38px;max-width:100%}
+.ip-ig-photo{object-fit:cover}
+.ip-ig-post,.ip-thread-card,.ip-mail-meta{min-width:0}
+.iphone16-quickstrip{flex-wrap:wrap}
+@media(max-width:520px){.iphone16-stage,.iphone16-bezel{max-width:100%;min-width:0;box-sizing:border-box}.ip-app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px}.ip-app-label{font-size:10px}.ip-body{padding-left:10px;padding-right:10px}.ip-ig-post-head .ip-ig-author{min-width:0}.ip-ig-author span{min-width:0;overflow-wrap:anywhere}.ip-profile-top .island-avatar{width:54px;height:54px;flex-basis:54px}}
