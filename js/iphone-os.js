@@ -348,6 +348,9 @@ function appTopBar(title, subtitle = '', extra = '') {
 }
 
 const iconPaths={
+ settings:'<path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="16" cy="16" r="3" fill="currentColor"/>',
+ notifications:'<path d="M7 22h18l-3-4v-6a6 6 0 0 0-12 0v6zM13 25a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ photos:'<g opacity=".88"><ellipse cx="16" cy="9" rx="4" ry="8" fill="#f6cb46"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#ef6c48" transform="rotate(45 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#ed6699" transform="rotate(90 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#a976d0" transform="rotate(135 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#6d91df" transform="rotate(180 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#62b7c9" transform="rotate(225 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#71bd70" transform="rotate(270 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#a3ce58" transform="rotate(315 16 16)"/></g>',
  ig:'<rect x="4" y="4" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="16" r="5.8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="23.5" cy="8.8" r="1.8" fill="currentColor"/>',
  threads:'<path d="M25 12c-1-6-4.6-9-9.4-9C8.7 3 5 8.2 5 16s4.1 13 11.1 13c6.5 0 10-3.8 10-8.2 0-4.9-4.1-7.8-10-7.8-4.1 0-6.2 2.1-6.2 4.7 0 2.7 2.3 4.6 5.4 4.6 4.8 0 6.9-4.8 6.1-10.3-.6-3.7-2.6-5.6-5.7-5.6-2.5 0-4.2 1-5.4 2.9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
  x:'<path fill="currentColor" d="M5 4h6.4l6.2 8.3L24.8 4H28L19.1 14.2 29 28h-6.4l-7-9.7L7.1 28H3.8l10.3-11.8L5 4Zm4.7 2.4 14 19.2h2.6L12.2 6.4H9.7Z"/>',
@@ -477,10 +480,9 @@ function renderInstagram(ctx) {
         <div><strong>@chloe.windsor</strong> ${esc(picked.t)}</div>
         <div class="mt-sm"><strong>@${esc(prof.handle)}</strong> ${esc(picked.r)}</div>
         ${translation(picked.rz, s.lang, '查看回覆中文')}
-      </div>` : `<div class="ip-ig-reply-box">
-        <small class="muted">留言</small>
+      </div>` : `<details class="ip-social-comments"><summary>新增留言</summary><div class="ip-ig-reply-box">
         ${post.replies.map((r, i) => `<button type="button" class="ip-reply-chip" data-island-action="ig-reply" data-island-value="${esc(post.id)}|${i}">${esc(r.t)}</button>`).join('')}
-      </div>`}
+      </div></details>`}
     </article>`;
   }).join('');
 
@@ -495,8 +497,7 @@ function renderThreadsX(ctx) {
   const { s, ui, P, avatar, translation } = ctx;
   const tab = ui.phoneApp === 'x' ? 'x' : 'threads';
   const posts = THREADS_POSTS.filter(p => p.platform === tab);
-  return `${appTopBar(tab === 'threads' ? 'Threads' : 'X', tab === 'threads' ? '為你推薦 · 朋友日常' : 'Following · 島嶼動態')}
-    <div class="ip-social-head"><span>${tab==='threads'?'For you':'Following'}</span><small>English Island · 模擬社群</small></div>
+  return `<div class="ip-micro-mast"><button data-phone-home="1" aria-label="返回桌面">‹</button><span class="ip-micro-logo">${appGlyph(tab,'')}</span><small>${tab==='threads'?'Threads':'X'}</small></div><div class="ip-social-head"><span>${tab==='threads'?'For you · 日常':'Following · 正在追蹤'}</span><small>English Island</small></div>
     <div class="ip-body">
       ${posts.map(p => {
         const prof = IG_PROFILES[p.author] || { handle: p.author.toLowerCase() };
@@ -517,7 +518,7 @@ function renderThreadsX(ctx) {
           </div>
           ${replyIdx !== null
             ? `<div class="ip-ig-comment"><strong>@chloe.windsor</strong> ${esc(p.replies[replyIdx].t)}${translation(p.replies[replyIdx].z, s.lang, '中文')}</div>`
-            : `<div class="ip-ig-reply-box">${p.replies.map((r, i) => `<button type="button" class="ip-reply-chip" data-island-action="thread-reply" data-island-value="${esc(p.id)}|${i}">${esc(r.t)}</button>`).join('')}</div>`}
+            : `<details class="ip-social-comments"><summary>回覆</summary><div class="ip-ig-reply-box">${p.replies.map((r, i) => `<button type="button" class="ip-reply-chip" data-island-action="thread-reply" data-island-value="${esc(p.id)}|${i}">${esc(r.t)}</button>`).join('')}</div></details>`}
         </article>`;
       }).join('')}
     </div>`;
@@ -800,7 +801,7 @@ export function renderIPhone16(ctx) {
     <div class="iphone16-bezel">
       <div class="iphone16-screen ip-theme-${esc(app)} ip-wall-${esc(wallpaper)}"${wallStyle}>
         ${statusBar(s, clockText, activeTrack)}
-        <div class="iphone16-viewport">${screen}</div>
+        <div class="iphone16-viewport" data-phone-screen="${esc(app+":"+String(ui.phoneSub||"")+":"+String(ui.islandChat||""))}">${screen}</div>
         <div class="iphone16-homewrap">
           <button type="button" class="iphone16-homebar" data-phone-home="1" aria-label="回到 iPhone 主畫面" title="回到 iPhone 主畫面"></button>
         </div>
