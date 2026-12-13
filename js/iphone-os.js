@@ -2,7 +2,7 @@
 // 100% local-first: integrates all 23 island characters, existing Messages/Contacts/Groups,
 // Instagram, Threads & X, Phone dialer, Gmail, Netflix (Movies + TV Series), YouTube,
 // 5 legal Public Domain / CC BY-SA 4.0 MP3 Music tracks, Island Maps, and Camera & Photos.
-import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS} from './phone-social.js?v=20261213-phone82';
+import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS} from './phone-social.js?v=20261213-phone83';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-v80';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -413,7 +413,7 @@ function renderInstagram(ctx) {
   const sub = ui.phoneSub || 'feed';
   const allNames = Object.keys(P);
   const storyName = sub.startsWith('story:') ? sub.slice(6) : '';
-  const stories=liveStories(s,P,npcLocation,RESIDENCES,IG_PROFILES),story=stories.find(x=>x.id===sub.slice(8))||stories.find(x=>x.author===storyName),posts=[...ownFeed(s),...eventFeed(s,RESIDENCES)].sort((a,b)=>b.day-a.day||b.minute-a.minute).concat(IG_POSTS);
+  const live=liveStories(s,P,npcLocation,RESIDENCES,IG_PROFILES),highlights=s.phoneSocial.stories.filter(x=>s.phoneSocial.highlights[x.id]&&!s.phoneSocial.archive[x.id]),stories=[...live,...highlights.filter(x=>!live.some(y=>y.id===x.id))],story=stories.find(x=>x.id===sub.slice(8))||stories.find(x=>x.author===storyName),posts=[...ownFeed(s),...eventFeed(s,RESIDENCES)].sort((a,b)=>b.day-a.day||b.minute-a.minute).concat(IG_POSTS);
   const profile= n=>n==='Chloe'?{handle:'chloe.windsor',bio:'English Island · little things',followers:'Friends'}:IG_PROFILES[n]||{handle:n.toLowerCase(),bio:'',followers:''};
   if(sub==='dm')return renderMessagesApp(ctx);
 
@@ -422,16 +422,17 @@ function renderInstagram(ctx) {
   const tabs='<div class="ip-ig-mast"><strong>Instagram</strong><div><button data-phone-app="ig" data-phone-sub="compose" aria-label="新增">'+icon('plus')+'</button><button data-phone-app="notifications" aria-label="通知">'+icon('heart')+'</button><button data-phone-app="ig" data-phone-sub="dm" data-island-chat="contacts" aria-label="私訊">'+icon('send')+'</button></div></div>';
   const photo=(p,cls='ip-ig-photo')=>renderPhonePhoto(p,avatar,cls);
   if(sub==='compose')return appTopBar('新增貼文','Instagram')+renderComposer(ctx)+nav;
-  const storiesRow='<div class="ip-ig-stories"><button class="ip-ig-story" data-phone-app="ig" data-phone-sub="compose"><span class="ip-ig-ring own">'+avatar('Chloe')+'<i>+</i></span><small>你的限動</small></button>'+stories.map(st=>'<button class="ip-ig-story" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'" data-story-seen="'+esc(st.id)+'"><span class="ip-ig-ring '+(st.close?'close':'')+(s.phoneSocial.seen[st.id]?' seen':'')+'">'+avatar(st.author)+'</span><small>'+esc(st.author)+(st.close?' ★':'')+'</small></button>').join('')+'</div>';
+  const storiesRow='<div class="ip-ig-stories"><button class="ip-ig-story" data-phone-app="ig" data-phone-sub="compose"><span class="ip-ig-ring own">'+avatar('Chloe')+'<i>+</i></span><small>你的限動</small></button>'+live.map(st=>'<button class="ip-ig-story" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'" data-story-seen="'+esc(st.id)+'"><span class="ip-ig-ring '+(st.close?'close':'')+(s.phoneSocial.seen[st.id]?' seen':'')+'">'+avatar(st.author)+'</span><small>'+esc(st.author)+(st.close?' ★':'')+'</small></button>').join('')+'</div>';
   if(story){
     const i=stories.findIndex(x=>x.id===story.id),prev=stories[(i+stories.length-1)%stories.length],next=stories[(i+1)%stories.length];
     const go=(st,label)=>'<button class="ip-story-nav" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'" data-story-seen="'+esc(st.id)+'" aria-label="'+label+'">'+label+'</button>';
-    return '<div class="ip-fullstory '+(story.close?'close':'')+'">'+photo(story,'ip-fullstory-photo')+'<div class="ip-story-progress"><span></span></div><div class="ip-fullstory-top">'+avatar(story.author)+'<div><strong>'+esc(profile(story.author).handle)+'</strong><small>'+ (story.close?'★ Close Friends':'限時動態')+'</small></div><button data-phone-app="ig" data-phone-sub="feed" aria-label="關閉">×</button></div><div class="ip-story-arrow">'+go(prev,'‹')+go(next,'›')+'</div><div class="ip-story-text">'+esc(story.text||story.caption)+translation(story.zh,s.lang)+'</div><div class="ip-story-foot">'+(story.author==='Chloe'?'<button data-island-action="social-delete" data-island-value="'+esc(story.id)+'">刪除</button>':'<button data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:'+esc(story.author)+'">傳送訊息…</button><button class="'+(s.phoneSocial.reactions[story.id]?'liked':'')+'" data-island-action="social-react" data-island-value="'+esc(story.id)+'">'+(s.phoneSocial.reactions[story.id]?'♥':'♡')+'</button>')+'</div></div>';
+    return '<div class="ip-fullstory '+(story.close?'close':'')+'">'+photo(story,'ip-fullstory-photo')+'<div class="ip-story-progress"><span></span></div><div class="ip-fullstory-top">'+avatar(story.author)+'<div><strong>'+esc(profile(story.author).handle)+'</strong><small>'+ (story.close?'★ Close Friends':'限時動態')+'</small></div><button data-phone-app="ig" data-phone-sub="feed" aria-label="關閉">×</button></div><div class="ip-story-arrow">'+go(prev,'‹')+go(next,'›')+'</div><div class="ip-story-text">'+esc(story.text||story.caption)+translation(story.zh,s.lang)+'</div><div class="ip-story-foot">'+(story.author==='Chloe'?'<button data-island-action="social-highlight" data-island-value="'+esc(story.id)+'">'+(s.phoneSocial.highlights[story.id]?'移除精選':'加入精選')+'</button><button data-island-action="social-delete" data-island-value="'+esc(story.id)+'">刪除</button>':'<button data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:'+esc(story.author)+'">傳送訊息…</button><button class="'+(s.phoneSocial.reactions[story.id]?'liked':'')+'" data-island-action="social-react" data-island-value="'+esc(story.id)+'">'+(s.phoneSocial.reactions[story.id]?'♥':'♡')+'</button>')+'</div></div>';
   }
   if(sub.startsWith('profile:')&&(P[sub.slice(8)]||sub.slice(8)==='Chloe')){
-    const n=sub.slice(8),prof=profile(n),mine=n==='Chloe',minePosts=posts.filter(p=>p.author===n),isPrivate=mine?s.phoneSocial.settings.private:PRIVATE_ACCOUNTS.includes(n),st=stories.find(x=>x.author===n);
-    return appTopBar('@'+prof.handle,isPrivate?'私人帳號 · 已核准追蹤':'個人檔案')+'<div class="ip-body ip-profile"><div class="ip-profile-top">'+avatar(n)+'<div class="ip-profile-count"><span><strong>'+minePosts.length+'</strong>貼文</span><span><strong>'+esc(mine?'23':prof.followers)+'</strong>粉絲</span><span><strong>23</strong>追蹤中</span></div></div><strong>'+esc(n==='Chloe'?'Chloe Windsor':P[n].zh)+'</strong><p>'+esc(prof.bio)+'</p><div class="row">'+(mine?'<button class="btn" data-phone-app="settings">編輯設定</button><button class="btn primary" data-phone-app="ig" data-phone-sub="compose">新增貼文</button>':'<button class="btn" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:'+esc(n)+'">傳送訊息</button>')+(st?'<button class="btn" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'" data-story-seen="'+esc(st.id)+'">限時動態</button>':'')+'</div><div class="ip-profile-grid">'+(minePosts.map(p=>'<button data-phone-app="ig" data-phone-sub="post:'+esc(p.id)+'">'+photo(p,'ip-profile-photo')+'</button>').join('')||'<p>尚未發文</p>')+'</div></div>'+nav;
+    const n=sub.slice(8),prof=profile(n),mine=n==='Chloe',minePosts=posts.filter(p=>p.author===n||p.collabs?.includes(n)),isPrivate=mine?s.phoneSocial.settings.private:PRIVATE_ACCOUNTS.includes(n),st=stories.find(x=>x.author===n);
+    return appTopBar('@'+prof.handle,isPrivate?'私人帳號 · 已核准追蹤':'個人檔案')+'<div class="ip-body ip-profile"><div class="ip-profile-top">'+avatar(n)+'<div class="ip-profile-count"><span><strong>'+minePosts.length+'</strong>貼文</span><span><strong>'+esc(mine?'23':prof.followers)+'</strong>粉絲</span><span><strong>23</strong>追蹤中</span></div></div><strong>'+esc(n==='Chloe'?'Chloe Windsor':P[n].zh)+'</strong><p>'+esc(prof.bio)+'</p><div class="row">'+(mine?'<button class="btn" data-phone-app="settings">編輯設定</button><button class="btn" data-phone-app="ig" data-phone-sub="archive">典藏</button><button class="btn" data-phone-app="ig" data-phone-sub="saved">收藏</button><button class="btn primary" data-phone-app="ig" data-phone-sub="compose">新增貼文</button>':'<button class="btn" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:'+esc(n)+'">傳送訊息</button>')+(st?'<button class="btn" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'" data-story-seen="'+esc(st.id)+'">限時動態</button>':'')+'</div>'+(mine&&highlights.length?'<h4>精選限動</h4><div class="ip-ig-stories">'+highlights.map(st=>'<button class="ip-ig-story" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'"><span class="ip-ig-ring">'+photo(st,'ip-profile-photo')+'</span><small>回憶</small></button>').join('')+'</div>':'')+'<div class="ip-profile-grid">'+(minePosts.map(p=>'<button data-phone-app="ig" data-phone-sub="post:'+esc(p.id)+'">'+photo(p,'ip-profile-photo')+'</button>').join('')||'<p>尚未發文</p>')+'</div></div>'+nav;
   }
+  if(sub==='archive'||sub==='saved'){const list=sub==='archive'?[...ownFeed(s,true),...s.phoneSocial.stories].filter(x=>s.phoneSocial.archive[x.id]):posts.filter(x=>s.phoneSocial.saved[x.id]);return appTopBar(sub==='archive'?'典藏':'已收藏')+'<div class="ip-body">'+(list.map(p=>'<article class="ip-ig-post">'+photo(p)+'<p>'+esc(p.caption||p.text)+'</p>'+(sub==='archive'?'<button class="btn" data-island-action="social-archive" data-island-value="'+esc(p.id)+'">移回個人檔案</button>':'<button class="btn" data-phone-app="ig" data-phone-sub="post:'+esc(p.id)+'">查看貼文</button>')+'</article>').join('')||'<p>尚未有內容。</p>')+'</div>'+nav;}
   if (sub === 'people') {
     return `${appTopBar('Instagram', '全島 23 位聯絡人 IG 帳號')}
       ${tabs}
@@ -459,23 +460,24 @@ function renderInstagram(ctx) {
   }
 
   const feedHtml = posts.filter(p=>!sub.startsWith('post:')||p.id===sub.slice(5)).map(post => {
-    const prof = profile(post.author),mine=post.author==='Chloe',comments=commentsFor(post,s);
+    const prof = profile(post.author),mine=post.author==='Chloe',comments=[...commentsFor(post,s),...(s.phoneSocial.freeComments[post.id]||[])];
     const liked = Boolean(s.igLikes?.[post.id]);
     const pickedIdx = Number.isInteger(s.igReplies?.[post.id]) ? s.igReplies[post.id] : null;
     const picked = pickedIdx !== null ? post.replies[pickedIdx] : null;
     const accent = P[post.author]?.accent === '美式' ? 'en-US' : 'en-GB';
     return `<article class="ip-ig-post">
       <div class="ip-ig-post-head">
-        <button type="button" class="ip-ig-author" data-phone-app="ig" data-phone-sub="profile:${esc(post.author)}">${avatar(post.author)}<span><strong>@${esc(prof.handle)}</strong><small>${esc(post.loc)} · ${esc(post.time)}</small></span></button>
+        <button type="button" class="ip-ig-author" data-phone-app="ig" data-phone-sub="profile:${esc(post.author)}">${avatar(post.author)}<span><strong>@${esc(prof.handle)}${post.collabs?.length?' · '+post.collabs.map(n=>esc(profile(n).handle)).join(' &amp; '):''}</strong><small>${esc(post.loc)} · ${esc(post.time)}</small></span></button>
         <button type="button" class="btn sm" data-speak="${esc(post.caption.replace(/#\S+/g, ''))}" data-speak-accent="${accent}">🔊</button>
       </div>
       ${photo(post)}
       <div class="ip-ig-actions">
         <button type="button" class="ip-icon-act ${liked ? 'liked' : ''}" data-island-action="ig-like" data-island-value="${esc(post.id)}">${liked ? '♥' : '♡'} ${post.likes + (liked ? 1 : 0)}</button>
-        ${mine?`<button class="ip-icon-act" data-island-action="social-delete" data-island-value="${esc(post.id)}">刪除</button>`:`<button type="button" class="ip-icon-act" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:${esc(post.author)}">${icon("send")}</button>`}
+        <button class="ip-icon-act" data-island-action="social-save" data-island-value="${esc(post.id)}" aria-label="收藏">${s.phoneSocial.saved[post.id]?'▣':'▢'}</button>${mine?`<button class="ip-icon-act" data-island-action="social-archive" data-island-value="${esc(post.id)}">典藏</button><button class="ip-icon-act" data-island-action="social-delete" data-island-value="${esc(post.id)}">刪除</button>`:`<button type="button" class="ip-icon-act" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:${esc(post.author)}">${icon("send")}</button>`}
       </div>
       <p class="ip-ig-cap"><strong>@${esc(prof.handle)}</strong> ${esc(post.caption)}</p>
       ${translation(post.zh, s.lang)}${post.audience==="close"?'<small class="ip-close-label">★ 摯友</small>':""}${post.tags?.length?`<p class="small muted">標註：${post.tags.map(n=>"@"+esc(profile(n).handle)).join(" · ")}</p>`:""}${comments.length?`<details class="ip-social-comments"><summary>查看 ${comments.length} 則留言</summary>${comments.map(c=>`<p><strong>@${esc(profile(c.n).handle)}</strong> ${esc(c.t)}${translation(c.z,s.lang)}</p>`).join("")}</details>`:""}
+      ${freeCommentBox(post.id,post.author)}
       ${mine?"":picked ? `<div class="ip-ig-comment">
         <div><strong>@chloe.windsor</strong> ${esc(picked.t)}</div>
         <div class="mt-sm"><strong>@${esc(prof.handle)}</strong> ${esc(picked.r)}</div>
@@ -493,14 +495,15 @@ function renderInstagram(ctx) {
     </div>${nav}`;
 }
 
+function freeCommentBox(id,author){return '<div class="ip-free-compose"><input class="field" maxlength="500" placeholder="留言…" aria-label="留言"><button type="button" data-island-action="social-free-comment" data-island-value="'+esc(JSON.stringify({id,author}))+'">送出</button></div>';}
 function renderThreadsX(ctx) {
   const { s, ui, P, avatar, translation } = ctx;
   const tab = ui.phoneApp === 'x' ? 'x' : 'threads';
-  const posts = THREADS_POSTS.filter(p => p.platform === tab);
+  const posts = [...s.phoneSocial.micro.filter(p=>p.platform===tab).slice().reverse(),...THREADS_POSTS.filter(p => p.platform === tab)];
   return `<div class="ip-micro-mast"><button data-phone-home="1" aria-label="返回桌面">‹</button><span class="ip-micro-logo">${appGlyph(tab,'')}</span><small>${tab==='threads'?'Threads':'X'}</small></div><div class="ip-social-head"><span>${tab==='threads'?'For you · 日常':'Following · 正在追蹤'}</span><small>English Island</small></div>
-    <div class="ip-body">
+    <div class="ip-body"><div class="ip-free-compose ip-micro-compose"><textarea class="field" maxlength="${tab==='x'?280:500}" placeholder="${tab==='x'?'What’s happening?':'Start a thread…'}" aria-label="發文"></textarea><button data-island-action="social-text-post" data-island-value="${tab}">發佈</button></div>
       ${posts.map(p => {
-        const prof = IG_PROFILES[p.author] || { handle: p.author.toLowerCase() };
+        const prof = IG_PROFILES[p.author] || { handle: p.author==='Chloe'?'chloe.windsor':p.author.toLowerCase() };
         const liked = Boolean(s.threadLikes?.[p.id]);
         const replyIdx = Number.isInteger(s.threadReplies?.[p.id]) ? s.threadReplies[p.id] : null;
         const accent = P[p.author]?.accent === '美式' ? 'en-US' : 'en-GB';
@@ -510,13 +513,13 @@ function renderThreadsX(ctx) {
             <button type="button" class="btn sm" data-speak="${esc(p.text.replace(/#\S+/g, ''))}" data-speak-accent="${accent}">🔊</button>
           </div>
           <p class="ip-thread-text">${esc(p.text)}</p>
-          ${translation(p.zh, s.lang)}
+          ${translation(p.zh, s.lang)}${(s.phoneSocial.freeComments[p.id]||[]).map(c=>`<p class="small"><strong>${esc(c.n)}</strong> ${esc(c.t)}${translation(c.z,s.lang)}</p>`).join('')}${freeCommentBox(p.id,p.author)}
           <details class="ip-social-learn"><summary>語感筆記</summary><div class="ip-vocab-tip">${esc(p.note)}</div></details>
           <div class="row mt-sm" style="gap:8px">
             <button type="button" class="ip-icon-act ${liked ? 'liked' : ''}" data-island-action="thread-like" data-island-value="${esc(p.id)}">${liked ? '♥' : '♡'} ${p.likes + (liked ? 1 : 0)}</button>
             <span class="small muted">${replyIdx !== null ? '已回覆' : '回覆'}</span>
           </div>
-          ${replyIdx !== null
+          ${p.author==='Chloe'?'':replyIdx !== null
             ? `<div class="ip-ig-comment"><strong>@chloe.windsor</strong> ${esc(p.replies[replyIdx].t)}${translation(p.replies[replyIdx].z, s.lang, '中文')}</div>`
             : `<details class="ip-social-comments"><summary>回覆</summary><div class="ip-ig-reply-box">${p.replies.map((r, i) => `<button type="button" class="ip-reply-chip" data-island-action="thread-reply" data-island-value="${esc(p.id)}|${i}">${esc(r.t)}</button>`).join('')}</div></details>`}
         </article>`;
@@ -548,7 +551,7 @@ function renderMessagesApp(ctx) {
     <div class="mt-md">${renderGroups(s, ui)}</div>`;
   }
   return `${appTopBar(ui.phoneApp==='ig'?'Instagram Direct':'訊息',ui.phoneApp==='ig'?'島內私訊 · 與訊息共用紀錄':'朋友與群組')}${ui.phoneApp==='ig'?'<div class="ip-segbar"><button class="ip-seg" data-phone-app="ig" data-phone-sub="feed">← 動態牆</button><button class="ip-seg active" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contacts">私訊</button></div>':''}
-    <div class="ip-body">${body}</div>`;
+    <div class="ip-body">${body}${chat.startsWith('contact:')||(/^group:/.test(chat))?`<div class="ip-free-compose ip-chat-compose"><input class="field" maxlength="1000" aria-label="輸入訊息" placeholder="Message…"><button type="button" data-island-action="phone-free-message" data-island-value="${esc(chat)}">↑</button></div>`:''}</div>`;
 }
 
 function renderPhoneDialer(ctx) {
@@ -771,6 +774,7 @@ function renderCameraApp(ctx) {
     </div>`;
 }
 
+function renderLockScreen(ctx){const {s,notices,clockText}=ctx,settings=s.phoneSocial.settings;return '<div class="ip-lockscreen"><div class="ip-lock-date">English Island · Day '+s.day+'</div><div class="ip-lock-time">'+esc(clockText(s.minute))+'</div><div class="ip-lock-notices">'+(!settings.dnd&&settings.notify&&notices.length?notices.slice(0,3).map(n=>'<button data-phone-app="'+esc(n.app)+'" data-phone-sub="'+esc(n.sub||'')+'" '+(n.chat?'data-island-chat="'+esc(n.chat)+'" ':'')+'data-social-notice="'+esc(n.id)+'"><strong>'+esc(n.n)+'</strong><span>'+esc(settings.preview?n.text:'新通知')+'</span></button>').join(''):'<small>'+ (settings.dnd?'勿擾模式':'沒有新通知')+'</small>')+'</div><button class="ip-unlock" data-phone-home="1">向上開啟　⌃</button></div>';}
 function renderNotifications(ctx){const {s,notices,avatar}=ctx;return appTopBar('通知中心',s.phoneSocial.settings.dnd?'勿擾模式已開啟':'English Island')+'<div class="ip-body">'+(notices.length?notices.map(n=>'<div class="ip-notice-row"><button class="ip-notice-main" data-phone-app="'+esc(n.app)+'" data-phone-sub="'+esc(n.sub||'')+'" '+(n.chat?'data-island-chat="'+esc(n.chat)+'" ':'')+'data-social-notice="'+esc(n.id)+'">'+(ctx.P[n.n]?avatar(n.n):'')+'<span><strong>'+esc(n.n)+'</strong><small>'+esc(n.text)+'</small></span></button><button class="btn sm" data-island-action="social-notice" data-island-value="'+esc(n.id)+'">清除</button></div>').join(''):'<p>目前沒有新通知。</p>')+'</div>';}
 export function renderIPhone16(ctx) {
   const { s, ui, deliveredMessages, clockText } = ctx;
@@ -782,7 +786,8 @@ export function renderIPhone16(ctx) {
   const fullCtx = { ...ctx, unreadMsg:quiet?0:unreadMsg, unreadMail:quiet?0:unreadMail, activeTrack,noticeCount:quiet?0:notices.length,notices };
 
   let screen = '';
-  if (app === 'ig') screen = renderInstagram(fullCtx);
+  if(app==='lock')screen=renderLockScreen(fullCtx);
+  else if (app === 'ig') screen = renderInstagram(fullCtx);
   else if (app === 'threads' || app === 'x') screen = renderThreadsX(fullCtx);
   else if (app === 'messages') screen = renderMessagesApp(fullCtx);
   else if (app === 'phone') screen = renderPhoneDialer(fullCtx);
@@ -797,7 +802,7 @@ export function renderIPhone16(ctx) {
   else screen = renderHomeScreen(fullCtx);
 
   const wallpaper=s.phoneSocial.settings.wallpaper,photo=s.phonePhotos.at(-1),wallStyle=wallpaper==='photo'&&photo?' style="--ip-wall-photo:url(\''+esc(photo.img)+'\')"':'';
-  return `<section class="iphone16-stage">
+  return `<section class="iphone16-stage ${ui.phoneFullscreen??s.phoneSocial.settings.fullscreen?'phone-fullscreen':''}"><div class="ip-device-tools"><button class="btn sm" data-phone-expand="1">${ui.phoneFullscreen??s.phoneSocial.settings.fullscreen?'退出全螢幕':'全螢幕'}</button><button class="btn sm" data-phone-app="lock">鎖定</button><button class="btn sm" data-island-mode="map">返回英語島</button></div>
     <div class="iphone16-bezel">
       <div class="iphone16-screen ip-theme-${esc(app)} ip-wall-${esc(wallpaper)}"${wallStyle}>
         ${statusBar(s, clockText, activeTrack)}
