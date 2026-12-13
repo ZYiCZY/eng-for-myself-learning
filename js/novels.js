@@ -1,5 +1,5 @@
-import {resolveEpubPath} from './novel-chapters.js?v=20261212-library4';
-import { lookupBilingual, traditional } from './dictionary.js?v=20261212-library3';
+import {resolveEpubPath} from './novel-chapters.js?v=20261213-stable1';
+import { lookupBilingual, traditional } from './dictionary.js?v=20261213-stable1';
 const DB_NAME = 'ecu_novels_db_v1';
 const DB_VERSION = 1;
 const STORE_BOOKS = 'books';

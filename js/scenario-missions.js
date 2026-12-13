@@ -1,6 +1,6 @@
 // V4.2–4.4: original, short scenario missions; no official score conversion.
-import { studioLog, saveStudio } from './studios.js?v=20261212-studios2';
-import { savePractice } from './skill-lab.js?v=20261212-v71';
+import { studioLog, saveStudio } from './studios.js?v=20261213-stable1';
+import { savePractice } from './skill-lab.js?v=20261213-stable1';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</button>';
 const Q=(stem,options,answer,why,skill,reaction='')=>({stem,options,answer,why,skill,reaction});

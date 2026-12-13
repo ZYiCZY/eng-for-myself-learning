@@ -1,10 +1,10 @@
-import {creatureArt} from './creature-art.js?v=20261213-bestiary2';
-import {castConfig,portrait} from './academy-cast.js?v=20261212-figma1';
-import {SUPPORT} from './two-worlds.js?v=20261212-v70';
+import {creatureArt} from './creature-art.js?v=20261213-stable1';
+import {castConfig,portrait} from './academy-cast.js?v=20261213-stable1';
+import {SUPPORT} from './two-worlds.js?v=20261213-stable1';
 // V5.2 expedition: independent battle engine using genuine learning evidence.
-import {studioLog,saveStudio} from './studios.js?v=20261212-studios2';
-import {practiceHistory,savePractice} from './skill-lab.js?v=20261212-v71';
-import {TRANSFERS,buildMemory} from './adaptive-memory.js?v=20261212-v55';
+import {studioLog,saveStudio} from './studios.js?v=20261213-stable1';
+import {practiceHistory,savePractice} from './skill-lab.js?v=20261213-stable1';
+import {TRANSFERS,buildMemory} from './adaptive-memory.js?v=20261213-stable1';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,cls='')=>'<button type="button" class="btn '+cls+'" '+a+'>'+e(t)+'</button>';
 export const BOSSES=[

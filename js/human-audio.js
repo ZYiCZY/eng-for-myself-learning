@@ -1,4 +1,4 @@
-import {HUMAN_AUDIO,HUMAN_LESSONS,ACTING_SCRIPTS} from './human-audio-catalog.js?v=20261212-v72';
+import {HUMAN_AUDIO,HUMAN_LESSONS,ACTING_SCRIPTS} from './human-audio-catalog.js?v=20261213-stable1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x??'').normalize('NFC').trim().replace(/[‘’]/g,"'").replace(/\s+/g,' ').replace(/[.?!]+$/,'').toLowerCase();
 const modes=['en-GB','en-US','compare','mixed'];
@@ -102,7 +102,7 @@ export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=
  const preferred=(forceAccent&&modes.includes(accent))?accent:getAccent();
  const result=matchAudio(text,{accent:preferred,rate,sense,pos,kind});lastRequest={text:String(text||''),hidden};
  if(result.items.length){creditStart=onStarted;return setQueue(result.items,{rate,hidden});}
- stopSpeaking();return {ok:false,error:'尚無符合此詞句與口音的真人錄音。可匯入錄音或改用已有錄音的教材。'};
+ stopSpeaking();return {ok:false,error:result.error||'尚無符合此詞句與口音的真人錄音。可匯入錄音或改用已有錄音的教材。'};
 }
 export async function playHumanId(id,hidden=false,onStarted=null){creditStart=onStarted;const x=allAudio().find(a=>a.id===id);if(x)lastRequest={text:x.transcript||x.text,hidden};return x?setQueue([x],{hidden}):{ok:false,error:'找不到錄音'};}
 export async function playPronComparison(text,blob,{rate=1}={}){const r=matchAudio(text,{accent:getAccent()});if(!r.items.length)return {ok:false,error:'此段落尚無對應真人錄音，請匯入錄音或選擇已有真人示範的段落。'};if(!(blob instanceof Blob)||!blob.size)return {ok:false,error:'先錄製自己的聲音'};creditStart=null;lastRequest=null;return setQueue([...r.items,{id:'self-current',text,kind:'personal',accent:'unknown',speaker:'本人',credit:'本機錄音',license:'私人練習',status:'user-attested',blob}],{rate});}

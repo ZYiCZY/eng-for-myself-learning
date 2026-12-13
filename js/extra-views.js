@@ -1,13 +1,13 @@
-import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261212-library4';
-import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261212-library4';
-import {bookIdentity} from './book-identity.js?v=20261212-library2';
-import {SAMPLE_BOOK} from './reading-support.js?v=20261212-portraits1';
-import {creatureArt} from './creature-art.js?v=20261213-bestiary2';
-import {castConfig,portrait} from './academy-cast.js?v=20261212-figma1';
-import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261212-studios2';
-import { esc, getPosterForSeries } from './ui-shared.js?v=20261212-academy2';
-import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261212-v70';
-import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261212-studios1';
+import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261213-stable1';
+import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261213-stable1';
+import {bookIdentity} from './book-identity.js?v=20261213-stable1';
+import {SAMPLE_BOOK} from './reading-support.js?v=20261213-stable1';
+import {creatureArt} from './creature-art.js?v=20261213-stable1';
+import {castConfig,portrait} from './academy-cast.js?v=20261213-stable1';
+import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261213-stable1';
+import { esc, getPosterForSeries } from './ui-shared.js?v=20261213-stable1';
+import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261213-stable1';
+import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261213-stable1';
 
 export { getPosterForSeries };
 

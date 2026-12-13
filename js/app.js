@@ -1,38 +1,38 @@
-import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261213-phone842';
-import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261212-v72';
-import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261212-library4';
-import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library4';
-import {bookIdentity} from './book-identity.js?v=20261212-library2';
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261213-stable1';
+import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261213-stable1';
+import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261213-stable1';
+import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261213-stable1';
+import {bookIdentity} from './book-identity.js?v=20261213-stable1';
 import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-stable1';
 import {mountMapHome} from './island-map-home.js?v=20261213-stable1';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261213-stable1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261213-stable1';
-import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-bestiary2';
-import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261213-phone84';
-import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v70';
-import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261212-figma1';
-import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261213-bestiary2';
-import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261212-v55';
-import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261212-v59';
-import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261212-v55';
-import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261212-v70';
-import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261212-cases1';
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261213-map2';
-import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261212-academy1';
-import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261212-v72';
+import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-stable1';
+import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261213-stable1';
+import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261213-stable1';
+import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261213-stable1';
+import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261213-stable1';
+import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261213-stable1';
+import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261213-stable1';
+import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261213-stable1';
+import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261213-stable1';
+import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261213-stable1';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261213-stable1';
+import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261213-stable1';
+import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261213-stable1';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261213-stable1';
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261212-studios1';
-import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261212-studios2';
-import { getEpisodeCover } from './episode-covers.js?v=20261212-v80';
-import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261212-v70';
-import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261212-library3';
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261213-stable1';
+import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261213-stable1';
+import { getEpisodeCover } from './episode-covers.js?v=20261213-stable1';
+import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261213-stable1';
+import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261213-stable1';
 import { createStore } from './store.js?v=20261213-stable1';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
-} from './schema.js?v=20261212-life2';
+} from './schema.js?v=20261213-stable1';
 import { speakText, stopSpeaking } from './speech.js?v=20261213-stable1';
 import {
   NAV_ITEMS, isPressReading,
@@ -47,13 +47,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261213-phone84';
+} from './renderers.js?v=20261213-stable1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261213-bestiary2';
+} from './extra-views.js?v=20261213-stable1';
 import {
   deleteBook,
   getDictCacheCount,
@@ -64,7 +64,7 @@ import {
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261212-library4';
+} from './novels.js?v=20261213-stable1';
 import {
   advanceBattleTurn,
   createBattleSession,
@@ -72,7 +72,7 @@ import {
   useBattleHint,
   relicAction,
   updateHero, campaignProgress, loadGameProfile, MONSTERS
-} from './game.js?v=20261212-v70';
+} from './game.js?v=20261213-stable1';
 
 const store = createStore();
 

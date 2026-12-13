@@ -1,11 +1,11 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261212-v80';
-import { IPA_MAP } from './ipa-map.js?v=20261212-v71';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261213-stable1';
+import { IPA_MAP } from './ipa-map.js?v=20261213-stable1';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
   normalizeWordKey,
   previewCurriculumImport
-} from './schema.js?v=20261212-life2';
+} from './schema.js?v=20261213-stable1';
 
 export const CURRICULUM_KEY = 'ecu_curriculum_v2';
 export const PROGRESS_KEY = 'ecu_progress_v2';
@@ -678,22 +678,14 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       }
 
       if (data.exportType === 'ecu-curriculum' && data.curriculum?.lessons?.length) {
-        curriculum = {
-          schemaVersion: SCHEMA_VERSION,
-          updatedAt: new Date().toISOString(),
-          lessons: data.curriculum.lessons.map(normalizeLesson)
-        };
+        curriculum = reconcileBuiltin({...data.curriculum, schemaVersion: SCHEMA_VERSION, lessons:data.curriculum.lessons.map(normalizeLesson)});
         reconcileSeedDisplayMetadata();
         saveCurriculum();
         return { ok: true, restored: 'curriculum' };
       }
 
       if (data.exportType === 'ecu-full-backup' && data.curriculum?.lessons?.length && data.progress) {
-        curriculum = {
-          schemaVersion: SCHEMA_VERSION,
-          updatedAt: new Date().toISOString(),
-          lessons: data.curriculum.lessons.map(normalizeLesson)
-        };
+        curriculum = reconcileBuiltin({...data.curriculum, schemaVersion: SCHEMA_VERSION, lessons:data.curriculum.lessons.map(normalizeLesson)});
         progress = {
           ...createInitialProgress(),
           ...data.progress,
