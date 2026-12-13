@@ -2,7 +2,7 @@
 // 100% local-first: integrates all 23 island characters, existing Messages/Contacts/Groups,
 // Instagram, Threads & X, Phone dialer, Gmail, Netflix (Movies + TV Series), YouTube,
 // 5 legal Public Domain / CC BY-SA 4.0 MP3 Music tracks, Island Maps, and Camera & Photos.
-import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS} from './phone-social.js?v=20261213-phone83';
+import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS,socialPicture,gatheringArt} from './phone-social.js?v=20261213-phone831';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-v80';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -362,7 +362,7 @@ const iconPaths={
  gmail:'<path d="M3 26V7l13 10L29 7v19" stroke="#4285f4" stroke-width="5" fill="none"/><path d="M3 7l13 10L29 7" stroke="#ea4335" stroke-width="5" stroke-linejoin="round" fill="none"/><path d="M29 12v14" stroke="#34a853" stroke-width="5"/><path d="M3 12v14" stroke="#4285f4" stroke-width="5"/>'
 };
 const appGlyph=(cls,fallback)=>iconPaths[cls]?'<svg viewBox="0 0 32 32" aria-hidden="true" class="ip-vector-icon">'+iconPaths[cls]+'</svg>':fallback;
-function renderPhonePhoto(p,avatar,cls='ip-ig-photo'){return '<div class="ip-picture '+esc(cls)+'"><img src="'+esc(p.img)+'" alt="'+esc(p.loc||p.label||'English Island')+'" loading="lazy">'+(p.subjects?.length?'<div class="ip-photo-subjects">'+p.subjects.map(n=>avatar(n)).join('')+'</div>':'')+'</div>';}
+function renderPhonePhoto(p,avatar,cls='ip-ig-photo'){return '<div class="ip-picture '+esc(cls)+'"><img src="'+esc(socialPicture(p))+'" alt="'+esc(p.loc||p.label||p.name||'English Island')+'" loading="lazy" decoding="async"></div>';}
 function renderHomeScreen(ctx) {
   const { s, unreadMsg, unreadMail, activeTrack } = ctx;
   const apps = [
@@ -422,7 +422,7 @@ function renderInstagram(ctx) {
   const tabs='<div class="ip-ig-mast"><strong>Instagram</strong><div><button data-phone-app="ig" data-phone-sub="compose" aria-label="新增">'+icon('plus')+'</button><button data-phone-app="notifications" aria-label="通知">'+icon('heart')+'</button><button data-phone-app="ig" data-phone-sub="dm" data-island-chat="contacts" aria-label="私訊">'+icon('send')+'</button></div></div>';
   const photo=(p,cls='ip-ig-photo')=>renderPhonePhoto(p,avatar,cls);
   if(sub==='compose')return appTopBar('新增貼文','Instagram')+renderComposer(ctx)+nav;
-  const storiesRow='<div class="ip-ig-stories"><button class="ip-ig-story" data-phone-app="ig" data-phone-sub="compose"><span class="ip-ig-ring own">'+avatar('Chloe')+'<i>+</i></span><small>你的限動</small></button>'+live.map(st=>'<button class="ip-ig-story" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'" data-story-seen="'+esc(st.id)+'"><span class="ip-ig-ring '+(st.close?'close':'')+(s.phoneSocial.seen[st.id]?' seen':'')+'">'+avatar(st.author)+'</span><small>'+esc(st.author)+(st.close?' ★':'')+'</small></button>').join('')+'</div>';
+  const storiesRow='<div class="ip-ig-stories" aria-label="限時動態"><button class="ip-ig-story" data-phone-app="ig" data-phone-sub="compose"><span class="ip-ig-ring own">'+avatar('Chloe')+'<i>+</i></span><small>你的限動</small></button>'+live.map(st=>'<button class="ip-ig-story" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'" data-story-seen="'+esc(st.id)+'"><span class="ip-ig-ring '+(st.close?'close':'')+(s.phoneSocial.seen[st.id]?' seen':'')+'">'+avatar(st.author)+'</span><small>'+esc(st.author)+(st.close?' ★':'')+'</small></button>').join('')+'</div>';
   if(story){
     const i=stories.findIndex(x=>x.id===story.id),prev=stories[(i+stories.length-1)%stories.length],next=stories[(i+1)%stories.length];
     const go=(st,label)=>'<button class="ip-story-nav" data-phone-app="ig" data-phone-sub="storyid:'+esc(st.id)+'" data-story-seen="'+esc(st.id)+'" aria-label="'+label+'">'+label+'</button>';
@@ -751,13 +751,14 @@ function renderCameraApp(ctx) {
     viewImg = `./assets/posters/${loc.art}.webp`;
     sceneLabel = loc.name;
   }
+  if(s.place==='cafe'){viewImg='./assets/social/afternoon-tea.svg';sceneLabel='Copper Kettle · 下午茶';}else if(s.place==='beach'){viewImg='./assets/social/blue-lemonade.svg';sceneLabel='海邊 · 日常';}else if(s.place==='cinema'){viewImg='./assets/social/movie-night-preview.svg';sceneLabel='電影夜';}
   const photos = Array.isArray(s.phonePhotos) ? s.phonePhotos : [];
   const photoMode=ctx.ui.phoneSub||'scene';
   const tickets = Object.keys(s.tickets || {});
   const memories=Object.values(s.phoneSocial.memory).filter(m=>m.day<s.day||m.day===s.day&&m.minute<=s.minute).sort((a,b)=>b.day-a.day||b.minute-a.minute);
   const photoTabs=ctx.ui.phoneApp==='photos'?'<div class="ip-segbar"><button class="ip-seg" data-phone-app="photos">相簿</button><button class="ip-seg" data-phone-app="photos" data-phone-sub="memories">共同回憶</button><button class="ip-seg" data-phone-app="photos" data-phone-sub="library">日常素材庫</button></div>':'';
-  if(ctx.ui.phoneApp==='photos'&&photoMode==='memories')return appTopBar('共同回憶')+photoTabs+'<div class="ip-body">'+(memories.map(m=>'<article class="ip-ig-post">'+renderPhonePhoto({...m,subjects:m.people},ctx.avatar)+'<p>'+esc(m.label)+'</p><small>Day '+m.day+' · '+m.people.map(esc).join(' · ')+'</small><button class="btn" data-island-action="social-memory-photo" data-island-value="'+esc(m.id)+'" '+(photos.some(p=>p.memoryId===m.id)?'disabled':'')+'>加入相簿</button></article>').join('')||'<p>完成邀約或聚會後，回憶將顯示於此。</p>')+'</div>';
-  if(ctx.ui.phoneApp==='photos'&&photoMode==='library')return appTopBar('日常素材庫')+photoTabs+'<div class="ip-body"><p class="small muted">既有 Figma 水彩原圖的日常素材，非實際發生的活動。</p><div class="ip-photo-grid">'+DAILY_PHOTO_ASSETS.map(p=>'<figure class="ip-photo-card">'+renderPhonePhoto(p,ctx.avatar,'ip-album-photo')+'<figcaption>'+esc(p.name)+'</figcaption></figure>').join('')+'</div></div>';
+  if(ctx.ui.phoneApp==='photos'&&photoMode==='memories')return appTopBar('共同回憶')+photoTabs+'<div class="ip-body">'+(memories.map(m=>'<article class="ip-ig-post">'+renderPhonePhoto({...m,img:m.kind==='gather'?gatheringArt(m.people?.[1],m.people?.[2],m.day):m.img,subjects:m.people},ctx.avatar)+'<p>'+esc(m.label)+'</p><small>Day '+m.day+' · '+m.people.map(esc).join(' · ')+'</small><button class="btn" data-island-action="social-memory-photo" data-island-value="'+esc(m.id)+'" '+(photos.some(p=>p.memoryId===m.id)?'disabled':'')+'>加入相簿</button></article>').join('')||'<p>完成邀約或聚會後，回憶將顯示於此。</p>')+'</div>';
+  if(ctx.ui.phoneApp==='photos'&&photoMode==='library')return appTopBar('日常素材庫')+photoTabs+'<div class="ip-body"><p class="small muted">Figma 日常照片素材。可加入相簿再發文；素材是情境插畫，並非實際發生的活動。</p><div class="ip-photo-grid">'+DAILY_PHOTO_ASSETS.map(p=>'<figure class="ip-photo-card">'+renderPhonePhoto(p,ctx.avatar,'ip-album-photo')+'<figcaption>'+esc(p.name)+'<button class="btn sm" data-island-action="social-library-photo" data-island-value="'+esc(p.img)+'" '+(photos.some(x=>x.libraryAsset===p.img)?'disabled':'')+'>加入相簿</button></figcaption></figure>').join('')+'</div></div>';
   return `${appTopBar(ctx.ui.phoneApp==='photos'?'照片':'相機', '英語島日常')}${photoTabs}
     <div class="ip-body">
       ${ctx.ui.phoneApp==="photos"?"":`<div class="ip-cam-finder">
@@ -766,10 +767,10 @@ function renderCameraApp(ctx) {
       </div>
       <div class="row mt-sm" style="justify-content:center">
         <button type="button" class="ip-shutter-btn" data-island-action="phone-snap" data-island-value="${esc(JSON.stringify({img:viewImg,label:sceneLabel,mode:photoMode}))}" aria-label="拍下此刻">●</button>
-      </div><div class="ip-segbar">${[['scene','場景'],['selfie','自拍'],['group','合照']].map(([k,t])=>'<button class="ip-seg '+(photoMode===k?'active':'')+'" data-phone-app="camera" data-phone-sub="'+k+'">'+t+'</button>').join('')}</div><button class="btn" data-phone-app="photos">開啟相簿</button>`}
+      </div><div class="ip-segbar">${[['scene','場景'],['group','共同回憶']].map(([k,t])=>'<button class="ip-seg '+(photoMode===k?'active':'')+'" data-phone-app="camera" data-phone-sub="'+k+'">'+t+'</button>').join('')}</div><button class="btn" data-phone-app="photos">開啟相簿</button>`}
       <h4 class="mt-md mb-sm">我的相簿（${photos.length} 張）</h4><button class="btn sm" data-phone-app="ig" data-phone-sub="compose">分享到 Instagram</button>
       ${photos.length ? `<div class="ip-photo-grid">
-        ${photos.slice().reverse().map(ph => `<figure class="ip-photo-card">${renderPhonePhoto(ph,ctx.avatar,"ip-album-photo")}<figcaption><strong>${esc(ph.label)}</strong><small>Day ${ph.day} · ${esc(ph.time)} · ${esc(ph.note)}</small></figcaption></figure>`).join('')}
+        ${photos.slice().reverse().map(ph => `<figure class="ip-photo-card">${renderPhonePhoto(ph,ctx.avatar,"ip-album-photo")}<figcaption><strong>${esc(ph.label)}</strong><small>Day ${ph.day} · ${esc(ph.time)} · ${esc(ph.note)}${ph.subjects?.length?' · 同行：'+ph.subjects.map(esc).join('、'):''}</small></figcaption></figure>`).join('')}
       </div>` : '<p class="small muted">按下上方快門，就能把溫莎小屋、朋友家或海灘的瞬間存進 iPhone 相簿！</p>'}
       ${tickets.length ? `<h4 class="mt-md mb-sm">🎟 收藏電影票根（${tickets.length}）</h4><div class="ticket-wall">${tickets.map(id => {
         const l = store.getCurriculum().lessons.find(x => x.id === id);
