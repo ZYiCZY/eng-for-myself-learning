@@ -331,14 +331,14 @@ function mixedDailyDeck(){
 // directly for browsers that cannot reliably display nested data images in SVG.
 const phoneImageCache=new Map();
 function hydratePhonePhotos(){
-  const phone=document.querySelector('.iphone16-screen');if(!phone)return;
-  const native=new Set(['trio-cafe','ron-lunch','harry-movie','rainy-bookshop','diner-breakfast','chloe-bookshop','afternoon-tea','friends-dinner','blue-lemonade','cafe-candid','coffee-books','movie-night-preview']);
-  for(const img of phone.querySelectorAll('img[src]')){
-    const path=img.getAttribute('src')||'',m=path.match(/^\.\/assets\/social\/([a-z0-9-]+)\.svg(?:\?.*)?$/i);
-    if(!m||!native.has(m[1]))continue;
-    img.loading='eager';img.addEventListener('error',()=>{img.alt='照片載入失敗，請重新整理';img.classList.add('ip-image-error');},{once:true});
-    img.src='./assets/social/'+m[1]+'.png?v=841';
-  }
+ const phone=document.querySelector('.iphone16-screen');if(!phone)return;
+ for(const img of phone.querySelectorAll('img[src]')){
+   const path=img.getAttribute('src')||'';
+   if(!/^\.\/assets\/social\//.test(path))continue;
+   const fail=()=>{img.alt='照片載入失敗，請重新整理';img.classList.add('ip-image-error');};
+   img.addEventListener('error',fail,{once:true});
+   if(img.complete&&!img.naturalWidth)fail();
+ }
 }
 function render() {
   const oldPhone=document.querySelector('.iphone16-viewport'),oldPhoneKey=oldPhone?.dataset.phoneScreen,oldPhoneScroll=oldPhone?.scrollTop||0;
@@ -538,7 +538,7 @@ document.addEventListener('click', async e => {
   if(d.enrollWord){const key=normalizeWordKey(d.enrollWord),before=store.getWordState(key);if(!before.seen){store.markWordSeen(key);const now=store.getWordState(key);if(store.isStorageOK&&now.seen){uiState.lastEnroll={key,seenAt:now.seenAt};showToast('已加入記憶寶庫 · 可在查詞視窗復原');}}refreshModalIfOpen();render();if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}
   if(d.undoWord){const key=normalizeWordKey(d.undoWord),prev=uiState.lastEnroll;if(prev?.key===key&&store.undoNewWord(key,prev.seenAt)){uiState.lastEnroll=null;showToast('已復原剛才加入');refreshModalIfOpen();render();}else showToast('已有新複習紀錄或無法復原');return;}
   if(d.mysteryMode){uiState.mysteryReading=d.mysteryMode==='reading';render();window.scrollTo(0,0);return;}
-  if(d.mysteryAction){if(mysteryAction(d.mysteryId,d.mysteryAction,d.mysteryIndex))render();else showToast('無法儲存調查紀錄');return;}
+  if(d.mysteryAction){if(d.mysteryAction==='restart'&&!window.confirm('重置這一集的調查進度？原文閱讀與單字紀錄不受影響。'))return;const y=window.scrollY;if(mysteryAction(d.mysteryId,d.mysteryAction,d.mysteryIndex)){render();requestAnimationFrame(()=>window.scrollTo(0,y));}else showToast('無法儲存調查紀錄');return;}
   if(d.readingList){uiState.mysteryReading=false;uiState.readingId=null;uiState.readingSearch='';navigate(d.readingList);return;}
   if(d.readingSearch!==undefined||d.readingClear!==undefined){uiState.readingSearch=d.readingClear!==undefined?'':($('readingSearchInput')?.value||'');render();return;}
   if(d.translationScope){const scope=d.translationScope,id=d.translationId,i=Number(d.translationIndex),chapter=Number(d.translationChapter);let original='';
