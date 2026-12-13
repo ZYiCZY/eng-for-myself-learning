@@ -235,6 +235,17 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       };
       saveProgress();
     },
+    // Undo only the most recent rating if no later review changed this word.
+    undoWordRating(word,before,after) {
+      const key=normalizeWordKey(word),cur=progress.wordStates[key];
+      if(!key||!cur||JSON.stringify(cur)!==JSON.stringify(after))return false;
+      const oldUpdated=progress.updatedAt;
+      if(before===null)delete progress.wordStates[key];
+      else progress.wordStates[key]={...before};
+      masterCache=null;progress.updatedAt=new Date().toISOString();
+      if(writeKey(PROGRESS_KEY,progress))return true;
+      progress.wordStates[key]=cur;progress.updatedAt=oldUpdated;masterCache=null;return false;
+    },
     saveReadingFeedback(lessonId, { understanding, notes, done }) {
       const prev = progress.reading[lessonId] || {};
       progress.reading[lessonId] = {
