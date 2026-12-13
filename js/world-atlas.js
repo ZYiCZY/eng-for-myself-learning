@@ -4,7 +4,7 @@ import {castConfig,portrait} from './academy-cast.js?v=20261212-figma1';
 import {PLACES} from './two-worlds.js?v=20261212-v70';
 import {MONSTERS,loadGameProfile} from './game.js?v=20261212-v70';
 import {BOSSES,expeditionProfile,expeditionState} from './expedition.js?v=20261212-figma1';
-import {creatureArt} from './creature-art.js?v=20261212-v61';
+import {creatureArt} from './creature-art.js?v=20261213-bestiary2';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</button>';
 const KEY='world:atlas';
