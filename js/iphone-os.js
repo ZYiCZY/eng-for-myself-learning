@@ -2,7 +2,7 @@
 // 100% local-first: integrates all 23 island characters, existing Messages/Contacts/Groups,
 // Instagram, Threads & X, Phone dialer, Gmail, Netflix (Movies + TV Series), YouTube,
 // 5 legal Public Domain / CC BY-SA 4.0 MP3 Music tracks, Island Maps, and Camera & Photos.
-import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS} from './phone-social.js?v=20261213-phone83';
+import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS} from './phone-social.js?v=20261213-phone83';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-v80';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -754,7 +754,11 @@ function renderCameraApp(ctx) {
   const photos = Array.isArray(s.phonePhotos) ? s.phonePhotos : [];
   const photoMode=ctx.ui.phoneSub||'scene';
   const tickets = Object.keys(s.tickets || {});
-  return `${appTopBar(ctx.ui.phoneApp==='photos'?'照片':'相機', '英語島日常')}
+  const memories=Object.values(s.phoneSocial.memory).filter(m=>m.day<s.day||m.day===s.day&&m.minute<=s.minute).sort((a,b)=>b.day-a.day||b.minute-a.minute);
+  const photoTabs=ctx.ui.phoneApp==='photos'?'<div class="ip-segbar"><button class="ip-seg" data-phone-app="photos">相簿</button><button class="ip-seg" data-phone-app="photos" data-phone-sub="memories">共同回憶</button><button class="ip-seg" data-phone-app="photos" data-phone-sub="library">日常素材庫</button></div>':'';
+  if(ctx.ui.phoneApp==='photos'&&photoMode==='memories')return appTopBar('共同回憶')+photoTabs+'<div class="ip-body">'+(memories.map(m=>'<article class="ip-ig-post">'+renderPhonePhoto({...m,subjects:m.people},ctx.avatar)+'<p>'+esc(m.label)+'</p><small>Day '+m.day+' · '+m.people.map(esc).join(' · ')+'</small><button class="btn" data-island-action="social-memory-photo" data-island-value="'+esc(m.id)+'" '+(photos.some(p=>p.memoryId===m.id)?'disabled':'')+'>加入相簿</button></article>').join('')||'<p>完成邀約或聚會後，回憶將顯示於此。</p>')+'</div>';
+  if(ctx.ui.phoneApp==='photos'&&photoMode==='library')return appTopBar('日常素材庫')+photoTabs+'<div class="ip-body"><p class="small muted">既有 Figma 水彩原圖的日常素材，非實際發生的活動。</p><div class="ip-photo-grid">'+DAILY_PHOTO_ASSETS.map(p=>'<figure class="ip-photo-card">'+renderPhonePhoto(p,ctx.avatar,'ip-album-photo')+'<figcaption>'+esc(p.name)+'</figcaption></figure>').join('')+'</div></div>';
+  return `${appTopBar(ctx.ui.phoneApp==='photos'?'照片':'相機', '英語島日常')}${photoTabs}
     <div class="ip-body">
       ${ctx.ui.phoneApp==="photos"?"":`<div class="ip-cam-finder">
         <img src="${esc(viewImg)}" alt="${esc(sceneLabel)}" loading="eager" decoding="async">
