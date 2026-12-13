@@ -1,3 +1,4 @@
+import {mysteryLesson} from './mystery-files.js?v=20261213-phone84';
 import {getAccent} from './human-audio.js?v=20261212-v71';
 import { readingStats, studioLog } from './studios.js?v=20261212-studios2';
 import { practiceHistory } from './skill-lab.js?v=20261212-v71';
@@ -20,6 +21,7 @@ export const esc = s =>
 export const NAV_ITEMS = [
   { id: 'home', label: '首頁總覽', mobile: true, short: '首頁' },
   { id: 'cinema', label: 'Cinema 劇集閱讀', mobile: true, short: '劇集' },
+  { id:'mystery',label:'懸疑推理解謎',mobile:false,short:'解謎' },
   { id: 'press', label: 'Press 外刊閱讀', mobile: false, short: '外刊' },
   { id: 'novels', label: 'Novel 小說書庫', mobile: true, short: '小說' },
   { id: 'game', label: 'Game Arena 打怪', mobile: true, short: '打怪' },
@@ -325,13 +327,13 @@ function renderReadingWorkspace(store, lesson, uiState) {
   `;
 }
 
-export function renderCinema(store, uiState) {
-  const lessons = store.getCurriculum().lessons.filter(l => !isPressReading(l));
+export function renderCinema(store, uiState, view='cinema') {
+  const lessons = store.getCurriculum().lessons.filter(l => !isPressReading(l)&&(view==='mystery'?mysteryLesson(l):!mysteryLesson(l)));
   if (!lessons.length) {
     return `<section class="card empty-box"><h2>尚無劇集教材</h2><p>請前往「資料與匯入」加入劇集 JSON。</p><button type="button" class="btn primary" data-nav="data">前往匯入</button></section>`;
   }
   const selected = lessons.find(l=>l.id===uiState.readingId);
-  if(selected){const i=lessons.indexOf(selected);return '<div class="row reading-nav"><button class="btn" data-reading-list="cinema">← 返回目錄</button>'+[lessons[i-1],lessons[i+1]].map((l,j)=>l?'<button class="btn" data-open-lesson="'+esc(l.id)+'" data-target-view="cinema">'+(j?'下一篇 →':'← 上一篇')+'</button>':'').join('')+'<span class="small muted">'+(i+1)+' / '+lessons.length+'</span></div>'+renderReadingWorkspace(store,selected,uiState);}
+  if(selected){const i=lessons.indexOf(selected);return '<div class="row reading-nav"><button class="btn" data-reading-list="'+view+'">← 返回目錄</button>'+[lessons[i-1],lessons[i+1]].map((l,j)=>l?'<button class="btn" data-open-lesson="'+esc(l.id)+'" data-target-view="'+view+'">'+(j?'下一篇 →':'← 上一篇')+'</button>':'').join('')+'<span class="small muted">'+(i+1)+' / '+lessons.length+'</span></div>'+renderReadingWorkspace(store,selected,uiState);}
   const query=String(uiState.readingSearch||'').trim().toLowerCase();
   const active={id:''};
   const matches=lessons.filter(l=>[l.title,l.series,l.episode,...(l.topics||[])].join(' ').toLowerCase().includes(query));
@@ -353,7 +355,7 @@ export function renderCinema(store, uiState) {
                 <h3>${esc(series)}</h3>
               </div>
               <div class="series-poster-body press-gallery-body"><div class="press-gallery">
-                ${items.map(l => renderPressCard(store,l,active.id,'cinema')).join('')}
+                ${items.map(l => renderPressCard(store,l,active.id,view)).join('')}
               </div></div>
             </div>`;
         }).join('');
@@ -364,7 +366,7 @@ export function renderCinema(store, uiState) {
 }
 
 function renderPressCard(store, lesson, activeId, view='press') {
-  const cover=view==='cinema'?getEpisodeCover(lesson.episode):getPressCover(lesson.episode);
+  const cover=view!=='press'?getEpisodeCover(lesson.episode):getPressCover(lesson.episode);
   const rd=store.getProgress().reading[lesson.id];
   const n=lesson.article?.trim().split(/\s+/).filter(Boolean).length||0;
   const mins=Math.max(1,Math.ceil(n/100));
@@ -375,7 +377,7 @@ function renderPressCard(store, lesson, activeId, view='press') {
       <span class="press-art-status">${rd?.done?'✓ 已完成':rd?.notes||rd?.understanding!==undefined?'閱讀紀錄已建立':'未標記完成'}</span>
     </span>
     <span class="press-tile-body">
-      <span class="press-kicker">${esc(lesson.episode||lesson.id)} · ${view==='cinema'?'劇集／獨立短篇':isLabReading(lesson)?'自編案例':'真實來源改寫'}</span>
+      <span class="press-kicker">${esc(lesson.episode||lesson.id)} · ${view!=='press'?'劇集／獨立短篇':isLabReading(lesson)?'自編案例':'真實來源改寫'}</span>
       <strong class="press-title">${esc(lesson.title)}</strong>
       ${cover?.teaser?`<span class="press-teaser">${esc(cover.teaser)}</span>`:''}
       <span class="press-tile-topics">${(lesson.topics||[]).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
