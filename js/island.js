@@ -2,8 +2,8 @@
 import {studioLog,saveStudio} from './studios.js?v=20261212-v72';
 import {portraitArt as portrait} from './portrait-art.js?v=20261212-figma1';
 import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261212-v80';
-import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261213-phone831';
-import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply} from './phone-social.js?v=20261213-phone831';
+import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261213-phone84';
+import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply} from './phone-social.js?v=20261213-phone84';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
 const KEY='island:life:v1';
