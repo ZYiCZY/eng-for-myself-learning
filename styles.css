@@ -2154,3 +2154,20 @@ body:has(.phone-fullscreen){overflow:hidden}
 .ip-theme-x .ip-thread-card .ip-thread-text{font-size:15px;line-height:1.48}
 .ip-theme-threads .ip-thread-text{font-size:14px;line-height:1.6}
 @media(max-width:520px){.iphone16-stage{width:100%;max-width:100%}.iphone16-bezel{max-width:min(100%,360px,calc((100svh - 65px)*.49));padding:5px;border-radius:31px}.iphone16-screen{border-radius:26px}.phone-fullscreen .iphone16-bezel{max-width:none}.ip-homescreen{min-height:100%;gap:6px;padding:7px 9px}.ip-app-grid{gap:7px 3px}.ip-app-icon{width:clamp(37px,12vw,52px);height:clamp(37px,12vw,52px);border-radius:12px}.ip-dock{padding:7px 3px}.ip-app-label{font-size:10px}.ip-widget-bigtime{font-size:35px}.ip-widget-sub{display:none}}
+
+/* V8.3.1 — story avatars use an independent fixed square, never portrait dimensions. */
+.iphone16-screen .ip-ig-stories{display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:9px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;padding:11px 10px 13px;scrollbar-width:none}
+.iphone16-screen .ip-ig-stories::-webkit-scrollbar{display:none}
+.iphone16-screen .ip-ig-stories .ip-ig-story{width:64px!important;min-width:64px!important;max-width:64px!important;flex:0 0 64px!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:0;margin:0;box-sizing:border-box;white-space:normal}
+.iphone16-screen .ip-ig-stories .ip-ig-ring{width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;max-width:58px!important;max-height:58px!important;flex:0 0 58px!important;aspect-ratio:1!important;display:grid!important;place-items:center;box-sizing:border-box!important;padding:3px!important;border:0!important;border-radius:50%!important;position:relative;overflow:visible}
+.iphone16-screen .ip-ig-stories .ip-ig-ring>.island-avatar,.iphone16-screen .ip-ig-stories .ip-ig-ring>.ip-picture{width:52px!important;height:52px!important;min-width:0!important;min-height:0!important;max-width:52px!important;max-height:52px!important;aspect-ratio:1!important;flex:none!important;display:block!important;box-sizing:border-box!important;border:2px solid var(--surface)!important;border-radius:50%!important;margin:0!important;padding:0!important;overflow:hidden!important}
+.iphone16-screen .ip-ig-stories .ip-ig-ring img,.iphone16-screen .ip-ig-stories .ip-ig-ring svg{width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center 25%;border:0!important;border-radius:0!important;box-shadow:none!important;display:block!important}
+.iphone16-screen .ip-ig-stories .ip-ig-ring.close{background:#27b35c!important}
+.iphone16-screen .ip-ig-stories .ip-ig-ring.seen{background:#999!important}
+.iphone16-screen .ip-ig-stories .ip-ig-ring.close.seen{background:#719b80!important}
+.iphone16-screen .ip-ig-stories .ip-ig-ring.own{background:var(--line)!important}
+.iphone16-screen .ip-ig-stories .ip-ig-story small{width:64px;max-width:64px;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:15px;font-size:10px}
+.iphone16-screen .ip-ig-ring.own i{bottom:-1px;right:-1px;box-sizing:border-box;z-index:2}
+.iphone16-screen .ip-photo-subjects{display:none!important}
+.ip-photo-card figcaption .btn{display:block;width:100%;margin:5px 0 0;white-space:normal;line-height:1.3;font-size:11px;padding:5px 2px}
+@media(max-width:360px){.iphone16-screen .ip-ig-stories{gap:6px;padding-inline:7px}.iphone16-screen .ip-ig-stories .ip-ig-story{flex-basis:64px!important}}
