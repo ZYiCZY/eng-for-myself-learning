@@ -20,3 +20,23 @@
 .iphone16-screen .ip-ig-activity{padding:8px 12px}
 .iphone16-screen .ip-ig-activity .ip-notice-main>.island-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;overflow:hidden}
 @media(max-width:375px){.iphone16-screen .ip-profile-count strong{font-size:12px}.iphone16-screen .ip-ig-bottom>button{height:36px;min-height:36px}}
+
+/* V8.4.2: keep content in its own scroll area, with a truly fixed five-button IG bar. */
+.iphone16-screen.ip-theme-ig>.iphone16-viewport{overflow-x:hidden;overscroll-behavior:contain}
+.iphone16-screen.ip-theme-ig>.iphone16-viewport>*{flex-shrink:0;min-width:0;max-width:100%;box-sizing:border-box}
+.iphone16-screen .ip-ig-bottom>button:last-child .island-avatar{flex-shrink:0!important}
+.iphone16-screen .ip-picture .ip-image-error{object-fit:contain;color:var(--muted);font-size:12px;padding:10px}
+.iphone16-screen .ip-profile-grid .ip-picture{height:auto;aspect-ratio:1;position:relative}
+.iphone16-screen .ip-ig-mast button{flex-shrink:0;min-width:0}
+.iphone16-screen .ip-ig-post-head .ip-ig-author{flex:1;min-width:0}
+.iphone16-screen .ip-ig-post-head .ip-ig-author strong{overflow-wrap:anywhere}
+.mystery-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px 0}
+.mystery-tabs .btn{min-width:0;padding:10px 4px;white-space:normal;font-size:13px}
+.mystery-tabs .selected{border-color:var(--brand);background:var(--accent-soft);font-weight:700}
+.mystery-workspace .btn{white-space:normal;line-height:1.5;text-align:left}
+.mystery-workspace>.btn{margin-top:14px}
+.mystery-order{border-left:2px solid var(--line);margin:14px 0 14px 10px;padding-left:12px;display:grid;gap:8px}
+.mystery-order>div{padding:10px;background:var(--surface-alt);border-radius:8px}
+.mystery-order p{margin:4px 0}
+.mystery-dialogue{padding:12px 0;border-bottom:1px solid var(--line)}
+.mystery-dialogue p{margin:10px 0;padding:12px;background:var(--surface-alt);border-radius:12px}
