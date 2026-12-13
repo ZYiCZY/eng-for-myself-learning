@@ -2,7 +2,7 @@
 // 100% local-first: integrates all 23 island characters, existing Messages/Contacts/Groups,
 // Instagram, Threads & X, Phone dialer, Gmail, Netflix (Movies + TV Series), YouTube,
 // 5 legal Public Domain / CC BY-SA 4.0 MP3 Music tracks, Island Maps, and Camera & Photos.
-import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS,socialPicture,gatheringArt,storyGroups} from './phone-social.js?v=20261213-phone84';
+import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS,socialPicture,gatheringArt,storyGroups,socialImageURL} from './phone-social.js?v=20261213-phone842';
 import { getEpisodeCover } from './episode-covers.js?v=20261212-v80';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -363,7 +363,7 @@ const iconPaths={
  gmail:'<path d="M3 26V7l13 10L29 7v19" stroke="#4285f4" stroke-width="5" fill="none"/><path d="M3 7l13 10L29 7" stroke="#ea4335" stroke-width="5" stroke-linejoin="round" fill="none"/><path d="M29 12v14" stroke="#34a853" stroke-width="5"/><path d="M3 12v14" stroke="#4285f4" stroke-width="5"/>'
 };
 const appGlyph=(cls,fallback)=>iconPaths[cls]?'<svg viewBox="0 0 32 32" aria-hidden="true" class="ip-vector-icon">'+iconPaths[cls]+'</svg>':fallback;
-function renderPhonePhoto(p,avatar,cls='ip-ig-photo'){return '<div class="ip-picture '+esc(cls)+'"><img src="'+esc(socialPicture(p))+'" alt="'+esc(p.loc||p.label||p.name||'English Island')+'" loading="lazy" decoding="async"></div>';}
+function renderPhonePhoto(p,avatar,cls='ip-ig-photo'){return '<div class="ip-picture '+esc(cls)+'"><img src="'+esc(socialImageURL(socialPicture(p)))+'" alt="'+esc(p.loc||p.label||p.name||'English Island')+'" loading="lazy" decoding="async"></div>';}
 function renderHomeScreen(ctx) {
   const { s, unreadMsg, unreadMail, activeTrack } = ctx;
   const apps = [
@@ -765,7 +765,7 @@ function renderCameraApp(ctx) {
   return `${appTopBar(ctx.ui.phoneApp==='photos'?'照片':'相機', '英語島日常')}${photoTabs}
     <div class="ip-body">
       ${ctx.ui.phoneApp==="photos"?"":`<div class="ip-cam-finder">
-        <img src="${esc(viewImg)}" alt="${esc(sceneLabel)}" loading="eager" decoding="async">
+        <img src="${esc(socialImageURL(viewImg))}" alt="${esc(sceneLabel)}" loading="eager" decoding="async">
         <div class="ip-cam-overlay"><span>1× · PHOTO</span><span>${esc(sceneLabel)}</span></div>
       </div>
       <div class="row mt-sm" style="justify-content:center">
@@ -810,7 +810,7 @@ export function renderIPhone16(ctx) {
   else screen = renderHomeScreen(fullCtx);
 
   let fixedNav='';if(app==='ig'){const navStart=screen.lastIndexOf('<nav class="ip-ig-bottom">');if(navStart>=0){fixedNav=screen.slice(navStart);screen=screen.slice(0,navStart);}}
-  const wallpaper=s.phoneSocial.settings.wallpaper,photo=s.phonePhotos.at(-1),wallStyle=wallpaper==='photo'&&photo?' style="--ip-wall-photo:url(\''+esc(photo.img)+'\')"':'';
+  const wallpaper=s.phoneSocial.settings.wallpaper,photo=s.phonePhotos.at(-1),wallStyle=wallpaper==='photo'&&photo?' style="--ip-wall-photo:url(\''+esc(socialImageURL(photo.img))+'\')"':'';
   return `<section class="iphone16-stage ${ui.phoneFullscreen??s.phoneSocial.settings.fullscreen?'phone-fullscreen':''}"><div class="ip-device-tools"><button class="btn sm" data-phone-expand="1">${ui.phoneFullscreen??s.phoneSocial.settings.fullscreen?'退出全螢幕':'全螢幕'}</button><button class="btn sm" data-phone-app="lock">鎖定</button><button class="btn sm" data-island-mode="map">返回英語島</button></div>
     <div class="iphone16-bezel">
       <div class="iphone16-screen ip-theme-${esc(app)} ip-wall-${esc(wallpaper)}"${wallStyle}>
