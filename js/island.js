@@ -1,5 +1,6 @@
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
-import {renderMapHome} from './island-map-home.js?v=20261213-world1';
+import {miniature} from './island-miniatures.js?v=20261213-pixel2';
+import {renderMapHome} from './island-map-home.js?v=20261213-stable1';
 import {academyStatus} from './academy.js?v=20261213-map2';
 import {studioLog,saveStudio} from './studios.js?v=20261212-v72';
 import {portraitArt as portrait} from './portrait-art.js?v=20261212-figma1';
@@ -923,27 +924,26 @@ function renderHomeRoom(s,store,due,ui={}){
 }
 
 const PUBLIC_SCENES={
- cafe:{img:'./assets/social/trio-cafe.png',vibe:'☕ 暖黃燈光、咖啡香與剛出爐的司康——坐在窗邊聽英式幽默或打一場咖啡廳班次。',spots:[{attr:'data-entry="british"',label:'🇬🇧 英式英文俱樂部',pos:[24,42]},{attr:'data-entry="missions"',label:'🎭 咖啡廳情境任務',pos:[74,40]},{attr:'data-island-mode="phone"',label:'📱 滑手機看 IG',pos:[50,70]}]},
- cinema:{img:'./assets/social/movie-night-preview.png',vibe:'🎬 絲絨座椅與老派膠捲放映機——看單部完結電影、追原創影集，順便收集電影票根！',spots:[{attr:'data-entry="cinema"',label:'🎬 電影與影集場次',pos:[28,44]},{attr:'data-entry="acting"',label:'🎙 短篇劇場 · 情緒口說',pos:[72,42]},{attr:'data-entry="studio"',label:'📖 電影精讀工作室',pos:[50,70]}]},
- press:{img:'./assets/posters/press-editorial.webp',vibe:'📰 印刷油墨與打字機聲——校對今日外刊頭版、撰寫報導，或完成編輯班次賺 £32！',spots:[{attr:'data-entry="press"',label:'🗞 今日頭版 & PRESS LAB',pos:[28,44]},{attr:'data-entry="exam"',label:'📝 編輯綜合題庫',pos:[72,44]}]},
- library:{img:'./assets/social/rainy-bookshop.png',vibe:'📚 雨點敲打拱窗的靜謐書香——翻開匯入的英文小說、逐句精讀或推開文法學院側門。',spots:[{attr:'data-entry="novels"',label:'📖 我的小說書架',pos:[24,44]},{attr:'data-entry="studio"',label:'✨ 逐句精讀工作室',pos:[54,58]},{attr:'data-entry="grammar"',label:'🏛 文法學院',pos:[78,40]}]},
- market:{img:'./assets/posters/editorial-lab.webp',vibe:'🛍 石板路上的英倫市集——挑選溫莎小屋家具、逛詞彙攤位與練習多益／雅思搭配！',spots:[{attr:'data-entry="vocab"',label:'🔤 詞彙探索',pos:[22,42]},{attr:'data-entry="recall"',label:'🧩 拼字與搭配',pos:[52,56]},{attr:'data-entry="toeic"',label:'📋 TOEIC / IELTS',pos:[78,42]}]},
- beach:{img:'./assets/rooms/friends/percy-terrace.webp',vibe:'🌊 帶著海風與浪聲的日落灣——戴上耳機聽 79 檔真人英美原聲，或從海岸出發冒險！',spots:[{attr:'data-entry="listening"',label:'🎧 真人英美聽力庫',pos:[26,44]},{attr:'data-entry="acting"',label:'🎙 跟讀錄音室',pos:[52,62]},{attr:'data-entry="game"',label:'⚔ 出發冒險世界',pos:[76,42]}]}
+ cafe:{tile:0,vibe:'☕ 暖黃燈光、咖啡香與剛出爐的司康——坐在窗邊聽英式幽默或打一場咖啡廳班次。',spots:[{attr:'data-entry="british"',label:'🇬🇧 英式英文俱樂部',pos:[24,42]},{attr:'data-entry="missions"',label:'🎭 咖啡廳情境任務',pos:[74,40]},{attr:'data-island-mode="phone"',label:'📱 滑手機看 IG',pos:[50,70]}]},
+ cinema:{tile:1,vibe:'🎬 絲絨座椅與老派膠捲放映機——看單部完結電影、追原創影集，順便收集電影票根！',spots:[{attr:'data-entry="cinema"',label:'🎬 電影與影集場次',pos:[28,44]},{attr:'data-entry="acting"',label:'🎙 短篇劇場 · 情緒口說',pos:[72,42]},{attr:'data-entry="studio"',label:'📖 電影精讀工作室',pos:[50,70]}]},
+ press:{tile:2,vibe:'📰 印刷油墨與打字機聲——校對今日外刊頭版、撰寫報導，或完成編輯班次賺 £32！',spots:[{attr:'data-entry="press"',label:'🗞 今日頭版 & PRESS LAB',pos:[28,44]},{attr:'data-entry="exam"',label:'📝 編輯綜合題庫',pos:[72,44]}]},
+ library:{tile:3,vibe:'📚 雨點敲打拱窗的靜謐書香——翻開匯入的英文小說、逐句精讀或推開文法學院側門。',spots:[{attr:'data-entry="novels"',label:'📖 我的小說書架',pos:[24,44]},{attr:'data-entry="studio"',label:'✨ 逐句精讀工作室',pos:[54,58]},{attr:'data-entry="grammar"',label:'🏛 文法學院',pos:[78,40]}]},
+ market:{tile:4,vibe:'🛍 石板路上的英倫市集——挑選溫莎小屋家具、逛詞彙攤位與練習多益／雅思搭配！',spots:[{attr:'data-entry="vocab"',label:'🔤 詞彙探索',pos:[22,42]},{attr:'data-entry="recall"',label:'🧩 拼字與搭配',pos:[52,56]},{attr:'data-entry="toeic"',label:'📋 TOEIC / IELTS',pos:[78,42]}]},
+ beach:{tile:5,vibe:'🌊 帶著海風與浪聲的日落灣——戴上耳機聽 79 檔真人英美原聲，或從海岸出發冒險！',spots:[{attr:'data-entry="listening"',label:'🎧 真人英美聽力庫',pos:[26,44]},{attr:'data-entry="acting"',label:'🎙 跟讀錄音室',pos:[52,62]},{attr:'data-entry="game"',label:'⚔ 出發冒險世界',pos:[76,42]}]}
 };
 function renderPublicSceneStage(p,s,here){
  const sc=PUBLIC_SCENES[p.id];
  if(!sc)return '';
  const timeClass=['room-time-morning','room-time-afternoon','room-time-evening'][s.slot]||'room-time-morning';
- const hotspots=sc.spots.map(h=>'<button type="button" class="room-hotspot" style="--rx:'+h.pos[0]+'%;--ry:'+h.pos[1]+'%" '+h.attr+'>'+e(h.label)+'</button>').join('');
- const castOverlay=here.length?'<div class="island-scene-cast">'+here.slice(0,5).map(n=>'<a class="island-scene-npc" href="#island-here-talk" title="在場朋友：'+e(n)+'">'+avatar(n)+'<span>'+e(n)+'</span></a>').join('')+'</div>':'';
- return '<div class="room-stage island-scene-stage '+timeClass+'">'
-  +'<img class="room-stage-img" src="'+sc.img+'" alt="'+e(p.name)+'" loading="eager" decoding="async">'
+ const cast=['Chloe',...here];
+ const tiles=['0% 0%','100% 0%','0% 50%','100% 50%','0% 100%','100% 100%'];
+ const castOverlay='<div class="island-scene-cast">'+cast.map((n,i)=>'<button type="button" class="island-scene-npc" data-scene-talk="'+e(n)+'" title="'+e(n==='Chloe'?'你目前的角色':'與 '+n+' 交談')+'">'+miniature(n,n==='Chloe'?s.outfit:'casual')+'<span class="scene-name">'+e(n)+'</span></button>').join('')+'</div>';
+ const shortcuts=sc.spots.map(h=>'<button type="button" class="btn sm" '+h.attr+'>'+e(h.label)+'</button>').join('');
+ return '<div class="public-scene"><div class="room-stage island-scene-stage '+timeClass+'" role="group" aria-label="'+e(p.name)+'">'
+  +'<div class="public-scene-art" style="background-position:'+tiles[sc.tile]+'" role="img" aria-label="'+e(p.name)+'水彩背景"></div>'
   +'<div class="room-stage-veil"></div>'
-  +'<div class="room-topbar"><button type="button" class="room-pill room-pill-btn" data-island-mode="map">← 走出門回地圖</button><span class="room-pill">'+e(p.name)+' · '+clockText(s.minute)+'</span></div>'
-  +hotspots
-  +castOverlay
-  +'<div class="room-caption"><div class="room-caption-copy"><strong>'+e(p.en)+'</strong><small>'+e(sc.vibe)+'</small></div></div>'
- +'</div>';
+  +'<div class="room-topbar"><button type="button" class="room-pill room-pill-btn" data-island-mode="map">← 返回地圖</button><span class="room-pill">'+e(p.name)+' · '+clockText(s.minute)+'</span></div>'
+  +castOverlay+'</div><div class="public-scene-info"><strong>'+e(p.en)+'</strong><p>'+e(sc.vibe)+'</p><div class="row">'+shortcuts+'</div></div></div>';
 }
 
 export function renderIsland(store,ui={},log=studioLog()){
@@ -984,5 +984,5 @@ export function renderIsland(store,ui={},log=studioLog()){
  if(p.id==='library')actions=renderPublicSceneStage(p,s,here)+'<div class="row mt-sm">'+b('data-entry="novels"','小說書架','primary')+b('data-entry="studio"','逐句精讀')+b('data-entry="grammar"','文法學院')+'</div>';
  if(p.id==='market')actions=renderPublicSceneStage(p,s,here)+'<div class="row mt-sm">'+b('data-entry="vocab"','完整詞彙收藏','primary')+b('data-entry="recall"','拼字與搭配')+b('data-entry="toeic"','TOEIC')+b('data-entry="ielts"','IELTS')+'</div><div class="island-shop">'+SHOP.map(([id,zh,en,cost,icon,category,zone])=>'<article><img class="room-decor-thumb" src="'+furnImg(id)+'" alt="'+e(zh)+'" width="320" height="320" loading="lazy" decoding="async"><strong>'+e(en)+'</strong>'+translation(zh+' · '+zone,s.lang)+'<p>£'+cost+'</p>'+b('data-island-action="buy" data-island-value="'+id+'" '+(s.items.includes(id)||s.cash<cost?'disabled':''),s.items.includes(id)?'已擁有 ✓':s.cash<cost?'金額不足':'購買擺入房間')+'</article>').join('')+'</div>';
  if(p.id==='beach')actions=renderPublicSceneStage(p,s,here)+'<div class="row mt-sm">'+b('data-entry="listening"','真人聽力','primary')+b('data-entry="acting"','短篇劇場跟讀')+b('data-entry="game"','前往冒險地圖')+'</div>';
- return head+'<section class="card island-location-scene"><div class="eyebrow">'+e(p.en)+'</div><h2>'+e(p.name)+'</h2><p>'+e(p.desc)+'</p>'+actions+'</section>'+renderDailyEpisode(s)+work(s)+'<section class="card" id="island-here-talk"><h2>此刻在場景裡的朋友</h2>'+(here.length?here.map(n=>conversation(eventAt(s,n),s,'meet')).join(''):'<p>這裡暫時沒有朋友，換個時間或去別的場景看看吧。</p>')+'</section><details class="card"><summary>朋友今日行程</summary>'+Object.keys(P).map(n=>'<div class="island-schedule">'+npc(n,s)+'<small>'+e(LOCS.find(p=>p.id===npcLocation(n,s))?.name||'私人時間／休息')+'</small></div>').join('')+'</details><section class="card"><h2>直接學習（不用完成生活任務）</h2><div class="row">'+[['toeic','TOEIC'],['ielts','IELTS'],['toefl','TOEFL'],['vocab','單字'],['grammar','文法'],['data','備份']].map(([id,t])=>b('data-entry="'+id+'"',t)).join('')+'</div></section>';
+ return head+'<section class="card island-location-scene"><div class="eyebrow">'+e(p.en)+'</div><h2>'+e(p.name)+'</h2><p>'+e(p.desc)+'</p>'+actions+'</section>'+renderDailyEpisode(s)+work(s)+'<section class="card" id="island-here-talk"><h2>此刻在場景裡的朋友</h2>'+(here.length?here.map(n=>'<div data-scene-person="'+e(n)+'">'+conversation(eventAt(s,n),s,'meet')+'</div>').join(''):'<p>這裡暫時沒有朋友，換個時間或去別的場景看看吧。</p>')+'</section><details class="card"><summary>朋友今日行程</summary>'+Object.keys(P).map(n=>'<div class="island-schedule">'+npc(n,s)+'<small>'+e(LOCS.find(p=>p.id===npcLocation(n,s))?.name||'私人時間／休息')+'</small></div>').join('')+'</details><section class="card"><h2>直接學習（不用完成生活任務）</h2><div class="row">'+[['toeic','TOEIC'],['ielts','IELTS'],['toefl','TOEFL'],['vocab','單字'],['grammar','文法'],['data','備份']].map(([id,t])=>b('data-entry="'+id+'"',t)).join('')+'</div></section>';
 }
