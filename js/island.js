@@ -1,5 +1,5 @@
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
-import {renderMapHome} from './island-map-home.js?v=20261213-pixel1';
+import {renderMapHome} from './island-map-home.js?v=20261213-pixel2';
 import {academyStatus} from './academy.js?v=20261213-map2';
 import {studioLog,saveStudio} from './studios.js?v=20261212-v72';
 import {portraitArt as portrait} from './portrait-art.js?v=20261212-figma1';

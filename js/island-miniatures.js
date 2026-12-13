@@ -1,11 +1,11 @@
 // Coordinated 16-bit cozy pixel art sprites for all 24 English Island residents.
-const SPRITE_VER = '20261213-pixel1';
+const SPRITE_VER = '20261213-pixel2';
 const cast = {
-  Chloe: { scale: 0.90, role: '主角 · 溫莎小屋' },
+  Chloe: { scale: 0.92, role: '主角 · 溫莎小屋' },
   Draco: { scale: 1.03, role: '魔法世界 · 銀色莊園' },
   Harry: { scale: 0.99, role: '魔法世界 · 壁爐小屋' },
   Ron: { scale: 1.05, role: '魔法世界 · 紅銅小屋' },
-  Hermione: { scale: 0.94, role: '魔法世界 · 象牙書房' },
+  Hermione: { scale: 0.95, role: '魔法世界 · 象牙書房' },
   Theodore: { scale: 1.02, role: '魔法世界 · 靜謐檔案室' },
   Cassian: { scale: 1.02, role: '魔法世界 · 金色檔案室' },
   Adrian: { scale: 1.00, role: '魔法世界 · 琥珀寓所' },
@@ -34,5 +34,5 @@ export function miniature(name, outfit = 'casual') {
   if (!data) return '';
   const src = `./assets/sprites/${name.toLowerCase()}.webp?v=${SPRITE_VER}`;
   const outfitClass = name === 'Chloe' && outfit ? ` em-outfit-${outfit}` : '';
-  return `<span class="em-mini-art em-pixel-wrap${outfitClass}" style="--mini-scale:${data.scale}" aria-hidden="true"><img class="em-pixel-sprite" src="${src}" alt="" width="160" height="220" loading="lazy" decoding="async" draggable="false"></span>`;
+  return `<div class="em-mini-art em-pixel-wrap${outfitClass}" style="--mini-scale:${data.scale}" aria-hidden="true"><img class="em-pixel-sprite" src="${src}" alt="" width="160" height="220" loading="lazy" decoding="async" draggable="false"></div>`;
 }
