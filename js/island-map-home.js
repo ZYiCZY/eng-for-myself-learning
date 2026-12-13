@@ -2,28 +2,28 @@
 // clear indoor vs. outdoor NPC presence, direct street NPC dialogue, and Light/Dark theme sync.
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 import {miniature,miniatureNames} from './island-miniatures.js?v=20261213-pixel2';
-const W=1280,H=736;
+const W=1024,H=683;
 const places=[
- ['home','溫莎小屋','Windsor House',29,24,'今日詞卡、住宅、小說與衣櫃','house'],
- ['academy','文法學院','Asterwick Academy',35,65,'正式課程與夜間調查局','academy'],
- ['market','市集','Market Street',21,46,'詞彙搭配、家具與購物','shop'],
- ['cafe','咖啡廳','Copper Kettle',53,45,'英式對話、打工與朋友聊天','coffee'],
- ['cinema','電影院','Picture House',74,31,'劇集閱讀、電影夜與票根','film'],
- ['friends','朋友住宅區','Willow Lane',30,57,'拜訪朋友、聚會與私人住宅','house'],
- ['library','圖書館','Reading Room',33,73,'小說與閱讀工作室','book'],
- ['press','報社','Island Gazette',79,64,'PRESS LAB、編輯與外刊','news'],
- ['mystery','偵探事務所','Detective Office',72,71,'懸疑故事與證據牆','detective'],
- ['exams','考試大廳','Exam Hall',42,70,'TOEIC、IELTS、TOEFL','exam'],
- ['beach','海灘','Sunset Cove',57,84,'散步、聽力與冒險','water']
+ ['home','溫莎小屋','Windsor House',24,25,'今日詞卡、住宅、小說與衣櫃','house'],
+ ['academy','文法學院','Asterwick Academy',50,27,'正式課程與夜間調查局','academy'],
+ ['market','市集','Market Street',21,45,'詞彙搭配、家具與購物','shop'],
+ ['cafe','咖啡廳','Copper Kettle',50,47,'英式對話、打工與朋友聊天','coffee'],
+ ['cinema','電影院','Picture House',78,26,'劇集閱讀、電影夜與票根','film'],
+ ['friends','朋友住宅區','Willow Lane',22,73,'拜訪朋友、聚會與私人住宅','house'],
+ ['library','圖書館','Reading Room',50,69,'小說與閱讀工作室','book'],
+ ['press','報社','Island Gazette',79,48,'PRESS LAB、編輯與外刊','news'],
+ ['mystery','偵探事務所','Detective Office',70,70,'懸疑故事與證據牆','detective'],
+ ['exams','考試大廳','Exam Hall',85,71,'TOEIC、IELTS、TOEFL','exam'],
+ ['beach','海灘','Sunset Cove',50,82,'散步、聽力與冒險','water']
 ];
 // Outdoor strolling routes along the village roads & beach promenade.
 const OUTDOOR_PLACES=new Set(['market','beach']);
 const ROAD_PATHS={
- market:[[14,49],[20,51],[26,55],[29,57],[24,54],[18,51]],
- beach:[[48,83],[55,82],[62,81],[67,80],[62,81],[55,82]],
- strollA:[[33,30],[37,34],[41,42],[43,50],[44,56],[42,47],[39,38]],
- strollB:[[49,56],[56,56],[61,54],[66,58],[70,65],[66,58],[61,54]],
- strollC:[[40,73],[42,67],[45,59],[43,53],[42,67]]
+ market:[[12,43],[20,45],[28,46],[34,47],[36,42],[34,36],[29,34],[23,35],[15,39]],
+ beach:[[29,77],[37,80],[45,80],[50,81],[59,80],[69,79],[75,77]],
+ strollA:[[24,28],[32,25],[36,28],[39,32],[46,31],[50,30],[55,31],[60,32]],
+ strollB:[[62,36],[65,42],[66,49],[71,52],[79,51],[85,52]],
+ strollC:[[35,53],[36,60],[39,69],[47,71],[54,71],[61,69],[65,64],[63,57]]
 };
 const requirements={cinema:[3,0],press:[5,1],library:[2,0],market:[3,0],beach:[5,0],exams:[10,2],mystery:[5,1]};
 const unlocked=(id,m,g)=>!requirements[id]||m>=requirements[id][0]&&g>=requirements[id][1];
@@ -36,7 +36,7 @@ let view={zoom:1,x:0,y:0},audio=null,fx=false,active=null,playerPos=null,lastMap
 
 // Keep Chloe strictly on the island landmass (never walking out into the blue sea).
 function isOnIsland(x,y){
- const shore=[[11,30],[19,20],[24,16],[32,16],[41,21],[47,26],[54,21],[57,13],[68,12],[77,20],[88,24],[93,34],[88,43],[85,49],[91,60],[93,73],[86,83],[74,87],[63,86],[56,85],[46,90],[33,92],[20,85],[12,76],[10,68],[14,61],[22,60],[24,54],[17,54],[10,49],[6,42]];
+ const shore=[[8,15],[15,7],[28,6],[39,14],[49,7],[63,14],[76,8],[87,7],[93,20],[91,30],[96,42],[95,53],[94,62],[98,69],[94,78],[85,85],[78,89],[67,84],[56,83],[44,83],[33,87],[22,90],[11,85],[5,77],[8,66],[14,60],[31,56],[33,51],[15,49],[6,48],[3,42],[5,31],[7,23]];
  let inside=false;for(let i=0,j=shore.length-1;i<shore.length;j=i++){const [a,b]=shore[i],[c,d]=shore[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside;}return inside;
 }
 
@@ -54,7 +54,7 @@ export function renderMapHome(store,s,ctx){
  const questNpc=!done&&ep?.cast?ep.cast:'';
  if(lastMapPlace!==currentPlace){playerPos=null;lastMapPlace=currentPlace;}
  let startX=playerPos?playerPos.x:Math.max(12,Math.min(88,ch[3]+1));
- let startY=playerPos?playerPos.y:Math.max(15,Math.min(86,ch[4]+6.2));
+ let startY=playerPos?playerPos.y:Math.max(15,Math.min(86,ch[4]+3.2));
  if(!isOnIsland(startX,startY)){startX=50;startY=45;}
 
  // Characters inside buildings stay INSIDE (shown on the building badge & inside the scene).
@@ -111,7 +111,7 @@ export function renderMapHome(store,s,ctx){
 
  const isDark=(typeof document!=='undefined'&&document.documentElement?.dataset?.theme==='dark')||store.getProgress().settings?.theme==='dark';
  return '<section class="em-world" data-phase="'+weather.phase+'" data-game-minute="'+s.minute+'" data-current-place="'+esc(currentPlace)+'">'
-  +'<div class="em-viewport" tabindex="0" aria-label="可拖移縮放的英語島地圖"><div class="em-canvas"><img class="em-art" src="./assets/maps/english-island.webp?v=20261213-stable1" width="1280" height="736" alt="英語島插畫" draggable="false"><div class="em-tint"></div>'+lamps+markers+residents+player+'</div></div>'
+  +'<div class="em-viewport" tabindex="0" aria-label="可拖移縮放的英語島地圖"><div class="em-canvas"><img class="em-art" src="./assets/maps/english-island-figma.png?v=20261213-stable1" width="1024" height="683" alt="英語島插畫" draggable="false"><div class="em-tint"></div>'+lamps+markers+residents+player+'</div></div>'
   +'<div class="em-hud"><div class="em-profile"><strong>'+({night:'晚安',dawn:'早安',day:'你好',dusk:'傍晚好'}[weather.phase])+', Chloe</strong><span>£ '+esc(s.cash)+'</span><span>Day '+s.day+'</span><button type="button" data-toggle-theme aria-label="切換深淺色模式" title="切換深色／淺色模式">'+(isDark?'☀️':'🌙')+'</button><button type="button" data-island-mode="phone" aria-label="手機">📱'+(ctx.unread?' '+ctx.unread:'')+'</button><button type="button" id="menuBtnMap" data-em-menu aria-label="選單">☰</button></div>'
   +'<article class="em-paper"><div class="em-paper-head"><strong>The Island Gazette</strong><span>'+dateLabel()+'</span></div><div class="em-paper-kicker">英語島日報 · '+(done?'下一個挑戰':'今日劇情')+'</div><p>'+esc(task)+'</p><small>'+(done?'繼續你的學習路線':'下一站：'+esc(nextPlace[1])+' · 情境對話與選擇')+'</small><button type="button" '+start+'>點我出發 →</button></article>'
   +'<div class="em-clock"><button type="button" data-em-sky>天空：'+(sky==='game'?'遊戲':'台北')+' '+weather.clock+' · '+weather.label+'</button><button type="button" data-island-clock="open">劇情調時</button></div></div>'
