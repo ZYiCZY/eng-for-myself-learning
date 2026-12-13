@@ -1,12 +1,13 @@
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261213-phone84';
 import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261212-v72';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261212-library4';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261212-library4';
 import {bookIdentity} from './book-identity.js?v=20261212-library2';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-phone831';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-phone84';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261212-sims1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261212-v72';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-bestiary2';
-import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261212-acting1';
+import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261213-phone84';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261212-v70';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261212-figma1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261213-bestiary2';
@@ -45,7 +46,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261212-v80';
+} from './renderers.js?v=20261213-phone84';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -163,7 +164,7 @@ function navigate(view) {
   ['wordModal','humanAudioDialog','novelModal'].forEach(id=>{const d=$(id);if(d?.open)d.close();});
   uiState.view = view;
   if(view==='novels')void prepareBuiltInDictionary();
-  const suffix=['cinema','press'].includes(view)&&uiState.readingId?'/'+encodeURIComponent(uiState.readingId):'';
+  const suffix=['cinema','press','mystery'].includes(view)&&uiState.readingId?'/'+encodeURIComponent(uiState.readingId):'';
   const target='#/'+view+suffix;if(location.hash!==target)history.pushState(null,'',target);
   closeDrawer();
   render();
@@ -259,7 +260,7 @@ function readingWords(){
  const all=store.getMasterVocabulary(),view=uiState.view;
  let pool=[];
  if(view==='novels'){const book=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!book)return [];pool=all.filter(w=>w.isNovel&&w.sources?.some(s=>s.kind==='novel'&&s.title===book.title));}
- else{const lessons=store.getCurriculum().lessons;const subset=view==='press'?lessons.filter(isPressReading):view==='cinema'?lessons.filter(l=>!isPressReading(l)):lessons;const requested=view==='studio'?(uiState.studioLesson||store.getActiveLesson()?.id):store.getProgress().activeLessonId;const id=(subset.find(l=>l.id===requested)||subset[0])?.id;pool=all.filter(w=>w.sources?.some(s=>s.lessonId===id));}
+ else{const lessons=store.getCurriculum().lessons;const subset=view==='press'?lessons.filter(isPressReading):view==='cinema'?lessons.filter(l=>!isPressReading(l)&&!mysteryLesson(l)):view==='mystery'?lessons.filter(mysteryLesson):lessons;const requested=view==='studio'?(uiState.studioLesson||store.getActiveLesson()?.id):store.getProgress().activeLessonId;const id=(subset.find(l=>l.id===requested)||subset[0])?.id;pool=all.filter(w=>w.sources?.some(s=>s.lessonId===id));}
  const rank=w=>w.state?.seen&&w.state.dueAt<=Date.now()?3:w.state?.seen&&w.state.level<=1?2:!w.state?.seen?1:0;
  return pool.sort((a,b)=>rank(b)-rank(a));
 }
@@ -279,7 +280,7 @@ function enterPage(view){
  if(!['home','learn','reading','exams','overview','acting',...NAV_ITEMS.map(x=>x.id)].includes(view))return;
  // Explicit menu selection returns to that area's lobby, not a stale exercise.
  // In-memory sessions and persistent attempts remain available from resume controls.
- if(view==='cinema'||view==='press'){uiState.readingId=null;uiState.readingSearch='';}
+ if(['cinema','press','mystery'].includes(view)){uiState.readingId=null;uiState.readingSearch='';uiState.mysteryReading=false;}
  if(view==='home'){uiState.islandMode='map';uiState.islandChat='';uiState.islandClock=null;}
  if(view==='grammar'){uiState.academyMode='home';uiState.learningGame=null;}
  if(view==='vocab'){uiState.lexMode='home';uiState.learningGame=null;}
@@ -340,6 +341,7 @@ function render() {
     reading: () => renderHub('reading',store),
     exams: () => renderHub('exams',store),
     cinema: () => renderCinema(store, uiState),
+    mystery: () => renderMystery(store,uiState,()=>renderCinema(store,uiState,'mystery')),
     press: () => renderPress(store, uiState),
     novels: () => renderNovels(store, uiState),
     game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.guildTab==='world'?renderWorld():uiState.guildTab==='map'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderAtlas():uiState.guildTab==='classic'?'<button class="btn" data-guild-tab="'+(uiState.atlasReturn?'map':'home')+'">← '+(uiState.atlasReturn?'返回地圖':'返回公會')+'</button>'+renderGameArena(store,uiState):uiState.guildTab==='raid'||uiState.guildTab==='forge'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderExpedition(store,false,undefined,uiState.guildTab):renderGuildHub(loadGameProfile(),expeditionState(),expeditionProfile(),!!uiState.battleSession),
@@ -522,7 +524,9 @@ document.addEventListener('click', async e => {
   if(d.islandWord){const w=islandWord(d.islandWord);if(!w)return;const key=normalizeWordKey(w.word),existing=store.getMasterVocabulary().find(x=>x.key===key);if(existing){openWordModal(key);return;}const r=store.addNovelWord(w);if(r.ok&&store.isStorageOK){showToast('已加入詞庫，可再決定是否加入記憶寶庫');openWordModal(key);}else showToast('詞彙儲存失敗');return;}
   if(d.enrollWord){const key=normalizeWordKey(d.enrollWord),before=store.getWordState(key);if(!before.seen){store.markWordSeen(key);const now=store.getWordState(key);if(store.isStorageOK&&now.seen){uiState.lastEnroll={key,seenAt:now.seenAt};showToast('已加入記憶寶庫 · 可在查詞視窗復原');}}refreshModalIfOpen();render();if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}
   if(d.undoWord){const key=normalizeWordKey(d.undoWord),prev=uiState.lastEnroll;if(prev?.key===key&&store.undoNewWord(key,prev.seenAt)){uiState.lastEnroll=null;showToast('已復原剛才加入');refreshModalIfOpen();render();}else showToast('已有新複習紀錄或無法復原');return;}
-  if(d.readingList){uiState.readingId=null;uiState.readingSearch='';navigate(d.readingList);return;}
+  if(d.mysteryMode){uiState.mysteryReading=d.mysteryMode==='reading';render();window.scrollTo(0,0);return;}
+  if(d.mysteryAction){if(mysteryAction(d.mysteryId,d.mysteryAction,d.mysteryIndex))render();else showToast('無法儲存調查紀錄');return;}
+  if(d.readingList){uiState.mysteryReading=false;uiState.readingId=null;uiState.readingSearch='';navigate(d.readingList);return;}
   if(d.readingSearch!==undefined||d.readingClear!==undefined){uiState.readingSearch=d.readingClear!==undefined?'':($('readingSearchInput')?.value||'');render();return;}
   if(d.translationScope){const scope=d.translationScope,id=d.translationId,i=Number(d.translationIndex),chapter=Number(d.translationChapter);let original='';
     if(scope==='lesson'){const l=store.getCurriculum().lessons.find(x=>x.id===id);original=l?.article.split(/\n\s*\n/)[i]||'';}
@@ -542,7 +546,7 @@ document.addEventListener('click', async e => {
   if(d.entry){enterPage(d.entry);return;}
   if(d.resumeTimed!==undefined){uiState.timedOpen=true;uiState.examPanels.toeic='timed';navigate('toeic');return;}
   if(d.resumeRaid!==undefined){uiState.expeditionOpen=true;uiState.guildTab='raid';navigate('game');return;}
-  if(d.resumeReading!==undefined){const l=store.getActiveLesson();if(l){uiState.readingId=l.id;navigate(isPressReading(l)?'press':'cinema');requestAnimationFrame(()=>document.querySelector('.reading-container')?.scrollIntoView({block:'start'}));}return;}
+  if(d.resumeReading!==undefined){const l=store.getActiveLesson();if(l){uiState.readingId=l.id;uiState.mysteryReading=false;navigate(mysteryLesson(l)?'mystery':isPressReading(l)?'press':'cinema');requestAnimationFrame(()=>document.querySelector('.reading-container')?.scrollIntoView({block:'start'}));}return;}
   if(d.guildTab){if(!['home','classic','raid','forge','map','world'].includes(d.guildTab))return;uiState.guildTab=d.guildTab;uiState.atlasReturn=false;uiState.expeditionOpen=false;navigate('game');return;}
   if(d.examPanel){if(!['home','skills','timed','scenarios','output'].includes(d.examPanel))return;uiState.examPanels[uiState.view]=d.examPanel;uiState.scenarioFilter=d.scenarioFilter||'all';delete uiState.scenarioIds[uiState.view];uiState.timedOpen=false;uiState.outputId=null;render();window.scrollTo(0,0);return;}
   if(d.dailyDeck!==undefined){const existing=uiState.lexDeck;if(existing?.id==='daily'&&existing.index<existing.words.length){uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}const next=mixedDailyDeck();if(!next.words.length){showToast('目前沒有新詞或到期詞彙');return;}uiState.lexDeck=next;uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}
@@ -764,7 +768,7 @@ document.addEventListener('click', async e => {
   }
   if (d.openLesson) {
     store.setActiveLesson(d.openLesson);uiState.readingId=d.openLesson;
-    navigate(d.targetView || 'cinema');
+    uiState.mysteryReading=false;navigate(mysteryLesson(store.getLesson(d.openLesson))?'mystery':d.targetView || 'cinema');
 
     return;
   }
@@ -1501,7 +1505,7 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview','acting',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(['cinema','press'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(isPressReading(x)?'press':'cinema')===view);uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
+function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview','acting',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
 routeFromHash(true);
 render();
 bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onShadow:opts=>openActingStudio(opts),onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
