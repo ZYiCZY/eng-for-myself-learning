@@ -1,7 +1,7 @@
 // V4.5 — shared review signals, contextual transfer questions, and daily route.
 // Uses existing studio/skill logs; no automatic promotion of vocabulary self-ratings.
-import { studioLog,saveStudio } from './studios.js?v=20261214-clock1';
-import { practiceHistory,savePractice } from './skill-lab.js?v=20261214-clock1';
+import { studioLog,saveStudio } from './studios.js?v=20261214-nav1';
+import { practiceHistory,savePractice } from './skill-lab.js?v=20261214-nav1';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</button>';
 const DAY=86400000;

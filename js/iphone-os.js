@@ -2,8 +2,8 @@
 // 100% local-first: integrates all 23 island characters, existing Messages/Contacts/Groups,
 // Instagram, Threads & X, Phone dialer, Gmail, Netflix (Movies + TV Series), YouTube,
 // 5 legal Public Domain / CC BY-SA 4.0 MP3 Music tracks, Island Maps, and Camera & Photos.
-import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS,socialPicture,gatheringArt,storyGroups,socialImageURL} from './phone-social.js?v=20261214-clock1';
-import { getEpisodeCover } from './episode-covers.js?v=20261214-clock1';
+import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS,socialPicture,gatheringArt,storyGroups,socialImageURL} from './phone-social.js?v=20261214-nav1';
+import { getEpisodeCover } from './episode-covers.js?v=20261214-nav1';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

@@ -1,39 +1,39 @@
-import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261214-clock1';
-import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261214-clock1';
-import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261214-clock1';
-import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261214-clock1';
-import {bookIdentity} from './book-identity.js?v=20261214-clock1';
-import {renderIsland,islandAction,islandState,islandWord,clockText as islandClockText} from './island.js?v=20261214-clock1';
-import {mountMapHome,mapBusy} from './island-map-home.js?v=20261214-clock1';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261214-clock1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261214-clock1';
-import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261214-clock1';
-import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261214-clock1';
-import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261214-clock1';
-import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261214-clock1';
-import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261214-clock1';
-import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261214-clock1';
-import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261214-clock1';
-import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261214-clock1';
-import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261214-clock1';
-import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261214-clock1';
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261214-clock1';
-import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261214-clock1';
-import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261214-clock1';
-import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261214-clock1';
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261214-clock1';
-import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261214-clock1';
-import { getEpisodeCover } from './episode-covers.js?v=20261214-clock1';
-import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261214-clock1';
-import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261214-clock1';
-import { createStore } from './store.js?v=20261214-clock1';
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261214-nav1';
+import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261214-nav1';
+import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261214-nav1';
+import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261214-nav1';
+import {bookIdentity} from './book-identity.js?v=20261214-nav1';
+import {renderIsland,islandAction,islandState,islandWord,clockText as islandClockText} from './island.js?v=20261214-nav1';
+import {mountMapHome,mapBusy} from './island-map-home.js?v=20261214-nav1';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261214-nav1';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261214-nav1';
+import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261214-nav1';
+import {groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261214-nav1';
+import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261214-nav1';
+import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261214-nav1';
+import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261214-nav1';
+import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261214-nav1';
+import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261214-nav1';
+import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261214-nav1';
+import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261214-nav1';
+import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261214-nav1';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261214-nav1';
+import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261214-nav1';
+import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261214-nav1';
+import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261214-nav1';
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261214-nav1';
+import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261214-nav1';
+import { getEpisodeCover } from './episode-covers.js?v=20261214-nav1';
+import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261214-nav1';
+import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261214-nav1';
+import { createStore } from './store.js?v=20261214-nav1';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
-} from './schema.js?v=20261214-clock1';
-import { speakText, stopSpeaking } from './speech.js?v=20261214-clock1';
+} from './schema.js?v=20261214-nav1';
+import { speakText, stopSpeaking } from './speech.js?v=20261214-nav1';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -47,13 +47,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261214-clock1';
+} from './renderers.js?v=20261214-nav1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261214-clock1';
+} from './extra-views.js?v=20261214-nav1';
 import {
   deleteBook,
   getDictCacheCount,
@@ -64,7 +64,7 @@ import {
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261214-clock1';
+} from './novels.js?v=20261214-nav1';
 import {
   advanceBattleTurn,
   createBattleSession,
@@ -72,7 +72,7 @@ import {
   useBattleHint,
   relicAction,
   updateHero, campaignProgress, loadGameProfile, MONSTERS
-} from './game.js?v=20261214-clock1';
+} from './game.js?v=20261214-nav1';
 
 const store = createStore();
 
@@ -250,8 +250,7 @@ function renderNav() {
  const due=store.getDueWords().length+store.getLatestMistakes().length;
  const html=groupedNav(uiState.view,due),side=$('sidebarNav');
  if(side.dataset.rendered!==html){const y=side.scrollTop;side.innerHTML=html;side.dataset.rendered=html;side.scrollTop=y;}
- const mapTabs=[['home','⌂','小島地圖'],['learn','◇','學習路線'],['grammar','▤','文法筆記'],['review','↻','錯題複習'],['game','⚔','打怪挑戰']];
- const tab=mapTabs.map(([id,icon,label])=>'<button type="button" '+(id==='grammar'?'data-academy-mode="library"':'data-entry="'+id+'"')+' class="'+(uiState.view===id?'active':'')+'" '+(uiState.view===id?'aria-current="page"':'')+'><span class="tab-symbol" aria-hidden="true">'+icon+'</span><span>'+label+'</span></button>').join(''),tabs=$('mobileTabbar');
+ const tab=mobileTabs(uiState.view),tabs=$('mobileTabbar');
  if(tabs.dataset.rendered!==tab){tabs.innerHTML=tab;tabs.dataset.rendered=tab;}
  $('breadcrumb').textContent='English Cinematic Universe / '+viewLabel(uiState.view);
  $('mobileTitle').textContent=viewLabel(uiState.view);
@@ -372,7 +371,7 @@ function render() {
     british: () => examPanel('british'),
     ielts: () => examPanel('ielts'),
     toefl: () => examPanel('toefl'),
-    review: () => renderMemory(store,{compact:true})+renderStoryWords(store)+renderReview(store, uiState),
+    review: () => '<section class="card review-links"><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderReview(store, uiState),
     analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
     data: () => '<section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
   };
@@ -756,7 +755,7 @@ document.addEventListener('click', async e => {
   }
   if(d.act==='deviceHealth'){
     const el=$('deviceHealthResult');if(!el)return;el.textContent='檢查中…';const lines=[];
-    lines.push('網站版本：20261214-clock1');
+    lines.push('網站版本：20261214-nav1');
     lines.push('主要學習資料：'+(store.isStorageOK?'正常':'異常'));const c=store.getCurriculum();lines.push('內建教材同步：'+(c.seedSyncVersion||'尚未遷移')+' · '+c.lessons.length+' 個單元');lines.push('舊教材衝突保留：'+Object.keys(c.seedRecovery||{}).length+' 個單元（完整備份可取回原內容）');
     try{const t=localStorage.getItem('ecu_last_full_backup_at_v1');lines.push('最近完整備份建立時間：'+(t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'尚無本機紀錄'));let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=new TextEncoder().encode(k+(localStorage.getItem(k)||'')).length;}lines.push('本機文字資料（UTF-8 估計）：'+(bytes/1024).toFixed(1)+' KiB；不含 IndexedDB 書籍與音訊');}catch{lines.push('無法讀取本機備份日期或文字資料容量');}
     try{const books=await listBooksStrict();lines.push('本機書庫：可讀取 '+books.length+' 本 / '+books.reduce((n,b)=>n+(b.chapters?.length||0),0)+' 章');const bad=books.filter(b=>!b.id||!b.chapters?.length||b.chapters.some(c=>typeof c.text!=='string')).length;lines.push('書籍結構異常：'+bad+' 本');}catch(err){lines.push('書庫讀取失敗：'+err.message);}

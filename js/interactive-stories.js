@@ -1,6 +1,6 @@
 // V4.0 / V4.1 — original interactive stories, stored in the existing studio/skill logs.
-import { studioLog, saveStudio } from './studios.js?v=20261214-clock1';
-import { savePractice } from './skill-lab.js?v=20261214-clock1';
+import { studioLog, saveStudio } from './studios.js?v=20261214-nav1';
+import { savePractice } from './skill-lab.js?v=20261214-nav1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(attr,label,cls='')=>'<button type="button" class="btn '+cls+'" '+attr+'>'+esc(label)+'</button>';
 const Q=(stem,options,answer,why,skill)=>({stem,options,answer,why,skill});

@@ -1,7 +1,7 @@
 // English Island map-first home: land-clamped virtual joystick walking, smooth camera follow,
 // clear indoor vs. outdoor NPC presence, direct street NPC dialogue, and Light/Dark theme sync.
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-import {miniature,miniatureNames} from './island-miniatures.js?v=20261214-clock1';
+import {miniature,miniatureNames} from './island-miniatures.js?v=20261214-nav1';
 const W=1024,H=683;
 const places=[
  ['home','溫莎小屋','Windsor House',24,25,'今日詞卡、住宅、小說與衣櫃','house'],

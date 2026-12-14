@@ -2187,3 +2187,13 @@ body:has(.phone-fullscreen){overflow:hidden}
 .mystery-pin{padding:10px 14px;border-left:3px solid #b9a16b;background:var(--surface-alt);border-radius:5px}
 .mystery-hero h1{overflow-wrap:anywhere}
 @media(max-width:480px){.mystery-episode img{width:75px}.mystery-clues{grid-template-columns:1fr}}
+
+/* Five primary entries (英語島 · 複習 · 書庫 · 考試 · 設定); the old full menu stays folded below. */
+.nav-primary-list{display:flex;flex-direction:column;gap:4px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.nav-btn.nav-primary{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;text-align:left}
+.nav-primary-icon{flex:0 0 28px;height:28px;display:grid;place-items:center;font-size:17px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.nav-primary-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.nav-primary-text strong{font-size:14px;line-height:1.25}
+.nav-primary-text small{font-size:11.5px;opacity:.68;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-all>summary.nav-group-label{opacity:.6}
+.review-links{padding-top:12px;padding-bottom:12px}
