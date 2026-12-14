@@ -1,11 +1,11 @@
-import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261213-stable1';
-import { IPA_MAP } from './ipa-map.js?v=20261213-stable1';
+import { SEED_LESSONS, SEED_VERSION } from './seed.js?v=20261214-clock1';
+import { IPA_MAP } from './ipa-map.js?v=20261214-clock1';
 import {
   SCHEMA_VERSION,
   normalizeLesson,
   normalizeWordKey,
   previewCurriculumImport
-} from './schema.js?v=20261213-stable1';
+} from './schema.js?v=20261214-clock1';
 
 export const CURRICULUM_KEY = 'ecu_curriculum_v2';
 export const PROGRESS_KEY = 'ecu_progress_v2';

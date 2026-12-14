@@ -1,4 +1,4 @@
-import {HUMAN_AUDIO,HUMAN_LESSONS,ACTING_SCRIPTS} from './human-audio-catalog.js?v=20261213-stable1';
+import {HUMAN_AUDIO,HUMAN_LESSONS,ACTING_SCRIPTS} from './human-audio-catalog.js?v=20261214-clock1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x??'').normalize('NFC').trim().replace(/[‘’]/g,"'").replace(/\s+/g,' ').replace(/[.?!]+$/,'').toLowerCase();
 const modes=['en-GB','en-US','compare','mixed'];

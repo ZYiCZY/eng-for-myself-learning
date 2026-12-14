@@ -1,6 +1,6 @@
 // Original Academy curriculum. All progress uses existing studio and practice logs.
-import { studioLog, saveStudio } from './studios.js?v=20261213-stable1';
-import { practiceHistory, savePractice } from './skill-lab.js?v=20261213-stable1';
+import { studioLog, saveStudio } from './studios.js?v=20261214-clock1';
+import { practiceHistory, savePractice } from './skill-lab.js?v=20261214-clock1';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
 const Q=(stem,options,answer,why)=>({stem,options,answer,why});

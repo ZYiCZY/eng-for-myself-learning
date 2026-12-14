@@ -1,7 +1,7 @@
 // English Island map-first home: land-clamped virtual joystick walking, smooth camera follow,
 // clear indoor vs. outdoor NPC presence, direct street NPC dialogue, and Light/Dark theme sync.
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-import {miniature,miniatureNames} from './island-miniatures.js?v=20261213-stable1';
+import {miniature,miniatureNames} from './island-miniatures.js?v=20261214-clock1';
 const W=1024,H=683;
 const places=[
  ['home','溫莎小屋','Windsor House',24,25,'今日詞卡、住宅、小說與衣櫃','house'],
@@ -32,7 +32,10 @@ const entry=id=>id==='friends'?'data-island-mode="homes"':direct[id]?'data-entry
 const portraitThumb=name=>'<img src="./assets/portraits/figma-v1/'+esc(name.toLowerCase())+'.png?v=20261212-figma1" alt="" width="26" height="30" loading="lazy" decoding="async" draggable="false">';
 const skyPref='ecu_island_sky_v1';
 let sky='auto';try{sky=localStorage.getItem(skyPref)==='game'?'game':'auto'}catch{}
-let view={zoom:1,x:0,y:0},audio=null,fx=false,active=null,playerPos=null,lastMapPlace=null;
+let view={zoom:1,x:0,y:0},audio=null,fx=false,active=null,playerPos=null,lastMapPlace=null,lastInteract=0;
+// True while the player is walking, dragging or reading a map card, so a live-clock refresh can wait.
+export const mapBusy=()=>Date.now()-lastInteract<4000||!!document.querySelector('.em-card-layer:not([hidden])');
+const ZONE_ZH={'Europe/London':'倫敦','America/New_York':'紐約','America/Chicago':'芝加哥','America/Los_Angeles':'洛杉磯','Asia/Taipei':'台北'};
 
 // Keep Chloe strictly on the island landmass (never walking out into the blue sea).
 function isOnIsland(x,y){
@@ -40,12 +43,12 @@ function isOnIsland(x,y){
  let inside=false;for(let i=0,j=shore.length-1;i<shore.length;j=i++){const [a,b]=shore[i],[c,d]=shore[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside;}return inside;
 }
 
-function skyData(gameMinute){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const real=Number(parts.find(p=>p.type==='hour').value)*60+Number(parts.find(p=>p.type==='minute').value);const m=sky==='game'?gameMinute:real;const phase=m<300||m>=1140?'night':m<420?'dawn':m<1020?'day':'dusk';return {phase,label:{night:'夜晚',dawn:'清晨',day:'白天',dusk:'黃昏'}[phase],clock:String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};}
-function dateLabel(){return new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric'}).format(new Date());}
+function skyData(gameMinute,zone='Asia/Taipei'){if(!ZONE_ZH[zone])zone='Asia/Taipei';const parts=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const real=Number(parts.find(p=>p.type==='hour').value)*60+Number(parts.find(p=>p.type==='minute').value);const m=sky==='game'?gameMinute:real;const phase=m<300||m>=1140?'night':m<420?'dawn':m<1020?'day':'dusk';return {phase,label:{night:'夜晚',dawn:'清晨',day:'白天',dusk:'黃昏'}[phase],clock:String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};}
+function dateLabel(zone='Asia/Taipei'){if(!ZONE_ZH[zone])zone='Asia/Taipei';return new Intl.DateTimeFormat('zh-TW',{timeZone:zone,month:'numeric',day:'numeric'}).format(new Date());}
 
 export function renderMapHome(store,s,ctx){
  const mastered=Object.values(store.getProgress().wordStates||{}).filter(w=>w.seen&&w.level>=2).length;
- const passed=ctx.passed||0, due=store.getDueWords().length,wrong=store.getLatestMistakes().length, weather=skyData(s.minute);
+ const passed=ctx.passed||0, due=store.getDueWords().length,wrong=store.getLatestMistakes().length, weather=skyData(s.minute,s.clockZone);
  const ep=ctx.episode,done=ctx.episodeDone,preferred=['cafe','library','beach','cafe','home'][(s.day-1)%5],next=unlocked(preferred,mastered,passed)?preferred:'cafe';
  const visiblePeople=ctx.people.map(n=>({...n,mapPlace:n.location.startsWith('house-')?'friends':n.location})).filter(n=>places.some(p=>p[0]===n.mapPlace));
  const currentPlace=s.place.startsWith('house-')?'friends':s.place;
@@ -110,11 +113,11 @@ export function renderMapHome(store,s,ctx){
  }).join('');
 
  const isDark=(typeof document!=='undefined'&&document.documentElement?.dataset?.theme==='dark')||store.getProgress().settings?.theme==='dark';
- return '<section class="em-world" data-phase="'+weather.phase+'" data-game-minute="'+s.minute+'" data-current-place="'+esc(currentPlace)+'">'
+ return '<section class="em-world" data-phase="'+weather.phase+'" data-game-minute="'+s.minute+'" data-zone="'+esc(s.clockZone||'Asia/Taipei')+'" data-current-place="'+esc(currentPlace)+'">'
   +'<div class="em-viewport" tabindex="0" aria-label="可拖移縮放的英語島地圖"><div class="em-canvas"><img class="em-art" src="./assets/maps/english-island-figma.png?v=20261213-stable1" width="1024" height="683" alt="英語島插畫" draggable="false"><div class="em-tint"></div>'+lamps+markers+residents+player+'</div></div>'
-  +'<div class="em-hud"><div class="em-profile"><strong>'+({night:'晚安',dawn:'早安',day:'你好',dusk:'傍晚好'}[weather.phase])+', Chloe</strong><span>£ '+esc(s.cash)+'</span><span>Day '+s.day+'</span><button type="button" data-toggle-theme aria-label="切換深淺色模式" title="切換深色／淺色模式">'+(isDark?'☀️':'🌙')+'</button><button type="button" data-island-mode="phone" aria-label="手機">📱'+(ctx.unread?' '+ctx.unread:'')+'</button><button type="button" id="menuBtnMap" data-em-menu aria-label="選單">☰</button></div>'
-  +'<article class="em-paper"><div class="em-paper-head"><strong>The Island Gazette</strong><span>'+dateLabel()+'</span></div><div class="em-paper-kicker">英語島日報 · '+(done?'下一個挑戰':'今日劇情')+'</div><p>'+esc(task)+'</p><small>'+(done?'繼續你的學習路線':'下一站：'+esc(nextPlace[1])+' · 情境對話與選擇')+'</small><button type="button" '+start+'>點我出發 →</button></article>'
-  +'<div class="em-clock"><button type="button" data-em-sky>天空：'+(sky==='game'?'遊戲':'台北')+' '+weather.clock+' · '+weather.label+'</button><button type="button" data-island-clock="open">劇情調時</button></div></div>'
+  +'<div class="em-hud"><div class="em-profile"><strong>'+({night:'晚安',dawn:'早安',day:'你好',dusk:'傍晚好'}[weather.phase])+', Chloe</strong><span>£ '+esc(s.cash)+'</span><span>Day <span data-live-day>'+s.day+'</span> · <span data-live-clock>'+String(Math.floor(s.minute/60)).padStart(2,'0')+':'+String(s.minute%60).padStart(2,'0')+'</span>'+(s.clockMode==='live'?' 🌍':'')+'</span><button type="button" data-toggle-theme aria-label="切換深淺色模式" title="切換深色／淺色模式">'+(isDark?'☀️':'🌙')+'</button><button type="button" data-island-mode="phone" aria-label="手機">📱'+(ctx.unread?' '+ctx.unread:'')+'</button><button type="button" id="menuBtnMap" data-em-menu aria-label="選單">☰</button></div>'
+  +'<article class="em-paper"><div class="em-paper-head"><strong>The Island Gazette</strong><span>'+dateLabel(s.clockZone)+'</span></div><div class="em-paper-kicker">英語島日報 · '+(done?'下一個挑戰':'今日劇情')+'</div><p>'+esc(task)+'</p><small>'+(done?'繼續你的學習路線':'下一站：'+esc(nextPlace[1])+' · 情境對話與選擇')+'</small><button type="button" '+start+'>點我出發 →</button></article>'
+  +'<div class="em-clock"><button type="button" data-em-sky>天空：'+(sky==='game'?'遊戲':ZONE_ZH[s.clockZone]||'台北')+' '+weather.clock+' · '+weather.label+'</button><button type="button" data-island-clock="open">劇情調時</button></div></div>'
   +'<div class="em-zoom"><button type="button" data-em-zoom="1" aria-label="放大">＋</button><button type="button" data-em-zoom="-1" aria-label="縮小">－</button><button type="button" data-em-center aria-label="定位到 Chloe">◎</button><button type="button" data-em-overview aria-label="全島總覽">▧</button></div>'
   +'<div class="em-joystick-dock" aria-label="移動搖桿（支援手指拖曳或鍵盤方向鍵）"><div class="em-joy-base" data-em-joy><div class="em-joy-knob" data-em-knob></div></div><span class="em-joy-hint">搖桿走路</span></div>'
   +'<div class="em-nearby-pill" data-em-nearby hidden></div>'
@@ -213,6 +216,8 @@ export function mountMapHome(){
  };
  const onKeyUp=e=>keys.delete(e.key.toLowerCase());
  window.addEventListener('keydown',onKeyDown);
+ const markBusy=()=>{lastInteract=Date.now();};
+ root.addEventListener('pointerdown',markBusy,true);root.addEventListener('pointermove',e=>{if(e.buttons)markBusy();},true);window.addEventListener('keydown',markBusy);
  window.addEventListener('keyup',onKeyUp);
 
  const reducedMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -290,8 +295,8 @@ export function mountMapHome(){
  function end(e){points.delete(e.pointerId);if(moved)suppressUntil=Date.now()+350;if(points.size===1){const a=[...points.values()][0];gesture={x:a.x,y:a.y,vx:view.x,vy:view.y};}else gesture=null;}
  viewport.addEventListener('pointerup',end);viewport.addEventListener('pointercancel',end);
  viewport.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
- function updateSky(){const v=skyData(Number(root.dataset.gameMinute));root.dataset.phase=v.phase;root.querySelector('[data-em-sky]').textContent='天空：'+(sky==='game'?'遊戲':'台北')+' '+v.clock+' · '+v.label;}
+ function updateSky(){const z=root.dataset.zone,v=skyData(Number(root.dataset.gameMinute),z);root.dataset.phase=v.phase;root.querySelector('[data-em-sky]').textContent='天空：'+(sky==='game'?'遊戲':ZONE_ZH[z]||'台北')+' '+v.clock+' · '+v.label;}
  root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b){if(e.target===layer)close();return;}const d=b.dataset;if(d.emNpc){if(Date.now()<suppressUntil){e.preventDefault();return;}show('npc:'+d.emNpc);playTick();}else if(d.emSite){if(Date.now()<suppressUntil){e.preventDefault();return;}show(d.emSite);playTick();}else if(d.emClose!==undefined){close();}else if(d.emZoom){zoom(d.emZoom==='1'?1.25:.8);}else if(d.emCenter!==undefined){followCamera=true;const k=base()*1.55;view={zoom:1.55,x:(50-px)/100*W*k,y:(50-py)/100*H*k};paint();}else if(d.emOverview!==undefined){followCamera=false;view={zoom:1,x:0,y:0};paint();}else if(d.emMenu!==undefined){window.ecuSetDrawer?.(true);}else if(d.emSky!==undefined){sky=sky==='auto'?'game':'auto';try{localStorage.setItem(skyPref,sky)}catch{}updateSky();}else if(d.emFx!==undefined){fx=!fx;b.textContent='♪ 音效'+(fx?'開':'關');playTick();}else if(d.emMusic!==undefined){if(audio&&!audio.paused){audio.pause();b.textContent='♫ 音樂關';}else{try{audio=audio||new Audio('./assets/music/clair-de-lune.mp3');audio.loop=true;audio.volume=.24;await audio.play();b.textContent='♫ 音樂開';}catch{b.textContent='♫ 無法播放';}}} });
  const observer=typeof ResizeObserver==='function'?new ResizeObserver(paint):null;observer?.observe(viewport);if(view.zoom===1){const k=base()*1.4;view={zoom:1.4,x:(50-px)/100*W*k,y:(50-py)/100*H*k};}paint();const timer=setInterval(updateSky,15000);
- active={destroy(){observer?.disconnect();clearInterval(timer);cancelAnimationFrame(rafId);window.removeEventListener('keydown',onKeyDown);window.removeEventListener('keyup',onKeyUp);}};
+ active={destroy(){observer?.disconnect();clearInterval(timer);cancelAnimationFrame(rafId);window.removeEventListener('keydown',onKeyDown);window.removeEventListener('keydown',markBusy);window.removeEventListener('keyup',onKeyUp);}};
 }

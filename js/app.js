@@ -1,39 +1,39 @@
-import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261213-stable1';
-import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261213-stable1';
-import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261213-stable1';
-import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261213-stable1';
-import {bookIdentity} from './book-identity.js?v=20261213-stable1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-stable1';
-import {mountMapHome} from './island-map-home.js?v=20261213-stable1';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261213-stable1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261213-stable1';
-import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-stable1';
-import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261213-stable1';
-import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261213-stable1';
-import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261213-stable1';
-import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261213-stable1';
-import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261213-stable1';
-import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261213-stable1';
-import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261213-stable1';
-import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261213-stable1';
-import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261213-stable1';
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261213-stable1';
-import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261213-stable1';
-import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261213-stable1';
-import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261213-stable1';
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261213-stable1';
-import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261213-stable1';
-import { getEpisodeCover } from './episode-covers.js?v=20261213-stable1';
-import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261213-stable1';
-import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261213-stable1';
-import { createStore } from './store.js?v=20261213-stable1';
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261214-clock1';
+import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261214-clock1';
+import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261214-clock1';
+import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261214-clock1';
+import {bookIdentity} from './book-identity.js?v=20261214-clock1';
+import {renderIsland,islandAction,islandState,islandWord,clockText as islandClockText} from './island.js?v=20261214-clock1';
+import {mountMapHome,mapBusy} from './island-map-home.js?v=20261214-clock1';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261214-clock1';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261214-clock1';
+import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261214-clock1';
+import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261214-clock1';
+import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261214-clock1';
+import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261214-clock1';
+import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261214-clock1';
+import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261214-clock1';
+import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261214-clock1';
+import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261214-clock1';
+import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261214-clock1';
+import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261214-clock1';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261214-clock1';
+import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261214-clock1';
+import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261214-clock1';
+import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261214-clock1';
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261214-clock1';
+import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261214-clock1';
+import { getEpisodeCover } from './episode-covers.js?v=20261214-clock1';
+import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261214-clock1';
+import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261214-clock1';
+import { createStore } from './store.js?v=20261214-clock1';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
-} from './schema.js?v=20261213-stable1';
-import { speakText, stopSpeaking } from './speech.js?v=20261213-stable1';
+} from './schema.js?v=20261214-clock1';
+import { speakText, stopSpeaking } from './speech.js?v=20261214-clock1';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -47,13 +47,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261213-stable1';
+} from './renderers.js?v=20261214-clock1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261213-stable1';
+} from './extra-views.js?v=20261214-clock1';
 import {
   deleteBook,
   getDictCacheCount,
@@ -64,7 +64,7 @@ import {
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261213-stable1';
+} from './novels.js?v=20261214-clock1';
 import {
   advanceBattleTurn,
   createBattleSession,
@@ -72,7 +72,7 @@ import {
   useBattleHint,
   relicAction,
   updateHero, campaignProgress, loadGameProfile, MONSTERS
-} from './game.js?v=20261213-stable1';
+} from './game.js?v=20261214-clock1';
 
 const store = createStore();
 
@@ -756,7 +756,7 @@ document.addEventListener('click', async e => {
   }
   if(d.act==='deviceHealth'){
     const el=$('deviceHealthResult');if(!el)return;el.textContent='檢查中…';const lines=[];
-    lines.push('網站版本：20261213-stable1');
+    lines.push('網站版本：20261214-clock1');
     lines.push('主要學習資料：'+(store.isStorageOK?'正常':'異常'));const c=store.getCurriculum();lines.push('內建教材同步：'+(c.seedSyncVersion||'尚未遷移')+' · '+c.lessons.length+' 個單元');lines.push('舊教材衝突保留：'+Object.keys(c.seedRecovery||{}).length+' 個單元（完整備份可取回原內容）');
     try{const t=localStorage.getItem('ecu_last_full_backup_at_v1');lines.push('最近完整備份建立時間：'+(t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'尚無本機紀錄'));let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=new TextEncoder().encode(k+(localStorage.getItem(k)||'')).length;}lines.push('本機文字資料（UTF-8 估計）：'+(bytes/1024).toFixed(1)+' KiB；不含 IndexedDB 書籍與音訊');}catch{lines.push('無法讀取本機備份日期或文字資料容量');}
     try{const books=await listBooksStrict();lines.push('本機書庫：可讀取 '+books.length+' 本 / '+books.reduce((n,b)=>n+(b.chapters?.length||0),0)+' 章');const bad=books.filter(b=>!b.id||!b.chapters?.length||b.chapters.some(c=>typeof c.text!=='string')).length;lines.push('書籍結構異常：'+bad+' 本');}catch(err){lines.push('書庫讀取失敗：'+err.message);}
@@ -1384,6 +1384,7 @@ document.addEventListener('change', async e => {
   const t = e.target;
   if(uiState.backupBusy)return;
   if(t.id==='islandSetDay'||t.id==='islandSetTime'){if(uiState.islandClock!=='set')return;if(t.id==='islandSetDay')uiState.islandSetDay=Number(t.value);else if(/^\d{2}:\d{2}$/.test(t.value))uiState.islandSetTime=t.value;const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));return;}
+  if(t.id==='islandClockZone'){const y=window.scrollY;const r=islandAction('clock-zone',t.value);if(r){showToast(r.message);render();requestAnimationFrame(()=>window.scrollTo(0,y));}return;}
   if(t.id==='islandLanguage'||t.id==='islandMood'){const y=window.scrollY;if(islandAction(t.id==='islandLanguage'?'lang':'mood',t.value)){render();requestAnimationFrame(()=>window.scrollTo(0,y));}else showToast('設定儲存失敗');return;}
   if(/^castSlot[0-2]$/.test(t.id)){const slot=Number(t.id.slice(-1)),y=window.scrollY;const names=changeCast(slot,t.value);if(!names)showToast('隊友更新失敗，保留原配置');else showToast('隊伍已更新');render();requestAnimationFrame(()=>{window.scrollTo(0,y);$('castSlot'+slot)?.focus({preventScroll:true});});return;}
   if(t.id==='studioLessonSelect'){uiState.studioLesson=t.value;uiState.studioLevel='original';uiState.studioSentence=0;uiState.studioTimer=null;stopSpeaking();render();}
@@ -1557,3 +1558,22 @@ document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el
 document.addEventListener('toggle',e=>{if(e.target.id==='homeLibrary')uiState.homeExpanded=e.target.open;const key=e.target.dataset?.readerPanel;if(key&&e.target.isConnected){uiState.readerPanels[key]=e.target.open;try{localStorage.setItem('ecu_reader_panels_v1',JSON.stringify(uiState.readerPanels));}catch{}}},true);
 
 setInterval(()=>{const t=timedState();if(!t||t.done)return;if(checkTimedDeadline()){if(uiState.view==='toeic'&&uiState.timedOpen)render();return;}if(uiState.view!=='toeic'||!uiState.timedOpen)return;const el=$('timedRemaining');if(el){const n=Math.max(0,Math.ceil((t.deadline-Date.now())/1000));el.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}},1000);
+// Live island clock: when "follow real time" is on, tick the island forward and refresh what is on screen.
+// Small changes only update clock labels; new messages, a new day or NPCs moving trigger a re-render,
+// unless you are typing or a map card is open (then it waits for the next quiet tick).
+function islandScreenBusy(){const a=document.activeElement;return !!(a&&a!==document.body&&(a.matches('input,textarea,select,[contenteditable="true"]')))||!!document.querySelector('.em-card-layer:not([hidden])')||!!uiState.islandClock||mapBusy();}
+function tickIslandClock(){
+  if(document.hidden)return;
+  let r=false;try{if(islandState().clockMode!=='live')return;r=islandAction('clock-sync');}catch{return;}
+  if(r&&r.newMessages)showToast('📱 '+r.newMessages+' 則新訊息');
+  if(r&&r.changed)uiState.islandNeedsRefresh=true;
+  if(uiState.view!=='home')return;
+  if(uiState.islandNeedsRefresh&&!islandScreenBusy()){uiState.islandNeedsRefresh=false;const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));return;}
+  if(!r)return;
+  const s=islandState(),txt=islandClockText(s.minute);
+  document.querySelectorAll('[data-live-clock],.iphone16-time,.ip-lock-time,.ip-widget-bigtime').forEach(el=>{el.textContent=txt;});
+  document.querySelectorAll('[data-live-day]').forEach(el=>{el.textContent=String(s.day);});
+  const world=document.querySelector('.em-world');if(world)world.dataset.gameMinute=String(s.minute);
+}
+setInterval(tickIslandClock,20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickIslandClock();});
