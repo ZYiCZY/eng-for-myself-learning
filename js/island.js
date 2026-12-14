@@ -1,9 +1,10 @@
+import {zones,localTime} from './island-time.js';
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
 import {miniature} from './island-miniatures.js?v=20261213-stable1';
-import {renderMapHome} from './island-map-home.js?v=case2';
+import {renderMapHome} from './island-map-home.js?v=clock3';
 import {academyStatus} from './academy.js?v=20261213-stable1';
 import {studioLog,saveStudio} from './studios.js?v=20261213-stable1';
-import {portraitArt as portrait} from './portrait-art.js?v=case2';
+import {portraitArt as portrait} from './portrait-art.js?v=clock3';
 import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261213-stable1';
 import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261213-stable1';
 import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply} from './phone-social.js?v=20261213-stable1';
@@ -359,7 +360,25 @@ const CAREER_TASKS={
 function careerProgress(s,place){const days=Object.entries(s.jobs).filter(([k,v])=>k.endsWith(':'+place)&&v?.done).length;return {days,rank:days>=10?'Senior':days>=4?'Experienced':days>=1?'Junior':'Trainee',bonus:days>=10?8:days>=4?4:0};}
 function shiftTasks(s,place){const list=CAREER_TASKS[place];if(!list)return [];const start=(s.day-1)%list.length;return [0,1,2].map(i=>list[(start+i)%list.length]);}
 export function islandState(log=studioLog()){
- const s=log[KEY]||{};const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);const mappedTheme=s.roomTheme==='cottage'?'study':s.roomTheme;return {day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:180,mood:s.mood||'curious',roomTheme:ROOM_THEMES[mappedTheme]?mappedTheme:'studio',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},homeActivities:s.homeActivities||{},guestOffers:s.guestOffers||{},outfit:['casual','school','camp','evening','coat'].includes(s.outfit)?s.outfit:'casual',choices:s.choices||{},followChoices:s.followChoices||{},visited:s.visited||{},jobs:s.jobs||{},items:[...new Set([...(Array.isArray(s.items)?s.items:[]),...starterItems])],decor:s.decor&&typeof s.decor==='object'?s.decor:{},roomDecor:s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{},dailyEp:s.dailyEp&&typeof s.dailyEp==='object'?s.dailyEp:{},furnCat:typeof s.furnCat==='string'?s.furnCat:'all',friendRooms:s.friendRooms?.Cassian==='bedroom' && !s.nottRoomsUpdated?{...s.friendRooms,Cassian:'cassian-bedroom'}:(s.friendRooms&&typeof s.friendRooms==='object'?s.friendRooms:{}),nottRoomsUpdated:true,friendGifts:s.friendGifts&&typeof s.friendGifts==='object'?s.friendGifts:{},friendEvents:s.friendEvents&&typeof s.friendEvents==='object'?s.friendEvents:{},friendVisits:s.friendVisits&&typeof s.friendVisits==='object'?s.friendVisits:{},friendActiveSpot:s.friendActiveSpot&&typeof s.friendActiveSpot==='object'?s.friendActiveSpot:{},friendGatherings:s.friendGatherings&&typeof s.friendGatherings==='object'?s.friendGatherings:{},friendOpenDoor:s.friendOpenDoor&&typeof s.friendOpenDoor==='object'?s.friendOpenDoor:{},phoneSocial:phoneState(s.phoneSocial),igLikes:s.igLikes&&typeof s.igLikes==='object'?s.igLikes:{},igReplies:s.igReplies&&typeof s.igReplies==='object'?s.igReplies:{},threadLikes:s.threadLikes&&typeof s.threadLikes==='object'?s.threadLikes:{},threadReplies:s.threadReplies&&typeof s.threadReplies==='object'?s.threadReplies:{},gmailRead:s.gmailRead&&typeof s.gmailRead==='object'?s.gmailRead:{},phonePhotos:Array.isArray(s.phonePhotos)?s.phonePhotos.slice(-80):[],musicTrack:typeof s.musicTrack==='string'&&MUSIC_TRACKS.some(t=>t.id===s.musicTrack)?s.musicTrack:'clair-de-lune',catCare:s.catCare||{},catName:typeof s.catName==='string'?s.catName:'',freddyClean:Boolean(s.freddyClean),freddyTidyRewarded:Boolean(s.freddyTidyRewarded),journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
+ const saved=log[KEY]||{};
+ const zone=Object.hasOwn(zones,saved.zone)?saved.zone:'manual';
+ const s={...saved};
+ if(zone!=='manual'){
+  const live=localTime(zone);
+  const elapsed=Number.isInteger(s.zoneDate)?Math.max(0,live.date-s.zoneDate):0;
+  if(elapsed){
+   s.inbox={...s.inbox};
+   for(let day=saved.day;day<saved.day+elapsed;day++){
+    for(const {ev,minute} of currentEvents({...s,day})){
+     s.inbox[day+':'+ev.id]??={day,minute,id:ev.id};
+    }
+   }
+   s.day+=elapsed;
+  }
+  s.zoneDate=live.date;
+  s.minute=live.minute;
+ }
+ const minute=Number.isInteger(s.minute)&&s.minute>=0&&s.minute<1440?s.minute:([540,840,1140][Math.max(0,Math.min(2,Number(s.slot)||0))]??START);const mappedTheme=s.roomTheme==='cottage'?'study':s.roomTheme;return {zone,zoneDate:s.zoneDate,manualTime:s.manualTime,day:Math.max(1,Math.floor(Number(s.day)||1)),minute,slot:slotOf(minute),clockUndo:Array.isArray(s.clockUndo)?s.clockUndo.slice(-12):[],appointments:s.appointments||{},inbox:s.inbox||{},place:LOCS.some(p=>p.id===s.place)?s.place:'home',cash:Number.isFinite(s.cash)?s.cash:180,mood:s.mood||'curious',roomTheme:ROOM_THEMES[mappedTheme]?mappedTheme:'studio',relations:s.relations||{},social:s.social||{},privateThreads:s.privateThreads||{},homeActivities:s.homeActivities||{},guestOffers:s.guestOffers||{},outfit:['casual','school','camp','evening','coat'].includes(s.outfit)?s.outfit:'casual',choices:s.choices||{},followChoices:s.followChoices||{},visited:s.visited||{},jobs:s.jobs||{},items:[...new Set([...(Array.isArray(s.items)?s.items:[]),...starterItems])],decor:s.decor&&typeof s.decor==='object'?s.decor:{},roomDecor:s.roomDecor&&typeof s.roomDecor==='object'?s.roomDecor:{},dailyEp:s.dailyEp&&typeof s.dailyEp==='object'?s.dailyEp:{},furnCat:typeof s.furnCat==='string'?s.furnCat:'all',friendRooms:s.friendRooms?.Cassian==='bedroom' && !s.nottRoomsUpdated?{...s.friendRooms,Cassian:'cassian-bedroom'}:(s.friendRooms&&typeof s.friendRooms==='object'?s.friendRooms:{}),nottRoomsUpdated:true,friendGifts:s.friendGifts&&typeof s.friendGifts==='object'?s.friendGifts:{},friendEvents:s.friendEvents&&typeof s.friendEvents==='object'?s.friendEvents:{},friendVisits:s.friendVisits&&typeof s.friendVisits==='object'?s.friendVisits:{},friendActiveSpot:s.friendActiveSpot&&typeof s.friendActiveSpot==='object'?s.friendActiveSpot:{},friendGatherings:s.friendGatherings&&typeof s.friendGatherings==='object'?s.friendGatherings:{},friendOpenDoor:s.friendOpenDoor&&typeof s.friendOpenDoor==='object'?s.friendOpenDoor:{},phoneSocial:phoneState(s.phoneSocial),igLikes:s.igLikes&&typeof s.igLikes==='object'?s.igLikes:{},igReplies:s.igReplies&&typeof s.igReplies==='object'?s.igReplies:{},threadLikes:s.threadLikes&&typeof s.threadLikes==='object'?s.threadLikes:{},threadReplies:s.threadReplies&&typeof s.threadReplies==='object'?s.threadReplies:{},gmailRead:s.gmailRead&&typeof s.gmailRead==='object'?s.gmailRead:{},phonePhotos:Array.isArray(s.phonePhotos)?s.phonePhotos.slice(-80):[],musicTrack:typeof s.musicTrack==='string'&&MUSIC_TRACKS.some(t=>t.id===s.musicTrack)?s.musicTrack:'clair-de-lune',catCare:s.catCare||{},catName:typeof s.catName==='string'?s.catName:'',freddyClean:Boolean(s.freddyClean),freddyTidyRewarded:Boolean(s.freddyTidyRewarded),journal:Array.isArray(s.journal)?s.journal:[],read:s.read||{},group:s.group||{},groups:s.groups&&typeof s.groups==='object'&&!Array.isArray(s.groups)?s.groups:{},tickets:s.tickets||{},lang:['assist','english','bilingual'].includes(s.lang)?s.lang:'assist',kind:'island-life'};
 }
 const put=(s,save)=>{syncPhone(s,P,RESIDENCES,npcLocation,IG_PROFILES);return save(KEY,s);};
 const dk=s=>String(s.day)+':';
@@ -401,9 +420,23 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
   return put({...next,previousRun:s},save)?{ok:true,message:action==='restart-day1'?'全新 Day 1 · 09:00；舊日常存檔可切回，英文學習紀錄不變。':'已切回另一份日常存檔；目前進度也已保留。'}:false;
  }
  freezeInbox(s);
- if(action==='go'){const dest=LOCS.find(x=>x.id===value);if(!dest||dest.host&&npcLocation(dest.host,s)!==dest.id)return false;const prevPlace=s.place;s.place=value;s.visited[dk(s)+value]=true;if(dest.host&&prevPlace!==value){s.friendVisits={...s.friendVisits,[dest.host]:(Number(s.friendVisits[dest.host])||0)+1};}push(s,'造訪 '+dest.name);}
- else if(action==='time'||action==='sleep'||action==='set-time'||action==='day1'){const next=previewClock(s,action,value);if(!next)return false;rememberClock(s);if(next.day>s.day){freezeInbox({...s,minute:1439});}Object.assign(s,next);message=action==='day1'?'已回到 Day 1 · 09:00（原有學習、金錢、物品與日常互動皆保留）':'已調整時間至 '+dayLabel(s)+'，可復原。';}
- else if(action==='undo-time'){const prev=s.clockUndo.pop();if(!prev||!Number.isInteger(prev.minute)||prev.minute<0||prev.minute>=1440||!Number.isInteger(prev.day)||prev.day<1)return false;s.day=prev.day;s.minute=prev.minute;s.slot=slotOf(prev.minute);s.place=LOCS.some(p=>p.id===prev.place)?prev.place:s.place;message='已恢復 '+dayLabel(s)+'；學習、金錢與對話紀錄不倒退。';}
+ if(action==='zone'){
+  if(!Object.hasOwn(zones,value))return false;
+  if(s.zone==='manual')s.manualTime={day:s.day,minute:s.minute};
+  if(value==='manual'){
+   if(s.manualTime)Object.assign(s,s.manualTime);
+  }else{
+   const live=localTime(value);
+   s.zoneDate=live.date;
+   s.minute=live.minute;
+  }
+  s.zone=value;
+  s.slot=slotOf(s.minute);
+  message=zones[value]+' · '+dayLabel(s);
+ }
+ else if(action==='go'){const dest=LOCS.find(x=>x.id===value);if(!dest||dest.host&&npcLocation(dest.host,s)!==dest.id)return false;const prevPlace=s.place;s.place=value;s.visited[dk(s)+value]=true;if(dest.host&&prevPlace!==value){s.friendVisits={...s.friendVisits,[dest.host]:(Number(s.friendVisits[dest.host])||0)+1};}push(s,'造訪 '+dest.name);}
+ else if(action==='time'||action==='sleep'||action==='set-time'||action==='day1'){const next=previewClock(s,action,value);if(!next)return false;rememberClock(s);s.zone='manual';if(next.day>s.day){freezeInbox({...s,minute:1439});}Object.assign(s,next);message=action==='day1'?'已回到 Day 1 · 09:00（原有學習、金錢、物品與日常互動皆保留）':'已調整時間至 '+dayLabel(s)+'，可復原。';}
+ else if(action==='undo-time'){const prev=s.clockUndo.pop();if(!prev||!Number.isInteger(prev.minute)||prev.minute<0||prev.minute>=1440||!Number.isInteger(prev.day)||prev.day<1)return false;s.zone='manual';s.day=prev.day;s.minute=prev.minute;s.slot=slotOf(prev.minute);s.place=LOCS.some(p=>p.id===prev.place)?prev.place:s.place;message='已恢復 '+dayLabel(s)+'；學習、金錢與對話紀錄不倒退。';}
  else if(action==='lang'){if(!['assist','english','bilingual'].includes(value))return false;s.lang=value;}
  else if(action==='mood'){if(!['curious','relaxed','tired','excited'].includes(value))return false;s.mood=value;}
  else if(action==='cat-care'){
@@ -970,7 +1003,7 @@ export function renderIsland(store,ui={},log=studioLog()){
    const ev=eventAt(s,n);
    return {name:n,zh:P[n].zh,accent:P[n].accent,location:npcLocation(n,s),line:ev?.t||'',zhLine:ev?.z||'',hasHome:Boolean(RESIDENCES[n])};
   });
-  return renderMapHome(store,s,{episode,episodeDone:!!s.dailyEp[episode.id]?.done,unread,passed:academyStatus(log).filter(x=>x.done).length,people});
+  return renderMapHome(store,s,{episode,episodeDone:!!s.dailyEp[episode.id]?.done,unread,people});
  }
  const head='<section class="island-header card"><div class="island-profile">'+portrait('Chloe', s.outfit)+'<div><div class="eyebrow">ENGLISH ISLAND · DAILY LIFE</div><h1>Welcome home, Chloe.</h1><p>Day '+s.day+' · '+clockText(s.minute)+' · '+['早晨','下午','晚上'][s.slot]+' · £'+s.cash+'</p><div class="row" style="gap:10px;align-items:center"><span class="small muted">穿搭：'+e({casual:'日常便服',school:'學院制服',camp:'混血營服裝',evening:'晚間禮服',coat:'羊毛外套'}[s.outfit])+'</span><label class="small muted" style="gap:6px">心情 <select class="field" id="islandMood" style="padding:4px 8px;font-size:13px">'+['curious','relaxed','tired','excited'].map(x=>'<option '+(s.mood===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div></div></div>'
   +'<div class="island-nav">'+b('data-island-mode="map"','🗺 返回島嶼地圖',mode==='map'?'primary':'')+b('data-island-mode="phone"','📱 手機'+(unread?' ('+unread+')':''),mode==='phone'?'primary':'')+b('data-island-mode="diary"','日記',mode==='diary'?'primary':'')+b('data-island-mode="calendar"','行事曆',mode==='calendar'?'primary':'')+b('data-island-mode="homes"','拜訪朋友',mode==='homes'?'primary':'')+b('data-island-mode="career"','職業與薪資',mode==='career'?'primary':'')+b('data-daily-deck','今日詞卡'+(due?' ('+due+'待複習)':''))+b('data-entry="game"','冒險世界')+'</div>'
@@ -978,7 +1011,7 @@ export function renderIsland(store,ui={},log=studioLog()){
   +'<details class="island-controls-drawer" '+(ui.islandClock?'open':'')+'><summary>⚙ 時間調整、語言顯示與重設日常存檔（Day '+s.day+' · '+clockText(s.minute)+'）</summary><div class="mt-sm">'
   +'<div class="row">'+b('data-island-clock="open"','推進時間 '+clockText(s.minute))+b('data-island-clock="set"','手動調時')+b('data-island-action="day1"','↩ 調回 Day 1（只改時間）')+b('data-island-action="undo-time" '+(s.clockUndo.length?'':'disabled'),'↶ 復原時間')+'</div>'
   +langs(s)
-  +'<p class="small muted mt-sm">時間完全由你控制，移動、聊天與閱讀不會自動扣時間；單純調時不會重置任何事件或學習紀錄。</p>'
+  +'<p class="small muted mt-sm">手動模式會停在設定的時間。調時、睡覺或復原時間會切換為手動模式。</p>'
   +'<div class="row mt-sm">'+b('data-island-action="restart-day1"','從 Day 1 重新開始日常（進度可還原）','sm')+(log[KEY]?.previousRun?b('data-island-action="restore-run"','切回另一份日常存檔（Day '+Math.max(1,Number(log[KEY].previousRun.day)||1)+'）','sm'):'')+'</div>'
   +'<p class="small muted">重新開始只會重置島嶼日常（並自動保留一份備用存檔供切回），不會影響你的單字、測驗與小說學習紀錄。</p>'
   +'</div></details></section>';

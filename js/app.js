@@ -3,8 +3,8 @@ import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261213-stable1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261213-stable1';
 import {bookIdentity} from './book-identity.js?v=20261213-stable1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=case2';
-import {mountMapHome} from './island-map-home.js?v=case2';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=clock3';
+import {mountMapHome} from './island-map-home.js?v=clock3';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261213-stable1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261213-stable1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-stable1';
@@ -1558,3 +1558,14 @@ document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el
 document.addEventListener('toggle',e=>{if(e.target.id==='homeLibrary')uiState.homeExpanded=e.target.open;const key=e.target.dataset?.readerPanel;if(key&&e.target.isConnected){uiState.readerPanels[key]=e.target.open;try{localStorage.setItem('ecu_reader_panels_v1',JSON.stringify(uiState.readerPanels));}catch{}}},true);
 
 setInterval(()=>{const t=timedState();if(!t||t.done)return;if(checkTimedDeadline()){if(uiState.view==='toeic'&&uiState.timedOpen)render();return;}if(uiState.view!=='toeic'||!uiState.timedOpen)return;const el=$('timedRemaining');if(el){const n=Math.max(0,Math.ceil((t.deadline-Date.now())/1000));el.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}},1000);
+
+// Refresh schedules at minute boundaries without interrupting edits or open panels.
+function refreshIslandClock(){
+ if(document.hidden || uiState.view!=='home'||uiState.islandClock)return;
+ const map=document.querySelector('.em-world');
+ if(!map||map.querySelector('.em-card-layer:not([hidden])'))return;
+ const state=islandState();
+ if(state.zone!=='manual' && Number(map.dataset.gameMinute)!==state.minute)render();
+}
+setInterval(refreshIslandClock,10000);
+document.addEventListener('visibilitychange',refreshIslandClock);
