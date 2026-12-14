@@ -1,14 +1,14 @@
-import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261213-stable1';
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=case2';
 import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261213-stable1';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261213-stable1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261213-stable1';
 import {bookIdentity} from './book-identity.js?v=20261213-stable1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261213-stable1';
-import {mountMapHome} from './island-map-home.js?v=20261213-stable1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=case2';
+import {mountMapHome} from './island-map-home.js?v=case2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261213-stable1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261213-stable1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-stable1';
-import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261213-stable1';
+import {groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=case2';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261213-stable1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261213-stable1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261213-stable1';
@@ -544,6 +544,7 @@ document.addEventListener('click', async e => {
   if(d.enrollWord){const key=normalizeWordKey(d.enrollWord),before=store.getWordState(key);if(!before.seen){store.markWordSeen(key);const now=store.getWordState(key);if(store.isStorageOK&&now.seen){uiState.lastEnroll={key,seenAt:now.seenAt};showToast('已加入記憶寶庫 · 可在查詞視窗復原');}}refreshModalIfOpen();render();if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}
   if(d.undoWord){const key=normalizeWordKey(d.undoWord),prev=uiState.lastEnroll;if(prev?.key===key&&store.undoNewWord(key,prev.seenAt)){uiState.lastEnroll=null;showToast('已復原剛才加入');refreshModalIfOpen();render();}else showToast('已有新複習紀錄或無法復原');return;}
   if(d.mysteryMode){uiState.mysteryReading=d.mysteryMode==='reading';render();window.scrollTo(0,0);return;}
+  if(d.mysteryAction==='unlock') d.mysteryIndex=document.getElementById('case-code').value.trim();
   if(d.mysteryAction){if(d.mysteryAction==='restart'&&!window.confirm('重置這一集的調查進度？原文閱讀與單字紀錄不受影響。'))return;const y=window.scrollY;if(mysteryAction(d.mysteryId,d.mysteryAction,d.mysteryIndex)){render();requestAnimationFrame(()=>window.scrollTo(0,y));}else showToast('無法儲存調查紀錄');return;}
   if(d.readingList){uiState.mysteryReading=false;uiState.readingId=null;uiState.readingSearch='';navigate(d.readingList);return;}
   if(d.readingSearch!==undefined||d.readingClear!==undefined){uiState.readingSearch=d.readingClear!==undefined?'':($('readingSearchInput')?.value||'');render();return;}

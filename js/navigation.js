@@ -1,11 +1,11 @@
 // V6.2 information architecture: existing page IDs stay valid; only entry hierarchy changes.
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const GROUPS=[
-{id:'home',label:'日常',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
-{id:'learn',label:'學習',icon:'✦',items:[['learn','專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','真人原聲與聽寫'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
-{id:'reading',label:'閱讀',icon:'▤',items:[['reading','閱讀書庫'],['cinema','劇集故事'],['mystery','懸疑推理解謎'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
+{id:'home',label:'英語島',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
+{id:'learn',label:'學院',icon:'✦',items:[['learn','專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','真人原聲與聽寫'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
+{id:'reading',label:'圖書館',icon:'▤',items:[['reading','閱讀書庫'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
 {id:'exams',label:'考試',icon:'▣',items:[['exams','考試中心'],['toeic','TOEIC 多益'],['ielts','IELTS 雅思'],['toefl','TOEFL 托福'],['exam','教材綜合題庫']]},
-{id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['missions','情境任務']]},
+{id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['mystery','偵探事務所'],['missions','情境任務']]},
 {id:'settings',label:'管理',icon:'⚙',items:[['data','教材匯入、設定與備份']]}
 ];
 export const groupOfView=view=>GROUPS.find(g=>g.items.some(([id])=>id===view));
