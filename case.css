@@ -21,3 +21,14 @@
  .case-note {padding:12px}
  .em-tools {align-items:center}
 }
+.case-wall{position:relative;height:clamp(260px,36vw,380px);background:radial-gradient(#77877955 1px,transparent 1px) 0 0/16px 16px,#203e37;border:5px solid #936b48;border-radius:12px;margin:12px 0}
+.case-wall svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.case-pin{position:absolute;transform:translate(-50%,-50%);width:min(42%,185px);box-shadow:0 6px 14px #0004;background:#fff4d9;border-radius:4px;overflow:hidden}
+.case-pin:focus-within{z-index:2}
+.case-pin button{display:block;width:100%;min-height:44px;color:#382818;background:transparent;border:0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.case-pin button:focus-visible{outline:3px solid #d48824;outline-offset:-3px}
+.case-pin .pin-grip{touch-action:none;cursor:grab;color:#795634;font-size:20px;background:#eddcb9}
+.case-pin button[aria-pressed=true]{background:#a33528;color:white}
+.case-journal{display:grid;gap:6px;margin:16px 0}
+.case-journal textarea{width:100%;box-sizing:border-box;padding:12px;font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:8px}
+.mystery-workspace details summary{cursor:pointer;padding:12px 0}

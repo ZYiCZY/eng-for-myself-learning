@@ -1,4 +1,4 @@
-import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=case2';
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=board1';
 import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261213-stable1';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261213-stable1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261213-stable1';
@@ -545,7 +545,7 @@ document.addEventListener('click', async e => {
   if(d.undoWord){const key=normalizeWordKey(d.undoWord),prev=uiState.lastEnroll;if(prev?.key===key&&store.undoNewWord(key,prev.seenAt)){uiState.lastEnroll=null;showToast('已復原剛才加入');refreshModalIfOpen();render();}else showToast('已有新複習紀錄或無法復原');return;}
   if(d.mysteryMode){uiState.mysteryReading=d.mysteryMode==='reading';render();window.scrollTo(0,0);return;}
   if(d.mysteryAction==='unlock') d.mysteryIndex=document.getElementById('case-code').value.trim();
-  if(d.mysteryAction){if(d.mysteryAction==='restart'&&!window.confirm('重置這一集的調查進度？原文閱讀與單字紀錄不受影響。'))return;const y=window.scrollY;if(mysteryAction(d.mysteryId,d.mysteryAction,d.mysteryIndex)){render();requestAnimationFrame(()=>window.scrollTo(0,y));}else showToast('無法儲存調查紀錄');return;}
+  if(d.mysteryAction){if(d.mysteryAction==='restart'&&!window.confirm('確定清除本集的調查筆記、證據牆和推論進度？原文閱讀與單字紀錄會保留。'))return;const y=window.scrollY;if(mysteryAction(d.mysteryId,d.mysteryAction,d.mysteryIndex)){render();requestAnimationFrame(()=>window.scrollTo(0,y));}else showToast('無法儲存調查紀錄');return;}
   if(d.readingList){uiState.mysteryReading=false;uiState.readingId=null;uiState.readingSearch='';navigate(d.readingList);return;}
   if(d.readingSearch!==undefined||d.readingClear!==undefined){uiState.readingSearch=d.readingClear!==undefined?'':($('readingSearchInput')?.value||'');render();return;}
   if(d.translationScope){const scope=d.translationScope,id=d.translationId,i=Number(d.translationIndex),chapter=Number(d.translationChapter);let original='';

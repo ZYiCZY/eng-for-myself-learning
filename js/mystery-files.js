@@ -16,7 +16,14 @@ const investigations={
 const state=id=>{const x=studioLog()['mystery:v1:'+id]||{};return {...x,links:Array.isArray(x.links)?x.links:[],read:Array.isArray(x.read)?x.read:[],picked:Array.isArray(x.picked)?x.picked:[],answer:Number.isInteger(x.answer)?x.answer:null,solved:!!x.solved,tab:['scene','board','timeline','interview','verdict'].includes(x.tab)?x.tab:'scene',order:Array.isArray(x.order)?x.order:[],compared:Number.isInteger(x.compared)?x.compared:null,asked:Array.isArray(x.asked)?x.asked:[],hint:!!x.hint,attempts:Number(x.attempts)||0};};
 export function mysteryAction(id,action,index){
  const c=cases[id],d=investigations[id];if(!c||!d)return false;const s=state(id),n=Number(index);
- if(action==='tab'&&['scene','board','timeline','interview','verdict'].includes(String(index)))s.tab=String(index);
+ if(action==='journal'&&typeof index==='string')s.journal=index;
+ else if(action==='layout-reset')s.layout={};
+ else if(action==='move'&&Array.isArray(index)){
+  const [i,x,y]=index;
+  if(!s.picked.includes(i)||!Number.isFinite(x)||!Number.isFinite(y))return false;
+  s.layout={...s.layout,[i]:[x,y]};
+ }
+ else if(action==='tab'&&['scene','board','timeline','interview','verdict'].includes(String(index)))s.tab=String(index);
  else if(action==='inspect'&&Number.isInteger(n)&&c.clues[n]){
   s.focus=n;
   s.missed=false;
@@ -37,8 +44,8 @@ export function mysteryAction(id,action,index){
  else if(action==='compare'&&d.compareOptions[n]&&d.compare.every(x=>s.picked.includes(x)))s.compared=n;
  else if(action==='ask'&&d.dialogue[n]&&s.read.includes(id==='crown-ep01'?2:3))s.asked=[...new Set([...s.asked,n])];
  else if(action==='hint')s.hint=!s.hint;
- else if(action==='verdict'&&c.options[n]&&s.read.length===c.clues.length){s.answer=n;s.attempts++;s.solved=s.solved||(n===c.answer&&c.required.every(x=>s.picked.includes(x))&&d.compare.every(x=>s.picked.includes(x))&&s.compared===d.compareAnswer&&s.order.join(',')===d.order.join(','));}
- else if(action==='restart'){Object.assign(s,{links:[],focus:null,missed:false,read:[],picked:[],answer:null,solved:false,tab:'scene',order:[],compared:null,asked:[],hint:false,attempts:0});}
+ else if(action==='verdict'&&!s.solved&&c.options[n]&&s.read.length===c.clues.length){s.answer=n;s.attempts++;s.solved=s.solved||(n===c.answer&&c.required.every(x=>s.picked.includes(x))&&d.compare.every(x=>s.picked.includes(x))&&s.compared===d.compareAnswer&&s.order.join(',')===d.order.join(','));}
+ else if(action==='restart'){Object.assign(s,{journal:'',layout:{},links:[],focus:null,missed:false,read:[],picked:[],answer:null,solved:false,tab:'scene',order:[],compared:null,asked:[],hint:false,attempts:0});}
  else return false;return saveStudio('mystery:v1:'+id,s);
 }
 const scenes = {
@@ -75,6 +82,93 @@ function explore(id,c,s,b) {
  (s.hint?'<blockquote>'+scene.guide+' · '+scene.tip+'<br>'+e(investigations[id].hint)+'</blockquote>':'');
 }
 
+const outcomes = {
+ 'crown-ep01': [
+  ['撤回指控','Finch 的律師要求你出示供詞。你翻遍筆記，只找到他那句含糊的警告。再問問他說的 margins 是什麼意思。'],
+  ['暫緩落槌','Eleanor 合起拍賣目錄，把檢查燈轉向第 147 頁。'],
+  ['落槌前的疑問','估價師把底價圈了起來。九萬英鎊只能說明賣家的期待。裝訂線的年代還沒有解釋。']
+ ],
+ 'harbour-ep01': [
+  ['未播出的怪談','Maya 劃掉稿子上的 haunted。線路紀錄可以定位訊號，卻無法證明燈塔裡有鬼。'],
+  ['撤下人名','編輯問你哪一條紀錄能辨認 Daniel 的聲音。你手裡只有逐字稿，無法確認來電人。'],
+  ['追查中繼站','Maya 把兩個時間寫在一起，將停用燈塔的紀錄放到下一班的桌上。']
+ ]
+};
+function report(id,s,c,b){
+ const choice=s.solved?c.answer:s.answer;
+ const result=outcomes[id][choice];
+ if(!result)return '';
+ const success=choice===c.answer && s.solved;
+ return '<article class="case-note" role="status"><small>調查紀錄 · 第 '+s.attempts+' 次提交</small><h3>'+result[0]+'</h3><p>'+result[1]+'</p>'+
+ (success?'本集調查完成！ '+e(c.why):b('tab','interview','再查證詞')+b('tab','board','核對物證'))+'</article>';
+}
+function evidenceWall(id,s,c,b){
+ const positions=c.clues.map((_,i)=>s.layout?.[i]||[i%2?75:25,i<2?24:76]);
+ const pins=s.picked.map(i=>{
+  const [x,y]=positions[i];
+  const selected=s.links.includes(i);
+  return `<div class="case-pin" data-pin="${i}" style="left:${x}%;top:${y}%">
+   <button class="pin-grip" type="button" aria-label="移動${e(c.clues[i][2])}">⠿</button>
+   <button type="button" aria-pressed="${selected}" data-mystery-id="${id}" data-mystery-action="link" data-mystery-index="${i}">${e(c.clues[i][2])}</button>
+  </div>`;
+ }).join('');
+ const [a,z]=s.links.map(i=>positions[i]);
+ const thread=a&&z?`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="${a[0]}" y1="${a[1]}" x2="${z[0]}" y2="${z[1]}" stroke="#ff735a" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`:'';
+ const cards=s.picked.map(i=>'<details '+(s.links.includes(i)?'open':'')+'><summary>'+e(c.clues[i][0])+'</summary><p>'+e(c.clues[i][1])+'</p>'+b('pin',i,'取下證物')+'</details>').join('');
+ return '<h2>證據牆</h2>'+(pins?
+  '<p>點兩張紙條連線。拖動 ⠿ 或用方向鍵調整位置。</p><div class="case-wall" data-wall="'+id+'">'+thread+pins+'</div>'+b('layout-reset',0,'整理位置')+cards:
+  b('tab','scene','回現場收集證物'))+
+  '<label class="case-journal">調查筆記<textarea data-journal="'+id+'" rows="3" placeholder="哪兩個細節對不上？">'+e(s.journal||'')+'</textarea><small role="status"></small></label>';
+}
+
+function movePin(pin,x,y){
+ const clamp=(n,min)=>Math.max(min,Math.min(100-min,n));
+ const point=[clamp(x,23),clamp(y,19)];
+ pin.style.left=point[0]+'%';
+ pin.style.top=point[1]+'%';
+ const wall=pin.parentElement;
+ const line=wall.querySelector('line');
+ if(line){
+  const selected=wall.querySelectorAll('[aria-pressed=true]');
+  selected.forEach((button,i)=>{
+   line.setAttribute('x'+(i+1),parseFloat(button.parentElement.style.left));
+   line.setAttribute('y'+(i+1),parseFloat(button.parentElement.style.top));
+  });
+ }
+ return point;
+}
+
+if(typeof document!=='undefined'){
+ document.addEventListener('input',event=>{
+  const field=event.target;
+  if(field.matches('textarea[data-journal]')){
+   field.nextElementSibling.textContent=mysteryAction(field.dataset.journal,'journal',field.value)?'已儲存':'儲存失敗，請先複製筆記';
+  }
+ });
+ document.addEventListener('pointerdown',event=>{
+  const grip=event.target.closest('.pin-grip');
+  if(!grip||event.button!==0)return;
+  const pin=grip.parentElement,wall=pin.parentElement;
+  const box=wall.getBoundingClientRect();
+  const start=[parseFloat(pin.style.left),parseFloat(pin.style.top)];
+  grip.setPointerCapture(event.pointerId);
+  grip.onpointermove=ev=>movePin(pin,start[0]+100*(ev.clientX-event.clientX)/box.width,start[1]+100*(ev.clientY-event.clientY)/box.height);
+  grip.onlostpointercapture=()=>{
+   grip.onpointermove=null;
+   mysteryAction(wall.dataset.wall,'move',[Number(pin.dataset.pin),parseFloat(pin.style.left),parseFloat(pin.style.top)]);
+  };
+ });
+ document.addEventListener('keydown',event=>{
+  const grip=event.target.closest('.pin-grip');
+  const delta={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[event.key];
+  if(!grip||!delta)return;
+  event.preventDefault();
+  const pin=grip.parentElement;
+  const point=movePin(pin,parseFloat(pin.style.left)+delta[0],parseFloat(pin.style.top)+delta[1]);
+  mysteryAction(pin.parentElement.dataset.wall,'move',[Number(pin.dataset.pin),...point]);
+ });
+}
+
 export function renderMystery(store,ui,original){
  const lessons=store.getCurriculum().lessons.filter(mysteryLesson),lesson=lessons.find(l=>l.id===ui.readingId),c=cases[lesson?.id],d=investigations[lesson?.id];
  if(!lesson)return '<section class="card"><div class="eyebrow">MYSTERY FILES · UK & US</div><h1>偵探事務所</h1><p>調查現場、比對證物、還原時間線，再提交你的推論。</p></section><div class="hub-grid">'+lessons.map(l=>{const a=cases[l.id];return '<button class="hub-tile mystery-episode" data-open-lesson="'+e(l.id)+'" data-target-view="mystery"><img src="'+e(a?.image||'./assets/posters/the-experiment.webp')+'" alt=""><span><small>'+e(a?.type||l.series)+'</small><strong>'+e(l.title)+'</strong><small>'+e(l.zhTitle||'')+' · '+(state(l.id).solved?'已完成本集調查':'開始／繼續調查')+'</small></span><span>›</span></button>';}).join('')+'</div><section class="card"><h3>學院委託</h3><button class="btn" data-academy-mode="stories">夜間調查局</button></section>';
@@ -83,9 +177,9 @@ export function renderMystery(store,ui,original){
  const tabs=[['scene','現場'],['board','證據牆'],['timeline','時間線'],['interview','訪談'],['verdict','推論']];
  let body='';
  if(s.tab==='scene')body=explore(lesson.id,c,s,b);
- if(s.tab==='board')body='<h2>Evidence board</h2><div class="mystery-clues">'+(s.picked.length?s.picked.map(i=>'<article class="mystery-clue"><h3>'+e(c.clues[i][0])+'</h3><p>'+e(c.clues[i][1])+'</p>'+b('link',i,s.links.includes(i)?'✓ 已選':'連結證物')+b('pin',i,'移除')+'</article>').join(''):'<p>從現場收集證物後，來這裡進行比對。</p>')+'</div><h3>Cross-check · 交叉比對</h3>'+(s.links.length===2?'<p class="case-note">'+s.links.map(i=>e(c.clues[i][0])).join(' ↔ ')+'</p>':'')+((d.compare.every(x=>s.links.includes(x))||compareOK)?'<p>'+e(d.compareQ)+'</p><div class="stack">'+d.compareOptions.map((o,i)=>b('compare',i,o,s.compared===i?'selected':'')).join('')+'</div>'+(s.compared!==null?'<p class="callout">'+(compareOK?'比對成功。':'這個判斷尚未得到兩份證據支持。')+'</p>':''):'<p>選兩份能互相印證的紀錄。若無法比對，請換一組。</p>')+b('tab','timeline','前往時間線 →','primary');
+ if(s.tab==='board')body=evidenceWall(lesson.id,s,c,b)+'<h3>Cross-check · 交叉比對</h3>'+(s.links.length===2?'<p class="case-note">'+s.links.map(i=>e(c.clues[i][0])).join(' ↔ ')+'</p>':'')+((d.compare.every(x=>s.links.includes(x))||compareOK)?'<p>'+e(d.compareQ)+'</p><div class="stack">'+d.compareOptions.map((o,i)=>b('compare',i,o,s.compared===i?'selected':'')).join('')+'</div>'+(s.compared!==null?'<p class="callout">'+(compareOK?'比對成功。':'這個判斷尚未得到兩份證據支持。')+'</p>':''):'<p>選兩份能互相印證的紀錄。若無法比對，請換一組。</p>')+b('tab','timeline','前往時間線 →','primary');
  if(s.tab==='timeline')body='<h2>Reconstruct the timeline</h2><p>按事件卡片，按照發生先後順序排列。</p>'+(s.read.length!==c.clues.length?'<p>先調查全部現場紀錄。</p>'+b('tab','scene','回現場'):'<div class="mystery-clues">'+[2,0,3,1].filter(i=>!s.order.includes(i)).map(i=>b('order',i,d.timeline[i][1])).join('')+'</div><div class="mystery-order">'+s.order.map((i,j)=>'<div><strong>'+ (j+1)+'. '+e(d.timeline[i][0])+'</strong><p>'+e(d.timeline[i][1])+'</p></div>').join('')+'</div>'+b('undo-order',0,'退回一步')+b('clear-order',0,'重新排列')+(s.order.length===4?'<p class="callout">'+(orderOK?'時間線正確。':'有事件順序不符，再核對紀錄。')+'</p>':'')+b('tab','interview','前往訪談 →','primary'));
  if(s.tab==='interview')body='<h2>Interview · '+e(d.witness)+'</h2><p class="small muted">選擇想追問的細節。</p>'+(s.read.includes(lesson.id==='crown-ep01'?2:3)?d.dialogue.map(([q,a],i)=>'<div class="mystery-dialogue">'+b('ask',i,q)+(s.asked.includes(i)?'<p>'+e(a)+'</p>':'')+'</div>').join(''):'<p>先找到與此人物有關的現場紀錄。</p>')+b('tab','verdict','前往推論 →','primary');
- if(s.tab==='verdict')body='<h2>Submit your deduction</h2><p>調查 '+s.read.length+'/4 · 比對 '+(compareOK?'✓':'未完成')+' · 時間線 '+(orderOK?'✓':'未完成')+'</p><p>'+e(c.question)+'</p><div class="stack">'+(ready||s.solved?c.options.map((o,i)=>b('verdict',i,o,s.answer===i?'selected':'')).join(''):'先完成現場、釘選支持推論的證物、證物比對與時間線。')+'</div>'+(s.solved?'<div class="callout ok">本集調查完成！ '+e(c.why)+'</div>':s.answer!==null?'<div class="callout">請重新核對推論與釘選證據。</div>':'')+(s.solved?'<details><summary>案件英文字彙</summary>'+d.words.map(w=>'<p><strong>'+e(w[0])+'</strong> · '+e(w[1])+' · '+e(w[2])+'</p>').join('')+'</details>':'');
+ if(s.tab==='verdict')body='<h2>Submit your deduction</h2><p>調查 '+s.read.length+'/4 · 比對 '+(compareOK?'✓':'未完成')+' · 時間線 '+(orderOK?'✓':'未完成')+'</p><p>'+e(c.question)+'</p><div class="stack">'+(s.solved?e(c.options[c.answer]):ready?c.options.map((o,i)=>b('verdict',i,o,s.answer===i?'selected':'')).join(''):'先完成現場、釘選支持推論的證物、證物比對與時間線。')+'</div>'+report(lesson.id,s,c,b)+(s.solved?'<details><summary>案件英文字彙</summary>'+d.words.map(w=>'<p><strong>'+e(w[0])+'</strong> · '+e(w[1])+' · '+e(w[2])+'</p>').join('')+'</details>':'');
  return '<section class="card mystery-hero"><div class="eyebrow">'+e(c.type)+'</div><h1>'+e(lesson.title)+'</h1><p>'+e(c.scene)+'</p><p>'+e(c.brief)+'</p><div class="row"><button class="btn" data-reading-list="mystery">← 案件列表</button><button class="btn" data-mystery-mode="reading">原文與單字教材</button></div><p>已調查 '+s.read.length+'/4 · 證據 '+s.picked.length+' 張'+(s.solved?' · 已完成':'')+'</p></section><div class="mystery-tabs">'+tabs.map(([id,name])=>b('tab',id,name,s.tab===id?'selected':'')).join('')+'</div><section class="card mystery-workspace">'+body+'</section><details class="case-options"><summary>案件工具</summary>'+b('restart',0,'重置本集調查')+'<p>'+e(d.hint && s.hint && s.tab!=='scene'?d.hint:'')+'</p></details>';
 }
