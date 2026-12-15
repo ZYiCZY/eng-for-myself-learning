@@ -184,9 +184,10 @@ export function renderNovelLookupModal(data, contextSentence, bookTitle, standal
         <h2 style="font-family:var(--font-serif);font-size:30px;margin:0">${esc(data.word)}</h2>
         ${data.phonetic ? `<div class="small muted">${esc(data.phonetic)}</div>` : ''}
       </div>
-      <div class="row">
-        <button type="button" class="btn sm" data-speak="${esc(data.word)}">🔊 發音</button>
-        <a class="btn sm" href="${esc(data.cambridgeUrl)}" target="_blank" rel="noopener noreferrer">劍橋英漢雙解 ↗</a>
+      <div class="row" style="gap:6px">
+        <button type="button" class="btn sm primary" data-speak="${esc(data.word)}" data-speak-accent="en-GB">🇬🇧 英式</button>
+        <button type="button" class="btn sm primary" data-speak="${esc(data.word)}" data-speak-accent="en-US">🇺🇸 美式</button>
+        <a class="btn sm" href="${esc(data.cambridgeUrl)}" target="_blank" rel="noopener noreferrer">劍橋 ↗</a>
       </div>
     </div>
 

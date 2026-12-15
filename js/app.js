@@ -1,12 +1,12 @@
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=board1';
-import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261213-stable1';
+import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261215-voice1';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261213-stable1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261213-stable1';
 import {bookIdentity} from './book-identity.js?v=20261213-stable1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=life4';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261215-voice1';
 import {mountMapHome} from './island-map-home.js?v=life4';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261213-stable1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261213-stable1';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261215-voice1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261213-stable1';
 import {searchFeatures,groupedNav,mobileNav,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=life4';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261213-stable1';
@@ -17,7 +17,7 @@ import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRe
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261213-stable1';
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261213-stable1';
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261213-stable1';
-import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261213-stable1';
+import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261215-voice1';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261213-stable1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261213-stable1';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261213-stable1';
@@ -33,7 +33,7 @@ import {
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
 } from './schema.js?v=20261213-stable1';
-import { speakText, stopSpeaking } from './speech.js?v=20261213-stable1';
+import { speakText, stopSpeaking } from './speech.js?v=20261215-voice1';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -47,13 +47,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261213-stable1';
+} from './renderers.js?v=20261215-voice1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261213-stable1';
+} from './extra-views.js?v=20261215-voice1';
 import {
   deleteBook,
   getDictCacheCount,
@@ -784,7 +784,7 @@ document.addEventListener('click', async e => {
   if(d.act==='deviceHealth'){
     const el=$('deviceHealthResult');if(!el)return;el.textContent='檢查中…';const lines=[];
     const fmtBytes=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KiB';
-    lines.push('網站版本：20261215-v5fix');
+    lines.push('網站版本：20261215-voice1');
     lines.push('主要學習資料：'+(store.isStorageOK?'正常':'異常'));const c=store.getCurriculum();lines.push('內建教材同步：'+(c.seedSyncVersion||'尚未遷移')+' · '+c.lessons.length+' 個單元');lines.push('舊教材衝突保留：'+Object.keys(c.seedRecovery||{}).length+' 個單元（完整備份可取回原內容）');
     try{const t=localStorage.getItem('ecu_last_full_backup_at_v1');const days=t&&Number.isFinite(Date.parse(t))?Math.floor((Date.now()-Date.parse(t))/86400000):null;lines.push('最近完整備份建立時間：'+(days!==null?new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+(days>=7?'（已超過 '+days+' 天，建議立即備份）':''):'尚無本機紀錄（建議立即匯出）'));let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=new TextEncoder().encode(k+(localStorage.getItem(k)||'')).length;}lines.push('本機文字資料（UTF-8 估計）：'+fmtBytes(bytes)+'；不含 IndexedDB 書籍與音訊');}catch{lines.push('無法讀取本機備份日期或文字資料容量');}
     try{const books=await listBooksStrict();lines.push('本機書庫：可讀取 '+books.length+' 本 / '+books.reduce((n,b)=>n+(b.chapters?.length||0),0)+' 章');const bad=books.filter(b=>!b.id||!b.chapters?.length||b.chapters.some(c=>typeof c.text!=='string')).length;lines.push('書籍結構異常：'+bad+' 本');}catch(err){lines.push('書庫讀取失敗：'+err.message);}

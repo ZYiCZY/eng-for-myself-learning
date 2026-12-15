@@ -1,5 +1,5 @@
 import {mysteryLesson} from './mystery-files.js?v=20261213-stable1';
-import {getAccent} from './human-audio.js?v=20261213-stable1';
+import {getAccent} from './human-audio.js?v=20261215-voice1';
 import { readingStats, studioLog } from './studios.js?v=20261213-stable1';
 import { practiceHistory } from './skill-lab.js?v=20261213-stable1';
 import { getGrammarMistakes } from './academy.js?v=20261213-stable1';
@@ -507,7 +507,8 @@ export function renderVocab(store, uiState) {
             <div class="row">
               ${v.sources.map(s => `<span class="tag ${s.kind === 'novel' ? 'warn' : 'neutral'}">${esc(s.label)}</span>`).join('')}
               ${(v.categories || []).filter(c => c !== '小說單字').map(c => `<span class="tag">${esc(c)}</span>`).join('')}
-              <button type="button" class="btn sm" data-speak="${esc(v.word)}">🔊 發音</button>
+              <button type="button" class="btn sm" data-speak="${esc(v.word)}" data-speak-accent="en-GB">🇬🇧 英</button>
+              <button type="button" class="btn sm" data-speak="${esc(v.word)}" data-speak-accent="en-US">🇺🇸 美</button>
               ${uiState.vocabMask ? `<button type="button" class="btn sm" data-reveal-word="${esc(v.key)}">${revealed ? '隱藏釋義' : '翻開釋義'}</button>` : ''}
             </div>
 
@@ -838,7 +839,7 @@ export function renderReview(store, uiState) {
       <section class="card">
         <div class="row between">
           <h2>今日到期詞彙（${due.length}）</h2>
-          ${currentDue ? `<button type="button" class="btn sm" data-speak="${esc(currentDue.word)}">🔊 發音</button>` : ''}
+          ${currentDue ? `<div class="row" style="gap:6px"><button type="button" class="btn sm" data-speak="${esc(currentDue.word)}" data-speak-accent="en-GB">🇬🇧 英</button><button type="button" class="btn sm" data-speak="${esc(currentDue.word)}" data-speak-accent="en-US">🇺🇸 美</button></div>` : ''}
         </div>
         ${currentDue ? `
           <div style="padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface-alt);margin-top:10px">
@@ -1238,8 +1239,9 @@ export function renderWordModalContent(wordEntry, state) {
       <div class="small muted">例句</div>
       ${(wordEntry.examples?.length ? wordEntry.examples : [{ text: wordEntry.example }]).map(ex => `<div class="word-example mt-sm">${esc(ex.text)}</div>`).join('')}
     </div>
-    <div class="row" style="margin-bottom:16px">
-      <button type="button" class="btn sm" data-speak="${esc(wordEntry.word)}" data-audio-pos="${esc(wordEntry.pos||'')}">🔊 單字發音</button>
+    <div class="row" style="margin-bottom:16px;gap:6px">
+      <button type="button" class="btn sm primary" data-speak="${esc(wordEntry.word)}" data-speak-accent="en-GB" data-audio-pos="${esc(wordEntry.pos||'')}">🇬🇧 英式發音</button>
+      <button type="button" class="btn sm primary" data-speak="${esc(wordEntry.word)}" data-speak-accent="en-US" data-audio-pos="${esc(wordEntry.pos||'')}">🇺🇸 美式發音</button>
       <button type="button" class="btn sm" data-speak="${esc(wordEntry.example || wordEntry.examples?.[0]?.text || '')}">🔊 例句發音</button>
     </div>
     <div>

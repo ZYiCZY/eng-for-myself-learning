@@ -104,8 +104,8 @@
     </div>
     <p class="small muted mt-sm">使用方式：① 下載錄音檔 → ② 點「複製 AI 評分指令＋逐字稿」 → ③ 把音檔與指令貼給支援語音輸入的 AI（如 ChatGPT / Gemini），即可獲得發音清晰度、重音、語調、連音與情緒張力的詳細建議。本網站不做假造的自動評分，且僅將有合法授權之錄音標示為真人原聲。</p>
   </dialog>
-  <dialog class="word-modal human-dialog" id="humanAudioDialog" aria-label="真人音訊播放器">
-    <div class="row between"><h2>Human Voice · 真人播放器</h2><button type="button" class="btn" data-human-close>關閉</button></div>
+  <dialog class="word-modal human-dialog" id="humanAudioDialog" aria-label="語音播放器">
+    <div class="row between"><h2 id="humanAudioTitle">🎙 Human Voice · 真人播放器</h2><button type="button" class="btn" data-human-close>關閉</button></div>
     <label>全站發音模式 <select id="humanPlayerAccent" class="field"></select></label>
     <h3 id="humanAudioLabel">選擇錄音</h3><p id="humanAudioMetadata" class="small muted"></p>
     <audio id="humanAudioElement" controls preload="none" playsinline></audio>
@@ -143,6 +143,6 @@
     setTimeout(()=>{const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;},6000);
   })();
   </script>
-  <script type="module" src="./js/app.js?v=20261215-v5fix" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
+  <script type="module" src="./js/app.js?v=20261215-voice1" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
 </body>
 </html>
