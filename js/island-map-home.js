@@ -1,3 +1,4 @@
+import {featureSearch} from './navigation.js?v=life4';
 import {zones,localTime} from './island-time.js';
 // English Island map-first home: land-clamped virtual joystick walking, smooth camera follow,
 // clear indoor vs. outdoor NPC presence, direct street NPC dialogue, and Light/Dark theme sync.
@@ -81,7 +82,13 @@ export function renderMapHome(store,s,ctx){
  }).join('');
 
  const lamps=places.map(p=>'<i class="em-lamp" style="left:'+(p[3]-2.5)+'%;top:'+(p[4]-4)+'%"></i>').join('');
- const menu='<section class="em-place-card" data-em-card="menu" hidden><h2>英語島選單</h2><div class="em-directory-list">'+
+ const invitation=ctx.offer?`<section class="em-place-card" data-em-card="visitor" hidden>
+  <h2>${esc(ctx.offer.n)} 想來坐坐</h2>
+  <p lang="en">${esc(ctx.offer.t)}</p><p>${esc(ctx.offer.z)}</p>
+  <button class="em-primary" data-island-action="guest-offer" data-island-value="accept">回家招待</button>
+  <button data-island-action="guest-offer" data-island-value="later">改天再來</button>
+  <button data-em-close>稍後回覆</button></section>`:'';
+ const menu='<section class="em-place-card" data-em-card="menu" hidden><h2>英語島選單</h2>'+featureSearch()+'<div class="em-directory-list">'+
   [['learn','學院'],['reading','圖書館'],['mystery','偵探事務所'],['exams','考試'],['game','冒險'],['data','設定與備份']].map(([id,label])=>'<button data-entry="'+id+'">'+label+'</button>').join('')+
   '<button data-island-mode="diary">日記</button><button data-island-mode="career">職業</button><button data-em-site="clock">時間設定</button><button data-island-clock="open">推進時間</button></div><button data-em-close>關閉</button></section>';
  const clock='<section class="em-place-card" data-em-card="clock" hidden><h2>島嶼時間</h2><p>人物行程與訊息跟隨選定時間。切回手動可繼續原來的進度。</p>'+
@@ -122,8 +129,8 @@ export function renderMapHome(store,s,ctx){
   +'<div class="em-zoom"><button type="button" data-em-zoom="1" aria-label="放大">＋</button><button type="button" data-em-zoom="-1" aria-label="縮小">－</button><button type="button" data-em-center aria-label="定位到 Chloe">◎</button><button type="button" data-em-overview aria-label="全島總覽">▧</button></div>'
   +'<div class="em-joystick-dock" aria-label="移動搖桿（支援手指拖曳或鍵盤方向鍵）"><div class="em-joy-base" data-em-joy><div class="em-joy-knob" data-em-knob></div></div><span class="em-joy-hint">搖桿走路</span></div>'
   +'<div class="em-nearby-pill" data-em-nearby hidden></div>'
-  +'<div class="em-bottom"><div class="em-companion">附近：'+esc(companion)+' · 到期 '+due+' · 錯題 '+wrong+'</div><div class="em-tools"><button type="button" data-entry="mystery">偵探事務所</button><button type="button" data-island-mode="homes">朋友家</button><button type="button" data-island-mode="scene">目前地點</button><details class="em-more"><summary>更多</summary><div><button type="button" data-em-music>♫ 音樂'+(audio&&!audio.paused?'開':'關')+'</button><button type="button" data-em-fx>♪ 音效'+(fx?'開':'關')+'</button><button type="button" data-island-mode="calendar">行事曆</button><button type="button" data-em-site="directory">地點</button><button type="button" data-em-site="cast">居民 (24)</button></div></details></div></div>'
-  +'<div class="em-card-layer" hidden>'+menu+clock+directory+cards+npcCards+'<section class="em-place-card" data-em-card="cast" hidden><h2>島上居民圖鑑（24 位像素小人）</h2><p>在建築內的朋友會顯示於建築門牌與室內場景，在戶外散步的朋友可以直接在路上點開對話！</p><div class="em-cast-grid">'+miniatureNames.map(n=>'<div>'+miniature(n,n==='Chloe'?s.outfit:'casual')+'<small>'+esc(n)+'</small></div>').join('')+'</div><button type="button" data-em-close>關閉</button></section></div></section>';
+  +'<div class="em-bottom">'+(ctx.offer?'<button class="em-companion" data-em-site="visitor">✉ '+esc(ctx.offer.n)+' 想來拜訪 · 查看</button>':'<div class="em-companion">附近：'+esc(companion)+' · 到期 '+due+' · 錯題 '+wrong+'</div>')+'<div class="em-tools"><button type="button" data-entry="mystery">偵探事務所</button><button type="button" data-island-mode="homes">朋友家</button><button type="button" data-island-mode="scene">目前地點</button><details class="em-more"><summary>更多</summary><div><button type="button" data-em-music>♫ 音樂'+(audio&&!audio.paused?'開':'關')+'</button><button type="button" data-em-fx>♪ 音效'+(fx?'開':'關')+'</button><button type="button" data-island-mode="calendar">行事曆</button><button type="button" data-em-site="directory">地點</button><button type="button" data-em-site="cast">居民 (24)</button></div></details></div></div>'
+  +'<div class="em-card-layer" hidden>'+invitation+menu+clock+directory+cards+npcCards+'<section class="em-place-card" data-em-card="cast" hidden><h2>島上居民圖鑑（24 位像素小人）</h2><p>在建築內的朋友會顯示於建築門牌與室內場景，在戶外散步的朋友可以直接在路上點開對話！</p><div class="em-cast-grid">'+miniatureNames.map(n=>'<div>'+miniature(n,n==='Chloe'?s.outfit:'casual')+'<small>'+esc(n)+'</small></div>').join('')+'</div><button type="button" data-em-close>關閉</button></section></div></section>';
 }
 
 function playTick(){if(!fx)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=620;g.gain.setValueAtTime(.025,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.10);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close();}catch{}}
@@ -208,6 +215,7 @@ export function mountMapHome(){
  }
 
  const onKeyDown=e=>{
+  if(e.key==='Escape'&&!layer.hidden){close();return;}
   if(!layer.hidden||e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'))return;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)){
    keys.add(e.key.toLowerCase());

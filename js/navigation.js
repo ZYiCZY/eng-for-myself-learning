@@ -12,8 +12,26 @@ export const groupOfView=view=>GROUPS.find(g=>g.items.some(([id])=>id===view));
 export const viewLabel=view=>groupOfView(view)?.items.find(([id])=>id===view)?.[1]||'今日學習';
 const button=(attrs,title,cls='')=>'<button type="button" class="btn '+cls+'" '+attrs+'>'+e(title)+'</button>';
 const tile=(attrs,t,desc,icon)=>'<button type="button" class="hub-tile" '+attrs+'><span class="hub-icon" aria-hidden="true">'+e(icon)+'</span><span><strong>'+e(t)+'</strong><small>'+e(desc)+'</small></span><span aria-hidden="true" class="hub-chevron">›</span></button>';
+export function featureSearch(){
+ return '<div class="feature-search"><input type="search" aria-label="搜尋全站功能" placeholder="搜尋功能，例如「推理」" autocomplete="off"><div class="feature-matches" hidden></div></div>';
+}
+
+const destinations=[
+ ...GROUPS.flatMap(group=>group.items.map(([id,label])=>({id,label,group:group.label}))),
+ ...[['homes','拜訪朋友家'],['scene','目前地點'],['calendar','行事曆'],['phone','手機訊息'],['diary','日記'],['career','職業與薪資']].map(([id,label])=>({id,label,group:'英語島',mode:true}))
+];
+const keywords={mystery:'推理解謎 案件 證據牆',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',acting:'跟讀',career:'打工'};
+export function searchFeatures(input){
+ const target=input.nextElementSibling;
+ const query=input.value.trim().toLowerCase();
+ target.hidden=!query;
+ const matches=destinations.filter(({id,label,group})=>
+  [id,label,group,keywords[id]].join(' ').toLowerCase().includes(query));
+ target.innerHTML=query?matches.map(({id,label,mode})=>
+  button((mode?'data-island-mode':'data-entry')+'="'+id+'"',label,'sm')).join('')||'<small>找不到相符功能</small>':'';
+}
 export function groupedNav(view,due=0){
- return GROUPS.map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');
+ return featureSearch()+GROUPS.map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');
 }
 export function mobileNav(view){const g=groupOfView(view);return [GROUPS[0],GROUPS[1],GROUPS[2],GROUPS[3],GROUPS[4]].map(x=>'<button type="button" data-entry="'+x.id+'" class="'+(g?.id===x.id?'active':'')+'" '+(g?.id===x.id?'aria-current="page"':'')+'><span class="tab-symbol" aria-hidden="true">'+e(x.icon)+'</span><span>'+e(x.label)+'</span></button>').join('');}
 export function hubBar(view){const group=groupOfView(view);if(!group||group.id===view||view==='data')return '';return '<div class="context-nav">'+button('data-entry="home"','← 返回英語島')+'<span>'+e(viewLabel(view))+'</span></div>';}
