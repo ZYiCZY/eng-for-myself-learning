@@ -52,10 +52,11 @@ export function portraitUrl(name) {
   return hit ? `./assets/portraits/figma-v1/${hit.slug}.png?v=${PORTRAIT_VER}` : '';
 }
 
-export function portraitArt(name) {
+export function portraitArt(name, outfit) {
   const hit = resolveCharacter(name);
   if (!hit) return '';
-  const src = `./assets/portraits/figma-v1/${hit.slug}.png?v=${PORTRAIT_VER}`;
+  const costume = hit.slug === 'chloe' && ['camp','evening'].includes(outfit);
+  const src = costume ? './assets/portraits/chloe-' + (outfit === 'camp' ? '0' : '1') + '.webp?v=camp3' : portraitUrl(name);
   const loading = hit.slug === 'chloe' ? 'eager' : 'lazy';
   return `<img class="cast-portrait portrait-v2 portrait-photo" data-character="${e(hit.canonical)}" src="${src}" alt="${e(hit.canonical)} 角色肖像" width="360" height="480" loading="${loading}" decoding="async">`;
 }

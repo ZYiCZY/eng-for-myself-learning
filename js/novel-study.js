@@ -1,4 +1,4 @@
-import {chapterKind,readingProgress} from './novel-chapters.js?v=20261214-nav1';
+import {chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 // Explicit reading completion, chapter-bound quizzes and local progress.
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=(id,ch)=>'novel-study:'+id+':'+ch;

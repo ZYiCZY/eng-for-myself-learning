@@ -1,13 +1,13 @@
-import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261214-nav1';
-import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261214-nav1';
-import {bookIdentity} from './book-identity.js?v=20261214-nav1';
-import {SAMPLE_BOOK} from './reading-support.js?v=20261214-nav1';
-import {creatureArt} from './creature-art.js?v=20261214-nav1';
-import {castConfig,portrait} from './academy-cast.js?v=20261214-nav1';
-import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261214-nav1';
-import { esc, getPosterForSeries } from './ui-shared.js?v=20261214-nav1';
-import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261214-nav1';
-import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261214-nav1';
+import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261215-audio1';
+import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261215-audio1';
+import {bookIdentity} from './book-identity.js?v=20261215-audio1';
+import {SAMPLE_BOOK} from './reading-support.js?v=20261215-audio1';
+import {creatureArt} from './creature-art.js?v=20261215-audio1';
+import {castConfig,portrait} from './academy-cast.js?v=20261215-audio1';
+import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261215-audio1';
+import { esc, getPosterForSeries } from './ui-shared.js?v=20261215-audio1';
+import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261215-audio1';
+import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261215-audio1';
 
 export { getPosterForSeries };
 
@@ -184,9 +184,10 @@ export function renderNovelLookupModal(data, contextSentence, bookTitle, standal
         <h2 style="font-family:var(--font-serif);font-size:30px;margin:0">${esc(data.word)}</h2>
         ${data.phonetic ? `<div class="small muted">${esc(data.phonetic)}</div>` : ''}
       </div>
-      <div class="row">
-        <button type="button" class="btn sm" data-speak="${esc(data.word)}">🔊 發音</button>
-        <a class="btn sm" href="${esc(data.cambridgeUrl)}" target="_blank" rel="noopener noreferrer">劍橋英漢雙解 ↗</a>
+      <div class="row" style="gap:6px">
+        <button type="button" class="btn sm primary" data-speak="${esc(data.word)}" data-speak-accent="en-GB">🇬🇧 英式</button>
+        <button type="button" class="btn sm primary" data-speak="${esc(data.word)}" data-speak-accent="en-US">🇺🇸 美式</button>
+        <a class="btn sm" href="${esc(data.cambridgeUrl)}" target="_blank" rel="noopener noreferrer">劍橋 ↗</a>
       </div>
     </div>
 

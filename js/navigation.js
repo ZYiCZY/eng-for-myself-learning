@@ -1,23 +1,41 @@
 // V6.2 information architecture: existing page IDs stay valid; only entry hierarchy changes.
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const GROUPS=[
-{id:'home',label:'日常',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
-{id:'learn',label:'學習',icon:'✦',items:[['learn','專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','真人原聲與聽寫'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
-{id:'reading',label:'閱讀',icon:'▤',items:[['reading','書庫'],['cinema','劇集故事'],['mystery','懸疑推理解謎'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
+{id:'home',label:'英語島',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
+{id:'learn',label:'學院',icon:'✦',items:[['learn','專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','真人原聲與聽寫'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
+{id:'reading',label:'圖書館',icon:'▤',items:[['reading','書庫'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
 {id:'exams',label:'考試',icon:'▣',items:[['exams','考試中心'],['toeic','TOEIC 多益'],['ielts','IELTS 雅思'],['toefl','TOEFL 托福'],['exam','教材綜合題庫']]},
-{id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['missions','情境任務']]},
+{id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['mystery','偵探事務所'],['missions','情境任務']]},
 {id:'settings',label:'管理',icon:'⚙',items:[['data','教材匯入、設定與備份']]}
 ];
 export const groupOfView=view=>GROUPS.find(g=>g.items.some(([id])=>id===view));
 export const viewLabel=view=>groupOfView(view)?.items.find(([id])=>id===view)?.[1]||'今日學習';
 const button=(attrs,title,cls='')=>'<button type="button" class="btn '+cls+'" '+attrs+'>'+e(title)+'</button>';
 const tile=(attrs,t,desc,icon)=>'<button type="button" class="hub-tile" '+attrs+'><span class="hub-icon" aria-hidden="true">'+e(icon)+'</span><span><strong>'+e(t)+'</strong><small>'+e(desc)+'</small></span><span aria-hidden="true" class="hub-chevron">›</span></button>';
+export function featureSearch(){
+ return '<div class="feature-search"><input type="search" aria-label="搜尋全站功能" placeholder="搜尋功能，例如「推理」" autocomplete="off"><div class="feature-matches" hidden></div></div>';
+}
+
+const destinations=[
+ ...GROUPS.flatMap(group=>group.items.map(([id,label])=>({id,label,group:group.label}))),
+ ...[['homes','拜訪朋友家'],['scene','目前地點'],['calendar','行事曆'],['phone','手機訊息'],['diary','日記'],['career','職業與薪資']].map(([id,label])=>({id,label,group:'英語島',mode:true}))
+];
+const keywords={mystery:'推理解謎 案件 證據牆',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',acting:'跟讀',career:'打工'};
+export function searchFeatures(input){
+ const target=input.nextElementSibling;
+ const query=input.value.trim().toLowerCase();
+ target.hidden=!query;
+ const matches=destinations.filter(({id,label,group})=>
+  [id,label,group,keywords[id]].join(' ').toLowerCase().includes(query));
+ target.innerHTML=query?matches.map(({id,label,mode})=>
+  button((mode?'data-island-mode':'data-entry')+'="'+id+'"',label,'sm')).join('')||'<small>找不到相符功能</small>':'';
+}
 // Five primary entries. Learning pages are reached from the island buildings (café, market, beach…)
 // or from the 書庫 / 考試 hubs. Nothing is removed: the folded "所有頁面" list keeps every page one tap away.
 export const PRIMARY=[
  ['home','🏝','英語島','每天從島上的建築開始學'],
  ['review','↻','複習','到期單字、錯題與學習分析'],
- ['reading','▤','書庫','劇集、外刊、小說與懸疑'],
+ ['reading','▤','書庫','劇集、外刊與小說'],
  ['exams','▣','考試','TOEIC · IELTS · TOEFL'],
  ['data','⚙','設定','教材匯入、設定與備份']
 ];
@@ -30,7 +48,7 @@ export function primaryOf(view){
 export function groupedNav(view,due=0){
  const current=primaryOf(view);
  const main=PRIMARY.map(([id,icon,label,desc])=>'<button type="button" class="nav-btn nav-primary '+(id===current?'active':'')+'" data-entry="'+id+'" '+(id===current?'aria-current="page"':'')+'><span class="nav-primary-icon" aria-hidden="true">'+e(icon)+'</span><span class="nav-primary-text"><strong>'+e(label)+'</strong><small>'+e(desc)+'</small></span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('');
- return '<div class="nav-primary-list">'+main+'</div><details class="nav-group nav-all"><summary class="nav-group-label">所有頁面（舊選單）</summary>'+allPagesNav(view,due)+'</details>';
+ return featureSearch()+'<div class="nav-primary-list">'+main+'</div><details class="nav-group nav-all"><summary class="nav-group-label">所有頁面（舊選單）</summary>'+allPagesNav(view,due)+'</details>';
 }
 function allPagesNav(view,due=0){
  return GROUPS.map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');

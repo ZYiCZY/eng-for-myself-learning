@@ -1,2 +1,2 @@
-// Compatibility entry point: all existing pronunciation requests now use human recordings only.
-export { isSpeechSupported, stopSpeaking, speakText } from './human-audio.js?v=20261214-nav1';
+// Unified audio entry point: Tier 1 Real Human -> Tier 2 Kokoro-82M / Edge Neural -> Tier 3 Web Speech fallback.
+export { isSpeechSupported, stopSpeaking, speakText } from './human-audio.js?v=20261215-audio1';

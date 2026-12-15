@@ -890,6 +890,11 @@ const visitVoices = {
   ]
 };
 export function giftRoom(res, gift) {
+  if(['cat','poster'].includes(gift.id)){
+    const bedrooms={George:'george-room',Fred:'fred-room',Theodore:'bedroom',Cassian:'cassian-bedroom'};
+    const owner=Object.keys(bedrooms).find(n=>RESIDENCES[n]===res);
+    if(owner)return res.rooms.find(r=>r.id===bedrooms[owner]);
+  }
   const preference = {tea:/tea|kitchen|salon/i,cake:/kitchen|dining/i,mug:/study|desk|kitchen/i,plant:/garden|balcony|window|terrace/i,vinyl:/lounge|living|salon/i,lamp:/study|reading|desk/i,poster:/bedroom|private room/i,cat:/bedroom|den/i};
   return res.rooms.find(r=>preference[gift.id]?.test(r.en)) || res.rooms[0];
 }
@@ -907,7 +912,7 @@ export function visitSpots(name, room) {
   ];
 }
 
-export function renderFriendResidence(name, s, P, npc, avatar, translation, btn, clockText) {
+export function renderFriendResidence(name, s, P, npc, avatar, translation, btn, clockText, activity = () => '') {
   const res = RESIDENCES[name];
   if (!res) return '';
   const activeRoomId = s.friendRooms?.[name] && res.rooms.some(r => r.id === s.friendRooms[name])
@@ -928,12 +933,19 @@ export function renderFriendResidence(name, s, P, npc, avatar, translation, btn,
   const gathering = s.friendGatherings?.[s.day + ':' + name] || null;
   const keepsakeReady = res.keepsakeUnlock && visits >= res.keepsakeUnlock.minVisits;
 
-  const giftSprites = gifts.map((gid, idx) => {
-    const g = FRIEND_GIFTS.find(x => x.id === gid);
-    if (!g || giftRoom(res,g).id !== activeRoom.id) return '';
-    const gx = Math.min(86, Math.max(14, g.pos[0] + (idx % 3 - 1) * 7));
-    const gy = Math.min(84, Math.max(36, g.pos[1] + (idx % 2) * 4));
-    return '<div class="room-decor-item friend-gift-item" style="--fx:' + gx + '%;--fy:' + gy + '%;--fw:9%;--fscale:1;--fz:' + (20 + idx) + '" title="妳送的禮物：' + esc(g.zh) + '"><img src="./assets/furniture/' + esc(g.sprite) + '.webp" alt="' + esc(g.zh) + '" loading="lazy" decoding="async"><span class="friend-gift-tag">🎁 ' + esc(g.zh) + '</span></div>';
+  const household=Object.keys(RESIDENCES).filter(n=>RESIDENCES[n].rooms===res.rooms);
+  const giftsHere=household.flatMap(owner=>{
+    const ids=s.friendGifts?.[owner];
+    if(!Array.isArray(ids))return [];
+    return ids.map(id=>FRIEND_GIFTS.find(g=>g.id===id))
+      .filter(g=>g&&giftRoom(RESIDENCES[owner],g).id===activeRoom.id)
+      .map(g=>({owner,g}));
+  });
+  const giftSprites = giftsHere.map(({owner,g}, idx) => {
+
+    const gx = Math.min(86, Math.max(14, g.pos[0] + (household.indexOf(owner) ? 8 : -4)));
+    const gy = Math.min(84, Math.max(36, g.pos[1] - household.indexOf(owner)*12));
+    return '<div class="room-decor-item friend-gift-item" style="--fx:' + gx + '%;--fy:' + gy + '%;--fw:9%;--fscale:1;--fz:' + (20 + idx) + '" title="妳送的禮物：' + esc(g.zh) + '"><img src="./assets/furniture/' + esc(g.sprite) + '.webp" alt="' + esc(g.zh) + '" loading="lazy" decoding="async"><span class="friend-gift-tag">🎁 ' + esc(owner+' · '+g.zh) + '</span></div>';
   }).join('');
 
   const objectHotspots = spots.map(obj => {
@@ -952,8 +964,12 @@ export function renderFriendResidence(name, s, P, npc, avatar, translation, btn,
 
   const giftButtons = FRIEND_GIFTS.map(g => {
     const given = gifts.includes(g.id);
+    if(given){
+      const room=giftRoom(res,g);
+      return btn('data-show-gift data-island-action="friend-room" data-island-value="'+esc(name+'|'+room.id)+'"', '✓ '+g.zh+' · '+room.zh, 'sm');
+    }
     const canAfford = s.cash >= g.cost;
-    return '<button type="button" class="btn sm ' + (given ? 'selected' : '') + '" data-island-action="friend-gift" data-island-value="' + esc(name + '|' + g.id) + '" ' + (given || !canAfford ? 'disabled' : '') + '>' + (given ? '✓ 已擺在房內 · ' : '🎁 £' + g.cost + ' ') + esc(g.zh) + '</button>';
+    return '<button type="button" class="btn sm" data-island-action="friend-gift" data-island-value="' + esc(name + '|' + g.id) + '" ' + (!canAfford ? 'disabled' : '') + '>' + ('🎁 £' + g.cost + ' ') + esc(g.zh) + '</button>';
   }).join('');
 
   const freddyTidyBar = name === 'Freddy'
@@ -1006,9 +1022,10 @@ export function renderFriendResidence(name, s, P, npc, avatar, translation, btn,
     + '<div class="room-stage-veil"></div>'
     + '<div class="room-topbar"><span class="room-pill">' + timeLabel + ' · ' + clockText(s.minute) + '</span><span class="room-pill">🏠 ' + esc(res.name) + ' · ' + esc(activeRoom.zh) + '</span></div>'
     + giftSprites
-    + objectHotspots
+    + '<div class="visit-objects">'+objectHotspots+'</div>'
     + '<div class="room-caption"><div class="room-caption-copy"><strong>' + esc(res.greeting.en) + '</strong>' + translation(res.greeting.zh, s.lang) + '</div><div class="row" style="gap:6px">' + btn('data-speak="' + esc(res.greeting.en) + '" data-speak-accent="' + esc(res.accent) + '"', '🔊 聽招呼', 'sm') + btn('data-act="openPronunciation" data-shadow-text="' + esc(res.greeting.en) + '" data-shadow-accent="' + esc(res.accent) + '" data-shadow-title="' + esc(name + ' · 進門問候') + '" data-shadow-zh="' + esc(res.greeting.zh) + '"', '🎙 跟讀', 'sm') + '</div></div>'
     + '</div>'
+    + activity(activeRoom)
     + freddyTidyBar
     + spotDialogue
     + pastGiftMemory
