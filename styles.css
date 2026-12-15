@@ -2187,3 +2187,36 @@ body:has(.phone-fullscreen){overflow:hidden}
 .mystery-pin{padding:10px 14px;border-left:3px solid #b9a16b;background:var(--surface-alt);border-radius:5px}
 .mystery-hero h1{overflow-wrap:anywhere}
 @media(max-width:480px){.mystery-episode img{width:75px}.mystery-clues{grid-template-columns:1fr}}
+
+/* Five primary entries (英語島 · 複習 · 書庫 · 考試 · 設定); the old full menu stays folded below. */
+.nav-primary-list{display:flex;flex-direction:column;gap:4px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.nav-btn.nav-primary{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;text-align:left}
+.nav-primary-icon{flex:0 0 28px;height:28px;display:grid;place-items:center;font-size:17px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.nav-primary-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.nav-primary-text strong{font-size:14px;line-height:1.25}
+.nav-primary-text small{font-size:11.5px;opacity:.68;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-all>summary.nav-group-label{opacity:.6}
+.review-links{padding-top:12px;padding-bottom:12px}
+
+/* Shared music player (map "選歌" card and phone Music app) */
+.music-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.music-controls button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer}
+.music-controls button[data-music="toggle"]{background:var(--brand);color:#fff;border-color:var(--brand);min-width:52px}
+.music-controls button.active{border-color:var(--brand);background:var(--accent-soft)}
+.music-volume{display:flex;align-items:center;gap:6px;font-size:12px;opacity:.85;flex:1;min-width:140px}
+.music-volume input{flex:1}
+.music-now{margin:8px 0 0;font-size:13px;font-weight:600}
+.music-list{display:flex;flex-direction:column;gap:6px;margin:12px 0;max-height:46vh;overflow:auto}
+.music-row{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.music-row.active,.ip-track-row.active{border-color:var(--brand);background:var(--accent-soft)}
+.music-row.playing .music-no::before,.ip-track-row.playing .ip-track-num::before{content:'♫ '}
+.music-no{width:26px;text-align:center;opacity:.7;font-size:12px}
+.music-text{display:flex;flex-direction:column;flex:1;min-width:0}
+.music-text small{opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-dur{font-size:12px;opacity:.7}
+.music-row{flex-shrink:0;min-height:54px;line-height:1.25;white-space:normal}
+.music-text strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.em-world .em-place-card .music-row{margin:0;height:auto;border-radius:11px;background:var(--surface);border:1px solid var(--line)}
+.em-world .em-place-card .music-row.active{border-color:var(--brand);background:var(--accent-soft)}
+.em-world .em-place-card .music-controls button{margin:0}
+.em-world .em-place-card .music-controls button[data-music="toggle"]{background:var(--brand);color:#fff}

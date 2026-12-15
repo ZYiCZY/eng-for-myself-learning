@@ -2,8 +2,10 @@
 // 100% local-first: integrates all 23 island characters, existing Messages/Contacts/Groups,
 // Instagram, Threads & X, Phone dialer, Gmail, Netflix (Movies + TV Series), YouTube,
 // 5 legal Public Domain / CC BY-SA 4.0 MP3 Music tracks, Island Maps, and Camera & Photos.
-import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS,socialPicture,gatheringArt,storyGroups,socialImageURL} from './phone-social.js?v=20261213-stable1';
-import { getEpisodeCover } from './episode-covers.js?v=20261213-stable1';
+import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS,socialPicture,gatheringArt,storyGroups,socialImageURL} from './phone-social.js?v=20261215-audio1';
+import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
+import { MUSIC_TRACKS } from './music-tracks.js?v=20261215-audio1';
+import { musicState, controlsHTML } from './music-player.js?v=20261215-audio1';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -241,68 +243,7 @@ export const GMAIL_INBOX = [
   }
 ];
 
-export const MUSIC_TRACKS = [
-  {
-    id: 'clair-de-lune',
-    title: 'Clair de Lune (Suite bergamasque)',
-    composer: 'Claude Debussy (1890)',
-    performer: 'Laurens Goedhart (Piano)',
-    mood: '🌙 深夜閱讀 · 溫莎書房',
-    duration: '5:04',
-    src: './assets/music/clair-de-lune.mp3',
-    license: 'Public Domain (Wikimedia Commons)',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg',
-    cover: './assets/rooms/friends/lucian-midnight.webp'
-  },
-  {
-    id: 'gymnopedie-1',
-    title: 'Gymnopédie No. 1',
-    composer: 'Erik Satie (1888)',
-    performer: 'Robin Alciatore (Piano)',
-    mood: '☕ 午後咖啡廳 · 專注背單字',
-    duration: '3:04',
-    src: './assets/music/gymnopedie-1.mp3',
-    license: 'Public Domain (Wikimedia Commons)',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1.ogg',
-    cover: './assets/rooms/windsor-bedroom-furnished.webp'
-  },
-  {
-    id: 'chopin-nocturne',
-    title: 'Nocturne in E-flat major, Op. 9 No. 2',
-    composer: 'Frédéric Chopin (1832)',
-    performer: 'Martha Goldstein (Erard Piano)',
-    mood: '🕯 燭光客廳 · 佈置小屋配樂',
-    duration: '4:14',
-    src: './assets/music/chopin-nocturne.mp3',
-    license: 'Public Domain (Wikimedia Commons)',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_9_-_Nocturne_2_in_E_flat_major.ogg',
-    cover: './assets/rooms/windsor-salon-furnished.webp'
-  },
-  {
-    id: 'bach-cello-1',
-    title: 'Cello Suite No. 1 in G major · Prelude',
-    composer: 'Johann Sebastian Bach (BWV 1007)',
-    performer: 'John Michel (Cello)',
-    mood: '📚 象牙圖書館 · 沉浸讀小說',
-    duration: '2:11',
-    src: './assets/music/bach-cello-1.mp3',
-    license: 'Public Domain (Wikimedia Commons)',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Bach_-_Cello_Suite_no._1_in_G_major,_BWV_1007_-_I._Pr%C3%A9lude.ogg',
-    cover: './assets/rooms/friends/hermione-study.webp'
-  },
-  {
-    id: 'vivaldi-spring',
-    title: 'The Four Seasons · Spring (Allegro)',
-    composer: 'Antonio Vivaldi (1725)',
-    performer: 'John Harrison / Wichita State Chamber Players',
-    mood: '🌿 早晨溫室花房 · 輕快開場',
-    duration: '3:36',
-    src: './assets/music/vivaldi-spring.mp3',
-    license: 'CC BY-SA 4.0 (Wikimedia Commons)',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:01_-_Vivaldi_Spring_mvt_1_Allegro_-_John_Harrison_violin.ogg',
-    cover: './assets/rooms/windsor-conservatory.webp'
-  }
-];
+export { MUSIC_TRACKS };
 
 const CALL_GREETINGS = {
   Draco: { en: "Windsor? To what do I owe the pleasure of an actual phone call? Don't tell me Freddy's signed another lease.", zh: '溫莎？什麼風把妳吹來親自打電話？別告訴我 Freddy 又簽了什麼租約。' },
@@ -685,8 +626,9 @@ function renderYouTube() {
 }
 
 function renderMusic(ctx) {
-  const { s, activeTrack } = ctx;
-  return `${appTopBar('音樂 Music', '5 首合法免費古典名曲')}
+  // Uses the shared music player: songs keep playing when you leave this screen or the phone.
+  const activeTrack = musicState().track;
+  return `${appTopBar('音樂 Music', MUSIC_TRACKS.length + ' 首合法免費古典名曲')}
     <div class="ip-body">
       <div class="ip-music-now">
         <img class="ip-music-cover" src="${esc(activeTrack.cover)}" alt="${esc(activeTrack.title)}" loading="eager" decoding="async">
@@ -695,12 +637,12 @@ function renderMusic(ctx) {
           <h3 style="margin:6px 0 2px">${esc(activeTrack.title)}</h3>
           <div class="small muted">${esc(activeTrack.composer)} · ${esc(activeTrack.performer)}</div>
         </div>
-        <audio class="ip-music-audio" controls preload="metadata" src="${esc(activeTrack.src)}"></audio>
-        <div class="small muted mt-sm">授權：${esc(activeTrack.license)} · <a href="${esc(activeTrack.sourceUrl)}" target="_blank" rel="noopener noreferrer">Wikimedia 來源 ↗</a></div>
+        ${controlsHTML()}
+        <div class="small muted mt-sm">授權：${esc(activeTrack.license)} · <a href="${esc(activeTrack.sourceUrl)}" target="_blank" rel="noopener noreferrer">Wikimedia 來源 ↗</a>　·　地圖上的「♫ 音樂」也是同一個播放器。</div>
       </div>
       <div class="ip-music-list mt-md">
-        ${MUSIC_TRACKS.map((t, i) => `<button type="button" class="ip-track-row ${t.id === activeTrack.id ? 'active' : ''}" data-island-action="phone-music" data-island-value="${esc(t.id)}">
-          <span class="ip-track-num">${t.id === activeTrack.id ? '▶' : i + 1}</span>
+        ${MUSIC_TRACKS.map((t, i) => `<button type="button" class="ip-track-row ${t.id === activeTrack.id ? 'active' : ''}" data-music-track="${esc(t.id)}">
+          <span class="ip-track-num">${i + 1}</span>
           <span class="ip-track-info"><strong>${esc(t.title)}</strong><small class="muted">${esc(t.composer)} · ${esc(t.mood)}</small></span>
           <span class="small muted">${esc(t.duration)}</span>
         </button>`).join('')}
@@ -789,7 +731,7 @@ export function renderIPhone16(ctx) {
   const app = ui.phoneApp || 'home';
   const unreadMsg = deliveredMessages(s).filter(([key]) => !s.read[key]).length;
   const unreadMail = GMAIL_INBOX.filter(m => !s.gmailRead?.[m.id]).length;
-  const activeTrack = MUSIC_TRACKS.find(t => t.id === s.musicTrack) || MUSIC_TRACKS[0];
+  const activeTrack = musicState().track;
   const notices=phoneNotifications(s,{...ctx,profiles:IG_PROFILES}),quiet=s.phoneSocial.settings.dnd||!s.phoneSocial.settings.notify;
   const fullCtx = { ...ctx, unreadMsg:quiet?0:unreadMsg, unreadMail:quiet?0:unreadMail, activeTrack,noticeCount:quiet?0:notices.length,notices };
 

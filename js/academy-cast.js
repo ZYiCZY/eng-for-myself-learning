@@ -1,6 +1,6 @@
-import {portraitArt} from './portrait-art.js?v=20261213-stable1';
+import {portraitArt} from './portrait-art.js?v=20261215-audio1';
 // V5.1 custom cast: presentation aliases only; chapter IDs and saved relations stay intact.
-import {studioLog,saveStudio} from './studios.js?v=20261213-stable1';
+import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const CAST=[
 ['Annabeth','安娜貝絲','策略與推理','#c6a56f','#777d83','#637a89','long'],

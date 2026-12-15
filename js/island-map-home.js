@@ -1,9 +1,10 @@
-import {featureSearch} from './navigation.js?v=life4';
+import {musicState,trackListHTML,controlsHTML} from './music-player.js?v=20261215-audio1';
+import {featureSearch} from './navigation.js?v=20261215-audio1';
 import {zones,localTime} from './island-time.js';
 // English Island map-first home: land-clamped virtual joystick walking, smooth camera follow,
 // clear indoor vs. outdoor NPC presence, direct street NPC dialogue, and Light/Dark theme sync.
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-import {miniature,miniatureNames} from './island-miniatures.js?v=20261213-stable1';
+import {miniature,miniatureNames} from './island-miniatures.js?v=20261215-audio1';
 const W=1024,H=683;
 const places=[
  ['home','溫莎小屋','Windsor House',24,25,'今日詞卡、住宅、小說與衣櫃','house'],
@@ -30,7 +31,7 @@ const ROAD_PATHS={
 const direct={academy:'grammar',exams:'exams',mystery:'mystery'};
 const entry=id=>id==='friends'?'data-island-mode="homes"':direct[id]?'data-entry="'+direct[id]+'"':'data-island-action="go" data-island-value="'+id+'"';
 const portraitThumb=name=>'<img src="./assets/portraits/figma-v1/'+esc(name.toLowerCase())+'.png?v=20261212-figma1" alt="" width="26" height="30" loading="lazy" decoding="async" draggable="false">';
-let view={zoom:1,x:0,y:0},audio=null,fx=false,active=null,playerPos=null,lastMapPlace=null;
+let view={zoom:1,x:0,y:0},fx=false,active=null,playerPos=null,lastMapPlace=null;
 
 // Keep Chloe strictly on the island landmass (never walking out into the blue sea).
 function isOnIsland(x,y){
@@ -131,15 +132,15 @@ export function renderMapHome(store,s,ctx){
   +'<div class="em-zoom"><button type="button" data-em-zoom="1" aria-label="放大">＋</button><button type="button" data-em-zoom="-1" aria-label="縮小">－</button><button type="button" data-em-center aria-label="定位到 Chloe">◎</button><button type="button" data-em-overview aria-label="全島總覽">▧</button></div>'
   +'<div class="em-joystick-dock" aria-label="移動搖桿（支援手指拖曳或鍵盤方向鍵）"><div class="em-joy-base" data-em-joy><div class="em-joy-knob" data-em-knob></div></div><span class="em-joy-hint">搖桿走路</span></div>'
   +'<div class="em-nearby-pill" data-em-nearby hidden></div>'
-  +'<div class="em-bottom">'+(ctx.offer?'<button class="em-companion" data-em-site="visitor">✉ '+esc(ctx.offer.n)+' 想來拜訪 · 查看</button>':'<div class="em-companion">附近：'+esc(companion)+' · 到期 '+due+' · 錯題 '+wrong+'</div>')+'<div class="em-tools"><button type="button" data-entry="mystery">偵探事務所</button><button type="button" data-island-mode="homes">朋友家</button><button type="button" data-island-mode="scene">目前地點</button><details class="em-more"><summary>更多</summary><div><button type="button" data-em-music>♫ 音樂'+(audio&&!audio.paused?'開':'關')+'</button><button type="button" data-em-fx>♪ 音效'+(fx?'開':'關')+'</button><button type="button" data-island-mode="calendar">行事曆</button><button type="button" data-em-site="directory">地點</button><button type="button" data-em-site="cast">居民 (24)</button></div></details></div></div>'
-  +'<div class="em-card-layer" hidden>'+invitation+menu+clock+directory+cards+npcCards+'<section class="em-place-card" data-em-card="cast" hidden><h2>島上居民圖鑑（24 位像素小人）</h2><p>在建築內的朋友會顯示於建築門牌與室內場景，在戶外散步的朋友可以直接在路上點開對話！</p><div class="em-cast-grid">'+miniatureNames.map(n=>'<div>'+miniature(n,n==='Chloe'?s.outfit:'casual')+'<small>'+esc(n)+'</small></div>').join('')+'</div><button type="button" data-em-close>關閉</button></section></div></section>';
+  +'<div class="em-bottom">'+(ctx.offer?'<button class="em-companion" data-em-site="visitor">✉ '+esc(ctx.offer.n)+' 想來拜訪 · 查看</button>':'<div class="em-companion">附近：'+esc(companion)+' · 到期 '+due+' · 錯題 '+wrong+'</div>')+'<div class="em-tools"><button type="button" data-entry="mystery">偵探事務所</button><button type="button" data-island-mode="homes">朋友家</button><button type="button" data-island-mode="scene">目前地點</button><details class="em-more"><summary>更多</summary><div><button type="button" data-music-switch>♫ 音樂'+(musicState().playing?'開':'關')+'</button><button type="button" data-em-site="music">♫ 選歌</button><button type="button" data-em-fx>♪ 音效'+(fx?'開':'關')+'</button><button type="button" data-island-mode="calendar">行事曆</button><button type="button" data-em-site="directory">地點</button><button type="button" data-em-site="cast">居民 (24)</button></div></details></div></div>'
+  +'<div class="em-card-layer" hidden>'+invitation+menu+clock+directory+cards+npcCards+'<section class="em-place-card em-music-card" data-em-card="music" hidden><h2>島上音樂</h2><p>選一首當背景音樂。和手機「音樂」App 是同一個播放器，換頁也會繼續播。</p>'+controlsHTML()+trackListHTML(esc)+'<button type="button" data-em-close>關閉</button></section><section class="em-place-card" data-em-card="cast" hidden><h2>島上居民圖鑑（24 位像素小人）</h2><p>在建築內的朋友會顯示於建築門牌與室內場景，在戶外散步的朋友可以直接在路上點開對話！</p><div class="em-cast-grid">'+miniatureNames.map(n=>'<div>'+miniature(n,n==='Chloe'?s.outfit:'casual')+'<small>'+esc(n)+'</small></div>').join('')+'</div><button type="button" data-em-close>關閉</button></section></div></section>';
 }
 
 function playTick(){if(!fx)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=620;g.gain.setValueAtTime(.025,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.10);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12);o.onended=()=>c.close();}catch{}}
 
 export function mountMapHome(){
  const root=document.querySelector('.em-world');
- if(!root){active?.destroy();active=null;if(audio&&!audio.paused)audio.pause();return;}
+ if(!root){active?.destroy();active=null;return;}
  active?.destroy();
  const viewport=root.querySelector('.em-viewport'),canvas=root.querySelector('.em-canvas'),layer=root.querySelector('.em-card-layer');
  const playerEl=root.querySelector('.em-player'),joyBase=root.querySelector('[data-em-joy]'),joyKnob=root.querySelector('[data-em-knob]'),nearbyEl=root.querySelector('[data-em-nearby]');
@@ -304,7 +305,7 @@ export function mountMapHome(){
  function end(e){points.delete(e.pointerId);if(moved)suppressUntil=Date.now()+350;if(points.size===1){const a=[...points.values()][0];gesture={x:a.x,y:a.y,vx:view.x,vy:view.y};}else gesture=null;}
  viewport.addEventListener('pointerup',end);viewport.addEventListener('pointercancel',end);
  viewport.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
- root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b){if(e.target===layer)close();return;}const d=b.dataset;if(d.emNpc){if(Date.now()<suppressUntil){e.preventDefault();return;}show('npc:'+d.emNpc);playTick();}else if(d.emSite){if(Date.now()<suppressUntil){e.preventDefault();return;}show(d.emSite);playTick();}else if(d.emClose!==undefined){close();}else if(d.emZoom){zoom(d.emZoom==='1'?1.25:.8);}else if(d.emCenter!==undefined){followCamera=true;const k=base()*1.55;view={zoom:1.55,x:(50-px)/100*W*k,y:(50-py)/100*H*k};paint();}else if(d.emOverview!==undefined){followCamera=false;view={zoom:1,x:0,y:0};paint();}else if(d.emMenu!==undefined){show('menu');}else if(d.emFx!==undefined){fx=!fx;b.textContent='♪ 音效'+(fx?'開':'關');playTick();}else if(d.emMusic!==undefined){if(audio&&!audio.paused){audio.pause();b.textContent='♫ 音樂關';}else{try{audio=audio||new Audio('./assets/music/clair-de-lune.mp3');audio.loop=true;audio.volume=.24;await audio.play();b.textContent='♫ 音樂開';}catch{b.textContent='♫ 無法播放';}}} });
+ root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b){if(e.target===layer)close();return;}const d=b.dataset;if(d.emNpc){if(Date.now()<suppressUntil){e.preventDefault();return;}show('npc:'+d.emNpc);playTick();}else if(d.emSite){if(Date.now()<suppressUntil){e.preventDefault();return;}show(d.emSite);playTick();}else if(d.emClose!==undefined){close();}else if(d.emZoom){zoom(d.emZoom==='1'?1.25:.8);}else if(d.emCenter!==undefined){followCamera=true;const k=base()*1.55;view={zoom:1.55,x:(50-px)/100*W*k,y:(50-py)/100*H*k};paint();}else if(d.emOverview!==undefined){followCamera=false;view={zoom:1,x:0,y:0};paint();}else if(d.emMenu!==undefined){show('menu');}else if(d.emFx!==undefined){fx=!fx;b.textContent='♪ 音效'+(fx?'開':'關');playTick();} });
  const observer=typeof ResizeObserver==='function'?new ResizeObserver(paint):null;observer?.observe(viewport);if(view.zoom===1){const k=base()*1.4;view={zoom:1.4,x:(50-px)/100*W*k,y:(50-py)/100*H*k};}paint();
  active={destroy(){observer?.disconnect();cancelAnimationFrame(rafId);window.removeEventListener('keydown',onKeyDown);window.removeEventListener('keyup',onKeyUp);}};
 }

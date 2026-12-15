@@ -1,5 +1,7 @@
-import {HUMAN_AUDIO,HUMAN_LESSONS,ACTING_SCRIPTS} from './human-audio-catalog.js?v=20261213-stable1';
-import {NEURAL_SCENES,NEURAL_WORD_SLUGS,NEURAL_WORD_BASE} from './neural-audio-catalog.js?v=20261215-voice1';
+import {HUMAN_AUDIO,HUMAN_LESSONS,ACTING_SCRIPTS} from './human-audio-catalog.js?v=20261215-audio1';
+import {NEURAL_SCENES,NEURAL_WORD_SLUGS,NEURAL_WORD_BASE} from './neural-audio-catalog.js?v=20261215-audio1';
+import {NEURAL_LINES,NEURAL_LINE_BASE} from './neural-lines-catalog.js?v=20261215-audio1';
+import {lineKey} from './voice-key.js?v=20261215-audio1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x??'').normalize('NFC').trim().replace(/[‘’]/g,"'").replace(/\s+/g,' ').replace(/[.?!]+$/,'').toLowerCase();
 const wordSlug=x=>String(x??'').normalize('NFC').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -38,6 +40,13 @@ export function matchAudio(text,{accent='en-GB',sense='',pos='',kind=''}={},reco
  let items=accent==='compare'?(distinct(gb[0],us[0])?[gb[0],us[0]]:[]):accent==='mixed'?[...safe.filter(x=>x.accent!=='unknown')]:safe.filter(x=>x.accent===accent);
  return {items,alternatives:safe,error:items.length?'':safe.length?'所選口音尚無對應錄音，請自行選擇其他可用錄音。':'尚待真人錄製：找不到與此文字完全相符的錄音。'};
 }
+// Pre-voiced sentences (dialogue, example sentences, grammar examples, whole articles).
+function makeNeuralLineItem(rawText,key,code){
+ const isUS=code==='u',long=String(rawText||'').length>400;
+ return {id:'neural-line-'+code+'-'+key,text:String(rawText||'').trim(),accent:isUS?'en-US':'en-GB',
+  speaker:isUS?'Edge Neural · Andrew (US)':'Edge Neural · Sonia (UK)',credit:'Microsoft Edge Neural TTS（AI 神經語音 · 非真人）',license:'免費神經語音示範',
+  url:NEURAL_LINE_BASE+'/'+(isUS?'us':'gb')+'/'+key+'.mp3',kind:long?'article':'line',human:false,neural:true,status:'neural-tts'};
+}
 function makeNeuralWordItem(rawText,slug,acc){
  const isUS=acc==='en-US';
  return {
@@ -74,7 +83,15 @@ export function matchNeuralAudio(text,{accent='en-GB',kind=''}={}){
    }
    return {items};
  }
- // 2) Match pre-synthesized Edge Neural Master Vocabulary UK & US word MP3s
+ // 2) Match pre-voiced sentences and articles. A sentence has the speaker's accent (British unless
+ //    the character is American); if the other accent is asked for, the recorded one still plays.
+ const lk=lineKey(text),have=NEURAL_LINES[lk];
+ if(have){
+   const want=accent==='en-US'?'u':'g';
+   const codes=accent==='compare'&&have.length>1?['g','u']:[have.includes(want)?want:have[0]];
+   return {items:codes.map(c=>makeNeuralLineItem(text,lk,c))};
+ }
+ // 3) Match pre-synthesized Edge Neural Master Vocabulary UK & US word MP3s
  const slug=wordSlug(text);
  if(slug&&NEURAL_WORD_SLUGS.has(slug)){
    if(accent==='compare')return {items:[makeNeuralWordItem(text,slug,'en-GB'),makeNeuralWordItem(text,slug,'en-US')]};
@@ -165,11 +182,16 @@ async function playQuickMP3(item,{rate=1,onStarted=null}={}){
    if(ticket!==serial){a.pause();return {ok:false,error:'播放已取消。'};}
    if(onStarted)try{onStarted();}catch{}
    return {ok:true,id:item.id,tier:item.neural?'neural':'human'};
- }catch{
+ }catch(err){
    if(quickPlayer===a)quickPlayer=null;
+   if(err&&err.name==='NotAllowedError')return {ok:false,error:'瀏覽器擋下了這次播放，請再按一次 🔊。'};
    return null;
  }
 }
+let ttsHintShown=false;
+const isAppleMobile=()=>typeof navigator!=='undefined'&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
+// Safari 17+: put the page in "playback" mode on the first tap so sound is not silenced by the ringer switch.
+if(typeof document!=='undefined'){const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}document.removeEventListener('pointerdown',unlock,true);};document.addEventListener('pointerdown',unlock,true);}
 function pickBrowserVoice(accent){
  if(typeof window==='undefined'||!('speechSynthesis'in window))return null;
  const voices=window.speechSynthesis.getVoices()||[];
@@ -187,7 +209,10 @@ function speakBrowserFallback(text,{accent='en-GB',rate=1,onStarted=null}={}){
    return {ok:false,error:'目前瀏覽器不支援即時語音合成，且此句尚無預錄音檔。'};
  }
  try{
-   ++serial;cleanMedia();window.speechSynthesis.cancel();
+   ++serial;cleanMedia();const synth=window.speechSynthesis;
+   // iPhone drops an utterance queued right after cancel(); only cancel when something is playing.
+   if(synth.speaking||synth.pending)synth.cancel();
+   try{synth.resume();}catch{}
    const lang=accent==='en-US'?'en-US':'en-GB';
    const u=new SpeechSynthesisUtterance(clean);
    u.lang=lang;
@@ -197,8 +222,9 @@ function speakBrowserFallback(text,{accent='en-GB',rate=1,onStarted=null}={}){
    let fired=false;
    const fire=()=>{if(fired)return;fired=true;if(onStarted)try{onStarted();}catch{}};
    u.onstart=fire;
-   window.speechSynthesis.speak(u);
+   synth.speak(u);
    setTimeout(fire,150);
+   if(isAppleMobile()&&!ttsHintShown){ttsHintShown=true;report('這句沒有預錄音檔，改用 iPhone／iPad 內建語音。若沒聲音：請把機身側邊的靜音鍵關掉、調高音量，再按一次 🔊。');}
    return {ok:true,tier:'browser-tts'};
  }catch{
    return {ok:false,error:'瀏覽器即時語音播放失敗，請重試。'};
@@ -219,7 +245,7 @@ export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=
  // Tier 2: Pre-synthesized Kokoro-82M Scenes & Edge Neural Master Vocab (UK & US)
  const neuralRes=matchNeuralAudio(text,{accent:preferred,kind});
  if(neuralRes.items.length){
-   if(!hidden&&neuralRes.items.length===1&&neuralRes.items[0].kind==='word'&&!$('humanAudioDialog')?.open){
+   if(!hidden&&neuralRes.items.length===1&&['word','line'].includes(neuralRes.items[0].kind)&&!$('humanAudioDialog')?.open){
      const quick=await playQuickMP3(neuralRes.items[0],{rate,onStarted});
      if(quick)return quick;
    }

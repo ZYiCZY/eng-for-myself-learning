@@ -1,6 +1,6 @@
 // Two existing mystery series, adapted into evidence-first investigations.
 // No changes to the source lesson IDs, articles, vocabulary or quiz records.
-import {studioLog,saveStudio} from './studios.js?v=20261213-stable1';
+import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const mysteryLesson=l=>!!l&&(/^(crown|harbour)-/i.test(l.id||'')||/^(CROWN|HARBOUR)-/i.test(l.episode||''));
 const cases={

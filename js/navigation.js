@@ -3,7 +3,7 @@ const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 export const GROUPS=[
 {id:'home',label:'英語島',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
 {id:'learn',label:'學院',icon:'✦',items:[['learn','專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','真人原聲與聽寫'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
-{id:'reading',label:'圖書館',icon:'▤',items:[['reading','閱讀書庫'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
+{id:'reading',label:'圖書館',icon:'▤',items:[['reading','書庫'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
 {id:'exams',label:'考試',icon:'▣',items:[['exams','考試中心'],['toeic','TOEIC 多益'],['ielts','IELTS 雅思'],['toefl','TOEFL 托福'],['exam','教材綜合題庫']]},
 {id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['mystery','偵探事務所'],['missions','情境任務']]},
 {id:'settings',label:'管理',icon:'⚙',items:[['data','教材匯入、設定與備份']]}
@@ -30,18 +30,39 @@ export function searchFeatures(input){
  target.innerHTML=query?matches.map(({id,label,mode})=>
   button((mode?'data-island-mode':'data-entry')+'="'+id+'"',label,'sm')).join('')||'<small>找不到相符功能</small>':'';
 }
+// Five primary entries. Learning pages are reached from the island buildings (café, market, beach…)
+// or from the 書庫 / 考試 hubs. Nothing is removed: the folded "所有頁面" list keeps every page one tap away.
+export const PRIMARY=[
+ ['home','🏝','英語島','每天從島上的建築開始學'],
+ ['review','↻','複習','到期單字、錯題與學習分析'],
+ ['reading','▤','書庫','劇集、外刊與小說'],
+ ['exams','▣','考試','TOEIC · IELTS · TOEFL'],
+ ['data','⚙','設定','教材匯入、設定與備份']
+];
+const PRIMARY_OF={analytics:'review',overview:'review',acting:'home'};
+export function primaryOf(view){
+ if(PRIMARY.some(([id])=>id===view))return view;
+ if(PRIMARY_OF[view])return PRIMARY_OF[view];
+ const g=groupOfView(view)?.id;return g==='reading'?'reading':g==='exams'?'exams':'home';
+}
 export function groupedNav(view,due=0){
- return featureSearch()+GROUPS.map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');
+ const current=primaryOf(view);
+ const main=PRIMARY.map(([id,icon,label,desc])=>'<button type="button" class="nav-btn nav-primary '+(id===current?'active':'')+'" data-entry="'+id+'" '+(id===current?'aria-current="page"':'')+'><span class="nav-primary-icon" aria-hidden="true">'+e(icon)+'</span><span class="nav-primary-text"><strong>'+e(label)+'</strong><small>'+e(desc)+'</small></span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('');
+ return featureSearch()+'<div class="nav-primary-list">'+main+'</div><details class="nav-group nav-all"><summary class="nav-group-label">所有頁面（舊選單）</summary>'+allPagesNav(view,due)+'</details>';
+}
+function allPagesNav(view,due=0){
+ return GROUPS.map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');
 }
 export function mobileNav(view){const g=groupOfView(view);return [GROUPS[0],GROUPS[1],GROUPS[2],GROUPS[3],GROUPS[4]].map(x=>'<button type="button" data-entry="'+x.id+'" class="'+(g?.id===x.id?'active':'')+'" '+(g?.id===x.id?'aria-current="page"':'')+'><span class="tab-symbol" aria-hidden="true">'+e(x.icon)+'</span><span>'+e(x.label)+'</span></button>').join('');}
-export function hubBar(view){const group=groupOfView(view);if(!group||group.id===view||view==='data')return '';return '<div class="context-nav">'+button('data-entry="home"','← 返回英語島')+'<span>'+e(viewLabel(view))+'</span></div>';}
+export function hubBar(view){const p=primaryOf(view);if(p===view||view==='data')return '';return '<div class="context-nav">'+button('data-entry="'+p+'"','← 返回'+{home:'英語島',review:'複習',reading:'書庫',exams:'考試'}[p])+'<span>'+e(viewLabel(view))+'</span></div>';}
+export function mobileTabs(view){const current=primaryOf(view);return PRIMARY.map(([id,icon,label])=>'<button type="button" data-entry="'+id+'" class="'+(id===current?'active':'')+'" '+(id===current?'aria-current="page"':'')+'><span class="tab-symbol" aria-hidden="true">'+e(icon)+'</span><span>'+e(label)+'</span></button>').join('');}
 const heading=(eyebrow,title,desc)=>'<section class="card hub-heading"><div class="eyebrow">'+eyebrow+'</div><h1>'+e(title)+'</h1><p>'+e(desc)+'</p></section>';
 export function renderHub(view,store){
  const due=store.getDueWords().length;
  const content={
  learn:['SKILL WORKSHOP','學習中心','先選想練的能力，再進入教材或遊戲。',[
  ['vocab','詞彙','新詞與到期詞卡、收藏、故事單字','Aa'],['grammar','文法學院','課程、診斷、推理與句型遊戲','✦'],['recall','詞彙小遊戲','拼字、配對、聽音與搭配','◇'],['listening','聽力與聽寫','盲聽、句子聽寫與真人原聲','♫'],['acting','短篇劇場 · 情緒口說','角色對話、情緒朗讀、真人故事原聲','✦'],['british','英式英文','反諷、幽默、語氣與自然對話','☕']]],
- reading:['READING LIBRARY','閱讀中心','依來源選擇閱讀，閱讀後可回想該篇詞彙。',[
+ reading:['READING LIBRARY','書庫','依來源選擇閱讀，閱讀後可回想該篇詞彙。',[
  ['cinema','劇集故事','連續故事、英文原文及情境詞彙','▸'],['mystery','懸疑推理解謎','英美影集案件、證據牆與推論','◇'],['press','外刊研究室','新聞、學術與專題精讀','▤'],['novels','我的小說書架','匯入 EPUB／PDF／TXT，收藏已讀單字','▥'],['studio','閱讀工作室','逐句理解、跟讀、閱讀計時','¶'],['acting','短篇劇場','情境對話與真人故事','✦']]],
  exams:['EXAM CENTRE','考試中心','多益、雅思、托福分開，不用先找練習工具。',[
  ['toeic','TOEIC 多益','目標 870 · Part 5–7、聽力、限時閱讀','870'],['ielts','IELTS 雅思','目標各科 6.5 · 閱讀、聽力、口說、寫作','6.5'],['toefl','TOEFL 托福','學術閱讀、聽力、口說與寫作','T'],['exam','教材綜合題庫','按教材、題型、考試標籤篩選','▣']]]
