@@ -361,19 +361,21 @@ function careerProgress(s,place){const days=Object.entries(s.jobs).filter(([k,v]
 function shiftTasks(s,place){const list=CAREER_TASKS[place];if(!list)return [];const start=(s.day-1)%list.length;return [0,1,2].map(i=>list[(start+i)%list.length]);}
 export function islandState(log=studioLog()){
  const saved=log[KEY]||{};
- const zone=Object.hasOwn(zones,saved.zone)?saved.zone:'manual';
+ const zone=Object.hasOwn(zones,saved.zone)?saved.zone:'Asia/Taipei';
  const s={...saved};
+ const baseDay=Math.max(1,Math.floor(Number(saved.day)||1));
+ s.day=baseDay;
  if(zone!=='manual'){
   const live=localTime(zone);
   const elapsed=Number.isInteger(s.zoneDate)?Math.max(0,live.date-s.zoneDate):0;
   if(elapsed){
    s.inbox={...s.inbox};
-   for(let day=saved.day;day<saved.day+elapsed;day++){
+   for(let day=baseDay;day<baseDay+elapsed;day++){
     for(const {ev,minute} of currentEvents({...s,day})){
      s.inbox[day+':'+ev.id]??={day,minute,id:ev.id};
     }
    }
-   s.day+=elapsed;
+   s.day=baseDay+elapsed;
   }
   s.zoneDate=live.date;
   s.minute=live.minute;
@@ -1035,11 +1037,12 @@ export function renderIsland(store,ui={},log=studioLog()){
  const timePanel=ui.islandClock?renderClockPanel(s,ui):'';
  if(mode==='map'&&!ui.islandClock){
   const episode=DAILY_EPISODES[(Math.max(1,s.day)-1)%DAILY_EPISODES.length];
+  const epState=s.dailyEp[episode.id]||{picks:[],done:false};
   const people=Object.keys(P).map(n=>{
    const ev=eventAt(s,n);
    return {name:n,zh:P[n].zh,accent:P[n].accent,location:npcLocation(n,s),line:ev?.t||'',zhLine:ev?.z||'',hasHome:Boolean(RESIDENCES[n])};
   });
-  return renderMapHome(store,s,{offer:guestOffer(s),episode,episodeDone:!!s.dailyEp[episode.id]?.done,unread,people});
+  return renderMapHome(store,s,{offer:guestOffer(s),episode,episodeDone:!!epState.done,episodeStep:(epState.picks||[]).length,episodeTotal:(episode.steps||[]).length,unread,people});
  }
  const head='<section class="island-header card"><div class="island-profile">'+portrait('Chloe', s.outfit)+'<div><div class="eyebrow">ENGLISH ISLAND · DAILY LIFE</div><h1>Welcome home, Chloe.</h1><p>Day '+s.day+' · '+clockText(s.minute)+' · '+['早晨','下午','晚上'][s.slot]+' · £'+s.cash+'</p><div class="row" style="gap:10px;align-items:center"><span class="small muted">穿搭：'+e({casual:'日常便服',school:'學院制服',camp:'混血營服裝',evening:'晚間禮服',coat:'羊毛外套'}[s.outfit])+'</span><label class="small muted" style="gap:6px">心情 <select class="field" id="islandMood" style="padding:4px 8px;font-size:13px">'+['curious','relaxed','tired','excited'].map(x=>'<option '+(s.mood===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div></div></div>'
   +'<div class="island-nav">'+b('data-island-mode="map"','🗺 返回島嶼地圖',mode==='map'?'primary':'')+b('data-island-mode="phone"','📱 手機'+(unread?' ('+unread+')':''),mode==='phone'?'primary':'')+b('data-island-mode="diary"','日記',mode==='diary'?'primary':'')+b('data-island-mode="calendar"','行事曆',mode==='calendar'?'primary':'')+b('data-island-mode="homes"','拜訪朋友',mode==='homes'?'primary':'')+b('data-island-mode="career"','職業與薪資',mode==='career'?'primary':'')+b('data-daily-deck','今日詞卡'+(due?' ('+due+'待複習)':''))+b('data-entry="game"','冒險世界')+'</div>'
@@ -1062,11 +1065,11 @@ export function renderIsland(store,ui={},log=studioLog()){
  let actions='';
  if(p.id==='home')actions=renderHomeRoom(s,store,due,ui);
  if(p.host)actions=renderFriendResidence(p.host,s,P,npc,avatar,translation,b,clockText,room=>roomActivity(s,p.host,room))+renderHomeSocial(s);
- if(p.id==='cafe')actions=renderPublicSceneStage(p,s,here)+'<div class="row mt-sm">'+b('data-entry="british"','英式英文俱樂部','primary')+b('data-entry="missions"','咖啡廳情境任務')+'</div>';
- if(p.id==='cinema')actions=renderPublicSceneStage(p,s,here)+'<div class="row mt-sm">'+b('data-entry="cinema"','電影與影集場次','primary')+b('data-entry="acting"','短篇劇場 · 情緒口說')+b('data-entry="studio"','電影精讀工作室')+'</div><p class="small muted mt-sm">完成閱讀後回島可收藏票根（同一集不重複）。</p>'+store.getCurriculum().lessons.filter(l=>store.getProgress().reading[l.id]?.done&&l.kind!=='press'&&!/^press-lab-|^LAB-/i.test(l.id+' '+l.episode)).slice(0,20).map(l=>b('data-island-action="ticket" data-island-value="'+e(l.id)+'"',s.tickets[l.id]?'已收藏 '+l.episode:'收藏票根 '+l.episode)).join('');
- if(p.id==='press')actions=renderPublicSceneStage(p,s,here)+'<div class="row mt-sm">'+b('data-entry="press"','今日頭版與 PRESS LAB','primary')+b('data-entry="exam"','編輯練習題庫')+'</div>';
- if(p.id==='library')actions=renderPublicSceneStage(p,s,here)+'<div class="row mt-sm">'+b('data-entry="novels"','小說書架','primary')+b('data-entry="studio"','逐句精讀')+b('data-entry="grammar"','文法學院')+'</div>';
- if(p.id==='market')actions=renderPublicSceneStage(p,s,here)+'<div class="row mt-sm">'+b('data-entry="vocab"','完整詞彙收藏','primary')+b('data-entry="recall"','拼字與搭配')+b('data-entry="toeic"','TOEIC')+b('data-entry="ielts"','IELTS')+'</div><div class="island-shop">'+SHOP.map(([id,zh,en,cost,icon,category,zone])=>'<article><img class="room-decor-thumb" src="'+furnImg(id)+'" alt="'+e(zh)+'" width="320" height="320" loading="lazy" decoding="async"><strong>'+e(en)+'</strong>'+translation(zh+' · '+zone,s.lang)+'<p>£'+cost+'</p>'+b('data-island-action="buy" data-island-value="'+id+'" '+(s.items.includes(id)||s.cash<cost?'disabled':''),s.items.includes(id)?'已擁有 ✓':s.cash<cost?'金額不足':'購買擺入房間')+'</article>').join('')+'</div>';
- if(p.id==='beach')actions=renderPublicSceneStage(p,s,here)+'<div class="row mt-sm">'+b('data-entry="listening"','真人聽力','primary')+b('data-entry="acting"','短篇劇場跟讀')+b('data-entry="game"','前往冒險地圖')+'</div>';
+ if(p.id==='cafe')actions=renderPublicSceneStage(p,s,here);
+ if(p.id==='cinema')actions=renderPublicSceneStage(p,s,here)+'<p class="small muted mt-sm">完成閱讀後回島可收藏票根（同一集不重複）。</p>'+store.getCurriculum().lessons.filter(l=>store.getProgress().reading[l.id]?.done&&l.kind!=='press'&&!/^press-lab-|^LAB-/i.test(l.id+' '+l.episode)).slice(0,20).map(l=>b('data-island-action="ticket" data-island-value="'+e(l.id)+'"',s.tickets[l.id]?'已收藏 '+l.episode:'收藏票根 '+l.episode)).join('');
+ if(p.id==='press')actions=renderPublicSceneStage(p,s,here);
+ if(p.id==='library')actions=renderPublicSceneStage(p,s,here);
+ if(p.id==='market')actions=renderPublicSceneStage(p,s,here)+'<div class="island-shop mt-sm">'+SHOP.map(([id,zh,en,cost,icon,category,zone])=>'<article><img class="room-decor-thumb" src="'+furnImg(id)+'" alt="'+e(zh)+'" width="320" height="320" loading="lazy" decoding="async"><strong>'+e(en)+'</strong>'+translation(zh+' · '+zone,s.lang)+'<p>£'+cost+'</p>'+b('data-island-action="buy" data-island-value="'+id+'" '+(s.items.includes(id)||s.cash<cost?'disabled':''),s.items.includes(id)?'已擁有 ✓':s.cash<cost?'金額不足':'購買擺入房間')+'</article>').join('')+'</div>';
+ if(p.id==='beach')actions=renderPublicSceneStage(p,s,here);
  return head+'<section class="card island-location-scene"><div class="eyebrow">'+e(p.en)+'</div><h2>'+e(p.name)+'</h2><p>'+e(p.desc)+'</p>'+actions+'</section>'+renderDailyEpisode(s)+work(s)+'<section class="card" id="island-here-talk"><h2>此刻在場景裡的朋友</h2>'+(here.length?here.map(n=>'<div data-scene-person="'+e(n)+'">'+conversation(eventAt(s,n),s,'meet')+'</div>').join(''):'<p>這裡暫時沒有朋友，換個時間或去別的場景看看吧。</p>')+'</section><details class="card"><summary>朋友今日行程</summary>'+Object.keys(P).map(n=>'<div class="island-schedule">'+npc(n,s)+'<small>'+e(LOCS.find(p=>p.id===npcLocation(n,s))?.name||'私人時間／休息')+'</small></div>').join('')+'</details><section class="card"><h2>直接學習（不用完成生活任務）</h2><div class="row">'+[['toeic','TOEIC'],['ielts','IELTS'],['toefl','TOEFL'],['vocab','單字'],['grammar','文法'],['data','備份']].map(([id,t])=>b('data-entry="'+id+'"',t)).join('')+'</div></section>';
 }

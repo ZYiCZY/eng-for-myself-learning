@@ -71,8 +71,10 @@ export function renderMapHome(store,s,ctx){
 
  const player='<button type="button" class="em-resident em-player" data-island-mode="scene" data-player-x="'+startX.toFixed(2)+'" data-player-y="'+startY.toFixed(2)+'" style="left:'+startX+'%;top:'+startY+'%;z-index:'+Math.round(startY*10+5)+'" aria-label="Chloe · 用搖桿自由散步">'+miniature('Chloe',s.outfit)+'<span class="em-name-tag">Chloe</span></button>';
  const nextPlace=places.find(p=>p[0]===next),here=ctx.people.filter(n=>n.location===s.place),companion=here[0]?.name||'散步探索中';
- const task=done?(due?'複習 '+due+' 個到期單字':'完成下一堂文法課'):(ep?.zh||'今日情境劇情');
- const start=done?(due?'data-entry="review"':'data-entry="grammar"'):entry(next);
+ const epStep=Number(ctx.episodeStep)||0, epTotal=Number(ctx.episodeTotal)||2;
+ const task=done?(due?'複習 '+due+' 個到期單字':wrong?'訂正 '+wrong+' 題錯題':'完成下一堂文法課'):(ep?.zh||'今日情境劇情')+(epStep>0?'（進行中 '+epStep+'/'+epTotal+'）':'');
+ const start=done?(due||wrong?'data-entry="review"':'data-entry="grammar"'):entry(next);
+ const studyCta=due?'<button type="button" data-entry="review">繼續學 · '+due+' 詞</button>':wrong?'<button type="button" data-entry="review">錯題本 · '+wrong+' 題</button>':'<button type="button" data-resume-reading>繼續閱讀</button>';
 
  // Building pins show indoor friends' portrait thumbnails cleanly without crowding the street.
  const markers=places.map(([id,zh,en,x,y,desc,kind])=>{
@@ -91,11 +93,11 @@ export function renderMapHome(store,s,ctx){
  const menu='<section class="em-place-card" data-em-card="menu" hidden><h2>英語島選單</h2>'+featureSearch()+'<div class="em-directory-list">'+
   [['learn','學院'],['reading','圖書館'],['mystery','偵探事務所'],['exams','考試'],['game','冒險'],['data','設定與備份']].map(([id,label])=>'<button data-entry="'+id+'">'+label+'</button>').join('')+
   '<button data-island-mode="diary">日記</button><button data-island-mode="career">職業</button><button data-em-site="clock">時間設定</button><button data-island-clock="open">推進時間</button></div><button data-em-close>關閉</button></section>';
- const clock='<section class="em-place-card" data-em-card="clock" hidden><h2>島嶼時間</h2><p>人物行程與訊息跟隨選定時間。切回手動可繼續原來的進度。</p>'+
+ const clock='<section class="em-place-card" data-em-card="clock" hidden><h2>島嶼時區與時間</h2><p>可自由切換「台北／英國倫敦／美國紐約／手動」。預設跟隨台北時間；切換時區或手動調時都不會弄丟任何朋友訊息或學習紀錄！</p><div class="em-directory-list">'+
   Object.entries(zones).map(([zone,label])=>{
-   const minute=zone==='manual'?(s.zone==='manual'?s.minute:s.manualTime?.minute):localTime(zone).minute;
-   return '<button data-island-action="zone" data-island-value="'+zone+'" aria-pressed="'+(zone===s.zone)+'">'+(zone===s.zone?'✓ ':'')+label+' '+skyData(minute).clock+'</button>';
-  }).join('')+'<button data-em-close>關閉</button></section>';
+   const minute=zone==='manual'?(s.zone==='manual'?s.minute:(s.manualTime?.minute??540)):localTime(zone).minute;
+   return '<button data-island-action="zone" data-island-value="'+zone+'" aria-pressed="'+(zone===s.zone)+'" class="'+(zone===s.zone?'em-primary':'')+'">'+(zone===s.zone?'✓ ':'')+label+' '+skyData(minute).clock+'</button>';
+  }).join('')+'</div><button data-em-close>關閉</button></section>';
  const directory='<section class="em-place-card em-directory" data-em-card="directory" hidden><h2>島嶼地點</h2><div class="em-directory-list">'+places.map(p=>'<button type="button" data-em-site="'+p[0]+'">'+esc(p[1])+' →'+'</button>').join('')+'</div><button type="button" data-em-close>關閉</button></section>';
  const cards=places.map(([id,zh,en,x,y,desc])=>{
   const ns=visiblePeople.filter(n=>n.mapPlace===id);
@@ -124,7 +126,7 @@ export function renderMapHome(store,s,ctx){
  return '<section class="em-world" data-phase="'+weather.phase+'" data-game-minute="'+s.minute+'" data-current-place="'+esc(currentPlace)+'">'
   +'<div class="em-viewport" tabindex="0" aria-label="可拖移縮放的英語島地圖"><div class="em-canvas"><img class="em-art" src="./assets/maps/english-island-figma.png?v=20261213-stable1" width="1024" height="683" alt="英語島插畫" draggable="false"><div class="em-tint"></div>'+lamps+markers+residents+player+'</div></div>'
   +'<div class="em-hud"><div class="em-profile"><strong>'+({night:'晚安',dawn:'早安',day:'你好',dusk:'傍晚好'}[weather.phase])+', Chloe</strong><span>£ '+esc(s.cash)+'</span><span>Day '+s.day+'</span><button type="button" data-toggle-theme aria-label="切換深淺色模式" title="切換深色／淺色模式">'+(isDark?'☀️':'🌙')+'</button><button type="button" data-island-mode="phone" aria-label="手機">📱'+(ctx.unread?' '+ctx.unread:'')+'</button><button type="button" id="menuBtnMap" data-em-menu aria-label="選單">☰</button></div>'
-  +'<article class="em-paper"><div class="em-paper-head"><strong>The Island Gazette</strong><span>'+(s.zone==='manual'?'Day '+s.day:dateLabel(s.zone))+'</span></div><div class="em-paper-kicker">英語島日報 · '+(done?'下一個挑戰':'今日劇情')+'</div><p>'+esc(task)+'</p><small>'+(done?'繼續你的學習路線':'下一站：'+esc(nextPlace[1])+' · 情境對話與選擇')+'</small><button type="button" '+start+'>點我出發 →</button></article>'
+  +'<article class="em-paper"><div class="em-paper-head"><strong>The Island Gazette</strong><span>'+(s.zone==='manual'?'Day '+s.day:dateLabel(s.zone))+'</span></div><div class="em-paper-kicker">英語島日報 · '+(done?'下一個挑戰':epStep>0?'進行中 '+epStep+'/'+epTotal:'今日劇情')+'</div><p>'+esc(task)+'</p><small>'+(done?'繼續你的學習路線':'下一站：'+esc(nextPlace[1])+(epStep>0?' · 繼續下一幕':' · 情境對話與選擇'))+'</small><div class="em-paper-actions">'+studyCta+'<button type="button" '+start+'>'+(done?'開始練習 →':epStep>0?'繼續下一幕 →':'點我出發 →')+'</button></div></article>'
   +'<div class="em-clock"><button type="button" data-em-site="clock">'+zones[s.zone]+' '+weather.clock+' ▾</button><button type="button" data-island-clock="set">手動調時</button></div></div>'
   +'<div class="em-zoom"><button type="button" data-em-zoom="1" aria-label="放大">＋</button><button type="button" data-em-zoom="-1" aria-label="縮小">－</button><button type="button" data-em-center aria-label="定位到 Chloe">◎</button><button type="button" data-em-overview aria-label="全島總覽">▧</button></div>'
   +'<div class="em-joystick-dock" aria-label="移動搖桿（支援手指拖曳或鍵盤方向鍵）"><div class="em-joy-base" data-em-joy><div class="em-joy-knob" data-em-knob></div></div><span class="em-joy-hint">搖桿走路</span></div>'

@@ -137,13 +137,29 @@ export function renderLexicon(store,ui,library){
 export function academyStatus(log=studioLog()){
  let open=true;return CLASSES.map(c=>{const record=log['academy:'+c.id],done=record?.passed===true,available=open;open=open&&done;return {...c,done,available};});
 }
+function shuffleList(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+export function getGrammarMistakes(history=practiceHistory()){
+ const latest=new Map();
+ for(const rec of Object.values(history).sort((a,b)=>String(a.at||'').localeCompare(String(b.at||'')))){
+  if(['academy','grammar-diagnostic','grammar-study'].includes(rec.mode))latest.set(rec.questionId,rec);
+ }
+ return [...latest.values()].filter(r=>!r.correct).map(r=>{
+  const c=CLASSES.find(x=>x.id===r.skill);
+  const qIdx=Number(String(r.questionId||'').split(':')[2]);
+  const q=c?.qs?.[Number.isInteger(qIdx)?qIdx:0];
+  return {questionId:r.questionId,skill:r.skill,topic:c?.topic||r.skill,zh:c?.zh||r.skill,stem:r.stem||q?.stem||'',options:r.options||q?.options||[],answer:Number.isInteger(r.answer)?r.answer:q?.answer,choice:r.choice,why:r.why||q?.why||''};
+ }).filter(x=>x.stem);
+}
 export function startClass(id,diagnostic=false,study=false){
  const c=CLASSES.find(x=>x.id===id);if(!diagnostic&&!c)return null;
- return {id,diagnostic,study,index:0,results:[],result:null,items:diagnostic?CLASSES.map(x=>({...x.qs[0],topic:x.id})):c.qs.map((x,i)=>({...x,topic:c.id,...(study&&c.id==='advanced'&&i===1?{stem:'It was the librarian that found the book. What is emphasised?',options:['The book','The time','The librarian','The location']}: {})})),uid:'academy-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)};
+ const rawItems=diagnostic?CLASSES.map(x=>({...x.qs[0],topic:x.id,qIdx:0})):c.qs.map((x,i)=>({...x,topic:c.id,qIdx:i,...(study&&c.id==='advanced'&&i===1?{stem:'It was the librarian that found the book. What is emphasised?',options:['The book','The time','The librarian','The location']}: {})}));
+ return {id,diagnostic,study,index:0,results:[],result:null,items:diagnostic?rawItems:shuffleList(rawItems),uid:'academy-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)};
 }
 export function gradeClass(s,choice){
  if(!s||s.result||!s.items[s.index]||!Number.isInteger(choice)||choice<0||choice>=s.items[s.index].options.length)return null;
- const q=s.items[s.index],record={id:s.uid+'-'+s.index,questionId:'academy:'+q.topic+':'+(s.diagnostic?'diag':s.index),mode:s.diagnostic?'grammar-diagnostic':s.study?'grammar-study':'academy',skill:q.topic,correct:choice===q.answer,hint:false,plays:0,at:new Date().toISOString()};s.result={choice,correct:record.correct};s.results.push(record);return record;
+ const q=s.items[s.index],idx=Number.isInteger(q.qIdx)?q.qIdx:s.index;
+ const record={id:s.uid+'-'+s.index,questionId:'academy:'+q.topic+':'+(s.diagnostic?'diag':idx),mode:s.diagnostic?'grammar-diagnostic':s.study?'grammar-study':'academy',skill:q.topic,correct:choice===q.answer,choice,answer:q.answer,stem:q.stem,options:q.options,why:q.why,hint:false,plays:0,at:new Date().toISOString()};
+ s.result={choice,correct:record.correct};s.results.push(record);return record;
 }
 function classPassThreshold(total){return Math.max(1,Math.ceil(total*0.75));}
 export function finishClass(s){
@@ -163,7 +179,12 @@ export function renderAcademy(store,ui,library){
  const s=ui.academySession;
  if(ui.academyMode==='class'&&s){
  const c=CLASSES.find(x=>x.id===s.id),q=s.items[s.index],r=s.result;
- if(!q){const correct=s.results.filter(x=>x.correct).length,need=classPassThreshold(s.items.length),passed=correct>=need;return top+'<section class="card"><h2>'+correct+'/'+s.items.length+' · '+(s.diagnostic?'診斷結果':s.study?'自由練習結果':passed?'✓ 成功解開案件':'還需要核對線索')+'</h2>'+(s.diagnostic?'<p>建議補強：'+e(s.results.filter(x=>!x.correct).map(x=>CLASSES.find(c=>c.id===x.skill)?.topic).join('、')||'本輪無錯題')+'</p>':s.study?'<p>自由練習不會提前解鎖或揭曉主線。</p>':passed?'<p>'+e(c.clue)+'</p>':'<p>答對 '+need+'/'+s.items.length+' 題即可解鎖下一章。可重試，舊通關不會消失。</p>')+'<div class="row mt-md">'+back+(!s.study&&!s.diagnostic&&passed&&academyStatus().find(x=>!x.done&&x.available)?btn('data-academy-start="'+e(academyStatus().find(x=>!x.done&&x.available).id)+'"','繼續下一章 →','primary'):'')+btn((s.study?'data-academy-study':'data-academy-start')+'="'+e(s.id)+'"','再挑戰')+'</div></section>';}
+ if(!q){
+  const correct=s.results.filter(x=>x.correct).length,need=classPassThreshold(s.items.length),passed=correct>=need;
+  const missed=s.results.filter(x=>!x.correct);
+  const reviewHtml=missed.length?'<div class="mt-md"><h3>本輪錯題逐題回顧（已同步至記憶寶庫錯題本）</h3>'+missed.map(m=>'<div class="list-row"><p style="margin:0 0 4px;font-weight:600">'+e(m.stem)+'</p><div class="small muted">你的作答：'+e(m.options?.[m.choice]||'—')+' · 正解：<strong>'+e(m.options?.[m.answer]||'—')+'</strong></div><div class="small mt-sm">'+e(m.why)+'</div></div>').join('')+'</div>':'<div class="callout ok mt-md">本輪全對，沒有錯題！</div>';
+  return top+'<section class="card"><h2>'+correct+'/'+s.items.length+' · '+(s.diagnostic?'診斷結果':s.study?'自由練習結果':passed?'✓ 成功解開案件':'還需要核對線索')+'</h2>'+(s.diagnostic?'<p>建議補強：'+e(missed.map(x=>CLASSES.find(c=>c.id===x.skill)?.topic).join('、')||'本輪無錯題')+'</p>':s.study?'<p>自由練習不會提前解鎖或揭曉主線。</p>':passed?'<p>'+e(c.clue)+'</p>':'<p>答對 '+need+'/'+s.items.length+' 題即可解鎖下一章。可重試，舊通關不會消失。</p>')+reviewHtml+'<div class="row mt-md">'+back+(!s.study&&!s.diagnostic&&passed&&academyStatus().find(x=>!x.done&&x.available)?btn('data-academy-start="'+e(academyStatus().find(x=>!x.done&&x.available).id)+'"','繼續下一章 →','primary'):'')+btn((s.study?'data-academy-study':'data-academy-start')+'="'+e(s.id)+'"','洗牌重測')+btn('data-entry="review"','前往記憶寶庫錯題本')+'</div></section>';
+ }
  return top+'<section class="card">'+back+'<div class="eyebrow">'+e(c?.teacher||'PLACEMENT TEST')+' · '+(s.index+1)+' / '+s.items.length+'</div><h2>'+e(c?.zh||'文法診斷')+'</h2>'+(c&&!s.study?'<div class="skill-document">'+e(c.scene)+'</div><details class="academy-help"><summary>教授的課前提示（需要時展開）</summary><p>'+e(c.rule)+'</p><p>'+e(c.example)+'</p></details>':s.study?'<div class="skill-document"><strong>'+e(c.rule)+'</strong><p>'+e(c.example)+'</p></div>':'')+'<h3>'+e(q.stem)+'</h3><div class="stack">'+q.options.map((o,i)=>btn('data-academy-answer="'+i+'" '+(r?'disabled':''),(r&&i===q.answer?'✓ ':r&&i===r.choice?'✕ ':'')+e(o),'skill-option '+(r&&i===q.answer?'skill-correct':r&&i===r.choice?'skill-wrong':''))).join('')+'</div>'+(r?'<div class="callout '+(r.correct?'ok':'bad')+' mt-md"><strong>'+(r.correct?'✓ 答對了':'✕ 答案是「'+e(q.options[q.answer])+'」')+'</strong><p class="mt-sm mb-0">'+e(q.why)+'</p></div><div class="mt-sm">'+btn('data-academy-next',s.index+1<s.items.length?'下一題 →':'查看本章結果 →','primary')+'</div>':'')+'</section>';
  }
  const log=studioLog(),diagnosis=log['academy:diagnostic'],status=academyStatus(log),latest=new Map(Object.values(practiceHistory()).filter(x=>['academy','grammar-diagnostic','grammar-study','forge','detective','evolution','academy-rpg'].includes(x.mode)).sort((a,b)=>String(a.at).localeCompare(String(b.at))).map(x=>[x.skill,x.correct])),weak=CLASSES.filter(x=>latest.get(x.id)===false);

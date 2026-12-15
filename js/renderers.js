@@ -2,6 +2,7 @@ import {mysteryLesson} from './mystery-files.js?v=20261213-stable1';
 import {getAccent} from './human-audio.js?v=20261213-stable1';
 import { readingStats, studioLog } from './studios.js?v=20261213-stable1';
 import { practiceHistory } from './skill-lab.js?v=20261213-stable1';
+import { getGrammarMistakes } from './academy.js?v=20261213-stable1';
 import { renderJourney } from './journey.js?v=20261213-stable1';
 import { getEpisodeCover } from './episode-covers.js?v=20261213-stable1';
 import { getPressCover } from './press-covers.js?v=20261213-stable1';
@@ -817,11 +818,13 @@ export function renderExam(store, uiState) {
 export function renderReview(store, uiState) {
   const due = store.getDueWords();
   const mistakes = store.getLatestMistakes();
+  const grammarMistakes = getGrammarMistakes();
+  const totalMistakes = mistakes.length + grammarMistakes.length;
   const pacing = store.getPacingRecommendation();
   const currentDue = due[0] || null;
 
   return `
-    <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/game-arena.webp')"><div class="eyebrow">MEMORY VAULT · REVIEW</div><h1>記憶寶庫</h1><p>你的到期詞彙與錯題都在這裡，逐一翻開回想，把陌生變成熟悉。</p><div class="row"><span class="tag neutral">待複習 ${due.length} 詞</span><span class="tag neutral">錯題 ${mistakes.length} 題</span></div></section>
+    <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/game-arena.webp')"><div class="eyebrow">MEMORY VAULT · REVIEW</div><h1>記憶寶庫</h1><p>你的到期詞彙與錯題都在這裡，逐一翻開回想，把陌生變成熟悉。</p><div class="row"><span class="tag neutral">待複習 ${due.length} 詞</span><span class="tag neutral">錯題 ${totalMistakes} 題</span></div></section>
     <section class="card">
       <div class="eyebrow">SPACED REPETITION & MISTAKE NOTEBOOK</div>
       <h2>間隔複習與錯題本</h2>
@@ -865,8 +868,8 @@ export function renderReview(store, uiState) {
 
       <section class="card">
         <div class="row between">
-          <h2>尚未訂正的錯題（${mistakes.length}）</h2>
-          <button type="button" class="btn primary sm" data-start-quiz="wrong" ${mistakes.length === 0 ? 'disabled' : ''}>錯題重測 →</button>
+          <h2>尚未訂正的錯題（${totalMistakes}）</h2>
+          <button type="button" class="btn primary sm" data-start-quiz="wrong" ${mistakes.length === 0 ? 'disabled' : ''}>教材錯題重測 →</button>
         </div>
         ${mistakes.map(a => {
           const lesson = store.getLesson(a.lessonId);
@@ -883,7 +886,19 @@ export function renderReview(store, uiState) {
               <div class="small mt-sm">${esc(q.explain)}</div>
             </div>
           `;
-        }).join('') || '<div class="empty-box">目前沒有未訂正的錯題。</div>'}
+        }).join('')}
+        ${grammarMistakes.map(g => `
+          <div class="list-row">
+            <div class="row between">
+              <div class="row"><span class="tag bad">文法學院</span><span class="tag neutral">${esc(g.zh)} · ${esc(g.topic)}</span></div>
+              <button type="button" class="btn sm" data-academy-study="${esc(g.skill)}">洗牌重練 →</button>
+            </div>
+            <p style="margin:6px 0 4px;font-weight:600">${esc(g.stem)}</p>
+            <div class="small muted">上次選擇：${esc(g.options?.[g.choice] || '—')} · 正解：<strong>${esc(g.options?.[g.answer] || '—')}</strong></div>
+            <div class="small mt-sm">${esc(g.why)}</div>
+          </div>
+        `).join('')}
+        ${totalMistakes === 0 ? '<div class="empty-box">目前沒有未訂正的錯題。</div>' : ''}
       </section>
     </div>
   `;
@@ -1019,6 +1034,13 @@ export function renderAnalytics(store) {
 
 export function renderData(store, uiState) {
   const p = uiState.importPreview;
+  let lastBackupAt = null;
+  try {
+    const raw = localStorage.getItem('ecu_last_full_backup_at_v1');
+    if (raw && Number.isFinite(Date.parse(raw))) lastBackupAt = Date.parse(raw);
+  } catch {}
+  const backupAgeDays = lastBackupAt ? Math.floor((Date.now() - lastBackupAt) / 86400000) : null;
+  const needsBackup = backupAgeDays === null || backupAgeDays >= 7;
   const chatPrompt = `請依 English Cinematic Universe Schema v${SCHEMA_VERSION} 產出合法 JSON（只輸出 JSON，不要加註解）：
 - 新集數或外刊：包含 schemaVersion: "2.0", kind ("cinema" 或 "press"), id（穩定唯一 ID 如 "ep02"）, series, episode, title, tracks（TOEIC、IELTS、TOEFL、EVERYDAY、ACADEMIC、BRITISH ENGLISH，可複選）, topics（可選，繁中主題陣列）, article, summary[], words[{word,pos,en,zh,coll,example,forms}], phrases[[phrase,zh,example]], grammar[{id,title,rule,example,note}], quiz[{id,type,word,q,options[4],answer(0-3),explain}]。若為外刊（kind: "press"）須附 sourceName、sourceUrl、publishedAt。
 - 既有關卡增補單字或題目：包含 schemaVersion: "2.0", mode: "merge", id: "ep01", words: [...], quiz: [...]（題號 id 須不重複，例如 q13、q14）。`;
@@ -1028,6 +1050,7 @@ export function renderData(store, uiState) {
       <div class="eyebrow">EXTENSIBLE CURRICULUM & PRIVATE BACKUP</div>
       <h1>資料擴充與備份中心</h1>
       <p class="small muted mb-0">教材庫（<code>ecu_curriculum_v2</code>）與個人學習進度（<code>ecu_progress_v2</code>）完全分離。匯入新集數、外刊或既有集數增補題目時，依穩定 ID 去重更新，<strong>絕不覆蓋你的作答紀錄與單字熟練度</strong>。</p>
+      ${needsBackup ? `<div class="callout warn mt-sm mb-0"><div class="row between"><div><strong>💾 備份提醒：</strong>${backupAgeDays === null ? '尚未在此裝置建立過完整備份。' : `距離上次完整備份已過 ${backupAgeDays} 天（超過 7 天）。`}所有紀錄存於本機瀏覽器，建議定期匯出！</div><button type="button" class="btn primary sm" data-act="exportFull">立即匯出完整備份</button></div></div>` : `<div class="callout ok mt-sm mb-0">✓ 最近一次完整備份：${new Date(lastBackupAt).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' })}（${backupAgeDays} 天前）</div>`}
     </section>
 
     <section class="card">

@@ -719,11 +719,30 @@ document.addEventListener('click', async e => {
   if(['toeic','listening','recall','british','ielts','toefl'].includes(uiState.view)){
     const s=uiState.skillSessions[uiState.view],q=s?.items[s.index];
     if(d.skillExit!==undefined){stopSpeaking();delete uiState.skillSessions[uiState.view];showToast('已結束本輪（已提交的作答已保留）');render();return;}
-    if(d.skillPlay!==undefined&&q){const settings=store.getProgress().settings;const res=await speakText(q.transcript||q.expected,{...viewAccent(uiState.view),rate:s.audioRate||settings.speechRate,hidden:true,onStarted:()=>{if(uiState.skillSessions[uiState.view]===s&&s.items[s.index]===q){s.plays++;const label=$('skillPlays');if(label)label.textContent='本題已播放：'+s.plays+' 次';}}});if(!res.ok)showToast(res.error);return;}
+    if(d.skillPlay!==undefined&&q){
+      const settings=store.getProgress().settings,text=q.transcript||q.expected,va=viewAccent(uiState.view),rate=s.audioRate||settings.speechRate;
+      const markPlayed=()=>{if(uiState.skillSessions[uiState.view]===s&&s.items[s.index]===q){s.plays++;const label=$('skillPlays');if(label)label.textContent='本題已播放：'+s.plays+' 次';}};
+      const res=await speakText(text,{...va,rate,hidden:true,onStarted:markPlayed});
+      if(!res.ok){
+        if(typeof window!=='undefined'&&'speechSynthesis'in window&&typeof SpeechSynthesisUtterance!=='undefined'){
+          try{
+            window.speechSynthesis.cancel();
+            const u=new SpeechSynthesisUtterance(text);
+            u.lang=va.accent==='en-US'?'en-US':'en-GB';
+            u.rate=Math.max(0.6,Math.min(1.4,Number(rate)||0.92));
+            markPlayed();
+            window.speechSynthesis.speak(u);
+            showToast('🔊 本題尚無真人錄音，已以瀏覽器合成語音播放（非真人）');
+          }catch{showToast(res.error);}
+        } else showToast(res.error);
+      }
+      return;
+    }
+    if(d.skillSkip!==undefined&&s&&q&&!s.result){stopSpeaking();s.index++;s.result=null;s.hint=false;s.plays=0;s.draft='';s.rated=null;if(s.index>=s.items.length)s.finishedAt=Date.now();showToast('已跳過本題');render();return;}
     if(d.skillHint!==undefined&&q&&!s.result&&q.kind==='recall'){s.draft=$('skillInput')?.value||'';s.hint=true;render();return;}
     if((d.skillChoice!==undefined||d.skillSubmit!==undefined)&&q){
       const input=d.skillChoice!==undefined?Number(d.skillChoice):$('skillInput')?.value||'';
-      if(['listening','dictation','fill'].includes(q.kind)&&s.plays===0){showToast('請先播放音訊再作答。');return;}
+      if(['listening','dictation','fill'].includes(q.kind)&&s.plays===0){showToast('請先播放音訊再作答（或按「跳過本題」）。');return;}
       const record=gradePractice(s,input);
       if(!record){showToast('請輸入有效答案。');return;}
       if(!savePractice(record))showToast('本輪已批改，但本機紀錄保存失敗。');
@@ -764,13 +783,14 @@ document.addEventListener('click', async e => {
   }
   if(d.act==='deviceHealth'){
     const el=$('deviceHealthResult');if(!el)return;el.textContent='檢查中…';const lines=[];
-    lines.push('網站版本：20261213-stable1');
+    const fmtBytes=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KiB';
+    lines.push('網站版本：20261215-v5fix');
     lines.push('主要學習資料：'+(store.isStorageOK?'正常':'異常'));const c=store.getCurriculum();lines.push('內建教材同步：'+(c.seedSyncVersion||'尚未遷移')+' · '+c.lessons.length+' 個單元');lines.push('舊教材衝突保留：'+Object.keys(c.seedRecovery||{}).length+' 個單元（完整備份可取回原內容）');
-    try{const t=localStorage.getItem('ecu_last_full_backup_at_v1');lines.push('最近完整備份建立時間：'+(t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'尚無本機紀錄'));let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=new TextEncoder().encode(k+(localStorage.getItem(k)||'')).length;}lines.push('本機文字資料（UTF-8 估計）：'+(bytes/1024).toFixed(1)+' KiB；不含 IndexedDB 書籍與音訊');}catch{lines.push('無法讀取本機備份日期或文字資料容量');}
+    try{const t=localStorage.getItem('ecu_last_full_backup_at_v1');const days=t&&Number.isFinite(Date.parse(t))?Math.floor((Date.now()-Date.parse(t))/86400000):null;lines.push('最近完整備份建立時間：'+(days!==null?new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+(days>=7?'（已超過 '+days+' 天，建議立即備份）':''):'尚無本機紀錄（建議立即匯出）'));let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=new TextEncoder().encode(k+(localStorage.getItem(k)||'')).length;}lines.push('本機文字資料（UTF-8 估計）：'+fmtBytes(bytes)+'；不含 IndexedDB 書籍與音訊');}catch{lines.push('無法讀取本機備份日期或文字資料容量');}
     try{const books=await listBooksStrict();lines.push('本機書庫：可讀取 '+books.length+' 本 / '+books.reduce((n,b)=>n+(b.chapters?.length||0),0)+' 章');const bad=books.filter(b=>!b.id||!b.chapters?.length||b.chapters.some(c=>typeof c.text!=='string')).length;lines.push('書籍結構異常：'+bad+' 本');}catch(err){lines.push('書庫讀取失敗：'+err.message);}
     try{const backup=await makeDeviceBackup(store,localStorage,listBooksStrict);parseDeviceBackup(JSON.stringify(backup));lines.push('裝置備份：JSON 往返驗證通過');}catch(err){lines.push('備份驗證失敗：'+err.message);}
     try{const n=await bilingualCount(),m=await bundledDictionary();lines.push('本機英漢詞條：'+n.toLocaleString());lines.push('內建字典：'+(m?m.wordCount.toLocaleString()+' 詞':'目前無法取得資料清單'));}catch{lines.push('字典讀取失敗');}
-    try{const q=await navigator.storage?.estimate?.();if(q)lines.push('網站儲存用量（瀏覽器估計）：'+Math.round((q.usage||0)/1048576)+' MB / '+Math.round((q.quota||0)/1048576)+' MB');else lines.push('瀏覽器未提供儲存用量');}catch{lines.push('無法取得容量估計');}
+    try{const q=await navigator.storage?.estimate?.();if(q)lines.push('網站儲存用量（瀏覽器估計）：'+fmtBytes(q.usage||0)+' / '+fmtBytes(q.quota||0));else lines.push('瀏覽器未提供儲存用量');}catch{lines.push('無法取得容量估計');}
     lines.push('未修改任何書籍或學習紀錄。');if(el.isConnected)el.textContent=lines.join('\n');return;
   }
   if(d.novelGoto!==undefined){const select=$('novelChapterSelect');if(select){select.value=d.novelGoto;select.dispatchEvent(new Event('change',{bubbles:true}));}return;}

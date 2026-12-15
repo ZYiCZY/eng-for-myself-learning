@@ -238,3 +238,12 @@ html[data-theme="dark"] .em-joy-base{background:rgba(12,33,26,.74);border-color:
 .em-world .em-pin.current{color:var(--bg)}
 html[data-theme="dark"] .em-world .em-pin.current{color:#fff6dc}
 @media(max-width:520px){.public-scene .island-scene-stage{aspect-ratio:1.85/1;min-height:150px}.public-scene-art{background-size:200% 300%}.island-scene-cast{left:2%;right:2%;bottom:4%;justify-content:flex-start;gap:5px}.public-scene .room-topbar{gap:3px}.public-scene .room-pill{font-size:10px;padding:4px 6px}}
+
+/* V8.4: Gazette Continue Studying CTA + Balanced Map Sprite Proportions */
+.em-paper-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}
+.em-world .em-paper-actions button{float:none;margin:0;padding:3px 9px;border-radius:8px;font-size:11.5px;min-height:26px;background:var(--surface-alt);border:1px solid var(--line-strong)}
+.em-world .em-paper-actions button:last-child{background:var(--brand);color:#fffdf9;border-color:var(--brand)}
+html[data-theme="dark"] .em-world .em-paper-actions button{background:#1f2d27;color:#dce6e0;border-color:#3b4f45}
+html[data-theme="dark"] .em-world .em-paper-actions button:last-child{background:#20493b;color:#fff6dc;border-color:#7ec2a0}
+.em-world .em-resident{width:46px}
+.em-world .em-resident .em-pixel-wrap{width:44px;height:60px}
