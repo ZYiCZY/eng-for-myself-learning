@@ -1,6 +1,6 @@
 import {mountOriginalCases} from './original-cases.js?v=20261217-astral2';
 import {mountAstralArt} from './astral-art.js?v=20261217-astral5';
-import {mountKnowledge,mountUniverse,mountAstralSeats} from './knowledge.js?v=20261217-astral4';
+import {mountKnowledge,mountUniverse,mountAstralSeats} from './knowledge.js?v=20261217-astral6';
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261217-astral2';
 import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261215-audio1';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
@@ -12,7 +12,7 @@ import {bindMusic} from './music-player.js?v=20261215-audio1';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261215-audio1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-astral5';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-astral6';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
