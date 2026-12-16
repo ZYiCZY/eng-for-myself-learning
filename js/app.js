@@ -1,5 +1,5 @@
 import {mountOriginalCases} from './original-cases.js?v=20261217-astral2';
-import {mountKnowledge} from './knowledge.js?v=20261217-astral2';
+import {mountKnowledge,mountUniverse} from './knowledge.js?v=20261217-astral3';
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261217-astral2';
 import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261215-audio1';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
@@ -11,7 +11,7 @@ import {bindMusic} from './music-player.js?v=20261215-audio1';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261215-audio1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-astral1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-astral3';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -282,7 +282,7 @@ function checkTimedDeadline(){
 
 
 function enterPage(view){
- if(!['home','learn','reading','exams','overview','acting','threads','research','unknown',...NAV_ITEMS.map(x=>x.id)].includes(view))return;
+ if(!['home','learn','reading','exams','overview','acting','threads','research','unknown','universe',...NAV_ITEMS.map(x=>x.id)].includes(view))return;
  // Explicit menu selection returns to that area's lobby, not a stale exercise.
  // In-memory sessions and persistent attempts remain available from resume controls.
  if(['cinema','press','mystery'].includes(view)){uiState.readingId=null;uiState.readingSearch='';uiState.mysteryReading=false;}
@@ -355,6 +355,7 @@ function render() {
     threads: () => '<div id="knowledgeRoot"></div>',
     research: () => '<div id="knowledgeRoot"></div>',
     unknown: () => '<div id="knowledgeRoot"></div>',
+    universe: () => '<div id="universeRoot"></div>',
     acting: () => renderActing(uiState),
     home: () => renderIsland(store,uiState),
     overview: () => renderHome(store,uiState),
@@ -400,6 +401,7 @@ function render() {
   `;
   mountMapHome();
   if($('originalCases')) mountOriginalCases($('originalCases'));
+  if($('universeRoot')) mountUniverse($('universeRoot'));
   if($('knowledgeRoot')) mountKnowledge($('knowledgeRoot'),uiState.view,store,books=>{uiState.novelBooks=books;});
   lastReadPct = -1;
   lastTopBtnHidden = null;
@@ -1578,7 +1580,7 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview','acting','threads','research','unknown',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
+function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview','acting','threads','research','unknown','universe',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
 routeFromHash(true);
 render();
 bindMusic();
