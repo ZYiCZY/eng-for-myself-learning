@@ -5,7 +5,7 @@
 import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS,socialPicture,gatheringArt,storyGroups,socialImageURL} from './phone-social.js?v=20261215-audio1';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MUSIC_TRACKS } from './music-tracks.js?v=20261215-audio1';
-import { musicState, controlsHTML } from './music-player.js?v=20261215-audio1';
+import { musicState, controlsHTML, trackListHTML } from './music-player.js?v=20261217-audiofix1';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -641,13 +641,7 @@ function renderMusic(ctx) {
         ${controlsHTML()}
         <div class="small muted mt-sm">授權：${esc(activeTrack.license)} · <a href="${esc(activeTrack.sourceUrl)}" target="_blank" rel="noopener noreferrer">Wikimedia 來源 ↗</a>　·　地圖上的「♫ 音樂」也是同一個播放器。</div>
       </div>
-      <div class="ip-music-list mt-md">
-        ${MUSIC_TRACKS.map((t, i) => `<button type="button" class="ip-track-row ${t.id === activeTrack.id ? 'active' : ''}" data-music-track="${esc(t.id)}">
-          <span class="ip-track-num">${i + 1}</span>
-          <span class="ip-track-info"><strong>${esc(t.title)}</strong><small class="muted">${esc(t.composer)} · ${esc(t.mood)}</small></span>
-          <span class="small muted">${esc(t.duration)}</span>
-        </button>`).join('')}
-      </div>
+      <div class="ip-music-list mt-md">${trackListHTML(esc)}</div>
     </div>`;
 }
 
