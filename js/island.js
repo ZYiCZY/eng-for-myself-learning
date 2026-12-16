@@ -6,7 +6,7 @@ import {academyStatus} from './academy.js?v=20261215-audio1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {portraitArt as portrait} from './portrait-art.js?v=20261215-audio1';
 import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261215-audio1';
-import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261215-audio1';
+import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261217-astral1';
 import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply} from './phone-social.js?v=20261215-audio1';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
@@ -21,7 +21,7 @@ export const LOCS=[
 {id:'cafe',name:'咖啡廳',en:'Copper Kettle',x:53,y:45,art:'editorial-lab',desc:'聊天、點餐、打工與英式幽默'},
 {id:'cinema',name:'電影院',en:'Picture House',x:74,y:31,art:'royal-delusion',desc:'劇集海報牆與電影夜'},
 {id:'press',name:'報社',en:'The Island Gazette',x:79,y:64,art:'press-editorial',desc:'外刊、採訪與編輯工作'},
-{id:'library',name:'圖書館',en:'Reading Room',x:33,y:73,art:'the-experiment',desc:'小說書架、逐句精讀'},
+{id:'library',name:'星際圖書館',en:'The Astral Library',x:33,y:73,art:'the-experiment',desc:'小說書架、逐句精讀'},
 {id:'market',name:'市集',en:'Market Street',x:21,y:46,art:'editorial-lab',desc:'購物、搭配詞與生活用品'},
 {id:'beach',name:'海灘',en:'Sunset Cove',x:57,y:84,art:'game-arena',desc:'美式閒聊、散步與邀約'}
 ];
@@ -1014,7 +1014,7 @@ const PUBLIC_SCENES={
  cafe:{tile:0,vibe:'☕ 暖黃燈光、咖啡香與剛出爐的司康——坐在窗邊聽英式幽默或打一場咖啡廳班次。',spots:[{attr:'data-entry="british"',label:'🇬🇧 英式英文俱樂部',pos:[24,42]},{attr:'data-entry="missions"',label:'🎭 咖啡廳情境任務',pos:[74,40]},{attr:'data-island-mode="phone"',label:'📱 滑手機看 IG',pos:[50,70]}]},
  cinema:{tile:1,vibe:'🎬 絲絨座椅與老派膠捲放映機——看單部完結電影、追原創影集，順便收集電影票根！',spots:[{attr:'data-entry="cinema"',label:'🎬 電影與影集場次',pos:[28,44]},{attr:'data-entry="acting"',label:'🎙 短篇劇場 · 情緒口說',pos:[72,42]},{attr:'data-entry="studio"',label:'📖 電影精讀工作室',pos:[50,70]}]},
  press:{tile:2,vibe:'📰 印刷油墨與打字機聲——校對今日外刊頭版、撰寫報導，或完成編輯班次賺 £32！',spots:[{attr:'data-entry="press"',label:'🗞 今日頭版 & PRESS LAB',pos:[28,44]},{attr:'data-entry="exam"',label:'📝 編輯綜合題庫',pos:[72,44]}]},
- library:{tile:3,vibe:'📚 雨點敲打拱窗的靜謐書香——翻開匯入的英文小說、逐句精讀或推開文法學院側門。',spots:[{attr:'data-entry="novels"',label:'📖 我的小說書架',pos:[24,44]},{attr:'data-entry="studio"',label:'✨ 逐句精讀工作室',pos:[54,58]},{attr:'data-entry="grammar"',label:'🏛 文法學院',pos:[78,40]}]},
+ library:{tile:3,vibe:'📚 雨點敲打拱窗的靜謐書香——翻開匯入的英文小說、逐句精讀或推開文法學院側門。',spots:[{attr:'data-entry="reading"',label:'星際圖書館 · 進入大廳',pos:[50,58]}]},
  market:{tile:4,vibe:'🛍 石板路上的英倫市集——挑選溫莎小屋家具、逛詞彙攤位與練習多益／雅思搭配！',spots:[{attr:'data-entry="vocab"',label:'🔤 詞彙探索',pos:[22,42]},{attr:'data-entry="recall"',label:'🧩 拼字與搭配',pos:[52,56]},{attr:'data-entry="toeic"',label:'📋 TOEIC / IELTS',pos:[78,42]}]},
  beach:{tile:5,vibe:'🌊 帶著海風與浪聲的日落灣——戴上耳機聽 79 檔真人英美原聲，或從海岸出發冒險！',spots:[{attr:'data-entry="listening"',label:'🎧 真人英美聽力庫',pos:[26,44]},{attr:'data-entry="acting"',label:'🎙 跟讀錄音室',pos:[52,62]},{attr:'data-entry="game"',label:'⚔ 出發冒險世界',pos:[76,42]}]}
 };

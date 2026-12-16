@@ -1,16 +1,16 @@
-import {mountKnowledge} from './knowledge.js?v=20261217-knowledge1';
+import {mountKnowledge} from './knowledge.js?v=20261217-astral1';
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261215-audio1';
 import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261215-audio1';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261215-audio1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261217-astral1';
 import {mountMapHome} from './island-map-home.js?v=20261215-audio1';
 import {bindMusic} from './music-player.js?v=20261215-audio1';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts} from './human-audio.js?v=20261215-audio1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-knowledge1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-astral1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -355,7 +355,7 @@ function render() {
     research: () => '<div id="knowledgeRoot"></div>',
     unknown: () => '<div id="knowledgeRoot"></div>',
     acting: () => renderActing(uiState),
-    home: () => renderIsland(store,uiState)+'<section class="card"><div class="eyebrow">ECU · KNOWLEDGE DISTRICT</div><h2>知識學習區</h2><div class="row"><button class="btn" data-entry="threads">Threads 閱讀器</button><button class="btn" data-entry="research">Research Lab</button><button class="btn primary" data-entry="unknown">每日未知挑戰</button></div></section>',
+    home: () => renderIsland(store,uiState),
     overview: () => renderHome(store,uiState),
     learn: () => renderJourney(store)+renderHub('learn',store)+'<details class="card"><summary>今日學習進度與續讀捷徑</summary>'+renderDashboard(store,'',dashboardResumes())+'</details>',
     reading: () => renderHub('reading',store),

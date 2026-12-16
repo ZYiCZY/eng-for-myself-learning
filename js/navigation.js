@@ -35,7 +35,7 @@ export function searchFeatures(input){
 export const PRIMARY=[
  ['home','🏝','英語島','每天從島上的建築開始學'],
  ['review','↻','複習','到期單字、錯題與學習分析'],
- ['reading','▤','書庫','小說、串文、論文與每日挑戰'],
+ ['reading','▤','星際圖書館','閱讀與研究'],
  ['exams','▣','考試','TOEIC · IELTS · TOEFL'],
  ['data','⚙','設定','教材匯入、設定與備份']
 ];
@@ -58,6 +58,7 @@ export function hubBar(view){const p=primaryOf(view);if(p===view||view==='data')
 export function mobileTabs(view){const current=primaryOf(view);return PRIMARY.map(([id,icon,label])=>'<button type="button" data-entry="'+id+'" class="'+(id===current?'active':'')+'" '+(id===current?'aria-current="page"':'')+'><span class="tab-symbol" aria-hidden="true">'+e(icon)+'</span><span>'+e(label)+'</span></button>').join('');}
 const heading=(eyebrow,title,desc)=>'<section class="card hub-heading"><div class="eyebrow">'+eyebrow+'</div><h1>'+e(title)+'</h1><p>'+e(desc)+'</p></section>';
 export function renderHub(view,store){
+ if(view==='reading')return astralLibrary();
  const due=store.getDueWords().length;
  const content={
  learn:['SKILL WORKSHOP','學習中心','先選想練的能力，再進入教材或遊戲。',[
@@ -85,3 +86,5 @@ export function renderGuildHub(profile,raid,raidProfile,hasClassic=false){
  return heading('ADVENTURER’S GUILD','冒險者公會','Chloe 與隊友的冒險。戰鬥、隊伍、裝備各有專屬入口。')+
  '<section class="card"><h2>繼續冒險</h2><div class="row">'+(raid?button('data-expedition-resume',raid.done?'上次遠征結果':'繼續 Boss 遠征','primary'):'')+(hasClassic?button('data-guild-tab="classic"','回到原本的戰鬥','primary'):'')+button('data-party-config','同行隊友')+'</div><p class="small muted">原公會 XP '+(profile.xp||0)+' · 金幣 '+(profile.gold||0)+' · 遠征勝利 '+Object.values(raidProfile.wins||{}).reduce((a,b)=>a+(Number(b)||0),0)+' 次（兩種戰績獨立）。</p></section><div class="hub-grid">'+tile('data-guild-tab="map"','世界地圖','三大區域、九個據點、角色與怪物遭遇','⌂')+tile('data-guild-tab="raid"','Boss 遠征','六種 Boss、技能施法、組隊支援','⚔')+tile('data-guild-tab="classic"','自由打怪與原主線','11 種普通怪物，從詞庫與教材抽題','◆')+tile('data-guild-tab="forge"','裝備與成就','鍛造、戰利品、怪物圖鑑、技能樹','✧')+tile('data-entry="missions"','情境任務','原有故事關卡與英文輸出','▤')+'</div>';
 }
+
+function astralLibrary(){const floors=[['4F','星空觀測室','探索與學習回顧',[['unknown','未知知識挑戰','限時研究與口試'],['analytics','學習分析','真實學習紀錄']]],['3F','學術典藏區','論文與研究',[['research','Research Lab','論文筆記與原文'],['press','外刊研究室','新聞與專題']]],['2F','閱讀長廊','小說與串文',[['threads','Threads Library','私人串文閱讀'],['novels','我的書架','匯入及原文閱讀'],['studio','閱讀工作室','逐句精讀']]],['B1','靜謐典藏室','私人文件',[['novels','私人文件管理','共用書架 · PDF / TXT / EPUB']]],['島上其他場所','探索','其他學習場景',[['cinema','電影院','劇集故事'],['mystery','偵探事務所','懸疑案件'],['acting','演講藝術中心','情緒口說']]]];return '<section class="card astral-hero"><div class="eyebrow" style="color:#e8c88e">THE ASTRAL LIBRARY · 1F</div><h1 style="color:inherit">星際圖書館</h1><p style="color:inherit">選擇樓層，找到自己的閱讀角落。</p></section>'+floors.map(([f,t,d,items])=>'<details class="card astral-floor"><summary><strong>'+e(f+' · '+t)+'</strong><small>'+e(d)+'</small></summary><div class="hub-grid">'+items.map(([id,t,d])=>tile('data-entry="'+id+'"',t,d,'›')).join('')+'</div></details>').join('')}

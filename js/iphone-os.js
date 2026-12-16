@@ -313,6 +313,7 @@ function renderHomeScreen(ctx) {
     {id:'photos',label:'照片',glyph:'✿',cls:'photos',badge:0},
     { id: 'ig', label: 'Instagram', glyph: '', cls: 'ig', badge: 0 },
     { id: 'threads', label: 'Threads', glyph: '', cls: 'threads', badge: 0 },
+    { id: 'threadlibrary', label: 'Threads Library', glyph: '▤', cls: 'maps', badge: 0 },
     { id: 'x', label: 'X', glyph: '', cls: 'x', badge: 0 },
     { id: 'netflix', label: 'Netflix', glyph: 'N', cls: 'netflix', badge: 0 },
     { id: 'youtube', label: 'YouTube', glyph: '▶', cls: 'yt', badge: 0 },
@@ -334,7 +335,7 @@ function renderHomeScreen(ctx) {
     </div>
     <div class="ip-app-grid">
       ${apps.filter(a=>!['phone','messages','ig','music'].includes(a.id)).map(a => {
-        const attr = a.id === 'calendar' ? 'data-island-mode="calendar"' : a.id === 'homes' ? 'data-island-mode="homes"' : `data-phone-app="${a.id}"`;
+        const attr = a.id === 'threadlibrary' ? 'data-entry="threads"' : a.id === 'calendar' ? 'data-island-mode="calendar"' : a.id === 'homes' ? 'data-island-mode="homes"' : `data-phone-app="${a.id}"`;
         return `<button type="button" class="ip-app-tile" ${attr}>
           <span class="ip-app-icon ip-ic-${a.cls}">${appGlyph(a.cls,a.glyph)}${a.badge ? `<span class="ip-badge">${a.badge}</span>` : ''}</span>
           <span class="ip-app-label">${esc(a.label)}</span>
