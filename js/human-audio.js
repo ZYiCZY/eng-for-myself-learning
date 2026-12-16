@@ -103,7 +103,7 @@ export function matchNeuralAudio(text,{accent='en-GB',kind=''}={}){
 function creditPlayback(){if(creditStart){const cb=creditStart;creditStart=null;try{cb();}catch(err){notify('音訊已播放，但學習紀錄更新失敗。');}}}
 function notify(s){if($('humanAudioStatus'))$('humanAudioStatus').textContent=s;report(s)}
 function init(){
- if(initialized)return;initialized=true;player=$('humanAudioElement');if(!player)return;
+ if(initialized)return;player=$('humanAudioElement');if(!player)return;initialized=true;
  player.preload='metadata';player.muted=false;try{player.volume=1}catch{};player.preservesPitch=true;if('webkitPreservesPitch'in player)player.webkitPreservesPitch=true;
  player.addEventListener('playing',()=>{if(current)creditPlayback()});
  player.addEventListener('ended',()=>{if(loop){player.currentTime=ab[0]??0;player.play().catch(()=>notify('請手動按播放'));}else if(index+1<queue.length){void playIndex(index+1)}else if(walking&&queue.length){void playIndex(0)}else notify('播放完畢。')});
@@ -138,7 +138,7 @@ export function audioCandidates(item,original=false){
 }
 async function playIndex(i,original=false){
  init();if(!player||i<0||i>=queue.length)return {ok:false,error:'沒有這一段錄音。'};
- const ticket=++serial;stopTTS();cleanMedia();index=i;current=queue[i];ab=[null,null];loop=false;update();
+ prepareAudioSession();const ticket=++serial;stopTTS();cleanMedia();index=i;current=queue[i];ab=[null,null];loop=false;update();
  const isNeural=current.neural===true||current.human===false;
  const labelKind=isNeural?'AI 神經語音':'真人錄音';
  let sources=audioCandidates(current,original);
@@ -169,26 +169,28 @@ function setQueue(items,{rate=1,hidden=false}={}){
 }
 async function playQuickMP3(item,{rate=1,onStarted=null}={}){
  if(typeof Audio==='undefined')return null;
- const ticket=++serial;stopTTS();cleanMedia();
+ prepareAudioSession();const ticket=++serial;stopTTS();cleanMedia();
  const src=audioCandidates(item)[0];
  if(!src)return null;
- const a=new Audio(src);
+ const a=new Audio();a.preload='auto';a.muted=false;a.src=src;
  quickPlayer=a;
  a.preload='auto';
  a.playbackRate=rates.includes(Number(rate))?Number(rate):1;
  a.addEventListener('ended',()=>{if(quickPlayer===a)quickPlayer=null;});
  try{
-   await a.play();
+   let timeout;try{await Promise.race([a.play(),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('音訊載入逾時')),10000)})])}finally{clearTimeout(timeout)}
    if(ticket!==serial){a.pause();return {ok:false,error:'播放已取消。'};}
    if(onStarted)try{onStarted();}catch{}
    return {ok:true,id:item.id,tier:item.neural?'neural':'human'};
  }catch(err){
-   if(quickPlayer===a)quickPlayer=null;
+   try{a.pause()}catch{}if(quickPlayer===a)quickPlayer=null;
    if(err&&err.name==='NotAllowedError')return {ok:false,error:'瀏覽器擋下了這次播放，請再按一次 🔊。'};
    return null;
  }
 }
 let ttsHintShown=false;
+let browserUtterance=null;
+function prepareAudioSession(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}}
 const isAppleMobile=()=>typeof navigator!=='undefined'&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 // Safari 17+: put the page in "playback" mode on the first tap so sound is not silenced by the ringer switch.
 if(typeof document!=='undefined'){const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}document.removeEventListener('pointerdown',unlock,true);};document.addEventListener('pointerdown',unlock,true);}
@@ -209,7 +211,7 @@ function speakBrowserFallback(text,{accent='en-GB',rate=1,onStarted=null}={}){
    return {ok:false,error:'目前瀏覽器不支援即時語音合成，且此句尚無預錄音檔。'};
  }
  try{
-   ++serial;cleanMedia();const synth=window.speechSynthesis;
+   prepareAudioSession();const ticket=++serial;cleanMedia();const synth=window.speechSynthesis;
    // iPhone drops an utterance queued right after cancel(); only cancel when something is playing.
    if(synth.speaking||synth.pending)synth.cancel();
    try{synth.resume();}catch{}
@@ -219,26 +221,27 @@ function speakBrowserFallback(text,{accent='en-GB',rate=1,onStarted=null}={}){
    const v=pickBrowserVoice(lang);
    if(v)u.voice=v;
    u.rate=Math.max(0.5,Math.min(1.5,Number(rate)||1));
-   let fired=false;
-   const fire=()=>{if(fired)return;fired=true;if(onStarted)try{onStarted();}catch{}};
-   u.onstart=fire;
+   browserUtterance=u;
+   let fired=false;const timer=setTimeout(()=>{if(!fired&&ticket===serial)notify('裝置語音未開始播放；請確認媒體音量、靜音設定，或再按一次。未計入聽力紀錄。')},4000);
+   const fire=()=>{if(fired||ticket!==serial)return;fired=true;clearTimeout(timer);notify('瀏覽器即時語音播放中（非真人）');if(onStarted)try{onStarted();}catch{}};
+   u.onstart=fire;u.onerror=ev=>{clearTimeout(timer);if(ticket===serial)notify('裝置語音播放失敗：'+(ev.error||'未知原因')+'；未播放不計入聽力紀錄。');if(browserUtterance===u)browserUtterance=null};u.onend=()=>{clearTimeout(timer);if(browserUtterance===u)browserUtterance=null};
    synth.speak(u);
-   setTimeout(fire,150);
    if(isAppleMobile()&&!ttsHintShown){ttsHintShown=true;report('這句沒有預錄音檔，改用 iPhone／iPad 內建語音。若沒聲音：請把機身側邊的靜音鍵關掉、調高音量，再按一次 🔊。');}
-   return {ok:true,tier:'browser-tts'};
+   return {ok:true,pending:!fired,tier:'browser-tts'};
  }catch{
    return {ok:false,error:'瀏覽器即時語音播放失敗，請重試。'};
  }
 }
 export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=1,sense='',pos='',kind='',hidden=false,onStarted=null}={}){
- const preferred=(forceAccent&&modes.includes(accent))?accent:getAccent();
+ const preferred=modes.includes(accent)?accent:getAccent();
+ prepareAudioSession();
  lastRequest={text:String(text||''),hidden};
  // Tier 1: Real Human Recordings (79 Wikimedia Commons + user-imported)
  const humanRes=matchAudio(text,{accent:preferred,rate,sense,pos,kind});
  if(humanRes.items.length){
    if(!hidden&&humanRes.items.length===1&&humanRes.items[0].kind==='word'&&!$('humanAudioDialog')?.open){
      const quick=await playQuickMP3(humanRes.items[0],{rate,onStarted});
-     if(quick)return quick;
+     if(quick?.ok)return quick;if(quick&&!quick.ok){notify(quick.error);creditStart=onStarted;return setQueue(humanRes.items,{rate,hidden});}
    }
    creditStart=onStarted;return setQueue(humanRes.items,{rate,hidden});
  }
@@ -247,7 +250,7 @@ export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=
  if(neuralRes.items.length){
    if(!hidden&&neuralRes.items.length===1&&['word','line'].includes(neuralRes.items[0].kind)&&!$('humanAudioDialog')?.open){
      const quick=await playQuickMP3(neuralRes.items[0],{rate,onStarted});
-     if(quick)return quick;
+     if(quick?.ok)return quick;if(quick&&!quick.ok){notify(quick.error);creditStart=onStarted;return setQueue(neuralRes.items,{rate,hidden});}
    }
    creditStart=onStarted;return setQueue(neuralRes.items,{rate,hidden});
  }

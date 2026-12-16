@@ -1,5 +1,5 @@
 import {mysteryLesson} from './mystery-files.js?v=20261215-audio1';
-import {getAccent} from './human-audio.js?v=20261215-audio1';
+import {getAccent} from './human-audio.js?v=20261217-audiofix1';
 import { readingStats, studioLog } from './studios.js?v=20261215-audio1';
 import { practiceHistory } from './skill-lab.js?v=20261215-audio1';
 import { getGrammarMistakes } from './academy.js?v=20261215-audio1';
