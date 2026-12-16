@@ -3,7 +3,7 @@ const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 export const GROUPS=[
 {id:'home',label:'英語島',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
 {id:'learn',label:'學院',icon:'✦',items:[['learn','專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','真人原聲與聽寫'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
-{id:'reading',label:'圖書館',icon:'▤',items:[['reading','書庫'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室']]},
+{id:'reading',label:'圖書館',icon:'▤',items:[['reading','書庫'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室'],['threads','Threads 串文閱讀'],['research','Research Lab 論文研究'],['unknown','The Unknown 每日挑戰']]},
 {id:'exams',label:'考試',icon:'▣',items:[['exams','考試中心'],['toeic','TOEIC 多益'],['ielts','IELTS 雅思'],['toefl','TOEFL 托福'],['exam','教材綜合題庫']]},
 {id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['mystery','偵探事務所'],['missions','情境任務']]},
 {id:'settings',label:'管理',icon:'⚙',items:[['data','教材匯入、設定與備份']]}
@@ -20,7 +20,7 @@ const destinations=[
  ...GROUPS.flatMap(group=>group.items.map(([id,label])=>({id,label,group:group.label}))),
  ...[['homes','拜訪朋友家'],['scene','目前地點'],['calendar','行事曆'],['phone','手機訊息'],['diary','日記'],['career','職業與薪資']].map(([id,label])=>({id,label,group:'英語島',mode:true}))
 ];
-const keywords={mystery:'推理解謎 案件 證據牆',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',acting:'跟讀',career:'打工'};
+const keywords={threads:'脆 社群閱讀 EPUB PDF TXT',research:'paper 論文 學術 文獻',unknown:'演講 即興 臨場反應 抽題 口試',mystery:'推理解謎 案件 證據牆',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',acting:'跟讀',career:'打工'};
 export function searchFeatures(input){
  const target=input.nextElementSibling;
  const query=input.value.trim().toLowerCase();
@@ -35,7 +35,7 @@ export function searchFeatures(input){
 export const PRIMARY=[
  ['home','🏝','英語島','每天從島上的建築開始學'],
  ['review','↻','複習','到期單字、錯題與學習分析'],
- ['reading','▤','書庫','劇集、外刊與小說'],
+ ['reading','▤','書庫','小說、串文、論文與每日挑戰'],
  ['exams','▣','考試','TOEIC · IELTS · TOEFL'],
  ['data','⚙','設定','教材匯入、設定與備份']
 ];
@@ -63,7 +63,7 @@ export function renderHub(view,store){
  learn:['SKILL WORKSHOP','學習中心','先選想練的能力，再進入教材或遊戲。',[
  ['vocab','詞彙','新詞與到期詞卡、收藏、故事單字','Aa'],['grammar','文法學院','課程、診斷、推理與句型遊戲','✦'],['recall','詞彙小遊戲','拼字、配對、聽音與搭配','◇'],['listening','聽力與聽寫','盲聽、句子聽寫與真人原聲','♫'],['acting','短篇劇場 · 情緒口說','角色對話、情緒朗讀、真人故事原聲','✦'],['british','英式英文','反諷、幽默、語氣與自然對話','☕']]],
  reading:['READING LIBRARY','書庫','依來源選擇閱讀，閱讀後可回想該篇詞彙。',[
- ['cinema','劇集故事','連續故事、英文原文及情境詞彙','▸'],['mystery','懸疑推理解謎','英美影集案件、證據牆與推論','◇'],['press','外刊研究室','新聞、學術與專題精讀','▤'],['novels','我的小說書架','匯入 EPUB／PDF／TXT，收藏已讀單字','▥'],['studio','閱讀工作室','逐句理解、跟讀、閱讀計時','¶'],['acting','短篇劇場','情境對話與真人故事','✦']]],
+ ['cinema','劇集故事','連續故事、英文原文及情境詞彙','▸'],['mystery','懸疑推理解謎','英美影集案件、證據牆與推論','◇'],['press','外刊研究室','新聞、學術與專題精讀','▤'],['novels','我的小說書架','匯入 EPUB／PDF／TXT，收藏已讀單字','▥'],['studio','閱讀工作室','逐句理解、跟讀、閱讀計時','¶'],['threads','Threads Reader','滑串文讀原文，共用書架及字典','◎'],['research','Research Lab','論文閱讀、證據與研究筆記','⌘'],['unknown','The Unknown Project','陌生主題、限時研究及即興口試','?'],['acting','短篇劇場','情境對話與真人故事','✦']]],
  exams:['EXAM CENTRE','考試中心','多益、雅思、托福分開，不用先找練習工具。',[
  ['toeic','TOEIC 多益','目標 870 · Part 5–7、聽力、限時閱讀','870'],['ielts','IELTS 雅思','目標各科 6.5 · 閱讀、聽力、口說、寫作','6.5'],['toefl','TOEFL 托福','學術閱讀、聽力、口說與寫作','T'],['exam','教材綜合題庫','按教材、題型、考試標籤篩選','▣']]]
  }[view];if(!content)return '';
