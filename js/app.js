@@ -1,5 +1,6 @@
-import {mountKnowledge} from './knowledge.js?v=20261217-astral1';
-import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261215-audio1';
+import {mountOriginalCases} from './original-cases.js?v=20261217-astral2';
+import {mountKnowledge} from './knowledge.js?v=20261217-astral2';
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261217-astral2';
 import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261215-audio1';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
@@ -398,6 +399,7 @@ function render() {
     </footer>
   `;
   mountMapHome();
+  if($('originalCases')) mountOriginalCases($('originalCases'));
   if($('knowledgeRoot')) mountKnowledge($('knowledgeRoot'),uiState.view,store,books=>{uiState.novelBooks=books;});
   lastReadPct = -1;
   lastTopBtnHidden = null;
