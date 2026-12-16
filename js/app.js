@@ -1,6 +1,6 @@
 import {mountOriginalCases} from './original-cases.js?v=20261217-astral2';
 import {mountAstralArt} from './astral-art.js?v=20261217-astral5';
-import {mountKnowledge,mountUniverse,mountAstralSeats} from './knowledge.js?v=20261217-astral6';
+import {mountKnowledge,mountUniverse,mountAstralSeats} from './knowledge.js?v=20261217-astral7';
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261217-astral2';
 import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261215-audio1';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
