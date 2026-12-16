@@ -1027,7 +1027,7 @@ function renderPublicSceneStage(p,s,here){
  const castOverlay='<div class="island-scene-cast">'+cast.map((n,i)=>'<button type="button" class="island-scene-npc" data-scene-talk="'+e(n)+'" title="'+e(n==='Chloe'?'你目前的角色':'與 '+n+' 交談')+'">'+miniature(n,n==='Chloe'?s.outfit:'casual')+'<span class="scene-name">'+e(n)+'</span></button>').join('')+'</div>';
  const shortcuts=sc.spots.map(h=>'<button type="button" class="btn sm" '+h.attr+'>'+e(h.label)+'</button>').join('');
  return '<div class="public-scene"><div class="room-stage island-scene-stage '+timeClass+'" role="group" aria-label="'+e(p.name)+'">'
-  +'<div class="public-scene-art" style="background-position:'+tiles[sc.tile]+'" role="img" aria-label="'+e(p.name)+'水彩背景"></div>'
+  +'<div class="public-scene-art" style="background-position:'+tiles[sc.tile]+'" role="img" aria-label="'+e(p.name)+'水彩背景">'+(p.id==='library'?'<img class="astral-scene-image" data-astral-art alt="" hidden>':'')+'</div>'
   +'<div class="room-stage-veil"></div>'
   +'<div class="room-topbar"><button type="button" class="room-pill room-pill-btn" data-island-mode="map">← 返回地圖</button><span class="room-pill">'+e(p.name)+' · '+clockText(s.minute)+'</span></div>'
   +castOverlay+'</div><div class="public-scene-info"><strong>'+e(p.en)+'</strong><p>'+e(sc.vibe)+'</p><div class="row">'+shortcuts+'</div></div></div>';
