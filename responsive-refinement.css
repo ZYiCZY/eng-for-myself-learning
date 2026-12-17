@@ -83,3 +83,45 @@ body.em-home .main-content{padding-bottom:calc(84px + env(safe-area-inset-bottom
 }
 #knowledgeRoot .kn-current-title{margin:0 0 8px;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
 #knowledgeRoot .kn-current-title[hidden]{display:none!important}
+
+/* V8.9.3 — keep simulated phone chrome usable across all apps. */
+#app .iphone16-screen .ip-mail-body{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;box-sizing:border-box}
+#app .iphone16-screen .ip-mail-row,#app .iphone16-screen .ip-notice-row,
+#app .iphone16-screen .ip-thread-card,#app .iphone16-screen .ip-free-compose,
+#app .iphone16-screen .ip-profile-top,#app .iphone16-screen .ip-segbar{
+ min-width:0;max-width:100%;box-sizing:border-box
+}
+#app .iphone16-screen .ip-mail-meta,#app .iphone16-screen .ip-notice-main,
+#app .iphone16-screen .ip-thread-card .row>div,#app .iphone16-screen .ip-body .row>div{
+ min-width:0;overflow-wrap:anywhere
+}
+#app .iphone16-screen .ip-body .row{flex-wrap:wrap}
+#app .iphone16-screen .ip-segbar{display:flex;flex-wrap:wrap;gap:6px}
+#app .iphone16-screen .ip-segbar button,#app .iphone16-screen .ip-body .btn{
+ min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere
+}
+#app .iphone16-screen .ip-body select,#app .iphone16-screen .ip-body input,
+#app .iphone16-screen .ip-body textarea,#app .iphone16-screen .ip-free-compose .field{
+ min-width:0;max-width:100%;box-sizing:border-box
+}
+#app .iphone16-screen .ip-free-compose textarea{resize:vertical}
+#app .iphone16-screen .iphone16-homewrap{padding:0;flex:0 0 auto}
+#app .iphone16-screen .iphone16-homebar{
+ position:relative;width:min(100%,160px);height:32px;min-height:32px;
+ background:transparent;opacity:1;flex:none
+}
+#app .iphone16-screen .iphone16-homebar::after{
+ content:"";position:absolute;left:14px;right:14px;top:50%;height:5px;
+ border-radius:999px;background:currentColor;opacity:.55;transform:translateY(-50%)
+}
+#app .iphone16-screen .iphone16-homebar:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+#app .ip-device-tools .btn{min-width:0;white-space:normal}
+@media(max-width:480px){
+ #app .iphone16-screen .ip-free-compose .field,#app .iphone16-screen .ip-body textarea,
+ #app .iphone16-screen .ip-body input:not([type=checkbox]):not([type=radio]):not([type=range]){
+ font-size:16px
+ }
+ #app .iphone16-screen .ip-free-compose button{min-height:44px}
+ #app .iphone16-screen .ip-mail-row,#app .iphone16-screen .ip-notice-main{min-height:44px}
+ #app .iphone16-screen .ip-story-text{font-size:clamp(14px,4.6vw,20px);overflow-wrap:anywhere}
+}
