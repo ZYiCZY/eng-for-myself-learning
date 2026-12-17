@@ -3,7 +3,7 @@ import {mountOriginalCases} from './original-cases.js?v=20261217-mystery1';
 import {mountAstralArt} from './astral-art.js?v=20261217-astral5';
 import {mountKnowledge,mountUniverse,mountAstralSeats} from './knowledge.js?v=20261217-mystery2';
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261217-mystery1';
-import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261217-voice7b';
+import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261217-voice9';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
@@ -11,7 +11,7 @@ import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20
 import {mountMapHome} from './island-map-home.js?v=20261217-voice3';
 import {bindMusic} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice} from './human-audio.js?v=20261217-voice7b';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice} from './human-audio.js?v=20261217-voice9';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
 import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-astral6';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
@@ -38,7 +38,7 @@ import {
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
 } from './schema.js?v=20261215-audio1';
-import { speakText, stopSpeaking } from './speech.js?v=20261217-voice7b';
+import { speakText, stopSpeaking } from './speech.js?v=20261217-voice9';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -421,9 +421,9 @@ function pronStatus(t){const el=$('pronStatus');if(el)el.textContent=t;}
 function releasePronStream(){pronStream?.getTracks().forEach(t=>t.stop());pronStream=null;}
 function clearPronAudio(){if(pronUrl)URL.revokeObjectURL(pronUrl);pronUrl='';pronBlob=null;$('pronPlayback').removeAttribute('src');$('pronPlayback').hidden=true;$('pronDownload').disabled=true;}
 function downloadPronFile(blob,name){const url=URL.createObjectURL(blob), el=document.createElement('a');el.href=url;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-function applyPronSceneMeta({title='',cast='',tone='',focus='',zh='',accent='en-GB',humanAudioId=null,character='',lines=null,text=''}={}){
+function applyPronSceneMeta({title='',cast='',tone='',focus='',zh='',accent='en-GB',humanAudioId=null,character='',lines=null,text='',cue=''}={}){
   const n=character||(!humanAudioId&&characterVoice(cast.split(' ')[0])?cast.split(' ')[0]:'');
-  pronVoiceContext=(n||lines?.length)?{character:n,lines,text:String(text||'').trim()}:null;
+  pronVoiceContext=(n||lines?.length)?{character:n,lines,cue,text:String(text||'').trim()}:null;
   pronHumanId=humanAudioId||null;
   pronSceneTitle=title||'';
   const accSel=$('pronAccentSelect');
@@ -450,7 +450,7 @@ function populatePronSelect(selectedId='custom'){
   const scripts=getActingScripts();
   sel.innerHTML='<option value="custom"'+(selectedId==='custom'?' selected':'')+'>✎ 自訂／目前帶入的台詞</option>'+scripts.map(sc=>'<option value="'+sc.id+'"'+(selectedId===sc.id?' selected':'')+'>'+(sc.humanAudioId?'🎙 ':'🎭 ')+sc.title+'</option>').join('');
 }
-function openActingStudio({actingId='',text='',accent='',humanAudioId=null,title='',zh='',tone='',focus='',character='',lines=null}={}){
+function openActingStudio({actingId='',text='',accent='',humanAudioId=null,title='',zh='',tone='',focus='',character='',lines=null,cue=''}={}){
   const dialog=pronModal();if(!dialog)return;
   if(pronRecorder?.state==='recording'||pronPending){showToast('請先結束目前錄音');return;}
   const scripts=getActingScripts();
@@ -460,7 +460,7 @@ function openActingStudio({actingId='',text='',accent='',humanAudioId=null,title
   populatePronSelect(preset?preset.id:'custom');
   const nextAccent=preset?preset.accent:(accent==='en-US'?'en-US':'en-GB');
   const nextHuman=preset?preset.humanAudioId:humanAudioId;
-  applyPronSceneMeta(preset||{title,accent:nextAccent,humanAudioId:nextHuman,zh,tone,focus,character,lines,text:nextText});
+  applyPronSceneMeta(preset||{title,accent:nextAccent,humanAudioId:nextHuman,zh,tone,focus,character,lines,cue,text:nextText});
   if(pronBlob){showToast('已有未下載的錄音；可在錄音視窗中下載或重新錄製。');}
   else if(nextText){$('pronunciationText').value=nextText;}
   if(!dialog.open)dialog.showModal();
@@ -881,7 +881,7 @@ document.addEventListener('click', async e => {
     const va = (d.speakAccent==='en-US'||d.speakAccent==='en-GB')
       ? {accent:d.speakAccent,forceAccent:true}
       : uiState.view==='toefl'?{accent:'en-US',forceAccent:true}:(uiState.view==='british'||uiState.view==='ielts')?{accent:'en-GB',forceAccent:true}:{accent:getAccent(),forceAccent:false};
-    const res = await speakText(d.speak, { ...va, rate: s.speechRate, sense:d.audioSense||'',pos:d.audioPos||'',character:d.speakCharacter||'' });
+    const res = await speakText(d.speak, { ...va, rate: s.speechRate, sense:d.audioSense||'',pos:d.audioPos||'',character:d.speakCharacter||'',cue:d.speakCue||'' });
     if (!res.ok) showToast(res.error);
     return;
   }
@@ -1043,15 +1043,15 @@ document.addEventListener('click', async e => {
       let humanAudioId=d.shadowHuman||null;
       let title=d.shadowTitle||'';
       let zh=d.shadowZh||'';
-      let character=d.shadowCharacter||'',lines=null;
+      let character=d.shadowCharacter||'',lines=null,cue='';
       if(d.actingId){openActingStudio({actingId:d.actingId});break;}
-      if(d.stageRecord){text=stageText(d.stageRecord,d.stageLine);const stage=stageLines(d.stageRecord);if(d.stageLine!==undefined){character=stage[Number(d.stageLine)]?.[0]||'';accent=characterVoice(character)?.accent||accent;}else lines=stage;if(!title)title='短篇劇場跟讀';}
+      if(d.stageRecord){text=stageText(d.stageRecord,d.stageLine);const stage=stageLines(d.stageRecord);if(d.stageLine!==undefined){character=stage[Number(d.stageLine)]?.[0]||'';cue=stage[Number(d.stageLine)]?.[1]||'';accent=characterVoice(character)?.accent||accent;}else lines=stage;if(!title)title='短篇劇場跟讀';}
       if(d.studioRecord){const l=store.getLesson(uiState.studioLesson)||store.getActiveLesson();const lines=studioSentences(studioText(l,uiState.studioLevel));text=lines[uiState.studioSentence||0]||'';title=l?.title||'閱讀工作室跟讀';}
       if(d.scenarioRecord){text=$('scenarioDraft')?.value||'';title='情境口說草稿';}
       if(d.outputId&&!d.scenarioRecord){const p=OUTPUTS.find(x=>x.id===d.outputId);text=p?.kind==='repeat'?p.prompt:($('studioOutput')?.value||p?.model||'');title=p?.title||'英文輸出跟讀';accent=p?.view==='toefl'?'en-US':'en-GB';}
       if(!text&&d.novelRecord&&book){const paras=(book.chapters[book.currentChapter||0]?.text||'').split(/\n+/).map(p=>p.trim()).filter(Boolean);text=paras[book.bookmarks?.[book.currentChapter||0]??0]||'';title=book.title||'小說朗讀';}
       if(!text&&lesson){text=lesson.article.trim().split(/\n\s*\n/).filter(Boolean)[0]||lesson.article;title=lesson.title||lesson.episode||'教材跟讀';}
-      openActingStudio({text,accent,humanAudioId,title,zh,character,lines});
+      openActingStudio({text,accent,humanAudioId,title,zh,character,lines,cue});
       break;
     }
     case 'pronModel': {
@@ -1065,7 +1065,7 @@ document.addEventListener('click', async e => {
         break;
       }
       if(pronVoiceContext&&text.trim()!==pronVoiceContext.text){pronStatus('原文已變更；請恢復原始台詞或改選自訂稿，避免錯播角色語音。');break;}
-      const r=pronVoiceContext?.lines?.length?await playCharacterScene(pronVoiceContext.lines,{rate}):await speakText(text,{accent,forceAccent:true,rate,character:pronVoiceContext?.character||''});
+      const r=pronVoiceContext?.lines?.length?await playCharacterScene(pronVoiceContext.lines,{rate}):await speakText(text,{accent,forceAccent:true,rate,character:pronVoiceContext?.character||'',cue:pronVoiceContext?.cue||''});
       if(!r.ok)pronStatus(r.error);else pronStatus('播放示範語音中（'+(accent==='en-US'?'美式':'英式')+' · '+rate+'×）…');
       break;
     }
@@ -1077,7 +1077,7 @@ document.addEventListener('click', async e => {
       catch{pronStatus('瀏覽器限制自動複製，請改按「下載逐字稿 (.txt)」取得完整評分指令與原文。');showToast('請改按「下載逐字稿 (.txt)」');}
       break;
     }
-    case 'pronCompare': {if(!pronBlob){pronStatus('請先錄音');break;}if(pronReference!==$('pronunciationText').value){pronStatus('目前文字與錄音文字不同，請恢復原文或重新錄音。');break;}$('pronPlayback').pause();if(pronVoiceContext&&pronReference.trim()!==pronVoiceContext.text){pronStatus('原文與角色台詞不符，請恢復原稿再比較。');break;}const r=await playPronComparison(pronReference,pronBlob,{character:pronVoiceContext?.character||'',lines:pronVoiceContext?.lines||null,accent:$('pronAccentSelect')?.value||'en-GB'});if(!r.ok)pronStatus(r.error);break;}
+    case 'pronCompare': {if(!pronBlob){pronStatus('請先錄音');break;}if(pronReference!==$('pronunciationText').value){pronStatus('目前文字與錄音文字不同，請恢復原文或重新錄音。');break;}$('pronPlayback').pause();if(pronVoiceContext&&pronReference.trim()!==pronVoiceContext.text){pronStatus('原文與角色台詞不符，請恢復原稿再比較。');break;}const r=await playPronComparison(pronReference,pronBlob,{character:pronVoiceContext?.character||'',lines:pronVoiceContext?.lines||null,cue:pronVoiceContext?.cue||'',accent:$('pronAccentSelect')?.value||'en-GB'});if(!r.ok)pronStatus(r.error);break;}
     case 'pronSaveLocal': {if(!pronBlob){pronStatus('請先錄音');break;}try{await saveLocalAudio({text:pronReference||$('pronunciationText').value,accent:'unknown',speaker:'本人',credit:'本人錄製',license:'私人練習，不公開',kind:'personal',ownConfirmed:true,filename:pronBlob.type.includes('mp4')?'ecu-recording.m4a':'ecu-recording.webm'},pronBlob);pronStatus('已儲存在本機真人音訊庫，可播放、匯出或刪除。');}catch(err){pronStatus(err.message||'儲存失敗');}break;}
     case 'pronStart': if(pronBlob&&!window.confirm('重新錄製將取代目前音檔，確定嗎？'))break;await startPronRecording();break;
     case 'pronStop': stopPronRecording();break;

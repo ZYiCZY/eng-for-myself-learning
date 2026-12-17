@@ -1,0 +1,2270 @@
+[
+  {
+    "id": "chloe-expr-casual-1elrf2mivnw1d",
+    "character": "Chloe",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.98,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "chloe-expr-warm-1elrf2mivnw1d",
+    "character": "Chloe",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.892,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "chloe-expr-dry-1elrf2mivnw1d",
+    "character": "Chloe",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.941,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "chloe-expr-urgent-1elrf2mivnw1d",
+    "character": "Chloe",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 1.068,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "chloe-expr-hesitant-1elrf2mivnw1d",
+    "character": "Chloe",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.853,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "chloe-expr-quiet-1elrf2mivnw1d",
+    "character": "Chloe",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.882,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "draco-expr-casual-1elrf2mivnw1d",
+    "character": "Draco",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 0.94,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "draco-expr-warm-1elrf2mivnw1d",
+    "character": "Draco",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 0.855,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "draco-expr-dry-1elrf2mivnw1d",
+    "character": "Draco",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 0.902,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "draco-expr-urgent-1elrf2mivnw1d",
+    "character": "Draco",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 1.025,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "draco-expr-hesitant-1elrf2mivnw1d",
+    "character": "Draco",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 0.818,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "draco-expr-quiet-1elrf2mivnw1d",
+    "character": "Draco",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 0.846,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "harry-expr-casual-1elrf2mivnw1d",
+    "character": "Harry",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_fable",
+    "speed": 1.02,
+    "synthSpeed": 1.02,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "harry-expr-warm-1elrf2mivnw1d",
+    "character": "Harry",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_fable",
+    "speed": 1.02,
+    "synthSpeed": 0.928,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "harry-expr-dry-1elrf2mivnw1d",
+    "character": "Harry",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_fable",
+    "speed": 1.02,
+    "synthSpeed": 0.979,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "harry-expr-urgent-1elrf2mivnw1d",
+    "character": "Harry",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_fable",
+    "speed": 1.02,
+    "synthSpeed": 1.112,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "harry-expr-hesitant-1elrf2mivnw1d",
+    "character": "Harry",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_fable",
+    "speed": 1.02,
+    "synthSpeed": 0.887,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "harry-expr-quiet-1elrf2mivnw1d",
+    "character": "Harry",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_fable",
+    "speed": 1.02,
+    "synthSpeed": 0.918,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "hermione-expr-casual-1elrf2mivnw1d",
+    "character": "Hermione",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 1.01,
+    "synthSpeed": 1.01,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "hermione-expr-warm-1elrf2mivnw1d",
+    "character": "Hermione",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 1.01,
+    "synthSpeed": 0.919,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "hermione-expr-dry-1elrf2mivnw1d",
+    "character": "Hermione",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 1.01,
+    "synthSpeed": 0.97,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "hermione-expr-urgent-1elrf2mivnw1d",
+    "character": "Hermione",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 1.01,
+    "synthSpeed": 1.101,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "hermione-expr-hesitant-1elrf2mivnw1d",
+    "character": "Hermione",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 1.01,
+    "synthSpeed": 0.879,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "hermione-expr-quiet-1elrf2mivnw1d",
+    "character": "Hermione",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 1.01,
+    "synthSpeed": 0.909,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "luke-expr-casual-1elrf2mivnw1d",
+    "character": "Luke",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 0.94,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "luke-expr-warm-1elrf2mivnw1d",
+    "character": "Luke",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 0.855,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "luke-expr-dry-1elrf2mivnw1d",
+    "character": "Luke",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 0.902,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "luke-expr-urgent-1elrf2mivnw1d",
+    "character": "Luke",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 1.025,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "luke-expr-hesitant-1elrf2mivnw1d",
+    "character": "Luke",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 0.818,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "luke-expr-quiet-1elrf2mivnw1d",
+    "character": "Luke",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 0.846,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "percy-expr-casual-1elrf2mivnw1d",
+    "character": "Percy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_puck",
+    "speed": 1.06,
+    "synthSpeed": 1.06,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "percy-expr-warm-1elrf2mivnw1d",
+    "character": "Percy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_puck",
+    "speed": 1.06,
+    "synthSpeed": 0.965,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "percy-expr-dry-1elrf2mivnw1d",
+    "character": "Percy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_puck",
+    "speed": 1.06,
+    "synthSpeed": 1.018,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "percy-expr-urgent-1elrf2mivnw1d",
+    "character": "Percy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_puck",
+    "speed": 1.06,
+    "synthSpeed": 1.155,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "percy-expr-hesitant-1elrf2mivnw1d",
+    "character": "Percy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_puck",
+    "speed": 1.06,
+    "synthSpeed": 0.922,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "percy-expr-quiet-1elrf2mivnw1d",
+    "character": "Percy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_puck",
+    "speed": 1.06,
+    "synthSpeed": 0.954,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "lucian-expr-casual-1elrf2mivnw1d",
+    "character": "Lucian",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "synthSpeed": 0.92,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "lucian-expr-warm-1elrf2mivnw1d",
+    "character": "Lucian",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "synthSpeed": 0.837,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "lucian-expr-dry-1elrf2mivnw1d",
+    "character": "Lucian",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "synthSpeed": 0.883,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "lucian-expr-urgent-1elrf2mivnw1d",
+    "character": "Lucian",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "synthSpeed": 1.003,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "lucian-expr-hesitant-1elrf2mivnw1d",
+    "character": "Lucian",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "synthSpeed": 0.8,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "lucian-expr-quiet-1elrf2mivnw1d",
+    "character": "Lucian",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_fenrir",
+    "speed": 0.92,
+    "synthSpeed": 0.828,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "freddy-expr-casual-1elrf2mivnw1d",
+    "character": "Freddy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_lewis",
+    "speed": 1.08,
+    "synthSpeed": 1.08,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "freddy-expr-warm-1elrf2mivnw1d",
+    "character": "Freddy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_lewis",
+    "speed": 1.08,
+    "synthSpeed": 0.983,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "freddy-expr-dry-1elrf2mivnw1d",
+    "character": "Freddy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_lewis",
+    "speed": 1.08,
+    "synthSpeed": 1.037,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "freddy-expr-urgent-1elrf2mivnw1d",
+    "character": "Freddy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_lewis",
+    "speed": 1.08,
+    "synthSpeed": 1.177,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "freddy-expr-hesitant-1elrf2mivnw1d",
+    "character": "Freddy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_lewis",
+    "speed": 1.08,
+    "synthSpeed": 0.94,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "freddy-expr-quiet-1elrf2mivnw1d",
+    "character": "Freddy",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_lewis",
+    "speed": 1.08,
+    "synthSpeed": 0.972,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "eddie-expr-casual-1elrf2mivnw1d",
+    "character": "Eddie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_daniel",
+    "speed": 0.95,
+    "synthSpeed": 0.95,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "eddie-expr-warm-1elrf2mivnw1d",
+    "character": "Eddie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_daniel",
+    "speed": 0.95,
+    "synthSpeed": 0.864,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "eddie-expr-dry-1elrf2mivnw1d",
+    "character": "Eddie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_daniel",
+    "speed": 0.95,
+    "synthSpeed": 0.912,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "eddie-expr-urgent-1elrf2mivnw1d",
+    "character": "Eddie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_daniel",
+    "speed": 0.95,
+    "synthSpeed": 1.036,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "eddie-expr-hesitant-1elrf2mivnw1d",
+    "character": "Eddie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_daniel",
+    "speed": 0.95,
+    "synthSpeed": 0.827,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "eddie-expr-quiet-1elrf2mivnw1d",
+    "character": "Eddie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_daniel",
+    "speed": 0.95,
+    "synthSpeed": 0.855,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "susie-expr-casual-1elrf2mivnw1d",
+    "character": "Susie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_alice",
+    "speed": 0.97,
+    "synthSpeed": 0.97,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "susie-expr-warm-1elrf2mivnw1d",
+    "character": "Susie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_alice",
+    "speed": 0.97,
+    "synthSpeed": 0.883,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "susie-expr-dry-1elrf2mivnw1d",
+    "character": "Susie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_alice",
+    "speed": 0.97,
+    "synthSpeed": 0.931,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "susie-expr-urgent-1elrf2mivnw1d",
+    "character": "Susie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_alice",
+    "speed": 0.97,
+    "synthSpeed": 1.057,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "susie-expr-hesitant-1elrf2mivnw1d",
+    "character": "Susie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_alice",
+    "speed": 0.97,
+    "synthSpeed": 0.844,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "susie-expr-quiet-1elrf2mivnw1d",
+    "character": "Susie",
+    "text": "I know. I thought you might want to talk about it.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_alice",
+    "speed": 0.97,
+    "synthSpeed": 0.873,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I know.",
+      "I thought you might want to talk about it."
+    ],
+    "source": "Expression comparison",
+    "batch": "expression-preview"
+  },
+  {
+    "id": "chloe-expr-urgent-1xknfg5zki3s",
+    "character": "Chloe",
+    "text": "You can’t treat me like that.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 1.068,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "You can’t treat me like that."
+    ],
+    "source": "Acting expression: beloved",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "luke-expr-hesitant-0siu9y0n4mmw",
+    "character": "Luke",
+    "text": "I thought I was keeping you safe.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 0.818,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I thought I was keeping you safe."
+    ],
+    "source": "Acting expression: beloved",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-hesitant-1ywa8laqiks1l",
+    "character": "Chloe",
+    "text": "Safe? Do you have any idea what those nine days were like?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.853,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "Safe?",
+      "Do you have any idea what those nine days were like?"
+    ],
+    "source": "Acting expression: beloved",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "luke-expr-quiet-1aza4a1zjm315",
+    "character": "Luke",
+    "text": "I’m sorry. I didn’t know how to come back.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 0.846,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I’m sorry.",
+      "I didn’t know how to come back."
+    ],
+    "source": "Acting expression: beloved",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-warm-12daa99bsvz1h",
+    "character": "Chloe",
+    "text": "You’re my beloved… and I can’t bear to be without you.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.892,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "You’re my beloved…",
+      "and I can’t bear to be without you."
+    ],
+    "source": "Acting expression: beloved",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-warm-03t4hn11mp716",
+    "character": "Chloe",
+    "text": "Next time, let me stand beside you. Please.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.892,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "Next time, let me stand beside you.",
+      "Please."
+    ],
+    "source": "Acting expression: beloved",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "draco-expr-hesitant-0sth7in9uupu",
+    "character": "Draco",
+    "text": "You’d be better off without me.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 0.818,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "You’d be better off without me."
+    ],
+    "source": "Acting expression: devotion",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-urgent-0nist4546knz",
+    "character": "Chloe",
+    "text": "Look at me. No, darling. Look at me.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 1.068,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "Look at me.",
+      "No, darling.",
+      "Look at me."
+    ],
+    "source": "Acting expression: devotion",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-urgent-1t3jqifw58h1i",
+    "character": "Chloe",
+    "text": "Do you honestly think my devotion to you is so fragile?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 1.068,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "Do you honestly think my devotion to you is so fragile?"
+    ],
+    "source": "Acting expression: devotion",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "draco-expr-hesitant-198xi0ooxhi16",
+    "character": "Draco",
+    "text": "I don’t want you to get hurt because of me.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 0.818,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I don’t want you to get hurt because of me."
+    ],
+    "source": "Acting expression: devotion",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-hesitant-1yauqxwaqiq1u",
+    "character": "Chloe",
+    "text": "You’re part of my life, Drae. I don’t know what I’d do without you.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.853,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "You’re part of my life, Drae.",
+      "I don’t know what I’d do without you."
+    ],
+    "source": "Acting expression: devotion",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-urgent-1b1s5h2ik8s1h",
+    "character": "Chloe",
+    "text": "Don’t you dare decide that I’m better off without you.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 1.068,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "Don’t you dare decide that I’m better off without you."
+    ],
+    "source": "Acting expression: devotion",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-urgent-1pjg52gjrsq1x",
+    "character": "A",
+    "text": "You can’t keep deciding what’s best for me without asking what I want.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1.09,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "You can’t keep deciding what’s best for me without asking what I want."
+    ],
+    "source": "Acting expression: stay",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-casual-0zibf2lnaynr",
+    "character": "B",
+    "text": "I was trying to protect you.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 1,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I was trying to protect you."
+    ],
+    "source": "Acting expression: stay",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-hesitant-1gtw6dat9ow26",
+    "character": "A",
+    "text": "Did it ever occur to you that losing you might hurt me more than anything else?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 0.87,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "Did it ever occur to you that losing you might hurt me more than anything else?"
+    ],
+    "source": "Acting expression: stay",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-casual-1y7kl61bxij1b",
+    "character": "A",
+    "text": "I don’t need you to save me. I need you to stay.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I don’t need you to save me.",
+      "I need you to stay."
+    ],
+    "source": "Acting expression: stay",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-quiet-0hl632o1tmah",
+    "character": "A",
+    "text": "Please… just stay.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 0.9,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "Please…",
+      "just stay."
+    ],
+    "source": "Acting expression: stay",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "narrator-expr-casual-1sa20cmftlo1x",
+    "character": "Narrator",
+    "text": "Had I known it was the last time, I would have stayed a little longer.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 0.96,
+    "synthSpeed": 0.96,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "Had I known it was the last time, I would have stayed a little longer."
+    ],
+    "source": "Acting expression: last",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "narrator-expr-hesitant-1i7fxeim2pk2f",
+    "character": "Narrator",
+    "text": "I would have listened more carefully. I would have memorised the sound of your laughter.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 0.96,
+    "synthSpeed": 0.835,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I would have listened more carefully.",
+      "I would have memorised the sound of your laughter."
+    ],
+    "source": "Acting expression: last",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "narrator-expr-dry-0k4ruo76wxh1d",
+    "character": "Narrator",
+    "text": "God, I used to complain about how much you talked.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 0.96,
+    "synthSpeed": 0.922,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "God, I used to complain about how much you talked."
+    ],
+    "source": "Acting expression: last",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "narrator-expr-hesitant-11mq2v3od0t1f",
+    "character": "Narrator",
+    "text": "And now… I’d give anything to hear your voice again.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 0.96,
+    "synthSpeed": 0.835,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "And now…",
+      "I’d give anything to hear your voice again."
+    ],
+    "source": "Acting expression: last",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "narrator-expr-quiet-0jzjgtwgqkm17",
+    "character": "Narrator",
+    "text": "Even if it was just to hear you say my name.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 0.96,
+    "synthSpeed": 0.864,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "Even if it was just to hear you say my name."
+    ],
+    "source": "Acting expression: last",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "narrator-expr-casual-075k6ktp5qb2c",
+    "character": "Narrator",
+    "text": "I’m fine most of the time, you know. I get up. I go to work. I laugh at stupid jokes.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 0.96,
+    "synthSpeed": 0.96,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I’m fine most of the time, you know.",
+      "I get up.",
+      "I go to work.",
+      "I laugh at stupid jokes."
+    ],
+    "source": "Acting expression: ordinary",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "narrator-expr-dry-1wa02vb7b95y",
+    "character": "Narrator",
+    "text": "Sometimes, I even forget to be sad.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 0.96,
+    "synthSpeed": 0.922,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "Sometimes, I even forget to be sad."
+    ],
+    "source": "Acting expression: ordinary",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "narrator-expr-casual-1vtrwzohzvm20",
+    "character": "Narrator",
+    "text": "But then something ridiculous happens, something I know you’d find funny.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 0.96,
+    "synthSpeed": 0.96,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "But then something ridiculous happens, something I know you’d find funny."
+    ],
+    "source": "Acting expression: ordinary",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "narrator-expr-hesitant-12g2asngp0t1n",
+    "character": "Narrator",
+    "text": "And for a moment, I reach for my phone. And then I remember.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 0.96,
+    "synthSpeed": 0.835,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "And for a moment, I reach for my phone.",
+      "And then I remember."
+    ],
+    "source": "Acting expression: ordinary",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "narrator-expr-casual-1szrxch0qnb1k",
+    "character": "Narrator",
+    "text": "God… I miss you. I miss you in the most ordinary moments.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_isabella",
+    "speed": 0.96,
+    "synthSpeed": 0.96,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "God…",
+      "I miss you.",
+      "I miss you in the most ordinary moments."
+    ],
+    "source": "Acting expression: ordinary",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-casual-0kk26p6pvdkv",
+    "character": "A",
+    "text": "You’re going to miss your train.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "You’re going to miss your train."
+    ],
+    "source": "Acting expression: station",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-hesitant-0zlcltx88wr1a",
+    "character": "B",
+    "text": "I know. I just can’t seem to make myself leave.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 0.87,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I know.",
+      "I just can’t seem to make myself leave."
+    ],
+    "source": "Acting expression: station",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-hesitant-1albbn5g49r1a",
+    "character": "A",
+    "text": "Then don’t say goodbye. Say you’ll see me soon.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 0.87,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "Then don’t say goodbye.",
+      "Say you’ll see me soon."
+    ],
+    "source": "Acting expression: station",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-warm-0ss6broacvyh",
+    "character": "B",
+    "text": "I’ll see you soon.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 0.91,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "I’ll see you soon."
+    ],
+    "source": "Acting expression: station",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-quiet-0bc4pp343ixc",
+    "character": "A",
+    "text": "You’d better.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 0.9,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "You’d better."
+    ],
+    "source": "Acting expression: station",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-urgent-1gxh2q611ww10",
+    "character": "A",
+    "text": "You wrote all this and never sent it?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1.09,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "You wrote all this and never sent it?"
+    ],
+    "source": "Acting expression: letter",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-hesitant-1v05bb0s8ney",
+    "character": "B",
+    "text": "I couldn’t bring myself to send it.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 0.87,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I couldn’t bring myself to send it."
+    ],
+    "source": "Acting expression: letter",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-hesitant-1ttrpkehji81a",
+    "character": "A",
+    "text": "I spent months thinking I meant nothing to you.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 0.87,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I spent months thinking I meant nothing to you."
+    ],
+    "source": "Acting expression: letter",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-urgent-1drbpjgqcru1c",
+    "character": "B",
+    "text": "Nothing? You were the only thing that made sense.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 1.09,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "Nothing?",
+      "You were the only thing that made sense."
+    ],
+    "source": "Acting expression: letter",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-quiet-0ejsn06siikr",
+    "character": "A",
+    "text": "Then why didn’t you tell me?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 0.9,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "Then why didn’t you tell me?"
+    ],
+    "source": "Acting expression: letter",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-casual-15hlevkaari1k",
+    "character": "A",
+    "text": "I know you were there. What I don’t know is why you lied.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "I know you were there.",
+      "What I don’t know is why you lied."
+    ],
+    "source": "Acting expression: truth",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-urgent-1n53akgj896n",
+    "character": "B",
+    "text": "It’s not what you think.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 1.09,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "It’s not what you think."
+    ],
+    "source": "Acting expression: truth",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-urgent-1mnnhvp3j6nv",
+    "character": "A",
+    "text": "Then enlighten me. I’m all ears.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1.09,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "Then enlighten me.",
+      "I’m all ears."
+    ],
+    "source": "Acting expression: truth",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-quiet-05k1dwimrdkz",
+    "character": "B",
+    "text": "I was afraid you’d never forgive me.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 0.9,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I was afraid you’d never forgive me."
+    ],
+    "source": "Acting expression: truth",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-casual-1ennawld8vr1h",
+    "character": "A",
+    "text": "You could have trusted me. That was all I ever wanted.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "You could have trusted me.",
+      "That was all I ever wanted."
+    ],
+    "source": "Acting expression: truth",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-casual-1wj8bpi1x9cu",
+    "character": "A",
+    "text": "What on earth happened in here?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "What on earth happened in here?"
+    ],
+    "source": "Acting expression: tea",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-casual-13pmd4zxve1z",
+    "character": "B",
+    "text": "A minor incident involving a kettle.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 1,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "A minor incident involving a kettle."
+    ],
+    "source": "Acting expression: tea",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-dry-0d2t88tvhnn18",
+    "character": "A",
+    "text": "A minor incident? There’s tea on the ceiling.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 0.96,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "A minor incident?",
+      "There’s tea on the ceiling."
+    ],
+    "source": "Acting expression: tea",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-casual-0z6jkfhg9r315",
+    "character": "B",
+    "text": "In my defence, I was trying to be helpful.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 1,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "In my defence, I was trying to be helpful."
+    ],
+    "source": "Acting expression: tea",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-dry-1i3nskevr7k1k",
+    "character": "A",
+    "text": "How very reassuring. I’ll put that on the insurance form.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 0.96,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "How very reassuring.",
+      "I’ll put that on the insurance form."
+    ],
+    "source": "Acting expression: tea",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-casual-1kjd4tf169l1p",
+    "character": "A",
+    "text": "Do you ever wonder what would happen if we stopped pretending?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "Do you ever wonder what would happen if we stopped pretending?"
+    ],
+    "source": "Acting expression: almost",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-dry-17wkvynvd4po",
+    "character": "B",
+    "text": "Pretending what, exactly?",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 0.96,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "Pretending what, exactly?"
+    ],
+    "source": "Acting expression: almost",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-casual-163qgqkl8wys",
+    "character": "A",
+    "text": "That this is just friendship.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "That this is just friendship."
+    ],
+    "source": "Acting expression: almost",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "b-expr-hesitant-1ja71zgo23614",
+    "character": "B",
+    "text": "I was beginning to think you’d never ask.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 1,
+    "synthSpeed": 0.87,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "I was beginning to think you’d never ask."
+    ],
+    "source": "Acting expression: almost",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "a-expr-urgent-1aic1lhsvarc",
+    "character": "A",
+    "text": "Wait… really?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 1,
+    "synthSpeed": 1.09,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "Wait…",
+      "really?"
+    ],
+    "source": "Acting expression: almost",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "draco-expr-dry-1xp9rm4rsya1a",
+    "character": "Draco",
+    "text": "You’re actually on time, Windsor. How alarming.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 0.902,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "You’re actually on time, Windsor.",
+      "How alarming."
+    ],
+    "source": "Acting expression: silver-manor",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-dry-150dmbz826x1e",
+    "character": "Chloe",
+    "text": "Try not to look so disappointed. Is that Earl Grey?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.941,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "Try not to look so disappointed.",
+      "Is that Earl Grey?"
+    ],
+    "source": "Acting expression: silver-manor",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "draco-expr-casual-1r3ete8xob61v",
+    "character": "Draco",
+    "text": "Proper loose-leaf — not whatever burnt leaf they serve down in town.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 0.94,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "Proper loose-leaf —",
+      "not whatever burnt leaf they serve down in town."
+    ],
+    "source": "Acting expression: silver-manor",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "draco-expr-quiet-1rfidrxoko32i",
+    "character": "Draco",
+    "text": "If you’re going to keep staring at my star chart, you might as well name the constellation.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_george",
+    "speed": 0.94,
+    "synthSpeed": 0.846,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "If you’re going to keep staring at my star chart, you might as well name the constellation."
+    ],
+    "source": "Acting expression: silver-manor",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "freddy-expr-casual-0po4hd91asn1n",
+    "character": "Freddy",
+    "text": "Right, before you say anything — yes, I know how this looks.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_lewis",
+    "speed": 1.08,
+    "synthSpeed": 1.08,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "Right, before you say anything —",
+      "yes, I know how this looks."
+    ],
+    "source": "Acting expression: beautiful-disaster",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-dry-1wzt732he2c1p",
+    "character": "Chloe",
+    "text": "Freddy, why are there seven overdue invoices in a biscuit tin?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.941,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "Freddy, why are there seven overdue invoices in a biscuit tin?"
+    ],
+    "source": "Acting expression: beautiful-disaster",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "freddy-expr-dry-0flykeaqwak1s",
+    "character": "Freddy",
+    "text": "Those aren’t unpaid bills; they’re spirited ongoing negotiations.",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_lewis",
+    "speed": 1.08,
+    "synthSpeed": 1.037,
+    "expression": "dry",
+    "pauseMs": 290,
+    "segments": [
+      "Those aren’t unpaid bills; they’re spirited ongoing negotiations."
+    ],
+    "source": "Acting expression: beautiful-disaster",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "freddy-expr-quiet-10tfq0q6aw424",
+    "character": "Freddy",
+    "text": "Listen, Eddie doesn’t need to know about the third jukebox just yet, does he?",
+    "accent": "en-GB",
+    "gender": "m",
+    "voice": "bm_lewis",
+    "speed": 1.08,
+    "synthSpeed": 0.972,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "Listen, Eddie doesn’t need to know about the third jukebox just yet, does he?"
+    ],
+    "source": "Acting expression: beautiful-disaster",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "susie-expr-casual-1ldco7awgus13",
+    "character": "Susie",
+    "text": "Let’s skip the polite warm-up, shall we?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_alice",
+    "speed": 0.97,
+    "synthSpeed": 0.97,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "Let’s skip the polite warm-up, shall we?"
+    ],
+    "source": "Acting expression: glass-negotiation",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "susie-expr-urgent-0lwtewoy2me1e",
+    "character": "Susie",
+    "text": "We both know clause four is deliberately ambiguous.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_alice",
+    "speed": 0.97,
+    "synthSpeed": 1.057,
+    "expression": "urgent",
+    "pauseMs": 120,
+    "segments": [
+      "We both know clause four is deliberately ambiguous."
+    ],
+    "source": "Acting expression: glass-negotiation",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-casual-02d2os1u61v1x",
+    "character": "Chloe",
+    "text": "Then we ask them to disclose every liability in writing before Friday.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.98,
+    "expression": "casual",
+    "pauseMs": 170,
+    "segments": [
+      "Then we ask them to disclose every liability in writing before Friday."
+    ],
+    "source": "Acting expression: glass-negotiation",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "susie-expr-warm-1efjw8dj2xf1y",
+    "character": "Susie",
+    "text": "Precisely. Never sign a clause you can’t explain in one plain sentence.",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_alice",
+    "speed": 0.97,
+    "synthSpeed": 0.883,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "Precisely.",
+      "Never sign a clause you can’t explain in one plain sentence."
+    ],
+    "source": "Acting expression: glass-negotiation",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "luke-expr-quiet-0mzqo3jnvyl21",
+    "character": "Luke",
+    "text": "I used to think a map was only good for figuring out how to leave a place.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 0.846,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "I used to think a map was only good for figuring out how to leave a place."
+    ],
+    "source": "Acting expression: travellers-rest",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "chloe-expr-quiet-1gm6158hv1mg",
+    "character": "Chloe",
+    "text": "And what changed?",
+    "accent": "en-GB",
+    "gender": "f",
+    "voice": "bf_emma",
+    "speed": 0.98,
+    "synthSpeed": 0.882,
+    "expression": "quiet",
+    "pauseMs": 360,
+    "segments": [
+      "And what changed?"
+    ],
+    "source": "Acting expression: travellers-rest",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "luke-expr-hesitant-0rli1t8ylq62t",
+    "character": "Luke",
+    "text": "Half the pins on this wall aren’t routes anymore — they’re reminders of who made it worth coming back.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 0.818,
+    "expression": "hesitant",
+    "pauseMs": 480,
+    "segments": [
+      "Half the pins on this wall aren’t routes anymore —",
+      "they’re reminders of who made it worth coming back."
+    ],
+    "source": "Acting expression: travellers-rest",
+    "batch": "expression-scenes"
+  },
+  {
+    "id": "luke-expr-warm-1ogssti3ees1l",
+    "character": "Luke",
+    "text": "Stay as long as you want tonight; the kettle’s still warm.",
+    "accent": "en-US",
+    "gender": "m",
+    "voice": "am_michael",
+    "speed": 0.94,
+    "synthSpeed": 0.855,
+    "expression": "warm",
+    "pauseMs": 340,
+    "segments": [
+      "Stay as long as you want tonight; the kettle’s still warm."
+    ],
+    "source": "Acting expression: travellers-rest",
+    "batch": "expression-scenes"
+  }
+]
