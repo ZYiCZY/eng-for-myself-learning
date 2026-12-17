@@ -1,0 +1,64 @@
+import {chromium,webkit,firefox} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const engine=process.env.ECU_ENGINE||'chromium';
+const browser=await {chromium,webkit,firefox}[engine].launch({headless:true});
+const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
+const sizes=[[320,568],[390,844],[412,915],[768,1024],[1024,768],[844,390],[1440,900]];
+const routes=['home','learn','reading','exams','overview','cinema','mystery','press','novels','threads','research','unknown','universe','studio','acting','game','missions','vocab','grammar','exam','toeic','listening','recall','british','ielts','toefl','review','analytics','data'];
+const dir='ecu-responsive-diagnostics/'+engine;
+await mkdir(dir,{recursive:true});
+const results=[],failures=[];
+async function audit(page,label,width,height){
+ const metrics=await page.evaluate(()=>{
+  const app=document.querySelector('#app'),root=document.documentElement;
+  const visible=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+  const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
+  const phone=document.querySelector('.iphone16-screen'),bar=phone?.querySelector('.ip-ig-bottom'),buttons=bar?[...bar.querySelectorAll('button')].filter(visible).map(box):[];
+  const critical=[...document.querySelectorAll('#app .kn-post,#app .kn-card,#app .reader-page,#app .reader-top,#app .reader-bottom,#app .mystery-workspace,#app .iphone16-stage,#app .iphone16-screen,#app .original-evidence-wall,#app .astral-elevator')].filter(visible).map(e=>({className:e.className,...box(e)}));
+  return {viewport:root.clientWidth,scrollWidth:root.scrollWidth,app:app?box(app):null,appScroll:app?.scrollWidth,appClient:app?.clientWidth,broken:app?.innerText.includes('這個頁面暫時無法載入'),critical,phone:phone&&box(phone),bar:bar&&box(bar),buttons};
+ });
+ const issues=[];
+ if(metrics.broken||!metrics.app)issues.push('page failed to render');
+ if(metrics.scrollWidth>metrics.viewport+2)issues.push('document horizontal overflow');
+ if(metrics.appScroll>metrics.appClient+3)issues.push('app horizontal overflow');
+ for(const r of metrics.critical)if(r.width>0&&(r.left< -2||r.right>metrics.viewport+2))issues.push('clipped container: '+r.className);
+ if(metrics.bar&&metrics.phone){
+  if(metrics.buttons.length!==5)issues.push('Instagram navigation missing buttons');
+  for(const b of metrics.buttons)if(b.left<metrics.phone.left-1||b.right>metrics.phone.right+1||b.top<metrics.phone.top-1||b.bottom>metrics.phone.bottom+1)issues.push('Instagram navigation clipped');
+ }
+ results.push({label,width,height,issues,metrics});
+ if(issues.length){failures.push({label,width,height,issues});await page.screenshot({path:dir+'/'+width+'x'+height+'-'+label.replace(/[^a-z0-9-]/gi,'_')+'.png',fullPage:true,timeout:8000}).catch(()=>{});}
+}
+async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('#app .footer-note').waitFor({state:'attached'});await page.waitForTimeout(150);}
+try{
+ for(const [width,height] of sizes){
+  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<=1024});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  try{
+   // Every main route on narrow phone, tablet and desktop; remaining widths focus on complex layouts.
+   const selected=[320,768,1440].includes(width)?routes:['home','reading','threads','research','novels','mystery','universe','toeic','ielts','data'];
+   for(const route of selected){
+    try{await goto(page,route);await audit(page,route,width,height);}catch(e){failures.push({label:route,width,height,issues:[e.message]});}
+   }
+   await goto(page,'home');
+   await page.locator('.em-profile [data-island-mode="phone"]').click();
+   await page.locator('.iphone16-screen').waitFor();
+   await audit(page,'phone-home',width,height);
+   await page.locator('.iphone16-screen [data-phone-app="ig"]').first().click();
+   await page.locator('.ip-ig-bottom').waitFor();
+   await audit(page,'phone-instagram',width,height);
+   const expand=page.locator('[data-phone-expand="1"]');
+   if(!await page.locator('.phone-fullscreen').count())await expand.click();
+   await audit(page,'phone-instagram-fullscreen',width,height);
+   if(errors.length)failures.push({width,height,issues:errors});
+  }catch(e){failures.push({width,height,issues:[e.message]});await page.screenshot({path:dir+'/'+width+'x'+height+'-error.png',fullPage:true}).catch(()=>{});}
+  finally{await context.close();}
+ }
+}finally{
+ await writeFile(dir+'/report.json',JSON.stringify({engine,results,failures},null,2));
+ await browser.close();
+}
+console.log(JSON.stringify({engine,checks:results.length,failures},null,2));
+assert.equal(failures.length,0,'Responsive audit has failures; see diagnostics.');
