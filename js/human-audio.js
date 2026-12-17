@@ -3,7 +3,7 @@ import {NEURAL_SCENES,NEURAL_WORD_SLUGS,NEURAL_WORD_BASE} from './neural-audio-c
 import {NEURAL_LINES,NEURAL_LINE_BASE} from './neural-lines-catalog.js?v=20261215-audio1';
 import {lineKey} from './voice-key.js?v=20261215-audio1';
 import {duckMusic} from './music-player.js?v=20261217-voice2';
-import {CHARACTER_AUDIO} from './character-voice-catalog.js?v=20261217-voice4';
+import {CHARACTER_AUDIO} from './character-voice-catalog.js?v=20261217-voice5';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x??'').normalize('NFC').trim().replace(/[‘’]/g,"'").replace(/\s+/g,' ').replace(/[.?!]+$/,'').toLowerCase();
 const stripTags=x=>String(x??'').replace(/(?:^|\s)#[A-Za-z0-9_]+/g,' ').trim();
@@ -108,25 +108,200 @@ export function matchNeuralAudio(text,{accent='en-GB',kind=''}={}){
 // Character voices are explicit; never infer a person's gender from the spoken sentence.
 // Voice names identify AI presets, not the actors' real voices.
 const CAST_VOICE = Object.freeze({
- Chloe:['en-GB','f','Emma'],Cleo:['en-GB','f','Emma'],
- Draco:['en-GB','m','George'],Harry:['en-GB','m','Lewis'],Ron:['en-GB','m','Lewis'],
- Hermione:['en-GB','f','Emma'],Ginny:['en-GB','f','Isabella'],Pansy:['en-GB','f','Isabella'],
- Fred:['en-GB','m','Lewis'],George:['en-GB','m','Lewis'],Theodore:['en-GB','m','George'],
- Cassian:['en-GB','m','George'],Adrian:['en-GB','m','George'],Eddie:['en-GB','m','George'],
- Freddy:['en-GB','m','Lewis'],Susie:['en-GB','f','Emma'],
- Percy:['en-US','m','Michael'],Luke:['en-US','m','Michael'],Lucian:['en-US','m','Michael'],
- Jason:['en-US','m','Michael'],Annabeth:['en-US','f','Heart'],Clarisse:['en-US','f','Bella'],
- Thalia:['en-US','f','Bella'],A:['en-GB','f','Emma'],B:['en-GB','m','George'],Narrator:['en-GB','f','Isabella']
+ "Chloe": [
+  "en-GB",
+  "f",
+  "bf_emma",
+  0.98
+ ],
+ "Draco": [
+  "en-GB",
+  "m",
+  "bm_george",
+  0.94
+ ],
+ "Harry": [
+  "en-GB",
+  "m",
+  "bm_fable",
+  1.02
+ ],
+ "Ron": [
+  "en-GB",
+  "m",
+  "bm_lewis,bm_fable",
+  1.04
+ ],
+ "Hermione": [
+  "en-GB",
+  "f",
+  "bf_isabella",
+  1.01
+ ],
+ "Ginny": [
+  "en-GB",
+  "f",
+  "bf_emma,bf_lily",
+  1.04
+ ],
+ "Pansy": [
+  "en-GB",
+  "f",
+  "bf_lily",
+  0.99
+ ],
+ "Fred": [
+  "en-GB",
+  "m",
+  "bm_lewis,bm_fable,bm_fable",
+  1.09
+ ],
+ "George": [
+  "en-GB",
+  "m",
+  "bm_lewis,bm_fable,bm_lewis",
+  1.04
+ ],
+ "Theodore": [
+  "en-GB",
+  "m",
+  "bm_george,bm_daniel",
+  0.93
+ ],
+ "Cassian": [
+  "en-GB",
+  "m",
+  "bm_george,bm_fable",
+  0.98
+ ],
+ "Adrian": [
+  "en-GB",
+  "m",
+  "bm_daniel,bm_fable",
+  0.96
+ ],
+ "Eddie": [
+  "en-GB",
+  "m",
+  "bm_daniel",
+  0.95
+ ],
+ "Freddy": [
+  "en-GB",
+  "m",
+  "bm_lewis",
+  1.08
+ ],
+ "Susie": [
+  "en-GB",
+  "f",
+  "bf_alice",
+  0.97
+ ],
+ "Percy": [
+  "en-US",
+  "m",
+  "am_puck",
+  1.06
+ ],
+ "Luke": [
+  "en-US",
+  "m",
+  "am_michael",
+  0.94
+ ],
+ "Lucian": [
+  "en-US",
+  "m",
+  "am_fenrir",
+  0.92
+ ],
+ "Jason": [
+  "en-US",
+  "m",
+  "am_liam",
+  1
+ ],
+ "Annabeth": [
+  "en-US",
+  "f",
+  "af_heart",
+  1.02
+ ],
+ "Clarisse": [
+  "en-US",
+  "f",
+  "af_bella",
+  1.04
+ ],
+ "Thalia": [
+  "en-US",
+  "f",
+  "af_kore",
+  1.01
+ ],
+ "Riven": [
+  "en-GB",
+  "m",
+  "bm_george,bm_lewis",
+  0.95
+ ],
+ "Rowan": [
+  "en-GB",
+  "m",
+  "bm_daniel,bm_lewis",
+  0.94
+ ],
+ "Vale": [
+  "en-GB",
+  "m",
+  "bm_george,bm_daniel,bm_daniel",
+  0.92
+ ],
+ "Moss": [
+  "en-GB",
+  "f",
+  "bf_alice,bf_emma",
+  0.98
+ ],
+ "A": [
+  "en-GB",
+  "f",
+  "bf_emma",
+  1
+ ],
+ "B": [
+  "en-GB",
+  "m",
+  "bm_george",
+  1
+ ],
+ "Narrator": [
+  "en-GB",
+  "f",
+  "bf_isabella",
+  0.96
+ ],
+ "Cleo": [
+  "en-GB",
+  "f",
+  "bf_emma",
+  0.98
+ ]
 });
-export function characterVoice(name){const p=Object.hasOwn(CAST_VOICE,name)?CAST_VOICE[name]:null;return p?{accent:p[0],gender:p[1],preset:p[2]}:null;}
-const sceneGender=s=>/\b(George|Lewis|Michael|Andrew)\b/i.test(s||'')?'m':/\b(Emma|Isabella|Heart|Bella|Sonia)\b/i.test(s||'')?'f':'';
+const CAST_SAMPLE="I thought you might like to hear a little more about what happened this morning. Shall we talk about it over coffee?";
+export function characterVoice(name){const p=Object.hasOwn(CAST_VOICE,name)?CAST_VOICE[name]:null;return p?{accent:p[0],gender:p[1],voice:p[2],speed:p[3],character:name==='Cleo'?'Chloe':name}:null;}
 function castScene(text,character){
  const p=characterVoice(character);if(!p)return null;
  const k=norm(text),kt=norm(stripTags(text));
- const candidates=[...CHARACTER_AUDIO,...NEURAL_SCENES].filter(x=>x.accent===p.accent&&sceneGender(x.speaker)===p.gender&&[k,kt].includes(norm(x.text)));
- return candidates.find(x=>x.speaker.includes('· '+p.preset+' ('))||candidates[0]||null;
+ const exact=x=>[k,kt].includes(norm(x.text));
+ const generated=CHARACTER_AUDIO.find(x=>x.character===p.character&&x.voice===p.voice&&x.speed===p.speed&&x.accent===p.accent&&exact(x));
+ if(generated)return generated;
+ // During rollout, a stock recording may be reused only for an identical voice preset.
+ if(p.voice.includes(','))return null;
+ const preset=p.voice.split('_')[1];
+ return NEURAL_SCENES.find(x=>x.accent===p.accent&&x.speaker.toLowerCase().includes('· '+preset+' (')&&exact(x))||null;
 }
-
 function creditPlayback(){if(creditStart){const cb=creditStart;creditStart=null;try{cb();}catch(err){notify('音訊已播放，但學習紀錄更新失敗。');}}}
 function notify(s){if($('humanAudioStatus'))$('humanAudioStatus').textContent=s;report(s)}
 function init(){
@@ -270,7 +445,7 @@ function speakBrowserFallback(text,{accent='en-GB',rate=1,onStarted=null,gender=
 export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=1,sense='',pos='',kind='',hidden=false,onStarted=null,character=''}={}){
  const preferred=(forceAccent&&modes.includes(accent))?accent:getAccent();
  lastRequest={text:String(text||''),hidden,character};
- if(character){const p=characterVoice(character);if(!p)return {ok:false,error:'此角色尚未設定專屬聲線：'+character+'。'};const item=castScene(text,character);if(item){const quick=await playQuickMP3(item,{rate,onStarted});if(quick)return quick;creditStart=onStarted;return setQueue([item],{rate,hidden});}return speakBrowserFallback(text,{accent:p.accent,gender:p.gender,rate,onStarted});}
+ if(character){const p=characterVoice(character);if(!p)return {ok:false,error:'此角色尚未設定專屬聲線：'+character+'。'};const item=castScene(text,character);if(item){const quick=await playQuickMP3(item,{rate,onStarted});if(quick)return quick;creditStart=onStarted;return setQueue([item],{rate,hidden});}report('此角色專屬音檔尚未完成；這次使用同口音、同性別的裝置備援，音色可能不同。');return speakBrowserFallback(text,{accent:p.accent,gender:p.gender,rate,onStarted});}
  // Tier 1: Real Human Recordings (79 Wikimedia Commons + user-imported)
  const humanRes=matchAudio(text,{accent:preferred,rate,sense,pos,kind});
  if(humanRes.items.length){
@@ -338,6 +513,7 @@ export function renderHumanLibrary(words=[]){
  return renderActingLabSection()
   +'<section class="card"><h1>語音中心（'+c.total+' 檔真人原聲 ＋ '+c.neuralTotal+' 檔英美神經語音）</h1><p>本網站採<strong>誠實分層語音引擎</strong>：① 優先播放 <strong>'+c.total+' 檔 Wikimedia Commons 合法真人原聲</strong>（🇬🇧 英式 <strong>'+c.gb+' 檔</strong>、🇺🇸 美式 <strong>'+c.us+' 檔</strong>；個人匯入 '+c.local+' 檔）；② 其次播放免費離線預錄的 <strong>'+c.neuralTotal+' 檔 AI 神經語音（非真人）</strong>，包含 <strong>Kokoro-82M</strong> '+c.neuralScenes+' 檔聽寫／盲聽／TOEFL／IELTS／劇場配音，以及 <strong>Edge Neural</strong> '+c.neuralWords+' 個核心詞彙英美雙口音 MP3；③ 其餘新匯入小說生字或任意英文句子自動銜接瀏覽器即時語音，全站不漏音。</p><label>全站預設口音 <select id="humanAccent" class="field">'+accentOptions()+'</select></label><div class="row mt-sm">'+btn('data-human-playlist="all"','▶ 真人原聲連播')+btn('data-human-playlist="compare"','🇬🇧🇺🇸 英美交替對比')+btn('data-human-import','＋匯入私人真人音檔')+'</div>'
   +(nw?'<div class="skill-document mt-md"><div class="row between"><div><div class="eyebrow">REAL RP HUMAN AUDIO · 36 SEC</div><h2 style="margin:0">The North Wind and the Sun · 英式真人原聲逐字稿</h2></div><span class="tag ok">🎙 真人 RP 錄音</span></div><blockquote class="acting-transcript-box mt-sm">'+esc(nw.transcript)+'</blockquote><p class="small muted">'+esc(nw.transcriptNote||'')+'</p><div class="row mt-sm">'+btn('data-human-id="northwind-gb"','▶ 播放真人原聲','primary')+btn('data-act="openPronunciation" data-acting-id="acting-northwind"','🎙 照稿跟讀與匯出 AI 評分','primary')+btn('data-human-lesson="northwind"','盲聽理解小測驗')+'</div></div>':'')
+  +'<section class="card mt-md"><h2>角色聲線試聽 · Character Voice Studio</h2><p class="small muted">同一句英文比較每位角色的專屬 AI 音色。未完成的音檔不顯示為已就緒；逐批上線後可直接試聽。</p><div class="hub-grid">'+Object.keys(CAST_VOICE).filter(n=>!['Cleo','A','B','Narrator'].includes(n)).map(n=>{const p=characterVoice(n),ready=!!CHARACTER_AUDIO.find(x=>x.character===n&&x.voice===p.voice&&x.speed===p.speed&&norm(x.text)===norm(CAST_SAMPLE));return '<article class="card"><strong>'+esc(n)+'</strong><p class="small muted">'+esc(p.accent+' · '+(p.gender==='m'?'男聲':'女聲')+' · '+p.voice.replaceAll(',',' + '))+'</p><button class="btn sm" data-speak="'+esc(CAST_SAMPLE)+'" data-speak-character="'+esc(n)+'" '+(ready?'':'disabled')+'>'+ (ready?'▶ 試聽專屬聲線':'音檔待生成')+'</button></article>'}).join('')+'</div></section>'
   +'<details class="mt-md"><summary>展開全部 '+c.total+' 檔公開真人錄音清單（每條皆可播放或直接跟讀錄音）</summary>'+rows+'</details><h2>私人音檔（僅本機）</h2>'+(local.length?local.map(x=>'<article class="human-row"><div><strong>'+esc(x.text)+'</strong><small>'+esc(x.accent+' · '+x.speaker+' · '+x.license+' · '+x.status)+'</small></div>'+btn('data-human-id="'+x.id+'"','播放','sm')+btn('data-human-export="'+x.id+'"','匯出','sm')+btn('data-human-delete="'+x.id+'"','刪除','sm')+'</article>').join(''):'<p class="small muted">尚未匯入私人音檔。</p>')+'<p class="small mt-sm"><a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">Cambridge Dictionary 站外發音查詢 ↗</a> · <a href="./audio-test.html" target="_blank" rel="noopener">播放器測試頁 ↗</a></p></section>';
 }
 let lessonActive=false,lessonPlayed=false,lessonAnswers={},openShadowCb=null;

@@ -16,7 +16,7 @@ concurrency:
 jobs:
   synthesize:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,20 +28,24 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y espeak-ng ffmpeg
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
-          python -m pip install kokoro==0.9.4 soundfile
-      - name: Generate and validate MP3 files
-        run: python scripts/generate-character-voices.py
-      - name: Commit validated assets only
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install kokoro==0.9.4 misaki==0.9.4 spacy==3.8.7 soundfile 'numpy<2.3'
+          python -m pip uninstall -y spacy-curated-transformers curated-transformers || true
+          python -m spacy download en_core_web_sm
+          python -c "import torch, spacy; assert hasattr(torch.jit, 'script'); spacy.load('en_core_web_sm'); print(torch.__version__)"
+      - name: Generate and publish validated batches
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/neural-audio/characters js/character-voice-catalog.js
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Add validated character-specific Kokoro voice recordings'
-          git push origin HEAD:main
-      - name: Request Pages rebuild after token-authenticated push
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST repos/${{ github.repository }}/pages/builds
+          for batch in preview phone acting social npc; do
+            python scripts/generate-character-voices.py "$batch"
+            git add assets/neural-audio/characters js/character-voice-catalog.js
+            if ! git diff --cached --quiet; then
+              git commit -m "Add validated character voice batch: $batch"
+              git pull --rebase origin main
+              git push origin HEAD:main
+              gh api --method POST repos/${{ github.repository }}/pages/builds || true
+            fi
+          done
