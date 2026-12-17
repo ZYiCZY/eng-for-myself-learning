@@ -16,7 +16,8 @@
       "engine": "omni",
       "label": "B · 輕盈活潑",
       "instruct": "female, young adult, high pitch, british accent",
-      "seed": 243
+      "seed": 243,
+      "rejected": true
     },
     {
       "id": "chloe-qwen-c",
@@ -64,7 +65,35 @@
       "engine": "omni",
       "label": "B2 · 原 B 聲線重新試音",
       "instruct": "female, young adult, high pitch, british accent",
-      "seed": 829
+      "seed": 829,
+      "rejected": true
+    },
+    {
+      "id": "chloe-a-pitch-05",
+      "character": "Chloe",
+      "engine": "pitch",
+      "label": "A1 · 微升半個半音",
+      "semitones": 0.5,
+      "source": "chloe-omni-a",
+      "instruct": "Original A recording, formant-preserving pitch shift; no resynthesis."
+    },
+    {
+      "id": "chloe-a-pitch-10",
+      "character": "Chloe",
+      "engine": "pitch",
+      "label": "A2 · 微升一個半音",
+      "semitones": 1,
+      "source": "chloe-omni-a",
+      "instruct": "Original A recording, formant-preserving pitch shift; no resynthesis."
+    },
+    {
+      "id": "chloe-a-pitch-15",
+      "character": "Chloe",
+      "engine": "pitch",
+      "label": "A3 · 微升一個半音半",
+      "semitones": 1.5,
+      "source": "chloe-omni-a",
+      "instruct": "Original A recording, formant-preserving pitch shift; no resynthesis."
     }
   ],
   "accepted": [
@@ -103,11 +132,15 @@
   ],
   "feedback": {
     "Chloe": {
-      "A": "音色喜歡",
-      "B": "使用者回報無聲，待音量診斷",
+      "A": "最接近目標，音高稍高一點",
+      "B": "只有雜音，淘汰",
       "C": "音色喜歡",
       "D": "語氣喜歡",
-      "target": "A/C 音色特質 + D 自然語氣；非跨模型音色權重混合"
+      "target": "固定 A 原音作為基準；微升音高、保留節奏及共振峰",
+      "B2": "高音路線不再採用",
+      "E": "普通",
+      "F": "普通",
+      "G": "比 A 低，不採用"
     }
   }
 }

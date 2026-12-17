@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - 'assets/voice-casting/requests.json'
       - 'scripts/generate-casting-samples.py'
       - '.github/workflows/voice-casting-free.yml'
 permissions:
