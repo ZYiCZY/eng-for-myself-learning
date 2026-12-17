@@ -1,0 +1,28 @@
+[
+  {
+    "id": "chloe-omni-a",
+    "character": "Chloe",
+    "engine": "omni",
+    "label": "A · 清亮自然",
+    "instruct": "female, young adult, moderate pitch, british accent",
+    "seed": 187,
+    "model": "k2-fsa/OmniVoice",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 8.52,
+    "sha256": "7dffe5a5060a7b05592f70a0f967920d5ca6a078a6d5b160a2407cb908612581",
+    "url": "./assets/voice-casting/omni/chloe-omni-a.mp3"
+  },
+  {
+    "id": "chloe-omni-b",
+    "character": "Chloe",
+    "engine": "omni",
+    "label": "B · 輕盈活潑",
+    "instruct": "female, young adult, high pitch, british accent",
+    "seed": 243,
+    "model": "k2-fsa/OmniVoice",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 8.52,
+    "sha256": "16bde9ee7d174979a32b9575b4567165ec17544043b0b697a54d403ea9c1724f",
+    "url": "./assets/voice-casting/omni/chloe-omni-b.mp3"
+  }
+]
