@@ -125,3 +125,23 @@ body.em-home .main-content{padding-bottom:calc(84px + env(safe-area-inset-bottom
  #app .iphone16-screen .ip-mail-row,#app .iphone16-screen .ip-notice-main{min-height:44px}
  #app .iphone16-screen .ip-story-text{font-size:clamp(14px,4.6vw,20px);overflow-wrap:anywhere}
 }
+
+/* V8.9.5 — preserve the full composition in feed and memory photos.
+   Profile and album thumbnails intentionally remain square previews. */
+#app .iphone16-screen .ip-picture.ip-ig-photo>img{object-fit:contain;background:var(--surface-alt)}
+#app .iphone16-screen .ip-picture.ip-ig-photo{background:var(--surface-alt)}
+#app .iphone16-screen :is(.ip-profile-photo,.ip-album-photo)>img{object-fit:cover}
+html:not([data-theme=dark]) #app .iphone16-screen:is(.ip-theme-ig,.ip-theme-threads,.ip-theme-x,.ip-theme-messages,.ip-theme-photos,.ip-theme-camera,.ip-theme-settings,.ip-theme-notifications){
+ --muted:#606068;
+ --brand:#145eae;
+}
+html[data-theme=dark] #app .iphone16-screen:is(.ip-theme-ig,.ip-theme-threads,.ip-theme-x,.ip-theme-messages,.ip-theme-photos,.ip-theme-camera,.ip-theme-settings,.ip-theme-notifications){
+ --muted:#b0b0b8;
+ --brand:#8dbdff;
+}
+#app .iphone16-screen .ip-free-compose button{color:var(--brand)}
+@media(prefers-reduced-motion:reduce){
+ #app .iphone16-screen .ip-app-icon,#app .iphone16-screen .iphone16-homebar,
+ #app .cast-portrait[data-character]{transition:none}
+ #app .iphone16-screen .ip-app-tile:hover .ip-app-icon,#app .iphone16-screen .iphone16-homebar:hover{transform:none}
+}

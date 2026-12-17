@@ -37,6 +37,19 @@ async function audit(page,label,width,height){
  results.push({label,width,height,issues,metrics});
  if(issues.length){failures.push({label,width,height,issues,overflowNodes:metrics.overflowNodes});await page.screenshot({path:dir+'/'+width+'x'+height+'-'+label.replace(/[^a-z0-9-]/gi,'_')+'.png',fullPage:true,timeout:8000}).catch(()=>{});}
 }
+async function auditPhonePalette(page,theme){
+ const colors=await page.locator('.iphone16-screen').evaluate(el=>{
+  const style=getComputedStyle(el),keys=['--ink','--muted','--surface','--surface-alt','--brand'];
+  return Object.fromEntries(keys.map(k=>[k,style.getPropertyValue(k).trim()]));
+ });
+ const lum=h=>{
+  assert.match(h,/^#[0-9a-f]{6}$/i);
+  const x=h.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  return x[0]*.2126+x[1]*.7152+x[2]*.0722;
+ };
+ const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ for(const fg of ['--ink','--muted','--brand'])for(const bg of ['--surface','--surface-alt'])assert(ratio(colors[fg],colors[bg])>=4.5,theme+' '+fg+' on '+bg+' has insufficient contrast');
+}
 async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('#app .footer-note').waitFor({state:'attached'});await page.waitForTimeout(150);}
 try{
  for(const [width,height] of sizes){
@@ -86,6 +99,22 @@ try{
    await page.locator('.iphone16-screen [data-phone-app="ig"]').first().click();
    await page.locator('.ip-ig-bottom').waitFor();
    await audit(page,'phone-instagram',width,height);
+   await auditPhonePalette(page,'dark');
+   const fullPhoto=page.locator('.ip-picture.ip-ig-photo > img').first();
+   await fullPhoto.waitFor({state:'attached'});
+   assert.equal(await fullPhoto.evaluate(img=>getComputedStyle(img).objectFit),'contain');
+   // Test a real first-load failure with cache disabled by routing. Restore the normal feed afterwards.
+   if(width===320){
+    await page.route('**/assets/social/*.png*',route=>route.abort());
+    try{
+     await page.locator('.ip-ig-bottom [data-phone-sub="feed"]').click();
+     const picture=page.locator('.ip-ig-post .ip-picture.ip-ig-photo img[src*="assets/social/"]').first();
+     await picture.scrollIntoViewIfNeeded();
+     await page.waitForFunction(()=>Array.from(document.querySelectorAll('.ip-ig-post img[data-asset-fallback="true"]')).some(img=>img.complete&&img.naturalWidth>0&&img.getAttribute('src')?.includes('.svg')));
+     await audit(page,'phone-social-image-fallback',width,height);
+    }finally{await page.unroute('**/assets/social/*.png*');}
+    await page.locator('.ip-ig-bottom [data-phone-sub="feed"]').click();
+   }
    await page.screenshot({path:dir+'/'+width+'x'+height+'-instagram.png',timeout:8000}).catch(()=>{});
    const expand=page.locator('[data-phone-expand="1"]');
    if(!await page.locator('.phone-fullscreen').count())await expand.click();
@@ -115,6 +144,13 @@ try{
    if(await page.locator('.phone-fullscreen').count())await page.locator('[data-phone-expand="1"]').click();
    assert.equal(await page.locator('.phone-fullscreen').count(),0);
    await audit(page,'phone-exit-fullscreen',width,height);
+   await page.locator('.iphone16-homebar').click();
+   await page.locator('.ip-dock [data-phone-app="ig"]').click();
+   await page.locator('[data-toggle-theme]:visible').first().click();
+   await page.waitForFunction(()=>document.documentElement.dataset.theme!=='dark');
+   await page.locator('.iphone16-screen.ip-theme-ig').waitFor();
+   await auditPhonePalette(page,'light');
+   await audit(page,'phone-instagram-light',width,height);
    if(errors.length)failures.push({width,height,issues:errors});
   }catch(e){failures.push({width,height,issues:[e.message]});await page.screenshot({path:dir+'/'+width+'x'+height+'-error.png',fullPage:true}).catch(()=>{});}
   finally{await context.close();}
