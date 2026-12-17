@@ -93,6 +93,26 @@ try{
    await page.locator('.ip-ig-bottom button').last().click();
    await audit(page,'phone-instagram-profile',width,height);
    await page.screenshot({path:dir+'/'+width+'x'+height+'-instagram-fullscreen.png',timeout:8000}).catch(()=>{});
+   // The home indicator is a real control; exercise the other apps from the home grid.
+   for(const app of ['messages','gmail','threads','x','photos','settings','notifications','camera','maps','phone','netflix','youtube','music']){
+    await page.locator('.iphone16-homebar').click();
+    await page.locator('.ip-homescreen').waitFor();
+    const tile=page.locator('.ip-app-grid [data-phone-app="'+app+'"]');
+    await tile.click();
+    await page.locator('.iphone16-screen.ip-theme-'+app).waitFor();
+    await audit(page,'phone-'+app,width,height);
+    if(app==='gmail'){
+     const mail=page.locator('.ip-mail-row').first();await mail.click();
+     await page.locator('.ip-mail-body').waitFor();await audit(page,'phone-gmail-open-mail',width,height);
+    }
+    if(app==='messages'){
+     await page.locator('.iphone16-screen [data-island-chat="contacts"]').first().click();
+     await audit(page,'phone-messages-contacts',width,height);
+    }
+   }
+   if(await page.locator('.phone-fullscreen').count())await page.locator('[data-phone-expand="1"]').click();
+   assert.equal(await page.locator('.phone-fullscreen').count(),0);
+   await audit(page,'phone-exit-fullscreen',width,height);
    if(errors.length)failures.push({width,height,issues:errors});
   }catch(e){failures.push({width,height,issues:[e.message]});await page.screenshot({path:dir+'/'+width+'x'+height+'-error.png',fullPage:true}).catch(()=>{});}
   finally{await context.close();}
