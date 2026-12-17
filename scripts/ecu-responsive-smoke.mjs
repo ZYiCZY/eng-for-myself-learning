@@ -77,6 +77,20 @@ try{
    await more.locator('summary').click();
    await more.locator('[data-entry="universe"]').first().waitFor();
    await audit(page,'study-evidence-expanded',width,height);
+   await goto(page,'reading');
+   const seats=page.locator('#astralSeats'),selector=seats.locator('select').first();
+   await selector.waitFor();
+   for(const [seat,index] of ['window','stars','research','sofa','silent','group'].map((v,i)=>[v,i])){
+    await selector.selectOption(seat);
+    const scene=seats.locator('.astral-seat-scene[data-seat-art="'+seat+'"]');
+    await scene.scrollIntoViewIfNeeded();
+    await page.waitForFunction(id=>document.querySelector('.astral-seat-scene[data-seat-art="'+id+'"]')?.dataset.seatArtState==='ready',seat);
+    const bounds=await scene.evaluate(el=>{const b=el.getBoundingClientRect(),img=el.querySelector('img'),r=img.getBoundingClientRect();return {w:b.width,h:b.height,iw:r.width,ih:r.height,left:r.left-b.left,top:r.top-b.top,natural:img.naturalWidth}});
+    assert(bounds.natural>0&&Math.abs(bounds.w-bounds.h)<2,'Seat art must preserve its square crop');
+    assert(Math.abs(bounds.iw-bounds.w*3)<3&&Math.abs(bounds.ih-bounds.h*2)<3,'Atlas scaling incorrect');
+    assert(Math.abs(bounds.left+bounds.w*(index%3))<3&&Math.abs(bounds.top+bounds.h*Math.floor(index/3))<3,'Seat art position incorrect');
+    await audit(page,'library-seat-'+seat,width,height);
+   }
    // Verify that map thumbnail paths are either generated derivatives or the approved same-character originals.
    await goto(page,'home');
    const portraitPaths=await page.locator('.em-npcs img').evaluateAll(nodes=>nodes.map(n=>({src:n.getAttribute('src'),fallback:n.dataset.portraitFull||''})));

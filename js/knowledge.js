@@ -300,6 +300,19 @@ export function libraryInvite(person,seat,minute,quiet=false){
  const match=librarySchedule(minute).find(p=>p.person===person&&p.present);
  return match?{ok:true,until:match.end}:{ok:false,reason:'朋友目前不在圖書館，可查看時間表。'};
 }
+// Figma node 110:20: six equal square reading nooks in a 3 × 2 atlas.
+const ASTRAL_SEAT_ART=['window','stars','research','sofa','silent','group'];
+function mountSeatArtwork(scene,caption,seat,floorIndex,mountArt){
+ const index=ASTRAL_SEAT_ART.indexOf(seat);
+ if(index<0)return;
+ const img=$('img');img.alt='';img.loading='lazy';img.decoding='async';img.draggable=false;
+ img.style.cssText='position:absolute;display:block;max-width:none;width:300%;height:200%;object-fit:fill;left:'+(-100*(index%3))+'%;top:'+(-100*Math.floor(index/3))+'%;margin:0;border:0;border-radius:0;';
+ scene.classList.add('astral-seat-scene');scene.dataset.seatArt=seat;scene.style.cssText+=';position:relative;overflow:hidden;width:min(100%,480px);height:auto;min-height:0;aspect-ratio:1 / 1;margin:12px auto;background-size:cover;';
+ img.onload=()=>{if(!scene.isConnected)return;scene.dataset.seatArtState='ready';caption.textContent='Figma 專屬座位美術 · '+seat+'；光線依島上時段調整。';};
+ img.onerror=()=>{if(!scene.isConnected)return;img.remove();scene.dataset.seatArtState='fallback';scene.dataset.astralFloorArt=String(floorIndex);caption.textContent='專屬美術暫不可用，沿用原有樓層場景。';mountArt(scene.parentElement);};
+ scene.dataset.seatArtState='loading';scene.append(img);img.src='./assets/astral-library/seats/figma-seat-atlas.png?v=20261217-rc4';
+}
+
 export function mountAstralSeats(root,{getClock=()=>({day:1,minute:540}),mountArt=()=>{}}={}){
  ensureStyle();const key='astral-seat';let s=studioLog()[key]||{seat:'window',quiet:false};
  const places=[['window','窗邊閱覽席',2,'暖光與閱讀長廊'],['stars','星空閱覽席',0,'星空觀測室'],['research','私人研究室',1,'學術典藏區'],['sofa','沙發閱讀區',2,'閱讀長廊'],['silent','靜謐自習席',3,'靜謐典藏室'],['group','團體討論室',1,'學術典藏區']];
@@ -313,11 +326,12 @@ export function mountAstralSeats(root,{getClock=()=>({day:1,minute:540}),mountAr
  panel.replaceChildren($('h2','找個座位 · Find your reading nook'));const now=clock(),q=places.find(p=>p[0]===s.seat)||places[0];
  const seat=field('select');for(const [id,name] of places){const o=$('option',name);o.value=id;seat.append(o)}seat.value=q[0];seat.onchange=()=>{patch({seat:seat.value,companion:null});render()};
  const atmosphere=field('select');for(const [id,name] of [['clear','晴朗'],['rain','雨天'],['snow','飄雪']]){const o=$('option',name);o.value=id;atmosphere.append(o)}atmosphere.value=['clear','rain','snow'].includes(s.atmosphere)?s.atmosphere:'clear';atmosphere.onchange=()=>{patch({atmosphere:atmosphere.value});render()};
- const scene=$('div',null,'astral-floor-scene');scene.dataset.astralFloorArt=String(q[2]);scene.setAttribute('role','img');scene.setAttribute('aria-label',q[3]+'既有樓層場景');scene.style.minHeight='180px';scene.style.filter=phase(now.minute)==='夜晚'?'brightness(.72) saturate(.85)':phase(now.minute)==='黃昏'?'sepia(.22) brightness(.93)':'none';
+ const scene=$('div',null,'astral-floor-scene');scene.setAttribute('role','img');scene.setAttribute('aria-label',q[1]+'專屬閱讀場景');scene.style.filter=phase(now.minute)==='夜晚'?'brightness(.72) saturate(.85)':phase(now.minute)==='黃昏'?'sepia(.22) brightness(.93)':'none';
  const present=librarySchedule(now.minute).filter(p=>p.present),active=s.companion&&s.companion.day===now.day&&s.companion.seat===q[0]&&now.minute>=s.companion.from&&now.minute<s.companion.until&&!s.quiet&&q[0]!=='silent'?s.companion.person:null;
  const nearby=s.quiet||q[0]==='silent'?[]:present.filter(p=>p.seat===q[0]).map(p=>p.person);
  const companions=[...new Set([...(active?[active]:[]),...nearby])];
- add(panel,labelled('座位',seat),scene,$('small','沿用 Figma 樓層場景；各座位專屬美術尚未新增。'),$('p','英語島 Day '+now.day+' · '+fmt(now.minute)+' · '+phase(now.minute)),labelled('虛構天氣氛圍',atmosphere),$('small','天氣是自訂文字氛圍，非現實天氣；尚無雨雪動畫。'),button(s.quiet?'關閉勿擾':'開啟勿擾',()=>{patch({quiet:!s.quiet,companion:null});render()}),$('p',s.quiet||q[0]==='silent'?'安靜閱讀，不主動開啟對話。':companions.length?'附近／陪讀朋友：'+companions.join('、'):'目前這個座位沒有朋友。'));
+ const sceneCaption=$('small','正在準備座位場景…');
+ add(panel,labelled('座位',seat),scene,sceneCaption,$('p','英語島 Day '+now.day+' · '+fmt(now.minute)+' · '+phase(now.minute)),labelled('虛構天氣氛圍',atmosphere),$('small','天氣是自訂文字氛圍，非現實天氣；尚無雨雪動畫。'),button(s.quiet?'關閉勿擾':'開啟勿擾',()=>{patch({quiet:!s.quiet,companion:null});render()}),$('p',s.quiet||q[0]==='silent'?'安靜閱讀，不主動開啟對話。':companions.length?'附近／陪讀朋友：'+companions.join('、'):'目前這個座位沒有朋友。'));
  const schedule=$('details',null,'card');schedule.append($('summary','朋友的圖書館活動時間表'));for(const p of librarySchedule(now.minute)){const name=places.find(x=>x[0]===p.seat)?.[1]||p.seat;add(schedule,$('p',p.person+' · '+fmt(p.start)+'–'+fmt(p.end)+' · '+name+(p.present?' · 現在在館內':'')));}schedule.append($('small','固定每日模擬時間表，依英語島時鐘判定；不是即時 AI 行程。'));panel.append(schedule);
  if(!s.quiet&&q[0]!=='silent'){
  const invite=$('details',null,'card');invite.append($('summary','邀請朋友一起自習'));const who=field('select');for(const name of NPC_KNOWLEDGE_PEOPLE){const o=$('option',name+(present.some(p=>p.person===name)?' · 在館內':' · 不在館內'));o.value=name;who.append(o);}
@@ -329,7 +343,7 @@ export function mountAstralSeats(root,{getClock=()=>({day:1,minute:540}),mountAr
  add(panel,labelled('專注時長',minutes),time,add($('div',null,'kn-row'),button('開始專注',()=>{if(!s.deadline){patch({duration:Number(minutes.value),deadline:Date.now()+Number(minutes.value)*60000,focusSeat:q[0]});minutes.disabled=true;}update()},true),button('取消計時',()=>{patch({deadline:null,focusSeat:null});minutes.disabled=false;update()})),note,add($('div',null,'kn-row'),nav('打開 Threads Library','threads'),nav('原文書架','novels'),nav('Research Lab','research')));
  update();timer=setInterval(update,500);
  for(const person of companions){const section=$('details',null,'card');section.append($('summary',person+' · 知識交流'));section.append($('p',greetings[person]||''));mountNpcMemories(section,person,t=>note.textContent=t,'library');mountSeatReview(section,person);panel.append(section);}
- const locker=$('details',null,'card');locker.append($('summary','我的私人置物櫃'));const memo=field('textarea');memo.rows=4;memo.maxLength=5000;memo.value=studioLog()['astral-locker']?.memo||'';memo.placeholder='留給自己的待讀清單、研究提醒、明天想帶的書';add(locker,memo,button('保存置物櫃備忘',()=>{save('astral-locker',{kind:'astral-locker',memo:memo.value});note.textContent='私人備忘已保存。';}),$('small','私人文字備忘，沿用本機與 JSON 備份，不會自動分享給角色。'));panel.append(locker);mountArt(panel);
+ const locker=$('details',null,'card');locker.append($('summary','我的私人置物櫃'));const memo=field('textarea');memo.rows=4;memo.maxLength=5000;memo.value=studioLog()['astral-locker']?.memo||'';memo.placeholder='留給自己的待讀清單、研究提醒、明天想帶的書';add(locker,memo,button('保存置物櫃備忘',()=>{save('astral-locker',{kind:'astral-locker',memo:memo.value});note.textContent='私人備忘已保存。';}),$('small','私人文字備忘，沿用本機與 JSON 備份，不會自動分享給角色。'));panel.append(locker);mountSeatArtwork(scene,sceneCaption,q[0],q[2],mountArt);
  }
  render();
 }
