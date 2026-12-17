@@ -1,10 +1,12 @@
 import {HUMAN_AUDIO,HUMAN_LESSONS,ACTING_SCRIPTS} from './human-audio-catalog.js?v=20261215-audio1';
-import {NEURAL_SCENES,NEURAL_WORD_SLUGS,NEURAL_WORD_BASE} from './neural-audio-catalog.js?v=20261215-audio1';
+import {NEURAL_SCENES,NEURAL_WORD_SLUGS,NEURAL_WORD_BASE} from './neural-audio-catalog.js?v=20261217-voice2';
 import {NEURAL_LINES,NEURAL_LINE_BASE} from './neural-lines-catalog.js?v=20261215-audio1';
 import {lineKey} from './voice-key.js?v=20261215-audio1';
+import {duckMusic} from './music-player.js?v=20261217-voice2';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x??'').normalize('NFC').trim().replace(/[‘’]/g,"'").replace(/\s+/g,' ').replace(/[.?!]+$/,'').toLowerCase();
-const wordSlug=x=>String(x??'').normalize('NFC').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const stripTags=x=>String(x??'').replace(/(?:^|\s)#[A-Za-z0-9_]+/g,' ').trim();
+const wordSlug=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const modes=['en-GB','en-US','compare','mixed'];
 const rates=[.5,.75,1,1.25,1.5];
 const ambiguous=new Set(['record','present','read','lead','wind','live','close','tear','bow','minute','object','conduct','permit','produce','refuse','content','desert','invalid','contract','project','resume','use','house','does']);
@@ -65,8 +67,9 @@ function makeNeuralWordItem(rawText,slug,acc){
 }
 export function matchNeuralAudio(text,{accent='en-GB',kind=''}={}){
  const k=norm(text);if(!k)return {items:[]};
+ const kt=norm(stripTags(text));
  // 1) Match pre-synthesized Kokoro-82M listening / dictation / acting / scenario scenes
- const sceneHits=NEURAL_SCENES.filter(x=>norm(x.text)===k);
+ const sceneHits=NEURAL_SCENES.filter(x=>{const nx=norm(x.text);return nx===k||(kt&&nx===kt);});
  if(sceneHits.length){
    const gb=sceneHits.filter(x=>x.accent==='en-GB');
    const us=sceneHits.filter(x=>x.accent==='en-US');
@@ -115,7 +118,7 @@ function show(){init();if($('humanPlayerAccent'))$('humanPlayerAccent').value=ge
 function cleanQuick(){if(!quickPlayer)return;try{quickPlayer.pause();quickPlayer.removeAttribute('src');quickPlayer.load();}catch{}quickPlayer=null;}
 function cleanMedia(){cleanQuick();if(!player)return;player.pause();player.removeAttribute('src');player.load();if(blobURL){URL.revokeObjectURL(blobURL);blobURL=''}}
 function stopTTS(){try{if(typeof window!=='undefined'&&'speechSynthesis'in window)window.speechSynthesis.cancel();}catch{}}
-export function stopSpeaking(){serial++;creditStart=null;stopTTS();cleanMedia();current=null;queue=[];ab=[null,null];if($('humanAudioStatus'))$('humanAudioStatus').textContent='已停止。'}
+export function stopSpeaking(){serial++;creditStart=null;stopTTS();cleanMedia();duckMusic(false);current=null;queue=[];ab=[null,null];if($('humanAudioStatus'))$('humanAudioStatus').textContent='已停止。'}
 export function isSpeechSupported(){return typeof Audio!=='undefined'||(typeof window!=='undefined'&&'speechSynthesis'in window)}
 function update(){
  if(!current)return;
@@ -169,21 +172,27 @@ function setQueue(items,{rate=1,hidden=false}={}){
 }
 async function playQuickMP3(item,{rate=1,onStarted=null}={}){
  if(typeof Audio==='undefined')return null;
+ try{if(typeof navigator!=='undefined'&&navigator.audioSession)navigator.audioSession.type='playback';}catch{}
  const ticket=++serial;stopTTS();cleanMedia();
  const src=audioCandidates(item)[0];
  if(!src)return null;
  const a=new Audio(src);
  quickPlayer=a;
  a.preload='auto';
+ a.playsInline=true;try{a.setAttribute('playsinline','');}catch{}
  a.playbackRate=rates.includes(Number(rate))?Number(rate):1;
- a.addEventListener('ended',()=>{if(quickPlayer===a)quickPlayer=null;});
+ const finish=()=>{if(quickPlayer===a){quickPlayer=null;duckMusic(false);}};
+ a.addEventListener('ended',finish);
+ a.addEventListener('error',finish);
+ duckMusic(true);
  try{
    await a.play();
-   if(ticket!==serial){a.pause();return {ok:false,error:'播放已取消。'};}
+   if(ticket!==serial){a.pause();duckMusic(false);return {ok:false,error:'播放已取消。'};}
    if(onStarted)try{onStarted();}catch{}
    return {ok:true,id:item.id,tier:item.neural?'neural':'human'};
  }catch(err){
    if(quickPlayer===a)quickPlayer=null;
+   duckMusic(false);
    if(err&&err.name==='NotAllowedError')return {ok:false,error:'瀏覽器擋下了這次播放，請再按一次 🔊。'};
    return null;
  }

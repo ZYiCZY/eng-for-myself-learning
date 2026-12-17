@@ -3,30 +3,34 @@
 // Buttons anywhere on the page talk to it through data attributes:
 //   data-music-track="<id>"  play that song      data-music="toggle|next|prev|shuffle"
 // and these elements are kept up to date: [data-music-label], [data-music="toggle"], [data-music-track].
-import {MUSIC_TRACKS} from './music-tracks.js?v=20261215-audio1';
+import {MUSIC_TRACKS} from './music-tracks.js?v=20261217-voice2';
 
 const PREF='ecu_music_v1';
 const esc0=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let audio=null,current=null,shuffle=false,volume=0.45;
+let audio=null,current=null,shuffle=false,volume=0.45,ducked=false;
 try{const p=JSON.parse(localStorage.getItem(PREF)||'{}');current=MUSIC_TRACKS.find(t=>t.id===p.id)||null;shuffle=!!p.shuffle;if(Number.isFinite(p.volume))volume=Math.max(0,Math.min(1,p.volume));}catch{}
 
 const save=()=>{try{localStorage.setItem(PREF,JSON.stringify({id:current?.id||null,shuffle,volume}));}catch{}};
 export const musicTracks=()=>MUSIC_TRACKS;
 export function musicState(){return {track:current||MUSIC_TRACKS[0],playing:!!audio&&!audio.paused&&!audio.ended,shuffle,volume};}
+function applyVol(){if(audio)audio.volume=ducked?Math.min(volume,0.12):volume;}
+export function duckMusic(on){ducked=!!on;applyVol();}
 
 function ensure(){
  if(audio)return audio;
- audio=new Audio();audio.preload='none';audio.volume=volume;
+ audio=new Audio();audio.preload='none';audio.playsInline=true;try{audio.setAttribute('playsinline','');}catch{}
+ applyVol();
  audio.addEventListener('ended',()=>nextTrack(1,true));
  for(const ev of ['play','pause','ended','error'])audio.addEventListener(ev,paint);
  return audio;
 }
 export function playTrack(id){
+ try{if(typeof navigator!=='undefined'&&navigator.audioSession)navigator.audioSession.type='playback';}catch{}
  const t=MUSIC_TRACKS.find(x=>x.id===id)||current||MUSIC_TRACKS[0];const a=ensure();
  // Other song players on the page (e.g. an older <audio> element) stop so two songs never overlap.
  document.querySelectorAll('audio').forEach(el=>{if(el!==a&&!el.paused&&!el.closest('#humanAudioDialog'))el.pause();});
  if(current?.id!==t.id||!a.src){a.src=t.src;current=t;save();}
- a.volume=volume;const p=a.play();paint();
+ applyVol();const p=a.play();paint();
  return p&&typeof p.catch==='function'?p.catch(()=>{paint();}):Promise.resolve();
 }
 export function pauseMusic(){if(audio)audio.pause();paint();}
@@ -38,7 +42,7 @@ export function nextTrack(step=1,auto=false){
  if(auto||musicState().playing||step)return playTrack(list[n].id);
 }
 export function setShuffle(v){shuffle=!!v;save();paint();}
-export function setVolume(v){volume=Math.max(0,Math.min(1,Number(v)||0));if(audio)audio.volume=volume;save();}
+export function setVolume(v){volume=Math.max(0,Math.min(1,Number(v)||0));applyVol();save();}
 
 export function paint(){
  if(typeof document==='undefined')return;

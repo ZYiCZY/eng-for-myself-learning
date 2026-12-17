@@ -1,4 +1,4 @@
-import {musicState,trackListHTML,controlsHTML} from './music-player.js?v=20261215-audio1';
+import {musicState,trackListHTML,controlsHTML} from './music-player.js?v=20261217-voice2';
 import {featureSearch} from './navigation.js?v=20261215-audio1';
 import {zones,localTime} from './island-time.js';
 // English Island map-first home: land-clamped virtual joystick walking, smooth camera follow,
