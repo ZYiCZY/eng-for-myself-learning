@@ -2,9 +2,33 @@
 const KEY='ecu_daily_journey_v1';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function dayKey(now=new Date()){return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');}
-export function getJourney(storage=localStorage,day=dayKey()){try{const all=JSON.parse(storage.getItem(KEY)||'{}');const d=all[day]||{};return {mode:[15,30,60].includes(d.mode)?d.mode:30,route:['TOEIC','IELTS','TOEFL','BRITISH'].includes(d.route)?d.route:'TOEIC',done:d.done&&typeof d.done==='object'?d.done:{}};}catch{return {mode:30,route:'TOEIC',done:{}};}}
+export function getJourney(storage=localStorage,day=dayKey()){try{const all=JSON.parse(storage.getItem(KEY)||'{}');const d=all[day]||{};return {mode:[15,30,60].includes(d.mode)?d.mode:30,route:['DUAL','TOEIC','IELTS','TOEFL','BRITISH'].includes(d.route)?d.route:'DUAL',done:d.done&&typeof d.done==='object'?d.done:{}};}catch{return {mode:30,route:'DUAL',done:{}};}}
 export function saveJourney(change,storage=localStorage,day=dayKey()){try{const all=JSON.parse(storage.getItem(KEY)||'{}');const current=getJourney(storage,day);all[day]={...current,...change,done:{...current.done,...(change.done||{})}};storage.setItem(KEY,JSON.stringify(all));return true;}catch{return false;}}
-export function journeyTasks(store,mode,route='TOEIC'){
+// The existing daily planner owns task completion; shortcuts share existing practice sessions.
+export function scheduledSpeaking(now=new Date()){
+ const day=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Asia/Taipei'}).format(now);
+ return {Mon:{part:1,id:'speak1',day:'週一'},Wed:{part:2,id:'speak2',day:'週三'},Sat:{part:3,id:'speak3',day:'週六'}}[day]||null;
+}
+export function dailyWordStatus(store,now=new Date()){
+ const all=store.getMasterVocabulary(),goal=Math.max(1,Math.min(50,Number(store.getProgress().settings.dailyNewWordGoal)||40));
+ const learned=all.filter(w=>w.state?.seenAt&&dayKey(new Date(w.state.seenAt))===dayKey(now)).length;
+ return {goal,learned,remaining:Math.min(Math.max(0,goal-learned),all.filter(w=>!w.state?.seen).length),due:store.getDueWords(now.getTime()).length};
+}
+export function dualTasks(store,mode){
+ const w=dailyWordStatus(store),mins=mode===15?[5,5,5]:mode===60?[15,10,15]:[10,8,12];
+ const tasks=[{id:'dual:vocab',name:'每日混合詞卡',desc:'新詞目標 '+w.learned+'/'+w.goal+' · 尚可學 '+w.remaining+' 詞 · 到期 '+w.due+' 詞；依個人節奏分批完成。',min:mins[0],deck:true},
+ {id:'dual:p5',name:'TOEIC Part 5 文法',desc:'逐題作答後解析；優先複習錯題。',min:mins[1],skill:'part5'},
+ {id:'dual:p7',name:'TOEIC Part 7 閱讀定位',desc:'跨篇比對、定位與同義改寫；逐題作答。',min:mins[2],skill:'part7'}];
+ if(mode===60)tasks.push({id:'dual:reading',name:'Thread 式英文閱讀',desc:'使用原有 EPUB／PDF／TXT 閱讀器與筆記。',min:20,nav:'threads'});
+ return tasks;
+}
+export function renderDailyShortcut(store){
+ const s=dailyWordStatus(store),state=getJourney(),tasks=journeyTasks(store,state.mode,state.route),done=tasks.filter(t=>state.done[t.id]).length;
+ return '<section class="card" id="dailyStudyShortcut"><div class="eyebrow">TODAY’S STUDY · '+e(dayKey())+'</div><div class="row between" style="flex-wrap:wrap"><div><h2>今日任務</h2><p class="small muted">新詞 '+s.learned+'/'+s.goal+' · 到期 '+s.due+' · 計畫自評 '+done+'/'+tasks.length+'</p></div><button type="button" class="btn primary" data-entry="learn">開啟今日學習 →</button></div><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-daily-deck>混合詞卡</button><button class="btn sm" data-skill-start="part5">Part 5</button><button class="btn sm" data-skill-start="part7">Part 7</button></div></section>';
+}
+
+export function journeyTasks(store,mode,route='DUAL'){
+ if(route==='DUAL')return dualTasks(store,mode);
  const due=store.getDueWords().length,mistakes=store.getLatestMistakes().length;
  const all=store.getCurriculum().lessons, p=store.getProgress(),active=store.getActiveLesson();
  const reading=!p.reading[active.id]?.done?active:all.find(l=>!p.reading[l.id]?.done)||active;
@@ -30,5 +54,10 @@ export function journeyTasks(store,mode,route='TOEIC'){
 }
 export function renderJourney(store){
  const state=getJourney(),tasks=journeyTasks(store,state.mode,state.route),done=tasks.filter(t=>state.done[t.id]).length;
- return '<section class="card journey-panel"><div class="journey-heading"><div><div class="eyebrow">TODAY’S JOURNEY · '+e(dayKey())+'</div><h2>今天的英文旅程</h2><p class="small muted">依現有待複習詞與閱讀進度安排；可自由調整，不必補打卡。</p></div><div class="journey-count"><strong>'+done+'/'+tasks.length+'</strong><small>自行勾選完成</small></div></div><div class="row journey-routes">'+[['TOEIC','多益備考'],['IELTS','雅思'],['TOEFL','托福'],['BRITISH','英式俱樂部']].map(([id,t])=>'<button class="btn sm '+(state.route===id?'selected':'')+'" data-journey-route="'+id+'" aria-pressed="'+(state.route===id)+'">'+t+'</button>').join('')+'</div><div class="row journey-modes">'+[15,30,60].map(n=>'<button type="button" class="btn sm '+(state.mode===n?'selected':'')+'" data-journey-mode="'+n+'" aria-pressed="'+(state.mode===n)+'">'+n+' 分鐘</button>').join('')+'</div><div class="journey-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+tasks.length+'" aria-valuenow="'+done+'"><span style="width:'+Math.round(done/tasks.length*100)+'%"></span></div><div class="journey-list">'+tasks.map(t=>'<div class="journey-task"><button type="button" class="journey-check '+(state.done[t.id]?'checked':'')+'" data-journey-toggle="'+t.id+'" aria-pressed="'+Boolean(state.done[t.id])+'" aria-label="'+e(t.name)+' 完成狀態">'+(state.done[t.id]?'✓':'○')+'</button><div class="journey-task-copy"><strong>'+e(t.name)+'</strong><small>'+e(t.desc)+'</small></div><span class="journey-time">'+t.min+' min</span><button type="button" class="btn sm" '+(t.skill?'data-skill-start="'+t.skill+'"':t.exam?'data-journey-exam="'+t.exam+'"':t.lesson?'data-open-lesson="'+e(t.lesson)+'" data-target-view="'+t.view+'" data-scroll-reading="true"':'data-nav="'+t.nav+'"')+'>開始 →</button></div>').join('')+'</div><p class="small muted">完成標記為自評，與正式答題及單字熟練度分開。各路線與時間模式保留同一天已勾選的任務；未開始不會自動算完成。</p></section>';
+ return '<section class="card journey-panel"><div class="journey-heading"><div><div class="eyebrow">TODAY’S JOURNEY · '+e(dayKey())+'</div><h2>今天的英文旅程</h2><p class="small muted">依現有待複習詞與閱讀進度安排；可自由調整，不必補打卡。</p></div><div class="journey-count"><strong>'+done+'/'+tasks.length+'</strong><small>自行勾選完成</small></div></div><div class="row journey-routes">'+[['DUAL','雙考日常'],['TOEIC','多益備考'],['IELTS','雅思'],['TOEFL','托福'],['BRITISH','英式俱樂部']].map(([id,t])=>'<button class="btn sm '+(state.route===id?'selected':'')+'" data-journey-route="'+id+'" aria-pressed="'+(state.route===id)+'">'+t+'</button>').join('')+'</div><div class="row journey-modes">'+[15,30,60].map(n=>'<button type="button" class="btn sm '+(state.mode===n?'selected':'')+'" data-journey-mode="'+n+'" aria-pressed="'+(state.mode===n)+'">'+n+' 分鐘</button>').join('')+'</div><div class="journey-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+tasks.length+'" aria-valuenow="'+done+'"><span style="width:'+Math.round(done/tasks.length*100)+'%"></span></div><div class="journey-list">'+tasks.map(t=>'<div class="journey-task"><button type="button" class="journey-check '+(state.done[t.id]?'checked':'')+'" data-journey-toggle="'+t.id+'" aria-pressed="'+Boolean(state.done[t.id])+'" aria-label="'+e(t.name)+' 完成狀態">'+(state.done[t.id]?'✓':'○')+'</button><div class="journey-task-copy"><strong>'+e(t.name)+'</strong><small>'+e(t.desc)+'</small></div><span class="journey-time">'+t.min+' min</span><button type="button" class="btn sm" '+(t.deck?'data-daily-deck':t.skill?'data-skill-start="'+t.skill+'"':t.exam?'data-journey-exam="'+t.exam+'"':t.lesson?'data-open-lesson="'+e(t.lesson)+'" data-target-view="'+t.view+'" data-scroll-reading="true"':'data-nav="'+t.nav+'"')+'>開始 →</button></div>').join('')+'</div><p class="small muted">完成標記為自評，與正式答題及單字熟練度分開。各路線與時間模式保留同一天已勾選的任務；未開始不會自動算完成。所列時間為建議分配，不限制完成速度。</p></section>'+renderStudyConnections(store,state);
+}
+
+function renderStudyConnections(store,state){
+ const speaking=scheduledSpeaking(),id=speaking?'speaking:'+speaking.part:null;
+ return '<section class="card" id="dailyStudyConnections"><div class="eyebrow">CONTINUE LEARNING · 讀與說</div><h2>今日口說與閱讀</h2>'+(speaking?'<div class="row between" style="flex-wrap:wrap"><div><strong>IELTS Speaking Part '+speaking.part+' · '+speaking.day+'</strong><p class="small muted">加練 10–15 分鐘（不列入上方核心計畫時間）</p></div><button class="btn primary" data-journey-speaking="'+speaking.id+'">開始口說</button><button class="btn sm" data-journey-toggle="'+id+'" aria-pressed="'+Boolean(state.done[id])+'">'+(state.done[id]?'✓ 已完成':'○ 自評完成')+'</button></div>':'<p class="small muted">雅思口說固定週一 Part 1、週三 Part 2、週六 Part 3（台灣時間）。今天可以自由加練或專注閱讀。</p>')+'<div class="hub-grid">'+[['threads','Thread 式閱讀','EPUB／PDF／TXT、字典與筆記'],['novels','小說書架','接續原文與章節進度'],['research','Research Lab','論文方法、證據、限制與摘要'],['unknown','臨場反應','20 分閱讀 → 2 分大綱 → 5 分報告'],['review','錯題與記憶寶庫','到期複習與訂正'],['analytics','進度總覽','實際作答及學習紀錄']].map(([v,t,d])=>'<button class="hub-tile" data-entry="'+v+'"><span><strong>'+e(t)+'</strong><small>'+e(d)+'</small></span><span class="hub-chevron">›</span></button>').join('')+'</div></section>';
 }

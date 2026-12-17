@@ -2,7 +2,7 @@
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const GROUPS=[
 {id:'home',label:'英語島',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
-{id:'learn',label:'學院',icon:'✦',items:[['learn','專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','語音中心 · 真人原聲與角色配音'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
+{id:'learn',label:'學院',icon:'✦',items:[['learn','今日任務 · 專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','語音中心 · 真人原聲與角色配音'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
 {id:'reading',label:'圖書館',icon:'▤',items:[['reading','星際圖書館'],['universe','知識宇宙與學習回顧'],['cinema','劇集故事'],['press','外刊研究室'],['novels','小說書架'],['studio','閱讀工作室'],['threads','Threads Library'],['research','Research Lab 論文研究'],['unknown','The Unknown 每日挑戰']]},
 {id:'exams',label:'考試',icon:'▣',items:[['exams','考試中心'],['toeic','TOEIC 多益'],['ielts','IELTS 雅思'],['toefl','TOEFL 托福'],['exam','教材綜合題庫']]},
 {id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['mystery','偵探事務所'],['missions','情境任務']]},
@@ -20,7 +20,7 @@ const destinations=[
  ...GROUPS.flatMap(group=>group.items.map(([id,label])=>({id,label,group:group.label}))),
  ...[['homes','拜訪朋友家'],['scene','目前地點'],['calendar','行事曆'],['phone','手機訊息'],['diary','日記'],['career','職業與薪資']].map(([id,label])=>({id,label,group:'英語島',mode:true}))
 ];
-const keywords={listening:'聲音 語音 配音 角色 聲線 音檔 收藏 聽力 聽寫 voice audio Kokoro',threads:'脆 社群閱讀 EPUB PDF TXT',research:'paper 論文 學術 文獻',unknown:'演講 即興 臨場反應 抽題 口試',mystery:'推理解謎 案件 證據牆',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',acting:'跟讀',career:'打工'};
+const keywords={learn:'今天 每日 任務 今日 新詞 複習 雙考 TOEIC IELTS',listening:'聲音 語音 配音 角色 聲線 音檔 收藏 聽力 聽寫 voice audio Kokoro',threads:'脆 社群閱讀 EPUB PDF TXT',research:'paper 論文 學術 文獻',unknown:'演講 即興 臨場反應 抽題 口試',mystery:'推理解謎 案件 證據牆',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',acting:'跟讀',career:'打工'};
 export function searchFeatures(input){
  const target=input.nextElementSibling;
  const query=input.value.trim().toLowerCase();

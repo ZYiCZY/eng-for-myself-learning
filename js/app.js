@@ -13,7 +13,7 @@ import {bindMusic} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-voice12';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-study15';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -27,7 +27,7 @@ import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from '
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261215-audio1';
 import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261215-audio1';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261215-audio1';
-import { getJourney, saveJourney, renderJourney } from './journey.js?v=20261215-audio1';
+import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-study15';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
 import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261215-audio1';
@@ -329,7 +329,8 @@ function dashboardResumes(){
 function mixedDailyDeck(){
  const all=store.getMasterVocabulary(),now=Date.now(),due=shuffleList(all.filter(w=>w.state?.seen&&w.state.dueAt<=now)),fresh=shuffleList(all.filter(w=>!w.state?.seen));
  const goal=Math.max(1,Math.min(50,Number(store.getProgress().settings.dailyNewWordGoal)||40));
- const result=[],review=due.slice(0,Math.min(due.length,goal)),newWords=fresh.slice(0,goal);
+ const remaining=dailyWordStatus(store).remaining;
+ const result=[],review=due.slice(0,Math.min(due.length,goal)),newWords=fresh.slice(0,remaining);
  while(newWords.length||review.length){if(newWords.length)result.push(newWords.shift().key);if(review.length)result.push(review.shift().key);if(newWords.length)result.push(newWords.shift().key);}
  return {id:'daily',rated:{},slotRatings:{},words:result,index:0,flip:false,retry:[],retried:[]};
 }
@@ -359,7 +360,7 @@ function render() {
     unknown: () => '<div id="knowledgeRoot"></div>',
     universe: () => '<div id="universeRoot"></div>',
     acting: () => renderActing(uiState),
-    home: () => renderIsland(store,uiState),
+    home: () => (uiState.islandMode==='map'?renderDailyShortcut(store):'')+renderIsland(store,uiState),
     overview: () => renderHome(store,uiState),
     learn: () => renderJourney(store)+renderHub('learn',store)+'<details class="card"><summary>今日學習進度與續讀捷徑</summary>'+renderDashboard(store,'',dashboardResumes())+'</details>',
     reading: () => renderHub('reading',store),
@@ -770,6 +771,7 @@ document.addEventListener('click', async e => {
   }
   if(d.journeyMode){if(!saveJourney({mode:Number(d.journeyMode)}))showToast('無法保存每日設定');render();return;}
   if(d.journeyToggle){const state=getJourney();if(!saveJourney({done:{[d.journeyToggle]:!state.done[d.journeyToggle]}}))showToast('無法保存每日紀錄');render();return;}
+  if(d.journeySpeaking){const unit=getUnit(d.journeySpeaking);if(!unit||unit.view!=='ielts'||!['speak1','speak2','speak3'].includes(unit.id))return;uiState.examPanels.ielts='scenarios';uiState.scenarioFilter='speaking';uiState.scenarioIds.ielts=unit.id;navigate('ielts');return;}
   if(d.journeyExam){const mode=d.journeyExam==='閱讀'?'part7':'part5';const old=uiState.skillSessions.toeic;if(old&&old.index<old.items.length&&old.mode===mode){delete uiState.scenarioIds.toeic;uiState.timedOpen=false;uiState.examPanels.toeic='skills';navigate('toeic');return;}if(old&&old.index<old.items.length&&!window.confirm('切換專項會結束未完成的練習，已提交紀錄保留。'))return;delete uiState.scenarioIds.toeic;uiState.timedOpen=false;uiState.skillSessions.toeic=makePractice(mode,store);uiState.examPanels.toeic='skills';navigate('toeic');return;}
   if(d.vocabQuick){uiState.vocabFilter=d.vocabQuick;uiState.vocabLimit=40;render();return;}
   if(d.examTrack){uiState.examTrack=d.examTrack;uiState.examScope='all';render();return;}
