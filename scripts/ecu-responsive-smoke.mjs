@@ -43,6 +43,7 @@ async function auditPhonePalette(page,theme){
   return Object.fromEntries(keys.map(k=>[k,style.getPropertyValue(k).trim()]));
  });
  const lum=h=>{
+  if(/^#[0-9a-f]{3}$/i.test(h))h='#'+h.slice(1).split('').map(c=>c+c).join('');
   assert.match(h,/^#[0-9a-f]{6}$/i);
   const x=h.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
   return x[0]*.2126+x[1]*.7152+x[2]*.0722;
@@ -103,18 +104,6 @@ try{
    const fullPhoto=page.locator('.ip-picture.ip-ig-photo > img').first();
    await fullPhoto.waitFor({state:'attached'});
    assert.equal(await fullPhoto.evaluate(img=>getComputedStyle(img).objectFit),'contain');
-   // Test a real first-load failure with cache disabled by routing. Restore the normal feed afterwards.
-   if(width===320){
-    await page.route('**/assets/social/*.png*',route=>route.abort());
-    try{
-     await page.locator('.ip-ig-bottom [data-phone-sub="feed"]').click();
-     const picture=page.locator('.ip-ig-post .ip-picture.ip-ig-photo img[src*="assets/social/"]').first();
-     await picture.scrollIntoViewIfNeeded();
-     await page.waitForFunction(()=>Array.from(document.querySelectorAll('.ip-ig-post img[data-asset-fallback="true"]')).some(img=>img.complete&&img.naturalWidth>0&&img.getAttribute('src')?.includes('.svg')));
-     await audit(page,'phone-social-image-fallback',width,height);
-    }finally{await page.unroute('**/assets/social/*.png*');}
-    await page.locator('.ip-ig-bottom [data-phone-sub="feed"]').click();
-   }
    await page.screenshot({path:dir+'/'+width+'x'+height+'-instagram.png',timeout:8000}).catch(()=>{});
    const expand=page.locator('[data-phone-expand="1"]');
    if(!await page.locator('.phone-fullscreen').count())await expand.click();
@@ -155,6 +144,47 @@ try{
   }catch(e){failures.push({width,height,issues:[e.message]});await page.screenshot({path:dir+'/'+width+'x'+height+'-error.png',fullPage:true}).catch(()=>{});}
   finally{await context.close();}
  }
+ // Isolate cache and test network failure before the first photo request.
+ const isolated=await browser.newContext({viewport:{width:320,height:568},deviceScaleFactor:1,hasTouch:true});
+ const imagePage=await isolated.newPage();imagePage.setDefaultTimeout(20000);
+ const blocked=[];
+ try{
+  await isolated.route(/\/assets\/social\/[^/?]+\.png(?:\?|$)/i,async route=>{blocked.push(route.request().url());await route.abort();});
+  await goto(imagePage,'home');
+  await imagePage.locator('.em-profile [data-island-mode="phone"]').click();
+  await imagePage.locator('.ip-dock [data-phone-app="ig"]').click();
+  const picture=imagePage.locator('.ip-ig-post .ip-picture.ip-ig-photo img[src*="assets/social/"]').first();
+  await picture.scrollIntoViewIfNeeded();
+  await imagePage.waitForFunction(()=>Array.from(document.querySelectorAll('.ip-ig-post img[data-asset-fallback="true"]')).some(img=>img.complete&&img.naturalWidth>0&&img.getAttribute('src')?.endsWith('.svg')));
+  assert(blocked.length>0,'Expected a real blocked PNG request');
+  await audit(imagePage,'phone-social-image-fallback',320,568);
+ }catch(e){failures.push({label:'phone-social-image-fallback',width:320,height:568,blocked:blocked.slice(0,12),issues:[e.message]});await imagePage.screenshot({path:dir+'/image-fallback-error.png',timeout:8000}).catch(()=>{});}
+ finally{await isolated.close();}
+ // Cold navigation measurements: fresh contexts, local test server, fixed 1s sampling after app ready.
+ // Report transfer/resource size separately; neither is a real-user network benchmark.
+ const performanceSamples=[];
+ for(const route of ['home','reading','threads','mystery']){
+  const cold=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true});
+  try{
+   const p=await cold.newPage();p.setDefaultTimeout(20000);
+   await goto(p,route);await p.waitForTimeout(1000);
+   const sample=await p.evaluate(()=>{
+    const resources=performance.getEntriesByType('resource').filter(r=>new URL(r.name).origin===location.origin);
+    const groups={};
+    for(const r of resources){
+     const url=new URL(r.name),m=url.pathname.match(/\/assets\/([^/]+)/),key=m?'assets/'+m[1]:url.pathname.includes('/js/')?'javascript':url.pathname.endsWith('.css')?'css':'other';
+     const g=groups[key]||{requests:0,transferBytes:0,encodedBytes:0};
+     g.requests++;g.transferBytes+=r.transferSize||0;g.encodedBytes+=r.encodedBodySize||0;groups[key]=g;
+    }
+    return {groups,requests:resources.length,transferBytes:resources.reduce((n,r)=>n+(r.transferSize||0),0),encodedBytes:resources.reduce((n,r)=>n+(r.encodedBodySize||0),0),posterPreload:!!document.querySelector('link[rel="preload"][href*="royal-delusion"]')};
+   });
+   performanceSamples.push({route,...sample});
+   if(route!=='home')assert.equal(sample.posterPreload,false,'Unrelated route preloaded home poster');
+  }catch(e){failures.push({label:'cold-'+route,issues:[e.message]});}
+  finally{await cold.close();}
+ }
+ await writeFile(dir+'/performance.json',JSON.stringify({engine,sampling:'Fresh context; local test server; 1 second after app ready; same-origin completed resource entries only',samples:performanceSamples},null,2));
+ console.log('Cold navigation samples: '+JSON.stringify(performanceSamples));
 }finally{
  await writeFile(dir+'/report.json',JSON.stringify({engine,results,failures},null,2));
  await browser.close();
