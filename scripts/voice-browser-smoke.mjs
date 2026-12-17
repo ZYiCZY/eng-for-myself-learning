@@ -1,11 +1,21 @@
-import {chromium} from 'playwright';
+import {chromium,webkit,devices} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
-const browser=await chromium.launch({headless:true});
+const target=process.env.VOICE_BROWSER||'android-chromium';
+const profiles={
+ 'android-chromium':{engine:chromium,device:devices['Pixel 7'],mobile:true},
+ 'iphone-webkit':{engine:webkit,device:devices['iPhone 15'],mobile:true},
+ 'ipad-webkit':{engine:webkit,device:devices['iPad Pro 11'],mobile:true},
+ 'desktop-chrome':{engine:chromium,device:devices['Desktop Chrome'],channel:'chrome'},
+ 'desktop-edge':{engine:chromium,device:devices['Desktop Edge'],channel:'msedge'}
+};
+const profile=profiles[target];assert(profile&&profile.device,'unknown browser profile: '+target);
+const browser=await profile.engine.launch({headless:true,...(profile.channel?{channel:profile.channel}:{})});
 let page; const errors=[], failedRequests=[]; const stage=process.env.SITE_URL?'deployed':'local';
 try{
- const context=await browser.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+ const {defaultBrowserType,...device}=profile.device;
+ const context=await browser.newContext(device);
  page=await context.newPage();
  page.on('pageerror',e=>errors.push(e.message));
  page.on('requestfailed',r=>failedRequests.push({url:r.url(),reason:r.failure()?.errorText}));
@@ -18,6 +28,9 @@ try{
  assert.equal(await page.locator('#voiceQuickNav button[data-human-jump]').count(),5);
  const catalog=await page.evaluate(async()=>{const r=await fetch('./js/character-voice-catalog.js',{cache:'no-store'});if(!r.ok)throw Error('catalog unavailable');return JSON.parse((await r.text()).split('export const CHARACTER_AUDIO = ')[1].trim().replace(/;$/,''));});
  assert(catalog.length>=26,'preview catalog incomplete');
+ const capabilities=await page.evaluate(()=>({mp3:document.createElement('audio').canPlayType('audio/mpeg'),secureContext:isSecureContext,microphoneAPI:!!navigator.mediaDevices?.getUserMedia,mediaRecorder:typeof MediaRecorder!=='undefined',recordingFormats:typeof MediaRecorder==='undefined'?[]:['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].filter(x=>MediaRecorder.isTypeSupported(x))}));
+ assert(capabilities.mp3,'browser reports no MP3 decoding support');
+ console.log('browser capabilities',JSON.stringify({target,...capabilities}));
  const sample=catalog.find(x=>x.character==='Draco'&&x.text.startsWith('I thought you might'));
  assert(sample,'Draco preview missing');
  const search=page.locator('#voiceLibraryQuery');
@@ -66,10 +79,10 @@ try{
  assert.equal(await rows.count(),1,'favorite did not persist');
  assert.equal(await rows.first().locator('[data-human-library-favorite]').getAttribute('data-human-library-favorite'),id);
  assert.equal(errors.length,0,'runtime errors: '+errors.join('; '));
- console.log(JSON.stringify({url:base,catalog:catalog.length,tests:['startup','five voice shortcuts','search','character filter','favorite persistence','MP3 playback time advanced','A/B sequential playback'],runtimeErrors:errors,environment:'Chromium mobile viewport, not physical iPad'},null,2));
+ console.log(JSON.stringify({url:base,catalog:catalog.length,tests:['startup','five voice shortcuts','search','character filter','favorite persistence','MP3 playback time advanced','A/B sequential playback'],runtimeErrors:errors,environment:target+' · desktop engine/device emulation; no physical mobile device',capabilities},null,2));
 }catch(err){
  await mkdir('voice-browser-diagnostics',{recursive:true});
  if(page){await page.screenshot({path:'voice-browser-diagnostics/'+stage+'.png',fullPage:true,timeout:10000}).catch(()=>{});}
- await writeFile('voice-browser-diagnostics/'+stage+'.json',JSON.stringify({message:err.message,errors,failedRequests,url:page?.url()},null,2));
+ await writeFile('voice-browser-diagnostics/'+stage+'.json',JSON.stringify({target,message:err.message,errors,failedRequests,url:page?.url()},null,2));
  throw err;
 }finally{await browser.close();}

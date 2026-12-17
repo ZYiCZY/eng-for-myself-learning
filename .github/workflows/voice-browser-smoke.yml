@@ -8,6 +8,8 @@ on:
       - '.github/workflows/voice-browser-smoke.yml'
       - 'js/human-audio.js'
       - 'js/character-voice-index.js'
+      - 'js/app.js'
+      - 'index.html'
   workflow_run:
     workflows: ['Generate episode and residence voices','Generate performance expression samples']
     types: [completed]
@@ -17,7 +19,23 @@ jobs:
   browser:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04 # Playwright 1.51.1 supports Noble; avoid unsupported ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: android-chromium
+            install: chromium
+          - target: iphone-webkit
+            install: webkit
+          - target: ipad-webkit
+            install: webkit
+          - target: desktop-chrome
+            install: chrome
+          - target: desktop-edge
+            install: msedge
+    env:
+      VOICE_BROWSER: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,8 +46,8 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - name: Confirm supported test environment
         run: cat /etc/os-release && npx playwright --version
-      - name: Install Chromium on Ubuntu 24.04
-        run: npx playwright install --with-deps chromium
+      - name: Install selected browser on Ubuntu 24.04
+        run: npx playwright install --with-deps ${{ matrix.install }}
       - name: Test local website in a real browser
         run: |
           python -m http.server 8765 --bind 127.0.0.1 > /tmp/voice-server.log 2>&1 &
@@ -44,6 +62,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: voice-browser-diagnostics
+          name: voice-browser-diagnostics-${{ matrix.target }}
           path: voice-browser-diagnostics/
           if-no-files-found: ignore
