@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - 'js/journey.js'
+      - 'js/skill-lab.js'
+      - 'js/toeic-variants.js'
+      - 'scripts/toeic-variant-test.mjs'
+      - 'scripts/test-listening-normalization.mjs'
       - 'js/advanced-mystery.js'
       - 'js/original-cases.js'
       - 'js/astral-floors.js'
@@ -24,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/device-backup-test.mjs
+      - run: node scripts/toeic-variant-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/device-backup-test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

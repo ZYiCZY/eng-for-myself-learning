@@ -1,3 +1,4 @@
+import {VARIANT_ITEMS,FAMILY_LABELS,familyFor,familyReviewPlan,selectPart5} from './toeic-variants.js?v=1';
 import { EXTRA_PACKS } from './exam-packs.js?v=20261215-audio1';
 // Original practice items; not official TOEIC questions or score conversion.
 const q=(id,stem,options,answer,why,skill)=>({id,stem,options,answer,why,skill});
@@ -26,7 +27,7 @@ q("p5-21","The committee will not approve the proposal ______ the budget is revi
 q("p5-22","______ of the documents has been signed; all three still need approval.",["Both","None","Several","Each"],1,"all three still need approval 表示三份皆未簽；none of。","不定代名詞"),
 q("p5-23","The supplier has agreed to ______ the delivery fee for damaged items.",["refundable","refund","refunded","refunds"],1,"agree to + 原形動詞；refund = give money back。","動詞搭配"),
 q("p5-24","The team had limited resources; ______, it completed the project on schedule.",["therefore","consequently","nevertheless","for instance"],2,"資源有限卻準時完成；nevertheless = even so。","轉折")
-];
+,...VARIANT_ITEMS];
 const p6={title:'A Change to the Training Schedule',docs:[['Internal email','To: All staff\nSubject: Friday training\n\nOur scheduled workshop has been postponed because the instructor is unavailable. It will now take place on Monday at 10 a.m. in Room 302. (1) ______, the registration deadline remains Friday at noon.\n\nPlease complete the online form (2) ______ you have not already done so. Participants who have registered do not need to register again. (3) ______\n\nFor additional questions, contact the training coordinator. We appreciate your (4) ______.']],items:[
 q('p6-01','(1) ______',['However','Therefore','Similarly','For example'],0,'時間改了，但報名期限不變，轉折用 However。','段落轉折'),
 q('p6-02','(2) ______',['despite','if','during','unless of'],1,'if you have not already done so = 如果尚未填表。','條件句'),
@@ -124,7 +125,7 @@ export function makePractice(mode,store,history=practiceHistory()){
  const plan=reviewPlan(history,mode);
  const rank=id=>{const p=plan.get(id);return !p?1:p.status==='due'?0:p.status==='mastered'?2:3;};
  const priority=(a,b)=>rank(a.id)-rank(b.id)||(plan.get(a.id)?.due||0)-(plan.get(b.id)?.due||0);
- if(mode==='part5'){items=shuffle(P5).sort(priority).slice(0,10);target=300;}
+ if(mode==='part5'){items=selectPart5(P5,history,plan,shuffle);target=300;}
  if(mode==='part6'){items=attach(p6,'reading');target=240;}
  if(mode==='part7'){
  const score=set=>Math.min(...set.items.map(x=>rank(x.id)));
@@ -134,7 +135,7 @@ export function makePractice(mode,store,history=practiceHistory()){
  if(mode==='listening'){items=LISTEN.flatMap(s=>attach(s,'listening'));target=0;}
  if(mode==='dictation')items=prioritise(DICTATION.map(([id,expected])=>({id,expected,kind:'dictation',skill:'聽寫'}))).slice(0,5);
  if(mode==='recall'){const now=Date.now();const rank=w=>w.state?.seen&&w.state.dueAt<=now?3:w.state?.seen&&w.state.level<=1?2:!w.state?.seen?1:0;items=shuffle(store.getMasterVocabulary().filter(w=>w.word&&w.zh&&w.en&&/^[a-z][a-z '-]{1,40}$/i.test(w.word))).sort((a,b)=>rank(b)-rank(a)).slice(0,10).map(w=>({id:'word:'+w.key,expected:w.word,word:w.word,kind:'recall',skill:'主動回想',zh:w.zh,en:w.en,pos:w.pos}));}
- return {mode,items,index:0,result:null,results:[],hint:false,plays:0,target,started:Date.now(),finishedAt:0,sessionId:'skill-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)};
+ return {mode,items,index:0,result:null,results:[],hint:false,plays:0,target,started:Date.now(),questionStarted:Date.now(),finishedAt:0,sessionId:'skill-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)};
 }
 export function gradePractice(s,input,now=Date.now()){
  if(!s||s.result||s.index>=s.items.length)return null;const q=s.items[s.index];
@@ -145,11 +146,12 @@ export function gradePractice(s,input,now=Date.now()){
  else{if(!Number.isInteger(input)||input<0||input>=q.options.length)return null;result={correct:input===q.answer};}
  s.result={...result,input,hint:s.hint};
  const record={id:s.sessionId+'-'+s.index,questionId:q.id,mode:s.mode,skill:q.skill,correct:result.correct,hint:s.hint,plays:s.plays,at:new Date(now).toISOString()};
+ if(s.mode==='part5'){record.family=familyFor(q.id);if(Number.isFinite(s.questionStarted))record.seconds=Math.max(0,Math.round((now-s.questionStarted)/1000));}
  if(result.accuracy!==undefined)record.accuracy=result.accuracy;
  s.results.push(record);return record;
 }
 export function advancePractice(s,now=Date.now()){
- if(!s?.result)return false;s.index++;s.result=null;s.hint=false;s.plays=0;s.draft='';s.rated=null;if(s.index>=s.items.length)s.finishedAt=now;return true;
+ if(!s?.result)return false;s.index++;s.questionStarted=now;s.result=null;s.hint=false;s.plays=0;s.draft='';s.rated=null;if(s.index>=s.items.length)s.finishedAt=now;return true;
 }
 const MODES={british:['British English Club · 情境挑戰','12 個真實生活語境 · 🇬🇧 英式','幽默、反諷、俚語、委婉拒絕'],ieltsReading:['Academic Reading · T/F/NG','5 題','證據定位、False vs Not given'],ieltsListening:['Listening · 筆記填空','4 題 · 🇬🇧 英式','時間、費用與字詞拼寫'],toeflReading:['Reading · 2026 題型','6 題','Complete the Words、生活及學術閱讀'],toeflListening:['Listening · 2026 美式聽力','7 題 · 🇺🇸 美式口音','校園對話、公告、海洋與心理學講座'],toeflBuild:['Writing · Build a Sentence','3 題','重組句子'],listenWord:['聽音辨字','最多 8 詞','聽英語拼寫單字'],collocation:['搭配詞與一字多義','8 題','用語境分辨同一單字不同用法'],part5:['Part 5 · 句子填空','10 題｜5 分鐘建議目標','文法、詞性、連接詞、字彙'],part6:['Part 6 · 段落填空','4 題｜4 分鐘建議目標','連貫與句子插入'],part7:['Part 7 · 多篇閱讀','6 題｜8 分鐘建議目標','雙篇、三篇文件連結'],listening:['Blind Listening · 盲聽','3 組音訊／6 題','不先顯示原文'],dictation:['Dictation · 聽寫','5 句／輪','漏字、錯字、額外字詞比對'],recall:['Word Summoning · 拼字召喚','最多 10 詞／輪','優先到期與不熟詞彙']};
 export function renderSkillLab(view,s,store){
@@ -159,13 +161,15 @@ export function renderSkillLab(view,s,store){
  const savedHistory=practiceHistory(),history=Object.values(savedHistory).filter(x=>x&&modes.includes(x.mode));
  const reviewCount=mode=>[...reviewPlan(savedHistory,mode).values()].filter(x=>x.status==='due').length;
  const reviewNote=view==='toeic'||modes.includes('part5')?'<p class="small muted">錯題重測：Part 5 到期 '+reviewCount('part5')+' 題 · Part 7 到期 '+reviewCount('part7')+' 題。依到期、新題、已練習題排序；未到期提前答對不推進排程。錯題從 1 天重新開始，到期答對且無提示後依序 3 天、7 天重測。</p>':'';
+ const familyPanel=modes.includes('part5')?'<details class="card" id="part5FamilyReview"><summary>文法觀念重測 · 1 / 3 / 7 天</summary><p class="small muted">不同句子驗證同觀念；同原題、提前答對或提示作答不推進。沒有紀錄的觀念不宣稱掌握。</p>'+Object.entries(FAMILY_LABELS).map(([id,label])=>{const p=familyReviewPlan(savedHistory).get(id);return '<p class="small"><strong>'+esc(label)+'</strong> · '+(!p?'尚未觀察':p.status==='verified'?'完成三階段變形重測':p.status==='observed'?'已有作答，未啟動重測':(p.status==='due'?'到期':'等待')+' · '+p.stage+'/3 階段 · '+new Date(p.due).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'}))+'</p>';}).join('')+'</details>':'';
  const hero='<section class="hero-card hero-poster learning-hero" style="--hero-img:url(./assets/posters/'+picture+'.webp)"><div class="eyebrow">SKILL STUDIO · '+esc(view.toUpperCase())+'</div><h1>'+title+'</h1><p>原創練習 · 本機保存進度</p></section>';
- if(!s||!modes.includes(s.mode))return hero+'<section class="card"><div class="row between"><h2>選擇挑戰</h2><span class="tag neutral">已作答 '+history.length+' 次</span></div><div class="skill-grid">'+modes.map(m=>'<button type="button" class="skill-mode" data-skill-start="'+m+'"><span class="eyebrow">'+esc(MODES[m][1])+'</span><strong>'+esc(MODES[m][0])+'</strong><small>'+esc(MODES[m][2])+'</small><span class="skill-cta">開始挑戰 →</span></button>').join('')+'</div>'+reviewNote+(view==='recall'?'<button type="button" class="btn primary" data-match-start>詞義配對魔法陣 · 6 組 →</button>':'')+'<p class="small muted">多益與考試練習為原創自編題。聽力與聽寫優先播放合法真人錄音；尚無真人檔的題目會自動切換為瀏覽器合成語音（非真人）朗讀，也可隨時跳過。</p></section>';
+ if(!s||!modes.includes(s.mode))return hero+'<section class="card"><div class="row between"><h2>選擇挑戰</h2><span class="tag neutral">已作答 '+history.length+' 次</span></div><div class="skill-grid">'+modes.map(m=>'<button type="button" class="skill-mode" data-skill-start="'+m+'"><span class="eyebrow">'+esc(MODES[m][1])+'</span><strong>'+esc(MODES[m][0])+'</strong><small>'+esc(MODES[m][2])+'</small><span class="skill-cta">開始挑戰 →</span></button>').join('')+'</div>'+reviewNote+familyPanel+(view==='recall'?'<button type="button" class="btn primary" data-match-start>詞義配對魔法陣 · 6 組 →</button>':'')+'<p class="small muted">多益與考試練習為原創自編題。聽力與聽寫優先播放合法真人錄音；尚無真人檔的題目會自動切換為瀏覽器合成語音（非真人）朗讀，也可隨時跳過。</p></section>';
  if(s.index>=s.items.length){
  const total=s.results.length,correct=s.results.filter(x=>x.correct).length,unassisted=s.results.filter(x=>x.correct&&!x.hint).length;
  const scripts=[...new Map(s.items.filter(x=>x.transcript).map(x=>[x.group,x.transcript]))];
  const errors=s.results.filter(x=>!x.correct);
- return hero+'<section class="card"><div class="eyebrow">MISSION COMPLETE</div><h2>本輪挑戰完成</h2><div class="skill-results"><div><small>正確</small><strong>'+correct+'/'+total+'</strong></div><div><small>無提示正確</small><strong>'+unassisted+'/'+total+'</strong></div><div><small>經過時間</small><strong>'+Math.round((s.finishedAt-s.started)/1000)+' 秒</strong></div></div>'+ (s.mode==='dictation'?'<p>平均字詞準確率：'+Math.round(s.results.reduce((n,x)=>n+(x.accuracy||0),0)/Math.max(1,total))+'%</p>':'')+'<h3>本輪需加強</h3><p>'+esc(errors.length?errors.map(x=>x.skill).join('、'):'本輪沒有錯題')+'</p>'+scripts.map(([t,v])=>'<details class="skill-document"><summary>'+esc(t)+' · 逐字稿</summary><p>'+esc(v)+'</p></details>').join('')+'<div class="row mt-md"><button class="btn primary" data-skill-start="'+s.mode+'">再挑戰</button><button class="btn" data-skill-exit>返回大廳</button></div></section>';
+ const times=s.results.filter(x=>Number.isFinite(x.seconds));const speed=s.mode==='part5'&&times.length?'<p class="small muted">已答題目平均用時 '+Math.round(times.reduce((n,x)=>n+x.seconds,0)/times.length)+' 秒（含作答前停留、不含答案解析）</p>':'';
+ return hero+'<section class="card"><div class="eyebrow">MISSION COMPLETE</div><h2>本輪挑戰完成</h2><div class="skill-results"><div><small>正確</small><strong>'+correct+'/'+total+'</strong></div><div><small>無提示正確</small><strong>'+unassisted+'/'+total+'</strong></div><div><small>經過時間</small><strong>'+Math.round((s.finishedAt-s.started)/1000)+' 秒</strong></div></div>'+ (s.mode==='dictation'?'<p>平均字詞準確率：'+Math.round(s.results.reduce((n,x)=>n+(x.accuracy||0),0)/Math.max(1,total))+'%</p>':'') +speed+'<h3>本輪需加強</h3><p>'+esc(errors.length?errors.map(x=>x.skill).join('、'):'本輪沒有錯題')+'</p>'+scripts.map(([t,v])=>'<details class="skill-document"><summary>'+esc(t)+' · 逐字稿</summary><p>'+esc(v)+'</p></details>').join('')+'<div class="row mt-md"><button class="btn primary" data-skill-start="'+s.mode+'">再挑戰</button><button class="btn" data-skill-exit>返回大廳</button></div></section>';
  }
  const q=s.items[s.index],r=s.result, isText=['recall','dictation','fill','text'].includes(q.kind);
  const docs=(q.docs||[]).map(([t,v])=>'<article class="skill-document"><div class="row between"><h3>'+esc(t)+'</h3><button type="button" class="btn sm" data-speak="'+esc(v)+'">🔊 朗讀</button></div><div>'+esc(v)+'</div></article>').join('');
