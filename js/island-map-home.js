@@ -1,3 +1,4 @@
+import {sceneImageURL} from './scene-image-url.js?v=1';
 import {musicState,trackListHTML,controlsHTML} from './music-player.js?v=20261217-voice2';
 import {featureSearch} from './navigation.js?v=20261215-audio1';
 import {zones,localTime} from './island-time.js';
@@ -126,7 +127,7 @@ export function renderMapHome(store,s,ctx){
 
  const isDark=(typeof document!=='undefined'&&document.documentElement?.dataset?.theme==='dark')||store.getProgress().settings?.theme==='dark';
  return '<section class="em-world" data-phase="'+weather.phase+'" data-game-minute="'+s.minute+'" data-current-place="'+esc(currentPlace)+'">'
-  +'<div class="em-viewport" tabindex="0" aria-label="可拖移縮放的英語島地圖"><div class="em-canvas"><img class="em-art" src="./assets/maps/english-island-figma.png?v=20261213-stable1" width="1024" height="683" alt="英語島插畫" loading="eager" decoding="async" fetchpriority="high" draggable="false"><div class="em-tint"></div>'+lamps+markers+residents+player+'</div></div>'
+  +'<div class="em-viewport" tabindex="0" aria-label="可拖移縮放的英語島地圖"><div class="em-canvas"><img class="em-art" src="'+esc(sceneImageURL('./assets/maps/english-island-figma.png?v=20261213-stable1'))+'" width="1024" height="683" alt="英語島插畫" loading="eager" decoding="async" fetchpriority="high" draggable="false"><div class="em-tint"></div>'+lamps+markers+residents+player+'</div></div>'
   +'<div class="em-hud"><div class="em-profile"><strong>'+({night:'晚安',dawn:'早安',day:'你好',dusk:'傍晚好'}[weather.phase])+', Chloe</strong><span>£ '+esc(s.cash)+'</span><span>Day '+s.day+'</span><button type="button" data-toggle-theme aria-label="切換深淺色模式" title="切換深色／淺色模式">'+(isDark?'☀️':'🌙')+'</button><button type="button" data-island-mode="phone" aria-label="手機">📱'+(ctx.unread?' '+ctx.unread:'')+'</button><button type="button" id="menuBtnMap" data-em-menu aria-label="選單">☰</button></div>'
   +'<article class="em-paper"><div class="em-paper-head"><strong>The Island Gazette</strong><span>'+(s.zone==='manual'?'Day '+s.day:dateLabel(s.zone))+'</span></div><div class="em-paper-kicker">英語島日報 · '+(done?'下一個挑戰':epStep>0?'進行中 '+epStep+'/'+epTotal:'今日劇情')+'</div><p>'+esc(task)+'</p><small>'+(done?'繼續你的學習路線':'下一站：'+esc(nextPlace[1])+(epStep>0?' · 繼續下一幕':' · 情境對話與選擇'))+'</small><div class="em-paper-actions">'+studyCta+'<button type="button" '+start+'>'+(done?'開始練習 →':epStep>0?'繼續下一幕 →':'點我出發 →')+'</button></div></article>'
   +'<div class="em-clock"><button type="button" data-em-site="clock">'+zones[s.zone]+' '+weather.clock+' ▾</button><button type="button" data-island-clock="set">手動調時</button></div></div>'

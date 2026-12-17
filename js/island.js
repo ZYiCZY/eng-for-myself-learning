@@ -1,13 +1,14 @@
+import {sceneImageURL} from './scene-image-url.js?v=1';
 import {zones,localTime} from './island-time.js';
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
 import {miniature} from './island-miniatures.js?v=20261215-audio1';
-import {renderMapHome} from './island-map-home.js?v=20261217-thumb1';
+import {renderMapHome} from './island-map-home.js?v=20261217-rc5.4b';
 import {academyStatus} from './academy.js?v=20261215-audio1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {portraitArt as portrait} from './portrait-art.js?v=20261217-thumb1';
 import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261217-voice8';
-import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261217-rc4.4';
-import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply,projectSharedMemories} from './phone-social.js?v=20261217-rc4.4';
+import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261217-rc5.4b';
+import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply,projectSharedMemories} from './phone-social.js?v=20261217-rc5.4b';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
 const KEY='island:life:v1';
@@ -1207,7 +1208,7 @@ function renderHomeRoom(s,store,due,ui={}){
   +'<div class="room-switcher"><small class="muted">🏡 切換房間（主臥室、雙窗客廳、象牙書房與晨光餐廳已精裝水彩家具，可直接加買擺飾與寵物；溫室花房與暖木閣樓保留自由佈置空間！）</small><div class="room-switcher-tabs">'+themeTabs+'</div></div>'
   +'<div class="room-topbar room-external-topbar"><span class="room-pill">'+(editingItem?'🪄 點擊房間任意處擺放「'+e(editingItem[1])+'」':timeMeta[0]+' · '+clockText(s.minute))+'</span><span class="room-pill">🏡 '+e(theme.name)+'</span></div>'
   +'<div class="room-stage '+timeClass+(editingId?' decor-editing':'')+'" data-room-canvas="1">'
-   +'<img class="room-stage-img" src="'+theme.img+'" alt="'+e(theme.name)+'" loading="eager" decoding="async">'
+   +'<img class="room-stage-img" src="'+e(sceneImageURL(theme.img))+'" alt="'+e(theme.name)+'" loading="eager" decoding="async">'
    +furnitureLayer(s,editingId)
    +'<div class="room-stage-veil"></div>'
   +'</div>'

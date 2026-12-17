@@ -1,0 +1,34 @@
+name: ECU scene image optimization
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/maps/english-island-figma.png'
+      - 'assets/rooms/windsor-*.png'
+      - 'assets/social/*.png'
+      - 'scripts/build-scene-derivatives.py'
+      - '.github/workflows/ecu-scene-derivatives.yml'
+permissions:
+  contents: write
+concurrency:
+  group: ecu-scene-derivatives
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/build-scene-derivatives.py
+      - name: Commit only optimized derivatives and manifest
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/optimized js/scene-image-manifest.js
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Generate WebP derivatives of approved scene art'
+          git push origin HEAD:main
