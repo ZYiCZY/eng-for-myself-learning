@@ -27,6 +27,7 @@ import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finish
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261215-audio1';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261215-audio1';
+import {mountCloudBackup} from './cloud-backup.js?v=20261217-cloud1';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261215-audio1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-astral81';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
@@ -384,7 +385,7 @@ function render() {
     toefl: () => examPanel('toefl'),
     review: () => '<section class="card review-links"><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderReview(store, uiState),
     analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
-    data: () => '<section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
+    data: () => '<section class="card" id="cloudBackupRoot"></section><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
   };
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
@@ -403,6 +404,7 @@ function render() {
       <span>個人學習紀錄保存在瀏覽器本機 · 記得定期匯出備份</span>
     </footer>
   `;
+  if($('cloudBackupRoot'))mountCloudBackup($('cloudBackupRoot'),{makeBackup:async includeBooks=>makeDeviceBackup(store,localStorage,includeBooks?listBooksStrict:async()=>[]),validateBackup:parseDeviceBackup,downloadFile:downloadJson,previewMerge:async incoming=>{const local=await makeDeviceBackup(store,localStorage,listBooksStrict);uiState.deviceBackupIncoming=incoming;uiState.deviceBackupPreview=planDeviceMerge(local,incoming).summary;render();}});
   mountMapHome();
   mountAstralArt();
   mountAstralFloors();

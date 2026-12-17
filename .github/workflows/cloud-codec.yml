@@ -1,0 +1,17 @@
+name: Cloud snapshot codec checks
+on:
+  push:
+    branches: [main]
+    paths: ['js/cloud-codec.js','js/cloud-backup.js','firebase/**','scripts/cloud-codec-test.mjs','.github/workflows/cloud-codec.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  codec:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/cloud-codec-test.mjs
