@@ -1,0 +1,58 @@
+import {chromium,webkit,devices} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
+const target=process.env.ECU_ENGINE||'chromium';
+const engine=target==='webkit'?webkit:chromium;
+const {defaultBrowserType,...device}=devices[target==='webkit'?'iPhone 15':'Pixel 7'];
+const browser=await engine.launch({headless:true});
+const context=await browser.newContext(device),page=await context.newPage(),errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+async function goto(view){await page.goto(base+'#/'+view,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true); }
+try{
+ await goto('home');
+ await page.locator('#dailyStudyShortcut').waitFor();
+ await page.locator('#dailyStudyShortcut [data-entry="learn"]').click();
+ await page.locator('#dailyStudyEvidence').waitFor();
+ await page.locator('[data-journey-route="DUAL"]').click();
+ const plan=page.locator('.journey-panel');
+ assert.equal(await plan.locator('[data-skill-start="part5"]').count(),1);
+ assert.equal(await plan.locator('[data-skill-start="part7"]').count(),1);
+ await goto('reading');
+ await page.locator('[data-astral-floor="2"]').click();
+ await page.locator('[data-astral-floor-panel="2"]').waitFor();
+ await page.locator('[data-astral-floor-panel="2"] .has-floor-art').waitFor({timeout:45000});
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>window.ecuAppReady===true);
+ assert.equal(await page.locator('[data-astral-floor="2"]').getAttribute('aria-pressed'),'true');
+ await goto('mystery');
+ await page.locator('[data-mystery-region="uk"]').click();
+ const advanced=page.locator('#originalCases-uk > section').first();
+ await advanced.getByRole('heading',{name:'The Midnight Inheritance · 午夜遺產之謎'}).waitFor();
+ await advanced.getByRole('button',{name:'開始調查',exact:true}).click();
+ await advanced.getByRole('heading',{name:'Episode 1 · The Empty Safe'}).waitFor();
+ assert(await advanced.getByRole('button',{name:'解鎖下一集 →'}).isDisabled());
+ assert.equal(await advanced.getByText('Archive intake receipt',{exact:false}).count(),0);
+ const e1=advanced.locator('article').filter({hasText:'E1 · Safe inventory'});
+ await e1.getByRole('button',{name:'開啟紀錄'}).click();
+ await e1.getByRole('button',{name:'釘選證據',exact:true}).click();
+ await advanced.getByRole('button',{name:'Hall',exact:true}).click();
+ await advanced.locator('article').filter({hasText:'E2 · Visitor register'}).getByRole('button',{name:'開啟紀錄'}).click();
+ await advanced.getByRole('button',{name:'Study',exact:true}).click();
+ await advanced.locator('article').filter({hasText:'E3 · Executor note'}).getByRole('button',{name:'開啟紀錄'}).click();
+ await advanced.getByRole('button',{name:'解鎖下一集 →'}).click();
+ await advanced.getByRole('heading',{name:'Episode 2 · A Digital Shadow'}).waitFor();
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>window.ecuAppReady===true);
+ await advanced.getByRole('button',{name:'繼續調查',exact:true}).click();
+ await advanced.getByRole('heading',{name:'Episode 2 · A Digital Shadow'}).waitFor();
+ await advanced.getByRole('button',{name:'證據牆',exact:true}).click();
+ assert(await advanced.getByText('E1 · Document',{exact:true}).isVisible());
+ assert.equal(errors.length,0,errors.join('; '));
+ console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored'],errors},null,2));
+}catch(e){
+ await mkdir('ecu-integration-diagnostics',{recursive:true});
+ await page.screenshot({path:'ecu-integration-diagnostics/'+target+'.png',fullPage:true}).catch(()=>{});
+ await writeFile('ecu-integration-diagnostics/'+target+'.json',JSON.stringify({message:e.message,errors,url:page.url()},null,2));
+ throw e;
+}finally{await browser.close();}
