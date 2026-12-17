@@ -13,7 +13,19 @@ q('p5-08','The team is responsible for ______ the equipment before the event.',[
 q('p5-09','We have not received ______ confirmation from the venue.',['some','any','many','several'],1,'否定句常用 any；confirmation 在此可作不可數名詞。','限定詞'),
 q('p5-10','The new printer is considerably ______ than the previous model.',['efficient','efficiency','more efficient','most efficient'],2,'than 引導比較，considerably 修飾比較級 more efficient。','比較級'),
 q('p5-11','Employees must complete the training ______ they are given access to the system.',['unless','despite','because of','before'],3,'先完成訓練，再取得權限：before + 子句。','連接詞'),
-q('p5-12','The company plans to ______ additional funds to staff training next year.',['allocate','expenditure','liable','exempt'],0,'allocate funds to = 分配資金給……；plan to + 原形動詞。','字彙搭配')
+q('p5-12','The company plans to ______ additional funds to staff training next year.',['allocate','expenditure','liable','exempt'],0,'allocate funds to = 分配資金給……；plan to + 原形動詞。','字彙搭配'),
+q("p5-13","The archive contains ______ information about the original contract.",["many","several","a great deal of","a few"],2,"information 不可數；a great deal of = much。","不可數名詞"),
+q("p5-14","______ of the two printers is available, so please use the one upstairs.",["Neither","Each","Both","Every"],0,"後句要求改用樓上印表機，因此兩台皆不可用；neither of + 複數名詞。","不定代名詞"),
+q("p5-15","You may choose ______ of the three available appointment times suits you best.",["whenever","whichever","whatever","wherever"],1,"whichever of the three = 三個選項中任何一個；suits 是從句動詞。","關係代名詞"),
+q("p5-16","The museum is closed for repairs; ______, visitors cannot access the exhibition.",["nevertheless","similarly","therefore","instead"],2,"閉館造成無法參觀，therefore = as a result。","因果連接副詞"),
+q("p5-17","There is scarcely ______ time left to revise the presentation.",["many","some","few","any"],3,"scarcely any = almost no；time 在此不可數。","限定詞"),
+q("p5-18","The revised policy is ______ easier to understand than the previous one.",["very","much","most","too"],1,"much 可修飾比較級 easier；very 修飾原級。","比較級"),
+q("p5-19","All applications must be reviewed ______ before a decision is made.",["care","careful","carefully","carefulness"],2,"副詞 carefully 修飾 reviewed。","詞性"),
+q("p5-20","The manager was ______ with the quality of the final report.",["satisfy","satisfactory","satisfaction","satisfied"],3,"be satisfied with = be pleased with；人感到滿意。","分詞形容詞"),
+q("p5-21","The committee will not approve the proposal ______ the budget is revised.",["unless","despite","during","because of"],0,"unless = if ... not；除非預算修訂，否則不核准。","條件句"),
+q("p5-22","______ of the documents has been signed; all three still need approval.",["Both","None","Several","Each"],1,"all three still need approval 表示三份皆未簽；none of。","不定代名詞"),
+q("p5-23","The supplier has agreed to ______ the delivery fee for damaged items.",["refundable","refund","refunded","refunds"],1,"agree to + 原形動詞；refund = give money back。","動詞搭配"),
+q("p5-24","The team had limited resources; ______, it completed the project on schedule.",["therefore","consequently","nevertheless","for instance"],2,"資源有限卻準時完成；nevertheless = even so。","轉折")
 ];
 const p6={title:'A Change to the Training Schedule',docs:[['Internal email','To: All staff\nSubject: Friday training\n\nOur scheduled workshop has been postponed because the instructor is unavailable. It will now take place on Monday at 10 a.m. in Room 302. (1) ______, the registration deadline remains Friday at noon.\n\nPlease complete the online form (2) ______ you have not already done so. Participants who have registered do not need to register again. (3) ______\n\nFor additional questions, contact the training coordinator. We appreciate your (4) ______.']],items:[
 q('p6-01','(1) ______',['However','Therefore','Similarly','For example'],0,'時間改了，但報名期限不變，轉折用 However。','段落轉折'),
@@ -30,6 +42,16 @@ const p7b={title:'The Missing Delivery',docs:[['Order confirmation','Order #4817
 q('p7-04','How many lamps were missing?',['5','12','15','20'],0,'訂 20，收到 15，缺 5；第三篇也確認 remaining five。','跨篇數量'),
 q('p7-05','When will the remaining lamps arrive?',['12 June','14 June','15 June','Five business days later'],1,'退款需要五個工作日，補貨則是 14 June。','日期辨析'),
 q('p7-06','What additional action will Greenleaf take?',['Cancel the order','Charge another delivery fee','Refund £12','Postpone the opening'],2,'第一篇運費 £12，第三篇承諾退原運費。','跨篇定位')
+]};
+const p7c={title:"The Library Booking Mix-up",docs:[["Booking confirmation","Your study room reservation is for Tuesday, 19 January, from 2 to 4 p.m. in Room 204. Six seats are included. Please check in at the reception desk at least ten minutes before the reservation."],["Library notice","Due to a scheduled inspection, Room 204 will be unavailable on Tuesday. Your booking has been transferred to Room 310 at the same time. The replacement room has eight seats. Reception check-in is still required."]],items:[
+q("p7-07","Where will the group study?",["Room 204","Room 310","Reception","The inspection office"],1,"transferred to Room 310 = moved to Room 310；第二篇更新地點。","跨篇定位"),
+q("p7-08","By what time should the group check in?",["1:50 p.m.","2:00 p.m.","2:10 p.m.","4:00 p.m."],0,"第一篇要求至少提前十分鐘；第二篇時間不變，因此 1:50。","跨篇時間"),
+q("p7-09","What is an advantage of the replacement room?",["It is available longer.","It requires no check-in.","It has more seats.","It has a lower fee."],2,"原六席、新八席；more seats 是跨篇比較。","跨篇推論")
+]};
+const p7d={title:"The Conference Registration",docs:[["Event webpage","Early registration for the Northbridge Research Conference costs £45 until 4 February. The standard fee is £60. A printed programme is included. Workshops require a separate reservation, but there is no extra fee."],["Email to registered attendees","Thank you for registering on 2 February. The printed programme has been replaced by a digital edition. To reserve the data analysis workshop, complete the online form by 10 February. Places are limited."],["Workshop confirmation","Your reservation for Data Analysis has been confirmed. Bring a laptop. The session begins at 11 a.m. in Hall C."]],items:[
+q("p7-10","How much did the recipient pay for conference registration?",["£15","£45","£60","£105"],1,"2 February 在 early registration 截止日前，因此 £45。","跨篇日期與價格"),
+q("p7-11","What has changed since the event webpage was published?",["The workshop fee","The conference date","The registration price","The programme format"],3,"printed programme → digital edition；格式改變。","同義改寫"),
+q("p7-12","What should the recipient bring to Hall C?",["A printed programme","A receipt","A laptop","An application form"],2,"第三篇確認工作坊並要求帶 laptop。","細節定位")
 ]};
 export const LISTEN=[
 {title:'The delayed train',transcript:'Attention, passengers travelling to London. The 9:20 service has been delayed by twenty minutes. Please remain on platform four. Passengers with connecting trains should speak to a member of staff.',items:[
@@ -69,15 +91,46 @@ export function practiceHistory(storage=localStorage){try{const data=JSON.parse(
 export function savePractice(record,storage=localStorage){try{const all=practiceHistory(storage);all[record.id]=record;storage.setItem(KEY,JSON.stringify(all));return true;}catch{return false;}}
 const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]];}return v;};
 const attach=(set,kind)=>set.items.map(z=>({...z,kind,group:set.title,docs:set.docs,transcript:set.transcript}));
+export function reviewPlan(history={},mode,now=Date.now()){
+ const groups=new Map();
+ for(const r of Object.values(history||{})){
+  if(!r||r.mode!==mode||typeof r.questionId!=='string'||typeof r.correct!=='boolean'||!Number.isFinite(Date.parse(r.at)))continue;
+  if(!groups.has(r.questionId))groups.set(r.questionId,[]);
+  groups.get(r.questionId).push(r);
+ }
+ const plan=new Map();
+ for(const [id,rows] of groups){
+  rows.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+  let stage=-1,due=0,active=false;
+  for(const r of rows){
+   const at=Date.parse(r.at);
+   if(!r.correct){active=true;stage=0;due=at+86400000;}
+   else if(active&&at>=due&&!r.hint){
+    stage++;
+    if(stage>=3){active=false;due=0;}
+    else due=at+[1,3,7][stage]*86400000;
+   }
+  }
+  plan.set(id,{status:active?(due<=now?'due':'waiting'):'mastered',due,stage});
+ }
+ return plan;
+}
 export function makePractice(mode,store,history=practiceHistory()){
  const latest=new Map(Object.values(history).sort((a,b)=>String(a.at).localeCompare(String(b.at))).map(a=>[a.questionId,a.correct]));
  const prioritise=list=>shuffle(list).sort((a,b)=>Number(latest.get(b.id)===false)-Number(latest.get(a.id)===false));
  let items=[],target=0;
  if(EXTRA_PACKS[mode])items=EXTRA_PACKS[mode].map(x=>({...x}));
  if(mode==='listenWord'){const now=Date.now();items=shuffle(store.getMasterVocabulary().filter(w=>/^[a-z][a-z'-]{1,30}$/i.test(w.word))).sort((a,b)=>Number(b.state?.seen&&b.state.dueAt<=now)-Number(a.state?.seen&&a.state.dueAt<=now)).slice(0,8).map(w=>({id:'sound:'+w.key,kind:'fill',stem:'請寫下聽到的單字。',transcript:w.word,expected:w.word,accept:[w.word],skill:'聽音辨字'}));}
- if(mode==='part5'){items=prioritise(P5).slice(0,10);target=300;}
+ const plan=reviewPlan(history,mode);
+ const rank=id=>{const p=plan.get(id);return !p?1:p.status==='due'?0:p.status==='mastered'?2:3;};
+ const priority=(a,b)=>rank(a.id)-rank(b.id)||(plan.get(a.id)?.due||0)-(plan.get(b.id)?.due||0);
+ if(mode==='part5'){items=shuffle(P5).sort(priority).slice(0,10);target=300;}
  if(mode==='part6'){items=attach(p6,'reading');target=240;}
- if(mode==='part7'){items=[...attach(p7a,'reading'),...attach(p7b,'reading')];target=480;}
+ if(mode==='part7'){
+ const score=set=>Math.min(...set.items.map(x=>rank(x.id)));
+ const dueCount=set=>set.items.filter(x=>rank(x.id)===0).length;
+ items=shuffle([p7a,p7b,p7c,p7d]).sort((a,b)=>score(a)-score(b)||dueCount(b)-dueCount(a)).slice(0,2).flatMap(set=>attach(set,'reading'));target=480;
+ }
  if(mode==='listening'){items=LISTEN.flatMap(s=>attach(s,'listening'));target=0;}
  if(mode==='dictation')items=prioritise(DICTATION.map(([id,expected])=>({id,expected,kind:'dictation',skill:'聽寫'}))).slice(0,5);
  if(mode==='recall'){const now=Date.now();const rank=w=>w.state?.seen&&w.state.dueAt<=now?3:w.state?.seen&&w.state.level<=1?2:!w.state?.seen?1:0;items=shuffle(store.getMasterVocabulary().filter(w=>w.word&&w.zh&&w.en&&/^[a-z][a-z '-]{1,40}$/i.test(w.word))).sort((a,b)=>rank(b)-rank(a)).slice(0,10).map(w=>({id:'word:'+w.key,expected:w.word,word:w.word,kind:'recall',skill:'主動回想',zh:w.zh,en:w.en,pos:w.pos}));}
@@ -103,9 +156,11 @@ export function renderSkillLab(view,s,store){
  const modes=view==='listening'?['listening','dictation']:view==='recall'?['recall','listenWord','collocation']:view==='british'?['british']:view==='ielts'?['ieltsReading','ieltsListening']:view==='toefl'?['toeflReading','toeflListening','toeflBuild']:['part5','part6','part7'];
  const title=view==='british'?'British English Club 英式英文俱樂部':view==='ielts'?'IELTS Academic 雅思訓練中心':view==='toefl'?'TOEFL iBT 托福訓練中心':view==='listening'?'Listening Lab 聽力實驗室':view==='recall'?'Word Summoning 詞彙召喚':'TOEIC Reading Rescue 多益閱讀救援';
  const picture=view==='british'?'everyday-stories':view==='ielts'||view==='toefl'?'editorial-lab':view==='listening'?'the-experiment':view==='recall'?'game-arena':'press-editorial';
- const history=Object.values(practiceHistory()).filter(x=>modes.includes(x.mode));
+ const savedHistory=practiceHistory(),history=Object.values(savedHistory).filter(x=>x&&modes.includes(x.mode));
+ const reviewCount=mode=>[...reviewPlan(savedHistory,mode).values()].filter(x=>x.status==='due').length;
+ const reviewNote=view==='toeic'||modes.includes('part5')?'<p class="small muted">錯題重測：Part 5 到期 '+reviewCount('part5')+' 題 · Part 7 到期 '+reviewCount('part7')+' 題。依到期、新題、已練習題排序；未到期提前答對不推進排程。錯題從 1 天重新開始，到期答對且無提示後依序 3 天、7 天重測。</p>':'';
  const hero='<section class="hero-card hero-poster learning-hero" style="--hero-img:url(./assets/posters/'+picture+'.webp)"><div class="eyebrow">SKILL STUDIO · '+esc(view.toUpperCase())+'</div><h1>'+title+'</h1><p>原創練習 · 本機保存進度</p></section>';
- if(!s||!modes.includes(s.mode))return hero+'<section class="card"><div class="row between"><h2>選擇挑戰</h2><span class="tag neutral">已作答 '+history.length+' 次</span></div><div class="skill-grid">'+modes.map(m=>'<button type="button" class="skill-mode" data-skill-start="'+m+'"><span class="eyebrow">'+esc(MODES[m][1])+'</span><strong>'+esc(MODES[m][0])+'</strong><small>'+esc(MODES[m][2])+'</small><span class="skill-cta">開始挑戰 →</span></button>').join('')+'</div>'+(view==='recall'?'<button type="button" class="btn primary" data-match-start>詞義配對魔法陣 · 6 組 →</button>':'')+'<p class="small muted">多益與考試練習為原創自編題。聽力與聽寫優先播放合法真人錄音；尚無真人檔的題目會自動切換為瀏覽器合成語音（非真人）朗讀，也可隨時跳過。</p></section>';
+ if(!s||!modes.includes(s.mode))return hero+'<section class="card"><div class="row between"><h2>選擇挑戰</h2><span class="tag neutral">已作答 '+history.length+' 次</span></div><div class="skill-grid">'+modes.map(m=>'<button type="button" class="skill-mode" data-skill-start="'+m+'"><span class="eyebrow">'+esc(MODES[m][1])+'</span><strong>'+esc(MODES[m][0])+'</strong><small>'+esc(MODES[m][2])+'</small><span class="skill-cta">開始挑戰 →</span></button>').join('')+'</div>'+reviewNote+(view==='recall'?'<button type="button" class="btn primary" data-match-start>詞義配對魔法陣 · 6 組 →</button>':'')+'<p class="small muted">多益與考試練習為原創自編題。聽力與聽寫優先播放合法真人錄音；尚無真人檔的題目會自動切換為瀏覽器合成語音（非真人）朗讀，也可隨時跳過。</p></section>';
  if(s.index>=s.items.length){
  const total=s.results.length,correct=s.results.filter(x=>x.correct).length,unassisted=s.results.filter(x=>x.correct&&!x.hint).length;
  const scripts=[...new Map(s.items.filter(x=>x.transcript).map(x=>[x.group,x.transcript]))];
