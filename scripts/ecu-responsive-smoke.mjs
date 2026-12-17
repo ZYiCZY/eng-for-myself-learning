@@ -63,6 +63,13 @@ try{
    for(const route of selected){
     try{await goto(page,route);await audit(page,route,width,height);}catch(e){failures.push({label:route,width,height,issues:[e.message]});}
    }
+   // Verify that map thumbnail paths are either generated derivatives or the approved same-character originals.
+   await goto(page,'home');
+   const portraitPaths=await page.locator('.em-npcs img').evaluateAll(nodes=>nodes.map(n=>({src:n.getAttribute('src'),fallback:n.dataset.portraitFull||''})));
+   for(const item of portraitPaths){
+    assert(/assets\/portraits\/(?:figma-v1\/[^/]+\.png|thumb-v1\/[^/]+\.webp)\?v=/.test(item.src||''));
+    if(item.fallback)assert.equal(item.src.split('/').pop().split('.')[0],item.fallback.split('/').pop().split('.')[0]);
+   }
    // Expanded study shortcuts must remain compact and keep existing route access.
    await goto(page,'learn');
    await page.getByText('接續上次與其他快捷操作',{exact:true}).click();

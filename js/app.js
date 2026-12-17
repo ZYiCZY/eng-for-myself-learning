@@ -8,8 +8,8 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261217-wrapped2';
-import {mountMapHome} from './island-map-home.js?v=20261217-voice3';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261217-thumb1';
+import {mountMapHome} from './island-map-home.js?v=20261217-thumb1';
 import {bindMusic} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
@@ -526,6 +526,13 @@ pronModal()?.addEventListener('cancel',e=>{if(pronRecorder?.state==='recording'|
 window.addEventListener('pagehide',()=>{stopPronRecording();releasePronStream();});
  
 // Event Delegation
+// A missing or damaged thumbnail must fall back to the same character's Figma PNG.
+document.addEventListener('error',event=>{
+ const img=event.target;
+ if(!(img instanceof HTMLImageElement)||!img.dataset.portraitFull)return;
+ const full=img.dataset.portraitFull;delete img.dataset.portraitFull;
+ img.src=full;
+},true);
 document.addEventListener('click', async e => {
   if(uiState.backupBusy)return;
   const token=e.target.closest?.('[data-reader-word]');

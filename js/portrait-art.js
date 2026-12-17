@@ -1,3 +1,4 @@
+import {THUMBNAIL_VERSION,THUMBNAIL_NAMES} from './portrait-thumbnail-manifest.js';
 // Figma portrait release 1. Prior WebP portraits remain untouched as backup.
 const e = v => String(v ?? '').replace(/[&<>"']/g, c => ({
   '&': '&amp;',
@@ -52,11 +53,16 @@ export function portraitUrl(name) {
   return hit ? `./assets/portraits/figma-v1/${hit.slug}.png?v=${PORTRAIT_VER}` : '';
 }
 
-export function portraitArt(name, outfit) {
+export function portraitThumbnailUrl(name){
+  const hit=resolveCharacter(name);
+  return hit&&THUMBNAIL_NAMES.has(hit.slug)?'./assets/portraits/thumb-v1/'+hit.slug+'.webp?v='+THUMBNAIL_VERSION:portraitUrl(name);
+}
+export function portraitArt(name, outfit, small=false) {
   const hit = resolveCharacter(name);
   if (!hit) return '';
   const costume = hit.slug === 'chloe' && ['camp','evening'].includes(outfit);
-  const src = costume ? './assets/portraits/chloe-' + (outfit === 'camp' ? '0' : '1') + '.webp?v=camp3' : portraitUrl(name);
+  const src = costume ? './assets/portraits/chloe-' + (outfit === 'camp' ? '0' : '1') + '.webp?v=camp3' : small ? portraitThumbnailUrl(name) : portraitUrl(name);
   const loading = hit.slug === 'chloe' ? 'eager' : 'lazy';
-  return `<img class="cast-portrait portrait-v2 portrait-photo" data-character="${e(hit.canonical)}" src="${src}" alt="${e(hit.canonical)} 角色肖像" width="360" height="480" loading="${loading}" decoding="async">`;
+  const backup=small&&!costume&&src!==portraitUrl(name)?' data-portrait-full="'+e(portraitUrl(name))+'"':'';
+  return `<img class="cast-portrait portrait-v2 portrait-photo" data-character="${e(hit.canonical)}"${backup} src="${src}" alt="${e(hit.canonical)} 角色肖像" width="360" height="480" loading="${loading}" decoding="async">`;
 }

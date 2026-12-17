@@ -1,10 +1,10 @@
 import {zones,localTime} from './island-time.js';
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
 import {miniature} from './island-miniatures.js?v=20261215-audio1';
-import {renderMapHome} from './island-map-home.js?v=20261215-audio1';
+import {renderMapHome} from './island-map-home.js?v=20261217-thumb1';
 import {academyStatus} from './academy.js?v=20261215-audio1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
-import {portraitArt as portrait} from './portrait-art.js?v=20261215-audio1';
+import {portraitArt as portrait} from './portrait-art.js?v=20261217-thumb1';
 import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261217-voice8';
 import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261217-voice8';
 import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply} from './phone-social.js?v=20261215-audio1';
@@ -785,7 +785,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
 export function islandWord(id){const ev=EVENTS.find(x=>x.id===id);return ev?{word:ev.word,en:ev.en,zh:ev.zh,example:ev.t,bookTitle:'English Island · '+ev.n,categories:['日常英文','英語島']}:null;}
 export function translation(text,lang='assist',label='查看中文翻譯'){if(!text||lang==='english')return '';return lang==='bilingual'?'<p class="island-zh">'+e(text)+'</p>':'<details class="translation-fold"><summary>'+e(label)+'</summary><p>'+e(text)+'</p></details>';}
 const langs=s=>'<label class="island-language">語言輔助 <select id="islandLanguage" class="field">'+[['assist','按需翻譯'],['english','全英文'],['bilingual','中英雙語']].map(([k,t])=>'<option value="'+k+'" '+(s.lang===k?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
-const avatar=n=>'<span class="island-avatar">'+portrait(n)+'</span>';
+const avatar=n=>'<span class="island-avatar">'+portrait(n,undefined,true)+'</span>';
 const npc=(n,s)=>'<span class="island-person">'+avatar(n)+'<span><strong>'+e(n)+'</strong><small>'+e(P[n]?.accent||'')+' · '+e(RELATION_BASE[n]||'熟識的朋友')+' · 日常互動 +'+(s.relations[n]||0)+'</small></span></span>';
 const voiceButton=(n,t)=>n!=='Chloe'&&Object.hasOwn(P,n)&&String(t||'').trim()?'<div class="mt-sm">'+b('data-speak="'+e(t)+'" data-speak-character="'+e(n)+'"','🔊 聽角色語音','sm')+'</div>':'';
 function memorySlot(person,context){return ['Hermione','Draco','Annabeth','Percy'].includes(person)?'<div data-npc-memory-person="'+e(person)+'" data-npc-memory-context="'+e(context)+'"></div>':'';}

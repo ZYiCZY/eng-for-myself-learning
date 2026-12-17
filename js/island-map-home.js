@@ -1,6 +1,7 @@
 import {musicState,trackListHTML,controlsHTML} from './music-player.js?v=20261217-voice2';
 import {featureSearch} from './navigation.js?v=20261215-audio1';
 import {zones,localTime} from './island-time.js';
+import {portraitUrl,portraitThumbnailUrl} from './portrait-art.js?v=20261217-thumb1';
 // English Island map-first home: land-clamped virtual joystick walking, smooth camera follow,
 // clear indoor vs. outdoor NPC presence, direct street NPC dialogue, and Light/Dark theme sync.
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -30,7 +31,7 @@ const ROAD_PATHS={
 };
 const direct={academy:'grammar',exams:'exams',mystery:'mystery'};
 const entry=id=>id==='friends'?'data-island-mode="homes"':direct[id]?'data-entry="'+direct[id]+'"':'data-island-action="go" data-island-value="'+id+'"';
-const portraitThumb=name=>'<img src="./assets/portraits/figma-v1/'+esc(name.toLowerCase())+'.png?v=20261212-figma1" alt="" width="26" height="30" loading="lazy" decoding="async" draggable="false">';
+const portraitThumb=name=>{const full=portraitUrl(name),small=portraitThumbnailUrl(name);return small?'<img src="'+esc(small)+'"'+(small!==full?' data-portrait-full="'+esc(full)+'"':'')+' alt="" width="26" height="30" loading="lazy" decoding="async" draggable="false">':'';};
 let view={zoom:1,x:0,y:0},fx=false,active=null,playerPos=null,lastMapPlace=null;
 
 // Keep Chloe strictly on the island landmass (never walking out into the blue sea).
