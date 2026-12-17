@@ -39,6 +39,16 @@ try{
  assert.equal(await audio.evaluate(a=>a.playbackRate),1);
  await page.locator('[data-human-close]').click();
  await page.locator('#humanAudioDialog[open]').waitFor({state:'hidden'});
+ await rows.first().locator('[data-human-library-shadow]').click();
+ await page.locator('#pronunciationModal[open]').waitFor();
+ assert.equal(await page.locator('#pronunciationText').inputValue(),catalog.find(x=>x.id===id).text);
+ assert(await page.locator('#pronAccentSelect').isDisabled(),'character accent should remain fixed');
+ await page.locator('#pronModelBtn').click();
+ await page.locator('#humanAudioDialog[open]').waitFor();
+ await page.waitForFunction(()=>{const a=document.querySelector('#humanAudioElement');return a&&!a.paused&&a.currentTime>0;},{},{timeout:30000});
+ assert((await audio.evaluate(a=>a.currentSrc)).endsWith(catalog.find(x=>x.id===id).url.slice(1)),'shadowing did not preserve exact clip');
+ await page.locator('[data-human-close]').click();
+ await page.locator('[data-act="pronClose"]').click();
  await page.locator('[data-human-library-reset]').click();
  await page.locator('#voiceCompareA').selectOption('Draco');
  await page.locator('#voiceCompareB').selectOption('Luke');
