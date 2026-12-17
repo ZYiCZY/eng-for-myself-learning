@@ -24,5 +24,43 @@
     "duration": 8.0,
     "sha256": "10bad617a85fc02f4ad5f2aa549e708ef45e1ca479efe5027dda0adf110e8ca5",
     "url": "./assets/voice-casting/qwen/chloe-qwen-d.mp3"
+  },
+  {
+    "id": "chloe-qwen-e",
+    "character": "Chloe",
+    "engine": "qwen",
+    "label": "E · AC 清亮柔和 × D 自然語氣",
+    "instruct": "A youthful 19-year-old adult British woman with a light, clear, softly melodic timbre, moderate pitch, gentle warmth and a natural contemporary southern English accent. Speak conversationally to a close friend, spontaneous and lightly teasing in the first sentence, then tender and inviting in the second, and bright and interested in the third. Subtle pitch movements, relaxed pacing, natural pauses, quietly confident and effortlessly refined. Avoid a mature presenter voice, affected posh delivery, huskiness, excessive breathiness or cartoonish high pitch.",
+    "seed": 527,
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 7.12,
+    "audioMetrics": {
+      "duration": 7.12,
+      "rmsDb": -17.68,
+      "peakDb": -2.1,
+      "activeFraction": 0.889
+    },
+    "sha256": "f79d78e3290beff2389af924a1e410eafff4ce282b3752f979f02fb2b0a0b53c",
+    "url": "./assets/voice-casting/qwen/chloe-qwen-e.mp3"
+  },
+  {
+    "id": "chloe-qwen-f",
+    "character": "Chloe",
+    "engine": "qwen",
+    "label": "F · AC 靈動 × D 英式幽默",
+    "instruct": "A young adult English woman around 19 to 21, fresh, clear, warm and gently melodic, with a mid to slightly higher natural speaking pitch and authentic contemporary British pronunciation. A lightly refined but relaxed voice, intelligent and playful with familiar friends, with understated British humour and affectionate warmth. Deliver the first line with a small amused smile, the second with gentle affection and the last with spontaneous curiosity. Natural conversational rhythm, not theatrical, not mature or shrill.",
+    "seed": 611,
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 7.44,
+    "audioMetrics": {
+      "duration": 7.44,
+      "rmsDb": -19.11,
+      "peakDb": -2.82,
+      "activeFraction": 0.853
+    },
+    "sha256": "82cef24ed9c26e5ea8fbc4beb533a47981a1dd158f9724ea54cff9255a8b19a5",
+    "url": "./assets/voice-casting/qwen/chloe-qwen-f.mp3"
   }
 ]
