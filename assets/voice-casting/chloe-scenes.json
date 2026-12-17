@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "source": "chloe-omni-a",
+  "pitch": [
+    {
+      "id": "a2",
+      "semitones": 1
+    },
+    {
+      "id": "a3",
+      "semitones": 1.5
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "teasing",
+      "label": "日常吐槽 · Draco",
+      "text": "Oh, honestly, Drae. You're being ridiculous. You know perfectly well that's not what I meant."
+    },
+    {
+      "id": "happy",
+      "label": "開心親暱 · Percy",
+      "text": "Curly Boy! I was wondering when you'd turn up. Come on, I've got something to show you."
+    },
+    {
+      "id": "gentle",
+      "label": "溫柔關心 · Luke",
+      "text": "Darling, come and sit with me for a little while. You've been working all day, haven't you?"
+    },
+    {
+      "id": "emotion",
+      "label": "情緒台詞 · Beloved",
+      "text": "You can't treat me like that. You're my beloved, and I can't bear to be without you. Next time, let me stand beside you. Please."
+    }
+  ]
+}
