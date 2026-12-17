@@ -1,0 +1,39 @@
+name: Browser smoke test for character audio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/voice-browser-smoke.mjs'
+      - '.github/workflows/voice-browser-smoke.yml'
+      - 'js/human-audio.js'
+      - 'js/character-voice-index.js'
+  workflow_run:
+    workflows: ['Generate episode and residence voices','Generate performance expression samples']
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Test local website in a real browser
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/voice-server.log 2>&1 &
+          for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node scripts/voice-browser-smoke.mjs
+      - name: Check publicly deployed site
+        continue-on-error: true
+        env:
+          SITE_URL: https://zyiczy.github.io/eng-for-myself-learning/
+        run: node scripts/voice-browser-smoke.mjs
