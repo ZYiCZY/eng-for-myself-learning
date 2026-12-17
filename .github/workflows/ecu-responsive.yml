@@ -1,0 +1,44 @@
+name: ECU responsive compatibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - '**.css'
+      - 'js/**'
+      - 'scripts/ecu-responsive-smoke.mjs'
+      - '.github/workflows/ecu-responsive.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ecu-responsive-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
+    env:
+      ECU_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Responsive layout audit
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/ecu-responsive-server.log 2>&1 &
+          for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node scripts/ecu-responsive-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ecu-responsive-${{ matrix.engine }}
+          path: ecu-responsive-diagnostics/
+          if-no-files-found: ignore
