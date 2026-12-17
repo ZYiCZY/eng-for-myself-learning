@@ -1,0 +1,51 @@
+/* ECU V8.9 — targeted responsive safeguards, loaded after feature styles.
+   Keep deliberate horizontal scrolling (story strips, tables, maps) intact. */
+#app,.main-wrap,.main-content,.kn-feed,.kn-post,.kn-post>div,.kn-card,
+.reader-library,.reader-page,.reader-panel,.reader-panel-content,
+.mystery-workspace,.original-evidence-wall,.island-appointment>div,
+.iphone16-stage,.iphone16-bezel,.iphone16-screen,.iphone16-viewport{min-width:0;max-width:100%;box-sizing:border-box}
+#app .kn-card img,#app .kn-card canvas,#app .kn-card video,#app .reader-page img{max-width:100%;height:auto}
+#app .kn-card input,#app .kn-card select,#app .kn-card textarea,
+#app .reader-panel input,#app .reader-panel select,#app .reader-panel textarea,
+#app .mystery-workspace input,#app .mystery-workspace select,#app .mystery-workspace textarea{min-width:0;max-width:100%;box-sizing:border-box}
+#app .kn-post p,#app .kn-card p,#app .reader-page .novel-body,
+#app .island-appointment strong,#app .island-appointment p{overflow-wrap:anywhere}
+#app .kn-actions,#app .kn-tabs,#app .reader-top-row,#app .original-case-tabs{min-width:0;flex-wrap:wrap}
+#app .kn-actions .btn,#app .kn-tabs .btn,#app .reader-top-row .btn,
+#app .original-case-tabs .btn,#app .island-appointment .btn{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#app .kn-card details,#app .kn-post details{min-width:0;max-width:100%}
+#app .iphone16-stage:not(.phone-fullscreen) .iphone16-bezel{width:100%;max-width:min(400px,100%)}
+#app .iphone16-stage:not(.phone-fullscreen) .iphone16-screen{height:auto!important;aspect-ratio:9/19.5;min-height:0!important}
+#app .iphone16-viewport{min-width:0;min-height:0;flex:1 1 0%;overflow-y:auto}
+#app .iphone16-screen .ip-body,#app .iphone16-screen .ip-dock,#app .iphone16-screen .ip-app-grid{min-width:0;max-width:100%;box-sizing:border-box}
+#app .iphone16-screen .ip-ig-bottom>button{min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+#app .iphone16-screen .ip-ig-bottom{flex-shrink:0}
+#app .phone-fullscreen{height:100vh;height:100dvh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#app .phone-fullscreen .iphone16-screen{aspect-ratio:auto;min-height:0!important}
+dialog.word-modal{box-sizing:border-box;max-width:calc(100% - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+dialog.word-modal input,dialog.word-modal textarea,dialog.word-modal select{max-width:100%;min-width:0;box-sizing:border-box}
+body.em-home .main-content{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:1100px){
+ #app .kn-card input,#app .kn-card textarea,#app .kn-card select,#app .reader-panel input,#app .reader-panel textarea,#app .reader-panel select,dialog.word-modal input,dialog.word-modal textarea,dialog.word-modal select{font-size:16px}
+ #app .reader-selection{max-height:40vh;max-height:40dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box}
+}
+@media(max-width:480px){
+ #app .kn-post{grid-template-columns:28px minmax(0,1fr);gap:8px;padding-inline:0}
+ #app .kn-post .kn-avatar{width:28px;height:28px;font-size:12px}
+ #app .kn-actions .btn,#app .kn-tabs .btn,#app .reader-bottom .btn{min-height:44px}
+ #app .reader-page{padding-inline:clamp(12px,4vw,17px)}
+ #app .reader-top-row .reader-book-name,#app .reader-current{flex-basis:100%;min-width:0}
+ #app .mystery-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #app .island-appointment{flex-wrap:wrap}
+ #app .island-appointment>div{flex-basis:100%}
+ #app .iphone16-screen .ip-ig-bottom>button{height:44px;min-height:44px}
+ #app .iphone16-screen .ip-app-label{overflow-wrap:anywhere;white-space:normal}
+}
+@media(max-height:520px) and (max-width:1100px){
+ #app .reader-library .reader-top,#app .reader-bottom{position:static}
+ #app .reader-page .reader-paragraph{scroll-margin-top:76px}
+ #app .reader-selection{bottom:calc(74px + env(safe-area-inset-bottom,0px));max-height:45dvh}
+ #app .phone-fullscreen .iphone16-bezel{max-width:100%}
+ /* A short viewport should scroll the world, not cut its controls off. */
+ body.em-home .em-world{min-height:460px}
+}
