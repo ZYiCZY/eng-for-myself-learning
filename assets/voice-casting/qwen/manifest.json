@@ -1,0 +1,28 @@
+[
+  {
+    "id": "chloe-qwen-c",
+    "character": "Chloe",
+    "engine": "qwen",
+    "label": "C · 柔和靈動",
+    "instruct": "A naturally youthful 19-year-old British woman with a clear, light, melodic voice and natural southern English pronunciation. Friendly, playful, articulate, spontaneous and understated. Avoid a mature announcer tone, exaggerated sweetness, or a childlike voice.",
+    "seed": 389,
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 6.8,
+    "sha256": "fe98d3f08c0b35478f8350f4234fb54ffaf8a06ebf03382599dcd07aba12ead0",
+    "url": "./assets/voice-casting/qwen/chloe-qwen-c.mp3"
+  },
+  {
+    "id": "chloe-qwen-d",
+    "character": "Chloe",
+    "engine": "qwen",
+    "label": "D · 學院氣質",
+    "instruct": "A young adult British woman around 20, warm bright conversational English, lightly refined contemporary southern English accent, relaxed and expressive, youthful rather than mature, subtle teasing humour, not breathy or theatrical.",
+    "seed": 419,
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 8.0,
+    "sha256": "10bad617a85fc02f4ad5f2aa549e708ef45e1ca479efe5027dda0adf110e8ca5",
+    "url": "./assets/voice-casting/qwen/chloe-qwen-d.mp3"
+  }
+]
