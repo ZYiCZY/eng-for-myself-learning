@@ -210,7 +210,7 @@ try{
    // Unknown inventory is derived from the real question bank, with no inflated counts.
    await goto(page,'unknown');const coverage=page.locator('.unknown-coverage');await coverage.waitFor();
    await coverage.getByText(/實際題庫 500 題 \/ 500 題目標/).waitFor();
-   const inventory=await page.evaluate(async()=>{const {unknownCoverage,drawUnknownTopic}=await import('./js/knowledge.js?v=20261217-rc5.3');const topic=['Neuroscience','Why do people remember events that never happened?'];const log={'unknown:2026-01-01':{topic,completed:true},'unknown:2026-01-02':{topic},'unknown:2026-01-03':{topic:['Other','Not a bank question'],completed:true}};const sampled=[];const drawn={};for(let i=0;i<500;i++){const next=drawUnknownTopic(drawn,'all',()=>0);sampled.push(next[1]);drawn['unknown:fixture:'+i]={topic:next,completed:true};}return {...unknownCoverage(log),sampledUnique:new Set(sampled).size,full:unknownCoverage(drawn),category:drawUnknownTopic({},'Optics',()=>0)[0],noRepeat:drawUnknownTopic(log,'all',()=>0)[1]!==topic[1],recycle:!!drawUnknownTopic(drawn,'all',()=>0)}});
+   const inventory=await page.evaluate(async()=>{const {unknownCoverage,drawUnknownTopic}=await import('./js/knowledge.js?v=20261217-rc5.3.1');const topic=['Neuroscience','Why do people remember events that never happened?'];const log={'unknown:2026-01-01':{topic,completed:true},'unknown:2026-01-02':{topic},'unknown:2026-01-03':{topic:['Other','Not a bank question'],completed:true}};const sampled=[];const drawn={};for(let i=0;i<500;i++){const next=drawUnknownTopic(drawn,'all',()=>0);sampled.push(next[1]);drawn['unknown:fixture:'+i]={topic:next,completed:true};}return {...unknownCoverage(log),sampledUnique:new Set(sampled).size,full:unknownCoverage(drawn),category:drawUnknownTopic({},'Optics',()=>0)[0],noRepeat:drawUnknownTopic(log,'all',()=>0)[1]!==topic[1],recycle:!!drawUnknownTopic(drawn,'all',()=>0)}});
    assert.equal(inventory.total,500);assert.equal(inventory.drawn,1);assert.equal(inventory.completed,1);assert.equal(inventory.remaining,499);assert.equal(inventory.sampledUnique,500);assert.equal(inventory.full.remaining,0);assert.equal(inventory.full.completed,500);assert.equal(inventory.category,'Optics');assert(inventory.noRepeat);assert(inventory.recycle);
    await audit(page,'unknown-inventory',width,height);
    await goto(page,'research');
@@ -227,6 +227,13 @@ try{
    await defence.getByRole('button',{name:'儲存學術練習',exact:true}).click();
    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_studio_v1'))['academic-defence:hermione'].followResponse),'Synthetic follow-up.');
    await audit(page,'academic-defence',width,height);
+   // Switch all five roles, including the longest descriptions. Keep full text outside native selects.
+   const roleSelect=defence.getByLabel('交流對象',{exact:true});
+   for(const [id,person,focus] of [['draco','Draco','Argument & counterargument'],['annabeth','Annabeth','Methodology & design'],['percy','Percy','Plain English & explanation'],['luke','Luke','Academic defence & limitations'],['hermione','Hermione','Evidence & source evaluation']]){
+     await roleSelect.selectOption(id);await defence.locator('.academic-role-focus').getByText(person+' · '+focus,{exact:true}).waitFor();
+     await audit(page,'academic-role-'+id,width,height);
+   }
+   assert.equal(await defence.getByLabel('我的英文回答／口說後整理',{exact:true}).inputValue(),'Synthetic academic answer.');
    await page.evaluate(raw=>{if(raw===null)localStorage.removeItem('ecu_studio_v1');else localStorage.setItem('ecu_studio_v1',raw)},academicBefore);
    // Expanded study shortcuts must remain compact and keep existing route access.
    await goto(page,'learn');

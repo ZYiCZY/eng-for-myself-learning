@@ -27,9 +27,9 @@ export function mountAcademicEnglish(parent,say){
  function renderQuiz(){
   const list=pool(),q=list.find(x=>x.id===questionId)||selectQuestion();questionId=q.id;
   quiz.replaceChildren(el('h3','單題練習 · Academic skills'));
-  const filter=el('select',null,'field');for(const g of [{id:'all',label:'全部技能'},...GROUPS]){const o=el('option',g.label);o.value=g.id;filter.append(o)}filter.value=category;filter.onchange=()=>{category=filter.value;loadQuestion(selectQuestion().id)};
-  const nav=el('select',null,'field');for(const [i,item] of list.entries()){const o=el('option',(i+1)+'. '+GROUPS.find(g=>g.id===item.cat).label);o.value=item.id;nav.append(o)}nav.value=q.id;nav.onchange=()=>loadQuestion(nav.value);
-  add(quiz,label('練習技能',filter),label('選擇題目',nav),el('p',q.passage,'kn-paper'),el('h4',q.prompt));
+  const filter=el('select',null,'field');for(const g of [{id:'all',label:'全部技能'},...GROUPS]){const o=el('option',g.label.split(' · ').at(-1));o.value=g.id;filter.append(o)}filter.value=category;filter.onchange=()=>{category=filter.value;loadQuestion(selectQuestion().id)};
+  const nav=el('select',null,'field');for(const [i,item] of list.entries()){const o=el('option',(i+1)+'. '+GROUPS.find(g=>g.id===item.cat).label.split(' · ').at(-1));o.value=item.id;nav.append(o)}nav.value=q.id;nav.onchange=()=>loadQuestion(nav.value);
+  add(quiz,label('練習技能',filter),label('選擇題目',nav),el('p',GROUPS.find(g=>g.id===q.cat).label,'academic-skill-focus small muted'),el('p',q.passage,'kn-paper'),el('h4',q.prompt));
   const choices=el('fieldset',null,'academic-choices');choices.append(el('legend','選擇答案'));
   const submit=button('提交答案',()=>{if(selected===null||graded)return;const old=studioLog()[qkey(q.id)]||{};if(!persist(qkey(q.id),{kind:'academic-quiz',questionId:q.id,attempts:(Number(old.attempts)||0)+1,lastChoice:selected,lastCorrect:selected===q.answer}))return;graded=true;renderQuiz()});
   submit.disabled=selected===null||graded;
@@ -40,7 +40,7 @@ export function mountAcademicEnglish(parent,say){
  }
  function renderDefence(){
   const task=DEFENCE_TASKS.find(t=>t.id===taskId),old=studioLog()[dkey(task.id)]||{};defence.replaceChildren(el('h3','Academic Defence · 學術輸出'));
-  const picker=el('select',null,'field');for(const t of DEFENCE_TASKS){const o=el('option',t.person+' · '+t.focus);o.value=t.id;picker.append(o)}picker.value=taskId;
+  const picker=el('select',null,'field');for(const t of DEFENCE_TASKS){const o=el('option',t.person);o.value=t.id;picker.append(o)}picker.value=taskId;
   const response=el('textarea',null,'field');response.rows=5;response.maxLength=12000;response.value=old.response||'';
   const follow=el('textarea',null,'field');follow.rows=4;follow.maxLength=12000;follow.value=old.followResponse||'';
   const checks=task.check.map((text,i)=>{const input=el('input');input.type='checkbox';input.checked=Array.isArray(old.checks)&&old.checks.includes(i);return {input,text,i}});
@@ -48,7 +48,7 @@ export function mountAcademicEnglish(parent,say){
   const followPanel=el('details',null,'academic-followup');followPanel.open=!!old.followResponse;add(followPanel,el('summary','揭開第二輪追問'),el('p',task.follow),label('我的追問回答',follow));
   const model=el('details');add(model,el('summary','參考表達（非唯一答案）'),el('p',task.model));
   picker.onchange=()=>{if(saveDraft()){taskId=picker.value;renderDefence()}else picker.value=taskId};
-  add(defence,label('交流對象',picker),el('p','原創模擬情境 · 固定角色提問，不是即時 AI 評分。','small muted'),el('p',task.prompt,'kn-paper'),label('我的英文回答／口說後整理',response),followPanel,el('h4','自我檢核'),...checks.map(x=>label(x.text,x.input)),button('儲存學術練習',()=>{if(saveDraft())notify('已保存本機練習稿。')}),model);
+  add(defence,label('交流對象',picker),el('p',task.person+' · '+task.focus,'academic-role-focus small muted'),el('p','原創模擬情境 · 固定角色提問，不是即時 AI 評分。','small muted'),el('p',task.prompt,'kn-paper'),label('我的英文回答／口說後整理',response),followPanel,el('h4','自我檢核'),...checks.map(x=>label(x.text,x.input)),button('儲存學術練習',()=>{if(saveDraft())notify('已保存本機練習稿。')}),model);
  }
  root.ontoggle=()=>{if(!root.open||initialized)return;initialized=true;add(panel,el('p','不需要匯入自己的論文。所有閱讀題為自編練習；不含私人專題資料。'),stats,quiz,defence,status);update();loadQuestion(selectQuestion().id);renderDefence()};
  return root;

@@ -164,3 +164,21 @@ html[data-theme=dark] #app .iphone16-screen:is(.ip-theme-ig,.ip-theme-threads,.i
  #app .windsor-home .room-external-caption{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
  #app .windsor-home .room-quick-actions button{flex:1 1 130px}
 }
+
+/* RC5.3.1: native selects can report the width of their longest option in WebKit.
+   Use short visible option labels, preserve the full current description outside the control. */
+#knowledgeRoot .academic-english,
+#knowledgeRoot .academic-studio-body,
+#knowledgeRoot .academic-quiz,
+#knowledgeRoot .academic-defence,
+#knowledgeRoot .academic-feedback,
+#knowledgeRoot .academic-followup,
+#knowledgeRoot .academic-choices{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+#knowledgeRoot .academic-english select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#knowledgeRoot .academic-role-focus,#knowledgeRoot .academic-skill-focus{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+#knowledgeRoot .academic-choices{padding:8px 10px;border:1px solid var(--border,#999);border-radius:10px}
+#knowledgeRoot .academic-choices .kn-label{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:10px;padding:8px 0;min-height:44px}
+#knowledgeRoot .academic-choices .kn-label input[type=radio],#knowledgeRoot .academic-defence input[type=checkbox]{width:18px;min-width:18px;max-width:18px;flex:0 0 18px}
+#knowledgeRoot .academic-choices .kn-label span{flex:1;min-width:0}
+#knowledgeRoot .academic-defence textarea{resize:vertical;min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:480px){#knowledgeRoot .academic-english select,#knowledgeRoot .academic-english textarea{font-size:16px}#knowledgeRoot .academic-english .btn{min-height:44px}}
