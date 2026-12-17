@@ -1,5 +1,6 @@
 import {mountMysteryHub} from './mystery-hub.js?v=20261217-mystery1';
 import {mountOriginalCases} from './original-cases.js?v=20261217-mystery3';
+import {mountAstralFloors} from './astral-floors.js?v=20261217-mystery4';
 import {mountAstralArt} from './astral-art.js?v=20261217-astral5';
 import {mountKnowledge,mountUniverse,mountAstralSeats} from './knowledge.js?v=20261217-mystery2';
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261217-mystery1';
@@ -13,7 +14,7 @@ import {bindMusic} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-study15';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-mystery4';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -404,6 +405,7 @@ function render() {
   `;
   mountMapHome();
   mountAstralArt();
+  mountAstralFloors();
   mountMysteryHub();
   for(const region of ['uk','us'])if($('originalCases-'+region))mountOriginalCases($('originalCases-'+region),region);
   if($('astralSeats')) mountAstralSeats($('astralSeats'));
