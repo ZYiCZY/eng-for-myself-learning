@@ -1,5 +1,5 @@
 import {listBooksStrict,parseNovelFile,saveBook,lookupNovelWord} from './novels.js?v=20261215-audio1';
-import {mountAcademicEnglish} from './academic-english.js?v=20261217-rc5.3.1';
+import {mountAcademicEnglish} from './academic-english.js?v=20261217-rc5.4';
 import {mountAssetVault} from './astral-vault.js?v=20261217-astral7';
 import {mountCitation,mountReferenceShelf,mountPaperDungeon,mountKnowledgeGraph} from './astral-research.js?v=20261217-astral6';
 import {putAsset,getAsset,removeAsset} from './astral-assets.js?v=20261217-astral4';

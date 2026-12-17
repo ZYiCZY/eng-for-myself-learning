@@ -40,7 +40,7 @@ export function mountAcademicEnglish(parent,say){
  }
  function renderDefence(){
   const task=DEFENCE_TASKS.find(t=>t.id===taskId),old=studioLog()[dkey(task.id)]||{};defence.replaceChildren(el('h3','Academic Defence · 學術輸出'));
-  const picker=el('select',null,'field');for(const t of DEFENCE_TASKS){const o=el('option',t.person);o.value=t.id;picker.append(o)}picker.value=taskId;
+  const picker=el('select',null,'field');picker.id='academic-role-picker';picker.setAttribute('aria-label','交流對象');for(const t of DEFENCE_TASKS){const o=el('option',t.person);o.value=t.id;picker.append(o)}picker.value=taskId;
   const response=el('textarea',null,'field');response.rows=5;response.maxLength=12000;response.value=old.response||'';
   const follow=el('textarea',null,'field');follow.rows=4;follow.maxLength=12000;follow.value=old.followResponse||'';
   const checks=task.check.map((text,i)=>{const input=el('input');input.type='checkbox';input.checked=Array.isArray(old.checks)&&old.checks.includes(i);return {input,text,i}});
