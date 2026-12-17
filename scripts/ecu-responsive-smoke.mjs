@@ -149,7 +149,7 @@ try{
    await planner.getByRole('button',{name:'建立生日聚會',exact:true}).click();
    const birthday=await page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_studio_v1'))['island:life:v1'].appointments['birthday:2:Hermione']);
    assert.equal(birthday.birthday,true);assert.deepEqual(birthday.guests,['Draco']);
-   await page.evaluate(async()=>{const {islandAction}=await import('./js/island.js?v=20261217-rc4.4');const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key));d['island:life:v1'].day=2;d['island:life:v1'].minute=1020;localStorage.setItem(key,JSON.stringify(d));if(!islandAction('attend','birthday:2:Hermione')?.ok)throw Error('Birthday attendance failed');if(islandAction('attend','birthday:2:Hermione'))throw Error('Duplicate birthday attendance allowed');});
+   await page.evaluate(async()=>{const {islandAction}=await import('./js/island.js?v=20261217-rc4.5');const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key));d['island:life:v1'].day=2;d['island:life:v1'].minute=1020;localStorage.setItem(key,JSON.stringify(d));if(!islandAction('attend','birthday:2:Hermione')?.ok)throw Error('Birthday attendance failed');if(islandAction('attend','birthday:2:Hermione'))throw Error('Duplicate birthday attendance allowed');});
    await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
    await page.locator('.em-more > summary').click();await page.locator('.em-more [data-island-mode="calendar"]').click();
    await page.getByText(/過往行程 ·/).click();await page.getByText(/Happy birthday, Hermione/).waitFor();
@@ -175,7 +175,30 @@ try{
    await audit(page,'phone-event-memories',width,height);
    await page.locator('.island-nav [data-island-mode="map"]').click();
    await page.locator('.em-profile [data-island-mode="phone"]').waitFor();
+   // Isolate the next section from phone subpage and other in-memory UI state.
    await page.evaluate(raw=>{if(raw===null)localStorage.removeItem('ecu_studio_v1');else localStorage.setItem('ecu_studio_v1',raw)},birthdayBefore);
+   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await waitDeferred(page);
+   const lifestyleBefore=await page.evaluate(()=>localStorage.getItem('ecu_studio_v1'));
+   await page.evaluate(()=>{const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key)||'{}');d['island:life:v1']={...d['island:life:v1'],zone:'manual',day:1,minute:600,place:'home',roomTheme:'loft',roomDecor:{loft:{lamp:{x:55,y:65,scale:1,z:4,hidden:false,flip:false}}},roomDecorUndo:{},outfit:'casual',outfitHistory:[]};localStorage.setItem(key,JSON.stringify(d));});
+   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
+   await page.locator('.em-tools [data-island-mode="scene"]').click();
+   const room=page.locator('.windsor-home');await room.waitFor();
+   await room.locator('.room-furniture-layer[data-island-value="lamp"]').click();
+   await room.locator('.room-decor-editor [data-island-value="lamp|left"]').click();
+   const lampX=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_studio_v1'))['island:life:v1'].roomDecor.loft.lamp.x);
+   assert.equal(await lampX(),51);
+   await room.locator('[data-island-action="decor-undo"]').click();assert.equal(await lampX(),55);
+   await room.locator('[data-island-action="decor-reset-room"]').click();
+   await room.locator('[data-island-action="decor-undo"]').click();assert.equal(await lampX(),55);
+   await audit(page,'home-decor-undo',width,height);
+   const wardrobe=room.locator('details.room-cabinet').filter({hasText:'衣櫃與換裝'});
+   await wardrobe.locator(':scope > summary').click();
+   await wardrobe.locator('[data-island-action="outfit"][data-island-value="camp"]').click();
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_studio_v1'))['island:life:v1'].outfit),'camp');
+   await wardrobe.locator(':scope > summary').click();await wardrobe.locator('.wardrobe-history > summary').click();
+   await audit(page,'home-wardrobe-history',width,height);
+   await page.evaluate(raw=>{if(raw===null)localStorage.removeItem('ecu_studio_v1');else localStorage.setItem('ecu_studio_v1',raw)},lifestyleBefore);
+   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await waitDeferred(page);
    // Expanded study shortcuts must remain compact and keep existing route access.
    await goto(page,'learn');
    await page.getByText('接續上次與其他快捷操作',{exact:true}).click();
@@ -218,6 +241,9 @@ try{
    await goto(page,'home');
    await page.locator('.em-profile [data-island-mode="phone"]').click();
    await page.locator('.iphone16-screen').waitFor();
+   // Reopening the phone intentionally retains the previous app. Explicitly return to the launcher.
+   await page.locator('.iphone16-homebar').click();
+   await page.locator('.iphone16-screen [data-phone-app="ig"]').first().waitFor();
    await audit(page,'phone-home',width,height);
    await page.locator('.iphone16-screen [data-phone-app="ig"]').first().click();
    await page.locator('.ip-ig-bottom').waitFor();
