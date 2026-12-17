@@ -1,0 +1,51 @@
+name: Generate episode and residence voices
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Generate character messages and stories']
+    types: [completed]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: character-voice-generation
+  cancel-in-progress: false
+jobs:
+  synthesize:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audio engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install kokoro==0.9.4 misaki==0.9.4 spacy==3.8.7 soundfile 'numpy<2.3'
+          python -m pip uninstall -y spacy-curated-transformers curated-transformers || true
+          python -m spacy download en_core_web_sm
+          python -c "import torch, spacy; assert hasattr(torch.jit, 'script'); spacy.load('en_core_web_sm'); print(torch.__version__)"
+      - name: Generate and publish validated batches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for batch in episodes replies homes; do
+            cp scripts/character-voice-requests-phase3.json scripts/character-voice-requests.json
+            python scripts/generate-character-voices.py "$batch"
+            git restore scripts/character-voice-requests.json
+            git add assets/neural-audio/characters js/character-voice-catalog.js
+            if ! git diff --cached --quiet; then
+              git commit -m "Add validated character voice phase 3: $batch"
+              git pull --rebase origin main
+              git push origin HEAD:main
+              gh api --method POST repos/${{ github.repository }}/pages/builds || true
+            fi
+          done

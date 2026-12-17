@@ -982,7 +982,7 @@ export function renderFriendResidence(name, s, P, npc, avatar, translation, btn,
       + btn('data-island-action="friend-gather" data-island-value="' + esc(name + '|' + partnerName) + '"', gathering ? '✓ ' + partnerName + ' 已在場' : '✨ 邀 ' + partnerName + ' 加入聚會', gathering ? 'sm' : 'primary sm')
       + btn('data-island-action="friend-invite-home" data-island-value="' + esc(name) + '"', '🏡 邀 ' + name + ' 去溫莎小屋', 'sm')
       + '</div></div>'
-      + (gathering ? '<div class="mt-sm">' + gathering.lines.map(l => '<div class="island-group-line">' + avatar(l.n) + '<div class="island-bubble ' + (l.n === 'Chloe' ? 'self' : '') + '"><strong>' + esc(l.n) + '</strong>: ' + esc(l.t) + '<div class="mt-sm">' + btn('data-speak="' + esc(l.t) + '" data-speak-accent="' + esc(res.accent) + '"', '🔊 朗讀', 'sm') + '</div>' + translation(l.z, s.lang) + '</div></div>').join('') + '</div>' : '')
+      + (gathering ? '<div class="mt-sm">' + gathering.lines.map(l => '<div class="island-group-line">' + avatar(l.n) + '<div class="island-bubble ' + (l.n === 'Chloe' ? 'self' : '') + '"><strong>' + esc(l.n) + '</strong>: ' + esc(l.t) + '<div class="mt-sm">' + btn('data-speak="' + esc(l.t) + '" data-speak-character="' + esc(l.n) + '"', '🔊 朗讀', 'sm') + '</div>' + translation(l.z, s.lang) + '</div></div>').join('') + '</div>' : '')
       + '</div>'
     : '';
 
@@ -992,8 +992,8 @@ export function renderFriendResidence(name, s, P, npc, avatar, translation, btn,
       + '<div class="island-conversation mt-sm">' + npc(name, s)
       + '<div class="island-bubble">' + esc(activeObj.line)
       + '<div class="row mt-sm" style="gap:6px">'
-      + btn('data-speak="' + esc(activeObj.line) + '" data-speak-accent="' + esc(activeObj.accent) + '"', '🔊 聽這段英文', 'sm')
-      + btn('data-act="openPronunciation" data-shadow-text="' + esc(activeObj.line) + '" data-shadow-accent="' + esc(activeObj.accent) + '" data-shadow-title="' + esc(name + ' · ' + activeObj.title) + '" data-shadow-zh="' + esc(activeObj.zh) + '"', '🎭 送到短篇劇場／跟讀錄音', 'primary sm')
+      + btn('data-speak="' + esc(activeObj.line) + '" data-speak-character="' + esc(name) + '"', '🔊 聽這段英文', 'sm')
+      + btn('data-act="openPronunciation" data-shadow-text="' + esc(activeObj.line) + '" data-shadow-character="' + esc(name) + '" data-shadow-accent="' + esc(activeObj.accent) + '" data-shadow-title="' + esc(name + ' · ' + activeObj.title) + '" data-shadow-zh="' + esc(activeObj.zh) + '"', '🎭 送到短篇劇場／跟讀錄音', 'primary sm')
       + '</div>'
       + translation(activeObj.zh, s.lang)
       + '</div>'
@@ -1023,7 +1023,7 @@ export function renderFriendResidence(name, s, P, npc, avatar, translation, btn,
     + '<div class="room-topbar"><span class="room-pill">' + timeLabel + ' · ' + clockText(s.minute) + '</span><span class="room-pill">🏠 ' + esc(res.name) + ' · ' + esc(activeRoom.zh) + '</span></div>'
     + giftSprites
     + '<div class="visit-objects">'+objectHotspots+'</div>'
-    + '<div class="room-caption"><div class="room-caption-copy"><strong>' + esc(res.greeting.en) + '</strong>' + translation(res.greeting.zh, s.lang) + '</div><div class="row" style="gap:6px">' + btn('data-speak="' + esc(res.greeting.en) + '" data-speak-accent="' + esc(res.accent) + '"', '🔊 聽招呼', 'sm') + btn('data-act="openPronunciation" data-shadow-text="' + esc(res.greeting.en) + '" data-shadow-accent="' + esc(res.accent) + '" data-shadow-title="' + esc(name + ' · 進門問候') + '" data-shadow-zh="' + esc(res.greeting.zh) + '"', '🎙 跟讀', 'sm') + '</div></div>'
+    + '<div class="room-caption"><div class="room-caption-copy"><strong>' + esc(res.greeting.en) + '</strong>' + translation(res.greeting.zh, s.lang) + '</div><div class="row" style="gap:6px">' + btn('data-speak="' + esc(res.greeting.en) + '" data-speak-character="' + esc(name) + '"', '🔊 聽招呼', 'sm') + btn('data-act="openPronunciation" data-shadow-text="' + esc(res.greeting.en) + '" data-shadow-character="' + esc(name) + '" data-shadow-accent="' + esc(res.accent) + '" data-shadow-title="' + esc(name + ' · 進門問候') + '" data-shadow-zh="' + esc(res.greeting.zh) + '"', '🎙 跟讀', 'sm') + '</div></div>'
     + '</div>'
     + activity(activeRoom)
     + freddyTidyBar

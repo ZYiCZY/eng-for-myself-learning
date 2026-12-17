@@ -5,8 +5,8 @@ import {renderMapHome} from './island-map-home.js?v=20261215-audio1';
 import {academyStatus} from './academy.js?v=20261215-audio1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {portraitArt as portrait} from './portrait-art.js?v=20261215-audio1';
-import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261215-audio1';
-import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261217-voice7';
+import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261217-voice8';
+import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261217-voice8';
 import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply} from './phone-social.js?v=20261215-audio1';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
@@ -922,6 +922,141 @@ function renderNovelShelves(ui={}){
  const spine=(book,i)=>{const title=String(book.title||'Untitled'),hash=[...book.id].reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,0),color=palette[hash%palette.length],chapters=Array.isArray(book.chapters)?book.chapters.length:0;return '<button type="button" data-open-book="'+e(book.id)+'" class="windsor-book-spine" style="--spine:'+color+';--spine-height:'+(98+hash%24)+'px" title="'+e(title)+'" aria-label="閱讀 '+e(title)+'"><span class="windsor-spine-title">'+e(title)+'</span><small>'+e(String(book.format||'BOOK').toUpperCase())+'</small></button>';};
  return '<section class="room-cabinet" id="windsorLibrary"><div class="room-cabinet-head"><div><div class="eyebrow">WINDSOR PRIVATE LIBRARY</div><h3>我的私人藏書室</h3><p class="small muted">'+books.length+' 本藏書 · '+Math.max(1,cases.length)+' 座書架 · 每座最多 '+SHELF_CAPACITY+' 本</p></div>'+b('data-entry="novels"','匯入／管理小說','primary sm')+'</div><p class="small muted">每本匯入的 EPUB／PDF 或其他支援格式都對應一本可點擊的書；書架滿了就自動增加下一座。書名過長可在下方清單查看。</p>'+(books.length?'<div class="windsor-library-grid windsor-library-room">'+cases.map((set,i)=>'<article class="windsor-bookcase"><div class="windsor-case-label">BOOKCASE '+String(i+1).padStart(2,'0')+' · '+set.length+'/'+SHELF_CAPACITY+'</div>'+[0,1].map(row=>'<div class="windsor-shelf-row">'+set.slice(row*6,row*6+6).map(spine).join('')+'</div>').join('')+'</article>').join('')+'</div><details><summary>所有藏書 · '+books.length+' 本</summary><div class="stack">'+books.map(book=>b('data-open-book="'+e(book.id)+'"',book.title||'Untitled')).join('')+'</div></details>':'<div class="windsor-library-grid windsor-library-room"><article class="windsor-bookcase"><div class="windsor-case-label">BOOKCASE 01 · 0/12</div><div class="windsor-shelf-row"></div><div class="windsor-shelf-row"></div></article></div><p>現在書架是空的，匯入第一本小說後就會出現第一本書。</p>')+'</section>';
 }
+const EPISODE_VOICES=Object.freeze({
+ "Eddie slides a twelve-page lease across the café table. 'Freddy tried to sublet the back room to a company that refuses to disclose its owner.'": {
+  "character": "Eddie",
+  "text": "Freddy tried to sublet the back room to a company that refuses to disclose its owner."
+ },
+ "Eddie nods with relief. 'Sensible as always, Chloe. If they won't disclose basic details, we walk away.'": {
+  "character": "Eddie",
+  "text": "Sensible as always, Chloe. If they won't disclose basic details, we walk away."
+ },
+ "Eddie points to page nine. 'Look at that clause—cancelling costs five thousand pounds. Good catch!'": {
+  "character": "Eddie",
+  "text": "Look at that clause—cancelling costs five thousand pounds. Good catch!"
+ },
+ "Freddy blinks. 'Well, when you put it like that, it does sound rather suspicious.'": {
+  "character": "Freddy",
+  "text": "Well, when you put it like that, it does sound rather suspicious."
+ },
+ "Eddie grins. 'Postponing indefinitely sounds even better. Coffee is on me tomorrow.'": {
+  "character": "Eddie",
+  "text": "Postponing indefinitely sounds even better. Coffee is on me tomorrow."
+ },
+ "Hermione holds up two library logs. 'There is a glaring discrepancy between the digital checkout record and the handwritten ledger.'": {
+  "character": "Hermione",
+  "text": "There is a glaring discrepancy between the digital checkout record and the handwritten ledger."
+ },
+ "Hermione smiles. 'Exactly. Evidence before accusations. Look—the time was edited ten minutes ago.'": {
+  "character": "Hermione",
+  "text": "Exactly. Evidence before accusations. Look—the time was edited ten minutes ago."
+ },
+ "Draco raises an eyebrow. 'Finally someone asks coherently. Theo borrowed my card this morning.'": {
+  "character": "Draco",
+  "text": "Finally someone asks coherently. Theo borrowed my card this morning."
+ },
+ "Hermione sighs fondly. 'Thank you, Chloe. Next time, Theo, just ask for a photocopy!'": {
+  "character": "Hermione",
+  "text": "Thank you, Chloe. Next time, Theo, just ask for a photocopy!"
+ },
+ "Draco smirks. 'Acceptable compensation. I expect clotted cream.'": {
+  "character": "Draco",
+  "text": "Acceptable compensation. I expect clotted cream."
+ },
+ "'By the way, Eddie told me you stopped Freddy's shady lease yesterday by demanding full disclosure—brilliant move!'": {
+  "character": "Hermione",
+  "text": "By the way, Eddie told me you stopped Freddy's shady lease yesterday by demanding full disclosure—brilliant move!"
+ },
+ "'By the way, Eddie said you caught that hidden £5,000 clause in Freddy's lease yesterday—sharp eye!'": {
+  "character": "Hermione",
+  "text": "By the way, Eddie said you caught that hidden £5,000 clause in Freddy's lease yesterday—sharp eye!"
+ },
+ "Percy stares at forty bright-orange towels printed with 'Camp Half-Bread'. 'Okay, Princess, before Annabeth sees this—do we postpone the event?'": {
+  "character": "Percy",
+  "text": "Okay, Princess, before Annabeth sees this—do we postpone the event?"
+ },
+ "Percy lights up. 'Complimentary collector's towels! Annabeth can't even be mad if everyone loves them!'": {
+  "character": "Percy",
+  "text": "Complimentary collector's towels! Annabeth can't even be mad if everyone loves them!"
+ },
+ "Annabeth walks over approvingly. 'Smart resource allocation, Chloe. Way better than postponing.'": {
+  "character": "Annabeth",
+  "text": "Smart resource allocation, Chloe. Way better than postponing."
+ },
+ "Percy high-fives you. 'Best compromise ever. Your house is going to look like a palace.'": {
+  "character": "Percy",
+  "text": "Best compromise ever. Your house is going to look like a palace."
+ },
+ "Annabeth grins. 'Spoken like a true negotiator. That saves our weekend.'": {
+  "character": "Annabeth",
+  "text": "Spoken like a true negotiator. That saves our weekend."
+ },
+ "'Hey! Hermione told me you solved the library mystery fairly without blaming Draco—can you work that magic here too?'": {
+  "character": "Percy",
+  "text": "Hey! Hermione told me you solved the library mystery fairly without blaming Draco—can you work that magic here too?"
+ },
+ "'Hey! Draco told me you interrogated everyone at the library like a detective—please go easy on me!'": {
+  "character": "Percy",
+  "text": "Hey! Draco told me you interrogated everyone at the library like a detective—please go easy on me!"
+ },
+ "Susie pours Earl Grey while Freddy drops a scone into the teapot. 'Well,' Susie says smoothly, 'that was a minor setback.'": {
+  "character": "Susie",
+  "text": "Well, that was a minor setback."
+ },
+ "Susie laughs softly. 'Spot on, darling. You read understatement better than half of Mayfair.'": {
+  "character": "Susie",
+  "text": "Spot on, darling. You read understatement better than half of Mayfair."
+ },
+ "Susie raises her teacup. 'Sorted already? Efficient and merciful. I like your style.'": {
+  "character": "Susie",
+  "text": "Sorted already? Efficient and merciful. I like your style."
+ },
+ "Susie smiles. 'No contracts—Eddie will weep with joy. Count us all in.'": {
+  "character": "Susie",
+  "text": "No contracts—Eddie will weep with joy. Count us all in."
+ },
+ "Susie nods. 'Elegant and intimate. I'll bring a bottle of vintage sparkling cider.'": {
+  "character": "Susie",
+  "text": "Elegant and intimate. I'll bring a bottle of vintage sparkling cider."
+ },
+ "'I heard you turned Percy's Camp Half-Bread towels into a roaring success yesterday—pure British improvisation.'": {
+  "character": "Susie",
+  "text": "I heard you turned Percy's Camp Half-Bread towels into a roaring success yesterday—pure British improvisation."
+ },
+ "'I heard you rescued Percy's beach event with ruthless budget allocation yesterday—impressive work.'": {
+  "character": "Susie",
+  "text": "I heard you rescued Percy's beach event with ruthless budget allocation yesterday—impressive work."
+ },
+ "Draco steps inside Windsor House, scanning your furniture arrangement. 'I must admit, Lottie, your taste has undergone a substantial upgrade.'": {
+  "character": "Draco",
+  "text": "I must admit, Lottie, your taste has undergone a substantial upgrade."
+ },
+ "Everyone raises their mugs. Draco smirks: 'Impeccable hospitality. Even the tea is drinkable.'": {
+  "character": "Draco",
+  "text": "Impeccable hospitality. Even the tea is drinkable."
+ },
+ "Percy cheers: 'That explains the velvet sofa! Here's £80 from all of us for your next room!'": {
+  "character": "Percy",
+  "text": "That explains the velvet sofa! Here's £80 from all of us for your next room!"
+ },
+ "Hermione smiles warmly. 'With that momentum, your progress will be truly substantial.'": {
+  "character": "Hermione",
+  "text": "With that momentum, your progress will be truly substantial."
+ },
+ "Eddie laughs out loud. 'Now that would be a genuine miracle. Goodnight, Chloe.'": {
+  "character": "Eddie",
+  "text": "Now that would be a genuine miracle. Goodnight, Chloe."
+ },
+ "'Susie told me you matched her British understatement word for word yesterday. I'm almost impressed.'": {
+  "character": "Draco",
+  "text": "Susie told me you matched her British understatement word for word yesterday. I'm almost impressed."
+ },
+ "'Susie mentioned you sorted the entire tea disaster without blinking yesterday. Impeccable hospitality.'": {
+  "character": "Draco",
+  "text": "Susie mentioned you sorted the entire tea disaster without blinking yesterday. Impeccable hospitality."
+ }
+});
+function episodeVoice(raw){const v=EPISODE_VOICES[raw];return v?'<div class="mt-sm"><small class="muted">'+e(v.character)+' · 角色台詞</small>'+b('data-speak="'+e(v.text)+'" data-speak-character="'+e(v.character)+'"','🔊 聽 '+v.character+' 說','sm')+'</div>':'';}
 function renderDailyEpisode(s){
  const ep=DAILY_EPISODES[(Math.max(1,s.day)-1)%DAILY_EPISODES.length];
  const state=s.dailyEp[ep.id]||{picks:[],done:false,tag:''};
@@ -933,14 +1068,14 @@ function renderDailyEpisode(s){
  const historyHtml=state.picks.map((pickIdx,idx)=>{
   const st=ep.steps[idx],op=st?.opts?.[pickIdx];
   if(!op)return '';
-  return '<div class="island-bubble self">'+e(op.t)+translation(op.z,s.lang)+'</div><div class="island-bubble">'+e(op.r)+'<div class="mt-sm">'+b('data-speak="'+e(op.r)+'" data-speak-character="'+e(ep.cast)+'"','🔊 聽回應','sm')+'</div>'+translation(op.rz,s.lang)+'</div>';
+  return '<div class="island-bubble self">'+e(op.t)+translation(op.z,s.lang)+'</div><div class="island-bubble">'+e(op.r)+episodeVoice(op.r)+translation(op.rz,s.lang)+'</div>';
  }).join('');
  return '<section class="card island-episode-card">'
   +'<div class="row between"><div><div class="eyebrow">DAILY 5-MIN EPISODE · DAY '+s.day+'</div><h2>🎬 '+e(ep.zh)+'</h2><small class="muted">'+e(ep.title)+' · 完播獎勵 +£'+ep.pay+'（可買溫莎小屋家具）</small></div><span class="tag '+(state.done?'ok':'neutral')+'">'+(state.done?'✓ 今日已完播':'進行中 '+stepIdx+'/'+ep.steps.length)+'</span></div>'
   +'<div class="row mt-sm" style="gap:6px;align-items:center"><span class="small muted">本集關鍵字：</span>'+wordsHtml+'</div>'
   +'<div class="island-conversation mt-sm">'+npc(ep.cast,s)
-   +(recallLine?'<div class="callout info mb-0"><strong>🧠 延續昨天的選擇：</strong><p class="mt-sm mb-0">'+e(recallLine)+'</p></div>':'')
-   +'<div class="island-bubble">'+e(ep.opening)+'<div class="mt-sm">'+b('data-speak="'+e(ep.opening)+'" data-speak-character="'+e(ep.cast)+'"','🔊 朗讀劇情','sm')+'</div>'+translation(ep.openingZh,s.lang)+'</div>'
+   +(recallLine?'<div class="callout info mb-0"><strong>🧠 延續昨天的選擇：</strong><p class="mt-sm mb-0">'+e(recallLine)+'</p>'+episodeVoice(recallLine)+'</div>':'')
+   +'<div class="island-bubble">'+e(ep.opening)+episodeVoice(ep.opening)+translation(ep.openingZh,s.lang)+'</div>'
    +historyHtml
    +(state.done
     ?'<div class="callout ok mb-0"><strong>✓ 本集完成！（已領取 +£'+ep.pay+' 家具基金）</strong><p class="mt-sm mb-0">'+e(ep.cliffhanger)+'</p></div>'

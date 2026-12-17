@@ -421,7 +421,7 @@ function renderInstagram(ctx) {
         <button class="ip-icon-act" data-island-action="social-save" data-island-value="${esc(post.id)}" aria-label="收藏">${s.phoneSocial.saved[post.id]?'▣':'▢'}</button>${mine?`<button class="ip-icon-act" data-island-action="social-archive" data-island-value="${esc(post.id)}">典藏</button><button class="ip-icon-act" data-island-action="social-delete" data-island-value="${esc(post.id)}">刪除</button>`:`<button type="button" class="ip-icon-act" data-phone-app="ig" data-phone-sub="dm" data-island-chat="contact:${esc(post.author)}">${icon("send")}</button>`}
       </div>
       <p class="ip-ig-cap"><strong>@${esc(prof.handle)}</strong> ${esc(post.caption)}</p>
-      ${translation(post.zh, s.lang)}${post.audience==="close"?'<small class="ip-close-label">★ 摯友</small>':""}${post.tags?.length?`<p class="small muted">標註：${post.tags.map(n=>"@"+esc(profile(n).handle)).join(" · ")}</p>`:""}${comments.length?`<details class="ip-social-comments"><summary>查看 ${comments.length} 則留言</summary>${comments.map(c=>`<p><strong>@${esc(profile(c.n).handle)}</strong> ${esc(c.t)}${translation(c.z,s.lang)}</p>`).join("")}</details>`:""}
+      ${translation(post.zh, s.lang)}${post.audience==="close"?'<small class="ip-close-label">★ 摯友</small>':""}${post.tags?.length?`<p class="small muted">標註：${post.tags.map(n=>"@"+esc(profile(n).handle)).join(" · ")}</p>`:""}${comments.length?`<details class="ip-social-comments"><summary>查看 ${comments.length} 則留言</summary>${comments.map(c=>`<p><strong>@${esc(profile(c.n).handle)}</strong> ${esc(c.t)}${c.n!=='Chloe'?`<button type="button" class="btn sm" data-speak="${esc(c.t)}" data-speak-character="${esc(c.n)}" aria-label="聽留言">🔊</button>`:''}${translation(c.z,s.lang)}</p>`).join("")}</details>`:""}
       ${freeCommentBox(post.id,post.author)}
       ${mine?"":picked ? `<div class="ip-ig-comment">
         <div><strong>@chloe.windsor</strong> ${esc(picked.t)}</div>
@@ -458,7 +458,7 @@ function renderThreadsX(ctx) {
             <button type="button" class="btn sm" data-speak="${esc(p.text.replace(/#\S+/g, ''))}" data-speak-character="${esc(p.author)}" data-speak-accent="${accent}">🔊</button>
           </div>
           <p class="ip-thread-text">${esc(p.text)}</p>
-          ${translation(p.zh, s.lang)}${(s.phoneSocial.freeComments[p.id]||[]).map(c=>`<p class="small"><strong>${esc(c.n)}</strong> ${esc(c.t)}${translation(c.z,s.lang)}</p>`).join('')}${freeCommentBox(p.id,p.author)}
+          ${translation(p.zh, s.lang)}${(s.phoneSocial.freeComments[p.id]||[]).map(c=>`<p class="small"><strong>${esc(c.n)}</strong> ${esc(c.t)}${c.n!=='Chloe'?`<button type="button" class="btn sm" data-speak="${esc(c.t)}" data-speak-character="${esc(c.n)}" aria-label="聽留言">🔊</button>`:''}${translation(c.z,s.lang)}</p>`).join('')}${freeCommentBox(p.id,p.author)}
           <details class="ip-social-learn"><summary>語感筆記</summary><div class="ip-vocab-tip">${esc(p.note)}</div></details>
           <div class="row mt-sm" style="gap:8px">
             <button type="button" class="ip-icon-act ${liked ? 'liked' : ''}" data-island-action="thread-like" data-island-value="${esc(p.id)}">${liked ? '♥' : '♡'} ${p.likes + (liked ? 1 : 0)}</button>
