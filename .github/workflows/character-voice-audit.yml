@@ -1,0 +1,35 @@
+name: Audit character voice playback files
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit-character-voices.py'
+      - '.github/workflows/character-voice-audit.yml'
+  workflow_run:
+    workflows: ['Generate character messages and stories', 'Generate episode and residence voices', 'Generate performance expression samples']
+    types: [completed]
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Audit available MP3s
+        run: python scripts/audit-character-voices.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-audit-report
+          path: voice-audit-report.json
+          if-no-files-found: warn
