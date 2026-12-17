@@ -79,6 +79,8 @@ RC5.4.1：Part 5 新增 36 道原創變形題（9 個文法觀念），原 24 �
 ### 免費多模型聲線選角試驗
 - [Voice Casting Studio 2.0](https://zyiczy.github.io/eng-for-myself-learning/voice-casting.html)：Chloe 四組候選，OmniVoice / Qwen3-TTS；採公開 repo 標準 CPU GitHub Actions，不呼叫付費 API。只有驗證成功的 MP3 才發布，既有聲線完全不變。生成、部署及聽感尚待驗證。
 
+第二輪 Chloe 選角：保留 A/C 音色與 D 語氣的使用者偏好；新增 E/F 提示詞重新設計、G 同方向候選、B2 重新試音。原 B 單獨檢查解碼與 RMS／峰值，新候選做音量正規化及訊號門檻驗證；原 A–D 不覆蓋。候選未通過聽感確認前不替換正式聲線。
+
 ## 後續路線
 
 - RC5：持續全站相容性、可操作性、資料安全及效能驗收。
