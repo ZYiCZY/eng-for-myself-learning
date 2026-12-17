@@ -103,6 +103,29 @@ export function matchNeuralAudio(text,{accent='en-GB',kind=''}={}){
  }
  return {items:[]};
 }
+
+// Character voices are explicit; never infer a person's gender from the spoken sentence.
+// Voice names identify AI presets, not the actors' real voices.
+const CAST_VOICE = Object.freeze({
+ Chloe:['en-GB','f','Emma'],Cleo:['en-GB','f','Emma'],
+ Draco:['en-GB','m','George'],Harry:['en-GB','m','Lewis'],Ron:['en-GB','m','Lewis'],
+ Hermione:['en-GB','f','Emma'],Ginny:['en-GB','f','Isabella'],Pansy:['en-GB','f','Isabella'],
+ Fred:['en-GB','m','Lewis'],George:['en-GB','m','Lewis'],Theodore:['en-GB','m','George'],
+ Cassian:['en-GB','m','George'],Adrian:['en-GB','m','George'],Eddie:['en-GB','m','George'],
+ Freddy:['en-GB','m','Lewis'],Susie:['en-GB','f','Emma'],
+ Percy:['en-US','m','Michael'],Luke:['en-US','m','Michael'],Lucian:['en-US','m','Michael'],
+ Jason:['en-US','m','Michael'],Annabeth:['en-US','f','Heart'],Clarisse:['en-US','f','Bella'],
+ Thalia:['en-US','f','Bella'],A:['en-GB','f','Emma'],B:['en-GB','m','George'],Narrator:['en-GB','f','Isabella']
+});
+export function characterVoice(name){const p=Object.hasOwn(CAST_VOICE,name)?CAST_VOICE[name]:null;return p?{accent:p[0],gender:p[1],preset:p[2]}:null;}
+const sceneGender=s=>/\b(George|Lewis|Michael|Andrew)\b/i.test(s||'')?'m':/\b(Emma|Isabella|Heart|Bella|Sonia)\b/i.test(s||'')?'f':'';
+function castScene(text,character){
+ const p=characterVoice(character);if(!p)return null;
+ const k=norm(text),kt=norm(stripTags(text));
+ const candidates=NEURAL_SCENES.filter(x=>x.accent===p.accent&&sceneGender(x.speaker)===p.gender&&[k,kt].includes(norm(x.text)));
+ return candidates.find(x=>x.speaker.includes('· '+p.preset+' ('))||candidates[0]||null;
+}
+
 function creditPlayback(){if(creditStart){const cb=creditStart;creditStart=null;try{cb();}catch(err){notify('音訊已播放，但學習紀錄更新失敗。');}}}
 function notify(s){if($('humanAudioStatus'))$('humanAudioStatus').textContent=s;report(s)}
 function init(){
@@ -201,17 +224,18 @@ let ttsHintShown=false;
 const isAppleMobile=()=>typeof navigator!=='undefined'&&(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1));
 // Safari 17+: put the page in "playback" mode on the first tap so sound is not silenced by the ringer switch.
 if(typeof document!=='undefined'){const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}document.removeEventListener('pointerdown',unlock,true);};document.addEventListener('pointerdown',unlock,true);}
-function pickBrowserVoice(accent){
+function pickBrowserVoice(accent,gender=''){
  if(typeof window==='undefined'||!('speechSynthesis'in window))return null;
  const voices=window.speechSynthesis.getVoices()||[];
  const target=accent==='en-US'?'en-us':'en-gb';
+ if(gender){const names=gender==='m'?/\b(Daniel|Oliver|Arthur|George|Ryan|Andrew|Guy|Alex|Tom|Fred|Aaron|Gordon|James|Google UK English Male|Microsoft David)\b/i:/\b(Serena|Kate|Martha|Sonia|Libby|Maisie|Samantha|Karen|Ava|Allison|Susan|Jenny|Aria|Google UK English Female|Microsoft Zira)\b/i;return voices.find(v=>String(v.lang||'').toLowerCase()===target&&names.test(v.name||''))||null;}
  return voices.find(v=>String(v.lang||'').toLowerCase()===target&&/natural|neural|samantha|daniel|serena|kate|alex|google/i.test(v.name||''))
    ||voices.find(v=>String(v.lang||'').toLowerCase()===target)
    ||voices.find(v=>String(v.lang||'').toLowerCase().startsWith(target.slice(0,5)))
    ||voices.find(v=>String(v.lang||'').toLowerCase().startsWith('en'))
    ||null;
 }
-function speakBrowserFallback(text,{accent='en-GB',rate=1,onStarted=null}={}){
+function speakBrowserFallback(text,{accent='en-GB',rate=1,onStarted=null,gender=''}={}){
  const clean=String(text||'').trim();
  if(!clean)return {ok:false,error:'沒有可播放文字。'};
  if(typeof window==='undefined'||!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined'){
@@ -225,23 +249,26 @@ function speakBrowserFallback(text,{accent='en-GB',rate=1,onStarted=null}={}){
    const lang=accent==='en-US'?'en-US':'en-GB';
    const u=new SpeechSynthesisUtterance(clean);
    u.lang=lang;
-   const v=pickBrowserVoice(lang);
+   const v=pickBrowserVoice(lang,gender);
+   if(gender&&!v){duckMusic(false);return {ok:false,error:'這個角色尚無正確的預錄音檔，裝置也沒有可確認的同口音、同性別聲線；未播放錯誤聲音。'};}
    if(v)u.voice=v;
    u.rate=Math.max(0.5,Math.min(1.5,Number(rate)||1));
    let fired=false;
    const fire=()=>{if(fired)return;fired=true;if(onStarted)try{onStarted();}catch{}};
-   u.onstart=fire;
+   u.onstart=()=>{duckMusic(true);fire();};
+   u.onend=()=>duckMusic(false);
+   u.onerror=()=>{duckMusic(false);report('即時語音未成功播放，請重試或確認裝置語音設定。');};
    synth.speak(u);
-   setTimeout(fire,150);
    if(isAppleMobile()&&!ttsHintShown){ttsHintShown=true;report('這句沒有預錄音檔，改用 iPhone／iPad 內建語音。若沒聲音：請把機身側邊的靜音鍵關掉、調高音量，再按一次 🔊。');}
    return {ok:true,tier:'browser-tts'};
  }catch{
    return {ok:false,error:'瀏覽器即時語音播放失敗，請重試。'};
  }
 }
-export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=1,sense='',pos='',kind='',hidden=false,onStarted=null}={}){
+export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=1,sense='',pos='',kind='',hidden=false,onStarted=null,character=''}={}){
  const preferred=(forceAccent&&modes.includes(accent))?accent:getAccent();
- lastRequest={text:String(text||''),hidden};
+ lastRequest={text:String(text||''),hidden,character};
+ if(character){const p=characterVoice(character);if(!p)return {ok:false,error:'此角色尚未設定專屬聲線：'+character+'。'};const item=castScene(text,character);if(item){const quick=await playQuickMP3(item,{rate,onStarted});if(quick)return quick;creditStart=onStarted;return setQueue([item],{rate,hidden});}return speakBrowserFallback(text,{accent:p.accent,gender:p.gender,rate,onStarted});}
  // Tier 1: Real Human Recordings (79 Wikimedia Commons + user-imported)
  const humanRes=matchAudio(text,{accent:preferred,rate,sense,pos,kind});
  if(humanRes.items.length){
@@ -262,6 +289,11 @@ export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=
  }
  // Tier 3: Instant Browser Web Speech API fallback so no button ever fails silently
  return speakBrowserFallback(text,{accent:preferred,rate,onStarted});
+}
+export function playCharacterScene(lines,{rate=1}={}){
+ const items=lines.map(l=>castScene(l[2],l[0]));
+ if(!items.length||items.some(x=>!x))return {ok:false,error:'整幕尚有缺少正確聲線的台詞；請先逐句播放，不使用錯誤的單人整幕音檔。'};
+ creditStart=null;lastRequest=null;return setQueue(items,{rate});
 }
 export async function playHumanId(id,hidden=false,onStarted=null){creditStart=onStarted;const x=allAudio().find(a=>a.id===id);if(x)lastRequest={text:x.transcript||x.text,hidden};return x?setQueue([x],{hidden}):{ok:false,error:'找不到錄音'};}
 export async function playPronComparison(text,blob,{rate=1}={}){
@@ -312,7 +344,7 @@ function showImport(){const d=$('humanImportDialog');if(!d.open){if(lastRequest&
 function download(row){const u=URL.createObjectURL(row.blob),a=document.createElement('a');a.href=u;a.download=row.filename||'recording';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 export function bindHumanAudio({onChange=()=>{},onNotify=()=>{},onLessonAnswer=()=>{},onShadow=null}={}){
  report=onNotify;recordLesson=onLessonAnswer;openShadowCb=onShadow;init();void loadLocalAudio().then(()=>onChange());
- document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='humanAccent'||t.id==='humanPlayerAccent'){if(setAccent(t.value)){const req=lastRequest;stopSpeaking();onChange();$('humanPlayerAccent').value=getAccent();if(t.id==='humanPlayerAccent'&&req&&!req.hidden)void speakText(req.text);else notify('全站口音已更新。')}else notify('口音設定未保存。')}if(t.id==='humanAudioRate'&&player)player.playbackRate=Number(t.value)});
+ document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='humanAccent'||t.id==='humanPlayerAccent'){if(setAccent(t.value)){const req=lastRequest;stopSpeaking();onChange();$('humanPlayerAccent').value=getAccent();if(t.id==='humanPlayerAccent'&&req&&!req.hidden)void speakText(req.text,{character:req.character||''});else notify('全站口音已更新。')}else notify('口音設定未保存。')}if(t.id==='humanAudioRate'&&player)player.playbackRate=Number(t.value)});
  $('humanPlayerAccent').innerHTML=accentOptions();
  document.addEventListener('click',async ev=>{const el=ev.target.closest?.('button');if(!el)return;const d=el.dataset;
  if(!Object.keys(d).some(k=>k.startsWith('human')))return;

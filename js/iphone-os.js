@@ -413,7 +413,7 @@ function renderInstagram(ctx) {
     return `<article class="ip-ig-post">
       <div class="ip-ig-post-head">
         <button type="button" class="ip-ig-author" data-phone-app="ig" data-phone-sub="profile:${esc(post.author)}">${avatar(post.author)}<span><strong>@${esc(prof.handle)}${post.collabs?.length?' · '+post.collabs.map(n=>esc(profile(n).handle)).join(' &amp; '):''}</strong><small>${esc(post.loc)} · ${esc(post.time)}</small></span></button>
-        <button type="button" class="btn sm" data-speak="${esc(post.caption.replace(/#\S+/g, ''))}" data-speak-accent="${accent}">🔊</button>
+        <button type="button" class="btn sm" data-speak="${esc(post.caption.replace(/#\S+/g, ''))}" data-speak-character="${esc(post.author)}" data-speak-accent="${accent}">🔊</button>
       </div>
       ${photo(post)}
       <div class="ip-ig-actions">
@@ -455,7 +455,7 @@ function renderThreadsX(ctx) {
         return `<article class="ip-thread-card">
           <div class="row between" style="gap:8px;align-items:center">
             <div class="row" style="gap:8px;align-items:center">${avatar(p.author)}<div><strong>${esc(p.author)}</strong> <span class="small muted">@${esc(prof.handle)} · ${esc(p.time)}</span></div></div>
-            <button type="button" class="btn sm" data-speak="${esc(p.text.replace(/#\S+/g, ''))}" data-speak-accent="${accent}">🔊</button>
+            <button type="button" class="btn sm" data-speak="${esc(p.text.replace(/#\S+/g, ''))}" data-speak-character="${esc(p.author)}" data-speak-accent="${accent}">🔊</button>
           </div>
           <p class="ip-thread-text">${esc(p.text)}</p>
           ${translation(p.zh, s.lang)}${(s.phoneSocial.freeComments[p.id]||[]).map(c=>`<p class="small"><strong>${esc(c.n)}</strong> ${esc(c.t)}${translation(c.z,s.lang)}</p>`).join('')}${freeCommentBox(p.id,p.author)}
@@ -513,7 +513,7 @@ function renderPhoneDialer(ctx) {
         <div class="ip-call-quote">“${esc(g.en)}”</div>
         ${translation(g.zh, s.lang)}
         <div class="row mt-md" style="justify-content:center;gap:8px">
-          <button type="button" class="btn primary sm" data-speak="${esc(g.en)}" data-speak-accent="${accent}">播放語音示範</button>
+          <button type="button" class="btn primary sm" data-speak="${esc(g.en)}" data-speak-character="${esc(calling)}" data-speak-accent="${accent}">播放語音示範</button>
           <button type="button" class="btn sm" data-act="openPronunciation" data-shadow-text="${esc(g.en)}" data-shadow-zh="${esc(g.zh)}" data-shadow-accent="${accent}" data-shadow-title="${esc(calling + ' 電話口說練習')}">🎙 跟讀錄音</button>
           ${RESIDENCES[calling] ? `<button type="button" class="btn sm" data-island-action="friend-request-visit" data-island-value="${esc(calling)}">🚪 去他家</button>` : ''}
         </div>
@@ -546,7 +546,7 @@ function renderGmail(ctx) {
           ${translation(openMail.zh, s.lang, '查看整封信中文')}
           <div class="ip-vocab-tip mt-sm">📌 本信實用商務／生活詞：${esc(openMail.vocab.join(' · '))}</div>
           <div class="row mt-sm" style="gap:6px">
-            <button type="button" class="btn sm primary" data-speak="${esc(openMail.body)}" data-speak-accent="en-GB">🔊 朗讀整封信</button>
+            <button type="button" class="btn sm primary" data-speak="${esc(openMail.body)}" data-speak-character="${esc(openMail.sender)}" data-speak-accent="en-GB">🔊 朗讀整封信</button>
             <button type="button" class="btn sm" data-phone-app="messages" data-island-chat="contact:${esc(openMail.sender)}">↩ 回訊給 ${esc(openMail.sender)}</button>
           </div>
         </div>

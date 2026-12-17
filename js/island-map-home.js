@@ -115,7 +115,7 @@ export function renderMapHome(store,s,ctx){
    +'<div class="em-npc-quote">“'+esc(n.line||'Fancy meeting you on the road, Chloe!')+'”</div>'
    +(n.zhLine?'<details class="translation-fold mb-sm"><summary>查看中文翻譯</summary><p>'+esc(n.zhLine)+'</p></details>':'')
    +'<div class="row" style="gap:6px;margin-top:8px">'
-    +'<button type="button" data-speak="'+esc(n.line||'Fancy meeting you on the road, Chloe!')+'" data-speak-accent="'+accent+'">🔊 聽他講這句</button>'
+    +'<button type="button" data-speak="'+esc(n.line||'Fancy meeting you on the road, Chloe!')+'" data-speak-character="'+esc(n.name)+'" data-speak-accent="'+accent+'">🔊 聽他講這句</button>'
     +'<button type="button" class="em-primary" '+entry(p[0])+'>一起進 '+esc(p[1])+' 深聊 →</button>'
     +'<button type="button" data-phone-app="messages" data-island-chat="contact:'+esc(n.name)+'">💬 傳私訊</button>'
     +(n.hasHome?'<button type="button" data-island-action="friend-request-visit" data-island-value="'+esc(n.name)+'">🚪 去他家</button>':'')
