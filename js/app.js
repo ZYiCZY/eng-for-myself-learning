@@ -340,13 +340,26 @@ function mixedDailyDeck(){
 // Figma photo exports were stored as SVG-wrapped raster images. Decode the PNG
 // directly for browsers that cannot reliably display nested data images in SVG.
 const phoneImageCache=new Map();
+// Only known, same-name repository assets may act as alternate formats.
+// Never substitute unrelated scene art or change an existing photo's identity.
+const SOCIAL_ALTERNATES=new Set(['afternoon-tea','blue-lemonade','cafe-candid','chloe-bookshop','coffee-books','diner-breakfast','friends-dinner','harry-movie','movie-night-preview','rainy-bookshop','ron-lunch','trio-cafe']);
 function hydratePhonePhotos(){
  const phone=document.querySelector('.iphone16-screen');if(!phone)return;
  for(const img of phone.querySelectorAll('img[src]')){
    const path=img.getAttribute('src')||'';
    if(!/^\.\/assets\/social\//.test(path))continue;
-   const fail=()=>{img.alt='照片載入失敗，請重新整理';img.classList.add('ip-image-error');};
-   img.addEventListener('error',fail,{once:true});
+   const alt=img.alt||'English Island';
+   const fail=()=>{
+     if(!img.isConnected)return;
+     const current=img.getAttribute('src')||'';
+     const match=current.match(/^\.\/assets\/social\/([a-z0-9-]+)\.png(?:\?[^#]*)?$/i);
+     if(match&&SOCIAL_ALTERNATES.has(match[1])&&img.dataset.assetFallback!=='true'){
+       img.dataset.assetFallback='true';img.src='./assets/social/'+match[1]+'.svg';return;
+     }
+     img.removeEventListener('error',fail);img.alt=alt+'（照片暫時無法載入）';img.classList.add('ip-image-error');
+   };
+   img.addEventListener('error',fail);
+   img.addEventListener('load',()=>{img.removeEventListener('error',fail);img.classList.remove('ip-image-error');},{once:true});
    if(img.complete&&!img.naturalWidth)fail();
  }
 }
