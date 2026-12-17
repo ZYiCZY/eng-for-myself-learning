@@ -14,7 +14,7 @@ import {bindMusic} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-life4';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-r6';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -337,9 +337,6 @@ function mixedDailyDeck(){
  return {id:'daily',rated:{},slotRatings:{},words:result,index:0,flip:false,retry:[],retried:[]};
 }
 
-// Figma photo exports were stored as SVG-wrapped raster images. Decode the PNG
-// directly for browsers that cannot reliably display nested data images in SVG.
-const phoneImageCache=new Map();
 // Only known, same-name repository assets may act as alternate formats.
 // Never substitute unrelated scene art or change an existing photo's identity.
 const SOCIAL_ALTERNATES=new Set(['afternoon-tea','blue-lemonade','cafe-candid','chloe-bookshop','coffee-books','diner-breakfast','friends-dinner','harry-movie','movie-night-preview','rainy-bookshop','ron-lunch','trio-cafe']);
@@ -377,7 +374,7 @@ function render() {
     acting: () => renderActing(uiState),
     home: () => (uiState.islandMode==='map'?renderDailyShortcut(store,practiceHistory()):'')+renderIsland(store,uiState),
     overview: () => renderHome(store,uiState),
-    learn: () => renderJourney(store,practiceHistory())+renderHub('learn',store)+'<details class="card"><summary>今日學習進度與續讀捷徑</summary>'+renderDashboard(store,'',dashboardResumes())+'</details>',
+    learn: () => renderJourney(store,practiceHistory())+renderHub('learn',store)+'<details class="card"><summary>接續上次與其他快捷操作</summary>'+renderDashboard(store,'',dashboardResumes())+'</details>',
     reading: () => renderHub('reading',store),
     exams: () => renderHub('exams',store),
     cinema: () => renderCinema(store, uiState),

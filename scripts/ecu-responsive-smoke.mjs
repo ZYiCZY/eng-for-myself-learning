@@ -63,6 +63,15 @@ try{
    for(const route of selected){
     try{await goto(page,route);await audit(page,route,width,height);}catch(e){failures.push({label:route,width,height,issues:[e.message]});}
    }
+   // Expanded study shortcuts must remain compact and keep existing route access.
+   await goto(page,'learn');
+   await page.getByText('接續上次與其他快捷操作',{exact:true}).click();
+   const resume=page.locator('.study-resume-panel');
+   await resume.waitFor();
+   assert.equal(await resume.locator('.hero-poster').count(),0);
+   assert.equal(await resume.locator('[data-entry="learn"]').count(),0);
+   for(const key of ['data-daily-deck','data-memory-map','data-guild-tab="map"','data-entry="overview"','data-entry="data"'])assert.equal(await resume.locator('['+key+']').count(),1);
+   await audit(page,'learn-shortcuts-expanded',width,height);
    // Synthetic document only in this isolated browser context. No private user data.
    await goto(page,'threads');
    const fixture='# Responsive Fixture\nA quiet library offers space to think.\n'+('LongUnbrokenIdentifier'.repeat(12))+'\n'+Array.from({length:16},(_,i)=>'Paragraph '+(i+1)+': A reader can continue without losing the current position.').join('\n');
@@ -179,7 +188,7 @@ try{
     return {groups,requests:resources.length,transferBytes:resources.reduce((n,r)=>n+(r.transferSize||0),0),encodedBytes:resources.reduce((n,r)=>n+(r.encodedBodySize||0),0),posterPreload:!!document.querySelector('link[rel="preload"][href*="royal-delusion"]')};
    });
    performanceSamples.push({route,...sample});
-   if(route!=='home')assert.equal(sample.posterPreload,false,'Unrelated route preloaded home poster');
+   assert.equal(sample.posterPreload,false,'Retired study poster must not be preloaded');
   }catch(e){failures.push({label:'cold-'+route,issues:[e.message]});}
   finally{await cold.close();}
  }

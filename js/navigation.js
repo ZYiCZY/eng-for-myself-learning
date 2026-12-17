@@ -69,11 +69,12 @@ export function renderHub(view,store){
  }[view];if(!content)return '';
  return heading(...content.slice(0,3))+'<div class="hub-grid">'+content[3].map(([id,t,d,i])=>tile('data-entry="'+id+'"',t,d,i)).join('')+'</div>'+(view==='learn'?'<section class="card"><h2>記憶寶庫</h2><p>'+due+' 詞已到期。</p>'+button('data-entry="review"','回顧單字與錯題')+'</section>':'');
 }
-export function renderDashboard(store,journey,resumes=[]){
+// Secondary shortcuts only: the Journey and Skill Hub own the main learning categories.
+export function renderDashboard(store,journey='',resumes=[]){
  const due=store.getDueWords().length,wrong=store.getLatestMistakes().length;
- return '<section class="hero-card hero-poster quick-home" style="--hero-img:url(./assets/posters/royal-delusion.webp)"><div class="eyebrow">ENGLISH CINEMATIC UNIVERSE · STUDY HUB</div><h1>今日學習捷徑</h1><p>從上次的進度繼續，或直接開始今天的一小段練習。</p><div class="row">'+button('data-daily-deck','開始混合詞卡','primary')+button('data-entry="review"','記憶寶庫 · '+due+' 詞')+button('data-guild-tab="map"','世界地圖')+button('data-entry="listening"','聽力與聽寫')+button('data-entry="acting"','短篇劇場 · 情緒口說')+'</div></section>'+
- (resumes.length?'<section class="card"><h2>接續上次</h2><div class="hub-grid">'+resumes.map(x=>tile(x.attrs,x.title,x.desc,'↗')).join('')+'</div></section>':'')+
- journey+'<section class="card"><h2>選擇學習方式</h2><div class="hub-grid">'+[['learn','學習','詞彙、文法、聽力與英式英文','✦'],['reading','閱讀','劇集、外刊、小說與閱讀室','▤'],['exams','考試','TOEIC / IELTS / TOEFL','▣'],['game','冒險','組隊、任務、打怪與裝備','⚔']].map(([id,t,d,i])=>tile('data-entry="'+id+'"',t,d,i)).join('')+'</div></section><section class="card"><h2>學習紀錄</h2><div class="row">'+button('data-entry="review"','到期 '+due+' 詞 · 原題錯題 '+wrong)+button('data-memory-map','弱點地圖')+button('data-entry="overview"','完整教材總覽')+button('data-entry="data"','資料與備份')+'</div></section>';
+ return '<div class="study-resume-panel"><h3>接續上次</h3>'+
+ (resumes.length?'<div class="hub-grid">'+resumes.map(x=>tile(x.attrs,x.title,x.desc,'↗')).join('')+'</div>':'<p class="small muted">目前沒有可接續的學習項目。</p>')+
+ journey+'<h3>其他快捷操作</h3><div class="row">'+button('data-daily-deck','開始混合詞卡','primary')+button('data-entry="review"','到期 '+due+' 詞 · 原題錯題 '+wrong)+button('data-memory-map','弱點地圖')+button('data-guild-tab="map"','世界地圖')+button('data-entry="game"','冒險者公會')+button('data-entry="overview"','完整教材總覽')+button('data-entry="data"','資料與備份')+'</div></div>';
 }
 export function renderAcademyHub(status,log={}){
  const next=status.find(x=>x.available&&!x.done),passed=status.filter(x=>x.done).length;

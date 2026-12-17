@@ -11,16 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <script>
-    // The study shortcut poster is only needed when entering the island home.
-    if(!location.hash || /^#\/?home(?:[/?]|$)/.test(location.hash)){
-      const link=document.createElement('link');
-      link.rel='preload';link.as='image';link.type='image/webp';
-      link.href='./assets/posters/royal-delusion.webp';link.fetchPriority='high';
-      document.head.append(link);
-    }
-  </script>
-  <link rel="stylesheet" href="./styles.css?v=20261215-audio1">
+  <link rel="stylesheet" href="./styles.css?v=20261217-r6">
   <link rel="stylesheet" href="./phone-fixes.css?v=20261213-stable1">
   <link rel="stylesheet" href="./reader-library.css?v=20261213-stable1">
   <link rel="stylesheet" href="./island-map-home.css?v=20261215-v5fix">
@@ -153,6 +144,6 @@
     setTimeout(()=>{const hint=document.getElementById('ecuLoadHint');if(hint)hint.hidden=false;},6000);
   })();
   </script>
-  <script type="module" src="./js/app.js?v=20261217-r5" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
+  <script type="module" src="./js/app.js?v=20261217-r6" onerror="document.getElementById('ecuLoadHint')?.removeAttribute('hidden')"></script>
 </body>
 </html>
