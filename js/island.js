@@ -1184,7 +1184,7 @@ function renderHomeRoom(s,store,due,ui={}){
   {attr:'data-entry="listening"',label:'📻 真人原聲',pos:sp.listening},
   {attr:'data-island-mode="diary"',label:'📓 島嶼日記',pos:sp.diary},
   {attr:'data-island-clock="sleep"',label:'🌙 睡覺休息',pos:sp.sleep}
- ].map(h=>'<button type="button" class="room-hotspot" style="--rx:'+h.pos[0]+'%;--ry:'+h.pos[1]+'%" '+h.attr+'>'+e(h.label)+'</button>').join('');
+ ].map(h=>'<button type="button" class="btn room-quick-action" '+h.attr+'>'+e(h.label)+'</button>').join('');
  const ownedShop=SHOP.filter(x=>s.items.includes(x[0]));
  const shownShop=ownedShop.filter(x=>!decorPosition(s,x[0]).hidden);
  const placedChips=shownShop.length
@@ -1205,14 +1205,14 @@ function renderHomeRoom(s,store,due,ui={}){
  const editorBar=editingItem?(()=>{const p=decorPosition(s,editingId);return '<section class="card room-decor-editor"><div class="row between"><div><strong>🪄 模擬市民佈置中：'+e(editingItem[1])+'</strong><p class="small muted mb-0">直接點擊上方房間畫面的任意位置就能立刻擺放！地毯可「移到後層」壓在沙發下面，茶點可「移到前層」擺在桌上。</p></div>'+b('data-island-action="decor-done"','✓ 完成佈置','primary sm')+'</div><div class="row mt-sm">'+[['up','↑ 上'],['left','← 左'],['down','↓ 下'],['right','→ 右']].map(([d,t])=>b('data-island-action="decor-move" data-island-value="'+editingId+'|'+d+'"',t,'sm')).join('')+b('data-island-action="decor-scale" data-island-value="'+editingId+'|down"','－ 縮小','sm')+b('data-island-action="decor-scale" data-island-value="'+editingId+'|up"','＋ 放大 ('+Math.round(p.scale*100)+'%)','sm')+b('data-island-action="decor-flip" data-island-value="'+editingId+'"','⇄ 翻轉','sm')+b('data-island-action="decor-z" data-island-value="'+editingId+'|front"','⬆ 移前 (層'+p.z+')','sm')+b('data-island-action="decor-z" data-island-value="'+editingId+'|back"','⬇ 移後','sm')+b('data-island-action="decor-toggle" data-island-value="'+editingId+'"',p.hidden?'擺出':'收納','sm')+b('data-island-action="decor-reset" data-island-value="'+editingId+'"','重設','sm')+'</div></section>';})():'';
  return '<div class="windsor-home">'
   +'<div class="room-switcher"><small class="muted">🏡 切換房間（主臥室、雙窗客廳、象牙書房與晨光餐廳已精裝水彩家具，可直接加買擺飾與寵物；溫室花房與暖木閣樓保留自由佈置空間！）</small><div class="room-switcher-tabs">'+themeTabs+'</div></div>'
+  +'<div class="room-topbar room-external-topbar"><span class="room-pill">'+(editingItem?'🪄 點擊房間任意處擺放「'+e(editingItem[1])+'」':timeMeta[0]+' · '+clockText(s.minute))+'</span><span class="room-pill">🏡 '+e(theme.name)+'</span></div>'
   +'<div class="room-stage '+timeClass+(editingId?' decor-editing':'')+'" data-room-canvas="1">'
    +'<img class="room-stage-img" src="'+theme.img+'" alt="'+e(theme.name)+'" loading="eager" decoding="async">'
    +furnitureLayer(s,editingId)
    +'<div class="room-stage-veil"></div>'
-   +'<div class="room-topbar"><span class="room-pill">'+(editingItem?'🪄 點擊房間任意處擺放「'+e(editingItem[1])+'」':timeMeta[0]+' · '+clockText(s.minute))+'</span><span class="room-pill">🏡 '+e(theme.name)+'</span></div>'
-   +hotspots
-   +'<div class="room-caption"><div class="room-caption-copy"><strong>'+e(timeMeta[1])+'</strong><small>'+e(s.lang==='english'?theme.en:theme.desc)+'</small></div><div class="room-placed-chips">'+placedChips+'</div></div>'
   +'</div>'
+  +'<section class="room-caption room-external-caption"><div class="room-caption-copy"><strong>'+e(timeMeta[1])+'</strong><small>'+e(s.lang==='english'?theme.en:theme.desc)+'</small></div><div class="room-placed-chips">'+placedChips+'</div></section>'
+  +(hotspots?'<nav class="room-quick-actions" aria-label="房間快捷操作">'+hotspots+'</nav>':'')
   +(s.items.includes('cat')?'<section class="room-cabinet"><div class="row"><strong>🐈 '+e(s.catName||'小貓')+'</strong>'+
   [['feed',s.catCare.fedDay===s.day?'今天餵過了':'餵食'],['pet','摸摸'],['nap','哄睡']].map(([id,label])=>b('data-island-action="cat-care" data-island-value="'+id+'"',label,'sm')).join('')+'</div>'+
   (s.catCare.day===s.day?'<p>'+e({pet:'Purring softly · 正在呼嚕',feed:'Well fed · 吃飽了',nap:'Curled up asleep · 蜷著睡著了'}[s.catCare.action])+'</p>':'')+'<details><summary>取名或改名</summary><div class="room-cabinet"><label for="islandCatName">🐈 '+(s.catName?'我的貓咪 · '+e(s.catName):'幫小貓取名字')+'</label> <input id="islandCatName" maxlength="40" value="'+e(s.catName)+'"> '+b('data-island-action="cat-name"','儲存名字','sm')+'</div></details></section>':'')

@@ -145,3 +145,22 @@ html[data-theme=dark] #app .iphone16-screen:is(.ip-theme-ig,.ip-theme-threads,.i
  #app .cast-portrait[data-character]{transition:none}
  #app .iphone16-screen .ip-app-tile:hover .ip-app-icon,#app .iphone16-screen .iphone16-homebar:hover{transform:none}
 }
+
+/* RC4.5.1 — The scene is an interactive canvas, not a text container.
+   Keep the original Figma composition intact, with all captions and shortcuts outside it. */
+#app .windsor-home .room-stage{aspect-ratio:auto;min-height:0;isolation:isolate}
+#app .windsor-home .room-stage-img{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:auto 16/9;object-fit:contain;pointer-events:none}
+#app .windsor-home .room-stage-veil{pointer-events:none;opacity:.35}
+#app .windsor-home .room-external-topbar{position:static;inset:auto;z-index:auto;margin:10px 0 8px;pointer-events:auto}
+#app .windsor-home .room-external-topbar .room-pill{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#app .windsor-home .room-external-caption{position:static;inset:auto;z-index:auto;margin:8px 0 12px;padding:12px;background:var(--surface);color:var(--ink);border:1px solid var(--border,#9b8b6b55);border-radius:12px;min-width:0;box-sizing:border-box}
+#app .windsor-home .room-external-caption .room-caption-copy{min-width:0;max-width:100%;text-shadow:none;overflow-wrap:anywhere}
+#app .windsor-home .room-external-caption strong{color:var(--ink)}
+#app .windsor-home .room-external-caption small{color:var(--muted)}
+#app .windsor-home .room-placed-chips{max-width:100%;justify-content:flex-start;min-width:0}
+#app .windsor-home .room-quick-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;min-width:0}
+#app .windsor-home .room-quick-actions button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+@media(max-width:680px){
+ #app .windsor-home .room-external-caption{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ #app .windsor-home .room-quick-actions button{flex:1 1 130px}
+}

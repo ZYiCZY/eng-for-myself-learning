@@ -149,7 +149,7 @@ try{
    await planner.getByRole('button',{name:'建立生日聚會',exact:true}).click();
    const birthday=await page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_studio_v1'))['island:life:v1'].appointments['birthday:2:Hermione']);
    assert.equal(birthday.birthday,true);assert.deepEqual(birthday.guests,['Draco']);
-   await page.evaluate(async()=>{const {islandAction}=await import('./js/island.js?v=20261217-rc4.5');const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key));d['island:life:v1'].day=2;d['island:life:v1'].minute=1020;localStorage.setItem(key,JSON.stringify(d));if(!islandAction('attend','birthday:2:Hermione')?.ok)throw Error('Birthday attendance failed');if(islandAction('attend','birthday:2:Hermione'))throw Error('Duplicate birthday attendance allowed');});
+   await page.evaluate(async()=>{const {islandAction}=await import('./js/island.js?v=20261217-rc4.5.1');const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key));d['island:life:v1'].day=2;d['island:life:v1'].minute=1020;localStorage.setItem(key,JSON.stringify(d));if(!islandAction('attend','birthday:2:Hermione')?.ok)throw Error('Birthday attendance failed');if(islandAction('attend','birthday:2:Hermione'))throw Error('Duplicate birthday attendance allowed');});
    await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
    await page.locator('.em-more > summary').click();await page.locator('.em-more [data-island-mode="calendar"]').click();
    await page.getByText(/過往行程 ·/).click();await page.getByText(/Happy birthday, Hermione/).waitFor();
@@ -183,7 +183,15 @@ try{
    await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
    await page.locator('.em-tools [data-island-mode="scene"]').click();
    const room=page.locator('.windsor-home');await room.waitFor();
-   await room.locator('.room-furniture-layer[data-island-value="lamp"]').click();
+   const canvas=room.locator('.room-stage'),background=canvas.locator('.room-stage-img');
+   await page.waitForFunction(()=>{const img=document.querySelector('.windsor-home .room-stage-img');return img?.complete&&img.naturalWidth>0});
+   assert.equal(await canvas.locator('.room-caption,.room-topbar,.room-hotspot').count(),0,'Noninteractive captions and shortcut controls must not overlay furniture');
+   const imageRatio=await background.evaluate(img=>({natural:img.naturalWidth/img.naturalHeight,rendered:img.getBoundingClientRect().width/img.getBoundingClientRect().height}));
+   assert(Math.abs(imageRatio.natural-imageRatio.rendered)<.03,'Room artwork must retain its original aspect ratio');
+   assert.equal(await room.locator('.room-quick-actions button').count(),5);
+   await audit(page,'home-clear-canvas',width,height);
+   const lamp=canvas.locator('.room-furniture-layer[data-island-value="lamp"]');
+   await lamp.click();
    await room.locator('.room-decor-editor [data-island-value="lamp|left"]').click();
    const lampX=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_studio_v1'))['island:life:v1'].roomDecor.loft.lamp.x);
    assert.equal(await lampX(),51);
