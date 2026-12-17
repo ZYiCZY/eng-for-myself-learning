@@ -1,14 +1,18 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
-const browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});
+const browser=await chromium.launch({headless:true});
+let page; const errors=[], failedRequests=[]; const stage=process.env.SITE_URL?'deployed':'local';
 try{
  const context=await browser.newContext({viewport:{width:820,height:1180},isMobile:true,hasTouch:true,deviceScaleFactor:2});
- const page=await context.newPage(), errors=[];
+ page=await context.newPage();
  page.on('pageerror',e=>errors.push(e.message));
+ page.on('requestfailed',r=>failedRequests.push({url:r.url(),reason:r.failure()?.errorText}));
+ page.on('response',r=>{if(r.status()>=400&&/character-voice|\/characters\//.test(r.url()))failedRequests.push({url:r.url(),status:r.status()});});
  const response=await page.goto(base+'#human-audio',{waitUntil:'domcontentloaded',timeout:60000});
  assert(response?.ok(),'site HTML unavailable');
+ await page.waitForFunction(()=>window.ecuAppReady===true,{},{timeout:60000});
  await page.locator('#voiceQuickNav').waitFor({timeout:60000});
  await page.locator('#voiceLibraryQuery').waitFor({timeout:60000});
  assert.equal(await page.locator('#voiceQuickNav button[data-human-jump]').count(),5);
@@ -30,7 +34,8 @@ try{
  await rows.first().locator('[data-human-library-id]').click();
  const audio=page.locator('#humanAudioElement');
  await page.locator('#humanAudioDialog[open]').waitFor();
- await page.waitForFunction(()=>{const a=document.querySelector('#humanAudioElement');return a&&!a.paused&&a.currentTime>0;},{},{timeout:30000});
+ await page.waitForFunction(()=>{const a=document.querySelector('#humanAudioElement');return a&&!a.paused&&a.currentTime>0&&a.readyState>=2;},{},{timeout:30000});
+ assert((await audio.evaluate(a=>a.currentSrc)).endsWith(catalog.find(x=>x.id===id).url.slice(1)),'wrong MP3 source');
  assert.equal(await audio.evaluate(a=>a.playbackRate),1);
  await page.locator('[data-human-close]').click();
  await page.locator('#humanAudioDialog[open]').waitFor({state:'hidden'});
@@ -39,7 +44,7 @@ try{
  await page.locator('#voiceCompareB').selectOption('Luke');
  await page.locator('[data-human-review-both]').click();
  await page.locator('#humanAudioDialog[open]').waitFor();
- await page.waitForFunction(()=>document.querySelector('#humanAudioPosition')?.textContent.trim()==='2 / 2',{},{timeout:45000});
+ await page.waitForFunction(()=>{const a=document.querySelector('#humanAudioElement');return document.querySelector('#humanAudioPosition')?.textContent.trim()==='2 / 2'&&a&&!a.paused&&a.currentTime>0&&a.currentSrc.includes('/luke-');},{},{timeout:45000});
  await page.locator('[data-human-close]').click();
  await page.locator('#voiceLibraryQuery').fill('sweetheart');
  await page.locator('#voiceLibraryCharacter').selectOption('Luke');
@@ -52,4 +57,9 @@ try{
  assert.equal(await rows.first().locator('[data-human-library-favorite]').getAttribute('data-human-library-favorite'),id);
  assert.equal(errors.length,0,'runtime errors: '+errors.join('; '));
  console.log(JSON.stringify({url:base,catalog:catalog.length,tests:['startup','five voice shortcuts','search','character filter','favorite persistence','MP3 playback time advanced','A/B sequential playback'],runtimeErrors:errors,environment:'Chromium mobile viewport, not physical iPad'},null,2));
+}catch(err){
+ await mkdir('voice-browser-diagnostics',{recursive:true});
+ if(page){await page.screenshot({path:'voice-browser-diagnostics/'+stage+'.png',fullPage:true,timeout:10000}).catch(()=>{});}
+ await writeFile('voice-browser-diagnostics/'+stage+'.json',JSON.stringify({message:err.message,errors,failedRequests,url:page?.url()},null,2));
+ throw err;
 }finally{await browser.close();}
