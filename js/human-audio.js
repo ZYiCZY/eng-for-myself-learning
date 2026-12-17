@@ -13,6 +13,13 @@ const rates=[.5,.75,1,1.25,1.5];
 const ambiguous=new Set(['record','present','read','lead','wind','live','close','tear','bow','minute','object','conduct','permit','produce','refuse','content','desert','invalid','contract','project','resume','use','house','does']);
 const validURL=u=>{try{return ['https:','http:'].includes(new URL(u).protocol)}catch{return false}};
 const key='ecu_human_accent_v1';
+const castFallbackKey='ecu_cast_device_fallback_v1';
+function allowCastFallback(){try{return localStorage.getItem(castFallbackKey)==='yes'}catch{return false}}
+function saveCastFallback(on){try{localStorage.setItem(castFallbackKey,on?'yes':'no');return true}catch{return false}}
+let dialogueTimer=null;
+function cancelDialogueTimer(){if(dialogueTimer!==null){clearTimeout(dialogueTimer);dialogueTimer=null;}}
+// A short, cancelable conversational beat; it is not part of the recorded waveform.
+export function dialogueBeat(line,next){const cue=String(line?.cue||'');const text=String(line?.text||'');const change=line?.character!==next?.character;return Math.min(950,(/停頓|哽咽|猶豫|受傷|驚訝|哀求|低聲|懷念/.test(cue)||/…|\.\.\./.test(text)?600:change?340:180)+(/[?!]$/.test(text.trim())?100:0));}
 let local=[],dbPromise,player=null,quickPlayer=null,queue=[],index=0,blobURL='',serial=0,blind=false,loop=false,ab=[null,null],shuffle=false,walking=false,current=null,report=()=>{},lastRequest=null,initialized=false,recordLesson=()=>{},creditStart=null;
 const $=id=>document.getElementById(id);
 export function getAccent(){try{const v=localStorage.getItem(key);return modes.includes(v)?v:'en-GB'}catch{return 'en-GB'}}
@@ -309,14 +316,14 @@ function init(){
  player.preload='metadata';player.muted=false;try{player.volume=1}catch{};player.preservesPitch=true;if('webkitPreservesPitch'in player)player.webkitPreservesPitch=true;
  player.addEventListener('playing',()=>{if(current){duckMusic(true);creditPlayback();}});
  player.addEventListener('pause',()=>duckMusic(false));
- player.addEventListener('ended',()=>{if(loop){player.currentTime=ab[0]??0;player.play().catch(()=>notify('請手動按播放'));}else if(index+1<queue.length){void playIndex(index+1)}else if(walking&&queue.length){void playIndex(0)}else {duckMusic(false);notify('播放完畢。')}});
+ player.addEventListener('ended',()=>{if(loop){player.currentTime=ab[0]??0;player.play().catch(()=>notify('請手動按播放'));}else if(index+1<queue.length){const next=index+1;if(current?.dialogue){const ticket=serial;const delay=dialogueBeat(current,queue[next]);cancelDialogueTimer();dialogueTimer=setTimeout(()=>{dialogueTimer=null;if(ticket===serial&&index+1===next)void playIndex(next);},delay);}else void playIndex(next)}else if(walking&&queue.length){void playIndex(0)}else {duckMusic(false);notify('播放完畢。')}});
  player.addEventListener('timeupdate',()=>{if(ab[0]!==null&&ab[1]!==null&&player.currentTime>=ab[1])player.currentTime=ab[0]});
  player.addEventListener('error',()=>{if(current)notify('目前音檔載入失敗，正在檢查同一錄音的其他來源。')});
  $('humanAudioDialog')?.addEventListener('close',()=>stopSpeaking());
 }
 function show(){init();if($('humanPlayerAccent'))$('humanPlayerAccent').value=getAccent();const d=$('humanAudioDialog');if(d&&!d.open)d.showModal()}
 function cleanQuick(){if(!quickPlayer)return;try{quickPlayer.pause();quickPlayer.removeAttribute('src');quickPlayer.load();}catch{}quickPlayer=null;}
-function cleanMedia(){cleanQuick();if(!player)return;player.pause();player.removeAttribute('src');player.load();if(blobURL){URL.revokeObjectURL(blobURL);blobURL=''}}
+function cleanMedia(){cancelDialogueTimer();cleanQuick();if(!player)return;player.pause();player.removeAttribute('src');player.load();if(blobURL){URL.revokeObjectURL(blobURL);blobURL=''}}
 function stopTTS(){try{if(typeof window!=='undefined'&&'speechSynthesis'in window)window.speechSynthesis.cancel();}catch{}}
 export function stopSpeaking(){serial++;creditStart=null;stopTTS();cleanMedia();duckMusic(false);current=null;queue=[];ab=[null,null];if($('humanAudioStatus'))$('humanAudioStatus').textContent='已停止。'}
 export function isSpeechSupported(){return typeof Audio!=='undefined'||(typeof window!=='undefined'&&'speechSynthesis'in window)}
@@ -326,7 +333,7 @@ function update(){
  if($('humanAudioTitle'))$('humanAudioTitle').textContent=isNeural?'✨ Neural Voice · AI 神經語音播放器':'🎙 Human Voice · 真人播放器';
  $('humanAudioMetadata').hidden=false;
  $('humanAudioDictation').hidden=blind||current.kind==='listening'||current.kind==='personal';$('humanAudioDictation').open=false;$('humanDictationInput').value='';$('humanDictationResult').textContent='';
- $('humanAudioLabel').textContent=blind?(isNeural?'聽力作答 · AI 神經語音（非真人）':'聽力作答 · 真人音檔'):current.text+' · '+current.accent;
+ $('humanAudioLabel').textContent=blind?(isNeural?'聽力作答 · AI 神經語音（非真人）':'聽力作答 · 真人音檔'):(current.character?current.character+' · ':'')+current.text+' · '+current.accent;
  $('humanAudioMetadata').innerHTML=blind?'作答期間隱藏來源及逐字稿。':(isNeural?'<span class="tag neutral">✨ AI 神經語音（非真人）</span> ':'<span class="tag ok">🎙 合法真人原聲</span> ')+esc(current.speaker)+' · '+esc(current.credit)+' · '+esc(current.license)+(current.ipa?' · '+esc(current.ipa):'')+(current.pos?' · '+esc(current.pos):'')+(current.sense?' · '+esc(current.sense):'')+(validURL(current.sourceUrl)?' · <a target="_blank" rel="noopener" href="'+esc(current.sourceUrl)+'">來源</a>':'')+(validURL(current.licenseUrl)?' · <a target="_blank" rel="noopener" href="'+esc(current.licenseUrl)+'">授權</a>':'')+(isNeural?'':current.status==='user-attested'?' · 由匯入者自行確認，未經獨立核驗':' · Commons 來源資料已核對');
  $('humanAudioTranscript').hidden=blind;$('humanAudioTranscript').open=!blind;
  const fullScript=current.transcript||current.excerpt||current.text;
@@ -445,7 +452,7 @@ function speakBrowserFallback(text,{accent='en-GB',rate=1,onStarted=null,gender=
 export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=1,sense='',pos='',kind='',hidden=false,onStarted=null,character=''}={}){
  const preferred=(forceAccent&&modes.includes(accent))?accent:getAccent();
  lastRequest={text:String(text||''),hidden,character};
- if(character){const p=characterVoice(character);if(!p)return {ok:false,error:'此角色尚未設定專屬聲線：'+character+'。'};const item=castScene(text,character);if(item){const quick=await playQuickMP3(item,{rate,onStarted});if(quick)return quick;creditStart=onStarted;return setQueue([item],{rate,hidden});}report('此角色專屬音檔尚未完成；這次使用同口音、同性別的裝置備援，音色可能不同。');return speakBrowserFallback(text,{accent:p.accent,gender:p.gender,rate,onStarted});}
+ if(character){const p=characterVoice(character);if(!p)return {ok:false,error:'此角色尚未設定專屬聲線：'+character+'。'};const item=castScene(text,character);if(item){const quick=hidden?null:await playQuickMP3(item,{rate,onStarted});if(quick)return quick;creditStart=onStarted;return setQueue([{...item,character:p.character}],{rate,hidden});}if(!allowCastFallback())return {ok:false,error:character+' 的專屬自然聲線尚未錄製此句。可在語音中心開啟裝置備援（音色會不同）。'};report('此角色專屬音檔尚未完成；本次為同口音、同性別的裝置備援。');return speakBrowserFallback(text,{accent:p.accent,gender:p.gender,rate,onStarted});}
  // Tier 1: Real Human Recordings (79 Wikimedia Commons + user-imported)
  const humanRes=matchAudio(text,{accent:preferred,rate,sense,pos,kind});
  if(humanRes.items.length){
@@ -468,8 +475,9 @@ export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=
  return speakBrowserFallback(text,{accent:preferred,rate,onStarted});
 }
 export function playCharacterScene(lines,{rate=1}={}){
- const items=lines.map(l=>castScene(l[2],l[0]));
- if(!items.length||items.some(x=>!x))return {ok:false,error:'整幕尚有缺少正確聲線的台詞；請先逐句播放，不使用錯誤的單人整幕音檔。'};
+ const items=lines.map(l=>{const clip=castScene(l[2],l[0]);return clip?{...clip,character:characterVoice(l[0])?.character||l[0],cue:l[1],dialogue:true}:null;});
+ const missing=items.filter(x=>!x).length;
+ if(!items.length||missing)return {ok:false,error:'整幕還有 '+missing+' 句缺少專屬聲線；先逐句播放已就緒的台詞，不用單人朗讀代替。'};
  creditStart=null;lastRequest=null;return setQueue(items,{rate});
 }
 export async function playHumanId(id,hidden=false,onStarted=null){creditStart=onStarted;const x=allAudio().find(a=>a.id===id);if(x)lastRequest={text:x.transcript||x.text,hidden};return x?setQueue([x],{hidden}):{ok:false,error:'找不到錄音'};}
@@ -485,7 +493,7 @@ export function audioCoverage(words=[]){
  const publicItems=HUMAN_AUDIO,groups=new Map();for(const x of publicItems.filter(x=>x.kind==='word'||x.kind==='phrase')){const k=norm(x.text);if(!groups.has(k))groups.set(k,new Set());groups.get(k).add(x.accent)}
  const target=new Set(words.map(w=>norm(w.word||w)).filter(Boolean));
  const neuralWords=NEURAL_WORD_SLUGS.size;
- const neuralScenes=NEURAL_SCENES.length;
+ const neuralScenes=NEURAL_SCENES.length+CHARACTER_AUDIO.length;
  return {total:publicItems.length,gb:publicItems.filter(x=>x.accent==='en-GB').length,us:publicItems.filter(x=>x.accent==='en-US').length,both:[...groups.values()].filter(s=>s.has('en-GB')&&s.has('en-US')).length,wordBoth:publicItems.filter(x=>x.kind==='word'&&x.accent==='en-GB'&&publicItems.some(y=>y.kind==='word'&&norm(y.text)===norm(x.text)&&y.accent==='en-US')).length,words:groups.size,example:publicItems.filter(x=>x.kind==='sentence').length,phrases:publicItems.filter(x=>x.kind==='phrase').length,listening:publicItems.filter(x=>x.kind==='listening').length,matched:[...target].filter(x=>groups.has(x)).length,missing:[...target].filter(x=>!groups.has(x)).length,local:local.length,neuralScenes,neuralWords,neuralTotal:neuralScenes+neuralWords*2};
 }
 const btn=(a,t,cls='')=>'<button type="button" class="btn '+(cls||'')+'" '+a+'>'+esc(t)+'</button>';
@@ -506,14 +514,26 @@ export function renderActingLabSection(){
    +'</article>';
   }).join('')+'</div></section>';
 }
+
+function renderCharacterStudio(){
+ const names=Object.keys(CAST_VOICE).filter(n=>!['Cleo','A','B','Narrator'].includes(n));
+ const exact=(n)=>{const p=characterVoice(n);return CHARACTER_AUDIO.filter(x=>x.character===n&&x.voice===p.voice&&x.speed===p.speed&&x.accent===p.accent);};
+ const ready=names.filter(n=>exact(n).some(x=>norm(x.text)===norm(CAST_SAMPLE))).length;
+ const renderGroup=(accent)=>'<h3>'+esc(accent==='en-GB'?'British English · 英式':'American English · 美式')+'</h3><div class="hub-grid">'+names.filter(n=>characterVoice(n).accent===accent).map(n=>{
+  const p=characterVoice(n),clips=exact(n),sample=clips.find(x=>norm(x.text)===norm(CAST_SAMPLE)),other=clips.filter(x=>x!==sample).slice(0,5);
+  return '<article class="card"><strong>'+esc(n)+'</strong><p class="small muted">'+esc((p.gender==='m'?'男聲':'女聲')+' · '+p.voice.replaceAll(',',' + ')+' · '+clips.length+' 檔')+'</p><button type="button" class="btn sm primary" data-human-cast="'+esc(n)+'" '+(sample?'':'disabled')+'>'+ (sample?'▶ 原速試聽':'音檔待生成')+'</button>'+(other.length?'<details class="mt-sm"><summary>情境試聽（'+other.length+'）</summary>'+other.map(x=>'<div class="mt-sm"><p class="small">'+esc(x.text)+'</p><button type="button" class="btn sm" data-human-cast-id="'+esc(x.id)+'">▶ 原速播放</button></div>').join('')+'</details>':'')+'</article>';
+ }).join('')+'</div>';
+ return '<section class="card mt-md"><div class="row between"><div><h2>角色聲線試聽 · Character Voice Studio</h2><p class="small muted">使用角色固定的 AI 神經聲線與原始語速；音檔完成後才啟用試聽。AI 聲音不是原演員錄音。</p></div>'+btn('data-human-stop','停止播放')+'</div><p><strong>'+ready+' / '+names.length+'</strong> 位角色的同句試聽已就緒 · '+CHARACTER_AUDIO.length+' 檔專屬預錄音</p><progress style="width:100%" max="'+names.length+'" value="'+ready+'"></progress><blockquote>'+esc(CAST_SAMPLE)+'</blockquote><label class="row mt-sm"><input type="checkbox" id="castDeviceFallback" '+(allowCastFallback()?'checked':'')+'> 沒有專屬音檔時允許裝置語音備援（音色可能較機械、不同於角色）</label><p class="small muted">預設關閉，不用不自然的裝置聲音冒充角色。一般字典與單字朗讀不受此設定影響。</p>'+renderGroup('en-GB')+renderGroup('en-US')+'</section>';
+}
+
 export function renderHumanLibrary(words=[]){
  const c=audioCoverage(words);
  const nw=HUMAN_AUDIO.find(x=>x.id==='northwind-gb');
  const rows=HUMAN_AUDIO.map(x=>'<article class="human-row"><div><strong>'+esc(x.text)+'</strong><small>'+(x.accent==='en-GB'?'🇬🇧 英式':'🇺🇸 美式')+' · '+esc(x.speaker)+' · '+esc(x.license)+'</small><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener">原始來源與授權</a></div><div class="row" style="gap:6px">'+btn('data-human-id="'+x.id+'"','▶ 播放真人','sm')+btn('data-act="openPronunciation" data-shadow-text="'+esc(x.transcript||x.text)+'" data-shadow-accent="'+esc(x.accent)+'" data-shadow-human="'+esc(x.id)+'"','🎙 跟讀','sm')+'</div></article>').join('');
  return renderActingLabSection()
-  +'<section class="card"><h1>語音中心（'+c.total+' 檔真人原聲 ＋ '+c.neuralTotal+' 檔英美神經語音）</h1><p>本網站採<strong>誠實分層語音引擎</strong>：① 優先播放 <strong>'+c.total+' 檔 Wikimedia Commons 合法真人原聲</strong>（🇬🇧 英式 <strong>'+c.gb+' 檔</strong>、🇺🇸 美式 <strong>'+c.us+' 檔</strong>；個人匯入 '+c.local+' 檔）；② 其次播放免費離線預錄的 <strong>'+c.neuralTotal+' 檔 AI 神經語音（非真人）</strong>，包含 <strong>Kokoro-82M</strong> '+c.neuralScenes+' 檔聽寫／盲聽／TOEFL／IELTS／劇場配音，以及 <strong>Edge Neural</strong> '+c.neuralWords+' 個核心詞彙英美雙口音 MP3；③ 其餘新匯入小說生字或任意英文句子自動銜接瀏覽器即時語音，全站不漏音。</p><label>全站預設口音 <select id="humanAccent" class="field">'+accentOptions()+'</select></label><div class="row mt-sm">'+btn('data-human-playlist="all"','▶ 真人原聲連播')+btn('data-human-playlist="compare"','🇬🇧🇺🇸 英美交替對比')+btn('data-human-import','＋匯入私人真人音檔')+'</div>'
+  +'<section class="card"><h1>語音中心（'+c.total+' 檔真人原聲 ＋ '+c.neuralTotal+' 檔英美神經語音）</h1><p>本網站採<strong>誠實分層語音引擎</strong>：① 優先播放 <strong>'+c.total+' 檔 Wikimedia Commons 合法真人原聲</strong>（🇬🇧 英式 <strong>'+c.gb+' 檔</strong>、🇺🇸 美式 <strong>'+c.us+' 檔</strong>；個人匯入 '+c.local+' 檔）；② 其次播放免費離線預錄的 <strong>'+c.neuralTotal+' 檔 AI 神經語音（非真人）</strong>，包含 <strong>Kokoro-82M</strong> '+c.neuralScenes+' 檔聽寫／盲聽／TOEFL／IELTS／劇場配音，以及 <strong>Edge Neural</strong> '+c.neuralWords+' 個核心詞彙英美雙口音 MP3；③ 一般生字與任意英文句子可使用瀏覽器語音；角色專屬音檔尚未完成時預設不使用裝置聲音。</p><label>全站預設口音 <select id="humanAccent" class="field">'+accentOptions()+'</select></label><div class="row mt-sm">'+btn('data-human-playlist="all"','▶ 真人原聲連播')+btn('data-human-playlist="compare"','🇬🇧🇺🇸 英美交替對比')+btn('data-human-import','＋匯入私人真人音檔')+'</div>'
   +(nw?'<div class="skill-document mt-md"><div class="row between"><div><div class="eyebrow">REAL RP HUMAN AUDIO · 36 SEC</div><h2 style="margin:0">The North Wind and the Sun · 英式真人原聲逐字稿</h2></div><span class="tag ok">🎙 真人 RP 錄音</span></div><blockquote class="acting-transcript-box mt-sm">'+esc(nw.transcript)+'</blockquote><p class="small muted">'+esc(nw.transcriptNote||'')+'</p><div class="row mt-sm">'+btn('data-human-id="northwind-gb"','▶ 播放真人原聲','primary')+btn('data-act="openPronunciation" data-acting-id="acting-northwind"','🎙 照稿跟讀與匯出 AI 評分','primary')+btn('data-human-lesson="northwind"','盲聽理解小測驗')+'</div></div>':'')
-  +'<section class="card mt-md"><h2>角色聲線試聽 · Character Voice Studio</h2><p class="small muted">同一句英文比較每位角色的專屬 AI 音色。未完成的音檔不顯示為已就緒；逐批上線後可直接試聽。</p><div class="hub-grid">'+Object.keys(CAST_VOICE).filter(n=>!['Cleo','A','B','Narrator'].includes(n)).map(n=>{const p=characterVoice(n),ready=!!CHARACTER_AUDIO.find(x=>x.character===n&&x.voice===p.voice&&x.speed===p.speed&&norm(x.text)===norm(CAST_SAMPLE));return '<article class="card"><strong>'+esc(n)+'</strong><p class="small muted">'+esc(p.accent+' · '+(p.gender==='m'?'男聲':'女聲')+' · '+p.voice.replaceAll(',',' + '))+'</p><button class="btn sm" data-speak="'+esc(CAST_SAMPLE)+'" data-speak-character="'+esc(n)+'" '+(ready?'':'disabled')+'>'+ (ready?'▶ 試聽專屬聲線':'音檔待生成')+'</button></article>'}).join('')+'</div></section>'
+  +renderCharacterStudio()
   +'<details class="mt-md"><summary>展開全部 '+c.total+' 檔公開真人錄音清單（每條皆可播放或直接跟讀錄音）</summary>'+rows+'</details><h2>私人音檔（僅本機）</h2>'+(local.length?local.map(x=>'<article class="human-row"><div><strong>'+esc(x.text)+'</strong><small>'+esc(x.accent+' · '+x.speaker+' · '+x.license+' · '+x.status)+'</small></div>'+btn('data-human-id="'+x.id+'"','播放','sm')+btn('data-human-export="'+x.id+'"','匯出','sm')+btn('data-human-delete="'+x.id+'"','刪除','sm')+'</article>').join(''):'<p class="small muted">尚未匯入私人音檔。</p>')+'<p class="small mt-sm"><a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">Cambridge Dictionary 站外發音查詢 ↗</a> · <a href="./audio-test.html" target="_blank" rel="noopener">播放器測試頁 ↗</a></p></section>';
 }
 let lessonActive=false,lessonPlayed=false,lessonAnswers={},openShadowCb=null;
@@ -522,13 +542,14 @@ function showImport(){const d=$('humanImportDialog');if(!d.open){if(lastRequest&
 function download(row){const u=URL.createObjectURL(row.blob),a=document.createElement('a');a.href=u;a.download=row.filename||'recording';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 export function bindHumanAudio({onChange=()=>{},onNotify=()=>{},onLessonAnswer=()=>{},onShadow=null}={}){
  report=onNotify;recordLesson=onLessonAnswer;openShadowCb=onShadow;init();void loadLocalAudio().then(()=>onChange());
- document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='humanAccent'||t.id==='humanPlayerAccent'){if(setAccent(t.value)){const req=lastRequest;stopSpeaking();onChange();$('humanPlayerAccent').value=getAccent();if(t.id==='humanPlayerAccent'&&req&&!req.hidden)void speakText(req.text,{character:req.character||''});else notify('全站口音已更新。')}else notify('口音設定未保存。')}if(t.id==='humanAudioRate'&&player)player.playbackRate=Number(t.value)});
+ document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='castDeviceFallback'){if(!saveCastFallback(t.checked)){notify('備援設定未保存。');t.checked=allowCastFallback();}else notify(t.checked?'已允許裝置語音備援。':'角色語音只使用專屬預錄聲線。');return;}if(t.id==='humanAccent'||t.id==='humanPlayerAccent'){if(setAccent(t.value)){const req=lastRequest;stopSpeaking();onChange();$('humanPlayerAccent').value=getAccent();if(t.id==='humanPlayerAccent'&&req&&!req.hidden)void speakText(req.text,{character:req.character||''});else notify('全站口音已更新。')}else notify('口音設定未保存。')}if(t.id==='humanAudioRate'&&player)player.playbackRate=Number(t.value)});
  $('humanPlayerAccent').innerHTML=accentOptions();
  document.addEventListener('click',async ev=>{const el=ev.target.closest?.('button');if(!el)return;const d=el.dataset;
  if(!Object.keys(d).some(k=>k.startsWith('human')))return;
  ev.preventDefault();ev.stopImmediatePropagation();
  try{
- if(d.humanId){await playHumanId(d.humanId);}
+ if(d.humanCast||d.humanCastId){const item=d.humanCastId?CHARACTER_AUDIO.find(x=>x.id===d.humanCastId):CHARACTER_AUDIO.find(x=>{const p=characterVoice(d.humanCast);return p&&x.character===p.character&&x.voice===p.voice&&x.speed===p.speed&&norm(x.text)===norm(CAST_SAMPLE);});if(item){const r=await speakText(item.text,{character:item.character,rate:1});if(!r.ok)notify(r.error);}else notify('專屬試聽音檔尚未就緒。');}
+ else if(d.humanId){await playHumanId(d.humanId);}
  else if(d.humanShadow!==undefined&&current&&!blind){const item=current;$('humanAudioDialog')?.close();if(openShadowCb)openShadowCb({text:item.transcript||item.excerpt||item.text,accent:item.accent==='en-US'?'en-US':'en-GB',humanAudioId:item.human?item.id:null,title:item.text});}
  else if(d.humanLessonShadow!==undefined){const nw=HUMAN_AUDIO.find(x=>x.id==='northwind-gb');lessonActive=false;$('humanLessonDialog')?.close();if(openShadowCb&&nw)openShadowCb({actingId:'acting-northwind',text:nw.transcript,accent:'en-GB',humanAudioId:'northwind-gb',title:nw.text});}
  else if(d.humanChoice){const x=allAudio().find(a=>a.id===d.humanChoice);if(x)await setQueue([x],{hidden:blind});}
