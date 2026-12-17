@@ -149,13 +149,32 @@ try{
    await planner.getByRole('button',{name:'建立生日聚會',exact:true}).click();
    const birthday=await page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_studio_v1'))['island:life:v1'].appointments['birthday:2:Hermione']);
    assert.equal(birthday.birthday,true);assert.deepEqual(birthday.guests,['Draco']);
-   await page.evaluate(async()=>{const {islandAction}=await import('./js/island.js?v=20261217-rc4.3');const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key));d['island:life:v1'].day=2;d['island:life:v1'].minute=1020;localStorage.setItem(key,JSON.stringify(d));if(!islandAction('attend','birthday:2:Hermione')?.ok)throw Error('Birthday attendance failed');if(islandAction('attend','birthday:2:Hermione'))throw Error('Duplicate birthday attendance allowed');});
+   await page.evaluate(async()=>{const {islandAction}=await import('./js/island.js?v=20261217-rc4.4');const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key));d['island:life:v1'].day=2;d['island:life:v1'].minute=1020;localStorage.setItem(key,JSON.stringify(d));if(!islandAction('attend','birthday:2:Hermione')?.ok)throw Error('Birthday attendance failed');if(islandAction('attend','birthday:2:Hermione'))throw Error('Duplicate birthday attendance allowed');});
    await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
    await page.locator('.em-more > summary').click();await page.locator('.em-more [data-island-mode="calendar"]').click();
    await page.getByText(/過往行程 ·/).click();await page.getByText(/Happy birthday, Hermione/).waitFor();
    await audit(page,'birthday-completed',width,height);
    await page.locator('.island-nav [data-island-mode="diary"]').click();await page.locator('.home-history > summary').click();await page.locator('.home-history details > summary').first().click();await page.getByText('Lovely.',{exact:false}).first().waitFor();
    await audit(page,'home-history',width,height);
+   // A saved study circle exposes participant metadata, never private study content.
+   await page.evaluate(()=>{const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key));d['astral-group:responsive-fixture']={kind:'astral-group',day:2,minute:930,people:['Hermione','Draco'],topic:'PRIVATE_TOPIC_FIXTURE',answer:'PRIVATE_ANSWER_FIXTURE',reflection:'PRIVATE_REFLECTION_FIXTURE'};localStorage.setItem(key,JSON.stringify(d));});
+   await page.getByRole('button',{name:'開啟共同回憶',exact:true}).click();
+   const memoryPhone=page.locator('.iphone16-screen');
+   await memoryPhone.getByRole('button',{name:'陪讀',exact:true}).click();
+   assert.equal(await memoryPhone.getByText('Study circle · Astral Library',{exact:true}).count(),1);
+   assert(!((await memoryPhone.innerText()).includes('PRIVATE_TOPIC_FIXTURE')));
+   await memoryPhone.getByRole('button',{name:'加入相簿',exact:true}).click();
+   const albumState=await page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_studio_v1'))['island:life:v1']);
+   assert(albumState.phonePhotos.some(p=>p.memoryId==='study-circle:astral-group:responsive-fixture'));
+   assert(!JSON.stringify(albumState.phoneSocial.memory).includes('PRIVATE_ANSWER_FIXTURE'));
+   assert.equal(albumState.phoneSocial.posts.length,0);
+   assert.deepEqual(albumState.phoneSocial.memory['appointment:birthday:2:Hermione'].people,['Chloe','Hermione','Draco']);
+   await audit(page,'phone-study-memories',width,height);
+   await memoryPhone.getByRole('button',{name:'活動',exact:true}).click();
+   await memoryPhone.getByText("Hermione's birthday celebration",{exact:true}).waitFor();
+   await audit(page,'phone-event-memories',width,height);
+   await page.locator('.island-nav [data-island-mode="map"]').click();
+   await page.locator('.em-profile [data-island-mode="phone"]').waitFor();
    await page.evaluate(raw=>{if(raw===null)localStorage.removeItem('ecu_studio_v1');else localStorage.setItem('ecu_studio_v1',raw)},birthdayBefore);
    // Expanded study shortcuts must remain compact and keep existing route access.
    await goto(page,'learn');
