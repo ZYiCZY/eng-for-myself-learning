@@ -1,0 +1,94 @@
+import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
+export const CASE_ID='midnight-inheritance-v1';
+const KEY='astral-case:'+CASE_ID;
+export const people=[
+ ['Eleanor','Executor · 遺囑執行人','Responsible for delivering the sealed original.'],
+ ['Oliver','Heir · 繼承人','Expects to inherit the house.'],
+ ['Maya','Archivist · 檔案管理員','Responsible for document preservation.'],
+ ['Thomas','Solicitor · 律師','Prepared the inventory and transfer rules.'],
+ ['Beatrice','Cousin · 表親','Disputes the proposed sale of the estate.'],
+ ['Arthur','Caretaker · 管家','Maintains the house and records visitors.']
+];
+export const chapters=[
+ {title:'The Empty Safe',zh:'空蕩的保險箱',intro:'At midnight, the executor discovers that the original signed inheritance deed is missing. A public announcement is due the next morning.',locations:['Study','Hall'],required:['E1','E2','E3']},
+ {title:'A Digital Shadow',zh:'數位足跡',intro:'The family group chat is full of accusations. Compare the actual records rather than accepting a screenshot at face value.',locations:['Drawing Room','Study'],required:['E4','E5','E6','T1']},
+ {title:'The Unfinished Account',zh:'不完整的證詞',intro:'Two witnesses appear to disagree about the same document. Ask what each person actually saw, rather than what they inferred.',locations:['Library','Hall','Drawing Room'],required:['E7','E8','E9','T2','T3']},
+ {title:'The Last Receipt',zh:'最後一張收據',intro:'Follow the chain of custody. Decide whether there is evidence of theft, a permitted transfer, or insufficient evidence.',locations:['Archive','Library'],required:['E10','E11','E12','T4']}
+];
+export const evidence=[
+ ['E1',0,'Study','Safe inventory','23:40 — The original signed deed was checked in. A blue copy was listed separately.'],
+ ['E2',0,'Hall','Visitor register','23:50 — Arthur records Oliver leaving the house. No parcel is noted.'],
+ ['E3',0,'Study','Executor note','The executor authorises the archivist to relocate the original if moisture is detected, provided a signed receipt follows.'],
+ ['E4',1,'Drawing Room','Family message screenshot','23:55 — Beatrice posts a cropped message: “I took the deed.” Sender and surrounding messages are missing.'],
+ ['E5',1,'Study','Complete private message','23:52 — Oliver: “I took the deed copy to show my solicitor. The signed original stays in the safe.”'],
+ ['E6',1,'Study','Email from Thomas','23:54 — A humidity alert was received. Please follow the executor’s preservation instruction and retain a receipt.'],
+ ['E7',2,'Library','Humidity log','23:56 — A leak is recorded near the study safe; preservation protocol is triggered.'],
+ ['E8',2,'Hall','Staff log','23:58 — Maya leaves the study carrying a sealed document wallet marked ORIGINAL.'],
+ ['E9',2,'Drawing Room','Beatrice’s note','“He must have taken it.” The note contains an inference, not an eyewitness account.'],
+ ['E10',3,'Archive','Archive intake receipt','00:04 — Sealed original deed received from Maya. Receipt is signed by the archive clerk and cites the executor note.'],
+ ['E11',3,'Archive','Seal inspection','00:07 — The seal number matches the original inventory. The document remains intact.'],
+ ['E12',3,'Library','Copy check','00:10 — Thomas compares Oliver’s blue copy with the original inventory: the copy bears no original signatures.']
+];
+export const questions=[
+ ['T1',1,'Oliver','What exactly did you take?', ['E5'],'I distinctly remember taking the blue copy. I never said that I took the signed original.'],
+ ['T2',2,'Beatrice','Did you actually see someone remove the original?', ['E4','E9'],'No. I assumed it was Oliver because I saw the screenshot. I did not witness the transfer.'],
+ ['T3',2,'Arthur','What did you observe after the humidity alert?', ['E7','E8'],'I saw Maya carry a sealed wallet, but I could not see its contents. The staff log records the label, not its contents.'],
+ ['T4',3,'Maya','Can you establish the chain of custody?', ['E3','E10','E11'],'I moved the original under Eleanor’s written permission. The signed archive receipt and matching seal establish where it went.']
+];
+const known=new Set([...evidence.map(x=>x[0]),...questions.map(x=>x[0])]);
+export function cleanState(raw={}){
+ const chapter=Math.max(0,Math.min(3,Number.isInteger(raw.chapter)?raw.chapter:0));
+ const unlocked=new Set([...evidence.filter(x=>x[1]<=chapter).map(x=>x[0]),...questions.filter(x=>x[1]<=chapter).map(x=>x[0])]);
+ const ids=v=>Array.isArray(v)?[...new Set(v.filter(x=>known.has(x)&&unlocked.has(x)))]:[];
+ const read=ids(raw.read),pins=ids(raw.pins).filter(x=>read.includes(x));
+ return {chapter,read,pins,hypothesis:typeof raw.hypothesis==='string'?raw.hypothesis:'',journal:typeof raw.journal==='string'?raw.journal:'',ending:['supported','insufficient','unsupported'].includes(raw.ending)?raw.ending:'',attempts:Number.isInteger(raw.attempts)?Math.max(0,raw.attempts):0};
+}
+export function canAdvance(s){return chapters[s.chapter].required.every(id=>s.read.includes(id));}
+export function assessDeduction(s,claim){
+ if(s.chapter!==3||!canAdvance(s))return null;
+ if(claim==='uncertain')return 'insufficient';
+ if(claim==='transfer'&&['E3','E8','E10','E11'].every(id=>s.pins.includes(id)))return 'supported';
+ return 'unsupported';
+}
+const clue=id=>evidence.find(x=>x[0]===id)||questions.find(x=>x[0]===id);
+const textOf=id=>{const x=clue(id);return x?(id.startsWith('T')?x[5]:x[4]):'';};
+const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
+export function mountAdvancedCase(root){
+ let s=cleanState(studioLog()[KEY]),open=false,tab='scene',place='',person='',notice='';
+ const button=(label,fn,cls='btn')=>{const b=node('button',label,cls);b.type='button';b.onclick=fn;return b;};
+ const row=()=>{const n=node('div',null,'row');n.style.flexWrap='wrap';return n;};
+ const save=patch=>{const next=cleanState({...s,...patch});if(!saveStudio(KEY,{...next,kind:'astral-case',caseId:CASE_ID,solved:next.ending==='supported'})){notice='本機儲存失敗，請檢查容量。';return false;}s=next;return true;};
+ const update=patch=>{if(save(patch))render();};
+ const read=id=>update({read:[...s.read,id]});
+ const pin=id=>update({pins:s.pins.includes(id)?s.pins.filter(x=>x!==id):[...s.pins,id]});
+ function render(){
+ root.replaceChildren();root.className='card';
+ const header=node('div',null,'eyebrow');header.textContent='ADVANCED CASE · BRITISH MYSTERY';root.append(header,node('h2','The Midnight Inheritance · 午夜遺產之謎'));
+ if(!open){root.append(node('p','六名人物、五個調查場景、四集連載。原創虛構案件，無劇集劇透。'),node('p',s.ending==='supported'?'已結案 · 可以回顧':('Episode '+(s.chapter+1)+' / 4 · 已調查 '+s.read.length+' 份紀錄')),button(s.read.length?'繼續調查':'開始調查',()=>{open=true;render()},'btn primary'));return;}
+ root.append(button('← 返回案件入口',()=>{open=false;render()}),node('h3','Episode '+(s.chapter+1)+' · '+chapters[s.chapter].title),node('p',chapters[s.chapter].zh+' · '+chapters[s.chapter].intro));
+ const bar=row();for(const [id,label] of [['scene','現場與手機證據'],['people','人物與審問'],['board','證據牆'],['deduction','推論'],['journal','調查筆記']]){const b=button(label,()=>{tab=id;notice='';render()},'btn '+(tab===id?'primary':''));b.setAttribute('aria-pressed',String(tab===id));bar.append(b)}root.append(bar);
+ const status=node('p',notice||('已調查 '+s.read.length+' · 釘選 '+s.pins.length));status.setAttribute('role','status');root.append(status);
+ const card=(id,title,text)=>{const n=node('article',null,'card');n.append(node('strong',id+' · '+title));if(s.read.includes(id))n.append(node('p',text),button(s.pins.includes(id)?'取消釘選':'釘選證據',()=>pin(id)));else n.append(button('開啟紀錄',()=>read(id)));return n;};
+ if(tab==='scene'){
+ const locations=[...new Set(chapters.slice(0,s.chapter+1).flatMap(x=>x.locations))];if(!locations.includes(place))place=chapters[s.chapter].locations[0];
+ const places=row();for(const p of locations)places.append(button(p,()=>{place=p;render()},'btn '+(p===place?'primary':'')));root.append(places,node('h3',place));
+ for(const [id,ep,loc,title,text] of evidence)if(ep<=s.chapter&&loc===place)root.append(card(id,title,text));
+ }
+ if(tab==='people'){
+ const grid=node('div',null,'hub-grid');for(const [name,role,desc] of people){const n=node('article',null,'card');n.append(node('strong',name+' · '+role),node('p',desc),button('查看證詞',()=>{person=name;render()}));grid.append(n)}root.append(grid);
+ if(person){root.append(node('h3',person+' · Interview'));const qs=questions.filter(x=>x[1]<=s.chapter&&x[2]===person);if(!qs.length)root.append(node('p','目前沒有可追問的證詞。'));for(const [id,ep,p,prompt,requires,answer] of qs){const n=node('article',null,'card');n.append(node('p',prompt));if(s.read.includes(id))n.append(node('p',answer),button(s.pins.includes(id)?'取消釘選':'釘選證詞',()=>pin(id)));else{const b=button('出示證據並追問',()=>read(id));b.disabled=!requires.every(x=>s.read.includes(x));n.append(b);if(b.disabled)n.append(node('small','先調查 '+requires.join('、')));}root.append(n);}}
+ root.append(node('p','人物關係：Eleanor 管理遺產；Oliver 與 Beatrice 是親屬；Thomas 負責文件；Maya 與 Arthur 負責保存及屋內紀錄。'));
+ }
+ if(tab==='board'){root.append(node('h3','Pinned evidence'),node('p','比較原文：親眼所見、推測、完整訊息與文件收據並不具有相同證明力。'));for(const id of s.pins)root.append(card(id,id.startsWith('T')?'Witness statement':'Document',textOf(id)));if(!s.pins.length)root.append(node('p','尚未釘選證據。'));}
+ if(tab==='deduction'){
+ const input=node('textarea');input.className='field';input.rows=5;input.maxLength=12000;input.value=s.hypothesis;input.placeholder='My hypothesis / supporting evidence / alternative explanation';input.onchange=()=>save({hypothesis:input.value});root.append(node('h3','自由假設'),input,button('保存假設',()=>update({hypothesis:input.value})));
+ if(s.chapter<3)root.append(node('p','結論將於第四集開放，現階段可以修改假設。'));
+ else{root.append(node('p','提交結論前，請釘選支持你推論的紀錄。系統以固定證據規則檢查，不使用 AI 自動評判文字。'));
+ for(const [id,label] of [['theft','Oliver stole the signed original.'],['transfer','The original was transferred under permission.'],['uncertain','The available evidence is insufficient for a conclusion.']]){const b=button(label,()=>{const ending=assessDeduction(s,id);if(!ending)return;notice=ending==='supported'?'結案：證據鏈支持合法轉移。':ending==='insufficient'?'保留判斷：可再蒐集與核對證據。':'目前推論或釘選證據不足；回頭核對完整訊息與交接紀錄。';update({ending,attempts:s.attempts+1,hypothesis:input.value})});b.disabled=!canAdvance(s);root.append(b);}
+ if(s.ending)root.append(node('p',s.ending==='supported'?'SUPPORTED · 已結案':s.ending==='insufficient'?'OPEN CASE · 保留判斷':'REOPEN · 待補證據'));
+ }}
+ if(tab==='journal'){const note=node('textarea');note.className='field';note.rows=7;note.maxLength=20000;note.value=s.journal;note.placeholder='Claim / evidence / reasoning / uncertainty';note.onchange=()=>save({journal:note.value});root.append(note,button('儲存調查報告',()=>update({journal:note.value})),button('匯出英文調查筆記',()=>{const blob=new Blob([['The Midnight Inheritance','My hypothesis:',s.hypothesis,'Journal:',note.value,'Pinned evidence:',...s.pins.map(id=>id+' — '+textOf(id)),'Status: '+(s.ending||'open')].join('\n\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='midnight-inheritance-journal.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}));}
+ if(s.chapter<3){const next=button('解鎖下一集 →',()=>{if(canAdvance(s)){notice='';tab='scene';place='';update({chapter:s.chapter+1})}},'btn primary');next.disabled=!canAdvance(s);root.append(node('p','本集必要調查 '+chapters[s.chapter].required.filter(x=>s.read.includes(x)).length+'/'+chapters[s.chapter].required.length),next);}
+ }
+ render();
+}

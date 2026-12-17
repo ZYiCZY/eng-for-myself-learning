@@ -1,0 +1,13 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const source=(await readFile(new URL('../js/advanced-mystery.js',import.meta.url),'utf8')).replace(/^import .*$/m,'');
+const m=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+assert.equal(m.people.length,6);assert.equal(m.chapters.length,4);
+assert.equal(new Set(m.chapters.flatMap(x=>x.locations)).size,5);
+assert.equal(new Set([...m.evidence,...m.questions].map(x=>x[0])).size,16);
+for(const c of m.chapters)for(const id of c.required)assert([...m.evidence,...m.questions].some(x=>x[0]===id));
+const s=m.cleanState({chapter:0,read:['E1','E10','bogus'],pins:['E2','E1']});
+assert.deepEqual(s.read,['E1']);assert.deepEqual(s.pins,['E1']);assert.equal(m.canAdvance(s),false);
+const complete=m.cleanState({chapter:3,read:[...m.evidence,...m.questions].map(x=>x[0]),pins:['E3','E8','E10','E11']});
+assert.equal(m.assessDeduction(complete,'transfer'),'supported');assert.equal(m.assessDeduction(complete,'theft'),'unsupported');assert.equal(m.assessDeduction(complete,'uncertain'),'insufficient');assert.equal(m.assessDeduction({...complete,pins:[]},'transfer'),'unsupported');
+console.log('Advanced mystery evidence IDs, chapters, spoiler boundaries and deduction outcomes: PASS');

@@ -1,5 +1,5 @@
 import {mountMysteryHub} from './mystery-hub.js?v=20261217-mystery1';
-import {mountOriginalCases} from './original-cases.js?v=20261217-mystery3';
+import {mountOriginalCases} from './original-cases.js?v=20261217-astral82';
 import {mountAstralFloors} from './astral-floors.js?v=20261217-mystery4';
 import {mountAstralArt} from './astral-art.js?v=20261217-astral5';
 import {mountKnowledge,mountUniverse,mountAstralSeats} from './knowledge.js?v=20261217-mystery2';
