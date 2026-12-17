@@ -522,7 +522,7 @@ export function selectPart5(bank,history,exactPlan,shuffle,now=Date.now()){
  const pool=shuffle(bank);
  for(const p of [...families.values()].filter(p=>p.status==='due').sort((a,b)=>a.due-b.due)){
   const eligible=pool.filter(q=>familyFor(q.id)===p.family&&!p.used.includes(q.id)&&!ids.has(q.id));
-  eligible.sort((a,b)=>Number(seen.has(a.id))-Number(seen.has(b.id)));add(eligible[0]);
+  eligible.sort((a,b)=>Number(seen.has(a.id))-Number(seen.has(b.id))||Number(!a.id.startsWith('p5v-'))-Number(!b.id.startsWith('p5v-')));add(eligible[0]);
  }
  // Exact-item reviews remain separate from family transfer evidence.
  for(const q of pool.filter(q=>exactPlan.get(q.id)?.status==='due').sort((a,b)=>exactPlan.get(a.id).due-exactPlan.get(b.id).due))add(q);
