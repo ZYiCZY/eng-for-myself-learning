@@ -300,6 +300,34 @@ export function libraryInvite(person,seat,minute,quiet=false){
  const match=librarySchedule(minute).find(p=>p.person===person&&p.present);
  return match?{ok:true,until:match.end}:{ok:false,reason:'朋友目前不在圖書館，可查看時間表。'};
 }
+// Preserve pre-RC4.2 single-companion saves until the next invitation change.
+export function libraryActiveCompanions(s,seat,now){
+ if(s.quiet||seat==='silent')return [];
+ const input=Array.isArray(s.companions)?s.companions:s.companion?[s.companion]:[];
+ const valid=input.filter(c=>c&&NPC_KNOWLEDGE_PEOPLE.includes(c.person)&&c.day===now.day&&c.seat===seat&&Number.isFinite(c.from)&&Number.isFinite(c.until)&&now.minute>=c.from&&now.minute<c.until&&libraryInvite(c.person,seat,now.minute).ok);
+ return [...new Map(valid.map(c=>[c.person,c])).values()].slice(0,seat==='group'?3:1);
+}
+const groupQuestions={
+ Hermione:{en:'What is the main idea, and how would you explain it in your own words?',zh:'核心觀點是什麼？試著用自己的話解釋。'},
+ Draco:{en:'What assumption might be wrong? Is there another interpretation?',zh:'哪個假設可能有問題？是否有其他解釋？'},
+ Annabeth:{en:'Which detail or piece of evidence supports your argument?',zh:'哪一項細節或證據能支持你的論點？'},
+ Percy:{en:'How would you explain this to a friend who has never read it?',zh:'如何向沒有讀過的人解釋這件事？'}
+};
+const studyOffers={Hermione:"Fancy studying together for a while?",Draco:"Care to join me, Lottie?",Annabeth:"Shall we compare our notes?",Percy:"Hey, Princess. Want to read together?"};
+function mountGroupDiscussion(parent,people,clock){
+ const panel=$('details',null,'card kn-card');panel.classList.add('astral-group-discussion');panel.append($('summary','團體討論 · Study Circle'));parent.append(panel);
+ const topic=field(),kind=field('select'),response=field('textarea'),reflection=field('textarea'),promptBox=$('div'),status=$('p'),history=$('div');
+ topic.maxLength=160;topic.placeholder='小說、外刊、研究主題或今天的學習內容';response.maxLength=3000;response.rows=5;response.placeholder='用英文回應朋友的問題';reflection.maxLength=1000;reflection.rows=3;reflection.placeholder='今天有什麼新理解？（選填）';
+ for(const [id,label] of [['novel','Book club · 小說'],['research','Research circle · 研究'],['press','News roundtable · 外刊'],['study','Study group · 自習']]){const o=$('option',label);o.value=id;kind.append(o);}
+ status.setAttribute('role','status');let signature='';
+ function showHistory(){history.replaceChildren();const list=Object.entries(studioLog()).filter(([id,v])=>id.startsWith('astral-group:')&&v?.kind==='astral-group'&&!v.deleted).sort((a,b)=>String(b[1].updatedAt||'').localeCompare(String(a[1].updatedAt||''))).slice(0,10);
+ history.append($('h3','共同學習回憶 · 最近十次'));if(!list.length)history.append($('p','還沒有共同討論紀錄。'));
+ for(const [id,v] of list){const item=$('details',null,'card');item.append($('summary',v.topic+' · '+(v.people||[]).join('、')),$('small','Day '+v.day+' · '+v.kindOfStudy),$('p',v.answer,'kn-paper'),$('p',v.reflection||'','kn-paper'));for(const q of v.questions||[])item.append($('small',q.person+' · '+q.en));item.append(button('刪除這則共同回憶',()=>{if(confirm('刪除這則團體討論紀錄？其他學習資料不受影響。')){save(id,{deleted:true,topic:'',answer:'',reflection:'',questions:[],people:[]});showHistory()}}));history.append(item);}}
+ const submit=button('儲存本次共同討論',()=>{const members=people();if(members.length<2)throw Error('至少需要兩位在場朋友才能儲存團體討論。');const title=topic.value.trim(),answer=response.value.trim();if(!title||!answer)throw Error('請填寫討論主題與英文回答。');const now=clock();save('astral-group:'+crypto.randomUUID(),{kind:'astral-group',topic:title,kindOfStudy:kind.value,answer,reflection:reflection.value.trim(),people:members,questions:members.map(person=>({person,...groupQuestions[person]})),day:now.day,minute:now.minute,seat:'group'});topic.value='';response.value='';reflection.value='';status.textContent='共同學習回憶已保存。';showHistory();},true);
+ function refresh(){const members=people(),sig=members.join('|');if(sig===signature)return;signature=sig;promptBox.replaceChildren($('p',members.length?'在場朋友：'+members.join('、'):'目前沒有在場朋友。'));for(const person of members)add(promptBox,$('strong',person),$('p',groupQuestions[person].en),$('small',groupQuestions[person].zh));submit.disabled=members.length<2;}
+ add(panel,$('small','角色會提出預設英文問題，沒有即時 AI 評分。只保存你主動提交的內容，不自動讀取小說、研究文件或私人置物櫃。'),labelled('討論類型',kind),labelled('討論主題',topic),promptBox,labelled('我的英文回應',response),labelled('我的反思（選填）',reflection),submit,status,history);
+ signature='initial';refresh();showHistory();return refresh;
+}
 // Figma node 110:20: six equal square reading nooks in a 3 × 2 atlas.
 const ASTRAL_SEAT_ART=['window','stars','research','sofa','silent','group'];
 // Atmosphere is a decorative, bounded overlay. Never modify the Figma source art.
@@ -349,28 +377,53 @@ export function mountAstralSeats(root,{getClock=()=>({day:1,minute:540}),mountAr
  function render(){
  if(timer)clearInterval(timer);if(!root.isConnected)return;
  panel.replaceChildren($('h2','找個座位 · Find your reading nook'));const now=clock(),q=places.find(p=>p[0]===s.seat)||places[0];
- const seat=field('select');for(const [id,name] of places){const o=$('option',name);o.value=id;seat.append(o)}seat.value=q[0];seat.onchange=()=>{patch({seat:seat.value,companion:null});render()};
+ const seat=field('select');for(const [id,name] of places){const o=$('option',name);o.value=id;seat.append(o)}seat.value=q[0];seat.onchange=()=>{patch({seat:seat.value,companion:null,companions:[]});render()};
  const atmosphere=field('select');for(const [id,name] of [['clear','晴朗'],['rain','雨天'],['snow','飄雪']]){const o=$('option',name);o.value=id;atmosphere.append(o)}atmosphere.value=['clear','rain','snow'].includes(s.atmosphere)?s.atmosphere:'clear';atmosphere.setAttribute('aria-label','虛構天氣氛圍');
  const scene=$('div',null,'astral-floor-scene');scene.setAttribute('role','img');scene.setAttribute('aria-label',q[1]+'專屬閱讀場景');const setWeather=mountSeatWeather(scene);
  const motion=field('input');motion.type='checkbox';motion.checked=s.weatherMotion!==false;motion.setAttribute('aria-label','天氣動態效果');
  const islandTime=$('p');const syncAtmosphere=()=>{const n=clock(),p=phase(n.minute);scene.dataset.lightPhase=p;scene.style.filter=p==='夜晚'?'brightness(.72) saturate(.85)':p==='黃昏'?'sepia(.22) brightness(.93)':p==='清晨'?'brightness(.96) saturate(.9)':'none';const label='英語島 Day '+n.day+' · '+fmt(n.minute)+' · '+p;if(islandTime.textContent!==label)islandTime.textContent=label;};
  const changeWeather=()=>{setWeather(s.atmosphere,s.weatherMotion);};atmosphere.onchange=()=>{patch({atmosphere:atmosphere.value});changeWeather()};motion.onchange=()=>{patch({weatherMotion:motion.checked});changeWeather()};syncAtmosphere();changeWeather();
- const present=librarySchedule(now.minute).filter(p=>p.present),active=s.companion&&s.companion.day===now.day&&s.companion.seat===q[0]&&now.minute>=s.companion.from&&now.minute<s.companion.until&&!s.quiet&&q[0]!=='silent'?s.companion.person:null;
- const nearby=s.quiet||q[0]==='silent'?[]:present.filter(p=>p.seat===q[0]).map(p=>p.person);
- const companions=[...new Set([...(active?[active]:[]),...nearby])];
+ const active=()=>libraryActiveCompanions(s,q[0],clock());
+ const people=()=>s.quiet||q[0]==='silent'?[]:[...new Set([...active().map(c=>c.person),...librarySchedule(clock().minute).filter(p=>p.present&&p.seat===q[0]).map(p=>p.person)])];
+ const socialStatus=$('p');socialStatus.setAttribute('role','status');socialStatus.className='astral-companion-status';
+ const social=$('div'),exchange=$('div');let socialSignature='';
+ const cap=q[0]==='group'?3:1;
  const sceneCaption=$('small','正在準備座位場景…');
- add(panel,labelled('座位',seat),scene,sceneCaption,islandTime,labelled('虛構天氣氛圍',atmosphere),labelled('天氣動態效果',motion),$('small','雨雪為虛構場景氛圍，非現實天氣；可關閉動畫，亦遵循裝置的減少動態效果設定。'),button(s.quiet?'關閉勿擾':'開啟勿擾',()=>{patch({quiet:!s.quiet,companion:null});render()}),$('p',s.quiet||q[0]==='silent'?'安靜閱讀，不主動開啟對話。':companions.length?'附近／陪讀朋友：'+companions.join('、'):'目前這個座位沒有朋友。'));
- const schedule=$('details',null,'card');schedule.append($('summary','朋友的圖書館活動時間表'));for(const p of librarySchedule(now.minute)){const name=places.find(x=>x[0]===p.seat)?.[1]||p.seat;add(schedule,$('p',p.person+' · '+fmt(p.start)+'–'+fmt(p.end)+' · '+name+(p.present?' · 現在在館內':'')));}schedule.append($('small','固定每日模擬時間表，依英語島時鐘判定；不是即時 AI 行程。'));panel.append(schedule);
- if(!s.quiet&&q[0]!=='silent'){
- const invite=$('details',null,'card');invite.append($('summary','邀請朋友一起自習'));const who=field('select');for(const name of NPC_KNOWLEDGE_PEOPLE){const o=$('option',name+(present.some(p=>p.person===name)?' · 在館內':' · 不在館內'));o.value=name;who.append(o);}
- add(invite,labelled('邀請對象',who),button('發出自習邀請',()=>{const n=clock(),r=libraryInvite(who.value,q[0],n.minute,s.quiet);if(!r.ok)throw Error(r.reason);patch({companion:{person:who.value,seat:q[0],day:n.day,from:n.minute,until:r.until}});save('astral-invite:'+crypto.randomUUID(),{kind:'astral-invite',person:who.value,seat:q[0],day:n.day,minute:n.minute});render();},true),$('small','在館內的角色依固定規則接受，陪讀至該時段結束；目前同時邀請一位。'));
- if(active)invite.append($('p',active+' · 陪讀至 '+fmt(s.companion.until)),button('結束陪讀',()=>{patch({companion:null});render()}));panel.append(invite);
+ add(panel,labelled('座位',seat),scene,sceneCaption,islandTime,labelled('虛構天氣氛圍',atmosphere),labelled('天氣動態效果',motion),$('small','雨雪為虛構場景氛圍，非現實天氣；可關閉動畫，亦遵循裝置的減少動態效果設定。'),button(s.quiet?'關閉勿擾':'開啟勿擾',()=>{patch({quiet:!s.quiet,companion:null,companions:[]});render()}),socialStatus,social);
+ const schedule=$('details',null,'card');schedule.append($('summary','朋友的圖書館活動時間表'));const scheduleList=$('div');schedule.append(scheduleList,$('small','固定每日模擬時間表，依英語島時鐘判定；不是即時 AI 行程。'));panel.append(schedule);
+ const groupRefresh=q[0]==='group'&&!s.quiet?mountGroupDiscussion(panel,people,clock):()=>{};
+ const invite=$('details',null,'card');invite.className='card astral-invite-panel';invite.append($('summary','邀請朋友一起自習'));const inviteBody=$('div');invite.append(inviteBody);
+ if(!s.quiet&&q[0]!=='silent')social.append(invite);
+ function invitePerson(person){
+  const n=clock(),r=libraryInvite(person,q[0],n.minute,s.quiet),current=active();
+  if(!r.ok)throw Error(r.reason);if(current.some(c=>c.person===person))return;
+  if(current.length>=cap)throw Error('此座位的邀請名額已滿。');
+  patch({companion:null,companions:[...current,{person,seat:q[0],day:n.day,from:n.minute,until:r.until}]});
+  refreshSocial();save('astral-invite:'+crypto.randomUUID(),{kind:'astral-invite',person,seat:q[0],day:n.day,minute:n.minute});
+ }
+ function refreshSocial(){
+  const n=clock(),present=librarySchedule(n.minute).filter(p=>p.present),current=active(),members=people();
+  const sig=JSON.stringify([n.day,present.map(p=>[p.person,p.seat]),current,members]);if(sig===socialSignature)return;socialSignature=sig;
+  socialStatus.textContent=s.quiet||q[0]==='silent'?'安靜閱讀，不主動開啟對話。':members.length?'附近／陪讀朋友：'+members.join('、'):'目前這個座位沒有朋友。';
+  scheduleList.replaceChildren();for(const p of librarySchedule(n.minute)){const name=places.find(x=>x[0]===p.seat)?.[1]||p.seat;add(scheduleList,$('p',p.person+' · '+fmt(p.start)+'–'+fmt(p.end)+' · '+name+(p.present?' · 現在在館內':'')));}
+  inviteBody.replaceChildren();exchange.replaceChildren();
+  if(s.quiet||q[0]==='silent'){groupRefresh();return;}
+  const who=field('select');who.setAttribute('aria-label','邀請對象');const available=NPC_KNOWLEDGE_PEOPLE.filter(name=>present.some(p=>p.person===name)&&!current.some(c=>c.person===name));
+  for(const name of NPC_KNOWLEDGE_PEOPLE){const o=$('option',name+(current.some(c=>c.person===name)?' · 已陪讀':present.some(p=>p.person===name)?' · 在館內':' · 不在館內'));o.value=name;o.disabled=!available.includes(name);who.append(o);}
+  if(available.length)who.value=available[0];
+  const send=button('發出自習邀請',()=>invitePerson(who.value),true);send.disabled=!available.length||current.length>=cap;who.disabled=send.disabled;
+  add(inviteBody,$('p','已邀請 '+current.length+' / '+cap+' 位'),labelled('邀請對象',who),send,$('small','在館內的角色依模擬時間表接受；團體討論室最多邀請三位，其他座位一位。'));
+  if(available.length&&current.length<cap){const name=available[0];add(inviteBody,$('p',name+': '+studyOffers[name],'kn-paper'),button('接受 '+name+' 的陪讀提議',()=>invitePerson(name)),$('small','根據在館時間顯示的模擬邀約，不是即時訊息。'));}
+  for(const c of current)add(inviteBody,add($('div',null,'kn-row'),$('span',c.person+' · 陪讀至 '+fmt(c.until)),button('結束 '+c.person+' 陪讀',()=>{patch({companion:null,companions:active().filter(x=>x.person!==c.person)});refreshSocial()})));
+  if(current.length)inviteBody.append(button('結束所有受邀陪讀',()=>{patch({companion:null,companions:[]});refreshSocial()}));
+  for(const person of members){const section=$('details',null,'card');section.append($('summary',person+' · 知識交流'));section.append($('p',greetings[person]||''));mountKnowledgeShare(section,{fixedPerson:person,context:'library'},t=>socialStatus.textContent=t);mountNpcMemories(section,person,t=>socialStatus.textContent=t,'library');mountSeatReview(section,person);exchange.append(section);}
+  groupRefresh();
  }
  const time=$('div','','kn-time'),note=$('p'),minutes=field('select');for(const v of [15,25,45,60]){const o=$('option',v+' 分鐘');o.value=v;minutes.append(o)}minutes.value=s.duration||25;minutes.disabled=Boolean(s.deadline);
- const update=()=>{if(!root.isConnected){clearInterval(timer);return}syncAtmosphere();const left=s.deadline?Math.max(0,Math.ceil((s.deadline-Date.now())/1000)):Number(minutes.value)*60;time.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(s.deadline&&left===0){const id='astral-focus:'+s.deadline;try{save(id,{kind:'astral-focus',seat:s.focusSeat||s.seat,minutes:s.duration||25});patch({deadline:null,focusSeat:null});minutes.disabled=false;note.textContent='計時結束，已記錄設定時長；不等同實際閱讀停留時間。'}catch(e){note.textContent=e.message;clearInterval(timer);}}};
+ const update=()=>{if(!root.isConnected){clearInterval(timer);return}syncAtmosphere();refreshSocial();const left=s.deadline?Math.max(0,Math.ceil((s.deadline-Date.now())/1000)):Number(minutes.value)*60;time.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(s.deadline&&left===0){const id='astral-focus:'+s.deadline;try{save(id,{kind:'astral-focus',seat:s.focusSeat||s.seat,minutes:s.duration||25});patch({deadline:null,focusSeat:null});minutes.disabled=false;note.textContent='計時結束，已記錄設定時長；不等同實際閱讀停留時間。'}catch(e){note.textContent=e.message;clearInterval(timer);}}};
  add(panel,labelled('專注時長',minutes),time,add($('div',null,'kn-row'),button('開始專注',()=>{if(!s.deadline){patch({duration:Number(minutes.value),deadline:Date.now()+Number(minutes.value)*60000,focusSeat:q[0]});minutes.disabled=true;}update()},true),button('取消計時',()=>{patch({deadline:null,focusSeat:null});minutes.disabled=false;update()})),note,add($('div',null,'kn-row'),nav('打開 Threads Library','threads'),nav('原文書架','novels'),nav('Research Lab','research')));
  update();timer=setInterval(update,500);
- for(const person of companions){const section=$('details',null,'card');section.append($('summary',person+' · 知識交流'));section.append($('p',greetings[person]||''));mountNpcMemories(section,person,t=>note.textContent=t,'library');mountSeatReview(section,person);panel.append(section);}
+ panel.append(exchange);
  const locker=$('details',null,'card');locker.append($('summary','我的私人置物櫃'));const memo=field('textarea');memo.rows=4;memo.maxLength=5000;memo.value=studioLog()['astral-locker']?.memo||'';memo.placeholder='留給自己的待讀清單、研究提醒、明天想帶的書';add(locker,memo,button('保存置物櫃備忘',()=>{save('astral-locker',{kind:'astral-locker',memo:memo.value});note.textContent='私人備忘已保存。';}),$('small','私人文字備忘，沿用本機與 JSON 備份，不會自動分享給角色。'));panel.append(locker);mountSeatArtwork(scene,sceneCaption,q[0],q[2],mountArt);
  }
  render();

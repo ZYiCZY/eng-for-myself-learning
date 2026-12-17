@@ -106,6 +106,31 @@ try{
     await page.emulateMedia({reducedMotion:'no-preference'});await weather.selectOption('clear');
     await audit(page,'library-seat-'+seat,width,height);
    }
+   // Use a deterministic local island clock; restore the test context afterwards.
+   const beforeStudio=await page.evaluate(()=>localStorage.getItem('ecu_studio_v1'));
+   await page.evaluate(()=>{const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key)||'{}');d['island:life:v1']={...d['island:life:v1'],zone:'manual',day:1,minute:930};d['astral-seat']={...d['astral-seat'],seat:'group',quiet:false,companion:null,companions:[]};localStorage.setItem(key,JSON.stringify(d));});
+   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await waitDeferred(page);
+   await page.locator('.astral-seat-fold > summary').click();
+   const group=page.locator('#astralSeats .astral-group-discussion'),inv=page.locator('#astralSeats .astral-invite-panel');
+   await inv.locator('summary').click();
+   for(const name of ['Hermione','Annabeth','Percy']){
+    await inv.getByLabel('邀請對象',{exact:true}).selectOption(name);await inv.getByRole('button',{name:'發出自習邀請',exact:true}).click();
+    await inv.getByRole('button',{name:'結束 '+name+' 陪讀',exact:true}).waitFor();
+   }
+   assert(await inv.getByRole('button',{name:'發出自習邀請',exact:true}).isDisabled());
+   await group.locator(':scope > summary').click();
+   await group.getByLabel('討論主題',{exact:true}).fill('Responsive study circle');
+   await group.getByLabel('我的英文回應',{exact:true}).fill('I would compare the evidence with an alternative explanation.');
+   await group.getByRole('button',{name:'儲存本次共同討論',exact:true}).click();
+   await group.getByText('共同學習回憶已保存。',{exact:true}).waitFor();
+   const stored=await page.evaluate(()=>Object.entries(JSON.parse(localStorage.getItem('ecu_studio_v1'))).find(([id,v])=>id.startsWith('astral-group:')&&v.topic==='Responsive study circle')?.[1]);
+   assert.deepEqual([...stored.people].sort(),['Annabeth','Hermione','Percy']);assert.equal(stored.questions.length,3);
+   await audit(page,'library-group-discussion',width,height);
+   await inv.getByRole('button',{name:'結束 Percy 陪讀',exact:true}).click();
+   assert.equal(await inv.getByRole('button',{name:'結束 Percy 陪讀',exact:true}).count(),0);
+   await seats.getByRole('button',{name:'開啟勿擾',exact:true}).click();
+   assert.equal(await group.count(),0);assert.equal(await inv.count(),0);
+   await page.evaluate(raw=>{if(raw===null)localStorage.removeItem('ecu_studio_v1');else localStorage.setItem('ecu_studio_v1',raw)},beforeStudio);
    // Verify that map thumbnail paths are either generated derivatives or the approved same-character originals.
    await goto(page,'home');
    const portraitPaths=await page.locator('.em-npcs img').evaluateAll(nodes=>nodes.map(n=>({src:n.getAttribute('src'),fallback:n.dataset.portraitFull||''})));
