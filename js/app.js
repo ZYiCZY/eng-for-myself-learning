@@ -365,7 +365,7 @@ const deferredLoaders={
  cases:()=>import('./original-cases.js?v=20261217-astral82'),
  cloud:()=>import('./cloud-backup.js?v=20261217-safe2'),
  vault:()=>import('./astral-vault.js?v=20261217-astral7'),
- listeningPack:()=>import('./listening-pack.js?v=20261217-rc5.4a')
+ listeningPack:()=>import('./listening-pack.js?v=20261217-rc5.4b')
 };
 function deferredModule(key){
  if(!deferredModules.has(key)){
