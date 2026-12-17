@@ -1131,7 +1131,7 @@ export function renderData(store, uiState) {
       <section class="card">
         <h2>2. 分離匯出與備份還原</h2>
         <div class="callout">
-          <strong>裝置備份：</strong>教材、學習紀錄、RPG、劇情任務、每日旅程、新專項作答、閱讀工作室／英文輸出、小說筆記與自動位置及已解析的小說與書籤都會納入。小說原始 EPUB/PDF 檔、離線字典、未下載錄音與進行中的戰鬥不包含。備份含私人內容，請勿公開上傳。
+          <strong>裝置備份：</strong>教材、學習紀錄、RPG、劇情任務、每日旅程、新專項作答、閱讀工作室／英文輸出、小說筆記與自動位置及已解析的小說與書籤都會納入。原始 EPUB/PDF、私人錄影與錄音檔、離線字典及進行中的戰鬥不包含。原始 PDF 與支援的私人錄影請另至「知識宇宙 → 私人檔案保險庫」匯出 ZIP。JSON 與 ZIP 是不同的備份，不能互相取代。備份含私人內容，請勿公開上傳。
         </div>
         <div class="stack mt-sm">
           <div class="row">
@@ -1145,7 +1145,7 @@ export function renderData(store, uiState) {
             <input type="file" id="restoreFileInput" class="field" accept=".json,application/json">
             <button type="button" class="btn" data-act="restoreBackup">檢查備份／預覽合併</button>
           </div>
-          ${uiState.deviceBackupPreview?`<div class="callout info backup-preview"><strong>裝置備份合併預覽</strong><p>新增教材 ${uiState.deviceBackupPreview.lessons} 篇 · 單字紀錄 ${uiState.deviceBackupPreview.words} 筆 · 作答 ${uiState.deviceBackupPreview.attempts} 筆 · 新閱讀紀錄 ${uiState.deviceBackupPreview.reading} 筆 · 專項作答 ${uiState.deviceBackupPreview.skillAttempts||0} 筆 · 工作室紀錄 ${uiState.deviceBackupPreview.studioEntries||0} 筆 · 新書籍 ${uiState.deviceBackupPreview.books} 本</p><p>同 ID 教材差異 ${uiState.deviceBackupPreview.lessonConflicts} 篇：保留本機內文與既有題目，補入 ${uiState.deviceBackupPreview.addedMaterial} 筆缺少的單字／片語／文法／題目。已存在書籍 ${uiState.deviceBackupPreview.skippedBooks} 本保留本機書籤與內容。相同詞彙、閱讀、劇情或每日紀錄以本機為優先；未評定的初始閱讀自評可能由真實備份紀錄替代。RPG：${uiState.deviceBackupPreview.gameConflict?'兩份存檔不同，保留本機（不相加）':uiState.deviceBackupPreview.gameImported?'將加入備份的 RPG 存檔':'無衝突或無新增存檔'}。</p><p>建議先匯出本機備份。確認後會重新載入網站。</p><div class="row"><button type="button" class="btn primary" data-act="confirmDeviceBackup">確認安全合併</button><button type="button" class="btn" data-act="cancelDeviceBackup">取消</button></div></div>`:''}
+          ${uiState.deviceBackupPreview?`<div class="callout info backup-preview"><strong>裝置備份合併預覽</strong><p>新增教材 ${uiState.deviceBackupPreview.lessons} 篇 · 單字紀錄 ${uiState.deviceBackupPreview.words} 筆 · 作答 ${uiState.deviceBackupPreview.attempts} 筆 · 新閱讀紀錄 ${uiState.deviceBackupPreview.reading} 筆 · 專項作答 ${uiState.deviceBackupPreview.skillAttempts||0} 筆 · 工作室紀錄 ${uiState.deviceBackupPreview.studioEntries||0} 筆 · 新書籍 ${uiState.deviceBackupPreview.books} 本</p><p>同 ID 教材差異 ${uiState.deviceBackupPreview.lessonConflicts} 篇：保留本機內文與既有題目，補入 ${uiState.deviceBackupPreview.addedMaterial} 筆缺少的單字／片語／文法／題目。已存在書籍 ${uiState.deviceBackupPreview.skippedBooks} 本保留本機書籤與內容。相同詞彙、閱讀、劇情或每日紀錄以本機為優先；未評定的初始閱讀自評可能由真實備份紀錄替代。RPG：${uiState.deviceBackupPreview.gameConflict?'兩份存檔不同，保留本機（不相加）':uiState.deviceBackupPreview.gameImported?'將加入備份的 RPG 存檔':'無衝突或無新增存檔'}。</p><p>建議先匯出本機備份。確認前會核對完整資料內容；若有變動，須重新預覽。合併完成後會重新載入網站。</p><div class="row"><button type="button" class="btn primary" data-act="confirmDeviceBackup">確認安全合併</button><button type="button" class="btn" data-act="cancelDeviceBackup">取消</button></div></div>`:''}
           <p class="small muted">舊版教材／進度備份仍可讀取，但舊版還原是取代對應資料，不是安全合併，將另外提示。</p>
           <div class="row mt-sm">
             <button type="button" class="btn danger sm" data-act="resetProgress">僅重設個人學習紀錄（保留教材）</button>

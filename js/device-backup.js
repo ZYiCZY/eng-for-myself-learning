@@ -30,6 +30,17 @@ export function parseDeviceBackup(raw){
  if(!Array.isArray(b.books)||!b.books.every(validBook)||new Set(b.books.map(x=>x.id)).size!==b.books.length||!validGame(b.game)||!validRecordMap(b.missions)||!validRecordMap(b.journey)||!validRecordMap(b.skills??null)||!validRecordMap(b.studio??null))throw Error('書庫、RPG 或附加紀錄格式不完整。');
  return b;
 }
+// Compare actual values, not counts. Keep the revision in memory only.
+export function backupRevision(snapshot){
+ const {exportedAt,...values}=snapshot;
+ return JSON.stringify(values);
+}
+export function deviceStorageStamp(storage){
+ return JSON.stringify(Object.values(KEYS).map(key=>[key,storage.getItem(key)]));
+}
+export function isDeviceBackupKey(key){
+ return key===null||Object.values(KEYS).includes(key);
+}
 export function planDeviceMerge(local,incoming){
  const b=parseDeviceBackup(incoming), p=local.progress, q=b.progress;
  const existingLesson=new Map(local.curriculum.lessons.map(l=>[l.id,l]));

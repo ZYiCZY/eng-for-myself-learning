@@ -22,7 +22,7 @@ import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finish
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261215-audio1';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261217-review1';
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261215-audio1';
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261217-safe1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-astral81';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
@@ -48,7 +48,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261217-voice14';
+} from './renderers.js?v=20261217-safe1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -102,7 +102,7 @@ const uiState = {
   reviewRevealed: false,
   importText: '',
   importPreview: null,
-  deviceBackupPreview:null, deviceBackupIncoming:null, backupBusy:false,
+  deviceBackupPreview:null, deviceBackupIncoming:null, deviceBackupRevision:null, backupBusy:false,
   modalWordKey: null,
   novelBooks: [],novelLibraryLoading:true,novelLibraryError:false,
   activeBookId: null,
@@ -387,10 +387,27 @@ function deferredMount(root,key,load,mount){
   root.append(notice);
  });
 }
+// Cross-tab storage updates can leave the in-memory study store stale.
+let backupExternalChange=false;
+window.addEventListener('storage',event=>{
+ if(event.storageArea===localStorage&&isDeviceBackupKey(event.key))backupExternalChange=true;
+});
+function clearDevicePreview(){
+ uiState.deviceBackupIncoming=null;uiState.deviceBackupPreview=null;uiState.deviceBackupRevision=null;
+}
+async function prepareDevicePreview(incoming){
+ if(backupExternalChange)throw Error('另一個分頁已修改資料，請先重新整理此頁再預覽備份。');
+ const stamp=deviceStorageStamp(localStorage),local=await makeDeviceBackup(store,localStorage,listBooksStrict);
+ if(backupExternalChange||stamp!==deviceStorageStamp(localStorage))throw Error('資料在讀取期間變更，請重新整理再試。');
+ const summary=planDeviceMerge(local,incoming).summary;
+ uiState.deviceBackupIncoming=incoming;uiState.deviceBackupPreview=summary;
+ uiState.deviceBackupRevision={stamp,local:backupRevision(local),incoming:backupRevision(incoming)};
+ render();
+}
 function mountDeferredFeatures(){
  const view=uiState.view;
  const cloud=$('cloudBackupRoot');
- deferredMount(cloud,'Cloud',()=>deferredModule('cloud'),(mod,root)=>mod.mountCloudBackup(root,{makeBackup:async includeBooks=>makeDeviceBackup(store,localStorage,includeBooks?listBooksStrict:async()=>[]),validateBackup:parseDeviceBackup,downloadFile:downloadJson,previewMerge:async incoming=>{const local=await makeDeviceBackup(store,localStorage,listBooksStrict);uiState.deviceBackupIncoming=incoming;uiState.deviceBackupPreview=planDeviceMerge(local,incoming).summary;render();}}));
+ deferredMount(cloud,'Cloud',()=>deferredModule('cloud'),(mod,root)=>mod.mountCloudBackup(root,{makeBackup:async includeBooks=>makeDeviceBackup(store,localStorage,includeBooks?listBooksStrict:async()=>[]),validateBackup:parseDeviceBackup,downloadFile:downloadJson,previewMerge:prepareDevicePreview}));
  const art=document.querySelector('[data-astral-art]');
  deferredMount(art?.parentElement,'Art',()=>deferredModule('art'),mod=>mod.mountAstralArt());
  deferredMount($('astralElevator'),'Floors',()=>deferredModule('floors'),mod=>mod.mountAstralFloors());
@@ -860,7 +877,7 @@ document.addEventListener('click', async e => {
   if(d.act==='deviceHealth'){
     const el=$('deviceHealthResult');if(!el)return;el.textContent='檢查中…';const lines=[];
     const fmtBytes=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KiB';
-    lines.push('網站版本：20261215-audio1');
+    lines.push('網站版本：V9.0 RC1 · 20261217-safe1');
     lines.push('主要學習資料：'+(store.isStorageOK?'正常':'異常'));const c=store.getCurriculum();lines.push('內建教材同步：'+(c.seedSyncVersion||'尚未遷移')+' · '+c.lessons.length+' 個單元');lines.push('舊教材衝突保留：'+Object.keys(c.seedRecovery||{}).length+' 個單元（完整備份可取回原內容）');
     try{const t=localStorage.getItem('ecu_last_full_backup_at_v1');const days=t&&Number.isFinite(Date.parse(t))?Math.floor((Date.now()-Date.parse(t))/86400000):null;lines.push('最近完整備份建立時間：'+(days!==null?new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+(days>=7?'（已超過 '+days+' 天，建議立即備份）':''):'尚無本機紀錄（建議立即匯出）'));let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=new TextEncoder().encode(k+(localStorage.getItem(k)||'')).length;}lines.push('本機文字資料（UTF-8 估計）：'+fmtBytes(bytes)+'；不含 IndexedDB 書籍與音訊');}catch{lines.push('無法讀取本機備份日期或文字資料容量');}
     try{const books=await listBooksStrict();lines.push('本機書庫：可讀取 '+books.length+' 本 / '+books.reduce((n,b)=>n+(b.chapters?.length||0),0)+' 章');const bad=books.filter(b=>!b.id||!b.chapters?.length||b.chapters.some(c=>typeof c.text!=='string')).length;lines.push('書籍結構異常：'+bad+' 本');}catch(err){lines.push('書庫讀取失敗：'+err.message);}
@@ -1417,8 +1434,7 @@ document.addEventListener('click', async e => {
         const parsed=JSON.parse(text);
         if(parsed.exportType==='ecu-device-backup'){
           const incoming=parseDeviceBackup(parsed);
-          const local=await makeDeviceBackup(store,localStorage,listBooksStrict);
-          uiState.deviceBackupIncoming=incoming;uiState.deviceBackupPreview=planDeviceMerge(local,incoming).summary;render();return;
+          await prepareDevicePreview(incoming);return;
         }
         if (!window.confirm('這是舊版備份，還原會取代對應的本機資料。建議先匯出完整裝置備份。仍要還原嗎？')) return;
         const res = store.restoreBackup(text);
@@ -1435,16 +1451,23 @@ document.addEventListener('click', async e => {
       break;
     }
     case 'cancelDeviceBackup':
-      uiState.deviceBackupIncoming=null;uiState.deviceBackupPreview=null;render();break;
+      clearDevicePreview();render();break;
     case 'confirmDeviceBackup': {
       if(!uiState.deviceBackupIncoming)return;
       uiState.backupBusy=true;
       const app=$('app');if(app)app.inert=true;
       try{
-        const local=await makeDeviceBackup(store,localStorage,listBooksStrict),plan=planDeviceMerge(local,uiState.deviceBackupIncoming);
-        if(JSON.stringify(plan.summary)!==JSON.stringify(uiState.deviceBackupPreview)){uiState.deviceBackupPreview=plan.summary;showToast('本機資料已改變，請重新確認預覽。');render();break;}
+        const revision=uiState.deviceBackupRevision,incoming=uiState.deviceBackupIncoming;
+        if(!revision||backupExternalChange||revision.stamp!==deviceStorageStamp(localStorage)){
+          clearDevicePreview();render();showToast('本機資料已變更，請重新整理並重新預覽。');break;
+        }
+        const local=await makeDeviceBackup(store,localStorage,listBooksStrict);
+        if(backupExternalChange||revision.stamp!==deviceStorageStamp(localStorage)||revision.local!==backupRevision(local)||revision.incoming!==backupRevision(incoming)){
+          clearDevicePreview();render();showToast('備份或本機內容已變更，請重新預覽。');break;
+        }
+        const plan=planDeviceMerge(local,incoming);
         await applyDeviceMerge(localStorage,plan,addBackupBooks);
-        uiState.deviceBackupIncoming=null;uiState.deviceBackupPreview=null;
+        clearDevicePreview();
         window.location.reload();
       }catch(err){showToast(err.message);}
       finally{uiState.backupBusy=false;if(app)app.inert=false;}

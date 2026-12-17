@@ -10,6 +10,8 @@ on:
       - 'js/astral-floors.js'
       - 'js/navigation.js'
       - 'js/app.js'
+      - 'js/device-backup.js'
+      - 'scripts/device-backup-test.mjs'
       - 'scripts/ecu-integration-smoke.mjs'
       - '.github/workflows/ecu-integration.yml'
 permissions:
@@ -22,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs
+      - run: node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/device-backup-test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
