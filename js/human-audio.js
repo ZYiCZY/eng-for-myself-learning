@@ -502,17 +502,18 @@ const btn=(a,t,cls='')=>'<button type="button" class="btn '+(cls||'')+'" '+a+'>'
 const accentOptions=()=>modes.map(v=>'<option value="'+v+'" '+(v===getAccent()?'selected':'')+'>'+({ 'en-GB':'British English (英式)','en-US':'American English (美式)',compare:'Accent Comparison (英美對比)',mixed:'Mixed Accents (混合)'}[v])+'</option>').join('');
 export function getActingScripts(){return ACTING_SCRIPTS;}
 export function renderActingLabSection(){
- return '<section class="card acting-lab-card"><div class="row between"><div><div class="eyebrow">THE ACTING LAB · 短篇劇場與跟讀錄音</div><h2>🎭 短篇劇場 · 照稿跟讀與 AI 發音評分匯出</h2><p class="small muted">每段台詞都直接附上完整逐字稿，並已配好 <strong>Kokoro-82M 英美角色神經語音</strong>（以及合法真人原聲）。點「🎙 照稿錄音＆匯出」即可錄製自己的聲音、對比播放，並一鍵複製「AI 發音語調評分指令」！</p></div>'+btn('data-act="openPronunciation" data-acting-id="acting-northwind"','🎙 開啟跟讀錄音室','primary')+'</div>'
+ return '<section class="card acting-lab-card"><div class="row between"><div><div class="eyebrow">THE ACTING LAB · 短篇劇場與跟讀錄音</div><h2>🎭 短篇劇場 · 照稿跟讀與 AI 發音評分匯出</h2><p class="small muted">每段台詞附上完整逐字稿，使用 <strong>Kokoro-82M 角色專屬神經語音</strong>（依實際生成進度啟用），另有合法真人原聲。點「🎙 照稿錄音＆匯出」即可錄製自己的聲音、對比播放，並一鍵複製「AI 發音語調評分指令」！</p></div>'+btn('data-act="openPronunciation" data-acting-id="acting-northwind"','🎙 開啟跟讀錄音室','primary')+'</div>'
   +'<div class="acting-grid">'+ACTING_SCRIPTS.map(sc=>{
-   const hasNeural=!sc.humanAudioId&&matchNeuralAudio(sc.text,{accent:sc.accent}).items.length>0;
-   const badge=sc.humanAudioId?'🎙 合法真人原聲':hasNeural?'✨ Kokoro-82M 神經配音':'🔊 瀏覽器示範音';
-   const playLabel=sc.humanAudioId?'▶ 播放真人原聲':hasNeural?'▶ 聽角色神經配音':'🔊 聽示範語音';
+   const character=sc.humanAudioId?'':sc.cast.split(' ')[0];
+   const hasNeural=!!(character&&castScene(sc.text,character));
+   const badge=sc.humanAudioId?'🎙 合法真人原聲':hasNeural?'✨ 專屬神經配音':'專屬音檔待生成';
+   const playLabel=sc.humanAudioId?'▶ 播放真人原聲':hasNeural?'▶ 聽角色專屬聲線':'音檔待生成';
    return '<article class="acting-scene-card">'
     +'<div class="row between"><strong>'+esc(sc.title)+'</strong><span class="tag '+(sc.humanAudioId?'ok':'neutral')+'">'+badge+' · '+(sc.accent==='en-GB'?'🇬🇧 英式':'🇺🇸 美式')+'</span></div>'
     +'<p class="small muted mt-sm mb-0"><strong>'+esc(sc.cast)+'</strong> · '+esc(sc.tone)+' · '+esc(sc.focus)+'</p>'
     +'<blockquote class="acting-transcript-box mt-sm">'+esc(sc.text)+'</blockquote>'
     +'<details class="mt-sm"><summary>中文對照（預設隱藏）</summary><p class="small mt-sm mb-0">'+esc(sc.zh)+'</p></details>'
-    +'<div class="row mt-sm">'+(sc.humanAudioId?btn('data-human-id="'+esc(sc.humanAudioId)+'"',playLabel,'sm'):btn('data-speak="'+esc(sc.text)+'" data-speak-accent="'+esc(sc.accent)+'"',playLabel,'sm'))+btn('data-act="openPronunciation" data-acting-id="'+esc(sc.id)+'"','🎙 照稿錄音＆匯出 AI 評分','primary sm')+'</div>'
+    +'<div class="row mt-sm">'+(sc.humanAudioId?btn('data-human-id="'+esc(sc.humanAudioId)+'"',playLabel,'sm'):btn('data-speak="'+esc(sc.text)+'" data-speak-character="'+esc(character)+'" data-speak-accent="'+esc(sc.accent)+'" '+(hasNeural?'':'disabled'),playLabel,'sm'))+btn('data-act="openPronunciation" data-acting-id="'+esc(sc.id)+'"','🎙 照稿錄音＆匯出 AI 評分','primary sm')+'</div>'
    +'</article>';
   }).join('')+'</div></section>';
 }
