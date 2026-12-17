@@ -52,8 +52,9 @@ try{
    // Synthetic document only in this isolated browser context. No private user data.
    await goto(page,'threads');
    const fixture='# Responsive Fixture\nA quiet library offers space to think.\n'+('LongUnbrokenIdentifier'.repeat(12))+'\n'+Array.from({length:16},(_,i)=>'Paragraph '+(i+1)+': A reader can continue without losing the current position.').join('\n');
-   await page.locator('#knowledgeRoot input[type="file"]').first().setInputFiles({name:'ecu-responsive-fixture.md',mimeType:'text/markdown',buffer:Buffer.from(fixture)});
+   await page.locator('#knowledgeRoot input[type="file"]').first().setInputFiles({name:'ecu-responsive-fixture-a-very-long-document-title-for-WebKit.md',mimeType:'text/markdown',buffer:Buffer.from(fixture)});
    await page.locator('.kn-post').first().waitFor();
+   assert(await page.locator('.kn-current-title').first().innerText().then(t=>t.includes('a-very-long-document-title-for-WebKit')));
    await audit(page,'threads-with-document',width,height);
    const bookId=await page.locator('.kn-book-select').inputValue();
    if(!bookId)throw Error('Synthetic document did not select');
@@ -62,13 +63,22 @@ try{
    await audit(page,'novel-reader',width,height);
    await page.screenshot({path:dir+'/'+width+'x'+height+'-reader.png',timeout:8000}).catch(()=>{});
    await goto(page,'research');
-   await page.locator('.kn-book-select option').filter({hasText:'ecu-responsive-fixture'}).waitFor({state:'attached'});
+   await page.waitForFunction(id=>Array.from(document.querySelectorAll('.kn-book-select option')).some(o=>o.value===id),bookId);
    await page.locator('.kn-book-select').selectOption(bookId);
    await page.locator('.kn-post').first().waitFor();
    await audit(page,'research-with-document',width,height);
    await page.locator('.kn-research-notebook > summary').click();
    await page.locator('.kn-research-notebook textarea').first().fill('Test research question: '+('UnbrokenResearchIdentifier'.repeat(10)));
    await audit(page,'research-notebook-expanded',width,height);
+   // Verify dark theme using actual site control, not just media emulation.
+   const theme=await page.locator('html').getAttribute('data-theme');
+   if(theme!=='dark')await page.locator('[data-toggle-theme]:visible').first().click();
+   await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+   await audit(page,'research-dark',width,height);
+   await goto(page,'reading');
+   await audit(page,'library-dark',width,height);
+   await goto(page,'home');
+   await audit(page,'island-dark',width,height);
    await goto(page,'home');
    await page.locator('.em-profile [data-island-mode="phone"]').click();
    await page.locator('.iphone16-screen').waitFor();
@@ -80,6 +90,8 @@ try{
    const expand=page.locator('[data-phone-expand="1"]');
    if(!await page.locator('.phone-fullscreen').count())await expand.click();
    await audit(page,'phone-instagram-fullscreen',width,height);
+   await page.locator('.ip-ig-bottom button').last().click();
+   await audit(page,'phone-instagram-profile',width,height);
    await page.screenshot({path:dir+'/'+width+'x'+height+'-instagram-fullscreen.png',timeout:8000}).catch(()=>{});
    if(errors.length)failures.push({width,height,issues:errors});
   }catch(e){failures.push({width,height,issues:[e.message]});await page.screenshot({path:dir+'/'+width+'x'+height+'-error.png',fullPage:true}).catch(()=>{});}
