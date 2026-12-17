@@ -34,7 +34,7 @@ async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domc
 try{
  for(const [width,height] of sizes){
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<=1024});
-  const page=await context.newPage(),errors=[];
+  const page=await context.newPage(),errors=[];page.setDefaultTimeout(15000);
   page.on('pageerror',e=>errors.push(e.message));
   try{
    // Every main route on narrow phone, tablet and desktop; remaining widths focus on complex layouts.
@@ -42,6 +42,23 @@ try{
    for(const route of selected){
     try{await goto(page,route);await audit(page,route,width,height);}catch(e){failures.push({label:route,width,height,issues:[e.message]});}
    }
+   // Synthetic document only in this isolated browser context. No private user data.
+   await goto(page,'threads');
+   const fixture='# Responsive Fixture\nA quiet library offers space to think.\n'+('LongUnbrokenIdentifier'.repeat(12))+'\n'+Array.from({length:16},(_,i)=>'Paragraph '+(i+1)+': A reader can continue without losing the current position.').join('\n');
+   await page.locator('#knowledgeRoot input[type="file"]').first().setInputFiles({name:'ecu-responsive-fixture.md',mimeType:'text/markdown',buffer:Buffer.from(fixture)});
+   await page.locator('.kn-post').first().waitFor();
+   await audit(page,'threads-with-document',width,height);
+   const bookId=await page.locator('.kn-book-select').inputValue();
+   if(!bookId)throw Error('Synthetic document did not select');
+   await page.getByRole('button',{name:'原有閱讀模式',exact:true}).click();
+   await page.locator('#readerTop').waitFor();
+   await audit(page,'novel-reader',width,height);
+   await page.screenshot({path:dir+'/'+width+'x'+height+'-reader.png',timeout:8000}).catch(()=>{});
+   await goto(page,'research');
+   await page.locator('.kn-book-select option').filter({hasText:'ecu-responsive-fixture'}).waitFor({state:'attached'});
+   await page.locator('.kn-book-select').selectOption(bookId);
+   await page.locator('.kn-post').first().waitFor();
+   await audit(page,'research-with-document',width,height);
    await goto(page,'home');
    await page.locator('.em-profile [data-island-mode="phone"]').click();
    await page.locator('.iphone16-screen').waitFor();
@@ -49,9 +66,11 @@ try{
    await page.locator('.iphone16-screen [data-phone-app="ig"]').first().click();
    await page.locator('.ip-ig-bottom').waitFor();
    await audit(page,'phone-instagram',width,height);
+   await page.screenshot({path:dir+'/'+width+'x'+height+'-instagram.png',timeout:8000}).catch(()=>{});
    const expand=page.locator('[data-phone-expand="1"]');
    if(!await page.locator('.phone-fullscreen').count())await expand.click();
    await audit(page,'phone-instagram-fullscreen',width,height);
+   await page.screenshot({path:dir+'/'+width+'x'+height+'-instagram-fullscreen.png',timeout:8000}).catch(()=>{});
    if(errors.length)failures.push({width,height,issues:errors});
   }catch(e){failures.push({width,height,issues:[e.message]});await page.screenshot({path:dir+'/'+width+'x'+height+'-error.png',fullPage:true}).catch(()=>{});}
   finally{await context.close();}
