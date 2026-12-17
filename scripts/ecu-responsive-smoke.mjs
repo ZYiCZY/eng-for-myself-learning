@@ -16,7 +16,14 @@ async function audit(page,label,width,height){
   const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
   const phone=document.querySelector('.iphone16-screen'),bar=phone?.querySelector('.ip-ig-bottom'),buttons=bar?[...bar.querySelectorAll('button')].filter(visible).map(box):[];
   const critical=[...document.querySelectorAll('#app .kn-post,#app .kn-card,#app .reader-page,#app .reader-top,#app .reader-bottom,#app .mystery-workspace,#app .iphone16-stage,#app .iphone16-screen,#app .original-evidence-wall,#app .astral-elevator')].filter(visible).map(e=>({className:e.className,...box(e)}));
-  return {viewport:root.clientWidth,scrollWidth:root.scrollWidth,app:app?box(app):null,appScroll:app?.scrollWidth,appClient:app?.clientWidth,broken:app?.innerText.includes('這個頁面暫時無法載入'),critical,phone:phone&&box(phone),bar:bar&&box(bar),buttons};
+  const overflowNodes=[];
+  if(root.scrollWidth>root.clientWidth+2||app?.scrollWidth>app?.clientWidth+3){
+   for(const node of app?.querySelectorAll('*')||[]){if(!visible(node))continue;const r=box(node),style=getComputedStyle(node);
+    if((r.right>root.clientWidth+2||node.scrollWidth>node.clientWidth+3)&&r.width>0&&!(node.closest('.ip-ig-stories,.em-viewport')))overflowNodes.push({tag:node.tagName,id:node.id,className:typeof node.className==='string'?node.className:'',right:Math.round(r.right),width:Math.round(r.width),scrollWidth:node.scrollWidth,clientWidth:node.clientWidth,overflowX:style.overflowX});
+    if(overflowNodes.length>=25)break;
+   }
+  }
+  return {overflowNodes,viewport:root.clientWidth,scrollWidth:root.scrollWidth,app:app?box(app):null,appScroll:app?.scrollWidth,appClient:app?.clientWidth,broken:app?.innerText.includes('這個頁面暫時無法載入'),critical,phone:phone&&box(phone),bar:bar&&box(bar),buttons};
  });
  const issues=[];
  if(metrics.broken||!metrics.app)issues.push('page failed to render');
@@ -28,7 +35,7 @@ async function audit(page,label,width,height){
   for(const b of metrics.buttons)if(b.left<metrics.phone.left-1||b.right>metrics.phone.right+1||b.top<metrics.phone.top-1||b.bottom>metrics.phone.bottom+1)issues.push('Instagram navigation clipped');
  }
  results.push({label,width,height,issues,metrics});
- if(issues.length){failures.push({label,width,height,issues});await page.screenshot({path:dir+'/'+width+'x'+height+'-'+label.replace(/[^a-z0-9-]/gi,'_')+'.png',fullPage:true,timeout:8000}).catch(()=>{});}
+ if(issues.length){failures.push({label,width,height,issues,overflowNodes:metrics.overflowNodes});await page.screenshot({path:dir+'/'+width+'x'+height+'-'+label.replace(/[^a-z0-9-]/gi,'_')+'.png',fullPage:true,timeout:8000}).catch(()=>{});}
 }
 async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('#app .footer-note').waitFor({state:'attached'});await page.waitForTimeout(150);}
 try{
@@ -59,6 +66,9 @@ try{
    await page.locator('.kn-book-select').selectOption(bookId);
    await page.locator('.kn-post').first().waitFor();
    await audit(page,'research-with-document',width,height);
+   await page.locator('.kn-research-notebook > summary').click();
+   await page.locator('.kn-research-notebook textarea').first().fill('Test research question: '+('UnbrokenResearchIdentifier'.repeat(10)));
+   await audit(page,'research-notebook-expanded',width,height);
    await goto(page,'home');
    await page.locator('.em-profile [data-island-mode="phone"]').click();
    await page.locator('.iphone16-screen').waitFor();
