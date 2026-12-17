@@ -78,6 +78,7 @@ try{
    await more.locator('[data-entry="universe"]').first().waitFor();
    await audit(page,'study-evidence-expanded',width,height);
    await goto(page,'reading');
+   const fold=page.locator('.astral-seat-fold');await fold.locator(':scope > summary').click();
    const seats=page.locator('#astralSeats'),selector=seats.locator('select').first();
    await selector.waitFor();
    for(const [seat,index] of ['window','stars','research','sofa','silent','group'].map((v,i)=>[v,i])){
@@ -89,6 +90,20 @@ try{
     assert(bounds.natural>0&&Math.abs(bounds.w-bounds.h)<2,'Seat art must preserve its square crop');
     assert(Math.abs(bounds.iw-bounds.w*3)<3&&Math.abs(bounds.ih-bounds.h*2)<3,'Atlas scaling incorrect');
     assert(Math.abs(bounds.left+bounds.w*(index%3))<3&&Math.abs(bounds.top+bounds.h*Math.floor(index/3))<3,'Seat art position incorrect');
+    const weather=seats.getByLabel('虛構天氣氛圍',{exact:true}),motion=seats.getByLabel('天氣動態效果',{exact:true});
+    const layer=scene.locator('.astral-seat-weather');
+    for(const mode of ['rain','snow','clear']){
+     await weather.selectOption(mode);
+     assert.equal(await layer.getAttribute('data-weather'),mode);
+     assert.equal(await layer.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+     assert.equal(await layer.evaluate(el=>getComputedStyle(el).display==='none'),mode==='clear');
+     await audit(page,'library-seat-'+seat+'-'+mode,width,height);
+    }
+    await weather.selectOption('snow');await motion.uncheck();
+    assert.equal(await layer.locator('i').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+    await motion.check();await page.emulateMedia({reducedMotion:'reduce'});
+    assert.equal(await layer.locator('i').first().evaluate(el=>getComputedStyle(el).animationName),'none');
+    await page.emulateMedia({reducedMotion:'no-preference'});await weather.selectOption('clear');
     await audit(page,'library-seat-'+seat,width,height);
    }
    // Verify that map thumbnail paths are either generated derivatives or the approved same-character originals.
