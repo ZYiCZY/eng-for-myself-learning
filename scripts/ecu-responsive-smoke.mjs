@@ -72,6 +72,11 @@ try{
    await page.locator('#privateBackupRoot details > summary').click();
    await page.locator('#privateBackupRoot input[type=file]').waitFor();
    await audit(page,'private-backup-expanded',width,height);
+   await goto(page,'learn');
+   const more=page.locator('.study-evidence-more');
+   await more.locator('summary').click();
+   await more.locator('[data-entry="universe"]').first().waitFor();
+   await audit(page,'study-evidence-expanded',width,height);
    // Verify that map thumbnail paths are either generated derivatives or the approved same-character originals.
    await goto(page,'home');
    const portraitPaths=await page.locator('.em-npcs img').evaluateAll(nodes=>nodes.map(n=>({src:n.getAttribute('src'),fallback:n.dataset.portraitFull||''})));
