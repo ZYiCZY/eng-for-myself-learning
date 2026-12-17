@@ -4,7 +4,7 @@ import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=2
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
 import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261217-rc4.5.1';
-import {mountMapHome} from './island-map-home.js?v=20261217-thumb1';
+import {mountMapHome} from './island-map-home.js?v=rc54a-20261217-thumb1';
 import {bindMusic} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
@@ -310,7 +310,7 @@ function examPanel(view){
  if(view==='toefl')options=btn('data-exam-panel="skills"','閱讀、聽力與句子重組','原有 2026 題型練習')+btn('data-exam-panel="output"','口說與寫作','原有輸出任務');
  if(view==='british')options=btn('data-entry="acting"','短篇劇場 · 情緒口說','角色對話、情緒與真人故事')+btn('data-exam-panel="scenarios" data-scenario-filter="all"','情境對話','茶會、邀約、室友談判')+btn('data-exam-panel="skills"','短題挑戰','反諷、語域與俚語')+btn('data-exam-panel="output"','口語輸出','自然回應與跟讀')+btn('data-open-lesson="british-001" data-target-view="cinema"','茶會故事','原有英式閱讀教材');
  const t=timedState(),resume=(view==='toeic'&&t&&!t.done?'<button class="btn primary" data-timed-resume>繼續限時作答</button>':'')+(s?'<button class="btn" data-exam-panel="skills">'+(s.index<s.items.length?'繼續專項練習':'查看上次專項結果')+'</button>':'');
- return '<section class="card hub-heading"><div class="eyebrow">'+view.toUpperCase()+'</div><h1>'+title+'</h1><p>'+desc+'</p><div class="row">'+resume+'</div></section><div class="hub-grid">'+options+'</div>';
+ return '<section class="card hub-heading"><div class="eyebrow">'+view.toUpperCase()+'</div><h1>'+title+'</h1><p>'+desc+'</p><div class="row">'+resume+'</div></section><div class="hub-grid">'+options+'</div>'+(['toeic','ielts','toefl'].includes(view)?'<section class="card" id="listeningPackRoot" data-exam="'+view.toUpperCase()+'"></section>':'');
 }
 function dashboardResumes(){
  const out=[],t=timedState(),r=expeditionState();
@@ -364,7 +364,8 @@ const deferredLoaders={
  mystery:()=>import('./mystery-hub.js?v=20261217-mystery1'),
  cases:()=>import('./original-cases.js?v=20261217-astral82'),
  cloud:()=>import('./cloud-backup.js?v=20261217-safe2'),
- vault:()=>import('./astral-vault.js?v=20261217-astral7')
+ vault:()=>import('./astral-vault.js?v=20261217-astral7'),
+ listeningPack:()=>import('./listening-pack.js?v=20261217-rc5.4a')
 };
 function deferredModule(key){
  if(!deferredModules.has(key)){
@@ -408,6 +409,8 @@ async function prepareDevicePreview(incoming,verifyAccount=()=>{}){
 }
 function mountDeferredFeatures(){
  const view=uiState.view;
+ const listeningPack=$('listeningPackRoot');
+ deferredMount(listeningPack,'ListeningPack',()=>deferredModule('listeningPack'),(mod,root)=>mod.mountListeningPack(root,{savePractice,exam:root.dataset.exam||undefined}));
  const cloud=$('cloudBackupRoot');
  deferredMount(cloud,'Cloud',()=>deferredModule('cloud'),(mod,root)=>mod.mountCloudBackup(root,{makeBackup:async includeBooks=>makeDeviceBackup(store,localStorage,includeBooks?listBooksStrict:async()=>[]),validateBackup:parseDeviceBackup,downloadFile:downloadJson,previewMerge:prepareDevicePreview}));
  deferredMount($('privateBackupRoot'),'Vault',()=>deferredModule('vault'),(mod,root)=>mod.mountAssetVault(root));
@@ -450,7 +453,7 @@ function render() {
     grammar: () => uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-guild-tab="map">← 返回世界地圖</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-party-back>← 返回'+(uiState.partyReturn?'原頁':'學院')+'</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => examPanel('toeic'),
-    listening: () => uiState.skillSessions.listening?renderSkillLab('listening',uiState.skillSessions.listening,store):renderSkillLab('listening',null,store)+renderHumanLibrary(store.getMasterVocabulary()),
+    listening: () => uiState.skillSessions.listening?renderSkillLab('listening',uiState.skillSessions.listening,store):'<section class="card" id="listeningPackRoot"></section>'+renderSkillLab('listening',null,store)+renderHumanLibrary(store.getMasterVocabulary()),
     recall: () => uiState.matchSession?renderMatch(uiState.matchSession):renderSkillLab('recall',uiState.skillSessions.recall,store),
     studio: () => '<section class="card"><button class="btn primary" data-entry="acting">短篇劇場 · 情緒口說 →</button></section>'+renderReadingStudio(store,uiState),
     british: () => examPanel('british'),
