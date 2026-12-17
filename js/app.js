@@ -26,7 +26,7 @@ import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, 
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261215-audio1';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261215-audio1';
-import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261215-audio1';
+import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261217-review1';
 import {mountCloudBackup} from './cloud-backup.js?v=20261217-cloud1';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261215-audio1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-astral81';
