@@ -1,7 +1,8 @@
-import {mountOriginalCases} from './original-cases.js?v=20261217-astral2';
+import {mountMysteryHub} from './mystery-hub.js?v=20261217-mystery1';
+import {mountOriginalCases} from './original-cases.js?v=20261217-mystery1';
 import {mountAstralArt} from './astral-art.js?v=20261217-astral5';
 import {mountKnowledge,mountUniverse,mountAstralSeats} from './knowledge.js?v=20261217-voice2';
-import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261217-astral2';
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261217-mystery1';
 import {renderActing,stageAction,stageDone,stageText} from './acting-lab.js?v=20261215-audio1';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
@@ -402,7 +403,8 @@ function render() {
   `;
   mountMapHome();
   mountAstralArt();
-  if($('originalCases')) mountOriginalCases($('originalCases'));
+  mountMysteryHub();
+  for(const region of ['uk','us'])if($('originalCases-'+region))mountOriginalCases($('originalCases-'+region),region);
   if($('astralSeats')) mountAstralSeats($('astralSeats'));
   if($('universeRoot')) mountUniverse($('universeRoot'));
   if($('knowledgeRoot')) mountKnowledge($('knowledgeRoot'),uiState.view,store,books=>{uiState.novelBooks=books;});
