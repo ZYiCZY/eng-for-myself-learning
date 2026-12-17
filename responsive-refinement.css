@@ -49,3 +49,29 @@ body.em-home .main-content{padding-bottom:calc(84px + env(safe-area-inset-bottom
  /* A short viewport should scroll the world, not cut its controls off. */
  body.em-home .em-world{min-height:460px}
 }
+
+/* V8.9.1: WebKit 320px imported-document regression.
+   Fix intrinsic sizes in nested grid/disclosure controls, not document overflow. */
+#knowledgeRoot,#knowledgeRoot>div,#knowledgeRoot .kn-feed>div,
+#knowledgeRoot .kn-post>div,#knowledgeRoot .kn-post>div>div,
+#knowledgeRoot .kn-post details>div{min-width:0;max-width:100%;box-sizing:border-box}
+#knowledgeRoot .kn-label{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+#knowledgeRoot .kn-label>*{min-width:0;max-width:100%;box-sizing:border-box}
+#knowledgeRoot .kn-label input,#knowledgeRoot .kn-label select,#knowledgeRoot .kn-label textarea{width:100%;min-width:0;max-width:100%}
+#knowledgeRoot input[type=file]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#knowledgeRoot .kn-row>*{min-width:0;max-width:100%}
+#knowledgeRoot .kn-card button,#knowledgeRoot .kn-post button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#knowledgeRoot .kn-paper,#knowledgeRoot .kn-post p,#knowledgeRoot .kn-card p,
+#knowledgeRoot .kn-post strong,#knowledgeRoot .kn-card strong,#knowledgeRoot .kn-post small,
+#knowledgeRoot .kn-card small,#knowledgeRoot .kn-card summary,#knowledgeRoot .kn-post summary,
+#knowledgeRoot .kn-label>span,#knowledgeRoot .kn-card h2,#knowledgeRoot .kn-card h3{
+ overflow-wrap:break-word;word-break:break-word;overflow-wrap:anywhere;min-width:0;max-width:100%;
+}
+@media(max-width:360px){
+ #knowledgeRoot .kn-card{padding-inline:12px}
+ #knowledgeRoot .kn-post{grid-template-columns:minmax(0,1fr);gap:4px}
+ #knowledgeRoot .kn-post>.kn-avatar{display:none}
+ #knowledgeRoot .kn-post>div{width:100%}
+ #knowledgeRoot .kn-post details{padding-inline:0}
+ #knowledgeRoot .kn-paper{word-break:break-word}
+}
