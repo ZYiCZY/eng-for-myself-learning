@@ -1,4 +1,5 @@
 import {listBooksStrict,parseNovelFile,saveBook,lookupNovelWord} from './novels.js?v=20261215-audio1';
+import {mountAcademicEnglish} from './academic-english.js?v=20261217-rc5.3';
 import {mountAssetVault} from './astral-vault.js?v=20261217-astral7';
 import {mountCitation,mountReferenceShelf,mountPaperDungeon,mountKnowledgeGraph} from './astral-research.js?v=20261217-astral6';
 import {putAsset,getAsset,removeAsset} from './astral-assets.js?v=20261217-astral4';
@@ -131,6 +132,7 @@ export function mountKnowledge(root,view,store,onBooks,onShare){
  const status=$('p','','small muted kn-status');status.setAttribute('role','status');root.replaceChildren(heading,status);
  const say=t=>status.textContent=t;
  if(view==='unknown'){challenge(root,say);return}
+ if(view==='research')mountAcademicEnglish(root,say);
  let books=[],selected=null,chapter=0,from=0,mode='all',generation=0,cleanupFeed=()=>{},discoveryTab='for-you',focusMode=false;
  const library=card('共用私人書架');const input=field();input.type='file';input.accept='.epub,.pdf,.txt,.md,.markdown';input.multiple=true;
  const category=field('select');for(const [v,l] of [['all','所有文件'],['fiction','Fiction · 小說'],['press','Press · 外刊'],['academic','Academic · 論文'],['study','Study · 教材'],['personal','Personal · 私人文件'],['uncategorized','未分類']]){const o=$('option',l);o.value=v;category.append(o)}const choose=field('select');choose.classList.add('kn-book-select');const fullTitle=$('p','','small muted kn-current-title');fullTitle.hidden=true;const chapters=field('select');chapters.classList.add('kn-chapter-select');const fullChapter=$('p','','small muted kn-current-title');fullChapter.hidden=true;const density=field('select');
