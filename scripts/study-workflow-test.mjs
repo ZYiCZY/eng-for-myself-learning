@@ -1,0 +1,12 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const code=await readFile(new URL('../js/journey.js',import.meta.url),'utf8');
+const {dailyStudyEvidence,scheduledSpeaking,dualTasks}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const now=new Date('2026-12-17T10:00:00+08:00'),past='2026-12-15T02:00:00Z',at=now.toISOString();
+const store={getMasterVocabulary:()=>[{state:{seen:true,seenAt:at,lastReviewedAt:at}},{state:{seen:true,seenAt:past,lastReviewedAt:at}},{state:{seen:false}}],getProgress:()=>({settings:{dailyNewWordGoal:20}}),getDueWords:()=>[{}]};
+const history={a:{questionId:'p5-1',mode:'part5',correct:false,at:new Date(now-1000).toISOString()},b:{questionId:'p5-1',mode:'part5',correct:true,at},c:{questionId:'p7-1',mode:'part7',correct:false,at},d:{questionId:'p5-old',mode:'part5',correct:true,at:past}};
+const r=dailyStudyEvidence(store,history,now);
+assert.equal(r.words.learned,1);assert.equal(r.reviewed,1);assert.deepEqual(r.part5,{distinct:1,correct:1,attempts:2});assert.deepEqual(r.part7,{distinct:1,correct:0,attempts:1});
+assert.deepEqual(dualTasks(store,30).map(t=>t.id),['dual:vocab','dual:p5','dual:p7']);
+assert.deepEqual(['2026-12-14','2026-12-16','2026-12-19'].map(x=>scheduledSpeaking(new Date(x+'T08:00:00+08:00')).part),[1,2,3]);
+console.log('Daily evidence, distinct attempts, dual task routing and IELTS schedule: PASS');

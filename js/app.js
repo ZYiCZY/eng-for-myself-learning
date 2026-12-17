@@ -26,9 +26,9 @@ import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, 
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261215-audio1';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261215-audio1';
-import { makePractice, gradePractice, advancePractice, savePractice, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261215-audio1';
+import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261215-audio1';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261215-audio1';
-import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-study15';
+import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-astral81';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
 import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261215-audio1';
@@ -361,9 +361,9 @@ function render() {
     unknown: () => '<div id="knowledgeRoot"></div>',
     universe: () => '<div id="universeRoot"></div>',
     acting: () => renderActing(uiState),
-    home: () => (uiState.islandMode==='map'?renderDailyShortcut(store):'')+renderIsland(store,uiState),
+    home: () => (uiState.islandMode==='map'?renderDailyShortcut(store,practiceHistory()):'')+renderIsland(store,uiState),
     overview: () => renderHome(store,uiState),
-    learn: () => renderJourney(store)+renderHub('learn',store)+'<details class="card"><summary>今日學習進度與續讀捷徑</summary>'+renderDashboard(store,'',dashboardResumes())+'</details>',
+    learn: () => renderJourney(store,practiceHistory())+renderHub('learn',store)+'<details class="card"><summary>今日學習進度與續讀捷徑</summary>'+renderDashboard(store,'',dashboardResumes())+'</details>',
     reading: () => renderHub('reading',store),
     exams: () => renderHub('exams',store),
     cinema: () => renderCinema(store, uiState),
