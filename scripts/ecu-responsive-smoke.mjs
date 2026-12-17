@@ -95,9 +95,10 @@ try{
    await page.screenshot({path:dir+'/'+width+'x'+height+'-instagram-fullscreen.png',timeout:8000}).catch(()=>{});
    // The home indicator is a real control; exercise the other apps from the home grid.
    for(const app of ['messages','gmail','threads','x','photos','settings','notifications','camera','maps','phone','netflix','youtube','music']){
+    try{
     await page.locator('.iphone16-homebar').click();
     await page.locator('.ip-homescreen').waitFor();
-    const tile=page.locator('.ip-app-grid [data-phone-app="'+app+'"]');
+    const tile=page.locator('.ip-homescreen .ip-app-tile[data-phone-app="'+app+'"]');
     await tile.click();
     await page.locator('.iphone16-screen.ip-theme-'+app).waitFor();
     await audit(page,'phone-'+app,width,height);
@@ -109,6 +110,7 @@ try{
      await page.locator('.iphone16-screen [data-island-chat="contacts"]').first().click();
      await audit(page,'phone-messages-contacts',width,height);
     }
+    }catch(e){failures.push({label:'phone-'+app,width,height,issues:[e.message]});await page.screenshot({path:dir+'/'+width+'x'+height+'-phone-'+app+'-error.png',timeout:8000}).catch(()=>{});}
    }
    if(await page.locator('.phone-fullscreen').count())await page.locator('[data-phone-expand="1"]').click();
    assert.equal(await page.locator('.phone-fullscreen').count(),0);
