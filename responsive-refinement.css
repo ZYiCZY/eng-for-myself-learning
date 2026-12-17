@@ -75,3 +75,11 @@ body.em-home .main-content{padding-bottom:calc(84px + env(safe-area-inset-bottom
  #knowledgeRoot .kn-post details{padding-inline:0}
  #knowledgeRoot .kn-paper{word-break:break-word}
 }
+
+/* WebKit native select paints long selected text beyond its own box.
+   Clip only the single-line control; the complete title is rendered below. */
+#knowledgeRoot .kn-book-select,#knowledgeRoot .kn-chapter-select{
+ display:block;width:100%;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#knowledgeRoot .kn-current-title{margin:0 0 8px;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+#knowledgeRoot .kn-current-title[hidden]{display:none!important}
