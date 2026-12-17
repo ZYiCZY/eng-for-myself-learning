@@ -209,9 +209,9 @@ try{
    await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await waitDeferred(page);
    // Unknown inventory is derived from the real question bank, with no inflated counts.
    await goto(page,'unknown');const coverage=page.locator('.unknown-coverage');await coverage.waitFor();
-   await coverage.getByText(/實際題庫 300 題 \/ 500 題擴充目標/).waitFor();
-   const inventory=await page.evaluate(async()=>{const {unknownCoverage}=await import('./js/knowledge.js?v=20261217-rc5.1');const topic=['Neuroscience','Why do people remember events that never happened?'];return unknownCoverage({'unknown:2026-01-01':{topic,completed:true},'unknown:2026-01-02':{topic},'unknown:2026-01-03':{topic:['Other','Not a bank question'],completed:true}})});
-   assert.equal(inventory.total,300);assert.equal(inventory.drawn,1);assert.equal(inventory.completed,1);assert.equal(inventory.remaining,299);
+   await coverage.getByText(/實際題庫 500 題 \/ 500 題目標/).waitFor();
+   const inventory=await page.evaluate(async()=>{const {unknownCoverage,drawUnknownTopic}=await import('./js/knowledge.js?v=20261217-rc5.2');const topic=['Neuroscience','Why do people remember events that never happened?'];const log={'unknown:2026-01-01':{topic,completed:true},'unknown:2026-01-02':{topic},'unknown:2026-01-03':{topic:['Other','Not a bank question'],completed:true}};const sampled=[];const drawn={};for(let i=0;i<500;i++){const next=drawUnknownTopic(drawn,'all',()=>0);sampled.push(next[1]);drawn['unknown:fixture:'+i]={topic:next,completed:true};}return {...unknownCoverage(log),sampledUnique:new Set(sampled).size,full:unknownCoverage(drawn),category:drawUnknownTopic({},'Optics',()=>0)[0],noRepeat:drawUnknownTopic(log,'all',()=>0)[1]!==topic[1],recycle:!!drawUnknownTopic(drawn,'all',()=>0)}});
+   assert.equal(inventory.total,500);assert.equal(inventory.drawn,1);assert.equal(inventory.completed,1);assert.equal(inventory.remaining,499);assert.equal(inventory.sampledUnique,500);assert.equal(inventory.full.remaining,0);assert.equal(inventory.full.completed,500);assert.equal(inventory.category,'Optics');assert(inventory.noRepeat);assert(inventory.recycle);
    await audit(page,'unknown-inventory',width,height);
    // Expanded study shortcuts must remain compact and keep existing route access.
    await goto(page,'learn');

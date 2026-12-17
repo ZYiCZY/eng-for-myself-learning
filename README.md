@@ -1,6 +1,6 @@
 # English Cinematic Universe 英文學習中心
 
-**V9.0 RC5.1 · 全站整合與驗收階段**
+**V9.0 RC5.2 · 全站整合與驗收階段**
 
 把英文學習融入原創劇集、小說、懸疑案件、學術研究及英語島生活。以原文理解、情境練習、主動回想、間隔複習和自主探索為核心；日常生活與學習可各自使用，不強迫打卡。
 
@@ -19,7 +19,7 @@
 | 星際圖書館 | 樓層、閱讀長廊、私人書庫、六種座位場景、日夜天氣、勿擾模式、多人陪讀與共同討論。 |
 | 小說與 Threads Library | 共用私人書架，支援 EPUB／PDF／TXT 等文件匯入（可擷取文字的文件）、閱讀進度、字典、筆記、收藏與原文閱讀。 |
 | Research Lab | 論文閱讀、引用整理、參考資料、研究筆記、Paper Dungeon 與知識圖譜。 |
-| The Unknown Project | 六種挑戰模式：Unknown、Debate、Interview、Journalist、Teacher、Professor；英文資料研究、整理、報告、追問與反思，支援本機錄影。RC5.1 題庫為 300 題，目標 500 題。 |
+| The Unknown Project | 六種挑戰模式：Unknown、Debate、Interview、Journalist、Teacher、Professor；英文資料研究、整理、報告、追問與反思，支援本機錄影。RC5.2 題庫達 500 個不同文字的研究問題（54 個領域）；預設跨領域隨機抽題，也可指定領域。 |
 | Vocabulary & Grammar | 統一詞庫、文法、固定搭配、詞形與間隔複習，錯題和測驗進度保留。 |
 | Mystery | 英式／美式原創懸疑、案件調查、證物比對、推理牆與結案。 |
 | English Island | 地圖、朋友住宅、角色作息、主動邀約、行事曆、居家活動、生日聚會、節慶及共同回憶。 |
@@ -49,21 +49,21 @@
 
 ## 版本與驗收
 
-最近已完整通過的版本：**RC4.5.1**（2026-12-17）。
+最近已完整通過的版本：**RC5.1**（2026-12-17）。
 
-- 三種瀏覽器引擎 Chromium、Firefox、WebKit，各完成 576 項 responsive smoke checks，合計 1,728 項，零失敗。
+- 三種瀏覽器引擎 Chromium、Firefox、WebKit，各完成 583 項 responsive smoke checks，合計 1,749 項，零失敗。
 - 涵蓋 320×568、390×844、412×915、768×1024、1024×768、844×390、1440×900 七種尺寸。
 - 學習／世界整合、美術素材完整性、既有語音測試均通過。
 - 住宅畫面已將文字和快捷操作移出家具操作區，保留原始場景比例。
 
-[RC4.5.1 相容性測試](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/50025340913) · [所有 GitHub Actions](https://github.com/ZYiCZY/eng-for-myself-learning/actions)
+[RC5.1 相容性測試](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/50034086535) · [所有 GitHub Actions](https://github.com/ZYiCZY/eng-for-myself-learning/actions)
 
-RC5.1 更新：The Unknown 題庫由 200 增至 300 個不同文字的研究問題，新增抽取／完成／未探索主題統計。此版驗收以最新 Actions 結果為準，不把提交視為正式部署或測試通過。
+RC5.2 更新：The Unknown 題庫由 300 增至 500 個不同文字的研究問題，新增領域選擇，保留優先抽取未見主題及探索統計。新增全題庫不重複抽取、完整循環與分類抽題測試。此版驗收以最新 Actions 結果為準，不把提交視為正式部署或測試通過。
 
 ## 後續路線
 
 - RC5：持續全站相容性、可操作性、資料安全及效能驗收。
-- The Unknown 題庫逐步擴充至 500 題，並深化考試、懸疑、研究與閱讀體驗。
+- The Unknown 500 題庫數量目標已達成；持續深化研究任務、學術英文、考試、懸疑與閱讀體驗。
 - 完成 Firebase 真實專案驗證及跨裝置同步策略；保留本機模式與手動備份。
 - 延續 Figma 場景及角色美術，補足服裝、人物與相容性問題。
 - V9.0 正式版以功能、存檔安全、瀏覽器及部署驗收為準。
