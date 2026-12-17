@@ -138,6 +138,25 @@ try{
     assert(/assets\/portraits\/(?:figma-v1\/[^/]+\.png|thumb-v1\/[^/]+\.webp)\?v=/.test(item.src||''));
     if(item.fallback)assert.equal(item.src.split('/').pop().split('.')[0],item.fallback.split('/').pop().split('.')[0]);
    }
+   // Birthday planner uses the existing calendar and a synthetic local island save.
+   const birthdayBefore=await page.evaluate(()=>localStorage.getItem('ecu_studio_v1'));
+   await page.evaluate(()=>{const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key)||'{}');d['island:life:v1']={...d['island:life:v1'],zone:'manual',day:1,minute:600,place:'home',appointments:{},lifeMemories:{},homeActivities:{'1:Hermione:tea':{n:'Hermione',type:'tea',day:1,minute:570,place:'home',lines:[{n:'Chloe',t:'Tea?',z:'喝茶嗎？'},{n:'Hermione',t:'Lovely.',z:'太好了。'}]}}};localStorage.setItem(key,JSON.stringify(d));});
+   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
+   await page.locator('.em-more > summary').click();await page.locator('.em-more [data-island-mode="calendar"]').click();
+   const planner=page.locator('.birthday-planner');await planner.locator(':scope > summary').click();
+   await planner.locator('#birthdayPerson').selectOption('Hermione');await planner.locator('#birthdayDay').selectOption('2');await planner.locator('[data-birthday-guest]').first().selectOption('Draco');
+   await audit(page,'birthday-planner',width,height);
+   await planner.getByRole('button',{name:'建立生日聚會',exact:true}).click();
+   const birthday=await page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_studio_v1'))['island:life:v1'].appointments['birthday:2:Hermione']);
+   assert.equal(birthday.birthday,true);assert.deepEqual(birthday.guests,['Draco']);
+   await page.evaluate(async()=>{const {islandAction}=await import('./js/island.js?v=20261217-rc4.3');const key='ecu_studio_v1',d=JSON.parse(localStorage.getItem(key));d['island:life:v1'].day=2;d['island:life:v1'].minute=1020;localStorage.setItem(key,JSON.stringify(d));if(!islandAction('attend','birthday:2:Hermione')?.ok)throw Error('Birthday attendance failed');if(islandAction('attend','birthday:2:Hermione'))throw Error('Duplicate birthday attendance allowed');});
+   await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
+   await page.locator('.em-more > summary').click();await page.locator('.em-more [data-island-mode="calendar"]').click();
+   await page.getByText(/過往行程 ·/).click();await page.getByText(/Happy birthday, Hermione/).waitFor();
+   await audit(page,'birthday-completed',width,height);
+   await page.locator('.island-nav [data-island-mode="diary"]').click();await page.locator('.home-history > summary').click();await page.locator('.home-history details > summary').first().click();await page.getByText('Lovely.',{exact:false}).first().waitFor();
+   await audit(page,'home-history',width,height);
+   await page.evaluate(raw=>{if(raw===null)localStorage.removeItem('ecu_studio_v1');else localStorage.setItem('ecu_studio_v1',raw)},birthdayBefore);
    // Expanded study shortcuts must remain compact and keep existing route access.
    await goto(page,'learn');
    await page.getByText('接續上次與其他快捷操作',{exact:true}).click();
