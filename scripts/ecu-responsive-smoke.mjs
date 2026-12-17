@@ -51,7 +51,12 @@ async function auditPhonePalette(page,theme){
  const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
  for(const fg of ['--ink','--muted','--brand'])for(const bg of ['--surface','--surface-alt'])assert(ratio(colors[fg],colors[bg])>=4.5,theme+' '+fg+' on '+bg+' has insufficient contrast');
 }
-async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('#app .footer-note').waitFor({state:'attached'});await page.waitForTimeout(150);}
+async function waitDeferred(page){
+ await page.waitForFunction(()=>!Array.from(document.querySelectorAll('#app [data-ecu-deferred-cloud],#app [data-ecu-deferred-art],#app [data-ecu-deferred-floors],#app [data-ecu-deferred-mystery],#app [data-ecu-deferred-cases],#app [data-ecu-deferred-seats],#app [data-ecu-deferred-universe],#app [data-ecu-deferred-knowledge],#app [data-ecu-deferred-memory]')).some(el=>Object.entries(el.dataset).some(([k,v])=>k.startsWith('ecuDeferred')&&v==='loading')));
+ const errors=await page.locator('#app').evaluate(el=>Array.from(el.querySelectorAll('*')).filter(n=>Object.entries(n.dataset||{}).some(([k,v])=>k.startsWith('ecuDeferred')&&v==='error')).length);
+ assert.equal(errors,0,'Deferred feature failed to load');
+}
+async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('#app .footer-note').waitFor({state:'attached'});await waitDeferred(page);await page.waitForTimeout(150);}
 try{
  for(const [width,height] of sizes){
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<=1024});
@@ -192,10 +197,14 @@ try{
      const g=groups[key]||{requests:0,transferBytes:0,encodedBytes:0};
      g.requests++;g.transferBytes+=r.transferSize||0;g.encodedBytes+=r.encodedBodySize||0;groups[key]=g;
     }
-    return {groups,requests:resources.length,transferBytes:resources.reduce((n,r)=>n+(r.transferSize||0),0),encodedBytes:resources.reduce((n,r)=>n+(r.encodedBodySize||0),0),posterPreload:!!document.querySelector('link[rel="preload"][href*="royal-delusion"]')};
+    return {modules:resources.map(r=>new URL(r.name).pathname).filter(p=>p.includes('/js/')),groups,requests:resources.length,transferBytes:resources.reduce((n,r)=>n+(r.transferSize||0),0),encodedBytes:resources.reduce((n,r)=>n+(r.encodedBodySize||0),0),posterPreload:!!document.querySelector('link[rel="preload"][href*="royal-delusion"]')};
    });
    performanceSamples.push({route,...sample});
    assert.equal(sample.posterPreload,false,'Retired study poster must not be preloaded');
+   const loaded=name=>sample.modules.some(p=>p.endsWith('/'+name));
+   if(route==='home'){assert(!loaded('knowledge.js'),'Home map should not eagerly load research tools');assert(!loaded('original-cases.js'),'Home map should not eagerly load case workspaces');assert(!loaded('cloud-backup.js'),'Home map should not eagerly load cloud tools');}
+   if(route==='threads')assert(loaded('knowledge.js'),'Threads must load its feature');
+   if(route==='mystery')assert(loaded('original-cases.js'),'Mystery must load its cases');
   }catch(e){failures.push({label:'cold-'+route,issues:[e.message]});}
   finally{await cold.close();}
  }

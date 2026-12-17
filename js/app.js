@@ -1,8 +1,3 @@
-import {mountMysteryHub} from './mystery-hub.js?v=20261217-mystery1';
-import {mountOriginalCases} from './original-cases.js?v=20261217-astral82';
-import {mountAstralFloors,mountFloorArtwork} from './astral-floors.js?v=20261217-library-life1';
-import {mountAstralArt} from './astral-art.js?v=20261217-astral5';
-import {mountKnowledge,mountUniverse,mountAstralSeats,mountIslandKnowledge} from './knowledge.js?v=20261217-r3';
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261217-mystery1';
 import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261217-voice14';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
@@ -27,7 +22,6 @@ import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finish
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261215-audio1';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261217-review1';
-import {mountCloudBackup} from './cloud-backup.js?v=20261217-cloud1';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge } from './device-backup.js?v=20261215-audio1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-astral81';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
@@ -360,6 +354,55 @@ function hydratePhonePhotos(){
    if(img.complete&&!img.naturalWidth)fail();
  }
 }
+// Route-scoped feature modules. Retain successful module promises; a stale render
+// must never mount into a later page or duplicate an interactive panel.
+const deferredModules=new Map();
+const deferredLoaders={
+ knowledge:()=>import('./knowledge.js?v=20261217-r3'),
+ floors:()=>import('./astral-floors.js?v=20261217-library-life1'),
+ art:()=>import('./astral-art.js?v=20261217-astral5'),
+ mystery:()=>import('./mystery-hub.js?v=20261217-mystery1'),
+ cases:()=>import('./original-cases.js?v=20261217-astral82'),
+ cloud:()=>import('./cloud-backup.js?v=20261217-cloud1')
+};
+function deferredModule(key){
+ if(!deferredModules.has(key)){
+  const pending=deferredLoaders[key]().catch(err=>{deferredModules.delete(key);throw err;});
+  deferredModules.set(key,pending);
+ }
+ return deferredModules.get(key);
+}
+function deferredMount(root,key,load,mount){
+ if(!root||root.dataset['ecuDeferred'+key])return;
+ const flag='ecuDeferred'+key;root.dataset[flag]='loading';
+ load().then(mod=>{
+  if(!root.isConnected)return;
+  mount(mod,root);root.dataset[flag]='ready';
+ }).catch(err=>{
+  console.warn('ECU feature unavailable: '+key,err);
+  if(!root.isConnected)return;
+  root.dataset[flag]='error';
+  const notice=document.createElement('p');notice.className='small muted';notice.setAttribute('role','status');
+  notice.textContent='此功能暫時無法載入，學習資料未變更。請重新開啟此頁或重新整理。';
+  root.append(notice);
+ });
+}
+function mountDeferredFeatures(){
+ const view=uiState.view;
+ const cloud=$('cloudBackupRoot');
+ deferredMount(cloud,'Cloud',()=>deferredModule('cloud'),(mod,root)=>mod.mountCloudBackup(root,{makeBackup:async includeBooks=>makeDeviceBackup(store,localStorage,includeBooks?listBooksStrict:async()=>[]),validateBackup:parseDeviceBackup,downloadFile:downloadJson,previewMerge:async incoming=>{const local=await makeDeviceBackup(store,localStorage,listBooksStrict);uiState.deviceBackupIncoming=incoming;uiState.deviceBackupPreview=planDeviceMerge(local,incoming).summary;render();}}));
+ const art=document.querySelector('[data-astral-art]');
+ deferredMount(art?.parentElement,'Art',()=>deferredModule('art'),mod=>mod.mountAstralArt());
+ deferredMount($('astralElevator'),'Floors',()=>deferredModule('floors'),mod=>mod.mountAstralFloors());
+ deferredMount($('mysteryRegions'),'Mystery',()=>deferredModule('mystery'),mod=>mod.mountMysteryHub());
+ for(const region of ['uk','us'])deferredMount($('originalCases-'+region),'Cases',()=>deferredModule('cases'),(mod,root)=>mod.mountOriginalCases(root,region));
+ deferredMount($('astralSeats'),'Seats',()=>Promise.all([deferredModule('knowledge'),deferredModule('floors')]),([mod,floors],root)=>mod.mountAstralSeats(root,{getClock:()=>islandState(),mountArt:floors.mountFloorArtwork}));
+ deferredMount($('universeRoot'),'Universe',()=>deferredModule('knowledge'),(mod,root)=>mod.mountUniverse(root));
+ const memory=view==='home'&&document.querySelector('[data-npc-memory-person]');
+ deferredMount(memory?.parentElement,'Memory',()=>deferredModule('knowledge'),mod=>mod.mountIslandKnowledge());
+ deferredMount($('knowledgeRoot'),'Knowledge',()=>deferredModule('knowledge'),(mod,root)=>mod.mountKnowledge(root,view,store,books=>{uiState.novelBooks=books;},text=>!!islandAction('social-text-post',JSON.stringify({platform:'threads',text}))));
+}
+
 function render() {
   const oldPhone=document.querySelector('.iphone16-viewport'),oldPhoneKey=oldPhone?.dataset.phoneScreen,oldPhoneScroll=oldPhone?.scrollTop||0;
   checkTimedDeadline();
@@ -414,16 +457,8 @@ function render() {
       <span>個人學習紀錄保存在瀏覽器本機 · 記得定期匯出備份</span>
     </footer>
   `;
-  if($('cloudBackupRoot'))mountCloudBackup($('cloudBackupRoot'),{makeBackup:async includeBooks=>makeDeviceBackup(store,localStorage,includeBooks?listBooksStrict:async()=>[]),validateBackup:parseDeviceBackup,downloadFile:downloadJson,previewMerge:async incoming=>{const local=await makeDeviceBackup(store,localStorage,listBooksStrict);uiState.deviceBackupIncoming=incoming;uiState.deviceBackupPreview=planDeviceMerge(local,incoming).summary;render();}});
   mountMapHome();
-  mountAstralArt();
-  mountAstralFloors();
-  mountMysteryHub();
-  for(const region of ['uk','us'])if($('originalCases-'+region))mountOriginalCases($('originalCases-'+region),region);
-  if($('astralSeats')) mountAstralSeats($('astralSeats'),{getClock:()=>islandState(),mountArt:mountFloorArtwork});
-  if($('universeRoot')) mountUniverse($('universeRoot'));
-  if(uiState.view==='home') mountIslandKnowledge();
-  if($('knowledgeRoot')) mountKnowledge($('knowledgeRoot'),uiState.view,store,books=>{uiState.novelBooks=books;},text=>!!islandAction('social-text-post',JSON.stringify({platform:'threads',text})));
+  mountDeferredFeatures();
   lastReadPct = -1;
   lastTopBtnHidden = null;
   const newPhone=document.querySelector('.iphone16-viewport');if(newPhone&&oldPhoneKey===newPhone.dataset.phoneScreen)newPhone.scrollTop=oldPhoneScroll;hydratePhonePhotos();
