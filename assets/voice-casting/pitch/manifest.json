@@ -1,0 +1,50 @@
+[
+  {
+    "id": "chloe-a-pitch-05",
+    "character": "Chloe",
+    "engine": "pitch",
+    "label": "A1 · 微升半個半音",
+    "semitones": 0.5,
+    "source": "chloe-omni-a",
+    "instruct": "Original A recording, formant-preserving pitch shift; no resynthesis.",
+    "model": "OmniVoice A + Rubber Band pitch processing",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 8.52,
+    "pitchFactor": 1.029302,
+    "sourceSha256": "7dffe5a5060a7b05592f70a0f967920d5ca6a078a6d5b160a2407cb908612581",
+    "sha256": "13b89a25d9309244530ddeeff892f9ecfd10cba32c6f4c895a6fd4bb70151e3b",
+    "url": "./assets/voice-casting/pitch/chloe-a-pitch-05.mp3"
+  },
+  {
+    "id": "chloe-a-pitch-10",
+    "character": "Chloe",
+    "engine": "pitch",
+    "label": "A2 · 微升一個半音",
+    "semitones": 1,
+    "source": "chloe-omni-a",
+    "instruct": "Original A recording, formant-preserving pitch shift; no resynthesis.",
+    "model": "OmniVoice A + Rubber Band pitch processing",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 8.52,
+    "pitchFactor": 1.059463,
+    "sourceSha256": "7dffe5a5060a7b05592f70a0f967920d5ca6a078a6d5b160a2407cb908612581",
+    "sha256": "1e9db36bd190bc740b1f078c067b46cf46382b59f83e5a85da66e3e4fd851b2a",
+    "url": "./assets/voice-casting/pitch/chloe-a-pitch-10.mp3"
+  },
+  {
+    "id": "chloe-a-pitch-15",
+    "character": "Chloe",
+    "engine": "pitch",
+    "label": "A3 · 微升一個半音半",
+    "semitones": 1.5,
+    "source": "chloe-omni-a",
+    "instruct": "Original A recording, formant-preserving pitch shift; no resynthesis.",
+    "model": "OmniVoice A + Rubber Band pitch processing",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 8.52,
+    "pitchFactor": 1.090508,
+    "sourceSha256": "7dffe5a5060a7b05592f70a0f967920d5ca6a078a6d5b160a2407cb908612581",
+    "sha256": "5c3e7b7c6fc358fa3b5dd4a863b5331adfd8afc02f9c7d262f18bd2919f11588",
+    "url": "./assets/voice-casting/pitch/chloe-a-pitch-15.mp3"
+  }
+]
