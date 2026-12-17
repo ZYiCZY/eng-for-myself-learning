@@ -3,6 +3,7 @@ import {NEURAL_SCENES,NEURAL_WORD_SLUGS,NEURAL_WORD_BASE} from './neural-audio-c
 import {NEURAL_LINES,NEURAL_LINE_BASE} from './neural-lines-catalog.js?v=20261215-audio1';
 import {lineKey} from './voice-key.js?v=20261215-audio1';
 import {duckMusic} from './music-player.js?v=20261217-voice2';
+import {CHARACTER_AUDIO} from './character-voice-catalog.js?v=20261217-voice4';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x??'').normalize('NFC').trim().replace(/[‘’]/g,"'").replace(/\s+/g,' ').replace(/[.?!]+$/,'').toLowerCase();
 const stripTags=x=>String(x??'').replace(/(?:^|\s)#[A-Za-z0-9_]+/g,' ').trim();
@@ -122,7 +123,7 @@ const sceneGender=s=>/\b(George|Lewis|Michael|Andrew)\b/i.test(s||'')?'m':/\b(Em
 function castScene(text,character){
  const p=characterVoice(character);if(!p)return null;
  const k=norm(text),kt=norm(stripTags(text));
- const candidates=NEURAL_SCENES.filter(x=>x.accent===p.accent&&sceneGender(x.speaker)===p.gender&&[k,kt].includes(norm(x.text)));
+ const candidates=[...CHARACTER_AUDIO,...NEURAL_SCENES].filter(x=>x.accent===p.accent&&sceneGender(x.speaker)===p.gender&&[k,kt].includes(norm(x.text)));
  return candidates.find(x=>x.speaker.includes('· '+p.preset+' ('))||candidates[0]||null;
 }
 
@@ -131,8 +132,9 @@ function notify(s){if($('humanAudioStatus'))$('humanAudioStatus').textContent=s;
 function init(){
  if(initialized)return;initialized=true;player=$('humanAudioElement');if(!player)return;
  player.preload='metadata';player.muted=false;try{player.volume=1}catch{};player.preservesPitch=true;if('webkitPreservesPitch'in player)player.webkitPreservesPitch=true;
- player.addEventListener('playing',()=>{if(current)creditPlayback()});
- player.addEventListener('ended',()=>{if(loop){player.currentTime=ab[0]??0;player.play().catch(()=>notify('請手動按播放'));}else if(index+1<queue.length){void playIndex(index+1)}else if(walking&&queue.length){void playIndex(0)}else notify('播放完畢。')});
+ player.addEventListener('playing',()=>{if(current){duckMusic(true);creditPlayback();}});
+ player.addEventListener('pause',()=>duckMusic(false));
+ player.addEventListener('ended',()=>{if(loop){player.currentTime=ab[0]??0;player.play().catch(()=>notify('請手動按播放'));}else if(index+1<queue.length){void playIndex(index+1)}else if(walking&&queue.length){void playIndex(0)}else {duckMusic(false);notify('播放完畢。')}});
  player.addEventListener('timeupdate',()=>{if(ab[0]!==null&&ab[1]!==null&&player.currentTime>=ab[1])player.currentTime=ab[0]});
  player.addEventListener('error',()=>{if(current)notify('目前音檔載入失敗，正在檢查同一錄音的其他來源。')});
  $('humanAudioDialog')?.addEventListener('close',()=>stopSpeaking());
@@ -210,7 +212,7 @@ async function playQuickMP3(item,{rate=1,onStarted=null}={}){
  duckMusic(true);
  try{
    await a.play();
-   if(ticket!==serial){a.pause();duckMusic(false);return {ok:false,error:'播放已取消。'};}
+   if(ticket!==serial){a.pause();return {ok:false,error:'播放已取消。'};}
    if(onStarted)try{onStarted();}catch{}
    return {ok:true,id:item.id,tier:item.neural?'neural':'human'};
  }catch(err){

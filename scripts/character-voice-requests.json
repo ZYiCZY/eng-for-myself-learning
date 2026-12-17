@@ -1,0 +1,947 @@
+[
+  {
+    "id": "bm_lewis-0414gvx0w6310",
+    "character": "Ron",
+    "text": "That's what I call a proper sandwich.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_lewis-0dcvorj2rnl16",
+    "character": "Harry",
+    "text": "Finally found something everyone agrees on.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Instagram"
+  },
+  {
+    "id": "bf_emma-1b48k3ydbgw14",
+    "character": "Hermione",
+    "text": "Went in for one book. Came out with four.",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Instagram"
+  },
+  {
+    "id": "am_michael-0dmc2720wzg17",
+    "character": "Percy",
+    "text": "blueberries count as blue food. case closed",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_george-1mftmp0aaqa3e",
+    "character": "Draco",
+    "text": "Afternoon tea in the glasshouse while Freddy attempts to explain \"creative accounting\" over the phone. Remarkably soothing.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Instagram"
+  },
+  {
+    "id": "am_michael-1cy9ufewt1w3s",
+    "character": "Percy",
+    "text": "Attempted to bake blue chocolate-chip scones to impress the British half of the island. Annabeth says they look \"structurally ambitious\".",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_lewis-1qjxg07wmf133",
+    "character": "Freddy",
+    "text": "People keep calling my desk \"chaotic\". I prefer the term \"organic filing ecosystem\". Eddie is visibly twitching.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Instagram"
+  },
+  {
+    "id": "bf_emma-19e6vgy6mu434",
+    "character": "Hermione",
+    "text": "Sorted three shelves of British detective fiction and annotated two OECD policy briefs. Coffee count: classified.",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_lewis-1odk1i7f7bx3n",
+    "character": "Harry",
+    "text": "Rain outside, fire crackling, and Ron trying to negotiate a rematch in wizard chess. Film night starts at 8 — Chloe picks the movie!",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Instagram"
+  },
+  {
+    "id": "bf_emma-1bqibtpheqj3a",
+    "character": "Susie",
+    "text": "Two contracts reviewed, one bad deal politely dismantled before noon. Never underestimate a calm voice and a sharp pen.",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Instagram"
+  },
+  {
+    "id": "am_michael-0mfx13qrla41v",
+    "character": "Luke",
+    "text": "Found this tucked inside an old book. Funny what you end up keeping.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_lewis-0g3tsbs4dae1w",
+    "character": "Ron",
+    "text": "Apparently this is not what a tidy room looks like. Looks fine to me.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Instagram"
+  },
+  {
+    "id": "af_heart-098ito04uim1g",
+    "character": "Annabeth",
+    "text": "Three sketches later. Still going with the first one.",
+    "accent": "en-US",
+    "preset": "Heart",
+    "voice": "af_heart",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_george-08xbdmnlzh11n",
+    "character": "Theodore",
+    "text": "No one has bothered me for forty minutes. A personal record.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_george-1svyhv0pzj21f",
+    "character": "Cassian",
+    "text": "A perfectly good afternoon to do absolutely nothing.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Instagram"
+  },
+  {
+    "id": "am_michael-1xczc15pc7nh",
+    "character": "Lucian",
+    "text": "Leaving this here.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_george-185j19yxjdon",
+    "character": "Adrian",
+    "text": "A little time to myself.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Instagram"
+  },
+  {
+    "id": "af_bella-0smonno052up",
+    "character": "Clarisse",
+    "text": "Done for the day. Finally.",
+    "accent": "en-US",
+    "preset": "Bella",
+    "voice": "af_bella",
+    "source": "Instagram"
+  },
+  {
+    "id": "am_michael-1fukcelxrej1a",
+    "character": "Jason",
+    "text": "Quiet morning. Might actually finish this book.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Instagram"
+  },
+  {
+    "id": "bf_isabella-0ysmumvy4lp19",
+    "character": "Pansy",
+    "text": "The coat stays. I don't care what anyone says.",
+    "accent": "en-GB",
+    "preset": "Isabella",
+    "voice": "bf_isabella",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_lewis-0tctdap6k5vh",
+    "character": "Fred",
+    "text": "Not a word to Mum.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_lewis-0pirse0cxr212",
+    "character": "George",
+    "text": "Before anyone asks, it was Fred's idea.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_george-0kfaccetk2kd",
+    "character": "Eddie",
+    "text": "Home for once.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Instagram"
+  },
+  {
+    "id": "bm_lewis-0tgud9qyrx44i",
+    "character": "Freddy",
+    "text": "Genuine question for the British public: if a contract says \"non-refundable\", how strongly do they actually mean it? Asking for a close personal acquaintance (me).",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_george-0whittq393g4n",
+    "character": "Draco",
+    "text": "Overheard someone say \"I could care less\" in the café. If you COULD care less, you still care. The phrase is \"I couldn’t care less.\" Thank you for attending my seminar.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Threads / X"
+  },
+  {
+    "id": "am_michael-0gjdbf6b0m440",
+    "character": "Percy",
+    "text": "Why do British people say \"not bad\" when they actually mean \"this is the greatest masterpiece of the century\"? Still trying to decode the island.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bf_emma-1y39ph4dmim3u",
+    "character": "Hermione",
+    "text": "Friendly reminder that \"affect\" is usually a verb and \"effect\" is usually a noun. Also, do NOT dog-ear borrowed library books. I will know.",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_george-0lz2p7ofcee3n",
+    "character": "Eddie",
+    "text": "Estate update: we now own zero unauthorised embassies, one calmer accountant, and a brother who has temporarily lost pen privileges.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bf_emma-0cy5acg0nly30",
+    "character": "Susie",
+    "text": "If a client opens a meeting with \"Technically speaking...\", immediately ask to see the annex. You’re welcome.",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Threads / X"
+  },
+  {
+    "id": "am_michael-1n1agm4nc462v",
+    "character": "Luke",
+    "text": "Best part about English Island: you can take a slow walk by the sea at dusk and nobody asks you to rush.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_lewis-0vwdzwvqfk53j",
+    "character": "Ron",
+    "text": "My knight refused to move to F3 because he said my strategy was \"lacking vision\". Imagine getting roasted by your own chess set.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_lewis-0bw0x2hsio323",
+    "character": "Fred",
+    "text": "George has asked me to make a public statement. I regret absolutely nothing.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_lewis-0ifg3649xei14",
+    "character": "George",
+    "text": "For legal reasons, I was not in the room.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_lewis-1ngkzdxjevf1e",
+    "character": "Ron",
+    "text": "Why is everyone suddenly an expert on my breakfast?",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bf_isabella-1xh6619kwtr1r",
+    "character": "Pansy",
+    "text": "Some of you have never learnt when to stop talking. Fascinating.",
+    "accent": "en-GB",
+    "preset": "Isabella",
+    "voice": "bf_isabella",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_lewis-177cbvuvfk01x",
+    "character": "Harry",
+    "text": "One day we'll manage a film night without an argument over the snacks.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Threads / X"
+  },
+  {
+    "id": "am_michael-03ke06ebs7o1f",
+    "character": "Percy",
+    "text": "ok but who decided that breakfast has to stop at 11",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_george-0yqlc8ard2424",
+    "character": "Cassian",
+    "text": "Theo has read my message and chosen peace. By which I mean he hasn't replied.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Threads / X"
+  },
+  {
+    "id": "af_heart-0m4inice8ei1i",
+    "character": "Annabeth",
+    "text": "A shortcut is not a shortcut if it takes twice as long.",
+    "accent": "en-US",
+    "preset": "Heart",
+    "voice": "af_heart",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_george-0iu9166jfqkx",
+    "character": "Theodore",
+    "text": "Silence remains vastly underrated.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Threads / X"
+  },
+  {
+    "id": "af_bella-0v4i4jhvkhvw",
+    "character": "Clarisse",
+    "text": "Practice at eight. Don't be late.",
+    "accent": "en-US",
+    "preset": "Bella",
+    "voice": "af_bella",
+    "source": "Threads / X"
+  },
+  {
+    "id": "am_michael-1koxp2b18tp16",
+    "character": "Jason",
+    "text": "Clear skies today. Good day to get outside.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bf_emma-1m6socqsx4o15",
+    "character": "Susie",
+    "text": "If it's not in writing, don't count on it.",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_george-11ydffux9j026",
+    "character": "Eddie",
+    "text": "Turning my phone off for an hour. That is not an invitation to create a crisis.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Threads / X"
+  },
+  {
+    "id": "am_michael-1r8kjih291bw",
+    "character": "Lucian",
+    "text": "Not everything needs an audience.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Threads / X"
+  },
+  {
+    "id": "bm_george-0x8t6bmk67s9h",
+    "character": "Eddie",
+    "text": "Dear Chloe,\n\nThank you for reviewing the lease addendum yesterday. Your eye for ambiguous wording spared us a rather costly misunderstanding.\n\nCould you join Susie and me at Copper Kettle at 12:30 to finalise the quarterly schedule? I have promised Freddy he may attend only if he leaves his fountain pen at home.\n\nWarm regards,\nEdward Horniman",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Gmail"
+  },
+  {
+    "id": "bf_emma-1c8yc4ki2yibg",
+    "character": "Susie",
+    "text": "Chloe,\n\nSince you asked about formal British business correspondence, here are the three clauses I check before anything else:\n\n1. Scope of obligation — what is actually promised versus merely implied.\n2. Termination notice — how quickly either side can walk away without penalty.\n3. Indemnity — who pays if Freddy touches something expensive.\n\nCoffee is on me next time you drop by The Glass Residence.\n\nBest,\nSusie",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Gmail"
+  },
+  {
+    "id": "bf_emma-0jppd56fgh092",
+    "character": "Hermione",
+    "text": "Hello Chloe!\n\nI noticed two standalone feature films just arrived on Netflix and at Picture House — \"The Umbrella at Victoria Station\" and \"Last Train from Brighton Pier\". Both have crisp British dialogue and complete endings in a single sitting!\n\nShall we watch one this week and compare the idioms we collect?\n\nFondly,\nHermione",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Gmail"
+  },
+  {
+    "id": "bm_lewis-11qua02dksca2",
+    "character": "Freddy",
+    "text": "Chloe!\n\nPicture this: luxury artisanal toast delivered across English Island by vintage bicycle. I'm calling it \"Toastocracy\".\n\nBefore you ask: yes, I have already ordered forty brass bells, and no, I haven't technically run the numbers past Eddie yet. Would you mind drafting a terribly persuasive one-paragraph pitch in posh English?\n\nYours optimistically,\nFreddy",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Gmail"
+  },
+  {
+    "id": "bm_george-1jwrtm7iwql2z",
+    "character": "Draco",
+    "text": "Windsor? To what do I owe the pleasure of an actual phone call? Don't tell me Freddy's signed another lease.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Phone"
+  },
+  {
+    "id": "bm_lewis-1thenm32eql2e",
+    "character": "Harry",
+    "text": "Hey Cleo! Just put the kettle on. Fancy coming over to Hearth Cottage for a film later?",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Phone"
+  },
+  {
+    "id": "bm_lewis-0bbytbf9obt2l",
+    "character": "Ron",
+    "text": "Chloe! Brilliant timing — settle a bet for me: does twelve jars of jam count as 'stocking up'?",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Phone"
+  },
+  {
+    "id": "bf_emma-0h8mtanmv4h2u",
+    "character": "Hermione",
+    "text": "Hi Chloe! I'm right in the middle of an article on coastal accents — shall we read through it together?",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Phone"
+  },
+  {
+    "id": "am_michael-1f1excvpiep2o",
+    "character": "Percy",
+    "text": "Yo, Princess! Can you hear the waves? Come down to Sunset Cove before I eat all the blue cookies!",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Phone"
+  },
+  {
+    "id": "af_heart-1l3nyvob2qy2g",
+    "character": "Annabeth",
+    "text": "Hey Chloe! I've got a new floor-plan sketch for Windsor House if you want to take a look.",
+    "accent": "en-US",
+    "preset": "Heart",
+    "voice": "af_heart",
+    "source": "Phone"
+  },
+  {
+    "id": "am_michael-0jev0fc7tny2m",
+    "character": "Luke",
+    "text": "Hey, sweetheart. Good to hear your voice. Taking a breather today, or planning our next outing?",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Phone"
+  },
+  {
+    "id": "bm_george-1du5kya3zt433",
+    "character": "Eddie",
+    "text": "Chloe, thank goodness — a sensible voice on the line. Tell me you haven't received an email about 'Toastocracy'.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Phone"
+  },
+  {
+    "id": "bm_lewis-0jtvwoxiytj2q",
+    "character": "Freddy",
+    "text": "Chloe! Speak of the devil — I was JUST about to pitch you the investment opportunity of the decade!",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Phone"
+  },
+  {
+    "id": "bf_emma-1xjdogqo68g2d",
+    "character": "Susie",
+    "text": "Darling, you've caught me between calls. Everything running smoothly at Windsor House?",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Phone"
+  },
+  {
+    "id": "bm_george-0ief6jzw1ax30",
+    "character": "Theodore",
+    "text": "Chloe. Quiet afternoon over here — if you'd like to read without anyone chattering, the archive door is open.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Phone"
+  },
+  {
+    "id": "bm_george-06kf3el3udz2f",
+    "character": "Cassian",
+    "text": "Hello, Chloe! Just poured tea in the Golden Archive. Drop by whenever you fancy a break.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Phone"
+  },
+  {
+    "id": "bm_george-1i8ne8zb56p2j",
+    "character": "Adrian",
+    "text": "Hey Chloe! I pressed a few botanical leaves for your study desk. Want me to bring them over?",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "Phone"
+  },
+  {
+    "id": "am_michael-1pxr5bv38z52n",
+    "character": "Lucian",
+    "text": "Chloe. The evening tide is coming in. If you're free after dusk, I've got a new record to share.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Phone"
+  },
+  {
+    "id": "af_bella-0a3zsmoipgu2c",
+    "character": "Clarisse",
+    "text": "Hey! Don't tell me you're lounging indoors all day — come spar or jog along the cove!",
+    "accent": "en-US",
+    "preset": "Bella",
+    "voice": "af_bella",
+    "source": "Phone"
+  },
+  {
+    "id": "am_michael-0fvlalx4mw725",
+    "character": "Jason",
+    "text": "Hey Chloe, just checking in on you! Want to grab lunch at Market Street later?",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "Phone"
+  },
+  {
+    "id": "bf_isabella-109jb2u0tic2v",
+    "character": "Pansy",
+    "text": "Chloe, darling, tell me you're free for a quick browse on Market Street. I refuse to judge velvet alone.",
+    "accent": "en-GB",
+    "preset": "Isabella",
+    "voice": "bf_isabella",
+    "source": "Phone"
+  },
+  {
+    "id": "bm_lewis-07mtrcmryik2h",
+    "character": "Fred",
+    "text": "Chloe! Quick question: how attached are you to your current eyebrows? Purely hypothetical!",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Phone"
+  },
+  {
+    "id": "bm_lewis-0xm5xe4icku2f",
+    "character": "George",
+    "text": "Ignore Fred in the background — the new prototype is completely safe. Mostly. Tea later?",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "Phone"
+  },
+  {
+    "id": "bf_emma-1gm6158hv1mg",
+    "character": "Chloe",
+    "text": "And what changed?",
+    "accent": "en-GB",
+    "preset": "Emma",
+    "voice": "bf_emma",
+    "source": "Acting: travellers-rest"
+  },
+  {
+    "id": "bm_george-0vreg7nykjx1u",
+    "character": "Theodore",
+    "text": "I found a rather peculiar note in the library. Care to have a look?",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-1tqmnpx947rx",
+    "character": "Theodore",
+    "text": "I thought you might be interested.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-1cm0x4ah3xgw",
+    "character": "Theodore",
+    "text": "Take your time. I've made a copy.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-0b69ajdctvz1a",
+    "character": "Theodore",
+    "text": "A note in the library. I suspect it's relevant.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-0n2mihq6q941k",
+    "character": "Cassian",
+    "text": "Theo has been unusually quiet. That's rarely a good sign.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-0ajbzhvkvt1s",
+    "character": "Cassian",
+    "text": "I'd say moderately concerned.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-0n548ujr089t",
+    "character": "Cassian",
+    "text": "How terribly practical of you.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-0anss5lo9fry",
+    "character": "Cassian",
+    "text": "Theo's been up to something. Again.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-1ap1llq6v0k1p",
+    "character": "Adrian",
+    "text": "I've compiled a list of useful sources. Shall we compare them?",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-0ncfuhmrbk0n",
+    "character": "Adrian",
+    "text": "Agreed. Quality matters.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-1yc04gbgs0ds",
+    "character": "Adrian",
+    "text": "Of course. I'll add my notes.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_george-15xczhqvywoy",
+    "character": "Adrian",
+    "text": "I've been comparing research notes.",
+    "accent": "en-GB",
+    "preset": "George",
+    "voice": "bm_george",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_lewis-0lnzvjle8wn1m",
+    "character": "Fred",
+    "text": "George and I have devised a completely harmless experiment.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_lewis-1uh5l8n3oeh14",
+    "character": "Fred",
+    "text": "What a wonderfully inconvenient question.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_lewis-085z95uj3mwv",
+    "character": "Fred",
+    "text": "You'll want to see it in person.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_lewis-0349iewn0qi13",
+    "character": "Fred",
+    "text": "George and I have a new idea. Obviously.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_lewis-1l7ou7a2d301l",
+    "character": "George",
+    "text": "Fred insists it's a prototype. I call it a financial risk.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_lewis-0lqg95v9s9x12",
+    "character": "George",
+    "text": "Now that's a rather sensitive question.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_lewis-0gmgnzl692bv",
+    "character": "George",
+    "text": "Excellent. Keep a safe distance.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "NPC"
+  },
+  {
+    "id": "bm_lewis-1ub8835nujz16",
+    "character": "George",
+    "text": "Our latest prototype is still in one piece.",
+    "accent": "en-GB",
+    "preset": "Lewis",
+    "voice": "bm_lewis",
+    "source": "NPC"
+  },
+  {
+    "id": "am_michael-05mdyegjrom1y",
+    "character": "Lucian",
+    "text": "Something about that report doesn't add up. Let's look at the evidence.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "NPC"
+  },
+  {
+    "id": "am_michael-0b7wim1i44rp",
+    "character": "Lucian",
+    "text": "The timeline, for a start.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "NPC"
+  },
+  {
+    "id": "am_michael-1n13tyb399dx",
+    "character": "Lucian",
+    "text": "Good. Two perspectives might help.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "NPC"
+  },
+  {
+    "id": "am_michael-0an16dmbj1g12",
+    "character": "Lucian",
+    "text": "I've been checking a rather odd report.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "NPC"
+  },
+  {
+    "id": "af_bella-1v5xo19j5rv1s",
+    "character": "Clarisse",
+    "text": "I'm heading out to train. Don't tell me you're skipping practice.",
+    "accent": "en-US",
+    "preset": "Bella",
+    "voice": "af_bella",
+    "source": "NPC"
+  },
+  {
+    "id": "af_bella-1geh24qzf9wk",
+    "character": "Clarisse",
+    "text": "Good. Try to keep up.",
+    "accent": "en-US",
+    "preset": "Bella",
+    "voice": "af_bella",
+    "source": "NPC"
+  },
+  {
+    "id": "af_bella-1mqpzizt5b1o",
+    "character": "Clarisse",
+    "text": "Fine. Don't take all day.",
+    "accent": "en-US",
+    "preset": "Bella",
+    "voice": "af_bella",
+    "source": "NPC"
+  },
+  {
+    "id": "af_bella-1vejxozhsgt12",
+    "character": "Clarisse",
+    "text": "Training. Somebody's got to stay sharp.",
+    "accent": "en-US",
+    "preset": "Bella",
+    "voice": "af_bella",
+    "source": "NPC"
+  },
+  {
+    "id": "am_michael-05m96ka4sy01h",
+    "character": "Jason",
+    "text": "Hey, want to grab something to eat before we head out?",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "NPC"
+  },
+  {
+    "id": "am_michael-0a5gpq67byoy",
+    "character": "Jason",
+    "text": "Great. I'll meet you at the market.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "NPC"
+  },
+  {
+    "id": "am_michael-0uc24cco9ban",
+    "character": "Jason",
+    "text": "No rush. I'll be around.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "NPC"
+  },
+  {
+    "id": "am_michael-0hntq4ar6v4z",
+    "character": "Jason",
+    "text": "Just checking what everyone's up to.",
+    "accent": "en-US",
+    "preset": "Michael",
+    "voice": "am_michael",
+    "source": "NPC"
+  },
+  {
+    "id": "bf_isabella-1tbmrl8bc3y1p",
+    "character": "Pansy",
+    "text": "There's an opening at the market. I'd rather not go on my own.",
+    "accent": "en-GB",
+    "preset": "Isabella",
+    "voice": "bf_isabella",
+    "source": "NPC"
+  },
+  {
+    "id": "bf_isabella-056rtdnhs89x",
+    "character": "Pansy",
+    "text": "Good. I was hoping you'd say that.",
+    "accent": "en-GB",
+    "preset": "Isabella",
+    "voice": "bf_isabella",
+    "source": "NPC"
+  },
+  {
+    "id": "bf_isabella-17qttys8r3m14",
+    "character": "Pansy",
+    "text": "Something worth a quick look, apparently.",
+    "accent": "en-GB",
+    "preset": "Isabella",
+    "voice": "bf_isabella",
+    "source": "NPC"
+  },
+  {
+    "id": "bf_isabella-1bxy3kxr9s311",
+    "character": "Pansy",
+    "text": "The market has a new shop, apparently.",
+    "accent": "en-GB",
+    "preset": "Isabella",
+    "voice": "bf_isabella",
+    "source": "NPC"
+  }
+]
