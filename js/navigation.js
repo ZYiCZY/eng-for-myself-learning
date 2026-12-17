@@ -48,10 +48,10 @@ export function primaryOf(view){
 export function groupedNav(view,due=0){
  const current=primaryOf(view);
  const main=PRIMARY.map(([id,icon,label,desc])=>'<button type="button" class="nav-btn nav-primary '+(id===current?'active':'')+'" data-entry="'+id+'" '+(id===current?'aria-current="page"':'')+'><span class="nav-primary-icon" aria-hidden="true">'+e(icon)+'</span><span class="nav-primary-text"><strong>'+e(label)+'</strong><small>'+e(desc)+'</small></span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('');
- return featureSearch()+'<div class="nav-primary-list">'+main+'</div><details class="nav-group nav-all"><summary class="nav-group-label">所有頁面（舊選單）</summary>'+allPagesNav(view,due)+'</details>';
+ return featureSearch()+'<div class="nav-primary-list">'+main+'</div><details class="nav-group nav-all"><summary class="nav-group-label">更多功能</summary>'+allPagesNav(view,due)+'</details>';
 }
 function allPagesNav(view,due=0){
- return GROUPS.map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');
+ return GROUPS.filter(g=>g.items.some(([id])=>!PRIMARY.some(([p])=>p===id))).map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.filter(([id])=>!PRIMARY.some(([p])=>p===id)).map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');
 }
 export function mobileNav(view){const g=groupOfView(view);return [GROUPS[0],GROUPS[1],GROUPS[2],GROUPS[3],GROUPS[4]].map(x=>'<button type="button" data-entry="'+x.id+'" class="'+(g?.id===x.id?'active':'')+'" '+(g?.id===x.id?'aria-current="page"':'')+'><span class="tab-symbol" aria-hidden="true">'+e(x.icon)+'</span><span>'+e(x.label)+'</span></button>').join('');}
 export function hubBar(view){const p=primaryOf(view);if(p===view||view==='data')return '';return '<div class="context-nav">'+button('data-entry="'+p+'"','← 返回'+{home:'英語島',review:'複習',reading:'書庫',exams:'考試'}[p])+'<span>'+e(viewLabel(view))+'</span></div>';}
@@ -63,8 +63,7 @@ export function renderHub(view,store){
  const content={
  learn:['SKILL WORKSHOP','學習中心','先選想練的能力，再進入教材或遊戲。',[
  ['vocab','詞彙','新詞與到期詞卡、收藏、故事單字','Aa'],['grammar','文法學院','課程、診斷、推理與句型遊戲','✦'],['recall','詞彙小遊戲','拼字、配對、聽音與搭配','◇'],['listening','聽力與聽寫','盲聽、句子聽寫與真人原聲','♫'],['acting','短篇劇場 · 情緒口說','角色對話、情緒朗讀、真人故事原聲','✦'],['british','英式英文','反諷、幽默、語氣與自然對話','☕']]],
- reading:['READING LIBRARY','書庫','依來源選擇閱讀，閱讀後可回想該篇詞彙。',[
- ['cinema','劇集故事','連續故事、英文原文及情境詞彙','▸'],['mystery','懸疑推理解謎','英美影集案件、證據牆與推論','◇'],['press','外刊研究室','新聞、學術與專題精讀','▤'],['novels','我的小說書架','匯入 EPUB／PDF／TXT，收藏已讀單字','▥'],['studio','閱讀工作室','逐句理解、跟讀、閱讀計時','¶'],['threads','Threads Reader','滑串文讀原文，共用書架及字典','◎'],['research','Research Lab','論文閱讀、證據與研究筆記','⌘'],['unknown','The Unknown Project','陌生主題、限時研究及即興口試','?'],['acting','短篇劇場','情境對話與真人故事','✦']]],
+
  exams:['EXAM CENTRE','考試中心','多益、雅思、托福分開，不用先找練習工具。',[
  ['toeic','TOEIC 多益','目標 870 · Part 5–7、聽力、限時閱讀','870'],['ielts','IELTS 雅思','目標各科 6.5 · 閱讀、聽力、口說、寫作','6.5'],['toefl','TOEFL 托福','學術閱讀、聽力、口說與寫作','T'],['exam','教材綜合題庫','按教材、題型、考試標籤篩選','▣']]]
  }[view];if(!content)return '';
