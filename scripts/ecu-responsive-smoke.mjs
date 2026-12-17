@@ -52,7 +52,7 @@ async function auditPhonePalette(page,theme){
  for(const fg of ['--ink','--muted','--brand'])for(const bg of ['--surface','--surface-alt'])assert(ratio(colors[fg],colors[bg])>=4.5,theme+' '+fg+' on '+bg+' has insufficient contrast');
 }
 async function waitDeferred(page){
- await page.waitForFunction(()=>!Array.from(document.querySelectorAll('#app [data-ecu-deferred-cloud],#app [data-ecu-deferred-art],#app [data-ecu-deferred-floors],#app [data-ecu-deferred-mystery],#app [data-ecu-deferred-cases],#app [data-ecu-deferred-seats],#app [data-ecu-deferred-universe],#app [data-ecu-deferred-knowledge],#app [data-ecu-deferred-memory]')).some(el=>Object.entries(el.dataset).some(([k,v])=>k.startsWith('ecuDeferred')&&v==='loading')));
+ await page.waitForFunction(()=>!Array.from(document.querySelectorAll('#app [data-ecu-deferred-cloud],#app [data-ecu-deferred-art],#app [data-ecu-deferred-floors],#app [data-ecu-deferred-mystery],#app [data-ecu-deferred-cases],#app [data-ecu-deferred-seats],#app [data-ecu-deferred-universe],#app [data-ecu-deferred-knowledge],#app [data-ecu-deferred-memory],#app [data-ecu-deferred-vault]')).some(el=>Object.entries(el.dataset).some(([k,v])=>k.startsWith('ecuDeferred')&&v==='loading')));
  const errors=await page.locator('#app').evaluate(el=>Array.from(el.querySelectorAll('*')).filter(n=>Object.entries(n.dataset||{}).some(([k,v])=>k.startsWith('ecuDeferred')&&v==='error')).length);
  assert.equal(errors,0,'Deferred feature failed to load');
 }
@@ -68,6 +68,10 @@ try{
    for(const route of selected){
     try{await goto(page,route);await audit(page,route,width,height);}catch(e){failures.push({label:route,width,height,issues:[e.message]});}
    }
+   await goto(page,'data');
+   await page.locator('#privateBackupRoot details > summary').click();
+   await page.locator('#privateBackupRoot input[type=file]').waitFor();
+   await audit(page,'private-backup-expanded',width,height);
    // Verify that map thumbnail paths are either generated derivatives or the approved same-character originals.
    await goto(page,'home');
    const portraitPaths=await page.locator('.em-npcs img').evaluateAll(nodes=>nodes.map(n=>({src:n.getAttribute('src'),fallback:n.dataset.portraitFull||''})));

@@ -48,7 +48,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261217-safe1';
+} from './renderers.js?v=20261217-safe2';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -363,7 +363,8 @@ const deferredLoaders={
  art:()=>import('./astral-art.js?v=20261217-astral5'),
  mystery:()=>import('./mystery-hub.js?v=20261217-mystery1'),
  cases:()=>import('./original-cases.js?v=20261217-astral82'),
- cloud:()=>import('./cloud-backup.js?v=20261217-cloud1')
+ cloud:()=>import('./cloud-backup.js?v=20261217-safe2'),
+ vault:()=>import('./astral-vault.js?v=20261217-astral7')
 };
 function deferredModule(key){
  if(!deferredModules.has(key)){
@@ -395,19 +396,21 @@ window.addEventListener('storage',event=>{
 function clearDevicePreview(){
  uiState.deviceBackupIncoming=null;uiState.deviceBackupPreview=null;uiState.deviceBackupRevision=null;
 }
-async function prepareDevicePreview(incoming){
+async function prepareDevicePreview(incoming,verifyAccount=()=>{}){
+ verifyAccount();
  if(backupExternalChange)throw Error('另一個分頁已修改資料，請先重新整理此頁再預覽備份。');
  const stamp=deviceStorageStamp(localStorage),local=await makeDeviceBackup(store,localStorage,listBooksStrict);
  if(backupExternalChange||stamp!==deviceStorageStamp(localStorage))throw Error('資料在讀取期間變更，請重新整理再試。');
- const summary=planDeviceMerge(local,incoming).summary;
+ verifyAccount();const summary=planDeviceMerge(local,incoming).summary;
  uiState.deviceBackupIncoming=incoming;uiState.deviceBackupPreview=summary;
- uiState.deviceBackupRevision={stamp,local:backupRevision(local),incoming:backupRevision(incoming)};
+ uiState.deviceBackupRevision={stamp,local:backupRevision(local),incoming:backupRevision(incoming),verifyAccount};
  render();
 }
 function mountDeferredFeatures(){
  const view=uiState.view;
  const cloud=$('cloudBackupRoot');
  deferredMount(cloud,'Cloud',()=>deferredModule('cloud'),(mod,root)=>mod.mountCloudBackup(root,{makeBackup:async includeBooks=>makeDeviceBackup(store,localStorage,includeBooks?listBooksStrict:async()=>[]),validateBackup:parseDeviceBackup,downloadFile:downloadJson,previewMerge:prepareDevicePreview}));
+ deferredMount($('privateBackupRoot'),'Vault',()=>deferredModule('vault'),(mod,root)=>mod.mountAssetVault(root));
  const art=document.querySelector('[data-astral-art]');
  deferredMount(art?.parentElement,'Art',()=>deferredModule('art'),mod=>mod.mountAstralArt());
  deferredMount($('astralElevator'),'Floors',()=>deferredModule('floors'),mod=>mod.mountAstralFloors());
@@ -455,7 +458,7 @@ function render() {
     toefl: () => examPanel('toefl'),
     review: () => '<section class="card review-links"><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderReview(store, uiState),
     analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
-    data: () => '<section class="card" id="cloudBackupRoot"></section><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
+    data: () => '<section class="card"><div class="eyebrow">ACCOUNT & BACKUP</div><h1>帳號與備份中心</h1><p>本機 JSON 保存學習文字與進度；私人 ZIP 保存支援的原始 PDF 與錄影；雲端為選用的手動快照。</p></section><section class="card" id="cloudBackupRoot"></section><div id="privateBackupRoot"></div><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
   };
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
@@ -877,7 +880,7 @@ document.addEventListener('click', async e => {
   if(d.act==='deviceHealth'){
     const el=$('deviceHealthResult');if(!el)return;el.textContent='檢查中…';const lines=[];
     const fmtBytes=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KiB';
-    lines.push('網站版本：V9.0 RC1 · 20261217-safe1');
+    lines.push('網站版本：V9.0 RC2 · 20261217-safe2');
     lines.push('主要學習資料：'+(store.isStorageOK?'正常':'異常'));const c=store.getCurriculum();lines.push('內建教材同步：'+(c.seedSyncVersion||'尚未遷移')+' · '+c.lessons.length+' 個單元');lines.push('舊教材衝突保留：'+Object.keys(c.seedRecovery||{}).length+' 個單元（完整備份可取回原內容）');
     try{const t=localStorage.getItem('ecu_last_full_backup_at_v1');const days=t&&Number.isFinite(Date.parse(t))?Math.floor((Date.now()-Date.parse(t))/86400000):null;lines.push('最近完整備份建立時間：'+(days!==null?new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+(days>=7?'（已超過 '+days+' 天，建議立即備份）':''):'尚無本機紀錄（建議立即匯出）'));let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=new TextEncoder().encode(k+(localStorage.getItem(k)||'')).length;}lines.push('本機文字資料（UTF-8 估計）：'+fmtBytes(bytes)+'；不含 IndexedDB 書籍與音訊');}catch{lines.push('無法讀取本機備份日期或文字資料容量');}
     try{const books=await listBooksStrict();lines.push('本機書庫：可讀取 '+books.length+' 本 / '+books.reduce((n,b)=>n+(b.chapters?.length||0),0)+' 章');const bad=books.filter(b=>!b.id||!b.chapters?.length||b.chapters.some(c=>typeof c.text!=='string')).length;lines.push('書籍結構異常：'+bad+' 本');}catch(err){lines.push('書庫讀取失敗：'+err.message);}
@@ -1465,6 +1468,7 @@ document.addEventListener('click', async e => {
         if(backupExternalChange||revision.stamp!==deviceStorageStamp(localStorage)||revision.local!==backupRevision(local)||revision.incoming!==backupRevision(incoming)){
           clearDevicePreview();render();showToast('備份或本機內容已變更，請重新預覽。');break;
         }
+        revision.verifyAccount?.();
         const plan=planDeviceMerge(local,incoming);
         await applyDeviceMerge(localStorage,plan,addBackupBooks);
         clearDevicePreview();

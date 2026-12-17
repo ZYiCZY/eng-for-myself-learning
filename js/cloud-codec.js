@@ -19,3 +19,11 @@ export function validateConfig(raw){
  if(!x||typeof x!=='object'||Array.isArray(x)||x.private_key||x.client_email||x.type==='service_account'||!['apiKey','projectId','appId','authDomain'].every(k=>typeof x[k]==='string'&&x[k].trim()))throw Error('請貼上 Firebase Web App 公開設定 JSON，不可使用 Service Account 私鑰。');
  return Object.fromEntries(['apiKey','projectId','appId','authDomain','storageBucket','messagingSenderId','measurementId','databaseURL'].filter(k=>typeof x[k]==='string').map(k=>[k,x[k]]));
 }
+
+// Bind remote verification to a project, authenticated identity and session generation.
+export function cloudScope(project,uid,epoch=0){
+ return typeof project==='string'&&project&&typeof uid==='string'&&uid?JSON.stringify([project,uid,epoch]):null;
+}
+export function assertCloudScope(expected,current){
+ if(!expected||expected!==current)throw Error('登入帳號或連線已變更，請重新核對雲端版本。');
+}

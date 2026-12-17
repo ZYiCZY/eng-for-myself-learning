@@ -1131,7 +1131,7 @@ export function renderData(store, uiState) {
       <section class="card">
         <h2>2. 分離匯出與備份還原</h2>
         <div class="callout">
-          <strong>裝置備份：</strong>教材、學習紀錄、RPG、劇情任務、每日旅程、新專項作答、閱讀工作室／英文輸出、小說筆記與自動位置及已解析的小說與書籤都會納入。原始 EPUB/PDF、私人錄影與錄音檔、離線字典及進行中的戰鬥不包含。原始 PDF 與支援的私人錄影請另至「知識宇宙 → 私人檔案保險庫」匯出 ZIP。JSON 與 ZIP 是不同的備份，不能互相取代。備份含私人內容，請勿公開上傳。
+          <strong>裝置備份：</strong>教材、學習紀錄、RPG、劇情任務、每日旅程、新專項作答、閱讀工作室／英文輸出、小說筆記與自動位置及已解析的小說與書籤都會納入。原始 EPUB/PDF、私人錄影與錄音檔、離線字典及進行中的戰鬥不包含。原始 PDF 與支援的私人錄影請使用本頁上方「私人檔案保險庫」匯出 ZIP（知識宇宙也保留同一入口）。JSON 與 ZIP 是不同的備份，不能互相取代。備份含私人內容，請勿公開上傳。
         </div>
         <div class="stack mt-sm">
           <div class="row">
