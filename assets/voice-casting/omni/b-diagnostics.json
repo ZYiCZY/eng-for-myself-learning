@@ -1,0 +1,9 @@
+{
+  "duration": 8.52,
+  "rmsDb": -19.6,
+  "peakDb": -6.0,
+  "activeFraction": 0.977,
+  "source": "chloe-omni-b.mp3",
+  "sha256": "16bde9ee7d174979a32b9575b4567165ec17544043b0b697a54d403ea9c1724f",
+  "note": "Signal level and decode only; does not prove intelligibility or device playback."
+}

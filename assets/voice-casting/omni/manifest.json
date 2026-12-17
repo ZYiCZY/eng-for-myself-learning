@@ -24,5 +24,43 @@
     "duration": 8.52,
     "sha256": "16bde9ee7d174979a32b9575b4567165ec17544043b0b697a54d403ea9c1724f",
     "url": "./assets/voice-casting/omni/chloe-omni-b.mp3"
+  },
+  {
+    "id": "chloe-omni-g",
+    "character": "Chloe",
+    "engine": "omni",
+    "label": "G · A 系自然清亮新版本",
+    "instruct": "female, young adult, moderate pitch, british accent",
+    "seed": 729,
+    "model": "k2-fsa/OmniVoice",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 8.52,
+    "audioMetrics": {
+      "duration": 8.52,
+      "rmsDb": -18.62,
+      "peakDb": -1.94,
+      "activeFraction": 0.965
+    },
+    "sha256": "e57781e965041baa8b07b478910727502212c4a40511e81b2075f00df77d7ec4",
+    "url": "./assets/voice-casting/omni/chloe-omni-g.mp3"
+  },
+  {
+    "id": "chloe-omni-b2",
+    "character": "Chloe",
+    "engine": "omni",
+    "label": "B2 · 原 B 聲線重新試音",
+    "instruct": "female, young adult, high pitch, british accent",
+    "seed": 829,
+    "model": "k2-fsa/OmniVoice",
+    "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+    "duration": 8.52,
+    "audioMetrics": {
+      "duration": 8.52,
+      "rmsDb": -11.76,
+      "peakDb": -1.33,
+      "activeFraction": 0.977
+    },
+    "sha256": "d6164b29b16deb063ba2521296752fcb82f74b50bb909cbd5540e7e87f2e93ee",
+    "url": "./assets/voice-casting/omni/chloe-omni-b2.mp3"
   }
 ]
