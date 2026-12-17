@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "text": "Oh, honestly, you're being ridiculous. Come and sit with me for a little while. I thought you might like to hear what happened this morning.",
+  "candidates": [
+    {
+      "id": "chloe-omni-a",
+      "character": "Chloe",
+      "engine": "omni",
+      "label": "A · 清亮自然",
+      "instruct": "female, young adult, moderate pitch, british accent",
+      "seed": 187
+    },
+    {
+      "id": "chloe-omni-b",
+      "character": "Chloe",
+      "engine": "omni",
+      "label": "B · 輕盈活潑",
+      "instruct": "female, young adult, high pitch, british accent",
+      "seed": 243
+    },
+    {
+      "id": "chloe-qwen-c",
+      "character": "Chloe",
+      "engine": "qwen",
+      "label": "C · 柔和靈動",
+      "instruct": "A naturally youthful 19-year-old British woman with a clear, light, melodic voice and natural southern English pronunciation. Friendly, playful, articulate, spontaneous and understated. Avoid a mature announcer tone, exaggerated sweetness, or a childlike voice.",
+      "seed": 389
+    },
+    {
+      "id": "chloe-qwen-d",
+      "character": "Chloe",
+      "engine": "qwen",
+      "label": "D · 學院氣質",
+      "instruct": "A young adult British woman around 20, warm bright conversational English, lightly refined contemporary southern English accent, relaxed and expressive, youthful rather than mature, subtle teasing humour, not breathy or theatrical.",
+      "seed": 419
+    }
+  ],
+  "accepted": [
+    "Harry",
+    "Adrian",
+    "Hermione",
+    "Percy",
+    "Annabeth",
+    "Cassian",
+    "Fred",
+    "Rowan",
+    "Vale",
+    "Moss"
+  ],
+  "retain": [
+    "Ron",
+    "Pansy",
+    "Eddie",
+    "Lucian",
+    "Freddy",
+    "Clarisse"
+  ],
+  "recast": [
+    "Chloe",
+    "Draco",
+    "Luke",
+    "George",
+    "Theodore",
+    "Susie",
+    "Jason",
+    "Riven"
+  ],
+  "excluded": [
+    "Ginny",
+    "Thalia"
+  ]
+}

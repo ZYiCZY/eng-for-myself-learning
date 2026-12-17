@@ -76,6 +76,9 @@ RC5.4.1：Part 5 新增 36 道原創變形題（9 個文法觀念），原 24 �
 
 手機 Threads Library 入口修正：桌面第一排獨立書本圖示、完整可讀名稱；一般 Threads 社群內增加串文閱讀快捷入口，閱讀頁可返回手機桌面或 Threads 社群。原有圖書館及閱讀資料保留；新增跨瀏覽器路由回歸測試，待驗收。
 
+### 免費多模型聲線選角試驗
+- [Voice Casting Studio 2.0](https://zyiczy.github.io/eng-for-myself-learning/voice-casting.html)：Chloe 四組候選，OmniVoice / Qwen3-TTS；採公開 repo 標準 CPU GitHub Actions，不呼叫付費 API。只有驗證成功的 MP3 才發布，既有聲線完全不變。生成、部署及聽感尚待驗證。
+
 ## 後續路線
 
 - RC5：持續全站相容性、可操作性、資料安全及效能驗收。
