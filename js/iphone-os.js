@@ -290,6 +290,7 @@ function appTopBar(title, subtitle = '', extra = '', back = '') {
 }
 
 const iconPaths={
+ threadlibrary:'<path d="M16 8c-4-3-8-3-13-2v19c5-1 9-1 13 2 4-3 8-3 13-2V6c-5-1-9-1-13 2zm0 0v19M6 11h6m-6 5h6m8-5h6m-6 5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
  settings:'<path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="16" cy="16" r="3" fill="currentColor"/>',
  notifications:'<path d="M7 22h18l-3-4v-6a6 6 0 0 0-12 0v6zM13 25a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
  photos:'<g opacity=".88"><ellipse cx="16" cy="9" rx="4" ry="8" fill="#f6cb46"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#ef6c48" transform="rotate(45 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#ed6699" transform="rotate(90 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#a976d0" transform="rotate(135 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#6d91df" transform="rotate(180 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#62b7c9" transform="rotate(225 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#71bd70" transform="rotate(270 16 16)"/><ellipse cx="16" cy="9" rx="4" ry="8" fill="#a3ce58" transform="rotate(315 16 16)"/></g>',
@@ -308,12 +309,12 @@ function renderPhonePhoto(p,avatar,cls='ip-ig-photo'){return '<div class="ip-pic
 function renderHomeScreen(ctx) {
   const { s, unreadMsg, unreadMail, activeTrack } = ctx;
   const apps = [
+    { id: 'threads', label: 'Threads', glyph: '', cls: 'threads', badge: 0 },
+    { id: 'threadlibrary', label: 'Threads Library', glyph: '', cls: 'threadlibrary', badge: 0 },
     {id:'settings',label:'設定',glyph:'⚙',cls:'settings',badge:0},
     {id:'notifications',label:'通知',glyph:'♧',cls:'notifications',badge:ctx.noticeCount},
     {id:'photos',label:'照片',glyph:'✿',cls:'photos',badge:0},
     { id: 'ig', label: 'Instagram', glyph: '', cls: 'ig', badge: 0 },
-    { id: 'threads', label: 'Threads', glyph: '', cls: 'threads', badge: 0 },
-    { id: 'threadlibrary', label: 'Threads Library', glyph: '▤', cls: 'maps', badge: 0 },
     { id: 'x', label: 'X', glyph: '', cls: 'x', badge: 0 },
     { id: 'netflix', label: 'Netflix', glyph: 'N', cls: 'netflix', badge: 0 },
     { id: 'youtube', label: 'YouTube', glyph: '▶', cls: 'yt', badge: 0 },
@@ -336,7 +337,7 @@ function renderHomeScreen(ctx) {
     <div class="ip-app-grid">
       ${apps.filter(a=>!['phone','messages','ig','music'].includes(a.id)).map(a => {
         const attr = a.id === 'threadlibrary' ? 'data-entry="threads"' : a.id === 'calendar' ? 'data-island-mode="calendar"' : a.id === 'homes' ? 'data-island-mode="homes"' : `data-phone-app="${a.id}"`;
-        return `<button type="button" class="ip-app-tile" ${attr}>
+        return `<button type="button" class="ip-app-tile" ${attr} aria-label="${esc(a.label)}"${a.id==='threadlibrary'?' data-thread-library-launcher="1"':''}>
           <span class="ip-app-icon ip-ic-${a.cls}">${appGlyph(a.cls,a.glyph)}${a.badge ? `<span class="ip-badge">${a.badge}</span>` : ''}</span>
           <span class="ip-app-label">${esc(a.label)}</span>
         </button>`;
@@ -446,7 +447,7 @@ function renderThreadsX(ctx) {
   const tab = ui.phoneApp === 'x' ? 'x' : 'threads';
   const posts = [...s.phoneSocial.micro.filter(p=>p.platform===tab).slice().reverse(),...THREADS_POSTS.filter(p => p.platform === tab)];
   return `<div class="ip-micro-mast"><button data-phone-home="1" aria-label="返回桌面">‹</button><span class="ip-micro-logo">${appGlyph(tab,'')}</span><small>${tab==='threads'?'Threads':'X'}</small></div><div class="ip-social-head"><span>${tab==='threads'?'For you · 日常':'Following · 正在追蹤'}</span><small>English Island</small></div>
-    <div class="ip-body"><div class="ip-free-compose ip-micro-compose"><textarea class="field" maxlength="${tab==='x'?280:500}" placeholder="${tab==='x'?'What’s happening?':'Start a thread…'}" aria-label="發文"></textarea><button data-island-action="social-text-post" data-island-value="${tab}">發佈</button></div>
+    <div class="ip-body">${tab==='threads'?'<button type="button" class="ip-thread-library-link" data-entry="threads"><strong>Threads Library</strong><small>串文閱讀 · 收藏與私人書架 →</small></button>':''}<div class="ip-free-compose ip-micro-compose"><textarea class="field" maxlength="${tab==='x'?280:500}" placeholder="${tab==='x'?'What’s happening?':'Start a thread…'}" aria-label="發文"></textarea><button data-island-action="social-text-post" data-island-value="${tab}">發佈</button></div>
       ${posts.map(p => {
         const prof = IG_PROFILES[p.author] || { handle: p.author==='Chloe'?'chloe.windsor':p.author.toLowerCase() };
         const liked = Boolean(s.threadLikes?.[p.id]);

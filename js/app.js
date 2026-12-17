@@ -3,7 +3,7 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261217-rc5.4b';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261217-thread-library';
 import {mountMapHome} from './island-map-home.js?v=20261217-rc5.4b';
 import {bindMusic} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
@@ -433,7 +433,7 @@ function render() {
   renderNav();
 
   const viewMap = {
-    threads: () => '<div id="knowledgeRoot"></div>',
+    threads: () => '<section class="card"><div class="row"><button type="button" class="btn" data-phone-home="1">← 返回手機桌面</button><button type="button" class="btn" data-phone-app="threads">返回 Threads 社群</button></div></section><div id="knowledgeRoot"></div>',
     research: () => '<div id="knowledgeRoot"></div>',
     unknown: () => '<div id="knowledgeRoot"></div>',
     universe: () => '<div id="universeRoot"></div>',

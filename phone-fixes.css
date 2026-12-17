@@ -40,3 +40,8 @@
 .mystery-order p{margin:4px 0}
 .mystery-dialogue{padding:12px 0;border-bottom:1px solid var(--line)}
 .mystery-dialogue p{margin:10px 0;padding:12px;background:var(--surface-alt);border-radius:12px}
+
+/* Threads Library: stable, recognisable phone entry on every screen width. */
+#app .ip-ic-threadlibrary{background:linear-gradient(145deg,#35695e,#173d35);color:#f8e8be}
+#app .ip-app-tile[data-thread-library-launcher] .ip-app-label{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;overflow-wrap:normal;text-align:center}
+#app .ip-thread-library-link{display:flex;flex-direction:column;gap:4px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:12px;margin:0 0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-alt);color:var(--ink);text-align:left;white-space:normal;overflow-wrap:anywhere}
