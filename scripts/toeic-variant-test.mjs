@@ -49,3 +49,16 @@ const readingSession=makePractice('part7',{},{});readingSession.questionStarted=
 assert.equal(gradePractice(readingSession,readingSession.items[0].answer,t+22000).seconds,22);
 assert.equal(readingSession.target,readingSession.items.length*80);
 console.log('Part 7 triple passage coverage and timing statistics: PASS');
+
+import {IELTS_READING,IELTS_LISTEN} from '../js/exam-packs.js';
+import {classifyListeningAnswer} from '../js/skill-lab.js';
+assert.equal(IELTS_READING.length,11);assert.equal(IELTS_LISTEN.length,10);
+for(const q of IELTS_READING){assert(q.paraphrase);for(const [i,v] of q.evidence)assert(q.docs[i][1].includes(v),q.id);}
+for(const q of IELTS_LISTEN){assert(q.transcript.includes(q.evidence),q.id);assert(q.paraphrase&&q.accept.length);}
+assert.equal(classifyListeningAnswer(IELTS_LISTEN[8],'Benett',false),'spelling-word-review');
+assert.equal(classifyListeningAnswer(IELTS_LISTEN[6],'58',false),'number-time-review');
+assert.equal(classifyListeningAnswer(IELTS_LISTEN[5],'the reception',false),'word-limit-review');
+const listeningSession=makePractice('ieltsListening',{},{});listeningSession.questionStarted=t;
+const listeningRecord=gradePractice(listeningSession,listeningSession.items[0].expected,t+10000);
+assert(listeningRecord.correct);assert.equal(listeningRecord.reviewCategory,'correct');assert.equal(listeningRecord.seconds,10);
+console.log('IELTS evidence, listening answer categories and timing: PASS');
