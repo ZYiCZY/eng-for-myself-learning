@@ -15,10 +15,10 @@ const session=makePractice('part5',{},{});session.questionStarted=t;const first=
 console.log('TOEIC variant bank, stable IDs, 1/3/7-day transfer, distinct questions, hints, resets and timing: PASS');
 
 
-import {READING_SETS,readingReviewPlan,renderSkillLab} from '../js/skill-lab.js';
+import {READING_SETS,readingReviewPlan,renderSkillLab,readingStats} from '../js/skill-lab.js';
 const readingItems=READING_SETS.flatMap(s=>s.items);
-assert.equal(readingItems.length,27);
-assert.equal(new Set(readingItems.map(q=>q.id)).size,27);
+assert.equal(readingItems.length,31);
+assert.equal(new Set(readingItems.map(q=>q.id)).size,31);
 for(const set of READING_SETS)for(const q of set.items){
  assert(q.family&&q.paraphrase&&q.evidence.length);
  assert.equal(q.distractors.length,q.options.length);
@@ -37,3 +37,15 @@ assert.equal(readingReviewPlan(readingRows,t+13*DAY).get('update').stage,0);
 console.log('Part 7 evidence and cross-passage review assertions passed');
 
 for(const family of ['update','detail','quantity','time'])assert(READING_SETS.filter(s=>s.items.some(q=>q.family===family)).length>=4,family+' needs four independent passages');
+
+const stats=readingStats([{...rd('a','p7-01',true,0),seconds:40},{...rd('b','p7-13',false,1),seconds:60},rd('c','p7-07',true,2),{...rd('d','p7-30',true,2),seconds:20}]);
+assert.equal(stats.find(x=>x.id==='update').count,3);
+assert.equal(stats.find(x=>x.id==='update').correct,2);
+assert.equal(stats.find(x=>x.id==='update').average,50);
+assert.equal(stats.find(x=>x.id==='update').timed,2);
+assert.equal(stats.find(x=>x.id==='quantity').average,null);
+assert.equal(READING_SETS.filter(s=>s.docs.length===3).length,3);
+const readingSession=makePractice('part7',{},{});readingSession.questionStarted=t;
+assert.equal(gradePractice(readingSession,readingSession.items[0].answer,t+22000).seconds,22);
+assert.equal(readingSession.target,readingSession.items.length*80);
+console.log('Part 7 triple passage coverage and timing statistics: PASS');
