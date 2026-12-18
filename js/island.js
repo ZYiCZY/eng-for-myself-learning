@@ -1254,6 +1254,10 @@ function renderPublicSceneStage(p,s,here){
   +castOverlay+'</div><div class="public-scene-info"><strong>'+e(p.en)+'</strong><p>'+e(sc.vibe)+'</p><div class="row">'+shortcuts+'</div></div></div>';
 }
 
+function culturalPanel(place){
+ const cinema=place==='cinema',market=place==='market';
+ return '<section class="card mt-sm"><div class="eyebrow">CULTURAL DISTRICT</div><h3>'+(cinema?'Picture House · 私人放映室':market?'Vinyl & Records · 唱片角落':'Windsor House · 私人影音室')+'</h3><p>'+(cinema?'播放官方影片或預告片，不會自動增加學習紀錄或票根。':market?'收藏專輯或播放私人音樂，不扣除島嶼貨幣。':'在家聽歌、廣播或觀看影片。')+'</p><details><summary>'+(cinema?'開啟 YouTube 放映機':'開啟唱片與電臺')+'</summary><div data-pocket-media="'+(cinema?'youtube':'apple')+'" class="stack"></div></details>'+(market||cinema?'':'<details><summary>開啟家庭放映機</summary><div data-pocket-media="youtube" class="stack"></div></details>')+'</section>';
+}
 export function renderIsland(store,ui={},log=studioLog()){
  const s=islandState(log),p=LOCS.find(x=>x.id===s.place),mode=ui.islandMode||'map',messages=deliveredMessages(s),unread=messages.filter(([key])=>!s.read[key]).length,here=Object.keys(P).filter(n=>npcLocation(n,s)===s.place),due=store.getDueWords().length;
  const timePanel=ui.islandClock?renderClockPanel(s,ui):'';
@@ -1293,5 +1297,6 @@ export function renderIsland(store,ui={},log=studioLog()){
  if(p.id==='library')actions=renderPublicSceneStage(p,s,here);
  if(p.id==='market')actions=renderPublicSceneStage(p,s,here)+'<div class="island-shop mt-sm">'+SHOP.map(([id,zh,en,cost,icon,category,zone])=>'<article><img class="room-decor-thumb" src="'+furnImg(id)+'" alt="'+e(zh)+'" width="320" height="320" loading="lazy" decoding="async"><strong>'+e(en)+'</strong>'+translation(zh+' · '+zone,s.lang)+'<p>£'+cost+'</p>'+b('data-island-action="buy" data-island-value="'+id+'" '+(s.items.includes(id)||s.cash<cost?'disabled':''),s.items.includes(id)?'已擁有 ✓':s.cash<cost?'金額不足':'購買擺入房間')+'</article>').join('')+'</div>';
  if(p.id==='beach')actions=renderPublicSceneStage(p,s,here);
+ if(['home','market','cinema'].includes(p.id))actions+=culturalPanel(p.id);
  return head+'<section class="card island-location-scene"><div class="eyebrow">'+e(p.en)+'</div><h2>'+e(p.name)+'</h2><p>'+e(p.desc)+'</p>'+actions+'</section>'+renderDailyEpisode(s)+work(s)+'<section class="card" id="island-here-talk"><h2>此刻在場景裡的朋友</h2>'+(here.length?here.map(n=>'<div data-scene-person="'+e(n)+'">'+conversation(eventAt(s,n),s,'meet')+memorySlot(n,p.host?'residence':p.id==='cafe'?'cafe':p.id==='home'?'home':p.id==='library'?'library':'island')+'</div>').join(''):'<p>這裡暫時沒有朋友，換個時間或去別的場景看看吧。</p>')+'</section><details class="card"><summary>朋友今日行程</summary>'+Object.keys(P).map(n=>'<div class="island-schedule">'+npc(n,s)+'<small>'+e(LOCS.find(p=>p.id===npcLocation(n,s))?.name||'私人時間／休息')+'</small></div>').join('')+'</details><section class="card"><h2>直接學習（不用完成生活任務）</h2><div class="row">'+[['toeic','TOEIC'],['ielts','IELTS'],['toefl','TOEFL'],['vocab','單字'],['grammar','文法'],['data','備份']].map(([id,t])=>b('data-entry="'+id+'"',t)).join('')+'</div></section>';
 }

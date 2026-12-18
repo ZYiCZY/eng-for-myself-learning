@@ -167,3 +167,6 @@ python -m http.server 8765
 
 ### RC5.6.5-D · Local persistence & radio
 上一輪四組 Actions 通過。私人音訊 IndexedDB 保存及重載、刪除，儲存失敗時標示暫存；手機加入官方電臺／Podcast 探索連結及自訂 HTTPS 音訊播放器。未串接電臺目錄 API、RSS 或雲端同步，實際串流與瀏覽器儲存待驗證。
+
+### RC5.6.5-E · Cultural District
+現有電影院、市集唱片角落、Windsor House 加入共用影音入口，不更換場景美術、不虛構購買或觀看紀錄。尚非獨立唱片店或可操作黑膠；實際播放、完整互斥與備份仍待驗證。
