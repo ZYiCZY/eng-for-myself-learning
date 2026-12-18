@@ -54,6 +54,203 @@ q("p7-10","How much did the recipient pay for conference registration?",["£15",
 q("p7-11","What has changed since the event webpage was published?",["The workshop fee","The conference date","The registration price","The programme format"],3,"printed programme → digital edition；格式改變。","同義改寫"),
 q("p7-12","What should the recipient bring to Hall C?",["A printed programme","A receipt","A laptop","An application form"],2,"第三篇確認工作坊並要求帶 laptop。","細節定位")
 ]};
+
+const READING_TRANSFER_SETS=[
+  {
+    "title": "The Changed Collection Point",
+    "docs": [
+      [
+        "Order confirmation",
+        "Your order will be ready for collection at the Riverside branch from 9 a.m. on Friday. Bring your confirmation email and photo ID."
+      ],
+      [
+        "Customer notice",
+        "The Riverside branch is temporarily closed. Friday collections will take place at the Market Street branch instead. Collection hours and identification requirements remain unchanged."
+      ]
+    ],
+    "items": [
+      {
+        "id": "p7-13",
+        "stem": "Where should customers collect their orders?",
+        "options": [
+          "Riverside branch",
+          "Market Street branch",
+          "At home",
+          "Head office"
+        ],
+        "answer": 1,
+        "skill": "跨篇定位",
+        "why": "正確：新地點",
+        "paraphrase": "take place at = happen at",
+        "evidence": [
+          [
+            1,
+            "Friday collections will take place at the Market Street branch instead."
+          ]
+        ],
+        "distractors": [
+          "原地點已取消",
+          "正確：新地點",
+          "未提及宅配",
+          "未提及總部"
+        ]
+      },
+      {
+        "id": "p7-14",
+        "stem": "What must customers present?",
+        "options": [
+          "A receipt only",
+          "A membership card",
+          "A confirmation email and photo ID",
+          "A new order form"
+        ],
+        "answer": 2,
+        "skill": "跨篇定位",
+        "why": "正確：原要求不變",
+        "paraphrase": "remain unchanged = stay the same",
+        "evidence": [
+          [
+            0,
+            "Bring your confirmation email and photo ID."
+          ],
+          [
+            1,
+            "Collection hours and identification requirements remain unchanged."
+          ]
+        ],
+        "distractors": [
+          "未要求只帶收據",
+          "未提及會員卡",
+          "正確：原要求不變",
+          "無須重新訂購"
+        ]
+      },
+      {
+        "id": "p7-15",
+        "stem": "What is the earliest collection time?",
+        "options": [
+          "8 a.m.",
+          "9 a.m.",
+          "Noon",
+          "5 p.m."
+        ],
+        "answer": 1,
+        "skill": "跨篇時間",
+        "why": "正確：時間未變",
+        "paraphrase": "from 9 a.m. = starting at 9 a.m.",
+        "evidence": [
+          [
+            0,
+            "Your order will be ready for collection at the Riverside branch from 9 a.m. on Friday."
+          ],
+          [
+            1,
+            "Collection hours and identification requirements remain unchanged."
+          ]
+        ],
+        "distractors": [
+          "早於開放時間",
+          "正確：時間未變",
+          "不是最早時間",
+          "不是最早時間"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Workshop Waiting List",
+    "docs": [
+      [
+        "Event listing",
+        "The photography workshop costs £35, including equipment hire. Applications close on 10 March. Participants must be at least 18 years old."
+      ],
+      [
+        "Email from organiser",
+        "Thank you for applying on 8 March. The workshop is currently full, but your name has been added to the waiting list. If a place becomes available, we will contact you. Do not pay until you receive a confirmed place."
+      ]
+    ],
+    "items": [
+      {
+        "id": "p7-16",
+        "stem": "What is the applicant's current status?",
+        "options": [
+          "Confirmed",
+          "On a waiting list",
+          "Rejected for late application",
+          "Already paid"
+        ],
+        "answer": 1,
+        "skill": "同義改寫",
+        "why": "正確：候補",
+        "paraphrase": "a place becomes available = a seat opens up",
+        "evidence": [
+          [
+            1,
+            "The workshop is currently full, but your name has been added to the waiting list."
+          ]
+        ],
+        "distractors": [
+          "尚未確認",
+          "正確：候補",
+          "8 March 未逾期",
+          "尚不應付款"
+        ]
+      },
+      {
+        "id": "p7-17",
+        "stem": "When should the applicant pay?",
+        "options": [
+          "Immediately",
+          "On 10 March",
+          "After receiving confirmation",
+          "After the workshop"
+        ],
+        "answer": 2,
+        "skill": "細節定位",
+        "why": "正確：確認後付款",
+        "paraphrase": "until = before that point, not yet",
+        "evidence": [
+          [
+            1,
+            "Do not pay until you receive a confirmed place."
+          ]
+        ],
+        "distractors": [
+          "與指示相反",
+          "報名截止非付款日",
+          "正確：確認後付款",
+          "未說課後付款"
+        ]
+      },
+      {
+        "id": "p7-18",
+        "stem": "What does the fee cover?",
+        "options": [
+          "Travel",
+          "Equipment hire",
+          "Lunch",
+          "Accommodation"
+        ],
+        "answer": 1,
+        "skill": "細節定位",
+        "why": "正確：器材租借",
+        "paraphrase": "including = with ... included",
+        "evidence": [
+          [
+            0,
+            "The photography workshop costs £35, including equipment hire."
+          ]
+        ],
+        "distractors": [
+          "未包含交通",
+          "正確：器材租借",
+          "未提午餐",
+          "未提住宿"
+        ]
+      }
+    ]
+  }
+];
 export const LISTEN=[
 {title:'The delayed train',transcript:'Attention, passengers travelling to London. The 9:20 service has been delayed by twenty minutes. Please remain on platform four. Passengers with connecting trains should speak to a member of staff.',items:[
 q('ls-01','When is the train now expected to depart?',['9:00','9:20','9:40','10:20'],2,'9:20 延遲二十分鐘，預計 9:40。','時間'),
@@ -130,7 +327,7 @@ export function makePractice(mode,store,history=practiceHistory()){
  if(mode==='part7'){
  const score=set=>Math.min(...set.items.map(x=>rank(x.id)));
  const dueCount=set=>set.items.filter(x=>rank(x.id)===0).length;
- items=shuffle([p7a,p7b,p7c,p7d]).sort((a,b)=>score(a)-score(b)||dueCount(b)-dueCount(a)).slice(0,2).flatMap(set=>attach(set,'reading'));target=480;
+ items=shuffle([p7a,p7b,p7c,p7d,...READING_TRANSFER_SETS]).sort((a,b)=>score(a)-score(b)||dueCount(b)-dueCount(a)).slice(0,2).flatMap(set=>attach(set,'reading'));target=480;
  }
  if(mode==='listening'){items=LISTEN.flatMap(s=>attach(s,'listening'));target=0;}
  if(mode==='dictation')items=prioritise(DICTATION.map(([id,expected])=>({id,expected,kind:'dictation',skill:'聽寫'}))).slice(0,5);
@@ -147,6 +344,7 @@ export function gradePractice(s,input,now=Date.now()){
  s.result={...result,input,hint:s.hint};
  const record={id:s.sessionId+'-'+s.index,questionId:q.id,mode:s.mode,skill:q.skill,correct:result.correct,hint:s.hint,plays:s.plays,at:new Date(now).toISOString()};
  if(s.mode==='part5'){record.family=familyFor(q.id);if(Number.isFinite(s.questionStarted))record.seconds=Math.max(0,Math.round((now-s.questionStarted)/1000));}
+ if(s.mode==='part7'&&Number.isFinite(s.questionStarted))record.seconds=Math.max(0,Math.round((now-s.questionStarted)/1000));
  if(result.accuracy!==undefined)record.accuracy=result.accuracy;
  s.results.push(record);return record;
 }
@@ -168,7 +366,7 @@ export function renderSkillLab(view,s,store){
  const total=s.results.length,correct=s.results.filter(x=>x.correct).length,unassisted=s.results.filter(x=>x.correct&&!x.hint).length;
  const scripts=[...new Map(s.items.filter(x=>x.transcript).map(x=>[x.group,x.transcript]))];
  const errors=s.results.filter(x=>!x.correct);
- const times=s.results.filter(x=>Number.isFinite(x.seconds));const speed=s.mode==='part5'&&times.length?'<p class="small muted">已答題目平均用時 '+Math.round(times.reduce((n,x)=>n+x.seconds,0)/times.length)+' 秒（含作答前停留、不含答案解析）</p>':'';
+ const times=s.results.filter(x=>Number.isFinite(x.seconds));const speed=['part5','part7'].includes(s.mode)&&times.length?'<p class="small muted">已答題目平均用時 '+Math.round(times.reduce((n,x)=>n+x.seconds,0)/times.length)+' 秒（含作答前停留、不含答案解析）</p>':'';
  return hero+'<section class="card"><div class="eyebrow">MISSION COMPLETE</div><h2>本輪挑戰完成</h2><div class="skill-results"><div><small>正確</small><strong>'+correct+'/'+total+'</strong></div><div><small>無提示正確</small><strong>'+unassisted+'/'+total+'</strong></div><div><small>經過時間</small><strong>'+Math.round((s.finishedAt-s.started)/1000)+' 秒</strong></div></div>'+ (s.mode==='dictation'?'<p>平均字詞準確率：'+Math.round(s.results.reduce((n,x)=>n+(x.accuracy||0),0)/Math.max(1,total))+'%</p>':'') +speed+'<h3>本輪需加強</h3><p>'+esc(errors.length?errors.map(x=>x.skill).join('、'):'本輪沒有錯題')+'</p>'+scripts.map(([t,v])=>'<details class="skill-document"><summary>'+esc(t)+' · 逐字稿</summary><p>'+esc(v)+'</p></details>').join('')+'<div class="row mt-md"><button class="btn primary" data-skill-start="'+s.mode+'">再挑戰</button><button class="btn" data-skill-exit>返回大廳</button></div></section>';
  }
  const q=s.items[s.index],r=s.result, isText=['recall','dictation','fill','text'].includes(q.kind);
@@ -177,8 +375,9 @@ export function renderSkillLab(view,s,store){
  const prompt=q.kind==='recall'?'<div class="skill-clue"><span class="tag">'+esc(q.pos||'Vocabulary')+'</span><h3>'+esc(q.en)+'</h3><p>'+esc(q.zh)+'</p>'+(s.hint?'<p>提示：'+esc(q.expected[0])+' 開頭，'+q.expected.length+' 個字元。</p>':'')+'</div>':q.kind==='dictation'?'<h3>請輸入聽到的完整句子。</h3>':'<h3>'+esc(q.stem)+'</h3>';
  const controls=isText?'<label for="skillInput" class="small">你的英文答案</label><textarea id="skillInput" class="field" rows="'+(q.kind==='dictation'?3:2)+'" autocomplete="off" autocapitalize="off" spellcheck="false" '+(r?'disabled':'')+' placeholder="Type in English...">'+esc(r?.input??s.draft??'')+'</textarea>'+(!r?'<div class="row mt-sm">'+(q.kind==='recall'&&!s.hint?'<button class="btn" data-skill-hint>召喚提示</button>':'')+'<button class="btn primary" data-skill-submit>確認答案</button></div>':''):
  '<div class="stack">'+q.options.map((o,i)=>'<button class="btn skill-option '+(r&&i===q.answer?'skill-correct':r&&i===r.input?'skill-wrong':'')+'" data-skill-choice="'+i+'" '+(r?'disabled':'')+'>'+(r&&i===q.answer?'✓ ':r&&i===r.input?'✕ ':'')+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')+'</div>';
+ const readingEvidence=r&&s.mode==='part7'&&q.evidence?'<section class="skill-document"><h3>Evidence Locator · 原文證據</h3>'+q.evidence.map(([i,quote])=>'<p><strong>'+esc(q.docs[i][0])+'</strong> · '+esc(quote)+'</p>').join('')+'<h3>Paraphrase · 同義改寫</h3><p>'+esc(q.paraphrase)+'</p><h3>Distractor Analysis · 選項辨析</h3>'+q.distractors.map((reason,i)=>'<p>'+String.fromCharCode(65+i)+'. '+esc(reason)+'</p>').join('')+'</section>':'';
  const feedback=r?'<div class="callout '+(r.correct?'ok':'bad')+' mt-md"><strong>'+(r.correct?'✓ 答對了':'✕ 需要再練習')+'</strong>'+(q.kind==='dictation'?'<p>'+esc(q.expected)+'</p><p>字詞準確率 '+r.accuracy+'%（忽略大小寫及標點）</p><div class="dictation-diff">'+r.changes.map(c=>'<span class="diff-'+c.kind+'">'+esc(c.kind==='match'?c.expected:c.kind==='missing'?'漏：'+c.expected:c.kind==='extra'?'多：'+c.actual:c.actual+' → '+c.expected)+'</span>').join('')+'</div>':q.kind==='recall'?'<p>答案：<strong>'+esc(q.expected)+'</strong></p><p>熟練度自評（可不評）：</p><div class="row">'+['不熟','認得','熟悉','會使用'].map((x,i)=>'<button type="button" class="btn sm '+(s.rated===i?'selected':'')+'" data-skill-rate="'+i+'" '+(s.rated!==null&&s.rated!==undefined?'disabled':'')+'>'+x+'</button>').join('')+'</div>':['fill','text'].includes(q.kind)?'<p>參考答案：<strong>'+esc(q.expected)+'</strong></p><p class="small muted">固定答案比對；合理但未收錄的表達可能不被接受。</p>':'<p>'+esc(q.why)+'</p>')+'</div><button class="btn primary mt-sm" data-skill-next>下一題 →</button>':'';
- return hero+'<section class="card"><div class="row between"><div><div class="eyebrow">'+esc(MODES[s.mode][0])+'</div><h2>第 '+(s.index+1)+' / '+s.items.length+' 題</h2></div><button type="button" class="btn sm" data-skill-exit>結束本輪</button></div><div class="journey-bar"><span style="width:'+Math.round(s.index/s.items.length*100)+'%"></span></div>'+(s.target?'<p class="small muted">建議時間 '+Math.round(s.target/60)+' 分鐘 · 已用 <span id="skillElapsed">'+Math.floor((Date.now()-s.started)/1000)+'</span> 秒（不強制交卷）</p>':'')+docs+sound+prompt+controls+feedback+'</section>';
+ return hero+'<section class="card"><div class="row between"><div><div class="eyebrow">'+esc(MODES[s.mode][0])+'</div><h2>第 '+(s.index+1)+' / '+s.items.length+' 題</h2></div><button type="button" class="btn sm" data-skill-exit>結束本輪</button></div><div class="journey-bar"><span style="width:'+Math.round(s.index/s.items.length*100)+'%"></span></div>'+(s.target?'<p class="small muted">建議時間 '+Math.round(s.target/60)+' 分鐘 · 已用 <span id="skillElapsed">'+Math.floor((Date.now()-s.started)/1000)+'</span> 秒（不強制交卷）</p>':'')+docs+sound+prompt+controls+readingEvidence+feedback+'</section>';
 }
 
 // Two-column matching. Incorrect pairs remain available to retry.
