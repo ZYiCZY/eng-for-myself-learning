@@ -46,10 +46,12 @@ export function mountPocketMedia(root,kind){
  function play(raw){const m=mediaLink(raw,kind);if(!m){status.textContent='請貼上有效官方 HTTPS 網址。';return}claimAudio('embed');pauseMusic();document.querySelectorAll('[data-pocket-media] audio').forEach(a=>a.pause());document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());input.value=m.url;player.replaceChildren();const frame=el('iframe');frame.title=kind==='youtube'?'YouTube 官方播放器':'Apple Music 官方播放器';frame.src=m.src;frame.style.cssText='width:100%;border:0;display:block;'+(kind==='youtube'?'aspect-ratio:16/9;min-height:200px':'height:450px');frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';const a=el('a','在官方服務開啟');a.href=m.url;a.target='_blank';a.rel='noopener noreferrer';player.append(frame,a);status.textContent='官方播放器載入中…';let loaded=false;frame.addEventListener('load',()=>{loaded=true;status.textContent='官方播放器已建立，播放依服務授權及網路而定。';});setTimeout(()=>{if(!loaded&&frame.isConnected)status.textContent='播放器載入較久或被瀏覽器阻擋，請檢查網路，或點「在官方服務開啟」用官方網站播放。';},12000);}
  function save(v){try{localStorage.setItem(key,JSON.stringify(v));draw();status.textContent='私人收藏已更新。'}catch{status.textContent='收藏未能保存。'}}
  function draw(){list.replaceChildren();for(const x of load().filter(x=>x.kind===kind)){const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere';const title=el('span',x.title||x.url);title.style.width='100%';row.append(title,btn('播放',()=>{name.value=x.title||'';play(x.url)}),btn('重新命名',()=>{name.value=x.title||'';input.value=x.url;name.focus();status.textContent='修改名稱後按收藏網址即可更新。'}),btn('移除',()=>save(load().filter(y=>y.url!==x.url||y.kind!==kind))));list.append(row)}}
- root.append(el('p',kind==='youtube'?'怎麼用（免費）：1) 在 YouTube 找到影片或播放清單，按「分享」複製連結；2) 貼到下面欄位，按「載入播放器」就能在這裡看；3) 想用自己的帳號（Premium、播放清單），在播放器裡點登入即可，網站不用付錢。':'怎麼用（免費）：1) 在 Apple Music 找到歌曲/專輯，按「分享」複製連結；2) 貼到下面欄位，按「載入播放器」；3) 沒訂閱只能試聽約 30 秒，有訂閱並在播放器裡登入就能完整播放。這是蘋果的規定，網站不用另外付錢。'),search,searchLink,el('p','搜尋會開啟官方網站；複製分享網址回來即可站內播放。'),input,name,btn('載入播放器',()=>play(input.value)),btn('收藏網址',()=>{const m=mediaLink(input.value,kind);if(!m){status.textContent='請先輸入有效網址。';return}const v=load();if(!v.some(x=>x.url===m.url&&x.kind===kind)){if(v.length>=200){status.textContent='收藏已達上限。';return}v.push({url:m.url,kind,title:name.value.trim().slice(0,120)});}else{const x=v.find(x=>x.url===m.url&&x.kind===kind);x.title=name.value.trim().slice(0,120);}save(v)}),btn('關閉播放器',()=>{player.replaceChildren();status.textContent='播放器已關閉。'}),status,player,el('h4','私人收藏'),list,btn('匯出影音收藏',()=>{const blob=new Blob([JSON.stringify({type:'ecu-media-favourites',version:1,items:load()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='ecu-media-favourites.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}),btn('匯入影音收藏',()=>{const file=el('input');file.type='file';file.accept='.json,application/json';file.onchange=async()=>{try{const selected=file.files[0];if(!selected||selected.size>1024*1024)throw Error();const data=JSON.parse(await selected.text());if(data.type!=='ecu-media-favourites'||data.version!==1)throw Error();save(mergeMedia(load(),data.items));}catch{status.textContent='無法匯入此收藏備份。';}};file.click();}));draw();if(kind==='apple'){const local=el('section');root.append(local);mountLocalMusic(local);const radio=el('section');root.append(radio);mountRadio(radio);}
+ root.append(el('p',kind==='youtube'?'怎麼用（免費）：1) 在 YouTube 找到影片或播放清單，按「分享」複製連結；2) 貼到下面欄位，按「載入播放器」就能在這裡看；3) 想用自己的帳號（Premium、播放清單），請使用官方網站確認登入與 Premium 權益；嵌入播放器不保證支援帳號登入。ECU 不另外收費。':'怎麼用（免費）：1) 在 Apple Music 找到歌曲/專輯，按「分享」複製連結；2) 貼到下面欄位，按「載入播放器」；3) 未訂閱通常僅提供試聽；完整播放及登入取決於 Apple Music、地區與瀏覽器。若嵌入無法登入，請開啟官方服務。ECU 不另外收費。'),search,searchLink,el('p','搜尋會開啟官方網站；複製分享網址回來即可站內播放。'),input,name,btn('載入播放器',()=>play(input.value)),btn('收藏網址',()=>{const m=mediaLink(input.value,kind);if(!m){status.textContent='請先輸入有效網址。';return}const v=load();if(!v.some(x=>x.url===m.url&&x.kind===kind)){if(v.length>=200){status.textContent='收藏已達上限。';return}v.push({url:m.url,kind,title:name.value.trim().slice(0,120)});}else{const x=v.find(x=>x.url===m.url&&x.kind===kind);x.title=name.value.trim().slice(0,120);}save(v)}),btn('關閉播放器',()=>{player.replaceChildren();status.textContent='播放器已關閉。'}),status,player,el('h4','私人收藏'),list,btn('匯出影音收藏',()=>{const blob=new Blob([JSON.stringify({type:'ecu-media-favourites',version:1,items:load()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='ecu-media-favourites.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}),btn('匯入影音收藏',()=>{const file=el('input');file.type='file';file.accept='.json,application/json';file.onchange=async()=>{try{const selected=file.files[0];if(!selected||selected.size>1024*1024)throw Error();const data=JSON.parse(await selected.text());if(data.type!=='ecu-media-favourites'||data.version!==1)throw Error();save(mergeMedia(load(),data.items));}catch{status.textContent='無法匯入此收藏備份。';}};file.click();}));draw();if(kind==='apple'){const local=el('section');root.append(local);mountLocalMusic(local);const radio=el('section');root.append(radio);mountRadio(radio);}
 }
 
+let activeRadio=null;
 export function mountRadio(root){
+ if(root.dataset.radioReady)return;root.dataset.radioReady='1';
  const el=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n};
  const btn=(t,fn)=>{const b=el('button',t);b.type='button';b.className='btn';b.addEventListener('click',fn);return b};
  const store=(k,v)=>{try{v===undefined?0:localStorage.setItem(k,JSON.stringify(v));return JSON.parse(localStorage.getItem(k)||'[]')}catch{return[]}};
@@ -62,20 +64,24 @@ export function mountRadio(root){
  const speed=el('select');speed.setAttribute('aria-label','播放速度');
  for(const v of [0.75,1,1.25,1.5,2]){const o=el('option',v+'×');o.value=v;if(v===1)o.selected=true;speed.append(o);}
  speed.onchange=()=>audio.playbackRate=Number(speed.value);
- let currentKey='';
+ let currentKey='',lastSaved=0;
+ function savePosition(force=false){if(!currentKey||!Number.isFinite(audio.currentTime))return;const now=Date.now();if(!force&&now-lastSaved<5000)return;try{localStorage.setItem('ecu-pod-pos-'+currentKey,String(Math.floor(audio.currentTime)));lastSaved=now;}catch{status.textContent='播放進度無法保存，請檢查瀏覽器儲存空間。';}}
+ function takeRadio(){if(activeRadio&&activeRadio!==audio)activeRadio.pause();activeRadio=audio;claimAudio('radio');pauseMusic();}
  function playUrl(url,label,key){
-  let u;try{u=new URL(url);if(u.protocol!=='https:')throw 0}catch{status.textContent='這個網址不能播（需要公開 HTTPS）。';return}
-  claimAudio('radio');pauseMusic();document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());
-  currentKey=key||'';audio.src=u.href;audio.playbackRate=Number(speed.value);
-  const saved=currentKey?Number(localStorage.getItem('ecu-pod-pos-'+currentKey)||0):0;
+  let u;try{u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)throw 0}catch{status.textContent='這個網址不能播（需要公開 HTTPS）。';return}
+  savePosition(true);takeRadio();document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());
+  lastSaved=0;currentKey=key||'';audio.src=u.href;audio.playbackRate=Number(speed.value);
+  let saved=0;try{if(currentKey)saved=Number(localStorage.getItem('ecu-pod-pos-'+currentKey)||0);}catch{}
   audio.onloadedmetadata=()=>{if(saved>5&&audio.duration&&saved<audio.duration-5){audio.currentTime=saved;status.textContent='從上次 '+Math.floor(saved/60)+' 分 '+Math.floor(saved%60)+' 秒繼續播：'+label;} };
   status.textContent='載入中：'+label+' …';
   audio.play().then(()=>status.textContent='播放中：'+label).catch(()=>status.textContent='還沒開始播：請按播放器上的播放鍵，或串流可能失效/被阻擋，換一台試試。');
  }
- audio.addEventListener('play',()=>{claimAudio('radio');pauseMusic();});
- onAudioClaim(k=>{if(k!=='radio'&&!audio.paused)audio.pause();});
+ audio.addEventListener('play',takeRadio);
+ const unsubscribe=onAudioClaim(k=>{if(k!=='radio'&&!audio.paused)audio.pause();});
+ const flush=()=>savePosition(true);window.addEventListener('pagehide',flush);
+ const observer=new MutationObserver(()=>{if(!root.isConnected){flush();audio.pause();audio.removeAttribute('src');audio.load();if(activeRadio===audio)activeRadio=null;unsubscribe();window.removeEventListener('pagehide',flush);observer.disconnect();}});observer.observe(document.body,{childList:true,subtree:true});
  audio.addEventListener('error',()=>{status.textContent='播不出來：串流可能失效、地區限制、CORS 阻擋或格式不支援。換一台，或用上方官方網站收聽。';});
- audio.addEventListener('timeupdate',()=>{if(currentKey&&audio.currentTime>0)localStorage.setItem('ecu-pod-pos-'+currentKey,String(Math.floor(audio.currentTime)));});
+ audio.addEventListener('timeupdate',()=>savePosition());audio.addEventListener('pause',()=>savePosition(true));audio.addEventListener('ended',()=>savePosition(true));
  // --- Radio Browser search ---
  root.append(el('h4','找電臺（Radio Browser）'));
  const q=el('input');q.className='field';q.placeholder='電臺名稱或關鍵字，例如 BBC、jazz、news';q.style.cssText='width:100%;box-sizing:border-box';
@@ -96,8 +102,7 @@ export function mountRadio(root){
   if(lang.value)params.set('language',lang.value);
   if(genre.value.trim())params.set('tag',genre.value.trim().toLowerCase());
   try{
-   const r=await fetch('https://de1.api.radio-browser.info/json/stations/search?'+params);
-   if(!r.ok)throw 0;const data=await r.json();
+   let data=null;for(const host of ['de1.api.radio-browser.info','nl1.api.radio-browser.info','at1.api.radio-browser.info']){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),6000);try{const r=await fetch('https://'+host+'/json/stations/search?'+params,{signal:controller.signal});if(!r.ok)continue;const value=await r.json();if(Array.isArray(value)){data=value;break;}}catch{}finally{clearTimeout(timer);}}if(!data)throw Error('Radio directory unavailable');
    const list=data.filter(x=>x.url_resolved&&x.url_resolved.startsWith('https:')&&!/\.m3u8(\?|$)/i.test(x.url_resolved)&&['MP3','AAC','AAC+','OGG'].includes((x.codec||'').toUpperCase()));
    if(!list.length){status.textContent='找不到可播的電臺，換關鍵字或國家試試。';return}
    status.textContent='找到 '+list.length+' 台，點播放就能聽。';
