@@ -158,3 +158,6 @@ python -m http.server 8765
 
 ### RC5.6.5-A · Pocket Entertainment
 手機官方 YouTube／Apple Music 嵌入、網址驗證、私人本機收藏及外部開啟。無 API key。第三方播放、iPhone 登入、音訊互斥與備份整合尚待驗證或開發。
+
+### RC5.6.5-B · Media discovery
+上一輪四組 Actions 通過。新增官方站外關鍵字搜尋入口、自訂收藏名稱及重新命名；舊網址收藏相容。搜尋不是站內 API 搜尋，播放仍需貼分享網址。未改動素材、私人資料或付費服務；新版 CI 待確認。
