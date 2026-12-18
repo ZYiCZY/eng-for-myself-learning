@@ -619,6 +619,7 @@ function renderYouTube() {
   return `${appTopBar('YouTube', '聽力、短篇劇場與英美發音頻道')}
     <div class="ip-body">
       <div class="stack">
+        <section data-pocket-media="youtube" class="stack"></section>
         ${channels.map(c => `<button type="button" class="ip-yt-card" data-entry="${esc(c.entry)}">
           <div class="ip-yt-thumb"><img src="${esc(c.thumb)}" alt="${esc(c.title)}" loading="lazy" decoding="async"><span>${esc(c.badge)}</span></div>
           <div class="ip-yt-info"><strong>${esc(c.title)}</strong><small class="muted">${esc(c.ch)}</small></div>
@@ -632,6 +633,7 @@ function renderMusic(ctx) {
   const activeTrack = musicState().track;
   return `${appTopBar('音樂 Music', MUSIC_TRACKS.length + ' 首合法免費古典名曲')}
     <div class="ip-body">
+      <section data-pocket-media="apple" class="stack"></section>
       <div class="ip-music-now">
         <img class="ip-music-cover" src="${esc(activeTrack.cover)}" alt="${esc(activeTrack.title)}" loading="eager" decoding="async">
         <div class="ip-music-meta">

@@ -3,7 +3,7 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261217-thread-library';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261218-pocket1';
 import {mountMapHome} from './island-map-home.js?v=20261217-rc5.4b';
 import {bindMusic} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
@@ -1769,3 +1769,7 @@ document.addEventListener('visibilitychange',refreshIslandClock);
 document.addEventListener('input',event=>{
   if(event.target.matches('.feature-search input'))searchFeatures(event.target);
 });
+
+import {mountPocketMedia} from './pocket-media.js?v=20261218-pocket1';
+const mountMedia=()=>document.querySelectorAll('[data-pocket-media]:not([data-ready])').forEach(n=>mountPocketMedia(n,n.dataset.pocketMedia));
+new MutationObserver(mountMedia).observe(document.body,{childList:true,subtree:true});mountMedia();

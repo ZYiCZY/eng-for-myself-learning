@@ -155,3 +155,6 @@ python -m http.server 8765
 
 ### RC5.6-A · Private Library
 上一輪 109c44a 四組 Actions 均通過。私人原著書庫新增書名／作者／檔名搜尋、格式與閱讀狀態篩選、最愛、最近閱讀／書名／完成度排序，並支援多本 EPUB/PDF/TXT 逐本匯入；重複內容保留原進度，個別失敗不阻擋其他書籍。書庫讀取失敗顯示重試而非假裝沒有藏書。原有 IndexedDB、書籤、筆記及 JSON 備份保留；書籍仍本機解析，EPUB/PDF 首次解析需網路，掃描 PDF/DRM 不支援。新書庫狀態隨書籍本機保存，既有同名備份合併規則未修改。無新增美術或付費 API；完整 CI、部署待確認。
+
+### RC5.6.5-A · Pocket Entertainment
+手機官方 YouTube／Apple Music 嵌入、網址驗證、私人本機收藏及外部開啟。無 API key。第三方播放、iPhone 登入、音訊互斥與備份整合尚待驗證或開發。
