@@ -1,6 +1,6 @@
 # English Cinematic Universe 英文學習中心
 
-**V9.0 RC5.4.3 · Vocabulary & Grammar Academy（開發中）**
+**V9.0 RC5.5-A · Mystery 2.0（開發中）**
 
 把英文學習融入原創劇集、小說、懸疑案件、學術研究及英語島生活。以原文理解、情境練習、主動回想、間隔複習和自主探索為核心；日常生活與學習可各自使用，不強迫打卡。
 
