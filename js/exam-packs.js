@@ -24,6 +24,7 @@ q('ir-03','The participants were all studying psychology.',tf,2,'只說來自同
 q('ir-04','The researchers measured the effect for six months.',tf,1,'原文說沒有研究一週以後的效果。','True / False / Not given',{docs:[['Reading passage · fictional study',ieltsPassage]]}),
 q('ir-05','The delayed-review group scored higher on average.',tf,0,'achieved a higher average score。','True / False / Not given',{docs:[['Reading passage · fictional study',ieltsPassage]]})
 ];
+IELTS_READING.forEach((item,i)=>{const [quote,paraphrase,why]=[["60 volunteers completed a vocabulary task.","involved = included","原文明確說60人。"],["Half reviewed the words immediately, while the other half reviewed them two days later.","immediately = straight away","只有一半立即複習。"],["The participants were recruited from a single university.","recruited = selected to participate","只知道學校，科系沒有提供。"],["The researchers cautioned that the study did not examine whether the effect persisted beyond one week.","persisted = continued","六個月的測量與一週限制矛盾。"],["The delayed-review group achieved a higher average score.","achieved = obtained","原文直接支持平均成績較高。"]][i];item.evidence=[[0,quote]];item.paraphrase=paraphrase;item.why=why;item.distractors=['原文支持才選 True。','原文有相反資訊才選 False。','資訊不足才選 Not given。'];});
 IELTS_READING.push(...[
   {
     "id": "ir-06",
@@ -184,7 +185,7 @@ IELTS_READING.push(...[
       "Not given"
     ],
     "answer": 1,
-    "why": "原文表示尚未決定，與 definitely 矛盾。",
+    "why": "原文表示尚未決定，與 has already decided 矛盾。",
     "skill": "True / False / Not given",
     "docs": [
       [
