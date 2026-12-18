@@ -20,7 +20,7 @@ import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenar
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261215-audio1';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261215-audio1';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
-import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput } from './studios.js?v=20261218-writing2';
+import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261218-rc5.4.2-listening';
 import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261217-safe1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
@@ -794,6 +794,11 @@ document.addEventListener('click', async e => {
   if(d.studioRetell){showToast(saveStudio('retell:'+d.studioRetell,{kind:'retell',text:($('studioRetell')?.value||'').slice(0,20000)})?'已保存英文重述':'儲存失敗');return;}
   if(d.outputPick){uiState.outputId=d.outputPick;render();return;}
   if(d.outputListen){const p=OUTPUTS.find(x=>x.id===d.outputListen);if(p){const res=await speakText(p.prompt,{...viewAccent(uiState.view),rate:0.92});if(!res.ok)showToast(res.error);}return;}
+  if(d.speakingTimer){
+    const tools=$('ieltsSpeakingTools'),id=tools?.dataset.speakingId;if(!id||id!==uiState.outputId)return;
+    const saved=studioLog()['output:'+id]||{},next=speakingTransition(id,saved,d.speakingTimer);if(!next)return;
+    const ok=saveStudio('output:'+id,{kind:'output',text:($('studioOutput')?.value||'').slice(0,20000),speakingChecks:[...tools.querySelectorAll('[data-speaking-check]:checked')].map(x=>Number(x.dataset.speakingCheck)),...next});showToast(ok?'已保存口說計時與筆記':'儲存失敗');if(ok)render();return;
+  }
   if(d.writingTimer){
     const tools=$('ieltsWritingTools'),id=tools?.dataset.writingId;if(!id||id!==uiState.outputId)return;
     const saved=studioLog()['output:'+id]||{},now=Date.now(),started=saved.writingStartedAt;
@@ -802,7 +807,7 @@ document.addEventListener('click', async e => {
     const data={kind:'output',text:($('studioOutput')?.value||'').slice(0,20000),writingChecks:[...tools.querySelectorAll('[data-writing-check]:checked')].map(x=>Number(x.dataset.writingCheck)),writingStartedAt:d.writingTimer==='start'?now:0,writingSeconds:d.writingTimer==='start'?0:Math.max(0,Math.floor((now-started)/1000))};
     const ok=saveStudio('output:'+id,data);showToast(ok?'已保存寫作計時與草稿':'儲存失敗');if(ok)render();return;
   }
-  if(d.outputSave){const tools=$('ieltsWritingTools');const data={kind:'output',text:($('studioOutput')?.value||'').slice(0,20000)};if(tools?.dataset.writingId===d.outputSave)data.writingChecks=[...tools.querySelectorAll('[data-writing-check]:checked')].map(x=>Number(x.dataset.writingCheck));showToast(saveStudio('output:'+d.outputSave,data)?'已保存英文輸出':'儲存失敗');return;}
+  if(d.outputSave){const tools=$('ieltsWritingTools');const data={kind:'output',text:($('studioOutput')?.value||'').slice(0,20000)};if(tools?.dataset.writingId===d.outputSave)data.writingChecks=[...tools.querySelectorAll('[data-writing-check]:checked')].map(x=>Number(x.dataset.writingCheck));const speaking=$('ieltsSpeakingTools');if(speaking?.dataset.speakingId===d.outputSave)data.speakingChecks=[...speaking.querySelectorAll('[data-speaking-check]:checked')].map(x=>Number(x.dataset.speakingCheck));showToast(saveStudio('output:'+d.outputSave,data)?'已保存英文輸出':'儲存失敗');return;}
   if(d.heroSave!==undefined){const val=$('heroAffiliation')?.value||'',i=val.indexOf('|');const res=updateHero({name:'Chloe Windsor',world:val.slice(0,i),path:val.slice(i+1),pet:$('heroPet')?.value});showToast(res.ok?'角色已保存':res.error);if(res.ok)render();return;}
   if(d.campaign){const chapter=campaignProgress(loadGameProfile()).find(x=>x.id===d.campaign&&x.available);if(!chapter){showToast('先完成上一章。');return;}uiState.campaignId=chapter.id;uiState.gameDungeon=chapter.quest;uiState.gameMonster=chapter.monster;uiState.gameBookTitle='';uiState.battleSession=null;render();$('campaignSelection')?.scrollIntoView({block:'start'});return;}
   if(d.readerJumpPanel){const el=document.querySelector('[data-reader-panel="'+(d.readerJumpPanel==='toc'?'toc':'settings')+'"]');if(el){el.dataset.readerVisible='true';el.open=true;el.scrollIntoView({block:'center'});}return;}
@@ -1694,7 +1699,7 @@ render();
 bindMusic();
 bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onShadow:opts=>openActingStudio(opts),onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
 window.addEventListener('hashchange',()=>routeFromHash());window.addEventListener('popstate',()=>routeFromHash());
-setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));const writing=$('ieltsWritingTools'),start=Number(writing?.dataset.writingStart);if(writing&&start>0){const elapsed=Math.max(0,Math.floor((Date.now()-start)/1000)),e=$('writingElapsed'),remaining=$('writingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(writing.dataset.writingTarget)-elapsed);}},1000);
+setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));const writing=$('ieltsWritingTools'),start=Number(writing?.dataset.writingStart);if(writing&&start>0){const elapsed=Math.max(0,Math.floor((Date.now()-start)/1000)),e=$('writingElapsed'),remaining=$('writingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(writing.dataset.writingTarget)-elapsed);}const speaking=$('ieltsSpeakingTools'),ss=Number(speaking?.dataset.speakingStart);if(speaking&&ss>0){const elapsed=Math.max(0,Math.floor((Date.now()-ss)/1000)),e=$('speakingElapsed'),remaining=$('speakingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(speaking.dataset.speakingTarget)-elapsed);}},1000);
 window.ecuAppReady=true;
 refreshNovelLibrary().catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);if(uiState.view==='home')render();});
 
