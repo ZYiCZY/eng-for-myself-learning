@@ -164,3 +164,6 @@ python -m http.server 8765
 
 ### RC5.6.5-C · Local music (session)
 手機音樂新增本機音訊匯入、移除及共享背景播放器；不傳檔，重新整理後須重匯。官方播放器開啟時暫停背景音樂。完整持久化、第三方播放與音訊互斥待後續實測。
+
+### RC5.6.5-D · Local persistence & radio
+上一輪四組 Actions 通過。私人音訊 IndexedDB 保存及重載、刪除，儲存失敗時標示暫存；手機加入官方電臺／Podcast 探索連結及自訂 HTTPS 音訊播放器。未串接電臺目錄 API、RSS 或雲端同步，實際串流與瀏覽器儲存待驗證。
