@@ -176,3 +176,9 @@ python -m http.server 8765
 
 ### RC5.6.5-F2 · Audio arbitration
 新增 `js/audio-arbiter.js` 統一音訊協調：YouTube／Apple Music 嵌入與電臺串流播放時停止 NPC 語音與背景音樂；語音／聽力播放時降低背景音樂、暫停電臺並以官方 postMessage 暫停 YouTube；離開場景（節點移除）自動移除嵌入播放器並停止串流；嵌入載入逾時與串流失敗顯示原因與官方網站備援。背景音樂開關與獨立音量沿用既有控制。實際裝置（iPhone Safari 等）播放仍待人工驗證。
+## RC5.6.5-G · Radio & Podcast（2026-12-18）
+
+- 電臺站內搜尋（Radio Browser 免費 API）：名稱／國家／語言／類型，英國／美國／澳洲英文電臺快捷，收藏與播放狀態，串流失效／地區／CORS 備援說明。
+- Podcast 站內搜尋（iTunes 免費搜尋）、RSS 匯入、訂閱／收藏、集數播放、速度調整與進度記憶。
+- YouTube／Apple Music 官方播放器白話使用說明：貼分享連結、播放器內登入、訂閱完整播放與約 30 秒試聽差異，網站不需付費。
+- 正式網站：https://zyiczy.github.io/eng-for-myself-learning/

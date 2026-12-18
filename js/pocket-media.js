@@ -46,16 +46,119 @@ export function mountPocketMedia(root,kind){
  function play(raw){const m=mediaLink(raw,kind);if(!m){status.textContent='請貼上有效官方 HTTPS 網址。';return}claimAudio('embed');pauseMusic();document.querySelectorAll('[data-pocket-media] audio').forEach(a=>a.pause());document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());input.value=m.url;player.replaceChildren();const frame=el('iframe');frame.title=kind==='youtube'?'YouTube 官方播放器':'Apple Music 官方播放器';frame.src=m.src;frame.style.cssText='width:100%;border:0;display:block;'+(kind==='youtube'?'aspect-ratio:16/9;min-height:200px':'height:450px');frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';const a=el('a','在官方服務開啟');a.href=m.url;a.target='_blank';a.rel='noopener noreferrer';player.append(frame,a);status.textContent='官方播放器載入中…';let loaded=false;frame.addEventListener('load',()=>{loaded=true;status.textContent='官方播放器已建立，播放依服務授權及網路而定。';});setTimeout(()=>{if(!loaded&&frame.isConnected)status.textContent='播放器載入較久或被瀏覽器阻擋，請檢查網路，或點「在官方服務開啟」用官方網站播放。';},12000);}
  function save(v){try{localStorage.setItem(key,JSON.stringify(v));draw();status.textContent='私人收藏已更新。'}catch{status.textContent='收藏未能保存。'}}
  function draw(){list.replaceChildren();for(const x of load().filter(x=>x.kind===kind)){const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere';const title=el('span',x.title||x.url);title.style.width='100%';row.append(title,btn('播放',()=>{name.value=x.title||'';play(x.url)}),btn('重新命名',()=>{name.value=x.title||'';input.value=x.url;name.focus();status.textContent='修改名稱後按收藏網址即可更新。'}),btn('移除',()=>save(load().filter(y=>y.url!==x.url||y.kind!==kind))));list.append(row)}}
- root.append(el('p',kind==='youtube'?'使用可見的官方影片播放器。':'完整播放取決於 Apple Music 登入及訂閱資格。'),search,searchLink,el('p','搜尋會開啟官方網站；複製分享網址回來即可站內播放。'),input,name,btn('載入播放器',()=>play(input.value)),btn('收藏網址',()=>{const m=mediaLink(input.value,kind);if(!m){status.textContent='請先輸入有效網址。';return}const v=load();if(!v.some(x=>x.url===m.url&&x.kind===kind)){if(v.length>=200){status.textContent='收藏已達上限。';return}v.push({url:m.url,kind,title:name.value.trim().slice(0,120)});}else{const x=v.find(x=>x.url===m.url&&x.kind===kind);x.title=name.value.trim().slice(0,120);}save(v)}),btn('關閉播放器',()=>{player.replaceChildren();status.textContent='播放器已關閉。'}),status,player,el('h4','私人收藏'),list,btn('匯出影音收藏',()=>{const blob=new Blob([JSON.stringify({type:'ecu-media-favourites',version:1,items:load()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='ecu-media-favourites.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}),btn('匯入影音收藏',()=>{const file=el('input');file.type='file';file.accept='.json,application/json';file.onchange=async()=>{try{const selected=file.files[0];if(!selected||selected.size>1024*1024)throw Error();const data=JSON.parse(await selected.text());if(data.type!=='ecu-media-favourites'||data.version!==1)throw Error();save(mergeMedia(load(),data.items));}catch{status.textContent='無法匯入此收藏備份。';}};file.click();}));draw();if(kind==='apple'){const local=el('section');root.append(local);mountLocalMusic(local);const radio=el('section');root.append(radio);mountRadio(radio);}
+ root.append(el('p',kind==='youtube'?'怎麼用（免費）：1) 在 YouTube 找到影片或播放清單，按「分享」複製連結；2) 貼到下面欄位，按「載入播放器」就能在這裡看；3) 想用自己的帳號（Premium、播放清單），在播放器裡點登入即可，網站不用付錢。':'怎麼用（免費）：1) 在 Apple Music 找到歌曲/專輯，按「分享」複製連結；2) 貼到下面欄位，按「載入播放器」；3) 沒訂閱只能試聽約 30 秒，有訂閱並在播放器裡登入就能完整播放。這是蘋果的規定，網站不用另外付錢。'),search,searchLink,el('p','搜尋會開啟官方網站；複製分享網址回來即可站內播放。'),input,name,btn('載入播放器',()=>play(input.value)),btn('收藏網址',()=>{const m=mediaLink(input.value,kind);if(!m){status.textContent='請先輸入有效網址。';return}const v=load();if(!v.some(x=>x.url===m.url&&x.kind===kind)){if(v.length>=200){status.textContent='收藏已達上限。';return}v.push({url:m.url,kind,title:name.value.trim().slice(0,120)});}else{const x=v.find(x=>x.url===m.url&&x.kind===kind);x.title=name.value.trim().slice(0,120);}save(v)}),btn('關閉播放器',()=>{player.replaceChildren();status.textContent='播放器已關閉。'}),status,player,el('h4','私人收藏'),list,btn('匯出影音收藏',()=>{const blob=new Blob([JSON.stringify({type:'ecu-media-favourites',version:1,items:load()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='ecu-media-favourites.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}),btn('匯入影音收藏',()=>{const file=el('input');file.type='file';file.accept='.json,application/json';file.onchange=async()=>{try{const selected=file.files[0];if(!selected||selected.size>1024*1024)throw Error();const data=JSON.parse(await selected.text());if(data.type!=='ecu-media-favourites'||data.version!==1)throw Error();save(mergeMedia(load(),data.items));}catch{status.textContent='無法匯入此收藏備份。';}};file.click();}));draw();if(kind==='apple'){const local=el('section');root.append(local);mountLocalMusic(local);const radio=el('section');root.append(radio);mountRadio(radio);}
 }
 
 export function mountRadio(root){
  const el=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n};
- const h=el('h4','Island Radio & Podcasts'),note=el('p','使用官方電臺及 Podcast 網站探索節目，或貼上合法公開的 HTTPS 音訊串流網址。部分串流可能因地區或格式無法播放。');
- const links=[['BBC Sounds','https://www.bbc.co.uk/sounds'],['NPR','https://www.npr.org/podcasts/'],['Radio Browser','https://www.radio-browser.info/'],['Apple Podcasts','https://podcasts.apple.com/tw/']];
- root.append(h,note);for(const [label,url] of links){const a=el('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className='btn';root.append(a);}
- const input=el('input');input.type='url';input.className='field';input.placeholder='公開 HTTPS 音訊網址';input.setAttribute('aria-label','電臺或 Podcast 音訊網址');input.style.cssText='width:100%;min-width:0;box-sizing:border-box';
- const audio=el('audio');audio.controls=true;audio.preload='none';audio.style.width='100%';const status=el('p');status.setAttribute('role','status');
- const play=el('button','載入音訊');play.type='button';play.className='btn';play.onclick=()=>{let u;try{u=new URL(input.value.trim());if(u.protocol!=='https:'||u.username||u.password)throw Error();}catch{status.textContent='請輸入公開 HTTPS 音訊網址。';return;}claimAudio('radio');pauseMusic();document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());audio.src=u.href;status.textContent='已設定音訊來源，請按播放器播放。';};
- audio.addEventListener('play',()=>{claimAudio('radio');pauseMusic();});onAudioClaim(kind2=>{if(kind2!=='radio'&&!audio.paused)audio.pause();});audio.addEventListener('error',()=>{status.textContent='音訊無法播放：來源可能失效、地區限制、CORS 阻擋或格式不支援。請換一個公開串流，或用上方官方電臺／Podcast 網站收聽。';});root.append(input,play,audio,status);
+ const btn=(t,fn)=>{const b=el('button',t);b.type='button';b.className='btn';b.addEventListener('click',fn);return b};
+ const store=(k,v)=>{try{v===undefined?0:localStorage.setItem(k,JSON.stringify(v));return JSON.parse(localStorage.getItem(k)||'[]')}catch{return[]}};
+ root.append(el('h4','Island Radio & Podcasts'));
+ root.append(el('p','電臺和 Podcast 都可以直接在這裡搜尋、收藏、播放，免費。播不出來通常是串流失效、地區限制或瀏覽器阻擋，換一台或點官方連結就好。'));
+ const links=[['BBC Sounds','https://www.bbc.co.uk/sounds'],['NPR','https://www.npr.org/podcasts/'],['Apple Podcasts','https://podcasts.apple.com/tw/']];
+ for(const [label,url] of links){const a=el('a',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.className='btn';root.append(a);}
+ const audio=el('audio');audio.controls=true;audio.preload='none';audio.style.width='100%';
+ const status=el('p');status.setAttribute('role','status');
+ const speed=el('select');speed.setAttribute('aria-label','播放速度');
+ for(const v of [0.75,1,1.25,1.5,2]){const o=el('option',v+'×');o.value=v;if(v===1)o.selected=true;speed.append(o);}
+ speed.onchange=()=>audio.playbackRate=Number(speed.value);
+ let currentKey='';
+ function playUrl(url,label,key){
+  let u;try{u=new URL(url);if(u.protocol!=='https:')throw 0}catch{status.textContent='這個網址不能播（需要公開 HTTPS）。';return}
+  claimAudio('radio');pauseMusic();document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());
+  currentKey=key||'';audio.src=u.href;audio.playbackRate=Number(speed.value);
+  const saved=currentKey?Number(localStorage.getItem('ecu-pod-pos-'+currentKey)||0):0;
+  audio.onloadedmetadata=()=>{if(saved>5&&audio.duration&&saved<audio.duration-5){audio.currentTime=saved;status.textContent='從上次 '+Math.floor(saved/60)+' 分 '+Math.floor(saved%60)+' 秒繼續播：'+label;} };
+  status.textContent='載入中：'+label+' …';
+  audio.play().then(()=>status.textContent='播放中：'+label).catch(()=>status.textContent='還沒開始播：請按播放器上的播放鍵，或串流可能失效/被阻擋，換一台試試。');
+ }
+ audio.addEventListener('play',()=>{claimAudio('radio');pauseMusic();});
+ onAudioClaim(k=>{if(k!=='radio'&&!audio.paused)audio.pause();});
+ audio.addEventListener('error',()=>{status.textContent='播不出來：串流可能失效、地區限制、CORS 阻擋或格式不支援。換一台，或用上方官方網站收聽。';});
+ audio.addEventListener('timeupdate',()=>{if(currentKey&&audio.currentTime>0)localStorage.setItem('ecu-pod-pos-'+currentKey,String(Math.floor(audio.currentTime)));});
+ // --- Radio Browser search ---
+ root.append(el('h4','找電臺（Radio Browser）'));
+ const q=el('input');q.className='field';q.placeholder='電臺名稱或關鍵字，例如 BBC、jazz、news';q.style.cssText='width:100%;box-sizing:border-box';
+ const country=el('select');country.setAttribute('aria-label','國家');
+ for(const [v,t] of [['','全部國家'],['GB','英國'],['US','美國'],['AU','澳洲'],['TW','台灣']]){const o=el('option',t);o.value=v;country.append(o);}
+ const lang=el('select');lang.setAttribute('aria-label','語言');
+ for(const [v,t] of [['','全部語言'],['english','英文'],['chinese','中文']]){const o=el('option',t);o.value=v;lang.append(o);}
+ const genre=el('input');genre.className='field';genre.placeholder='類型，例如 news、jazz、classical（選填）';genre.style.cssText='width:100%;box-sizing:border-box';
+ const results=el('div'),favList=el('div');
+ const favKey='ecu-radio-fav-v1';
+ function drawFavs(){favList.replaceChildren(el('h4','收藏的電臺'));const favs=store(favKey);if(!favs.length)favList.append(el('p','還沒有收藏，搜尋後按「收藏」。'));
+  for(const f of favs){const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px';row.append(el('span',f.name),btn('播放',()=>playUrl(f.url,f.name)),btn('移除',()=>{store(favKey,store(favKey).filter(x=>x.url!==f.url));drawFavs();}));favList.append(row);}}
+ async function searchRadio(){
+  status.textContent='搜尋電臺中…';results.replaceChildren();
+  const params=new URLSearchParams({limit:'60',hidebroken:'true',order:'clickcount',reverse:'true'});
+  if(q.value.trim())params.set('name',q.value.trim());
+  if(country.value)params.set('countrycode',country.value);
+  if(lang.value)params.set('language',lang.value);
+  if(genre.value.trim())params.set('tag',genre.value.trim().toLowerCase());
+  try{
+   const r=await fetch('https://de1.api.radio-browser.info/json/stations/search?'+params);
+   if(!r.ok)throw 0;const data=await r.json();
+   const list=data.filter(x=>x.url_resolved&&x.url_resolved.startsWith('https:')&&!/\.m3u8(\?|$)/i.test(x.url_resolved)&&['MP3','AAC','AAC+','OGG'].includes((x.codec||'').toUpperCase()));
+   if(!list.length){status.textContent='找不到可播的電臺，換關鍵字或國家試試。';return}
+   status.textContent='找到 '+list.length+' 台，點播放就能聽。';
+   for(const st of list){const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere';
+    row.append(el('span',st.name+'（'+(st.country||'')+' '+(st.language||'')+'）'),
+     btn('播放',()=>playUrl(st.url_resolved,st.name)),
+     btn('收藏',()=>{const favs=store(favKey);if(!favs.some(x=>x.url===st.url_resolved)){favs.push({name:st.name,url:st.url_resolved});store(favKey,favs);}drawFavs();status.textContent='已收藏：'+st.name;}));
+    results.append(row);}
+  }catch{status.textContent='電臺搜尋失敗（網路或服務暫時不可用），稍後再試，或用上方官方連結。';}
+ }
+ root.append(q,country,lang,genre,btn('搜尋電臺',searchRadio),
+  btn('英國英文電臺',()=>{country.value='GB';lang.value='english';q.value='';searchRadio();}),
+  btn('美國英文電臺',()=>{country.value='US';lang.value='english';q.value='';searchRadio();}),
+  btn('澳洲英文電臺',()=>{country.value='AU';lang.value='english';q.value='';searchRadio();}),
+  results,favList);
+ drawFavs();
+ // --- Podcasts ---
+ root.append(el('h4','找 Podcast'));
+ const pq=el('input');pq.className='field';pq.placeholder='Podcast 名稱，例如 BBC Global News、6 Minute English';pq.style.cssText='width:100%;box-sizing:border-box';
+ const presults=el('div'),episodes=el('div'),subs=el('div');
+ const subKey='ecu-pod-sub-v1';
+ function drawSubs(){subs.replaceChildren(el('h4','訂閱的 Podcast'));const list=store(subKey);if(!list.length)subs.append(el('p','還沒有訂閱，搜尋後按「訂閱」。'));
+  for(const s of list){const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px';row.append(el('span',s.name),btn('看集數',()=>loadFeed(s.feed,s.name)),btn('取消訂閱',()=>{store(subKey,store(subKey).filter(x=>x.feed!==s.feed));drawSubs();}));subs.append(row);}}
+ async function loadFeed(feed,name){
+  status.textContent='載入集數中：'+name+' …';episodes.replaceChildren();
+  try{
+   const r=await fetch(feed);if(!r.ok)throw 0;const text=await r.text();
+   const doc=new DOMParser().parseFromString(text,'text/xml');
+   const items=[...doc.querySelectorAll('item')].slice(0,30);
+   if(!items.length)throw 0;
+   episodes.append(el('h4',name+'（最新 '+items.length+' 集）'));
+   for(const it of items){
+    const title=it.querySelector('title')?.textContent||'未命名';
+    const enc=it.querySelector('enclosure')?.getAttribute('url')||'';
+    const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere';
+    row.append(el('span',title));
+    if(enc.startsWith('https:'))row.append(btn('播放',()=>playUrl(enc,title,encodeURIComponent(enc).slice(0,120))));
+    else row.append(el('span','（這集沒有可播音檔）'));
+    episodes.append(row);
+   }
+   status.textContent='點播放就能聽，速度可調，會記住聽到哪。';
+  }catch{status.textContent='這個 Podcast 的集數載入失敗（來源可能阻擋跨站讀取或已失效），換一個節目，或到 Apple Podcasts 收聽。';}
+ }
+ async function searchPod(){
+  const term=pq.value.trim();if(!term){status.textContent='先輸入 Podcast 名稱。';return}
+  status.textContent='搜尋 Podcast 中…';presults.replaceChildren();
+  try{
+   const r=await fetch('https://itunes.apple.com/search?media=podcast&limit=15&term='+encodeURIComponent(term));
+   if(!r.ok)throw 0;const data=await r.json();
+   const list=(data.results||[]).filter(x=>x.feedUrl&&x.feedUrl.startsWith('https:'));
+   if(!list.length){status.textContent='找不到這個 Podcast，換關鍵字試試。';return}
+   for(const p of list){const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere';
+    row.append(el('span',p.collectionName+'（'+(p.artistName||'')+'）'),
+     btn('看集數',()=>loadFeed(p.feedUrl,p.collectionName)),
+     btn('訂閱',()=>{const s=store(subKey);if(!s.some(x=>x.feed===p.feedUrl)){s.push({name:p.collectionName,feed:p.feedUrl});store(subKey,s);}drawSubs();status.textContent='已訂閱：'+p.collectionName;}));
+    presults.append(row);}
+   status.textContent='找到 '+list.length+' 個節目。';
+  }catch{status.textContent='Podcast 搜尋失敗，稍後再試。';}
+ }
+ const rss=el('input');rss.type='url';rss.className='field';rss.placeholder='或貼上 Podcast RSS 網址';rss.style.cssText='width:100%;box-sizing:border-box';
+ root.append(pq,btn('搜尋 Podcast',searchPod),presults,rss,btn('用 RSS 載入集數',()=>{const v=rss.value.trim();if(v.startsWith('https:'))loadFeed(v,'自訂 Podcast');else status.textContent='請貼上 https 開頭的 RSS 網址。';}),subs,episodes);
+ drawSubs();
+ root.append(el('p','播放速度'),speed,audio,status);
 }
