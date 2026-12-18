@@ -13,10 +13,11 @@ const allTracks=()=>[...MUSIC_TRACKS,...localTracks];
 function musicDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('ecu-private-music',1);req.onupgradeneeded=()=>req.result.createObjectStore('tracks',{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 async function musicStore(mode,operation){const db=await musicDB();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('tracks',mode);const req=operation(tx.objectStore('tracks'));tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close();}}
 let restorePromise;
-function restoreMusic(){return restorePromise||(restorePromise=musicStore('readonly',s=>s.getAll()).then(rows=>{for(const row of rows.slice(0,30)){if(!localTracks.some(t=>t.id===row.id))addLocalMusic(row.file,row.id);}return true;}).catch(()=>false));}
-export function addLocalMusic(file,storedId){
+function restoreMusic(){return restorePromise||(restorePromise=musicStore('readonly',s=>s.getAll()).then(rows=>{for(const row of rows.slice(0,30)){if(!localTracks.some(t=>t.id===row.id))addLocalMusic(row.file,row.id,row.meta);}return true;}).catch(()=>false));}
+export function addLocalMusic(file,storedId,meta={}){
  if(!file||!(/\.(mp3|m4a|aac|wav|ogg|opus|flac|webm)$/i.test(file.name))||file.size>100*1024*1024||localTracks.length>=30)return null;
- const track={id:storedId||'local-'+Date.now()+'-'+Math.random().toString(36).slice(2),title:file.name.replace(/\.[^.]+$/,''),composer:'私人音樂',mood:'本機',src:URL.createObjectURL(file),duration:'',license:'使用者自行匯入',cover:MUSIC_TRACKS[0].cover};
+ if(!storedId&&localTracks.some(t=>t.file.name===file.name&&t.file.size===file.size&&t.file.lastModified===file.lastModified))return null;
+ const track={file,album:String(meta.album||'').slice(0,120),id:storedId||'local-'+Date.now()+'-'+Math.random().toString(36).slice(2),title:String(meta.title||file.name.replace(/\.[^.]+$/,'')).slice(0,120),composer:String(meta.composer||'私人音樂').slice(0,120),mood:'本機',src:URL.createObjectURL(file),duration:'',license:'使用者自行匯入',cover:MUSIC_TRACKS[0].cover};
  localTracks.push(track);return track;
 }
 export function removeLocalMusic(id){
@@ -25,6 +26,8 @@ export function removeLocalMusic(id){
  localTracks.splice(i,1);URL.revokeObjectURL(t.src);paint();
 }
 const esc0=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let playlistIds=[],playlistMode=false;try{const p=JSON.parse(localStorage.getItem('ecu-local-playlist-v1')||'[]');if(Array.isArray(p))playlistIds=p.filter(x=>typeof x==='string').slice(0,30);}catch{}
+function savePlaylist(){try{localStorage.setItem('ecu-local-playlist-v1',JSON.stringify(playlistIds));return true;}catch{return false;}}
 let audio=null,current=null,shuffle=false,volume=0.45,ducked=false;
 try{const p=JSON.parse(localStorage.getItem(PREF)||'{}');current=MUSIC_TRACKS.find(t=>t.id===p.id)||null;shuffle=!!p.shuffle;if(Number.isFinite(p.volume))volume=Math.max(0,Math.min(1,p.volume));}catch{}
 
@@ -56,7 +59,7 @@ export function playTrack(id){
 export function pauseMusic(){if(audio)audio.pause();paint();}
 export function toggleMusic(){const s=musicState();return s.playing?pauseMusic():playTrack(s.track.id);}
 export function nextTrack(step=1,auto=false){
- const list=allTracks(),i=Math.max(0,list.findIndex(t=>t.id===(current||list[0]).id));
+ const selected=playlistIds.map(id=>allTracks().find(t=>t.id===id)).filter(Boolean);const list=playlistMode&&selected.length?selected:allTracks(),i=Math.max(0,list.findIndex(t=>t.id===(current||list[0]).id));
  let n=(i+step+list.length)%list.length;
  if(shuffle&&list.length>2){do{n=Math.floor(Math.random()*list.length);}while(n===i);}
  if(auto||musicState().playing||step)return playTrack(list[n].id);
@@ -106,7 +109,22 @@ export function mountLocalMusic(root){
  const input=document.createElement('input');input.type='file';input.multiple=true;input.accept='audio/*,.m4a,.flac,.opus';input.setAttribute('aria-label','匯入私人音樂');input.style.maxWidth='100%';
  const note=document.createElement('p');note.textContent='私人音樂儲存在此瀏覽器，不會上傳。最多 30 首，每首 100 MB；清除網站資料可能移除音樂。';
  const status=document.createElement('p');status.setAttribute('role','status');const list=document.createElement('div');
- function draw(){list.replaceChildren();for(const t of localTracks){const row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere';const label=document.createElement('span');label.textContent=t.title;label.style.width='100%';const play=document.createElement('button');play.type='button';play.className='btn';play.textContent='播放';play.onclick=()=>{document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());playTrack(t.id);};const del=document.createElement('button');del.type='button';del.className='btn';del.textContent='移除';del.onclick=async()=>{try{await musicStore('readwrite',s=>s.delete(t.id));removeLocalMusic(t.id);draw();}catch{status.textContent='刪除失敗，請重試。';}};row.append(label,play,del);list.append(row);}}
- input.addEventListener('change',async()=>{const files=Array.from(input.files);input.disabled=true;await restoreMusic();let ok=0,bad=0,temp=0;for(const file of files){const t=addLocalMusic(file);if(!t){bad++;continue;}try{await musicStore('readwrite',s=>s.put({id:t.id,file}));ok++;}catch{temp++;}}status.textContent='已保存 '+ok+' 首；僅本次可用 '+temp+' 首；未匯入 '+bad+' 首。';input.value='';input.disabled=false;draw();});
- const h=document.createElement('h4');h.textContent='My Local Music · 私人音樂';root.append(h,note,input,status,list);input.disabled=true;restoreMusic().then(ok=>{input.disabled=false;if(!ok)status.textContent='無法讀取本機音樂庫；仍可暫時匯入。';draw();});
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
+ const btn=(label,fn)=>{const b=el('button',label);b.type='button';b.className='btn';b.onclick=fn;return b;};
+ const search=el('input');search.className='field';search.placeholder='搜尋歌曲、歌手、專輯';search.setAttribute('aria-label','搜尋私人音樂');search.style.width='100%';
+ const sort=el('select');sort.setAttribute('aria-label','音樂排序');for(const [v,t] of [['recent','匯入順序'],['title','歌曲名稱'],['composer','歌手'],['album','專輯']]){const o=el('option',t);o.value=v;sort.append(o);}
+ const storage=el('p'),playlist=el('div');
+ function draw(){list.replaceChildren();playlist.replaceChildren(el('h4','我的播放清單'));const query=search.value.trim().toLowerCase();const tracks=localTracks.filter(t=>[t.title,t.composer,t.album].some(v=>v.toLowerCase().includes(query)));if(sort.value!=='recent')tracks.sort((a,b)=>a[sort.value].localeCompare(b[sort.value]));
+ storage.textContent=localTracks.length+' / 30 首 · 音檔 '+(localTracks.reduce((n,t)=>n+t.file.size,0)/1048576).toFixed(1)+' MB';
+ for(const t of tracks){const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere';const label=el('span',t.title+' · '+t.composer+(t.album?' · '+t.album:''));label.style.width='100%';
+ const edit=el('div');edit.hidden=true;edit.style.width='100%';const fields=['title','composer','album'].map((k,i)=>{const f=el('input');f.className='field';f.value=t[k];f.maxLength=120;f.setAttribute('aria-label',['歌曲名稱','歌手','專輯'][i]);f.style.width='100%';edit.append(f);return f;});
+ edit.append(btn('儲存資料',async()=>{const meta={title:fields[0].value.trim()||t.title,composer:fields[1].value.trim()||'私人音樂',album:fields[2].value.trim()};try{await musicStore('readwrite',s=>s.put({id:t.id,file:t.file,meta}));Object.assign(t,meta);paint();draw();}catch{status.textContent='歌曲資料保存失敗。';}}));
+ row.append(label,btn('播放',()=>{playlistMode=false;playTrack(t.id);}),btn('編輯',()=>{edit.hidden=!edit.hidden;}),btn(playlistIds.includes(t.id)?'移出清單':'加入清單',()=>{playlistIds=playlistIds.includes(t.id)?playlistIds.filter(id=>id!==t.id):[...playlistIds,t.id];if(!savePlaylist())status.textContent='清單僅本次有效。';draw();}),btn('下載原始音檔',()=>{const a=el('a');a.href=t.src;a.download=t.file.name;a.click();}),btn('移除',async()=>{try{await musicStore('readwrite',s=>s.delete(t.id));removeLocalMusic(t.id);playlistIds=playlistIds.filter(id=>id!==t.id);savePlaylist();draw();}catch{status.textContent='刪除失敗，請重試。';}}),edit);list.append(row);}
+ const selected=playlistIds.map(id=>localTracks.find(t=>t.id===id)).filter(Boolean);if(!selected.length)playlist.append(el('p','尚未加入歌曲。'));else{playlist.append(btn('播放清單',()=>{playlistMode=true;playTrack(selected[0].id);}));for(const t of selected)playlist.append(el('p',t.title));}
+ }
+ search.oninput=draw;sort.onchange=draw;
+ const exportMeta=btn('匯出音樂資料 JSON',()=>{const data={type:'ecu-local-music-metadata',version:1,tracks:localTracks.map(t=>({id:t.id,filename:t.file.name,size:t.file.size,title:t.title,composer:t.composer,album:t.album})),playlist:playlistIds};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='ecu-music-metadata.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+
+ input.addEventListener('change',async()=>{const files=Array.from(input.files);input.disabled=true;await restoreMusic();let ok=0,bad=0,temp=0;for(const file of files){const t=addLocalMusic(file);if(!t){bad++;continue;}try{await musicStore('readwrite',s=>s.put({id:t.id,file}));ok++;}catch{temp++;}}status.textContent='已保存 '+ok+' 首；僅本次可用 '+temp+' 首；未匯入（重複、格式或容量限制） '+bad+' 首。';input.value='';input.disabled=false;draw();});
+ const h=document.createElement('h4');h.textContent='My Local Music · 私人音樂';root.append(h,note,input,status,storage,search,sort,exportMeta,list,playlist);input.disabled=true;restoreMusic().then(ok=>{input.disabled=false;if(!ok)status.textContent='無法讀取本機音樂庫；仍可暫時匯入。';draw();});
 }
