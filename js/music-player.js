@@ -42,6 +42,7 @@ function ensure(){
 }
 export function playTrack(id){
  try{if(typeof navigator!=='undefined'&&navigator.audioSession)navigator.audioSession.type='playback';}catch{}
+ document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());
  const t=allTracks().find(x=>x.id===id)||current||MUSIC_TRACKS[0];const a=ensure();
  // Other song players on the page (e.g. an older <audio> element) stop so two songs never overlap.
  document.querySelectorAll('audio').forEach(el=>{if(el!==a&&!el.paused&&!el.closest('#humanAudioDialog'))el.pause();});

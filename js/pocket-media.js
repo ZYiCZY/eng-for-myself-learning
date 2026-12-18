@@ -20,6 +20,16 @@ export function mediaSearch(query,kind){
  return (kind==='youtube'?'https://www.youtube.com/results?search_query=':'https://music.apple.com/tw/search?term=')+encodeURIComponent(q);
 }
 const key='ecu-pocket-media-v1';
+export function mergeMedia(local,incoming){
+ if(!Array.isArray(incoming)||incoming.length>200)throw Error('收藏格式不正確');
+ const out=[],seen=new Set();
+ for(const x of [...local,...incoming]){
+ if(!x||!['apple','youtube'].includes(x.kind)||typeof x.url!=='string')continue;
+ const m=mediaLink(x.url,x.kind);if(!m)continue;
+ const k=x.kind+'|'+m.url;if(seen.has(k)||out.length>=200)continue;seen.add(k);
+ out.push({kind:x.kind,url:m.url,title:typeof x.title==='string'?x.title.slice(0,120):''});
+ }return out;
+}
 function load(){try{return JSON.parse(localStorage.getItem(key)||'[]').filter(x=>mediaLink(x.url,x.kind)).slice(0,200)}catch{return []}}
 export function mountPocketMedia(root,kind){
  if(root.dataset.ready)return;root.dataset.ready='1';
@@ -33,7 +43,7 @@ export function mountPocketMedia(root,kind){
  function play(raw){const m=mediaLink(raw,kind);if(!m){status.textContent='請貼上有效官方 HTTPS 網址。';return}pauseMusic();document.querySelectorAll('[data-pocket-media] audio').forEach(a=>a.pause());document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());input.value=m.url;player.replaceChildren();const frame=el('iframe');frame.title=kind==='youtube'?'YouTube 官方播放器':'Apple Music 官方播放器';frame.src=m.src;frame.style.cssText='width:100%;border:0;display:block;'+(kind==='youtube'?'aspect-ratio:16/9;min-height:200px':'height:450px');frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';const a=el('a','在官方服務開啟');a.href=m.url;a.target='_blank';a.rel='noopener noreferrer';player.append(frame,a);status.textContent='官方播放器已建立，播放依服務授權及網路而定。';}
  function save(v){try{localStorage.setItem(key,JSON.stringify(v));draw();status.textContent='私人收藏已更新。'}catch{status.textContent='收藏未能保存。'}}
  function draw(){list.replaceChildren();for(const x of load().filter(x=>x.kind===kind)){const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere';const title=el('span',x.title||x.url);title.style.width='100%';row.append(title,btn('播放',()=>{name.value=x.title||'';play(x.url)}),btn('重新命名',()=>{name.value=x.title||'';input.value=x.url;name.focus();status.textContent='修改名稱後按收藏網址即可更新。'}),btn('移除',()=>save(load().filter(y=>y.url!==x.url||y.kind!==kind))));list.append(row)}}
- root.append(el('p',kind==='youtube'?'使用可見的官方影片播放器。':'完整播放取決於 Apple Music 登入及訂閱資格。'),search,searchLink,el('p','搜尋會開啟官方網站；複製分享網址回來即可站內播放。'),input,name,btn('載入播放器',()=>play(input.value)),btn('收藏網址',()=>{const m=mediaLink(input.value,kind);if(!m){status.textContent='請先輸入有效網址。';return}const v=load();if(!v.some(x=>x.url===m.url&&x.kind===kind)){if(v.length>=200){status.textContent='收藏已達上限。';return}v.push({url:m.url,kind,title:name.value.trim().slice(0,120)});}else{const x=v.find(x=>x.url===m.url&&x.kind===kind);x.title=name.value.trim().slice(0,120);}save(v)}),btn('關閉播放器',()=>{player.replaceChildren();status.textContent='播放器已關閉。'}),status,player,el('h4','私人收藏'),list);draw();if(kind==='apple'){const local=el('section');root.append(local);mountLocalMusic(local);const radio=el('section');root.append(radio);mountRadio(radio);}
+ root.append(el('p',kind==='youtube'?'使用可見的官方影片播放器。':'完整播放取決於 Apple Music 登入及訂閱資格。'),search,searchLink,el('p','搜尋會開啟官方網站；複製分享網址回來即可站內播放。'),input,name,btn('載入播放器',()=>play(input.value)),btn('收藏網址',()=>{const m=mediaLink(input.value,kind);if(!m){status.textContent='請先輸入有效網址。';return}const v=load();if(!v.some(x=>x.url===m.url&&x.kind===kind)){if(v.length>=200){status.textContent='收藏已達上限。';return}v.push({url:m.url,kind,title:name.value.trim().slice(0,120)});}else{const x=v.find(x=>x.url===m.url&&x.kind===kind);x.title=name.value.trim().slice(0,120);}save(v)}),btn('關閉播放器',()=>{player.replaceChildren();status.textContent='播放器已關閉。'}),status,player,el('h4','私人收藏'),list,btn('匯出影音收藏',()=>{const blob=new Blob([JSON.stringify({type:'ecu-media-favourites',version:1,items:load()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='ecu-media-favourites.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}),btn('匯入影音收藏',()=>{const file=el('input');file.type='file';file.accept='.json,application/json';file.onchange=async()=>{try{const selected=file.files[0];if(!selected||selected.size>1024*1024)throw Error();const data=JSON.parse(await selected.text());if(data.type!=='ecu-media-favourites'||data.version!==1)throw Error();save(mergeMedia(load(),data.items));}catch{status.textContent='無法匯入此收藏備份。';}};file.click();}));draw();if(kind==='apple'){const local=el('section');root.append(local);mountLocalMusic(local);const radio=el('section');root.append(radio);mountRadio(radio);}
 }
 
 export function mountRadio(root){
