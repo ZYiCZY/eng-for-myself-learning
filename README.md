@@ -95,6 +95,8 @@ RC5.4.1-B 第四批：Part 7 擴至 31 題／10 組（3 組三篇閱讀）；新
 
 RC5.4.2 第一批：IELTS Reading T/F/NG 原創專項題庫由 5 題增至 11 題；新六題提供答後證據、同義改寫及三類判斷規則，新增逐題耗時。TOEIC 上一批 integration 工作流程成功；IELTS 新版待完整驗收。
 
+RC5.4.2 第二批：原有 5 題 IELTS Reading 補齊答後證據、同義改寫及 T/F/NG 判斷規則，11 題完整覆蓋；修正 ir-11 解析措辭。使用者新提供的 listening-pack-all-18-with-player.zip 已檢查壓縮完整性，含 18 支 MP3、66 題與獨立 HTML 播放器；未與舊音檔逐一比對雜湊，不重複加入題庫，獨立播放器未部署。維持考試中心為主要作答紀錄入口。
+
 ## 世界生活整合路線（規劃，尚未實作）
 
 - RC5.4.2：IELTS Reading、Listening、Writing、Speaking 深化；固定規則與自評不冒充正式 Band 評分。
