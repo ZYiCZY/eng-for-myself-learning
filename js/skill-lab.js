@@ -251,6 +251,19 @@ const READING_TRANSFER_SETS=[
     ]
   }
 ];
+const LEGACY_READING_META=[["update","has been moved = has been transferred",[[1,"The briefing has been moved to Room D."]],["舊地點","正確：新地點","寄件單位非地點","午餐區不是會議地點"]],["update","unchanged = stay the same",[[0,"Please bring the revised cost estimate."],[1,"Its start time and other arrangements are unchanged."]],["未要求報名表","維修不是攜帶要求","正確：原要求保留","未要求菜單"]],["detail","notify = tell / inform",[[1,"Anyone with dietary requirements should notify Nina by 5 p.m. today."]],["供應商非聯絡人","維修組非聯絡人","與會者非指定聯絡人","正確：Nina"]],["quantity","shortage = not enough",[[0,"Item: 20 desk lamps"],[1,"Only 15 lamps arrived this morning."],[2,"The remaining five lamps will arrive on 14 June at no additional charge."]],["正確：20 − 15","12 是運費數字","15 是已收到數量","20 是原訂數量"]],["time","remaining = still left",[[2,"The remaining five lamps will arrive on 14 June at no additional charge."]],["首次送貨日期","正確：補貨日期","訓練室開放日期","退款時限"]],["quantity","refund = give money back",[[0,"A delivery fee of £12 has been paid."],[2,"We will also refund the original delivery fee within five business days."]],["訂單繼續履行","補貨不額外收費","正確：退原運費","開幕並未延期"]],["update","transferred to = moved to",[[1,"Your booking has been transferred to Room 310 at the same time."]],["舊房間","正確：新房間","報到處非閱讀地點","未提及此辦公室"]],["time","at least = no less than",[[0,"from 2 to 4 p.m. in Room 204."],[0,"Please check in at the reception desk at least ten minutes before the reservation."],[1,"Your booking has been transferred to Room 310 at the same time."]],["正確：2:00 減十分鐘","預約開始時間","已晚於開始時間","預約結束時間"]],["quantity","replacement = substitute",[[0,"Six seats are included."],[1,"The replacement room has eight seats."]],["時段不變","仍需報到","正確：八席比六席多","未提及費用"]],["quantity","early registration = signing up in advance",[[0,"Early registration for the Northbridge Research Conference costs £45 until 4 February."],[1,"Thank you for registering on 2 February."]],["兩種費率差額","正確：2 月 2 日適用早鳥價","標準費率","不需合計兩種費率"]],["update","digital edition = electronic version",[[0,"A printed programme is included."],[1,"The printed programme has been replaced by a digital edition."]],["未改工作坊費用","未提日期改變","未宣布價格調整","正確：紙本改電子"]],["detail","bring = take with you",[[2,"Bring a laptop."]],["已改電子版","未要求收據","正確：筆電","未要求申請表"]]];
+const READING_FAMILIES={update:'跨篇更新與同義改寫',detail:'細節與條件定位',quantity:'數量、費用與比較',time:'時間與日期辨析'};
+export const READING_SETS=[p7a,p7b,p7c,p7d,...READING_TRANSFER_SETS].map((set,si)=>({...set,items:set.items.map((q,qi)=>{const m=LEGACY_READING_META[si*3+qi];return m?{...q,family:m[0],paraphrase:m[1],evidence:m[2],distractors:m[3]}:{...q,family:['update','update','time','detail','time','detail'][si*3+qi-12]};})}));
+const readingIndex=new Map(READING_SETS.flatMap(set=>set.items.map(q=>[q.id,{family:q.family,group:set.title}])));
+export function readingReviewPlan(history={},now=Date.now()){
+ const plans=new Map();
+ const rows=Object.values(history).filter(r=>r?.mode==='part7'&&readingIndex.has(r.questionId)&&typeof r.correct==='boolean'&&Number.isFinite(Date.parse(r.at))).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+ for(const r of rows){const {family,group}=readingIndex.get(r.questionId),at=Date.parse(r.at);let p=plans.get(family);
+ if(!r.correct){plans.set(family,{stage:0,due:at+86400000,used:[group],status:'waiting'});continue;}
+ if(p&&p.stage<3&&at>=p.due&&!r.hint&&!p.used.includes(group)){p.stage++;p.used.push(group);p.due=p.stage===3?0:at+[1,3,7][p.stage]*86400000;}
+ }
+ for(const p of plans.values())p.status=p.stage===3?'verified':p.due<=now?'due':'waiting';return plans;
+}
 export const LISTEN=[
 {title:'The delayed train',transcript:'Attention, passengers travelling to London. The 9:20 service has been delayed by twenty minutes. Please remain on platform four. Passengers with connecting trains should speak to a member of staff.',items:[
 q('ls-01','When is the train now expected to depart?',['9:00','9:20','9:40','10:20'],2,'9:20 延遲二十分鐘，預計 9:40。','時間'),
@@ -325,9 +338,11 @@ export function makePractice(mode,store,history=practiceHistory()){
  if(mode==='part5'){items=selectPart5(P5,history,plan,shuffle);target=300;}
  if(mode==='part6'){items=attach(p6,'reading');target=240;}
  if(mode==='part7'){
+ const readingPlan=readingReviewPlan(history);
+ const transferCount=set=>set.items.filter(q=>{const p=readingPlan.get(q.family);return p?.status==='due'&&!p.used.includes(set.title);}).length;
  const score=set=>Math.min(...set.items.map(x=>rank(x.id)));
  const dueCount=set=>set.items.filter(x=>rank(x.id)===0).length;
- items=shuffle([p7a,p7b,p7c,p7d,...READING_TRANSFER_SETS]).sort((a,b)=>score(a)-score(b)||dueCount(b)-dueCount(a)).slice(0,2).flatMap(set=>attach(set,'reading'));target=480;
+ items=shuffle(READING_SETS).sort((a,b)=>Number(transferCount(b)>0)-Number(transferCount(a)>0)||score(a)-score(b)||transferCount(b)-transferCount(a)||dueCount(b)-dueCount(a)).slice(0,2).flatMap(set=>attach(set,'reading'));target=480;
  }
  if(mode==='listening'){items=LISTEN.flatMap(s=>attach(s,'listening'));target=0;}
  if(mode==='dictation')items=prioritise(DICTATION.map(([id,expected])=>({id,expected,kind:'dictation',skill:'聽寫'}))).slice(0,5);
@@ -344,7 +359,7 @@ export function gradePractice(s,input,now=Date.now()){
  s.result={...result,input,hint:s.hint};
  const record={id:s.sessionId+'-'+s.index,questionId:q.id,mode:s.mode,skill:q.skill,correct:result.correct,hint:s.hint,plays:s.plays,at:new Date(now).toISOString()};
  if(s.mode==='part5'){record.family=familyFor(q.id);if(Number.isFinite(s.questionStarted))record.seconds=Math.max(0,Math.round((now-s.questionStarted)/1000));}
- if(s.mode==='part7'&&Number.isFinite(s.questionStarted))record.seconds=Math.max(0,Math.round((now-s.questionStarted)/1000));
+ if(s.mode==='part7'){record.family=q.family;if(Number.isFinite(s.questionStarted))record.seconds=Math.max(0,Math.round((now-s.questionStarted)/1000));}
  if(result.accuracy!==undefined)record.accuracy=result.accuracy;
  s.results.push(record);return record;
 }
@@ -360,8 +375,9 @@ export function renderSkillLab(view,s,store){
  const reviewCount=mode=>[...reviewPlan(savedHistory,mode).values()].filter(x=>x.status==='due').length;
  const reviewNote=view==='toeic'||modes.includes('part5')?'<p class="small muted">錯題重測：Part 5 到期 '+reviewCount('part5')+' 題 · Part 7 到期 '+reviewCount('part7')+' 題。依到期、新題、已練習題排序；未到期提前答對不推進排程。錯題從 1 天重新開始，到期答對且無提示後依序 3 天、7 天重測。</p>':'';
  const familyPanel=modes.includes('part5')?'<details class="card" id="part5FamilyReview"><summary>文法觀念重測 · 1 / 3 / 7 天</summary><p class="small muted">不同句子驗證同觀念；同原題、提前答對或提示作答不推進。沒有紀錄的觀念不宣稱掌握。</p>'+Object.entries(FAMILY_LABELS).map(([id,label])=>{const p=familyReviewPlan(savedHistory).get(id);return '<p class="small"><strong>'+esc(label)+'</strong> · '+(!p?'尚未觀察':p.status==='verified'?'完成三階段變形重測':p.status==='observed'?'已有作答，未啟動重測':(p.status==='due'?'到期':'等待')+' · '+p.stage+'/3 階段 · '+new Date(p.due).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'}))+'</p>';}).join('')+'</details>':'';
+ const readingPanel=modes.includes('part7')?'<details class="card"><summary>閱讀技巧重測 · 1 / 3 / 7 天</summary><p class="small muted">到期、無提示、不同文章組答對才推進；文章不足時維持待重測。</p>'+Object.entries(READING_FAMILIES).map(([id,label])=>{const p=readingReviewPlan(savedHistory).get(id);return '<p class="small">'+esc(label)+' · '+(!p?'未啟動重測':p.status==='verified'?'完成三階段':(p.status==='due'?'到期':'等待')+' · '+p.stage+'/3 · '+new Date(p.due).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'}))+'</p>';}).join('')+'</details>':'';
  const hero='<section class="hero-card hero-poster learning-hero" style="--hero-img:url(./assets/posters/'+picture+'.webp)"><div class="eyebrow">SKILL STUDIO · '+esc(view.toUpperCase())+'</div><h1>'+title+'</h1><p>原創練習 · 本機保存進度</p></section>';
- if(!s||!modes.includes(s.mode))return hero+'<section class="card"><div class="row between"><h2>選擇挑戰</h2><span class="tag neutral">已作答 '+history.length+' 次</span></div><div class="skill-grid">'+modes.map(m=>'<button type="button" class="skill-mode" data-skill-start="'+m+'"><span class="eyebrow">'+esc(MODES[m][1])+'</span><strong>'+esc(MODES[m][0])+'</strong><small>'+esc(MODES[m][2])+'</small><span class="skill-cta">開始挑戰 →</span></button>').join('')+'</div>'+reviewNote+familyPanel+(view==='recall'?'<button type="button" class="btn primary" data-match-start>詞義配對魔法陣 · 6 組 →</button>':'')+'<p class="small muted">多益與考試練習為原創自編題。聽力與聽寫優先播放合法真人錄音；尚無真人檔的題目會自動切換為瀏覽器合成語音（非真人）朗讀，也可隨時跳過。</p></section>';
+ if(!s||!modes.includes(s.mode))return hero+'<section class="card"><div class="row between"><h2>選擇挑戰</h2><span class="tag neutral">已作答 '+history.length+' 次</span></div><div class="skill-grid">'+modes.map(m=>'<button type="button" class="skill-mode" data-skill-start="'+m+'"><span class="eyebrow">'+esc(MODES[m][1])+'</span><strong>'+esc(MODES[m][0])+'</strong><small>'+esc(MODES[m][2])+'</small><span class="skill-cta">開始挑戰 →</span></button>').join('')+'</div>'+reviewNote+familyPanel+readingPanel+(view==='recall'?'<button type="button" class="btn primary" data-match-start>詞義配對魔法陣 · 6 組 →</button>':'')+'<p class="small muted">多益與考試練習為原創自編題。聽力與聽寫優先播放合法真人錄音；尚無真人檔的題目會自動切換為瀏覽器合成語音（非真人）朗讀，也可隨時跳過。</p></section>';
  if(s.index>=s.items.length){
  const total=s.results.length,correct=s.results.filter(x=>x.correct).length,unassisted=s.results.filter(x=>x.correct&&!x.hint).length;
  const scripts=[...new Map(s.items.filter(x=>x.transcript).map(x=>[x.group,x.transcript]))];
