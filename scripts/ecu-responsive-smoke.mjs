@@ -360,14 +360,15 @@ try{
  const imagePage=await isolated.newPage();imagePage.setDefaultTimeout(20000);
  const blocked=[];
  try{
-  await isolated.route(/\/assets\/social\/[^/?]+\.png(?:\?|$)/i,async route=>{blocked.push(route.request().url());await route.abort();});
+  await isolated.route(/\/assets\/(?:optimized\/social\/[^/?]+\.webp|social\/[^/?]+\.png)(?:\?|$)/i,async route=>{blocked.push(route.request().url());await route.abort();});
   await goto(imagePage,'home');
   await imagePage.locator('.em-profile [data-island-mode="phone"]').click();
   await imagePage.locator('.ip-dock [data-phone-app="ig"]').click();
-  const picture=imagePage.locator('.ip-ig-post .ip-picture.ip-ig-photo img[src*="assets/social/"]').first();
+  const picture=imagePage.locator('.ip-ig-post .ip-picture.ip-ig-photo img').first();
   await picture.scrollIntoViewIfNeeded();
   await imagePage.waitForFunction(()=>Array.from(document.querySelectorAll('.ip-ig-post img[data-asset-fallback="true"]')).some(img=>img.complete&&img.naturalWidth>0&&img.getAttribute('src')?.endsWith('.svg')));
-  assert(blocked.length>0,'Expected a real blocked PNG request');
+  assert(blocked.some(url=>/\/optimized\/social\/[^/?]+\.webp/i.test(url)),'Expected a real blocked WebP request');
+  assert(blocked.some(url=>/\/assets\/social\/[^/?]+\.png/i.test(url)),'Expected fallback to original PNG before SVG');
   await audit(imagePage,'phone-social-image-fallback',320,568);
  }catch(e){failures.push({label:'phone-social-image-fallback',width:320,height:568,blocked:blocked.slice(0,12),issues:[e.message]});await imagePage.screenshot({path:dir+'/image-fallback-error.png',timeout:8000}).catch(()=>{});}
  finally{await isolated.close();}

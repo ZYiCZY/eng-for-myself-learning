@@ -19,7 +19,7 @@ import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptiv
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261215-audio1';
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261215-audio1';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261215-audio1';
-import {renderFocus,startFocus,gradeFocus,advanceFocus} from './focus-lab.js?v=20261218-rc5.4.3';
+import {renderFocus,startFocus,gradeFocus,advanceFocus} from './focus-lab.js?v=20261218-rc5.4.3b';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261218-rc5.4.2-listening';
@@ -339,11 +339,15 @@ function hydratePhonePhotos(){
  const phone=document.querySelector('.iphone16-screen');if(!phone)return;
  for(const img of phone.querySelectorAll('img[src]')){
    const path=img.getAttribute('src')||'';
-   if(!/^\.\/assets\/social\//.test(path))continue;
+   if(!/^\.\/assets\/(?:optimized\/)?social\//.test(path))continue;
    const alt=img.alt||'English Island';
    const fail=()=>{
      if(!img.isConnected)return;
      const current=img.getAttribute('src')||'';
+     const derivative=current.match(/^\.\/assets\/optimized\/social\/([a-z0-9-]+)\.webp(?:\?[^#]*)?$/i);
+     if(derivative&&SOCIAL_ALTERNATES.has(derivative[1])){
+       img.dataset.assetFallback='original';img.src='./assets/social/'+derivative[1]+'.png';return;
+     }
      const match=current.match(/^\.\/assets\/social\/([a-z0-9-]+)\.png(?:\?[^#]*)?$/i);
      if(match&&SOCIAL_ALTERNATES.has(match[1])&&img.dataset.assetFallback!=='true'){
        img.dataset.assetFallback='true';img.src='./assets/social/'+match[1]+'.svg';return;

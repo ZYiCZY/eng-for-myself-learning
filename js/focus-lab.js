@@ -41,6 +41,30 @@ word('transparency','transparency','/trænsˈpærənsi/','openness that makes ac
  q('Which material is transparent rather than translucent?',['Frosted glass that blurs objects.','Clear glass through which text is readable.','Opaque cardboard.','Solid metal.'],1,'透明的透明玻璃可看清文字；translucent 僅透光。'),
  q('In “greater transparency in procurement”, transparency refers to _____.',['faster vehicles','cheaper screens','hidden records','openness about purchasing decisions'],3,'此處是制度運作的公開透明，不是物理透光。')
 ]),
+word('address-polysemy','address','/əˈdres/ (v.), /əˈdres/ (n., UK)','to deal with a problem; to speak to someone; a location (noun)','處理問題；向某人致詞；地址','address (n./v.) → addressed (past); addressee (n., 收件人)','address a concern / issue; address an audience; postal address','address a problem = deal with a problem；solve 強調已找到解法，address 不保證解決。','Hermione addressed the committee’s concerns before the vote.',[
+ q('The library introduced a new booking system to address overcrowding. Which phrase is closest to “address”?',['Deal with','Give directions to','Ignore','Write a letter to'],0,'此處是處理擁擠問題，不是地址或致詞。'),
+ q('The headteacher will _____ the students at tomorrow’s assembly.',['resolve','address','deliver to','locate'],1,'address an audience = 向聽眾致詞。'),
+ q('The parcel was returned because the postal _____ was incomplete.',['concern','solution','address','audience'],2,'postal address = 郵寄地址。'),
+ q('The report addresses the issue but does not solve it. What is implied?',['The issue is solved.','The issue was not mentioned.','The report lists a location.','The report deals with the issue, but it remains unresolved.'],3,'address 不必然等同 solve。')
+]),
+word('issue-polysemy','issue','/ˈɪʃuː/','a matter or problem; an edition of a publication; to officially provide something','議題、問題；期刊的一期；正式發出','issue (n./v.) → issued (past); issuer (n.)','raise an issue; latest issue; issue a statement / ticket','issue 作名詞可為問題或出版期數；作動詞常指正式發放。','The ECU Times issued a correction in its latest issue.',[
+ q('The editor published the latest issue on Friday. What is an issue here?',['A dispute','An edition','A receipt','An order'],1,'刊物的 issue 指一期。'),
+ q('The council will issue a statement after the meeting. “Issue” means _____.',['officially release','withdraw','discuss privately','collect'],0,'issue a statement = 正式發布聲明。'),
+ q('The team raised an issue about the survey design. Which is closest?',['They distributed a survey.','They bought a newspaper.','They brought up a concern.','They finished the report.'],2,'raise an issue = 提出議題或問題。'),
+ q('The tickets were _____ online yesterday.',['issue','issues','issuing','issued'],3,'被動語態 were issued 表示票券已發放。')
+]),
+word('conduct-polysemy','conduct','/kənˈdʌkt/ (v.), /ˈkɒndʌkt/ (n.)','to carry out an activity; behaviour (noun); to lead or transmit','進行；行為；指揮或傳導','conduct (n./v.) → conducted (past); conductor (n.); misconduct (n., mis- 表錯誤)','conduct research / an interview; professional conduct; conduct electricity','carry out 常可替換研究語境的 conduct；conduct 作名詞時重音在第一音節。','The researchers conducted a survey on professional conduct.',[
+ q('The students will conduct interviews with local residents. Which phrase is closest?',['Cancel interviews','Carry out interviews','Read interviews','Avoid interviews'],1,'conduct interviews = 進行訪談。'),
+ q('The company has a code of professional _____.',['conduct','conducted','conducting','conducts'],0,'code of conduct = 行為準則，conduct 是名詞。'),
+ q('Which word describes inappropriate professional behaviour?',['Conductor','Conducted','Misconduct','Conductivity'],2,'misconduct = 不當行為；mis- 表錯誤。'),
+ q('Which sentence uses conduct to mean transmit?',['They conduct a survey.','She conducts an orchestra.','His conduct was exemplary.','Copper conducts electricity.'],3,'conduct electricity = 傳導電流。')
+]),
+word('assess-family','assess','/əˈses/','to judge the quality, value or importance of something','評估、判斷','assess (v.) → assessment (n., -ment) → reassess (v., re- 再次)','assess the risk / impact; carry out an assessment; reassess a decision','assess = evaluate；estimate 通常強調估算數量或價值；access 是存取或進入。','Annabeth reassessed the plan after new evidence emerged.',[
+ q('Before reopening the cinema, the manager must _____ the safety risks.',['access','assess','assign','assist'],1,'assess the risks = 評估風險。'),
+ q('A detailed _____ of the training programme is required.',['assessment','assess','assessed','assessing'],0,'冠詞與形容詞後接名詞 assessment。'),
+ q('New evidence led the team to reassess its conclusions. “Reassess” means _____.',['Publish them unchanged','Hide them','Evaluate them again','Access them online'],2,'re- 表再次；reassess = 重新評估。'),
+ q('Students can _____ the online library with their accounts.',['assess','assessment','reassess','access'],3,'access the library = 進入或存取圖書館，不是評估。')
+]),
 grammar('uncountable-time','不可數名詞 · time / evidence / advice','time 表時間量、evidence、advice 通常不可數；times 表次數或時代。much/little + 不可數；many/few + 可數複數。','We have little time but a few useful clues.','a piece of advice / evidence 可數化；three times = 三次。',[
  q('The detective has very _____ time to review the report.',['few','many','little','a few'],2,'time 此處指時間量（不可數），用 little。'),
  q('The supervisor offered _____ advice before the meeting.',['some','an','many','a few'],0,'advice 不可數，some 可以修飾。'),

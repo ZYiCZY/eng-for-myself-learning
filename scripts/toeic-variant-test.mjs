@@ -94,8 +94,8 @@ assert(saveStudio('output:is6',{text:'My cue card notes'},writingStorage));asser
 console.log('IELTS speaking prompt coverage, phase transitions and note preservation: PASS');
 
 import {FOCUS_TOPICS,focusPlan,startFocus,gradeFocus,advanceFocus,renderFocus} from '../js/focus-lab.js';
-assert.equal(FOCUS_TOPICS.length,12);
-assert.equal(new Set(FOCUS_TOPICS.flatMap(x=>x.qs.map(q=>q.id))).size,48);
+assert.equal(FOCUS_TOPICS.length,16);
+assert.equal(new Set(FOCUS_TOPICS.flatMap(x=>x.qs.map(q=>q.id))).size,64);
 for(const topic of FOCUS_TOPICS){assert.equal(topic.qs.length,4);for(const q of topic.qs){assert.equal(q.options.length,4);assert(q.options[q.answer]&&q.why);}}
 for(const kind of ['vocab','grammar']){
  const h={},topic=FOCUS_TOPICS.find(x=>x.kind===kind),ids=topic.qs.map(q=>q.id);
