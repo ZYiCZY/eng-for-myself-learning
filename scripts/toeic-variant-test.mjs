@@ -17,8 +17,8 @@ console.log('TOEIC variant bank, stable IDs, 1/3/7-day transfer, distinct questi
 
 import {READING_SETS,readingReviewPlan,renderSkillLab} from '../js/skill-lab.js';
 const readingItems=READING_SETS.flatMap(s=>s.items);
-assert.equal(readingItems.length,18);
-assert.equal(new Set(readingItems.map(q=>q.id)).size,18);
+assert.equal(readingItems.length,27);
+assert.equal(new Set(readingItems.map(q=>q.id)).size,27);
 for(const set of READING_SETS)for(const q of set.items){
  assert(q.family&&q.paraphrase&&q.evidence.length);
  assert.equal(q.distractors.length,q.options.length);
@@ -35,3 +35,5 @@ assert.equal(readingReviewPlan(readingRows,t+12*DAY).get('update').status,'verif
 readingRows.h=rd('h','p7-11',false,13);
 assert.equal(readingReviewPlan(readingRows,t+13*DAY).get('update').stage,0);
 console.log('Part 7 evidence and cross-passage review assertions passed');
+
+for(const family of ['update','detail','quantity','time'])assert(READING_SETS.filter(s=>s.items.some(q=>q.family===family)).length>=4,family+' needs four independent passages');
