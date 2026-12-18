@@ -564,6 +564,153 @@ export const READING_SETS=[...BASE_READING_SETS,...[
     ]
   }
 ]];
+READING_SETS.push({
+  "title": "The Annual Training Programme",
+  "docs": [
+    [
+      "Staff email",
+      "From: Hannah Patel, Training Manager\nTo: Department supervisors\nSubject: Customer service training\n\nOur annual training takes place on 18 November. Each department may nominate up to four employees. The morning session begins at 9:30 a.m. and covers handling complaints. The afternoon session covers telephone communication. Please send nominations by 5 November. Employees who completed the equivalent course in June are exempt from the morning session, but must attend the afternoon session."
+    ],
+    [
+      "Venue notice",
+      "Because the main auditorium is undergoing maintenance, the morning session will take place in Room 205. The afternoon session will remain in the main auditorium, which will reopen at noon. Complimentary lunch will be served in the cafeteria between 12:00 and 1:00 p.m. Participants with dietary restrictions should contact reception by 12 November."
+    ],
+    [
+      "Supervisor's message",
+      "Hi Hannah,\nI nominated three employees on 3 November: Maya, Daniel and Sophie. Maya completed the equivalent course in June. Daniel has a dietary restriction and will contact reception tomorrow, 10 November. Sophie has requested annual leave on 18 November, so please replace her with Oliver if possible.\nThanks, James"
+    ]
+  ],
+  "items": [
+    {
+      "id": "p7-28",
+      "stem": "Where should Oliver go for the morning session if his nomination is accepted?",
+      "options": [
+        "Main auditorium",
+        "Room 205",
+        "Cafeteria",
+        "Reception"
+      ],
+      "answer": 1,
+      "family": "update",
+      "skill": "跨篇定位",
+      "why": "正確：上午改至205室",
+      "paraphrase": "take place = be held",
+      "evidence": [
+        [
+          1,
+          "the morning session will take place in Room 205."
+        ],
+        [
+          2,
+          "please replace her with Oliver if possible."
+        ]
+      ],
+      "distractors": [
+        "下午地點",
+        "正確：上午改至205室",
+        "午餐地點",
+        "飲食需求聯絡處"
+      ]
+    },
+    {
+      "id": "p7-29",
+      "stem": "What is indicated about Maya?",
+      "options": [
+        "She need not attend either session.",
+        "She must attend only the morning session.",
+        "She must attend the afternoon session.",
+        "She has requested annual leave."
+      ],
+      "answer": 2,
+      "family": "detail",
+      "skill": "細節定位",
+      "why": "正確：下午仍須參加",
+      "paraphrase": "exempt from = not required to do",
+      "evidence": [
+        [
+          0,
+          "Employees who completed the equivalent course in June are exempt from the morning session, but must attend the afternoon session."
+        ],
+        [
+          2,
+          "Maya completed the equivalent course in June."
+        ]
+      ],
+      "distractors": [
+        "下午仍必須參加",
+        "上午免修",
+        "正確：下午仍須參加",
+        "請假的是Sophie"
+      ]
+    },
+    {
+      "id": "p7-30",
+      "stem": "What is the latest date for Daniel to report his dietary restriction?",
+      "options": [
+        "5 November",
+        "10 November",
+        "12 November",
+        "18 November"
+      ],
+      "answer": 2,
+      "family": "time",
+      "skill": "日期辨析",
+      "why": "正確：飲食需求截止日",
+      "paraphrase": "by = no later than",
+      "evidence": [
+        [
+          1,
+          "Participants with dietary restrictions should contact reception by 12 November."
+        ],
+        [
+          2,
+          "Daniel has a dietary restriction and will contact reception tomorrow, 10 November."
+        ]
+      ],
+      "distractors": [
+        "提名期限",
+        "預計聯絡日而非最後期限",
+        "正確：飲食需求截止日",
+        "活動日期"
+      ]
+    },
+    {
+      "id": "p7-31",
+      "stem": "If Oliver replaces Sophie, how many additional employees could the department nominate within its quota?",
+      "options": [
+        "None",
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 1,
+      "family": "quantity",
+      "skill": "跨篇數量",
+      "why": "正確：替換後仍三人，4−3=1",
+      "paraphrase": "up to = no more than",
+      "evidence": [
+        [
+          0,
+          "Each department may nominate up to four employees."
+        ],
+        [
+          2,
+          "I nominated three employees on 3 November: Maya, Daniel and Sophie."
+        ],
+        [
+          2,
+          "please replace her with Oliver if possible."
+        ]
+      ],
+      "distractors": [
+        "三人尚未達上限",
+        "正確：替換後仍三人，4−3=1",
+        "會超出四人上限",
+        "會超出四人上限"
+      ]
+    }
+  ]
+});
 const readingIndex=new Map(READING_SETS.flatMap(set=>set.items.map(q=>[q.id,{family:q.family,group:set.title}])));
 export function readingReviewPlan(history={},now=Date.now()){
  const plans=new Map();
@@ -652,7 +799,7 @@ export function makePractice(mode,store,history=practiceHistory()){
  const transferCount=set=>set.items.filter(q=>{const p=readingPlan.get(q.family);return p?.status==='due'&&!p.used.includes(set.title);}).length;
  const score=set=>Math.min(...set.items.map(x=>rank(x.id)));
  const dueCount=set=>set.items.filter(x=>rank(x.id)===0).length;
- items=shuffle(READING_SETS).sort((a,b)=>Number(transferCount(b)>0)-Number(transferCount(a)>0)||score(a)-score(b)||transferCount(b)-transferCount(a)||dueCount(b)-dueCount(a)).slice(0,2).flatMap(set=>attach(set,'reading'));target=480;
+ items=shuffle(READING_SETS).sort((a,b)=>Number(transferCount(b)>0)-Number(transferCount(a)>0)||score(a)-score(b)||transferCount(b)-transferCount(a)||dueCount(b)-dueCount(a)).slice(0,2).flatMap(set=>attach(set,'reading'));target=items.length*80;
  }
  if(mode==='listening'){items=LISTEN.flatMap(s=>attach(s,'listening'));target=0;}
  if(mode==='dictation')items=prioritise(DICTATION.map(([id,expected])=>({id,expected,kind:'dictation',skill:'聽寫'}))).slice(0,5);
@@ -676,7 +823,18 @@ export function gradePractice(s,input,now=Date.now()){
 export function advancePractice(s,now=Date.now()){
  if(!s?.result)return false;s.index++;s.questionStarted=now;s.result=null;s.hint=false;s.plays=0;s.draft='';s.rated=null;if(s.index>=s.items.length)s.finishedAt=now;return true;
 }
-const MODES={british:['British English Club · 情境挑戰','12 個真實生活語境 · 🇬🇧 英式','幽默、反諷、俚語、委婉拒絕'],ieltsReading:['Academic Reading · T/F/NG','5 題','證據定位、False vs Not given'],ieltsListening:['Listening · 筆記填空','4 題 · 🇬🇧 英式','時間、費用與字詞拼寫'],toeflReading:['Reading · 2026 題型','6 題','Complete the Words、生活及學術閱讀'],toeflListening:['Listening · 2026 美式聽力','7 題 · 🇺🇸 美式口音','校園對話、公告、海洋與心理學講座'],toeflBuild:['Writing · Build a Sentence','3 題','重組句子'],listenWord:['聽音辨字','最多 8 詞','聽英語拼寫單字'],collocation:['搭配詞與一字多義','8 題','用語境分辨同一單字不同用法'],part5:['Part 5 · 句子填空','10 題｜5 分鐘建議目標','文法、詞性、連接詞、字彙'],part6:['Part 6 · 段落填空','4 題｜4 分鐘建議目標','連貫與句子插入'],part7:['Part 7 · 多篇閱讀','6 題｜8 分鐘建議目標','雙篇、三篇文件連結'],listening:['Blind Listening · 盲聽','3 組音訊／6 題','不先顯示原文'],dictation:['Dictation · 聽寫','5 句／輪','漏字、錯字、額外字詞比對'],recall:['Word Summoning · 拼字召喚','最多 10 詞／輪','優先到期與不熟詞彙']};
+const MODES={british:['British English Club · 情境挑戰','12 個真實生活語境 · 🇬🇧 英式','幽默、反諷、俚語、委婉拒絕'],ieltsReading:['Academic Reading · T/F/NG','5 題','證據定位、False vs Not given'],ieltsListening:['Listening · 筆記填空','4 題 · 🇬🇧 英式','時間、費用與字詞拼寫'],toeflReading:['Reading · 2026 題型','6 題','Complete the Words、生活及學術閱讀'],toeflListening:['Listening · 2026 美式聽力','7 題 · 🇺🇸 美式口音','校園對話、公告、海洋與心理學講座'],toeflBuild:['Writing · Build a Sentence','3 題','重組句子'],listenWord:['聽音辨字','最多 8 詞','聽英語拼寫單字'],collocation:['搭配詞與一字多義','8 題','用語境分辨同一單字不同用法'],part5:['Part 5 · 句子填空','10 題｜5 分鐘建議目標','文法、詞性、連接詞、字彙'],part6:['Part 6 · 段落填空','4 題｜4 分鐘建議目標','連貫與句子插入'],part7:['Part 7 · 多篇閱讀','6–8 題｜依題數計時','雙篇、三篇文件連結'],listening:['Blind Listening · 盲聽','3 組音訊／6 題','不先顯示原文'],dictation:['Dictation · 聽寫','5 句／輪','漏字、錯字、額外字詞比對'],recall:['Word Summoning · 拼字召喚','最多 10 詞／輪','優先到期與不熟詞彙']};
+export function readingStats(records=[]){
+ const rows=records.filter(r=>r?.mode==='part7'&&typeof r.correct==='boolean'&&readingIndex.has(r.questionId));
+ return Object.entries(READING_FAMILIES).map(([id,label])=>{
+ const group=rows.filter(r=>readingIndex.get(r.questionId).family===id);
+ const timed=group.filter(r=>Number.isFinite(r.seconds)&&r.seconds>=0);
+ return {id,label,count:group.length,correct:group.filter(r=>r.correct).length,timed:timed.length,average:timed.length?Math.round(timed.reduce((n,r)=>n+r.seconds,0)/timed.length):null};
+ });
+}
+function readingStatsPanel(records){
+ return '<details class="card"><summary>閱讀速度與正確率</summary><p class="small muted">依實際作答統計，包含重測；耗時含閱讀及作答、不含答後解析，並非純閱讀速度。</p>'+readingStats(records).map(x=>'<p class="small"><strong>'+esc(x.label)+'</strong> · '+(x.count?x.correct+'/'+x.count+'（'+Math.round(100*x.correct/x.count)+'%）':'尚無紀錄')+' · '+(x.average===null?'尚無計時':x.average+' 秒／題（'+x.timed+' 筆）')+'</p>').join('')+'</details>';
+}
 export function renderSkillLab(view,s,store){
  const modes=view==='listening'?['listening','dictation']:view==='recall'?['recall','listenWord','collocation']:view==='british'?['british']:view==='ielts'?['ieltsReading','ieltsListening']:view==='toefl'?['toeflReading','toeflListening','toeflBuild']:['part5','part6','part7'];
  const title=view==='british'?'British English Club 英式英文俱樂部':view==='ielts'?'IELTS Academic 雅思訓練中心':view==='toefl'?'TOEFL iBT 托福訓練中心':view==='listening'?'Listening Lab 聽力實驗室':view==='recall'?'Word Summoning 詞彙召喚':'TOEIC Reading Rescue 多益閱讀救援';
@@ -687,13 +845,13 @@ export function renderSkillLab(view,s,store){
  const familyPanel=modes.includes('part5')?'<details class="card" id="part5FamilyReview"><summary>文法觀念重測 · 1 / 3 / 7 天</summary><p class="small muted">不同句子驗證同觀念；同原題、提前答對或提示作答不推進。沒有紀錄的觀念不宣稱掌握。</p>'+Object.entries(FAMILY_LABELS).map(([id,label])=>{const p=familyReviewPlan(savedHistory).get(id);return '<p class="small"><strong>'+esc(label)+'</strong> · '+(!p?'尚未觀察':p.status==='verified'?'完成三階段變形重測':p.status==='observed'?'已有作答，未啟動重測':(p.status==='due'?'到期':'等待')+' · '+p.stage+'/3 階段 · '+new Date(p.due).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'}))+'</p>';}).join('')+'</details>':'';
  const readingPanel=modes.includes('part7')?'<details class="card"><summary>閱讀技巧重測 · 1 / 3 / 7 天</summary><p class="small muted">到期、無提示、不同文章組答對才推進；文章不足時維持待重測。</p>'+Object.entries(READING_FAMILIES).map(([id,label])=>{const p=readingReviewPlan(savedHistory).get(id);return '<p class="small">'+esc(label)+' · '+(!p?'未啟動重測':p.status==='verified'?'完成三階段':(p.status==='due'?'到期':'等待')+' · '+p.stage+'/3 · '+new Date(p.due).toLocaleDateString('zh-TW',{timeZone:'Asia/Taipei'}))+'</p>';}).join('')+'</details>':'';
  const hero='<section class="hero-card hero-poster learning-hero" style="--hero-img:url(./assets/posters/'+picture+'.webp)"><div class="eyebrow">SKILL STUDIO · '+esc(view.toUpperCase())+'</div><h1>'+title+'</h1><p>原創練習 · 本機保存進度</p></section>';
- if(!s||!modes.includes(s.mode))return hero+'<section class="card"><div class="row between"><h2>選擇挑戰</h2><span class="tag neutral">已作答 '+history.length+' 次</span></div><div class="skill-grid">'+modes.map(m=>'<button type="button" class="skill-mode" data-skill-start="'+m+'"><span class="eyebrow">'+esc(MODES[m][1])+'</span><strong>'+esc(MODES[m][0])+'</strong><small>'+esc(MODES[m][2])+'</small><span class="skill-cta">開始挑戰 →</span></button>').join('')+'</div>'+reviewNote+familyPanel+readingPanel+(view==='recall'?'<button type="button" class="btn primary" data-match-start>詞義配對魔法陣 · 6 組 →</button>':'')+'<p class="small muted">多益與考試練習為原創自編題。聽力與聽寫優先播放合法真人錄音；尚無真人檔的題目會自動切換為瀏覽器合成語音（非真人）朗讀，也可隨時跳過。</p></section>';
+ if(!s||!modes.includes(s.mode))return hero+'<section class="card"><div class="row between"><h2>選擇挑戰</h2><span class="tag neutral">已作答 '+history.length+' 次</span></div><div class="skill-grid">'+modes.map(m=>'<button type="button" class="skill-mode" data-skill-start="'+m+'"><span class="eyebrow">'+esc(MODES[m][1])+'</span><strong>'+esc(MODES[m][0])+'</strong><small>'+esc(MODES[m][2])+'</small><span class="skill-cta">開始挑戰 →</span></button>').join('')+'</div>'+reviewNote+familyPanel+readingPanel+(modes.includes('part7')?readingStatsPanel(history):'')+(view==='recall'?'<button type="button" class="btn primary" data-match-start>詞義配對魔法陣 · 6 組 →</button>':'')+'<p class="small muted">多益與考試練習為原創自編題。聽力與聽寫優先播放合法真人錄音；尚無真人檔的題目會自動切換為瀏覽器合成語音（非真人）朗讀，也可隨時跳過。</p></section>';
  if(s.index>=s.items.length){
  const total=s.results.length,correct=s.results.filter(x=>x.correct).length,unassisted=s.results.filter(x=>x.correct&&!x.hint).length;
  const scripts=[...new Map(s.items.filter(x=>x.transcript).map(x=>[x.group,x.transcript]))];
  const errors=s.results.filter(x=>!x.correct);
  const times=s.results.filter(x=>Number.isFinite(x.seconds));const speed=['part5','part7'].includes(s.mode)&&times.length?'<p class="small muted">已答題目平均用時 '+Math.round(times.reduce((n,x)=>n+x.seconds,0)/times.length)+' 秒（含作答前停留、不含答案解析）</p>':'';
- return hero+'<section class="card"><div class="eyebrow">MISSION COMPLETE</div><h2>本輪挑戰完成</h2><div class="skill-results"><div><small>正確</small><strong>'+correct+'/'+total+'</strong></div><div><small>無提示正確</small><strong>'+unassisted+'/'+total+'</strong></div><div><small>經過時間</small><strong>'+Math.round((s.finishedAt-s.started)/1000)+' 秒</strong></div></div>'+ (s.mode==='dictation'?'<p>平均字詞準確率：'+Math.round(s.results.reduce((n,x)=>n+(x.accuracy||0),0)/Math.max(1,total))+'%</p>':'') +speed+'<h3>本輪需加強</h3><p>'+esc(errors.length?errors.map(x=>x.skill).join('、'):'本輪沒有錯題')+'</p>'+scripts.map(([t,v])=>'<details class="skill-document"><summary>'+esc(t)+' · 逐字稿</summary><p>'+esc(v)+'</p></details>').join('')+'<div class="row mt-md"><button class="btn primary" data-skill-start="'+s.mode+'">再挑戰</button><button class="btn" data-skill-exit>返回大廳</button></div></section>';
+ return hero+'<section class="card"><div class="eyebrow">MISSION COMPLETE</div><h2>本輪挑戰完成</h2><div class="skill-results"><div><small>正確</small><strong>'+correct+'/'+total+'</strong></div><div><small>無提示正確</small><strong>'+unassisted+'/'+total+'</strong></div><div><small>經過時間</small><strong>'+Math.round((s.finishedAt-s.started)/1000)+' 秒</strong></div></div>'+ (s.mode==='dictation'?'<p>平均字詞準確率：'+Math.round(s.results.reduce((n,x)=>n+(x.accuracy||0),0)/Math.max(1,total))+'%</p>':'') +speed+(s.mode==='part7'?readingStatsPanel(s.results):'')+'<h3>本輪需加強</h3><p>'+esc(errors.length?errors.map(x=>x.skill).join('、'):'本輪沒有錯題')+'</p>'+scripts.map(([t,v])=>'<details class="skill-document"><summary>'+esc(t)+' · 逐字稿</summary><p>'+esc(v)+'</p></details>').join('')+'<div class="row mt-md"><button class="btn primary" data-skill-start="'+s.mode+'">再挑戰</button><button class="btn" data-skill-exit>返回大廳</button></div></section>';
  }
  const q=s.items[s.index],r=s.result, isText=['recall','dictation','fill','text'].includes(q.kind);
  const docs=(q.docs||[]).map(([t,v])=>'<article class="skill-document"><div class="row between"><h3>'+esc(t)+'</h3><button type="button" class="btn sm" data-speak="'+esc(v)+'">🔊 朗讀</button></div><div>'+esc(v)+'</div></article>').join('');
