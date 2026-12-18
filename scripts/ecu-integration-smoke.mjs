@@ -81,6 +81,12 @@ try{
  await advanced.getByLabel('Connection reasoning',{exact:true}).fill('Compare the timestamps.');
  await advanced.getByRole('button',{name:'儲存證據關聯'}).click();
  assert(await advanced.getByText('Compare the timestamps.',{exact:true}).isVisible());
+ await advanced.getByRole('button',{name:'時間線',exact:true}).click();
+ await advanced.getByLabel('Move E2 earlier',{exact:true}).click();
+ await advanced.getByRole('button',{name:'核對時間線'}).click();
+ assert(await advanced.getByRole('status').getByText('目前有 1 組事件先後顛倒。',{exact:false}).count()|| (await advanced.getByRole('status').textContent()).includes('1 組'));
+ await advanced.getByRole('button',{name:'矛盾分析',exact:true}).click();
+ assert(await advanced.getByText('目前尚未取得可供交叉分析的證據組。',{exact:false}).isVisible());
  await advanced.getByRole('button',{name:'解鎖下一集 →'}).click();
  await advanced.getByRole('heading',{name:'Episode 2 · A Digital Shadow'}).waitFor();
  await page.reload({waitUntil:'domcontentloaded'});
@@ -92,6 +98,21 @@ try{
  assert(await advanced.getByText('Compare the timestamps.',{exact:true}).isVisible());
  await advanced.getByRole('button',{name:'移除關聯',exact:true}).click();
  assert.equal(await advanced.getByText('Compare the timestamps.',{exact:true}).count(),0);
+ await advanced.getByRole('button',{name:'時間線',exact:true}).click();
+ assert((await advanced.locator('ol li').first().textContent()).includes('E2'));
+ await advanced.getByLabel('Move E1 earlier',{exact:true}).click();
+ await advanced.getByRole('button',{name:'核對時間線'}).click();
+ assert((await advanced.getByRole('status').textContent()).includes('時間線正確'));
+ await advanced.getByRole('button',{name:'現場與手機證據',exact:true}).click();
+ await advanced.getByRole('button',{name:'Drawing Room',exact:true}).click();
+ await advanced.locator('article').filter({hasText:'E4 · Family message screenshot'}).getByRole('button',{name:'開啟紀錄'}).click();
+ await advanced.getByRole('button',{name:'Study',exact:true}).click();
+ await advanced.locator('article').filter({hasText:'E5 · Complete private message'}).getByRole('button',{name:'開啟紀錄'}).click();
+ await advanced.getByRole('button',{name:'矛盾分析',exact:true}).click();
+ await advanced.getByRole('button',{name:'No, the full message distinguishes a copy from the original.',exact:true}).click();
+ assert(await advanced.getByText('Correct · 辨析正確',{exact:true}).isVisible());
+ assert.equal(await advanced.getByText('How does the seal inspection relate to the receipt?',{exact:true}).count(),0);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
  assert.equal(errors.length,0,errors.join('; '));
  console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored','vocabulary and grammar answer lock, saved review and mobile overflow'],errors},null,2));
 }catch(e){

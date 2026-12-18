@@ -20,3 +20,18 @@ assert.equal(m.upsertLink(connected,'E1','E1','supports'),null);
 assert.deepEqual(m.upsertLink(connected,'E1','E2','uncertain','Need more evidence.'),[{from:'E1',to:'E2',relation:'uncertain',note:'Need more evidence.'}]);
 assert.equal(m.assessDeduction({...complete,pins:[],links:connected.links},'transfer'),'unsupported');
 console.log('Evidence connections, deduplication, old saves and spoiler protection: PASS');
+
+const early=m.cleanState({chapter:0,read:['E1','E2','E3'],timeline:['E2','E10','E1','E2'],comparisons:{'crop-context':1}});
+assert.deepEqual(early.timeline,['E2','E1']);
+assert.deepEqual(early.comparisons,{});
+assert.equal(m.timelineAssessment(early.timeline,early.read).reversed,1);
+assert(m.timelineAssessment(m.moveTimeline(early.timeline,'E1',-1),early.read).correct);
+assert.deepEqual(m.moveTimeline(early.timeline,'E2',-1),early.timeline);
+const later=m.cleanState({chapter:1,read:['E1','E2','E3','E4','E5','E6'],timeline:['E2','E1'],comparisons:{'crop-context':1,'receipt-seal':1}});
+assert.deepEqual(later.timeline,['E2','E1','E4','E5','E6']);
+assert.deepEqual(later.comparisons,{'crop-context':1});
+assert.equal(m.availableComparisons(later.read).length,1);
+assert(m.timelineAssessment(m.TIMED_RECORDS,complete.read).correct);
+assert(!m.timelineAssessment(['E10',...m.TIMED_RECORDS.filter(id=>id!=='E10')],complete.read).correct);
+assert.equal(m.availableComparisons(complete.read).length,4);
+console.log('Timeline persistence, midnight rollover and gated comparison exercises: PASS');

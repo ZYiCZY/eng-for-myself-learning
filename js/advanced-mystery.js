@@ -55,12 +55,39 @@ export function upsertLink(s,from,to,relation,note=''){
  if(existing.length>=100)return null;
  return [...existing,candidate[0]];
 }
+// Explicit timestamps only; untimed statements are never assigned invented times.
+export const TIMED_RECORDS=Object.freeze(['E1','E2','E5','E6','E4','E7','E8','E10','E11','E12']);
+export const COMPARISONS=[
+ {id:'crop-context',ids:['E4','E5'],prompt:'Does the cropped message establish which document was taken?',options:['Yes, it identifies the signed original.','No, the full message distinguishes a copy from the original.','Both messages confirm that nothing was taken.'],answer:1,why:'“Deed copy” is more specific than “deed”. The cropped quotation removes essential context. A missing detail is not automatically proof of a lie.'},
+ {id:'observation-inference',ids:['E9','T2'],prompt:'What is the status of Beatrice’s allegation?',options:['A direct eyewitness account.','An independently verified record.','An inference based on an incomplete message.'],answer:2,why:'“Must have” expresses a deduction here. Her interview explicitly states that she did not witness the transfer.'},
+ {id:'label-content',ids:['E8','T3'],prompt:'Do these records disagree about what Arthur observed?',options:['No. The staff log reports a label, not verified contents.','Yes. Arthur denies that Maya carried anything.','Yes. The log establishes the contents beyond doubt.'],answer:0,why:'Both records are compatible: observing a labelled wallet is not the same as inspecting its contents.'},
+ {id:'receipt-seal',ids:['E10','E11'],prompt:'How does the seal inspection relate to the receipt?',options:['It proves that the receipt was forged.','It supports the identification of the received document.','It is unrelated to the document.'],answer:1,why:'The receipt records the transfer; the matching seal adds independent identifying information. The two records support one another.'}
+];
+export function cleanTimeline(raw,read){
+ const allowed=TIMED_RECORDS.filter(id=>read.includes(id)),saved=Array.isArray(raw)?[...new Set(raw.filter(id=>allowed.includes(id)))]:[];
+ return [...saved,...allowed.filter(id=>!saved.includes(id)).sort((a,b)=>Number(a.slice(1))-Number(b.slice(1)))];
+}
+export function moveTimeline(order,id,delta){
+ const i=order.indexOf(id),j=i+delta;if(i<0||![-1,1].includes(delta)||j<0||j>=order.length)return order.slice();
+ const next=order.slice();[next[i],next[j]]=[next[j],next[i]];return next;
+}
+export function timelineAssessment(order,read){
+ const expected=TIMED_RECORDS.filter(id=>read.includes(id));
+ const actual=cleanTimeline(order,read);
+ const positions=expected.map(id=>actual.indexOf(id));
+ let reversed=0;for(let i=0;i<positions.length;i++)for(let j=i+1;j<positions.length;j++)if(positions[i]>positions[j])reversed++;
+ return {count:expected.length,ready:expected.length>=2,correct:expected.length>=2&&reversed===0,reversed};
+}
+export function availableComparisons(read){return COMPARISONS.filter(c=>c.ids.every(id=>read.includes(id)));}
+export function cleanComparisons(raw,read){
+ const result={};for(const c of availableComparisons(read)){const answer=raw?.[c.id];if(Number.isInteger(answer)&&answer>=0&&answer<c.options.length)result[c.id]=answer;}return result;
+}
 export function cleanState(raw={}){
  const chapter=Math.max(0,Math.min(3,Number.isInteger(raw.chapter)?raw.chapter:0));
  const unlocked=new Set([...evidence.filter(x=>x[1]<=chapter).map(x=>x[0]),...questions.filter(x=>x[1]<=chapter).map(x=>x[0])]);
  const ids=v=>Array.isArray(v)?[...new Set(v.filter(x=>known.has(x)&&unlocked.has(x)))]:[];
  const read=ids(raw.read),pins=ids(raw.pins).filter(x=>read.includes(x));
- return {chapter,read,pins,links:cleanLinks(raw.links,read),hypothesis:typeof raw.hypothesis==='string'?raw.hypothesis:'',journal:typeof raw.journal==='string'?raw.journal:'',ending:['supported','insufficient','unsupported'].includes(raw.ending)?raw.ending:'',attempts:Number.isInteger(raw.attempts)?Math.max(0,raw.attempts):0};
+ return {chapter,read,pins,links:cleanLinks(raw.links,read),timeline:cleanTimeline(raw.timeline,read),comparisons:cleanComparisons(raw.comparisons,read),hypothesis:typeof raw.hypothesis==='string'?raw.hypothesis:'',journal:typeof raw.journal==='string'?raw.journal:'',ending:['supported','insufficient','unsupported'].includes(raw.ending)?raw.ending:'',attempts:Number.isInteger(raw.attempts)?Math.max(0,raw.attempts):0};
 }
 export function canAdvance(s){return chapters[s.chapter].required.every(id=>s.read.includes(id));}
 export function assessDeduction(s,claim){
@@ -85,7 +112,7 @@ export function mountAdvancedCase(root){
  const header=node('div',null,'eyebrow');header.textContent='ADVANCED CASE · BRITISH MYSTERY';root.append(header,node('h2','The Midnight Inheritance · 午夜遺產之謎'));
  if(!open){root.append(node('p','六名人物、五個調查場景、四集連載。原創虛構案件，無劇集劇透。'),node('p',s.ending==='supported'?'已結案 · 可以回顧':('Episode '+(s.chapter+1)+' / 4 · 已調查 '+s.read.length+' 份紀錄')),button(s.read.length?'繼續調查':'開始調查',()=>{open=true;render()},'btn primary'));return;}
  root.append(button('← 返回案件入口',()=>{open=false;render()}),node('h3','Episode '+(s.chapter+1)+' · '+chapters[s.chapter].title),node('p',chapters[s.chapter].zh+' · '+chapters[s.chapter].intro));
- const bar=row();for(const [id,label] of [['scene','現場與手機證據'],['people','人物與審問'],['board','證據牆'],['deduction','推論'],['journal','調查筆記']]){const b=button(label,()=>{tab=id;notice='';render()},'btn '+(tab===id?'primary':''));b.setAttribute('aria-pressed',String(tab===id));bar.append(b)}root.append(bar);
+ const bar=row();for(const [id,label] of [['scene','現場與手機證據'],['people','人物與審問'],['board','證據牆'],['timeline','時間線'],['compare','矛盾分析'],['deduction','推論'],['journal','調查筆記']]){const b=button(label,()=>{tab=id;notice='';render()},'btn '+(tab===id?'primary':''));b.setAttribute('aria-pressed',String(tab===id));bar.append(b)}root.append(bar);
  const status=node('p',notice||('已調查 '+s.read.length+' · 釘選 '+s.pins.length+' · 關聯 '+s.links.length));status.setAttribute('role','status');root.append(status);
  const card=(id,title,text)=>{const n=node('article',null,'card');n.append(node('strong',id+' · '+title));if(s.read.includes(id))n.append(node('p',text),button(s.pins.includes(id)?'取消釘選':'釘選證據',()=>pin(id)));else n.append(button('開啟紀錄',()=>read(id)));return n;};
  if(tab==='scene'){
@@ -121,6 +148,36 @@ export function mountAdvancedCase(root){
   root.append(n);
  }
 }
+ if(tab==='timeline'){
+ root.append(node('h3','Timeline · 自由重組'),node('p','按照紀錄中的時間排列事件。注意午夜後已經是下一天；事件發生時間與你發現證據的順序不同。沒有明確時間的紀錄不列入排序。'));
+ const ordered=node('ol');ordered.style.paddingInlineStart='1.5rem';
+ s.timeline.forEach((id,i)=>{
+  const c=clue(id),item=node('li',null,'card');item.style.minWidth='0';
+  item.append(node('strong',id+' · '+c[3]),node('p',textOf(id)));
+  const controls=row(),up=button('↑ 提前',()=>{notice='';update({timeline:moveTimeline(s.timeline,id,-1)})}),down=button('↓ 延後',()=>{notice='';update({timeline:moveTimeline(s.timeline,id,1)})});
+  up.disabled=i===0;down.disabled=i===s.timeline.length-1;up.setAttribute('aria-label','Move '+id+' earlier');down.setAttribute('aria-label','Move '+id+' later');
+  controls.append(up,down);item.append(controls);ordered.append(item);
+ });
+ root.append(ordered);
+ const check=button('核對時間線',()=>{const r=timelineAssessment(s.timeline,s.read);notice=r.correct?'時間線正確：目前已發現的時間紀錄順序一致。':'目前有 '+r.reversed+' 組事件先後顛倒。請核對時間與日期交界。';status.textContent=notice;},'btn primary');
+ check.disabled=s.timeline.length<2;root.append(check);
+ if(s.timeline.length<2)root.append(node('p','至少調查兩份含明確時間的紀錄。'));
+ const untimed=s.read.filter(id=>!TIMED_RECORDS.includes(id));
+ if(untimed.length){const list=node('details');list.append(node('summary','未標明事件時間的已讀紀錄'));for(const id of untimed)list.append(node('p',id+' — '+textOf(id)));root.append(list);}
+ }
+ if(tab==='compare'){
+ root.append(node('h3','Contradiction Lab · 證詞與證據辨析'),node('p','辨別真正的矛盾、缺漏的語境、推測及互相支持的紀錄。只會顯示兩份資料均已調查的題目。'));
+ const available=availableComparisons(s.read);
+ if(!available.length)root.append(node('p','目前尚未取得可供交叉分析的證據組。繼續現場調查與人物訪談。'));
+ for(const c of available){
+  const panel=node('article',null,'card');panel.append(node('h4',c.prompt));
+  for(const id of c.ids)panel.append(node('strong',id),node('p',textOf(id)));
+  const chosen=s.comparisons[c.id],answered=Number.isInteger(chosen);
+  c.options.forEach((option,i)=>{const b=button(option,()=>update({comparisons:{...s.comparisons,[c.id]:i}}),'btn '+(answered&&i===chosen?'primary':''));b.style.whiteSpace='normal';b.style.textAlign='left';b.disabled=answered;panel.append(b);});
+  if(answered)panel.append(node('p',chosen===c.answer?'Correct · 辨析正確':'Review · 重新核對'),node('p',c.why),button('重新作答',()=>{const next={...s.comparisons};delete next[c.id];update({comparisons:next});}));
+  root.append(panel);
+ }
+ }
  if(tab==='deduction'){
  const input=node('textarea');input.className='field';input.rows=5;input.maxLength=12000;input.value=s.hypothesis;input.placeholder='My hypothesis / supporting evidence / alternative explanation';input.onchange=()=>save({hypothesis:input.value});root.append(node('h3','自由假設'),input,button('保存假設',()=>update({hypothesis:input.value})));
  if(s.chapter<3)root.append(node('p','結論將於第四集開放，現階段可以修改假設。'));
@@ -128,7 +185,7 @@ export function mountAdvancedCase(root){
  for(const [id,label] of [['theft','Oliver stole the signed original.'],['transfer','The original was transferred under permission.'],['uncertain','The available evidence is insufficient for a conclusion.']]){const b=button(label,()=>{const ending=assessDeduction(s,id);if(!ending)return;notice=ending==='supported'?'結案：證據鏈支持合法轉移。':ending==='insufficient'?'保留判斷：可再蒐集與核對證據。':'目前推論或釘選證據不足；回頭核對完整訊息與交接紀錄。';update({ending,attempts:s.attempts+1,hypothesis:input.value})});b.disabled=!canAdvance(s);root.append(b);}
  if(s.ending)root.append(node('p',s.ending==='supported'?'SUPPORTED · 已結案':s.ending==='insufficient'?'OPEN CASE · 保留判斷':'REOPEN · 待補證據'));
  }}
- if(tab==='journal'){const note=node('textarea');note.className='field';note.rows=7;note.maxLength=20000;note.value=s.journal;note.placeholder='Claim / evidence / reasoning / uncertainty';note.onchange=()=>save({journal:note.value});root.append(note,button('儲存調查報告',()=>update({journal:note.value})),button('匯出英文調查筆記',()=>{const blob=new Blob([['The Midnight Inheritance','My hypothesis:',s.hypothesis,'Journal:',note.value,'Pinned evidence:',...s.pins.map(id=>id+' — '+textOf(id)),'My evidence connections:',...s.links.map(x=>x.from+' → '+x.to+' ['+RELATIONS[x.relation]+'] '+x.note),'Status: '+(s.ending||'open')].join('\n\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='midnight-inheritance-journal.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}));}
+ if(tab==='journal'){const note=node('textarea');note.className='field';note.rows=7;note.maxLength=20000;note.value=s.journal;note.placeholder='Claim / evidence / reasoning / uncertainty';note.onchange=()=>save({journal:note.value});root.append(note,button('儲存調查報告',()=>update({journal:note.value})),button('匯出英文調查筆記',()=>{const blob=new Blob([['The Midnight Inheritance','My hypothesis:',s.hypothesis,'Journal:',note.value,'Pinned evidence:',...s.pins.map(id=>id+' — '+textOf(id)),'My evidence connections:',...s.links.map(x=>x.from+' → '+x.to+' ['+RELATIONS[x.relation]+'] '+x.note),'My timeline (not necessarily verified):',...s.timeline.map(id=>id+' — '+textOf(id)),'My comparisons:',...availableComparisons(s.read).filter(c=>Number.isInteger(s.comparisons[c.id])).map(c=>c.prompt+' — '+c.options[s.comparisons[c.id]]),'Status: '+(s.ending||'open')].join('\n\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='midnight-inheritance-journal.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}));}
  if(s.chapter<3){const next=button('解鎖下一集 →',()=>{if(canAdvance(s)){notice='';tab='scene';place='';update({chapter:s.chapter+1})}},'btn primary');next.disabled=!canAdvance(s);root.append(node('p','本集必要調查 '+chapters[s.chapter].required.filter(x=>s.read.includes(x)).length+'/'+chapters[s.chapter].required.length),next);}
  }
  render();
