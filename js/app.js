@@ -19,7 +19,7 @@ import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptiv
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261215-audio1';
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261215-audio1';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261215-audio1';
-import {renderFocus,startFocus,gradeFocus,advanceFocus} from './focus-lab.js?v=20261218-rc5.4.3b';
+import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advanceFocus} from './focus-lab.js?v=20261218-rc5.4.3c';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261218-rc5.4.2-listening';
@@ -264,14 +264,16 @@ function readingWords(){
  const all=store.getMasterVocabulary(),view=uiState.view;
  let pool=[];
  if(view==='novels'){const book=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!book)return [];pool=all.filter(w=>w.isNovel&&w.sources?.some(s=>s.kind==='novel'&&s.title===book.title));}
- else{const lessons=store.getCurriculum().lessons;const subset=view==='press'?lessons.filter(isPressReading):view==='cinema'?lessons.filter(l=>!isPressReading(l)&&!mysteryLesson(l)):view==='mystery'?lessons.filter(mysteryLesson):lessons;const requested=view==='studio'?(uiState.studioLesson||store.getActiveLesson()?.id):store.getProgress().activeLessonId;const id=(subset.find(l=>l.id===requested)||subset[0])?.id;pool=all.filter(w=>w.sources?.some(s=>s.lessonId===id));}
+ else{const lessons=store.getCurriculum().lessons;const subset=view==='press'?lessons.filter(isPressReading):view==='cinema'?lessons.filter(l=>!isPressReading(l)&&!mysteryLesson(l)):view==='mystery'?lessons.filter(mysteryLesson):lessons;const requested=view==='studio'?(uiState.studioLesson||store.getActiveLesson()?.id):(uiState.readingId||store.getProgress().activeLessonId);const id=(subset.find(l=>l.id===requested)||subset[0])?.id;pool=all.filter(w=>w.sources?.some(s=>s.lessonId===id));}
  const rank=w=>w.state?.seen&&w.state.dueAt<=Date.now()?3:w.state?.seen&&w.state.level<=1?2:!w.state?.seen?1:0;
  return pool.sort((a,b)=>rank(b)-rank(a));
 }
-function renderReadingBridge(){
+function renderReadingBridge(includeDeck=true){
  const words=readingWords();if(!words.length)return '';
+ const topics=focusTopicsForWords(words);if(!includeDeck&&!topics.length)return '';
  const due=words.filter(w=>w.state?.seen&&w.state.dueAt<=Date.now()).length;
- return '<section class="card reading-bridge"><div class="row between"><div><div class="eyebrow">READ → RECALL → RETURN</div><h3>這個閱讀來源的詞彙</h3><p class="small muted">'+words.length+' 詞 · '+due+' 待複習；僅使用既有詞條，小說不讀未讀章節。</p></div><button class="btn primary" data-reading-deck>本篇詞卡 →</button></div></section>';
+ const drill=topics.length?'<button type="button" class="btn primary" data-reading-focus>閱讀詞彙變形訓練（'+topics.length+' 個觀念）→</button><p class="small muted">使用已收錄詞彙相符的研究室原創題，沿用同一個錯題與間隔重測紀錄。</p>':'<p class="small muted">本來源尚無相符的研究室觀念，仍可練習既有詞卡。</p>';
+ return '<section class="card reading-bridge"><div class="eyebrow">READ → RECALL → RETURN</div><h3>這個閱讀來源的詞彙</h3><p class="small muted">'+words.length+' 詞 · '+due+' 待複習；僅使用既有詞條，小說只使用本書已收藏單字，不掃描其他章節。</p><div class="row">'+(includeDeck?'<button class="btn" data-reading-deck>本篇詞卡 →</button>':'')+drill+'</div></section>';
 }
 function checkTimedDeadline(){
  const s=timedState();if(!s||s.done)return false;
@@ -472,7 +474,8 @@ function render() {
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
   if((uiState.view==='vocab'&&uiState.lexMode==='home'&&!uiState.learningGame)||(uiState.view==='grammar'&&uiState.academyMode==='home'&&!uiState.learningGame)){
     const kind=uiState.view,focusTitle=kind==='vocab'?'情境詞彙研究室':'文法弱點訓練室';
-    const entry='<section class="card"><h2>'+focusTitle+'</h2><p>6 個觀念 · 24 題情境變化 · 1／3／7 日間隔重測</p><button type="button" class="btn primary" data-focus-open="'+kind+'">進入訓練室 →</button></section>';
+    const topics=FOCUS_TOPICS.filter(t=>t.kind===kind),questionCount=topics.reduce((n,t)=>n+t.qs.length,0);
+    const entry='<section class="card"><h2>'+focusTitle+'</h2><p>'+topics.length+' 個觀念 · '+questionCount+' 題情境變化 · 1／3／7 日間隔重測</p><button type="button" class="btn primary" data-focus-open="'+kind+'">進入訓練室 →</button></section>';
     const end=content.indexOf('</section>');content=end>=0?content.slice(0,end+10)+entry+content.slice(end+10):entry+content;
   }
   if(['grammar','game','analytics','cinema','overview'].includes(uiState.view))content=decorateAcademy(content);
@@ -483,6 +486,7 @@ function render() {
   if(uiState.view==='vocab'&&uiState.lexMode==='deck'&&uiState.lexDeck?.id==='reading')content='<button class="btn" data-reading-return>← 返回原閱讀來源</button>'+content;
   if(uiState.view==='studio')content=renderReadingBridge()+content;
   if(readerActive)content=content+renderReadingBridge();
+  if(['cinema','press'].includes(uiState.view)&&uiState.readingId)content+=renderReadingBridge(false);
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
@@ -707,7 +711,13 @@ document.addEventListener('click', async e => {
   if(d.timedPick!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!timedPick(Number(d.timedIndex),Number(d.timedPick)))checkTimedDeadline();render();return;}
   if(d.timedMove!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!timedMove(Number(d.timedMove)))checkTimedDeadline();render();return;}
   if(d.timedFinish!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!window.confirm('確定交卷？交卷後不能更改答案。'))return;const result=finishTimed();if(result!==true)showToast('部分作答或結果保存失敗，請檢查');render();window.scrollTo(0,0);return;}
-  if(d.readingReturn!==undefined){if(['cinema','press','studio','novels'].includes(uiState.readingReturn)){navigate(uiState.readingReturn);requestAnimationFrame(()=>window.scrollTo(0,uiState.returnScroll||0));}return;}
+  if(d.readingReturn!==undefined){if(['cinema','press','studio','novels'].includes(uiState.readingReturn)){if(uiState.focusSession?.selection==='source')uiState.focusSession=null;navigate(uiState.readingReturn);requestAnimationFrame(()=>window.scrollTo(0,uiState.returnScroll||0));}return;}
+  if(d.readingFocus!==undefined){
+    if(!['cinema','press','studio','novels'].includes(uiState.view))return;
+    const ids=focusTopicsForWords(readingWords()),s=startFocus('vocab','source',practiceHistory(),Date.now(),ids);
+    if(!s.items.length){showToast('此來源沒有相符的研究室觀念');return;}
+    uiState.readingReturn=uiState.view;uiState.returnScroll=window.scrollY;uiState.focusSession=s;uiState.lexMode='focus';uiState.learningGame=null;navigate('vocab');return;
+  }
   if(d.readingDeck!==undefined){const words=readingWords();if(!words.length){showToast('此來源尚無已收錄單字');return;}uiState.readingReturn=uiState.view;uiState.returnScroll=window.scrollY;uiState.lexDeck={id:'reading',rated:{},words:words.slice(0,40).map(w=>w.key),index:0,flip:false};uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}
 
   if(d.world){enterPage(d.world);return;}

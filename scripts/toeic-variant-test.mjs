@@ -93,7 +93,7 @@ assert.equal(speakingTransition('is4',{},'start',1000).speakingPhase,'answer');
 assert(saveStudio('output:is6',{text:'My cue card notes'},writingStorage));assert(saveStudio('output:is6',{...completed,speakingChecks:[0,3]},writingStorage));assert.equal(studioLog(writingStorage)['output:is6'].text,'My cue card notes');
 console.log('IELTS speaking prompt coverage, phase transitions and note preservation: PASS');
 
-import {FOCUS_TOPICS,focusPlan,startFocus,gradeFocus,advanceFocus,renderFocus} from '../js/focus-lab.js';
+import {FOCUS_TOPICS,focusTopicsForWords,focusPlan,startFocus,gradeFocus,advanceFocus,renderFocus} from '../js/focus-lab.js';
 assert.equal(FOCUS_TOPICS.length,16);
 assert.equal(new Set(FOCUS_TOPICS.flatMap(x=>x.qs.map(q=>q.id))).size,64);
 for(const topic of FOCUS_TOPICS){assert.equal(topic.qs.length,4);for(const q of topic.qs){assert.equal(q.options.length,4);assert(q.options[q.answer]&&q.why);}}
@@ -102,7 +102,7 @@ for(const kind of ['vocab','grammar']){
  const rec=(qid,correct,at,hint=false)=>{const id='r'+Object.keys(h).length;h[id]={id,questionId:qid,mode:'focus-'+kind,skill:topic.id,correct,at:new Date(at).toISOString(),hint};};
  const p=at=>focusPlan(kind,h,at).get(topic.id);
  assert.equal(p(t).status,'new');
- const s=startFocus(kind,'daily',h,t);assert.equal(s.items.length,6);
+ const s=startFocus(kind,'daily',h,t);assert.equal(s.items.length,kind==='vocab'?10:6);
  assert(!renderFocus(kind,s,h,t).includes(s.items[0].why));
  assert.equal(gradeFocus(s,-1,t),null);
  const wrong=gradeFocus(s,(s.items[0].answer+1)%4,t);assert(!wrong.correct);assert.equal(gradeFocus(s,s.items[0].answer,t),null);
@@ -119,3 +119,16 @@ for(const kind of ['vocab','grammar']){
  rec(ids[3],false,t+12*DAY);assert.equal(p(t+12*DAY).status,'waiting');assert.equal(p(t+12*DAY).stage,0);
 }
 console.log('Vocabulary and grammar focus bank, answer locks, transfer scheduling and early-answer protection: PASS');
+
+const sourceIds=focusTopicsForWords([{key:'DISCREPANCY'},{word:'address'},{key:'discrepancy'},{key:'unrelated'},{key:'addressing'}]);
+assert.deepEqual(sourceIds,['discrepancy','address-polysemy']);
+const sourceSession=startFocus('vocab','source',{},t,sourceIds);
+assert.equal(sourceSession.items.length,2);
+assert(sourceSession.items.every(q=>sourceIds.includes(q.topic)));
+assert(renderFocus('vocab',sourceSession,{},t).includes('data-reading-return'));
+assert.equal(startFocus('vocab','source',{},t,[]).items.length,0);
+assert.equal(startFocus('grammar','source',{},t,sourceIds).items.length,0);
+const sourceWrong=gradeFocus(sourceSession,(sourceSession.items[0].answer+1)%4,t);
+assert.equal(focusPlan('vocab',{sourceWrong},t+DAY).get(sourceWrong.skill).status,'due');
+assert.equal(startFocus('vocab','due',{sourceWrong},t+DAY).items[0].topic,sourceWrong.skill);
+console.log('Reading vocabulary transfer, scoped topics, return control and shared review: PASS');

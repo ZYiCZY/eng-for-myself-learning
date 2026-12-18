@@ -103,7 +103,12 @@ grammar('comparison','比較級與少量 · fewer / less / scarcely any','fewer 
 ])
 ].map(t=>({...t,qs:t.qs.map((item,i)=>({...item,id:'focus:'+t.id+':'+(i+1),topic:t.id}))}));
 const forKind=kind=>FOCUS_TOPICS.filter(t=>t.kind===kind);
-const mode=kind=>'focus-'+kind;
+const mode=kind=>'focus-'+kind';
+// Only match explicitly collected or authored source vocabulary. Never read other chapters.
+export function focusTopicsForWords(words=[]){
+ const keys=new Set(words.map(w=>String(w?.key||w?.word||'').trim().toLowerCase()).filter(Boolean));
+ return forKind('vocab').filter(t=>keys.has(t.title.toLowerCase())).map(t=>t.id);
+}
 export function focusPlan(kind,history={},now=Date.now()){
  const map=new Map();
  for(const t of forKind(kind)){
@@ -125,10 +130,11 @@ export function focusPlan(kind,history={},now=Date.now()){
  }
  return map;
 }
-export function startFocus(kind,selection,history={},now=Date.now()){
+export function startFocus(kind,selection,history={},now=Date.now(),sourceTopics=[]){
+ const sourceSet=new Set(Array.isArray(sourceTopics)?sourceTopics:[]);
  const plan=focusPlan(kind,history,now);
  const rank={due:0,new:1,waiting:2,practised:3,completed:4};
- const items=forKind(kind).filter(t=>selection==='all'||(selection==='due'?plan.get(t.id).status==='due':['due','new'].includes(plan.get(t.id).status))).sort((a,b)=>rank[plan.get(a.id).status]-rank[plan.get(b.id).status]||plan.get(a.id).due-plan.get(b.id).due).map(t=>{
+ const items=forKind(kind).filter(t=>selection==='source'?(kind==='vocab'&&sourceSet.has(t.id)):selection==='all'||(selection==='due'?plan.get(t.id).status==='due':['due','new'].includes(plan.get(t.id).status))).sort((a,b)=>rank[plan.get(a.id).status]-rank[plan.get(b.id).status]||plan.get(a.id).due-plan.get(b.id).due).map(t=>{
   const p=plan.get(t.id);
   const available=t.qs.filter(q=>!p.used.includes(q.id));
   return available.find(q=>!p.seen.includes(q.id))||available[0]||t.qs[0];
@@ -150,7 +156,8 @@ function lesson(t){
 export function renderFocus(kind,s,history={},now=Date.now()){
  const back=button(kind==='vocab'?'data-lex-mode="home"':'data-academy-mode="home"','← 返回'+(kind==='vocab'?'詞彙探索':'文法學院'));
  const home=button('data-focus-open="'+kind+'"','← 研究室大廳');
- const top='<section class="card"><h1>'+e(name[kind])+'</h1><p>一次一題；答錯後，隔 1、3、7 日使用不同題目重新驗證。提前練習不會跳過排程。</p>'+back+'</section>';
+ const sourceBack=s?.selection==='source'?button('data-reading-return','← 返回原閱讀來源'):'';
+ const top='<section class="card"><h1>'+e(name[kind])+'</h1><p>一次一題；答錯後，隔 1、3、7 日使用不同題目重新驗證。提前練習不會跳過排程。</p>'+(sourceBack?'<p class="small muted">本次使用閱讀來源詞庫相符的既有原創變形題，並非原文理解題。</p>'+sourceBack:back)+'</section>';
  const plan=focusPlan(kind,history,now),topics=forKind(kind);
  if(s?.kind===kind){
   const q=s.items[s.index],r=s.result;

@@ -46,6 +46,19 @@ try{
   assert(await page.locator('article').filter({hasText:'等待重測'}).first().isVisible());
   assert(await page.locator('[data-focus-start="due"]').isDisabled());
  }
+ await goto('cinema/ep01');
+ const bridge=page.locator('[data-reading-focus]');
+ await bridge.waitFor();
+ const originalURL=page.url();
+ await bridge.click();
+ await page.locator('[data-focus-answer]').first().waitFor();
+ assert.equal(await page.locator('[data-reading-return]').count(),1);
+ await page.locator('[data-focus-answer="0"]').click();
+ assert(await page.locator('[data-focus-answer="0"]').isDisabled());
+ await page.locator('[data-reading-return]').click();
+ await page.locator('[data-reading-focus]').waitFor();
+ assert.equal(page.url(),originalURL);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
  await goto('mystery');
  await page.locator('[data-mystery-region="uk"]').click();
  const advanced=page.locator('#originalCases-uk > section').first();
