@@ -5,6 +5,8 @@ import {NEURAL_SCENES,NEURAL_WORD_SLUGS,NEURAL_WORD_BASE} from './neural-audio-c
 import {NEURAL_LINES,NEURAL_LINE_BASE} from './neural-lines-catalog.js?v=20261215-audio1';
 import {lineKey} from './voice-key.js?v=20261215-audio1';
 import {duckMusic} from './music-player.js?v=20261217-voice2';
+import {claimAudio,onAudioClaim} from './audio-arbiter.js';
+onAudioClaim(kind=>{if(kind==='embed'||kind==='radio')stopSpeaking();});
 import {CHARACTER_AUDIO} from './character-voice-catalog.js?v=20261217-voice5';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x??'').normalize('NFC').trim().replace(/[‘’]/g,"'").replace(/\s+/g,' ').replace(/[.?!]+$/,'').toLowerCase();
@@ -319,7 +321,7 @@ function notify(s){if($('humanAudioStatus'))$('humanAudioStatus').textContent=s;
 function init(){
  if(initialized)return;initialized=true;player=$('humanAudioElement');if(!player)return;
  player.preload='metadata';player.muted=false;try{player.volume=1}catch{};player.preservesPitch=true;if('webkitPreservesPitch'in player)player.webkitPreservesPitch=true;
- player.addEventListener('playing',()=>{if(current){duckMusic(true);creditPlayback();if(current.reviewClip)heardVoice(current);}});
+ player.addEventListener('playing',()=>{if(current){claimAudio('voice');duckMusic(true);creditPlayback();if(current.reviewClip)heardVoice(current);}});
  player.addEventListener('pause',()=>duckMusic(false));
  player.addEventListener('ended',()=>{if(loop){player.currentTime=ab[0]??0;player.play().catch(()=>notify('請手動按播放'));}else if(index+1<queue.length){const next=index+1;if(current?.dialogue){const ticket=serial;const delay=dialogueBeat(current,queue[next]);cancelDialogueTimer();dialogueTimer=setTimeout(()=>{dialogueTimer=null;if(ticket===serial&&index+1===next)void playIndex(next);},delay);}else void playIndex(next)}else if(walking&&queue.length){void playIndex(0)}else {duckMusic(false);notify('播放完畢。')}});
  player.addEventListener('timeupdate',()=>{if(ab[0]!==null&&ab[1]!==null&&player.currentTime>=ab[1])player.currentTime=ab[0]});
@@ -396,7 +398,7 @@ async function playQuickMP3(item,{rate=1,onStarted=null}={}){
  const finish=()=>{if(quickPlayer===a){quickPlayer=null;duckMusic(false);}};
  a.addEventListener('ended',finish);
  a.addEventListener('error',()=>{if(ticket===serial&&quickPlayer===a)notify('音檔播放中斷，請重新試聽或使用語音中心播放器。');finish();});
- duckMusic(true);
+ claimAudio('voice');duckMusic(true);
  try{
    await a.play();
    if(ticket!==serial){a.pause();return {ok:false,error:'播放已取消。'};}
@@ -445,7 +447,7 @@ function speakBrowserFallback(text,{accent='en-GB',rate=1,onStarted=null,gender=
    u.rate=Math.max(0.5,Math.min(1.5,Number(rate)||1));
    let fired=false;
    const fire=()=>{if(fired)return;fired=true;if(onStarted)try{onStarted();}catch{}};
-   u.onstart=()=>{duckMusic(true);fire();};
+   u.onstart=()=>{claimAudio('voice');duckMusic(true);fire();};
    u.onend=()=>duckMusic(false);
    u.onerror=()=>{duckMusic(false);report('即時語音未成功播放，請重試或確認裝置語音設定。');};
    synth.speak(u);

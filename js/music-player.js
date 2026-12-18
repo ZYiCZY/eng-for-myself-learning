@@ -4,6 +4,8 @@
 //   data-music-track="<id>"  play that song      data-music="toggle|next|prev|shuffle"
 // and these elements are kept up to date: [data-music-label], [data-music="toggle"], [data-music-track].
 import {MUSIC_TRACKS} from './music-tracks.js?v=20261217-voice2';
+import {claimAudio,onAudioClaim} from './audio-arbiter.js';
+onAudioClaim(kind=>{if(kind==='embed'||kind==='radio')pauseMusic();});
 
 const PREF='ecu_music_v1';
 const localTracks=[];
@@ -41,6 +43,7 @@ function ensure(){
  return audio;
 }
 export function playTrack(id){
+ claimAudio('music');
  try{if(typeof navigator!=='undefined'&&navigator.audioSession)navigator.audioSession.type='playback';}catch{}
  document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());
  const t=allTracks().find(x=>x.id===id)||current||MUSIC_TRACKS[0];const a=ensure();

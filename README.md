@@ -173,3 +173,6 @@ python -m http.server 8765
 
 ### RC5.6.5-F1 · Media backup
 上一版四組 Actions 通過。新增獨立影音收藏 JSON 匯出與合併匯入（保留本機名稱、去重、最多200筆），背景播放器啟動時關閉官方 iframe。尚未納入全裝置備份、刪除墓碑或音樂檔備份；實際裝置待驗證。
+
+### RC5.6.5-F2 · Audio arbitration
+新增 `js/audio-arbiter.js` 統一音訊協調：YouTube／Apple Music 嵌入與電臺串流播放時停止 NPC 語音與背景音樂；語音／聽力播放時降低背景音樂、暫停電臺並以官方 postMessage 暫停 YouTube；離開場景（節點移除）自動移除嵌入播放器並停止串流；嵌入載入逾時與串流失敗顯示原因與官方網站備援。背景音樂開關與獨立音量沿用既有控制。實際裝置（iPhone Safari 等）播放仍待人工驗證。

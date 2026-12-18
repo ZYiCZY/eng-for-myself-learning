@@ -1770,6 +1770,6 @@ document.addEventListener('input',event=>{
   if(event.target.matches('.feature-search input'))searchFeatures(event.target);
 });
 
-import {mountPocketMedia} from './pocket-media.js?v=20261218-pocket6';
+import {mountPocketMedia} from './pocket-media.js?v=20261218-pocket7';
 const mountMedia=()=>document.querySelectorAll('[data-pocket-media]:not([data-ready])').forEach(n=>mountPocketMedia(n,n.dataset.pocketMedia));
 new MutationObserver(mountMedia).observe(document.body,{childList:true,subtree:true});mountMedia();
