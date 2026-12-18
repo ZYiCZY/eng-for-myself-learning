@@ -253,7 +253,317 @@ const READING_TRANSFER_SETS=[
 ];
 const LEGACY_READING_META=[["update","has been moved = has been transferred",[[1,"The briefing has been moved to Room D."]],["舊地點","正確：新地點","寄件單位非地點","午餐區不是會議地點"]],["update","unchanged = stay the same",[[0,"Please bring the revised cost estimate."],[1,"Its start time and other arrangements are unchanged."]],["未要求報名表","維修不是攜帶要求","正確：原要求保留","未要求菜單"]],["detail","notify = tell / inform",[[1,"Anyone with dietary requirements should notify Nina by 5 p.m. today."]],["供應商非聯絡人","維修組非聯絡人","與會者非指定聯絡人","正確：Nina"]],["quantity","shortage = not enough",[[0,"Item: 20 desk lamps"],[1,"Only 15 lamps arrived this morning."],[2,"The remaining five lamps will arrive on 14 June at no additional charge."]],["正確：20 − 15","12 是運費數字","15 是已收到數量","20 是原訂數量"]],["time","remaining = still left",[[2,"The remaining five lamps will arrive on 14 June at no additional charge."]],["首次送貨日期","正確：補貨日期","訓練室開放日期","退款時限"]],["quantity","refund = give money back",[[0,"A delivery fee of £12 has been paid."],[2,"We will also refund the original delivery fee within five business days."]],["訂單繼續履行","補貨不額外收費","正確：退原運費","開幕並未延期"]],["update","transferred to = moved to",[[1,"Your booking has been transferred to Room 310 at the same time."]],["舊房間","正確：新房間","報到處非閱讀地點","未提及此辦公室"]],["time","at least = no less than",[[0,"from 2 to 4 p.m. in Room 204."],[0,"Please check in at the reception desk at least ten minutes before the reservation."],[1,"Your booking has been transferred to Room 310 at the same time."]],["正確：2:00 減十分鐘","預約開始時間","已晚於開始時間","預約結束時間"]],["quantity","replacement = substitute",[[0,"Six seats are included."],[1,"The replacement room has eight seats."]],["時段不變","仍需報到","正確：八席比六席多","未提及費用"]],["quantity","early registration = signing up in advance",[[0,"Early registration for the Northbridge Research Conference costs £45 until 4 February."],[1,"Thank you for registering on 2 February."]],["兩種費率差額","正確：2 月 2 日適用早鳥價","標準費率","不需合計兩種費率"]],["update","digital edition = electronic version",[[0,"A printed programme is included."],[1,"The printed programme has been replaced by a digital edition."]],["未改工作坊費用","未提日期改變","未宣布價格調整","正確：紙本改電子"]],["detail","bring = take with you",[[2,"Bring a laptop."]],["已改電子版","未要求收據","正確：筆電","未要求申請表"]]];
 const READING_FAMILIES={update:'跨篇更新與同義改寫',detail:'細節與條件定位',quantity:'數量、費用與比較',time:'時間與日期辨析'};
-export const READING_SETS=[p7a,p7b,p7c,p7d,...READING_TRANSFER_SETS].map((set,si)=>({...set,items:set.items.map((q,qi)=>{const m=LEGACY_READING_META[si*3+qi];return m?{...q,family:m[0],paraphrase:m[1],evidence:m[2],distractors:m[3]}:{...q,family:['update','update','time','detail','time','detail'][si*3+qi-12]};})}));
+const BASE_READING_SETS=[p7a,p7b,p7c,p7d,...READING_TRANSFER_SETS].map((set,si)=>({...set,items:set.items.map((q,qi)=>{const m=LEGACY_READING_META[si*3+qi];return m?{...q,family:m[0],paraphrase:m[1],evidence:m[2],distractors:m[3]}:{...q,family:['update','update','time','detail','time','detail'][si*3+qi-12]};})}));
+export const READING_SETS=[...BASE_READING_SETS,...[
+  {
+    "title": "The Museum Group Visit",
+    "docs": [
+      [
+        "Group booking",
+        "The museum offers guided tours for groups of ten or more. Your group of 14 has booked a tour for 11 a.m. on Saturday. The group rate is £8 per person. Please arrive 15 minutes early and use the east entrance. Individual tickets normally cost £12."
+      ],
+      [
+        "Visitor update",
+        "Owing to repairs, the east entrance will be inaccessible on Saturday. Groups should enter through the courtyard. The tour itself will begin as scheduled. Visitors may leave large bags at reception without charge."
+      ]
+    ],
+    "items": [
+      {
+        "id": "p7-19",
+        "stem": "Where should the group enter?",
+        "options": [
+          "East entrance",
+          "Courtyard",
+          "Gift shop",
+          "Reception"
+        ],
+        "answer": 1,
+        "family": "update",
+        "skill": "跨篇定位",
+        "why": "正確：改走庭院",
+        "paraphrase": "inaccessible = cannot be entered",
+        "evidence": [
+          [
+            1,
+            "Groups should enter through the courtyard."
+          ]
+        ],
+        "distractors": [
+          "原入口關閉",
+          "正確：改走庭院",
+          "未提及商店入口",
+          "寄放行李處"
+        ]
+      },
+      {
+        "id": "p7-20",
+        "stem": "How much will the group pay for the tour?",
+        "options": [
+          "£96",
+          "£112",
+          "£120",
+          "£168"
+        ],
+        "answer": 1,
+        "family": "quantity",
+        "skill": "跨篇數量",
+        "why": "正確：14 × 8",
+        "paraphrase": "group rate = price for each group member",
+        "evidence": [
+          [
+            0,
+            "Your group of 14 has booked a tour for 11 a.m. on Saturday."
+          ],
+          [
+            0,
+            "The group rate is £8 per person."
+          ]
+        ],
+        "distractors": [
+          "不是14乘8",
+          "正確：14 × 8",
+          "不是適用費率",
+          "使用一般票價"
+        ]
+      },
+      {
+        "id": "p7-21",
+        "stem": "When should the group arrive?",
+        "options": [
+          "10:30 a.m.",
+          "10:45 a.m.",
+          "11:00 a.m.",
+          "11:15 a.m."
+        ],
+        "answer": 1,
+        "family": "time",
+        "skill": "日期辨析",
+        "why": "正確：11:00減15分鐘",
+        "paraphrase": "as scheduled = at the original time",
+        "evidence": [
+          [
+            0,
+            "Please arrive 15 minutes early and use the east entrance."
+          ],
+          [
+            1,
+            "The tour itself will begin as scheduled."
+          ],
+          [
+            0,
+            "Your group of 14 has booked a tour for 11 a.m. on Saturday."
+          ]
+        ],
+        "distractors": [
+          "早於要求時間，非指定報到時間",
+          "正確：11:00減15分鐘",
+          "活動開始時間",
+          "晚於開始時間"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Bookshop Subscription",
+    "docs": [
+      [
+        "Subscription page",
+        "Annual members receive a 10% discount on books purchased in store. The membership costs £24 and renews automatically unless cancelled. Members can also attend monthly author talks without paying an admission fee, but advance reservations are required."
+      ],
+      [
+        "Member email",
+        "Dear Alex, your membership expires on 30 April. From 1 May, the annual fee will increase to £30. Existing benefits will remain available. To prevent renewal, submit the cancellation form no later than 25 April. Simply replying to this message will not cancel your membership."
+      ]
+    ],
+    "items": [
+      {
+        "id": "p7-22",
+        "stem": "What will change on 1 May?",
+        "options": [
+          "The book discount",
+          "The membership fee",
+          "The talk admission fee",
+          "The reservation policy"
+        ],
+        "answer": 1,
+        "family": "update",
+        "skill": "跨篇定位",
+        "why": "正確：年費提高",
+        "paraphrase": "increase = go up",
+        "evidence": [
+          [
+            1,
+            "From 1 May, the annual fee will increase to £30."
+          ],
+          [
+            1,
+            "Existing benefits will remain available."
+          ]
+        ],
+        "distractors": [
+          "折扣不變",
+          "正確：年費提高",
+          "講座免費權益保留",
+          "預約規則未變"
+        ]
+      },
+      {
+        "id": "p7-23",
+        "stem": "What must Alex do to stop the renewal?",
+        "options": [
+          "Reply to the email",
+          "Attend an author talk",
+          "Submit a cancellation form",
+          "Return purchased books"
+        ],
+        "answer": 2,
+        "family": "detail",
+        "skill": "細節定位",
+        "why": "正確：提交表單",
+        "paraphrase": "prevent renewal = stop membership renewing",
+        "evidence": [
+          [
+            1,
+            "To prevent renewal, submit the cancellation form no later than 25 April."
+          ]
+        ],
+        "distractors": [
+          "明說回信無效",
+          "與取消無關",
+          "正確：提交表單",
+          "沒有退書要求"
+        ]
+      },
+      {
+        "id": "p7-24",
+        "stem": "How much more will the annual membership cost?",
+        "options": [
+          "£4",
+          "£6",
+          "£10",
+          "£30"
+        ],
+        "answer": 1,
+        "family": "quantity",
+        "skill": "跨篇數量",
+        "why": "正確：30−24",
+        "paraphrase": "annual fee = yearly cost",
+        "evidence": [
+          [
+            0,
+            "The membership costs £24 and renews automatically unless cancelled."
+          ],
+          [
+            1,
+            "From 1 May, the annual fee will increase to £30."
+          ]
+        ],
+        "distractors": [
+          "差額不符",
+          "正確：30−24",
+          "10是折扣百分比",
+          "30是新年費"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "The Community Course",
+    "docs": [
+      [
+        "Course advertisement",
+        "A six-week evening course in digital photography begins on 6 September. Classes meet every Monday from 6 to 8 p.m. The course fee includes access to editing software, but participants must provide their own cameras. Applications must be received by 27 August."
+      ],
+      [
+        "Message to applicants",
+        "We have added a second class on Wednesdays because of high demand. Monday enrolments remain valid. Applicants who prefer Wednesday should contact the coordinator by 30 August. Switching classes is free of charge, subject to availability. Please do not purchase software separately."
+      ]
+    ],
+    "items": [
+      {
+        "id": "p7-25",
+        "stem": "What has been added?",
+        "options": [
+          "An extra class",
+          "A new camera",
+          "A software fee",
+          "A longer course"
+        ],
+        "answer": 0,
+        "family": "update",
+        "skill": "跨篇定位",
+        "why": "正確：週三增班",
+        "paraphrase": "high demand = many people want it",
+        "evidence": [
+          [
+            1,
+            "We have added a second class on Wednesdays because of high demand."
+          ]
+        ],
+        "distractors": [
+          "正確：週三增班",
+          "相機需自備",
+          "軟體已含",
+          "課程長度未變"
+        ]
+      },
+      {
+        "id": "p7-26",
+        "stem": "What must participants supply themselves?",
+        "options": [
+          "Editing software",
+          "A camera",
+          "A classroom",
+          "A registration fee for switching"
+        ],
+        "answer": 1,
+        "family": "detail",
+        "skill": "細節定位",
+        "why": "正確：自備相機",
+        "paraphrase": "provide their own = bring their own",
+        "evidence": [
+          [
+            0,
+            "The course fee includes access to editing software, but participants must provide their own cameras."
+          ]
+        ],
+        "distractors": [
+          "軟體已含",
+          "正確：自備相機",
+          "不需提供教室",
+          "換班免費"
+        ]
+      },
+      {
+        "id": "p7-27",
+        "stem": "What is the deadline for requesting a different class?",
+        "options": [
+          "6 September",
+          "27 August",
+          "30 August",
+          "Every Monday"
+        ],
+        "answer": 2,
+        "family": "time",
+        "skill": "日期辨析",
+        "why": "正確：換班截止",
+        "paraphrase": "by = no later than",
+        "evidence": [
+          [
+            1,
+            "Applicants who prefer Wednesday should contact the coordinator by 30 August."
+          ]
+        ],
+        "distractors": [
+          "開課日期",
+          "原報名截止",
+          "正確：換班截止",
+          "上課日"
+        ]
+      }
+    ]
+  }
+]];
 const readingIndex=new Map(READING_SETS.flatMap(set=>set.items.map(q=>[q.id,{family:q.family,group:set.title}])));
 export function readingReviewPlan(history={},now=Date.now()){
  const plans=new Map();
