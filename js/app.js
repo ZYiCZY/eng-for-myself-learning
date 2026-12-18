@@ -19,6 +19,7 @@ import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptiv
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261215-audio1';
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261215-audio1';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261215-audio1';
+import {renderFocus,startFocus,gradeFocus,advanceFocus} from './focus-lab.js?v=20261218-rc5.4.3';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261218-rc5.4.2-listening';
@@ -83,7 +84,7 @@ const uiState = {
   lessonTopic: 'all',
   highlight: true,
   showSummary: false,
-  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,learningGame:null,storyIds:{},scenarioIds:{},adaptiveOpen:false,vnIds:{},homeExpanded:false,expeditionOpen:false,timedOpen:false,guildTab:'home',atlasReturn:false,partyReturn:null,examPanels:{},returnScroll:0,
+  lexMode:'home',lexDeck:null,academyMode:'home',academySession:null,focusSession:null,learningGame:null,storyIds:{},scenarioIds:{},adaptiveOpen:false,vnIds:{},homeExpanded:false,expeditionOpen:false,timedOpen:false,guildTab:'home',atlasReturn:false,partyReturn:null,examPanels:{},returnScroll:0,
   vocabSearch: '',
   vocabFilter: 'all',
   vocabSource: 'all',
@@ -449,8 +450,8 @@ function render() {
     novels: () => renderNovels(store, uiState),
     game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.guildTab==='world'?renderWorld():uiState.guildTab==='map'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderAtlas():uiState.guildTab==='classic'?'<button class="btn" data-guild-tab="'+(uiState.atlasReturn?'map':'home')+'">← '+(uiState.atlasReturn?'返回地圖':'返回公會')+'</button>'+renderGameArena(store,uiState):uiState.guildTab==='raid'||uiState.guildTab==='forge'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderExpedition(store,false,undefined,uiState.guildTab):renderGuildHub(loadGameProfile(),expeditionState(),expeditionProfile(),!!uiState.battleSession),
     missions: () => renderMissions(uiState,getEpisodeCover),
-    vocab: () => uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
-    grammar: () => uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-guild-tab="map">← 返回世界地圖</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-party-back>← 返回'+(uiState.partyReturn?'原頁':'學院')+'</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
+    vocab: () => uiState.lexMode==='focus'?renderFocus('vocab',uiState.focusSession,practiceHistory()):uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
+    grammar: () => uiState.academyMode==='focus'?renderFocus('grammar',uiState.focusSession,practiceHistory()):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-guild-tab="map">← 返回世界地圖</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-party-back>← 返回'+(uiState.partyReturn?'原頁':'學院')+'</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => examPanel('toeic'),
     listening: () => uiState.skillSessions.listening?renderSkillLab('listening',uiState.skillSessions.listening,store):'<section class="card" id="listeningPackRoot"></section>'+renderSkillLab('listening',null,store)+renderHumanLibrary(store.getMasterVocabulary()),
@@ -465,6 +466,11 @@ function render() {
   };
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
+  if((uiState.view==='vocab'&&uiState.lexMode==='home'&&!uiState.learningGame)||(uiState.view==='grammar'&&uiState.academyMode==='home'&&!uiState.learningGame)){
+    const kind=uiState.view,focusTitle=kind==='vocab'?'情境詞彙研究室':'文法弱點訓練室';
+    const entry='<section class="card"><h2>'+focusTitle+'</h2><p>6 個觀念 · 24 題情境變化 · 1／3／7 日間隔重測</p><button type="button" class="btn primary" data-focus-open="'+kind+'">進入訓練室 →</button></section>';
+    const end=content.indexOf('</section>');content=end>=0?content.slice(0,end+10)+entry+content.slice(end+10):entry+content;
+  }
   if(['grammar','game','analytics','cinema','overview'].includes(uiState.view))content=decorateAcademy(content);
   const readerActive=uiState.view==='novels'&&!!uiState.activeBookId;
   document.body.classList.toggle('reader-active',readerActive);
@@ -733,6 +739,22 @@ document.addEventListener('click', async e => {
   if(d.storyProfile!==undefined){if(savePlayer($('academyPlayerName')?.value,$('academyPlayerHouse')?.value)){showToast('學生檔案已儲存');render();}else showToast('檔案儲存失敗');return;}
 
 
+  if(['vocab','grammar'].includes(d.focusOpen)){
+    const kind=d.focusOpen;uiState.focusSession=null;uiState.learningGame=null;
+    if(kind==='vocab')uiState.lexMode='focus';else uiState.academyMode='focus';
+    navigate(kind);return;
+  }
+  if((uiState.view==='vocab'&&uiState.lexMode==='focus')||(uiState.view==='grammar'&&uiState.academyMode==='focus')){
+    const kind=uiState.view;
+    if(['daily','due','all'].includes(d.focusStart)){
+      const s=startFocus(kind,d.focusStart,practiceHistory());if(!s.items.length){showToast('目前沒有符合條件的題目');return;}
+      uiState.focusSession=s;render();return;
+    }
+    if(uiState.focusSession?.kind===kind){
+      if(d.focusAnswer!==undefined){const rec=gradeFocus(uiState.focusSession,Number(d.focusAnswer));if(rec&&!savePractice(rec))showToast('作答未能保存；重測排程未更新');render();return;}
+      if(d.focusNext!==undefined){if(advanceFocus(uiState.focusSession))render();return;}
+    }
+  }
   if(d.lexMode){uiState.lexMode=d.lexMode;uiState.learningGame=null;navigate('vocab');return;}
   if(d.lexDeck){const next=startDeck(store,d.lexDeck);if(!next.words.length){showToast('這個收藏還沒有詞彙');return;}uiState.lexDeck=next;uiState.lexMode='deck';navigate('vocab');return;}
   if(uiState.view==='vocab'&&uiState.lexMode==='deck'&&uiState.lexDeck){
