@@ -79,3 +79,16 @@ assert(saveStudio('output:iw1',{writingChecks:[0,2],writingSeconds:60},writingSt
 assert.equal(studioLog(writingStorage)['output:iw1'].text,'My draft');
 assert.deepEqual(studioLog(writingStorage)['output:iw1'].writingChecks,[0,2]);
 console.log('IELTS writing bank, task limits, timing and draft preservation: PASS');
+
+import {speakingSpec,speakingState,speakingTransition,SPEAKING_CHECKS} from '../js/studios.js';
+const speaking=OUTPUTS.filter(p=>p.view==='ielts'&&p.kind==='speaking');
+assert.equal(speaking.length,9);assert.equal(new Set(speaking.map(p=>p.id)).size,9);
+for(const part of [1,2,3])assert.equal(speaking.filter(p=>speakingSpec(p.id).part===part).length,3);
+assert.deepEqual(speakingSpec('is6'),{part:2,prep:60,target:120});assert.equal(speakingSpec('iw1'),null);assert.equal(SPEAKING_CHECKS.length,4);
+const prep=speakingTransition('is6',{},'start',1000);assert.equal(prep.speakingPhase,'prep');assert.equal(speakingState(prep,61000).elapsed,60);
+assert.equal(speakingTransition('is6',prep,'finish',61000),null);
+const answer={...prep,...speakingTransition('is6',prep,'answer',61000)};assert.equal(answer.speakingPrepSeconds,60);
+const completed={...answer,...speakingTransition('is6',answer,'finish',171000)};assert.equal(completed.speakingPhase,'done');assert.equal(speakingState(completed,300000).elapsed,110);
+assert.equal(speakingTransition('is4',{},'start',1000).speakingPhase,'answer');
+assert(saveStudio('output:is6',{text:'My cue card notes'},writingStorage));assert(saveStudio('output:is6',{...completed,speakingChecks:[0,3]},writingStorage));assert.equal(studioLog(writingStorage)['output:is6'].text,'My cue card notes');
+console.log('IELTS speaking prompt coverage, phase transitions and note preservation: PASS');
