@@ -74,6 +74,13 @@ try{
  await advanced.locator('article').filter({hasText:'E2 · Visitor register'}).getByRole('button',{name:'開啟紀錄'}).click();
  await advanced.getByRole('button',{name:'Study',exact:true}).click();
  await advanced.locator('article').filter({hasText:'E3 · Executor note'}).getByRole('button',{name:'開啟紀錄'}).click();
+ await advanced.getByRole('button',{name:'證據牆',exact:true}).click();
+ await advanced.getByLabel('Evidence A',{exact:true}).selectOption('E1');
+ await advanced.getByLabel('Evidence B',{exact:true}).selectOption('E2');
+ await advanced.getByLabel('Relationship',{exact:true}).selectOption('context');
+ await advanced.getByLabel('Connection reasoning',{exact:true}).fill('Compare the timestamps.');
+ await advanced.getByRole('button',{name:'儲存證據關聯'}).click();
+ assert(await advanced.getByText('Compare the timestamps.',{exact:true}).isVisible());
  await advanced.getByRole('button',{name:'解鎖下一集 →'}).click();
  await advanced.getByRole('heading',{name:'Episode 2 · A Digital Shadow'}).waitFor();
  await page.reload({waitUntil:'domcontentloaded'});
@@ -82,6 +89,9 @@ try{
  await advanced.getByRole('heading',{name:'Episode 2 · A Digital Shadow'}).waitFor();
  await advanced.getByRole('button',{name:'證據牆',exact:true}).click();
  assert(await advanced.getByText('E1 · Document',{exact:true}).isVisible());
+ assert(await advanced.getByText('Compare the timestamps.',{exact:true}).isVisible());
+ await advanced.getByRole('button',{name:'移除關聯',exact:true}).click();
+ assert.equal(await advanced.getByText('Compare the timestamps.',{exact:true}).count(),0);
  assert.equal(errors.length,0,errors.join('; '));
  console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored','vocabulary and grammar answer lock, saved review and mobile overflow'],errors},null,2));
 }catch(e){

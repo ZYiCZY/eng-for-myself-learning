@@ -36,12 +36,31 @@ export const questions=[
  ['T4',3,'Maya','Can you establish the chain of custody?', ['E3','E10','E11'],'I moved the original under Eleanor’s written permission. The signed archive receipt and matching seal establish where it went.']
 ];
 const known=new Set([...evidence.map(x=>x[0]),...questions.map(x=>x[0])]);
+export const RELATIONS=Object.freeze({supports:'Supports · 支持',contradicts:'Contradicts · 矛盾',context:'Adds context · 補充背景',uncertain:'Uncertain · 尚待查證'});
+export function cleanLinks(raw,read){
+ const allowed=new Set(read),seen=new Set(),out=[];
+ if(!Array.isArray(raw))return out;
+ for(const item of raw){
+  if(!item||!allowed.has(item.from)||!allowed.has(item.to)||item.from===item.to||!Object.hasOwn(RELATIONS,item.relation))continue;
+  const key=item.from+'>'+item.to;if(seen.has(key))continue;seen.add(key);
+  out.push({from:item.from,to:item.to,relation:item.relation,note:typeof item.note==='string'?item.note.trim().slice(0,1000):''});
+  if(out.length===100)break;
+ }
+ return out;
+}
+export function upsertLink(s,from,to,relation,note=''){
+ const candidate=cleanLinks([{from,to,relation,note}],s.read);
+ if(!candidate.length)return null;
+ const existing=cleanLinks(s.links,s.read).filter(x=>x.from!==from||x.to!==to);
+ if(existing.length>=100)return null;
+ return [...existing,candidate[0]];
+}
 export function cleanState(raw={}){
  const chapter=Math.max(0,Math.min(3,Number.isInteger(raw.chapter)?raw.chapter:0));
  const unlocked=new Set([...evidence.filter(x=>x[1]<=chapter).map(x=>x[0]),...questions.filter(x=>x[1]<=chapter).map(x=>x[0])]);
  const ids=v=>Array.isArray(v)?[...new Set(v.filter(x=>known.has(x)&&unlocked.has(x)))]:[];
  const read=ids(raw.read),pins=ids(raw.pins).filter(x=>read.includes(x));
- return {chapter,read,pins,hypothesis:typeof raw.hypothesis==='string'?raw.hypothesis:'',journal:typeof raw.journal==='string'?raw.journal:'',ending:['supported','insufficient','unsupported'].includes(raw.ending)?raw.ending:'',attempts:Number.isInteger(raw.attempts)?Math.max(0,raw.attempts):0};
+ return {chapter,read,pins,links:cleanLinks(raw.links,read),hypothesis:typeof raw.hypothesis==='string'?raw.hypothesis:'',journal:typeof raw.journal==='string'?raw.journal:'',ending:['supported','insufficient','unsupported'].includes(raw.ending)?raw.ending:'',attempts:Number.isInteger(raw.attempts)?Math.max(0,raw.attempts):0};
 }
 export function canAdvance(s){return chapters[s.chapter].required.every(id=>s.read.includes(id));}
 export function assessDeduction(s,claim){
@@ -67,7 +86,7 @@ export function mountAdvancedCase(root){
  if(!open){root.append(node('p','六名人物、五個調查場景、四集連載。原創虛構案件，無劇集劇透。'),node('p',s.ending==='supported'?'已結案 · 可以回顧':('Episode '+(s.chapter+1)+' / 4 · 已調查 '+s.read.length+' 份紀錄')),button(s.read.length?'繼續調查':'開始調查',()=>{open=true;render()},'btn primary'));return;}
  root.append(button('← 返回案件入口',()=>{open=false;render()}),node('h3','Episode '+(s.chapter+1)+' · '+chapters[s.chapter].title),node('p',chapters[s.chapter].zh+' · '+chapters[s.chapter].intro));
  const bar=row();for(const [id,label] of [['scene','現場與手機證據'],['people','人物與審問'],['board','證據牆'],['deduction','推論'],['journal','調查筆記']]){const b=button(label,()=>{tab=id;notice='';render()},'btn '+(tab===id?'primary':''));b.setAttribute('aria-pressed',String(tab===id));bar.append(b)}root.append(bar);
- const status=node('p',notice||('已調查 '+s.read.length+' · 釘選 '+s.pins.length));status.setAttribute('role','status');root.append(status);
+ const status=node('p',notice||('已調查 '+s.read.length+' · 釘選 '+s.pins.length+' · 關聯 '+s.links.length));status.setAttribute('role','status');root.append(status);
  const card=(id,title,text)=>{const n=node('article',null,'card');n.append(node('strong',id+' · '+title));if(s.read.includes(id))n.append(node('p',text),button(s.pins.includes(id)?'取消釘選':'釘選證據',()=>pin(id)));else n.append(button('開啟紀錄',()=>read(id)));return n;};
  if(tab==='scene'){
  const locations=[...new Set(chapters.slice(0,s.chapter+1).flatMap(x=>x.locations))];if(!locations.includes(place))place=chapters[s.chapter].locations[0];
@@ -79,7 +98,29 @@ export function mountAdvancedCase(root){
  if(person){root.append(node('h3',person+' · Interview'));const qs=questions.filter(x=>x[1]<=s.chapter&&x[2]===person);if(!qs.length)root.append(node('p','目前沒有可追問的證詞。'));for(const [id,ep,p,prompt,requires,answer] of qs){const n=node('article',null,'card');n.append(node('p',prompt));if(s.read.includes(id))n.append(node('p',answer),button(s.pins.includes(id)?'取消釘選':'釘選證詞',()=>pin(id)));else{const b=button('出示證據並追問',()=>read(id));b.disabled=!requires.every(x=>s.read.includes(x));n.append(b);if(b.disabled)n.append(node('small','先調查 '+requires.join('、')));}root.append(n);}}
  root.append(node('p','人物關係：Eleanor 管理遺產；Oliver 與 Beatrice 是親屬；Thomas 負責文件；Maya 與 Arthur 負責保存及屋內紀錄。'));
  }
- if(tab==='board'){root.append(node('h3','Pinned evidence'),node('p','比較原文：親眼所見、推測、完整訊息與文件收據並不具有相同證明力。'));for(const id of s.pins)root.append(card(id,id.startsWith('T')?'Witness statement':'Document',textOf(id)));if(!s.pins.length)root.append(node('p','尚未釘選證據。'));}
+ if(tab==='board'){
+ root.append(node('h3','Pinned evidence'),node('p','比較原文：親眼所見、推測、完整訊息與文件收據並不具有相同證明力。'));
+ for(const id of s.pins)root.append(card(id,id.startsWith('T')?'Witness statement':'Document',textOf(id)));
+ if(!s.pins.length)root.append(node('p','尚未釘選證據。'));
+ root.append(node('h3','Evidence connections · 自由證據關聯'),node('p','從已調查的紀錄選擇兩份證據，標記它們的關係並寫下自己的理由。這是私人推論，不會被當作已確認事實。'));
+ const titleOf=id=>{const c=clue(id);return id+' · '+(id.startsWith('T')?c[2]+' — '+c[3]:c[3]);};
+ const select=(label,items)=>{const wrap=node('label',label);wrap.className='stack';const input=node('select');input.className='field';input.style.maxWidth='100%';input.style.minWidth='0';for(const [value,name] of items){const o=node('option',name);o.value=value;input.append(o);}wrap.append(input);root.append(wrap);return input;};
+ if(s.read.length>=2){
+  const choices=s.read.map(id=>[id,titleOf(id)]),from=select('Evidence A · 起點',choices),to=select('Evidence B · 終點',choices),relation=select('Relationship · 關係',Object.entries(RELATIONS));
+  from.setAttribute('aria-label','Evidence A');to.setAttribute('aria-label','Evidence B');relation.setAttribute('aria-label','Relationship');to.selectedIndex=1;
+  const note=node('textarea');note.className='field';note.rows=3;note.maxLength=1000;note.placeholder='Why do these records connect?';note.setAttribute('aria-label','Connection reasoning');root.append(note);
+  const preview=node('div',null,'card');root.append(preview);
+  const show=()=>{preview.replaceChildren(node('strong',titleOf(from.value)),node('p',textOf(from.value)),node('strong',titleOf(to.value)),node('p',textOf(to.value)));};
+  const edit=()=>{const old=s.links.find(x=>x.from===from.value&&x.to===to.value);relation.value=old?.relation||'supports';note.value=old?.note||'';show();};
+  from.onchange=to.onchange=edit;edit();
+  root.append(button('儲存證據關聯',()=>{const links=upsertLink(s,from.value,to.value,relation.value,note.value);if(!links){notice='請選兩份不同紀錄，或確認關聯數量未達上限。';status.textContent=notice;return;}if(save({links})){notice='證據關聯已儲存';render();}else status.textContent=notice;},'btn primary'));
+ }else root.append(node('p','至少開啟兩份紀錄才可建立關聯。'));
+ for(const link of s.links){
+  const n=node('article',null,'card');
+  n.append(node('strong',titleOf(link.from)+' → '+titleOf(link.to)),node('p',RELATIONS[link.relation]),node('p',link.note||'尚無理由'),button('移除關聯',()=>update({links:s.links.filter(x=>x.from!==link.from||x.to!==link.to)})));
+  root.append(n);
+ }
+}
  if(tab==='deduction'){
  const input=node('textarea');input.className='field';input.rows=5;input.maxLength=12000;input.value=s.hypothesis;input.placeholder='My hypothesis / supporting evidence / alternative explanation';input.onchange=()=>save({hypothesis:input.value});root.append(node('h3','自由假設'),input,button('保存假設',()=>update({hypothesis:input.value})));
  if(s.chapter<3)root.append(node('p','結論將於第四集開放，現階段可以修改假設。'));
@@ -87,7 +128,7 @@ export function mountAdvancedCase(root){
  for(const [id,label] of [['theft','Oliver stole the signed original.'],['transfer','The original was transferred under permission.'],['uncertain','The available evidence is insufficient for a conclusion.']]){const b=button(label,()=>{const ending=assessDeduction(s,id);if(!ending)return;notice=ending==='supported'?'結案：證據鏈支持合法轉移。':ending==='insufficient'?'保留判斷：可再蒐集與核對證據。':'目前推論或釘選證據不足；回頭核對完整訊息與交接紀錄。';update({ending,attempts:s.attempts+1,hypothesis:input.value})});b.disabled=!canAdvance(s);root.append(b);}
  if(s.ending)root.append(node('p',s.ending==='supported'?'SUPPORTED · 已結案':s.ending==='insufficient'?'OPEN CASE · 保留判斷':'REOPEN · 待補證據'));
  }}
- if(tab==='journal'){const note=node('textarea');note.className='field';note.rows=7;note.maxLength=20000;note.value=s.journal;note.placeholder='Claim / evidence / reasoning / uncertainty';note.onchange=()=>save({journal:note.value});root.append(note,button('儲存調查報告',()=>update({journal:note.value})),button('匯出英文調查筆記',()=>{const blob=new Blob([['The Midnight Inheritance','My hypothesis:',s.hypothesis,'Journal:',note.value,'Pinned evidence:',...s.pins.map(id=>id+' — '+textOf(id)),'Status: '+(s.ending||'open')].join('\n\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='midnight-inheritance-journal.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}));}
+ if(tab==='journal'){const note=node('textarea');note.className='field';note.rows=7;note.maxLength=20000;note.value=s.journal;note.placeholder='Claim / evidence / reasoning / uncertainty';note.onchange=()=>save({journal:note.value});root.append(note,button('儲存調查報告',()=>update({journal:note.value})),button('匯出英文調查筆記',()=>{const blob=new Blob([['The Midnight Inheritance','My hypothesis:',s.hypothesis,'Journal:',note.value,'Pinned evidence:',...s.pins.map(id=>id+' — '+textOf(id)),'My evidence connections:',...s.links.map(x=>x.from+' → '+x.to+' ['+RELATIONS[x.relation]+'] '+x.note),'Status: '+(s.ending||'open')].join('\n\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='midnight-inheritance-journal.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}));}
  if(s.chapter<3){const next=button('解鎖下一集 →',()=>{if(canAdvance(s)){notice='';tab='scene';place='';update({chapter:s.chapter+1})}},'btn primary');next.disabled=!canAdvance(s);root.append(node('p','本集必要調查 '+chapters[s.chapter].required.filter(x=>s.read.includes(x)).length+'/'+chapters[s.chapter].required.length),next);}
  }
  render();

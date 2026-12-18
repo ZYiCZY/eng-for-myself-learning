@@ -11,3 +11,12 @@ assert.deepEqual(s.read,['E1']);assert.deepEqual(s.pins,['E1']);assert.equal(m.c
 const complete=m.cleanState({chapter:3,read:[...m.evidence,...m.questions].map(x=>x[0]),pins:['E3','E8','E10','E11']});
 assert.equal(m.assessDeduction(complete,'transfer'),'supported');assert.equal(m.assessDeduction(complete,'theft'),'unsupported');assert.equal(m.assessDeduction(complete,'uncertain'),'insufficient');assert.equal(m.assessDeduction({...complete,pins:[]},'transfer'),'unsupported');
 console.log('Advanced mystery evidence IDs, chapters, spoiler boundaries and deduction outcomes: PASS');
+
+assert.deepEqual(s.links,[]);
+const connected=m.cleanState({chapter:0,read:['E1','E2','E10'],links:[{from:'E1',to:'E2',relation:'context',note:'Compare the timestamps.'},{from:'E1',to:'E10',relation:'supports'},{from:'E1',to:'E1',relation:'context'},{from:'E2',to:'E1',relation:'toString'},{from:'E1',to:'E2',relation:'supports'}]});
+assert.deepEqual(connected.links,[{from:'E1',to:'E2',relation:'context',note:'Compare the timestamps.'}]);
+assert.equal(m.upsertLink(connected,'E1','E10','supports'),null);
+assert.equal(m.upsertLink(connected,'E1','E1','supports'),null);
+assert.deepEqual(m.upsertLink(connected,'E1','E2','uncertain','Need more evidence.'),[{from:'E1',to:'E2',relation:'uncertain',note:'Need more evidence.'}]);
+assert.equal(m.assessDeduction({...complete,pins:[],links:connected.links},'transfer'),'unsupported');
+console.log('Evidence connections, deduplication, old saves and spoiler protection: PASS');

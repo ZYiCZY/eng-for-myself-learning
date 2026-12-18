@@ -103,7 +103,7 @@ grammar('comparison','比較級與少量 · fewer / less / scarcely any','fewer 
 ])
 ].map(t=>({...t,qs:t.qs.map((item,i)=>({...item,id:'focus:'+t.id+':'+(i+1),topic:t.id}))}));
 const forKind=kind=>FOCUS_TOPICS.filter(t=>t.kind===kind);
-const mode=kind=>'focus-'+kind';
+const mode=kind=>'focus-'+kind;
 // Only match explicitly collected or authored source vocabulary. Never read other chapters.
 export function focusTopicsForWords(words=[]){
  const keys=new Set(words.map(w=>String(w?.key||w?.word||'').trim().toLowerCase()).filter(Boolean));
