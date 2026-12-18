@@ -13,3 +13,25 @@ p=familyReviewPlan(rows,t+12*DAY).get('adverb');assert.equal(p.status,'verified'
 rows.h=record('h','p5v-adverb-2',false,13);p=familyReviewPlan(rows,t+13*DAY).get('adverb');assert.equal(p.stage,0);assert.equal(p.status,'waiting');
 const session=makePractice('part5',{},{});session.questionStarted=t;const first=gradePractice(session,session.items[0].answer,t+15000);assert.equal(first.seconds,15);assert(advancePractice(session,t+30000));assert.equal(session.questionStarted,t+30000);
 console.log('TOEIC variant bank, stable IDs, 1/3/7-day transfer, distinct questions, hints, resets and timing: PASS');
+
+
+import {READING_SETS,readingReviewPlan,renderSkillLab} from '../js/skill-lab.js';
+const readingItems=READING_SETS.flatMap(s=>s.items);
+assert.equal(readingItems.length,18);
+assert.equal(new Set(readingItems.map(q=>q.id)).size,18);
+for(const set of READING_SETS)for(const q of set.items){
+ assert(q.family&&q.paraphrase&&q.evidence.length);
+ assert.equal(q.distractors.length,q.options.length);
+ for(const [i,quote] of q.evidence)assert(set.docs[i][1].includes(quote),q.id+' evidence mismatch');
+}
+const rd=(id,questionId,correct,day,hint=false)=>({id,questionId,correct,mode:'part7',at:new Date(t+day*DAY).toISOString(),hint});
+const readingRows={a:rd('a','p7-01',false,0),b:rd('b','p7-13',true,0.5),c:rd('c','p7-02',true,1),d:rd('d','p7-13',true,1,true)};
+assert.equal(readingReviewPlan(readingRows,t+DAY).get('update').stage,0);
+readingRows.e=rd('e','p7-13',true,2);
+assert.equal(readingReviewPlan(readingRows,t+2*DAY).get('update').stage,1);
+readingRows.f=rd('f','p7-07',true,5);
+readingRows.g=rd('g','p7-11',true,12);
+assert.equal(readingReviewPlan(readingRows,t+12*DAY).get('update').status,'verified');
+readingRows.h=rd('h','p7-11',false,13);
+assert.equal(readingReviewPlan(readingRows,t+13*DAY).get('update').stage,0);
+console.log('Part 7 evidence and cross-passage review assertions passed');
