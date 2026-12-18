@@ -35,3 +35,18 @@ assert(m.timelineAssessment(m.TIMED_RECORDS,complete.read).correct);
 assert(!m.timelineAssessment(['E10',...m.TIMED_RECORDS.filter(id=>id!=='E10')],complete.read).correct);
 assert.equal(m.availableComparisons(complete.read).length,4);
 console.log('Timeline persistence, midnight rollover and gated comparison exercises: PASS');
+
+assert.equal(m.FOLLOWUPS.length,6);
+assert.equal(new Set(m.FOLLOWUPS.map(q=>q.person)).size,6);
+assert.deepEqual(m.availableFollowups(s,'Eleanor'),[]);
+const interview=m.cleanState({chapter:0,read:['E1','E3','E10'],interviews:{F1:'E3',F6:'E10'},profiles:{Eleanor:{status:'review',note:'Check authority'},Bogus:{status:'supported'}}});
+assert.deepEqual(interview.interviews,{F1:'E3'});
+assert.deepEqual(interview.profiles,{Eleanor:{status:'review',note:'Check authority'}});
+assert.equal(m.answerFollowup(interview,'F1','E1'),false);
+assert.equal(m.answerFollowup(interview,'F1','E3'),true);
+assert.equal(m.answerFollowup(interview,'F6','E10'),null);
+assert.equal(m.answerFollowup(interview,'F1','E2'),null);
+assert.deepEqual(m.cleanState({chapter:0,read:['E3'],interviews:{F1:'E1'}}).interviews,{});
+assert.equal(m.canAdvance({...interview,read:['E1','E2','E3'],interviews:{}}),true);
+assert.equal(m.FOLLOWUPS.filter(q=>m.availableFollowups(complete,q.person).includes(q)).length,6);
+console.log('Optional evidence-led interviews, personal dossiers and spoiler-safe saves: PASS');
