@@ -1,6 +1,6 @@
 # English Cinematic Universe 英文學習中心
 
-**V9.0 RC5.4.2 · IELTS 2.0（開發中）**
+**V9.0 RC5.4.3 · Vocabulary & Grammar Academy（開發中）**
 
 把英文學習融入原創劇集、小說、懸疑案件、學術研究及英語島生活。以原文理解、情境練習、主動回想、間隔複習和自主探索為核心；日常生活與學習可各自使用，不強迫打卡。
 
@@ -103,7 +103,9 @@ RC5.4.2 第四批：IELTS Academic Writing 工作室由 2 題增至 6 題（Task
 
 RC5.4.2 第五批：IELTS Speaking 工作室由 3 組增至 9 組（Part 1／2／3 各 3 組），新增音樂、日常作息、故事、自學技能、圖書館、娛樂教育主題，附自然英式表達片段及延伸追問。Part 2 提供 60 秒準備與 120 秒回答建議計時，手動切換階段；Part 1／3 為單題練習建議時間，非正式考試限時。口說自評、筆記及計時保存在既有本機紀錄；錄音沿用原有錄音室，計時不自動啟動錄音，不提供自動 Band 評分。上一批 Writing 整合測試通過，本批新增口說題庫、階段切換及存檔回歸斷言，待 CI 與部署確認。
 
-## 世界生活整合路線（規劃，尚未實作）
+RC5.4.3 第一批：新增兩個獨立情境訓練室，6 個財經／合規詞（discrepancy、confidential、liable、verify、beneficiary、transparency）及 6 個高頻文法弱點，每觀念 4 道原創變形題，共 48 題。提供英英／繁中、音標、詞族詞綴、搭配、多義辨析、例句及答後解析；新錯題依 1／3／7 日使用不同題目重測，提前或同題答對不推進。到期優先、新觀念及自由練習可分開使用。沿用既有練習紀錄，不覆蓋原詞庫、詞卡熟練度、主線或既有錯題；舊錯題仍由原模組處理。新增題庫、排程和手機版入口／作答／重載驗收；上一批 Speaking 整合測試全部成功（[Actions](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/50225694803)）。本批 CI、完整裝置回歸與部署待確認。
+
+## 世界生活整合路線（後續規劃）
 
 - RC5.4.2：IELTS Reading、Listening、Writing、Speaking 深化；固定規則與自評不冒充正式 Band 評分。
 - RC5.4.3：單字與文法學院；RC5.5：Mystery 2.0；RC5.6：私人閱讀、匯入 EPUB／PDF／TXT 與 Threads Library。
