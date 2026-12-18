@@ -62,3 +62,20 @@ const listeningSession=makePractice('ieltsListening',{},{});listeningSession.que
 const listeningRecord=gradePractice(listeningSession,listeningSession.items[0].expected,t+10000);
 assert(listeningRecord.correct);assert.equal(listeningRecord.reviewCategory,'correct');assert.equal(listeningRecord.seconds,10);
 console.log('IELTS evidence, listening answer categories and timing: PASS');
+
+import {OUTPUTS,writingSpec,writingElapsed,WRITING_CHECKS,saveStudio,studioLog} from '../js/studios.js';
+const writing=OUTPUTS.filter(p=>p.view==='ielts'&&p.kind==='writing');
+assert.equal(writing.length,6);assert.equal(new Set(writing.map(p=>p.id)).size,6);
+assert.equal(writing.filter(p=>writingSpec(p.id).task===1).length,3);
+assert.equal(writing.filter(p=>writingSpec(p.id).task===2).length,3);
+assert.deepEqual(writingSpec('iw1'),{task:1,minimum:150,targetSeconds:1200});
+assert.deepEqual(writingSpec('iw2'),{task:2,minimum:250,targetSeconds:2400});
+assert.equal(writingSpec('is1'),null);assert.equal(WRITING_CHECKS.length,4);
+assert.equal(writingElapsed({writingStartedAt:1000},15000),14);
+assert.equal(writingElapsed({writingStartedAt:0,writingSeconds:42}),42);
+const writingMemory=new Map();const writingStorage={getItem:k=>writingMemory.get(k)??null,setItem:(k,v)=>writingMemory.set(k,v)};
+assert(saveStudio('output:iw1',{text:'My draft'},writingStorage));
+assert(saveStudio('output:iw1',{writingChecks:[0,2],writingSeconds:60},writingStorage));
+assert.equal(studioLog(writingStorage)['output:iw1'].text,'My draft');
+assert.deepEqual(studioLog(writingStorage)['output:iw1'].writingChecks,[0,2]);
+console.log('IELTS writing bank, task limits, timing and draft preservation: PASS');
