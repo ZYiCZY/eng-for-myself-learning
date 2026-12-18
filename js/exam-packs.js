@@ -24,6 +24,188 @@ q('ir-03','The participants were all studying psychology.',tf,2,'只說來自同
 q('ir-04','The researchers measured the effect for six months.',tf,1,'原文說沒有研究一週以後的效果。','True / False / Not given',{docs:[['Reading passage · fictional study',ieltsPassage]]}),
 q('ir-05','The delayed-review group scored higher on average.',tf,0,'achieved a higher average score。','True / False / Not given',{docs:[['Reading passage · fictional study',ieltsPassage]]})
 ];
+IELTS_READING.push(...[
+  {
+    "id": "ir-06",
+    "stem": "Before September, visitors needed a reservation to use a study room.",
+    "options": [
+      "True",
+      "False",
+      "Not given"
+    ],
+    "answer": 1,
+    "why": "原文直接否定需要預約。",
+    "skill": "True / False / Not given",
+    "docs": [
+      [
+        "Reading passage · fictional policy",
+        "A fictional municipal library introduced a reservation system for its study rooms in September. Previously, visitors could occupy any vacant room without booking. Under the new arrangement, rooms may be reserved online for up to two hours per day. Visitors without internet access can request a reservation at reception. The library kept two rooms available exclusively for walk-in users. During the first month, staff recorded fewer disputes over room availability than in August. However, they did not collect information about changes in overall visitor numbers. The library plans to review the policy after six months before deciding whether to extend it to other branches."
+      ]
+    ],
+    "evidence": [
+      [
+        0,
+        "Previously, visitors could occupy any vacant room without booking."
+      ]
+    ],
+    "paraphrase": "without booking = without making a reservation",
+    "distractors": [
+      "原文支持才選 True。",
+      "原文有相反資訊才選 False。",
+      "原文不足以判斷才選 Not given。"
+    ]
+  },
+  {
+    "id": "ir-07",
+    "stem": "A visitor can reserve a room at reception.",
+    "options": [
+      "True",
+      "False",
+      "Not given"
+    ],
+    "answer": 0,
+    "why": "原文提供櫃台預約途徑。",
+    "skill": "True / False / Not given",
+    "docs": [
+      [
+        "Reading passage · fictional policy",
+        "A fictional municipal library introduced a reservation system for its study rooms in September. Previously, visitors could occupy any vacant room without booking. Under the new arrangement, rooms may be reserved online for up to two hours per day. Visitors without internet access can request a reservation at reception. The library kept two rooms available exclusively for walk-in users. During the first month, staff recorded fewer disputes over room availability than in August. However, they did not collect information about changes in overall visitor numbers. The library plans to review the policy after six months before deciding whether to extend it to other branches."
+      ]
+    ],
+    "evidence": [
+      [
+        0,
+        "Visitors without internet access can request a reservation at reception."
+      ]
+    ],
+    "paraphrase": "request a reservation = ask to book",
+    "distractors": [
+      "原文支持才選 True。",
+      "原文有相反資訊才選 False。",
+      "原文不足以判斷才選 Not given。"
+    ]
+  },
+  {
+    "id": "ir-08",
+    "stem": "The total number of library visitors increased in September.",
+    "options": [
+      "True",
+      "False",
+      "Not given"
+    ],
+    "answer": 2,
+    "why": "沒有總人數變化資料，不能推論增加或減少。",
+    "skill": "True / False / Not given",
+    "docs": [
+      [
+        "Reading passage · fictional policy",
+        "A fictional municipal library introduced a reservation system for its study rooms in September. Previously, visitors could occupy any vacant room without booking. Under the new arrangement, rooms may be reserved online for up to two hours per day. Visitors without internet access can request a reservation at reception. The library kept two rooms available exclusively for walk-in users. During the first month, staff recorded fewer disputes over room availability than in August. However, they did not collect information about changes in overall visitor numbers. The library plans to review the policy after six months before deciding whether to extend it to other branches."
+      ]
+    ],
+    "evidence": [
+      [
+        0,
+        "However, they did not collect information about changes in overall visitor numbers."
+      ]
+    ],
+    "paraphrase": "overall visitor numbers = total number of visitors",
+    "distractors": [
+      "原文支持才選 True。",
+      "原文有相反資訊才選 False。",
+      "原文不足以判斷才選 Not given。"
+    ]
+  },
+  {
+    "id": "ir-09",
+    "stem": "All study rooms are reserved exclusively through the online system.",
+    "options": [
+      "True",
+      "False",
+      "Not given"
+    ],
+    "answer": 1,
+    "why": "兩間保留給現場使用者，與 all 矛盾。",
+    "skill": "True / False / Not given",
+    "docs": [
+      [
+        "Reading passage · fictional policy",
+        "A fictional municipal library introduced a reservation system for its study rooms in September. Previously, visitors could occupy any vacant room without booking. Under the new arrangement, rooms may be reserved online for up to two hours per day. Visitors without internet access can request a reservation at reception. The library kept two rooms available exclusively for walk-in users. During the first month, staff recorded fewer disputes over room availability than in August. However, they did not collect information about changes in overall visitor numbers. The library plans to review the policy after six months before deciding whether to extend it to other branches."
+      ]
+    ],
+    "evidence": [
+      [
+        0,
+        "The library kept two rooms available exclusively for walk-in users."
+      ]
+    ],
+    "paraphrase": "exclusively = only",
+    "distractors": [
+      "原文支持才選 True。",
+      "原文有相反資訊才選 False。",
+      "原文不足以判斷才選 Not given。"
+    ]
+  },
+  {
+    "id": "ir-10",
+    "stem": "Staff recorded fewer disagreements about room availability after the change.",
+    "options": [
+      "True",
+      "False",
+      "Not given"
+    ],
+    "answer": 0,
+    "why": "原文支持爭議減少。",
+    "skill": "True / False / Not given",
+    "docs": [
+      [
+        "Reading passage · fictional policy",
+        "A fictional municipal library introduced a reservation system for its study rooms in September. Previously, visitors could occupy any vacant room without booking. Under the new arrangement, rooms may be reserved online for up to two hours per day. Visitors without internet access can request a reservation at reception. The library kept two rooms available exclusively for walk-in users. During the first month, staff recorded fewer disputes over room availability than in August. However, they did not collect information about changes in overall visitor numbers. The library plans to review the policy after six months before deciding whether to extend it to other branches."
+      ]
+    ],
+    "evidence": [
+      [
+        0,
+        "During the first month, staff recorded fewer disputes over room availability than in August."
+      ]
+    ],
+    "paraphrase": "disputes = disagreements",
+    "distractors": [
+      "原文支持才選 True。",
+      "原文有相反資訊才選 False。",
+      "原文不足以判斷才選 Not given。"
+    ]
+  },
+  {
+    "id": "ir-11",
+    "stem": "The library has already decided to extend the policy to other branches.",
+    "options": [
+      "True",
+      "False",
+      "Not given"
+    ],
+    "answer": 1,
+    "why": "原文表示尚未決定，與 definitely 矛盾。",
+    "skill": "True / False / Not given",
+    "docs": [
+      [
+        "Reading passage · fictional policy",
+        "A fictional municipal library introduced a reservation system for its study rooms in September. Previously, visitors could occupy any vacant room without booking. Under the new arrangement, rooms may be reserved online for up to two hours per day. Visitors without internet access can request a reservation at reception. The library kept two rooms available exclusively for walk-in users. During the first month, staff recorded fewer disputes over room availability than in August. However, they did not collect information about changes in overall visitor numbers. The library plans to review the policy after six months before deciding whether to extend it to other branches."
+      ]
+    ],
+    "evidence": [
+      [
+        0,
+        "The library plans to review the policy after six months before deciding whether to extend it to other branches."
+      ]
+    ],
+    "paraphrase": "review before deciding = assess first, then decide",
+    "distractors": [
+      "原文支持才選 True。",
+      "原文有相反資訊才選 False。",
+      "原文不足以判斷才選 Not given。"
+    ]
+  }
+]);
 const ieltsAudio='Welcome to the campus photography workshop. The session takes place on Saturday in the media centre. Please arrive at nine fifteen. The registration fee is twelve pounds, and participants should bring a camera and a notebook.';
 export const IELTS_LISTEN=[
 { id:'il-01',kind:'fill',transcript:ieltsAudio,stem:'Workshop location: the ______ centre. ONE WORD ONLY.',expected:'media',accept:['media'],skill:'筆記填空'},
