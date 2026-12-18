@@ -25,6 +25,27 @@ try{
  await page.reload({waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.ecuAppReady===true);
  assert.equal(await page.locator('[data-astral-floor="2"]').getAttribute('aria-pressed'),'true');
+ for(const kind of ['vocab','grammar']){
+  await goto(kind);
+  await page.locator('[data-focus-open="'+kind+'"]').click();
+  await page.getByRole('heading',{name:'我的練習排程'}).waitFor();
+  await page.locator('[data-focus-start="daily"]').click();
+  assert.equal(await page.locator('[data-focus-answer]').count(),4);
+  assert.equal(await page.getByText('查看詞義、規則及例句',{exact:true}).count(),0);
+  await page.locator('[data-focus-answer="0"]').click();
+  assert(await page.locator('[data-focus-answer="0"]').isDisabled());
+  await page.getByText('查看詞義、規則及例句',{exact:true}).waitFor();
+  assert(await page.locator('.callout.bad').isVisible());
+  await page.locator('[data-focus-next]').click();
+  assert.equal(await page.locator('[data-focus-answer]').count(),4);
+  assert(!(await page.locator('[data-focus-answer="0"]').isDisabled()));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.ecuAppReady===true);
+  await page.locator('[data-focus-open="'+kind+'"]').click();
+  assert(await page.locator('article').filter({hasText:'等待重測'}).first().isVisible());
+  assert(await page.locator('[data-focus-start="due"]').isDisabled());
+ }
  await goto('mystery');
  await page.locator('[data-mystery-region="uk"]').click();
  const advanced=page.locator('#originalCases-uk > section').first();
@@ -49,7 +70,7 @@ try{
  await advanced.getByRole('button',{name:'證據牆',exact:true}).click();
  assert(await advanced.getByText('E1 · Document',{exact:true}).isVisible());
  assert.equal(errors.length,0,errors.join('; '));
- console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored'],errors},null,2));
+ console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored','vocabulary and grammar answer lock, saved review and mobile overflow'],errors},null,2));
 }catch(e){
  await mkdir('ecu-integration-diagnostics',{recursive:true});
  await page.screenshot({path:'ecu-integration-diagnostics/'+target+'.png',fullPage:true}).catch(()=>{});
