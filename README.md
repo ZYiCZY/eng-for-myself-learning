@@ -1,6 +1,6 @@
 # English Cinematic Universe 英文學習中心
 
-**V9.0 RC5.6-A · Private Library（開發中）**
+**V9.0 RC5.6.5-G1 · Media Reliability（開發中）**
 
 把英文學習融入原創劇集、小說、懸疑案件、學術研究及英語島生活。以原文理解、情境練習、主動回想、間隔複習和自主探索為核心；日常生活與學習可各自使用，不強迫打卡。
 
@@ -182,3 +182,10 @@ python -m http.server 8765
 - Podcast 站內搜尋（iTunes 免費搜尋）、RSS 匯入、訂閱／收藏、集數播放、速度調整與進度記憶。
 - YouTube／Apple Music 官方播放器白話使用說明：貼分享連結、播放器內登入、訂閱完整播放與約 30 秒試聽差異，網站不需付費。
 - 正式網站：https://zyiczy.github.io/eng-for-myself-learning/
+
+### RC5.6.5-G1 · Media Reliability
+- 修正官方嵌入登入說明，不保證訂閱權益在 iframe 可用。
+- 電臺／Podcast 播放器跨實例互斥，離場清理音訊、監聽器與觀察器。
+- Podcast 進度每五秒最多定期保存一次，暫停、結束及離頁另行保存；儲存失敗提示。
+- Radio Browser 三個候選節點依序備援，每次請求六秒逾時；實際節點可用性、CI、部署及真實裝置播放待驗證。
+- 尚未整合全站影音備份或私人音樂庫進階管理。
