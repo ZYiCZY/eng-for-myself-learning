@@ -130,6 +130,23 @@ try{
  assert(await advanced.getByText('Correct · 辨析正確',{exact:true}).isVisible());
  assert.equal(await advanced.getByText('How does the seal inspection relate to the receipt?',{exact:true}).count(),0);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+ await goto('novels');
+ await page.locator('#novelFileInput').waitFor();
+ await page.locator('#novelFileInput').setInputFiles([{name:'Shelf Alpha.txt',mimeType:'text/plain',buffer:Buffer.from('Chapter 1\n\nA quiet afternoon in London.')},{name:'Shelf Beta.txt',mimeType:'text/plain',buffer:Buffer.from('Chapter 1\n\nA different story in New York.')}]);
+ await page.getByText('新增 2 本 · 重複 0 本 · 失敗 0 項',{exact:true}).first().waitFor();
+ await page.locator('#shelfQuery').fill('Shelf Alpha');
+ await page.locator('[data-shelf-apply]').click();
+ assert.equal(await page.locator('.book-shelf-card').count(),1);
+ await page.locator('[data-shelf-favourite]').click();
+ await page.locator('[data-shelf-clear]').click();
+ await page.locator('#shelfStatus').selectOption('favourites');
+ assert.equal(await page.locator('.book-shelf-card').count(),1);
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>window.ecuAppReady===true);
+ await page.locator('#shelfStatus').selectOption('favourites');
+ assert.equal(await page.locator('.book-shelf-card').count(),1);
+ assert(await page.locator('[data-shelf-favourite]').getAttribute('aria-pressed')==='true');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
  assert.equal(errors.length,0,errors.join('; '));
  console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored','vocabulary and grammar answer lock, saved review and mobile overflow'],errors},null,2));
 }catch(e){

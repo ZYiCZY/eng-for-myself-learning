@@ -29,3 +29,17 @@ assert.deepEqual(x.evidence,{readingSeconds:120,lookups:3,unknown:1,npcDiscussio
 assert.deepEqual(x.practice,{attempts:3,correct:1});
 assert.deepEqual(x.curriculum,{attempts:1,correct:1});
 console.log('Taipei day boundary, reading aggregation, revoked memory exclusion and independent practice counts: PASS');
+
+const {shelfRows,identicalBook,mergeBookImport}=await import('../js/library-shelf.js');
+const books=[{id:'a',title:'A novel',author:'Jane',format:'txt',chapters:[{title:'Chapter 1',text:'One. Two.'}],currentChapter:0,addedAt:'2026-12-10',shelfFavourite:true},{id:'b',title:'B novel',format:'pdf',chapters:[{title:'Page 1',text:'Text.'}],currentChapter:0,lastOpenedAt:'2026-12-18'}];
+const shelfLog={'novel-study:a:0':{completed:true}};
+assert.deepEqual(shelfRows(books,shelfLog).rows.map(r=>r.book.id),['b','a']);
+assert.equal(shelfRows(books,shelfLog,{status:'finished'}).rows[0].book.id,'a');
+assert.equal(shelfRows(books,shelfLog,{status:'favourites',query:'jane'}).rows.length,1);
+assert.equal(shelfRows(books,shelfLog,{format:'epub'}).rows.length,0);
+assert.equal(shelfRows(books,shelfLog,{status:'reading'}).rows[0].book.id,'b');
+const duplicate={...books[0],id:'new',shelfFavourite:false,chapters:[{...books[0].chapters[0],tocTitle:'New title'}]};
+assert.equal(identicalBook(books,duplicate).id,'a');
+assert.equal(mergeBookImport(books[0],duplicate).shelfFavourite,true);
+assert.equal(mergeBookImport(books[0],duplicate).chapters[0].tocTitle,'New title');
+console.log('Private shelf filtering, explicit completion, favourites and duplicate preservation: PASS');

@@ -55,7 +55,8 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261215-audio1';
+} from './extra-views.js?v=20261218-rc5.6a';
+import {identicalBook,mergeBookImport} from './library-shelf.js?v=20261218-rc5.6a';
 import {
   deleteBook,
   getDictCacheCount,
@@ -107,7 +108,7 @@ const uiState = {
   modalWordKey: null,
   novelBooks: [],novelLibraryLoading:true,novelLibraryError:false,
   activeBookId: null,
-  novelLoading: false,
+  novelLoading: false,novelImportSummary:'',shelfOptions:{query:'',format:'all',status:'all',sort:'recent'},
   novelError: '',
   dictCacheCount: 0,
   bilingualCount: 0, bundleCount:0,
@@ -851,6 +852,9 @@ document.addEventListener('click', async e => {
   if(d.act==='clearReaderSelection'){clearReaderSelection();return;}
   if(d.act==='noteReaderSelection'||d.act==='bookmarkReaderSelection'){const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId),sel=uiState.readerSelection;if(!b||!sel||sel.bookId!==b.id||sel.ch!==(b.currentChapter||0))return;const i=sel.i;if(d.act==='noteReaderSelection'){const old=novelNote(b.id,sel.ch,i),value=window.prompt('段落筆記',old||sel.text);if(value===null)return;if(!saveStudio('novel-note:'+b.id+':'+sel.ch+':'+i,{kind:'novel-note',text:value.slice(0,10000)})){showToast('儲存失敗');return;}}else{const next={...b,bookmarks:{...b.bookmarks,[sel.ch]:i}};try{await saveBook(next);uiState.novelBooks=uiState.novelBooks.map(x=>x.id===b.id?next:x);}catch(err){showToast('儲存失敗：'+err.message);return;}}clearReaderSelection();render();restoreReaderPara(i);showToast('已儲存');return;}
   if(d.act==='resumeManualNovel'){const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!b)return;const manual=studioLog()['manual-resume:'+b.id];const ch=manual?.ch??b.currentChapter??0,i=manual?.paragraph??novelResume(b.id,ch)??b.bookmarks?.[ch]??0;if(!b.chapters[ch])return;const next={...b,currentChapter:ch};try{await saveBook(next);uiState.novelBooks=uiState.novelBooks.map(x=>x.id===b.id?next:x);clearReaderSelection();render();restoreReaderPara(i);}catch(err){showToast('讀取續讀位置失敗');}return;}
+  if(d.shelfRetry!==undefined){await refreshNovelLibrary();return;}
+  if(d.shelfApply!==undefined||d.shelfClear!==undefined){uiState.shelfOptions=d.shelfClear!==undefined?{query:'',format:'all',status:'all',sort:'recent'}:{...uiState.shelfOptions,query:($('shelfQuery')?.value||'').slice(0,150)};render();return;}
+  if(d.shelfFavourite){const b=uiState.novelBooks.find(x=>x.id===d.shelfFavourite);if(!b||uiState.novelLoading)return;try{const next={...b,shelfFavourite:!b.shelfFavourite};await saveBook(next);uiState.novelBooks=uiState.novelBooks.map(x=>x.id===b.id?next:x);render();}catch(err){showToast('最愛未能保存：'+err.message);}return;}
   if(d.novelSearch!==undefined){uiState.novelSearch=($('novelSearchInput')?.value||'').slice(0,150);render();return;}
   if(d.novelJump!==undefined){document.getElementById('novel-p-'+Number(d.novelJump))?.scrollIntoView({block:'start'});return;}
   if(d.novelResume!==undefined){const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);if(book){const pos=novelResume(book.id,book.currentChapter||0);if(Number.isInteger(pos))document.getElementById('novel-p-'+pos)?.scrollIntoView({block:'start'});}return;}
@@ -1049,7 +1053,8 @@ document.addEventListener('click', async e => {
     if(d.openBook===SAMPLE_BOOK.id&&!uiState.novelBooks.some(x=>x.id===SAMPLE_BOOK.id)){try{await saveBook({...SAMPLE_BOOK,addedAt:new Date().toISOString()});await refreshNovelLibrary();}catch(err){showToast('原創試讀保存失敗');return;}}
     clearReaderSelection();uiState.activeBookId = d.openBook;uiState.novelSearch='';uiState.novelFocus=false;
     navigate('novels');
-    const book=uiState.novelBooks.find(b=>b.id===d.openBook);
+    let book=uiState.novelBooks.find(b=>b.id===d.openBook);
+    if(book&&!uiState.novelLoading){try{book={...book,lastOpenedAt:new Date().toISOString()};await saveBook(book);uiState.novelBooks=uiState.novelBooks.map(b=>b.id===book.id?book:b);}catch(err){showToast('最近閱讀時間未能保存');}}
     const i=book?(novelResume(book.id,book.currentChapter||0)??book.bookmarks?.[book.currentChapter||0]):undefined;
     if(i!==undefined&&i>0)restoreReaderPara(i);
     return;
@@ -1624,25 +1629,29 @@ document.addEventListener('change', async e => {
       render();
       restoreReaderPara(novelResume(book.id,book.currentChapter||0)??0);
     }
+  } else if (['shelfFormat','shelfStatus','shelfSort'].includes(t.id)) {
+    const key={shelfFormat:'format',shelfStatus:'status',shelfSort:'sort'}[t.id];uiState.shelfOptions={...uiState.shelfOptions,query:($('shelfQuery')?.value||'').slice(0,150),[key]:t.value};render();
   } else if (t.id === 'novelFileInput') {
-    const file = t.files?.[0];
-    if (!file) return;
-    uiState.novelLoading = true;
-    uiState.novelError = '';
-    render();
-    try {
-      const book = await parseNovelFile(file);
-      const existing = uiState.novelBooks.find(b=>b.format===book.format && b.chapters.length===book.chapters.length && b.chapters.every((c,i)=>c.text===book.chapters[i].text));
-      if(!existing) await saveBook(book);
-      else {const chapters=existing.chapters.map((c,i)=>({...c,tocTitle:book.chapters[i].tocTitle||c.tocTitle,headingTitle:book.chapters[i].headingTitle||c.headingTitle,sourcePath:book.chapters[i].sourcePath||c.sourcePath}));await saveBook({...existing,chapters,sourceFileName:book.sourceFileName||existing.sourceFileName});}
-      uiState.novelLoading = false;
-      uiState.activeBookId = (existing||book).id;
+    const files=Array.from(t.files||[]);
+    if(!files.length||uiState.novelLoading||uiState.novelLibraryLoading||uiState.novelLibraryError)return;
+    uiState.novelLoading=true;uiState.novelError='';uiState.novelImportSummary='';render();
+    let added=0,duplicates=0,first=null;const failures=[];
+    try{
+      const books=await listBooksStrict();
+      for(const file of files){
+        try{
+          const book=await parseNovelFile(file),existing=identicalBook(books,book),next=mergeBookImport(existing,book);
+          await saveBook(next);
+          if(existing){duplicates++;books[books.indexOf(existing)]=next;}else{added++;books.push(next);}
+          if(!first)first=next.id;
+        }catch(err){failures.push(file.name+'：'+(err.message||'匯入失敗'));}
+      }
+    }catch(err){failures.push('無法讀取本機書庫：'+err.message);}
+    finally{
+      uiState.novelLoading=false;uiState.novelImportSummary='新增 '+added+' 本 · 重複 '+duplicates+' 本 · 失敗 '+failures.length+' 項';uiState.novelError=failures.join('；');
+      if(files.length===1&&first&&uiState.view==='novels'){uiState.activeBookId=first;}
       await refreshNovelLibrary();
-      showToast(existing?'已開啟原有書籍，保留進度與書籤':`已成功匯入《${book.title}》（共 ${book.chapters.length} 章）`);
-    } catch (err) {
-      uiState.novelLoading = false;
-      uiState.novelError = err.message || '匯入小說失敗';
-      render();
+      if(uiState.view==='novels')showToast(uiState.novelImportSummary);
     }
   } else if(t.id==='ecdictFileInput'){if(t.files?.[0])await startDictionaryInstall(t.files[0]);
   } else if (t.id === 'offlineDictInput') {
@@ -1688,8 +1697,9 @@ async function startDictionaryInstall(file){
   finally{uiState.dictInstalling=false;if(uiState.view==='novels'&&!uiState.activeBookId)render();}
 }
 async function refreshNovelLibrary() {
-  [uiState.novelBooks,uiState.dictCacheCount,uiState.bilingualCount]=await Promise.all([listBooks(),getDictCacheCount(),bilingualCount()]);
-  uiState.novelLibraryLoading=false;uiState.novelLibraryError=false;
+  try{[uiState.novelBooks,uiState.dictCacheCount,uiState.bilingualCount]=await Promise.all([listBooksStrict(),getDictCacheCount(),bilingualCount()]);uiState.novelLibraryError=false;}
+  catch(err){uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);}
+  uiState.novelLibraryLoading=false;
   if(['novels','home'].includes(uiState.view))render();
   if(uiState.view==='novels')void prepareBuiltInDictionary();
 }
