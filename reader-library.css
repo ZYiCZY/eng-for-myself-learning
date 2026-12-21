@@ -73,3 +73,7 @@ body.reader-active .main-content{padding-top:10px}
 .reader-immersive.paper-chrome-hidden .reader-top,.reader-immersive.paper-chrome-hidden .reader-bottom{visibility:hidden;pointer-events:none}
 .reader-immersive.paper-chrome-hidden .paper-chrome-toggle{opacity:.85}
 @media(min-width:1101px){.reader-immersive .paper-chrome-toggle{bottom:24px}}
+
+/* Optional Paper 7 pagination: native line fragmentation, no duplicated text. */
+.reader-immersive #novelReaderText.paper-paginated{height:clamp(220px,48vh,640px);height:clamp(220px,48dvh,640px);column-width:100vw;column-count:1;column-gap:0;column-fill:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;overscroll-behavior-x:contain;scrollbar-width:thin;box-sizing:border-box}
+.reader-immersive #novelReaderText.paper-paginated .reader-paragraph{break-inside:auto}
