@@ -847,6 +847,7 @@ document.addEventListener('click', async e => {
   if(d.outputSave){const tools=$('ieltsWritingTools');const data={kind:'output',text:($('studioOutput')?.value||'').slice(0,20000)};if(tools?.dataset.writingId===d.outputSave)data.writingChecks=[...tools.querySelectorAll('[data-writing-check]:checked')].map(x=>Number(x.dataset.writingCheck));const speaking=$('ieltsSpeakingTools');if(speaking?.dataset.speakingId===d.outputSave)data.speakingChecks=[...speaking.querySelectorAll('[data-speaking-check]:checked')].map(x=>Number(x.dataset.speakingCheck));showToast(saveStudio('output:'+d.outputSave,data)?'已保存英文輸出':'儲存失敗');return;}
   if(d.heroSave!==undefined){const val=$('heroAffiliation')?.value||'',i=val.indexOf('|');const res=updateHero({name:'Chloe Windsor',world:val.slice(0,i),path:val.slice(i+1),pet:$('heroPet')?.value});showToast(res.ok?'角色已保存':res.error);if(res.ok)render();return;}
   if(d.campaign){const chapter=campaignProgress(loadGameProfile()).find(x=>x.id===d.campaign&&x.available);if(!chapter){showToast('先完成上一章。');return;}uiState.campaignId=chapter.id;uiState.gameDungeon=chapter.quest;uiState.gameMonster=chapter.monster;uiState.gameBookTitle='';uiState.battleSession=null;render();$('campaignSelection')?.scrollIntoView({block:'start'});return;}
+  if(d.readerStep){stepFocusedReader(Number(d.readerStep));return;}
   if(d.readerJumpPanel){const el=document.querySelector('[data-reader-panel="'+(d.readerJumpPanel==='toc'?'toc':'settings')+'"]');if(el){el.dataset.readerVisible='true';el.open=true;el.scrollIntoView({block:'center'});}return;}
   if(d.novelFocus!==undefined){const p=visibleReaderParagraph();uiState.novelFocus=!uiState.novelFocus;render();if(p!==null)restoreReaderPara(p);return;}
   if(d.act==='clearReaderSelection'){clearReaderSelection();return;}
@@ -1773,3 +1774,19 @@ document.addEventListener('input',event=>{
 import {mountPocketMedia} from './pocket-media.js?v=20261218-pocket7';
 const mountMedia=()=>document.querySelectorAll('[data-pocket-media]:not([data-ready])').forEach(n=>mountPocketMedia(n,n.dataset.pocketMedia));
 new MutationObserver(mountMedia).observe(document.body,{childList:true,subtree:true});mountMedia();
+
+function stepFocusedReader(direction){
+  const reader=document.querySelector('.reader-library.reader-immersive');
+  if(!reader||![-1,1].includes(direction))return;
+  const top=Math.max(0,reader.querySelector('.reader-top')?.getBoundingClientRect().bottom||0);
+  const bottom=Math.min(window.innerHeight,reader.querySelector('.reader-bottom')?.getBoundingClientRect().top||window.innerHeight);
+  const distance=Math.max(80,bottom-top-48);
+  window.scrollBy({top:direction*distance,behavior:'instant'});
+}
+document.addEventListener('keydown',event=>{
+  if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||document.querySelector('dialog[open]')||String(window.getSelection?.()?.toString()||'').trim())return;
+  if(event.target?.closest?.('input,textarea,select,button,a,[contenteditable],summary'))return;
+  if(!document.querySelector('.reader-library.reader-immersive'))return;
+  const direction=({ArrowLeft:-1,ArrowRight:1,PageUp:-1,PageDown:1})[event.key];
+  if(direction){event.preventDefault();stepFocusedReader(direction);}
+});
