@@ -57,3 +57,8 @@ body.reader-active .main-content{padding-top:10px}
 .reader-immersive .reader-bottom .btn{min-height:44px}
 @media(min-width:768px){.reader-immersive .reader-page{min-height: min(820px, 85vh);}}
 @media(max-width:520px){.reader-library.reader-immersive{padding-inline:0}.reader-immersive .reader-page{padding:24px 18px}.reader-immersive .reader-top{padding:8px}.reader-immersive .reader-page .reader-paragraph{scroll-margin-top:190px}}
+
+.reader-immersive .reader-bottom{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reader-immersive .reader-bottom [data-reader-step]{background:#e8e5dc;color:#292929;border-color:#bcb9b0;font-weight:650}
+.reader-immersive .reader-top-row:nth-child(3){display:flex}
+.reader-immersive .reader-top-row:nth-child(3) .small{display:none}
