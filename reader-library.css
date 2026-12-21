@@ -62,3 +62,8 @@ body.reader-active .main-content{padding-top:10px}
 .reader-immersive .reader-bottom [data-reader-step]{background:#e8e5dc;color:#292929;border-color:#bcb9b0;font-weight:650}
 .reader-immersive .reader-top-row:nth-child(3){display:flex}
 .reader-immersive .reader-top-row:nth-child(3) .small{display:none}
+
+/* Paper 7: retain native vertical scrolling and pinch zoom during horizontal gestures. */
+.reader-immersive .reader-page{touch-action:pan-y pinch-zoom}
+.reader-immersive .reader-page .reader-paragraph{orphans:2;widows:2}
+@media(prefers-reduced-motion:reduce){.reader-immersive,.reader-immersive *{scroll-behavior:auto!important}}
