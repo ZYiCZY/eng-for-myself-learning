@@ -1811,3 +1811,31 @@ document.addEventListener('touchend',event=>{
   if(Date.now()-start.time>700||Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.8)return;
   stepFocusedReader(dx<0?1:-1);
 },{passive:true});
+
+/* Paper 7: blank margins are navigation zones; words and selections keep their original behaviour. */
+function paperToggleChrome(reader){
+  const hidden=reader.classList.toggle('paper-chrome-hidden');
+  const toggle=reader.querySelector('[data-paper-chrome]');
+  if(toggle){toggle.setAttribute('aria-expanded',String(!hidden));toggle.textContent=hidden?'顯示工具列':'隱藏工具列';}
+}
+document.addEventListener('click',event=>{
+  const reader=event.target.closest?.('.reader-library.reader-immersive');
+  if(!reader||document.querySelector('dialog[open]'))return;
+  if(event.target.closest('[data-paper-chrome]')){paperToggleChrome(reader);return;}
+  const page=event.target.closest('.reader-page');
+  if(!page||event.detail===0||event.target.closest('button,a,input,select,textarea,p,h2,[data-reader-word],.reader-paragraph')||String(window.getSelection?.()?.toString()||'').trim())return;
+  const rect=page.getBoundingClientRect(),ratio=(event.clientX-rect.left)/rect.width;
+  if(ratio<0.15)stepFocusedReader(-1);
+  else if(ratio>0.85)stepFocusedReader(1);
+  else paperToggleChrome(reader);
+});
+function mountPaperChrome(){
+  const reader=document.querySelector('.reader-library.reader-immersive');
+  if(!reader||reader.querySelector('[data-paper-chrome]'))return;
+  const button=document.createElement('button');
+  button.type='button';button.className='btn sm paper-chrome-toggle';button.dataset.paperChrome='1';
+  button.textContent='隱藏工具列';button.setAttribute('aria-expanded','true');
+  reader.append(button);
+}
+new MutationObserver(mountPaperChrome).observe(document.getElementById('app'),{childList:true,subtree:true});
+mountPaperChrome();
