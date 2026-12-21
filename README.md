@@ -215,3 +215,5 @@ python -m http.server 8765
 - Horizontal swipe gestures are implemented in focus mode (left advances, right goes back); vertical scrolling, pinch zoom and text selection remain available. True pagination and landscape spreads remain planned; device testing pending.
 
 - Paper 7 focus mode: blank page margins navigate by screen; blank centre or dedicated toggle hides/restores sticky toolbars. Text taps and selections retain existing behaviour. Device validation pending.
+
+- Paper 7 experimental pagination: optional fixed-height CSS text columns, screen navigation and current chapter page counter. Continuous scroll remains default. Page-position restoration, resizing and device validation are not yet complete.
