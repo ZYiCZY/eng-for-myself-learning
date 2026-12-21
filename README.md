@@ -206,3 +206,10 @@ python -m http.server 8765
 - 最多 20 個本機命名清單，新增、切換、重新命名、刪除、歌曲上下移動。
 - 舊單一清單自動遷移，JSON 擴充多清單還原；原始音檔不因刪除清單而移除。
 - 電臺／Podcast 整合備份與專屬回歸測試仍待完成。
+
+
+### 7-inch inspired novel focus reader (2026-12-22)
+- Existing focus mode uses a narrow paper-like reading surface and retains dictionary, bookmarks and chapter navigation.
+- Previous/next screen buttons and Left/Right or PageUp/PageDown keys move by the visible reading area with overlap. This is scroll-based navigation, not fixed pagination.
+- Existing manual reading position controls remain available. No new paid services or book uploads.
+- True pagination, swipe gestures and landscape spreads remain planned; device testing pending.
