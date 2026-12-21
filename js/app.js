@@ -1778,6 +1778,7 @@ new MutationObserver(mountMedia).observe(document.body,{childList:true,subtree:t
 function stepFocusedReader(direction){
   const reader=document.querySelector('.reader-library.reader-immersive');
   if(!reader||![-1,1].includes(direction))return;
+  if(paperPageTurn(reader,direction))return;
   const top=Math.max(0,reader.querySelector('.reader-top')?.getBoundingClientRect().bottom||0);
   const bottom=Math.min(window.innerHeight,reader.querySelector('.reader-bottom')?.getBoundingClientRect().top||window.innerHeight);
   const distance=Math.max(80,bottom-top-48);
@@ -1836,6 +1837,33 @@ function mountPaperChrome(){
   button.type='button';button.className='btn sm paper-chrome-toggle';button.dataset.paperChrome='1';
   button.textContent='隱藏工具列';button.setAttribute('aria-expanded','true');
   reader.append(button);
+  mountPaperPagination(reader);
 }
 new MutationObserver(mountPaperChrome).observe(document.getElementById('app'),{childList:true,subtree:true});
 mountPaperChrome();
+
+function paperPageTurn(reader,direction){
+  const article=reader.querySelector('#novelReaderText.paper-paginated');
+  if(!article)return false;
+  const width=article.clientWidth;
+  if(width)article.scrollLeft=Math.max(0,Math.min(article.scrollWidth-width,article.scrollLeft+direction*width));
+  return true;
+}
+function mountPaperPagination(reader){
+  const article=reader.querySelector('#novelReaderText');
+  if(!article)return;
+  const toggle=document.createElement('button');
+  toggle.type='button';toggle.className='btn sm';toggle.textContent='逐頁模式（試用）';
+  const status=document.createElement('span');status.className='small muted';status.setAttribute('aria-live','polite');
+  const update=()=>{const w=article.clientWidth;if(!w||!article.classList.contains('paper-paginated')){status.textContent='';return;}status.textContent='第 '+(Math.round(article.scrollLeft/w)+1)+' / '+Math.max(1,Math.ceil(article.scrollWidth/w))+' 頁';};
+  toggle.addEventListener('click',()=>{
+    const on=article.classList.toggle('paper-paginated');
+    toggle.textContent=on?'返回連續捲動':'逐頁模式（試用）';
+    toggle.setAttribute('aria-pressed',String(on));
+    if(!on)article.scrollLeft=0;
+    requestAnimationFrame(update);
+  });
+  toggle.setAttribute('aria-pressed','false');
+  article.addEventListener('scroll',update,{passive:true});
+  reader.querySelector('.reader-top-row')?.append(toggle,status);
+}
