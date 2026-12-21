@@ -31,6 +31,7 @@ export function mergeMedia(local,incoming){
  out.push({kind:x.kind,url:m.url,title:typeof x.title==='string'?x.title.slice(0,120):''});
  }return out;
 }
+export function mergeListeningLinks(local,incoming,field){if(!Array.isArray(incoming)||incoming.length>500)throw Error('Invalid listening collection');const out=[],seen=new Set();for(const x of [...local,...incoming]){if(!x||typeof x[field]!=='string')continue;let u;try{u=new URL(x[field]);if(u.protocol!=='https:'||u.username||u.password)continue;}catch{continue;}if(seen.has(u.href)||out.length>=500)continue;seen.add(u.href);out.push({name:typeof x.name==='string'?x.name.slice(0,200):u.hostname,[field]:u.href});}return out;}
 function load(){try{return JSON.parse(localStorage.getItem(key)||'[]').filter(x=>mediaLink(x.url,x.kind)).slice(0,200)}catch{return []}}
 export function mountPocketMedia(root,kind){
  if(root.dataset.ready)return;root.dataset.ready='1';
@@ -127,6 +128,9 @@ export function mountRadio(root){
  const pq=el('input');pq.className='field';pq.placeholder='Podcast 名稱，例如 BBC Global News、6 Minute English';pq.style.cssText='width:100%;box-sizing:border-box';
  const presults=el('div'),episodes=el('div'),subs=el('div');
  const subKey='ecu-pod-sub-v1';
+ const backupStatus=el('p');backupStatus.setAttribute('role','status');
+ function readCollection(k){const v=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(v))throw Error('Invalid local collection');return v;}
+ root.append(el('h4','影音收藏備份中心'),el('p','備份官方影音連結、電臺收藏及 Podcast 訂閱；不包含音檔或帳號。'),btn('匯出統一收藏',()=>{try{const data={type:'ecu-listening-collection',version:1,media:load(),radio:readCollection(favKey),podcasts:readCollection(subKey)};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='ecu-listening-collection.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);backupStatus.textContent='已建立收藏備份。';}catch{backupStatus.textContent='備份失敗。';}}),btn('匯入統一收藏',()=>{const file=el('input');file.type='file';file.accept='.json,application/json';file.onchange=async()=>{let previous=null;try{const selected=file.files[0];if(!selected||selected.size>2*1024*1024)throw Error();const data=JSON.parse(await selected.text());if(data.type!=='ecu-listening-collection'||data.version!==1)throw Error();const next=[[key,mergeMedia(load(),data.media)],[favKey,mergeListeningLinks(readCollection(favKey),data.radio,'url')],[subKey,mergeListeningLinks(readCollection(subKey),data.podcasts,'feed')]];previous=next.map(([k])=>[k,localStorage.getItem(k)]);for(const [k,v] of next)localStorage.setItem(k,JSON.stringify(v));drawFavs();drawSubs();backupStatus.textContent='已合併收藏：影音 '+next[0][1].length+'、電臺 '+next[1][1].length+'、Podcast '+next[2][1].length+'。重新開啟影音收藏頁即可查看。';}catch{let restored=true;if(previous)for(const [k,v] of previous){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch{restored=false;}}backupStatus.textContent=restored?'匯入失敗，未完成合併。':'匯入失敗，部分資料可能已變更，請檢查收藏。';}};file.click();}),backupStatus);
  function drawSubs(){subs.replaceChildren(el('h4','訂閱的 Podcast'));const list=store(subKey);if(!list.length)subs.append(el('p','還沒有訂閱，搜尋後按「訂閱」。'));
   for(const s of list){const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px';row.append(el('span',s.name),btn('看集數',()=>loadFeed(s.feed,s.name)),btn('取消訂閱',()=>{store(subKey,store(subKey).filter(x=>x.feed!==s.feed));drawSubs();}));subs.append(row);}}
  async function loadFeed(feed,name){
