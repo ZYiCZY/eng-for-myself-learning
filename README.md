@@ -212,4 +212,4 @@ python -m http.server 8765
 - Existing focus mode uses a narrow paper-like reading surface and retains dictionary, bookmarks and chapter navigation.
 - Previous/next screen buttons and Left/Right or PageUp/PageDown keys move by the visible reading area with overlap. This is scroll-based navigation, not fixed pagination.
 - Existing manual reading position controls remain available. No new paid services or book uploads.
-- True pagination, swipe gestures and landscape spreads remain planned; device testing pending.
+- Horizontal swipe gestures are implemented in focus mode (left advances, right goes back); vertical scrolling, pinch zoom and text selection remain available. True pagination and landscape spreads remain planned; device testing pending.
