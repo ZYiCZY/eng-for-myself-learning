@@ -42,3 +42,18 @@ body.reader-active .main-content{padding-top:10px}
 @media(max-width:520px){.reader-library{padding-bottom:52px}.reader-top-row{gap:5px}.reader-top-row .btn{padding:7px;font-size:11px;min-height:38px}.reader-top-row .reader-book-name{min-width:80px}.reader-page{padding:25px 17px}.reader-panel{padding:0 10px}.reader-toc-item{gap:7px}.reader-bottom .btn{font-size:11px}.reader-page .reader-paragraph{scroll-margin-top:245px}}
 
 .reader-page .lesson-reader-text,.reader-page .studio-article{line-height:1.85;font-size:18px}.reader-page .reading-paragraph{margin:0 0 1.05em}.reader-page .reading-paragraph p{margin:0;color:inherit}.reader-page .studio-article p{margin:0 0 1.05em;color:inherit}
+
+
+/* RC5.6 reader: optional 7-inch-inspired focus surface; existing scrolling and anchors retained. */
+.reader-library.reader-immersive{max-width:760px;padding-inline:clamp(8px,2vw,24px);box-sizing:border-box}
+.reader-immersive .reader-page{--reader-sheet:#f5f3ed;--reader-text:#242424;--reader-edge:#d5d3cd;border-radius:5px;box-shadow:none;min-height:min(72vh,760px);padding:clamp(22px,5vw,54px) clamp(18px,6vw,58px)}
+.reader-immersive .reader-page[data-paper="white"]{--reader-sheet:#fff;--reader-text:#222;--reader-edge:#ddd}
+.reader-immersive .reader-page[data-paper="paper"]{--reader-sheet:#faf5e9;--reader-text:#302d25;--reader-edge:#ded4bc}
+.reader-immersive .reader-page[data-paper="night"]{--reader-sheet:#1c2525;--reader-text:#e7e4d7;--reader-edge:#3d4745}
+.reader-immersive .reader-page .novel-body{max-width:48ch;font-family:Georgia,'Times New Roman',serif}
+.reader-immersive .reader-top,.reader-immersive .reader-bottom{box-shadow:none;border-radius:5px}
+.reader-immersive .reader-top-row:nth-child(3){display:none}
+.reader-immersive .reader-page h2{font-size:clamp(22px,4vw,30px)}
+.reader-immersive .reader-bottom .btn{min-height:44px}
+@media(min-width:768px){.reader-immersive .reader-page{min-height: min(820px, 85vh);}}
+@media(max-width:520px){.reader-library.reader-immersive{padding-inline:0}.reader-immersive .reader-page{padding:24px 18px}.reader-immersive .reader-top{padding:8px}.reader-immersive .reader-page .reader-paragraph{scroll-margin-top:190px}}
