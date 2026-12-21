@@ -67,3 +67,9 @@ body.reader-active .main-content{padding-top:10px}
 .reader-immersive .reader-page{touch-action:pan-y pinch-zoom}
 .reader-immersive .reader-page .reader-paragraph{orphans:2;widows:2}
 @media(prefers-reduced-motion:reduce){.reader-immersive,.reader-immersive *{scroll-behavior:auto!important}}
+
+/* Paper 7: hide sticky chrome without removing its layout or keyboard access to the restore button. */
+.reader-immersive .paper-chrome-toggle{position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:26;min-height:44px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.reader-immersive.paper-chrome-hidden .reader-top,.reader-immersive.paper-chrome-hidden .reader-bottom{visibility:hidden;pointer-events:none}
+.reader-immersive.paper-chrome-hidden .paper-chrome-toggle{opacity:.85}
+@media(min-width:1101px){.reader-immersive .paper-chrome-toggle{bottom:24px}}
