@@ -1790,3 +1790,24 @@ document.addEventListener('keydown',event=>{
   const direction=({ArrowLeft:-1,ArrowRight:1,PageUp:-1,PageDown:1})[event.key];
   if(direction){event.preventDefault();stepFocusedReader(direction);}
 });
+
+/* Paper 7: horizontal touch gestures, without intercepting vertical reading or selection. */
+let paperSwipe=null;
+document.addEventListener('touchstart',event=>{
+  paperSwipe=null;
+  if(event.touches.length!==1||document.querySelector('dialog[open]'))return;
+  const page=event.target.closest?.('.reader-immersive .reader-page');
+  if(!page||event.target.closest('button,a,input,select,textarea'))return;
+  const t=event.touches[0];
+  paperSwipe={page,x:t.clientX,y:t.clientY,time:Date.now(),id:t.identifier};
+},{passive:true});
+document.addEventListener('touchcancel',()=>{paperSwipe=null;},{passive:true});
+document.addEventListener('touchend',event=>{
+  const start=paperSwipe;paperSwipe=null;
+  if(!start||!start.page.isConnected||event.touches.length||document.querySelector('dialog[open]')||String(window.getSelection?.()?.toString()||'').trim())return;
+  const t=Array.from(event.changedTouches).find(t=>t.identifier===start.id);
+  if(!t)return;
+  const dx=t.clientX-start.x,dy=t.clientY-start.y;
+  if(Date.now()-start.time>700||Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.8)return;
+  stepFocusedReader(dx<0?1:-1);
+},{passive:true});
