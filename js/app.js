@@ -1852,18 +1852,70 @@ function paperPageTurn(reader,direction){
 function mountPaperPagination(reader){
   const article=reader.querySelector('#novelReaderText');
   if(!article)return;
-  const toggle=document.createElement('button');
-  toggle.type='button';toggle.className='btn sm';toggle.textContent='逐頁模式（試用）';
+  const key='ecu_paper7_preferences_v2';
+  const book=uiState.novelBooks.find(b=>b.id===uiState.activeBookId);
+  const positionKey='ecu_paper7_position:'+encodeURIComponent(String(book?.id||''))+':'+(book?.currentChapter||0);
+  const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem(k))??fallback;}catch{return fallback;}};
+  const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
+  const prefs={paged:false,layout:'compact',font:'serif',margin:'normal',...read(key,{})};
+  const row=document.createElement('div');row.className='paper-options';
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='btn sm';
   const status=document.createElement('span');status.className='small muted';status.setAttribute('aria-live','polite');
-  const update=()=>{const w=article.clientWidth;if(!w||!article.classList.contains('paper-paginated')){status.textContent='';return;}status.textContent='第 '+(Math.round(article.scrollLeft/w)+1)+' / '+Math.max(1,Math.ceil(article.scrollWidth/w))+' 頁';};
-  toggle.addEventListener('click',()=>{
-    const on=article.classList.toggle('paper-paginated');
-    toggle.textContent=on?'返回連續捲動':'逐頁模式（試用）';
-    toggle.setAttribute('aria-pressed',String(on));
-    if(!on)article.scrollLeft=0;
-    requestAnimationFrame(update);
-  });
-  toggle.setAttribute('aria-pressed','false');
+  let anchor=read(positionKey,null),restoring=false,lastWidth=0;
+  const locate=()=>{
+    const box=article.getBoundingClientRect();
+    for(const node of article.querySelectorAll('.reader-paragraph')){
+      for(const rect of node.getClientRects())if(rect.right>box.left+1&&rect.left<box.right-1&&rect.bottom>box.top&&rect.top<box.bottom)return Number(node.dataset.readerIndex);
+    }
+    return null;
+  };
+  const update=()=>{
+    const w=article.clientWidth;if(!w||!prefs.paged){status.textContent='';return;}
+    status.textContent='第 '+(Math.round(article.scrollLeft/w)+1)+' / '+Math.max(1,Math.ceil(article.scrollWidth/w))+' 頁';
+    if(!restoring){anchor={index:locate(),fraction:article.scrollLeft/Math.max(1,article.scrollWidth-w)};write(positionKey,anchor);}
+  };
+  const restore=()=>{
+    if(!prefs.paged)return;
+    restoring=true;
+    requestAnimationFrame(()=>{
+      if(!article.isConnected)return;
+      const w=article.clientWidth;
+      if(w&&anchor){
+        const node=anchor.index==null?null:article.querySelector('[data-reader-index="'+Number(anchor.index)+'"]');
+        const rect=node?.getClientRects()[0];
+        const offset=rect?rect.left-article.getBoundingClientRect().left+article.scrollLeft:Math.max(0,article.scrollWidth-w)*(Number(anchor.fraction)||0);
+        article.scrollLeft=Math.max(0,Math.min(article.scrollWidth-w,Math.floor((offset+1)/w)*w));
+      }
+      lastWidth=w;requestAnimationFrame(()=>{restoring=false;update();});
+    });
+  };
+  const apply=()=>{
+    article.classList.toggle('paper-paginated',!!prefs.paged);
+    reader.dataset.paperLayout=['compact','wide','spread'].includes(prefs.layout)?prefs.layout:'compact';
+    reader.dataset.paperFont=['serif','sans','mono'].includes(prefs.font)?prefs.font:'serif';
+    reader.dataset.paperMargin=['narrow','normal','wide'].includes(prefs.margin)?prefs.margin:'normal';
+    toggle.textContent=prefs.paged?'返回連續捲動':'逐頁模式（試用）';
+    toggle.setAttribute('aria-pressed',String(!!prefs.paged));
+    if(!prefs.paged){article.scrollLeft=0;status.textContent='';}else restore();
+    write(key,prefs);
+  };
+  toggle.addEventListener('click',()=>{if(prefs.paged)update();else if(!anchor)anchor={index:visibleReaderParagraph(),fraction:0};prefs.paged=!prefs.paged;apply();});
+  row.append(toggle);
+  function select(label,field,options){
+    const wrap=document.createElement('label');wrap.textContent=label+' ';
+    const el=document.createElement('select');el.className='field';el.setAttribute('aria-label',label);
+    for(const [value,title] of options){const o=document.createElement('option');o.value=value;o.textContent=title;el.append(o);}
+    el.value=prefs[field];el.addEventListener('change',()=>{if(prefs.paged)update();prefs[field]=el.value;apply();});wrap.append(el);row.append(wrap);
+  }
+  select('版面','layout',[['compact','七吋'],['wide','寬版'],['spread','雙頁（試用）']]);
+  select('字體','font',[['serif','襯線'],['sans','無襯線'],['mono','等寬']]);
+  select('頁邊','margin',[['narrow','窄'],['normal','標準'],['wide','寬']]);
+  row.append(status);reader.querySelector('.reader-top')?.append(row);
   article.addEventListener('scroll',update,{passive:true});
-  reader.querySelector('.reader-top-row')?.append(toggle,status);
+  if(typeof ResizeObserver==='function'){
+    const observer=new ResizeObserver(()=>{if(!article.isConnected){observer.disconnect();return;}if(prefs.paged&&article.clientWidth!==lastWidth&&!restoring)restore();});
+    observer.observe(article);
+  }
+  apply();
 }
+
