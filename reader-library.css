@@ -77,3 +77,18 @@ body.reader-active .main-content{padding-top:10px}
 /* Optional Paper 7 pagination: native line fragmentation, no duplicated text. */
 .reader-immersive #novelReaderText.paper-paginated{height:clamp(220px,48vh,640px);height:clamp(220px,48dvh,640px);column-width:100vw;column-count:1;column-gap:0;column-fill:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;overscroll-behavior-x:contain;scrollbar-width:thin;box-sizing:border-box}
 .reader-immersive #novelReaderText.paper-paginated .reader-paragraph{break-inside:auto}
+
+/* Paper 7 preferences: scoped to focused novels only. */
+.reader-immersive .paper-options{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+.reader-immersive .paper-options label{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.reader-immersive .paper-options .field{max-width:145px;min-width:0;font-size:12px}
+.reader-immersive[data-paper-layout="wide"],.reader-immersive[data-paper-layout="spread"]{max-width:1100px}
+.reader-immersive[data-paper-layout="wide"] .novel-body{max-width:72ch}
+.reader-immersive[data-paper-font="sans"] .novel-body{font-family:system-ui,sans-serif}
+.reader-immersive[data-paper-font="mono"] .novel-body{font-family:ui-monospace,monospace}
+.reader-immersive[data-paper-margin="narrow"] .reader-page{padding-inline:clamp(12px,2vw,24px)}
+.reader-immersive[data-paper-margin="wide"] .reader-page{padding-inline:clamp(26px,8vw,90px)}
+@media(min-width:900px) and (orientation:landscape){
+.reader-immersive[data-paper-layout="spread"] #novelReaderText.paper-paginated{max-width:none;column-width:auto;column-count:2;column-gap:36px;column-rule:1px solid var(--reader-edge)}
+}
+@media(max-width:520px){.reader-immersive .paper-options{gap:4px}.reader-immersive .paper-options .field{max-width:100px}}
