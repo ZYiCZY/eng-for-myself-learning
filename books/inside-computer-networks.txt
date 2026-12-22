@@ -1,0 +1,37 @@
+Inside Computer Networks
+ECU University Press — original introductory reading
+Level: B1–B2 | British English | Study edition
+
+Chapter 1 — A message on a journey
+
+When you send a message, your device does not usually reserve a private road to the destination. Instead, network protocols organise information into units that can travel across shared infrastructure. Imagine a university student opening a library website. The browser needs to locate the server, establish communication and request a resource. Each step relies on agreed rules.
+
+A protocol is an agreement about how participants communicate. It defines the structure of messages and the actions expected when they arrive. Without such agreements, a computer might receive bytes without knowing how to interpret them.
+
+Chapter 2 — Addresses and forwarding
+
+An IP address identifies a network interface for communication at the Internet layer. Routers examine destination addresses and consult forwarding tables. A forwarding table associates destination prefixes with next hops or outgoing interfaces.
+
+Consider two matching routes: 172.30.0.0/16 and 172.30.12.0/24. A packet addressed to 172.30.12.8 matches both. The /24 prefix is longer and therefore more specific. Longest-prefix matching selects that route. Metrics can help choose between candidate routes to the same prefix, but a lower metric on a less specific route does not normally override the longer matching prefix.
+
+Chapter 3 — Reliable delivery
+
+IP provides best-effort delivery. Packets may be delayed, lost or reordered. TCP provides applications with a reliable, ordered byte stream using mechanisms including acknowledgements and retransmission. UDP offers datagrams without TCP's built-in reliability or ordering guarantees. Applications may implement their own recovery mechanisms.
+
+Reliability and speed are not simple opposites. A live conversation may prefer timely delivery over recovering every late packet, while a file transfer needs accurate data. Protocol choices depend on the application's requirements.
+
+Chapter 4 — Names and security
+
+DNS helps resolve names into records, including IP addresses. HTTPS uses TLS to protect communication between endpoints and authenticate the server when certificate validation succeeds. Encryption does not guarantee that a website is trustworthy or that information on it is accurate.
+
+Chapter 5 — Review
+
+Explain why a /24 route wins over a matching /16 route. Describe one application that benefits from reliable ordered delivery. Explain the difference between DNS and HTTPS.
+
+Answers: the /24 prefix is more specific; a file transfer is one example; DNS resolves names while HTTPS protects HTTP communication using TLS.
+
+Further reading:
+RFC 1812: https://www.rfc-editor.org/rfc/rfc1812
+RFC 9293: https://www.rfc-editor.org/rfc/rfc9293
+RFC 768: https://www.rfc-editor.org/rfc/rfc768
+RFC 8446: https://www.rfc-editor.org/rfc/rfc8446
