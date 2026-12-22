@@ -143,7 +143,8 @@ try{
  assert.equal(await page.locator('.book-shelf-card').count(),1);
  await page.reload({waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.ecuAppReady===true);
- await page.locator('#shelfStatus').selectOption('favourites');
+ // The built-in dictionary finishes loading after the shelf and redraws the page, which can swallow a selection made at that moment.
+ for(let n=0;n<5;n++){await page.locator('#shelfStatus').selectOption('favourites');if(await page.locator('#shelfStatus').inputValue()==='favourites')break;}
  assert.equal(await page.locator('.book-shelf-card').count(),1);
  assert(await page.locator('[data-shelf-favourite]').getAttribute('aria-pressed')==='true');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
