@@ -40,7 +40,8 @@ export function renderNovels(store, uiState) {
   const novelWords = store.getNovelWords();
   const novelGrammar = store.getNovelGrammar();
   const dictCount = uiState.dictCacheCount || 0;
-  const panel=(key)=>uiState.readerPanels?.[key]===false?"":"open";
+  // Phones start with the panels folded so the text is on the first screen.
+  const panel=(key)=>(uiState.readerPanels?.[key]??!matchMedia("(max-width:700px)").matches)?"open":"";
 
   if (activeBook) {
     const chIdx = Math.max(0, Math.min(activeBook.chapters.length - 1, activeBook.currentChapter || 0));
@@ -75,7 +76,7 @@ export function renderNovels(store, uiState) {
       </div>
     </section>
 
-    <details class="card" data-reader-panel="import" ${panel("import")}><summary>匯入電子書</summary><div class="grid-2 mt-sm">
+    <details class="card" data-reader-panel="import" ${allBooks.length?panel("import"):"open"}><summary>匯入電子書</summary><div class="grid-2 mt-sm">
       <section>
         <h3>1. 匯入英文小說（EPUB / PDF / TXT）</h3>
         <p class="small muted">檔案僅在你的瀏覽器本機解析並存入 IndexedDB；書籍內容不會上傳。EPUB/PDF 初次解析需網路下載解析套件；掃描 PDF、DRM 檔案不支援。線上查字時會傳送查詢單字。</p>
