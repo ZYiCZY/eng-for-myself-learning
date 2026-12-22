@@ -1705,11 +1705,11 @@ async function refreshNovelLibrary() {
   if(uiState.view==='novels')void prepareBuiltInDictionary();
 }
 
-function visibleReaderParagraph(){const nodes=[...document.querySelectorAll('#novelReaderText .reader-paragraph')];if(!nodes.length)return null;const y=Math.max(80,($('readerTop')?.getBoundingClientRect().bottom||0)+16);const first=nodes[0].getBoundingClientRect(),last=nodes[nodes.length-1].getBoundingClientRect();if(first.top>=window.innerHeight||last.bottom<=y)return null;let i=nodes.findIndex(n=>n.getBoundingClientRect().bottom>y);return i<0?nodes.length-1:i;}
-function restoreReaderPara(i){const el=$('novel-p-'+Math.max(0,Number(i)||0));if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));}
+function visibleReaderParagraph(){const paged=document.querySelector('#novelReaderText.paper-paginated');if(paged){const hit=paperVisibleAnchor(paged);return hit?.index??null;}const nodes=[...document.querySelectorAll('#novelReaderText .reader-paragraph')];if(!nodes.length)return null;const y=Math.max(80,($('readerTop')?.getBoundingClientRect().bottom||0)+16);const first=nodes[0].getBoundingClientRect(),last=nodes[nodes.length-1].getBoundingClientRect();if(first.top>=window.innerHeight||last.bottom<=y)return null;let i=nodes.findIndex(n=>n.getBoundingClientRect().bottom>y);return i<0?nodes.length-1:i;}
+function restoreReaderPara(i){const el=$('novel-p-'+Math.max(0,Number(i)||0));if(el)requestAnimationFrame(()=>{const article=el.closest('.paper-paginated');if(article){if(paperVisibleAnchor(article)?.index===Number(i))return;paperRestoreAnchor(article,{index:Number(i)});}else el.scrollIntoView({block:'start'});});}
 function showReaderSelection(){const sel=uiState.readerSelection,bar=$('readerSelection');if(!sel||!bar)return;const text=$('readerSelectedText');if(text)text.textContent=sel.text;bar.hidden=false;}
 function clearReaderSelection(){uiState.readerSelection=null;const bar=$('readerSelection');if(bar)bar.hidden=true;}
-document.addEventListener('selectionchange',()=>{if(uiState.view!=='novels'||!uiState.activeBookId)return;const sel=window.getSelection?.(),text=String(sel?.toString()||'').trim();if(!text)return;const anchor=sel?.anchorNode?.parentElement,focus=sel?.focusNode?.parentElement;const para=anchor?.closest('#novelReaderText .reader-paragraph');if(!para||!focus?.closest('#novelReaderText'))return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!b)return;uiState.readerSelection={bookId:b.id,ch:b.currentChapter||0,i:Number(para.dataset.readerIndex),text:text.slice(0,2000),context:para.querySelector('p')?.textContent||text};showReaderSelection();});
+document.addEventListener('selectionchange',()=>{if(document.querySelector('.paper-leisure'))return;if(uiState.view!=='novels'||!uiState.activeBookId)return;const sel=window.getSelection?.(),text=String(sel?.toString()||'').trim();if(!text)return;const anchor=sel?.anchorNode?.parentElement,focus=sel?.focusNode?.parentElement;const para=anchor?.closest('#novelReaderText .reader-paragraph');if(!para||!focus?.closest('#novelReaderText'))return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!b)return;uiState.readerSelection={bookId:b.id,ch:b.currentChapter||0,i:Number(para.dataset.readerIndex),text:text.slice(0,2000),context:para.querySelector('p')?.textContent||text};showReaderSelection();});
 let lookupRequest=0;async function readerLookup(word,context){const m=$('novelModal');if(!m)return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId),id=++lookupRequest;m.innerHTML='<p>查詢中…</p><button class="btn" data-act="closeNovelModal">關閉</button>';if(!m.open)m.showModal();try{const result=await lookupNovelWord(word,store);if(!m.open||id!==lookupRequest)return;m.innerHTML=result?renderNovelLookupModal(result,context.slice(0,600),b?.title||''):'<p>未找到詞條</p><button class="btn" data-act="closeNovelModal">關閉</button>';}catch{if(m.open&&id===lookupRequest)m.innerHTML='<p>查詢失敗</p><button class="btn" data-act="closeNovelModal">關閉</button>';}}
 let novelScrollTimer=null;
 window.addEventListener('scroll', () => {
@@ -1872,7 +1872,7 @@ function mountPaperPagination(reader){
   const update=()=>{
     const w=article.clientWidth;if(!w||!prefs.paged){status.textContent='';return;}
     status.textContent='第 '+(Math.round(article.scrollLeft/w)+1)+' / '+Math.max(1,Math.ceil(article.scrollWidth/w))+' 頁';
-    if(!restoring){anchor={index:locate(),fraction:article.scrollLeft/Math.max(1,article.scrollWidth-w)};write(positionKey,anchor);}
+    if(!restoring){anchor={...paperVisibleAnchor(article),fraction:article.scrollLeft/Math.max(1,article.scrollWidth-w)};write(positionKey,anchor);}
   };
   const restore=()=>{
     if(!prefs.paged)return;
@@ -1881,10 +1881,7 @@ function mountPaperPagination(reader){
       if(!article.isConnected)return;
       const w=article.clientWidth;
       if(w&&anchor){
-        const node=anchor.index==null?null:article.querySelector('[data-reader-index="'+Number(anchor.index)+'"]');
-        const rect=node?.getClientRects()[0];
-        const offset=rect?rect.left-article.getBoundingClientRect().left+article.scrollLeft:Math.max(0,article.scrollWidth-w)*(Number(anchor.fraction)||0);
-        article.scrollLeft=Math.max(0,Math.min(article.scrollWidth-w,Math.floor((offset+1)/w)*w));
+        paperRestoreAnchor(article,anchor);
       }
       lastWidth=w;lastHeight=article.clientHeight;requestAnimationFrame(()=>{restoring=false;update();});
     });
@@ -1930,3 +1927,26 @@ function mountPaperPagination(reader){
   apply();
 }
 
+
+/* Preserve a visible text token within long paragraphs rather than only the paragraph start. */
+function paperVisibleAnchor(article){
+  const box=article.getBoundingClientRect();
+  for(const para of article.querySelectorAll('.reader-paragraph')){
+    const visible=Array.from(para.getClientRects()).some(r=>r.right>box.left+1&&r.left<box.right-1&&r.bottom>box.top&&r.top<box.bottom);
+    if(!visible)continue;
+    const tokens=para.querySelectorAll('.reader-token');
+    for(let i=0;i<tokens.length;i++){
+      if(Array.from(tokens[i].getClientRects()).some(r=>r.right>box.left+1&&r.left<box.right-1&&r.bottom>box.top&&r.top<box.bottom))return {index:Number(para.dataset.readerIndex),token:i};
+    }
+    return {index:Number(para.dataset.readerIndex)};
+  }
+  return null;
+}
+function paperRestoreAnchor(article,anchor){
+  const w=article.clientWidth;if(!w)return;
+  const para=anchor.index==null?null:article.querySelector('[data-reader-index="'+Number(anchor.index)+'"]');
+  const token=anchor.token==null?null:para?.querySelectorAll('.reader-token')[Number(anchor.token)];
+  const rect=(token||para)?.getClientRects()[0];
+  const offset=rect?rect.left-article.getBoundingClientRect().left+article.scrollLeft:Math.max(0,article.scrollWidth-w)*(Number(anchor.fraction)||0);
+  article.scrollLeft=Math.max(0,Math.min(article.scrollWidth-w,Math.floor((offset+1)/w)*w));
+}
