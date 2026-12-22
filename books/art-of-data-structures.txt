@@ -1,0 +1,28 @@
+The Art of Data Structures
+ECU University Press | British English | B1–B2
+Original study reading
+
+1. Choosing a representation
+A data structure organises information so that operations can be performed efficiently. A list of students may need fast access by position, whereas a directory may need fast lookup by student number. The best representation depends on the operations that matter.
+
+2. Arrays and linked lists
+An array stores elements in indexed positions. Access by index takes constant time in a conventional array. Inserting an element in the middle may require shifting later elements. A linked list connects nodes using references. Inserting after a known node can take constant time, but finding that node may require a linear traversal.
+
+3. Stacks and queues
+A stack follows last-in, first-out order. Undo operations and function calls illustrate this pattern. A queue follows first-in, first-out order and is useful when tasks should be handled in arrival order. A circular buffer can implement a bounded queue without shifting every element.
+
+4. Hash tables
+A hash function maps a key to a value used to locate a bucket. Different keys may collide. Chaining and open addressing are two approaches to collisions. With suitable assumptions and load management, lookup is expected to take constant time; worst-case performance can be linear.
+
+5. Trees
+A binary search tree orders keys so that searching can eliminate one subtree at each comparison. A balanced search tree supports logarithmic search, insertion and deletion. An unbalanced tree may behave like a linked list. A heap instead maintains a priority relationship between parents and children and is useful for priority queues.
+
+6. Graphs
+A graph represents vertices and edges. An adjacency list is useful for sparse graphs. Breadth-first search explores vertices in layers and finds shortest paths measured in edge count in an unweighted graph. Depth-first search explores a branch before backtracking. Both take O(V+E) time with adjacency lists.
+
+7. Practice
+Choose a structure for an undo feature, a printer queue and a dictionary of student IDs. Explain why a balanced tree is preferable to a highly skewed search tree. Compare BFS and DFS.
+Answers: stack, queue, hash table; balancing controls height; BFS explores layers while DFS explores branches.
+
+Further reading: Open Data Structures, Pat Morin
+https://opendatastructures.org/
