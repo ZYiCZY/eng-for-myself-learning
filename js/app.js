@@ -56,6 +56,7 @@ import {
   renderNovelLookupModal,
   renderNovels
 } from './extra-views.js?v=20261222-lib1';
+import {packBooks,articlePack,planPack} from './library-pack.js?v=20261222-open1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261222-lib1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261222-lib1';
 import {
@@ -369,6 +370,7 @@ const deferredModules=new Map();
 const deferredLoaders={
  knowledge:()=>import('./knowledge.js?v=20261217-rc5.4'),
  floors:()=>import('./astral-floors.js?v=20261222-lib1'),
+ openLibrary:()=>import('./open-library.js?v=20261222-open1'),
  libraryFloors:()=>import('./library-floors.js?v=20261222-lib1'),
  art:()=>import('./astral-art.js?v=20261217-astral5'),
  mystery:()=>import('./mystery-hub.js?v=20261217-mystery1'),
@@ -428,6 +430,7 @@ function mountDeferredFeatures(){
  deferredMount(art?.parentElement,'Art',()=>deferredModule('art'),mod=>mod.mountAstralArt());
  deferredMount($('astralElevator'),'Floors',()=>deferredModule('floors'),mod=>mod.mountAstralFloors());
  deferredMount($('astralElevator'),'LibraryFloors',()=>deferredModule('libraryFloors'),mod=>mod.mountLibraryFloors(SAMPLE_BOOK.id));
+ deferredMount($('openTextbooks'),'OpenTextbooks',()=>deferredModule('openLibrary'),(mod,root)=>mod.mountOpenTextbooks(root));
  deferredMount($('mysteryRegions'),'Mystery',()=>deferredModule('mystery'),mod=>mod.mountMysteryHub());
  for(const region of ['uk','us'])deferredMount($('originalCases-'+region),'Cases',()=>deferredModule('cases'),(mod,root)=>mod.mountOriginalCases(root,region));
  deferredMount($('astralSeats'),'Seats',()=>Promise.all([deferredModule('knowledge'),deferredModule('floors')]),([mod,floors],root)=>mod.mountAstralSeats(root,{getClock:()=>islandState(),mountArt:floors.mountFloorArtwork}));
@@ -873,6 +876,20 @@ document.addEventListener('click', async e => {
   if(d.shelfAccept!==undefined){
     const log=studioLog(),map={};for(const b of uiState.novelBooks){if(b.id===SAMPLE_BOOK.id)continue;const c=bookCategory(b,log);if(c.suggested)map[b.id]=c.suggested;}
     try{const n=saveCategories(map);render();showToast('已採用 '+n+' 本的建議分類，仍可逐本修改');}catch(err){showToast('分類未能保存：'+err.message);}return;
+  }
+  if(d.openPack||d.openArticle){
+    if(uiState.novelLoading||uiState.novelLibraryLoading||uiState.novelLibraryError||d.openPack&&!/^[a-z0-9-]+$/.test(d.openPack))return;
+    uiState.novelLoading=true;btn.disabled=true;if(d.openPack)showToast('正在下載教科書…');
+    try{
+      const res=await fetch(d.openPack?'./books/open/'+d.openPack+'.json':'./data/open-articles.json',{cache:'no-cache'});if(!res.ok)throw Error('下載失敗（'+res.status+'）');
+      let pack=await res.json();
+      if(d.openArticle){let found=null;for(const [name,source] of Object.entries(pack.sources||{})){const item=(source.items||[]).find(i=>i.url===d.openArticle);if(item){found=articlePack(name,source,item);break;}}if(!found)throw Error('文章已更新，請重新整理');pack=found;}
+      const {added,duplicates}=planPack(await listBooksStrict(),packBooks(pack),identicalBook),entry=added[0];
+      if(entry){await saveBook(entry.book);if(isCategory(entry.category))saveCategories({[entry.book.id]:entry.category});}
+      uiState.novelLoading=false;await refreshNovelLibrary();
+      clearReaderSelection();uiState.novelSearch='';uiState.novelFocus=false;uiState.activeBookId=(entry?.book||duplicates[0]).id;navigate('novels');
+      showToast(entry?'已加入書架 · '+categoryLabel(entry.category):'書架上已有，接續閱讀');
+    }catch(err){showToast('未能加入書架：'+err.message);}finally{uiState.novelLoading=false;btn.disabled=false;}return;
   }
   if(d.libraryTextbook){
     if(uiState.novelLoading||uiState.novelLibraryLoading||uiState.novelLibraryError||!/^[a-z-]+$/.test(d.libraryTextbook))return;
@@ -1680,6 +1697,12 @@ document.addEventListener('change', async e => {
       const books=await listBooksStrict();
       for(const file of files){
         try{
+          if(/\.json$/i.test(file.name)){
+            let data;try{data=JSON.parse(await file.text());}catch{throw Error('JSON 檔案無法讀取');}
+            const plan=planPack(books,packBooks(data),identicalBook),cats={};
+            for(const e of plan.added){try{await saveBook(e.book);books.push(e.book);added++;if(isCategory(e.category))cats[e.book.id]=e.category;}catch(err){failures.push(e.book.title+'：'+(err.message||'儲存失敗'));}}
+            duplicates+=plan.duplicates.length;saveCategories(cats);continue;
+          }
           const book=await parseNovelFile(file),existing=identicalBook(books,book),next=mergeBookImport(existing,book);
           await saveBook(next);
           if(existing){duplicates++;books[books.indexOf(existing)]=next;}else{added++;books.push(next);}

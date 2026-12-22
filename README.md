@@ -230,6 +230,12 @@ python -m http.server 8765
 
 - Paper 7 stability: token-level local anchors, paginated bookmark compatibility, leisure selection guard, chapter boundary navigation, native fullscreen where supported with in-page fallback, and experimental spread alignment. Prior CI: asset inventory, audio smoke and study/world integration passed; responsive workflow cancelled. Latest browser verification pending.
 
+### RC5.6.6-A2/A3/B1：書籍包、開放教科書、多元外刊
+
+- **開放教科書站內全文**：`books/open/` 收錄 10 本 OpenStax 教科書（心理、社會、人類學、哲學、世界史兩冊、天文、商業倫理、行銷、資訊管理），由 `scripts/build-open-books.py` 從 OpenStax 官方 GitHub 原始檔轉換。授權為 CC BY-NC-SA 4.0，閱讀頁固定顯示官方網址與授權。僅文字：圖、表、習題、參考文獻未收錄。
+- **每日外刊**：`data/open-news.json` 為 32 個來源、9 個主題的標題與連結；`data/open-articles.json` 只收授權允許自動轉載的全文，並附出處與授權。BBC、Guardian、The Conversation、ProPublica 等不收全文。
+- **ECU 書籍包（.json）**：書架可一次匯入多本並自動分類，重複匯入不會產生副本、不覆蓋進度。私人書籍包只在瀏覽器本機解析，不得提交到此儲存庫。
+
 ### RC5.6.6-A1 · Shared library categories (2026-12-22)
 - 正式網站：https://zyiczy.github.io/eng-for-myself-learning/
 - 書架、星際圖書館各樓層與研究室／Threads 共用同一份分類紀錄（沿用既有 `book-meta`，不需遷移，隨裝置 JSON 備份）：1F 雜誌外刊、2F 文學小說、3F 專業教材與研究論文、B1 私人文件與未分類。書籍本身只存一份，閱讀進度與書籤不變。

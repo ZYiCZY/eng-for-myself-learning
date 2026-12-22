@@ -37,6 +37,7 @@ FULL={  # name: (topic, kind, address, licence label, licence link)
 THIRD_PARTY=re.compile(r"partnership agreement|content[- ]sharing|republished|originally (?:published|appeared)|is reproduced|Associated Press|Reuters contributed|©|all rights reserved|guest (?:post|blog)|used (?:with|by) permission",re.I)
 DULL=re.compile(r"\bAPOD\b|awards? |contract|media (?:advisory|invited)|invites media|coverage",re.I)  # APOD text belongs to its authors
 TAIL=re.compile(r"^(?:share|details|related terms|explore more|[–-]+ ?end ?[–-]+|subscribe.*|want to read more.*|keep exploring|discover more topics.*|about the author|like this:?|share this:?)$",re.I)
+OWN_NOTICE=re.compile(r"originally published under creative commons by (?:360info|global voices)[^.]*\.?",re.I)  # the publisher's own reuse line
 A="{http://www.w3.org/2005/Atom}"
 class Text(HTMLParser):
  BLOCK={"p","h2","h3","h4","li","blockquote"}; SKIP={"script","style","figure","figcaption","iframe","form","table","aside","button","svg","noscript"}
@@ -114,7 +115,7 @@ def main():
    for e in map(clean,{"wp":wp,"wiki":wiki}.get(kind,lambda u:entries(fetch(u)))(url)):
     if not e or kind!="wiki" and DULL.search(e["title"]): continue
     paras=e.get("paras") or trim(plain(e["body"])); words=len(" ".join(paras).split())
-    if words<200 or words>(12000 if kind=="wiki" else 5000) or kind!="wiki" and THIRD_PARTY.search(" ".join(paras)): print("  skip",name,words,e["title"][:50]); continue
+    if words<200 or words>(12000 if kind=="wiki" else 5000) or kind!="wiki" and THIRD_PARTY.search(OWN_NOTICE.sub("","\n".join(paras))): print("  skip",name,words,e["title"][:50]); continue
     items.append({"title":e["title"],"url":e["url"],"date":e["date"],"author":e["author"].strip(),"words":words,"text":"\n\n".join(paras)})
    if not items: raise ValueError("no reusable full text in feed")
    seen={i["url"] for i in items}; items=(items+[i for i in kept if i["url"] not in seen])[:12]

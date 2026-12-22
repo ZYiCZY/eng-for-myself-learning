@@ -1,0 +1,114 @@
+{
+ "books": [
+  {
+   "slug": "psychology-2e",
+   "title": "Psychology 2e",
+   "subject": "心理學",
+   "description": "睡眠、記憶、情緒、性格與人際關係",
+   "sections": 104,
+   "words": 245576,
+   "sourceUrl": "https://openstax.org/details/books/psychology-2e",
+   "licence": "CC BY-NC-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+   "slug": "introduction-sociology-3e",
+   "title": "Introduction to Sociology 3e",
+   "subject": "社會學",
+   "description": "文化、家庭、媒體、性別與社會議題",
+   "sections": 95,
+   "words": 211480,
+   "sourceUrl": "https://openstax.org/details/books/introduction-sociology-3e",
+   "licence": "CC BY-NC-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+   "slug": "introduction-anthropology",
+   "title": "Introduction to Anthropology",
+   "subject": "人類學",
+   "description": "語言、飲食、儀式與世界各地的生活",
+   "sections": 120,
+   "words": 267601,
+   "sourceUrl": "https://openstax.org/details/books/introduction-anthropology",
+   "licence": "CC BY-NC-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+   "slug": "introduction-philosophy-2e",
+   "title": "Introduction to Philosophy 2e",
+   "subject": "哲學",
+   "description": "東西方思想、倫理、美學與人生意義",
+   "sections": 65,
+   "words": 170783,
+   "sourceUrl": "https://openstax.org/details/books/introduction-philosophy-2e",
+   "licence": "CC BY-NC-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+   "slug": "world-history-volume-1",
+   "title": "World History Volume 1, to 1500",
+   "subject": "世界史（至 1500）",
+   "description": "古文明、帝國、宗教與絲路",
+   "sections": 83,
+   "words": 248097,
+   "sourceUrl": "https://openstax.org/details/books/world-history-volume-1",
+   "licence": "CC BY-NC-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+   "slug": "world-history-volume-2",
+   "title": "World History Volume 2, from 1400",
+   "subject": "世界史（1400 起）",
+   "description": "大航海、革命、兩次大戰到當代",
+   "sections": 78,
+   "words": 245790,
+   "sourceUrl": "https://openstax.org/details/books/world-history-volume-2",
+   "licence": "CC BY-NC-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+   "slug": "astronomy-2e",
+   "title": "Astronomy 2e",
+   "subject": "天文學",
+   "description": "行星、恆星、黑洞與宇宙起源",
+   "sections": 192,
+   "words": 345814,
+   "sourceUrl": "https://openstax.org/details/books/astronomy-2e",
+   "licence": "CC BY-NC-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+   "slug": "business-ethics",
+   "title": "Business Ethics",
+   "subject": "商業倫理",
+   "description": "職場、企業責任與真實案例",
+   "sections": 60,
+   "words": 129377,
+   "sourceUrl": "https://openstax.org/details/books/business-ethics",
+   "licence": "CC BY-NC-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+   "slug": "principles-marketing",
+   "title": "Principles of Marketing",
+   "subject": "行銷學",
+   "description": "品牌、消費者行為與廣告",
+   "sections": 130,
+   "words": 210317,
+   "sourceUrl": "https://openstax.org/details/books/principles-marketing",
+   "licence": "CC BY-NC-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+   "slug": "foundations-information-systems",
+   "title": "Foundations of Information Systems",
+   "subject": "資訊管理",
+   "description": "企業資訊系統、資料與資安",
+   "sections": 57,
+   "words": 179525,
+   "sourceUrl": "https://openstax.org/details/books/foundations-information-systems",
+   "licence": "CC BY-NC-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  }
+ ]
+}

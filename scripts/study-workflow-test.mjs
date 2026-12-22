@@ -63,3 +63,24 @@ assert.deepEqual(shelfRows(books,catLog,{category:'study'}).rows.map(r=>r.book.i
 assert.deepEqual([categoryCounts(books,{}).fiction,categoryCounts(books,{}).suggested],[2,2]);
 mem.setItem('ecu_studio_v1','[]');assert.throws(()=>saveCategories({a:'study'},mem));
 console.log('Shared library categories: conservative suggestions, atomic batch save and floor filtering: PASS');
+
+const {packBooks,articlePack,planPack}=await import('../js/library-pack.js');
+const {readFileSync}=await import('node:fs');
+const pack={format:'ecu-library-pack',version:1,books:[{id:'my-book',title:'My Book',author:'A',category:'study',sourceUrl:'https://example.org/b',licence:'CC BY 4.0',licenceUrl:'javascript:alert(1)',chapters:[{title:'Copyright and source',text:'x'},{title:'One',text:'First.\n\nSecond.'}]}]};
+const [entry]=packBooks(pack);
+assert.equal(entry.book.format,'txt');assert.equal(entry.book.currentChapter,1);assert.equal(entry.book.sourceUrl,'https://example.org/b');assert.equal(entry.book.licenceUrl,undefined);
+assert.throws(()=>packBooks({format:'other'}));assert.throws(()=>packBooks({...pack,books:[pack.books[0],pack.books[0]]}));assert.throws(()=>packBooks({...pack,books:[{...pack.books[0],chapters:[]}]}));
+const owned={...entry.book,currentChapter:0,bookmarks:{1:1}},plan=planPack([owned],[entry],identicalBook);
+assert.equal(plan.added.length,0);assert.equal(plan.duplicates[0],owned);
+const openIndex=JSON.parse(readFileSync('books/open/index.json','utf8')).books;assert(openIndex.length>=10);
+for(const b of openIndex){
+ const raw=JSON.parse(readFileSync('books/open/'+b.slug+'.json','utf8')),[e]=packBooks(raw);
+ assert.equal(e.category,'study');assert.match(e.book.sourceUrl,/^https:\/\/openstax\.org\/details\/books\//);assert.match(e.book.licenceUrl,/^https:\/\/creativecommons\.org\/licenses\//);
+ assert.equal(e.book.chapters.length,b.sections+1);assert(e.book.chapters.length>40,b.slug);
+ assert(!/<\/?(?:para|term|link|m:)|\uE000/.test(raw.books[0].chapters.map(c=>c.text).join(' ')),b.slug+' leaked markup');
+}
+const daily=JSON.parse(readFileSync('data/open-articles.json','utf8')).sources;
+for(const [name,s] of Object.entries(daily)){assert(s.licence&&s.licenceUrl,name);for(const i of s.items){assert(i.text.length>500&&i.url.startsWith('https://'));packBooks(articlePack(name,s,i));}}
+const headlines=JSON.parse(readFileSync('data/open-news.json','utf8')).sources;
+assert(new Set(Object.values(headlines).map(s=>s.topic)).size>=8);assert(Object.values(headlines).every(s=>s.items.every(i=>!i.text)));
+console.log('Library packs, open textbook licences and sources, licensed articles, varied headline topics: PASS');

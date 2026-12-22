@@ -180,6 +180,32 @@ try{
  assert.equal(await panel.locator('.library-floor-book').filter({hasText:'Inside Computer Networks'}).count(),1);
  await panel.locator('[data-shelf-category="study"]').click();
  await page.locator('.book-shelf-card').filter({hasText:'Inside Computer Networks'}).waitFor();
+ // Open textbooks, licensed articles and a private multi-book pack all open in the same shelf and reader.
+ for(let i=0;i<2;i++){
+  await goto('reading');panel=await floor(1);
+  await panel.locator('[data-open-pack="introduction-philosophy-2e"]').click();
+  await page.locator('.reader-source a[href="https://openstax.org/details/books/introduction-philosophy-2e"]').waitFor();
+  assert((await page.locator('#readerChapterTitle').textContent()).includes('Introduction to Philosophy'));
+  assert(await page.locator('.reader-source a[href*="creativecommons.org"]').isVisible());
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+ }
+ await goto('reading');
+ const lobbyToggle=page.locator('[data-astral-floor="1"]');if(await lobbyToggle.getAttribute('aria-pressed')==='true')await lobbyToggle.click();
+ const lobby=page.locator('#astralFloorLobby');
+ await lobby.locator('[data-lobby-news] summary').nth(7).waitFor();
+ const articles=lobby.locator('[data-open-library="articles"]');
+ await articles.locator('summary').first().click();
+ const title=await articles.locator('[data-open-article]').first().textContent();
+ await articles.locator('[data-open-article]').first().click();
+ await page.locator('.reader-source').waitFor();
+ assert.equal((await page.locator('#readerChapterTitle').textContent()).trim(),title.trim());
+ await page.locator('[data-act="closeBook"]').click();
+ const packFile={name:'pack.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'ecu-library-pack',version:1,name:'t',books:[1,2].map(n=>({id:'pack-book-'+n,title:'Pack Book '+n,author:'Tester',category:'fiction',chapters:[{title:'One',text:'Private text '+n+'.'}]}))}))};
+ for(const line of ['新增 2 本 · 重複 0 本 · 失敗 0 項','新增 0 本 · 重複 2 本 · 失敗 0 項']){await page.locator('#novelFileInput').setInputFiles(packFile);await page.getByText(line,{exact:true}).first().waitFor();}
+ await page.locator('[data-shelf-clear]').click();await page.locator('[data-shelf-category="fiction"]').click();
+ assert.equal(await page.locator('.book-shelf-card').filter({hasText:'Pack Book'}).count(),2);
+ await page.locator('[data-shelf-category="press"]').click();
+ assert.equal(await page.locator('.book-shelf-card').count(),1);
  assert.equal(errors.length,0,errors.join('; '));
  console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored','vocabulary and grammar answer lock, saved review and mobile overflow'],errors},null,2));
 }catch(e){
