@@ -7,7 +7,7 @@ import {academyStatus} from './academy.js?v=20261215-audio1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {portraitArt as portrait} from './portrait-art.js?v=20261217-thumb1';
 import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261217-voice8';
-import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261218-pocket1';
+import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261223-phone1';
 import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply,projectSharedMemories} from './phone-social.js?v=20261217-rc5.4b';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
@@ -590,10 +590,11 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  else if(action==='personal-invite'){
  let v;try{v=JSON.parse(value)}catch{return false;}
  const n=v?.name,place=v?.place,day=Number(v?.day),minute=Number(v?.minute);
- if(!Object.hasOwn(P,n)||!['home','cafe','cinema','library','market','beach','house-'+n].includes(place)||!Number.isInteger(day)||day<s.day||day>s.day+7||!Number.isInteger(minute)||minute<540||minute>1200||(day===s.day&&minute<=s.minute))return false;
+ if(!Object.hasOwn(P,n)||!['home','cafe','cinema','library','market','beach','house-'+n].includes(place)||!Number.isInteger(day)||day<s.day||day>s.day+7||!Number.isInteger(minute)||minute<540||minute>1200)return {ok:false,message:'請選擇未來七天內、09:00–20:00 的時間。'};
+ if(day===s.day&&minute<=s.minute)return {ok:false,message:'今天 '+clockText(minute)+' 已經過了，請選之後的時間或改天。'};
  const active=Object.values(s.appointments).filter(a=>a.status==='planned'&&a.day===day&&Math.abs(a.minute-minute)<120);
- if(active.length)return false;
- const id='personal:'+n+':'+day+':'+minute;if(Object.hasOwn(s.appointments,id))return false;
+ if(active.length)return {ok:false,message:'Day '+day+' 前後兩小時內已有和 '+active[0].n+' 的邀約，請換個時間。'};
+ const id='personal:'+n+':'+day+':'+minute;if(s.appointments[id]&&s.appointments[id].status!=='cancelled')return {ok:false,message:'這個邀約已經完成，請換個時間。'};
  const p=LOCS.find(x=>x.id===place);const title='Meet '+n+' at '+p.en,zh='與 '+n+' 相約 '+p.name;
  const reply=phoneReply(n,'plans',s);
  s.appointments={...s.appointments,[id]:{n,place,day,minute,title,zh,status:'planned',personal:true,reply}};
@@ -810,7 +811,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  let photo;try{photo=JSON.parse(value)}catch{const [img,label]=String(value).split('|');photo={img,label};}const {img,label}=photo||{};if(typeof img!=='string'||!img.startsWith('./assets/'))return false;
  const present=Object.keys(P).filter(n=>npcLocation(n,s)===s.place||Object.values(s.friendGatherings).some(g=>g.day===s.day&&g.host&&s.place==='house-'+g.host&&(g.host===n||g.guest===n)&&g.minute<=s.minute));
  const subjects=photo.mode==='selfie'?['Chloe']:photo.mode==='group'?['Chloe',...present.slice(0,4)]:[];
- if(photo.mode==='group'&&subjects.length<2)return false;
+ if(photo.mode==='group'&&subjects.length<2)return {ok:false,message:'現在這裡沒有朋友，先去拜訪朋友或約朋友出來再拍合照。'};
  const notes=['Golden hour on English Island.','A quiet moment worth remembering.','Captured on Chloe’s 手機.','Another lovely afternoon at Windsor.'];
  const entry={img,label:label||'English Island',day:s.day,time:clockText(s.minute),minute:s.minute,subjects,mode:photo.mode||'scene',note:notes[(s.phonePhotos.length)%notes.length]};
  s.phonePhotos=[...s.phonePhotos.slice(-79),entry];
@@ -835,13 +836,13 @@ const voiceButton=(n,t)=>n!=='Chloe'&&Object.hasOwn(P,n)&&String(t||'').trim()?'
 function memorySlot(person,context){return ['Hermione','Draco','Annabeth','Percy'].includes(person)?'<div data-npc-memory-person="'+e(person)+'" data-npc-memory-context="'+e(context)+'"></div>':'';}
 function renderPrivate(s,n){
  const history=s.privateThreads[n]||[],stats=relationshipStats(s,n);
- return (lifeOffer(s)?.n===n?renderLifeOffer(s):'')+memorySlot(n,'phone')+'<details class="ip-relationship"><summary>人物關係</summary><div class="island-social-stats">'+Object.entries(stats).map(([k,v])=>'<label style="display:block;margin:8px 0">'+e({familiarity:'熟悉程度',trust:'信任',rapport:'默契'}[k])+' · '+v+' / 100 <progress value="'+v+'" max="100" style="width:100%"></progress></label>').join('')+'</div><p class="small muted">初始數值是本作設定，不是從零攻略；不同互動會增加不同維度。</p></details><h3>訊息</h3>'+(history.length?history.map(h=>'<p class="small muted">Day '+h.day+' · '+clockText(h.minute)+'</p>'+h.lines.map(l=>'<div class="island-group-line">'+avatar(l.n)+'<div class="island-bubble '+(l.n==='Chloe'?'self':'')+'">'+e(l.t)+voiceButton(l.n,l.t)+translation(l.z,s.lang)+'</div></div>').join('')).join(''):'<p>妳可以先傳訊息，不必等對方找妳。</p>')+Object.entries(PRIVATE_TOPICS).map(([k,t])=>'<div class="island-option">'+b('data-island-action="private-reply" data-island-value="'+e(n)+'|'+k+'" '+(history.some(h=>h.day===s.day&&h.topic===k)?'disabled':''),t.t)+translation(t.z,s.lang,'選項中文')+'</div>').join('')+'<details class="mt-sm"><summary>主動邀約 · 自選地點與時間</summary><label>地點 <select id="islandInvitePlace" class="field">'+LOCS.filter(p=>['home','cafe','cinema','library','market','beach','house-'+n].includes(p.id)).map(p=>'<option value="'+e(p.id)+'">'+e(p.name)+'</option>').join('')+'</select></label><label>日期 <select id="islandInviteDay" class="field">'+Array.from({length:8},(_,i)=>'<option value="'+(s.day+i)+'">Day '+(s.day+i)+'</option>').join('')+'</select></label><label>時間 <input id="islandInviteTime" type="time" class="field" min="09:00" max="20:00" value="19:00"></label>'+b('data-island-action="personal-invite" data-island-value="'+e(n)+'"','傳送邀約','primary')+'<p class="small muted">目前為預編邀約情境；不可與已排定行程衝突。</p></details>';
+ return (lifeOffer(s)?.n===n?renderLifeOffer(s):'')+'<h3>訊息</h3>'+(history.length?history.map(h=>'<p class="small muted">Day '+h.day+' · '+clockText(h.minute)+'</p>'+h.lines.map(l=>'<div class="island-group-line">'+avatar(l.n)+'<div class="island-bubble '+(l.n==='Chloe'?'self':'')+'">'+e(l.t)+voiceButton(l.n,l.t)+translation(l.z,s.lang)+'</div></div>').join('')).join(''):'<p>妳可以先傳訊息，不必等對方找妳。</p>')+Object.entries(PRIVATE_TOPICS).map(([k,t])=>'<div class="island-option">'+b('data-island-action="private-reply" data-island-value="'+e(n)+'|'+k+'" '+(history.some(h=>h.day===s.day&&h.topic===k)?'disabled':''),t.t)+translation(t.z,s.lang,'選項中文')+'</div>').join('')+'<details class="mt-sm"><summary>主動邀約 · 自選地點與時間</summary><label>地點 <select id="islandInvitePlace" class="field">'+LOCS.filter(p=>['home','cafe','cinema','library','market','beach','house-'+n].includes(p.id)).map(p=>'<option value="'+e(p.id)+'">'+e(p.name)+'</option>').join('')+'</select></label><label>日期 <select id="islandInviteDay" class="field">'+Array.from({length:8},(_,i)=>'<option value="'+(s.day+i)+'">Day '+(s.day+i)+'</option>').join('')+'</select></label><label>時間 <input id="islandInviteTime" type="time" class="field" min="09:00" max="20:00" value="19:00"></label>'+b('data-island-action="personal-invite" data-island-value="'+e(n)+'"','傳送邀約','primary')+'<p class="small muted">目前為預編邀約情境；不可與已排定行程衝突。</p></details>'+memorySlot(n,'phone')+'<details class="ip-relationship"><summary>人物關係</summary><div class="island-social-stats">'+Object.entries(stats).map(([k,v])=>'<label style="display:block;margin:8px 0">'+e({familiarity:'熟悉程度',trust:'信任',rapport:'默契'}[k])+' · '+v+' / 100 <progress value="'+v+'" max="100" style="width:100%"></progress></label>').join('')+'</div><p class="small muted">初始數值是本作設定，不是從零攻略；不同互動會增加不同維度。</p></details>';
 }
 function renderContacts(s,ui){
  const key=String(ui.islandChat||'');const n=key.startsWith('contact:')?key.slice(8):'';
  if(Object.hasOwn(P,n)){
  const p=P[n],messages=deliveredMessages(s).filter(([id,v])=>EVENTS.some(ev=>ev.id===v.id&&ev.n===n));
- return '<section class="card"><div class="row">'+b('data-island-chat="contacts"','← 聯絡人')+'</div><h2>'+e(s.phoneSocial.settings.nicknames[n]||p.zh)+' · '+e(n)+'</h2>'+npc(n,s)+'<p>目前位置：'+e(LOCS.find(x=>x.id===npcLocation(n,s))?.name||'私人時間／休息')+'</p><h3>常去的地點（實際作息依日期和邀約調整）</h3><p>'+p.schedule.map(x=>e(LOCS.find(l=>l.id===x)?.name||x)).join(' · ')+'</p><h3>私訊紀錄</h3>'+(messages.length?messages.map(([id,v])=>b('data-island-chat="'+e(id)+'"','Day '+v.day+' · '+clockText(v.minute)+' · '+EVENTS.find(ev=>ev.id===v.id).t)).join('') :'<p>目前沒有收到這位朋友的訊息；可在島上碰面。</p>')+renderPrivate(s,n)+'</section>';
+ return '<section class="card"><div class="row">'+b('data-island-chat="contacts"','← 聯絡人')+'</div><h2>'+e(s.phoneSocial.settings.nicknames[n]||p.zh)+' · '+e(n)+'</h2>'+renderPrivate(s,n)+(messages.length?'<h3>對方傳來的訊息</h3>'+messages.map(([id,v])=>b('data-island-chat="'+e(id)+'"','Day '+v.day+' · '+clockText(v.minute)+' · '+EVENTS.find(ev=>ev.id===v.id).t)).join(''):'')+'<details><summary>朋友資料</summary>'+npc(n,s)+'<p>目前位置：'+e(LOCS.find(x=>x.id===npcLocation(n,s))?.name||'私人時間／休息')+'</p><p>常去的地點（依日期和邀約調整）：'+p.schedule.map(x=>e(LOCS.find(l=>l.id===x)?.name||x)).join(' · ')+'</p></details></section>';
  }
  return '<section class="card"><h2>聯絡人 · '+Object.keys(P).length+' 位</h2><div class="island-people">'+Object.keys(P).map(n=>'<button type="button" class="island-message" data-island-chat="contact:'+e(n)+'">'+avatar(n)+'<span><strong>'+e(s.phoneSocial.settings.nicknames[n]||P[n].zh)+' · '+e(n)+'</strong><small>'+e(RELATION_BASE[n])+'</small></span></button>').join('')+'</div></section>';
 }
