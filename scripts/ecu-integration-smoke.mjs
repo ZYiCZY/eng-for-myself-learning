@@ -166,9 +166,17 @@ try{
  const floor=async n=>{const b=page.locator('[data-astral-floor="'+n+'"]');await page.locator('[data-floor-books]').first().waitFor({state:'attached'});if(await b.getAttribute('aria-pressed')!=='true')await b.click();return page.locator('[data-astral-floor-panel="'+n+'"]');};
  let panel=await floor(2);
  await panel.locator('.library-floor-book').filter({hasText:'Shelf Alpha'}).waitFor();
- assert.equal(await panel.locator('.library-floor-book').filter({hasText:'Shelf Beta'}).count(),0);
+ // Private files sit on the 2F shelf; B1 imports in place and links to backups.
+ assert.equal(await panel.locator('.library-floor-book').filter({hasText:'Shelf Beta'}).count(),1);
  panel=await floor(3);
- await panel.locator('.library-floor-book').filter({hasText:'Shelf Beta'}).waitFor();
+ assert.equal(await panel.locator('.library-floor-book,[data-floor-books]').count(),0);
+ await page.locator('#novelFileInput:enabled').setInputFiles({name:'basement.txt',mimeType:'text/plain',buffer:Buffer.from('Chapter 1\n\nA short private text imported from the basement room.')});
+ await panel.getByText('新增 1 本 · 重複 0 本 · 失敗 0 項',{exact:true}).waitFor();
+ assert.equal(await page.locator('[data-astral-floor="3"]').getAttribute('aria-pressed'),'true','Import stays on B1');
+ const [saved]=await Promise.all([page.waitForEvent('download'),panel.locator('[data-act="exportFull"]').click()]);
+ assert.match(saved.suggestedFilename(),/^ecu-device-backup-/);
+ await panel.locator('[data-entry="data"]').click();await page.locator('#cloudBackupRoot').waitFor();
+ await goto('reading');panel=await floor(2);await panel.locator('.library-floor-book').filter({hasText:'basement'}).waitFor();
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
  for(let i=0;i<2;i++){
   panel=await floor(1);

@@ -2,9 +2,9 @@
 import {listBooksStrict} from './novels.js?v=20261215-audio1';
 import {studioLog} from './studios.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {shelfRows} from './library-shelf.js?v=20261222-lib1';
-import {LIBRARY_CATEGORIES} from './library-categories.js?v=20261222-lib1';
-const PANEL={'3F':'[data-astral-floor-panel="1"]','2F':'[data-astral-floor-panel="2"]','B1':'[data-astral-floor-panel="3"]','1F':'#astralFloorLobby'};
+import {shelfRows} from './library-shelf.js?v=20261223-b1';
+import {LIBRARY_CATEGORIES} from './library-categories.js?v=20261223-b1';
+const PANEL={'3F':'[data-astral-floor-panel="1"]','2F':'[data-astral-floor-panel="2"]','1F':'#astralFloorLobby'};
 const LIMIT=6;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 export async function mountLibraryFloors(sampleId=''){
@@ -19,7 +19,7 @@ export async function mountLibraryFloors(sampleId=''){
   const box=el('section',null,'card library-floor-books');box.dataset.floorBooks=floor;
   for(const c of LIBRARY_CATEGORIES.filter(x=>x.floor===floor)){
    const {rows}=shelfRows(books,log,{category:c.id});
-   if(!rows.length&&c.id==='uncategorized')continue;
+   if(!rows.length&&['personal','uncategorized'].includes(c.id))continue;
    const head=el('div',null,'row between');head.append(el('h3','我的'+c.label+'（'+rows.length+'）'));
    if(rows.length){const all=el('button','全部與分類管理 →','btn sm');all.type='button';all.dataset.shelfCategory=c.id;head.append(all);}
    box.append(head);
