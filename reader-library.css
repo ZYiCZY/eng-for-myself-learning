@@ -123,3 +123,5 @@ body.reader-active .main-content{padding-top:10px}
 .open-library-row{padding:6px 0}.open-library-row small{display:block}
 .open-library-title{background:none;border:0;padding:6px 0;font:inherit;color:inherit;text-align:left;text-decoration:underline;cursor:pointer;overflow-wrap:anywhere}
 .reader-source{overflow-wrap:anywhere}
+.reader-link{color:var(--accent,#2f6f8f);text-decoration:none;padding:0 .15em;font-size:.8em}
+.reader-link::after{content:'↗'}

@@ -55,8 +55,8 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261223-f1';
-import {packBooks,articlePack,planPack} from './library-pack.js?v=20261222-open1';
+} from './extra-views.js?v=20261223-news1';
+import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-news1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261222-lib1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261222-lib1';
 import {
@@ -369,7 +369,7 @@ function hydratePhonePhotos(){
 // must never mount into a later page or duplicate an interactive panel.
 const deferredModules=new Map();
 const deferredLoaders={
- knowledge:()=>import('./knowledge.js?v=20261223-f1'),
+ knowledge:()=>import('./knowledge.js?v=20261223-news1'),
  floors:()=>import('./astral-floors.js?v=20261223-f1'),
  openLibrary:()=>import('./open-library.js?v=20261223-f1'),
  libraryFloors:()=>import('./library-floors.js?v=20261222-lib1'),
