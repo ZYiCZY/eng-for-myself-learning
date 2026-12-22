@@ -37,7 +37,7 @@ async function session(time){
  await page.clock.install({time:new Date(time)});
  const phone=page.locator('.iphone16-screen'),view=phone.locator('.iphone16-viewport');
  const t={page,phone,view,errors,
-  async load(){await page.goto(base+'#/home',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
+  async load(){await page.goto(base+'#/home',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true,null,{timeout:30000});
    await page.evaluate(()=>{const b=document.createElement('button');b.dataset.islandMode='phone';document.body.append(b);b.click();b.remove();});await phone.waitFor();},
   async home(){await phone.locator('.iphone16-homebar').evaluate(b=>b.click());await phone.locator('.ip-homescreen').waitFor();},
   async open(label){if(!await phone.count())await t.load();await t.home();await phone.locator('.ip-app-tile[aria-label="'+label+'"]').click();},
