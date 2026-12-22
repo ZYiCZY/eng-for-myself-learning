@@ -1846,7 +1846,12 @@ function paperPageTurn(reader,direction){
   const article=reader.querySelector('#novelReaderText.paper-paginated');
   if(!article)return false;
   const width=article.clientWidth;
-  if(width)article.scrollLeft=Math.max(0,Math.min(article.scrollWidth-width,article.scrollLeft+direction*width));
+  if(width){
+    const max=Math.max(0,article.scrollWidth-width);
+    if(direction>0&&article.scrollLeft>=max-2){reader.querySelector('.reader-page-end [data-act="novelNextCh"]:not(:disabled)')?.click();return true;}
+    if(direction<0&&article.scrollLeft<=2){reader.querySelector('.reader-page-end [data-act="novelPrevCh"]:not(:disabled)')?.click();return true;}
+    article.scrollLeft=Math.max(0,Math.min(max,article.scrollLeft+direction*width));
+  }
   return true;
 }
 function mountPaperPagination(reader){
@@ -1871,7 +1876,7 @@ function mountPaperPagination(reader){
   };
   const update=()=>{
     const w=article.clientWidth;if(!w||!prefs.paged){status.textContent='';return;}
-    status.textContent='第 '+(Math.round(article.scrollLeft/w)+1)+' / '+Math.max(1,Math.ceil(article.scrollWidth/w))+' 頁';
+    status.textContent='第 '+(Math.round(article.scrollLeft/w)+1)+' / '+Math.max(1,Math.max(1,Math.ceil((article.scrollWidth-1)/w)))+' 頁';
     if(!restoring){anchor={...paperVisibleAnchor(article),fraction:article.scrollLeft/Math.max(1,article.scrollWidth-w)};write(positionKey,anchor);}
   };
   const restore=()=>{
@@ -1917,7 +1922,13 @@ function mountPaperPagination(reader){
   seek.addEventListener('input',()=>{const w=article.clientWidth;if(!w)return;article.scrollLeft=Math.min(article.scrollWidth-w,Math.round(Number(seek.value)/1000*(article.scrollWidth-w)/w)*w);});
   article.addEventListener('scroll',syncSeek,{passive:true});toggle.addEventListener('click',()=>requestAnimationFrame(syncSeek));
   const full=document.createElement('button');full.type='button';full.className='btn sm';full.textContent='沉浸全畫面';
-  full.addEventListener('click',()=>{const on=reader.classList.toggle('paper-full-view');full.textContent=on?'退出全畫面':'沉浸全畫面';full.setAttribute('aria-pressed',String(on));});
+  full.addEventListener('click',async()=>{
+    const on=reader.classList.toggle('paper-full-view');
+    full.textContent=on?'退出全畫面':'沉浸全畫面';full.setAttribute('aria-pressed',String(on));
+    if(on&&reader.requestFullscreen){try{await reader.requestFullscreen();}catch{/* iOS or denied: expanded in-page fallback */}}
+    else if(!on&&document.fullscreenElement===reader){try{await document.exitFullscreen();}catch{}}
+  });
+  reader.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){reader.classList.remove('paper-full-view');full.textContent='沉浸全畫面';full.setAttribute('aria-pressed','false');}});
   row.append(full,status,seek);reader.querySelector('.reader-top')?.append(row);requestAnimationFrame(syncSeek);
   article.addEventListener('scroll',update,{passive:true});
   if(typeof ResizeObserver==='function'){
