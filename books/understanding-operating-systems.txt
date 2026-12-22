@@ -1,0 +1,28 @@
+Understanding Operating Systems
+ECU University Press | B1–B2 | British English
+Original introductory study reading
+
+1. The manager inside your computer
+An operating system manages hardware resources and provides services to applications. When you open a browser and a music player, both need processor time, memory and access to devices. The operating system coordinates these requests.
+
+2. Processes and threads
+A process is an executing programme with resources such as an address space. Threads are execution paths within a process. Threads in the same process usually share its address space, but each has its own execution context. Sharing makes communication convenient, yet concurrent access to shared data can cause race conditions.
+
+3. Scheduling
+A scheduler chooses which runnable task receives processor time. First-come, first-served scheduling follows arrival order. Round-robin scheduling gives runnable tasks time slices. Shorter slices can improve responsiveness but increase switching overhead. No single policy is ideal for every workload.
+
+4. Virtual memory
+Virtual addresses are translated into physical addresses. Paging divides virtual memory into pages and physical memory into frames. A page fault occurs when an access requires operating-system intervention, for example when a valid page is not currently resident. Not every page fault requires disk access. Virtual memory helps isolate processes and manage limited physical memory.
+
+5. Deadlock
+Deadlock can occur when tasks wait indefinitely for resources held by one another. Four necessary conditions in the classic model are mutual exclusion, hold and wait, no pre-emption, and circular wait. Preventing one condition can prevent deadlock under that model. A consistent lock ordering is one practical technique.
+
+6. Files and persistence
+A file system organises persistent data and metadata. Applications request operations such as opening, reading and writing files. A successful write does not always mean data has reached durable storage; buffering and explicit synchronisation matter.
+
+Review
+Why do threads need synchronisation? What is the trade-off of a short time slice? How can consistent lock ordering prevent circular wait?
+Answers: shared mutable data can be accessed concurrently; responsiveness may improve at the cost of switching overhead; a common ordering prevents cycles in lock acquisition.
+
+Further reading: Operating Systems: Three Easy Pieces
+https://pages.cs.wisc.edu/~remzi/OSTEP/
