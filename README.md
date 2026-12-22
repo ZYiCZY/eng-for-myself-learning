@@ -229,3 +229,10 @@ python -m http.server 8765
 - Official visible floating YouTube player, external listening mode, local music up to 100 tracks, multi-source song link backup, radio/podcast and record selection controls. No extra paid services. Browser playback and latest deployment pending validation.
 
 - Paper 7 stability: token-level local anchors, paginated bookmark compatibility, leisure selection guard, chapter boundary navigation, native fullscreen where supported with in-page fallback, and experimental spread alignment. Prior CI: asset inventory, audio smoke and study/world integration passed; responsive workflow cancelled. Latest browser verification pending.
+
+### RC5.6.6-A1 · Shared library categories (2026-12-22)
+- 正式網站：https://zyiczy.github.io/eng-for-myself-learning/
+- 書架、星際圖書館各樓層與研究室／Threads 共用同一份分類紀錄（沿用既有 `book-meta`，不需遷移，隨裝置 JSON 備份）：1F 雜誌外刊、2F 文學小說、3F 專業教材與研究論文、B1 私人文件與未分類。書籍本身只存一份，閱讀進度與書籤不變。
+- 書架可依分類篩選、逐本修改、批次分類。未分類書籍依書名、檔名與開頭文字提供保守建議，按下採用才寫入；無法判斷時維持未分類。
+- 三樓三份 ECU 教材可直接加入書架並以共用閱讀器開啟，重複加入時接續原書。未更動 Paper 7 閱讀器程式。
+- 驗證：本機 Chromium 學習整合測試與 639 項 responsive 檢查通過。iPhone／iPad 實機、89 份 FUNDAY PDF 實際匯入仍待驗收。

@@ -106,3 +106,12 @@ body.reader-active .main-content{padding-top:10px}
 .reader-immersive:fullscreen .reader-bottom{bottom:0}
 .reader-immersive:fullscreen .paper-chrome-toggle{bottom:16px}
 @media(min-width:900px) and (orientation:landscape){.reader-immersive[data-paper-layout="spread"] #novelReaderText.paper-paginated{column-gap:0;column-rule:none}.reader-immersive[data-paper-layout="spread"] .reader-paragraph{padding-inline:14px!important}}
+
+/* Shared library categories: shelf filters and per-floor shelves */
+.shelf-categories{flex-wrap:wrap}
+.shelf-pick{display:flex;align-items:center;gap:8px;min-height:44px}
+.shelf-pick input{width:20px;height:20px}
+.library-floor-books{margin-top:14px}
+.library-floor-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin:8px 0 14px}
+.library-floor-book{display:flex;flex-direction:column;gap:4px;min-width:0;min-height:56px;padding:12px;text-align:left;font:inherit;color:var(--ink);background:var(--surface-alt);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:8px;cursor:pointer}
+.library-floor-book strong,.library-floor-book small{overflow-wrap:anywhere}

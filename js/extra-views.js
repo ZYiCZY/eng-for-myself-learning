@@ -1,7 +1,8 @@
 import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {shelfRows} from './library-shelf.js?v=20261218-rc5.6a';
+import {shelfRows} from './library-shelf.js?v=20261222-lib1';
+import {LIBRARY_CATEGORIES,categoryCounts,categoryLabel} from './library-categories.js?v=20261222-lib1';
 import {SAMPLE_BOOK} from './reading-support.js?v=20261215-audio1';
 import {creatureArt} from './creature-art.js?v=20261215-audio1';
 import {castConfig,portrait} from './academy-cast.js?v=20261215-audio1';
@@ -29,7 +30,7 @@ function tokenizeNovelParagraph(para) {
 export function renderNovels(store, uiState) {
   const allBooks = uiState.novelBooks || [];
   const books = allBooks.filter(b=>b.id!==SAMPLE_BOOK.id);
-  const shelf=uiState.shelfOptions||{},listing=shelfRows(books,studioLog(),shelf);
+  const shelf=uiState.shelfOptions||{},shelfLog=studioLog(),listing=shelfRows(books,shelfLog,shelf),counts=categoryCounts(books,shelfLog),picked=new Set(uiState.shelfPicked||[]);
   const options=(values,current)=>values.map(([v,t])=>'<option value="'+esc(v)+'" '+(current===v?'selected':'')+'>'+esc(t)+'</option>').join('');
   const activeBook = allBooks.find(b => b.id === uiState.activeBookId) || null;
   const displayTitle=b=>bookIdentity(b).title;
@@ -112,11 +113,14 @@ export function renderNovels(store, uiState) {
       <div class="stack mt-sm">
         <label for="shelfQuery">搜尋書名、作者或檔名</label><div class="row"><input id="shelfQuery" class="field" type="search" maxlength="150" style="flex:1;min-width:0" value="${esc(shelf.query||'')}" placeholder="Search your library"><button class="btn" data-shelf-apply>搜尋</button><button class="btn" data-shelf-clear>清除篩選</button></div>
         <div class="row"><label>格式 <select class="field" id="shelfFormat">${options([['all','全部'],['epub','EPUB'],['pdf','PDF'],['txt','TXT']],shelf.format||'all')}</select></label><label>狀態 <select class="field" id="shelfStatus">${options([['all','全部'],['unread','未讀'],['reading','閱讀中'],['finished','已讀完'],['favourites','我的最愛']],shelf.status||'all')}</select></label><label>排序 <select class="field" id="shelfSort">${options([['recent','最近閱讀／匯入'],['title','書名'],['progress','完成進度']],shelf.sort||'recent')}</select></label></div>
+        <div class="row shelf-categories" role="group" aria-label="藏書分類">${[{id:'all',label:'全部'},...LIBRARY_CATEGORIES].map(c=>`<button type="button" class="btn sm ${(shelf.category||'all')===c.id?'primary':''}" data-shelf-category="${c.id}" aria-pressed="${(shelf.category||'all')===c.id}">${esc(c.label)} ${c.id==='all'?books.length:counts[c.id]}</button>`).join('')}</div>
+        <div class="row"><button type="button" class="btn sm" data-shelf-batch aria-pressed="${!!uiState.shelfBatch}">${uiState.shelfBatch?'結束批次分類':'批次分類'}</button>${counts.suggested?`<button type="button" class="btn sm" data-shelf-accept>採用 ${counts.suggested} 本的建議分類</button>`:''}</div>
+        ${uiState.shelfBatch?`<div class="callout info mb-0"><div class="row"><button type="button" class="btn sm" data-shelf-pick-all>全選目前顯示的 ${listing.rows.length} 本</button><button type="button" class="btn sm" data-shelf-pick-none>取消全選</button><label>改為 <select class="field" id="shelfBatchCategory">${options(LIBRARY_CATEGORIES.map(c=>[c.id,c.label]),uiState.shelfBatchCategory||'fiction')}</select></label><button type="button" class="btn primary sm" data-shelf-batch-apply ${picked.size?'':'disabled'}>套用到 ${picked.size} 本</button></div></div>`:''}
         <p class="small muted" id="shelfCount">顯示 ${listing.rows.length} / ${listing.total} 本 · 最愛 ${listing.favourites} · 已讀完 ${listing.finished}</p>
       </div>`}
       ${!uiState.novelLibraryLoading&&!uiState.novelLibraryError&&listing.rows.length ? `
         <div class="grid-2 mt-sm">
-          ${listing.rows.map(({book:b,progress,state,favourite}) => `
+          ${listing.rows.map(({book:b,progress,state,favourite,category}) => `
             <div class="book-shelf-card illustrated-book">
               ${/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.coverData||'')?`<div class="book-jacket imported-cover"><img src="${esc(b.coverData)}" alt="${esc(displayTitle(b))}" loading="lazy"></div>`:`<div class="book-jacket" aria-hidden="true"><span class="book-jacket-mark">ECU LIBRARY</span><strong>${esc(displayTitle(b))}</strong><small>${esc(displayAuthor(b)||'PRIVATE COLLECTION')}</small><span class="book-jacket-ornament">✧</span></div>`}
               <div>
@@ -126,6 +130,8 @@ export function renderNovels(store, uiState) {
                 </div>
                 <h3 class="mt-sm">${esc(displayTitle(b))}</h3>
                 <p class="small muted mb-0">作者：${esc(displayAuthor(b))}</p><p class="small muted">全書位置約 ${progress.position}%</p><div class="reading-progress mt-sm"><span style="width:${progress.pct}%"></span></div><p class="small muted">已讀正文 ${progress.completed} / ${progress.total} 章</p>
+                <label class="small">分類 <select class="field" data-book-category="${esc(b.id)}">${options(LIBRARY_CATEGORIES.map(c=>[c.id,c.id==='uncategorized'&&category.suggested?'未分類（建議：'+categoryLabel(category.suggested)+'）':c.label]),category.saved||'uncategorized')}</select></label>
+                ${uiState.shelfBatch?`<label class="small shelf-pick"><input type="checkbox" data-shelf-pick="${esc(b.id)}" ${picked.has(b.id)?'checked':''}> 選取這本</label>`:''}
               </div>
               <div class="row between mt-md">
                 <button type="button" class="btn primary sm" data-open-book="${esc(b.id)}">${state==='unread'?'開始閱讀':'繼續閱讀'} →</button><button type="button" class="btn sm" data-shelf-favourite="${esc(b.id)}" aria-pressed="${favourite}">${favourite?'取消最愛':'加入最愛'}</button>

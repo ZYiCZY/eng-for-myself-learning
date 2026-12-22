@@ -147,6 +147,39 @@ try{
  assert.equal(await page.locator('.book-shelf-card').count(),1);
  assert(await page.locator('[data-shelf-favourite]').getAttribute('aria-pressed')==='true');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+ // Shared categories: single edit, batch edit, floors and textbooks all use the same book records.
+ await page.locator('[data-shelf-clear]').click();
+ const alpha=page.locator('.book-shelf-card').filter({hasText:'Shelf Alpha'});
+ await alpha.locator('[data-book-category]').selectOption('fiction');
+ await page.locator('[data-shelf-category="fiction"]').click();
+ assert.equal(await page.locator('.book-shelf-card').count(),1);
+ await page.locator('[data-shelf-category="uncategorized"]').click();
+ await page.locator('[data-shelf-batch]').click();
+ await page.locator('[data-shelf-pick-all]').click();
+ await page.locator('#shelfBatchCategory').selectOption('personal');
+ await page.locator('[data-shelf-batch-apply]').click();
+ await page.locator('[data-shelf-category="personal"]').click();
+ assert.equal(await page.locator('.book-shelf-card').filter({hasText:'Shelf Beta'}).count(),1);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+ await goto('reading');
+ const floor=async n=>{const b=page.locator('[data-astral-floor="'+n+'"]');await page.locator('[data-floor-books]').first().waitFor({state:'attached'});if(await b.getAttribute('aria-pressed')!=='true')await b.click();return page.locator('[data-astral-floor-panel="'+n+'"]');};
+ let panel=await floor(2);
+ await panel.locator('.library-floor-book').filter({hasText:'Shelf Alpha'}).waitFor();
+ assert.equal(await panel.locator('.library-floor-book').filter({hasText:'Shelf Beta'}).count(),0);
+ panel=await floor(3);
+ await panel.locator('.library-floor-book').filter({hasText:'Shelf Beta'}).waitFor();
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+ for(let i=0;i<2;i++){
+  panel=await floor(1);
+  await panel.locator('[data-library-textbook="inside-computer-networks"]').click();
+  await page.locator('#novelReaderText').waitFor();
+  assert((await page.locator('.reader-book-name').textContent()).includes('Inside Computer Networks'));
+  await goto('reading');
+ }
+ panel=await floor(1);
+ assert.equal(await panel.locator('.library-floor-book').filter({hasText:'Inside Computer Networks'}).count(),1);
+ await panel.locator('[data-shelf-category="study"]').click();
+ await page.locator('.book-shelf-card').filter({hasText:'Inside Computer Networks'}).waitFor();
  assert.equal(errors.length,0,errors.join('; '));
  console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored','vocabulary and grammar answer lock, saved review and mobile overflow'],errors},null,2));
 }catch(e){
