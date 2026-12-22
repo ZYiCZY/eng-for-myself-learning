@@ -1,0 +1,497 @@
+{
+  "sources": {
+    "BBC World": {
+      "items": [
+        {
+          "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 06:54:51 GMT"
+        },
+        {
+          "title": "'They want to traumatise a generation': Iranians tell of escalating torture and executions",
+          "url": "https://www.bbc.co.uk/news/articles/c9vg2rj3erdmo?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 06:00:17 GMT"
+        },
+        {
+          "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
+          "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 18:35:49 GMT"
+        },
+        {
+          "title": "Large mosaic unearthed at school where Aristotle taught Alexander the Great",
+          "url": "https://www.bbc.co.uk/news/articles/c9j3356xl2rno?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 17:59:27 GMT"
+        },
+        {
+          "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
+          "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 22:44:35 GMT"
+        },
+        {
+          "title": "Two polar bears killed in Iceland after rare sighting in country",
+          "url": "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 18:58:37 GMT"
+        },
+        {
+          "title": "Greenland's PM says plan made in case he was seized by US",
+          "url": "https://www.bbc.co.uk/news/articles/c6reed4zxn88o?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 16:47:35 GMT"
+        },
+        {
+          "title": "Beirut port blast judge issues new arrest warrants for former senior officials",
+          "url": "https://www.bbc.co.uk/news/articles/cvlyy8xxzl5po?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 17:38:19 GMT"
+        },
+        {
+          "title": "US passes bill to ban prediction market bets on death and war",
+          "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 02:55:57 GMT"
+        },
+        {
+          "title": "Why Canada is asking citizens to keep cash on hand",
+          "url": "https://www.bbc.co.uk/news/articles/cm3eejk80n51o?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 23:02:47 GMT"
+        },
+        {
+          "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 22:46:57 GMT"
+        },
+        {
+          "title": "European investigators to help Serbia establish cause of deadly explosion",
+          "url": "https://www.bbc.co.uk/news/articles/cvrllr2w18n0o?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 13:08:30 GMT"
+        }
+      ],
+      "updated": "2026-12-22T08:34:27.526284+00:00",
+      "error": false
+    },
+    "BBC Technology": {
+      "items": [
+        {
+          "title": "US passes bill to ban prediction market bets on death and war",
+          "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 02:55:57 GMT"
+        },
+        {
+          "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 22:46:57 GMT"
+        },
+        {
+          "title": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
+          "url": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 20:46:23 GMT"
+        },
+        {
+          "title": "China vows measures against US laws to restrict AI chip exports",
+          "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 15:54:41 GMT"
+        },
+        {
+          "title": "I asked an AI bot to make my phone calls. Here's what happened",
+          "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
+          "date": "Sun, 20 Dec 2026 00:40:33 GMT"
+        },
+        {
+          "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+          "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+          "date": "Sat, 19 Dec 2026 23:05:29 GMT"
+        },
+        {
+          "title": "007 will return - James Bond game sequel revealed to be in the works",
+          "url": "https://www.bbc.co.uk/news/articles/cxlyllyzmj93o?at_medium=RSS&at_campaign=rss",
+          "date": "Fri, 18 Dec 2026 18:08:57 GMT"
+        },
+        {
+          "title": "We have never seen this many cyber-attacks. This is why they're happening",
+          "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
+          "date": "Fri, 18 Dec 2026 16:25:48 GMT"
+        },
+        {
+          "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_medium=RSS&at_campaign=rss",
+          "date": "Fri, 18 Dec 2026 15:20:54 GMT"
+        },
+        {
+          "title": "Anthropic unveils hundreds of potential biological AI discoveries",
+          "url": "https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss",
+          "date": "Fri, 18 Dec 2026 07:06:04 GMT"
+        },
+        {
+          "title": "Crypto thefts soar past $9bn to new high, researchers say",
+          "url": "https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&at_campaign=rss",
+          "date": "Fri, 18 Dec 2026 02:13:28 GMT"
+        },
+        {
+          "title": "Amazon versus Walmart – the race for faster delivery",
+          "url": "https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&at_campaign=rss",
+          "date": "Fri, 18 Dec 2026 00:02:50 GMT"
+        }
+      ],
+      "updated": "2026-12-22T08:34:27.597725+00:00",
+      "error": false
+    },
+    "The Guardian World": {
+      "items": [
+        {
+          "title": "Ethiopian refugees fleeing fighting told to leave school shelters in Kenya",
+          "url": "https://www.theguardian.com/world/2026/dec/22/ethiopian-refugees-told-to-leave-school-shelters-in-kenya-after-fleeing-fighting",
+          "date": "Tue, 22 Dec 2026 05:00:56 GMT"
+        },
+        {
+          "title": "King of Egyptian pop Mohamed Mounir dies aged 72",
+          "url": "https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies",
+          "date": "Mon, 21 Dec 2026 16:37:32 GMT"
+        },
+        {
+          "title": "Storm Diane batters Spain with 20-metre waves",
+          "url": "https://www.theguardian.com/environment/2026/dec/21/weather-storm-diane-spain-portugal-tanzania-floods",
+          "date": "Mon, 21 Dec 2026 09:28:17 GMT"
+        },
+        {
+          "title": "Kenya’s Ogiek people accuse scientists of ‘robbery’ over study on self-medicating elephants",
+          "url": "https://www.theguardian.com/environment/2026/dec/20/indigenous-ogiek-minority-kenya-selfmedicating-elephants-research",
+          "date": "Sun, 20 Dec 2026 06:00:59 GMT"
+        },
+        {
+          "title": "Equatorial Guinea could send man deported by US back to Eritrea, UN warns",
+          "url": "https://www.theguardian.com/us-news/2026/dec/18/equatorial-guinea-eritrea-us-deportation",
+          "date": "Fri, 18 Dec 2026 20:06:26 GMT"
+        },
+        {
+          "title": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis",
+          "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
+          "date": "Mon, 21 Dec 2026 16:32:03 GMT"
+        },
+        {
+          "title": "Escalating US threats against Cuba raise fears of surprise attack",
+          "url": "https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump",
+          "date": "Mon, 21 Dec 2026 10:00:31 GMT"
+        },
+        {
+          "title": "Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/new-york-trump-lawsuit-lake-ontario-america-rename-order",
+          "date": "Sun, 20 Dec 2026 23:07:02 GMT"
+        },
+        {
+          "title": "How did a doctor banned from practicing medicine in Canada get licensed in Florida?",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/canada-doctor-florida",
+          "date": "Sun, 20 Dec 2026 14:09:17 GMT"
+        },
+        {
+          "title": "At least 12 dead in Ecuador after catastrophic rains fuelled by El Niño",
+          "url": "https://www.theguardian.com/world/2026/dec/19/many-dead-ecuador-catastrophic-rains-el-nino",
+          "date": "Sat, 19 Dec 2026 18:33:08 GMT"
+        },
+        {
+          "title": "China confirms first Mers virus cases since 2015, including one death",
+          "url": "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
+          "date": "Mon, 21 Dec 2026 05:58:56 GMT"
+        },
+        {
+          "title": "US Senate passes export-control bill amid Nvidia concerns",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+          "date": "Mon, 21 Dec 2026 00:19:42 GMT"
+        }
+      ],
+      "updated": "2026-12-22T08:34:27.679412+00:00",
+      "error": false
+    },
+    "Quanta Magazine": {
+      "items": [
+        {
+          "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+          "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+          "date": "Mon, 21 Dec 2026 16:25:56 +0000"
+        },
+        {
+          "title": "Why Does Nature Rhyme?",
+          "url": "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
+          "date": "Fri, 18 Dec 2026 14:37:27 +0000"
+        },
+        {
+          "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+          "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
+          "date": "Wed, 16 Dec 2026 14:55:43 +0000"
+        },
+        {
+          "title": "A Protein-Folding Expert Would Like a Word With Mathematicians",
+          "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+          "date": "Mon, 14 Dec 2026 14:50:19 +0000"
+        },
+        {
+          "title": "The AI Avalanche Continues to Sweep Over Math",
+          "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+          "date": "Fri, 11 Dec 2026 16:15:03 +0000"
+        }
+      ],
+      "updated": "2026-12-22T08:34:27.783867+00:00",
+      "error": false
+    },
+    "BBC Business": {
+      "items": [
+        {
+          "title": "Government borrows less than expected in November",
+          "url": "https://www.bbc.co.uk/news/articles/ckg558lj0m70o?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 08:12:50 GMT"
+        },
+        {
+          "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 06:54:51 GMT"
+        },
+        {
+          "title": "US passes bill to ban prediction market bets on death and war",
+          "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 02:55:57 GMT"
+        },
+        {
+          "title": "'They could end up being your boss': The risks and rewards of workplace romances",
+          "url": "https://www.bbc.co.uk/news/articles/cqlymmdy7djko?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 00:01:13 GMT"
+        },
+        {
+          "title": "'I even got into his van': How I spotted the signs of a scam before handing over any cash",
+          "url": "https://www.bbc.co.uk/news/articles/c8n500k4694wo?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 07:28:17 GMT"
+        },
+        {
+          "title": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
+          "url": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 20:46:23 GMT"
+        },
+        {
+          "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 22:46:57 GMT"
+        },
+        {
+          "title": "Keep the labels and sell it straight away - how to make money from unwanted Christmas presents",
+          "url": "https://www.bbc.co.uk/news/articles/c35y19vlx8vpo?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 00:43:14 GMT"
+        },
+        {
+          "title": "'Dunesday' helps smash US box office record with $465m weekend",
+          "url": "https://www.bbc.co.uk/news/articles/cr3eejvq1z2jo?at_medium=RSS&at_campaign=rss",
+          "date": "Sun, 20 Dec 2026 20:05:13 GMT"
+        },
+        {
+          "title": "South East Water shareholders exploring possible sale",
+          "url": "https://www.bbc.co.uk/news/articles/c5j99l1rz8zmo?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 10:50:14 GMT"
+        },
+        {
+          "title": "Controversial park homes fee could be scrapped",
+          "url": "https://www.bbc.co.uk/news/articles/c6lymmylrm8mo?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 05:59:06 GMT"
+        },
+        {
+          "title": "I asked an AI bot to make my phone calls. Here's what happened",
+          "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
+          "date": "Sun, 20 Dec 2026 00:40:33 GMT"
+        }
+      ],
+      "updated": "2026-12-22T08:34:27.863272+00:00",
+      "error": false
+    },
+    "BBC Science": {
+      "items": [
+        {
+          "title": "Hundreds of thousands lose power in US as winter storm threatens Christmas travel",
+          "url": "https://www.bbc.co.uk/news/articles/cq6228l377mdo?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 03:36:05 GMT"
+        },
+        {
+          "title": "Seven of the biggest scientific discoveries this year - and an exclusive reveal",
+          "url": "https://www.bbc.co.uk/news/articles/cwlym70y08n7o?at_medium=RSS&at_campaign=rss",
+          "date": "Tue, 22 Dec 2026 01:03:42 GMT"
+        },
+        {
+          "title": "Hydropower project threatens one of India's richest biodiversity hotspots",
+          "url": "https://www.bbc.co.uk/news/articles/cqkgr84npymno?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 23:06:49 GMT"
+        },
+        {
+          "title": "SpaceX successfully catches booster after Starship rocket launch",
+          "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 22:13:31 GMT"
+        },
+        {
+          "title": "Winter storm threatens holiday travel in US",
+          "url": "https://www.bbc.co.uk/news/videos/ck244pj0lv3eo?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 18:03:26 GMT"
+        },
+        {
+          "title": "How to spot the peak of the Ursid meteor shower this week",
+          "url": "https://www.bbc.co.uk/weather/articles/c6742x7npkywo?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 15:00:51 GMT"
+        },
+        {
+          "title": "Five children among 19 dead after flash flood engulfs Ecuadorean coastal town",
+          "url": "https://www.bbc.co.uk/news/articles/c8y5542lpp35o?at_medium=RSS&at_campaign=rss",
+          "date": "Mon, 21 Dec 2026 12:47:35 GMT"
+        },
+        {
+          "title": "Storm to cause 'problems with Christmas travel' in the US",
+          "url": "https://www.bbc.co.uk/news/videos/c8zxx613qq41o?at_medium=RSS&at_campaign=rss",
+          "date": "Sun, 20 Dec 2026 18:20:30 GMT"
+        },
+        {
+          "title": "Discovering birdsong's secret language during my painful year",
+          "url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss",
+          "date": "Sun, 20 Dec 2026 00:17:49 GMT"
+        },
+        {
+          "title": "Wales' longest drought in 20 years comes to an end",
+          "url": "https://www.bbc.co.uk/news/articles/cqy7r7jmyjp3o?at_medium=RSS&at_campaign=rss",
+          "date": "Sat, 19 Dec 2026 19:17:14 GMT"
+        },
+        {
+          "title": "At least 21 killed by mudslide in Peruvian Andes",
+          "url": "https://www.bbc.co.uk/news/articles/cmz6qq8qlj59o?at_medium=RSS&at_campaign=rss",
+          "date": "Fri, 18 Dec 2026 17:01:26 GMT"
+        },
+        {
+          "title": "Eight people die as floods hit Tanzania's main city",
+          "url": "https://www.bbc.co.uk/news/articles/ck053336011zo?at_medium=RSS&at_campaign=rss",
+          "date": "Fri, 18 Dec 2026 12:34:50 GMT"
+        }
+      ],
+      "updated": "2026-12-22T08:34:27.927921+00:00",
+      "error": false
+    },
+    "The Guardian Science": {
+      "items": [
+        {
+          "title": "Scientists make recyclable plastic from carbon dioxide in double advance",
+          "url": "https://www.theguardian.com/science/2026/dec/21/japan-scientists-make-recyclable-plastic-from-carbon-dioxide",
+          "date": "Mon, 21 Dec 2026 13:00:36 GMT"
+        },
+        {
+          "title": "‘Disgraceful’: UK researchers condemn new residency rules as threat to science",
+          "url": "https://www.theguardian.com/science/2026/dec/21/uk-researchers-residency-rules-threat-science",
+          "date": "Mon, 21 Dec 2026 05:00:26 GMT"
+        },
+        {
+          "title": "What happened next: six people on their life-changing eclipse experiences – from marriage to giving birth",
+          "url": "https://www.theguardian.com/science/2026/dec/19/what-happened-next-six-people-on-their-life-changing-eclipse-experiences-from-marriage-to-giving-birth",
+          "date": "Sat, 19 Dec 2026 05:00:27 GMT"
+        },
+        {
+          "title": "‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve",
+          "url": "https://www.theguardian.com/science/2026/dec/19/cold-supermoon-christmas-eve",
+          "date": "Sat, 19 Dec 2026 09:00:32 GMT"
+        },
+        {
+          "title": "Woman experienced ‘hibernation-like’ state in winter for more than 30 years",
+          "url": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
+          "date": "Fri, 18 Dec 2026 06:00:04 GMT"
+        },
+        {
+          "title": "Natural look or a trick for treats? Canine scientists scrutinise ‘puppy-dog eyes’",
+          "url": "https://www.theguardian.com/science/2026/dec/18/dogs-study-investigates-puppy-dog-eyes",
+          "date": "Fri, 18 Dec 2026 13:10:16 GMT"
+        },
+        {
+          "title": "‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos",
+          "url": "https://www.theguardian.com/science/ng-interactive/2026/dec/17/billions-of-pixels-zoom-in-and-explore-nasas-astounding-new-images-of-the-cosmos",
+          "date": "Thu, 17 Dec 2026 08:55:55 GMT"
+        },
+        {
+          "title": "Darwin’s ‘tree of life’ sketch evolves into a garden at Cambridge college",
+          "url": "https://www.theguardian.com/science/2026/dec/21/darwin-tree-of-life-sketch-evolves-garden-cambridge-college",
+          "date": "Mon, 21 Dec 2026 11:00:34 GMT"
+        },
+        {
+          "title": "FDA approves clinical trial that will inject cancer patients with bleach: ‘This is insane’",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/fda-approves-clinical-trial-cancer-bleach",
+          "date": "Sun, 20 Dec 2026 13:10:23 GMT"
+        },
+        {
+          "title": "Scientists discover first new land mammal in the US for 88 years",
+          "url": "https://www.theguardian.com/environment/2026/dec/18/new-shrew-species-discovered",
+          "date": "Fri, 18 Dec 2026 22:38:28 GMT"
+        },
+        {
+          "title": "First-edition copy of Copernicus’s landmark 1543 book found 30 years after being stolen",
+          "url": "https://www.theguardian.com/books/2026/dec/18/copernicus-first-edition-book-found",
+          "date": "Fri, 18 Dec 2026 19:16:22 GMT"
+        },
+        {
+          "title": "The new TV ads about motor neurone disease are brutal. They need to be: take it from me, that’s the reality | Nick Varley",
+          "url": "https://www.theguardian.com/commentisfree/2026/dec/18/adverts-raising-awareness-motor-neurone-disease-brutal-reality",
+          "date": "Fri, 18 Dec 2026 12:00:08 GMT"
+        }
+      ],
+      "updated": "2026-12-22T08:34:27.959878+00:00",
+      "error": false
+    },
+    "The Guardian Business": {
+      "items": [
+        {
+          "title": "As AI upends cybersecurity, ‘bug bounty’ hunters navigate a rapidly changing industry",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters",
+          "date": "Sun, 20 Dec 2026 14:00:07 GMT"
+        },
+        {
+          "title": "US Senate passes export-control bill amid Nvidia concerns",
+          "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+          "date": "Mon, 21 Dec 2026 00:19:42 GMT"
+        },
+        {
+          "title": "Dunesday has landed: Avengers: Doomsday and Dune: Part Three break records at the box office",
+          "url": "https://www.theguardian.com/film/2026/dec/21/avengers-doomsday-dune-part-three-break-records-dunesday-box-office",
+          "date": "Mon, 21 Dec 2026 11:28:45 GMT"
+        },
+        {
+          "title": "US commerce secretary faces furious bipartisan grilling over Nvidia chips in China",
+          "url": "https://www.theguardian.com/us-news/2026/dec/17/howard-lutnick-senate-questioning-family-ties-nvidia",
+          "date": "Thu, 17 Dec 2026 19:15:50 GMT"
+        },
+        {
+          "title": "California passes historic ban on some artificial stone products amid lung disease crisis",
+          "url": "https://www.theguardian.com/us-news/2026/dec/17/california-ban-artificial-stone-countertops-silicosis",
+          "date": "Fri, 18 Dec 2026 01:28:32 GMT"
+        },
+        {
+          "title": "New York City passes law to regulate Amazon deliveries in win for Mamdani",
+          "url": "https://www.theguardian.com/us-news/2026/dec/17/nyc-amazon-delivery-bill-fees",
+          "date": "Thu, 17 Dec 2026 23:08:01 GMT"
+        },
+        {
+          "title": "TikTok hit with record €1.9bn EU fine over impact of ‘slot machine-like’ app",
+          "url": "https://www.theguardian.com/technology/2026/dec/17/tiktok-record-eu-fine-impact-app-social-media-european-commission",
+          "date": "Thu, 17 Dec 2026 13:16:11 GMT"
+        },
+        {
+          "title": "Fired Apple employees set up worker-owned ‘Genius Bar’ service",
+          "url": "https://www.theguardian.com/us-news/2026/dec/17/apple-rival-genius-bar",
+          "date": "Thu, 17 Dec 2026 12:00:38 GMT"
+        },
+        {
+          "title": "Voting firm Smartmatic asks judge to force Fox to share details on ouster of Maria Bartiromo",
+          "url": "https://www.theguardian.com/media/2026/dec/16/smartmatic-fox-news-maria-bartiromo-lawsuit",
+          "date": "Wed, 16 Dec 2026 20:59:39 GMT"
+        },
+        {
+          "title": "Lina Khan on the ‘cowardice and complicity’ of corporate America",
+          "url": "https://www.theguardian.com/us-news/2026/dec/18/lina-khan-blue-wave-consumer-protections",
+          "date": "Fri, 18 Dec 2026 11:00:05 GMT"
+        },
+        {
+          "title": "AI is supposed to replace millions of workers. I still can’t get my printer to work | Gene Marks",
+          "url": "https://www.theguardian.com/business/2026/dec/19/ai-workers-job-replacement",
+          "date": "Sat, 19 Dec 2026 12:00:38 GMT"
+        },
+        {
+          "title": "‘My children lost coverage too’: Trump’s Medicaid cuts leave healthcare workers reeling",
+          "url": "https://www.theguardian.com/us-news/2026/dec/16/medicaid-cuts-healthcare-workers",
+          "date": "Wed, 16 Dec 2026 12:00:37 GMT"
+        }
+      ],
+      "updated": "2026-12-22T08:34:28.022170+00:00",
+      "error": false
+    }
+  }
+}
