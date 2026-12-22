@@ -221,3 +221,9 @@ python -m http.server 8765
 - Paper 7 preferences: local persistence for pagination, compact/wide/experimental landscape spread, serif/sans/monospace and three margin widths. Chapter-specific paragraph anchors support approximate restoration on remount and width changes. Exact intra-paragraph restoration and spread alignment remain unverified. No cloud upload.
 
 - Paper 7: optional leisure reading disables tap lookup and hides study tools without deleting records; chapter seek slider, expanded in-page viewport (not OS fullscreen), and height-change reflow added. Browser and device validation pending.
+
+### Astral Library · Open Knowledge & Entertainment (2026-12-22)
+- Official site: https://zyiczy.github.io/eng-for-myself-learning/
+- 1F public news entrance; 3F ECU Press full-text TXT shelf (networking, OS, data structures); 2F/B1 still share the private reader. FUNDAY PDFs remain private and require local import.
+- Eight RSS sources, first collection 89 entries; local bookmarks, read flags, notes and source filtering. Scheduled publication needs ongoing verification.
+- Official visible floating YouTube player, external listening mode, local music up to 100 tracks, multi-source song link backup, radio/podcast and record selection controls. No extra paid services. Browser playback and latest deployment pending validation.
