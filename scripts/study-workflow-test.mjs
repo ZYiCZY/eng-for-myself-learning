@@ -43,3 +43,44 @@ assert.equal(identicalBook(books,duplicate).id,'a');
 assert.equal(mergeBookImport(books[0],duplicate).shelfFavourite,true);
 assert.equal(mergeBookImport(books[0],duplicate).chapters[0].tocTitle,'New title');
 console.log('Private shelf filtering, explicit completion, favourites and duplicate preservation: PASS');
+
+const {suggestCategory,bookCategory,categoryCounts,saveCategories}=await import('../js/library-categories.js');
+const page=text=>[{title:'Page 1',text}];
+assert.equal(suggestCategory({title:'Pride_and_Prejudice_Part_1',format:'pdf',chapters:page('It is a truth.')}),'fiction');
+assert.equal(suggestCategory({title:'The Giver',format:'epub',chapters:page('Jonas.')}),'fiction');
+assert.equal(suggestCategory({title:'Reading Weekly Issue 42',format:'pdf',chapters:page('Hello.')}),'press');
+assert.equal(suggestCategory({title:'Untitled',format:'pdf',chapters:page('Abstract. We study. Keywords: sleep, memory.')}),'academic');
+assert.equal(suggestCategory({title:'Principles of Economics',format:'pdf',chapters:page('Chapter 1.')}),'study');
+assert.equal(suggestCategory({title:'scan 0012',format:'pdf',chapters:page('Some text about an abstract idea.')}),'');
+const mem=(()=>{const m=new Map();return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v))};})();
+mem.setItem('ecu_studio_v1',JSON.stringify({'book-meta:a':{kind:'book-meta',category:'academic',extra:1},'resume:a:0':{paragraph:3}}));
+assert.equal(saveCategories({a:'fiction',b:'study',c:'nonsense'},mem),2);
+const catLog=JSON.parse(mem.getItem('ecu_studio_v1'));
+assert.equal(catLog['book-meta:a'].category,'fiction');assert.equal(catLog['book-meta:a'].extra,1);
+assert.deepEqual(catLog['resume:a:0'],{paragraph:3});assert.equal(catLog['book-meta:c'],undefined);
+assert.equal(bookCategory(books[0],catLog).effective,'fiction');
+assert.deepEqual(shelfRows(books,catLog,{category:'study'}).rows.map(r=>r.book.id),['b']);
+assert.deepEqual([categoryCounts(books,{}).fiction,categoryCounts(books,{}).suggested],[2,2]);
+mem.setItem('ecu_studio_v1','[]');assert.throws(()=>saveCategories({a:'study'},mem));
+console.log('Shared library categories: conservative suggestions, atomic batch save and floor filtering: PASS');
+
+const {packBooks,articlePack,planPack}=await import('../js/library-pack.js');
+const {readFileSync}=await import('node:fs');
+const pack={format:'ecu-library-pack',version:1,books:[{id:'my-book',title:'My Book',author:'A',category:'study',sourceUrl:'https://example.org/b',licence:'CC BY 4.0',licenceUrl:'javascript:alert(1)',chapters:[{title:'Copyright and source',text:'x'},{title:'One',text:'First.\n\nSecond.'}]}]};
+const [entry]=packBooks(pack);
+assert.equal(entry.book.format,'txt');assert.equal(entry.book.currentChapter,1);assert.equal(entry.book.sourceUrl,'https://example.org/b');assert.equal(entry.book.licenceUrl,undefined);
+assert.throws(()=>packBooks({format:'other'}));assert.throws(()=>packBooks({...pack,books:[pack.books[0],pack.books[0]]}));assert.throws(()=>packBooks({...pack,books:[{...pack.books[0],chapters:[]}]}));
+const owned={...entry.book,currentChapter:0,bookmarks:{1:1}},plan=planPack([owned],[entry],identicalBook);
+assert.equal(plan.added.length,0);assert.equal(plan.duplicates[0],owned);
+const openIndex=JSON.parse(readFileSync('books/open/index.json','utf8')).books;assert(openIndex.length>=10);
+for(const b of openIndex){
+ const raw=JSON.parse(readFileSync('books/open/'+b.slug+'.json','utf8')),[e]=packBooks(raw);
+ assert.equal(e.category,'study');assert.match(e.book.sourceUrl,/^https:\/\/openstax\.org\/details\/books\//);assert.match(e.book.licenceUrl,/^https:\/\/creativecommons\.org\/licenses\//);
+ assert.equal(e.book.chapters.length,b.sections+1);assert(e.book.chapters.length>40,b.slug);
+ assert(!/<\/?(?:para|term|link|m:)|\uE000/.test(raw.books[0].chapters.map(c=>c.text).join(' ')),b.slug+' leaked markup');
+}
+const daily=JSON.parse(readFileSync('data/open-articles.json','utf8')).sources;
+for(const [name,s] of Object.entries(daily)){assert(s.licence&&s.licenceUrl,name);for(const i of s.items){assert(i.text.length>500&&i.url.startsWith('https://'));packBooks(articlePack(name,s,i));}}
+const headlines=JSON.parse(readFileSync('data/open-news.json','utf8')).sources;
+assert(new Set(Object.values(headlines).map(s=>s.topic)).size>=8);assert(Object.values(headlines).every(s=>s.items.every(i=>!i.text)));
+console.log('Library packs, open textbook licences and sources, licensed articles, varied headline topics: PASS');

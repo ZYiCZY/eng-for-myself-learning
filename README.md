@@ -229,3 +229,17 @@ python -m http.server 8765
 - Official visible floating YouTube player, external listening mode, local music up to 100 tracks, multi-source song link backup, radio/podcast and record selection controls. No extra paid services. Browser playback and latest deployment pending validation.
 
 - Paper 7 stability: token-level local anchors, paginated bookmark compatibility, leisure selection guard, chapter boundary navigation, native fullscreen where supported with in-page fallback, and experimental spread alignment. Prior CI: asset inventory, audio smoke and study/world integration passed; responsive workflow cancelled. Latest browser verification pending.
+
+### RC5.6.6-A2/A3/B1：書籍包、開放教科書、多元外刊
+
+- **開放教科書站內全文**：`books/open/` 收錄 10 本 OpenStax 教科書（心理、社會、人類學、哲學、世界史兩冊、天文、商業倫理、行銷、資訊管理），由 `scripts/build-open-books.py` 從 OpenStax 官方 GitHub 原始檔轉換。授權為 CC BY-NC-SA 4.0，閱讀頁固定顯示官方網址與授權。僅文字：圖、表、習題、參考文獻未收錄。
+- **每日外刊**：`data/open-news.json` 為 32 個來源、9 個主題的標題與連結；`data/open-articles.json` 只收授權允許自動轉載的全文，並附出處與授權。BBC、Guardian、The Conversation、ProPublica 等不收全文。
+- **Open Knowledge 頁面改版**：新聞、站內全文、教材、收藏四個分頁；主題標籤、分批顯示、行內筆記；沿用主站字型、配色與深色模式。原有已讀、收藏與筆記資料不變。
+- **ECU 書籍包（.json）**：書架可一次匯入多本並自動分類，重複匯入不會產生副本、不覆蓋進度。私人書籍包只在瀏覽器本機解析，不得提交到此儲存庫。
+
+### RC5.6.6-A1 · Shared library categories (2026-12-22)
+- 正式網站：https://zyiczy.github.io/eng-for-myself-learning/
+- 書架、星際圖書館各樓層與研究室／Threads 共用同一份分類紀錄（沿用既有 `book-meta`，不需遷移，隨裝置 JSON 備份）：1F 雜誌外刊、2F 文學小說、3F 專業教材與研究論文、B1 私人文件與未分類。書籍本身只存一份，閱讀進度與書籤不變。
+- 書架可依分類篩選、逐本修改、批次分類。未分類書籍依書名、檔名與開頭文字提供保守建議，按下採用才寫入；無法判斷時維持未分類。
+- 三樓三份 ECU 教材可直接加入書架並以共用閱讀器開啟，重複加入時接續原書。未更動 Paper 7 閱讀器程式。
+- 驗證：本機 Chromium 學習整合測試與 639 項 responsive 檢查通過。iPhone／iPad 實機、89 份 FUNDAY PDF 實際匯入仍待驗收。

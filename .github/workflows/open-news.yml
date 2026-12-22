@@ -21,7 +21,7 @@ jobs:
       - run: |
           git config user.name "ECU news bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/open-news.json
+          git add data/open-news.json data/open-articles.json
           git diff --cached --quiet && exit 0
           git commit -m "Refresh open news headlines"
           git pull --rebase

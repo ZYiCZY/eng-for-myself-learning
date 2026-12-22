@@ -1,497 +1,2083 @@
 {
-  "sources": {
-    "BBC World": {
-      "items": [
-        {
-          "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
-          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 06:54:51 GMT"
-        },
-        {
-          "title": "'They want to traumatise a generation': Iranians tell of escalating torture and executions",
-          "url": "https://www.bbc.co.uk/news/articles/c9vg2rj3erdmo?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 06:00:17 GMT"
-        },
-        {
-          "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
-          "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 18:35:49 GMT"
-        },
-        {
-          "title": "Large mosaic unearthed at school where Aristotle taught Alexander the Great",
-          "url": "https://www.bbc.co.uk/news/articles/c9j3356xl2rno?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 17:59:27 GMT"
-        },
-        {
-          "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
-          "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 22:44:35 GMT"
-        },
-        {
-          "title": "Two polar bears killed in Iceland after rare sighting in country",
-          "url": "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 18:58:37 GMT"
-        },
-        {
-          "title": "Greenland's PM says plan made in case he was seized by US",
-          "url": "https://www.bbc.co.uk/news/articles/c6reed4zxn88o?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 16:47:35 GMT"
-        },
-        {
-          "title": "Beirut port blast judge issues new arrest warrants for former senior officials",
-          "url": "https://www.bbc.co.uk/news/articles/cvlyy8xxzl5po?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 17:38:19 GMT"
-        },
-        {
-          "title": "US passes bill to ban prediction market bets on death and war",
-          "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 02:55:57 GMT"
-        },
-        {
-          "title": "Why Canada is asking citizens to keep cash on hand",
-          "url": "https://www.bbc.co.uk/news/articles/cm3eejk80n51o?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 23:02:47 GMT"
-        },
-        {
-          "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
-          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 22:46:57 GMT"
-        },
-        {
-          "title": "European investigators to help Serbia establish cause of deadly explosion",
-          "url": "https://www.bbc.co.uk/news/articles/cvrllr2w18n0o?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 13:08:30 GMT"
-        }
-      ],
-      "updated": "2026-12-22T08:34:27.526284+00:00",
-      "error": false
+ "sources": {
+  "BBC World": {
+   "topic": "國際時事",
+   "items": [
+    {
+     "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
+     "url": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 15:18:27 GMT"
     },
-    "BBC Technology": {
-      "items": [
-        {
-          "title": "US passes bill to ban prediction market bets on death and war",
-          "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 02:55:57 GMT"
-        },
-        {
-          "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
-          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 22:46:57 GMT"
-        },
-        {
-          "title": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
-          "url": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 20:46:23 GMT"
-        },
-        {
-          "title": "China vows measures against US laws to restrict AI chip exports",
-          "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 15:54:41 GMT"
-        },
-        {
-          "title": "I asked an AI bot to make my phone calls. Here's what happened",
-          "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
-          "date": "Sun, 20 Dec 2026 00:40:33 GMT"
-        },
-        {
-          "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
-          "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
-          "date": "Sat, 19 Dec 2026 23:05:29 GMT"
-        },
-        {
-          "title": "007 will return - James Bond game sequel revealed to be in the works",
-          "url": "https://www.bbc.co.uk/news/articles/cxlyllyzmj93o?at_medium=RSS&at_campaign=rss",
-          "date": "Fri, 18 Dec 2026 18:08:57 GMT"
-        },
-        {
-          "title": "We have never seen this many cyber-attacks. This is why they're happening",
-          "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
-          "date": "Fri, 18 Dec 2026 16:25:48 GMT"
-        },
-        {
-          "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
-          "url": "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_medium=RSS&at_campaign=rss",
-          "date": "Fri, 18 Dec 2026 15:20:54 GMT"
-        },
-        {
-          "title": "Anthropic unveils hundreds of potential biological AI discoveries",
-          "url": "https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss",
-          "date": "Fri, 18 Dec 2026 07:06:04 GMT"
-        },
-        {
-          "title": "Crypto thefts soar past $9bn to new high, researchers say",
-          "url": "https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&at_campaign=rss",
-          "date": "Fri, 18 Dec 2026 02:13:28 GMT"
-        },
-        {
-          "title": "Amazon versus Walmart – the race for faster delivery",
-          "url": "https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&at_campaign=rss",
-          "date": "Fri, 18 Dec 2026 00:02:50 GMT"
-        }
-      ],
-      "updated": "2026-12-22T08:34:27.597725+00:00",
-      "error": false
+    {
+     "title": "Six members of Maradona's medical team guilty of contributing to his death",
+     "url": "https://www.bbc.co.uk/news/articles/cq9vvpgzyl84o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 16:48:48 GMT"
     },
-    "The Guardian World": {
-      "items": [
-        {
-          "title": "Ethiopian refugees fleeing fighting told to leave school shelters in Kenya",
-          "url": "https://www.theguardian.com/world/2026/dec/22/ethiopian-refugees-told-to-leave-school-shelters-in-kenya-after-fleeing-fighting",
-          "date": "Tue, 22 Dec 2026 05:00:56 GMT"
-        },
-        {
-          "title": "King of Egyptian pop Mohamed Mounir dies aged 72",
-          "url": "https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies",
-          "date": "Mon, 21 Dec 2026 16:37:32 GMT"
-        },
-        {
-          "title": "Storm Diane batters Spain with 20-metre waves",
-          "url": "https://www.theguardian.com/environment/2026/dec/21/weather-storm-diane-spain-portugal-tanzania-floods",
-          "date": "Mon, 21 Dec 2026 09:28:17 GMT"
-        },
-        {
-          "title": "Kenya’s Ogiek people accuse scientists of ‘robbery’ over study on self-medicating elephants",
-          "url": "https://www.theguardian.com/environment/2026/dec/20/indigenous-ogiek-minority-kenya-selfmedicating-elephants-research",
-          "date": "Sun, 20 Dec 2026 06:00:59 GMT"
-        },
-        {
-          "title": "Equatorial Guinea could send man deported by US back to Eritrea, UN warns",
-          "url": "https://www.theguardian.com/us-news/2026/dec/18/equatorial-guinea-eritrea-us-deportation",
-          "date": "Fri, 18 Dec 2026 20:06:26 GMT"
-        },
-        {
-          "title": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis",
-          "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
-          "date": "Mon, 21 Dec 2026 16:32:03 GMT"
-        },
-        {
-          "title": "Escalating US threats against Cuba raise fears of surprise attack",
-          "url": "https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump",
-          "date": "Mon, 21 Dec 2026 10:00:31 GMT"
-        },
-        {
-          "title": "Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique",
-          "url": "https://www.theguardian.com/us-news/2026/dec/20/new-york-trump-lawsuit-lake-ontario-america-rename-order",
-          "date": "Sun, 20 Dec 2026 23:07:02 GMT"
-        },
-        {
-          "title": "How did a doctor banned from practicing medicine in Canada get licensed in Florida?",
-          "url": "https://www.theguardian.com/us-news/2026/dec/20/canada-doctor-florida",
-          "date": "Sun, 20 Dec 2026 14:09:17 GMT"
-        },
-        {
-          "title": "At least 12 dead in Ecuador after catastrophic rains fuelled by El Niño",
-          "url": "https://www.theguardian.com/world/2026/dec/19/many-dead-ecuador-catastrophic-rains-el-nino",
-          "date": "Sat, 19 Dec 2026 18:33:08 GMT"
-        },
-        {
-          "title": "China confirms first Mers virus cases since 2015, including one death",
-          "url": "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
-          "date": "Mon, 21 Dec 2026 05:58:56 GMT"
-        },
-        {
-          "title": "US Senate passes export-control bill amid Nvidia concerns",
-          "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
-          "date": "Mon, 21 Dec 2026 00:19:42 GMT"
-        }
-      ],
-      "updated": "2026-12-22T08:34:27.679412+00:00",
-      "error": false
+    {
+     "title": "Serbia blast death toll rises to 20 as Russia continues to deny involvement",
+     "url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 12:57:35 GMT"
     },
-    "Quanta Magazine": {
-      "items": [
-        {
-          "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
-          "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
-          "date": "Mon, 21 Dec 2026 16:25:56 +0000"
-        },
-        {
-          "title": "Why Does Nature Rhyme?",
-          "url": "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
-          "date": "Fri, 18 Dec 2026 14:37:27 +0000"
-        },
-        {
-          "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
-          "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
-          "date": "Wed, 16 Dec 2026 14:55:43 +0000"
-        },
-        {
-          "title": "A Protein-Folding Expert Would Like a Word With Mathematicians",
-          "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
-          "date": "Mon, 14 Dec 2026 14:50:19 +0000"
-        },
-        {
-          "title": "The AI Avalanche Continues to Sweep Over Math",
-          "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
-          "date": "Fri, 11 Dec 2026 16:15:03 +0000"
-        }
-      ],
-      "updated": "2026-12-22T08:34:27.783867+00:00",
-      "error": false
+    {
+     "title": "China and EU criticise US move to restrict AI chip exports",
+     "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 14:38:28 GMT"
     },
-    "BBC Business": {
-      "items": [
-        {
-          "title": "Government borrows less than expected in November",
-          "url": "https://www.bbc.co.uk/news/articles/ckg558lj0m70o?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 08:12:50 GMT"
-        },
-        {
-          "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
-          "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 06:54:51 GMT"
-        },
-        {
-          "title": "US passes bill to ban prediction market bets on death and war",
-          "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 02:55:57 GMT"
-        },
-        {
-          "title": "'They could end up being your boss': The risks and rewards of workplace romances",
-          "url": "https://www.bbc.co.uk/news/articles/cqlymmdy7djko?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 00:01:13 GMT"
-        },
-        {
-          "title": "'I even got into his van': How I spotted the signs of a scam before handing over any cash",
-          "url": "https://www.bbc.co.uk/news/articles/c8n500k4694wo?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 07:28:17 GMT"
-        },
-        {
-          "title": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
-          "url": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 20:46:23 GMT"
-        },
-        {
-          "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
-          "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 22:46:57 GMT"
-        },
-        {
-          "title": "Keep the labels and sell it straight away - how to make money from unwanted Christmas presents",
-          "url": "https://www.bbc.co.uk/news/articles/c35y19vlx8vpo?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 00:43:14 GMT"
-        },
-        {
-          "title": "'Dunesday' helps smash US box office record with $465m weekend",
-          "url": "https://www.bbc.co.uk/news/articles/cr3eejvq1z2jo?at_medium=RSS&at_campaign=rss",
-          "date": "Sun, 20 Dec 2026 20:05:13 GMT"
-        },
-        {
-          "title": "South East Water shareholders exploring possible sale",
-          "url": "https://www.bbc.co.uk/news/articles/c5j99l1rz8zmo?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 10:50:14 GMT"
-        },
-        {
-          "title": "Controversial park homes fee could be scrapped",
-          "url": "https://www.bbc.co.uk/news/articles/c6lymmylrm8mo?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 05:59:06 GMT"
-        },
-        {
-          "title": "I asked an AI bot to make my phone calls. Here's what happened",
-          "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
-          "date": "Sun, 20 Dec 2026 00:40:33 GMT"
-        }
-      ],
-      "updated": "2026-12-22T08:34:27.863272+00:00",
-      "error": false
+    {
+     "title": "New Israeli PM Eisenkot to meet Trump for first time, with Iran high on agenda",
+     "url": "https://www.bbc.co.uk/news/articles/cmn003y2p407o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 14:07:48 GMT"
     },
-    "BBC Science": {
-      "items": [
-        {
-          "title": "Hundreds of thousands lose power in US as winter storm threatens Christmas travel",
-          "url": "https://www.bbc.co.uk/news/articles/cq6228l377mdo?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 03:36:05 GMT"
-        },
-        {
-          "title": "Seven of the biggest scientific discoveries this year - and an exclusive reveal",
-          "url": "https://www.bbc.co.uk/news/articles/cwlym70y08n7o?at_medium=RSS&at_campaign=rss",
-          "date": "Tue, 22 Dec 2026 01:03:42 GMT"
-        },
-        {
-          "title": "Hydropower project threatens one of India's richest biodiversity hotspots",
-          "url": "https://www.bbc.co.uk/news/articles/cqkgr84npymno?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 23:06:49 GMT"
-        },
-        {
-          "title": "SpaceX successfully catches booster after Starship rocket launch",
-          "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 22:13:31 GMT"
-        },
-        {
-          "title": "Winter storm threatens holiday travel in US",
-          "url": "https://www.bbc.co.uk/news/videos/ck244pj0lv3eo?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 18:03:26 GMT"
-        },
-        {
-          "title": "How to spot the peak of the Ursid meteor shower this week",
-          "url": "https://www.bbc.co.uk/weather/articles/c6742x7npkywo?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 15:00:51 GMT"
-        },
-        {
-          "title": "Five children among 19 dead after flash flood engulfs Ecuadorean coastal town",
-          "url": "https://www.bbc.co.uk/news/articles/c8y5542lpp35o?at_medium=RSS&at_campaign=rss",
-          "date": "Mon, 21 Dec 2026 12:47:35 GMT"
-        },
-        {
-          "title": "Storm to cause 'problems with Christmas travel' in the US",
-          "url": "https://www.bbc.co.uk/news/videos/c8zxx613qq41o?at_medium=RSS&at_campaign=rss",
-          "date": "Sun, 20 Dec 2026 18:20:30 GMT"
-        },
-        {
-          "title": "Discovering birdsong's secret language during my painful year",
-          "url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss",
-          "date": "Sun, 20 Dec 2026 00:17:49 GMT"
-        },
-        {
-          "title": "Wales' longest drought in 20 years comes to an end",
-          "url": "https://www.bbc.co.uk/news/articles/cqy7r7jmyjp3o?at_medium=RSS&at_campaign=rss",
-          "date": "Sat, 19 Dec 2026 19:17:14 GMT"
-        },
-        {
-          "title": "At least 21 killed by mudslide in Peruvian Andes",
-          "url": "https://www.bbc.co.uk/news/articles/cmz6qq8qlj59o?at_medium=RSS&at_campaign=rss",
-          "date": "Fri, 18 Dec 2026 17:01:26 GMT"
-        },
-        {
-          "title": "Eight people die as floods hit Tanzania's main city",
-          "url": "https://www.bbc.co.uk/news/articles/ck053336011zo?at_medium=RSS&at_campaign=rss",
-          "date": "Fri, 18 Dec 2026 12:34:50 GMT"
-        }
-      ],
-      "updated": "2026-12-22T08:34:27.927921+00:00",
-      "error": false
+    {
+     "title": "Iran blames US for deadly drone strike in Iraq",
+     "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 12:47:13 GMT"
     },
-    "The Guardian Science": {
-      "items": [
-        {
-          "title": "Scientists make recyclable plastic from carbon dioxide in double advance",
-          "url": "https://www.theguardian.com/science/2026/dec/21/japan-scientists-make-recyclable-plastic-from-carbon-dioxide",
-          "date": "Mon, 21 Dec 2026 13:00:36 GMT"
-        },
-        {
-          "title": "‘Disgraceful’: UK researchers condemn new residency rules as threat to science",
-          "url": "https://www.theguardian.com/science/2026/dec/21/uk-researchers-residency-rules-threat-science",
-          "date": "Mon, 21 Dec 2026 05:00:26 GMT"
-        },
-        {
-          "title": "What happened next: six people on their life-changing eclipse experiences – from marriage to giving birth",
-          "url": "https://www.theguardian.com/science/2026/dec/19/what-happened-next-six-people-on-their-life-changing-eclipse-experiences-from-marriage-to-giving-birth",
-          "date": "Sat, 19 Dec 2026 05:00:27 GMT"
-        },
-        {
-          "title": "‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve",
-          "url": "https://www.theguardian.com/science/2026/dec/19/cold-supermoon-christmas-eve",
-          "date": "Sat, 19 Dec 2026 09:00:32 GMT"
-        },
-        {
-          "title": "Woman experienced ‘hibernation-like’ state in winter for more than 30 years",
-          "url": "https://www.theguardian.com/science/2026/dec/18/woman-hibernation-syndrome-winter",
-          "date": "Fri, 18 Dec 2026 06:00:04 GMT"
-        },
-        {
-          "title": "Natural look or a trick for treats? Canine scientists scrutinise ‘puppy-dog eyes’",
-          "url": "https://www.theguardian.com/science/2026/dec/18/dogs-study-investigates-puppy-dog-eyes",
-          "date": "Fri, 18 Dec 2026 13:10:16 GMT"
-        },
-        {
-          "title": "‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos",
-          "url": "https://www.theguardian.com/science/ng-interactive/2026/dec/17/billions-of-pixels-zoom-in-and-explore-nasas-astounding-new-images-of-the-cosmos",
-          "date": "Thu, 17 Dec 2026 08:55:55 GMT"
-        },
-        {
-          "title": "Darwin’s ‘tree of life’ sketch evolves into a garden at Cambridge college",
-          "url": "https://www.theguardian.com/science/2026/dec/21/darwin-tree-of-life-sketch-evolves-garden-cambridge-college",
-          "date": "Mon, 21 Dec 2026 11:00:34 GMT"
-        },
-        {
-          "title": "FDA approves clinical trial that will inject cancer patients with bleach: ‘This is insane’",
-          "url": "https://www.theguardian.com/us-news/2026/dec/20/fda-approves-clinical-trial-cancer-bleach",
-          "date": "Sun, 20 Dec 2026 13:10:23 GMT"
-        },
-        {
-          "title": "Scientists discover first new land mammal in the US for 88 years",
-          "url": "https://www.theguardian.com/environment/2026/dec/18/new-shrew-species-discovered",
-          "date": "Fri, 18 Dec 2026 22:38:28 GMT"
-        },
-        {
-          "title": "First-edition copy of Copernicus’s landmark 1543 book found 30 years after being stolen",
-          "url": "https://www.theguardian.com/books/2026/dec/18/copernicus-first-edition-book-found",
-          "date": "Fri, 18 Dec 2026 19:16:22 GMT"
-        },
-        {
-          "title": "The new TV ads about motor neurone disease are brutal. They need to be: take it from me, that’s the reality | Nick Varley",
-          "url": "https://www.theguardian.com/commentisfree/2026/dec/18/adverts-raising-awareness-motor-neurone-disease-brutal-reality",
-          "date": "Fri, 18 Dec 2026 12:00:08 GMT"
-        }
-      ],
-      "updated": "2026-12-22T08:34:27.959878+00:00",
-      "error": false
+    {
+     "title": "US Federal Trade Commission sues Roblox and its CEO for 'empty promises' over child safety claims",
+     "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 11:56:42 GMT"
     },
-    "The Guardian Business": {
-      "items": [
-        {
-          "title": "As AI upends cybersecurity, ‘bug bounty’ hunters navigate a rapidly changing industry",
-          "url": "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters",
-          "date": "Sun, 20 Dec 2026 14:00:07 GMT"
-        },
-        {
-          "title": "US Senate passes export-control bill amid Nvidia concerns",
-          "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
-          "date": "Mon, 21 Dec 2026 00:19:42 GMT"
-        },
-        {
-          "title": "Dunesday has landed: Avengers: Doomsday and Dune: Part Three break records at the box office",
-          "url": "https://www.theguardian.com/film/2026/dec/21/avengers-doomsday-dune-part-three-break-records-dunesday-box-office",
-          "date": "Mon, 21 Dec 2026 11:28:45 GMT"
-        },
-        {
-          "title": "US commerce secretary faces furious bipartisan grilling over Nvidia chips in China",
-          "url": "https://www.theguardian.com/us-news/2026/dec/17/howard-lutnick-senate-questioning-family-ties-nvidia",
-          "date": "Thu, 17 Dec 2026 19:15:50 GMT"
-        },
-        {
-          "title": "California passes historic ban on some artificial stone products amid lung disease crisis",
-          "url": "https://www.theguardian.com/us-news/2026/dec/17/california-ban-artificial-stone-countertops-silicosis",
-          "date": "Fri, 18 Dec 2026 01:28:32 GMT"
-        },
-        {
-          "title": "New York City passes law to regulate Amazon deliveries in win for Mamdani",
-          "url": "https://www.theguardian.com/us-news/2026/dec/17/nyc-amazon-delivery-bill-fees",
-          "date": "Thu, 17 Dec 2026 23:08:01 GMT"
-        },
-        {
-          "title": "TikTok hit with record €1.9bn EU fine over impact of ‘slot machine-like’ app",
-          "url": "https://www.theguardian.com/technology/2026/dec/17/tiktok-record-eu-fine-impact-app-social-media-european-commission",
-          "date": "Thu, 17 Dec 2026 13:16:11 GMT"
-        },
-        {
-          "title": "Fired Apple employees set up worker-owned ‘Genius Bar’ service",
-          "url": "https://www.theguardian.com/us-news/2026/dec/17/apple-rival-genius-bar",
-          "date": "Thu, 17 Dec 2026 12:00:38 GMT"
-        },
-        {
-          "title": "Voting firm Smartmatic asks judge to force Fox to share details on ouster of Maria Bartiromo",
-          "url": "https://www.theguardian.com/media/2026/dec/16/smartmatic-fox-news-maria-bartiromo-lawsuit",
-          "date": "Wed, 16 Dec 2026 20:59:39 GMT"
-        },
-        {
-          "title": "Lina Khan on the ‘cowardice and complicity’ of corporate America",
-          "url": "https://www.theguardian.com/us-news/2026/dec/18/lina-khan-blue-wave-consumer-protections",
-          "date": "Fri, 18 Dec 2026 11:00:05 GMT"
-        },
-        {
-          "title": "AI is supposed to replace millions of workers. I still can’t get my printer to work | Gene Marks",
-          "url": "https://www.theguardian.com/business/2026/dec/19/ai-workers-job-replacement",
-          "date": "Sat, 19 Dec 2026 12:00:38 GMT"
-        },
-        {
-          "title": "‘My children lost coverage too’: Trump’s Medicaid cuts leave healthcare workers reeling",
-          "url": "https://www.theguardian.com/us-news/2026/dec/16/medicaid-cuts-healthcare-workers",
-          "date": "Wed, 16 Dec 2026 12:00:37 GMT"
-        }
-      ],
-      "updated": "2026-12-22T08:34:28.022170+00:00",
-      "error": false
+    {
+     "title": "India bans foreigners from joining anti-government protests",
+     "url": "https://www.bbc.co.uk/news/articles/cm9ddyl099qpo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 07:46:08 GMT"
+    },
+    {
+     "title": "Democrats vow to block reported sale of American Red Cross HQ to Trump library foundation",
+     "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 16:34:13 GMT"
+    },
+    {
+     "title": "Nigeria shuts border crossings after influx of Arabs expelled from Niger",
+     "url": "https://www.bbc.co.uk/news/articles/cxvgg3pz8zl2o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 11:40:09 GMT"
+    },
+    {
+     "title": "Singapore jails man who punched passenger for reclining seat on flight",
+     "url": "https://www.bbc.co.uk/news/articles/cq5yy0rmyyddo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 09:11:43 GMT"
+    },
+    {
+     "title": "Beirut port blast judge issues new arrest warrants for former senior officials",
+     "url": "https://www.bbc.co.uk/news/articles/cvlyy8xxzl5po?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 17:38:19 GMT"
     }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian World": {
+   "topic": "國際時事",
+   "items": [
+    {
+     "title": "Ethiopian refugees fleeing fighting told to leave school shelters in Kenya",
+     "url": "https://www.theguardian.com/world/2026/dec/22/ethiopian-refugees-told-to-leave-school-shelters-in-kenya-after-fleeing-fighting",
+     "date": "Tue, 22 Dec 2026 05:00:56 GMT"
+    },
+    {
+     "title": "King of Egyptian pop Mohamed Mounir dies aged 72",
+     "url": "https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies",
+     "date": "Mon, 21 Dec 2026 16:37:32 GMT"
+    },
+    {
+     "title": "Storm Diane batters Spain with 20-metre waves",
+     "url": "https://www.theguardian.com/environment/2026/dec/21/weather-storm-diane-spain-portugal-tanzania-floods",
+     "date": "Mon, 21 Dec 2026 09:28:17 GMT"
+    },
+    {
+     "title": "Kenya’s Ogiek people accuse scientists of ‘robbery’ over study on self-medicating elephants",
+     "url": "https://www.theguardian.com/environment/2026/dec/20/indigenous-ogiek-minority-kenya-selfmedicating-elephants-research",
+     "date": "Sun, 20 Dec 2026 06:00:59 GMT"
+    },
+    {
+     "title": "Equatorial Guinea could send man deported by US back to Eritrea, UN warns",
+     "url": "https://www.theguardian.com/us-news/2026/dec/18/equatorial-guinea-eritrea-us-deportation",
+     "date": "Fri, 18 Dec 2026 20:06:26 GMT"
+    },
+    {
+     "title": "Six members of Diego Maradona’s medical team convicted over footballer’s death",
+     "url": "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death",
+     "date": "Tue, 22 Dec 2026 15:57:53 GMT"
+    },
+    {
+     "title": "Britain may veto Argentina joining trade deal over ‘economic warfare’ against Falklands",
+     "url": "https://www.theguardian.com/uk-news/2026/dec/22/britain-may-veto-argentina-joining-trade-deal-over-economic-warfare-against-falklands",
+     "date": "Tue, 22 Dec 2026 15:00:06 GMT"
+    },
+    {
+     "title": "Ex-US ambassador who was spy for Cuba agrees to be stripped of citizenship",
+     "url": "https://www.theguardian.com/us-news/2026/dec/22/victor-manuel-rocha-ambassador-cuba-spy-citizenship",
+     "date": "Tue, 22 Dec 2026 14:18:33 GMT"
+    },
+    {
+     "title": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis",
+     "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
+     "date": "Mon, 21 Dec 2026 16:32:03 GMT"
+    },
+    {
+     "title": "Escalating US threats against Cuba raise fears of surprise attack",
+     "url": "https://www.theguardian.com/world/2026/dec/21/us-cuba-threats-attack-trump",
+     "date": "Mon, 21 Dec 2026 10:00:31 GMT"
+    },
+    {
+     "title": "Burnham urged to act after jailed Hong Kong media tycoon reportedly taken to hospital",
+     "url": "https://www.theguardian.com/world/2026/dec/22/andy-burnham-urged-to-act-jimmy-lai-hong-kong-media-tycoon-hospital",
+     "date": "Tue, 22 Dec 2026 14:11:48 GMT"
+    },
+    {
+     "title": "Chinese spies thought to have targeted US news site reporting on national security",
+     "url": "https://www.theguardian.com/technology/2026/dec/22/chinese-spies-the-intercept-us-national-security-hewa-network",
+     "date": "Tue, 22 Dec 2026 13:13:07 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "NPR News": {
+   "topic": "國際時事",
+   "items": [
+    {
+     "title": "OpenAI agents wrote poetry and organized a 'wedding'",
+     "url": "https://www.npr.org/2026/12/22/nx-s1-6088829/openai-agents-own-goals-self-preservation-daughter-wedding",
+     "date": "Tue, 22 Dec 2026 11:12:09 -0500"
+    },
+    {
+     "title": "Red Cross says there is 'no mechanism' to sell its D.C. HQ to Trump's foundation",
+     "url": "https://www.npr.org/2026/12/22/nx-s1-6088752/red-cross-dc-hq-trump-library",
+     "date": "Tue, 22 Dec 2026 10:48:40 -0500"
+    },
+    {
+     "title": "As famine looms, the people of the world's youngest nation are losing hope",
+     "url": "https://www.npr.org/2026/12/22/g-s1-159952/famine-healthcare-south-sudan",
+     "date": "Tue, 22 Dec 2026 09:43:21 -0500"
+    },
+    {
+     "title": "Stalled rule at secretive export control office highlights U.S. AI chips dysfunction",
+     "url": "https://www.npr.org/2026/12/22/g-s1-160673/commerce-export-controls-stalled-rule",
+     "date": "Tue, 22 Dec 2026 08:30:00 -0500"
+    },
+    {
+     "title": "China warns of countermeasures if U.S. enacts Congress' AI export controls",
+     "url": "https://www.npr.org/2026/12/22/g-s1-160810/china-warns-of-countermeasures-if-u-s-enacts-congress-ai-export-controls",
+     "date": "Tue, 22 Dec 2026 08:19:50 -0500"
+    },
+    {
+     "title": "North Korean leader Kim calls for further expansion of nuclear forces in 2027",
+     "url": "https://www.npr.org/2026/12/22/g-s1-160808/north-korean-leader-kim-calls-for-further-expansion-of-nuclear-forces-in-2027",
+     "date": "Tue, 22 Dec 2026 08:13:23 -0500"
+    },
+    {
+     "title": "Australia says criminal groups, not state actors, are behind a wave of cyberattacks",
+     "url": "https://www.npr.org/2026/12/22/g-s1-160806/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks",
+     "date": "Tue, 22 Dec 2026 08:10:33 -0500"
+    },
+    {
+     "title": "Add bacteria to mosquito eggs to stop viruses. Release the bugs. Then what happens?",
+     "url": "https://www.npr.org/2026/12/22/nx-s1-6053167/dengue-mosquitoes-eggs-bacteria-wolbachia",
+     "date": "Tue, 22 Dec 2026 07:20:54 -0500"
+    },
+    {
+     "title": "119th Congress comes to a close. And, Trump aims to expand federal childcare program",
+     "url": "https://www.npr.org/2026/12/22/g-s1-160794/up-first-newsletter-119th-congress-trump-gadi-eisenkot-subsidies-stay-at-home-parents",
+     "date": "Tue, 22 Dec 2026 07:16:06 -0500"
+    },
+    {
+     "title": "How 'compute' went from a verb to the tech industry's favorite noun",
+     "url": "https://www.npr.org/2026/12/22/nx-s1-6078859/compute-meaning-ai",
+     "date": "Tue, 22 Dec 2026 06:00:00 -0500"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "BBC Culture & Arts": {
+   "topic": "文化藝術",
+   "items": [
+    {
+     "title": "Avengers: Doomsday post-credits scene added to all screenings after outcry",
+     "url": "https://www.bbc.co.uk/news/articles/cwy7780gjj2do?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 12:51:13 GMT"
+    },
+    {
+     "title": "Presenter Nick Ferrari thanks TV make-up artists who spotted skin cancer",
+     "url": "https://www.bbc.co.uk/news/articles/ck5yy3g28epgo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 14:47:42 GMT"
+    },
+    {
+     "title": "Actor 'giddy' at seeing himself in Adrian Mole",
+     "url": "https://www.bbc.co.uk/news/articles/crlyy52jqxydo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 12:42:37 GMT"
+    },
+    {
+     "title": "Banksy artwork covered by wooden box next to a portable toilet",
+     "url": "https://www.bbc.co.uk/news/articles/c64ggqk4122wo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 11:39:14 GMT"
+    },
+    {
+     "title": "Four Seasons singer Frankie Valli dies aged 92",
+     "url": "https://www.bbc.co.uk/news/articles/c3y00rpvzy8yo?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 13:26:08 GMT"
+    },
+    {
+     "title": "Tina Daheley named as new BBC Breakfast host",
+     "url": "https://www.bbc.co.uk/news/articles/cmy88x125nz7o?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 11:00:09 GMT"
+    },
+    {
+     "title": "Aliens and Terminator actor Lance Henriksen dies at 86",
+     "url": "https://www.bbc.co.uk/news/articles/cmr44019er32o?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 13:01:36 GMT"
+    },
+    {
+     "title": "One Piece, Naruto and Bleach creators reveal updates at Jump Festa 2027",
+     "url": "https://www.bbc.co.uk/news/articles/c6rrrlx4nxxko?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 12:15:31 GMT"
+    },
+    {
+     "title": "Watch: Tomasz Schafernaker says farewell to BBC Weather",
+     "url": "https://www.bbc.co.uk/news/videos/ckgeedqwndrro?at_medium=RSS&at_campaign=rss",
+     "date": "Sun, 20 Dec 2026 23:52:22 GMT"
+    },
+    {
+     "title": "TV stars inspired by girl, 10, for Christmas song",
+     "url": "https://www.bbc.co.uk/news/articles/c8lydyw65y0no?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 05:45:19 GMT"
+    },
+    {
+     "title": "Sir Jonathan Pryce says dementia diagnosis support should be more than just a leaflet",
+     "url": "https://www.bbc.co.uk/news/articles/crz6q5zy4v1go?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 06:31:12 GMT"
+    },
+    {
+     "title": "Chinese premiere of Dune: Part Three cancelled",
+     "url": "https://www.bbc.co.uk/news/articles/c6y80857zv9no?at_medium=RSS&at_campaign=rss",
+     "date": "Sun, 20 Dec 2026 03:56:01 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Culture": {
+   "topic": "文化藝術",
+   "items": [
+    {
+     "title": "James Cameron, Ben Stiller and more pay tribute to Lance Henriksen: ‘He always inspired me’",
+     "url": "https://www.theguardian.com/film/2026/dec/22/lance-henriksen-tributes-james-cameron-ben-stiller",
+     "date": "Tue, 22 Dec 2026 15:49:56 GMT"
+    },
+    {
+     "title": "First trailer for The Legend of Zelda movie released",
+     "url": "https://www.theguardian.com/games/2026/dec/22/first-trailer-for-the-legend-of-zelda-movie-released",
+     "date": "Tue, 22 Dec 2026 15:02:18 GMT"
+    },
+    {
+     "title": "Jumanji: Open World review – final time around the block for Dwayne Johnson’s rumble in the jungle",
+     "url": "https://www.theguardian.com/film/2026/dec/22/jumanji-open-world-review-dwayne-johnson-rumble-in-the-jungle",
+     "date": "Tue, 22 Dec 2026 14:00:06 GMT"
+    },
+    {
+     "title": "The 10 best jazz albums of 2026",
+     "url": "https://www.theguardian.com/music/2026/dec/22/the-10-best-jazz-albums-of-2026",
+     "date": "Tue, 22 Dec 2026 14:00:05 GMT"
+    },
+    {
+     "title": "Dune: Part Three: death, shapeshifting and a sandworm heist – discuss with spoilers",
+     "url": "https://www.theguardian.com/film/2026/dec/22/dune-part-three-death-discuss-with-spoilers",
+     "date": "Tue, 22 Dec 2026 12:46:11 GMT"
+    },
+    {
+     "title": "The 10 best Black Christmas movies of all time",
+     "url": "https://www.theguardian.com/culture/ng-interactive/2026/dec/22/the-10-best-black-christmas-movies-of-all-time",
+     "date": "Tue, 22 Dec 2026 12:00:05 GMT"
+    },
+    {
+     "title": "The 20 best video games of 2026",
+     "url": "https://www.theguardian.com/games/2026/dec/22/20-best-video-games-of-2026",
+     "date": "Tue, 22 Dec 2026 10:00:49 GMT"
+    },
+    {
+     "title": "Dune is a warning about the dangers of artificial intelligence. We must pay attention",
+     "url": "https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention",
+     "date": "Tue, 22 Dec 2026 07:00:57 GMT"
+    },
+    {
+     "title": "‘I taught Patrick Stewart the word bloodclaat!’ Riz Ahmed on his wickedly funny hit show",
+     "url": "https://www.theguardian.com/tv-and-radio/2026/dec/22/riz-ahmed-interview-bait-patrick-stewart",
+     "date": "Tue, 22 Dec 2026 06:00:57 GMT"
+    },
+    {
+     "title": "The 50 best TV shows of 2026: No 1 – Furious",
+     "url": "https://www.theguardian.com/tv-and-radio/2026/dec/21/the-50-best-tv-shows-of-2026-no-1-furious",
+     "date": "Mon, 21 Dec 2026 10:00:33 GMT"
+    },
+    {
+     "title": "Why would I deceive you? How the techlash took over screens in 2026",
+     "url": "https://www.theguardian.com/film/2026/dec/21/how-techlash-took-over-screens-2026",
+     "date": "Mon, 21 Dec 2026 12:46:00 GMT"
+    },
+    {
+     "title": "Dunesday has landed: Avengers: Doomsday and Dune: Part Three break records at the box office",
+     "url": "https://www.theguardian.com/film/2026/dec/21/avengers-doomsday-dune-part-three-break-records-dunesday-box-office",
+     "date": "Mon, 21 Dec 2026 11:28:45 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Books": {
+   "topic": "文化藝術",
+   "items": [
+    {
+     "title": "The Adventures of Natsuko by Yukio Mishima review – everything about the Japanese great’s early novel is a surprise",
+     "url": "https://www.theguardian.com/books/2026/dec/22/the-adventures-of-natsuko-by-yukio-mishima-review-everything-about-the-japanese-greats-early-novel-is-a-surprise",
+     "date": "Tue, 22 Dec 2026 07:00:58 GMT"
+    },
+    {
+     "title": "Puzzle book Murdoku is UK Christmas No 1 bestseller",
+     "url": "https://www.theguardian.com/books/2026/dec/22/puzzle-book-murdoku-is-uk-christmas-no-1-bestseller",
+     "date": "Tue, 22 Dec 2026 15:51:34 GMT"
+    },
+    {
+     "title": "Wilderness Songs by Justin Anderson review – a guide to the music of nature",
+     "url": "https://www.theguardian.com/books/2026/dec/22/wilderness-songs-by-justin-anderson-review-a-guide-to-the-music-of-nature",
+     "date": "Tue, 22 Dec 2026 09:00:02 GMT"
+    },
+    {
+     "title": "Impossible puzzles, love triangles and corpses in the library: Agatha Christie’s greatest mysteries … ranked!",
+     "url": "https://www.theguardian.com/culture/2026/dec/21/impossible-puzzles-love-triangles-and-corpses-in-the-library-agatha-christies-greatest-mysteries-ranked",
+     "date": "Mon, 21 Dec 2026 12:00:34 GMT"
+    },
+    {
+     "title": "The Absent Woman by Eve Sneider review – who was Janet Malcolm?",
+     "url": "https://www.theguardian.com/books/2026/dec/21/the-absent-woman-by-eve-sneider-review-who-was-janet-malcolm",
+     "date": "Mon, 21 Dec 2026 07:00:29 GMT"
+    },
+    {
+     "title": "Solace in Winter by Mary Lawson review – ‘the Canadian Elizabeth Strout’",
+     "url": "https://www.theguardian.com/books/2026/dec/21/solace-in-winter-by-mary-lawson-review-the-canadian-elizabeth-strout",
+     "date": "Mon, 21 Dec 2026 09:00:30 GMT"
+    },
+    {
+     "title": "Tell us: what have you been reading this month?",
+     "url": "https://www.theguardian.com/books/2022/feb/23/tell-us-what-have-you-been-reading-this-month",
+     "date": "Mon, 21 Dec 2026 11:19:58 GMT"
+    },
+    {
+     "title": "The 100 best novels of all time",
+     "url": "https://www.theguardian.com/books/ng-interactive/2026/may/12/the-100-best-novels-of-all-time",
+     "date": "Sat, 16 May 2026 05:00:40 GMT"
+    },
+    {
+     "title": "The best books to read in November and December: new paperbacks from Benjamin Myers, Jeanette Winterson and John Updike",
+     "url": "https://www.theguardian.com/books/ng-interactive/2026/nov/13/the-best-books-to-read-in-november-and-december-new-paperbacks-from-benjamin-myers-jeanette-winterson-and-john-updike",
+     "date": "Fri, 13 Nov 2026 09:30:14 GMT"
+    },
+    {
+     "title": "What we’re reading: Min Jin Lee, Benjamin Myers, Yiyun Li and Guardian readers on the books they enjoyed in November",
+     "url": "https://www.theguardian.com/books/2026/dec/01/what-were-reading-min-jin-lee-benjamin-myers-yiyun-li-and-guardian-readers-on-the-books-they-enjoyed-in-november",
+     "date": "Tue, 01 Dec 2026 15:30:46 GMT"
+    },
+    {
+     "title": "Music Sets You Free by Ryuichi Sakamoto review – a synth pop pioneer’s testament",
+     "url": "https://www.theguardian.com/music/2026/dec/17/music-sets-you-free-by-ryuichi-sakamoto-review-a-synth-pop-pioneers-testament",
+     "date": "Thu, 17 Dec 2026 07:00:06 GMT"
+    },
+    {
+     "title": "This Is What Happens When Women Read by Julianna Glasse review – the evangelical who swapped the Bible for De Beauvoir",
+     "url": "https://www.theguardian.com/books/2026/dec/16/this-is-what-happens-when-women-read-by-julianna-glasse-review-the-evangelical-who-swapped-the-bible-for-de-beauvoir",
+     "date": "Wed, 16 Dec 2026 09:00:33 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Film": {
+   "topic": "文化藝術",
+   "items": [
+    {
+     "title": "Mr Irrelevant review – David Corenswet sports drama has heft and heart",
+     "url": "https://www.theguardian.com/film/2026/dec/22/mr-irrelevant-movie-review-david-corenswet",
+     "date": "Tue, 22 Dec 2026 16:32:30 GMT"
+    },
+    {
+     "title": "James Cameron, Ben Stiller and more pay tribute to Lance Henriksen: ‘He always inspired me’",
+     "url": "https://www.theguardian.com/film/2026/dec/22/lance-henriksen-tributes-james-cameron-ben-stiller",
+     "date": "Tue, 22 Dec 2026 15:49:56 GMT"
+    },
+    {
+     "title": "Jumanji: Open World review – final time around the block for Dwayne Johnson’s rumble in the jungle",
+     "url": "https://www.theguardian.com/film/2026/dec/22/jumanji-open-world-review-dwayne-johnson-rumble-in-the-jungle",
+     "date": "Tue, 22 Dec 2026 14:00:06 GMT"
+    },
+    {
+     "title": "Dune: Part Three: death, shapeshifting and a sandworm heist – discuss with spoilers",
+     "url": "https://www.theguardian.com/film/2026/dec/22/dune-part-three-death-discuss-with-spoilers",
+     "date": "Tue, 22 Dec 2026 12:46:11 GMT"
+    },
+    {
+     "title": "The Angry Birds Movie 3 review – phone game spinoff runs out of gas as it birdsplains climate crisis",
+     "url": "https://www.theguardian.com/film/2026/dec/21/angry-birds-movie-3-review-jason-sudeikis-animation",
+     "date": "Mon, 21 Dec 2026 17:00:40 GMT"
+    },
+    {
+     "title": "Dune is a warning about the dangers of artificial intelligence. We must pay attention",
+     "url": "https://www.theguardian.com/film/2026/dec/22/dune-warning-artificial-intelligence-we-must-pay-attention",
+     "date": "Tue, 22 Dec 2026 07:00:57 GMT"
+    },
+    {
+     "title": "Why would I deceive you? How the techlash took over screens in 2026",
+     "url": "https://www.theguardian.com/film/2026/dec/21/how-techlash-took-over-screens-2026",
+     "date": "Mon, 21 Dec 2026 12:46:00 GMT"
+    },
+    {
+     "title": "Ebenezer review – Johnny Depp’s Scrooge tries to exorcise ghosts of business past",
+     "url": "https://www.theguardian.com/film/2026/nov/12/ebenezer-review-johnny-depp-scrooge-dickens",
+     "date": "Thu, 12 Nov 2026 17:14:58 GMT"
+    },
+    {
+     "title": "How to Rob a Bank review – Amazon’s anti-capitalist caper is far from a riot",
+     "url": "https://www.theguardian.com/film/2026/nov/11/how-to-rob-a-bank-movie-review-amazon",
+     "date": "Wed, 11 Nov 2026 17:00:29 GMT"
+    },
+    {
+     "title": "Victorian Psycho review – Maika Monroe has a blast in unsteady horror romp",
+     "url": "https://www.theguardian.com/film/2026/nov/12/victorian-psycho-review-maika-monroe",
+     "date": "Thu, 12 Nov 2026 11:00:48 GMT"
+    },
+    {
+     "title": "Tyler Perry’s The Gospel of Christmas review – Netflix unloads more slapdash festive fare",
+     "url": "https://www.theguardian.com/film/2026/nov/11/tyler-perry-gospel-of-christmas-review-netflix",
+     "date": "Wed, 11 Nov 2026 18:43:25 GMT"
+    },
+    {
+     "title": "I Play Rocky review – Anthony Ippolito adds knockout sweetness to the story of Stallone’s Hollywood triumph",
+     "url": "https://www.theguardian.com/film/2026/nov/05/i-play-rocky-review-anthony-ippolito-adds-knockout-sweetness-to-the-story-of-stallones-hollywood-triumph",
+     "date": "Thu, 05 Nov 2026 11:00:22 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Music": {
+   "topic": "文化藝術",
+   "items": [
+    {
+     "title": "The 10 best jazz albums of 2026",
+     "url": "https://www.theguardian.com/music/2026/dec/22/the-10-best-jazz-albums-of-2026",
+     "date": "Tue, 22 Dec 2026 14:00:05 GMT"
+    },
+    {
+     "title": "My Christmas ritual at this little London jazz shop has brought so much to my life",
+     "url": "https://www.theguardian.com/music/2026/dec/22/my-christmas-ritual-at-this-little-london-jazz-shop-has-brought-so-much-to-my-life",
+     "date": "Tue, 22 Dec 2026 12:00:02 GMT"
+    },
+    {
+     "title": "How did the Christmas No 1 race end up dominated by edgelords – and Amazon?",
+     "url": "https://www.theguardian.com/music/2026/dec/22/how-did-the-christmas-no-1-race-end-up-dominated-by-edgelords-and-amazon",
+     "date": "Tue, 22 Dec 2026 08:00:03 GMT"
+    },
+    {
+     "title": "Under our skin: Frankie Valli’s 10 greatest recordings",
+     "url": "https://www.theguardian.com/music/2026/dec/21/under-our-skin-frankie-vallis-10-greatest-recordings",
+     "date": "Mon, 21 Dec 2026 15:30:38 GMT"
+    },
+    {
+     "title": "The 19 best Australian albums of 2026",
+     "url": "https://www.theguardian.com/music/ng-interactive/2026/dec/22/best-australian-albums-2026",
+     "date": "Mon, 21 Dec 2026 14:00:38 GMT"
+    },
+    {
+     "title": "King of Egyptian pop Mohamed Mounir dies aged 72",
+     "url": "https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies",
+     "date": "Mon, 21 Dec 2026 16:37:32 GMT"
+    },
+    {
+     "title": "He mentored Dylan, inspired Kerouac and battled a snowstorm with Johnny Cash – is singing cowboy Ramblin’ Jack Elliott finally having his day?",
+     "url": "https://www.theguardian.com/music/2026/dec/21/ramblin-jack-elliott-rodeo-woody-guthrie-bob-dylan",
+     "date": "Mon, 21 Dec 2026 11:00:32 GMT"
+    },
+    {
+     "title": "Rawness, extremes and pop stars going for broke: 2026’s best music existed far from the sluggish, broken charts | Alexis Petridis",
+     "url": "https://www.theguardian.com/music/2026/dec/19/most-thrilling-music-2026",
+     "date": "Sat, 19 Dec 2026 12:00:36 GMT"
+    },
+    {
+     "title": "‘My favourite didn’t make the list!’ Our music experts on the Guardian’s 50 best albums of 2026 – as it happened",
+     "url": "https://www.theguardian.com/music/live/2026/dec/17/the-50-best-albums-of-2026-laura-snapes-ben-beaumont-thomas-and-alexis-petridis-answer-your-questions",
+     "date": "Fri, 18 Dec 2026 17:45:51 GMT"
+    },
+    {
+     "title": "Tinashe on making the album of the year: ‘Pop is about sticky, fun songs, not this dumbed-down thing’",
+     "url": "https://www.theguardian.com/music/2026/dec/18/tinashe-popstar-guardian-no1-album-of-the-year-interview",
+     "date": "Fri, 18 Dec 2026 14:00:12 GMT"
+    },
+    {
+     "title": "The 50 best albums of 2026",
+     "url": "https://www.theguardian.com/music/ng-interactive/2026/dec/07/50-best-albums-of-2026",
+     "date": "Fri, 18 Dec 2026 13:59:43 GMT"
+    },
+    {
+     "title": "‘Our dad played Satan. That’s maximum metal’: Horndal, the Swedish sludge metallers with a very big conscience",
+     "url": "https://www.theguardian.com/music/2026/dec/14/horndal-swedish-sludge-metal-skinripper-steelworks",
+     "date": "Mon, 14 Dec 2026 05:00:26 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Lifestyle": {
+   "topic": "生活・美食・旅遊",
+   "items": [
+    {
+     "title": "If you’re out of time to shop, these non-cliche gift cards still show you care",
+     "url": "https://www.theguardian.com/thefilter-us/2026/dec/22/best-gift-cards",
+     "date": "Tue, 22 Dec 2026 15:15:06 GMT"
+    },
+    {
+     "title": "Clingfilm, blue cheese – or just give it a shake: how to get the best out of your wine this Christmas",
+     "url": "https://www.theguardian.com/food/2026/dec/22/wine-christmas-hacks-clingfilm-blue-cheese-give-it-a-shake",
+     "date": "Tue, 22 Dec 2026 14:00:07 GMT"
+    },
+    {
+     "title": "The best money I ever spent: A 50-cent whisk has outperformed every gadget we’ve ever bought our son",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/23/the-best-money-i-ever-spent-50-cent-whisk",
+     "date": "Tue, 22 Dec 2026 14:00:06 GMT"
+    },
+    {
+     "title": "The 10 best Black Christmas movies of all time",
+     "url": "https://www.theguardian.com/culture/ng-interactive/2026/dec/22/the-10-best-black-christmas-movies-of-all-time",
+     "date": "Tue, 22 Dec 2026 12:00:05 GMT"
+    },
+    {
+     "title": "My Christmas ritual at this little London jazz shop has brought so much to my life",
+     "url": "https://www.theguardian.com/music/2026/dec/22/my-christmas-ritual-at-this-little-london-jazz-shop-has-brought-so-much-to-my-life",
+     "date": "Tue, 22 Dec 2026 12:00:02 GMT"
+    },
+    {
+     "title": "How I’m gently resisting AI this holiday season | Margaret Sullivan",
+     "url": "https://www.theguardian.com/commentisfree/2026/dec/22/resisting-ai-holiday-technology",
+     "date": "Tue, 22 Dec 2026 11:00:01 GMT"
+    },
+    {
+     "title": "How did the Christmas No 1 race end up dominated by edgelords – and Amazon?",
+     "url": "https://www.theguardian.com/music/2026/dec/22/how-did-the-christmas-no-1-race-end-up-dominated-by-edgelords-and-amazon",
+     "date": "Tue, 22 Dec 2026 08:00:03 GMT"
+    },
+    {
+     "title": "The Christmas I broke the rules: we announced our engagement – then realised we’d made a terrible dinner mistake",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/22/the-christmas-i-broke-the-rules-we-announced-our-engagement-then-realised-wed-made-a-terrible-dinner-mistake",
+     "date": "Tue, 22 Dec 2026 07:00:59 GMT"
+    },
+    {
+     "title": "Winter walking on the Isle of Wight: ‘The famous chalk splinters of the Needles vanish into the mist’",
+     "url": "https://www.theguardian.com/travel/2026/dec/22/winter-walking-isle-of-wight",
+     "date": "Tue, 22 Dec 2026 07:00:59 GMT"
+    },
+    {
+     "title": "Can getting caught in the rain give you a cold?",
+     "url": "https://www.theguardian.com/wellness/2026/dec/20/cold-virus-rain-weather",
+     "date": "Sun, 20 Dec 2026 17:00:10 GMT"
+    },
+    {
+     "title": "Cadaver fat, boy kibble and parasite cleanses: the 20 biggest wellness trends of 2026",
+     "url": "https://www.theguardian.com/wellness/2026/aug/07/biggest-wellness-trends-2026",
+     "date": "Thu, 17 Dec 2026 16:59:15 GMT"
+    },
+    {
+     "title": "Coming clean: do you really need to use a washcloth when you shower?",
+     "url": "https://www.theguardian.com/wellness/2026/dec/15/washcloth-showering-social-media-debate-dermatologists",
+     "date": "Tue, 15 Dec 2026 17:53:55 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Food": {
+   "topic": "生活・美食・旅遊",
+   "items": [
+    {
+     "title": "Come on over! Easy recipes to impress without the stress, from tuna nachos to perfect squash",
+     "url": "https://www.theguardian.com/food/2026/dec/22/easy-holiday-party-recipes",
+     "date": "Tue, 22 Dec 2026 15:00:06 GMT"
+    },
+    {
+     "title": "Clingfilm, blue cheese – or just give it a shake: how to get the best out of your wine this Christmas",
+     "url": "https://www.theguardian.com/food/2026/dec/22/wine-christmas-hacks-clingfilm-blue-cheese-give-it-a-shake",
+     "date": "Tue, 22 Dec 2026 14:00:07 GMT"
+    },
+    {
+     "title": "Turkey tips for beginners | Kitchen aide",
+     "url": "https://www.theguardian.com/food/2026/dec/22/turkey-tips-for-beginners-christmas-dinner-kitchen-aide",
+     "date": "Tue, 22 Dec 2026 13:00:04 GMT"
+    },
+    {
+     "title": "Alternative Christmas side dishes: Rosie Mackean’s recipes for parsnip and potato gratin, and red cabbage and apple fritters",
+     "url": "https://www.theguardian.com/food/2026/dec/22/alternative-christmas-sides-recipes-parsnip-carrot-potato-gratin-red-cabbage-apple-carrot-fritters-rosie-mackean",
+     "date": "Tue, 22 Dec 2026 06:00:58 GMT"
+    },
+    {
+     "title": "How to make a last-minute Christmas fruit cake – recipe | Felicity Cloake's Masterclass",
+     "url": "https://www.theguardian.com/food/2026/dec/20/last-minute-christmas-fruit-cake-recipe-felicity-cloake",
+     "date": "Sun, 20 Dec 2026 13:00:05 GMT"
+    },
+    {
+     "title": "Rukmini Iyer’s quick and easy recipe for fig and feta tart with honey and pine nuts | Quick and easy",
+     "url": "https://www.theguardian.com/food/2026/dec/21/quick-easy-fig-feta-tart-recipe-honey-pine-nuts-rukmini-iyer",
+     "date": "Mon, 21 Dec 2026 13:00:36 GMT"
+    },
+    {
+     "title": "Matcha Christmas tree cookies and vanilla puppy-shaped biscuits – recipes by Michelle Lu",
+     "url": "https://www.theguardian.com/food/2026/dec/16/matcha-christmas-tree-cookies-and-vanilla-puppy-shaped-biscuits-recipes-by-michelle-lu",
+     "date": "Tue, 15 Dec 2026 14:00:04 GMT"
+    },
+    {
+     "title": "Cassette, London WC2: ‘One of the greatest dishes I’ve eaten all year’ – restaurant review | Grace Dent on restaurants",
+     "url": "https://www.theguardian.com/food/2026/nov/22/cassette-london-wc2-restaurant-review-grace-dent",
+     "date": "Sun, 22 Nov 2026 06:00:20 GMT"
+    },
+    {
+     "title": "Blacklock, Birmingham B3: ‘A very, very cool version of an Angus Steakhouse’ – restaurant review",
+     "url": "https://www.theguardian.com/food/2026/nov/15/blacklock-birmingham-b3-grace-dent-restaurant-review",
+     "date": "Sun, 15 Nov 2026 06:00:06 GMT"
+    },
+    {
+     "title": "Moods, Leeds LS2: ‘Puzzling, if not quite a car crash’ – restaurant review",
+     "url": "https://www.theguardian.com/food/2026/nov/01/moods-leeds-ls2-grace-dent-restaurant-review",
+     "date": "Sun, 01 Nov 2026 06:00:05 GMT"
+    },
+    {
+     "title": "Outlier, Glasgow G1: ‘This kind of carefully orchestrated can’t-be-arsedness is really quite magical’ – restaurant review | Grace Dent on restaurants",
+     "url": "https://www.theguardian.com/food/2026/oct/25/outlier-glasgow-g1-grace-dent-restaurant-review",
+     "date": "Sun, 25 Oct 2026 06:00:55 GMT"
+    },
+    {
+     "title": "Cockles, scallops and mussels: Nick Marsden’s recipes for Christmas shellfish starters",
+     "url": "https://www.theguardian.com/food/2026/dec/20/christmas-shellfish-starter-recipes-mussels-cockles-scallops-nick-marsden",
+     "date": "Sun, 20 Dec 2026 06:01:00 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Travel": {
+   "topic": "生活・美食・旅遊",
+   "items": [
+    {
+     "title": "A local’s travel guide to Austin: what to eat, see and do in three days",
+     "url": "https://www.theguardian.com/travel/2024/apr/26/austin-texas-three-day-travel-guide",
+     "date": "Fri, 26 Apr 2024 11:00:37 GMT"
+    },
+    {
+     "title": "A local’s travel guide to New York City: what to eat, see and do in three days",
+     "url": "https://www.theguardian.com/travel/2024/mar/22/nyc-three-day-travel-guide",
+     "date": "Fri, 22 Mar 2024 11:00:48 GMT"
+    },
+    {
+     "title": "A local’s travel guide to Washington DC: what to eat, see and do in three days",
+     "url": "https://www.theguardian.com/travel/2024/mar/16/washington-dc-three-day-travel-guide",
+     "date": "Sat, 16 Mar 2024 11:00:02 GMT"
+    },
+    {
+     "title": "A local’s guide to Miami: What to eat, see and do in three days",
+     "url": "https://www.theguardian.com/travel/2024/mar/12/miami-three-day-travel-guide",
+     "date": "Tue, 12 Mar 2024 11:00:33 GMT"
+    },
+    {
+     "title": "A break from the accommodation mega-sites: the best alternative booking platforms",
+     "url": "https://www.theguardian.com/travel/2025/jan/15/a-break-from-the-accommodation-mega-sites-the-best-alternative-booking-platforms",
+     "date": "Wed, 15 Jan 2025 07:00:12 GMT"
+    },
+    {
+     "title": "The good tourist: can we learn to travel without absolutely infuriating the locals?",
+     "url": "https://www.theguardian.com/news/article/2024/aug/19/the-good-tourist-can-we-learn-to-travel-without-absolutely-infuriating-the-locals",
+     "date": "Mon, 19 Aug 2024 04:00:47 GMT"
+    },
+    {
+     "title": "The best Christmas travel gifts: 38 presents for explorers and armchair travellers",
+     "url": "https://www.theguardian.com/lifeandstyle/2024/dec/09/best-travel-gifts-presents-christmas",
+     "date": "Mon, 09 Dec 2024 07:00:15 GMT"
+    },
+    {
+     "title": "How an ebike gave me the legs to tackle Switzerland’s contours",
+     "url": "https://www.theguardian.com/travel/article/2024/aug/15/how-an-ebike-gave-me-the-legs-to-tackle-switzerlands-contours",
+     "date": "Thu, 15 Aug 2024 06:00:02 GMT"
+    },
+    {
+     "title": "From face-plants to flying across the lagoon: how I learned to kitesurf in Sicily",
+     "url": "https://www.theguardian.com/travel/article/2024/jun/25/how-i-learned-to-kitesurf-in-sicily-italy",
+     "date": "Tue, 25 Jun 2024 06:00:07 GMT"
+    },
+    {
+     "title": "My Rasta father showed me the real Jamaica. After he died, I wanted to share it with my kids",
+     "url": "https://www.theguardian.com/travel/2024/feb/29/family-road-trip-jamaica-blue-mountains-kingston",
+     "date": "Thu, 29 Feb 2024 07:00:11 GMT"
+    },
+    {
+     "title": "Brooklyn for all budgets: 10 places to stay in New York’s coolest borough",
+     "url": "https://www.theguardian.com/travel/2023/sep/17/brooklyn-new-york-for-all-budgets-10-places-to-stay",
+     "date": "Sun, 17 Sep 2023 13:00:03 GMT"
+    },
+    {
+     "title": "Trekking in Brazil’s Atlantic rainforests: ‘the day unfolds in a blaze of biodiversity’",
+     "url": "https://www.theguardian.com/travel/2026/nov/09/trekking-holiday-brazil-atlantic-rainforests-minas-gerais",
+     "date": "Mon, 09 Nov 2026 07:00:02 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Fashion": {
+   "topic": "生活・美食・旅遊",
+   "items": [
+    {
+     "title": "Ski jacket for a stroll in the local park? Welcome to ‘Euro winter’",
+     "url": "https://www.theguardian.com/fashion/2026/dec/18/euro-winter-trend-social-media",
+     "date": "Fri, 18 Dec 2026 15:00:10 GMT"
+    },
+    {
+     "title": "Modelling agencies urge fashion brands to disclose use of AI-generated models",
+     "url": "https://www.theguardian.com/technology/2026/dec/19/modelling-agencies-fears-fashion-brands-ai-generated-models",
+     "date": "Sat, 19 Dec 2026 14:00:38 GMT"
+    },
+    {
+     "title": "How hype culture came for the humble hairbrush",
+     "url": "https://www.theguardian.com/fashion/2026/dec/17/how-the-humble-hairbrush-became-the-new-luxury-status-symbol",
+     "date": "Fri, 18 Dec 2026 07:00:01 GMT"
+    },
+    {
+     "title": "Yule look great: what to wear on Christmas Day",
+     "url": "https://www.theguardian.com/fashion/gallery/2026/dec/18/yule-look-great-what-to-wear-on-christmas-day",
+     "date": "Fri, 18 Dec 2026 06:00:03 GMT"
+    },
+    {
+     "title": "Jess Cartner-Morley on fashion: how to nail the day-to-night party dressing",
+     "url": "https://www.theguardian.com/fashion/2026/dec/16/jess-cartner-morley-fashion-party-season-outfit",
+     "date": "Wed, 16 Dec 2026 14:00:41 GMT"
+    },
+    {
+     "title": "‘Equal parts comfort and cool’: how jeans returned to the fashion limelight",
+     "url": "https://www.theguardian.com/fashion/2026/dec/13/how-jeans-returned-to-fashion-limelight",
+     "date": "Sun, 13 Dec 2026 14:00:06 GMT"
+    },
+    {
+     "title": "Method dressing: Zendaya shows she is fashion’s MVP in coveted McQueen look at Dune premiere",
+     "url": "https://www.theguardian.com/film/2026/dec/11/method-dressing-zendaya-shows-she-is-fashions-mvp-in-coveted-mcqueen-look-at-dune-premiere",
+     "date": "Fri, 11 Dec 2026 16:04:43 GMT"
+    },
+    {
+     "title": "Jackie Kennedy’s pink suit may have been real Chanel after all, letters reveal",
+     "url": "https://www.theguardian.com/us-news/2026/dec/04/jackie-kennedy-pink-suit-chanel-letters-auction",
+     "date": "Fri, 04 Dec 2026 16:44:48 GMT"
+    },
+    {
+     "title": "Michael Caine’s swaggering style made him as memorable off-screen as on it",
+     "url": "https://www.theguardian.com/film/2026/dec/04/michael-caine-swaggering-style-clothing-fashion",
+     "date": "Fri, 04 Dec 2026 15:34:59 GMT"
+    },
+    {
+     "title": "‘Bursting with pride’: Dublin buzzes for Jonathan Anderson’s Dior show",
+     "url": "https://www.theguardian.com/fashion/2026/dec/04/dublin-buzzes-for-jonathan-anderson-dior-showcase",
+     "date": "Fri, 04 Dec 2026 19:14:04 GMT"
+    },
+    {
+     "title": "Dress for the dancefloor – and go big on jewellery: 51 ways to look fabulous this party season",
+     "url": "https://www.theguardian.com/thefilter/2026/nov/22/best-christmas-party-outfit-ideas",
+     "date": "Sun, 22 Nov 2026 06:00:19 GMT"
+    },
+    {
+     "title": "In a flap: how the butterfly became a symbol of gen Z resilience – and anxiety",
+     "url": "https://www.theguardian.com/fashion/2026/nov/19/beautiful-insects-how-the-butterfly-became-a-symbol-of-gen-z-girlhood-defiance-and-anxiety",
+     "date": "Fri, 20 Nov 2026 07:00:24 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "Atlas Obscura": {
+   "topic": "生活・美食・旅遊",
+   "items": [
+    {
+     "title": "Lang Song Seminary in Tuy Phuoc, Vietnam",
+     "url": "https://www.atlasobscura.com/places/lang-song-seminary",
+     "date": "Tue, 22 Dec 2026 10:00:00 -0500"
+    },
+    {
+     "title": "On the Road With a Relic of St. Francis of Assisi",
+     "url": "https://www.atlasobscura.com/articles/st-francis-relic-tour-across-america",
+     "date": "Mon, 21 Dec 2026 17:06:00 -0500"
+    },
+    {
+     "title": "Ky Co Beach in Quy Nhon Dong, Vietnam",
+     "url": "https://www.atlasobscura.com/places/ky-co-beach",
+     "date": "Mon, 21 Dec 2026 16:00:00 -0500"
+    },
+    {
+     "title": "Vértice in Madrid, Spain",
+     "url": "https://www.atlasobscura.com/places/vertice",
+     "date": "Mon, 21 Dec 2026 14:00:00 -0500"
+    },
+    {
+     "title": "Corning Whistle in Corning, New York",
+     "url": "https://www.atlasobscura.com/places/corning-whistle",
+     "date": "Mon, 21 Dec 2026 12:00:00 -0500"
+    },
+    {
+     "title": "Little Sally in High Point, North Carolina",
+     "url": "https://www.atlasobscura.com/places/little-sally",
+     "date": "Mon, 21 Dec 2026 10:00:00 -0500"
+    },
+    {
+     "title": "The Top 10 Foods of 2026",
+     "url": "https://www.atlasobscura.com/articles/the-top-10-foods-of-2026",
+     "date": "Fri, 18 Dec 2026 16:31:00 -0500"
+    },
+    {
+     "title": "Fort de Chartres in Prairie Du Rocher, Illinois",
+     "url": "https://www.atlasobscura.com/places/fort-de-chartres",
+     "date": "Fri, 18 Dec 2026 14:00:00 -0500"
+    },
+    {
+     "title": "The Old Brick in Ste. Genevieve, Missouri",
+     "url": "https://www.atlasobscura.com/places/the-old-brick",
+     "date": "Fri, 18 Dec 2026 12:00:00 -0500"
+    },
+    {
+     "title": "Brunnslockspoesi in Gothenburg, Sweden",
+     "url": "https://www.atlasobscura.com/places/brunnslockspoesi",
+     "date": "Fri, 18 Dec 2026 10:00:00 -0500"
+    },
+    {
+     "title": "Pearl S. Buck National Historic Landmark in Perkasie, Pennsylvania",
+     "url": "https://www.atlasobscura.com/places/pearl-s-buck-national-historic-landmark",
+     "date": "Thu, 17 Dec 2026 16:00:00 -0500"
+    },
+    {
+     "title": "Typewriter Muse in Riverside, California",
+     "url": "https://www.atlasobscura.com/places/typewriter-muse",
+     "date": "Thu, 17 Dec 2026 14:00:00 -0500"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "BBC Health": {
+   "topic": "健康・心理",
+   "items": [
+    {
+     "title": "Key baby checks carried out by less qualified staff in parts of England, analysis finds",
+     "url": "https://www.bbc.co.uk/news/articles/cw1mm0y3rk24o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 00:08:36 GMT"
+    },
+    {
+     "title": "Why a very early Alzheimer's jab trial is showing promise",
+     "url": "https://www.bbc.co.uk/news/articles/crjww3pj4pzyo?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 14:44:25 GMT"
+    },
+    {
+     "title": "China detains 60 people in diseased pork scandal",
+     "url": "https://www.bbc.co.uk/news/articles/cmy00ny6dre9o?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 05:06:46 GMT"
+    },
+    {
+     "title": "Sir Ranulph Fiennes's stepson says countless are desperate to see him after court ruling",
+     "url": "https://www.bbc.co.uk/news/articles/cwj3k3xz4rjzo?at_medium=RSS&at_campaign=rss",
+     "date": "Sat, 19 Dec 2026 10:21:20 GMT"
+    },
+    {
+     "title": "'My vape is always in my hand'",
+     "url": "https://www.bbc.co.uk/news/videos/crwy445pv089o?at_medium=RSS&at_campaign=rss",
+     "date": "Sat, 19 Dec 2026 06:26:25 GMT"
+    },
+    {
+     "title": "Girlfriend will help choose my new eyes, says blind BBC journalist after surgery",
+     "url": "https://www.bbc.co.uk/news/articles/cwdr117m45pvo?at_medium=RSS&at_campaign=rss",
+     "date": "Fri, 18 Dec 2026 10:22:03 GMT"
+    },
+    {
+     "title": "Flu warning ahead of Christmas parties",
+     "url": "https://www.bbc.co.uk/news/articles/cjn500kqv4l5o?at_medium=RSS&at_campaign=rss",
+     "date": "Thu, 17 Dec 2026 13:38:04 GMT"
+    },
+    {
+     "title": "NHS warns 'critically low' blood stocks could lead to surgery cancellations",
+     "url": "https://www.bbc.co.uk/news/articles/ck8688q10nv7o?at_medium=RSS&at_campaign=rss",
+     "date": "Thu, 17 Dec 2026 03:09:13 GMT"
+    },
+    {
+     "title": "'Your body's saying no': How weight-loss jabs are changing Christmas",
+     "url": "https://www.bbc.co.uk/news/articles/cr5y1vn46476o?at_medium=RSS&at_campaign=rss",
+     "date": "Wed, 16 Dec 2026 05:56:05 GMT"
+    },
+    {
+     "title": "Nurses and midwives warned against snooping on patient records",
+     "url": "https://www.bbc.co.uk/news/articles/cmewve2p7xydo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 15 Dec 2026 11:00:43 GMT"
+    },
+    {
+     "title": "'Pretty brutal' social care system needs radical reform, says Baroness Casey",
+     "url": "https://www.bbc.co.uk/news/articles/cqe87xknz10wo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 15 Dec 2026 10:02:22 GMT"
+    },
+    {
+     "title": "Outdated 'no water' advice for surgery patients scrapped by NHS",
+     "url": "https://www.bbc.co.uk/news/articles/c8zx9qzlpwk9o?at_medium=RSS&at_campaign=rss",
+     "date": "Sat, 12 Dec 2026 00:11:39 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Wellness": {
+   "topic": "健康・心理",
+   "items": [
+    {
+     "title": "Is it true that … if you drink beer before wine, you’ll be fine?",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/18/is-it-true-drink-beer-before-wine-youll-be-fine",
+     "date": "Fri, 18 Dec 2026 12:00:09 GMT"
+    },
+    {
+     "title": "The man who smelled the world: could he transform our health and happiness?",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/16/how-smell-could-transform-health-diagnosis-james-logan",
+     "date": "Wed, 16 Dec 2026 05:00:31 GMT"
+    },
+    {
+     "title": "As a new mother, walking has provided me with calm, connection and community | Letter",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/15/as-a-new-mother-walking-has-provided-me-with-calm-connection-and-community",
+     "date": "Tue, 15 Dec 2026 17:33:10 GMT"
+    },
+    {
+     "title": "It’s tweakmas: wealthy shoppers head for Botox in Harrods while Christmas shopping",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/15/aesthetic-clinics-luxury-retailers-department-stores-surge-pre-festive-treatments",
+     "date": "Tue, 15 Dec 2026 08:53:15 GMT"
+    },
+    {
+     "title": "Is it true that … you can bank sleep?",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/14/is-it-true-that-you-can-bank-sleep",
+     "date": "Mon, 14 Dec 2026 08:00:29 GMT"
+    },
+    {
+     "title": "I’m worried about my friend’s partner – he shouts at his kids and it scares mine | Ask Annalisa Barbieri",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/20/friends-partner-shouts-at-his-kids-and-scares-mine",
+     "date": "Sun, 20 Dec 2026 06:00:59 GMT"
+    },
+    {
+     "title": "Energy firms are the villains of this chilling festive drama",
+     "url": "https://www.theguardian.com/money/2026/dec/22/energy-firms-british-gas-eon",
+     "date": "Tue, 22 Dec 2026 07:00:57 GMT"
+    },
+    {
+     "title": "My friend’s caring responsibilities are unsustainable. What can I do to help him? | Leading questions",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/18/my-friends-caring-responsibilities-are-unsustainable-what-can-i-do-to-help-him",
+     "date": "Thu, 17 Dec 2026 14:00:42 GMT"
+    },
+    {
+     "title": "The best exercise bikes for home workouts, spin and getting sweaty, tested",
+     "url": "https://www.theguardian.com/thefilter/2026/jan/09/best-exercise-bike-uk",
+     "date": "Tue, 15 Dec 2026 10:00:12 GMT"
+    },
+    {
+     "title": "Tiny joys: ‘When I pull off a perfect rolling dismount, I feel cool as hell’",
+     "url": "https://www.theguardian.com/lifeandstyle/2026/dec/15/tiny-joys-bicycle-bike-riding-melbourne-australia",
+     "date": "Mon, 14 Dec 2026 14:00:52 GMT"
+    },
+    {
+     "title": "A lakeside idyll: laid-back cycling and autumn hikes on Italy’s Lake Iseo",
+     "url": "https://www.theguardian.com/travel/2026/oct/12/biking-hiking-lake-iseo-italian-lakes",
+     "date": "Mon, 12 Oct 2026 06:00:48 GMT"
+    },
+    {
+     "title": "‘It’s hard to imagine the fires of July’: a bike ride through the Cairngorms in Scotland",
+     "url": "https://www.theguardian.com/travel/2026/oct/07/cairngorms-wildfire-autumn-bike-ride-scotland",
+     "date": "Wed, 07 Oct 2026 06:00:35 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "NPR Health": {
+   "topic": "健康・心理",
+   "items": [
+    {
+     "title": "As famine looms, the people of the world's youngest nation are losing hope",
+     "url": "https://www.npr.org/2026/12/22/g-s1-159952/famine-healthcare-south-sudan",
+     "date": "Tue, 22 Dec 2026 09:43:21 -0500"
+    },
+    {
+     "title": "Add bacteria to mosquito eggs to stop viruses. Release the bugs. Then what happens?",
+     "url": "https://www.npr.org/2026/12/22/nx-s1-6053167/dengue-mosquitoes-eggs-bacteria-wolbachia",
+     "date": "Tue, 22 Dec 2026 07:20:54 -0500"
+    },
+    {
+     "title": "Social media loves facial estrogen cream. Dermatologists are more cautious",
+     "url": "https://www.npr.org/2026/12/21/nx-s1-6077471/estrogen-cream-aging-menopause-skin",
+     "date": "Mon, 21 Dec 2026 05:00:00 -0500"
+    },
+    {
+     "title": "Struggling to restart an old habit? Sign up for Life Kit's Guide to Trying Again",
+     "url": "https://www.npr.org/2026/12/20/g-s1-159191/restart-old-habit-life-kit-guide-trying-again",
+     "date": "Sun, 20 Dec 2026 12:02:00 -0500"
+    },
+    {
+     "title": "California bans quartz countertop fabrication",
+     "url": "https://www.npr.org/2026/12/19/nx-s1-6085467/california-bans-quartz-countertop-fabrication",
+     "date": "Sat, 19 Dec 2026 17:27:18 -0500"
+    },
+    {
+     "title": "AI toys and why child development experts are concerned about them",
+     "url": "https://www.npr.org/2026/12/19/nx-s1-6079845/ai-toys-and-why-child-development-experts-are-concerned-about-them",
+     "date": "Sat, 19 Dec 2026 17:27:14 -0500"
+    },
+    {
+     "title": "As in-laws take their property, these widows have no time to mourn",
+     "url": "https://www.npr.org/2026/12/19/g-s1-156274/widows-property-kenya",
+     "date": "Sat, 19 Dec 2026 06:58:09 -0500"
+    },
+    {
+     "title": "Measles, AI and robots, unspent HIV money: Our top global health stories of 2026",
+     "url": "https://www.npr.org/2026/12/18/g-s1-156474/global-health-ai-ebola-foreign-aid-afghanistan-2026",
+     "date": "Fri, 18 Dec 2026 05:00:00 -0500"
+    },
+    {
+     "title": "How to manage stress over the holidays?",
+     "url": "https://www.npr.org/2026/12/18/nx-s1-6045762/how-to-manage-stress-over-the-holidays",
+     "date": "Fri, 18 Dec 2026 04:10:37 -0500"
+    },
+    {
+     "title": "Why a military healthcare program is denying histotripsy, a new liver tumor treatment",
+     "url": "https://www.npr.org/2026/12/17/nx-s1-6078612/why-a-military-healthcare-program-is-denying-histotripsy-a-new-liver-tumor-treatment",
+     "date": "Thu, 17 Dec 2026 18:28:53 -0500"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "Smithsonian Magazine": {
+   "topic": "歷史・人文",
+   "items": [
+    {
+     "title": "New Discoveries in Dentistry, Violence and Species Interbreeding Are Among 2026’s Biggest Stories in Human Evolution",
+     "url": "https://www.smithsonianmag.com/smithsonian-institution/new-discoveries-in-dentistry-violence-and-species-interbreeding-are-among-2026s-biggest-stories-in-human-evolution-180990094/",
+     "date": "Tue, 22 Dec 2026 16:07:24 +0000"
+    },
+    {
+     "title": "Rudolph the Red-Nosed Reindeer Isn't That Far-Fetched. White-Tailed Deer Seem to Glow at Twilight—but Humans Typically Can't See It",
+     "url": "https://www.smithsonianmag.com/smart-news/rudolph-the-red-nosed-reindeer-isnt-that-far-fetched-white-tailed-deer-seem-to-glow-at-twilight-but-humans-typically-cant-see-it-180990093/",
+     "date": "Tue, 22 Dec 2026 15:00:00 +0000"
+    },
+    {
+     "title": "These Two Very Good Dogs Are Sniffing Out Pests in Museum Collections. They've Screened More Than 25,000 Items So Far",
+     "url": "https://www.smithsonianmag.com/smart-news/these-two-very-good-dogs-are-sniffing-out-pests-in-museum-collections-they-screened-more-than-25000-items-so-far-180990096/",
+     "date": "Tue, 22 Dec 2026 13:10:00 +0000"
+    },
+    {
+     "title": "Could Environmental DNA Help Identify People at Crime Scenes?",
+     "url": "https://www.smithsonianmag.com/innovation/could-environmental-dna-help-identify-people-at-crime-scenes-180990097/",
+     "date": "Tue, 22 Dec 2026 12:58:47 +0000"
+    },
+    {
+     "title": "This Fragile, 3,300-Year-Old Ostrich-Feather Fan Was Crafted for Tutankhamun Himself to Hold. It's a Rare Look at the Pharaoh's Everyday Life",
+     "url": "https://www.smithsonianmag.com/smart-news/this-fragile-3300-year-old-ostrich-feather-fan-was-crafted-for-tutankhamun-himself-to-hold-its-a-rare-look-at-the-pharaoh-everyday-life-180990095/",
+     "date": "Mon, 21 Dec 2026 21:38:27 +0000"
+    },
+    {
+     "title": "Meet Roger, a 35-Year-Old Chimpanzee Who Just Made History After Becoming the First of His Species to Receive a Pacemaker",
+     "url": "https://www.smithsonianmag.com/smart-news/meet-roger-a-35-year-old-chimpanzee-who-just-made-history-after-becoming-the-first-of-his-species-to-receive-a-pacemaker-180990092/",
+     "date": "Mon, 21 Dec 2026 20:11:54 +0000"
+    },
+    {
+     "title": "The Top Ten Dinosaur Stories of 2026",
+     "url": "https://www.smithsonianmag.com/science-nature/the-top-ten-dinosaur-stories-of-2026-180990088/",
+     "date": "Mon, 21 Dec 2026 20:00:00 +0000"
+    },
+    {
+     "title": "'Almost All' the Works at a Picasso Show at This French Chateau Were Fakes, Authorities Say, Pointing to a Vast European Forgery Network",
+     "url": "https://www.smithsonianmag.com/smart-news/almost-all-the-works-at-a-picasso-show-at-this-french-chateau-were-fakes-authorities-say-pointing-to-a-vast-european-forgery-network-180990091/",
+     "date": "Mon, 21 Dec 2026 18:58:31 +0000"
+    },
+    {
+     "title": "Meet the Rottweiler of Raptor Dinosaurs: a Stocky, Canadian Cousin of Velociraptor That Sported a Thick, Short Snout",
+     "url": "https://www.smithsonianmag.com/smart-news/meet-the-rottweiler-of-raptor-dinosaurs-a-stocky-canadian-cousin-of-velociraptor-that-sported-a-thick-short-snout-180990085/",
+     "date": "Mon, 21 Dec 2026 16:35:33 +0000"
+    },
+    {
+     "title": "Did the Vikings Make It All the Way to Cuba? A Possible Shipwreck Could Reveal a Lost Chapter of History",
+     "url": "https://www.smithsonianmag.com/smart-news/did-the-vikings-make-it-all-the-way-to-cuba-a-possible-shipwreck-could-reveal-a-lost-chapter-of-history-180990089/",
+     "date": "Mon, 21 Dec 2026 15:23:54 +0000"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "Aeon": {
+   "topic": "歷史・人文",
+   "items": [
+    {
+     "title": "Mapping our dynamic minds",
+     "url": "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
+     "date": "Tue, 22 Dec 2026 11:00:00 GMT"
+    },
+    {
+     "title": "Lost and found",
+     "url": "https://aeon.co/videos/the-man-reuniting-families-in-the-worlds-largest-refugee-camp",
+     "date": "Mon, 21 Dec 2026 11:01:00 GMT"
+    },
+    {
+     "title": "The hominin in the mirror",
+     "url": "https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us",
+     "date": "Mon, 21 Dec 2026 11:00:00 GMT"
+    },
+    {
+     "title": "Doulas at the threshold",
+     "url": "https://aeon.co/essays/the-work-of-a-doula-is-not-as-midwife-or-doctor-but-witness",
+     "date": "Fri, 18 Dec 2026 11:00:00 GMT"
+    },
+    {
+     "title": "The search for dark matter",
+     "url": "https://aeon.co/videos/a-mystery-particle-hidden-black-holes-five-theories-of-dark-matter",
+     "date": "Thu, 17 Dec 2026 11:01:00 GMT"
+    },
+    {
+     "title": "The afterlife of certainty",
+     "url": "https://aeon.co/essays/how-the-heavens-gate-cult-survived-its-own-mass-suicide",
+     "date": "Thu, 17 Dec 2026 11:00:00 GMT"
+    },
+    {
+     "title": "Plato’s ship of state",
+     "url": "https://aeon.co/videos/why-plato-believed-charisma-would-steer-democracy-into-tyranny",
+     "date": "Wed, 16 Dec 2026 11:01:00 GMT"
+    },
+    {
+     "title": "Structural limits",
+     "url": "https://aeon.co/essays/ai-is-a-good-scientific-tool-no-more-but-also-no-less",
+     "date": "Tue, 15 Dec 2026 11:00:00 GMT"
+    },
+    {
+     "title": "Do forests feel?",
+     "url": "https://aeon.co/videos/why-scientists-are-asking-a-once-taboo-question-are-plants-conscious",
+     "date": "Mon, 14 Dec 2026 11:01:00 GMT"
+    },
+    {
+     "title": "Liberal absolutism",
+     "url": "https://aeon.co/essays/louis-hartzs-critique-of-the-liberal-tradition-in-america",
+     "date": "Mon, 14 Dec 2026 11:00:00 GMT"
+    },
+    {
+     "title": "The vindication of Ernst Mach?",
+     "url": "https://aeon.co/essays/mach-vs-planck-the-feud-over-whether-reality-exists-without-us",
+     "date": "Fri, 11 Dec 2026 11:00:00 GMT"
+    },
+    {
+     "title": "Ani",
+     "url": "https://aeon.co/videos/step-inside-a-himalayan-monastery-where-work-and-prayer-become-one",
+     "date": "Thu, 10 Dec 2026 11:01:00 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Conversation": {
+   "topic": "歷史・人文",
+   "items": [
+    {
+     "title": "A year ago, protests rocked Iran – despite a turbulent 12 months, Islamic Republic exudes control",
+     "url": "https://theconversation.com/a-year-ago-protests-rocked-iran-despite-a-turbulent-12-months-islamic-republic-exudes-control-299067",
+     "date": "2026-12-21T14:53:48Z"
+    },
+    {
+     "title": "Three decades after the end of civil war, peace and prosperity elude Guatemalans",
+     "url": "https://theconversation.com/three-decades-after-the-end-of-civil-war-peace-and-prosperity-elude-guatemalans-297936",
+     "date": "2026-12-21T12:38:26Z"
+    },
+    {
+     "title": "Kaliningrad: Russia’s plan for military buildup needs to be taken with a pinch of salt",
+     "url": "https://theconversation.com/kaliningrad-russias-plan-for-military-buildup-needs-to-be-taken-with-a-pinch-of-salt-299133",
+     "date": "2026-12-18T15:27:52Z"
+    },
+    {
+     "title": "Impasse over UN chief candidate centers on questions over UAE’s role in Sudan that won’t go away",
+     "url": "https://theconversation.com/impasse-over-un-chief-candidate-centers-on-questions-over-uaes-role-in-sudan-that-wont-go-away-298569",
+     "date": "2026-12-17T19:55:25Z"
+    },
+    {
+     "title": "How I helped Anthony Joshua build the stamina to go 12 rounds with Tyson Fury",
+     "url": "https://theconversation.com/how-i-helped-anthony-joshua-build-the-stamina-to-go-12-rounds-with-tyson-fury-299324",
+     "date": "2026-12-17T14:42:34Z"
+    },
+    {
+     "title": "By nixing ‘friendly fire’ in favor of ‘incorrect targeting,’ the Pentagon’s rhetorical whiplash is on full display",
+     "url": "https://theconversation.com/by-nixing-friendly-fire-in-favor-of-incorrect-targeting-the-pentagons-rhetorical-whiplash-is-on-full-display-299160",
+     "date": "2026-12-17T13:48:38Z"
+    },
+    {
+     "title": "‘Exomoons’ found orbiting planets beyond the solar system could be places to look for alien life – but astronomers need to confidently detect them first",
+     "url": "https://theconversation.com/exomoons-found-orbiting-planets-beyond-the-solar-system-could-be-places-to-look-for-alien-life-but-astronomers-need-to-confidently-detect-them-first-299074",
+     "date": "2026-12-17T13:48:15Z"
+    },
+    {
+     "title": "Ebola survey in DRC reveals what people know and who they trust with their lives",
+     "url": "https://theconversation.com/ebola-survey-in-drc-reveals-what-people-know-and-who-they-trust-with-their-lives-298639",
+     "date": "2026-12-17T05:31:42Z"
+    },
+    {
+     "title": "Gadi Eisenkot’s fragile new government in Israel faces huge challenges",
+     "url": "https://theconversation.com/gadi-eisenkots-fragile-new-government-in-israel-faces-huge-challenges-299015",
+     "date": "2026-12-16T13:58:45Z"
+    },
+    {
+     "title": "Two years after the fall of Assad, many of Syria’s wounds remain unhealed",
+     "url": "https://theconversation.com/two-years-after-the-fall-of-assad-many-of-syrias-wounds-remain-unhealed-298653",
+     "date": "2026-12-16T13:55:19Z"
+    },
+    {
+     "title": "GLP-1 drugs are forcing retailers to overhaul return policies for clothes",
+     "url": "https://theconversation.com/glp-1-drugs-are-forcing-retailers-to-overhaul-return-policies-for-clothes-296804",
+     "date": "2026-12-16T13:43:40Z"
+    },
+    {
+     "title": "AI is helping solve famous ‘Millennium’ math problems – but what are these problems and why do they matter?",
+     "url": "https://theconversation.com/ai-is-helping-solve-famous-millennium-math-problems-but-what-are-these-problems-and-why-do-they-matter-293923",
+     "date": "2026-12-16T13:42:01Z"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "BBC Science": {
+   "topic": "自然・科學",
+   "items": [
+    {
+     "title": "Festive 1p supermarket veg sale causes farmer fury",
+     "url": "https://www.bbc.co.uk/news/articles/cmdxxrky7xpeo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 15:02:11 GMT"
+    },
+    {
+     "title": "Christmas Eve supermoon to light up UK night sky",
+     "url": "https://www.bbc.co.uk/weather/articles/crly5zexykv0o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 13:08:24 GMT"
+    },
+    {
+     "title": "Hydropower project threatens one of India's richest biodiversity hotspots",
+     "url": "https://www.bbc.co.uk/news/articles/cqkgr84npymno?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 12:25:25 GMT"
+    },
+    {
+     "title": "'Extraordinary response' as charity raises £13m to save historic estate",
+     "url": "https://www.bbc.co.uk/news/articles/c85yy395w999o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 11:04:36 GMT"
+    },
+    {
+     "title": "Seven of the biggest scientific discoveries this year - and an exclusive reveal",
+     "url": "https://www.bbc.co.uk/news/articles/cwlym70y08n7o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 01:03:42 GMT"
+    },
+    {
+     "title": "SpaceX successfully catches booster after Starship rocket launch",
+     "url": "https://www.bbc.co.uk/news/videos/cqg77970yn5lo?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 22:13:31 GMT"
+    },
+    {
+     "title": "Winter storm threatens holiday travel in US",
+     "url": "https://www.bbc.co.uk/news/videos/ck244pj0lv3eo?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 18:03:26 GMT"
+    },
+    {
+     "title": "How to spot the peak of the Ursid meteor shower this week",
+     "url": "https://www.bbc.co.uk/weather/articles/c6742x7npkywo?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 15:00:51 GMT"
+    },
+    {
+     "title": "Five children among 19 dead after flash flood engulfs Ecuadorean coastal town",
+     "url": "https://www.bbc.co.uk/news/articles/c8y5542lpp35o?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 12:47:35 GMT"
+    },
+    {
+     "title": "Storm to cause 'problems with Christmas travel' in the US",
+     "url": "https://www.bbc.co.uk/news/videos/c8zxx613qq41o?at_medium=RSS&at_campaign=rss",
+     "date": "Sun, 20 Dec 2026 18:20:30 GMT"
+    },
+    {
+     "title": "Discovering birdsong's secret language during my painful year",
+     "url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss",
+     "date": "Sun, 20 Dec 2026 00:17:49 GMT"
+    },
+    {
+     "title": "Wales' longest drought in 20 years comes to an end",
+     "url": "https://www.bbc.co.uk/news/articles/cqy7r7jmyjp3o?at_medium=RSS&at_campaign=rss",
+     "date": "Sat, 19 Dec 2026 19:17:14 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Science": {
+   "topic": "自然・科學",
+   "items": [
+    {
+     "title": "Huge mosaic found at ‘world’s first university’ where Aristotle taught Alexander the Great",
+     "url": "https://www.theguardian.com/world/2026/dec/22/huge-mosaic-world-first-university-aristotle-taught-alexander-the-great-greece",
+     "date": "Tue, 22 Dec 2026 11:19:18 GMT"
+    },
+    {
+     "title": "The space telescopes uncovering the secrets of dark matter and dark energy - video",
+     "url": "https://www.theguardian.com/science/video/2026/dec/22/the-space-telescopes-uncovering-the-secrets-of-dark-matter-and-dark-energy-video",
+     "date": "Tue, 22 Dec 2026 11:52:09 GMT"
+    },
+    {
+     "title": "Scientists make recyclable plastic from carbon dioxide in double advance",
+     "url": "https://www.theguardian.com/science/2026/dec/21/japan-scientists-make-recyclable-plastic-from-carbon-dioxide",
+     "date": "Mon, 21 Dec 2026 13:00:36 GMT"
+    },
+    {
+     "title": "Best of 2026: We’re reading less. And it’s making us stupid – podcast",
+     "url": "https://www.theguardian.com/science/audio/2026/dec/22/best-of-2026-were-reading-less-and-its-making-us-stupid-podcast",
+     "date": "Tue, 22 Dec 2026 05:00:55 GMT"
+    },
+    {
+     "title": "‘Disgraceful’: UK researchers condemn new residency rules as threat to science",
+     "url": "https://www.theguardian.com/science/2026/dec/21/uk-researchers-residency-rules-threat-science",
+     "date": "Mon, 21 Dec 2026 05:00:26 GMT"
+    },
+    {
+     "title": "What happened next: six people on their life-changing eclipse experiences – from marriage to giving birth",
+     "url": "https://www.theguardian.com/science/2026/dec/19/what-happened-next-six-people-on-their-life-changing-eclipse-experiences-from-marriage-to-giving-birth",
+     "date": "Sat, 19 Dec 2026 05:00:27 GMT"
+    },
+    {
+     "title": "‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve",
+     "url": "https://www.theguardian.com/science/2026/dec/19/cold-supermoon-christmas-eve",
+     "date": "Sat, 19 Dec 2026 09:00:32 GMT"
+    },
+    {
+     "title": "Darwin’s ‘tree of life’ sketch evolves into a garden at Cambridge college",
+     "url": "https://www.theguardian.com/science/2026/dec/21/darwin-tree-of-life-sketch-evolves-garden-cambridge-college",
+     "date": "Mon, 21 Dec 2026 11:00:34 GMT"
+    },
+    {
+     "title": "FDA approves clinical trial that will inject cancer patients with bleach: ‘This is insane’",
+     "url": "https://www.theguardian.com/us-news/2026/dec/20/fda-approves-clinical-trial-cancer-bleach",
+     "date": "Sun, 20 Dec 2026 13:10:23 GMT"
+    },
+    {
+     "title": "Scientists discover first new land mammal in the US for 88 years",
+     "url": "https://www.theguardian.com/environment/2026/dec/18/new-shrew-species-discovered",
+     "date": "Fri, 18 Dec 2026 22:38:28 GMT"
+    },
+    {
+     "title": "First-edition copy of Copernicus’s landmark 1543 book found 30 years after being stolen",
+     "url": "https://www.theguardian.com/books/2026/dec/18/copernicus-first-edition-book-found",
+     "date": "Fri, 18 Dec 2026 19:16:22 GMT"
+    },
+    {
+     "title": "Anthropic’s offer to fund biology research turns humans into tools of AI | Bruce Schneier and Barath Raghavan",
+     "url": "https://www.theguardian.com/commentisfree/2026/dec/22/anthropic-biology-research-ai",
+     "date": "Tue, 22 Dec 2026 11:00:02 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Environment": {
+   "topic": "自然・科學",
+   "items": [
+    {
+     "title": "California faces more destructive king tides, peaking over holiday weekend",
+     "url": "https://www.theguardian.com/us-news/2026/dec/22/california-king-tides-high-surf-flooding",
+     "date": "Tue, 22 Dec 2026 14:00:08 GMT"
+    },
+    {
+     "title": "US bans Chinese cars for 15 years despite global shift to electric vehicles",
+     "url": "https://www.theguardian.com/business/2026/dec/22/us-bans-chinese-electric-cars-impacts",
+     "date": "Tue, 22 Dec 2026 13:00:04 GMT"
+    },
+    {
+     "title": "Oil dislodged from 1953 shipwreck prompts big rescue effort of seabirds",
+     "url": "https://www.theguardian.com/environment/2026/dec/21/storms-northern-california-shipwreck-oil-seabirds",
+     "date": "Mon, 21 Dec 2026 17:08:38 GMT"
+    },
+    {
+     "title": "He was a climate change warrior in the Senate. Then he championed Trump’s permitting law",
+     "url": "https://www.theguardian.com/environment/2026/dec/21/sheldon-whitehouse-senate-baaja-climate",
+     "date": "Mon, 21 Dec 2026 12:00:35 GMT"
+    },
+    {
+     "title": "The world’s most colossal trees have survived it all. Now they face an unprecedented foe",
+     "url": "https://www.theguardian.com/us-news/ng-interactive/2026/dec/20/giant-sequoia-tree-megafires",
+     "date": "Sun, 20 Dec 2026 12:00:11 GMT"
+    },
+    {
+     "title": "Scientists discover first new land mammal in the US for 88 years",
+     "url": "https://www.theguardian.com/environment/2026/dec/18/new-shrew-species-discovered",
+     "date": "Fri, 18 Dec 2026 22:38:28 GMT"
+    },
+    {
+     "title": "Crack in California cliffside amid record tides prompts emergency repair work",
+     "url": "https://www.theguardian.com/us-news/2026/dec/17/california-cliffside-crack-el-nino-ritz-carlton",
+     "date": "Fri, 18 Dec 2026 00:04:50 GMT"
+    },
+    {
+     "title": "Emergency bushfire warning near Ballarat as bushwalkers rescued from Tasman national park",
+     "url": "https://www.theguardian.com/australia-news/2026/dec/22/australia-weather-fire-ban-summer-heatwave-bushfires",
+     "date": "Tue, 22 Dec 2026 15:19:34 GMT"
+    },
+    {
+     "title": "Wessex Water faces prosecution over alleged illegal sewage discharges",
+     "url": "https://www.theguardian.com/environment/2026/dec/22/wessex-water-prosecution-alleged-sewage-discharges",
+     "date": "Tue, 22 Dec 2026 13:02:28 GMT"
+    },
+    {
+     "title": "Nitrogen dioxide pollution from vehicles has halved across western Europe, study shows",
+     "url": "https://www.theguardian.com/environment/2026/dec/22/nitrogen-dioxide-pollution-vehicles-halved-across-western-europe",
+     "date": "Tue, 22 Dec 2026 09:00:02 GMT"
+    },
+    {
+     "title": "Guardian readers raise more than £400,000 for charity appeal",
+     "url": "https://www.theguardian.com/society/2026/dec/22/guardian-charity-appeal-2026-climate-disasters",
+     "date": "Tue, 22 Dec 2026 08:14:35 GMT"
+    },
+    {
+     "title": "‘Huge wave’ of carbon storage projects causes alarm in small-town USA as oil firms eye billions in subsidies",
+     "url": "https://www.theguardian.com/us-news/2026/jul/12/carbon-sequestration-projects-oil-companies-subsidies",
+     "date": "Sun, 12 Jul 2026 12:00:18 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "Quanta Magazine": {
+   "topic": "自然・科學",
+   "items": [
+    {
+     "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+     "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+     "date": "Mon, 21 Dec 2026 16:25:56 +0000"
+    },
+    {
+     "title": "Why Does Nature Rhyme?",
+     "url": "https://www.quantamagazine.org/why-does-nature-rhyme-20261218/",
+     "date": "Fri, 18 Dec 2026 14:37:27 +0000"
+    },
+    {
+     "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+     "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/",
+     "date": "Wed, 16 Dec 2026 14:55:43 +0000"
+    },
+    {
+     "title": "A Protein-Folding Expert Would Like a Word With Mathematicians",
+     "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+     "date": "Mon, 14 Dec 2026 14:50:19 +0000"
+    },
+    {
+     "title": "The AI Avalanche Continues to Sweep Over Math",
+     "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+     "date": "Fri, 11 Dec 2026 16:15:03 +0000"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "Knowable Magazine": {
+   "topic": "自然・科學",
+   "items": [
+    {
+     "title": "Aquatic insects are getting smaller. Here’s why.",
+     "url": "https://knowablemagazine.org/content/article/living-world/2026/aquatic-insects-are-shrinking-heres-why",
+     "date": "Mon, 21 Dec 2026 00:00:21 GMT"
+    },
+    {
+     "title": "Could environmental DNA — in air, in dust — help identify those who were at crime scenes?",
+     "url": "https://knowablemagazine.org/content/article/technology/2026/dna-in-air-could-help-solve-crimes",
+     "date": "Thu, 17 Dec 2026 00:00:17 GMT"
+    },
+    {
+     "title": "Self-driving labs will revolutionize how new materials are discovered",
+     "url": "https://knowablemagazine.org/content/article/technology/2026/the-rise-of-autonomous-labs-in-materials-science",
+     "date": "Sat, 12 Dec 2026 00:00:12 GMT"
+    },
+    {
+     "title": "The year’s top science stories: 2026 in environment and climate",
+     "url": "https://knowablemagazine.org/content/article/food-environment/2026/top-stories-2026-environment-climate",
+     "date": "Thu, 10 Dec 2026 00:00:10 GMT"
+    },
+    {
+     "title": "The year’s top science stories: Physicists highlight strides and surprises in 2026",
+     "url": "https://knowablemagazine.org/content/article/physical-world/2026/the-top-science-stories-2026-in-physics",
+     "date": "Wed, 09 Dec 2026 00:00:09 GMT"
+    },
+    {
+     "title": "The year’s top science stories: 2026 in biomedicine",
+     "url": "https://knowablemagazine.org/content/article/health-disease/2026/2026-developments-in-biomedicine",
+     "date": "Tue, 08 Dec 2026 00:00:08 GMT"
+    },
+    {
+     "title": "When defects in cilia lead to disease",
+     "url": "https://knowablemagazine.org/content/article/health-disease/2026/role-of-cilia-in-health-and-disease",
+     "date": "Wed, 02 Dec 2026 00:00:02 GMT"
+    },
+    {
+     "title": "Slow earthquakes are reshaping how we pinpoint where ‘the big ones’ will happen",
+     "url": "https://knowablemagazine.org/content/article/physical-world/2026/understanding-slow-earthquakes",
+     "date": "Tue, 01 Dec 2026 15:35:01 GMT"
+    },
+    {
+     "title": "The tiny life forms inhabiting Polar ice",
+     "url": "https://knowablemagazine.org/content/article/living-world/2026/microbial-life-in-arctic-ice",
+     "date": "Mon, 30 Nov 2026 13:36:30 GMT"
+    },
+    {
+     "title": "Tiny, threadlike connections act as ‘skyways’ between cells",
+     "url": "https://knowablemagazine.org/content/article/health-disease/2026/role-of-tunneling-nanotubes-in-health-and-disease",
+     "date": "Thu, 19 Nov 2026 14:00:19 GMT"
+    },
+    {
+     "title": "Secrets of a superfruit: The açaí genome gets decoded",
+     "url": "https://knowablemagazine.org/content/article/food-environment/2026/secrets-superfruit-acai-genome-gets-decoded",
+     "date": "Thu, 19 Nov 2026 12:37:19 GMT"
+    },
+    {
+     "title": "The quest to understand a tick-borne allergy to red meat",
+     "url": "https://knowablemagazine.org/content/article/health-disease/2026/red-meat-allergy-how-ticks-spread-alpha-gal-syndrome",
+     "date": "Wed, 18 Nov 2026 13:52:18 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Education": {
+   "topic": "教育・社會",
+   "items": [
+    {
+     "title": "Tuesday briefing: How author Katherine Rundell is getting children reading again",
+     "url": "https://www.theguardian.com/world/2026/dec/22/tuesday-briefing-how-author-katherine-rundell-is-getting-children-reading-again",
+     "date": "Tue, 22 Dec 2026 06:45:56 GMT"
+    },
+    {
+     "title": "Cambridge University asks chancellor Chris Smith to ‘step back from all official duties’",
+     "url": "https://www.theguardian.com/politics/2026/dec/21/cambridge-university-chancellor-chris-smith-step-back-official-duties",
+     "date": "Mon, 21 Dec 2026 20:00:57 GMT"
+    },
+    {
+     "title": "Darwin’s ‘tree of life’ sketch evolves into a garden at Cambridge college",
+     "url": "https://www.theguardian.com/science/2026/dec/21/darwin-tree-of-life-sketch-evolves-garden-cambridge-college",
+     "date": "Mon, 21 Dec 2026 11:00:34 GMT"
+    },
+    {
+     "title": "Cambridge embroiled in new row as chancellor steps back over sexual allegations",
+     "url": "https://www.theguardian.com/education/2026/dec/19/cambridge-embroiled-in-new-row-over-allegations-against-chancellor",
+     "date": "Sat, 19 Dec 2026 10:41:49 GMT"
+    },
+    {
+     "title": "The lost children: how love, patience – and horses – are helping those excluded from education in Honduras",
+     "url": "https://www.theguardian.com/global-development/2026/dec/18/honduras-education-children-learning-difficulties-neurodivergent",
+     "date": "Fri, 18 Dec 2026 11:00:08 GMT"
+    },
+    {
+     "title": "Hundreds of files related to Joanna Howe are being investigated by Adelaide University, court told",
+     "url": "https://www.theguardian.com/australia-news/2026/dec/18/joanna-howe-adelaide-university-abortion-legal-action-fair-work-academic-freedom-ntwnfb",
+     "date": "Fri, 18 Dec 2026 06:58:38 GMT"
+    },
+    {
+     "title": "Revealed: major childcare group funded criminal defence of paedophile staff member",
+     "url": "https://www.theguardian.com/society/2026/dec/15/childcare-nursery-group-bright-horizons-funded-criminal-defence-paedophile-staff-member",
+     "date": "Tue, 15 Dec 2026 11:40:56 GMT"
+    },
+    {
+     "title": "The Guardian University Guide 2027 – the rankings",
+     "url": "https://www.theguardian.com/education/ng-interactive/2026/sep/12/the-guardian-university-guide-2027-the-rankings",
+     "date": "Sat, 12 Sep 2026 06:58:33 GMT"
+    },
+    {
+     "title": "How primary schools could teach pupils to spot online conspiracy theories",
+     "url": "https://www.theguardian.com/education/2026/dec/01/how-primary-schools-could-teach-children-to-spot-online-conspiracy-theories",
+     "date": "Tue, 01 Dec 2026 19:28:45 GMT"
+    },
+    {
+     "title": "Think you know primary school spelling and grammar? Try our quiz and find out",
+     "url": "https://www.theguardian.com/education/2026/dec/01/primary-school-spelling-grammar-quiz",
+     "date": "Tue, 01 Dec 2026 14:43:50 GMT"
+    },
+    {
+     "title": "‘There’s a lot of nihilism’: debt-laden students fear for their futures",
+     "url": "https://www.theguardian.com/education/2026/nov/30/debt-laden-derby-university-students-fear-for-future",
+     "date": "Mon, 30 Nov 2026 10:28:44 GMT"
+    },
+    {
+     "title": "Trump’s immigration crackdown drives international students away from US universities",
+     "url": "https://www.theguardian.com/education/2026/nov/22/trump-immigration-crackdown-international-students",
+     "date": "Sun, 22 Nov 2026 13:00:28 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Society": {
+   "topic": "教育・社會",
+   "items": [
+    {
+     "title": "Judge calls on digital platforms for full disclosure as sixth man jailed in Joanne Young case",
+     "url": "https://www.theguardian.com/society/2026/dec/22/man-mohammed-hassan-jailed-sexual-assault-joanne-young",
+     "date": "Tue, 22 Dec 2026 13:06:30 GMT"
+    },
+    {
+     "title": "Guardian readers raise more than £400,000 for charity appeal",
+     "url": "https://www.theguardian.com/society/2026/dec/22/guardian-charity-appeal-2026-climate-disasters",
+     "date": "Tue, 22 Dec 2026 08:14:35 GMT"
+    },
+    {
+     "title": "‘The heart of our communities’: how football clubs like Everton are tackling the Neets crisis",
+     "url": "https://www.theguardian.com/society/2026/dec/22/youth-hubs-football-clubs-neets-training-employment",
+     "date": "Tue, 22 Dec 2026 07:00:58 GMT"
+    },
+    {
+     "title": "What happened next: the east London housing estate where the taps ran dry",
+     "url": "https://www.theguardian.com/society/2026/dec/22/what-happened-next-the-east-london-housing-estate-where-the-taps-ran-dry",
+     "date": "Tue, 22 Dec 2026 05:00:56 GMT"
+    },
+    {
+     "title": "Joanne Young called ‘hero of our times’ as ex-husband jailed for drugging and raping her",
+     "url": "https://www.theguardian.com/society/2026/dec/21/philip-young-jailed-drug-rape-joanne-young",
+     "date": "Mon, 21 Dec 2026 19:13:25 GMT"
+    },
+    {
+     "title": "Joanne Young tells court being raped by husband and strangers has left her ‘broken’",
+     "url": "https://www.theguardian.com/uk-news/2026/dec/21/joanne-young-court-rape-husband-impact-statement",
+     "date": "Mon, 21 Dec 2026 14:56:26 GMT"
+    },
+    {
+     "title": "Train GPs to spot signs of bipolar to speed up diagnoses, experts urge",
+     "url": "https://www.theguardian.com/society/2026/dec/21/bipolar-diagnoses-gp-training-experts",
+     "date": "Mon, 21 Dec 2026 14:00:39 GMT"
+    },
+    {
+     "title": "Victoria’s mental health crisis has been decades in the making. It’s going to be harder than potholes to fix | Zoe Daniel",
+     "url": "https://www.theguardian.com/society/commentisfree/2026/nov/27/mental-health-crisis-victoria-state-election-2026-comment-homelessness",
+     "date": "Thu, 26 Nov 2026 14:00:37 GMT"
+    },
+    {
+     "title": "Will the Milburn review come good or go south? Either way, we’ll always have Eurovision",
+     "url": "https://www.theguardian.com/society/2026/nov/17/will-the-milburn-review-come-good-or-go-south-either-way-well-always-have-eurovision",
+     "date": "Tue, 17 Nov 2026 18:28:42 GMT"
+    },
+    {
+     "title": "Our five-year-old has hearing loss and may one day be blind. Here is where I find hope",
+     "url": "https://www.theguardian.com/society/2026/nov/16/our-five-year-old-has-hearing-loss-and-may-one-day-be-blind-here-is-where-i-find-hope",
+     "date": "Sun, 15 Nov 2026 14:00:17 GMT"
+    },
+    {
+     "title": "I’ve had a stinking cold this week – and I’m longing for good advice | Adrian Chiles",
+     "url": "https://www.theguardian.com/society/commentisfree/2026/nov/12/adrian-chiles-stinking-cold-stay-in-bed",
+     "date": "Thu, 12 Nov 2026 11:00:47 GMT"
+    },
+    {
+     "title": "US plan to tackle deadly measles outbreak fails to prioritize vaccination",
+     "url": "https://www.theguardian.com/us-news/2026/dec/22/measles-plan-outbreak-vaccine",
+     "date": "Tue, 22 Dec 2026 16:05:22 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "ProPublica": {
+   "topic": "教育・社會",
+   "items": [
+    {
+     "title": "Watch: Pete Hegseth Bet on “Maximum Lethality.” Hundreds of Civilians Have Died in U.S. Military Strikes.",
+     "url": "https://www.propublica.org/article/hegseth-civilian-casualties-chmr-program-explained",
+     "date": "Tue, 22 Dec 2026 10:30:00 +0000"
+    },
+    {
+     "title": "We Found Philadelphia Lawyers Failed Dozens of Wrongful Conviction Clients. The Public Defender Says She Can Do Better.",
+     "url": "https://www.propublica.org/article/post-conviction-legal-delays-philadelphia-pennsylvania-impact",
+     "date": "Tue, 22 Dec 2026 10:00:00 +0000"
+    },
+    {
+     "title": "We Compiled the Private School Regulations of Every State",
+     "url": "https://www.propublica.org/article/private-school-state-regulations-database",
+     "date": "Mon, 21 Dec 2026 11:00:00 +0000"
+    },
+    {
+     "title": "How a Politically Connected Alaska Company Shaped a Law Boosting Telecom Subsidies by 65%",
+     "url": "https://www.propublica.org/article/alaska-telecom-gci-lawmakers-schools",
+     "date": "Mon, 21 Dec 2026 10:00:00 +0000"
+    },
+    {
+     "title": "“We’re Not Going to Lose Any Fight”: Inside the Mind of the Border Patrol Agent Who Shot a Chicago Woman",
+     "url": "https://www.propublica.org/article/border-patrol-agent-charles-exum-marimar-martinez-chicago",
+     "date": "Sat, 19 Dec 2026 10:00:00 +0000"
+    },
+    {
+     "title": "Massachusetts Regulators Consider Reforms to Sports Betting VIP Programs",
+     "url": "https://www.propublica.org/article/massachusetts-gaming-commission-reform-proposal-sports-betting",
+     "date": "Fri, 18 Dec 2026 20:50:00 +0000"
+    },
+    {
+     "title": "The CDC Has Started Tracking Vitamin K Shot Refusals. Lawmakers Say It’s Not Enough.",
+     "url": "https://www.propublica.org/article/cdc-vitamin-k-shot-refusals-data",
+     "date": "Fri, 18 Dec 2026 11:30:00 +0000"
+    },
+    {
+     "title": "Dan Patrick Pushed to Take Power Away From Colleges and Universities in Texas. His Efforts May Be Hard to Undo.",
+     "url": "https://www.propublica.org/article/dan-patrick-texas-higher-education",
+     "date": "Fri, 18 Dec 2026 11:00:00 +0000"
+    },
+    {
+     "title": "Utah Leaders Promised a Refuge for Immigrants. They’ve Aided Trump’s Mass Deportation Effort.",
+     "url": "https://www.propublica.org/article/utah-compact-immigrants-ice-detention",
+     "date": "Fri, 18 Dec 2026 10:30:00 +0000"
+    },
+    {
+     "title": "“Why Won’t Anyone Do Anything?”: For Some Women in Federal Prison, Rape Came With Their Sentence",
+     "url": "https://www.propublica.org/article/womens-federal-prison-sexual-abuse-profiles",
+     "date": "Fri, 18 Dec 2026 10:00:00 +0000"
+    },
+    {
+     "title": "Millions of Renters Could Benefit From $360M in Settlements Over Alleged Price-Fixing Scheme",
+     "url": "https://www.propublica.org/article/realpage-yieldstar-rent-landlord-price-fixing-settlement",
+     "date": "Thu, 17 Dec 2026 23:00:00 +0000"
+    },
+    {
+     "title": "European Union Hits Donald Trump Jr.’s Wedding Benefactor With Sanctions",
+     "url": "https://www.propublica.org/article/kremlev-banned-european-union-sanctions",
+     "date": "Thu, 17 Dec 2026 18:50:00 +0000"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "BBC Sport": {
+   "topic": "運動",
+   "items": [
+    {
+     "title": "It's four years since a winter World Cup in Qatar - what will Saudi Arabia be like?",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cq1md4r181pvo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 15:33:06 GMT"
+    },
+    {
+     "title": "Kerr to rejoin Chelsea - just six months after leaving",
+     "url": "https://www.bbc.co.uk/sport/football/articles/c63rrl4p4zlyo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 16:30:02 GMT"
+    },
+    {
+     "title": "Brook to come out of retirement to face Eubank in Manchester",
+     "url": "https://www.bbc.co.uk/sport/boxing/articles/cmpdwdlyjxgno?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 16:37:29 GMT"
+    },
+    {
+     "title": "Catchin' Sachin - predicting when Root might break run-scoring record",
+     "url": "https://www.bbc.co.uk/sport/cricket/articles/ckg55843j572o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 07:53:04 GMT"
+    },
+    {
+     "title": "Newcastle centre Hutchison retires aged 28",
+     "url": "https://www.bbc.co.uk/sport/rugby-union/articles/cmvgglp261x9o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 12:38:44 GMT"
+    },
+    {
+     "title": "Six members of Maradona's medical team guilty of contributing to his death",
+     "url": "https://www.bbc.co.uk/news/articles/cq9vvpgzyl84o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 16:48:48 GMT"
+    },
+    {
+     "title": "The UFC fighter who also works as a paramedic",
+     "url": "https://www.bbc.co.uk/sport/mixed-martial-arts/articles/c6zxv1z9zekno?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 08:13:35 GMT"
+    },
+    {
+     "title": "Test your knowledge on men's World Cup nations",
+     "url": "https://www.bbc.co.uk/sport/football/articles/c3326d1g7p4o?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 01 Jun 2026 05:59:02 GMT"
+    },
+    {
+     "title": "Can you name every club in the Premier League and EFL?",
+     "url": "https://www.bbc.co.uk/sport/football/articles/ckge70rellxo?at_medium=RSS&at_campaign=rss",
+     "date": "Fri, 03 Apr 2026 07:25:41 GMT"
+    },
+    {
+     "title": "How many Wimbledon champions do you know?",
+     "url": "https://www.bbc.co.uk/sport/tennis/articles/cx21gvgrykko?at_medium=RSS&at_campaign=rss",
+     "date": "Sat, 11 Jul 2026 08:44:08 GMT"
+    },
+    {
+     "title": "Could you recall every F1 world drivers' champion?",
+     "url": "https://www.bbc.co.uk/sport/formula1/articles/c7094g8p4wwo?at_medium=RSS&at_campaign=rss",
+     "date": "Wed, 01 Apr 2026 07:56:34 GMT"
+    },
+    {
+     "title": "Golf genius? Name every European Masters winner",
+     "url": "https://www.bbc.co.uk/sport/golf/articles/cn53qlz0y6vo?at_medium=RSS&at_campaign=rss",
+     "date": "Wed, 15 Apr 2026 08:11:13 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Sport": {
+   "topic": "運動",
+   "items": [
+    {
+     "title": "Tommy DeVito outplays Mahomes as Patriots stun Chiefs on last-minute TD",
+     "url": "https://www.theguardian.com/sport/2026/dec/22/chiefs-patriots-monday-night-football-tommy-devito-patrick-mahomes",
+     "date": "Tue, 22 Dec 2026 05:14:04 GMT"
+    },
+    {
+     "title": "Kevin Durant ‘shocked and saddened’ after Nike abruptly ends lifetime deal over rival youth league",
+     "url": "https://www.theguardian.com/sport/2026/dec/22/kevin-durant-nike-lifetime-deal-youth-league",
+     "date": "Tue, 22 Dec 2026 12:45:06 GMT"
+    },
+    {
+     "title": "Sam Kerr rejoins Chelsea from Gotham FC in shock transfer deal",
+     "url": "https://www.theguardian.com/football/2026/dec/22/sam-kerr-rejoins-chelsea-from-gotham-fc-in-shock-transfer-deal",
+     "date": "Tue, 22 Dec 2026 16:32:04 GMT"
+    },
+    {
+     "title": "Six members of Diego Maradona’s medical team convicted over footballer’s death",
+     "url": "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death",
+     "date": "Tue, 22 Dec 2026 15:57:53 GMT"
+    },
+    {
+     "title": "The 100 best male footballers in the world 2026 – Nos 100-41",
+     "url": "https://www.theguardian.com/football/ng-interactive/2026/dec/21/100-best-male-footballers-in-the-world-2026",
+     "date": "Tue, 22 Dec 2026 08:00:06 GMT"
+    },
+    {
+     "title": "Year of the young: the wonderkids who ruled the sports world in 2026",
+     "url": "https://www.theguardian.com/sport/2026/dec/22/year-of-the-young-the-wonderkids-who-ruled-the-sports-world-in-2026",
+     "date": "Tue, 22 Dec 2026 06:00:58 GMT"
+    },
+    {
+     "title": "David Squires on … Santa Haaland bringing joy to the football world",
+     "url": "https://www.theguardian.com/football/picture/2026/dec/22/david-squires-on-santa-haaland-bringing-joy-to-the-football-world",
+     "date": "Tue, 22 Dec 2026 11:38:31 GMT"
+    },
+    {
+     "title": "‘I don’t see it rewinding’: ex-Fifa exec James Johnson on mega World Cups and soccer’s North American future",
+     "url": "https://www.theguardian.com/football/2026/dec/22/james-johnson-canada-soccer-interview-world-cups",
+     "date": "Tue, 22 Dec 2026 10:00:50 GMT"
+    },
+    {
+     "title": "Gianni Infantino sidelined Fifa council when pledging to spearhead $75m investment in Trump’s Board of Peace",
+     "url": "https://www.theguardian.com/football/2026/dec/21/gianni-infantino-sidelined-fifa-council-pledging-donald-trump-board-of-peace",
+     "date": "Mon, 21 Dec 2026 17:30:40 GMT"
+    },
+    {
+     "title": "Luis Rubiales loses appeal against sexual assault conviction for kissing Jennifer Hermoso",
+     "url": "https://www.theguardian.com/football/2026/dec/22/luis-rubiales-loses-appeal-against-sexual-assault-conviction-for-kissing-jennifer-hermoso",
+     "date": "Tue, 22 Dec 2026 15:47:35 GMT"
+    },
+    {
+     "title": "Southampton fined £80,000 over provocative ‘spygate’ celebrations",
+     "url": "https://www.theguardian.com/football/2026/dec/22/southampton-fined-80000-over-provocative-spygate-celebrations-middlesbrough",
+     "date": "Tue, 22 Dec 2026 15:14:24 GMT"
+    },
+    {
+     "title": "The intense FA camps turning young ‘hobby referees’ into future professionals",
+     "url": "https://www.theguardian.com/football/2026/dec/22/football-association-referees-camp-premier-league",
+     "date": "Tue, 22 Dec 2026 08:00:02 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "BBC Business": {
+   "topic": "商業・科技",
+   "items": [
+    {
+     "title": "Festive 1p supermarket veg sale causes farmer fury",
+     "url": "https://www.bbc.co.uk/news/articles/cmdxxrky7xpeo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 15:02:11 GMT"
+    },
+    {
+     "title": "China and EU criticise US move to restrict AI chip exports",
+     "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 14:38:28 GMT"
+    },
+    {
+     "title": "UK government borrows less than expected in November",
+     "url": "https://www.bbc.co.uk/news/articles/ckg558lj0m70o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 10:32:49 GMT"
+    },
+    {
+     "title": "Roblox sued for 'empty promises' over child safety",
+     "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 11:56:42 GMT"
+    },
+    {
+     "title": "'They could end up being your boss': The risks and rewards of workplace romances",
+     "url": "https://www.bbc.co.uk/news/articles/cqlymmdy7djko?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 00:01:13 GMT"
+    },
+    {
+     "title": "'I even got into his van': How I spotted the signs of a scam before handing over any cash",
+     "url": "https://www.bbc.co.uk/news/articles/c8n500k4694wo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 07:28:17 GMT"
+    },
+    {
+     "title": "HMRC denies 'covering up' hack stealing 8.5 million people's data",
+     "url": "https://www.bbc.co.uk/news/articles/cjlyy6wxwpkxo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 10:12:07 GMT"
+    },
+    {
+     "title": "US passes bill to ban prediction market bets on death and war",
+     "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 02:55:57 GMT"
+    },
+    {
+     "title": "Trump Accounts: Elon Musk's SpaceX gives millions of shares to kids",
+     "url": "https://www.bbc.co.uk/news/articles/crlyy43184q7o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 03:30:59 GMT"
+    },
+    {
+     "title": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
+     "url": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 20:46:23 GMT"
+    },
+    {
+     "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+     "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 22:46:57 GMT"
+    },
+    {
+     "title": "Keep the labels and sell it straight away - how to make money from unwanted Christmas presents",
+     "url": "https://www.bbc.co.uk/news/articles/c35y19vlx8vpo?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 00:43:14 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "The Guardian Business": {
+   "topic": "商業・科技",
+   "items": [
+    {
+     "title": "As AI upends cybersecurity, ‘bug bounty’ hunters navigate a rapidly changing industry",
+     "url": "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters",
+     "date": "Sun, 20 Dec 2026 14:00:07 GMT"
+    },
+    {
+     "title": "US Senate passes export-control bill amid Nvidia concerns",
+     "url": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+     "date": "Mon, 21 Dec 2026 00:19:42 GMT"
+    },
+    {
+     "title": "Dunesday has landed: Avengers: Doomsday and Dune: Part Three break records at the box office",
+     "url": "https://www.theguardian.com/film/2026/dec/21/avengers-doomsday-dune-part-three-break-records-dunesday-box-office",
+     "date": "Mon, 21 Dec 2026 11:28:45 GMT"
+    },
+    {
+     "title": "US commerce secretary faces furious bipartisan grilling over Nvidia chips in China",
+     "url": "https://www.theguardian.com/us-news/2026/dec/17/howard-lutnick-senate-questioning-family-ties-nvidia",
+     "date": "Thu, 17 Dec 2026 19:15:50 GMT"
+    },
+    {
+     "title": "California passes historic ban on some artificial stone products amid lung disease crisis",
+     "url": "https://www.theguardian.com/us-news/2026/dec/17/california-ban-artificial-stone-countertops-silicosis",
+     "date": "Fri, 18 Dec 2026 01:28:32 GMT"
+    },
+    {
+     "title": "New York City passes law to regulate Amazon deliveries in win for Mamdani",
+     "url": "https://www.theguardian.com/us-news/2026/dec/17/nyc-amazon-delivery-bill-fees",
+     "date": "Thu, 17 Dec 2026 23:08:01 GMT"
+    },
+    {
+     "title": "TikTok hit with record €1.9bn EU fine over impact of ‘slot machine-like’ app",
+     "url": "https://www.theguardian.com/technology/2026/dec/17/tiktok-record-eu-fine-impact-app-social-media-european-commission",
+     "date": "Thu, 17 Dec 2026 13:16:11 GMT"
+    },
+    {
+     "title": "Fired Apple employees set up worker-owned ‘Genius Bar’ service",
+     "url": "https://www.theguardian.com/us-news/2026/dec/17/apple-rival-genius-bar",
+     "date": "Thu, 17 Dec 2026 12:00:38 GMT"
+    },
+    {
+     "title": "Voting firm Smartmatic asks judge to force Fox to share details on ouster of Maria Bartiromo",
+     "url": "https://www.theguardian.com/media/2026/dec/16/smartmatic-fox-news-maria-bartiromo-lawsuit",
+     "date": "Wed, 16 Dec 2026 20:59:39 GMT"
+    },
+    {
+     "title": "Lina Khan on the ‘cowardice and complicity’ of corporate America",
+     "url": "https://www.theguardian.com/us-news/2026/dec/18/lina-khan-blue-wave-consumer-protections",
+     "date": "Fri, 18 Dec 2026 11:00:05 GMT"
+    },
+    {
+     "title": "AI is supposed to replace millions of workers. I still can’t get my printer to work | Gene Marks",
+     "url": "https://www.theguardian.com/business/2026/dec/19/ai-workers-job-replacement",
+     "date": "Sat, 19 Dec 2026 12:00:38 GMT"
+    },
+    {
+     "title": "‘My children lost coverage too’: Trump’s Medicaid cuts leave healthcare workers reeling",
+     "url": "https://www.theguardian.com/us-news/2026/dec/16/medicaid-cuts-healthcare-workers",
+     "date": "Wed, 16 Dec 2026 12:00:37 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
+  },
+  "BBC Technology": {
+   "topic": "商業・科技",
+   "items": [
+    {
+     "title": "Major Xbox outage stops some gamers from logging in and playing games",
+     "url": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 15:01:38 GMT"
+    },
+    {
+     "title": "FTC sues Roblox and its CEO for 'empty promises' over child safety claims",
+     "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 11:56:42 GMT"
+    },
+    {
+     "title": "US passes bill to ban prediction market bets on death and war",
+     "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
+     "date": "Tue, 22 Dec 2026 02:55:57 GMT"
+    },
+    {
+     "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+     "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 22:46:57 GMT"
+    },
+    {
+     "title": "Microsoft boss calls out 'ever-increasing tax' created by new AI models",
+     "url": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 20:46:23 GMT"
+    },
+    {
+     "title": "China vows measures against US laws to restrict AI chip exports",
+     "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
+     "date": "Mon, 21 Dec 2026 15:54:41 GMT"
+    },
+    {
+     "title": "I asked an AI bot to make my phone calls. Here's what happened",
+     "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
+     "date": "Sun, 20 Dec 2026 00:40:33 GMT"
+    },
+    {
+     "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+     "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss",
+     "date": "Sat, 19 Dec 2026 23:05:29 GMT"
+    },
+    {
+     "title": "007 will return - James Bond game sequel revealed to be in the works",
+     "url": "https://www.bbc.co.uk/news/articles/cxlyllyzmj93o?at_medium=RSS&at_campaign=rss",
+     "date": "Fri, 18 Dec 2026 18:08:57 GMT"
+    },
+    {
+     "title": "We have never seen this many cyber-attacks. This is why they're happening",
+     "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
+     "date": "Fri, 18 Dec 2026 16:25:48 GMT"
+    },
+    {
+     "title": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
+     "url": "https://www.bbc.co.uk/news/articles/cm4gnnnyq5pzo?at_medium=RSS&at_campaign=rss",
+     "date": "Fri, 18 Dec 2026 15:20:54 GMT"
+    },
+    {
+     "title": "Anthropic unveils hundreds of potential biological AI discoveries",
+     "url": "https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss",
+     "date": "Fri, 18 Dec 2026 07:06:04 GMT"
+    }
+   ],
+   "updated": "2026-12-22T16:50:40.980472+00:00",
+   "error": false
   }
+ }
 }
