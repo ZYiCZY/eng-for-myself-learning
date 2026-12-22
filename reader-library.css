@@ -92,3 +92,10 @@ body.reader-active .main-content{padding-top:10px}
 .reader-immersive[data-paper-layout="spread"] #novelReaderText.paper-paginated{max-width:none;column-width:auto;column-count:2;column-gap:36px;column-rule:1px solid var(--reader-edge)}
 }
 @media(max-width:520px){.reader-immersive .paper-options{gap:4px}.reader-immersive .paper-options .field{max-width:100px}}
+
+.reader-immersive .paper-seek{width:100%;min-height:28px;accent-color:var(--ink)}
+.reader-immersive .paper-seek[hidden]{display:none}
+.reader-immersive.paper-leisure [data-reader-panel="study"],.reader-immersive.paper-leisure [data-reader-panel="tools"],.reader-immersive.paper-leisure [data-act="markNovelRead"]{display:none!important}
+.reader-immersive.paper-full-view{max-width:none;padding-inline:max(8px,env(safe-area-inset-left,0px))}
+.reader-immersive.paper-full-view .reader-page{min-height:80vh}
+.reader-immersive.paper-full-view #novelReaderText.paper-paginated{height:clamp(200px,60vh,900px);height:clamp(200px,60dvh,900px)}
