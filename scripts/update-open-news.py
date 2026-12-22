@@ -2,6 +2,7 @@ import json, pathlib, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 feeds={"BBC World":"https://feeds.bbci.co.uk/news/world/rss.xml","BBC Technology":"https://feeds.bbci.co.uk/news/technology/rss.xml","The Guardian World":"https://www.theguardian.com/world/rss","Quanta Magazine":"https://www.quantamagazine.org/feed/"}
+feeds.update({"BBC Business":"https://feeds.bbci.co.uk/news/business/rss.xml","BBC Science":"https://feeds.bbci.co.uk/news/science_and_environment/rss.xml","The Guardian Science":"https://www.theguardian.com/science/rss","The Guardian Business":"https://www.theguardian.com/business/rss"})
 p=pathlib.Path("data/open-news.json")
 try: old=json.loads(p.read_text())
 except (OSError,ValueError): old={}
