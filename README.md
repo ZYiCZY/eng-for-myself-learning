@@ -242,6 +242,14 @@ python -m http.server 8765
 - 1F 補上樓層小圖（`assets/astral-library/floors/reading-room-1f.jpg`，600×400，AI 生成，來源為 ECU Figma 節點 117:20）；原有四格樓層圖集不變。
 - 五個樓層在手機、平板與桌面都排成同一排。
 
+### RC5.6.6-B1 · 更深入的新聞：六個授權全文來源
+
+- 站內全文新增 Mongabay（環境，CC BY-ND 4.0）、KFF Health News（健康，CC BY-NC-ND 4.0）、The Hechinger Report（教育，CC BY-NC-ND 4.0）、Eurasianet（中亞・高加索，CC BY-ND 4.0）、African Arguments（非洲，CC BY-NC-SA 4.0）、The Public Domain Review（藝術・文學・文化史，CC BY-SA 4.0）。各家轉載條款於 2026-12-22 讀過，網址列在 `scripts/update-open-news.py`。
+- 這六家的文章保留原文文字、作者與原文連結，並依各家要求在文首附上出處；圖片不收錄。ND 授權不可改寫、簡化或翻譯。Mongabay 建議轉載時改寫標題，這裡維持原標題。
+- 文章中的原始連結以 ↗ 顯示在連結文字後面；點字查詞不受影響。先前加入書架的文章不會自動補上連結。
+- 每篇收錄前會檢查：400 字以上、不是其他媒體的稿件；The Public Domain Review 只收頁面上標明 CC BY-SA 4.0 的文章（書摘不收）。賭博類連結一律移除，因為 African Arguments 的網頁頁尾曾出現這類連結。
+- 每家最多保留 8 篇，隨每日排程更新。
+
 ## RC5.6.6-F1 · 1F 報刊閱覽室、Threads Library 引導、手機閱讀版面
 
 - 星際圖書館加入「1F · 報刊閱覽室」樓層按鈕；一進門直接顯示今日新聞與站內全文，可依主題切換。Open Knowledge 的新聞、全文、免費教材、我的收藏改由 1F 進入，與 `open-knowledge.html` 共用 `js/knowledge-ui.js`。
