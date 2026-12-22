@@ -206,6 +206,29 @@ try{
  assert.equal(await page.locator('.book-shelf-card').filter({hasText:'Pack Book'}).count(),2);
  await page.locator('[data-shelf-category="press"]').click();
  assert.equal(await page.locator('.book-shelf-card').count(),1);
+ // Standalone knowledge page: tabs, topic filter, read/save/note state, and hand-off into the app reader.
+ await page.goto(base+'open-knowledge.html#daily-news',{waitUntil:'domcontentloaded'});
+ await page.locator('.ok-item').first().waitFor();
+ assert.equal(await page.locator('#news-results .ok-item').count(),15);
+ await page.locator('#newsTopics .ok-chip').nth(2).click();
+ const chosen=await page.locator('#newsTopics .ok-chip[aria-pressed="true"]').textContent();
+ assert((await page.locator('#news-results .ok-meta').allTextContents()).every(t=>t.includes(chosen)));
+ const story=page.locator('#news-results .ok-item').first(),headline=await story.locator('.ok-title').textContent();
+ await story.locator('[data-act="save"]').click();await story.locator('[data-act="read"]').click();
+ await story.locator('[data-act="note"]').click();await story.locator('textarea').fill('My note');await story.locator('.ok-note .btn').click();
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('.ok-item').first().waitFor();
+ await page.locator('.ok-tabs a[href="#saved-news"]').click();
+ assert.equal((await page.locator('#saved-news-list .ok-title').first().textContent()),headline);
+ assert.equal(await page.locator('#saved-news-list .is-read').count(),1);
+ assert.equal(await page.locator('#news-notes-list .ok-note-text').textContent(),'My note');
+ await page.locator('.ok-tabs a[href="#books"]').click();
+ await page.locator('#q').fill('psychology');assert(await page.locator('#inAppBooks [data-open-pack="psychology-2e"]').isVisible());
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+ await page.locator('.ok-tabs a[href="#articles"]').click();
+ const piece=page.locator('#article-results [data-open-article]').nth(1),pieceTitle=await piece.textContent();
+ await piece.click();await page.locator('.reader-source').waitFor();
+ assert.equal((await page.locator('#readerChapterTitle').textContent()).trim(),pieceTitle.trim());
  assert.equal(errors.length,0,errors.join('; '));
  console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored','vocabulary and grammar answer lock, saved review and mobile overflow'],errors},null,2));
 }catch(e){

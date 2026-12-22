@@ -234,6 +234,7 @@ python -m http.server 8765
 
 - **開放教科書站內全文**：`books/open/` 收錄 10 本 OpenStax 教科書（心理、社會、人類學、哲學、世界史兩冊、天文、商業倫理、行銷、資訊管理），由 `scripts/build-open-books.py` 從 OpenStax 官方 GitHub 原始檔轉換。授權為 CC BY-NC-SA 4.0，閱讀頁固定顯示官方網址與授權。僅文字：圖、表、習題、參考文獻未收錄。
 - **每日外刊**：`data/open-news.json` 為 32 個來源、9 個主題的標題與連結；`data/open-articles.json` 只收授權允許自動轉載的全文，並附出處與授權。BBC、Guardian、The Conversation、ProPublica 等不收全文。
+- **Open Knowledge 頁面改版**：新聞、站內全文、教材、收藏四個分頁；主題標籤、分批顯示、行內筆記；沿用主站字型、配色與深色模式。原有已讀、收藏與筆記資料不變。
 - **ECU 書籍包（.json）**：書架可一次匯入多本並自動分類，重複匯入不會產生副本、不覆蓋進度。私人書籍包只在瀏覽器本機解析，不得提交到此儲存庫。
 
 ### RC5.6.6-A1 · Shared library categories (2026-12-22)
