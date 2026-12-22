@@ -224,6 +224,7 @@ try{
  await page.locator('[data-novel-focus]').click();await page.getByRole('button',{name:'逐頁模式（試用）'}).click();
  await page.getByRole('button',{name:'隱藏工具列'}).click();
  await page.waitForFunction(()=>document.querySelector('#novelReaderText').clientHeight>=400&&!document.querySelector('.reader-top').offsetParent);
+ assert(await page.locator('#novelReaderText').evaluate(n=>getComputedStyle(n).touchAction.includes('pan-y')),'A sideways swipe turns one page without native scrolling');
  await page.getByRole('button',{name:'顯示工具列'}).click();await page.getByRole('button',{name:'返回連續捲動'}).click();await page.locator('[data-novel-focus]').click();await page.setViewportSize(size);
  await page.goto(base+'open-knowledge.html#daily-news',{waitUntil:'domcontentloaded'});
  await page.locator('.ok-item').first().waitFor();
