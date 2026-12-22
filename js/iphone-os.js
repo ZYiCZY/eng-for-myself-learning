@@ -352,12 +352,20 @@ function renderHomeScreen(ctx) {
   </div>`;
 }
 
+// Story order is fixed when the feed is shown; marking a story as seen must not move it while the viewer is open.
+let storyOrder=[];
+function keepStoryOrder(ordered,openId){
+  if(!openId)storyOrder=ordered.map(x=>x.id);
+  else if(!storyOrder.includes(openId)){const open=ordered.find(x=>x.id===openId);if(open)storyOrder=[...ordered.filter(x=>x.author===open.author),...ordered.filter(x=>x.author!==open.author)].map(x=>x.id);}
+  const rank=x=>{const i=storyOrder.indexOf(x.id);return i<0?storyOrder.length:i;};
+  return [...ordered].sort((a,b)=>rank(a)-rank(b));
+}
 function renderInstagram(ctx) {
   const { s, ui, P, LOCS, RESIDENCES, npcLocation, avatar, translation } = ctx;
   const sub = ui.phoneSub || 'feed';
   const allNames = Object.keys(P);
   const storyName = sub.startsWith('story:') ? sub.slice(6) : '';
-  const live=liveStories(s,P,npcLocation,RESIDENCES,IG_PROFILES),groups=storyGroups(live,s.phoneSocial.seen),ordered=groups.flatMap(g=>g.items),highlights=s.phoneSocial.stories.filter(x=>s.phoneSocial.highlights[x.id]&&!s.phoneSocial.archive[x.id]),stories=[...ordered,...highlights.filter(x=>!live.some(y=>y.id===x.id))],story=stories.find(x=>x.id===sub.slice(8))||stories.find(x=>x.author===storyName),posts=[...ownFeed(s),...eventFeed(s,RESIDENCES)].sort((a,b)=>b.day-a.day||b.minute-a.minute).concat(IG_POSTS);
+  const live=liveStories(s,P,npcLocation,RESIDENCES,IG_PROFILES),groups=storyGroups(live,s.phoneSocial.seen),ordered=keepStoryOrder(groups.flatMap(g=>g.items),sub.startsWith('storyid:')?sub.slice(8):''),highlights=s.phoneSocial.stories.filter(x=>s.phoneSocial.highlights[x.id]&&!s.phoneSocial.archive[x.id]),stories=[...ordered,...highlights.filter(x=>!live.some(y=>y.id===x.id))],story=stories.find(x=>x.id===sub.slice(8))||stories.find(x=>x.author===storyName),posts=[...ownFeed(s),...eventFeed(s,RESIDENCES)].sort((a,b)=>b.day-a.day||b.minute-a.minute).concat(IG_POSTS);
   const followingCounts={Chloe:486,Draco:219,Harry:374,Ron:562,Hermione:318,Percy:683,Annabeth:426,Luke:352,Eddie:187,Freddy:812,Susie:263,Theodore:114,Cassian:326,Adrian:285,Lucian:132,Clarisse:298,Jason:409,Pansy:531,Fred:647,George:618,Riven:204,Rowan:186,Vale:152,Moss:228};const profile=n=>n==='Chloe'?{handle:'chloe.windsor',bio:'English Island · little things',followers:'5,284',following:followingCounts.Chloe}:{...(IG_PROFILES[n]||{handle:n.toLowerCase(),bio:'',followers:'—'}),following:followingCounts[n]??'—'};
   if(sub==='dm')return renderMessagesApp(ctx);
 
@@ -460,10 +468,10 @@ function renderThreadsX(ctx) {
           </div>
           <p class="ip-thread-text">${esc(p.text)}</p>
           ${translation(p.zh, s.lang)}${(s.phoneSocial.freeComments[p.id]||[]).map(c=>`<p class="small"><strong>${esc(c.n)}</strong> ${esc(c.t)}${c.n!=='Chloe'?`<button type="button" class="btn sm" data-speak="${esc(c.t)}" data-speak-character="${esc(c.n)}" aria-label="聽留言">🔊</button>`:''}${translation(c.z,s.lang)}</p>`).join('')}${freeCommentBox(p.id,p.author)}
-          <details class="ip-social-learn"><summary>語感筆記</summary><div class="ip-vocab-tip">${esc(p.note)}</div></details>
+          ${p.note?`<details class="ip-social-learn"><summary>語感筆記</summary><div class="ip-vocab-tip">${esc(p.note)}</div></details>`:''}
           <div class="row mt-sm" style="gap:8px">
             <button type="button" class="ip-icon-act ${liked ? 'liked' : ''}" data-island-action="thread-like" data-island-value="${esc(p.id)}">${liked ? '♥' : '♡'} ${p.likes + (liked ? 1 : 0)}</button>
-            <span class="small muted">${replyIdx !== null ? '已回覆' : '回覆'}</span>
+            ${replyIdx !== null ? '<span class="small muted">已回覆</span>' : ''}
           </div>
           ${p.author==='Chloe'?'':replyIdx !== null
             ? `<div class="ip-ig-comment"><strong>@chloe.windsor</strong> ${esc(p.replies[replyIdx].t)}${translation(p.replies[replyIdx].z, s.lang, '中文')}</div>`
@@ -526,7 +534,7 @@ function renderPhoneDialer(ctx) {
       <p class="small muted">點選聯絡人開始模擬通話。語音示範不代表角色的真人聲音。</p>
       <div class="ip-contact-list">
         ${Object.keys(P).map(n => `<div class="ip-contact-row">
-          <div class="row" style="gap:8px;align-items:center">${avatar(n)}<div><strong>${esc(P[n].zh)} · ${esc(n)}</strong><div class="small muted">${esc(P[n].accent)} · @${esc(IG_PROFILES[n]?.handle || n.toLowerCase())}</div></div></div>
+          <div class="row" style="gap:8px;align-items:center">${avatar(n)}<div><strong>${esc(s.phoneSocial.settings.nicknames[n]||P[n].zh)} · ${esc(n)}</strong><div class="small muted">${esc(P[n].accent)} · @${esc(IG_PROFILES[n]?.handle || n.toLowerCase())}</div></div></div>
           <button type="button" class="btn sm primary" data-phone-app="phone" data-phone-sub="${esc(n)}">📞 撥打</button>
         </div>`).join('')}
       </div>
@@ -628,21 +636,35 @@ function renderYouTube() {
     </div>`;
 }
 
+const musicCredit=t=>[t.composer,t.performer].filter(Boolean).join(' · ');
+// The player keeps running without a page render, so the "now playing" card is updated in place when the song changes.
+export function syncMusicCard(){
+  const card=document.querySelector('[data-music-card]'),t=musicState().track;
+  if(!card||card.dataset.musicCard===t.id)return;
+  card.dataset.musicCard=t.id;
+  const cover=card.querySelector('.ip-music-cover'),link=card.querySelector('[data-music-source]');
+  cover.src=t.cover;cover.alt=t.title;
+  card.querySelector('.ip-music-meta .tag').textContent=t.mood;
+  card.querySelector('.ip-music-meta h3').textContent=t.title;
+  card.querySelector('[data-music-credit]').textContent=musicCredit(t);
+  card.querySelector('[data-music-license]').textContent=t.license;
+  link.hidden=!t.sourceUrl;link.href=t.sourceUrl||'';
+}
 function renderMusic(ctx) {
   // Uses the shared music player: songs keep playing when you leave this screen or the phone.
   const activeTrack = musicState().track;
   return `${appTopBar('音樂 Music', MUSIC_TRACKS.length + ' 首合法免費古典名曲')}
     <div class="ip-body">
       <section data-pocket-media="apple" class="stack"></section>
-      <div class="ip-music-now">
+      <div class="ip-music-now" data-music-card="${esc(activeTrack.id)}">
         <img class="ip-music-cover" src="${esc(activeTrack.cover)}" alt="${esc(activeTrack.title)}" loading="eager" decoding="async">
         <div class="ip-music-meta">
           <span class="tag ok">${esc(activeTrack.mood)}</span>
           <h3 style="margin:6px 0 2px">${esc(activeTrack.title)}</h3>
-          <div class="small muted">${esc(activeTrack.composer)} · ${esc(activeTrack.performer)}</div>
+          <div class="small muted" data-music-credit>${esc(musicCredit(activeTrack))}</div>
         </div>
         ${controlsHTML()}
-        <div class="small muted mt-sm">授權：${esc(activeTrack.license)} · <a href="${esc(activeTrack.sourceUrl)}" target="_blank" rel="noopener noreferrer">Wikimedia 來源 ↗</a>　·　地圖上的「♫ 音樂」也是同一個播放器。</div>
+        <div class="small muted mt-sm">授權：<span data-music-license>${esc(activeTrack.license)}</span> <a href="${esc(activeTrack.sourceUrl||'')}" target="_blank" rel="noopener noreferrer" data-music-source ${activeTrack.sourceUrl?'':'hidden'}>來源 ↗</a>　·　地圖上的「♫ 音樂」也是同一個播放器。</div>
       </div>
       <div class="ip-music-list mt-md">
         ${MUSIC_TRACKS.map((t, i) => `<button type="button" class="ip-track-row ${t.id === activeTrack.id ? 'active' : ''}" data-music-track="${esc(t.id)}">
@@ -708,7 +730,7 @@ function renderCameraApp(ctx) {
   const memoryLabels={birthday:'生日',festival:'節慶',appointment:'赴約',movie:'電影',gather:'聚會','home-activity':'居家活動','study-circle':'共同學習'};
   const memoryCategory=photoMode.startsWith('memories:')?photoMode.split(':')[1]:'all';
   const selectedMemories=memories.filter(m=>memoryCategory==='all'||(memoryCategory==='study'?m.kind==='study-circle':memoryCategory==='home'?['home-activity','gather'].includes(m.kind):['birthday','festival','appointment','movie'].includes(m.kind)));
-  const photoTabs=ctx.ui.phoneApp==='photos'?'<div class="ip-segbar"><button class="ip-seg" data-phone-app="photos">相簿</button><button class="ip-seg" data-phone-app="photos" data-phone-sub="memories">共同回憶</button><button class="ip-seg" data-phone-app="photos" data-phone-sub="library">日常素材庫</button></div>':'';
+  const photoTabs=ctx.ui.phoneApp==='photos'?'<div class="ip-segbar">'+[['','相簿'],['memories','共同回憶'],['library','日常素材庫']].map(([id,label])=>'<button class="ip-seg '+((['memories','library'].find(k=>photoMode.startsWith(k))||'')===id?'active':'')+'" data-phone-app="photos" data-phone-sub="'+id+'">'+label+'</button>').join('')+'</div>':'';
   if(ctx.ui.phoneApp==='photos'&&(photoMode==='memories'||photoMode.startsWith('memories:')))return appTopBar('共同回憶')+photoTabs+'<div class="ip-body"><div class="ip-segbar">'+[['all','全部'],['study','陪讀'],['home','居家'],['events','活動']].map(([id,label])=>'<button class="ip-seg '+(memoryCategory===id?'active':'')+'" data-phone-app="photos" data-phone-sub="memories:'+id+'">'+label+'</button>').join('')+'</div><p class="small muted">回憶只在本機顯示；插圖為情境示意，不會自動發文。私人學習內容不會帶入相簿。</p>'+(selectedMemories.map(m=>'<article class="ip-ig-post">'+renderPhonePhoto({...m,img:m.kind==='gather'?gatheringArt(m.people?.[1],m.people?.[2],m.day):m.img,subjects:m.people},ctx.avatar)+'<p>'+esc(m.label)+'</p><small>'+esc(memoryLabels[m.kind]||'回憶')+' · '+(m.illustration?'情境插圖 · ':'')+'Day '+m.day+' · '+m.people.map(esc).join(' · ')+'</small><button class="btn" data-island-action="social-memory-photo" data-island-value="'+esc(m.id)+'" '+(photos.some(p=>p.memoryId===m.id)?'disabled':'')+'>加入相簿</button></article>').join('')||'<p>完成邀約或聚會後，回憶將顯示於此。</p>')+'</div>';
   if(ctx.ui.phoneApp==='photos'&&photoMode==='library')return appTopBar('日常素材庫')+photoTabs+'<div class="ip-body"><p class="small muted">Figma 日常照片素材。可加入相簿再發文；素材是情境插畫，並非實際發生的活動。</p><div class="ip-photo-grid">'+DAILY_PHOTO_ASSETS.map(p=>'<figure class="ip-photo-card">'+renderPhonePhoto(p,ctx.avatar,'ip-album-photo')+'<figcaption>'+esc(p.name)+'<button class="btn sm" data-island-action="social-library-photo" data-island-value="'+esc(p.img)+'" '+(photos.some(x=>x.libraryAsset===p.img)?'disabled':'')+'>加入相簿</button></figcaption></figure>').join('')+'</div></div>';
   return `${appTopBar(ctx.ui.phoneApp==='photos'?'照片':'相機', '英語島日常')}${photoTabs}
@@ -723,7 +745,7 @@ function renderCameraApp(ctx) {
       <h4 class="mt-md mb-sm">我的相簿（${photos.length} 張）</h4><button class="btn sm" data-phone-app="ig" data-phone-sub="compose">分享到 Instagram</button>
       ${photos.length ? `<div class="ip-photo-grid">
         ${photos.slice().reverse().map(ph => `<figure class="ip-photo-card">${renderPhonePhoto(ph,ctx.avatar,"ip-album-photo")}<figcaption><strong>${esc(ph.label)}</strong><small>Day ${ph.day} · ${esc(ph.time)} · ${esc(ph.note)}${ph.subjects?.length?' · 同行：'+ph.subjects.map(esc).join('、'):''}</small></figcaption></figure>`).join('')}
-      </div>` : '<p class="small muted">按下上方快門，就能把溫莎小屋、朋友家或海灘的瞬間存進 iPhone 相簿！</p>'}
+      </div>` : ctx.ui.phoneApp==='photos' ? '<p class="small muted">相簿還沒有照片。用相機拍下此刻，或從日常素材庫加入。</p><button class="btn sm primary" data-phone-app="camera">開啟相機</button>' : '<p class="small muted">按下上方快門，就能把溫莎小屋、朋友家或海灘的瞬間存進 iPhone 相簿！</p>'}
       ${tickets.length ? `<h4 class="mt-md mb-sm">🎟 收藏電影票根（${tickets.length}）</h4><div class="ticket-wall">${tickets.map(id => {
         const l = store.getCurriculum().lessons.find(x => x.id === id);
         return `<span class="ticket-stub">🎟 ${esc(l?.episode || id)}</span>`;

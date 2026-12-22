@@ -7,7 +7,7 @@ import {academyStatus} from './academy.js?v=20261215-audio1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {portraitArt as portrait} from './portrait-art.js?v=20261217-thumb1';
 import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261217-voice8';
-import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261218-pocket1';
+import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261223-phone1';
 import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply,projectSharedMemories} from './phone-social.js?v=20261217-rc5.4b';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';
@@ -590,10 +590,11 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  else if(action==='personal-invite'){
  let v;try{v=JSON.parse(value)}catch{return false;}
  const n=v?.name,place=v?.place,day=Number(v?.day),minute=Number(v?.minute);
- if(!Object.hasOwn(P,n)||!['home','cafe','cinema','library','market','beach','house-'+n].includes(place)||!Number.isInteger(day)||day<s.day||day>s.day+7||!Number.isInteger(minute)||minute<540||minute>1200||(day===s.day&&minute<=s.minute))return false;
+ if(!Object.hasOwn(P,n)||!['home','cafe','cinema','library','market','beach','house-'+n].includes(place)||!Number.isInteger(day)||day<s.day||day>s.day+7||!Number.isInteger(minute)||minute<540||minute>1200)return {ok:false,message:'請選擇未來七天內、09:00–20:00 的時間。'};
+ if(day===s.day&&minute<=s.minute)return {ok:false,message:'今天 '+clockText(minute)+' 已經過了，請選之後的時間或改天。'};
  const active=Object.values(s.appointments).filter(a=>a.status==='planned'&&a.day===day&&Math.abs(a.minute-minute)<120);
- if(active.length)return false;
- const id='personal:'+n+':'+day+':'+minute;if(Object.hasOwn(s.appointments,id))return false;
+ if(active.length)return {ok:false,message:'Day '+day+' 前後兩小時內已有和 '+active[0].n+' 的邀約，請換個時間。'};
+ const id='personal:'+n+':'+day+':'+minute;if(s.appointments[id]&&s.appointments[id].status!=='cancelled')return {ok:false,message:'這個邀約已經完成，請換個時間。'};
  const p=LOCS.find(x=>x.id===place);const title='Meet '+n+' at '+p.en,zh='與 '+n+' 相約 '+p.name;
  const reply=phoneReply(n,'plans',s);
  s.appointments={...s.appointments,[id]:{n,place,day,minute,title,zh,status:'planned',personal:true,reply}};
@@ -810,7 +811,7 @@ export function islandAction(action,value,log=studioLog(),save=saveStudio){
  let photo;try{photo=JSON.parse(value)}catch{const [img,label]=String(value).split('|');photo={img,label};}const {img,label}=photo||{};if(typeof img!=='string'||!img.startsWith('./assets/'))return false;
  const present=Object.keys(P).filter(n=>npcLocation(n,s)===s.place||Object.values(s.friendGatherings).some(g=>g.day===s.day&&g.host&&s.place==='house-'+g.host&&(g.host===n||g.guest===n)&&g.minute<=s.minute));
  const subjects=photo.mode==='selfie'?['Chloe']:photo.mode==='group'?['Chloe',...present.slice(0,4)]:[];
- if(photo.mode==='group'&&subjects.length<2)return false;
+ if(photo.mode==='group'&&subjects.length<2)return {ok:false,message:'現在這裡沒有朋友，先去拜訪朋友或約朋友出來再拍合照。'};
  const notes=['Golden hour on English Island.','A quiet moment worth remembering.','Captured on Chloe’s 手機.','Another lovely afternoon at Windsor.'];
  const entry={img,label:label||'English Island',day:s.day,time:clockText(s.minute),minute:s.minute,subjects,mode:photo.mode||'scene',note:notes[(s.phonePhotos.length)%notes.length]};
  s.phonePhotos=[...s.phonePhotos.slice(-79),entry];
