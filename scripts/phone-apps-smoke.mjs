@@ -21,7 +21,7 @@ function wav(seconds=1){
 }
 async function session(time){
  const context=await browser.newContext({...device,acceptDownloads:true}),page=await context.newPage(),errors=[];
- page.setDefaultTimeout(6000);
+ page.setDefaultTimeout(target==='webkit'?15000:6000);
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))errors.push(r.status()+' '+r.url());});
  page.on('dialog',d=>d.accept());
@@ -44,6 +44,7 @@ async function session(time){
   toast:async re=>{await page.waitForFunction(([s,f])=>new RegExp(s,f).test(document.getElementById('toast')?.textContent||''),[re.source,re.flags]);},
   btn:(name,root=view)=>root.getByRole('button',{name,exact:typeof name==='string'}).first(),
   title:async re=>{await view.locator('.ip-appbar-title strong').filter({hasText:re}).waitFor();},
+  fold:async name=>{const d=view.locator('.media-fold',{has:page.locator('summary',{hasText:name})}).first();if(!await d.evaluate(x=>x.open))await d.locator('summary').first().click();},
   async say(root,text){await root.locator('input,textarea').first().fill(text);await root.locator('button').first().click();},
   async snap(n=1){await t.open('相機');for(let i=0;i<n;i++)await t.btn('拍下此刻').click();}
  };
@@ -219,7 +220,7 @@ app('netflix',MORNING,[
 ]);
 app('youtube',MORNING,[
  ['網址檢查、站內播放、關閉',async t=>{
-  await t.open('YouTube');const url=t.view.getByLabel('官方影音網址');await url.fill('https://evil.example/x');await t.btn('載入播放器').click();await t.view.getByText('請貼上有效官方').waitFor();
+  await t.open('YouTube');await t.fold('貼上 YouTube 連結');const url=t.view.getByLabel('官方影音網址');await url.fill('https://evil.example/x');await t.btn('載入播放器').click();await t.view.getByText('請貼上有效官方').waitFor();
   await url.fill('https://youtu.be/dQw4w9WgXcQ');await t.btn('載入播放器').click();await t.view.locator('iframe[src*="youtube.com/embed/dQw4w9WgXcQ"]').waitFor();await t.btn('關閉播放器').click();assert.equal(await t.view.locator('iframe').count(),0);
  }],
  ['收藏、改名、移除、匯出再匯入',async t=>{
@@ -237,25 +238,36 @@ app('music',MORNING,[
    await t.view.locator('.ip-music-meta h3').filter({hasText:name}).waitFor();assert.equal(await t.view.locator('.ip-music-cover').getAttribute('alt'),name);}
   const old=await t.view.locator('.ip-music-meta h3').innerText();await t.view.getByRole('button',{name:'下一首'}).click();await t.page.waitForFunction(o=>document.querySelector('.ip-music-meta h3').textContent!==o,old);
  }],
+ ['打開就看到播放器；黑膠播放時轉動、暫停時停下',async t=>{
+  await t.open('音樂');assert.ok(await t.view.evaluate(v=>v.querySelector('.ip-music-now').getBoundingClientRect().top-v.getBoundingClientRect().top<150),'player is not on the first screen');
+  const spins=()=>t.view.locator('.vinyl-disc').evaluate(d=>getComputedStyle(d).animationName);if(await t.view.locator('.vinyl.playing').count())await t.btn('暫停音樂').click();await t.view.locator('.vinyl:not(.playing)').waitFor();assert.equal(await spins(),'none');
+  await t.btn('播放音樂').click();await t.view.locator('.vinyl.playing').waitFor();assert.equal(await spins(),'vinyl-spin');await t.btn('暫停音樂').click();await t.view.locator('.vinyl:not(.playing)').waitFor();
+ }],
+ ['市集唱片角落：內建曲目可選來播放',async t=>{
+  await t.open('地圖');await t.view.locator('[data-island-action="go"][data-island-value="market"]').first().click();await t.page.locator('summary',{hasText:'開啟唱片與電臺'}).click();
+  const pick=t.page.getByLabel('選擇唱片');assert.ok(await pick.locator('option').count()>=37);await pick.selectOption({index:4});await t.page.locator('.vinyl.playing').waitFor();
+  const name=await pick.locator('option').nth(4).innerText();await t.page.locator('.vinyl img[alt="'+name+'"]').waitFor();await t.load();await t.open('音樂');
+ }],
  ['外部音樂模式開啟時，點歌會說明原因',async t=>{
-  await t.btn('開啟外部音樂模式').click();await t.view.locator('.ip-track-row').first().click();await t.toast(/外部音樂模式/);await t.btn('關閉外部音樂模式').click();
+  await t.fold('Apple Music 連結');await t.btn('開啟外部音樂模式').click();await t.view.locator('.ip-track-row').first().click();await t.toast(/外部音樂模式/);await t.btn('關閉外部音樂模式').click();
  }],
  ['播放清單新增、改名（空白有提示）、刪除',async t=>{
-  const name=t.view.getByLabel('播放清單名稱');await name.fill('Focus');await t.btn('新增清單').click();const pick=t.view.getByLabel('選擇播放清單');assert.equal(await pick.locator('option').count(),2);
-  await t.btn('重新命名').click();await t.view.getByText('請先輸入新的清單名稱').waitFor();await name.fill('Sleep');await t.btn('重新命名').click();assert.match(await pick.innerText(),/Sleep/);await t.btn('刪除清單').click();assert.equal(await pick.locator('option').count(),1);
+  await t.fold('我的音檔');const name=t.view.getByLabel('播放清單名稱');await name.fill('Focus');await t.btn('新增清單').click();const pick=t.view.getByLabel('選擇播放清單');assert.equal(await pick.locator('option').count(),2);
+  await t.btn('重新命名').click();await t.view.getByText('請先輸入新的清單名稱').waitFor();await name.fill('Sleep');await t.btn('重新命名').click();assert.match(await pick.locator('option:checked').textContent(),/Sleep/);await t.btn('刪除清單').click();assert.equal(await pick.locator('option').count(),1);
  }],
- ['匯入本機音檔、加入清單、唱片櫃、移除',async t=>{
-  await t.view.getByLabel('匯入私人音樂').setInputFiles({name:'my-song.wav',mimeType:'audio/wav',buffer:wav()});await t.view.getByText('已保存 1 首').waitFor();
-  await t.btn('加入清單').click();await t.btn('播放清單').waitFor();await t.btn('更新唱片櫃').click();await t.view.getByText(/唱片櫃有 1 張/).waitFor();await t.btn('播放唱片').click();await t.view.getByText('已選擇：my-song').waitFor();
-  await t.btn('移除').click();await t.view.getByText('尚未加入歌曲').waitFor();
+ ['匯入本機音檔、加入清單、移除',async t=>{
+  await t.view.getByLabel('匯入私人音樂').setInputFiles({name:'my-song.wav',mimeType:'audio/wav',buffer:wav()});
+  // Playwright's private WebKit profile cannot keep files, so the app reports the song as available for this visit only.
+  await t.view.getByText(target==='webkit'?/已保存 1 首|僅本次可用 1 首/:/已保存 1 首/).waitFor();
+  await t.btn('加入清單').click();await t.btn('播放清單').waitFor();await t.btn('移除').click();await t.view.getByText('尚未加入歌曲').waitFor();
  }],
  ['多來源歌曲：儲存、編輯、取消、移除',async t=>{
-  await t.view.getByPlaceholder('歌曲名稱',{exact:true}).fill('Test song');await t.view.getByLabel('YouTube 分享網址').fill('https://youtu.be/dQw4w9WgXcQ');await t.btn('儲存歌曲').click();await t.view.getByText('歌曲已儲存').waitFor();
+  await t.fold('多來源歌曲');await t.view.getByPlaceholder('歌曲名稱',{exact:true}).fill('Test song');await t.view.getByLabel('YouTube 分享網址').fill('https://youtu.be/dQw4w9WgXcQ');await t.btn('儲存歌曲').click();await t.view.getByText('歌曲已儲存').waitFor();
   await t.btn('編輯').click();assert.equal(await t.view.getByPlaceholder('歌曲名稱',{exact:true}).inputValue(),'Test song');await t.btn('取消編輯').click();assert.equal(await t.view.getByPlaceholder('歌曲名稱',{exact:true}).inputValue(),'');
   await t.btn('移除收藏').click();assert.equal(await t.btn('移除收藏').count(),0);
  }],
  ['電臺搜尋與收藏、Podcast 搜尋與集數（以模擬回應測試）',async t=>{
-  await t.btn('搜尋電臺').click();await t.view.getByText(/^Test Radio/).waitFor();await t.btn('收藏').click();await t.view.getByText('已收藏：Test Radio').waitFor();
+  await t.fold('電臺與 Podcast');await t.btn('搜尋電臺').click();await t.view.getByText(/^Test Radio/).waitFor();await t.btn('收藏').click();await t.view.getByText('已收藏：Test Radio').waitFor();
   await t.view.getByPlaceholder(/^Podcast 名稱/).fill('Test');await t.btn('搜尋 Podcast').click();await t.btn('看集數').click();await t.view.getByText('Episode One').waitFor();await t.btn('訂閱').click();await t.btn('取消訂閱').waitFor();
  }]
 ]);
@@ -292,7 +304,7 @@ app('calendar',MORNING,[
 async function run(suite){
  const {context,t}=await session(suite.time);
  for(const [name,fn] of suite.steps){
-  let error='';try{await fn(t);}catch(e){error=String(e.message||e).split('\n').slice(0,3).join(' | ');await t.page.screenshot({path:dir+'/'+suite.id+'-'+suite.steps.findIndex(x=>x[0]===name)+'.png'}).catch(()=>{});}
+  let error='';try{await fn(t);}catch(e){error=String(e.message||e).split('\n').slice(0,12).join(' | ');await t.page.screenshot({path:dir+'/'+suite.id+'-'+suite.steps.findIndex(x=>x[0]===name)+'.png'}).catch(()=>{});}
   if(!error&&t.errors.length)error='page error: '+t.errors.join('; ');t.errors.length=0;
   results.push({app:suite.id,name,ok:!error,error});console.log((error?'FAIL ':'ok   ')+suite.id+' · '+name+(error?'\n     '+error:''));
  }

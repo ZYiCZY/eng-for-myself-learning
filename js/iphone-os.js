@@ -389,8 +389,7 @@ function renderInstagram(ctx) {
   if(sub==='archive'||sub==='saved'){const list=sub==='archive'?[...ownFeed(s,true),...s.phoneSocial.stories].filter(x=>s.phoneSocial.archive[x.id]):posts.filter(x=>s.phoneSocial.saved[x.id]);return appTopBar(sub==='archive'?'典藏':'已收藏','','','profile:Chloe')+'<div class="ip-body">'+(list.map(p=>'<article class="ip-ig-post">'+photo(p)+'<p>'+esc(p.caption||p.text)+'</p>'+(sub==='archive'?'<button class="btn" data-island-action="social-archive" data-island-value="'+esc(p.id)+'">移回個人檔案</button>':'<button class="btn" data-phone-app="ig" data-phone-sub="post:'+esc(p.id)+'">查看貼文</button>')+'</article>').join('')||'<p>尚未有內容。</p>')+'</div>'+nav;}
   if (sub === 'people') {
     return `${appTopBar('搜尋好友', '島內聯絡人帳號','','feed')}
-      ${tabs}
-      <div class="ip-body">
+      <div class="ip-body ip-people-body">
         <p class="small muted">點選朋友的頭像看限動、個人資料或私訊。</p>
         <div class="ip-ig-people">
           ${allNames.map(n => {
@@ -487,7 +486,7 @@ function renderMessagesApp(ctx) {
   const messages = deliveredMessages(s);
   let body = '';
   if (chat === 'contacts' || chat.startsWith('contact:')) {
-    body = `<div class="mb-sm"><button type="button" class="btn sm" data-island-chat="">← 全部訊息</button></div>${renderContacts(s, ui)}`;
+    body = `${chat==='contacts'?'<div class="mb-sm"><button type="button" class="btn sm" data-island-chat="">← 全部訊息</button></div>':''}${renderContacts(s, ui)}`;
   } else if (chat.startsWith('group')) {
     body = renderGroups(s, ui);
   } else {
@@ -627,11 +626,11 @@ function renderYouTube() {
   return `${appTopBar('YouTube', '聽力、短篇劇場與英美發音頻道')}
     <div class="ip-body">
       <div class="stack">
-        <section data-pocket-media="youtube" class="stack"></section>
         ${channels.map(c => `<button type="button" class="ip-yt-card" data-entry="${esc(c.entry)}">
           <div class="ip-yt-thumb"><img src="${esc(c.thumb)}" alt="${esc(c.title)}" loading="lazy" decoding="async"><span>${esc(c.badge)}</span></div>
           <div class="ip-yt-info"><strong>${esc(c.title)}</strong><small class="muted">${esc(c.ch)}</small></div>
         </button>`).join('')}
+        <details class="media-fold"><summary>貼上 YouTube 連結播放與收藏</summary><section data-pocket-media="youtube" class="stack"></section></details>
       </div>
     </div>`;
 }
@@ -639,11 +638,15 @@ function renderYouTube() {
 const musicCredit=t=>[t.composer,t.performer].filter(Boolean).join(' · ');
 // The player keeps running without a page render, so the "now playing" card is updated in place when the song changes.
 export function syncMusicCard(){
-  const card=document.querySelector('[data-music-card]'),t=musicState().track;
+  const card=document.querySelector('[data-music-card]'),{track:t,playing}=musicState();
+  document.querySelectorAll('.vinyl').forEach(v=>{
+    if(v.classList.contains('playing')!==playing)v.classList.toggle('playing',playing);
+    const img=v.querySelector('img');if(img.getAttribute('src')!==t.cover){img.src=t.cover;img.alt=t.title;}
+    const pick=v.parentElement.querySelector('[aria-label="選擇唱片"]');if(pick&&pick.value!==t.id&&document.activeElement!==pick)pick.value=t.id;
+  });
   if(!card||card.dataset.musicCard===t.id)return;
   card.dataset.musicCard=t.id;
-  const cover=card.querySelector('.ip-music-cover'),link=card.querySelector('[data-music-source]');
-  cover.src=t.cover;cover.alt=t.title;
+  const link=card.querySelector('[data-music-source]');
   card.querySelector('.ip-music-meta .tag').textContent=t.mood;
   card.querySelector('.ip-music-meta h3').textContent=t.title;
   card.querySelector('[data-music-credit]').textContent=musicCredit(t);
@@ -655,9 +658,8 @@ function renderMusic(ctx) {
   const activeTrack = musicState().track;
   return `${appTopBar('音樂 Music', MUSIC_TRACKS.length + ' 首合法免費古典名曲')}
     <div class="ip-body">
-      <section data-pocket-media="apple" class="stack"></section>
       <div class="ip-music-now" data-music-card="${esc(activeTrack.id)}">
-        <img class="ip-music-cover" src="${esc(activeTrack.cover)}" alt="${esc(activeTrack.title)}" loading="eager" decoding="async">
+        <div class="vinyl"><div class="vinyl-disc" aria-hidden="true"></div><img class="ip-music-cover" src="${esc(activeTrack.cover)}" alt="${esc(activeTrack.title)}" loading="eager" decoding="async"></div>
         <div class="ip-music-meta">
           <span class="tag ok">${esc(activeTrack.mood)}</span>
           <h3 style="margin:6px 0 2px">${esc(activeTrack.title)}</h3>
@@ -666,7 +668,9 @@ function renderMusic(ctx) {
         ${controlsHTML()}
         <div class="small muted mt-sm">授權：<span data-music-license>${esc(activeTrack.license)}</span> <a href="${esc(activeTrack.sourceUrl||'')}" target="_blank" rel="noopener noreferrer" data-music-source ${activeTrack.sourceUrl?'':'hidden'}>來源 ↗</a>　·　地圖上的「♫ 音樂」也是同一個播放器。</div>
       </div>
-      <div class="ip-music-list mt-md">
+      <section data-pocket-media="apple" class="stack"></section>
+      <h4>全部曲目（${MUSIC_TRACKS.length} 首）</h4>
+      <div class="ip-music-list">
         ${MUSIC_TRACKS.map((t, i) => `<button type="button" class="ip-track-row ${t.id === activeTrack.id ? 'active' : ''}" data-music-track="${esc(t.id)}">
           <span class="ip-track-num">${i + 1}</span>
           <span class="ip-track-info"><strong>${esc(t.title)}</strong><small class="muted">${esc(t.composer)} · ${esc(t.mood)}</small></span>
