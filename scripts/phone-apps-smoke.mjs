@@ -243,6 +243,29 @@ app('music',MORNING,[
   const spins=()=>t.view.locator('.vinyl-disc').evaluate(d=>getComputedStyle(d).animationName);if(await t.view.locator('.vinyl.playing').count())await t.btn('暫停音樂').click();await t.view.locator('.vinyl:not(.playing)').waitFor();assert.equal(await spins(),'none');
   await t.btn('播放音樂').click();await t.view.locator('.vinyl.playing').waitFor();assert.equal(await spins(),'vinyl-spin');await t.btn('暫停音樂').click();await t.view.locator('.vinyl:not(.playing)').waitFor();
  }],
+ ['搜尋、收藏與單曲循環，重新開啟後仍保留',async t=>{
+  await t.open('音樂');const row=t.view.locator('.music-item:visible'),all=await row.count(),search=t.view.getByLabel('搜尋內建歌曲');
+  await search.fill('CHOPIN');assert.ok(await row.count()>0&&await row.count()<all);assert.ok((await row.allInnerTexts()).every(x=>/chopin/i.test(x)));
+  const name=await row.first().locator('strong').innerText();await t.btn('收藏 '+name).click();
+  await search.fill('zzzz');await t.view.getByText('找不到符合的歌曲').waitFor();await search.fill('');assert.equal(await row.count(),all);
+  await t.btn('單曲循環').click();await t.load();await t.open('音樂');
+  assert.equal(await t.btn('單曲循環').getAttribute('aria-pressed'),'true');await t.btn('♥ 收藏').click();assert.deepEqual(await row.locator('strong').allInnerTexts(),[name]);
+  await t.btn('收藏 '+name).click();await t.view.getByText('還沒有收藏。按歌曲右邊').waitFor();await t.btn('♥ 收藏').click();assert.equal(await row.count(),all);
+ }],
+ ['單曲循環會重播同一首；關掉後接下一首',async t=>{
+  // Every song is replaced by a one-second file so that it really reaches its end.
+  await t.page.route('**/assets/music/*.mp3',r=>r.fulfill({contentType:'audio/wav',body:wav()}));
+  await t.page.evaluate(()=>{window.songEnds=0;const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!this.watched){this.watched=true;this.addEventListener('ended',()=>window.songEnds++);}return play.call(this);};});
+  const title=()=>t.view.locator('.ip-music-meta h3').innerText();await t.view.locator('.ip-track-row').nth(5).click();const name=await t.view.locator('.ip-track-row').nth(5).locator('strong').innerText();
+  await t.page.waitForFunction(()=>window.songEnds>=2);assert.equal(await title(),name);
+  await t.btn('單曲循環').click();await t.page.waitForFunction(o=>document.querySelector('.ip-music-meta h3').textContent!==o,name);await t.btn('暫停音樂').click();await t.page.unroute('**/assets/music/*.mp3');
+ }],
+ ['音樂載入失敗會說明，恢復後可再播放',async t=>{
+  const row=t.view.locator('.ip-track-row').nth(9),src=await t.page.evaluate(async()=>(await import('./js/music-tracks.js?v=20261217-voice2')).MUSIC_TRACKS[9].src.replace('./','')),url=base+src;
+  await t.page.route(url,r=>r.fulfill({contentType:'audio/mpeg',body:'not a song'}));await row.click();
+  const note=t.view.locator('.ip-music-now [data-music-error]');await note.waitFor();assert.match(await note.innerText(),/播放失敗/);
+  await t.page.unroute(url);await t.page.route(url,r=>r.fulfill({contentType:'audio/wav',body:wav(5)}));await t.btn('播放音樂').click();await t.view.locator('.vinyl.playing').waitFor();await note.waitFor({state:'hidden'});await t.btn('暫停音樂').click();await t.page.unroute(url);
+ }],
  ['市集唱片角落：內建曲目可選來播放',async t=>{
   await t.open('地圖');await t.view.locator('[data-island-action="go"][data-island-value="market"]').first().click();await t.page.locator('summary',{hasText:'開啟唱片與電臺'}).click();
   const pick=t.page.getByLabel('選擇唱片');assert.ok(await pick.locator('option').count()>=37);await pick.selectOption({index:4});await t.page.locator('.vinyl.playing').waitFor();
