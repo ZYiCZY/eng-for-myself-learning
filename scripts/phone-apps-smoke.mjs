@@ -274,7 +274,10 @@ app('music',MORNING,[
 app('maps',MORNING,[
  ['每個地點都能前往，目前位置會更新',async t=>{
   await t.open('地圖');const places=await t.view.locator('[data-island-action="go"][data-island-value]').evaluateAll(a=>[...new Set(a.map(x=>x.dataset.islandValue))]);assert.ok(places.length>=7);
-  for(const id of places){await t.open('地圖');const b=t.view.locator('.ip-map-banner ~ .row [data-island-value="'+id+'"]').first(),name=await b.innerText();await b.click();await t.load();await t.open('地圖');await t.view.locator('.ip-map-banner strong').filter({hasText:name}).waitFor();}
+  for(const id of places){await t.open('地圖');const b=t.view.locator('.ip-map-banner ~ .row [data-island-value="'+id+'"]').first(),name=await b.innerText();await b.click();
+   // Reloading mid-download makes WebKit report the cancelled request as a page error, so let the library picture finish.
+   if(id==='library')await t.page.locator('.astral-scene-image:not([hidden])').waitFor();
+   await t.load();await t.open('地圖');await t.view.locator('.ip-map-banner strong').filter({hasText:name}).waitFor();}
  }],
  ['拜訪朋友',async t=>{await t.open('地圖');await t.btn(/拜訪/).click();await t.page.locator('.friend-residence').waitFor();}]
 ]);
