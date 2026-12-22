@@ -81,6 +81,9 @@ for(const b of openIndex){
 }
 const daily=JSON.parse(readFileSync('data/open-articles.json','utf8')).sources;
 for(const [name,s] of Object.entries(daily)){assert(s.licence&&s.licenceUrl,name);for(const i of s.items){assert(i.text.length>500&&i.url.startsWith('https://'));packBooks(articlePack(name,s,i));}}
+const linked=packBooks(articlePack('S',{licence:'CC BY 4.0',licenceUrl:'https://creativecommons.org/licenses/by/4.0/'},{title:'T',url:'https://example.org/t',text:'See <this> page now.\n\nEnd.',links:[[0,10,'https://example.org/x?a=1&b=2'],[0,4,'javascript:alert(1)'],[1,2,'https://user:pw@example.org/']]}))[0].book.chapters[0];
+assert.deepEqual(linked.links,[[0,10,'https://example.org/x?a=1&b=2']]);
+for(const s of Object.values(daily))for(const i of s.items){const paras=i.text.split('\n\n');for(const [p,end,url] of i.links||[]){assert(paras[p]&&end<=paras[p].length,i.url);assert.match(url,/^https?:\/\//);}}
 const headlines=JSON.parse(readFileSync('data/open-news.json','utf8')).sources;
 assert(new Set(Object.values(headlines).map(s=>s.topic)).size>=8);assert(Object.values(headlines).every(s=>s.items.every(i=>!i.text)));
 console.log('Library packs, open textbook licences and sources, licensed articles, varied headline topics: PASS');
