@@ -143,7 +143,8 @@ try{
  assert.equal(await page.locator('.book-shelf-card').count(),1);
  await page.reload({waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.ecuAppReady===true);
- await page.locator('#shelfStatus').selectOption('favourites');
+ // The built-in dictionary finishes loading after the shelf and redraws the page, which can swallow a selection made at that moment.
+ for(let n=0;n<5;n++){await page.locator('#shelfStatus').selectOption('favourites');if(await page.locator('#shelfStatus').inputValue()==='favourites')break;}
  assert.equal(await page.locator('.book-shelf-card').count(),1);
  assert(await page.locator('[data-shelf-favourite]').getAttribute('aria-pressed')==='true');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
@@ -195,6 +196,10 @@ try{
  await lobby.locator('[data-lobby-news] .ok-item').nth(4).waitFor();
  assert.equal(await page.locator('[data-astral-floor=""]').getAttribute('aria-pressed'),'true','1F is marked as the current floor');
  assert.equal(await page.locator('[data-astral-floor]').count(),5);
+ await page.locator('[data-astral-floor=""] .has-floor-art').waitFor({timeout:45000});
+ await page.waitForFunction(()=>document.querySelectorAll('.astral-floor-thumb.has-floor-art').length===5,null,{timeout:45000});
+ for(const width of [320,412,710,768,1440]){await page.setViewportSize({width,height:900});const row=await page.locator('[data-astral-floor]').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().top));assert(row.every(t=>Math.abs(t-row[0])<2),'All five floors share one row at '+width+'px');}
+ await page.setViewportSize(device.viewport);
  await lobby.locator('[data-lobby-news] .ok-chip').nth(1).click();const topic=await lobby.locator('[data-lobby-news] .ok-chip').nth(1).textContent();
  assert((await lobby.locator('[data-lobby-news] .ok-item .ok-meta').allTextContents()).every(t=>t.includes(topic)),'1F topic filter');
  const articles=lobby.locator('[data-lobby-articles]');
@@ -224,6 +229,7 @@ try{
  await page.locator('[data-novel-focus]').click();await page.getByRole('button',{name:'逐頁模式（試用）'}).click();
  await page.getByRole('button',{name:'隱藏工具列'}).click();
  await page.waitForFunction(()=>document.querySelector('#novelReaderText').clientHeight>=400&&!document.querySelector('.reader-top').offsetParent);
+ assert(await page.locator('#novelReaderText').evaluate(n=>getComputedStyle(n).touchAction.includes('pan-y')),'A sideways swipe turns one page without native scrolling');
  await page.getByRole('button',{name:'顯示工具列'}).click();await page.getByRole('button',{name:'返回連續捲動'}).click();await page.locator('[data-novel-focus]').click();await page.setViewportSize(size);
  await page.goto(base+'open-knowledge.html#daily-news',{waitUntil:'domcontentloaded'});
  await page.locator('.ok-item').first().waitFor();

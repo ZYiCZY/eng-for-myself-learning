@@ -237,6 +237,11 @@ python -m http.server 8765
 - **Open Knowledge 頁面改版**：新聞、站內全文、教材、收藏四個分頁；主題標籤、分批顯示、行內筆記；沿用主站字型、配色與深色模式。原有已讀、收藏與筆記資料不變。
 - **ECU 書籍包（.json）**：書架可一次匯入多本並自動分類，重複匯入不會產生副本、不覆蓋進度。私人書籍包只在瀏覽器本機解析，不得提交到此儲存庫。
 
+## RC5.6.6-F2 · 1F 報刊閱覽室插畫
+
+- 1F 補上樓層小圖（`assets/astral-library/floors/reading-room-1f.jpg`，600×400，AI 生成，來源為 ECU Figma 節點 117:20）；原有四格樓層圖集不變。
+- 五個樓層在手機、平板與桌面都排成同一排。
+
 ### RC5.6.6-B1 · 更深入的新聞：六個授權全文來源
 
 - 站內全文新增 Mongabay（環境，CC BY-ND 4.0）、KFF Health News（健康，CC BY-NC-ND 4.0）、The Hechinger Report（教育，CC BY-NC-ND 4.0）、Eurasianet（中亞・高加索，CC BY-ND 4.0）、African Arguments（非洲，CC BY-NC-SA 4.0）、The Public Domain Review（藝術・文學・文化史，CC BY-SA 4.0）。各家轉載條款於 2026-12-22 讀過，網址列在 `scripts/update-open-news.py`。
