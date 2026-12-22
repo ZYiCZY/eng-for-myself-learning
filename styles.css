@@ -2219,3 +2219,18 @@ body:has(.phone-fullscreen){overflow:hidden}
 .em-world .em-place-card .music-row.active{border-color:var(--brand);background:var(--accent-soft)}
 .em-world .em-place-card .music-controls button{margin:0}
 .em-world .em-place-card .music-controls button[data-music="toggle"]{background:var(--brand);color:#fff}
+
+/* Record player: album sleeve with a disc that turns while music is playing */
+.vinyl{position:relative;width:min(100%,250px);aspect-ratio:4/3;margin:0 auto 14px}
+.vinyl img,.vinyl .ip-music-cover{position:absolute;left:0;top:0;width:auto;max-width:none;height:100%;aspect-ratio:1;object-fit:cover;margin:0;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.vinyl-disc{position:absolute;right:0;top:4%;height:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f3ead8 0 4%,#8c3b2e 4.5% 17%,transparent 17.5%),conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.16) 12%,transparent 17% 50%,rgba(255,255,255,.16) 62%,transparent 67%),repeating-radial-gradient(circle,#1c1c1c 0 2px,#101010 2px 4px)}
+.vinyl.playing .vinyl-disc{animation:vinyl-spin 4s linear infinite}
+@keyframes vinyl-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.vinyl.playing .vinyl-disc{animation:none}}
+.media-fold{border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--surface)}
+.media-fold>summary{padding:13px 0;font-weight:600;cursor:pointer}
+.media-fold[open]{padding-bottom:14px}
+.media-fold>section .btn,.media-fold>section select{margin:3px 4px 3px 0}
+.media-fold>section select{min-height:40px;max-width:100%}
+.ip-theme-ig .ip-body.ip-people-body{padding:12px}
+.ip-chat-compose button{color:#fff!important}

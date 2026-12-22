@@ -1,0 +1,56 @@
+name: Island phone apps
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'js/app.js'
+      - 'js/island.js'
+      - 'js/iphone-os.js'
+      - 'js/phone-social.js'
+      - 'js/pocket-media.js'
+      - 'js/music-player.js'
+      - 'scripts/phone-apps-smoke.mjs'
+      - '.github/workflows/phone-apps.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'js/app.js'
+      - 'js/island.js'
+      - 'js/iphone-os.js'
+      - 'js/phone-social.js'
+      - 'js/pocket-media.js'
+      - 'js/music-player.js'
+      - 'scripts/phone-apps-smoke.mjs'
+      - '.github/workflows/phone-apps.yml'
+permissions:
+  contents: read
+jobs:
+  phone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    env:
+      ECU_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Work through every phone app
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/phone-server.log 2>&1 &
+          for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node scripts/phone-apps-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-apps-${{ matrix.engine }}
+          path: phone-apps-diagnostics/
+          if-no-files-found: ignore

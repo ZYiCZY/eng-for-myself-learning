@@ -3,10 +3,10 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261218-pocket5';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-phone1';
 import {mountMapHome} from './island-map-home.js?v=20261217-rc5.4b';
-import {bindMusic} from './music-player.js?v=20261217-voice2';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
+import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-phone1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
 import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-f1art';
@@ -55,7 +55,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261223-news1';
+} from './extra-views.js?v=20261223-phone1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-news1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261222-lib1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261222-lib1';
@@ -666,7 +666,7 @@ document.addEventListener('click', async e => {
     requestAnimationFrame(()=>$('home-social')?.scrollIntoView({block:'start'}));
     return;
   }
-  if(r.groupId){uiState.islandChat='group:'+r.groupId;uiState.islandMode='phone';}if(r.decorId)uiState.islandDecor=r.decorId;if(r.decorDone)uiState.islandDecor=null;if(r.message)showToast(r.message);if(d.islandAction==='social-settings')uiState.phoneFullscreen=undefined;if(d.islandAction==='social-publish'){uiState.phoneApp='ig';uiState.phoneSub='profile:Chloe';}if(d.islandAction==='social-delete'){uiState.phoneApp='ig';uiState.phoneSub='profile:Chloe';}if(d.islandAction==='go'||r.enterHome)uiState.islandMode='scene';if(['undo-time','day1','restart-day1','restore-run'].includes(d.islandAction)){uiState.islandClock=null;uiState.islandChat='';uiState.islandSetDay=null;uiState.islandSetTime='';uiState.islandDecor=null;}const beginning=['day1','restart-day1','restore-run'].includes(d.islandAction);if(beginning)uiState.islandMode='map';const y=beginning?0:window.scrollY;render();if(d.showGift!==undefined)requestAnimationFrame(()=>document.querySelector('.friend-residence .room-stage')?.scrollIntoView({block:'center'}));else if(d.islandAction==='go'||r.enterHome)requestAnimationFrame(()=>(document.querySelector('.friend-residence,.windsor-home')||document.querySelector('.island-location-scene'))?.scrollIntoView({block:'start'}));else if(r.decorId)requestAnimationFrame(()=>document.querySelector('.room-stage')?.scrollIntoView({block:'start'}));else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
+  if(r.groupId){uiState.islandChat='group:'+r.groupId;uiState.islandMode='phone';}if(r.decorId)uiState.islandDecor=r.decorId;if(r.decorDone)uiState.islandDecor=null;if(r.message)showToast(r.message);if(d.islandAction==='social-settings')uiState.phoneFullscreen=undefined;if(d.islandAction==='social-publish'){uiState.phoneApp='ig';uiState.phoneSub='profile:Chloe';}if(d.islandAction==='social-archive'&&uiState.phoneSub.startsWith('post:'))uiState.phoneSub='profile:Chloe';if(d.islandAction==='social-delete'){uiState.phoneApp='ig';uiState.phoneSub='profile:Chloe';}if(d.islandAction==='go'||r.enterHome)uiState.islandMode='scene';if(['undo-time','day1','restart-day1','restore-run'].includes(d.islandAction)){uiState.islandClock=null;uiState.islandChat='';uiState.islandSetDay=null;uiState.islandSetTime='';uiState.islandDecor=null;}const beginning=['day1','restart-day1','restore-run'].includes(d.islandAction);if(beginning)uiState.islandMode='map';const y=beginning?0:window.scrollY;render();if(d.showGift!==undefined)requestAnimationFrame(()=>document.querySelector('.friend-residence .room-stage')?.scrollIntoView({block:'center'}));else if(d.islandAction==='go'||r.enterHome)requestAnimationFrame(()=>(document.querySelector('.friend-residence,.windsor-home')||document.querySelector('.island-location-scene'))?.scrollIntoView({block:'start'}));else if(r.decorId)requestAnimationFrame(()=>document.querySelector('.room-stage')?.scrollIntoView({block:'start'}));else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.islandWord){const w=islandWord(d.islandWord);if(!w)return;const key=normalizeWordKey(w.word),existing=store.getMasterVocabulary().find(x=>x.key===key);if(existing){openWordModal(key);return;}const r=store.addNovelWord(w);if(r.ok&&store.isStorageOK){showToast('已加入詞庫，可再決定是否加入記憶寶庫');openWordModal(key);}else showToast('詞彙儲存失敗');return;}
   if(d.enrollWord){const key=normalizeWordKey(d.enrollWord),before=store.getWordState(key);if(!before.seen){store.markWordSeen(key);const now=store.getWordState(key);if(store.isStorageOK&&now.seen){uiState.lastEnroll={key,seenAt:now.seenAt};showToast('已加入記憶寶庫 · 可在查詞視窗復原');}}refreshModalIfOpen();render();if($('undoEnrollWord')&&uiState.lastEnroll?.key===key)$('undoEnrollWord').hidden=false;return;}
   if(d.undoWord){const key=normalizeWordKey(d.undoWord),prev=uiState.lastEnroll;if(prev?.key===key&&store.undoNewWord(key,prev.seenAt)){uiState.lastEnroll=null;showToast('已復原剛才加入');refreshModalIfOpen();render();}else showToast('已有新複習紀錄或無法復原');return;}
@@ -1807,6 +1807,9 @@ function routeFromHash(initial=false){const hash=location.hash;let view='home',i
 routeFromHash(true);
 render();
 bindMusic();
+document.addEventListener('click',event=>{
+ if(externalMusicMode()&&event.target.closest?.('[data-music-track],[data-music-switch],[data-music]:not([data-music="shuffle"])'))showToast('外部音樂模式已開啟，站內音樂暫停。請先關閉外部音樂模式。');
+});
 bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onShadow:opts=>openActingStudio(opts),onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
 window.addEventListener('hashchange',()=>routeFromHash());window.addEventListener('popstate',()=>routeFromHash());
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));const writing=$('ieltsWritingTools'),start=Number(writing?.dataset.writingStart);if(writing&&start>0){const elapsed=Math.max(0,Math.floor((Date.now()-start)/1000)),e=$('writingElapsed'),remaining=$('writingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(writing.dataset.writingTarget)-elapsed);}const speaking=$('ieltsSpeakingTools'),ss=Number(speaking?.dataset.speakingStart);if(speaking&&ss>0){const elapsed=Math.max(0,Math.floor((Date.now()-ss)/1000)),e=$('speakingElapsed'),remaining=$('speakingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(speaking.dataset.speakingTarget)-elapsed);}},1000);
@@ -1822,8 +1825,15 @@ document.addEventListener('toggle',e=>{if(e.target.id==='homeLibrary')uiState.ho
 setInterval(()=>{const t=timedState();if(!t||t.done)return;if(checkTimedDeadline()){if(uiState.view==='toeic'&&uiState.timedOpen)render();return;}if(uiState.view!=='toeic'||!uiState.timedOpen)return;const el=$('timedRemaining');if(el){const n=Math.max(0,Math.ceil((t.deadline-Date.now())/1000));el.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}},1000);
 
 // Refresh schedules at minute boundaries without interrupting edits or open panels.
+// Only the clock text changes, so an open app keeps its typed text, scroll position and players.
+function refreshPhoneClock(){
+ if(!document.querySelector('.iphone16-screen'))return;
+ const minute=islandState().minute,text=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
+ document.querySelectorAll('.iphone16-time,.ip-widget-bigtime,.ip-lock-time').forEach(el=>{if(el.textContent!==text)el.textContent=text;});
+}
 function refreshIslandClock(){
  if(document.hidden || uiState.view!=='home'||uiState.islandClock)return;
+ refreshPhoneClock();
  const map=document.querySelector('.em-world');
  if(!map||map.querySelector('.em-card-layer:not([hidden])'))return;
  const state=islandState();
@@ -1836,9 +1846,10 @@ document.addEventListener('input',event=>{
   if(event.target.matches('.feature-search input'))searchFeatures(event.target);
 });
 
-import {mountPocketMedia} from './pocket-media.js?v=20261218-pocket7';
+import {mountPocketMedia} from './pocket-media.js?v=20261223-phone1';
+import {syncMusicCard} from './iphone-os.js?v=20261223-phone1';
 const mountMedia=()=>document.querySelectorAll('[data-pocket-media]:not([data-ready])').forEach(n=>mountPocketMedia(n,n.dataset.pocketMedia));
-new MutationObserver(mountMedia).observe(document.body,{childList:true,subtree:true});mountMedia();
+new MutationObserver(()=>{mountMedia();syncMusicCard();}).observe(document.body,{childList:true,subtree:true});mountMedia();
 
 function stepFocusedReader(direction){
   const reader=document.querySelector('.reader-library.reader-immersive');
