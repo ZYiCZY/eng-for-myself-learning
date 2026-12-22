@@ -159,7 +159,7 @@ export function mountRadio(root){
     const title=it.querySelector('title')?.textContent||'未命名';
     const enc=it.querySelector('enclosure')?.getAttribute('url')||'';
     const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere';
-    row.append(el('span',title));
+    row.append(el('span',title));const published=it.querySelector('pubDate')?.textContent;const date=published?new Date(published):null;if(date&&Number.isFinite(date.getTime()))row.append(el('small',date.toLocaleDateString()));const link=it.querySelector('link')?.textContent;try{const u=new URL(link);if(u.protocol==='https:'&&!u.username&&!u.password){const a=el('a','單集原文 ↗');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';row.append(a);}}catch{}if(enc.startsWith('https:')){try{const pos=Number(localStorage.getItem('ecu-pod-pos-'+encodeURIComponent(enc).slice(0,120))||0);if(pos>0)row.append(el('small','上次：'+Math.floor(pos/60)+' 分 '+pos%60+' 秒'));}catch{}}
     if(enc.startsWith('https:'))row.append(btn('播放',()=>playUrl(enc,title,encodeURIComponent(enc).slice(0,120))));
     else row.append(el('span','（這集沒有可播音檔）'));
     episodes.append(row);
