@@ -1,0 +1,24 @@
+name: ECU daily open news
+on:
+  schedule:
+    - cron: '20 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ecu-open-news
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update-open-news.py
+      - run: |
+          git config user.name "ECU news bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/open-news.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh open news headlines"
+          git pull --rebase
+          git push
