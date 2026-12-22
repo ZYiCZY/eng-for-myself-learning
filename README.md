@@ -227,3 +227,5 @@ python -m http.server 8765
 - 1F public news entrance; 3F ECU Press full-text TXT shelf (networking, OS, data structures); 2F/B1 still share the private reader. FUNDAY PDFs remain private and require local import.
 - Eight RSS sources, first collection 89 entries; local bookmarks, read flags, notes and source filtering. Scheduled publication needs ongoing verification.
 - Official visible floating YouTube player, external listening mode, local music up to 100 tracks, multi-source song link backup, radio/podcast and record selection controls. No extra paid services. Browser playback and latest deployment pending validation.
+
+- Paper 7 stability: token-level local anchors, paginated bookmark compatibility, leisure selection guard, chapter boundary navigation, native fullscreen where supported with in-page fallback, and experimental spread alignment. Prior CI: asset inventory, audio smoke and study/world integration passed; responsive workflow cancelled. Latest browser verification pending.
