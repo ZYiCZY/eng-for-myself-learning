@@ -81,18 +81,18 @@ export function mountRadio(root){
  const speed=el('select');speed.setAttribute('aria-label','播放速度');
  for(const v of [0.75,1,1.25,1.5,2]){const o=el('option',v+'×');o.value=v;if(v===1)o.selected=true;speed.append(o);}
  speed.onchange=()=>audio.playbackRate=Number(speed.value);
- let currentKey='',lastSaved=0;
+ let currentKey='',lastSaved=0;let playGeneration=0;
  function savePosition(force=false){if(!currentKey||!Number.isFinite(audio.currentTime))return;const now=Date.now();if(!force&&now-lastSaved<5000)return;try{localStorage.setItem('ecu-pod-pos-'+currentKey,String(Math.floor(audio.currentTime)));lastSaved=now;}catch{status.textContent='播放進度無法保存，請檢查瀏覽器儲存空間。';}}
  function takeRadio(){if(activeRadio&&activeRadio!==audio)activeRadio.pause();activeRadio=audio;claimAudio('radio');pauseMusic();}
  function playUrl(url,label,key){
   if(externalMusicMode()){status.textContent='請先關閉外部音樂模式。';return;}
   let u;try{u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)throw 0}catch{status.textContent='這個網址不能播（需要公開 HTTPS）。';return}
-  savePosition(true);takeRadio();document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());
-  lastSaved=0;currentKey=key||'';audio.src=u.href;audio.playbackRate=Number(speed.value);
+  savePosition(true);currentKey='';audio.pause();takeRadio();document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());
+  const generation=++playGeneration;lastSaved=0;currentKey=key||'';audio.src=u.href;audio.playbackRate=Number(speed.value);
   let saved=0;try{if(currentKey)saved=Number(localStorage.getItem('ecu-pod-pos-'+currentKey)||0);}catch{}
   audio.onloadedmetadata=()=>{if(saved>5&&audio.duration&&saved<audio.duration-5){audio.currentTime=saved;status.textContent='從上次 '+Math.floor(saved/60)+' 分 '+Math.floor(saved%60)+' 秒繼續播：'+label;} };
   status.textContent='載入中：'+label+' …';
-  audio.play().then(()=>status.textContent='播放中：'+label).catch(()=>status.textContent='還沒開始播：請按播放器上的播放鍵，或串流可能失效/被阻擋，換一台試試。');
+  audio.play().then(()=>{if(generation===playGeneration)status.textContent='播放中：'+label;}).catch(()=>{if(generation===playGeneration)status.textContent='還沒開始播：請按播放器上的播放鍵，或串流可能失效/被阻擋，換一台試試。';});
  }
  audio.addEventListener('play',takeRadio);
  const unsubscribe=onAudioClaim(k=>{if(k!=='radio'&&!audio.paused)audio.pause();});
