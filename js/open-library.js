@@ -1,5 +1,6 @@
 // Open textbooks (3F and the shelf) and licensed full-text articles plus varied headlines (1F).
 import {safeSource} from './library-pack.js?v=20261222-open1';
+import {chips,newsRow,mix,loadNews,loadArticles,articleRow} from './knowledge-ui.js?v=20261223-f1';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 const link=(url,label)=>{const a=el('a',label);a.href=safeSource(url);a.target='_blank';a.rel='noopener noreferrer';return a;};
 const get=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();};
@@ -18,37 +19,16 @@ export function mountOpenTextbooks(root){
   box.append(grid);
  }).catch(()=>{box.textContent='教科書清單載入失敗，請重新整理。';});
 }
-export function mountOpenArticles(root){
- const box=el('div','載入文章中…','open-library');root.append(box);
- return get('./data/open-articles.json').then(({sources})=>{
-  if(!box.isConnected)return;box.replaceChildren();
-  box.append(el('p','這些來源授權全文轉載，可直接在站內閱讀。文字取自原站，未附圖片。','small muted'));let n=0;
-  for(const [name,s] of Object.entries(sources||{})){
-   const items=(s.items||[]).filter(i=>safeSource(i.url)&&i.text);if(!items.length)continue;n+=items.length;
-   const group=el('details',null,'open-library-group');group.append(el('summary',s.topic+' · '+name+'（'+items.length+' 篇）'));
-   const lic=el('p','授權：','small muted');lic.append(link(s.licenceUrl,s.licence));if(s.error)lic.append(' · 今日更新失敗，顯示先前文章');group.append(lic);
-   for(const i of items){const row=el('div',null,'open-library-row');const b=el('button',i.title,'open-library-title');b.type='button';b.dataset.openArticle=i.url;const d=new Date(i.date);
-    const meta=el('small',(Number.isNaN(+d)?'':d.toLocaleDateString()+' · ')+i.words+' 字 · ');meta.append(link(i.url,'原文 ↗'));row.append(b,meta);group.append(row);}
-   box.append(group);
-  }
-  if(!n)box.append(el('p','目前沒有文章。'));
- }).catch(()=>{box.textContent='文章暫時無法載入。';});
-}
-export function mountHeadlines(root){
- const box=el('div','載入新聞中…');root.append(box);
- return get('./data/open-news.json').then(({sources})=>{
-  if(!box.isConnected)return;box.replaceChildren();const topics=new Map();
-  for(const [name,s] of Object.entries(sources||{})){const t=s.topic||'其他';if(!topics.has(t))topics.set(t,[]);topics.get(t).push([name,s]);}
-  for(const [topic,list] of topics){
-   const group=el('details',null,'open-library-group');group.append(el('summary',topic+' · '+list.reduce((n,[,s])=>n+Math.min(5,(s.items||[]).length),0)+' 則'));
-   for(const [name,s] of list){const items=(s.items||[]).filter(i=>safeSource(i.url)).slice(0,5);if(!items.length)continue;group.append(el('h4',name+(s.error?'（今日更新失敗，顯示先前標題）':'')));for(const i of items){const p=el('p');p.append(link(i.url,i.title));group.append(p);}}
-   box.append(group);
-  }
-  const more=el('a','全部新聞、收藏與筆記');more.href='./open-knowledge.html#daily-news';box.append(more);
- }).catch(()=>{box.textContent='新聞暫時無法載入，請使用外刊入口。';});
+// 1F: today's news and full-text articles sit on the floor itself, not behind a link.
+export function mountReadingRoom(root){
+ if(!root||root.querySelector('[data-lobby-news]'))return;
+ const block=(key,title,href,label)=>{const s=el('section',null,'reading-room-block'),h=el('div',null,'row between'),a=el('a',label);s.dataset[key]='';a.href='./open-knowledge.html#'+href;h.append(el('h3',title),a);const c=el('div',null,'ok-chips'),list=el('div','載入中…');s.append(h,c,list);root.append(s);return [c,list];};
+ const [nc,nl]=block('lobbyNews','今日新聞','daily-news','全部新聞 →'),[ac,al]=block('lobbyArticles','站內全文 · 點開就讀','articles','全部文章 →');
+ loadNews().then(({items})=>{const draw=t=>nl.replaceChildren(...mix(items.filter(i=>t==='全部'||i.topic===t)).slice(0,5).map(i=>newsRow(i)));chips(nc,['全部',...new Set(items.map(i=>i.topic))],'全部',draw);draw('全部');}).catch(()=>{nl.textContent='新聞暫時無法載入。';});
+ loadArticles().then(items=>{const draw=t=>al.replaceChildren(...mix(items.filter(i=>t==='全部'||i.topic===t)).slice(0,5).map(articleRow));chips(ac,['全部',...new Set(items.map(i=>i.topic))],'全部',draw);draw('全部');}).catch(()=>{al.textContent='文章暫時無法載入。';});
 }
 export function mountOpenLibrary(){
  const section=(host,key,title,mount,first)=>{if(!host||host.querySelector('[data-open-library="'+key+'"]'))return;const s=el('section',null,'card');s.dataset.openLibrary=key;s.append(el('h3',title));if(first)host.prepend(s);else host.append(s);mount(s);};
  section(document.querySelector('[data-astral-floor-panel="1"]'),'textbooks','免費教科書 · 站內全文',mountOpenTextbooks);
- section(document.getElementById('astralFloorLobby'),'articles','今日全文 · 站內閱讀',mountOpenArticles);
+
 }

@@ -131,7 +131,7 @@ try{
  assert.equal(await advanced.getByText('How does the seal inspection relate to the receipt?',{exact:true}).count(),0);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
  await goto('novels');
- await page.locator('#novelFileInput').waitFor();
+ await page.locator('#novelFileInput').waitFor({state:'attached'});
  await page.locator('#novelFileInput').setInputFiles([{name:'Shelf Alpha.txt',mimeType:'text/plain',buffer:Buffer.from('Chapter 1\n\nA quiet afternoon in London.')},{name:'Shelf Beta.txt',mimeType:'text/plain',buffer:Buffer.from('Chapter 1\n\nA different story in New York.')}]);
  await page.getByText('新增 2 本 · 重複 0 本 · 失敗 0 項',{exact:true}).first().waitFor();
  await page.locator('#shelfQuery').fill('Shelf Alpha');
@@ -192,9 +192,13 @@ try{
  await goto('reading');
  const lobbyToggle=page.locator('[data-astral-floor="1"]');if(await lobbyToggle.getAttribute('aria-pressed')==='true')await lobbyToggle.click();
  const lobby=page.locator('#astralFloorLobby');
- await lobby.locator('[data-lobby-news] summary').nth(7).waitFor();
- const articles=lobby.locator('[data-open-library="articles"]');
- await articles.locator('summary').first().click();
+ await lobby.locator('[data-lobby-news] .ok-item').nth(4).waitFor();
+ assert.equal(await page.locator('[data-astral-floor=""]').getAttribute('aria-pressed'),'true','1F is marked as the current floor');
+ assert.equal(await page.locator('[data-astral-floor]').count(),5);
+ await lobby.locator('[data-lobby-news] .ok-chip').nth(1).click();const topic=await lobby.locator('[data-lobby-news] .ok-chip').nth(1).textContent();
+ assert((await lobby.locator('[data-lobby-news] .ok-item .ok-meta').allTextContents()).every(t=>t.includes(topic)),'1F topic filter');
+ const articles=lobby.locator('[data-lobby-articles]');
+ await articles.locator('.ok-item').nth(4).waitFor();
  const title=await articles.locator('[data-open-article]').first().textContent();
  await articles.locator('[data-open-article]').first().click();
  await page.locator('.reader-source').waitFor();
@@ -207,6 +211,20 @@ try{
  await page.locator('[data-shelf-category="press"]').click();
  assert.equal(await page.locator('.book-shelf-card').count(),1);
  // Standalone knowledge page: tabs, topic filter, read/save/note state, and hand-off into the app reader.
+ // Threads Library: an article from the guide opens as posts; the reader text starts on the first two phone screens.
+ await page.goto(base+'#/threads');await page.waitForFunction(()=>window.ecuAppReady===true);
+ await page.locator('.kn-book-select option').nth(1).waitFor({state:'attached'});
+ if(await page.locator('.kn-book-select').inputValue())await page.locator('.kn-book-select').selectOption('');
+ await page.locator('.kn-starter button').first().click();await page.locator('.kn-post').first().waitFor();
+ assert(await page.locator('.kn-book-select').inputValue(),'Guide article is selected');
+ const size=page.viewportSize();await page.setViewportSize({width:390,height:800});await page.evaluate(()=>localStorage.removeItem('ecu_reader_panels_v2'));await page.reload();await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('.kn-post').first().waitFor();
+ await page.getByRole('button',{name:'原有閱讀模式',exact:true}).click();await page.locator('#novelReaderText').waitFor();
+ assert(await page.evaluate(()=>document.querySelector('#novelReaderText').getBoundingClientRect().top+scrollY)<800,'Reader text starts on the first phone screen');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Reader fits the phone width');
+ await page.locator('[data-novel-focus]').click();await page.getByRole('button',{name:'逐頁模式（試用）'}).click();
+ await page.getByRole('button',{name:'隱藏工具列'}).click();
+ await page.waitForFunction(()=>document.querySelector('#novelReaderText').clientHeight>=400&&!document.querySelector('.reader-top').offsetParent);
+ await page.getByRole('button',{name:'顯示工具列'}).click();await page.getByRole('button',{name:'返回連續捲動'}).click();await page.locator('[data-novel-focus]').click();await page.setViewportSize(size);
  await page.goto(base+'open-knowledge.html#daily-news',{waitUntil:'domcontentloaded'});
  await page.locator('.ok-item').first().waitFor();
  assert.equal(await page.locator('#news-results .ok-item').count(),15);

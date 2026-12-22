@@ -9,7 +9,7 @@ import {bindMusic} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261215-audio1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261217-r6';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-f1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -55,7 +55,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261222-lib1';
+} from './extra-views.js?v=20261223-f1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261222-open1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261222-lib1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261222-lib1';
@@ -163,7 +163,8 @@ let scrollRaf = 0;
 let lastReadPct = -1;
 let lastTopBtnHidden = null;
 
-function readReaderPanels(){try{return JSON.parse(localStorage.getItem('ecu_reader_panels_v1')||'{}')||{};}catch{return {};}}
+// v1 also stored panels that were only open by default; keep just the ones the reader closed.
+function readReaderPanels(){try{const v2=JSON.parse(localStorage.getItem('ecu_reader_panels_v2')||'null');if(v2)return v2;return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem('ecu_reader_panels_v1')||'{}')||{}).filter(([,open])=>open===false));}catch{return {};}}
 function closeDrawer() {window.ecuSetDrawer?.(false);}
 
 function navigate(view) {
@@ -368,9 +369,9 @@ function hydratePhonePhotos(){
 // must never mount into a later page or duplicate an interactive panel.
 const deferredModules=new Map();
 const deferredLoaders={
- knowledge:()=>import('./knowledge.js?v=20261217-rc5.4'),
- floors:()=>import('./astral-floors.js?v=20261222-lib1'),
- openLibrary:()=>import('./open-library.js?v=20261222-open1'),
+ knowledge:()=>import('./knowledge.js?v=20261223-f1'),
+ floors:()=>import('./astral-floors.js?v=20261223-f1'),
+ openLibrary:()=>import('./open-library.js?v=20261223-f1'),
  libraryFloors:()=>import('./library-floors.js?v=20261222-lib1'),
  art:()=>import('./astral-art.js?v=20261217-astral5'),
  mystery:()=>import('./mystery-hub.js?v=20261217-mystery1'),
@@ -447,7 +448,7 @@ function render() {
   renderNav();
 
   const viewMap = {
-    threads: () => '<section class="card"><div class="row"><button type="button" class="btn" data-phone-home="1">← 返回手機桌面</button><button type="button" class="btn" data-phone-app="threads">返回 Threads 社群</button></div></section><div id="knowledgeRoot"></div>',
+    threads: () => '<div id="knowledgeRoot"></div><p class="row"><button type="button" class="btn sm" data-phone-home="1">← 返回手機桌面</button><button type="button" class="btn sm" data-phone-app="threads">返回 Threads 社群</button></p>',
     research: () => '<div id="knowledgeRoot"></div>',
     unknown: () => '<div id="knowledgeRoot"></div>',
     universe: () => '<div id="universeRoot"></div>',
@@ -656,7 +657,7 @@ document.addEventListener('click', async e => {
   if(d.phoneHome!==undefined){uiState.islandMode='phone';uiState.phoneApp='home';uiState.phoneSub='';uiState.islandChat='';if(uiState.view!=='home')navigate('home');else{const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));}return;}
   if(d.phoneExpand){uiState.phoneFullscreen=!(uiState.phoneFullscreen??islandState().phoneSocial.settings.fullscreen);render();return;}
   if(d.phoneApp){if(d.storySeen)islandAction('social-seen',d.storySeen);if(d.socialNotice)islandAction('social-notice',d.socialNotice);uiState.islandMode='phone';uiState.phoneApp=d.phoneApp;uiState.phoneSub=d.phoneSub??'';if(d.islandChat!==undefined){uiState.islandChat=d.islandChat;if(d.islandChat&&!d.islandChat.startsWith('group')&&!d.islandChat.startsWith('contact'))islandAction('read',d.islandChat);}if(d.islandAction==='gmail-read'&&d.islandValue)islandAction('gmail-read',d.islandValue);if(uiState.view!=='home')navigate('home');else{const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));}return;}
-  if(d.islandMode){closeDrawer();clearTimeout(toastTimer);$('toast')?.classList.remove('show');uiState.islandMode=d.islandMode;uiState.islandChat='';if(d.islandMode==='phone'&&!uiState.phoneApp)uiState.phoneApp='home';if(uiState.view!=='home')navigate('home');else{render();window.scrollTo(0,0);}return;}
+  if(d.islandMode){closeDrawer();clearTimeout(toastTimer);$('toast')?.classList.remove('show');uiState.islandMode=d.islandMode;uiState.islandChat='';if(d.islandMode==='phone'&&!uiState.phoneApp)uiState.phoneApp='home';if(uiState.view!=='home')navigate('home');else{render();window.scrollTo(0,0);}if(d.islandMode==='phone'&&matchMedia('(max-width:700px)').matches)requestAnimationFrame(()=>document.querySelector('.iphone16-stage')?.scrollIntoView());return;}
   if(d.islandChat!==undefined){uiState.islandMode='phone';if(!(uiState.phoneApp==='ig'&&uiState.phoneSub==='dm'))uiState.phoneApp='messages';uiState.islandChat=d.islandChat;if(d.islandChat&&!d.islandChat.startsWith('group')&&!d.islandChat.startsWith('contact'))islandAction('read',d.islandChat);const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));return;}
   if(d.islandAction){if(uiState.view!=='home')return;if(['time','sleep','set-time'].includes(d.islandAction))return;if(d.islandAction==='restart-day1'&&!window.confirm('從 Day 1 09:00 重新開始日常？金錢、對話與島嶼事件將重新開始，但角色原有關係背景不變；目前日常會成為唯一備用存檔，原有英文學習紀錄不受影響。'))return;let islandValue=d.islandValue||'';if(['phone-free-message','social-free-comment','social-text-post'].includes(d.islandAction)){const t=btn.closest('.ip-free-compose')?.querySelector('input,textarea')?.value.trim();if(!t){showToast('請先輸入文字');return;}let payload=d.islandAction==='phone-free-message'?{target:islandValue}:d.islandAction==='social-text-post'?{platform:islandValue}:JSON.parse(islandValue);islandValue=JSON.stringify({...payload,text:t});}if(d.islandAction==='social-publish'){const photo=document.querySelector('input[name="phonePhoto"]:checked')?.value,caption=$('phoneCaption')?.value.trim();if(photo===undefined||!caption){showToast('請選擇照片並填寫貼文');return;}islandValue=JSON.stringify({photo,caption,kind:$('phonePostKind')?.value,audience:$('phoneAudience')?.value,tags:[...new Set([...document.querySelectorAll('[data-phone-tag]:checked,[data-phone-collab]:checked')].map(x=>x.value))],collabs:[...document.querySelectorAll('[data-phone-collab]:checked')].map(x=>x.value)});}if(d.islandAction==='social-settings'){islandValue=JSON.stringify({wallpaper:$('phoneWallpaper')?.value,dnd:$('phoneDnd')?.checked,notify:$('phoneNotify')?.checked,private:$('phonePrivate')?.checked,preview:$('phonePreview')?.checked,fullscreen:$('phoneFullscreen')?.checked,person:$('phoneNickPerson')?.value,nickname:$('phoneNickname')?.value,close:[...document.querySelectorAll('[data-phone-close]:checked')].map(x=>x.value)});}if(d.islandAction==='cat-name'){islandValue=$('islandCatName')?.value.trim();if(!islandValue){showToast('請輸入貓咪的名字');return;}}if(['group-create','group-edit'].includes(d.islandAction)){const name=$('islandGroupName')?.value.trim()||'',members=[...document.querySelectorAll('[data-island-group-member]:checked')].map(x=>x.value);if(!name||members.length<2){showToast('請輸入群組名稱，並選擇至少兩位朋友。');return;}islandValue=JSON.stringify({name,members,id:d.islandValue||''});}if(d.islandAction==='birthday-plan'){const parts=($('birthdayTime')?.value||'').split(':').map(Number);islandValue=JSON.stringify({person:$('birthdayPerson')?.value,place:$('birthdayPlace')?.value,day:Number($('birthdayDay')?.value),minute:parts[0]*60+parts[1],guests:[...document.querySelectorAll('[data-birthday-guest]')].map(x=>x.value).filter(Boolean)});}if(d.islandAction==='personal-invite'){const parts=($('islandInviteTime')?.value||'').split(':').map(Number);islandValue=JSON.stringify({name:d.islandValue,place:$('islandInvitePlace')?.value,day:Number($('islandInviteDay')?.value),minute:parts[0]*60+parts[1]});}const r=islandAction(d.islandAction,islandValue);if(!r||r.ok===false){showToast(r?.message||'操作尚未完成或已完成');return;}if(r.visitAccepted){
     uiState.islandMode='scene';
@@ -1816,7 +1817,7 @@ refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibrar
 
 document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el=document.getElementById('scenarioWords'),v=e.target.value.trim();if(el)el.textContent=v?v.split(/\s+/).length:0;}});
 
-document.addEventListener('toggle',e=>{if(e.target.id==='homeLibrary')uiState.homeExpanded=e.target.open;const key=e.target.dataset?.readerPanel;if(key&&e.target.isConnected){uiState.readerPanels[key]=e.target.open;try{localStorage.setItem('ecu_reader_panels_v1',JSON.stringify(uiState.readerPanels));}catch{}}},true);
+document.addEventListener('toggle',e=>{if(e.target.id==='homeLibrary')uiState.homeExpanded=e.target.open;const key=e.target.dataset?.readerPanel;if(key&&e.target.isConnected){uiState.readerPanels[key]=e.target.open;try{localStorage.setItem('ecu_reader_panels_v2',JSON.stringify(uiState.readerPanels));}catch{}}},true);
 
 setInterval(()=>{const t=timedState();if(!t||t.done)return;if(checkTimedDeadline()){if(uiState.view==='toeic'&&uiState.timedOpen)render();return;}if(uiState.view!=='toeic'||!uiState.timedOpen)return;const el=$('timedRemaining');if(el){const n=Math.max(0,Math.ceil((t.deadline-Date.now())/1000));el.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');}},1000);
 
