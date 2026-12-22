@@ -19,4 +19,8 @@
 #app .reader-immersive #novelReaderText.paper-paginated{height:max(220px,calc(100dvh - 545px))}
 #app .reader-immersive.paper-chrome-hidden:has(.paper-paginated) :is(.reader-top,.reader-bottom){display:none}
 #app .reader-immersive.paper-chrome-hidden:has(.paper-paginated) #novelReaderText.paper-paginated{height:max(260px,calc(100dvh - 300px))}
+/* Below the page of text, so the button never covers the last line. */
+#app .reader-immersive.paper-chrome-hidden:has(.paper-paginated):not(:fullscreen) .paper-chrome-toggle{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 }
+/* Sideways swipes turn exactly one page (app.js); the browser must not also scroll the columns. */
+#app .reader-immersive #novelReaderText.paper-paginated{touch-action:pan-y pinch-zoom}
