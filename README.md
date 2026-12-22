@@ -217,3 +217,5 @@ python -m http.server 8765
 - Paper 7 focus mode: blank page margins navigate by screen; blank centre or dedicated toggle hides/restores sticky toolbars. Text taps and selections retain existing behaviour. Device validation pending.
 
 - Paper 7 experimental pagination: optional fixed-height CSS text columns, screen navigation and current chapter page counter. Continuous scroll remains default. Page-position restoration, resizing and device validation are not yet complete.
+
+- Paper 7 preferences: local persistence for pagination, compact/wide/experimental landscape spread, serif/sans/monospace and three margin widths. Chapter-specific paragraph anchors support approximate restoration on remount and width changes. Exact intra-paragraph restoration and spread alignment remain unverified. No cloud upload.
