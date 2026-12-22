@@ -9,7 +9,7 @@ import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-music1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-f1art';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-b1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -55,10 +55,10 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261223-music1';
+} from './extra-views.js?v=20261223-b1music1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-news1';
-import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261222-lib1';
-import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261222-lib1';
+import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-b1';
+import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
 import {
   deleteBook,
   getDictCacheCount,
@@ -370,9 +370,9 @@ function hydratePhonePhotos(){
 const deferredModules=new Map();
 const deferredLoaders={
  knowledge:()=>import('./knowledge.js?v=20261223-news1'),
- floors:()=>import('./astral-floors.js?v=20261223-f1art'),
+ floors:()=>import('./astral-floors.js?v=20261223-b1'),
  openLibrary:()=>import('./open-library.js?v=20261223-f1'),
- libraryFloors:()=>import('./library-floors.js?v=20261222-lib1'),
+ libraryFloors:()=>import('./library-floors.js?v=20261223-b1'),
  art:()=>import('./astral-art.js?v=20261217-astral5'),
  mystery:()=>import('./mystery-hub.js?v=20261217-mystery1'),
  cases:()=>import('./original-cases.js?v=20261218-rc5.5c'),
@@ -429,7 +429,7 @@ function mountDeferredFeatures(){
  deferredMount($('privateBackupRoot'),'Vault',()=>deferredModule('vault'),(mod,root)=>mod.mountAssetVault(root));
  const art=document.querySelector('[data-astral-art]');
  deferredMount(art?.parentElement,'Art',()=>deferredModule('art'),mod=>mod.mountAstralArt());
- deferredMount($('astralElevator'),'Floors',()=>deferredModule('floors'),mod=>mod.mountAstralFloors());
+ deferredMount($('astralElevator'),'Floors',()=>deferredModule('floors'),mod=>mod.mountAstralFloors(uiState));
  deferredMount($('astralElevator'),'LibraryFloors',()=>deferredModule('libraryFloors'),mod=>mod.mountLibraryFloors(SAMPLE_BOOK.id));
  deferredMount($('openTextbooks'),'OpenTextbooks',()=>deferredModule('openLibrary'),(mod,root)=>mod.mountOpenTextbooks(root));
  deferredMount($('mysteryRegions'),'Mystery',()=>deferredModule('mystery'),mod=>mod.mountMysteryHub());
@@ -1715,7 +1715,8 @@ document.addEventListener('change', async e => {
       uiState.novelLoading=false;uiState.novelImportSummary='新增 '+added+' 本 · 重複 '+duplicates+' 本 · 失敗 '+failures.length+' 項';uiState.novelError=failures.join('；');
       if(files.length===1&&first&&uiState.view==='novels'){uiState.activeBookId=first;}
       await refreshNovelLibrary();
-      if(uiState.view==='novels')showToast(uiState.novelImportSummary);
+      if(uiState.view==='reading')render();
+      if(['novels','reading'].includes(uiState.view))showToast(uiState.novelImportSummary);
     }
   } else if(t.id==='ecdictFileInput'){if(t.files?.[0])await startDictionaryInstall(t.files[0]);
   } else if (t.id === 'offlineDictInput') {
@@ -1766,6 +1767,7 @@ async function refreshNovelLibrary() {
   uiState.novelLibraryLoading=false;
   if(['novels','home'].includes(uiState.view))render();
   if(uiState.view==='novels')void prepareBuiltInDictionary();
+  if(uiState.view==='reading'&&!uiState.novelLoading&&$('novelFileInput'))$('novelFileInput').disabled=!!uiState.novelLibraryError;
 }
 
 function visibleReaderParagraph(){const paged=document.querySelector('#novelReaderText.paper-paginated');if(paged){const hit=paperVisibleAnchor(paged);return hit?.index??null;}const nodes=[...document.querySelectorAll('#novelReaderText .reader-paragraph')];if(!nodes.length)return null;const y=Math.max(80,($('readerTop')?.getBoundingClientRect().bottom||0)+16);const first=nodes[0].getBoundingClientRect(),last=nodes[nodes.length-1].getBoundingClientRect();if(first.top>=window.innerHeight||last.bottom<=y)return null;let i=nodes.findIndex(n=>n.getBoundingClientRect().bottom>y);return i<0?nodes.length-1:i;}
