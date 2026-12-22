@@ -43,7 +43,7 @@ main.ok-wrap{padding-top:16px;padding-bottom:64px}
 .astral-room-links .btn{padding-inline:4px;text-align:center}
 .reading-room-block{margin-bottom:26px}.reading-room-block h3{margin:0 0 8px}
 @media(max-width:700px){
-.astral-elevator{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.astral-elevator{gap:6px}
 .astral-floor-button{padding-bottom:6px}.astral-floor-button small{display:none}
 .astral-floor-button strong{font-size:.72rem;line-height:1.35;padding:0 4px;text-align:center}
 .astral-floor-thumb{font-size:1rem;aspect-ratio:1}
