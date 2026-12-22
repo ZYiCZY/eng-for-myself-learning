@@ -1,5 +1,5 @@
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {bookCategory} from './library-categories.js?v=20261222-lib1';
+import {bookCategory} from './library-categories.js?v=20261223-b1';
 import {readingProgress} from './novel-chapters.js?v=20261215-audio1';
 export function shelfRows(books,log={},options={}){
  const query=String(options.query||'').trim().toLowerCase(),format=options.format||'all',status=options.status||'all',sort=options.sort||'recent',category=options.category||'all';

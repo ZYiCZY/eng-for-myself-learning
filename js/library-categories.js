@@ -8,8 +8,8 @@ export const LIBRARY_CATEGORIES=[
  {id:'study',label:'專業教材',floor:'3F'},
  {id:'academic',label:'研究論文',floor:'3F'},
  {id:'press',label:'雜誌外刊',floor:'1F'},
- {id:'personal',label:'私人文件',floor:'B1'},
- {id:'uncategorized',label:'未分類',floor:'B1'}
+ {id:'personal',label:'私人文件',floor:'2F'},
+ {id:'uncategorized',label:'未分類',floor:'2F'}
 ];
 const ids=new Set(LIBRARY_CATEGORIES.map(c=>c.id));
 export const isCategory=id=>ids.has(id);
