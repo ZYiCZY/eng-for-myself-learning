@@ -30,7 +30,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: ${{ (inputs.repeat || '1') != '1' && 40 || 25 }}
     strategy:
       fail-fast: false
       matrix:
@@ -47,7 +47,24 @@ jobs:
           node-version: '22'
       - run: node scripts/town-data-test.mjs
       - run: npm install --no-save --no-package-lock playwright@${{ inputs.playwright || '1.66.1' }}
-      - run: npx playwright install-deps ${{ matrix.engine }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/debs
+          key: town-${{ matrix.engine }}-${{ inputs.playwright || '1.66.1' }}-noble
+      # The nearest package mirror sometimes crawls. Whatever has arrived is kept, and after four minutes another mirror carries on.
+      - name: Install what the browser needs
+        run: |
+          mkdir -p ~/debs; sudo cp -n ~/debs/*.deb /var/cache/apt/archives/ 2>/dev/null || true
+          ok=
+          for n in 1 2 3; do
+            if timeout 240 npx playwright install-deps ${{ matrix.engine }}; then ok=1; break; fi
+            sudo pkill -x apt-get || true; sleep 5; sudo dpkg --configure -a
+            sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt; cat /etc/apt/apt-mirrors.txt
+          done
+          [ -n "$ok" ]
+          cp -n /var/cache/apt/archives/*.deb ~/debs/ 2>/dev/null || true
       - name: Install the browser (a stalled download is started again)
         run: for n in 1 2 3; do timeout 150 npx playwright install ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
       - name: Walk through the island
