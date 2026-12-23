@@ -1,5 +1,5 @@
 import {listAssets,getAsset,addAssetsIfMissing} from './astral-assets.js?v=20261217-astral7';
-import {listBooksStrict} from './novels.js?v=20261215-audio1';
+import {listBooksStrict} from './novels.js?v=20261223-book1';
 const el=(tag,t)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;return n};
 function download(blob,name){const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1800)}
 const validId=id=>typeof id==='string'&&/^(?:pdf:[A-Za-z0-9_-]{1,150}|recording:\d{4}-\d{2}-\d{2})$/.test(id);

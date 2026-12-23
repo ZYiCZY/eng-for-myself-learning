@@ -27,7 +27,7 @@ function validGame(g){return g===null||obj(g)&&['xp','gold','defeatedCount','bes
 function validRecordMap(x){return x===null||obj(x)&&Object.values(x).every(obj);}
 export async function makeDeviceBackup(store,storage,listBooks){
  if(!store.isStorageOK)throw Error('主要資料儲存異常，請勿還原；可先個別匯出資料。');
- return copy({exportType:TYPE,backupVersion:VERSION,exportedAt:new Date().toISOString(),curriculum:store.getCurriculum(),progress:store.getProgress(),game:read(storage,KEYS.game),missions:read(storage,KEYS.missions),journey:read(storage,KEYS.journey),skills:read(storage,KEYS.skills),studio:read(storage,KEYS.studio),town:read(storage,TOWN),books:await listBooks()});
+ return copy({exportType:TYPE,backupVersion:VERSION,exportedAt:new Date().toISOString(),curriculum:store.getCurriculum(),progress:store.getProgress(),game:read(storage,KEYS.game),missions:read(storage,KEYS.missions),journey:read(storage,KEYS.journey),skills:read(storage,KEYS.skills),studio:read(storage,KEYS.studio),town:read(storage,TOWN),books:(await listBooks()).map(({pictures,...b})=>b)});
 }
 export function parseDeviceBackup(raw){
  const b=typeof raw==='string'?JSON.parse(raw):raw;

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parseDeviceBackup,planDeviceMerge,applyDeviceMerge,backupRevision,deviceStorageStamp,isDeviceBackupKey} from '../js/device-backup.js';
+import {makeDeviceBackup,parseDeviceBackup,planDeviceMerge,applyDeviceMerge,backupRevision,deviceStorageStamp,isDeviceBackupKey} from '../js/device-backup.js';
 const lesson={id:'fixture',title:'Test',article:'Original text',words:[],quiz:[],grammar:[],phrases:[],summary:[],tracks:[]};
 const book={id:'fixture-book',title:'Fixture book',format:'txt',chapters:[{title:'Chapter',text:'Original chapter'}],currentChapter:0,bookmarks:{0:0}};
 const local={exportType:'ecu-device-backup',backupVersion:1,exportedAt:'2026-12-17T00:00:00Z',curriculum:{lessons:[lesson]},progress:{wordStates:{known:{level:2}},reading:{},attempts:[]},game:null,missions:null,journey:null,skills:{},studio:{'note:1':{text:'Keep local'}},books:[]};
@@ -29,4 +29,7 @@ const town={money:88,need:{food:50}};assert.equal(planDeviceMerge(local,{...inco
 await applyDeviceMerge(storage,planDeviceMerge(local,{...incoming,town}),async()=>{});assert.equal(JSON.parse(memory.get('ecu_town_v1')).money,88);
 // Opening the home page starts an empty island; that one gives way to a backup, a played one does not.
 const untouched={money:60,need:{},outfits:['cardigan','pyjamas'],bond:{},done:{},album:[],inbox:{Percy:[{en:'hi'}]}};assert.equal(planDeviceMerge({...local,town:untouched},{...incoming,town}).values.town.money,88);assert.equal(planDeviceMerge({...local,town:{...untouched,bond:{Percy:1}}},{...incoming,town}).values.town.money,60);
+// Pictures of an imported book are files, which JSON cannot hold; the text goes into the backup without them.
+const pictured=await makeDeviceBackup({isStorageOK:true,getCurriculum:()=>local.curriculum,getProgress:()=>local.progress},storage,async()=>[{...book,pictures:{a:new Blob(['x'])}}]);
+assert.deepEqual(pictured.books,[JSON.parse(JSON.stringify(book))]);
 console.log('Device backup: format validation, conflict preservation, same-count content change, storage stamp, rollback and success passed.');
