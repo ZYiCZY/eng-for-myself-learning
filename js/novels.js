@@ -1,5 +1,6 @@
 import {resolveEpubPath} from './novel-chapters.js?v=20261215-audio1';
 import { lookupBilingual, traditional } from './dictionary.js?v=20261215-audio1';
+import {savePictures,dropPictures} from './book-pictures.js?v=20261223-book1';
 const DB_NAME = 'ecu_novels_db_v1';
 const DB_VERSION = 1;
 const STORE_BOOKS = 'books';
@@ -70,12 +71,16 @@ export async function listBooks() {
 }
 
 export async function saveBook(book) {
-  await txRun(STORE_BOOKS, 'readwrite', st => st.put(book));
-  return book;
+  const {pictures,...text}=book;
+  await txRun(STORE_BOOKS, 'readwrite', st => st.put(text));
+  // A full device may still have room for the text when the pictures do not fit.
+  if(pictures)await savePictures(book.id,pictures).catch(err=>console.warn('Book pictures not kept',err));
+  return text;
 }
 
 export async function deleteBook(id) {
   await txRun(STORE_BOOKS, 'readwrite', st => st.delete(id));
+  await dropPictures(id).catch(()=>{});
 }
 
 export async function getDictCacheCount() {

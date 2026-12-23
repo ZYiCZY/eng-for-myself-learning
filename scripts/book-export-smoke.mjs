@@ -56,8 +56,12 @@ try{
  assert(one.indexOf(first)<one.indexOf('picture-1.webp')&&one.indexOf('picture-1.webp')<one.indexOf(second),'Picture stays between its paragraphs');
  assert(two.indexOf('picture-2.webp')>0&&two.indexOf('picture-2.webp')<two.indexOf('The harbour master'),'Picture page goes in front of the next chapter');
  assert(own.plain[1].includes(third));assert.equal(own.printed.pictures,3);
- // Pictures survive a reload, and stay out of the JSON backup.
+ // Pictures survive a reload.
  await page.reload();await page.waitForFunction(()=>window.ecuAppReady===true);await shelf();assert.equal((await epub('The Harbour Ledger')).printed.pictures,3);
+ // Removing the book removes its pictures.
+ page.once('dialog',d=>d.accept());const card=page.locator('.book-shelf-card').filter({has:page.locator('h3',{hasText:'The Harbour Ledger'})}),id=await card.locator('[data-delete-book]').getAttribute('data-delete-book');
+ await card.locator('[data-delete-book]').click();await card.waitFor({state:'detached'});
+ assert.equal(await page.evaluate(async id=>{const {loadPictures}=await import('./js/book-pictures.js?v=20261223-book1');return (await loadPictures(id)).size;},id),0);
  await page.screenshot({path:dir+'/book-export-'+target+'.png'});assert.deepEqual(errors,[]);
  console.log('Book export on '+target+': novel, textbook with '+drawn+' figures, imported EPUB with pictures, print copy and reload: PASS');
 }catch(err){await page.screenshot({path:dir+'/book-export-failure-'+target+'.png',fullPage:true}).catch(()=>{});console.error(errors);throw err;}

@@ -24,6 +24,7 @@ on:
       - 'js/newspaper.js'
       - 'js/book-export.js'
       - 'js/novels.js'
+      - 'js/book-pictures.js'
       - 'town/js/photos.js'
       - 'scripts/book-export-smoke.mjs'
       - 'assets/engravings/**'

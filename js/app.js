@@ -25,7 +25,7 @@ import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advan
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261218-rc5.4.2-listening';
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261223-book1';
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261223-world2';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
@@ -1727,8 +1727,7 @@ document.addEventListener('change', async e => {
             duplicates+=plan.duplicates.length;saveCategories(cats);continue;
           }
           const book=await parseNovelFile(file),existing=identicalBook(books,book),next=mergeBookImport(existing,book);
-          // A full device may still have room for the text when the pictures do not fit.
-          try{await saveBook(next);}catch(err){if(!next.pictures)throw err;delete next.pictures;await saveBook(next);}
+          await saveBook(next);
           if(existing){duplicates++;books[books.indexOf(existing)]=next;}else{added++;books.push(next);}
           if(!first)first=next.id;
         }catch(err){failures.push(file.name+'：'+(err.message||'匯入失敗'));}

@@ -4,6 +4,7 @@ import {chapterLabels} from './novel-chapters.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
 import {safeSource} from './library-pack.js?v=20261223-mystery1';
 import {ENGRAVING_NOTE,engravingFor,printSheet,saveFile} from './newspaper.js?v=20261223-book1';
+import {loadPictures} from './book-pictures.js?v=20261223-book1';
 import {VOLUMES} from './university-press.js?v=20261223-press5';
 import {parseVolume} from './press-format.js?v=20261223-press1';
 import {figureSvg} from './press-figures.js?v=20261223-press5';
@@ -76,11 +77,11 @@ export async function bookParts(book){
  let chapters;
  if(volume)chapters=volumeChapters(parseVolume(await(await load('./books/press/'+volume.slug+'.txt')).text()));
  else{
-  const stored=book.pictures||{};
+  const stored=await loadPictures(book.id).catch(()=>new Map());
   if(article)pictures.set('engraving',await(await load(engravingFor(author.split(' · ').at(-1),title))).blob());
   chapters=chapterLabels(book).map((label,i)=>{
-   const c=book.chapters[i],list=paragraphs(c.text),figures=(c.figures||[]).filter(f=>stored[f[1]] instanceof Blob&&TYPES[stored[f[1]].type]);
-   for(const f of figures)pictures.set(f[1],stored[f[1]]);
+   const c=book.chapters[i],list=paragraphs(c.text),figures=(c.figures||[]).filter(f=>TYPES[stored.get(f[1])?.type]);
+   for(const f of figures)pictures.set(f[1],stored.get(f[1]));
    // Imported chapters usually start with their own heading; it is not printed twice.
    const from=list.length&&same(list[0],label.label)?1:0;
    return {title:label.label,body:src=>{
