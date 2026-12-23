@@ -317,6 +317,7 @@ python -m http.server 8765
 - 日期（`town/js/calendar.js`）：故事時間也有真實的年月日，可以自己選日期；四個城市顯示各自時間並計算夏令時間，小島時區可改。有學期、假期、節日，朋友的生日由使用者自己填。
 - 朋友（`town/js/together.js`）：每天傍晚有兩三組朋友相約，遇到時會聽見他們聊天，也能加入。除了好感度，還有信任和默契，會因守約、失約、禮物、任務、電影和合照改變；朋友會提起真的一起做過的事。
 - 平板：地圖和小島可以放大縮小，文字有三種大小，有省電模式；重新整理會回到原本的房間、同行的朋友和電影進度（上課答題與打工做到一半不會保留）。
+- ECU 原創音樂：使用者用 AI 做的歌放在 `assets/music/originals/`，清單在 `js/ecu-originals.js`，小島唱片行的「ECU Originals」和手機音樂 App 共用同一份曲庫。歌曲由 Google Lyria 3.5 生成，演出者是虛構名稱，頁面上標明 AI 生成。清單裡還沒有音檔的歌只列名稱、不能播放。補歌：放進 mp3 和 webp 封面，在清單填 `made` 與 `duration`，再跑 `node scripts/ecu-originals-test.mjs`。
 - 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 

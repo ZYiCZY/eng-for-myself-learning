@@ -1,6 +1,10 @@
 // The record shop's real music. It is the study site's own player and list, so a song chosen here is the one on the phone, with the same hearts.
 // Inside the site the page around the island plays it, and it carries on when another page opens. On its own page the island loads the player itself.
 const OWN='../../js/music-player.js?v=20261217-voice2';
+import {plannedOriginals,LABELS} from '../../js/ecu-originals.js?v=20261224-orig1';
+export const planned=plannedOriginals;
+export const label=t=>`《${t.album}》　${LABELS[t.label].join(' ')}`;
+export const cover=t=>new URL(t.cover,home.location.href).href; // covers are named from the page that owns the player
 let deck=null,home=null;
 export async function open(){if(deck)return deck;
  try{if(window.parent!==window&&window.parent.ecuMusic){deck=window.parent.ecuMusic;home=window.parent;return deck;}}catch{/* framed by someone else */}

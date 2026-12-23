@@ -656,7 +656,7 @@ export function syncMusicCard(){
 function renderMusic(ctx) {
   // Uses the shared music player: songs keep playing when you leave this screen or the phone.
   const activeTrack = musicState().track;
-  return `${appTopBar('音樂 Music', MUSIC_TRACKS.length + ' 首合法免費古典名曲')}
+  return `${appTopBar('音樂 Music', MUSIC_TRACKS.length + ' 首：古典名曲與 ECU 原創')}
     <div class="ip-body">
       <div class="ip-music-now" data-music-card="${esc(activeTrack.id)}">
         <div class="vinyl"><div class="vinyl-disc" aria-hidden="true"></div><img class="ip-music-cover" src="${esc(activeTrack.cover)}" alt="${esc(activeTrack.title)}" loading="eager" decoding="async"></div>
@@ -666,7 +666,7 @@ function renderMusic(ctx) {
           <div class="small muted" data-music-credit>${esc(musicCredit(activeTrack))}</div>
         </div>
         ${controlsHTML()}
-        <div class="small muted mt-sm">授權：<span data-music-license>${esc(activeTrack.license)}</span> <a href="${esc(activeTrack.sourceUrl||'')}" target="_blank" rel="noopener noreferrer" data-music-source ${activeTrack.sourceUrl?'':'hidden'}>來源 ↗</a>　·　地圖上的「♫ 音樂」也是同一個播放器。</div>
+        <div class="small muted mt-sm">來源與授權：<span data-music-license>${esc(activeTrack.license)}</span> <a href="${esc(activeTrack.sourceUrl||'')}" target="_blank" rel="noopener noreferrer" data-music-source ${activeTrack.sourceUrl?'':'hidden'}>來源 ↗</a>　·　地圖上的「♫ 音樂」也是同一個播放器。</div>
       </div>
       <section data-pocket-media="apple" class="stack"></section>
       <h4>全部曲目（${MUSIC_TRACKS.length} 首）</h4>
