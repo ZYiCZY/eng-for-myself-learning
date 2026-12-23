@@ -84,3 +84,4 @@ a.link{display:block;color:inherit;text-decoration:none;text-align:center}a.link
 /* groceries: how many are in the basket */
 .goods .grid button{position:relative}.goods .count{position:absolute;top:6px;right:6px;min-width:24px;height:24px;border-radius:12px;background:var(--green);color:#fff;font:700 15px/24px "Alegreya Sans",sans-serif;text-align:center}.goods .count:empty{display:none}.goods .grid button:disabled{opacity:.85}
 .faces{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.faces button{background:#f8efd9;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:none}.faces canvas{width:100%;max-width:130px;display:block;margin:auto;border-radius:10px}@media(max-width:620px){.faces{grid-template-columns:repeat(2,1fr)}.faces canvas{max-width:110px}}
+.choices.four{grid-template-columns:repeat(4,1fr)}.choices.four button{text-align:center}.case .choices.words{display:flex;flex-wrap:wrap;background:none;padding:0}
