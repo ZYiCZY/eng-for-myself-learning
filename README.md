@@ -321,6 +321,14 @@ python -m http.server 8765
 - 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 
+## ECU University Press · 第七批：考試線依常見考點加題（2026-12-24）
+
+- 考試線由 101 題增為 195 題。新題集中在近年資管所題目常見的主題：AVL 樹與堆積的逐步操作、雜湊、子網路計算、分頁與 TLB、死結、排程、ACID 與正規化、鎖定、遞迴式、最小生成樹、可行性分析與電商指標等；七科重點最前面新增「先練這些」。統計沒有取得足夠的題目可分析，只補 5 題基本題。
+- 全部題目自行出題，數字、情境與文字都是新寫的；存放庫不含任何學校的考古題或他人整理的解答。
+- 舊題順序不變，既有作答紀錄照常對應。計算題由 `scripts/exam-line-test.mjs` 重算。
+- 內容由 AI 協助編寫，尚未經學科專家審訂。
+- 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
+
 ## ECU University Press · 第六批：演算法與統計（2026-12-24）
 
 - 新增兩本全英文教材，考試線八科從此各有英文教材：*The Shortest Way Home*（B2 演算法，21 頁：複雜度、分治、排序、貪婪、動態規劃、圖論、最短路徑、NP）與 *What the Numbers Admit*（B2 統計學，20 頁：敘述統計、貝氏、機率分配、抽樣、信賴區間、檢定、卡方與變異數分析、迴歸）。各用一個虛構案件貫穿。
