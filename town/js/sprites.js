@@ -2,7 +2,7 @@
 import {ATLAS} from './atlas.js';
 const IM=new Map();
 /* Room paintings are about 5 MB each once decoded. Only the last few stay in memory, or an iPad runs out; `warm` keeps the rest in the browser's cache. */
-const WIDE=new Set(['sitting','kitchen','attic','garden','food','cafe','cinema','library','school','records','boutique','airport','hall','film1','film2','london','newyork','paris','tokyo','market','station','clinic','bay','ride']),KEEP=5;
+const WIDE=new Set(['sitting','kitchen','attic','garden','food','cafe','cinema','library','school','records','boutique','airport','hall','film1','film2','london','newyork','paris','tokyo','market','station','clinic','bay','ride','bank']),KEEP=5;
 export const warm=n=>WIDE.has(n)?(IM.has(n)?Promise.resolve():fetch(`art/${n}.webp`).then(r=>r.arrayBuffer()).catch(()=>{})):img(n).ready;
 export const held=()=>[...IM.keys()].filter(n=>WIDE.has(n));
 export function img(name){let i=IM.get(name);if(WIDE.has(name)&&i){IM.delete(name);IM.set(name,i);}if(i)return i;if(WIDE.has(name)){const h=held();if(h.length>=KEEP)IM.delete(h[0]);}i=new Image();IM.set(name,i);i.crossOrigin='anonymous'; // keeps the canvas readable, so postcards can be saved
@@ -22,7 +22,7 @@ export const bit=k=>FOODS.includes(k)?['snacks',FOODS.indexOf(k)]:LARDER.include
 export const food=(g,k,x,y,s=44)=>icon(g,...bit(k),x-s/2,y-s,s,s);
 export const FACES=['smile','happy','laugh','wow','sad','angry','love','sleepy'];
 /* People who work on the island or live in the cities. */
-export const CREW={teacher:['teacher',0],cook:['staff',0],usher:['staff',1],tailor:['staff',2],agent:['staff',3],guard:['staff',4],cartman:['staff',5],baker:['staff',6],ramen:['staff',7],barista:['crew',0],bubbles:['crew',1],librarian:['crew',2],vinyl:['crew',3],lady:['crew',4],newyorker:['crew',5],painter:['crew',6],granny:['crew',7],grocer:['locals',0],master:['locals',1],doctor:['locals',2],reception:['locals',3],maggie:['locals',4],sailor:['locals',5],asha:['vendors',0],marco:['vendors',1]};
+export const CREW={teacher:['teacher',0],cook:['staff',0],usher:['staff',1],tailor:['staff',2],agent:['staff',3],guard:['staff',4],cartman:['staff',5],baker:['staff',6],ramen:['staff',7],barista:['crew',0],bubbles:['crew',1],librarian:['crew',2],vinyl:['crew',3],lady:['crew',4],newyorker:['crew',5],painter:['crew',6],granny:['crew',7],grocer:['locals',0],master:['locals',1],doctor:['locals',2],reception:['locals',3],maggie:['locals',4],sailor:['locals',5],asha:['vendors',0],marco:['vendors',1],teller:['bankers',0],adviser:['bankers',1]};
 /* Portrait for dialogue: painted bust for Chloe, the platform's portraits for friends, a head-and-shoulders crop for staff. */
 export function bust(cv,who,mood='smile'){const g=cv.getContext('2d'),W=cv.width,H=cv.height;const draw=()=>{g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';
  if(who==='Chloe'){const im=img('faces'),[a,b,w,h]=ATLAS.faces[Math.max(0,FACES.indexOf(mood))],k=Math.max(W/w,H/h);g.drawImage(im,a,b,w,h,(W-w*k)/2,H-h*k,w*k,h*k);}

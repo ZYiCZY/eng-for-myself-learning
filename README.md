@@ -313,10 +313,11 @@ python -m http.server 8765
 - 電臺、Podcast、歌曲試聽和 YouTube（`town/js/airwaves.js`，選單「Radio & TV」、唱片行、家裡的留聲機）：電臺來自 Radio Browser 公開目錄，Podcast 用 Apple 公開目錄找節目、聲音來自節目自己的網站，會記住聽到哪裡；歌曲只有 Apple 提供的約 30 秒官方試聽，不是整首；YouTube 用官方嵌入播放器，走路時留在畫面上。收藏和原站手機共用。能不能播由來源決定，CI 只用模擬回應測過。
 - 口說（`town/js/speaking.js`，學院黑板和選單「Say it aloud」）：十位朋友各 6 句跟讀，示範用網站原本的角色聲線（AI 語音，不是真人）；12 題口說題有參考說法。錄音只留在開著的視窗，不打分數。「看看聽得出哪些字」和回答時的「Say it」使用瀏覽器的語音服務（會送到 Apple 或 Google 等），第一次使用前會先說明。
 - 難度也會改變點餐、咖啡廳打工和學院的題目（`town/js/service.js`、`town/js/lessons.js`）。
+- 海港銀行（`town/js/bank.js`、`bankroom.js`，火車站和學院中間，選單也能開）：儲蓄帳戶每 7 天付 1% 利息；信用卡額度 £100，每 14 天一張帳單、7 天內繳，有最低應繳、利息、滯納金和自動扣款；五家虛構公司加一檔指數基金，每天有股價、英文新聞和 30 天走勢。全部是遊戲的錢，公司、股價、利率都是編的，不是投資建議。跳日期不會賺到或欠到錢；用真實時間玩又離開很多天時，信用卡會等人回來才往前走。
 - 日期（`town/js/calendar.js`）：故事時間也有真實的年月日，可以自己選日期；四個城市顯示各自時間並計算夏令時間，小島時區可改。有學期、假期、節日，朋友的生日由使用者自己填。
 - 朋友（`town/js/together.js`）：每天傍晚有兩三組朋友相約，遇到時會聽見他們聊天，也能加入。除了好感度，還有信任和默契，會因守約、失約、禮物、任務、電影和合照改變；朋友會提起真的一起做過的事。
 - 平板：地圖和小島可以放大縮小，文字有三種大小，有省電模式；重新整理會回到原本的房間、同行的朋友和電影進度（上課答題與打工做到一半不會保留）。
-- 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
+- 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 
 ## ECU University Press · 第五批：資管所考試線（2026-12-23）

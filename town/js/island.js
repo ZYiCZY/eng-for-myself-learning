@@ -10,7 +10,7 @@ const HS=(n,x,y,i,s=.82)=>({id:'house'+n,x,y,i,s,house:true,sheet:'props',w:size
 export const BUILDINGS=[
  B('home','Home','我的家',540,806,0,'#2f6b4f'),B('records','Off the Record','唱片行',900,806,7,'#1f6b73'),B('cinema','Picture House','電影院',1370,806,1,'#8c2d3b'),B('food','Food Street','美食街',1800,806,2,'#b4532f'),
  B('boutique','Willow & Thread','服飾店',2310,806,3,'#b3617c'),B('airport','Island Airport','機場',2690,806,4,'#3a6ea5'),B('cafe','Copper Kettle','銅壺咖啡廳（可打工）',840,1556,5,'#8a5426'),B('library','Ivy Library','常春藤圖書館',2330,1556,6,'#5f6b35'),
- HS(0,700,452,10),{...B('station','Railway Station','火車站',1135,580,1,'#9a4a32',.66),sheet:'shops',w:399*.66,h:366*.66},HS(2,1590,440,10),{id:'school',en:'Asterwick Academy',zh:'Asterwick 學院',x:2060,y:580,i:0,s:.66,color:'#7a5a1f',sheet:'academy',w:size('academy',0)[2]*.66,h:size('academy',0)[3]*.66},HS(4,2500,452,10),{...B('market','Appleby’s','Appleby’s 雜貨店',548,1556,0,'#2f6b4f',.8),sheet:'shops',w:302*.8,h:370*.8,door:58},{...B('clinic','Village Surgery','診所',2660,1556,2,'#3f7d6a',.86),sheet:'shops',w:297*.86,h:353*.86}
+ HS(0,700,452,10),{...B('station','Railway Station','火車站',1135,580,1,'#9a4a32',.66),sheet:'shops',w:399*.66,h:366*.66},{...B('bank','Harbour Bank','海港銀行',1590,580,0,'#2b4a78',.72),sheet:'bankhouse',w:size('bankhouse',0)[2]*.72,h:size('bankhouse',0)[3]*.72},{id:'school',en:'Asterwick Academy',zh:'Asterwick 學院',x:2060,y:580,i:0,s:.66,color:'#7a5a1f',sheet:'academy',w:size('academy',0)[2]*.66,h:size('academy',0)[3]*.66},HS(4,2500,452,10),{...B('market','Appleby’s','Appleby’s 雜貨店',548,1556,0,'#2f6b4f',.8),sheet:'shops',w:302*.8,h:370*.8,door:58},{...B('clinic','Village Surgery','診所',2660,1556,2,'#3f7d6a',.86),sheet:'shops',w:297*.86,h:353*.86}
 ];
 export const place=id=>BUILDINGS.find(b=>b.id===id);
 export const doorX=b=>b.x+(b.door||0);
@@ -55,7 +55,7 @@ export function route(ax,ay,bx,by){
 const pats=new Map();
 function tex(g,name,scale,dx=0,dy=0){const im=img(name);if(!im.ok)return {grass:'#9cc26a',sand:'#efd9a4',cobble:'#b9ab95',water:'#5fb9bd'}[name];let p=pats.get(name);if(!p){p=g.createPattern(im,'repeat');pats.set(name,p);}p.setTransform(new DOMMatrix([scale,0,0,scale,dx,dy]));return p;}
 const meadow=(c,o=0)=>{c.beginPath();c.moveTo(600,260-o);c.lineTo(2600,260-o);c.arcTo(2950+o,260-o,2950+o,600,340);c.lineTo(2950+o,1780+o);c.quadraticCurveTo(2300,1830+o,1600,1800+o);c.quadraticCurveTo(900,1770+o,250-o,1800+o);c.lineTo(250-o,600);c.arcTo(250-o,260-o,600,260-o,340);c.closePath();};
-function trails(g){g.beginPath();g.moveTo(1600,960);g.lineTo(1600,1590);g.moveTo(1180,1330);g.lineTo(2020,1330);g.moveTo(1600,1700);g.lineTo(1600,2120);g.moveTo(560,540);g.quadraticCurveTo(1100,560,1500,520);g.lineTo(2620,540);g.moveTo(1135,560);g.lineTo(1135,860);g.moveTo(2060,560);g.lineTo(2060,860);g.stroke();}
+function trails(g){g.beginPath();g.moveTo(1600,960);g.lineTo(1600,1590);g.moveTo(1180,1330);g.lineTo(2020,1330);g.moveTo(1600,1700);g.lineTo(1600,2120);g.moveTo(560,540);g.quadraticCurveTo(1100,560,1500,520);g.lineTo(2620,540);g.moveTo(1135,560);g.lineTo(1135,860);g.moveTo(2060,560);g.lineTo(2060,860);g.moveTo(1590,560);g.lineTo(1590,860);g.stroke();}
 function roads(g,w,c){g.strokeStyle=c;g.lineWidth=w;g.lineCap='butt';g.lineJoin='round';g.beginPath();g.rect(340,900,2520,750);for(const x of RX){g.moveTo(x,900);g.lineTo(x,1650);}g.stroke();}
 export function ground(g,v,t,n){
  const [l,tp,r,b]=v;flat(g,l,tp,r-l,b-tp,tex(g,'water',.8,Math.sin(t*.35)*10,t*3%320));
@@ -76,7 +76,7 @@ export function ground(g,v,t,n){
 const THING={lamp:[4,.5,2,12],bench:[5,.4,4,58],fountain:[6,.82,72,0],sunbed:[7,.74,10,70],flowers:[8,.4,6,0],kiosk:[9,.6,6,64]};
 export function drawThing(g,o,t){const k=o.kind==='tree'?[o.i,o.s,4,46*o.s*1.6]:o.kind==='palm'?[3,o.s,4,30]:THING[o.kind];if(k[3])shadow(g,o.x,o.y-(o.kind==='bench'?5:0),k[3],k[3]*(o.kind==='bench'?.13:.24));frame(g,'props',k[0],o.x,o.y+k[2],k[1]);
  if(o.kind==='fountain'){g.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<10;i++){const u=(t*.8+i*.37)%1,a=i*2.4;g.beginPath();g.arc(o.x+Math.cos(a)*u*58,o.y-104-Math.sin(u*3.14)*30+u*82+Math.sin(a)*u*14,2.2,0,7);g.fill();}}}
-export function drawBuilding(g,b,t,n,fade){g.save();if(fade)g.globalAlpha=.42;g.fillStyle='rgba(50,35,25,.2)';g.beginPath();g.ellipse(b.x,b.y,b.w*.52,15,0,0,7);g.fill();frame(g,b.sheet,b.i,b.x+(size(b.sheet,b.i)[4]-size(b.sheet,b.i)[2]/2)*b.s,b.y+5,b.s);const S={records:[.411,21],boutique:[.407,19],airport:[.275,20],market:[.47,15]}[b.id];if(S)text(g,b.en,b.x,b.y+5-b.h*S[0],S[1]-(b.en.length>12?3:0),b.color,'center','"Alegreya",serif',800);g.restore();}
+export function drawBuilding(g,b,t,n,fade){g.save();if(fade)g.globalAlpha=.42;g.fillStyle='rgba(50,35,25,.2)';g.beginPath();g.ellipse(b.x,b.y,b.w*.52,15,0,0,7);g.fill();frame(g,b.sheet,b.i,b.x+(size(b.sheet,b.i)[4]-size(b.sheet,b.i)[2]/2)*b.s,b.y+5,b.s);const S={records:[.411,21],boutique:[.407,19],airport:[.275,20],market:[.47,15],bank:[.442,14]}[b.id];if(S)text(g,b.en,b.x,b.y+5-b.h*S[0],S[1]-(b.en.length>12?3:0),b.color,'center','"Alegreya",serif',800);g.restore();}
 /* ---- traffic: c lists the side, front and back frames ---- */
 const loops=[[340,900,2860,1650],[1120,900,2080,1650]];
 export const cars=[];
