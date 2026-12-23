@@ -1,4 +1,4 @@
-import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261217-mystery1';
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261223-mystery1';
 import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261217-voice14';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
@@ -9,7 +9,7 @@ import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-music1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-press1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-mystery1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -55,8 +55,8 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261223-paper1';
-import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-news1';
+} from './extra-views.js?v=20261223-mystery1';
+import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-b1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
 import {
@@ -370,9 +370,10 @@ function hydratePhonePhotos(){
 const deferredModules=new Map();
 const deferredLoaders={
  knowledge:()=>import('./knowledge.js?v=20261223-news1'),
- floors:()=>import('./astral-floors.js?v=20261223-press1'),
+ floors:()=>import('./astral-floors.js?v=20261223-mystery1'),
  university:()=>import('./university-press.js?v=20261223-press1'),
- openLibrary:()=>import('./open-library.js?v=20261223-f1'),
+ openLibrary:()=>import('./open-library.js?v=20261223-mystery1'),
+ mysteryShelf:()=>import('./mystery-shelf.js?v=20261223-mystery1'),
  libraryFloors:()=>import('./library-floors.js?v=20261223-b1'),
  art:()=>import('./astral-art.js?v=20261217-astral5'),
  mystery:()=>import('./mystery-hub.js?v=20261217-mystery1'),
@@ -433,6 +434,7 @@ function mountDeferredFeatures(){
  deferredMount($('astralElevator'),'Floors',()=>deferredModule('floors'),mod=>mod.mountAstralFloors(uiState));
  deferredMount($('astralElevator'),'LibraryFloors',()=>deferredModule('libraryFloors'),mod=>mod.mountLibraryFloors(SAMPLE_BOOK.id));
  deferredMount($('openTextbooks'),'OpenTextbooks',()=>deferredModule('openLibrary'),(mod,root)=>mod.mountOpenTextbooks(root));
+ for(const id of ['mysteryNovels','mysteryNovels2F','mysteryNovelsBureau'])deferredMount($(id),'MysteryShelf',()=>deferredModule('mysteryShelf'),(mod,root)=>mod.mountMysteryShelf(root));
  deferredMount($('universityRoot'),'University',()=>deferredModule('university'),(mod,root)=>mod.mountUniversity(root,{log:()=>studioLog(),save:saveStudio,addWord:w=>store.addNovelWord(w),notify:showToast,stopAudio:stopSpeaking}));
  deferredMount($('mysteryRegions'),'Mystery',()=>deferredModule('mystery'),mod=>mod.mountMysteryHub());
  for(const region of ['uk','us'])deferredMount($('originalCases-'+region),'Cases',()=>deferredModule('cases'),(mod,root)=>mod.mountOriginalCases(root,region));
@@ -883,11 +885,11 @@ document.addEventListener('click', async e => {
     const log=studioLog(),map={};for(const b of uiState.novelBooks){if(b.id===SAMPLE_BOOK.id)continue;const c=bookCategory(b,log);if(c.suggested)map[b.id]=c.suggested;}
     try{const n=saveCategories(map);render();showToast('已採用 '+n+' 本的建議分類，仍可逐本修改');}catch(err){showToast('分類未能保存：'+err.message);}return;
   }
-  if(d.openPack||d.openArticle||d.openPress){
-    if(uiState.novelLoading||uiState.novelLibraryLoading||uiState.novelLibraryError||!/^[a-z0-9-]*$/.test(d.openPack||d.openPress||''))return;
-    uiState.novelLoading=true;btn.disabled=true;if(d.openPack)showToast('正在下載教科書…');
+  if(d.openPack||d.openArticle||d.openPress||d.openNovel){
+    if(uiState.novelLoading||uiState.novelLibraryLoading||uiState.novelLibraryError||!/^[a-z0-9-]*$/.test(d.openPack||d.openPress||d.openNovel||''))return;
+    uiState.novelLoading=true;btn.disabled=true;if(d.openPack||d.openNovel)showToast(d.openNovel?'正在打開小說…':'正在下載教科書…');
     try{
-      const res=await fetch(d.openPack?'./books/open/'+d.openPack+'.json':d.openPress?'./books/press/'+d.openPress+'.txt':'./data/open-articles.json',{cache:'no-cache'});if(!res.ok)throw Error('下載失敗（'+res.status+'）');
+      const res=await fetch(d.openPack?'./books/open/'+d.openPack+'.json':d.openNovel?'./books/novels/'+d.openNovel+'.json':d.openPress?'./books/press/'+d.openPress+'.txt':'./data/open-articles.json',{cache:'no-cache'});if(!res.ok)throw Error('下載失敗（'+res.status+'）');
       let pack;if(d.openPress){const {parseVolume,volumePack}=await import('./press-format.js?v=20261223-press1');pack=volumePack(d.openPress,parseVolume(await res.text()));}else pack=await res.json();
       if(d.openArticle){let found=null;for(const [name,source] of Object.entries(pack.sources||{})){const item=(source.items||[]).find(i=>i.url===d.openArticle);if(item){found=articlePack(name,source,item);break;}}if(!found)throw Error('文章已更新，請重新整理');pack=found;}
       const {added,duplicates}=planPack(await listBooksStrict(),packBooks(pack),identicalBook),entry=added[0];
