@@ -15,6 +15,7 @@ const fits=async where=>assert(await page.evaluate(()=>document.documentElement.
 const goto=async view=>{await page.evaluate(v=>{location.hash='#/'+v;},view);await page.waitForFunction(v=>location.hash==='#/'+v,view);};
 try{
  await page.goto(base+'#/reading');await page.waitForFunction(()=>window.ecuAppReady===true);
+ await page.locator('[data-academic-books]').waitFor({state:'attached'}); // the lift works once the floors module has mounted
  await page.locator('[data-astral-floor="2"]').click();
  const shelf=page.locator('#mysteryNovels2F');await shelf.locator('.mystery-book').nth(books.length-1).waitFor();
  assert.equal(await shelf.locator('.mystery-book').count(),books.length);
