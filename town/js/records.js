@@ -1,16 +1,18 @@
 // The record shop's real music. It is the study site's own player and list, so a song chosen here is the one on the phone, with the same hearts.
 // Inside the site the page around the island plays it, and it carries on when another page opens. On its own page the island loads the player itself.
 const OWN='../../js/music-player.js?v=20261217-voice2';
-import {plannedOriginals,LABELS} from '../../js/ecu-originals.js?v=20261224-orig2';
+import {plannedOriginals,LABELS} from '../../js/ecu-originals.js?v=20261224-orig4';
+import {PREVIEW_STARTS} from '../../js/preview-starts.js';
 export const planned=plannedOriginals;
 export const label=t=>`《${t.album}》　${LABELS[t.label].join(' ')}`;
 const from=u=>new URL(u,home.location.href).href; // files are named from the page that owns the player
 export const cover=t=>from(t.cover);
-/* The short preview some records have. Anything else that plays stops it, and it stops everything else. */
+/* The short preview at the counter. Anything else that plays stops it, and it stops everything else. */
 let clip=null,over=null;
 export const sampling=()=>clip?.dataset.id||'';
 export function stopSample(){const a=clip,f=over;clip=over=null;if(a){a.pause();a.removeAttribute('src');f?.();}}
-export function sample(t,done){stopSample();deck.pauseMusic();tune();const a=clip=new Audio(from(t.preview));over=done;a.dataset.id=t.id;a.volume=state().volume;const end=bad=>{if(clip===a){stopSample();if(bad)done(true);}};a.onended=()=>end();a.onerror=()=>end(true);a.play().catch(()=>end(true));}
+export function sample(t,done){stopSample();deck.pauseMusic();tune();const a=clip=new Audio(from(t.preview||t.src));over=done;a.dataset.id=t.id;a.volume=state().volume;const end=bad=>{if(clip===a){stopSample();if(bad)done(true);}};a.onended=()=>end();if(!t.preview){const at=PREVIEW_STARTS[t.id]||0;let from=null;a.onloadedmetadata=()=>{if(at&&at<a.duration-5)a.currentTime=at;};a.onseeked=()=>{from=a.currentTime;};a.ontimeupdate=()=>{from??=a.currentTime;if(a.currentTime-from>=30)end();};} // no clip of its own: half a minute from the middle of the record
+ a.onerror=()=>end(true);a.play().catch(()=>end(true));}
 addEventListener('town:tune',stopSample);addEventListener('pagehide',stopSample);
 let deck=null,home=null;
 export async function open(){if(deck)return deck;

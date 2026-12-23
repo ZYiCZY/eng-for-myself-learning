@@ -307,7 +307,7 @@ python -m http.server 8765
 - 學院有 8 堂短課，每堂三種難度共 96 題，答錯的題目可重做，並連到網站正式課程。小島的分數不計入正式學習紀錄。
 - 存檔在 `ecu_town_v1`，會隨裝置 JSON 備份匯出；還原時已有小島存檔的裝置保留自己的。明信片照片放在瀏覽器 IndexedDB `ecu_town`，不佔學習紀錄的空間，也不在這份 JSON 備份內，要從相簿另外備份。
 - 相簿最多 300 張（不再自動刪掉第 12 張以後的舊照片），記住同行的人、時間和任務，可在背面寫字。可以單張存檔、整本備份成 ZIP（JPEG＋`album.json`）並在別台裝置還原；還原只補缺的，不會重複也不會覆蓋。照片存不進裝置、相簿滿了、上次備份後又多了照片時會提醒。
-- 美術以專案 Figma 檔的 AI 生圖製作；對話、課文、短推理與三首曲子為原創，由 AI 協助編寫。沒有角色配音。
+- 美術以專案 Figma 檔的 AI 生圖製作；對話、課文與短推理為原創，由 AI 協助編寫。沒有角色配音。
 - 英文（`town/js/english.js`）：和十位朋友的對話有簡單、自然、挑戰三種難度；對話、短推理和朋友的訊息裡有底線的字可以點開看意思並收下。可以自己打字回答，程式會和寫好的回答比對並檢查幾種常見錯誤，不是 AI，也不保證整句完全正確。收下的字和改過的句子由 `js/town-review.js` 加進網站的詞庫複習與文法筆記（每筆只加一次），學院錯題可在「複習」頁直接重做，不算正式成績。「純生活模式」會關掉查字標記、點餐問答、改錯提示和首頁的今日任務。
 - 音樂（`town/js/records.js`）：唱片行和選單的「Music」用網站原本的播放器與 37 首授權錄音，收藏和手機音樂 App 是同一份，自己匯入的檔案也會出現。載入失敗、外部音樂模式、iPhone 不能由網頁調音量時都會說明。
 - 電臺、Podcast、歌曲試聽和 YouTube（`town/js/airwaves.js`，選單「Radio & TV」、唱片行、家裡的留聲機）：電臺來自 Radio Browser 公開目錄，Podcast 用 Apple 公開目錄找節目、聲音來自節目自己的網站，會記住聽到哪裡；歌曲只有 Apple 提供的約 30 秒官方試聽，不是整首；YouTube 用官方嵌入播放器，走路時留在畫面上。收藏和原站手機共用。能不能播由來源決定，CI 只用模擬回應測過。
@@ -317,7 +317,8 @@ python -m http.server 8765
 - 日期（`town/js/calendar.js`）：故事時間也有真實的年月日，可以自己選日期；四個城市顯示各自時間並計算夏令時間，小島時區可改。有學期、假期、節日，朋友的生日由使用者自己填。
 - 朋友（`town/js/together.js`）：每天傍晚有兩三組朋友相約，遇到時會聽見他們聊天，也能加入。除了好感度，還有信任和默契，會因守約、失約、禮物、任務、電影和合照改變；朋友會提起真的一起做過的事。
 - 平板：地圖和小島可以放大縮小，文字有三種大小，有省電模式；重新整理會回到原本的房間、同行的朋友和電影進度（上課答題與打工做到一半不會保留）。
-- ECU 原創音樂：使用者用 AI 做的歌放在 `assets/music/originals/`，清單在 `js/ecu-originals.js`，小島唱片行的「ECU Originals」和手機音樂 App 共用同一份曲庫。歌曲由 Google Lyria 3.5 生成，演出者是虛構名稱，頁面上標明 AI 生成。清單裡還沒有音檔的歌只列名稱、不能播放。補歌：放進 mp3 和 webp 封面，在清單填 `made` 與 `duration`，再跑 `node scripts/ecu-originals-test.mjs`。 附短試聽的歌另放 `<id>-preview.mp3`，清單加上 `sample`（秒數），唱片行就會多一個「試聽」按鈕。
+- ECU 原創音樂：使用者用 AI 做的歌放在 `assets/music/originals/`，清單在 `js/ecu-originals.js`，小島唱片行的「ECU Originals」和手機音樂 App 共用同一份曲庫。歌曲由 Google Lyria 3.5 生成，演出者是虛構名稱，頁面上標明 AI 生成。清單裡還沒有音檔的歌只列名稱、不能播放。補歌：放進 mp3 和 webp 封面，在清單填 `made` 與 `duration`，再跑 `node scripts/ecu-originals-test.mjs`。 在唱片行按「買回家」可以先試聽 30 秒再決定；有 `<id>-preview.mp3` 就播它（清單填 `sample` 秒數），沒有就從 `js/preview-starts.js` 記的秒數播 30 秒。兩種都是量過音量後最飽滿的一段。
+- 邊讀邊聽（`js/mini-player.js`、`js/air-player.js`）：每一頁上方（寬螢幕在側欄）都有 ♫，可換歌、播收藏的電臺。離開小島後歌曲、電臺和 Podcast 會繼續播；聽單字發音或看影片時電臺會先暫停。選中的電臺、節目和歌有綠框，唱片畫面是會轉的黑膠。小島三首合成曲已於 2026-12-24 下架。
 - 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 

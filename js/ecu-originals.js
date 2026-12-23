@@ -10,12 +10,14 @@ export const LABELS={
   laneway_pop:["Laneway Pop","巷弄流行"]
 };
 export const ORIGINALS=[
-  {id:"windsor-morning",title:"Windsor Morning",artist:"The Windsor Chamber Ensemble",album:"English Country Sketches",label:"thameside_classical",mood:"🌅 清晨 · 現代古典",duration:"2:30",made:"Google Lyria 3.5"},
-  {id:"letters-by-the-fireplace",title:"Letters by the Fireplace",artist:"Eleanor Vance",album:"Ink & Ember",label:"thameside_classical",mood:"🔥 壁爐邊 · 音樂盒圓舞曲",duration:"1:05",made:"Google Lyria 3.5"},
-  {id:"a-rainy-afternoon-in-london",title:"A Rainy Afternoon in London",artist:"The Soho Quartet",album:"Under the Awning",label:"fog_and_brass",mood:"🌧 倫敦雨天 · 爵士",duration:"2:35",made:"Google Lyria 3.5"},
-  {id:"the-midnight-library",title:"The Midnight Library",artist:"Archivist No. 7",album:"Quiet Stacks",label:"fog_and_brass",mood:"🌙 深夜圖書館 · Lo-fi 讀書",duration:"2:34",made:"Google Lyria 3.5"},
+  {id:"windsor-morning",title:"Windsor Morning",artist:"The Windsor Chamber Ensemble",album:"English Country Sketches",label:"thameside_classical",mood:"🌅 清晨 · 現代古典",duration:"2:30",sample:30,made:"Google Lyria 3.5"},
+  {id:"letters-by-the-fireplace",title:"Letters by the Fireplace",artist:"Eleanor Vance",album:"Ink & Ember",label:"thameside_classical",mood:"🔥 壁爐邊 · 音樂盒圓舞曲",duration:"1:05",sample:30,made:"Google Lyria 3.5"},
+  {id:"a-rainy-afternoon-in-london",title:"A Rainy Afternoon in London",artist:"The Soho Quartet",album:"Under the Awning",label:"fog_and_brass",mood:"🌧 倫敦雨天 · 爵士",duration:"2:35",sample:30,made:"Google Lyria 3.5"},
+  {id:"the-midnight-library",title:"The Midnight Library",artist:"Archivist No. 7",album:"Quiet Stacks",label:"fog_and_brass",mood:"🌙 深夜圖書館 · Lo-fi 讀書",duration:"2:34",sample:30,made:"Google Lyria 3.5"},
   {id:"coffee-before-nine",title:"Coffee Before Nine",artist:"The Soho Quartet",album:"Copper Kettle Sessions",label:"fog_and_brass",mood:"☕ 早晨咖啡館 · 爵士鋼琴三重奏",duration:"2:08",sample:30,made:"Google Lyria 3.5"},
   {id:"above-the-clouds",title:"Above the Clouds",artist:"Arthur & Co.",album:"Across the Atlantic",label:"meridian_soundworks",mood:"✈️ 旅行 · 電影感",duration:"2:34",sample:30,made:"Google Lyria 3.5"},
+  {id:"early-train-to-camden",title:"Early Train to Camden",artist:"ECU Radio One",album:"Morning Show",label:"meridian_soundworks",mood:"🚆 早班火車 · 電台晨間主題曲",duration:"2:58",sample:30,made:"Google Lyria"},
+  {id:"december-window",title:"December Window",artist:"Windsor Classical",album:"Midnight Stories",label:"thameside_classical",mood:"❄️ 冬夜窗邊 · 鋼琴夜曲",duration:"0:36",sample:15,made:"Google Lyria"},
   {id:"beyond-the-hidden-platform",title:"Beyond the Hidden Platform",artist:"The Astral Conservatoire Orchestra",album:"The Hidden Academy",label:"meridian_soundworks",mood:"🏛 神祕學院 · 管弦樂"},
   {id:"campfire-stories",title:"Campfire Stories",artist:"Cedar Creek Collective",album:"Camp Beneath the Stars",label:"meridian_soundworks",mood:"⛺ 營火 · 獨立民謠"},
   {id:"somewhere-between-us",title:"Somewhere Between Us",artist:"Claire Lin",album:"Somewhere Between Us",label:"laneway_pop",mood:"💌 英文流行 · 抒情"},

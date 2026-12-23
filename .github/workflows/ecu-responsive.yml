@@ -30,7 +30,18 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.51.1
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      # The nearest package mirror sometimes crawls: after four minutes another mirror carries on. A stalled browser download is started again.
+      - name: Install what the browser needs
+        run: |
+          ok=
+          for n in 1 2 3; do
+            if timeout 240 npx playwright install-deps ${{ matrix.engine }}; then ok=1; break; fi
+            sudo pkill -x apt-get || true; sleep 5; sudo dpkg --configure -a
+            sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt
+          done
+          [ -n "$ok" ]
+      - name: Install the browser
+        run: for n in 1 2 3; do timeout 150 npx playwright install ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
       - name: Responsive layout audit
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/ecu-responsive-server.log 2>&1 &
