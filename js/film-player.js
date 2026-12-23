@@ -26,8 +26,9 @@ export function mountFilms(root,{say=(p,t)=>{p.textContent=t;},playing=()=>true,
   v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';v.volume=look.volume;v.muted=look.muted;v.setAttribute('aria-label',f.title);note.setAttribute('role','status');
   const tell=t=>{if(note.textContent!==t)note.textContent=t;};
   let start=e.at>30&&e.at<f.seconds-30?e.at:0;
-  // The browser goes down the list of versions by itself; only when the last one fails is there nothing to show.
-  function load(low,from,go=false){v.replaceChildren(...filmSources(f,low).map(s=>{const x=el('source');x.src=s.src;x.type=s.type;return x;}));v.lastChild.addEventListener('error',()=>{if(!dead)tell('影片現在讀不到。可能是網路，或維基共享資源暫時太忙。等一兩分鐘再按「重新載入」。');});v.load();v.playbackRate=v.defaultPlaybackRate=readFilms().look.rate;v.addEventListener('loadedmetadata',()=>{if(from)v.currentTime=from;if(go)void v.play().catch(()=>{});},{once:true});}
+  // The browser goes down the list of versions by itself. When none is left (Commons turns people away when it is busy) say why. Chrome passes over a kind it cannot play without an `error`, and says `waiting` even then, so the state is what counts.
+  const none=()=>!dead&&v.networkState===3,sorry=()=>{if(none())tell('影片現在讀不到。可能是網路，或維基共享資源暫時太忙。等一兩分鐘再按「重新載入」。');};
+  function load(low,from,go=false){v.replaceChildren(...filmSources(f,low).map(s=>{const x=el('source');x.src=s.src;x.type=s.type;x.addEventListener('error',()=>setTimeout(sorry,50));return x;}));v.load();v.playbackRate=v.defaultPlaybackRate=readFilms().look.rate;v.addEventListener('loadedmetadata',()=>{if(from)v.currentTime=from;if(go)void v.play().catch(()=>{});},{once:true});}
   /* ---- subtitles ---- */
   // The browser's own full screen shows only the picture, so the same lines are also handed to it as a caption track.
   let track=null;const full=on=>{if(track)track.mode=on&&readFilms().look.sub!=='off'?'showing':'hidden';};
@@ -67,7 +68,7 @@ export function mountFilms(root,{say=(p,t)=>{p.textContent=t;},playing=()=>true,
    last=t;if(!v.paused&&Date.now()-saved>5000)keep();});
   v.addEventListener('seeking',()=>{last=null;});v.addEventListener('seeked',()=>{draw(true);});v.addEventListener('pause',keep);v.addEventListener('ended',keep);
   v.addEventListener('volumechange',()=>changeFilms(o=>{o.look.volume=v.volume;o.look.muted=v.muted;}));
-  v.addEventListener('waiting',()=>tell('載入中……'));v.addEventListener('playing',()=>tell(''));
+  v.addEventListener('waiting',()=>{if(none())sorry();else tell('載入中……');});v.addEventListener('playing',()=>tell(''));
   const screen=()=>full(doc.fullscreenElement===v);doc.addEventListener('fullscreenchange',screen);v.addEventListener('webkitbeginfullscreen',()=>full(true));v.addEventListener('webkitendfullscreen',()=>full(false));
   const hide=()=>{if(doc.hidden)keep();},leave=()=>keep(),win=doc.defaultView;doc.addEventListener('visibilitychange',hide);win.addEventListener('pagehide',leave);
   stop=()=>{keep();dead=true;v.pause();v.replaceChildren();v.removeAttribute('src');v.load();doc.removeEventListener('fullscreenchange',screen);doc.removeEventListener('visibilitychange',hide);win.removeEventListener('pagehide',leave);};
