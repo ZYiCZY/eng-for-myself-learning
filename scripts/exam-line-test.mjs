@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import {readdir} from 'node:fs/promises';
 import {SUBJECTS} from '../js/exam-line-data.js';
-import {BOX_DAYS,answered,isDue,today,plusDays} from '../js/exam-line.js';
+import {WRITTEN} from '../js/exam-written-data.js';
+import {BOX_DAYS,PASS,scoreOf,answered,isDue,today,plusDays} from '../js/exam-line.js';
 import {VOLUMES} from '../js/university-press.js';
 const slugs=new Set(VOLUMES.map(v=>v.slug)),files=new Set(await readdir(new URL('../books/press/',import.meta.url)));
 assert.equal(new Set(SUBJECTS.map(s=>s.id)).size,8);
@@ -67,10 +68,44 @@ at('algo','在 1,000',Math.floor(Math.log2(1000))+1);at('algo','河內塔',2**5-
 {const up={},find=x=>up[x]?find(up[x]):x;for(const [a,b] of ['AB','BC','DE'])if(find(a)!==find(b))up[find(a)]=find(b);at('algo','無向圖有 A',new Set([...'ABCDEF'].map(find)).size);}
 // Existing records are keyed by position, so the first 101 questions must stay where they were.
 assert.deepEqual([['cs',13,'模型抓出'],['ds',11,'只用佇列'],['mis',11,'依波特五力'],['stat',12,'想知道「性別」'],['net',11,'8 Mbps'],['os',11,'RR 排程'],['db',12,'當機後讀日誌'],['algo',12,'下列函數']].filter(([id,n,start])=>index(id,start)!==n),[]);
+// Written questions: every rubric adds up to ten, and the worked numbers are recomputed.
+assert.deepEqual(Object.keys(WRITTEN).sort(),SUBJECTS.map(s=>s.id).sort());
+const writtenCount=Object.values(WRITTEN).flat().length;
+for(const [id,list] of Object.entries(WRITTEN)){
+ assert(list.length>=3,id+' written');assert.equal(new Set(list.map(w=>w.title)).size,list.length);
+ for(const w of list){assert(w.minutes>0&&w.q.length&&w.steps.length>=4&&w.marks.length>=4,w.title);assert([...w.q,...w.steps].every(x=>typeof x==='string'?x:x.pre),w.title);
+  assert.equal(scoreOf(w,w.marks.map(()=>true)),10,w.title+' marks');assert.equal(scoreOf(w,[]),0);}
+}
+assert(PASS<=10);
+const has=(id,n,...parts)=>{const text=WRITTEN[id][n].steps.map(x=>x.pre||x).join('\n');for(const part of parts)assert(text.includes(String(part)),id+' '+n+' lacks '+part);};
+{const v=new DataView(new ArrayBuffer(4));v.setFloat32(0,-13.625);const bits=v.getUint32(0).toString(2).padStart(32,'0');has('cs',0,bits[0]+' '+bits.slice(1,9)+' '+bits.slice(9),v.getUint32(0).toString(16).toUpperCase());}
+has('cs',1,'FP '+(60-40),'FN '+(50-40),'TN '+(950-20),(40+930)/10+'%',(40/60*100).toFixed(1)+'%',40/50*100+'%');
+{const h=n=>n?n.h:0,mk=(k,l,r)=>({k,l,r,h:1+Math.max(h(l),h(r))}),right=n=>mk(n.l.k,n.l.l,mk(n.k,n.l.r,n.r)),left=n=>mk(n.r.k,mk(n.k,n.l,n.r.l),n.r.r),turns=[];
+ const add=(n,k)=>{if(!n)return mk(k,null,null);n=k<n.k?mk(n.k,add(n.l,k),n.r):mk(n.k,n.l,add(n.r,k));const b=h(n.l)-h(n.r);
+  if(b>1){turns.push(k<n.l.k?'LL':'LR');return right(k<n.l.k?n:mk(n.k,left(n.l),n.r));}if(b<-1){turns.push(k>n.r.k?'RR':'RL');return left(k>n.r.k?n:mk(n.k,n.l,right(n.r)));}return n;};
+ const pre=n=>n?[n.k,...pre(n.l),...pre(n.r)]:[];has('ds',0,pre([40,20,60,10,30,25].reduce(add,null)).join('、'));assert.deepEqual(turns,['LR']);}
+{const down=(a,i)=>{const seen=[];for(;;){let m=i;for(const c of [2*i+1,2*i+2])if(c<a.length&&a[c]>a[m])m=c;if(m===i)return seen;[a[i],a[m]]=[a[m],a[i]];seen.push(show(a));i=m;}};
+ const a=[4,10,3,5,1,8],steps=[];for(let i=2;i>=0;i--)steps.push(...down(a,i));a[0]=a.pop();steps.push(show(a),...down(a,0));has('ds',1,...steps);}
+{const t=Array(7);let probes=0;for(const k of [10,24,17,5,12]){let p=k%7;probes++;while(t[p]!==undefined){p=(p+1)%7;probes++;}t[p]=k;}assert.deepEqual([...t].map(x=>x??0),[12,0,0,10,24,17,5]);has('ds',2,'＝'+probes/5);
+ const chain={};let steps=0;for(const k of [10,24,17,5,12]){(chain[k%7]||=[]).push(k);steps+=chain[k%7].length;}has('ds',2,'＝'+steps/5,...Object.entries(chain).map(([i,c])=>i+': '+c.join(' → ')));}
+has('stat',0,'t＝(502−500)÷1＝'+(502-500)/(5/Math.sqrt(25)),(502-2.064).toFixed(3),(502+2.064).toFixed(3));
+has('stat',1,'＝'+[30,20,20,30].reduce((s,o)=>s+(o-25)**2/25,0)+'。');
+{const x=[1,2,3,4,5],y=[3,5,6,8,8],m=a=>a.reduce((s,v)=>s+v,0)/a.length,sum=(a,b)=>a.reduce((s,v,i)=>s+(v-m(a))*(b[i]-m(b)),0),b=sum(x,y)/sum(x,x),a=m(y)-b*m(x);has('stat',2,'合計 '+sum(x,y),'＋'+b+'x','ŷ＝'+a.toFixed(1),(sum(x,y)**2/sum(x,x)/sum(y,y)).toFixed(3),(a+b*6).toFixed(1));}
+{let at=0;for(const [hosts,bits] of [[100,25],[50,26],[25,27],[25,27]]){const size=2**(32-bits);assert(size-2>=hosts&&size/2-2<hosts);has('net',0,'192.168.10.'+at+'/'+bits,'.'+(at+1)+'–.'+(at+size-2),'.'+(at+size-1));at+=size;}assert.equal(at,256);}
+{const run=(w,limit,n)=>Array.from({length:n},()=>{const now=w;w=w<limit?Math.min(w*2,limit):w+1;return now;});has('net',1,run(1,8,6).join('、'),run(1,5,5).join('、'));}
+{const jobs=[[0,8],[1,4],[2,2]],left=jobs.map(j=>j[1]),end=[];for(let t=0;t<14;t++){const i=jobs.map((j,i)=>i).filter(i=>jobs[i][0]<=t&&left[i]).sort((a,b)=>left[a]-left[b])[0];if(!--left[i])end[i]=t+1;}
+ const around=end.map((x,i)=>x-jobs[i][0]),wait=around.map((x,i)=>x-jobs[i][1]),mean=a=>(a.reduce((s,v)=>s+v)/3).toFixed(2);assert.deepEqual(around,[14,6,2]);assert.deepEqual(wait,[6,2,0]);has('os',0,mean(around),mean(wait));}
+{const max=[[5,3],[2,2],[4,4]],safe=(have,free)=>{have=have.map(x=>[...x]);free=[...free];const order=[];for(;;){const i=have.findIndex((h,i)=>!order.includes(i)&&h.every((v,j)=>max[i][j]-v<=free[j]));if(i<0)return order;order.push(i);free=free.map((v,j)=>v+have[i][j]);}};
+ assert.deepEqual(safe([[2,1],[1,1],[2,1]],[2,2]),[1,0,2]);assert.deepEqual(safe([[2,1],[1,1],[4,2]],[0,1]),[]);}
+{const base=.95*105+.05*205;has('os',2,'＝'+base+' ns',8e6/1e5+' ns','約 110＋80＝'+Math.round(base*(1-1e-5)+8e6*1e-5));}
+{const d={S:0,A:Infinity,B:Infinity,C:Infinity,D:Infinity},edges=[['S','A',7],['S','B',2],['B','A',3],['B','C',8],['A','C',1],['A','D',5],['C','D',2]],done=[];while(done.length<5){const u=Object.keys(d).filter(k=>!done.includes(k)).sort((a,b)=>d[a]-d[b])[0];done.push(u);for(const [a,b,w] of edges)if(a===u)d[b]=Math.min(d[b],d[a]+w);}
+ assert.equal(done.join(''),'SBACD');has('algo',0,...done.slice(1).map(k=>k+' ('+d[k]+')'));}
+{const T=n=>n===1?0:2*T(n/2)+n;has('algo',1,'＝'+T(8)+'。');}
+{let row=Array(7).fill(0);for(const [name,w,v] of [['甲',1,2],['乙',2,5],['丙',4,8]]){row=row.map((x,c)=>c<w?x:Math.max(x,row[c-w]+v));assert.equal(WRITTEN.algo[2].steps.find(s=>s.pre?.startsWith('容量')).pre.split('\n').find(l=>l.startsWith(name)).slice(1).trim().split(/\s+/).join(),row.join());}}
 // Spaced repetition: right answers move on only when due; a wrong one starts again.
 const d='2027-03-01';let r=answered(null,true,d);
 assert.deepEqual([r.box,r.due],[1,plusDays(d,BOX_DAYS[1])]);assert(!isDue(r,d));
 assert.equal(answered(r,true,d).box,1,'Practice before the date does not move a question on');
 r=answered(r,true,r.due);assert.equal(r.box,2);r=answered(r,false,d);assert.deepEqual([r.box,r.due],[0,plusDays(d,1)]);
 assert.equal(plusDays('2027-12-31',1),'2028-01-01');assert.match(today(),/^\d{4}-\d\d-\d\d$/);
-console.log('Exam line: '+SUBJECTS.length+' subjects, '+total+' questions');
+console.log('Exam line: '+SUBJECTS.length+' subjects, '+total+' questions, '+writtenCount+' written questions');
