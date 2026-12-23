@@ -79,6 +79,15 @@ for(const b of openIndex){
  assert.equal(e.book.chapters.length,b.sections+1);assert(e.book.chapters.length>40,b.slug);
  assert(!/<\/?(?:para|term|link|m:)|\uE000/.test(raw.books[0].chapters.map(c=>c.text).join(' ')),b.slug+' leaked markup');
 }
+const novelIndex=JSON.parse(readFileSync('books/novels/index.json','utf8')).books;assert(novelIndex.length>=11);
+for(const b of novelIndex){
+ const raw=JSON.parse(readFileSync('books/novels/'+b.slug+'.json','utf8')),[e]=packBooks(raw),all=e.book.chapters.map(c=>c.text).join(' ');
+ assert.equal(e.category,'fiction');assert.match(e.book.coverData,/^data:image\/webp;base64,/,b.slug);assert(!/<\/?[a-z]+[ >]|\u2060/.test(all),b.slug+' leaked markup');
+ if(b.original){assert.equal(e.book.chapters.length,b.sections);assert.equal(e.book.sourceUrl,undefined);continue;}
+ assert(b.died+70<2026,b.slug+' author term');assert.match(e.book.sourceUrl,/^https:\/\/standardebooks\.org\/ebooks\//);assert.match(e.book.licenceUrl,/publicdomain\/zero/);
+ assert.equal(e.book.chapters.length,b.sections+1);assert.equal(e.book.currentChapter,1);
+}
+assert.equal(packBooks({...pack,books:[{...pack.books[0],cover:'data:image/svg+xml;base64,AAAA'}]})[0].book.coverData,undefined);
 const daily=JSON.parse(readFileSync('data/open-articles.json','utf8')).sources;
 for(const [name,s] of Object.entries(daily)){assert(s.licence&&s.licenceUrl,name);for(const i of s.items){assert(i.text.length>500&&i.url.startsWith('https://'));packBooks(articlePack(name,s,i));}}
 const linked=packBooks(articlePack('S',{licence:'CC BY 4.0',licenceUrl:'https://creativecommons.org/licenses/by/4.0/'},{title:'T',url:'https://example.org/t',text:'See <this> page now.\n\nEnd.',links:[[0,10,'https://example.org/x?a=1&b=2'],[0,4,'javascript:alert(1)'],[1,2,'https://user:pw@example.org/']]}))[0].book.chapters[0];

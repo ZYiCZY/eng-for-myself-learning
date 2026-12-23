@@ -1,4 +1,4 @@
-import {mountReadingRoom,mountOpenLibrary} from './open-library.js?v=20261223-f1';
+import {mountReadingRoom,mountOpenLibrary} from './open-library.js?v=20261223-mystery1';
 let scenePromise;
 function sceneAtlas(){if(!scenePromise)scenePromise=Promise.all([168000,168000,156760].map(async(size,i)=>{const r=await fetch(new URL('../assets/astral-library/floors/part-'+i+'.bin',import.meta.url));if(!r.ok)throw Error('Floor art '+r.status);const b=await r.arrayBuffer();if(b.byteLength!==size)throw Error('Floor art length mismatch');return b})).then(parts=>{const url=URL.createObjectURL(new Blob(parts,{type:'image/jpeg'}));return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(url);img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Floor atlas decode failed'))};img.src=url})}).catch(e=>{scenePromise=null;throw e});return scenePromise}
 const readingRoomArt=new URL('../assets/astral-library/floors/reading-room-1f.jpg',import.meta.url).href;

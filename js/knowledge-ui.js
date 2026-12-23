@@ -1,5 +1,5 @@
 // News rows, article rows and topic chips shared by open-knowledge.html and the 1F reading room.
-import {safeSource} from './library-pack.js?v=20261222-open1';
+import {safeSource} from './library-pack.js?v=20261223-mystery1';
 export const KEYS={read:'ecu-news-read-v1',saved:'ecu-news-saved-v1',notes:'ecu-news-notes-v1'};
 export const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 export const load=(key,empty)=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v&&typeof v==='object'&&Array.isArray(v)===Array.isArray(empty)?v:empty;}catch{return empty;}};

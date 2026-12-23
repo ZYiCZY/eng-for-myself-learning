@@ -1,8 +1,8 @@
 // open-knowledge.html: news, licensed articles, textbooks and saved items in four tabs.
-import {safeSource} from './library-pack.js?v=20261222-open1';
-import {mountOpenTextbooks} from './open-library.js?v=20261223-f1';
+import {safeSource} from './library-pack.js?v=20261223-mystery1';
+import {mountOpenTextbooks} from './open-library.js?v=20261223-mystery1';
 import {getPressCover} from './press-covers.js?v=20261223-paper1';
-import {KEYS,el,load,chips,newsRow,mix,loadNews,loadArticles,articleRow} from './knowledge-ui.js?v=20261223-f1';
+import {KEYS,el,load,chips,newsRow,mix,loadNews,loadArticles,articleRow} from './knowledge-ui.js?v=20261223-mystery1';
 const $=id=>document.getElementById(id),PAGE=15,row=i=>newsRow(i,()=>{if(!$('saved-news').hidden)drawSaved();});
 
 const TABS=['daily-news','articles','books','saved-news'];

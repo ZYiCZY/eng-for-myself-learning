@@ -2,8 +2,7 @@ import {sceneImageURL} from './scene-image-url.js?v=1';
 import {zones,localTime} from './island-time.js';
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
 import {miniature} from './island-miniatures.js?v=20261215-audio1';
-import {renderMapHome} from './island-map-home.js?v=20261223-sim1';
-import {renderSimHouse} from './sim-house.js?v=20261223-sim1';
+import {renderMapHome} from './island-map-home.js?v=20261223-walk1';
 import {academyStatus} from './academy.js?v=20261215-audio1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {portraitArt as portrait} from './portrait-art.js?v=20261217-thumb1';
@@ -1206,7 +1205,7 @@ function renderHomeRoom(s,store,due,ui={}){
  }).join('');
  const themeTabs=Object.entries(ROOM_THEMES).map(([k,t])=>b('data-island-action="room-theme" data-island-value="'+k+'" aria-pressed="'+(k===themeKey)+'"',t.name,k===themeKey?'primary':'')).join('');
  const editorBar=editingItem?(()=>{const p=decorPosition(s,editingId);return '<section class="card room-decor-editor"><div class="row between"><div><strong>🪄 模擬市民佈置中：'+e(editingItem[1])+'</strong><p class="small muted mb-0">直接點擊上方房間畫面的任意位置就能立刻擺放！地毯可「移到後層」壓在沙發下面，茶點可「移到前層」擺在桌上。</p></div>'+b('data-island-action="decor-done"','✓ 完成佈置','primary sm')+'</div><div class="row mt-sm">'+[['up','↑ 上'],['left','← 左'],['down','↓ 下'],['right','→ 右']].map(([d,t])=>b('data-island-action="decor-move" data-island-value="'+editingId+'|'+d+'"',t,'sm')).join('')+b('data-island-action="decor-scale" data-island-value="'+editingId+'|down"','－ 縮小','sm')+b('data-island-action="decor-scale" data-island-value="'+editingId+'|up"','＋ 放大 ('+Math.round(p.scale*100)+'%)','sm')+b('data-island-action="decor-flip" data-island-value="'+editingId+'"','⇄ 翻轉','sm')+b('data-island-action="decor-z" data-island-value="'+editingId+'|front"','⬆ 移前 (層'+p.z+')','sm')+b('data-island-action="decor-z" data-island-value="'+editingId+'|back"','⬇ 移後','sm')+b('data-island-action="decor-toggle" data-island-value="'+editingId+'"',p.hidden?'擺出':'收納','sm')+b('data-island-action="decor-reset" data-island-value="'+editingId+'"','重設','sm')+'</div></section>';})():'';
- return '<div class="windsor-home"><div class="sim-entry"><span>新玩法：小屋會動了，點家具就能讓 Chloe 去做事。</span>'+b('data-island-mode="simhouse"','進小屋玩','primary sm')+'</div>'
+ return '<div class="windsor-home">'
   +'<div class="room-switcher"><small class="muted">🏡 切換房間（主臥室、雙窗客廳、象牙書房與晨光餐廳已精裝水彩家具，可直接加買擺飾與寵物；溫室花房與暖木閣樓保留自由佈置空間！）</small><div class="room-switcher-tabs">'+themeTabs+'</div></div>'
   +'<div class="room-topbar room-external-topbar"><span class="room-pill">'+(editingItem?'🪄 點擊房間任意處擺放「'+e(editingItem[1])+'」':timeMeta[0]+' · '+clockText(s.minute))+'</span><span class="room-pill">🏡 '+e(theme.name)+'</span></div>'
   +'<div class="room-stage '+timeClass+(editingId?' decor-editing':'')+'" data-room-canvas="1">'
@@ -1282,7 +1281,6 @@ export function renderIsland(store,ui={},log=studioLog()){
   +'<div class="row mt-sm">'+b('data-island-action="restart-day1"','從 Day 1 重新開始日常（進度可還原）','sm')+(log[KEY]?.previousRun?b('data-island-action="restore-run"','切回另一份日常存檔（Day '+Math.max(1,Number(log[KEY].previousRun.day)||1)+'）','sm'):'')+'</div>'
   +'<p class="small muted">重新開始只會重置島嶼日常（並自動保留一份備用存檔供切回），不會影響你的單字、測驗與小說學習紀錄。</p>'
   +'</div></details></section>';
- if(mode==='simhouse')return renderSimHouse({day:s.day,minute:s.minute,people:HOME_NAMES.map(n=>({name:n,accent:P[n].accent})),events:n=>EVENTS.filter(x=>x.n===n&&x.id!=='cafe-leak')});
  if(mode==='calendar')return head+renderAppointments(s);
  if(mode==='homes')return head+b('data-island-mode="map"','← 返回島嶼')+renderHomes(s);
  if(mode==='bookshelves')return head+b('data-island-mode="map"','← 返回島嶼')+renderNovelShelves(ui);
