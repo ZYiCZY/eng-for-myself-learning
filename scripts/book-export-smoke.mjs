@@ -38,6 +38,11 @@ const epub=async title=>{
  return {files,text,plain,printed};
 };
 try{
+ // A tap that comes before a slow device has read its shelf still opens the book.
+ const slow=await browser.newContext(phone),early=await slow.newPage();
+ await early.addInitScript(()=>{const own=Object.getOwnPropertyDescriptor(IDBRequest.prototype,'onsuccess');Object.defineProperty(IDBRequest.prototype,'onsuccess',{configurable:true,get(){return own.get.call(this);},set(v){const r=this;own.set.call(r,v&&r instanceof IDBOpenDBRequest&&performance.now()<2500?e=>setTimeout(()=>v.call(r,e),2500):v);}});});
+ await early.goto(base+'#/reading');const tap=early.locator('[data-open-novel="the-seventh-cup"]').first();await tap.waitFor({state:'attached'});await tap.evaluate(b=>b.click());
+ await early.locator('#novelReaderText').waitFor({timeout:30000});await slow.close();
  await page.goto(base+'#/reading');await page.waitForFunction(()=>window.ecuAppReady===true);
  await page.locator('[data-open-novel="the-seventh-cup"]').first().waitFor({state:'attached'});await page.locator('[data-open-novel="the-seventh-cup"]').first().evaluate(b=>b.click());
  await page.locator('#novelReaderText').waitFor();await shelf();

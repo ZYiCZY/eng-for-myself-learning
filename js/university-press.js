@@ -1,7 +1,8 @@
 // ECU University Press: catalogue, contents and chapter pages for the original textbooks in books/press/.
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages} from './press-format.js?v=20261223-press1';
-import {figureSvg} from './press-figures.js?v=20261223-press5';
+import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-exam2';
+import {figureSvg} from './press-figures.js?v=20261224-press7';
 export const VOLUMES=[
  {slug:'how-memory-works',level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -13,13 +14,17 @@ export const VOLUMES=[
  {slug:'understanding-operating-systems',level:'B2',subject:'作業系統',colour:'#8a4a1f',title:'Understanding Operating Systems',subtitle:'The Manager Nobody Sees',zh:'博物館售票機每天同一分鐘卡死，還弄丟一筆捐款'},
  {slug:'the-art-of-data-structures',level:'B2',subject:'資料結構',colour:'#7b2d3a',title:'The Art of Data Structures',subtitle:'A Place for Everything',zh:'紅色行李箱被冒領，用雜湊表、樹和圖找出內應'},
  {slug:'following-the-money',level:'B2',subject:'會計與舞弊偵查',colour:'#3d5a2a',title:'Following the Money',subtitle:'Accounting for Detectives',zh:'帳面賺八萬卻發不出薪水，跟著鑑識會計師數箱子'},
- {slug:'why-we-buy',level:'B1',subject:'行銷與行為經濟',colour:'#a03c5a',title:'Why We Buy',subtitle:'Marketing and the Mind of the Customer',zh:'茶葉網店訂閱暴增七倍，老顧客卻都跑了'}
+ {slug:'why-we-buy',level:'B1',subject:'行銷與行為經濟',colour:'#a03c5a',title:'Why We Buy',subtitle:'Marketing and the Mind of the Customer',zh:'茶葉網店訂閱暴增七倍，老顧客卻都跑了'},
+ {slug:'the-clockmakers-computer',level:'B1',subject:'計算機概論',colour:'#4a5a23',title:'The Clockmaker’s Computer',subtitle:'How Computers Work, from Switches to Learning Machines',zh:'鐘錶匠留下八個上鎖的抽屜，從二進位一路解到機器學習'},
+ {slug:'the-night-train-database',level:'B2',subject:'資料庫',colour:'#27476e',title:'The Night Train Database',subtitle:'How to Store the Truth Once',zh:'同一個臥鋪賣給兩個人，廚房卻多送了十一份早餐'},
+ {slug:'the-shortest-way-home',level:'B2',subject:'演算法',colour:'#8b3f1d',title:'The Shortest Way Home',subtitle:'Algorithms for People Who Want to Know Why',zh:'古書每週送修都輕了十一公克，用二分搜尋一路追到圖論'},
+ {slug:'what-the-numbers-admit',level:'B2',subject:'統計學',colour:'#5c2f6b',title:'What the Numbers Admit',subtitle:'Statistics for People Who Have to Decide',zh:'小鎮摸彩老是大號碼中獎，是運氣還是有人早就知道'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();
 async function load(slug){
  if(!books.has(slug)){
-  const pending=fetch('./books/press/'+slug+'.txt?v=20261223-press5').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
+  const pending=fetch('./books/press/'+slug+'.txt?v=20261224-press7').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
   books.set(slug,pending);pending.then(b=>books.set(slug,b),()=>books.delete(slug));
  }
  return books.get(slug);
@@ -46,11 +51,11 @@ export function volumeCards(log={}){
  }).join('');
 }
 function catalogue(log){
- return '<section class="card up-head"><div class="eyebrow">ECU UNIVERSITY PRESS</div><h1>自編專業教材</h1><p>全英文正文，加上圖解、案例、詞彙和練習。點任何英文字可以查，段落後的 ▶ 可以聽。</p></section><div class="up-shelf">'+volumeCards(log)+'</div><section class="card"><h2>計算機科學短讀</h2><p>網路、作業系統與資料結構的完整版在上面；原本的精簡版仍可在圖書館 3F 閱讀。</p><button type="button" class="btn" data-entry="reading">前往圖書館</button></section>';
+ return '<section class="card up-head"><div class="eyebrow">ECU UNIVERSITY PRESS</div><h1>自編專業教材</h1><p>全英文正文，加上圖解、案例、詞彙和練習。點任何英文字可以查，段落後的 ▶ 可以聽。</p></section>'+examCard(log)+'<div class="up-shelf">'+volumeCards(log)+'</div><section class="card"><h2>計算機科學短讀</h2><p>網路、作業系統與資料結構的完整版在上面；原本的精簡版仍可在圖書館 3F 閱讀。</p><button type="button" class="btn" data-entry="reading">前往圖書館</button></section>';
 }
 function contents(v,book,log){
- const p=volumeProgress(log,v.slug),next=p.last&&!chapterState(log,v.slug,p.last).done?p.last:Array.from({length:book.chapters.length},(_,i)=>i+1).find(i=>!chapterState(log,v.slug,i).done)||1;
- return '<a class="btn" href="'+link()+'">← 全部教材</a><section class="card up-title" style="--press:'+v.colour+'">'+cover(v)+'<div><div class="eyebrow">'+v.level+' · '+v.subject+'</div><h1>'+e(book.title)+'</h1><p class="up-sub">'+e(book.subtitle)+'</p><p>'+e(book.intro)+'</p><p class="small muted">'+book.chapters.length+' 章，約 '+volumePages(book)+' 頁（以每頁 300 個英文字估算）</p><div class="row"><a class="btn primary" href="'+link(v.slug,next)+'">'+(p.last?'繼續第 '+next+' 章':'開始閱讀')+'</a><button type="button" class="btn" data-open-press="'+v.slug+'">加入書架</button></div></div></section><section class="card"><h2>Contents</h2><ol class="up-contents">'+book.chapters.map((c,i)=>'<li><a href="'+link(v.slug,i+1)+'"><b>'+(i+1)+'</b><span>'+e(c.title)+'</span>'+(chapterState(log,v.slug,i+1).done?'<small>已完成</small>':'')+'</a></li>').join('')+'</ol></section>'+references(book.refs)+'<p class="small muted">本書由 ECU 以 AI 協助編寫，尚未經學科專家審訂。書中人物、公司與案例為虛構，研究結果請以所列文獻原文為準。</p>';
+ const exam=subjectFor(v.slug),p=volumeProgress(log,v.slug),next=p.last&&!chapterState(log,v.slug,p.last).done?p.last:Array.from({length:book.chapters.length},(_,i)=>i+1).find(i=>!chapterState(log,v.slug,i).done)||1;
+ return '<a class="btn" href="'+link()+'">← 全部教材</a><section class="card up-title" style="--press:'+v.colour+'">'+cover(v)+'<div><div class="eyebrow">'+v.level+' · '+v.subject+'</div><h1>'+e(book.title)+'</h1><p class="up-sub">'+e(book.subtitle)+'</p><p>'+e(book.intro)+'</p><p class="small muted">'+book.chapters.length+' 章，約 '+volumePages(book)+' 頁（以每頁 300 個英文字估算）</p><div class="row"><a class="btn primary" href="'+link(v.slug,next)+'">'+(p.last?'繼續第 '+next+' 章':'開始閱讀')+'</a><button type="button" class="btn" data-open-press="'+v.slug+'">加入書架</button>'+(exam?'<a class="btn" href="#/university/exam/'+exam.id+'">中文重點與練習</a>':'')+'</div></div></section><section class="card"><h2>Contents</h2><ol class="up-contents">'+book.chapters.map((c,i)=>'<li><a href="'+link(v.slug,i+1)+'"><b>'+(i+1)+'</b><span>'+e(c.title)+'</span>'+(chapterState(log,v.slug,i+1).done?'<small>已完成</small>':'')+'</a></li>').join('')+'</ol></section>'+references(book.refs)+'<p class="small muted">本書由 ECU 以 AI 協助編寫，尚未經學科專家審訂。書中人物、公司與案例為虛構，研究結果請以所列文獻原文為準。</p>';
 }
 const references=refs=>'<details class="card up-refs"><summary>References · 參考文獻（'+refs.length+'）</summary><ol>'+refs.map(r=>'<li id="up-ref-'+r.n+'" value="'+r.n+'" tabindex="-1">'+e(r.text)+(r.url?' <a href="'+e(r.url)+'" target="_blank" rel="noopener noreferrer">開啟來源 ↗</a>':'')+'</li>').join('')+'</ol></details>';
 function quizItem(q,i,pick){
@@ -83,6 +88,7 @@ export function exampleFor(chapter,word){
 }
 export function mountUniversity(root,{log,save,addWord,notify,stopAudio}){
  let parts;try{parts=decodeURIComponent(location.hash).slice(2).split('/');}catch{parts=[];}
+ if(parts[1]==='exam'){mountExam(root,parts.slice(2),{log,save,notify,volumes:VOLUMES});return;}
  const v=VOLUMES.find(x=>x.slug===parts[1]),wanted=Number(parts[2])||0;
  if(!v){root.innerHTML=catalogue(log());return;}
  const show=book=>{

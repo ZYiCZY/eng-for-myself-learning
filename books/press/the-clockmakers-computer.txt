@@ -1,0 +1,773 @@
+title: The Clockmaker’s Computer
+subtitle: How Computers Work, from Switches to Learning Machines
+level: B1
+subject: 計算機概論
+colour: #4a5a23
+intro: 虛構的鐘錶匠艾德蒙·凡斯留下一台自製電腦和八個上鎖的抽屜。孫女妮爾有一個星期，要從二進位、邏輯閘、快取、程式、專案、加密、雲端到機器學習，一格一格打開。
+
+# Everything Is a Number
+> Change numbers between binary, decimal and hexadecimal.
+> Explain two's complement and overflow.
+> Say why 0.1 + 0.2 is not exactly 0.3.
+
+## Eight locked drawers
+Edmund Vance repaired clocks in the village of Tarn Hollow for fifty years. In the evenings he built a computer in the room behind his shop. When he died, he left the shop to his granddaughter Nell, together with a wooden cabinet. It has eight drawers, and each of them has a lock with a small keyboard. On top lay a card: "One a day, Nell. Do not hurry, but do not sell before the last one."
+A company called Brightwell Homes has already offered to buy the shop. Its offer ends on Sunday. Nell, her neighbour Tomas Reid and the cabinet are invented. The ideas in the drawers are real, and they are the usual contents of an introduction to computer science.
+
+## Two signs are enough
+The lock of the first drawer shows eight small lamps: off, on, off, off, on, on, on, off. A computer stores everything with parts that can be in one of two states. We write the states as 0 and 1. One such sign is a bit, and eight of them are a byte.
+In our usual decimal system, each place is worth ten times as much as the place to its right. In binary, it is worth twice as much. So the lamps 01001110 mean 64 + 8 + 4 + 2, which is 78.
+@fig bitplaces | Each place in a binary number is worth twice as much as the place to its right.
+Long rows of bits are hard to read, so people often use hexadecimal, with sixteen digits from 0 to 9 and A to F. Exactly four bits make one hexadecimal digit. Therefore 0100 1110 is simply 4E.
+
+## Numbers below zero
+With eight bits we can write 256 different patterns, from 0 to 255. What about negative numbers? Almost all computers use two's complement. The first bit then counts as minus 128 and not as plus 128. To make a number negative, change every 0 to 1 and every 1 to 0, and then add 1. The range becomes −128 to 127.
+This method has a great advantage. The machine can add positive and negative numbers with the same circuit. But the space is limited. If the result is too large for the available bits, it goes wrong. This is called overflow.
+```python
+def as_signed(bits):
+    value = int(bits, 2)
+    return value - 256 if bits[0] == "1" else value
+
+print("01001110 =", int("01001110", 2), "= hex", format(0b01001110, "X"))
+print("11111011 =", as_signed("11111011"))
+total = (100 + 50) % 256                    # only eight bits are kept
+print("100 + 50 in eight bits:", as_signed(format(total, "08b")))
+print("0.1 + 0.2 =", 0.1 + 0.2)
+```
+```output
+01001110 = 78 = hex 4E
+11111011 = -5
+100 + 50 in eight bits: -106
+0.1 + 0.2 = 0.30000000000000004
+```
+
+## Numbers with a point
+The last line of the program is not an error in Python. Real numbers are usually stored as floating-point numbers: a sign, an exponent and a fraction, all in binary. Just as 1/3 has no exact form in decimal, 1/10 has no exact form in binary. The computer keeps the nearest number that it can write. David Goldberg explained the consequences in a paper that is still recommended to programmers [1], and the Python tutorial has a short, friendly version [2]. In practice, do not test whether two such numbers are equal. Test whether they are close. And never use them for money. Count whole pence instead, or use a decimal type that was made for the purpose.
+
+## Letters are numbers too
+A text is a row of numbers with an agreement about their meaning. In ASCII, the number 78 is the letter N. Unicode gives a number to the characters of nearly all the writing systems of the world, and UTF-8 stores these numbers in one to four bytes [3]. An English letter takes one byte, and most Chinese characters take three.
+@table One pattern, several meanings: 01001110
+Read as | Meaning
+A binary number | 78
+Hexadecimal | 4E
+A character in ASCII | N
+@end
+@key
+Bits have no meaning of their own. An agreement about how to read them gives them one.
+@end
+@case The first drawer
+Nell types 78. Nothing happens. She types 4E. Nothing. Then she looks at the card again: "One a day, Nell." She types a single letter, N, and the drawer opens.
+In it there is a photograph of the shop with three people in front of it. Two of them are her grandparents. On the back somebody has written, "The third owner." Nell had always believed that there were only two.
+@end
+
+@words
+binary | adj. | using only two digits, 0 and 1 | 二進位的 | a binary number
+digit | n. | one sign in a number | 數字、位數 | a hexadecimal digit
+negative | adj. | less than zero | 負的 | a negative number
+overflow | n. | a result that is too large for the space | 溢位 | cause an overflow
+exact | adj. | completely correct | 精確的 | an exact value
+agreement | n. | a decision that people have made together | 約定 | an agreement about meaning
+@end
+@quiz
+? What is the binary number 1101 in decimal?
+- 11
++ 13
+- 14
+- 15
+= 8 + 4 + 0 + 1 = 13。
+? Which range can eight bits show in two's complement?
+- 0 to 255
+- −127 to 128
++ −128 to 127
+- −256 to 255
+= n 位元補數範圍是 −2^(n−1) 到 2^(n−1)−1。
+? What is the hexadecimal number 2F in decimal?
++ 47
+- 32
+- 215
+- 57
+= 2 × 16 + 15 = 47。
+? Why is 0.1 + 0.2 not exactly 0.3 in most programs?
+- The processor is broken.
+- Python cannot add.
+- The numbers are too large.
++ 0.1 and 0.2 have no exact form in binary.
+= 二進位無法精確表示 1/10，只能存最接近的值。
+@end
+@write Explain to a friend why a computer shows a strange sign instead of a Chinese character.
+The computer has only stored numbers, and it needs to know which table to use. If the text was written with one table and is read with another, the same numbers lead to the wrong characters. The text is usually not damaged. You only have to tell the program to use UTF-8, and the characters will come back.
+@end
+
+# Switches That Decide
+> Read the truth tables of the basic gates.
+> Simplify a small logical expression.
+> Explain how gates can add numbers.
+
+## The lamp on the stairs
+The second drawer has no keyboard. It has three switches and a lamp. Nell tries them one after another and writes down when the lamp is on. She is making a truth table, which lists every possible input together with its output.
+In 1938 Claude Shannon, a young engineer, showed that circuits of switches can be described with the algebra of true and false [4]. This connection between logic and electricity stands at the beginning of all digital machines.
+
+## The basic gates
+A gate is a tiny circuit that takes one or two bits and gives one bit back.
+@table The common gates
+A, B | AND | OR | XOR | NAND | NOR
+0, 0 | 0 | 0 | 0 | 1 | 1
+0, 1 | 0 | 1 | 1 | 1 | 0
+1, 0 | 0 | 1 | 1 | 1 | 0
+1, 1 | 1 | 1 | 0 | 0 | 0
+@end
+AND gives 1 only if both inputs are 1. OR gives 1 if at least one is 1. XOR gives 1 if they are different. NOT has a single input and turns it around. NAND is an AND with a NOT behind it. It is special, because you can build every other gate from NAND gates alone. The same is true of NOR.
+
+## The rules of the game
+Logical expressions can be made shorter, and a shorter expression needs fewer gates. Two rules by De Morgan are especially useful. "Not (A and B)" is the same as "not A, or not B". "Not (A or B)" is the same as "not A, and not B".
+Another one is called absorption: A or (A and B) is simply A. If you are not sure that two expressions are equal, you do not need to be clever. With two or three inputs you can test every case.
+```python
+from itertools import product
+
+def same(first, second, inputs):
+    return all(first(*bits) == second(*bits) for bits in product([False, True], repeat=inputs))
+
+print("De Morgan: ", same(lambda a, b: not (a and b), lambda a, b: not a or not b, 2))
+print("Absorption:", same(lambda a, b: a or (a and b), lambda a, b: a, 2))
+print("A wrong one:", same(lambda a, b: not (a or b), lambda a, b: not a or not b, 2))
+```
+```output
+De Morgan:  True
+Absorption: True
+A wrong one: False
+```
+
+## How a machine adds
+Add two bits. If both are 1, the answer is 10 in binary: write 0 and carry 1. The digit that we write is the XOR of the inputs, and the carry is their AND. These two gates form a half adder.
+A full adder also takes the carry from the place to its right. If you put eight full adders in a row, you can add two bytes.
+@fig halfadder | A half adder: XOR gives the sum, and AND gives the carry.
+Circuits like these always give the same output for the same input. They are called combinational. Other circuits remember. A flip-flop keeps one bit until it is told to change it, so its output depends on the past too. Such circuits are called sequential, and the registers in a processor are made of them.
+@key
+A few simple gates are enough to calculate and to remember. Everything else is a large number of them.
+@end
+@case The second drawer
+Nell's table shows that the lamp is on if the first switch is on, or if the first and the second are both on. The third switch changes nothing. "Then the second one doesn't matter either," says her neighbour Tomas, who teaches mathematics. "It's absorption. Only the first switch counts."
+She turns on the first switch and leaves the others alone. The drawer opens. It contains a letter from 1987, signed by a woman called Iris Quayle: "Dear Edmund, half of the shop is yours if you will teach me about the machine."
+@end
+
+@words
+gate | n. | a tiny circuit that works with bits | 邏輯閘 | a logic gate
+input | n. | what goes into a machine or program | 輸入 | two inputs
+output | n. | what comes out of a machine or program | 輸出 | the output of a gate
+expression | n. | a group of signs that has a value | 運算式 | a logical expression
+simplify | v. | to make easier or shorter | 化簡 | simplify an expression
+carry | n. | a digit that moves to the next place | 進位 | the carry bit
+@end
+@quiz
+? When does an XOR gate give 1?
+- When both inputs are 1
+- When both inputs are 0
++ When the inputs are different
+- Always
+= XOR 互斥或：兩個輸入不同才是 1。
+? Which gate is enough to build all the others?
++ NAND
+- AND
+- OR
+- XOR
+= NAND（以及 NOR）是通用閘。
+? What is "not (A or B)" equal to?
+- not A or not B
+- A and B
+- A or B
++ not A and not B
+= 笛摩根定律：或變且、且變或，各自取反。
+? In a half adder, which gate gives the carry?
+- XOR
++ AND
+- NOR
+- NOT
+= 兩個都是 1 才進位，就是 AND；和是 XOR。
+@end
+@write Describe a rule in your home or school as a logical expression with AND, OR and NOT.
+I may use the car if my mother is at home AND I have finished my work. My sister may use it if my mother is at home OR my father says yes. Nobody may use it if there is NOT enough fuel. Written like this, our family looks like a rather complicated machine.
+@end
+
+# The Machine That Fetches
+> Describe the parts of a computer and the instruction cycle.
+> Explain why a cache makes a computer faster.
+> Calculate an average access time.
+
+## A cook with a tiny table
+Behind the third drawer Nell finds the computer itself. It is as big as a suitcase. Tomas explains it with a kitchen. The processor, or CPU, is the cook. Inside it, the arithmetic and logic unit (ALU) does the calculating, the control unit gives the orders, and a few registers hold what the cook has in her hands. The main memory (RAM) is a cupboard in the kitchen. The disk is a shop at the other end of the village.
+In most computers, the program is kept in the same memory as the data. This design is named after John von Neumann. It means that a computer can change its job without being rebuilt: you only load another program.
+
+## Fetch, decode, execute
+The cook works in a circle. She fetches the next instruction from memory. She decodes it, that is, she finds out what it means. She executes it, and stores the result if there is one. A special register, the program counter, always holds the address of the next instruction.
+@fig fetchcycle | The processor repeats the same circle many millions of times per second.
+Modern processors do not wait until one instruction is finished. While one is being executed, the next is being decoded and a third is being fetched. This is a pipeline. It does not make a single instruction faster, but more of them are completed per second. If each of five stages takes one step, a hundred instructions need 5 + 99 = 104 steps instead of 500. This is the ideal case. An instruction that needs the result of the one before it, or a jump to another place, forces the pipeline to wait.
+
+## Fast is small, large is slow
+Fast memory is expensive, so it is small. Large memory is cheap, and slow. Computers therefore use several kinds at once.
+@table The memory hierarchy, from fast to slow
+Level | Size | Kept without electricity?
+Registers | Tiny | No
+Cache | Small | No
+Main memory (RAM) | Medium | No
+SSD or hard disk | Large | Yes
+@end
+The trick works because programs have habits. If they have used something, they will probably use it again soon. This is temporal locality. And they will probably need its neighbours too, which is spatial locality. The cache is a small, fast memory that keeps the things which were used recently.
+If the wanted item is in the cache, we have a hit. If not, we have a miss, and must go to the slow memory. The average time depends on how often we are lucky.
+```python
+def average(hit_rate, cache_time, memory_time):
+    # On a miss we look in the cache first, and then go to memory.
+    return hit_rate * cache_time + (1 - hit_rate) * (cache_time + memory_time)
+
+for rate in (0.50, 0.90, 0.95, 0.99):
+    print(f"{rate:.0%} hits: {average(rate, 2, 100):.0f} nanoseconds")
+```
+```output
+50% hits: 52 nanoseconds
+90% hits: 12 nanoseconds
+95% hits: 7 nanoseconds
+99% hits: 3 nanoseconds
+```
+Read the question carefully in an examination. Some books count only the memory time for a miss, and not the time for looking in the cache first. Say which rule you use.
+@key
+A computer is fast because it keeps the right things close. The rest of its speed comes from doing several things at once.
+@end
+@case The third drawer
+On the front of the machine a small screen shows a riddle: "I visit the cupboard once and the table nine times. The table costs me 2, the cupboard 100. What do I pay on average?"
+"Nine hits in ten," says Nell. "On a miss I look at the table first, so I pay 102." She calculates 0.9 × 2 + 0.1 × 102 and types 12. The drawer opens. It holds a second letter from Iris Quayle, and a contract. She had paid for half of the building in 1987.
+@end
+
+@words
+instruction | n. | one order to a processor | 指令 | fetch an instruction
+register | n. | a tiny, very fast store in a processor | 暫存器 | the value in a register
+cache | n. | a small, fast store for recent data | 快取 | a cache hit
+execute | v. | to carry out an order | 執行 | execute a program
+hierarchy | n. | a system with levels, one above another | 階層 | the memory hierarchy
+average | adj. | found by sharing a total equally | 平均的 | the average time
+@end
+@quiz
+? What does the program counter contain?
++ The address of the next instruction
+- The number of programs
+- The time of day
+- The result of an addition
+= 程式計數器存放下一個要抓取的指令位址。
+? The hit rate is 80%. The cache takes 10 ns, and the memory 100 ns, after looking in the cache. What is the average time?
+- 28 ns
++ 30 ns
+- 90 ns
+- 110 ns
+= 0.8 × 10 + 0.2 × (10 + 100) = 8 + 22 = 30。
+? Which of these keeps its data without electricity?
+- A register
+- The cache
+- Main memory
++ An SSD
+= SSD／硬碟是非揮發性儲存。
+? What does a pipeline improve?
+- The size of the memory
+- The time of one single instruction
++ The number of instructions completed per second
+- The colour of the screen
+= 管線化提高吞吐量，不會縮短單一指令的時間。
+@end
+@write Compare your desk, your bag and your bookshelf with the memory hierarchy.
+My desk is the cache: very small, and everything on it can be reached at once. My bag is like main memory, because I must open it and search a little. The bookshelf in my room is the disk. It holds far more, but going there costs time. When I study chemistry, I put all the chemistry books on the desk, because I know that I will need them again in a few minutes.
+@end
+
+# Words for a Machine
+> Compare compilers and interpreters.
+> Explain three ideas of object-oriented programming.
+> Follow a simple recursive function.
+
+## From sentences to numbers
+A processor understands only machine code, which is a row of numbers. Assembly language gives short names to these numbers. High-level languages such as C, Java or Python are closer to human thinking, and must be translated.
+A compiler translates the whole program before it runs. Many errors are found early, and the result is fast, but it fits only one type of machine. An interpreter reads the program and carries it out step by step. That is convenient, and usually slower. Many languages mix the two. Java is first compiled to bytecode, and a virtual machine then runs the bytecode on any computer.
+@table Compiler or interpreter?
+Question | Compiler | Interpreter
+When is the program translated? | Before it runs | While it runs
+Is there a separate result file? | Yes | Usually not
+Speed of the running program | Usually faster | Usually slower
+Example | C | Many simple script languages
+@end
+
+## Objects
+Large programs are easier to understand if data and the functions that work with it live together. A class is a plan, and an object is a thing built from the plan. Three words appear in almost every examination.
+Encapsulation means that an object hides its inside and offers a few clear methods. Inheritance means that a class can take over the abilities of another class and add its own. Polymorphism means that different objects answer the same call in their own way.
+```python
+class Clock:
+    def __init__(self, name):
+        self._name = name                 # inside: please do not touch
+    def sound(self):
+        return "tick"
+    def speak(self):
+        return f"{self._name} says {self.sound()}"
+
+class Cuckoo(Clock):                      # inheritance
+    def sound(self):                      # the same call, another answer
+        return "cuckoo"
+
+for clock in (Clock("The wall clock"), Cuckoo("The little house")):
+    print(clock.speak())
+```
+```output
+The wall clock says tick
+The little house says cuckoo
+```
+
+## A function that calls itself
+In the fourth drawer's lock there are three wooden rods and three discs of different sizes. It is the famous puzzle of Hanoi. Move the tower to another rod. Move one disc at a time, and never put a larger disc on a smaller one.
+The solution is easy to say. Move the upper two discs out of the way. Move the largest disc. Then move the two discs on top of it. But how do we move two discs? In exactly the same way. A function that uses itself is recursive. It needs a base case, at which it stops.
+```python
+def hanoi(discs, start, goal, helper):
+    if discs == 0:                        # the base case
+        return []
+    return (hanoi(discs - 1, start, helper, goal)
+            + [f"{start}{goal}"]
+            + hanoi(discs - 1, helper, goal, start))
+
+print(" ".join(hanoi(3, "A", "C", "B")))
+print("Moves for 3, 10 and 20 discs:", *(2 ** n - 1 for n in (3, 10, 20)))
+```
+```output
+AC AB CB AC BA BC AC
+Moves for 3, 10 and 20 discs: 7 1023 1048575
+```
+@fig callstack | Each call waits for the next one. The waiting calls are kept on a stack.
+Every waiting call needs a little space on the stack. If a recursion goes too deep, or has no base case, the stack overflows. A loop can often do the same work with less memory.
+
+## Is it correct?
+There are two ways to look for errors. In black-box testing you know only what the program should do, and you try inputs and compare results. In white-box testing you read the code and make sure that every branch is used at least once. A good team does both. No test can prove that a program has no errors at all.
+@key
+Good programs hide details, reuse ideas and stop when they should.
+@end
+@case The fourth drawer
+Seven moves, and the wooden tower stands on the last rod. Something clicks. In the drawer lies a list in Edmund's handwriting: "What the cabinet must do." Behind every point there is a date and a name. Half of the names are "Iris".
+Nell counts the years. If Iris Quayle was twenty-five in 1987, she may well be alive. "Why did nobody ever mention her?" she asks. Tomas looks at the floor. "People said that they had quarrelled," he says. "About the computer, of all things."
+@end
+
+@words
+translate | v. | to change into another language | 翻譯、轉譯 | translate a program
+inheritance | n. | the taking over of abilities from a parent class | 繼承 | use inheritance
+method | n. | a function that belongs to an object | 方法 | call a method
+recursive | adj. | using itself | 遞迴的 | a recursive function
+branch | n. | one of several possible ways in a program | 分支 | test every branch
+convenient | adj. | easy and useful | 方便的 | a convenient tool
+@end
+@quiz
+? Which sentence describes a compiler?
+- It runs the program line by line.
++ It translates the whole program before it runs.
+- It corrects all errors.
+- It stores the program on paper.
+= 編譯器先整份翻譯成機器碼；直譯器邊讀邊執行。
+? Different objects answer the same call in different ways. What is this called?
+- Encapsulation
+- Inheritance
++ Polymorphism
+- Compilation
+= 同一個呼叫、不同行為，就是多型。
+? How many moves does the tower of Hanoi need for five discs?
++ 31
+- 25
+- 32
+- 10
+= 2⁵ − 1 = 31。
+? A tester reads the code and checks that each branch is used. What is this?
+- Black-box testing
+- User testing
+- Load testing
++ White-box testing
+= 看得到程式內部結構的是白箱測試。
+@end
+@write Explain recursion with an example that has nothing to do with computers.
+I am standing in a long line and want to know my number. I ask the person in front of me for their number and add one. That person does the same, and so does the next. The first person in the line has nobody to ask and simply says "one". Then the answers come back, each a little larger, until mine arrives.
+@end
+
+# Plans, Teams and the Longest Path
+> Compare the waterfall model with agile work.
+> Draw a project as a network.
+> Find the critical path and the slack of a task.
+
+## Why projects fail
+Writing a program alone is one thing. Building a system with other people, for other people, is another. Software engineering is about the second. The usual steps are always similar: find out what is needed, design, write, test, deliver and maintain. People disagree about the order.
+In the waterfall model, each step is finished before the next begins. This is clear and easy to plan, and it suits work whose requirements will not change. Its weakness is that the customer sees the result very late. Agile teams work in short rounds. After each round there is something that can be used, and the plan may change. The well-known Manifesto of 2001 says that its authors value "responding to change over following a plan" [5]. This does not mean that there is no plan.
+@table Two ways of working
+Question | Waterfall | Agile
+When is the plan made? | At the beginning | Again and again
+When does the customer see something? | Near the end | After every short round
+Good for | Stable requirements | Unclear or changing requirements
+@end
+
+## A project as a network
+Edmund's list says how long each part of the cabinet would take, and what had to be ready first.
+@table The plan for the cabinet
+Task | Days | Must wait for
+A: draw the plan | 3 | nothing
+B: cut the wood | 4 | A
+C: build the locks | 6 | A
+D: write the programs | 5 | A
+E: fit the locks | 2 | B, C
+F: test everything | 3 | D, E
+@end
+The question that every manager asks is simple: which of these tasks may be late without delaying the whole? In 1959 James Kelley and Morgan Walker presented a method to find out [6]. First go forwards. The earliest start of a task is the latest finish of everything before it. The last finish is the length of the project.
+@fig critical | The longest way through the network decides the date. The other tasks have some slack.
+Then go backwards. The latest start of a task is the last moment that delays nothing. The difference between the latest and the earliest start is the slack. Tasks with no slack form the critical path. It is the longest path through the network, and at the same time the shortest possible time for the project.
+```python
+tasks = {"A": (3, ""), "B": (4, "A"), "C": (6, "A"), "D": (5, "A"), "E": (2, "BC"), "F": (3, "DE")}
+
+early = {}
+for name, (days, before) in tasks.items():               # forwards
+    early[name] = max((early[b] + tasks[b][0] for b in before), default=0)
+end = max(early[n] + tasks[n][0] for n in tasks)
+
+late = {}
+for name in reversed(tasks):                             # backwards
+    after = [late[n] for n in tasks if name in tasks[n][1]]
+    late[name] = min(after, default=end) - tasks[name][0]
+
+print("The project takes", end, "days")
+for name in tasks:
+    print(name, "earliest", early[name], "latest", late[name], "slack", late[name] - early[name])
+```
+```output
+The project takes 14 days
+A earliest 0 latest 0 slack 0
+B earliest 3 latest 5 slack 2
+C earliest 3 latest 3 slack 0
+D earliest 3 latest 6 slack 3
+E earliest 9 latest 9 slack 0
+F earliest 11 latest 11 slack 0
+```
+The critical path is A, C, E, F. If the programs take two days longer, nothing happens. If the locks take one day longer, everything is one day late. Hurrying helps only on the critical path, and only until another path becomes the longest.
+@key
+Look for the longest path. That is where help is useful and where delay is dangerous.
+@end
+@case The fifth drawer
+The lock asks a question: "The locks were a day late, and the wood two days. When were we finished?" Tomas begins to add three days. Nell stops him. "The wood had two days of slack," she says. "Only the locks matter." She types 15, and hears the click.
+In the drawer is a diary. The last entry on its first page says, "Fifteen days. Iris wanted seven more to make the locks safe. I said that nobody would ever try to break into a wooden cabinet. She did it in four minutes."
+@end
+
+@words
+requirement | n. | something that is needed | 需求 | change a requirement
+maintain | v. | to keep in good condition | 維護 | maintain a system
+delay | v. | to make late | 延誤 | delay the project
+slack | n. | extra time that a task may use | 寬裕時間 | a task with no slack
+critical | adj. | of the greatest importance | 關鍵的 | the critical path
+stable | adj. | not changing | 穩定的 | stable requirements
+@end
+@quiz
+? What is the critical path?
+- The shortest path through the network
+- The most expensive tasks
++ The longest path, which decides the length of the project
+- The tasks that nobody likes
+= 要徑是最長路徑，也就是專案最短完工時間。
+? A task has an earliest start of day 4 and a latest start of day 7. What is its slack?
++ 3 days
+- 4 days
+- 7 days
+- 11 days
+= 寬裕時間＝最晚開始 − 最早開始＝7 − 4。
+? A task with five days of slack is three days late. What happens to the project?
+- It is three days late.
++ It is not delayed.
+- It is five days late.
+- It must be cancelled.
+= 延遲沒超過寬裕時間，不影響完工。
+? The needs of the customer are still unclear. Which way of working fits better?
+- Waterfall
+- No plan at all
+- Only testing
++ Agile
+= 需求不明或常變，適合短週期反覆調整的敏捷。
+@end
+@write Think of a meal with at least three dishes. Which steps are on the critical path?
+The rice takes forty minutes, the vegetables ten and the soup twenty-five. The rice decides when we eat, so it is on the critical path and must be started first. I could forget the vegetables for half an hour and nobody would notice. If I bought a faster rice cooker, the soup would become the new problem.
+@end
+
+# Keeping a Secret, Keeping a Promise
+> Distinguish symmetric and public-key encryption.
+> Explain what a hash and a digital signature do.
+> Name good rules for passwords.
+
+## Three different wishes
+Security has three classical aims. Confidentiality: only the right people can read something. Integrity: nobody has changed it without being noticed. Availability: it is there when it is needed. An attack on one of them need not touch the others.
+
+## One key or two
+In symmetric encryption, the same key locks and unlocks. It is fast, and good for large amounts of data. AES is the usual example. But how do two people who have never met agree on a key, if somebody is listening?
+In 1976 Whitfield Diffie and Martin Hellman published an answer that opened a new age [7]. In public-key encryption, everyone has a pair of keys. The public key may be printed in a newspaper. The private key is never shown to anyone. What is locked with one can be opened only with the other. RSA is the best-known example. Such methods are slow, so real systems combine the two. They use public keys to agree on a fresh symmetric key, and then use that key for the message.
+@fig twokeys | For a secret, use the public key of the receiver. For a signature, use the private key of the sender.
+@table Which key?
+Wish | Key that is used first | Who can do the second step?
+Send a secret to Iris | The public key of Iris | Only Iris, with her private key
+Prove that Edmund wrote it | The private key of Edmund | Everyone, with his public key
+@end
+
+## Fingerprints and signatures
+A cryptographic hash function turns any text into a short value of fixed length. The same text always gives the same value. A tiny change gives a completely different one, and nobody can go backwards from the value to the text. A hash is not encryption, because there is no key that brings the text back.
+```python
+import hashlib
+
+def fingerprint(text):
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+print(fingerprint("Half of the shop belongs to Iris."))
+print(fingerprint("Half of the shop belongs to Iris!"))
+print(fingerprint("Half of the shop belongs to Iris."))
+```
+```output
+2dd8da77944641a8
+fc01567394b3f717
+2dd8da77944641a8
+```
+A digital signature is made by applying the private key of the sender to the hash of the message. Whoever checks it learns two things: the message has not been changed, and it was signed with that key. The sender cannot easily say later, "It wasn't me."
+
+## People and passwords
+Most attackers do not break the mathematics. They ask politely. Phishing is a false message that brings you to a false page. Good habits help more than strange characters do. The current guidelines of the American standards institute NIST ask for at least fifteen characters if a password is the only protection, and advise against forcing people to change it regularly without a reason [8]. Use a different password for each service, and let a password manager remember them. Turn on a second factor, so that a stolen password is not enough.
+Services should never store passwords themselves. They should store a slow, salted hash. The salt is a random value that is different for each user, so two people with the same password do not have the same hash.
+@key
+Encryption hides, a hash reveals changes, and a signature shows who has promised.
+@end
+@case The sixth drawer
+The lock shows two short texts and a fingerprint. "One is the true agreement," it says. In the first text, Iris owns half of the shop. In the second one, she owns nothing. Nell lets the old machine calculate the fingerprint of each. Only the first one matches.
+In the drawer she finds the agreement on paper, with both signatures. So half of the building still belongs to Iris Quayle, or to her family. "Then I can't sell it to Brightwell alone," says Nell. "And I think he wanted me to discover that before I signed anything."
+@end
+
+@words
+encryption | n. | the changing of a message into a secret form | 加密 | strong encryption
+private | adj. | for one person only | 私人的、私密的 | a private key
+fixed | adj. | not changing | 固定的 | a fixed length
+signature | n. | a mark that shows who has agreed | 簽章、簽名 | a digital signature
+reveal | v. | to show something that was hidden | 揭露 | reveal a change
+regularly | adv. | again and again, after the same time | 定期地 | change it regularly
+@end
+@quiz
+? You want to send a secret message to Iris. Which key do you use?
+- Your own private key
+- Your own public key
++ Iris's public key
+- Iris's private key
+= 用收件人的公鑰加密，只有她的私鑰能解開。
+? What does a digital signature show?
++ Who signed the message, and that it has not been changed
+- That the message is secret
+- That the message is true
+- When the message will be deleted
+= 簽章確保身分與完整性，但不負責保密，也不保證內容是真的。
+? Why do real systems combine symmetric and public-key methods?
+- The law requires it.
+- Public keys are always lost.
+- Symmetric keys cannot be shared.
++ Public-key methods are slow for large amounts of data.
+= 非對稱式負責交換金鑰，對稱式負責加密大量資料。
+? What does a salt do?
+- It makes a password longer to type.
++ It gives equal passwords different hashes.
+- It encrypts the public key.
+- It removes viruses.
+= 每人隨機鹽值不同，相同密碼也不會有相同雜湊。
+@end
+@write A relative uses the same short password everywhere. Write three sentences of friendly advice.
+You don't need to remember twenty passwords, because a password manager can do it for you. Please begin with your email, since anyone who can read your email can change all the other passwords. Give it a long sentence that only you would think of, and turn on the code on your phone as well.
+@end
+
+# Somebody Else's Computer
+> Name the service models of cloud computing.
+> Compare virtual machines with containers.
+> Weigh the advantages and risks of the cloud.
+
+## Renting a kitchen
+The seventh drawer contains no puzzle at first, but an old electricity bill. In 1995 the machine used more electricity than the rest of the shop. Today a shop would hardly buy such a computer. It would rent one.
+Cloud computing means using computers over a network, when you need them, and paying for what you use. The definition by Peter Mell and Timothy Grance at NIST names five characteristics [9]: you serve yourself on demand, you reach it over the network, many customers share a pool of machines, the amount can grow and shrink quickly, and the use is measured.
+
+## How much do you want to cook yourself?
+The same document describes three service models. They differ in how much is left to the customer.
+@table Three service models
+Model | You receive | You still look after
+IaaS (infrastructure) | Virtual machines, storage, networks | Operating system, programs, data
+PaaS (platform) | A place where your program can run | Your program and your data
+SaaS (software) | A finished application | Your data and your users
+@end
+@fig cloudstack | From IaaS to SaaS, the provider takes over more and more of the work.
+A public cloud is open to everybody. A private cloud serves a single organisation. A hybrid cloud connects the two, for example because some data must stay in the house.
+
+## A computer inside a computer
+How can many customers share one machine without disturbing each other? Through virtualisation. A program called a hypervisor divides a real machine into several virtual ones. Each has its own operating system and believes that it is alone.
+A container is lighter. It packs a program together with everything that it needs, but uses the operating system of the host. It therefore starts in seconds and needs less space. The wall between containers is thinner than the wall between virtual machines, because they share the same kernel.
+@table Virtual machine or container?
+Question | Virtual machine | Container
+Own operating system? | Yes | No, it shares the kernel
+Start | Slower | Fast
+Separation | Stronger | Weaker
+Typical use | Different systems on one host | Many copies of a service
+@end
+
+## Is it cheaper?
+It depends on the shape of the demand. If you need ten machines on one day and one machine on all the others, renting is wonderful. If you need the same machine every hour for years, buying may cost less. Let us compare.
+```python
+def buy(years, machines):
+    return machines * (3000 + 600 * years)        # price, then electricity and care
+
+def rent(hours_per_year, years):
+    return round(0.25 * hours_per_year * years)
+
+print("Busy all the time, three years: buy", buy(3, 1), "rent", rent(24 * 365, 3))
+rush = 10 * 24 * 12 + 24 * 353                    # ten machines on 12 days, one on the others
+print("Short rushes, three years:      buy", buy(3, 10), "rent", rent(rush, 3))
+```
+```output
+Busy all the time, three years: buy 4800 rent 6570
+Short rushes, three years:      buy 48000 rent 8514
+```
+The prices are invented, and only the pattern matters. There are other questions as well. Who can read the data? In which country is it? What happens if the network fails, or if the provider raises the price and it is difficult to leave? This last problem is called lock-in.
+@key
+The cloud turns buying into renting. You give up some work and some control at the same time.
+@end
+@case The seventh drawer
+Under the bill there is an address on the web. The page asks for the names of both owners. Nell enters "Edmund Vance" and "Iris Quayle". A folder opens, stored on a rented machine far away and paid for ten years in advance.
+It contains hundreds of photographs of clocks, each with a note in two different handwritings. The last note was added three weeks ago. "Three weeks ago?" says Tomas. "But Edmund died in spring." "Yes," says Nell, already putting on her coat. "And there's a telephone number."
+@end
+
+@words
+rent | v. | to pay for using something | 租用 | rent a machine
+demand | n. | the amount that people need | 需求 | on demand
+measure | v. | to find the size or amount of something | 計量 | measure the use
+container | n. | a light package for a program | 容器 | start a container
+separate | v. | to keep apart | 隔開 | separate the customers
+provider | n. | a company that offers a service | 供應商 | a cloud provider
+@end
+@quiz
+? You use a finished email service in your browser. Which model is it?
+- IaaS
+- PaaS
++ SaaS
+- A hypervisor
+= 直接使用完整應用程式就是 SaaS。
+? What do containers on one host share?
++ The kernel of the operating system
+- Their passwords
+- Nothing at all
+- Their users
+= 容器共用主機核心，所以輕、啟動快，但隔離較弱。
+? In IaaS, who looks after the operating system of the virtual machine?
+- The provider
+- Nobody
+- The government
++ The customer
+= IaaS 只提供基礎設施，作業系統以上由客戶負責。
+? When is renting usually the better choice?
+- When the need never changes
++ When the need changes strongly
+- When there is no network
+- When the data must not leave the house
+= 用量起伏大時，隨用隨付最划算。
+@end
+@write A small theatre sells most of its tickets on two days a year. Should it buy or rent a server? Give reasons.
+I would recommend renting. On almost every day of the year a small machine is enough, but on two days thousands of people arrive at once. If the theatre bought enough machines for these two days, they would sleep for the rest of the year. It should ask where the data of the visitors is kept, and what it would cost to move to another provider.
+@end
+
+# Machines That Learn
+> Distinguish supervised from unsupervised learning.
+> Read a confusion matrix.
+> Recognise overfitting and other limits.
+
+## Rules or examples
+In an ordinary program, a person writes the rules. In machine learning, a person provides examples, and the program finds a pattern in them. This is useful if nobody can say the rules exactly. You can recognise your grandmother's handwriting. Could you write down how?
+In supervised learning, every example has the right answer beside it. If the answer is a class, such as "Edmund" or "Iris", the task is classification. If it is a number, such as a price, it is regression. In unsupervised learning there are no answers. The program looks for groups or for unusual cases. In reinforcement learning, a program tries things out and receives rewards.
+
+## A neuron made of numbers
+In 1958 the psychologist Frank Rosenblatt described the perceptron [10]. It multiplies each input by a weight, adds the results, and says "yes" if the sum is large enough. Learning means changing the weights after every mistake.
+@fig perceptron | A perceptron weighs its inputs, adds them up and decides.
+```python
+def learn(examples, rounds=20):
+    w1 = w2 = bias = 0
+    for _ in range(rounds):
+        for (x1, x2), wanted in examples:
+            answer = 1 if w1 * x1 + w2 * x2 + bias > 0 else 0
+            error = wanted - answer
+            w1, w2, bias = w1 + error * x1, w2 + error * x2, bias + error
+    return [1 if w1 * x1 + w2 * x2 + bias > 0 else 0 for (x1, x2), _ in examples]
+
+inputs = [(0, 0), (0, 1), (1, 0), (1, 1)]
+for name, answers in (("OR", [0, 1, 1, 1]), ("AND", [0, 0, 0, 1]), ("XOR", [0, 1, 1, 0])):
+    print(name, "wanted", answers, "learned", learn(list(zip(inputs, answers))))
+```
+```output
+OR wanted [0, 1, 1, 1] learned [0, 1, 1, 1]
+AND wanted [0, 0, 0, 1] learned [0, 0, 0, 1]
+XOR wanted [0, 1, 1, 0] learned [1, 1, 0, 0]
+```
+The result is a small lesson in modesty. The program learns OR and AND, but never XOR, because no single straight line can separate the two classes. Networks with several layers can do it. When a network has many layers, we speak of deep learning.
+
+## How good is it?
+Suppose that a program looks at a hundred notes and says which ones Iris wrote. In truth, she wrote forty.
+@table A confusion matrix
+In truth | The program says "Iris" | The program says "Edmund"
+Iris (40) | 30 | 10
+Edmund (60) | 5 | 55
+@end
+Accuracy is the share of right answers: (30 + 55) / 100, or 85%. Precision asks: when it says "Iris", how often is it right? 30 of 35, about 86%. Recall asks: of all the notes by Iris, how many did it find? 30 of 40, or 75%. The F1 score is a balance of the two: 2 × precision × recall / (precision + recall), here 0.8.
+Why not simply use accuracy? Imagine an illness that one person in a thousand has. A program that always says "healthy" is right in 99.9% of cases, and completely useless. Its recall is zero.
+
+## Learning too well
+A student who learns last year's answers by heart does very well on last year's examination. A program can do the same. If it is excellent on the examples that it has seen, and poor on new ones, it is overfitted. If it is poor on both, it is underfitted. For this reason, some examples are always kept back for testing.
+Modern language systems learn from enormous amounts of text and produce the next piece of text that fits. Their sentences sound confident even when they are wrong. A program also learns the prejudices in its examples. The person who uses the answer remains responsible for it.
+@key
+A program that learns is only as good as its examples, and only as honest as its test.
+@end
+@case The last drawer
+Iris Quayle is sixty-four, and lives two valleys away. She arrives on Sunday morning with a bag of tools. "We did quarrel," she says, "for about a week. After that we simply wrote to each other. He liked letters."
+The last lock wants handwriting. The machine has learned from hundreds of notes to tell the two owners apart. It asks for one line from each. Nell writes a line, and the lamp stays dark. She is neither of the two. Then Iris takes the pen, and Nell holds one of Edmund's old labels beside her words. The drawer opens.
+There is a brass plate in it: VANCE & QUAYLE, CLOCKS AND COMPUTERS. Below the names there is an empty space, just wide enough for a third one. At noon a man from Brightwell Homes telephones. "I'm sorry," says Nell. "We are not selling. We open tomorrow."
+@end
+
+@words
+pattern | n. | a regular arrangement that can be recognised | 模式、規律 | find a pattern
+classification | n. | the sorting of things into classes | 分類 | a classification task
+weight | n. | a number that says how much an input counts | 權重 | change the weights
+accuracy | n. | the share of right answers | 準確率 | high accuracy
+recall | n. | the share of the wanted cases that were found | 召回率 | low recall
+confident | adj. | sure of oneself | 有自信的 | sound confident
+@end
+@quiz
+? A shop groups its customers without knowing any groups in advance. What kind of learning is it?
+- Supervised
++ Unsupervised
+- Regression
+- Reinforcement
+= 沒有標準答案、自己找群組，是非監督式學習（分群）。
+? A test finds 8 of 10 ill people and wrongly alarms 2 healthy ones. What is its precision?
++ 80%
+- 20%
+- 100%
+- 60%
+= 精確率＝8 ÷ (8 + 2)＝80%；召回率也剛好是 8 ÷ 10。
+? A model is perfect on old examples and poor on new ones. What is this?
+- Underfitting
+- Good recall
+- Encryption
++ Overfitting
+= 訓練好、測試差，就是過度擬合。
+? Why can a single perceptron not learn XOR?
+- It has too many weights.
+- XOR has no right answers.
++ No single straight line separates the two classes.
+- The examples are secret.
+= XOR 線性不可分，要多層網路才做得到。
+@end
+@write Name a task in which recall matters more than precision, and explain why.
+At the airport, a machine looks for dangerous objects in bags. If it warns us about a harmless umbrella, somebody opens the bag and loses two minutes. If it misses a real danger, the result may be terrible. So it should find almost everything, even if many of its warnings turn out to be umbrellas.
+@end
+
+@refs
+[1] Goldberg, D. (1991). What every computer scientist should know about floating-point arithmetic. ACM Computing Surveys, 23(1), 5–48. | https://doi.org/10.1145/103162.103163
+[2] Python documentation. Floating-point arithmetic: Issues and limitations. | https://docs.python.org/3/tutorial/floatingpoint.html
+[3] Yergeau, F. (2003). UTF-8, a transformation format of ISO 10646 (RFC 3629). | https://www.rfc-editor.org/rfc/rfc3629
+[4] Shannon, C. E. (1938). A symbolic analysis of relay and switching circuits. Transactions of the American Institute of Electrical Engineers, 57, 713–723.
+[5] Beck, K., et al. (2001). Manifesto for Agile Software Development. | https://agilemanifesto.org/
+[6] Kelley, J. E., & Walker, M. R. (1959). Critical-path planning and scheduling. Proceedings of the Eastern Joint Computer Conference, from p. 160.
+[7] Diffie, W., & Hellman, M. (1976). New directions in cryptography. IEEE Transactions on Information Theory, 22(6), 644–654. | https://doi.org/10.1109/TIT.1976.1055638
+[8] National Institute of Standards and Technology. Digital Identity Guidelines: Authentication (SP 800-63B-4). | https://pages.nist.gov/800-63-4/sp800-63b.html
+[9] Mell, P., & Grance, T. (2011). The NIST definition of cloud computing (SP 800-145). | https://doi.org/10.6028/NIST.SP.800-145
+[10] Rosenblatt, F. (1958). The perceptron: A probabilistic model for information storage and organization in the brain. Psychological Review, 65(6), 386–408. | https://doi.org/10.1037/h0042519
+@end

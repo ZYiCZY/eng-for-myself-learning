@@ -1,0 +1,805 @@
+title: The Night Train Database
+subtitle: How to Store the Truth Once
+level: B2
+subject: 資料庫
+colour: #27476e
+intro: 虛構的科爾文夜行列車上，兩位乘客拿著同一個臥鋪的有效車票。跟著資料管理員伊內絲用鍵、ER 模型、SQL、正規化、索引和交易追下去，會發現背後其實有兩件事。
+
+# One Fact, One Place
+> Explain what a database system adds to ordinary files.
+> Describe the three levels of a database.
+> Distinguish logical from physical data independence.
+
+## Two tickets for berth 7
+The Corvane Night Express leaves at 22:15 and arrives, usually, at breakfast. On the third of November its conductor, Bram Oakes, opened the door of berth 7 in carriage C for Dr Amara Finch. Somebody was already asleep in it. Mr Colm Reeve sat up, found his glasses and showed a ticket. So did Dr Finch. Both tickets were genuine, and both said C7.
+Ines Halloran looks after the data of the railway. On the next morning she found a note on her desk: "Please explain." The train, its passengers and its staff are invented. The database methods with which Ines will answer the note are the ones that you would meet in an examination or at work.
+
+## The trouble with files
+Until last year the railway kept its records in separate files. The ticket office had a list of bookings, the kitchen had a list of breakfasts, and the accounts department had a list of payments. Each file contained the names and telephone numbers of the passengers, because each office needed them.
+Keeping the same fact in several places is called redundancy. It wastes space, but this is the smaller problem. The larger one is inconsistency. When Dr Finch changed her number, two files learned about it and one did not. After that, nobody could say which number was true.
+Files cause other difficulties too. Each program must know exactly how its file is arranged, so a new column can break a program that never uses it. Facts are isolated in different formats, and a simple question such as "Which passengers paid but did not eat?" needs a new program. And if two people write at once, one of them may silently destroy the work of the other.
+
+## A manager for the data
+A database is an organised collection of related data. A database management system, or DBMS, is the software that stands between that data and everybody who wants it. Programs no longer open files. They ask the DBMS, and it finds, checks, protects and shares the data.
+It also keeps data about the data: the names of the tables, the type of every column, the rules, and who may see what. This is metadata, and the place where it lives is called the data dictionary or system catalogue.
+@table Four kinds of command
+Kind | Purpose | Example
+Definition (DDL) | Describe the structure | CREATE TABLE
+Manipulation (DML) | Read and change rows | SELECT, INSERT, UPDATE
+Control (DCL) | Give and remove permission | GRANT, REVOKE
+Transaction control (TCL) | Complete or cancel a group of changes | COMMIT, ROLLBACK
+@end
+
+## Three levels
+Most systems separate three views of the same data. At the external level, each group of users sees only its own part: the kitchen sees berths and breakfasts, and no payments. At the conceptual level there is one description of everything that the railway records and how it is connected. At the internal level are the files, pages and indexes on the disk.
+@fig levels3 | Three levels. A change on one level need not disturb the level above it.
+The point of the separation is independence. Suppose that Ines moves the data to a faster disk, or adds an index. Only the internal level changes, and the tables look the same. This is physical data independence. Suppose instead that she adds a new column for wheelchair access to the conceptual level. The view of the kitchen does not change, and its programs continue to work. This is logical data independence, and it is harder to achieve, because programs depend more closely on the meaning of data than on its place.
+The wish for such independence is an old one. In 1970 Edgar Codd, a researcher at IBM, opened a famous paper by saying that users of large data banks must be protected from having to know how the data is organised in the machine [1]. His answer was the relational model, in which everything is a table. It is still the most common answer today. If you want a second explanation of any topic in this book, a free textbook by Adrienne Watt and Nelson Eng covers the same ground more slowly [2].
+@key
+Store each fact once, describe it once, and let everybody ask the same manager for it.
+@end
+@case A note from the kitchen
+Before she looks at the tickets, Ines asks each office for its version of the night. The ticket office reports two bookings for C7. The kitchen reports that in October it delivered eleven breakfasts to people who, according to the ticket office, had never been on the train.
+"Your list is wrong," she says to the cook. "My list," says the cook, "is the only one that gets eaten." Ines writes down two questions instead of one: why was C7 sold twice, and who ate those eleven breakfasts?
+@end
+
+@words
+redundancy | n. | the keeping of the same data in more than one place | 冗餘、重複儲存 | reduce redundancy
+inconsistency | n. | a state in which two statements cannot both be true | 不一致 | cause inconsistency
+metadata | n. | data that describes other data | 詮釋資料 | store metadata
+schema | n. | the description of the structure of a database | 綱要、結構描述 | the conceptual schema
+independence | n. | freedom from the influence of something else | 獨立性 | data independence
+genuine | adj. | real, not false | 真正的 | a genuine ticket
+@end
+@quiz
+? Where does a DBMS keep the descriptions of tables and columns?
+- In the programs of the users
++ In the data dictionary
+- In a backup file
+- In the first row of each table
+= DDL 處理後產生的詮釋資料存在資料字典（系統型錄）。
+? An index is added, and no table or program has to change. What is this called?
+- Logical data independence
+- Redundancy
++ Physical data independence
+- Data isolation
+= 只動到內部層，概念層與外部層不受影響，就是實體資料獨立性。
+? What is the most serious result of redundancy?
++ Copies of the same fact may disagree.
+- The disk becomes slower.
+- Tables get longer names.
+- Users forget their passwords.
+= 重複儲存最大的問題不是空間，而是更新不完整造成的不一致。
+? Which level describes what the kitchen is allowed to see?
+- The internal level
+- The conceptual level
+- The physical level
++ The external level
+= 外部層是給特定使用者看的視圖。
+@end
+@write Think of one fact about you that is stored in several places (an address, for example). What could go wrong when it changes?
+My old address is still stored by my bank, my dentist and a shoe shop. When I moved, I told the bank and forgot the others. For a year the dentist sent my reminders to a stranger, who now probably has excellent teeth. If all of them asked one trusted place for my address, one change would have been enough.
+@end
+
+# The Name of a Row
+> Distinguish super, candidate, primary and foreign keys.
+> Explain entity integrity and referential integrity.
+> Read the meaning of NULL correctly.
+
+## Tables with rules
+In the relational model a table is called a relation, a row is a tuple, and a column is an attribute. The set of values that an attribute may take is its domain. The words matter less than three rules. Every cell holds a single value. The order of the rows means nothing. And no two rows may be completely alike, because then nobody could say which was which.
+
+## Finding exactly one
+How do we point to exactly one row? Names are not enough. The railway has carried two people called Colm Reeve. A set of columns whose values never repeat is called a superkey. Passenger number and name together form a superkey, and so does the passenger number alone.
+A superkey may contain more than it needs. If nothing can be removed from it without losing uniqueness, it is a candidate key. A table can have several of them: a passenger number, a passport number, an email address. The designer chooses one as the primary key, and the others remain alternate keys.
+@fig keysnest | Every primary key is a candidate key, and every candidate key is a superkey.
+Sometimes a single column is not enough. One berth is sold on many nights, and on one night many berths are sold. Only the train date and the berth together identify a booking. A key of several columns is a composite key.
+
+## Links between tables
+A booking must say who will travel. It does not repeat the name and the telephone number. It stores the passenger number, which is the primary key of another table. In the booking table, this column is a foreign key.
+Two rules protect all this. Entity integrity says that no part of a primary key may be NULL, since a thing without a name cannot be found. Referential integrity says that a foreign key must match an existing row in the other table, or else be NULL where the design permits it. Let us watch a database refuse a row that breaks each rule.
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys = ON")          # SQLite checks foreign keys only when asked
+db.executescript("""
+CREATE TABLE passenger (pid INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE booking (
+  night TEXT NOT NULL, berth TEXT NOT NULL,
+  pid INTEGER NOT NULL REFERENCES passenger(pid),
+  PRIMARY KEY (night, berth));
+INSERT INTO passenger VALUES (1, 'Amara Finch'), (2, 'Colm Reeve');
+INSERT INTO booking VALUES ('3 Nov', 'C7', 1);
+""")
+for row in [("3 Nov", "C7", 2), ("3 Nov", "C8", 99), ("4 Nov", "C7", 2)]:
+    try:
+        db.execute("INSERT INTO booking VALUES (?, ?, ?)", row)
+        print(row, "accepted")
+    except sqlite3.IntegrityError as problem:
+        print(row, "refused:", problem)
+```
+```output
+('3 Nov', 'C7', 2) refused: UNIQUE constraint failed: booking.night, booking.berth
+('3 Nov', 'C8', 99) refused: FOREIGN KEY constraint failed
+('4 Nov', 'C7', 2) accepted
+```
+What should happen to the bookings when a passenger is deleted? The designer must decide. The database can refuse the deletion, it can delete the bookings as well (CASCADE), or it can set the foreign key to NULL.
+
+## The value that is not a value
+NULL means "unknown" or "does not apply". It is not zero, and it is not an empty text. This has a surprising consequence. If we ask whether an unknown telephone number equals another unknown number, the honest answer is neither true nor false. It is unknown. For this reason a comparison such as phone = NULL never finds anything, and SQL offers IS NULL instead.
+@table Counting with NULL (three rows, one phone missing)
+Expression | Result | Why
+COUNT(*) | 3 | Counts rows
+COUNT(phone) | 2 | Ignores NULL
+WHERE phone = NULL | no rows | The comparison is unknown
+WHERE phone IS NULL | 1 row | This asks the right question
+@end
+@key
+A primary key names a row. A foreign key repeats that name somewhere else, and must never name something that does not exist.
+@end
+@case The rule that was missing
+Ines opens the definition of the real booking table. Its primary key is a booking number that counts upwards: 1, 2, 3. There is no rule about nights and berths at all. For the database, booking 5120 and booking 5121 are two different rows, and it is not troubled by the fact that they put two people into one bed.
+Then she notices something else. The breakfast table has a column for the booking number, but nobody declared it as a foreign key. "So a breakfast can belong to a booking that doesn't exist," she says aloud. Eleven of them do.
+@end
+
+@words
+attribute | n. | a column; a property of a thing | 屬性 | a key attribute
+unique | adj. | being the only one of its kind | 唯一的 | a unique value
+composite | adj. | made of several parts | 複合的 | a composite key
+constraint | n. | a rule that data must follow | 限制條件 | break a constraint
+integrity | n. | the state of being complete and correct | 完整性 | referential integrity
+permit | v. | to allow | 允許 | permit an empty value
+@end
+@quiz
+? What makes a superkey a candidate key?
+- It is a number.
+- It has at least two columns.
+- It was chosen by the designer.
++ No column can be removed without losing uniqueness.
+= 候選鍵是「最小」的超鍵；由設計者選中的那個才叫主鍵。
+? A booking refers to passenger 99, who does not exist. Which rule is broken?
++ Referential integrity
+- Entity integrity
+- The domain rule
+- Logical independence
+= 外鍵必須對應到存在的主鍵值，否則違反參考完整性。
+? A table has five rows, and in two of them "email" is NULL. What does COUNT(email) return?
+- 5
+- 2
++ 3
+- NULL
+= COUNT(欄位) 不計算 NULL，COUNT(*) 才會數全部列。
+? Which primary key would have prevented two bookings for one bed on the same night?
+- The booking number
++ Night and berth together
+- The name of the passenger
+- The price
+= (night, berth) 當複合鍵（或設 UNIQUE）就不可能重複賣出。
+@end
+@write Choose a table from daily life, such as a list of borrowed books. Name a possible primary key and explain why the obvious choice may fail.
+For a list of borrowed books, the title looks like a natural key. It fails as soon as the library owns two copies of the same novel. The number on the back of the book identifies one copy, but the same copy is borrowed many times. So I would use the copy number together with the date of borrowing.
+@end
+
+# Drawing the World
+> Read entities, relationships and cardinality in a diagram.
+> Recognise a weak entity.
+> Turn a diagram into tables.
+
+## Before the tables
+Ines could repair the tables at once. Instead she takes a large sheet of paper. A missing rule usually means that somebody never thought about the world that the tables describe.
+The entity-relationship model, proposed by Peter Chen in 1976, is a way to draw this thinking [3]. An entity is a thing that we want to remember: a passenger, a berth, a train. An attribute is a property of it. A relationship connects entities: a passenger books a berth.
+
+## How many?
+The most important question about a relationship is how many. One conductor is responsible for one carriage, and each carriage has one conductor: this is one to one. One carriage contains many berths, but each berth belongs to one carriage: one to many. One passenger can book many departures, and each departure carries many passengers: many to many.
+@fig ermap | An entity-relationship diagram of the night train. The numbers show how many can take part.
+A second question is whether taking part is necessary. Every berth must belong to a carriage, so its participation is total. A passenger may be in our records without a booking for next month, so that participation is partial.
+
+## Things that cannot stand alone
+"Berth 7" means nothing until we know the carriage. There is a berth 7 in A, in B and in C. An entity that has no complete key of its own is a weak entity. It borrows the key of its owner and adds its own partial key: carriage C, number 7.
+
+## From diagram to tables
+Once the drawing is right, the tables almost write themselves. The rules are few, and examiners love them.
+@table From a diagram to tables
+In the diagram | In the tables
+Strong entity | One table; its key becomes the primary key
+Weak entity | One table; key = key of the owner + partial key
+One to one | Put the key of one side into the other, preferably the side with total participation
+One to many | Put the key of the "one" side into the "many" side
+Many to many | A new table with the keys of both sides
+Attribute with several values | A new table with the key of the entity and the value
+@end
+Why is a new table needed for many to many? Try to do without it. If the passenger row held a departure, it could hold only one. If the departure row held a passenger, it too could hold only one. The connection is a fact of its own, and it deserves a place of its own. It can even have attributes, such as the price that was paid for that berth on that night.
+A diagram may also show special kinds of one entity. Staff may be conductors, cooks or ticket agents. If one person can be only one of these, the kinds are disjoint. If a cook sometimes sells tickets, they overlap.
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE carriage (letter TEXT PRIMARY KEY, conductor TEXT);
+CREATE TABLE berth (                              -- weak entity
+  letter TEXT REFERENCES carriage, number INTEGER,
+  PRIMARY KEY (letter, number));
+CREATE TABLE passenger (pid INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE booking (                            -- the connection is a table
+  night TEXT, letter TEXT, number INTEGER, pid INTEGER REFERENCES passenger, price REAL,
+  PRIMARY KEY (night, letter, number),
+  FOREIGN KEY (letter, number) REFERENCES berth);
+""")
+for (name,) in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'"):
+    keys = [column[1] for column in db.execute(f"PRAGMA table_info({name})") if column[5]]
+    print(f"{name}: key = {', '.join(keys)}")
+```
+```output
+carriage: key = letter
+berth: key = letter, number
+passenger: key = pid
+booking: key = night, letter, number
+```
+@key
+Ask "how many?" and "is it necessary?" for every line in the diagram. The answers decide where the keys go.
+@end
+@case A line nobody drew
+On the paper, Ines draws a line from "breakfast" to "booking" and stops. How many bookings can a breakfast have? One. Can it have none? No: nobody eats on the train without a ticket. She writes "total" beside the line.
+"In real life it is true," she says to Bram. "In our tables it isn't. So either the drawing is wrong, or somebody has made it wrong since." Bram thinks about this. "Those berths weren't empty, you know," he says. "In October. I made the beds."
+@end
+
+@words
+entity | n. | a thing that exists separately and can be described | 實體 | a weak entity
+relationship | n. | a connection between things | 關係 | a many-to-many relationship
+participation | n. | the act of taking part | 參與 | total participation
+responsible | adj. | having the duty of looking after something | 負責的 | responsible for a carriage
+overlap | v. | to share some of the same area or members | 重疊 | groups that overlap
+deserve | v. | to be good or important enough for something | 值得 | deserve attention
+@end
+@quiz
+? One author writes many books, and a book can have several authors. How is this stored?
+- An author column in the book table
+- A book column in the author table
++ A third table with the keys of both
+- One table with everything
+= 多對多一定要獨立出一張關聯表，放兩邊的主鍵。
+? What is a weak entity?
++ An entity that needs the key of another entity to be identified
+- An entity with few attributes
+- An entity that is rarely used
+- An entity without relationships
+= 弱實體沒有自己的完整鍵，要借用擁有者的鍵。
+? In a one-to-many relationship, where does the foreign key go?
+- Into both tables
+- Into a new table only
+- Into the table on the "one" side
++ Into the table on the "many" side
+= 把「一」方的主鍵放進「多」方當外鍵。
+? A person may have several telephone numbers. What is the best design?
+- One column that contains all the numbers
++ A new table with the person's key and one number per row
+- Three columns called phone1, phone2 and phone3
+- A copy of the person for each number
+= 多值屬性要獨立成新表，一列一個值。
+@end
+@write Describe a school with students, courses and teachers. State the cardinality of two relationships and say where the keys would go.
+A student takes many courses, and a course has many students, so I need a third table that holds the student number, the course code and perhaps the mark. In our school a course has exactly one teacher, while a teacher can give several courses. The key of the teacher therefore goes into the course table. If two teachers ever shared a course, this design would have to change.
+@end
+
+# Asking Good Questions
+> Read and write queries with joins and groups.
+> Distinguish WHERE from HAVING.
+> Use an outer join to find what is missing.
+
+## Say what, not how
+SQL is a language of questions. You describe the result that you want, and the database decides how to find it. Under the surface lies relational algebra, a small set of operations that take tables and return tables.
+@table SQL and relational algebra
+Operation | Symbol | In SQL
+Selection: choose rows | σ | WHERE
+Projection: choose columns | π | SELECT (with DISTINCT)
+Join: connect matching rows | ⋈ | JOIN … ON
+Union, difference | ∪, − | UNION, EXCEPT
+@end
+Be careful with one word. The SELECT of SQL chooses columns, which the algebra calls projection. The selection of the algebra is what SQL calls WHERE. Many students have lost a point here.
+
+## The order of thought
+A query is written in one order and understood in another. First the database takes the tables in FROM and joins them. Then WHERE removes rows. GROUP BY collects the remaining rows into groups, and HAVING removes whole groups. Only then does SELECT compute the columns, and at the end ORDER BY sorts them. This explains why WHERE cannot contain a sum: when WHERE is applied, there are no groups yet.
+
+## Joins
+An inner join returns only the pairs that match. If a breakfast has no booking, it vanishes from the answer without a warning. A left outer join keeps every row of the left table. Where there is no partner, it writes NULL. So if you are looking for something that is missing, an outer join followed by IS NULL is the right instrument.
+@fig joins | An inner join keeps the matches. A left join also keeps the rows that have none.
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE booking (bid INTEGER, night TEXT, berth TEXT, agent TEXT, price INTEGER);
+CREATE TABLE breakfast (bid INTEGER, night TEXT, berth TEXT);
+INSERT INTO booking VALUES
+ (4801,'7 Oct','A2','Strand',90),(4802,'7 Oct','B5','Moss',90),(4810,'14 Oct','A4','Moss',80),
+ (4811,'14 Oct','C1','Strand',120),(4823,'21 Oct','B2','Moss',90);
+INSERT INTO breakfast VALUES
+ (4801,'7 Oct','A2'),(4802,'7 Oct','B5'),(4803,'7 Oct','C7'),(4810,'14 Oct','A4'),
+ (4811,'14 Oct','C1'),(4812,'14 Oct','C7'),(4823,'21 Oct','B2'),(4824,'21 Oct','C7');
+""")
+def show(title, sql):
+    print(title)
+    for row in db.execute(sql):
+        print("  ", row)
+
+show("Income of agents who sold more than two berths:", """
+  SELECT agent, COUNT(*), SUM(price) FROM booking
+  GROUP BY agent HAVING COUNT(*) > 2""")
+show("Breakfasts without a booking:", """
+  SELECT f.bid, f.night, f.berth
+  FROM breakfast AS f LEFT JOIN booking AS b ON b.bid = f.bid
+  WHERE b.bid IS NULL ORDER BY f.bid""")
+```
+```output
+Income of agents who sold more than two berths:
+   ('Moss', 3, 260)
+Breakfasts without a booking:
+   (4803, '7 Oct', 'C7')
+   (4812, '14 Oct', 'C7')
+   (4824, '21 Oct', 'C7')
+```
+
+## Questions inside questions
+A query can contain another. "Which passengers paid more than the average?" needs the average first, and then the comparison. Such an inner query is a subquery. If it uses a value from the outer row, it is called correlated, and it must be answered, at least in principle, once for every row.
+A view is a query with a name. The kitchen uses a view that shows tonight's breakfasts. It looks like a table, but normally stores nothing. Each time it is opened, the question is asked again, so the answer is never old.
+@key
+WHERE filters rows, HAVING filters groups, and an outer join shows you what an inner join hides.
+@end
+@case Always the same bed
+Ines runs her query on the real data for October. Eleven rows come back. The nights are different. The berth is not. Every breakfast without a booking was delivered to C7.
+She looks at the booking numbers: 4803, 4812, 4824. In the booking table the numbers jump from 4802 to 4810. The missing ones are not the result of a mistake in counting. Those bookings once existed. "Somebody slept in C7," she says, "paid for it, ate breakfast, and was then removed."
+@end
+
+@words
+query | n. | a question put to a database | 查詢 | run a query
+retrieve | v. | to find and bring back | 取回 | retrieve all rows
+vanish | v. | to disappear suddenly | 消失 | vanish without a trace
+aggregate | adj. | formed by putting many values together | 彙總的 | an aggregate function
+partner | n. | the other member of a pair | 配對的對象 | a row without a partner
+principle | n. | a basic idea or rule | 原則 | in principle
+@end
+@quiz
+? Which clause removes groups after an aggregate has been computed?
+- WHERE
++ HAVING
+- ORDER BY
+- DISTINCT
+= WHERE 在分組前過濾列，HAVING 在分組後過濾群組。
+? What does projection in relational algebra correspond to?
+- The WHERE clause
+- The JOIN clause
+- The ORDER BY clause
++ The list of columns in SELECT DISTINCT
+= 投影選欄位；代數的「選擇 σ」對應的是 WHERE。
+? Which query finds customers who never ordered anything?
++ Customers LEFT JOIN orders, WHERE the order is NULL
+- Customers INNER JOIN orders
+- Orders LEFT JOIN customers, WHERE the customer is NULL
+- Customers with HAVING COUNT(*) > 0
+= 左外部連接保留全部客戶，沒有訂單的那側會是 NULL。
+? Table A has 3 rows and table B has 4. How many rows are in their cross product?
+- 7
+- 4
++ 12
+- 3
+= 笛卡兒積是列數相乘：3 × 4 = 12。
+@end
+@write In plain English, describe a question about your own life that would need an outer join.
+I would like to know which of my friends I have not met this year. A normal join between friends and meetings would show only the people I did meet, and the others would silently disappear. An outer join keeps every friend and leaves an empty space beside those without a meeting. The empty spaces are the people I ought to call.
+@end
+
+# Every Fact Once
+> Recognise update, insertion and deletion anomalies.
+> Use functional dependencies to find a key.
+> Bring a table to third normal form and BCNF.
+
+## A table that knows too much
+In an old sheet from the accounts department, Ines finds one large table. Each row contains the night, the berth, the passenger number, the name of the passenger, the carriage type and the price of that type.
+It is convenient to read, and dangerous to change. If the price of a first-class berth rises, hundreds of rows must change, and one forgotten row makes the table contradict itself: an update anomaly. A new type of carriage cannot be recorded until somebody books it: an insertion anomaly. And if the only booking for a type is deleted, its price is forgotten as well: a deletion anomaly.
+
+## What decides what
+To cure this, we ask which facts decide which others. If two rows with the same passenger number always have the same name, then the number determines the name. We write pid → name, and call it a functional dependency. It is a statement about the world and not about today's rows. You cannot prove it by looking at a table, although one row can disprove it.
+From a set of dependencies we can compute everything that a group of columns determines. This is called its closure. Start with the columns themselves. Whenever you have the whole left side of a dependency, add its right side. Stop when nothing changes. If the closure contains every column, you have found a superkey.
+```python
+rules = [({"pid"}, {"name"}),
+         ({"berth"}, {"type"}),
+         ({"type"}, {"price"}),
+         ({"night", "berth"}, {"pid"})]
+columns = {"night", "berth", "pid", "name", "type", "price"}
+
+def closure(start):
+    known = set(start)
+    changed = True
+    while changed:
+        changed = False
+        for left, right in rules:
+            if left <= known and not right <= known:
+                known |= right
+                changed = True
+    return known
+
+for start in (["pid"], ["berth"], ["night", "berth"]):
+    result = closure(start)
+    print(", ".join(start), "->", ", ".join(sorted(result)), "| key" if result == columns else "")
+```
+```output
+pid -> name, pid 
+berth -> berth, price, type 
+night, berth -> berth, name, night, pid, price, type | key
+```
+
+## The normal forms
+Each normal form forbids one kind of trouble.
+@table Normal forms, one step at a time
+Form | Condition | It removes
+1NF | Every cell holds a single value | Lists and repeating groups
+2NF | 1NF, and no non-key column depends on only a part of a candidate key | Partial dependency
+3NF | 2NF, and no non-key column depends on a candidate key through another non-key column | Transitive dependency
+BCNF | The left side of every non-trivial dependency is a superkey | The rest, where keys overlap
+@end
+In our table the key is night and berth together. The type of the berth depends on the berth alone, which is only a part of the key, so the table is not in second normal form. The price depends on the type, and the type depends on the berth: a transitive dependency. The name depends on the passenger number, which is another one.
+@fig normalsplit | One wide table becomes four. Every arrow now starts at a key.
+We divide the table until every fact stands beside its own key: booking (night, berth, pid), passenger (pid, name), berth (berth, type) and type (type, price). To see the old sheet again, we join them.
+
+## Is a split safe?
+A division must be lossless: the join must return exactly the original rows, no more and no fewer. For a division into two tables this is guaranteed if the columns they share are a key of at least one of them. A division should also preserve dependencies, so that each rule can be checked within a single table. It is always possible to reach 3NF with both qualities. BCNF is stricter and is always reachable without loss, but sometimes a dependency can no longer be checked in one table.
+Normalisation is not a religion. A report that is read a million times and written once a night may keep a copy on purpose. This is called denormalisation. The important word is "on purpose".
+@key
+Every non-key fact should depend on the key, the whole key, and nothing but the key.
+@end
+@case The name on the refund
+Ines compares the old sheet with the new tables. In the old one, each refund carried the name of the ticket agent. It was redundant, and somebody rightly removed it. But nobody gave the fact a new home. Since the spring, the system has recorded that a booking was refunded, and not who had done it.
+"Normalising means moving a fact," she says to her manager, Mrs Vale. "This one was thrown away." Mrs Vale asks who had suggested the change. It was Julian Strand, the senior agent. He had been very helpful.
+@end
+
+@words
+anomaly | n. | something that is not as it should be | 異常 | an update anomaly
+determine | v. | to decide; to fix exactly | 決定 | determine the price
+dependency | n. | a state in which one thing is decided by another | 相依性 | a functional dependency
+transitive | adj. | passing through something in the middle | 遞移的 | a transitive dependency
+contradict | v. | to say the opposite of something | 與……矛盾 | contradict itself
+preserve | v. | to keep safe | 保留 | preserve a dependency
+@end
+@quiz
+? The key is (student, course), and course → course name. Which normal form is violated first?
+- 1NF
++ 2NF
+- 3NF
+- BCNF only
+= 非鍵屬性只相依於主鍵的一部分，是部分相依，違反 2NF。
+? R(A, B, C, D) has A → B, B → C and C → D. What is the closure of {B}?
+- {B}
+- {A, B, C, D}
+- {B, C}
++ {B, C, D}
+= B→C、C→D，但沒有東西能推回 A。
+? What does BCNF demand?
++ Every determinant is a superkey.
+- Every table has two columns.
+- No table has a foreign key.
+- Every column is a number.
+= BCNF：每個（非顯然）決定因子都必須是超鍵。
+? When is a split into two tables certainly lossless?
+- When the tables have no common column
+- When both tables have the same number of rows
++ When the common columns are a key of at least one table
+- When no value is NULL
+= 共同欄位必須是其中一張表的鍵，合併回來才不會多出假的列。
+@end
+@write Find a partial or transitive dependency in this table: order number, product number, product name, customer number, customer city, quantity. Say how you would divide it.
+The key is the order number together with the product number, because one order can contain several products. The product name depends on the product number alone, which is a partial dependency. The customer depends on the order alone, and the city depends on the customer. I would make four tables: orders with the customer, order lines with the quantity, products with names, and customers with cities.
+@end
+
+# The Short Way
+> Explain why an index makes reading faster and writing slower.
+> Describe the shape of a B+ tree.
+> Read a simple query plan.
+
+## The price of looking at everything
+The booking table of the railway has two million rows. If Ines asks for one booking and there is no help, the database must read the whole table. This is a full scan. It is not stupid. If you need most of the rows, it is even the best method. But for a single row it is like reading a dictionary from the first page.
+An index is a separate, sorted structure that contains the values of one or more columns and the places of their rows. The rows are stored on a disk in blocks, usually of several kilobytes, and the time of a query depends mainly on how many blocks must be read.
+
+## A tree that is almost flat
+Most indexes are B+ trees, descendants of the B-tree that Rudolf Bayer and Edward McCreight published in 1972 [4]. Every node fills a block and holds hundreds of keys, so the tree is very broad and very low. The inner nodes only show the way. All the entries stand in the leaves, and each leaf is linked to the next.
+@fig bplustree | In a B+ tree, the upper nodes show the way, and all entries are in the linked leaves.
+Suppose that a node can point to 200 children. One level reaches 200 blocks, two levels 40,000 and three levels eight million. So three or four steps are enough for almost any table. And because the leaves are linked, a question about a range, such as "all nights in October", finds the first leaf and then simply walks to the right. A hash index can do the first of these things and not the second.
+
+## Clustered or not
+In a clustered index, the rows themselves are stored in the order of the index. There can be only one, because the rows can lie in only one order. All the others are secondary indexes. They give the place of each row, and if the rows are scattered, every row may cost another block.
+@table When does an index help?
+Situation | Index useful?
+Finding a few rows in a large table | Yes
+A column used to join tables | Usually
+A query that returns most of the table | No, a scan is cheaper
+A column with only two different values, evenly spread | Rarely
+A table that is written constantly and seldom read | Each index makes every write slower
+@end
+
+## Ask the planner
+You do not tell the database to use an index. A part of it, the optimiser, compares several plans with the help of statistics and chooses the one that it believes to be cheapest. You may ask to see its plan. The documentation of SQLite explains such plans with pictures [5].
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE booking (bid INTEGER PRIMARY KEY, night INTEGER, berth TEXT)")
+db.executemany("INSERT INTO booking (night, berth) VALUES (?, ?)",
+               [(night, f"{c}{n}") for night in range(300) for c in "ABC" for n in range(1, 11)])
+
+def plan(sql):
+    return db.execute("EXPLAIN QUERY PLAN " + sql).fetchone()[3].split()[0]
+
+question = "SELECT * FROM booking WHERE night = 120 AND berth = 'C7'"
+print("Without an index:", plan(question))
+db.execute("CREATE INDEX by_night ON booking (night, berth)")
+print("With an index:   ", plan(question))
+print("Berth only:      ", plan("SELECT * FROM booking WHERE berth = 'C7'"))
+```
+```output
+Without an index: SCAN
+With an index:    SEARCH
+Berth only:       SCAN
+```
+The last line surprises many people. An index on night and berth is sorted by night first. Without the night, it is as useful as a telephone book for somebody who knows only the first name.
+@key
+An index buys fast reading with slower writing. Its order decides which questions it can answer.
+@end
+@case A slow question
+Ines wants the complete history of C7. The query takes eleven seconds. She adds an index on the berth, and it takes less than a hundredth of a second. Now she can ask a whole series of small questions, one after another, without losing her thoughts.
+On ordinary nights, C7 is sold a week in advance. On the nights of the lost breakfasts it was sold within two hours of departure, always for cash, always at the counter in the station hall. On the third of November it was sold twice within the same second.
+@end
+
+@words
+index | n. | an ordered structure for finding rows quickly | 索引 | create an index
+scan | n. | the act of reading through everything | 掃描 | a full table scan
+leaf | n. | a node at the bottom of a tree | 葉節點 | the linked leaves
+optimiser | n. | the part that chooses the cheapest plan | 查詢最佳化器 | the query optimiser
+seldom | adv. | not often | 很少 | seldom used
+in advance | adv. | before a particular time | 事先 | book in advance
+@end
+@quiz
+? Why are the leaves of a B+ tree linked?
++ To make range queries fast
+- To save space
+- To keep the tree unbalanced
+- To store passwords
+= 找到起點後沿著葉節點往右走，就能取出一段範圍。
+? There is an index on (city, name). Which condition can use it well?
+- name = 'Lin'
++ city = 'Tainan' AND name = 'Lin'
+- name LIKE 'L%'
+- age = 20
+= 複合索引先按最左欄位排序，少了 city 就用不上。
+? How many clustered indexes can a table have?
+- One for each column
+- Two
+- As many as you like
++ One
+= 資料列只能照一種順序實際存放。
+? What is the cost of having many indexes?
+- Queries become wrong.
+- Tables lose their keys.
++ Every insertion and update must also change the indexes.
+- NULL is no longer allowed.
+= 索引加快讀取，但每次寫入都要一起維護。
+@end
+@write A friend has added an index to every column "to make everything fast". Write a polite answer.
+I understand the idea, but an index is not free. Each time you insert a row, the database now has to change nine structures instead of one, so your writing becomes slower. Several of the columns contain only "yes" or "no", and an index will hardly ever be used for them. I would look at your slowest questions first, and keep only the indexes that they need.
+@end
+
+# All or Nothing
+> Explain the four ACID properties.
+> Show how two correct programs can produce a wrong result.
+> Describe two-phase locking, isolation levels and deadlock.
+
+## A promise with four parts
+Selling a berth takes several steps: check that it is free, write the booking, record the payment. If the power fails after the second step, the passenger has a bed for nothing. A transaction is a group of steps that the database treats as one.
+Theo Härder and Andreas Reuter gave the properties of a transaction a name that every student still learns: ACID [6].
+@table The ACID properties
+Property | Promise | On the train
+Atomicity | All steps happen, or none | No booking without a payment
+Consistency | Rules that were true before are true afterwards | One berth, one passenger
+Isolation | Transactions do not disturb one another | As if clerks worked one by one
+Durability | What has been committed survives a crash | The ticket is still valid tomorrow
+@end
+COMMIT makes the changes permanent. ROLLBACK removes them as if nothing had happened.
+
+## Two correct clerks
+The mystery of the third of November can now be explained. Two clerks, at two counters, were asked for a berth. Each program did the correct thing: it looked, and then it wrote. The trouble lay in the time between looking and writing.
+@fig lostupdate | Both clerks look before either of them writes. Each is right, and together they are wrong.
+```python
+def sell(schedule):
+    berth, tickets, seen = "free", [], {}
+    for clerk, step in schedule:
+        if step == "look":
+            seen[clerk] = berth
+        elif seen[clerk] == "free":
+            berth = "sold"
+            tickets.append(clerk)
+    return tickets
+
+one_by_one = [("Moss", "look"), ("Moss", "write"), ("Hale", "look"), ("Hale", "write")]
+mixed      = [("Moss", "look"), ("Hale", "look"), ("Moss", "write"), ("Hale", "write")]
+print("One after the other:", sell(one_by_one))
+print("Mixed:              ", sell(mixed))
+```
+```output
+One after the other: ['Moss']
+Mixed:               ['Moss', 'Hale']
+```
+A schedule is an order in which the steps of several transactions are carried out. It is serial if one transaction finishes before the next begins. It is serialisable if its result is the same as that of some serial schedule. The mixed schedule above is not, since no order of the two clerks, one after the other, would have sold two tickets. To test for conflict serialisability, draw an arrow from one transaction to another whenever they touch the same item, at least one of them writes, and the first came earlier. If the arrows form a circle, the schedule fails.
+
+## Locks
+The classical cure is a lock. Many transactions may read an item together (a shared lock), but a writer must be alone (an exclusive lock). Under two-phase locking, a transaction first only collects locks and later only releases them. Once it has released one, it may not ask for another. This rule guarantees conflict serialisability.
+It does not prevent deadlock. If Moss holds C7 and waits for C8, while Hale holds C8 and waits for C7, both will wait for ever. The database looks for circles of waiting transactions, chooses a victim and rolls it back.
+
+## How much isolation?
+Perfect isolation is expensive, so SQL allows weaker levels.
+@table Isolation levels in the SQL standard
+Level | Dirty read | Non-repeatable read | Phantom
+Read uncommitted | possible | possible | possible
+Read committed | no | possible | possible
+Repeatable read | no | no | possible
+Serialisable | no | no | no
+@end
+A dirty read sees data that has not been committed and may still disappear. In a non-repeatable read, the same row has changed when you look again. A phantom is a new row that suddenly fits your question. In 1995 a group of researchers showed that these definitions leave gaps, and described snapshot isolation, which the standard does not mention [7]. Real products differ, so read the manual of your own. PostgreSQL, for example, treats "read uncommitted" as "read committed", and its "repeatable read" shows no phantoms [8].
+@key
+A program can be correct alone and wrong in company. Transactions exist for the moment between looking and writing.
+@end
+@case The first answer
+Ines writes her answer to the first question. Nobody cheated Dr Finch or Mr Reeve. Moss and Hale both saw a free berth, and both sold it, in the same second. A unique rule on night and berth would have refused the second sale, and now there is one.
+"So it was only an accident," says Bram, a little disappointed. "That one was," says Ines. "But why were there two last-minute customers for C7 and nobody ever for C6? Because someone at the station has been telling people that C7 is usually free. And in our records, it usually is."
+@end
+
+@words
+transaction | n. | a group of steps treated as one | 交易 | commit a transaction
+atomicity | n. | the quality of happening completely or not at all | 不可分割性 | guarantee atomicity
+durability | n. | the quality of lasting | 持久性 | the durability of data
+concurrent | adj. | happening at the same time | 並行的 | concurrent users
+exclusive | adj. | not shared with anyone | 獨佔的 | an exclusive lock
+phantom | n. | something that seems to appear from nowhere | 幻影、幽靈 | a phantom row
+@end
+@quiz
+? A transfer takes money from one account, then the power fails before it reaches the other. Which property must repair this?
+- Isolation
+- Durability
++ Atomicity
+- Independence
+= 只做一半就要全部撤回，靠的是不可分割性（原子性）。
+? What does two-phase locking guarantee?
++ Conflict serialisability
+- Freedom from deadlock
+- Faster queries
+- Fewer locks
+= 2PL 保證衝突可序列化，但仍可能死結。
+? Which problem is still possible at the level "read committed"?
+- Dirty read
++ Non-repeatable read
+- None of them
+- Loss of committed data
+= 讀已提交擋掉髒讀，但同一列再讀一次可能已被改過。
+? T1 reads X, T2 writes X, T2 reads Y, T1 writes Y. Is this conflict serialisable?
+- Yes, as T1 then T2
+- Yes, as T2 then T1
+- Yes, in both orders
++ No, the arrows form a circle
+= X 上 T1→T2，Y 上 T2→T1，先後圖有環，不可衝突序列化。
+@end
+@write Describe a situation without computers in which two people look, both decide correctly, and together make a mistake.
+My brother and I both noticed that there was no milk. He bought some on his way home, and so did I, and now we have four litres and no space in the fridge. Each of us had looked, and each of us was right. A note on the door, "I am buying milk", would have been a lock. We have since agreed on this protocol.
+@end
+
+# What the Log Remembers
+> Explain how a log makes recovery possible.
+> Prevent SQL injection with parameters.
+> Describe what the CAP theorem does and does not say.
+
+## Write it down first
+How can a database promise that committed data will survive a crash, if the data was still in memory at that moment? The answer is a simple discipline called write-ahead logging. Before a change reaches the data on the disk, a description of it is written to a log. At COMMIT, the log must be safely on the disk. The data pages can follow later.
+After a crash, the system reads the log. Transactions with a COMMIT are done again where necessary (redo). Transactions without one are removed (undo). From time to time it writes a checkpoint, so that it need not begin at the beginning of history.
+@fig wal | After a crash, committed work is repeated and unfinished work is undone.
+```python
+log = [("T1", "set", "C6", "free", "Finch"), ("T1", "commit"),
+       ("T2", "set", "C8", "free", "Reeve"),
+       ("T3", "set", "C9", "free", "Okoro"), ("T3", "commit")]
+disk = {"C6": "free", "C8": "Reeve", "C9": "free"}      # what the crash left behind
+
+done = {entry[0] for entry in log if entry[1] == "commit"}
+for entry in log:                                       # redo, forwards
+    if entry[1] == "set" and entry[0] in done:
+        disk[entry[2]] = entry[4]
+for entry in reversed(log):                             # undo, backwards
+    if entry[1] == "set" and entry[0] not in done:
+        disk[entry[2]] = entry[3]
+print("Repeat:", sorted(done), "Undo:", sorted({e[0] for e in log} - done))
+print(disk)
+```
+```output
+Repeat: ['T1', 'T3'] Undo: ['T2']
+{'C6': 'Finch', 'C8': 'free', 'C9': 'Okoro'}
+```
+This little model is simpler than any real system, but the idea is the same. A log helps after a crash. It does not replace backups, which you need when the disk itself is lost, or when someone deletes the wrong table and commits.
+
+## Never build a question from pieces
+A database obeys whoever speaks to it. If a program glues the text of a user into a command, the user can speak too. This is SQL injection.
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("CREATE TABLE staff (name TEXT, pin TEXT); INSERT INTO staff VALUES ('oakes', '7342');")
+name, pin = "oakes' --", "wrong"
+
+glued = f"SELECT name FROM staff WHERE name = '{name}' AND pin = '{pin}'"
+print("Glued text:", db.execute(glued).fetchall())
+safe = "SELECT name FROM staff WHERE name = ? AND pin = ?"
+print("Parameters:", db.execute(safe, (name, pin)).fetchall())
+```
+```output
+Glued text: [('oakes',)]
+Parameters: []
+```
+The two dashes begin a comment, so the check of the PIN disappears. With parameters, the structure of the command is fixed first, and the input can only ever be a value. The OWASP foundation lists this as the first defence, and recommends giving each program as few rights as possible [9].
+
+## More than one machine
+Some data does not fit on one machine, or must not depend on one. Then copies are kept in several places, and a new question arises. If the connection between them is broken, should a machine answer with data that may be old, or refuse to answer? In 2002 Seth Gilbert and Nancy Lynch proved that a system cannot promise consistency, availability and tolerance of a broken network all at once [10]. This is the CAP theorem. It does not say "choose any two". Networks do break, so the real choice, while one is broken, is between consistency and availability.
+Many systems called NoSQL give up tables, joins or strong consistency in order to spread over many machines.
+@table Four families of NoSQL
+Family | Stores | Suits
+Key-value | A value under a key | Sessions, caches
+Document | Nested documents, often JSON | Catalogues, profiles
+Column family | Rows with flexible groups of columns | Huge streams of events
+Graph | Nodes and connections | Friends, routes, fraud
+@end
+@key
+What is committed must be in the log. What comes from outside must be a parameter. What is copied may disagree.
+@end
+@case The eleventh breakfast
+Bookings can be deleted. The log cannot, at least not by a ticket agent. Ines asks for the archive of October and reads it backwards. Eleven times, a booking for C7 was sold for cash between eight and ten in the evening. Eleven times it was deleted shortly after midnight, when the train had left. Each deletion came with a refund. No passenger ever asked for one. All eleven came from the same login: jstrand.
+Julian Strand had kept the cash. He knew the ticket office, and had carefully removed the one fact that pointed to him. He had forgotten that the train has a kitchen. Mrs Vale takes the report to the railway police, who will decide what it proves. Ines declares the foreign key, and then she books a berth for herself. "Which one?" asks Bram. She looks at the plan of the carriage. "C7," she says. "I hear the breakfast is excellent."
+@end
+
+@words
+recovery | n. | a return to a correct state after a failure | 復原 | recovery after a crash
+survive | v. | to continue to exist after danger | 存活、保留下來 | survive a crash
+injection | n. | the act of putting something into something else | 注入 | SQL injection
+parameter | n. | a value given to a command separately | 參數 | use parameters
+availability | n. | the quality of being ready for use | 可用性 | high availability
+discipline | n. | a rule of behaviour that is always followed | 紀律 | a simple discipline
+@end
+@quiz
+? A crash happens. T1 has a COMMIT in the log and T2 has none. What should happen?
+- Undo both
++ Redo T1 and undo T2
+- Redo T2 and undo T1
+- Redo both
+= 有 COMMIT 的重做，沒有的撤銷。
+? What does "write-ahead" mean?
+- Data is written before it is needed.
+- Two copies of the data are written.
+- The user writes the log.
++ The log reaches the disk before the changed data does.
+= 先寫日誌、後寫資料，當機後才有依據可以復原。
+? What is the main defence against SQL injection?
+- Longer passwords
+- More indexes
++ Parameterised queries
+- A second backup
+= 參數化查詢先固定語法結構，輸入只會被當成值。
+? During a network partition, what does the CAP theorem force a system to give up?
++ Either consistency or availability
+- All of its data
+- Its indexes
+- Durability
+= 分割發生時，只能在一致性和可用性之間選一個。
+@end
+@write Explain to Mrs Vale, who is not a technical person, why deleting a booking did not delete the evidence.
+A booking is like a line in a guest book, and Mr Strand could cross out a line. But our system also keeps a diary, in which it writes down every change before making it. The diary recorded each sale, each deletion and the name of the person who was logged in. He changed the guest book eleven times, and each time the diary took a note. The kitchen, by the way, kept a diary too.
+@end
+
+@refs
+[1] Codd, E. F. (1970). A relational model of data for large shared data banks. Communications of the ACM, 13(6), 377–387. | https://doi.org/10.1145/362384.362685
+[2] Watt, A., & Eng, N. (2014). Database Design (2nd ed.). BCcampus. | https://opentextbc.ca/dbdesign01/
+[3] Chen, P. P. (1976). The entity-relationship model: Toward a unified view of data. ACM Transactions on Database Systems, 1(1), 9–36. | https://doi.org/10.1145/320434.320440
+[4] Bayer, R., & McCreight, E. (1972). Organization and maintenance of large ordered indexes. Acta Informatica, 1, 173–189. | https://doi.org/10.1007/BF00288683
+[5] SQLite documentation. Query planning. | https://www.sqlite.org/queryplanner.html
+[6] Härder, T., & Reuter, A. (1983). Principles of transaction-oriented database recovery. ACM Computing Surveys, 15(4), 287–317. | https://doi.org/10.1145/289.291
+[7] Berenson, H., Bernstein, P., Gray, J., Melton, J., O'Neil, E., & O'Neil, P. (1995). A critique of ANSI SQL isolation levels. SIGMOD 1995, 1–10. | https://doi.org/10.1145/223784.223785
+[8] PostgreSQL documentation. Transaction isolation. | https://www.postgresql.org/docs/current/transaction-iso.html
+[9] OWASP Cheat Sheet Series. SQL injection prevention. | https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+[10] Gilbert, S., & Lynch, N. (2002). Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services. ACM SIGACT News, 33(2), 51–59. | https://doi.org/10.1145/564585.564601
+@end

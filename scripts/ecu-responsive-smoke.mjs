@@ -5,7 +5,7 @@ const engine=process.env.ECU_ENGINE||'chromium';
 const browser=await {chromium,webkit,firefox}[engine].launch({headless:true});
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
 const sizes=[[320,568],[390,844],[412,915],[768,1024],[1024,768],[844,390],[1440,900]];
-const routes=['university','university/information-systems-in-practice/4','university/designing-research/2','home','learn','reading','exams','overview','home/map','cinema','mystery','press','novels','threads','research','unknown','universe','studio','acting','game','missions','vocab','grammar','exam','toeic','listening','recall','british','ielts','toefl','review','analytics','data'];
+const routes=['university','university/exam','university/exam/db','university/information-systems-in-practice/4','university/designing-research/2','home','learn','reading','exams','overview','home/map','cinema','mystery','press','novels','threads','research','unknown','universe','studio','acting','game','missions','vocab','grammar','exam','toeic','listening','recall','british','ielts','toefl','review','analytics','data'];
 const dir='ecu-responsive-diagnostics/'+engine;
 await mkdir(dir,{recursive:true});
 const results=[],failures=[];
@@ -56,7 +56,7 @@ async function waitDeferred(page){
  const errors=await page.locator('#app').evaluate(el=>Array.from(el.querySelectorAll('*')).filter(n=>Object.entries(n.dataset||{}).some(([k,v])=>k.startsWith('ecuDeferred')&&v==='error')).length);
  assert.equal(errors,0,'Deferred feature failed to load');
 }
-async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('#app .footer-note').waitFor({state:'attached'});await waitDeferred(page);if(route.startsWith('university'))await page.locator('#universityRoot '+(route.includes('/')?'.up-chapter':'.up-volume')).first().waitFor();await page.waitForTimeout(150);}
+async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('#app .footer-note').waitFor({state:'attached'});await waitDeferred(page);if(route.startsWith('university'))await page.locator('#universityRoot '+(route==='university/exam'?'.up-exam-list':route.startsWith('university/exam/')?'.up-exam':route.includes('/')?'.up-chapter':'.up-volume')).first().waitFor();await page.waitForTimeout(150);}
 try{
  for(const [width,height] of sizes){
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<=1024});

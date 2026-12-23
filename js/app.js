@@ -3,15 +3,15 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261224-air1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261224-exam2';
 import {renderTownHome,mountTownHome} from './town-home.js?v=20261224-air1';
 import {takeTown,renderTownMisses} from './town-review.js?v=20261224-air1';
-import {mountMapHome} from './island-map-home.js?v=20261223-press5';
+import {mountMapHome} from './island-map-home.js?v=20261224-press7';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261224-air1';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261224-exam2';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-press5';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261224-press7';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -57,7 +57,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261224-air2';
+} from './extra-views.js?v=20261224-exam2';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-book1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
@@ -371,10 +371,10 @@ function hydratePhonePhotos(){
 // must never mount into a later page or duplicate an interactive panel.
 const deferredModules=new Map();
 const deferredFiles={
- bookExport:'./book-export.js?v=20261223-book1',
+ bookExport:'./book-export.js?v=20261224-press7',
  knowledge:'./knowledge.js?v=20261223-book1',
- floors:'./astral-floors.js?v=20261223-press5',
- university:'./university-press.js?v=20261223-press5',
+ floors:'./astral-floors.js?v=20261224-press7',
+ university:'./university-press.js?v=20261224-press7',
  openLibrary:'./open-library.js?v=20261223-mystery1',
  mysteryShelf:'./mystery-shelf.js?v=20261223-mystery1',
  libraryFloors:'./library-floors.js?v=20261223-book1',
@@ -901,6 +901,8 @@ document.addEventListener('click', async e => {
     try{const n=saveCategories(map);render();showToast('已採用 '+n+' 本的建議分類，仍可逐本修改');}catch(err){showToast('分類未能保存：'+err.message);}return;
   }
   if(d.openPack||d.openArticle||d.openPress||d.openNovel){
+    // A tap that comes before the shelf has been read waits for it instead of being lost.
+    if(uiState.novelLibraryLoading){showToast('正在讀取本機書庫…');await libraryReady;if(uiState.novelLibraryError)showToast('本機書庫讀取失敗，請重新整理');}
     if(uiState.novelLoading||uiState.novelLibraryLoading||uiState.novelLibraryError||!/^[a-z0-9-]*$/.test(d.openPack||d.openPress||d.openNovel||''))return;
     uiState.novelLoading=true;btn.disabled=true;if(d.openPack||d.openNovel)showToast(d.openNovel?'正在打開小說…':'正在下載教科書…');
     try{
@@ -1842,7 +1844,7 @@ setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view
 window.ecuAppReady=true;
 // open-knowledge.html hands over one book or article to open; it goes through the normal shelf buttons.
 function openRequestedReading(){let r=null;try{r=JSON.parse(sessionStorage.getItem('ecu_open_request')||'null');sessionStorage.removeItem('ecu_open_request');}catch{}if(!r||typeof r!=='object')return;const b=document.createElement('button');b.hidden=true;for(const k of ['openPack','openArticle','libraryTextbook','libraryTitle'])if(typeof r[k]==='string')b.dataset[k]=r[k];document.body.append(b);b.click();b.remove();}
-refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);});
+const libraryReady=refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);});
 
 document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el=document.getElementById('scenarioWords'),v=e.target.value.trim();if(el)el.textContent=v?v.split(/\s+/).length:0;}});
 
