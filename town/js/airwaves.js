@@ -35,12 +35,14 @@ export function makeAirwaves({el,button,sheet,toast,hush,external}){
  outer().addEventListener(EVENT,e=>{if(e.detail?.from==='island'&&e.detail.kind!=='voice')return;if(!audio.paused){keep(true);audio.pause();draw();}if(telly)e.detail?.kind==='voice'?tellyPause():closeTelly();});
  /* ---- the television: YouTube's own player, always in sight, small enough to walk around with ---- */
  function tellyPause(){try{telly.querySelector('iframe').contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}),'https://www.youtube.com');}catch{/* already gone */}}
+ // Below the top row of buttons, however many lines they take on this screen.
+ const clearOfButtons=()=>telly?.style.setProperty('--under',Math.max(...[...document.querySelectorAll('#hud nav,#hud .stats')].map(e=>e.getBoundingClientRect().bottom))+10+'px');addEventListener('resize',()=>clearOfButtons());
  function closeTelly(){telly?.remove();telly=null;}
  function watch(raw,title){if(external())return say('外部音樂模式開著。到網站手機的音樂 App 關閉後再播。');const m=mediaLink(raw,'youtube');if(!m)return say('這不是 YouTube 的影片或播放清單網址。');
   keep(true);audio.pause();hush();claim('embed');closeTelly();telly=el('aside');telly.id='telly';telly.setAttribute('aria-label','YouTube 官方播放器');
   const bar=el('div'),f=document.createElement('iframe'),a=el('a','','YouTube ↗'),big=button('Bigger','放大',()=>{const on=telly.classList.toggle('big');big.firstChild.textContent=on?'Smaller':'Bigger';big.lastChild.textContent=on?'縮小':'放大';});
   a.href=m.url;a.target='_blank';a.rel='noopener noreferrer';f.src=m.src;f.title=title||'YouTube';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
-  bar.append(a,big,button('Turn it off','關掉',closeTelly));telly.append(bar,f);document.body.append(telly);sheet.close();toast('Press play on the telly.','在電視上按播放鍵。看不了的話，按 YouTube 到官方網站看。');}
+  bar.append(a,big,button('Turn it off','關掉',closeTelly));telly.append(bar,f);document.body.append(telly);clearOfButtons();sheet.close();toast('Press play on the telly.','在電視上按播放鍵。看不了的話，按 YouTube 到官方網站看。');}
  /* ---- looking things up ---- */
  async function get(url,as='json',ms=8000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r[as]();}finally{clearTimeout(t);}}
  async function stations(name,country){const q=new URLSearchParams({limit:'40',hidebroken:'true',order:'clickcount',reverse:'true',language:'english'});if(name)q.set('name',name);if(country)q.set('countrycode',country);
