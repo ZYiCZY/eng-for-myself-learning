@@ -21,9 +21,10 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const KEY='ecu_town_v1',FRAMED=window.parent!==window,SITE=location.pathname.includes('/town/'); // inside the study site the island can link back to the real courses
 const START=8*60+30; // the story opens on a Monday morning at half past eight
 const fresh=()=>({money:60,fit:'cardigan',outfits:['cardigan','pyjamas'],bond:{},read:{},need:{food:70,energy:85,fun:55,social:50},done:{},mission:null,album:[],zh:true,talked:{},ticket:null,pass:null,hold:null,x:560,y:870,time:{mode:'story',min:START},mail:{},inbox:{},queue:[],meet:null,school:{},miss:[],house:firstHouse(),diary:[],picked:-1,larder:{},basket:{},rail:null,seen:0,cooked:{},caught:{},bucket:[],bottles:0,appt:null,visits:0,notice:0,arcade:0,riddle:0,song:0});
-let S=fresh();try{const v=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('town-trial:v3'));if(v&&v.need)S={...S,...v};}catch{} // the trial's save carries over where the trial was played
+let S=fresh(),seen=null;try{seen=localStorage.getItem(KEY);const v=JSON.parse(seen||localStorage.getItem('town-trial:v3'));if(v&&v.need)S={...S,...v};}catch{} // the trial's save carries over where the trial was played
 if(!S.time||!['story','real'].includes(S.time.mode)||!Number.isFinite(S.time.min))S.time={mode:'story',min:START};
-let full=false,stale=false;const save=()=>{if(stale)return;try{localStorage.setItem(KEY,JSON.stringify(S));full=false;}catch{if(!full){full=true;toast('This browser is out of space, so the island can’t save.','這個瀏覽器的空間滿了，小島暫時存不了檔。');}}};
+let full=false,stale=false;const save=()=>{if(stale)return;try{if(localStorage.getItem(KEY)!==seen){stale=true;return;}const v=JSON.stringify(S);localStorage.setItem(KEY,v);seen=v;full=false;} // another tab saved since: its save wins, and the next touch loads it
+ catch{if(!full){full=true;toast('This browser is out of space, so the island can’t save.','這個瀏覽器的空間滿了，小島暫時存不了檔。');}}};
 for(const a of S.album)if(a.url){a.id=a.id||'p'+Math.random().toString(36).slice(2);photos.put(a.id,a.url);delete a.url;}
 Object.assign(SHOPS,SHOPS2,SHOPS3);for(const n in FAV3)VOICE[n].fav=[...VOICE[n].fav,...FAV3[n]];
 for(const n in AT2){Object.assign(VOICE[n].at,AT2[n]);VOICE[n].fav=[...VOICE[n].fav,...FAV2[n]];}
@@ -545,6 +546,6 @@ addEventListener('pagehide',save);
 let asleep=false;addEventListener('town:sleep',()=>{asleep=true;music.stop();for(const k in keys)keys[k]=false;stick=null;knob.hidden=true;save();});addEventListener('town:wake',()=>{asleep=false;last=performance.now();size();window.focus();});
 /* The save is one record: if another tab or an older copy of this page has moved on, read it again rather than write over it. */
 addEventListener('storage',e=>{if(e.key!==KEY&&e.key!==null)return;stale=true;if(!asleep&&document.hasFocus())location.reload();});
-for(const n of ['focus','pointerdown','town:wake'])addEventListener(n,()=>{if(stale)location.reload();},true);addEventListener('pageshow',e=>{if(e.persisted){stale=true;location.reload();}});
+for(const n of ['focus','pointerdown','keydown','town:wake'])addEventListener(n,()=>{if(stale)location.reload();},true);addEventListener('pageshow',e=>{if(e.persisted){stale=true;location.reload();}});
 // A handle for the automated checks of this trial.
 window.__town={held,edit:()=>edit,screen:(x,y)=>{const v=view();return [(x-v.x)*v.k+vw/2,y*v.k+v.top];},now,skipTo,settle,mailTick,hold,setTime:m=>{S.time={mode:'story',min:m};S.mail.story=m;settle(true);hud();},guests:()=>guests,follower:()=>follower,G,P,me,S:()=>S,room:()=>room,folk,cars,scooters,talk,startErrand,film:()=>film,fly:()=>fly,follow:n=>{const f=friend(n);f.where=null;f.goal=null;f.path=[];follower=f;},owl,tick,goTo,ride:()=>ride,busy};
