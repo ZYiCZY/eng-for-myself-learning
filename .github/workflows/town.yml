@@ -43,10 +43,16 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/town-server.log 2>&1 &
           for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/town/ >/dev/null && break; sleep 1; done
           mkdir -p town-diagnostics
+          if [ "${{ inputs.repeat || 1 }}" != 1 ]; then # hunting a crash: keep the core and the browser's memory use
+            sudo apt-get install -y -qq gdb >/dev/null 2>&1; sudo sysctl -q kernel.core_pattern=/tmp/core.%e.%p; ulimit -c unlimited
+            (while sleep 1; do date +%T; ps -eo pid,rss,pcpu,stat,comm | grep -iE 'web(kit)?.*process'; done) >/tmp/memory.log 2>&1 &
+          fi
           bad=0
           for n in $(seq 1 ${{ inputs.repeat || 1 }}); do
             echo "== walk $n"
-            DEBUG=pw:browser TOWN_SHOTS=town-diagnostics node scripts/town-smoke.mjs 2>/tmp/browser.log || { bad=1; echo "-- what the browser said"; tail -n 60 /tmp/browser.log | cut -c1-400; }
+            DEBUG=pw:browser TOWN_SHOTS=town-diagnostics node scripts/town-smoke.mjs 2>/tmp/browser.log || { bad=1; echo "-- what the browser said"; tail -n 60 /tmp/browser.log | cut -c1-400
+              echo "-- memory"; tail -n 60 /tmp/memory.log 2>/dev/null; sudo dmesg | tail -n 5
+              for c in /tmp/core.*; do [ -f "$c" ] && { x=$(file "$c" | grep -oP "execfn: '\\K[^']+"); sudo gdb -batch -ex 'bt 40' -ex 'info threads' "$x" "$c" 2>/dev/null | tail -n 90 | cut -c1-300; sudo rm -f "$c"; }; done; }
           done
           exit $bad
       - uses: actions/upload-artifact@v4
