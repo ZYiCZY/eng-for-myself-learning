@@ -22,8 +22,12 @@ on:
       - 'js/town-review.js'
       - 'js/pocket-media.js'
       - 'js/media-links.js'
+      - 'js/ecu-originals.js'
+      - 'js/music-tracks.js'
       - 'js/island.js'
       - 'scripts/shared-purse-test.mjs'
+      - 'scripts/ecu-originals-test.mjs'
+      - 'assets/music/originals/**'
       - 'town-home.css'
       - 'js/app.js'
       - '.github/workflows/town.yml'
@@ -36,8 +40,12 @@ on:
       - 'js/town-review.js'
       - 'js/pocket-media.js'
       - 'js/media-links.js'
+      - 'js/ecu-originals.js'
+      - 'js/music-tracks.js'
       - 'js/island.js'
       - 'scripts/shared-purse-test.mjs'
+      - 'scripts/ecu-originals-test.mjs'
+      - 'assets/music/originals/**'
       - 'town-home.css'
       - 'js/app.js'
       - '.github/workflows/town.yml'
@@ -62,7 +70,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/town-data-test.mjs && node scripts/shared-purse-test.mjs && node scripts/town-english-test.mjs && node scripts/town-calendar-test.mjs && node scripts/town-bank-test.mjs
+      - run: node scripts/town-data-test.mjs && node scripts/shared-purse-test.mjs && node scripts/town-english-test.mjs && node scripts/town-calendar-test.mjs && node scripts/town-bank-test.mjs && node scripts/ecu-originals-test.mjs
       - run: npm install --no-save --no-package-lock playwright@${{ inputs.playwright || '1.66.1' }}
       - uses: actions/cache@v4
         with:
