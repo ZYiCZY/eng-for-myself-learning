@@ -19,6 +19,8 @@ function wav(seconds=1){
  b.write('RIFF',0);b.writeUInt32LE(36+n,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);
  b.writeUInt32LE(8000,24);b.writeUInt32LE(8000,28);b.writeUInt16LE(1,32);b.writeUInt16LE(8,34);b.write('data',36);b.writeUInt32LE(n,40);return b;
 }
+// A new query each time: going to a new #hash alone keeps the old page, whose late hashchange would close the phone again.
+let visits=0;
 async function session(time){
  const context=await browser.newContext({...device,acceptDownloads:true}),page=await context.newPage(),errors=[];
  page.setDefaultTimeout(target==='webkit'?15000:6000);
@@ -37,7 +39,7 @@ async function session(time){
  await page.clock.install({time:new Date(time)});
  const phone=page.locator('.iphone16-screen'),view=phone.locator('.iphone16-viewport');
  const t={page,phone,view,errors,
-  async load(){await page.goto(base+'#/home/map',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true,null,{timeout:30000});
+  async load(){await page.goto(base+'?visit='+(++visits)+'#/home/map',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true,null,{timeout:30000});
    await page.evaluate(()=>{const b=document.createElement('button');b.dataset.islandMode='phone';document.body.append(b);b.click();b.remove();});await phone.waitFor();},
   // Find and click in one step: a re-render in between would leave the click on a button that is no longer on the page.
   async home(){await phone.locator('.iphone16-homebar').waitFor({state:'attached'});await page.evaluate(()=>document.querySelector('.iphone16-screen .iphone16-homebar').click());await phone.locator('.ip-homescreen').waitFor();},
