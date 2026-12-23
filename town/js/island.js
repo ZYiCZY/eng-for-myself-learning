@@ -10,9 +10,10 @@ const HS=(n,x,y,i,s=.82)=>({id:'house'+n,x,y,i,s,house:true,sheet:'props',w:size
 export const BUILDINGS=[
  B('home','Home','我的家',540,806,0,'#2f6b4f'),B('records','Off the Record','唱片行',900,806,7,'#1f6b73'),B('cinema','Picture House','電影院',1370,806,1,'#8c2d3b'),B('food','Food Street','美食街',1800,806,2,'#b4532f'),
  B('boutique','Willow & Thread','服飾店',2310,806,3,'#b3617c'),B('airport','Island Airport','機場',2690,806,4,'#3a6ea5'),B('cafe','Copper Kettle','銅壺咖啡廳（可打工）',840,1556,5,'#8a5426'),B('library','Ivy Library','常春藤圖書館',2330,1556,6,'#5f6b35'),
- HS(0,700,452,10),HS(1,1130,440,11),HS(2,1590,440,10),{id:'school',en:'Asterwick Academy',zh:'Asterwick 學院',x:2060,y:580,i:0,s:.66,color:'#7a5a1f',sheet:'academy',w:size('academy',0)[2]*.66,h:size('academy',0)[3]*.66},HS(4,2500,452,10),HS(5,520,1556,11),HS(6,2660,1556,10)
+ HS(0,700,452,10),{...B('station','Railway Station','火車站',1135,580,1,'#9a4a32',.66),sheet:'shops',w:399*.66,h:366*.66},HS(2,1590,440,10),{id:'school',en:'Asterwick Academy',zh:'Asterwick 學院',x:2060,y:580,i:0,s:.66,color:'#7a5a1f',sheet:'academy',w:size('academy',0)[2]*.66,h:size('academy',0)[3]*.66},HS(4,2500,452,10),{...B('market','Appleby’s','Appleby’s 雜貨店',548,1556,0,'#2f6b4f',.8),sheet:'shops',w:302*.8,h:370*.8,door:58},{...B('clinic','Village Surgery','診所',2660,1556,2,'#3f7d6a',.86),sheet:'shops',w:297*.86,h:353*.86}
 ];
 export const place=id=>BUILDINGS.find(b=>b.id===id);
+export const doorX=b=>b.x+(b.door||0);
 const rnd=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5;return v-Math.floor(v);};
 /* ---- trees and small things ---- */
 export const THINGS=[];
@@ -66,8 +67,8 @@ export function ground(g,v,t,n){
  // pavement and road
  roads(g,212,'rgba(90,72,54,.45)');roads(g,204,'#eadcc2');roads(g,204,'rgba(255,255,255,.0)');roads(g,140,'rgba(90,72,54,.5)');roads(g,130,tex(g,'cobble',.42));roads(g,130,'rgba(70,72,92,.26)');
  g.setLineDash([30,34]);g.strokeStyle='rgba(255,247,222,.7)';g.lineWidth=4;g.beginPath();g.rect(340,900,2520,750);for(const x of RX){g.moveTo(x,960);g.lineTo(x,1590);}g.stroke();g.setLineDash([]);
- for(const b of BUILDINGS)if(!b.house&&b.y>700)for(let i=0;i<6;i++)flat(g,b.x-33,(b.y<1000?900:1650)-60+i*21,66,12,'rgba(255,250,236,.82)');for(let i=0;i<6;i++){flat(g,1567,840+i*21,66,12,'rgba(255,250,236,.82)');flat(g,1567,1590+i*21,66,12,'rgba(255,250,236,.82)');}
- for(const s of BUILDINGS)if(!s.house)flat(g,s.x-26,s.y-2,52,26,'rgba(196,164,120,.55)');
+ for(const b of BUILDINGS)if(!b.house&&b.y>700)for(let i=0;i<6;i++)flat(g,doorX(b)-33,(b.y<1000?900:1650)-60+i*21,66,12,'rgba(255,250,236,.82)');for(let i=0;i<6;i++){flat(g,1567,840+i*21,66,12,'rgba(255,250,236,.82)');flat(g,1567,1590+i*21,66,12,'rgba(255,250,236,.82)');}
+ for(const s of BUILDINGS)if(!s.house)flat(g,doorX(s)-26,s.y-2,52,26,'rgba(196,164,120,.55)');
  // pier
  for(const q of [2150,2240,2320])for(const x of [1562,1638])flat(g,x-6,q,12,40,'#6d4c36');path(g,'#bd8f61',c=>c.roundRect(1550,2110,100,224,4),2);for(let i=0;i<14;i++)line(g,[[1552,2125+i*16],[1648,2125+i*16]],1.6,'rgba(80,50,30,.5)');
 }
@@ -75,7 +76,7 @@ export function ground(g,v,t,n){
 const THING={lamp:[4,.5,2,12],bench:[5,.4,4,58],fountain:[6,.82,72,0],sunbed:[7,.74,10,70],flowers:[8,.4,6,0],kiosk:[9,.6,6,64]};
 export function drawThing(g,o,t){const k=o.kind==='tree'?[o.i,o.s,4,46*o.s*1.6]:o.kind==='palm'?[3,o.s,4,30]:THING[o.kind];if(k[3])shadow(g,o.x,o.y-(o.kind==='bench'?5:0),k[3],k[3]*(o.kind==='bench'?.13:.24));frame(g,'props',k[0],o.x,o.y+k[2],k[1]);
  if(o.kind==='fountain'){g.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<10;i++){const u=(t*.8+i*.37)%1,a=i*2.4;g.beginPath();g.arc(o.x+Math.cos(a)*u*58,o.y-104-Math.sin(u*3.14)*30+u*82+Math.sin(a)*u*14,2.2,0,7);g.fill();}}}
-export function drawBuilding(g,b,t,n,fade){g.save();if(fade)g.globalAlpha=.42;g.fillStyle='rgba(50,35,25,.2)';g.beginPath();g.ellipse(b.x,b.y,b.w*.52,15,0,0,7);g.fill();frame(g,b.sheet,b.i,b.x+(size(b.sheet,b.i)[4]-size(b.sheet,b.i)[2]/2)*b.s,b.y+5,b.s);const S={records:[.411,21],boutique:[.407,19],airport:[.275,20]}[b.id];if(S)text(g,b.en,b.x,b.y+5-b.h*S[0],S[1]-(b.en.length>12?3:0),b.color,'center','"Alegreya",serif',800);g.restore();}
+export function drawBuilding(g,b,t,n,fade){g.save();if(fade)g.globalAlpha=.42;g.fillStyle='rgba(50,35,25,.2)';g.beginPath();g.ellipse(b.x,b.y,b.w*.52,15,0,0,7);g.fill();frame(g,b.sheet,b.i,b.x+(size(b.sheet,b.i)[4]-size(b.sheet,b.i)[2]/2)*b.s,b.y+5,b.s);const S={records:[.411,21],boutique:[.407,19],airport:[.275,20],market:[.47,15]}[b.id];if(S)text(g,b.en,b.x,b.y+5-b.h*S[0],S[1]-(b.en.length>12?3:0),b.color,'center','"Alegreya",serif',800);g.restore();}
 /* ---- traffic: c lists the side, front and back frames ---- */
 const loops=[[340,900,2860,1650],[1120,900,2080,1650]];
 export const cars=[];

@@ -1,5 +1,5 @@
 // Words of the town: menus, small talk, errands, orders and travel. All written for this trial.
-export const NAMES={teacher:'Mrs Thistlewood',cook:'Street cook',usher:'Box office',tailor:'Miss Willow',agent:'Check-in desk',guard:'Officer',cartman:'Lou',baker:'Baker',ramen:'Noodle chef',barista:'Barista',bubbles:'Bubble Bar',librarian:'Librarian',vinyl:'Record shop owner',lady:'A Londoner',newyorker:'A New Yorker',painter:'A painter',granny:'A lady in Tokyo'};
+export const NAMES={teacher:'Mrs Thistlewood',cook:'Street cook',usher:'Box office',tailor:'Miss Willow',agent:'Check-in desk',guard:'Officer',cartman:'Lou',baker:'Baker',ramen:'Noodle chef',barista:'Barista',bubbles:'Bubble Bar',librarian:'Librarian',vinyl:'Record shop owner',lady:'A Londoner',newyorker:'A New Yorker',painter:'A painter',granny:'A lady in Tokyo',grocer:'Mr Appleby',master:'Station master',doctor:'Dr Moss',reception:'Reception',maggie:'Maggie',sailor:'Old Tom'};
 export const SHOPS={
  fishshop:{who:'cook',en:'Hello, love! What can I get you?',zh:'哈囉！想吃什麼？',menu:[['fish','Fish and chips','炸魚薯條',9,38],['sandwich','Fish finger sandwich','魚條三明治',6,26]]},
  noodleshop:{who:'ramen',en:'Hi there. Hot noodles, just out of the pan!',zh:'嗨，熱騰騰的麵剛起鍋！',menu:[['noodles','Beef noodle soup','牛肉湯麵',10,42],['onigiri','Rice ball','飯糰',4,18]]},
@@ -8,6 +8,7 @@ export const SHOPS={
  cafeshop:{who:'barista',en:'Morning! What can I get started for you?',zh:'妳好！要幫妳準備什麼？',menu:[['coffee','Flat white','馥列白咖啡',4,8],['espresso','Double espresso','雙份濃縮咖啡',3,6],['tea','Pot of Earl Grey','一壺伯爵茶',3,8],['scone','Scone with jam','果醬司康',3,18],['icedlatte','Iced latte','冰拿鐵',4,10]]},
  icecream:{who:'cook',en:'Ice cream? In this weather? Go on, then!',zh:'這種天氣吃冰？好吧，來一支！',menu:[['icecream','Three-scoop ice cream','三球冰淇淋',5,12]]},
  popcornshop:{who:'usher',en:'Popcorn? The film isn’t the same without it.',zh:'要爆米花嗎？看電影沒有它就少一味。',menu:[['popcorn','Large popcorn','大份爆米花',5,18],['toffees','Bag of toffees','一袋太妃糖',4,12],['cocoa','Hot chocolate','熱可可',4,12]]},
+ bayshop:{who:'maggie',en:'Hello, my lovely! Fresh off the boat this morning.',zh:'哈囉，親愛的！今天早上剛上岸的喔。',menu:[['fish','Fish and chips','炸魚薯條',8,38],['sandwich','Crab sandwich','蟹肉三明治',6,26],['icecream','Ice cream','冰淇淋',4,12],['tea','Mug of tea','一大杯茶',2,8]]},
  'kiosk:scone':{who:'cook',en:'Afternoon! Fancy a cream tea?',zh:'午安！來份司康茶點嗎？',menu:[['scone','Scone with jam','果醬司康',4,18],['tea','Cup of tea','一杯茶',3,8]]},
  'kiosk:pretzel':{who:'cartman',en:'Hey, how you doing? Pretzel?',zh:'嘿，妳好嗎？來個紐結餅？',menu:[['pretzel','Salted pretzel','鹹味紐結餅',5,20],['coffee','Regular coffee','美式咖啡',3,8]]},
  'kiosk:croissant':{who:'baker',en:'Bonjour, madame! Fresh from the oven.',zh:'女士您好！剛出爐的喔。',menu:[['croissant','Butter croissant','奶油可頌',4,18],['crepe','Crêpe','可麗餅',7,24]]},
@@ -60,5 +61,9 @@ export const MISSIONS={
  dress:{who:'Draco',title:'Dressed for it',zh:'穿得體面一點',pay:20,kind:'wear',wear:['gown','trench','coat'],todo:['Wear the trench coat, the wine coat or the evening gown, then talk to Draco.','穿上風衣、酒紅大衣或晚宴禮服，再去找 Draco。'],
   ask:['Windsor. I’ve two seats for the pictures tonight. You are not coming in that. Find something decent.','溫莎。今晚我有兩張電影票。妳不能穿這樣來，去找件像樣的。'],end:['Acceptable. …More than acceptable, Lottie. Don’t repeat that. Your ticket.','還可以。……不只還可以，Lottie。別說出去。這是妳的票。']},
  postcard:{who:'Freddy',title:'Wish you were here',zh:'寄張明信片',pay:45,kind:'photo',todo:['Fly anywhere, take a photo on the yellow spot, then show Freddy.','搭飛機去任何城市，在黃色標記拍照，再拿給 Freddy 看。'],
-  ask:['Darling, a tiny favour. I’ve told Eddie I’m abroad. I need a photograph. Any country will do!','親愛的，小小幫個忙。我跟 Eddie 說我在國外，我需要一張照片，哪一國都行！'],end:['Magnificent. That is clearly me, just out of frame.','太好了。那顯然是我，只是剛好沒入鏡。']}
+  ask:['Darling, a tiny favour. I’ve told Eddie I’m abroad. I need a photograph. Any country will do!','親愛的，小小幫個忙。我跟 Eddie 說我在國外，我需要一張照片，哪一國都行！'],end:['Magnificent. That is clearly me, just out of frame.','太好了。那顯然是我，只是剛好沒入鏡。']},
+ soup:{who:'Luke',title:'Something hot',zh:'來碗熱湯',pay:26,kind:'bring',item:'soup',cook:'soup',todo:['Buy leeks, potatoes and butter at Appleby’s, cook the soup at home, then take it to Luke.','到 Appleby’s 買韭蔥、馬鈴薯和奶油，回家煮成濃湯，再拿給 Luke。'],
+  ask:['I’m on nights this week, and I keep having toast for dinner. You don’t happen to cook, do you?','我這禮拜值夜班，晚餐一直吃吐司。妳該不會剛好會煮飯吧？'],end:['You made this? From scratch? …Nobody’s done that for me in a long time. Thank you.','妳自己煮的？從頭開始煮？……很久沒有人為我這樣做了。謝謝。']},
+ lighthouse:{who:'Annabeth',title:'The lighthouse at Gull Bay',zh:'海鷗灣的燈塔',pay:30,kind:'photo',at:'bay',from:'station',todo:['Take the train to Gull Bay, photograph the lighthouse from the marked spot, then show Annabeth.','搭火車到海鷗灣，在標記處拍燈塔，再拿給 Annabeth 看。'],
+  ask:['I’m writing about lighthouses and I need a reference photo of the one at Gull Bay. Are you up for a train ride?','我在寫燈塔的報告，需要海鷗灣那座的參考照片。想搭趟火車嗎？'],end:['The angle’s perfect. You can even see how the wall takes the waves. You’re in my acknowledgments.','角度太完美了，連牆怎麼擋浪都看得到。我會把妳寫進致謝。']}
 };
