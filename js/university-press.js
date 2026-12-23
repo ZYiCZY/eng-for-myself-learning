@@ -1,8 +1,8 @@
 // ECU University Press: catalogue, contents and chapter pages for the original textbooks in books/press/.
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages} from './press-format.js?v=20261223-press1';
-import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-exam3';
-import {figureSvg} from './press-figures.js?v=20261224-press8';
+import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-exam4';
+import {figureSvg} from './press-figures.js?v=20261224-press9';
 export const VOLUMES=[
  {slug:'how-memory-works',level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -24,7 +24,7 @@ const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const books=new Map();
 async function load(slug){
  if(!books.has(slug)){
-  const pending=fetch('./books/press/'+slug+'.txt?v=20261224-press8').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
+  const pending=fetch('./books/press/'+slug+'.txt?v=20261224-press9').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
   books.set(slug,pending);pending.then(b=>books.set(slug,b),()=>books.delete(slug));
  }
  return books.get(slug);

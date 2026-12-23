@@ -321,6 +321,14 @@ python -m http.server 8765
 - 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 
+## ECU University Press · 第八批：考試線手寫題（2026-12-24）
+
+- 八科各 3 題、共 24 題手寫題（`js/exam-written-data.js`）：先自己寫（打字或寫在紙上），再看參考步驟，依給分重點勾選、算出 10 分制的分數。8 分以上隔幾天再寫，不到 8 分隔天再寫。
+- 答案自動存在本機；「清空重寫」會保留上一次的內容。分數由使用者自己評，網站不會自動批改。
+- 計算題的步驟由 `scripts/exam-line-test.mjs` 重算；給分重點是自編的參考，不是任何學校的標準。
+- 內容由 AI 協助編寫，尚未經學科專家審訂。
+- 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
+
 ## ECU University Press · 第七批：考試線依常見考點加題（2026-12-24）
 
 - 考試線由 101 題增為 195 題。新題集中在近年資管所題目常見的主題：AVL 樹與堆積的逐步操作、雜湊、子網路計算、分頁與 TLB、死結、排程、ACID 與正規化、鎖定、遞迴式、最小生成樹、可行性分析與電商指標等；七科重點最前面新增「先練這些」。統計沒有取得足夠的題目可分析，只補 5 題基本題。

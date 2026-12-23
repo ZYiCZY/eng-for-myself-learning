@@ -38,6 +38,7 @@ on:
       - 'scripts/exam-line-test.mjs'
       - 'js/exam-line.js'
       - 'js/exam-line-data.js'
+      - 'js/exam-written-data.js'
       - 'scripts/university-press-smoke.mjs'
       - 'js/sprite-motion.js'
       - 'js/island-map-home.js'

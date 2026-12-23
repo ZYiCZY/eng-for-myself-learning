@@ -76,6 +76,15 @@ try{
  const kept=Object.entries(await studio()).filter(([k])=>k.startsWith('press-exam:cs:')).map(([,v])=>v);
  assert.equal(kept.length,10);assert(kept.every(v=>v.seen===1&&/^\d{4}-\d\d-\d\d$/.test(v.due)&&v.box===(v.last==='right'?1:0)));
  await page.locator('[data-exam-home]').click();await page.getByText('做過 10／').first().waitFor();
+ // Written question: the draft is kept, the answer stays hidden until asked for, and the score sets the next date.
+ await page.locator('[data-exam-written]').first().click();await page.setViewportSize({width:320,height:640});await fits('written question');
+ assert(await page.locator('[data-exam-answer]').isHidden());await page.locator('[data-exam-writing]').fill('1101.101');await page.getByText('已存在這台裝置').waitFor();
+ await page.reload();await page.locator('[data-exam-written]').filter({hasText:'寫到一半'}).click();assert.equal(await page.locator('[data-exam-writing]').inputValue(),'1101.101');
+ await page.locator('[data-exam-reveal]').click();await fits('worked answer');for(const n of [0,1,2,3])await page.locator('[data-exam-mark="'+n+'"]').check();
+ assert.equal(await page.locator('[data-exam-score]').innerText(),'8／10 分');await page.locator('[data-exam-record]').click();await page.locator('[data-exam-written]').filter({hasText:'上次 8／10 分'}).waitFor();
+ const draft=(await studio())['press-written:cs:0'];assert.equal(draft.box,1);assert.equal(draft.text,'1101.101');assert.deepEqual(draft.ticks,[true,true,true,true,false]);
+ await page.locator('[data-exam-written]').first().click();await page.locator('[data-exam-again]').click();assert.equal(await page.locator('[data-exam-writing]').inputValue(),'');await page.locator('.up-model summary').click();await page.locator('.up-previous').filter({hasText:'1101.101'}).waitFor();
+ await page.setViewportSize(device.viewport);
  // A failed download says so and can be retried.
  await page.route('**/books/press/**',r=>r.abort());await page.goto(base+'#/home');await page.reload();
  await page.goto(base+'#/university/how-memory-works');const again=page.getByRole('button',{name:'再試一次'});await again.waitFor();
