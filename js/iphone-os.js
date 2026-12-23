@@ -5,7 +5,7 @@
 import {liveStories,ownFeed,eventFeed,commentsFor,phoneNotifications,renderComposer,renderPhoneSettings,PRIVATE_ACCOUNTS,DAILY_PHOTO_ASSETS,socialPicture,gatheringArt,storyGroups,socialImageURL} from './phone-social.js?v=20261217-rc5.4b';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MUSIC_TRACKS } from './music-tracks.js?v=20261217-voice2';
-import { musicState, controlsHTML } from './music-player.js?v=20261217-voice2';
+import { musicState, controlsHTML, trackListHTML } from './music-player.js?v=20261217-voice2';
 
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -670,13 +670,7 @@ function renderMusic(ctx) {
       </div>
       <section data-pocket-media="apple" class="stack"></section>
       <h4>全部曲目（${MUSIC_TRACKS.length} 首）</h4>
-      <div class="ip-music-list">
-        ${MUSIC_TRACKS.map((t, i) => `<button type="button" class="ip-track-row ${t.id === activeTrack.id ? 'active' : ''}" data-music-track="${esc(t.id)}">
-          <span class="ip-track-num">${i + 1}</span>
-          <span class="ip-track-info"><strong>${esc(t.title)}</strong><small class="muted">${esc(t.composer)} · ${esc(t.mood)}</small></span>
-          <span class="small muted">${esc(t.duration)}</span>
-        </button>`).join('')}
-      </div>
+      ${trackListHTML(esc, true)}
     </div>`;
 }
 

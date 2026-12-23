@@ -3,10 +3,10 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-phone1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-music1';
 import {mountMapHome} from './island-map-home.js?v=20261217-rc5.4b';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-phone1';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-music1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
 import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-b1';
@@ -55,7 +55,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261223-b1phone1';
+} from './extra-views.js?v=20261223-b1music1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-news1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-b1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
@@ -1848,8 +1848,8 @@ document.addEventListener('input',event=>{
   if(event.target.matches('.feature-search input'))searchFeatures(event.target);
 });
 
-import {mountPocketMedia} from './pocket-media.js?v=20261223-phone1';
-import {syncMusicCard} from './iphone-os.js?v=20261223-phone1';
+import {mountPocketMedia} from './pocket-media.js?v=20261223-music1';
+import {syncMusicCard} from './iphone-os.js?v=20261223-music1';
 const mountMedia=()=>document.querySelectorAll('[data-pocket-media]:not([data-ready])').forEach(n=>mountPocketMedia(n,n.dataset.pocketMedia));
 new MutationObserver(()=>{mountMedia();syncMusicCard();}).observe(document.body,{childList:true,subtree:true});mountMedia();
 

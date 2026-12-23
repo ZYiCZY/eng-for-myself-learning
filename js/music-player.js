@@ -28,18 +28,18 @@ export function addLocalMusic(file,storedId,meta={}){
 export function removeLocalMusic(id){
  const i=localTracks.findIndex(t=>t.id===id);if(i<0)return;
  const t=localTracks[i];if(current?.id===id){pauseMusic();if(audio){audio.removeAttribute('src');audio.load();}current=MUSIC_TRACKS[0];save();}
- localTracks.splice(i,1);URL.revokeObjectURL(t.src);paint();
+ localTracks.splice(i,1);if(favorites.delete(id))save();URL.revokeObjectURL(t.src);paint();
 }
 const esc0=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let playlistIds=[],playlistMode=false;try{const p=JSON.parse(localStorage.getItem('ecu-local-playlist-v1')||'[]');if(Array.isArray(p))playlistIds=p.filter(x=>typeof x==='string').slice(0,LOCAL_LIMIT);}catch{}
 let playlists=[],activePlaylist='default';try{const p=JSON.parse(localStorage.getItem('ecu-local-playlists-v2')||'null');if(Array.isArray(p?.lists)&&p.lists.length){playlists=p.lists.filter(x=>typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.ids)).slice(0,20);activePlaylist=p.active;}}catch{}if(!playlists.length)playlists=[{id:'default',name:'我的播放清單',ids:playlistIds}];if(!playlists.some(x=>x.id===activePlaylist))activePlaylist=playlists[0].id;playlistIds=playlists.find(x=>x.id===activePlaylist).ids;
 function savePlaylist(){playlists.find(x=>x.id===activePlaylist).ids=playlistIds;try{localStorage.setItem('ecu-local-playlists-v2',JSON.stringify({lists:playlists,active:activePlaylist}));localStorage.setItem('ecu-local-playlist-v1',JSON.stringify(playlistIds));return true;}catch{return false;}}
-let audio=null,current=null,shuffle=false,volume=0.45,ducked=false;
-try{const p=JSON.parse(localStorage.getItem(PREF)||'{}');current=MUSIC_TRACKS.find(t=>t.id===p.id)||null;shuffle=!!p.shuffle;if(Number.isFinite(p.volume))volume=Math.max(0,Math.min(1,p.volume));}catch{}
+let audio=null,current=null,shuffle=false,volume=0.45,ducked=false,repeat=false,lastError='',favorites=new Set(),query='',onlyFavorites=false;
+try{const p=JSON.parse(localStorage.getItem(PREF)||'{}');current=MUSIC_TRACKS.find(t=>t.id===p.id)||null;shuffle=!!p.shuffle;repeat=!!p.repeat;if(Array.isArray(p.favorites))favorites=new Set(p.favorites.filter(x=>typeof x==='string'));if(Number.isFinite(p.volume))volume=Math.max(0,Math.min(1,p.volume));}catch{}
 
-const save=()=>{try{localStorage.setItem(PREF,JSON.stringify({id:current?.id||null,shuffle,volume}));}catch{}};
+const save=()=>{try{localStorage.setItem(PREF,JSON.stringify({id:current?.id||null,shuffle,volume,repeat,favorites:[...favorites]}));}catch{}};
 export const musicTracks=()=>allTracks();
-export function musicState(){return {track:current||MUSIC_TRACKS[0],playing:!!audio&&!audio.paused&&!audio.ended,shuffle,volume};}
+export function musicState(){return {track:current||MUSIC_TRACKS[0],playing:!!audio&&!audio.paused&&!audio.ended&&!audio.error,shuffle,volume,repeat,error:lastError};}
 function applyVol(){if(audio)audio.volume=ducked?Math.min(volume,0.12):volume;}
 export function duckMusic(on){ducked=!!on;applyVol();}
 
@@ -47,9 +47,21 @@ function ensure(){
  if(audio)return audio;
  audio=new Audio();audio.preload='none';audio.playsInline=true;try{audio.setAttribute('playsinline','');}catch{}
  applyVol();
- audio.addEventListener('ended',()=>nextTrack(1,true));
+ audio.addEventListener('ended',()=>repeat&&current?playTrack(current.id):nextTrack(1,true));
+ audio.addEventListener('playing',()=>{lastError='';paint();});
+ audio.addEventListener('error',()=>{if(audio.getAttribute('src'))fail();});
  for(const ev of ['play','pause','ended','error'])audio.addEventListener(ev,paint);
  return audio;
+}
+const PLAY_BLOCKED='瀏覽器擋下了這次播放，請再按一次 ▶。';
+function fail(err){
+ // Switching songs or pausing before the file loads also rejects play(); that is not a failure.
+ if(err?.name==='AbortError')return;
+ const name='「'+(current||MUSIC_TRACKS[0]).title+'」';
+ lastError=err?.name==='NotAllowedError'?PLAY_BLOCKED
+  :audio?.error?.code===2||(typeof navigator!=='undefined'&&navigator.onLine===false)?name+'載入中斷，請檢查網路後再按一次 ▶。'
+  :name+'播放失敗，請再按一次 ▶，或換一首。';
+ paint();
 }
 export function playTrack(id){
  if(externalMode){paint();return Promise.resolve(false);}
@@ -59,9 +71,9 @@ export function playTrack(id){
  const t=allTracks().find(x=>x.id===id)||current||MUSIC_TRACKS[0];const a=ensure();
  // Other song players on the page (e.g. an older <audio> element) stop so two songs never overlap.
  document.querySelectorAll('audio').forEach(el=>{if(el!==a&&!el.paused&&!el.closest('#humanAudioDialog'))el.pause();});
- if(current?.id!==t.id||!a.src){a.src=t.src;current=t;save();}
- applyVol();const p=a.play();paint();
- return p&&typeof p.catch==='function'?p.catch(()=>{paint();}):Promise.resolve();
+ if(current?.id!==t.id||!a.src){a.src=t.src;current=t;save();}else if(a.error)a.load();
+ lastError='';applyVol();const p=a.play();paint();
+ return p&&typeof p.catch==='function'?p.catch(err=>{if(current?.id===t.id)fail(err);}):Promise.resolve();
 }
 export function pauseMusic(){if(audio)audio.pause();paint();}
 export function toggleMusic(){const s=musicState();return s.playing?pauseMusic():playTrack(s.track.id);}
@@ -72,6 +84,8 @@ export function nextTrack(step=1,auto=false){
  if(auto||musicState().playing||step)return playTrack(list[n].id);
 }
 export function setShuffle(v){shuffle=!!v;save();paint();}
+export function setRepeat(v){repeat=!!v;save();paint();}
+function toggleFavorite(id){if(!favorites.delete(id))favorites.add(id);save();paint();}
 export function setVolume(v){volume=Math.max(0,Math.min(1,Number(v)||0));applyVol();save();}
 
 export function paint(){
@@ -82,6 +96,10 @@ export function paint(){
  document.querySelectorAll('[data-external-music]').forEach(el=>{setText(el,externalMode?'關閉外部音樂模式':'開啟外部音樂模式');setAttr(el,'aria-pressed',String(externalMode));});
  document.querySelectorAll('[data-music="toggle"]').forEach(el=>{setText(el,s.playing?'⏸':'▶');setAttr(el,'aria-label',s.playing?'暫停音樂':'播放音樂');});
  document.querySelectorAll('[data-music="shuffle"]').forEach(el=>{setAttr(el,'aria-pressed',String(s.shuffle));el.classList.toggle('active',s.shuffle);});
+ document.querySelectorAll('[data-music="repeat"]').forEach(el=>{setAttr(el,'aria-pressed',String(repeat));el.classList.toggle('active',repeat);});
+ document.querySelectorAll('[data-music-error]').forEach(el=>{setText(el,lastError);if(el.hidden!==!lastError)el.hidden=!lastError;});
+ document.querySelectorAll('[data-music-fav]').forEach(el=>{const on=favorites.has(el.dataset.musicFav);setText(el,on?'♥':'♡');setAttr(el,'aria-pressed',String(on));});
+ document.querySelectorAll('[data-music-library]').forEach(filterLibrary);
  document.querySelectorAll('[data-music-track]').forEach(el=>{const on=el.dataset.musicTrack===s.track.id;el.classList.toggle('active',on);el.classList.toggle('playing',on&&s.playing);});
  document.querySelectorAll('[data-music-switch]').forEach(el=>setText(el,'♫ 音樂'+(s.playing?'開':'關')));
 }
@@ -90,26 +108,48 @@ let bound=false;
 export function bindMusic(){
  if(bound||typeof document==='undefined')return;bound=true;restoreMusic().then(()=>paint());
  document.addEventListener('click',e=>{
-  const b=e.target.closest?.('[data-music-track],[data-music],[data-music-switch]');if(!b)return;
+  const b=e.target.closest?.('[data-music-track],[data-music],[data-music-switch],[data-music-fav]');if(!b)return;
+  if(b.dataset.musicFav){toggleFavorite(b.dataset.musicFav);return;}
   if(b.dataset.musicTrack){const s=musicState();if(s.track.id===b.dataset.musicTrack&&s.playing)pauseMusic();else playTrack(b.dataset.musicTrack);}
   else if(b.dataset.musicSwitch!==undefined)toggleMusic();
   else if(b.dataset.music==='toggle')toggleMusic();
   else if(b.dataset.music==='next')nextTrack(1);
   else if(b.dataset.music==='prev')nextTrack(-1);
   else if(b.dataset.music==='shuffle')setShuffle(!shuffle);
+  else if(b.dataset.music==='repeat')setRepeat(!repeat);
+  else if(b.dataset.music==='favorites'){onlyFavorites=!onlyFavorites;paint();}
  });
- document.addEventListener('input',e=>{if(e.target?.dataset?.musicVolume!==undefined)setVolume(e.target.value);});
+ document.addEventListener('input',e=>{if(e.target?.dataset?.musicVolume!==undefined)setVolume(e.target.value);if(e.target?.dataset?.musicSearch!==undefined){query=e.target.value;paint();}});
  // Re-apply labels after every page render.
  let queued=false;
  new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;if(document.querySelector('[data-music-label],[data-music],[data-music-track],[data-music-switch]'))paint();});}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
 }
-export function trackListHTML(esc=esc0){
- const s=musicState();
- return '<div class="music-list">'+allTracks().map((t,i)=>'<button type="button" class="music-row'+(t.id===s.track.id?' active':'')+(t.id===s.track.id&&s.playing?' playing':'')+'" data-music-track="'+esc(t.id)+'"><span class="music-no">'+(i+1)+'</span><span class="music-text"><strong>'+esc(t.title)+'</strong><small>'+esc(t.composer)+' · '+esc(t.mood||'')+'</small></span><span class="music-dur">'+esc(t.duration||'')+'</span></button>').join('')+'</div>';
+const matches=t=>{
+ const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean),text=[t.title,t.composer,t.performer,t.mood].filter(Boolean).join(' ').toLowerCase();
+ return words.every(w=>text.includes(w))&&(!onlyFavorites||favorites.has(t.id));
+};
+const emptyText=()=>onlyFavorites&&!favorites.size?'還沒有收藏。按歌曲右邊的 ♡ 就會出現在這裡。':'找不到符合的歌曲。';
+function filterLibrary(panel){
+ const byId=new Map(allTracks().map(t=>[t.id,t]));let shown=0,total=0;
+ panel.querySelectorAll('[data-music-item]').forEach(el=>{const t=byId.get(el.dataset.musicItem),hide=!t||!matches(t);total++;if(!hide)shown++;if(el.hidden!==hide)el.hidden=hide;});
+ const set=(sel,fn)=>{const el=panel.querySelector(sel);if(el)fn(el);};
+ set('[data-music-search]',el=>{if(el.value!==query)el.value=query;});
+ set('[data-music="favorites"]',el=>{if(el.getAttribute('aria-pressed')!==String(onlyFavorites))el.setAttribute('aria-pressed',String(onlyFavorites));el.classList.toggle('active',onlyFavorites);});
+ set('[data-music-count]',el=>{const text=shown+' / '+total+' 首';if(el.textContent!==text)el.textContent=text;});
+ set('[data-music-empty]',el=>{const text=emptyText();if(el.textContent!==text)el.textContent=text;if(el.hidden!==shown>0)el.hidden=shown>0;});
+}
+// One searchable list for the map card and the phone; `phone` only switches the row styling.
+export function trackListHTML(esc=esc0,phone=false){
+ const s=musicState(),tracks=phone?MUSIC_TRACKS:allTracks(),shown=tracks.filter(matches).length;
+ const css=phone?{row:'ip-track-row',no:'ip-track-num',text:'ip-track-info',dur:'small muted'}:{row:'music-row',no:'music-no',text:'music-text',dur:'music-dur'};
+ return '<div class="music-library" data-music-library><div class="music-tools"><input class="field" type="search" data-music-search value="'+esc(query)+'" placeholder="搜尋歌名、作曲家或風格" aria-label="搜尋內建歌曲"><button type="button" class="btn sm'+(onlyFavorites?' active':'')+'" data-music="favorites" aria-pressed="'+onlyFavorites+'">♥ 收藏</button><small class="muted" data-music-count>'+shown+' / '+tracks.length+' 首</small></div><div class="'+(phone?'ip-music-list':'music-list')+'">'+tracks.map((t,i)=>{
+  const on=t.id===s.track.id,fav=favorites.has(t.id);
+  return '<div class="music-item" data-music-item="'+esc(t.id)+'"'+(matches(t)?'':' hidden')+'><button type="button" class="'+css.row+(on?' active':'')+(on&&s.playing?' playing':'')+'" data-music-track="'+esc(t.id)+'"><span class="'+css.no+'">'+(i+1)+'</span><span class="'+css.text+'"><strong>'+esc(t.title)+'</strong><small class="muted">'+esc(t.composer)+' · '+esc(t.mood||'')+'</small></span><span class="'+css.dur+'">'+esc(t.duration||'')+'</span></button><button type="button" class="music-fav" data-music-fav="'+esc(t.id)+'" aria-pressed="'+fav+'" aria-label="收藏 '+esc(t.title)+'">'+(fav?'♥':'♡')+'</button></div>';
+ }).join('')+'</div><p class="small muted" data-music-empty'+(shown?' hidden':'')+'>'+emptyText()+'</p></div>';
 }
 export function controlsHTML(){
  const s=musicState();
- return '<div class="music-controls"><button type="button" data-music="prev" aria-label="上一首">⏮</button><button type="button" data-music="toggle" aria-label="'+(s.playing?'暫停音樂':'播放音樂')+'">'+(s.playing?'⏸':'▶')+'</button><button type="button" data-music="next" aria-label="下一首">⏭</button><button type="button" data-music="shuffle" aria-pressed="'+s.shuffle+'" class="'+(s.shuffle?'active':'')+'" aria-label="隨機播放">🔀</button><label class="music-volume">音量<input type="range" min="0" max="1" step="0.05" value="'+s.volume+'" data-music-volume></label></div><p class="music-now" data-music-label>'+(s.playing?'♫ ':'')+esc0(s.track.title)+'</p>';
+ return '<div class="music-controls"><button type="button" data-music="prev" aria-label="上一首">⏮</button><button type="button" data-music="toggle" aria-label="'+(s.playing?'暫停音樂':'播放音樂')+'">'+(s.playing?'⏸':'▶')+'</button><button type="button" data-music="next" aria-label="下一首">⏭</button><button type="button" data-music="shuffle" aria-pressed="'+s.shuffle+'" class="'+(s.shuffle?'active':'')+'" aria-label="隨機播放">🔀</button><button type="button" data-music="repeat" aria-pressed="'+repeat+'" class="'+(repeat?'active':'')+'" aria-label="單曲循環">🔂</button><label class="music-volume">音量<input type="range" min="0" max="1" step="0.05" value="'+s.volume+'" data-music-volume></label></div><p class="music-now" data-music-label>'+(s.playing?'♫ ':'')+esc0(s.track.title)+'</p><p class="music-error" role="alert" data-music-error'+(lastError?'':' hidden')+'>'+esc0(lastError)+'</p>';
 }
 
 export function mountLocalMusic(root){
