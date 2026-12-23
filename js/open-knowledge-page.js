@@ -1,6 +1,7 @@
 // open-knowledge.html: news, licensed articles, textbooks and saved items in four tabs.
 import {safeSource} from './library-pack.js?v=20261223-mystery1';
 import {mountOpenTextbooks} from './open-library.js?v=20261223-mystery1';
+import {ENGRAVING_NOTE,engravingFor} from './newspaper.js?v=20261223-print1';
 import {getPressCover} from './press-covers.js?v=20261223-paper1';
 import {KEYS,el,load,chips,newsRow,mix,loadNews,loadArticles,articleRow} from './knowledge-ui.js?v=20261223-mystery1';
 const $=id=>document.getElementById(id),PAGE=15,row=i=>newsRow(i,()=>{if(!$('saved-news').hidden)drawSaved();});
@@ -25,7 +26,8 @@ function leadStory(i){
  const box=el('article',null,'np-lead'),b=el('button',i.title,'ok-title'),go=el('button','繼續閱讀全文 →','np-go');
  for(const n of [b,go]){n.type='button';n.dataset.openArticle=i.url;}
  const paras=i.text.split(/\n+/).map(p=>p.trim()).filter(p=>p.length>90&&!/originally published|was produced by|creative commons|^(photo|image|\[)/i.test(p)).slice(0,2);
- box.append(el('span','頭條 · 站內全文','np-kick'),b,el('div',[i.author&&'By '+i.author,i.source,i.licence,'約 '+Math.max(1,Math.round(i.words/180))+' 分鐘'].filter(Boolean).join(' · '),'ok-meta'),...paras.map(p=>el('p',p)),go);return box;
+ const fig=el('figure',null,'news-figure'),pic=el('img');pic.src=engravingFor(i.source,i.title);pic.alt='';pic.width=960;pic.height=640;fig.append(pic,el('figcaption',ENGRAVING_NOTE));
+ box.append(el('span','頭條 · 站內全文','np-kick'),b,fig,el('div',[i.author&&'By '+i.author,i.source,i.licence,'約 '+Math.max(1,Math.round(i.words/180))+' 分鐘'].filter(Boolean).join(' · '),'ok-meta'),...paras.map(p=>el('p',p)),go);return box;
 }
 function feature(){
  const now=new Date(),day=Math.floor((now-now.getTimezoneOffset()*6e4)/864e5),[ep,id,title,from]=FEATURES[day%FEATURES.length],cover=getPressCover(ep),href='./#/press/'+id;

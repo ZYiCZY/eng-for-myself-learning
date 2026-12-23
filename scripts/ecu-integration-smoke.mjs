@@ -1,6 +1,6 @@
 import {chromium,webkit,devices} from 'playwright';
 import assert from 'node:assert/strict';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
 const target=process.env.ECU_ENGINE||'chromium';
 const engine=target==='webkit'?webkit:chromium;
@@ -268,14 +268,31 @@ try{
  await page.locator('.news-page .news-name').waitFor();
  assert(await storyTop('#novelReaderText')<await storyTop('[data-reader-panel="settings"]'),'Article text comes before the reader tools');
  assert(await storyTop('#novelReaderText')<(page.viewportSize().height),'Article text starts on the first screen');
+ // One printed sheet: masthead, date line, labelled engraving; the export keeps the picture, every word and the source.
+ await page.locator('.news-date').filter({hasText:/\d{4}/}).waitFor();
+ assert(await page.locator('.news-figure img').evaluate(async i=>{await i.decode();return i.naturalWidth>=900;}),'Article engraving loads');
+ assert.match(await page.locator('.news-figure figcaption').textContent(),/不是新聞現場照片/);
+ const exported=async(root,words)=>{
+  await page.locator(root+' .paper-export summary').click();const box=await page.locator('.paper-export>div').boundingBox();
+  assert(box.x>=0&&box.x+box.width<=page.viewportSize().width,'Export menu stays on screen');
+  const [file]=await Promise.all([page.waitForEvent('download'),page.locator('[data-paper-export="html"]').click()]);
+  const html=await readFile(await file.path(),'utf8');assert.match(html,/<img src="data:image\/webp;base64,[\w+/=]{9000,}/,'Export carries its picture');
+  const squash=v=>v.replace(/[\s↗]+/g,'');
+  const {story,source}=await page.evaluate(h=>{const d=new DOMParser().parseFromString(h,'text/html');return {story:[...d.querySelectorAll('.px-story>p')].map(p=>p.textContent).join(''),source:d.querySelector('.px-source').textContent};},html);
+  assert.equal(squash(story),squash((await page.locator(words).evaluateAll(ns=>ns.map(n=>n.textContent).join('')))),'Export keeps every word');
+  await page.evaluate(()=>{window.print=()=>{window.printed=document.querySelectorAll('#paperPrint img').length;};});
+  await page.locator('[data-paper-export="pdf"]').click();await page.waitForFunction(()=>window.printed===1);await page.locator('.paper-export summary').click();return source;
+ };
+ assert.match(await exported('.news-page','#novelReaderText .reader-paragraph>p'),/授權/);
  await page.locator('[data-reader-jump-panel="settings"]').click();assert(await page.locator('[data-reader-panel="settings"]').evaluate(n=>n.open));
  await page.locator('[data-novel-focus]').click();await page.getByRole('button',{name:/逐頁模式/}).waitFor();assert.equal(await page.locator('.news-page').count(),0);
  await page.locator('[data-novel-focus]').click();await page.locator('.news-page').waitFor();
  // A press lesson opens as a magazine feature and keeps every tool.
  await page.goto(base+'#/press');await page.locator('.mag-cover').click();await page.locator('.press-feature .pf-cover img').waitFor();
  assert(await storyTop('.press-feature .lesson-reader-text')<await storyTop('.press-feature .study-tags, .press-feature .card'),'Story comes before the study notes');
- await page.locator('.pf-tools summary').click();for(const sel of ['#accentSelect','[data-act="toggleSummary"]','[data-act="openGlobalDictionary"]','[data-act="openPronunciation"]','[data-open-studio]'])assert(await page.locator('.pf-tools '+sel).isVisible(),sel);
- await page.locator('.pf-tools [data-act="toggleSummary"]').click();await page.locator('.pf-head .callout').waitFor();assert(await page.locator('.pf-tools details').evaluate(n=>n.open),'Tools stay open');
+ assert.match(await exported('.press-feature','.press-feature .reading-paragraph>p'),/來源|自編仿外刊/);
+ await page.locator('.pf-tools [data-reader-panel] summary').click();for(const sel of ['#accentSelect','[data-act="toggleSummary"]','[data-act="openGlobalDictionary"]','[data-act="openPronunciation"]','[data-open-studio]'])assert(await page.locator('.pf-tools '+sel).isVisible(),sel);
+ await page.locator('.pf-tools [data-act="toggleSummary"]').click();await page.locator('.pf-head .callout').waitFor();assert(await page.locator('.pf-tools [data-reader-panel]').evaluate(n=>n.open),'Tools stay open');
  assert(await page.locator('.press-feature a[href^="https://"]').count()||await page.locator('.press-feature').filter({hasText:'自編仿外刊'}).count(),'Source or self-written label is shown');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Magazine feature fits');
  assert.equal(errors.length,0,errors.join('; '));
