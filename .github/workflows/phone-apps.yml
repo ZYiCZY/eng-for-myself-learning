@@ -1,6 +1,10 @@
 name: Island phone apps
 on:
   workflow_dispatch:
+    inputs:
+      app:
+        description: 'Only these apps, e.g. music,photos (empty: all)'
+        default: ''
   pull_request:
     paths:
       - 'index.html'
@@ -36,6 +40,7 @@ jobs:
         engine: [chromium, webkit]
     env:
       ECU_ENGINE: ${{ matrix.engine }}
+      PHONE_APP: ${{ inputs.app }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

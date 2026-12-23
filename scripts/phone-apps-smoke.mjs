@@ -252,7 +252,9 @@ app('music',MORNING,[
   const name=await row.first().locator('strong').innerText();await t.btn('收藏 '+name).click();
   await search.fill('zzzz');await t.view.getByText('找不到符合的歌曲').waitFor();await search.fill('');assert.equal(await row.count(),all);
   await t.btn('單曲循環').click();await t.load();await t.open('音樂');
-  assert.equal(await t.btn('單曲循環').getAttribute('aria-pressed'),'true');await t.btn('♥ 收藏').click();assert.deepEqual(await row.locator('strong').allInnerTexts(),[name]);
+  assert.equal(await t.btn('單曲循環').getAttribute('aria-pressed'),'true');await t.btn('♥ 收藏').click();
+  const shown=await row.locator('strong').allInnerTexts(),state=await t.view.evaluate(v=>JSON.stringify({saved:localStorage.getItem('ecu_music_v1'),count:v.querySelector('[data-music-count]').textContent,only:v.querySelector('[data-music="favorites"]').getAttribute('aria-pressed'),search:v.querySelector('[data-music-search]').value,items:[...v.querySelectorAll('[data-music-item]:not([hidden])')].map(x=>[x.dataset.musicItem,x.getBoundingClientRect().height,getComputedStyle(x).display])}));
+  assert.deepEqual(shown,[name],'favourites shown: '+JSON.stringify(shown)+' '+state);
   await t.btn('收藏 '+name).click();await t.view.getByText('還沒有收藏。按歌曲右邊').waitFor();await t.btn('♥ 收藏').click();assert.equal(await row.count(),all);
  }],
  ['單曲循環會重播同一首；關掉後接下一首',async t=>{
