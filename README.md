@@ -17,6 +17,7 @@
 | 每日學習與考試中心 | 每日詞卡、弱點與錯題、TOEIC 計時練習、IELTS、TOEFL、教材綜合測驗；個人目標 TOEIC 870／IELTS 6.5；近七日專項題實際作答、首次／最近正確率與弱點統計。 |
 | Cinema & Press Lab | 原創劇集、外刊精讀、字詞查詢、搭配、文法、同義改寫、逐句閱讀與自編測驗；有來源的外刊附原文連結。 |
 | 星際圖書館 | 樓層、閱讀長廊、私人書庫、六種座位場景、日夜天氣、勿擾模式、多人陪讀與共同討論。 |
+| ECU 自編教材 | ECU University Press：三本原創全英文教材（B1 心理學、B2 資訊管理、C1 研究方法），含圖解、案例、程式碼、詞彙、練習與參考文獻。 |
 | 小說與 Threads Library | 共用私人書架，支援 EPUB／PDF／TXT 等文件匯入（可擷取文字的文件）、閱讀進度、字典、筆記、收藏與原文閱讀。 |
 | Research Lab | 論文閱讀、引用整理、參考資料、研究筆記、Paper Dungeon 與知識圖譜；另有獨立學術英文工作室（18 題客觀題、五種角色答辯情境），不需匯入論文。 |
 | The Unknown Project | 六種挑戰模式：Unknown、Debate、Interview、Journalist、Teacher、Professor；英文資料研究、整理、報告、追問與反思，支援本機錄影。RC5.2 題庫達 500 個不同文字的研究問題（54 個領域）；預設跨領域隨機抽題，也可指定領域。 |
@@ -283,3 +284,13 @@ python -m http.server 8765
 - 內容取自從未合併的 PR #2，依現在的播放器重做；地圖的「島上音樂」與手機「音樂」App 共用同一份清單、收藏與循環設定。
 - 收藏與循環存在既有的 `ecu_music_v1`（只新增欄位，舊設定照常可用）；歌曲載入失敗時會顯示原因，恢復後可直接再播。
 - 驗證：Chromium 模擬手機檢查通過；iPhone 實機尚未驗收。
+
+## ECU University Press · 自編專業教材第一批（2026-12-23）
+
+- 三本原創教材，各八章，每本約 23–25 頁（以每頁 300 個英文字估算）：*How Memory Works*（B1 心理學）、*Information Systems in Practice*（B2 資訊管理）、*Designing Research You Can Defend*（C1 研究方法）。
+- 入口：選單「ECU 自編教材」、圖書館 3F，以及開放知識頁的「教材」。網址 `#/university/<書>/<章>` 可直接回到同一章。
+- 點英文字查字典、逐段朗讀（沿用英式／美式設定）、單字加入單字庫、即時解析的測驗、寫作草稿與完成紀錄。作答存在既有的 `ecu_studio_v1`，會隨裝置備份匯出。也可以加入書架，用原本的閱讀器讀純文字版。
+- 內容在 `books/press/*.txt`。`node scripts/press-books-test.mjs` 會檢查格式、正解、圖解、引用編號，並實際執行書中的 Python 比對輸出。
+- 由 AI 協助編寫，尚未經學科專家審訂；公司、人物與案例為虛構。參考文獻以 PubMed 或公開書目核對，其中 Loftus & Palmer（1974）未附連結，Saltzer & Schroeder 未列卷期。
+- 原有三本計算機科學短讀物保留不變，尚未擴充。
+- 狀態：已提交；Chromium 模擬手機與桌面測試通過；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。

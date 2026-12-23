@@ -9,7 +9,7 @@ import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-music1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-b1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-press1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -287,7 +287,7 @@ function checkTimedDeadline(){
 
 
 function enterPage(view){
- if(!['home','learn','reading','exams','overview','acting','threads','research','unknown','universe',...NAV_ITEMS.map(x=>x.id)].includes(view))return;
+ if(!['home','learn','reading','exams','overview','acting','threads','research','unknown','universe','university',...NAV_ITEMS.map(x=>x.id)].includes(view))return;
  // Explicit menu selection returns to that area's lobby, not a stale exercise.
  // In-memory sessions and persistent attempts remain available from resume controls.
  if(['cinema','press','mystery'].includes(view)){uiState.readingId=null;uiState.readingSearch='';uiState.mysteryReading=false;}
@@ -370,7 +370,8 @@ function hydratePhonePhotos(){
 const deferredModules=new Map();
 const deferredLoaders={
  knowledge:()=>import('./knowledge.js?v=20261223-news1'),
- floors:()=>import('./astral-floors.js?v=20261223-b1'),
+ floors:()=>import('./astral-floors.js?v=20261223-press1'),
+ university:()=>import('./university-press.js?v=20261223-press1'),
  openLibrary:()=>import('./open-library.js?v=20261223-f1'),
  libraryFloors:()=>import('./library-floors.js?v=20261223-b1'),
  art:()=>import('./astral-art.js?v=20261217-astral5'),
@@ -432,6 +433,7 @@ function mountDeferredFeatures(){
  deferredMount($('astralElevator'),'Floors',()=>deferredModule('floors'),mod=>mod.mountAstralFloors(uiState));
  deferredMount($('astralElevator'),'LibraryFloors',()=>deferredModule('libraryFloors'),mod=>mod.mountLibraryFloors(SAMPLE_BOOK.id));
  deferredMount($('openTextbooks'),'OpenTextbooks',()=>deferredModule('openLibrary'),(mod,root)=>mod.mountOpenTextbooks(root));
+ deferredMount($('universityRoot'),'University',()=>deferredModule('university'),(mod,root)=>mod.mountUniversity(root,{log:()=>studioLog(),save:saveStudio,addWord:w=>store.addNovelWord(w),notify:showToast,stopAudio:stopSpeaking}));
  deferredMount($('mysteryRegions'),'Mystery',()=>deferredModule('mystery'),mod=>mod.mountMysteryHub());
  for(const region of ['uk','us'])deferredMount($('originalCases-'+region),'Cases',()=>deferredModule('cases'),(mod,root)=>mod.mountOriginalCases(root,region));
  deferredMount($('astralSeats'),'Seats',()=>Promise.all([deferredModule('knowledge'),deferredModule('floors')]),([mod,floors],root)=>mod.mountAstralSeats(root,{getClock:()=>islandState(),mountArt:floors.mountFloorArtwork}));
@@ -451,6 +453,7 @@ function render() {
     threads: () => '<div id="knowledgeRoot"></div><p class="row"><button type="button" class="btn sm" data-phone-home="1">← 返回手機桌面</button><button type="button" class="btn sm" data-phone-app="threads">返回 Threads 社群</button></p>',
     research: () => '<div id="knowledgeRoot"></div>',
     unknown: () => '<div id="knowledgeRoot"></div>',
+    university: () => '<div id="universityRoot"></div>',
     universe: () => '<div id="universeRoot"></div>',
     acting: () => renderActing(uiState),
     home: () => (uiState.islandMode==='map'?renderDailyShortcut(store,practiceHistory()):'')+renderIsland(store,uiState),
@@ -617,6 +620,8 @@ document.addEventListener('click', async e => {
   if(uiState.backupBusy)return;
   const token=e.target.closest?.('[data-reader-word]');
   if(token&&uiState.view==='novels'&&uiState.activeBookId&&token.closest('[data-tap="true"]')){if(!String(window.getSelection?.()?.toString()||'').trim())await readerLookup(token.dataset.readerWord,token.closest('p')?.textContent||'');return;}
+  const pressWord=e.target.closest?.('[data-press-word]');
+  if(pressWord&&uiState.view==='university'){if(!String(window.getSelection?.()?.toString()||'').trim())await readerLookup(pressWord.dataset.pressWord,(pressWord.closest('p,td')?.textContent||'').replace(/\s*\[\d+\]|\s*▶$/g,''),document.querySelector('#universityRoot [data-press-title]')?.dataset.pressTitle||'');return;}
   const btn = e.target.closest('button');
   if (!btn) {
     const stage = uiState.view === 'home' && uiState.islandDecor ? e.target.closest('.room-stage.decor-editing') : null;
@@ -878,12 +883,12 @@ document.addEventListener('click', async e => {
     const log=studioLog(),map={};for(const b of uiState.novelBooks){if(b.id===SAMPLE_BOOK.id)continue;const c=bookCategory(b,log);if(c.suggested)map[b.id]=c.suggested;}
     try{const n=saveCategories(map);render();showToast('已採用 '+n+' 本的建議分類，仍可逐本修改');}catch(err){showToast('分類未能保存：'+err.message);}return;
   }
-  if(d.openPack||d.openArticle){
-    if(uiState.novelLoading||uiState.novelLibraryLoading||uiState.novelLibraryError||d.openPack&&!/^[a-z0-9-]+$/.test(d.openPack))return;
+  if(d.openPack||d.openArticle||d.openPress){
+    if(uiState.novelLoading||uiState.novelLibraryLoading||uiState.novelLibraryError||!/^[a-z0-9-]*$/.test(d.openPack||d.openPress||''))return;
     uiState.novelLoading=true;btn.disabled=true;if(d.openPack)showToast('正在下載教科書…');
     try{
-      const res=await fetch(d.openPack?'./books/open/'+d.openPack+'.json':'./data/open-articles.json',{cache:'no-cache'});if(!res.ok)throw Error('下載失敗（'+res.status+'）');
-      let pack=await res.json();
+      const res=await fetch(d.openPack?'./books/open/'+d.openPack+'.json':d.openPress?'./books/press/'+d.openPress+'.txt':'./data/open-articles.json',{cache:'no-cache'});if(!res.ok)throw Error('下載失敗（'+res.status+'）');
+      let pack;if(d.openPress){const {parseVolume,volumePack}=await import('./press-format.js?v=20261223-press1');pack=volumePack(d.openPress,parseVolume(await res.text()));}else pack=await res.json();
       if(d.openArticle){let found=null;for(const [name,source] of Object.entries(pack.sources||{})){const item=(source.items||[]).find(i=>i.url===d.openArticle);if(item){found=articlePack(name,source,item);break;}}if(!found)throw Error('文章已更新，請重新整理');pack=found;}
       const {added,duplicates}=planPack(await listBooksStrict(),packBooks(pack),identicalBook),entry=added[0];
       if(entry){await saveBook(entry.book);if(isCategory(entry.category))saveCategories({[entry.book.id]:entry.category});}
@@ -1775,7 +1780,7 @@ function restoreReaderPara(i){const el=$('novel-p-'+Math.max(0,Number(i)||0));if
 function showReaderSelection(){const sel=uiState.readerSelection,bar=$('readerSelection');if(!sel||!bar)return;const text=$('readerSelectedText');if(text)text.textContent=sel.text;bar.hidden=false;}
 function clearReaderSelection(){uiState.readerSelection=null;const bar=$('readerSelection');if(bar)bar.hidden=true;}
 document.addEventListener('selectionchange',()=>{if(document.querySelector('.paper-leisure'))return;if(uiState.view!=='novels'||!uiState.activeBookId)return;const sel=window.getSelection?.(),text=String(sel?.toString()||'').trim();if(!text)return;const anchor=sel?.anchorNode?.parentElement,focus=sel?.focusNode?.parentElement;const para=anchor?.closest('#novelReaderText .reader-paragraph');if(!para||!focus?.closest('#novelReaderText'))return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!b)return;uiState.readerSelection={bookId:b.id,ch:b.currentChapter||0,i:Number(para.dataset.readerIndex),text:text.slice(0,2000),context:para.querySelector('p')?.textContent||text};showReaderSelection();});
-let lookupRequest=0;async function readerLookup(word,context){const m=$('novelModal');if(!m)return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId),id=++lookupRequest;m.innerHTML='<p>查詢中…</p><button class="btn" data-act="closeNovelModal">關閉</button>';if(!m.open)m.showModal();try{const result=await lookupNovelWord(word,store);if(!m.open||id!==lookupRequest)return;m.innerHTML=result?renderNovelLookupModal(result,context.slice(0,600),b?.title||''):'<p>未找到詞條</p><button class="btn" data-act="closeNovelModal">關閉</button>';}catch{if(m.open&&id===lookupRequest)m.innerHTML='<p>查詢失敗</p><button class="btn" data-act="closeNovelModal">關閉</button>';}}
+let lookupRequest=0;async function readerLookup(word,context,title=''){const m=$('novelModal');if(!m)return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId),id=++lookupRequest;m.innerHTML='<p>查詢中…</p><button class="btn" data-act="closeNovelModal">關閉</button>';if(!m.open)m.showModal();try{const result=await lookupNovelWord(word,store);if(!m.open||id!==lookupRequest)return;m.innerHTML=result?renderNovelLookupModal(result,context.slice(0,600),title||b?.title||''):'<p>未找到詞條</p><button class="btn" data-act="closeNovelModal">關閉</button>';}catch{if(m.open&&id===lookupRequest)m.innerHTML='<p>查詢失敗</p><button class="btn" data-act="closeNovelModal">關閉</button>';}}
 let novelScrollTimer=null;
 window.addEventListener('scroll', () => {
   if(uiState.view==='novels'&&uiState.activeBookId&&!uiState.backupBusy&&!novelScrollTimer){const id=uiState.activeBookId,chapterAtScroll=uiState.novelBooks.find(b=>b.id===id)?.currentChapter||0;novelScrollTimer=setTimeout(()=>{novelScrollTimer=null;if(uiState.view!=='novels'||uiState.activeBookId!==id||uiState.backupBusy)return;const book=uiState.novelBooks.find(b=>b.id===id),nodes=document.querySelectorAll('.novel-paragraph');if(!book||!nodes.length||(book.currentChapter||0)!==chapterAtScroll)return;const y=Math.max(80,($('readerTop')?.getBoundingClientRect().bottom||0)+16);let lo=0,hi=nodes.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(nodes[mid].getBoundingClientRect().bottom<y)lo=mid+1;else hi=mid;}const rect=nodes[lo].getBoundingClientRect();if(rect.bottom>0&&rect.top<window.innerHeight){const ch=book.currentChapter||0;if(novelResume(id,ch)!==lo){saveStudio('resume:'+id+':'+ch,{kind:'resume',paragraph:lo});const progress=readingProgress(book,ch,lo,studioLog());if($('novelLocalProgress'))$('novelLocalProgress').textContent='本章 '+progress.local+'%';if($('novelGlobalProgress'))$('novelGlobalProgress').textContent='全書 '+progress.position+'%';}}},650);}
@@ -1805,7 +1810,7 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview','acting','threads','research','unknown','universe',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
+function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview','acting','threads','research','unknown','universe','university',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
 routeFromHash(true);
 render();
 bindMusic();
