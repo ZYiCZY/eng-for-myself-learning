@@ -5,9 +5,9 @@ import {bookIdentity} from './book-identity.js?v=20261215-audio1';
 import {safeSource} from './library-pack.js?v=20261223-mystery1';
 import {ENGRAVING_NOTE,engravingFor,printSheet,saveFile} from './newspaper.js?v=20261223-book1';
 import {loadPictures} from './book-pictures.js?v=20261223-book1';
-import {VOLUMES} from './university-press.js?v=20261223-press5';
+import {VOLUMES} from './university-press.js?v=20261223-press6';
 import {parseVolume} from './press-format.js?v=20261223-press1';
-import {figureSvg} from './press-figures.js?v=20261223-press5';
+import {figureSvg} from './press-figures.js?v=20261223-press6';
 import {zip} from '../town/js/photos.js';
 
 // Control characters are not allowed in EPUB pages, even escaped.
