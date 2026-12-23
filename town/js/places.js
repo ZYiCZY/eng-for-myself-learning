@@ -23,12 +23,12 @@ export function places(G){
   it('bed',640,310,880,475,'床',{acts:[['Take a nap','睡一下',i=>G.sleep(i)]]}),
   it('fridge',885,250,965,465,'冰箱',{acts:[['Take some strawberries','拿草莓',()=>G.give('strawberries')],['Take a slice of cake','拿一塊蛋糕',()=>G.give('cake')]]}),
   it('kitchen',970,330,1140,465,'廚房',{acts:[['Make a pot of Earl Grey','泡一壺伯爵茶',()=>G.make('tea','Chloe is making Earl Grey. No sugar.','Chloe 正在泡伯爵茶，不加糖。')],['Bake some scones','烤司康',()=>G.make('scone','Chloe is baking scones.','Chloe 正在烤司康。')]]}),
-  it('dining',1150,350,1280,480,'長椅',{seats:[seat(1205,520)],acts:[eatHere]})]});
+  it('dining',1150,350,1280,480,'長椅',{seats:[seat(1228,528)],acts:[eatHere]})]});
  const stall=(id,l,r,who,shop,en,zh)=>it(id,l,170,r,525,zh,{who,sign:en,acts:[[`Order at ${en}`,zh+'點餐',()=>G.shop(shop)]]});
  add('food',{en:'Food Street',zh:'美食街',img:'food',start:[200,600],items:[
   out(20,120,170,520),
   stall('fish',185,415,'cook','fishshop','Fish & Chips','炸魚薯條攤'),stall('noodle',430,650,'ramen','noodleshop','Noodles','湯麵攤'),stall('crepe',665,885,'baker','crepeshop','Crêpes','可麗餅攤'),stall('bubble',895,1115,'bubbles','bubbleshop','Bubble Tea','珍奶攤'),
-  it('bench',1115,410,1280,535,'長椅',{seats:[seat(1160,556),seat(1240,556)],acts:[eatHere]}),
+  it('bench',1115,410,1280,535,'長椅',{seats:[seat(1226,556)],acts:[eatHere]}),
   it('b1',330,560,560,668,'座位',{prop:1,seats:[seat(395,674),seat(495,674)],acts:[eatHere]}),
   it('b2',730,560,960,668,'座位',{prop:1,seats:[seat(795,674),seat(895,674)],acts:[eatHere]})],
   paint(g){const S=[['cook',290,372,520],['ramen',540,372,520],['baker',790,378,526],['bubbles',1050,372,520]];for(const [w,x,top,f] of S)behind(g,w,x,top,f,.44);for(const [s,x,y,c] of [['FISH & CHIPS',301,205,'#fff8e6'],['NOODLES',541,199,'#8a2f24'],['CRÊPES',778,198,'#a5426a'],['BUBBLE TEA',1007,205,'#2f6b4f']])text(g,s,x,y,25,c,'center',SERIF,800);}});
