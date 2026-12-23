@@ -27,8 +27,9 @@ export function searchFeatures(input){
  target.hidden=!query;
  const matches=destinations.filter(({id,label,group})=>
   [id,label,group,keywords[id]].join(' ').toLowerCase().includes(query));
+ const town='小島 散步 生活 走路 打工 機場 學校 朋友 town island life'.includes(query)?'<a class="btn sm" href="./town/">走進小島 · 散步生活</a>':'';
  target.innerHTML=query?matches.map(({id,label,mode})=>
-  button((mode?'data-island-mode':'data-entry')+'="'+id+'"',label,'sm')).join('')||'<small>找不到相符功能</small>':'';
+  button((mode?'data-island-mode':'data-entry')+'="'+id+'"',label,'sm')).join('')+town||'<small>找不到相符功能</small>':'';
 }
 // Five primary entries. Learning pages are reached from the island buildings (café, market, beach…)
 // or from the 書庫 / 考試 hubs. Nothing is removed: the folded "所有頁面" list keeps every page one tap away.

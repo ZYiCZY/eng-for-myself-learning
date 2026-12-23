@@ -1,6 +1,6 @@
 import {sceneImageURL} from './scene-image-url.js?v=1';
 import {musicState,trackListHTML,controlsHTML} from './music-player.js?v=20261217-voice2';
-import {featureSearch} from './navigation.js?v=20261215-audio1';
+import {featureSearch} from './navigation.js?v=20261223-town1';
 import {zones,localTime} from './island-time.js';
 import {portraitUrl,portraitThumbnailUrl} from './portrait-art.js?v=20261217-thumb1';
 // English Island map-first home: land-clamped virtual joystick walking, smooth camera follow,
@@ -96,7 +96,7 @@ export function renderMapHome(store,s,ctx){
   <button data-em-close>稍後回覆</button></section>`:'';
  const menu='<section class="em-place-card" data-em-card="menu" hidden><h2>英語島選單</h2>'+featureSearch()+'<div class="em-directory-list">'+
   [['learn','學院'],['reading','圖書館'],['mystery','偵探事務所'],['exams','考試'],['game','冒險'],['data','設定與備份']].map(([id,label])=>'<button data-entry="'+id+'">'+label+'</button>').join('')+
-  '<button data-island-mode="diary">日記</button><button data-island-mode="career">職業</button><button data-em-site="clock">時間設定</button><button data-island-clock="open">推進時間</button></div><button data-em-close>關閉</button></section>';
+  '<a class="em-town" href="./town/">走進小島 · 散步生活</a><button data-island-mode="diary">日記</button><button data-island-mode="career">職業</button><button data-em-site="clock">時間設定</button><button data-island-clock="open">推進時間</button></div><button data-em-close>關閉</button></section>';
  const clock='<section class="em-place-card" data-em-card="clock" hidden><h2>島嶼時區與時間</h2><p>可自由切換「台北／英國倫敦／美國紐約／手動」。預設跟隨台北時間；切換時區或手動調時都不會弄丟任何朋友訊息或學習紀錄！</p><div class="em-directory-list">'+
   Object.entries(zones).map(([zone,label])=>{
    const minute=zone==='manual'?(s.zone==='manual'?s.minute:(s.manualTime?.minute??540)):localTime(zone).minute;
@@ -131,7 +131,7 @@ export function renderMapHome(store,s,ctx){
   +'<div class="em-viewport" tabindex="0" aria-label="可拖移縮放的英語島地圖"><div class="em-canvas"><img class="em-art" src="'+esc(sceneImageURL('./assets/maps/english-island-figma.png?v=20261213-stable1'))+'" width="1024" height="683" alt="英語島插畫" loading="eager" decoding="async" fetchpriority="high" draggable="false"><div class="em-tint"></div>'+lamps+markers+residents+player+'</div></div>'
   +'<div class="em-hud"><div class="em-profile"><strong>'+({night:'晚安',dawn:'早安',day:'你好',dusk:'傍晚好'}[weather.phase])+', Chloe</strong><span>£ '+esc(s.cash)+'</span><span>Day '+s.day+'</span><button type="button" data-toggle-theme aria-label="切換深淺色模式" title="切換深色／淺色模式">'+(isDark?'☀️':'🌙')+'</button><button type="button" data-island-mode="phone" aria-label="手機">📱'+(ctx.unread?' '+ctx.unread:'')+'</button><button type="button" id="menuBtnMap" data-em-menu aria-label="選單">☰</button></div>'
   +'<article class="em-paper"><div class="em-paper-head"><strong>The Island Gazette</strong><span>'+(s.zone==='manual'?'Day '+s.day:dateLabel(s.zone))+'</span></div><div class="em-paper-kicker">英語島日報 · '+(done?'下一個挑戰':epStep>0?'進行中 '+epStep+'/'+epTotal:'今日劇情')+'</div><p>'+esc(task)+'</p><small>'+(done?'繼續你的學習路線':'下一站：'+esc(nextPlace[1])+(epStep>0?' · 繼續下一幕':' · 情境對話與選擇'))+'</small><div class="em-paper-actions">'+studyCta+'<button type="button" '+start+'>'+(done?'開始練習 →':epStep>0?'繼續下一幕 →':'點我出發 →')+'</button></div></article>'
-  +'<div class="em-clock"><button type="button" data-em-site="clock">'+zones[s.zone]+' '+weather.clock+' ▾</button><button type="button" data-island-clock="set">手動調時</button></div></div>'
+  +'<div class="em-clock"><button type="button" data-em-site="clock">'+zones[s.zone]+' '+weather.clock+' ▾</button><button type="button" data-island-clock="set">手動調時</button><a class="em-town" href="./town/">走進小島 →</a></div></div>'
   +'<div class="em-zoom"><button type="button" data-em-zoom="1" aria-label="放大">＋</button><button type="button" data-em-zoom="-1" aria-label="縮小">－</button><button type="button" data-em-center aria-label="定位到 Chloe">◎</button><button type="button" data-em-overview aria-label="全島總覽">▧</button></div>'
   +'<div class="em-joystick-dock" aria-label="移動搖桿（支援手指拖曳或鍵盤方向鍵）"><div class="em-joy-base" data-em-joy><div class="em-joy-knob" data-em-knob></div></div><span class="em-joy-hint">搖桿走路</span></div>'
   +'<div class="em-nearby-pill" data-em-nearby hidden></div>'

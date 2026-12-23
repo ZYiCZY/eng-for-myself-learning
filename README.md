@@ -292,6 +292,17 @@ python -m http.server 8765
 - 檢查：`node scripts/island-residents-smoke.mjs`（手機與桌面尺寸）。
 - 狀態：已提交；模擬手機與桌面檢查通過；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
 
+## 小島生活 · Chloe’s Island（2026-12-23）
+
+- 入口：英語島地圖上的「走進小島」，網址 `./town/`。原本的英語島地圖、劇情、手機與學習紀錄都沒有變動；小島是另外一頁，選單可以回首頁或複習頁。
+- 內容：水彩小島自由走動，可進出家、咖啡廳（打工）、美食街、電影院、服飾店、圖書館（短推理）、唱片行、學院與機場（四個城市），十位朋友各有口吻。
+- 朋友有自己的平日與週末作息，會主動傳訊息約見面；半夜傳訊息要等對方早上回。時鐘預設「故事時間」（離開網頁就停、可快轉），也能改成跟著現實時間。快轉與切換都不會漏掉訊息。
+- 學院有 8 堂短課、32 題，答錯的題目可重做，並連到網站正式課程。小島的分數不計入正式學習紀錄。
+- 存檔在 `ecu_town_v1`，會隨裝置 JSON 備份匯出；還原時已有小島存檔的裝置保留自己的。明信片照片放在瀏覽器 IndexedDB `ecu_town`，不佔學習紀錄的空間，也不在備份內。
+- 美術以專案 Figma 檔的 AI 生圖製作；對話、課文、短推理與三首曲子為原創，由 AI 協助編寫。沒有角色配音。
+- 檢查：`node scripts/town-data-test.mjs`、`node scripts/town-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
+- 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
+
 ## ECU University Press · 第二批：推理懸疑相關的知識（2026-12-23）
 
 - 新增三本，各八章，用一個虛構案件貫穿全書，最後一章破案：*Reading the Scene*（B1 鑑識科學）、*The Unreliable Witness*（B2 犯罪心理）、*Secrets in Plain Sight*（B2 密碼學，書中 Python 都能執行）。

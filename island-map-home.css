@@ -253,3 +253,6 @@ html[data-theme="dark"] .em-world .em-paper-actions button:last-child{background
 .em-world .em-canvas .em-resident.em-npc-walker{z-index:1201!important}
 .em-world .em-canvas .em-resident.em-player{z-index:1202!important}
 .em-world .em-canvas .em-resident:hover,.em-world .em-canvas .em-resident:focus-visible{z-index:1250!important}
+.em-world a.em-town{display:inline-flex;align-items:center;min-height:32px;padding:5px 13px;border-radius:12px;background:#e8c77b;color:#17342a;border:1px solid rgba(23,52,42,.35);font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(12,28,22,.25)}
+.em-world .em-directory-list a.em-town{justify-content:center;min-height:44px}
+.em-world a.em-town:focus-visible{outline:3px solid #17342a;outline-offset:2px}
