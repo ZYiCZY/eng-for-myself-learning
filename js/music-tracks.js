@@ -1,6 +1,7 @@
 // Background-music library shared by the island map and the phone's Music app.
-// Every track is public domain or CC-licensed (see license / sourceUrl). Wikimedia recordings first, then pieces rendered for this site
+// Every recording here is public domain or CC-licensed (see license / sourceUrl); the AI-generated originals at the end come from ecu-originals.js. Wikimedia recordings first, then pieces rendered for this site
 // from public-domain scores in the music21 corpus (fluidsynth + FluidR3 GM soundfont), all MP3 for iPhone.
+import {originalTracks} from './ecu-originals.js?v=20261224-orig1';
 export const MUSIC_TRACKS = [
   {
     id: 'clair-de-lune',
@@ -445,5 +446,6 @@ export const MUSIC_TRACKS = [
     license: "CC BY 4.0 (Internet Archive)",
     sourceUrl: "https://archive.org/details/mozart-symphonies-35",
     cover: "./assets/rooms/friends/annabeth-loft.webp"
-  }
+  },
+  ...originalTracks()
 ];
