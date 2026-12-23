@@ -41,7 +41,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      # The same WebKit as town.yml. The one in 1.51.1 (18.4) now and then dies inside its own library while a page opens.
+      - run: npm install --no-save --no-package-lock playwright@1.66.1
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - name: Work through every phone app
         run: |
