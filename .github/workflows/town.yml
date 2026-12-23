@@ -19,6 +19,8 @@ on:
       - 'town/**'
       - 'scripts/town-*.mjs'
       - 'js/town-home.js'
+      - 'js/island.js'
+      - 'scripts/shared-purse-test.mjs'
       - 'town-home.css'
       - 'js/app.js'
       - '.github/workflows/town.yml'
@@ -28,6 +30,8 @@ on:
       - 'town/**'
       - 'scripts/town-*.mjs'
       - 'js/town-home.js'
+      - 'js/island.js'
+      - 'scripts/shared-purse-test.mjs'
       - 'town-home.css'
       - 'js/app.js'
       - '.github/workflows/town.yml'
@@ -41,7 +45,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: ${{ fromJSON((inputs.repeat || '1') != '1' && '["webkit"]' || '["chromium","webkit"]') }}
-        part: ${{ fromJSON(inputs.parts || '["life,trip", "out,house", "night,land", "days", "away", "wide", "more", "album", "home"]') }}
+        part: ${{ fromJSON(inputs.parts || '["life,trip", "out,house", "night,land", "days", "away", "wide", "more", "album", "home", "shared"]') }}
     env:
       ECU_ENGINE: ${{ matrix.engine }}
       TOWN_PART: ${{ matrix.part }}
@@ -51,7 +55,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/town-data-test.mjs
+      - run: node scripts/town-data-test.mjs && node scripts/shared-purse-test.mjs
       - run: npm install --no-save --no-package-lock playwright@${{ inputs.playwright || '1.66.1' }}
       - uses: actions/cache@v4
         with:
@@ -90,7 +94,7 @@ jobs:
           bad=0
           for n in $(seq 1 ${{ inputs.repeat || 1 }}); do
             echo "== walk $n"
-            DEBUG=pw:browser TOWN_SHOTS=town-diagnostics node scripts/$([ "$TOWN_PART" = home ] && echo town-home-smoke || echo town-smoke).mjs 2>/tmp/browser.log || { bad=1; echo "-- what the browser said"; tail -n 60 /tmp/browser.log | cut -c1-400
+            DEBUG=pw:browser TOWN_SHOTS=town-diagnostics node scripts/$(case "$TOWN_PART" in home|shared) echo "town-$TOWN_PART-smoke";; *) echo town-smoke;; esac).mjs 2>/tmp/browser.log || { bad=1; echo "-- what the browser said"; tail -n 60 /tmp/browser.log | cut -c1-400
               echo "-- memory"; tail -n 60 /tmp/memory.log 2>/dev/null || true; sudo dmesg | tail -n 5; echo "-- waits"; tail -n 70 /tmp/waits.log 2>/dev/null || true
               sleep 5; for c in $(grep -lE 'received signal SIG(ILL|ABRT)' /tmp/gdb.*.log); do echo "-- $c"; grep -vE '^.New|warning|^$' "$c" | tail -n 160 | cut -c1-260; done; }
           done

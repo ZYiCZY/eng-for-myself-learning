@@ -45,3 +45,5 @@
 #app .ip-ic-threadlibrary{background:linear-gradient(145deg,#35695e,#173d35);color:#f8e8be}
 #app .ip-app-tile[data-thread-library-launcher] .ip-app-label{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;overflow-wrap:normal;text-align:center}
 #app .ip-thread-library-link{display:flex;flex-direction:column;gap:4px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:12px;margin:0 0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-alt);color:var(--ink);text-align:left;white-space:normal;overflow-wrap:anywhere}
+/* Newer Safari holds the page still by watching something on it. Inside the phone's own scroller that made the page jump by as much as the phone had scrolled, and the tap missed. */
+.iphone16-screen{overflow-anchor:none}
