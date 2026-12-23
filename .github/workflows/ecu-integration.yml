@@ -29,6 +29,10 @@ on:
       - 'scripts/mystery-shelf-smoke.mjs'
       - 'scripts/press-books-test.mjs'
       - 'scripts/university-press-smoke.mjs'
+      - 'js/sprite-motion.js'
+      - 'js/island-map-home.js'
+      - 'island-map-home.css'
+      - 'scripts/island-residents-smoke.mjs'
       - 'js/extra-views.js'
       - 'scripts/study-workflow-test.mjs'
       - 'js/navigation.js'
@@ -71,6 +75,7 @@ jobs:
           node scripts/ecu-integration-smoke.mjs
           node scripts/university-press-smoke.mjs
           node scripts/mystery-shelf-smoke.mjs
+          node scripts/island-residents-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

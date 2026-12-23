@@ -3,8 +3,8 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-music1';
-import {mountMapHome} from './island-map-home.js?v=20261217-rc5.4b';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-walk1';
+import {mountMapHome} from './island-map-home.js?v=20261223-walk1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-music1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';

@@ -7,6 +7,7 @@ import {portraitUrl,portraitThumbnailUrl} from './portrait-art.js?v=20261217-thu
 // clear indoor vs. outdoor NPC presence, direct street NPC dialogue, and Light/Dark theme sync.
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 import {miniature,miniatureNames} from './island-miniatures.js?v=20261215-audio1';
+import {animateResident} from './sprite-motion.js?v=20261223-walk1';
 const W=1024,H=683;
 const places=[
  ['home','溫莎小屋','Windsor House',24,25,'今日詞卡、住宅、小說與衣櫃','house'],
@@ -53,7 +54,7 @@ export function renderMapHome(store,s,ctx){
  const ch=anchor(currentPlace);
  const questNpc=!done&&ep?.cast?ep.cast:'';
  if(lastMapPlace!==currentPlace){playerPos=null;lastMapPlace=currentPlace;}
- let startX=playerPos?playerPos.x:Math.max(12,Math.min(88,ch[3]+1));
+ let startX=playerPos?playerPos.x:ch[3]+(isOnIsland(ch[3]+9,ch[4]+3.2)?9:-9);
  let startY=playerPos?playerPos.y:Math.max(15,Math.min(86,ch[4]+3.2));
  if(!isOnIsland(startX,startY)){startX=50;startY=45;}
 
@@ -165,8 +166,10 @@ export function mountMapHome(){
   const path=ROAD_PATHS[pathKey]||ROAD_PATHS.strollA;
   const startIdx=(Number(el.dataset.npcIdx)||i)%path.length;
   const pt=path[startIdx];
-  return {el,name:el.dataset.npcName||'',path,seg:startIdx,x:pt[0],y:pt[1],speed:2.0+(i%4)*0.45,pause:0.5+(i%5)*0.6};
+  return {el,walk:animateResident(el),phase:i*.3,name:el.dataset.npcName||'',path,seg:startIdx,x:pt[0],y:pt[1],speed:2.0+(i%4)*0.45,pause:0.5+(i%5)*0.6};
  });
+
+ const playerWalk=playerEl?animateResident(playerEl):()=>{};let playerPhase=0;
 
  function updateNearby(){
   if(!nearbyEl)return;
@@ -257,7 +260,7 @@ export function mountMapHome(){
     playerEl.style.left=px.toFixed(2)+'%';
     playerEl.style.top=py.toFixed(2)+'%';
     playerEl.style.zIndex=String(Math.round(py*10+5));
-    playerEl.classList.add('is-walking');
+    playerEl.classList.add('is-walking');playerWalk((playerPhase+=dt*2)%1);
     if(Math.abs(nx)>0.15)playerEl.classList.toggle('face-left',nx<0);
     if(followCamera){
      if(view.zoom<1.45)view.zoom+=(1.45-view.zoom)*Math.min(1,dt*5);
@@ -270,13 +273,13 @@ export function mountMapHome(){
     }
     updateNearby();
    } else {
-    playerEl.classList.remove('is-walking');
+    playerEl.classList.remove('is-walking');playerWalk(null);
    }
   }
 
   if(!reducedMotion){
    for(const w of npcWalkers){
-    if(w.pause>0){w.pause-=dt;w.el.classList.remove('is-walking');continue;}
+    if(w.pause>0){w.pause-=dt;w.el.classList.remove('is-walking');w.walk(null);continue;}
     const nextIdx=(w.seg+1)%w.path.length;
     const target=w.path[nextIdx];
     const dx=target[0]-w.x, dy=target[1]-w.y, dist=Math.hypot(dx,dy);
@@ -291,7 +294,7 @@ export function mountMapHome(){
      w.el.style.left=w.x.toFixed(2)+'%';
      w.el.style.top=w.y.toFixed(2)+'%';
      w.el.style.zIndex=String(Math.round(w.y*10));
-     w.el.classList.add('is-walking');
+     w.el.classList.add('is-walking');w.walk((w.phase+=dt*1.6)%1);
      if(Math.abs(dx)>0.2)w.el.classList.toggle('face-left',dx<0);
     }
    }

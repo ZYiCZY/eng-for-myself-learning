@@ -286,6 +286,12 @@ python -m http.server 8765
 - 收藏與循環存在既有的 `ecu_music_v1`（只新增欄位，舊設定照常可用）；歌曲載入失敗時會顯示原因，恢復後可直接再播。
 - 驗證：Chromium 模擬手機檢查通過；iPhone 實機尚未驗收。
 
+## 英語島地圖 · 小人走路修正（2026-12-23）
+
+- 小人走路時腳會動，沿用原本的像素角色圖，沒有換掉美術；Chloe 起始位置移到地名旁，居民不再被地名牌擋住。
+- 檢查：`node scripts/island-residents-smoke.mjs`（手機與桌面尺寸）。
+- 狀態：已提交；模擬手機與桌面檢查通過；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
+
 ## ECU University Press · 第二批：推理懸疑相關的知識（2026-12-23）
 
 - 新增三本，各八章，用一個虛構案件貫穿全書，最後一章破案：*Reading the Scene*（B1 鑑識科學）、*The Unreliable Witness*（B2 犯罪心理）、*Secrets in Plain Sight*（B2 密碼學，書中 Python 都能執行）。
