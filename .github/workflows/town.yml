@@ -47,8 +47,9 @@ jobs:
           node-version: '22'
       - run: node scripts/town-data-test.mjs
       - run: npm install --no-save --no-package-lock playwright@${{ inputs.playwright || '1.66.1' }}
+      - run: npx playwright install-deps ${{ matrix.engine }}
       - name: Install the browser (a stalled download is started again)
-        run: for n in 1 2 3; do timeout 150 npx playwright install --with-deps ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
+        run: for n in 1 2 3; do timeout 150 npx playwright install ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
       - name: Walk through the island
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/town-server.log 2>&1 &
