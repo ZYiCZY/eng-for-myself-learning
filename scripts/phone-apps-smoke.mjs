@@ -250,14 +250,11 @@ app('music',MORNING,[
   await t.open('音樂');const row=t.view.locator('.music-item:visible'),all=await row.count(),search=t.view.getByLabel('搜尋內建歌曲');
   await search.fill('CHOPIN');assert.ok(await row.count()>0&&await row.count()<all);assert.ok((await row.allInnerTexts()).every(x=>/chopin/i.test(x)));
   const name=await row.first().locator('strong').innerText();
-  await t.page.evaluate(()=>{window.taps=[];const at=()=>[scrollY,document.querySelector('.iphone16-viewport').scrollTop,...['.iphone16-screen','.island-nav'].map(q=>Math.round(document.querySelector(q)?.getBoundingClientRect().top)),innerHeight,Math.round(visualViewport.height),document.body.className].join('/');addEventListener('scroll',e=>taps.push('scroll '+(e.target.className||e.target.nodeName)+' '+at()),true);addEventListener('resize',()=>taps.push('resize '+at()));const to=window.scrollTo;window.scrollTo=function(...a){taps.push('scrollTo '+JSON.stringify(a)+new Error().stack.split('\n').slice(0,4).join('<'));return to.apply(this,a);};for(const n of ['pointerdown','pointerup','click','change'])addEventListener(n,e=>taps.push(n+' '+(e.target.className||e.target.tagName)+' '+(e.target.isConnected?'':'gone ')+(e.target.getAttribute?.('aria-label')||'')+' '+Math.round(e.clientY||0)+' '+at()),true);});
   await t.btn('收藏 '+name).click();
-  assert.equal(await t.btn('收藏 '+name).getAttribute('aria-pressed'),'true','the heart did not take: '+JSON.stringify(await t.page.evaluate(()=>[taps,localStorage.getItem('ecu_music_v1'),document.querySelectorAll('[data-music-fav]').length])));
+  assert.equal(await t.btn('收藏 '+name).getAttribute('aria-pressed'),'true','the tap missed the heart');
   await search.fill('zzzz');await t.view.getByText('找不到符合的歌曲').waitFor();await search.fill('');assert.equal(await row.count(),all);
   await t.btn('單曲循環').click();await t.load();await t.open('音樂');
-  assert.equal(await t.btn('單曲循環').getAttribute('aria-pressed'),'true');await t.btn('♥ 收藏').click();
-  const shown=await row.locator('strong').allInnerTexts(),state=await t.view.evaluate(v=>JSON.stringify({saved:localStorage.getItem('ecu_music_v1'),count:v.querySelector('[data-music-count]').textContent,only:v.querySelector('[data-music="favorites"]').getAttribute('aria-pressed'),search:v.querySelector('[data-music-search]').value,items:[...v.querySelectorAll('[data-music-item]:not([hidden])')].map(x=>[x.dataset.musicItem,x.getBoundingClientRect().height,getComputedStyle(x).display])}));
-  assert.deepEqual(shown,[name],'favourites shown: '+JSON.stringify(shown)+' '+state);
+  assert.equal(await t.btn('單曲循環').getAttribute('aria-pressed'),'true');await t.btn('♥ 收藏').click();assert.deepEqual(await row.locator('strong').allInnerTexts(),[name]);
   await t.btn('收藏 '+name).click();await t.view.getByText('還沒有收藏。按歌曲右邊').waitFor();await t.btn('♥ 收藏').click();assert.equal(await row.count(),all);
  }],
  ['單曲循環會重播同一首；關掉後接下一首',async t=>{
