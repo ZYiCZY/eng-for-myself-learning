@@ -27,6 +27,10 @@ on:
       - 'js/air-player.js'
       - 'js/mini-player.js'
       - 'js/media-words.js'
+      - 'js/film-*.js'
+      - 'films/**'
+      - 'ecu-films.css'
+      - 'scripts/films-test.mjs'
       - 'ecu-radio.css'
       - 'assets/radio/**'
       - 'scripts/ecu-radio-test.mjs'
@@ -52,6 +56,10 @@ on:
       - 'js/air-player.js'
       - 'js/mini-player.js'
       - 'js/media-words.js'
+      - 'js/film-*.js'
+      - 'films/**'
+      - 'ecu-films.css'
+      - 'scripts/films-test.mjs'
       - 'ecu-radio.css'
       - 'assets/radio/**'
       - 'scripts/ecu-radio-test.mjs'
@@ -84,7 +92,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/town-data-test.mjs && node scripts/shared-purse-test.mjs && node scripts/town-english-test.mjs && node scripts/town-calendar-test.mjs && node scripts/town-bank-test.mjs && node scripts/ecu-originals-test.mjs && node scripts/ecu-radio-test.mjs
+      - run: node scripts/town-data-test.mjs && node scripts/shared-purse-test.mjs && node scripts/town-english-test.mjs && node scripts/town-calendar-test.mjs && node scripts/town-bank-test.mjs && node scripts/ecu-originals-test.mjs && node scripts/ecu-radio-test.mjs && node scripts/films-test.mjs
+      # Another site's files: worth knowing about, but not a fault in this change.
+      - name: Are the films still on Wikimedia Commons?
+        if: matrix.part == 'air' && matrix.engine == 'chromium'
+        continue-on-error: true
+        timeout-minutes: 6
+        run: node scripts/films-live.mjs
       - run: npm install --no-save --no-package-lock playwright@${{ inputs.playwright || '1.66.1' }}
       - uses: actions/cache@v4
         with:
