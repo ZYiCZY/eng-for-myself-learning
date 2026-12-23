@@ -9,7 +9,8 @@ export async function open(){if(deck)return deck;
 export const state=()=>deck?deck.musicState():null;
 export const playing=()=>!!state()?.playing;
 export const tracks=()=>deck?deck.musicTracks():[];
-export const play=id=>deck.playTrack(id),pause=()=>deck?.pauseMusic(),next=()=>deck.nextTrack(1);
+const tune=()=>dispatchEvent(new Event('town:tune')); // the radio and the telly make way
+export const play=id=>{tune();return deck.playTrack(id);},pause=()=>deck?.pauseMusic(),next=()=>{tune();return deck.nextTrack(1);};
 export const external=()=>!!deck?.externalMusicMode();
 const pref=()=>{try{return JSON.parse(localStorage.getItem('ecu_music_v1'))||{};}catch{return {};}};
 export const hearts=()=>new Set(Array.isArray(pref().favorites)?pref().favorites:[]);

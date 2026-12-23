@@ -1,7 +1,7 @@
 // The home page is the walking island (town/). It lives in one frame that stays loaded, asleep, while other pages are open.
 import {dailyWordStatus} from './journey.js?v=20261217-rc5.4';
-import {kept} from '../town/js/shared.js?v=20261223-town11';
-import {takeTown} from './town-review.js?v=20261223-world2';
+import {kept} from '../town/js/shared.js?v=20261224-town12';
+import {takeTown} from './town-review.js?v=20261224-air1';
 import * as player from './music-player.js?v=20261217-voice2';
 window.ecuMusic=player; // the island's record shop plays through the same player
 const host=()=>document.getElementById('townHost');
@@ -23,7 +23,7 @@ export function mountTownHome(open,release=false,store=null){
  if(release){h.replaceChildren();h.hidden=true;return;}
  if(!open){if(!h.hidden)tell('town:sleep');h.hidden=true;return;}
  const waking=h.hidden;h.hidden=false;
- if(!frame()){const f=document.createElement('iframe');f.title='小島 Chloe’s Island';f.allow='autoplay; web-share; fullscreen';f.src='./town/';h.append(f);return;}
+ if(!frame()){const f=document.createElement('iframe');f.title='小島 Chloe’s Island';f.allow='autoplay; web-share; fullscreen; microphone; encrypted-media; picture-in-picture';f.src='./town/';h.append(f);return;}
  if(waking)tell('town:wake');
 }
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-town-menu]'))document.getElementById('menuBtn')?.click();});

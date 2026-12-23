@@ -1,6 +1,6 @@
 // What was kept while playing on the island joins the word reviews and grammar notes; academy mistakes can be answered again here.
-import {kept,mend} from '../town/js/shared.js?v=20261223-town11';
-import {LESSONS} from '../town/js/lessons.js';
+import {kept,mend} from '../town/js/shared.js?v=20261224-town12';
+import {lessonOf} from '../town/js/lessons.js?v=20261224-town12';
 import {studioLog,saveStudio} from './studios.js?v=20261218-speaking2';
 import {esc} from './ui-shared.js?v=20261215-audio1';
 import {normalizeWordKey} from './schema.js?v=20261215-audio1';
@@ -17,9 +17,9 @@ export function takeTown(store){
  if(fresh.length&&store.isStorageOK)saveStudio(TAKEN,{list:[...taken,...fresh].slice(-2000)});
  return fresh.length;
 }
-const find=key=>{const [id,n]=key.split(':'),l=LESSONS.find(x=>x.id===id),q=l?.qs[+n];return q?{key,l,q}:null;};
+const find=key=>{const [id,n]=key.split(':'),l=lessonOf(id),q=l?.qs[+n];return q?{key,l,q}:null;};
 const open=()=>kept().miss.map(find).filter(Boolean);
-const body=()=>{const l=open();return '<h2>小島學院的錯題（'+l.length+'）</h2><p class="small muted">答對就會從這裡和小島一起移除，不會算進正式成績。</p>'+l.map(({key,l,q})=>'<div class="list-row" data-town-miss="'+esc(key)+'"><span class="tag neutral">'+esc(l.title)+' · '+esc(l.zh)+'</span><p style="margin:6px 0 4px;font-weight:600">'+esc(q.s)+'</p><div class="row">'+q.a.map((a,i)=>'<button type="button" class="btn sm" data-town-answer="'+i+'">'+esc(a)+'</button>').join('')+'</div><div class="small mt-sm" role="status"></div></div>').join('');};
+const body=()=>{const l=open();return '<h2>小島學院的錯題（'+l.length+'）</h2><p class="small muted">答對就會從這裡和小島一起移除，不會算進正式成績。</p>'+l.map(({key,l,q})=>'<div class="list-row" data-town-miss="'+esc(key)+'"><span class="tag neutral">'+esc(l.title)+' · '+esc(l.zh)+'</span><p style="margin:6px 0 4px;font-weight:600">'+esc(q.s)+'</p><div class="row">'+[0,1,2].map(i=>(i+key.length)%3).map(i=>'<button type="button" class="btn sm" data-town-answer="'+i+'">'+esc(q.a[i])+'</button>').join('')+'</div><div class="small mt-sm" role="status"></div></div>').join('');};
 export const renderTownMisses=()=>open().length?'<section class="card" id="townMisses">'+body()+'</section>':'';
 if(typeof document!=='undefined')document.addEventListener('click',e=>{
  const b=e.target.closest?.('[data-town-answer]');if(!b)return;

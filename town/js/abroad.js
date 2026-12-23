@@ -42,7 +42,7 @@ export function abroad(add,it,G,out,eatHere,CREW,frame,text){
   tb('read','t1',400,664,'閱讀桌'),tb('read','t2',930,664,'閱讀桌')],
   paint(g,t){behind(g,'librarian',1490,460,.49,[1390,120,1600,326]);const a=.10+Math.sin(t*9)*.025+Math.sin(t*5.3)*.03,r=g.createRadialGradient(928,376,10,928,396,260);r.addColorStop(0,`rgba(255,170,70,${a*2.4})`);r.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=r;g.fillRect(660,150,540,540);g.strokeStyle='rgba(210,228,240,.35)';g.lineWidth=1.4;for(let i=0;i<30;i++){const x=486+(i*47)%194,y=60+((i*83+t*330)%225);g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+14);g.stroke();}}});
  add('records',{...base,w:2100,en:'Off the Record',zh:'唱片行',img:'records',start:[210,580],items:[out(45,85,195,420),
-  it('listen',211,85,730,440,'試聽區',{acts:[['Listen to a record','戴耳機聽唱片',()=>G.listen()]]}),
+  it('listen',211,85,730,440,'試聽區',{acts:[['Listen to a record','戴耳機聽唱片',()=>G.listen()],['Try the radio','聽電臺、Podcast 或看 YouTube',()=>G.air()]]}),
   it('sofa',732,280,1130,432,'沙發',{seats:[820,932,1043].map(x=>seat(x,446)),acts:[eatHere]}),
   it('stage',1131,30,1428,432,'小舞台',{acts:[['Sing at the open mic','上台唱一句',()=>G.sing()]]}),
   it('piano',1435,215,1642,446,'鋼琴',{acts:[['Play the piano','彈鋼琴',()=>G.piano()]]}),
@@ -59,7 +59,7 @@ export function abroad(add,it,G,out,eatHere,CREW,frame,text){
   paint(g){behind(g,'agent',574,496,.47,[508,240,630,338]);text(g,'WAY OUT',155,88,24,'#f3ead2','center',SERIF,700);text(g,'DUTY FREE',1566,159,19,'#2c4a73','center',SERIF,800);text(g,'GATE 7',1812,165,24,'#f3ead2','center',SERIF,700);
    text(g,'DEPARTURES',590,103,17,'#ffd98a','center',SERIF,700);[['London','LDN 07','10:40'],['New York','NYC 07','11:15'],['Paris','PAR 07','12:05'],['Tokyo','TYO 07','13:30']].forEach(([a,b,c],i)=>{const y=127+i*28;text(g,a,418,y,19,'#f3ead2','left',SERIF,500);text(g,c,620,y,19,'#ffd98a','center',SERIF,500);text(g,b,764,y,19,'#cfe3c4','right',SERIF,500);});}});
  add('school',{...base,lo:512,en:'Asterwick Academy',zh:'Asterwick 學院',img:'school',start:[120,610],items:[out(20,130,185,464),
-  it('board',612,86,1080,360,'黑板',{y:464,acts:[['Start a lesson','開始上課',()=>G.lessons()]]}),
+  it('board',612,86,1080,360,'黑板',{y:464,acts:[['Start a lesson','開始上課',()=>G.lessons()],['Practise speaking','跟讀和口說練習',()=>G.speak()]]}),
   it('teacher',1087,240,1364,480,'老師',{acts:[['Talk to Mrs Thistlewood','跟老師說話',()=>G.teacher()]]}),
   it('notices',1366,120,1476,304,'公告欄',{y:466,acts:[['Read the noticeboard','看公告欄',()=>G.courses()]]}),
   it('fish',1477,240,1645,466,'魚缸',{acts:[['Feed the fish','餵魚',()=>G.feed()]]}),
