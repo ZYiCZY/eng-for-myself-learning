@@ -1,4 +1,5 @@
 // The old shops made wide: The Copper Kettle, Food Street, The Picture House and Willow & Thread, and what is new in them.
+import {table} from './abroad.js';
 const seat=(x,y)=>({x,y}),SERIF='"Alegreya","Noto Serif TC",serif';
 export const SHOPS2={
  curryshop:{who:'asha',en:'Hello, my dear! How hot do you like it?',zh:'哈囉，親愛的！妳能吃多辣？',menu:[['curry','Vegetable curry','蔬菜咖哩飯',9,40],['samosas','Two samosas','兩個咖哩餃',5,20],['lassi','Mango lassi','芒果優格飲',4,12]]},
@@ -38,7 +39,7 @@ export function highstreet(add,it,G,out,eatHere,CREW,frame,text){
  const STALLS=[['fish',225,436,'cook','fishshop','Fish & Chips','炸魚薯條攤','#22527f'],['noodle',462,670,'ramen','noodleshop','Noodles','湯麵攤','#8a2f24'],['crepe',698,898,'baker','crepeshop','Crêpes','可麗餅攤','#a5426a'],['bubble',918,1111,'bubbles','bubbleshop','Bubble Tea','珍奶攤','#2f6b4f'],['curry',1130,1326,'asha','curryshop','Asha’s Curry','咖哩攤','#a4521a'],['pizza',1350,1544,'marco','pizzashop','Marco’s Pizza','披薩攤','#8a6410']];
  add('food',{...base,en:'Food Street',zh:'美食街',img:'food',start:[170,570],items:[out(5,95,165,435),...STALLS.map(s=>stall(...s)),
   it('bench',1545,350,1680,440,'長椅',{seats:[seat(1605,458)],acts:[eatHere]}),
-  ...[[300,540],[690,930],[1080,1320]].map(([l,r],i)=>it('b'+(i+1),l,560,r,668,'座位',{prop:1,seats:[seat((l+r)/2-50,674),seat((l+r)/2+50,674)],acts:[eatHere]}))],
+  ...[330,810,1290].map((x,i)=>table(it,eatHere,'food','b'+(i+1),x,674))],
   paint(g){const top=364;
    behind(g,'cook',318,488,.44,[258,240,436,top],[[240,337,363,370],[364,328,399,370]]);behind(g,'ramen',566,488,.44,[484,240,656,top],[[480,322,540,370],[588,331,656,370]]);
    behind(g,'baker',787,490,.44,[718,240,888,top],[[753,348,823,370],[828,336,888,370]]);behind(g,'bubbles',977,488,.44,[920,240,1070,top],[[932,328,952,370],[954,328,976,370],[992,328,1011,370],[1021,328,1041,370]]);
@@ -49,7 +50,8 @@ export function highstreet(add,it,G,out,eatHere,CREW,frame,text){
   it('fire',645,190,862,430,'壁爐',{acts:[['Warm up by the fire','烤火取暖',()=>G.warm()]]}),
   it('bench',890,300,1130,424,'座位',{seats:[seat(960,444),seat(1065,444)],acts:[eatHere]}),
   it('board',1034,120,1168,258,'公布欄',{y:424,acts:[['Read the noticeboard','看公布欄',()=>G.notices()]]}),
-  it('counter',1175,40,1680,439,'櫃台',{acts:[['Order something','點餐',()=>G.shop('cafeshop')],['Start a shift','開始打工（賺錢）',()=>G.work()]]})],
+  it('counter',1175,40,1680,439,'櫃台',{acts:[['Order something','點餐',()=>G.shop('cafeshop')],['Start a shift','開始打工（賺錢）',()=>G.work()]]}),
+  ...[330,760,1190].map((x,i)=>table(it,eatHere,'cafe','t'+(i+1),x,664))],
   paint(g,t){behind(g,'barista',1449,424,.5,[1380,60,1540,292],[[1335,225,1417,295],[1482,230,1550,295]]);const a=.1+Math.sin(t*9)*.025+Math.sin(t*5.3)*.03,r=g.createRadialGradient(754,375,8,754,390,190);r.addColorStop(0,`rgba(255,170,70,${a*2.2})`);r.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=r;g.fillRect(560,200,390,390);}});
  add('cinema',{...base,en:'The Picture House',zh:'電影院',img:'cinema',start:[170,570],items:[out(45,60,280,424),
   it('booth',322,90,482,433,'售票亭',{acts:[['Buy a ticket','買票',()=>G.ticket()]]}),
