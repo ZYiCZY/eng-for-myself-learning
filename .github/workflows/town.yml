@@ -26,7 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        part: ['life,trip', 'out,house', 'night,land', 'days', 'away', 'wide', 'more']
+        part: ['life,trip', 'out,house', 'night,land', 'days', 'away', 'wide', 'more', 'album']
     env:
       ECU_ENGINE: ${{ matrix.engine }}
       TOWN_PART: ${{ matrix.part }}
