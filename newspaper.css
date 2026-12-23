@@ -131,6 +131,7 @@ html:not([data-theme=dark]) .newspaper{--bg:#fbfbf9;--surface:#fff;--surface-alt
 .paper-export .btn{justify-content:flex-start;min-height:44px;width:100%;text-align:left}
 .paper-export p{margin:0}.paper-export p:not(:empty){padding:4px 0 8px}
 .pf-tools .paper-export[open]{flex:none}
+.shelf-export{flex:1 1 100%}.shelf-export>div{position:static;width:auto;border:0;padding:0;background:none;box-shadow:none}
 
 /* A press lesson opens as a magazine feature. */
 .press-nav,.press-nav .btn{border:0!important;border-radius:0;background:var(--bg)!important;box-shadow:none}
