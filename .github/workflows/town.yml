@@ -51,6 +51,7 @@ jobs:
     env:
       ECU_ENGINE: ${{ matrix.engine }}
       TOWN_PART: ${{ matrix.part }}
+      TOWN_MEDIA: '1'
       TOWN_TRACE: ${{ inputs.trace }}
     steps:
       - uses: actions/checkout@v4
