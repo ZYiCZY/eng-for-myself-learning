@@ -2,20 +2,22 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ECU Open Knowledge Library</title>
+<title>The Island Courier · ECU 島嶼日報</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ecu_theme_hint')||'light'}catch(e){}</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:wght@900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css?v=20261217-r6">
 <link rel="stylesheet" href="./reader-library.css?v=20261222-lib1">
 <link rel="stylesheet" href="./open-knowledge.css?v=20261223-f1art">
+<link rel="stylesheet" href="./newspaper.css?v=20261223-paper1">
 </head>
-<body class="ok-page">
+<body class="ok-page newspaper">
 <header class="ok-top"><div class="ok-wrap">
-<div class="ok-bar"><a class="btn sm" href="./#/reading">← 圖書館</a><h1>Open Knowledge</h1><button type="button" class="btn sm" id="okTheme" aria-label="切換深淺色模式">🌙</button></div>
-<nav class="ok-tabs" aria-label="分頁"><a href="#daily-news">新聞</a><a href="#articles">站內全文</a><a href="#books">教材</a><a href="#saved-news">收藏</a></nav>
+<div class="ok-bar"><a class="btn sm" href="./#/reading">← 圖書館</a><button type="button" class="btn sm" id="okTheme" aria-label="切換深淺色模式">🌙</button></div>
+<div class="np-masthead"><h1>The Island Courier</h1><p><span>島嶼日報</span><span id="npDate" lang="en"></span></p></div>
 </div></header>
+<nav class="ok-tabs" aria-label="分頁"><div class="ok-wrap"><a href="#daily-news">新聞</a><a href="#articles">站內全文</a><a href="#books">教材</a><a href="#saved-news">收藏</a></div></nav>
 <main class="ok-wrap">
-<section id="daily-news" data-ok-tab><div class="ok-tools"><div class="ok-chips" id="newsTopics" role="group" aria-label="新聞主題"></div><div class="ok-row"><input id="newsQuery" class="field" type="search" placeholder="搜尋標題" aria-label="搜尋新聞標題"><select id="newsSource" class="field" aria-label="新聞來源"></select></div></div><p class="small muted" id="newsStatus" role="status">載入新聞中…</p><div id="news-results"></div><button type="button" class="btn ok-more" id="newsMore" hidden>再看 15 則</button></section>
+<section id="daily-news" data-ok-tab><div class="ok-tools"><div class="ok-chips" id="newsTopics" role="group" aria-label="新聞主題"></div><div class="ok-row"><input id="newsQuery" class="field" type="search" placeholder="搜尋標題" aria-label="搜尋新聞標題"><select id="newsSource" class="field" aria-label="新聞來源"></select></div></div><p class="small muted" id="newsStatus" role="status">載入新聞中…</p><div id="frontPage" class="np-front"></div><div id="news-results"></div><button type="button" class="btn ok-more" id="newsMore" hidden>再看 15 則</button></section>
 <section id="articles" data-ok-tab hidden><p class="small muted">授權允許轉載的文章，點開就在 ECU 閱讀器裡讀，可點字查詞。</p><div class="ok-chips" id="articleTopics" role="group" aria-label="文章來源"></div><div id="article-results" role="status">載入文章中…</div></section>
 <section id="books" data-ok-tab hidden><label class="sr-only" for="q">搜尋書名、學科或來源</label><input id="q" class="field" type="search" placeholder="搜尋書名、學科或來源"><p id="count" class="small muted" role="status"></p>
 <section class="card" id="inAppBooks"><h2>站內可讀全文</h2><div class="ok-grid">
@@ -137,5 +139,5 @@
 </section>
 <section id="saved-news" data-ok-tab hidden><h2>收藏的新聞</h2><div id="saved-news-list"></div><h2>我的新聞筆記</h2><div id="news-notes-list"></div></section>
 </main>
-<script type="module" src="./js/open-knowledge-page.js?v=20261223-f1"></script>
+<script type="module" src="./js/open-knowledge-page.js?v=20261223-paper1"></script>
 </body></html>

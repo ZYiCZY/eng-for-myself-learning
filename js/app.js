@@ -49,13 +49,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261217-safe2';
+} from './renderers.js?v=20261223-paper1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261223-b1music1';
+} from './extra-views.js?v=20261223-paper1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-news1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-b1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';

@@ -378,7 +378,7 @@ function renderPressCard(store, lesson, activeId, view='press') {
       <span class="press-art-status">${rd?.done?'✓ 已完成':rd?.notes||rd?.understanding!==undefined?'閱讀紀錄已建立':'未標記完成'}</span>
     </span>
     <span class="press-tile-body">
-      <span class="press-kicker">${esc(lesson.episode||lesson.id)} · ${view!=='press'?'劇集／獨立短篇':isLabReading(lesson)?'自編案例':'真實來源改寫'}</span>
+      <span class="press-kicker">${esc(lesson.episode||lesson.id)} · ${view!=='press'?'劇集／獨立短篇':isLabReading(lesson)?'自編案例':lesson.sourceUrl?'真實來源改寫':'獨立閱讀'}</span>
       <strong class="press-title">${esc(lesson.title)}</strong>
       ${cover?.teaser?`<span class="press-teaser">${esc(cover.teaser)}</span>`:''}
       <span class="press-tile-topics">${(lesson.topics||[]).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
@@ -408,18 +408,16 @@ export function renderPress(store, uiState) {
   const query=String(uiState.readingSearch||'').trim().toLowerCase();
   const active={id:''};
   const matches=pressLessons.filter(l=>[l.title,l.series,l.episode,...(l.topics||[])].join(' ').toLowerCase().includes(query));
+  // The cover story is the first source-based piece not finished yet; searching goes straight to the contents.
+  const covers=pressLessons.filter(l=>!isLabReading(l)&&getPressCover(l.episode)).sort(byEpisode);
+  const lead=query?null:covers.find(l=>!store.getProgress().reading[l.id]?.done)||covers[0];
+  const cover=lead&&getPressCover(lead.episode);
   return `
-    <div class="card">
-      <div class="row"><input type="search" class="field" id="readingSearchInput" value="${esc(uiState.readingSearch||'')}" placeholder="搜尋標題、系列、主題"><button class="btn" data-reading-search>搜尋</button><button class="btn" data-reading-clear>清除</button></div><p class="small muted">符合 ${matches.length} 篇</p>
-      <div class="row between">
-        <strong class="small">獨立閱讀與外刊教材（共 ${pressLessons.length} 篇）</strong>
-        <button type="button" class="btn sm" data-nav="data">+ 匯入外刊</button>
-      </div>
-      ${[['PRESS｜真實來源改寫','GLOBAL PRESS','./assets/posters/press-editorial.webp',matches.filter(l=>!isLabReading(l))],['LAB｜自編仿外刊','EDITORIAL LAB','./assets/posters/editorial-lab.webp',matches.filter(isLabReading)]].map(([label,eng,img,items])=>items.length?`
-        <div class="series-poster-block">
-          <div class="series-poster-banner" style="--poster-img:url('${img}')"><div class="eyebrow">${eng} · ${items.length} ARTICLES</div><h3>${label}</h3></div>
-          <div class="series-poster-body press-gallery-body"><div class="press-gallery">${items.sort(byEpisode).map(l=>renderPressCard(store,l,active.id)).join('')}</div></div>
-        </div>`:'').join('')}
+    <div class="magazine">
+      ${lead?`<button type="button" class="mag-cover" data-open-lesson="${esc(lead.id)}" data-target-view="press" data-scroll-reading="true"><img src="${esc(cover.src)}" alt="" width="640" height="380" decoding="async" fetchpriority="high"><span class="mag-name" lang="en">Island Review</span><span class="mag-issue">外刊研究室</span><span class="mag-lead"><strong lang="en">${esc(lead.title)}</strong><span>${esc(cover.teaser)}</span><b>開始閱讀 →</b></span></button>`:''}
+      <div class="mag-tools"><input type="search" class="field" id="readingSearchInput" aria-label="搜尋外刊" value="${esc(uiState.readingSearch||'')}" placeholder="搜尋標題、系列、主題"><button type="button" class="btn" data-reading-search>搜尋</button><button type="button" class="btn" data-reading-clear>清除</button><button type="button" class="btn" data-nav="data">+ 匯入外刊</button><p class="small muted">${query?`符合 ${matches.length} 篇`:`共 ${pressLessons.length} 篇`}</p></div>
+      ${[['真實來源改寫','依據真實機構的公開資料改寫，不是原文。',matches.filter(l=>!isLabReading(l)&&l.sourceUrl)],['其他閱讀','考試型短文，以及沒有附來源網址的匯入教材。',matches.filter(l=>!isLabReading(l)&&!l.sourceUrl)],['自編仿外刊','ECU 原創練習，人物與事件為虛構。',matches.filter(isLabReading)]].map(([label,note,items])=>items.length?`
+        <section class="mag-section"><h2>${label}</h2><p class="small muted">${note}</p><div class="press-gallery">${items.sort(byEpisode).map(l=>renderPressCard(store,l,active.id)).join('')}</div></section>`:'').join('')}
     </div>
     ${matches.length?'':'<div class="card empty-box">沒有符合的教材，請調整搜尋。</div>'}
   `;

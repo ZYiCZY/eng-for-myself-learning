@@ -1,6 +1,7 @@
 // open-knowledge.html: news, licensed articles, textbooks and saved items in four tabs.
 import {safeSource} from './library-pack.js?v=20261222-open1';
 import {mountOpenTextbooks} from './open-library.js?v=20261223-f1';
+import {getPressCover} from './press-covers.js?v=20261223-paper1';
 import {KEYS,el,load,chips,newsRow,mix,loadNews,loadArticles,articleRow} from './knowledge-ui.js?v=20261223-f1';
 const $=id=>document.getElementById(id),PAGE=15,row=i=>newsRow(i,()=>{if(!$('saved-news').hidden)drawSaved();});
 
@@ -11,9 +12,40 @@ function showTab(){const id=TABS.includes(location.hash.slice(1))?location.hash.
  if(id==='saved-news')drawSaved();if(id==='daily-news')drawNews();scrollTo(0,0);}
 addEventListener('hashchange',showTab);
 
-let news=[],topic='全部',limit=PAGE,updated='';
+$('npDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+let news=[],articles=[],topic='全部',limit=PAGE,updated='';
+// Front page: one full-text lead, one illustrated ECU reading, then a few headlines per topic.
+// News feeds carry no licensed photos, so the picture always comes from ECU's own reading room.
+const FEATURES=[['PRESS-002','press-iea-energy-ai-20250410','The Electricity Behind Artificial Intelligence','International Energy Agency'],['PRESS-001','press-oecd-ai-20260119','AI in Education: Better Answers or Better Learning?','OECD'],['PRESS-005','press-bis-tokenisation-20260623',"Can Tomorrow's Money Still Be Trusted?",'Bank for International Settlements'],['PRESS-004','press-unep-waste-20240228','When Rubbish Becomes an Economic Resource','UNEP'],['PRESS-003','press-nist-csf-20240226','Cybersecurity Is a Management Problem, Too','NIST']];
+const columns=(cls,items)=>{const o=el('div',null,'np-cols '+cls),g=el('div');g.append(...items);o.append(g);return o;};
+const time=i=>{const t=+new Date(i.date);return t<=Date.now()?t:0;};
+const newest=()=>mix([...articles].filter(i=>i.source!=='Wikipedia featured article').sort((a,b)=>time(b)-time(a)));
+function leadStory(i){
+ const box=el('article',null,'np-lead'),b=el('button',i.title,'ok-title'),go=el('button','繼續閱讀全文 →','np-go');
+ for(const n of [b,go]){n.type='button';n.dataset.openArticle=i.url;}
+ const paras=i.text.split(/\n+/).map(p=>p.trim()).filter(p=>p.length>90&&!/originally published|was produced by|creative commons|^(photo|image|\[)/i.test(p)).slice(0,2);
+ box.append(el('span','頭條 · 站內全文','np-kick'),b,el('div',[i.author&&'By '+i.author,i.source,i.licence,'約 '+Math.max(1,Math.round(i.words/180))+' 分鐘'].filter(Boolean).join(' · '),'ok-meta'),...paras.map(p=>el('p',p)),go);return box;
+}
+function feature(){
+ const now=new Date(),day=Math.floor((now-now.getTimezoneOffset()*6e4)/864e5),[ep,id,title,from]=FEATURES[day%FEATURES.length],cover=getPressCover(ep),href='./#/press/'+id;
+ const box=el('article',null,'np-feature'),pic=el('a'),img=el('img'),h=el('h2'),a=el('a',title),more=el('a','翻開外刊雜誌 →','np-go');
+ pic.href=a.href=href;more.href='./#/press';pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');img.src=cover.src;img.alt='';img.width=640;img.height=380;pic.append(img);h.append(a);
+ box.append(pic,h,el('p',cover.teaser),el('small','ECU 學習版改寫，資料來源：'+from+' · 插畫：ECU 外刊研究室'),more);return box;
+}
+function drawFront(){
+ const seen=new Set(),pick=(t,n)=>mix(news.filter(i=>i.topic===t)).filter(i=>!seen.has(i.title)&&seen.add(i.title)).slice(0,n);
+ const section=(t,n)=>{const s=el('section',null,'np-sec'),h=el('header'),more=el('button','更多 →','np-go');more.type='button';more.setAttribute('aria-label','更多'+t+'新聞');more.onclick=()=>{[...$('newsTopics').children].find(c=>c.textContent===t)?.click();$('newsTopics').scrollIntoView({block:'center'});};h.append(el('h2',t),more);s.append(h,...pick(t,n).map(row));return s;};
+ const topics=[...new Set(news.map(i=>i.topic))],[lead,...rest]=newest(),parts=[];
+ if(topics.length)parts.push(columns('np-top',[...(lead?[leadStory(lead)]:[]),feature(),section(topics[0],4)]));
+ if(rest.length){const s=el('section',null,'np-full');s.append(el('h2','在站內讀全文，點字就能查'),columns('',rest.slice(0,4).map(articleRow)));parts.push(s);}
+ parts.push(columns('',topics.slice(1).map(t=>section(t,3))));
+ $('frontPage').replaceChildren(...parts);
+}
 function drawNews(){
- if(!news.length)return;const q=$('newsQuery').value.trim().toLowerCase(),source=$('newsSource').value;
+ if(!news.length)return;const q=$('newsQuery').value.trim().toLowerCase(),source=$('newsSource').value,front=topic==='全部'&&!q&&!source;
+ $('frontPage').hidden=!front;$('news-results').hidden=front;
+ if(front){drawFront();$('news-results').replaceChildren();$('newsMore').hidden=true;$('newsStatus').textContent=(updated?'新聞更新於 '+new Date(updated).toLocaleString()+' · ':'')+'新聞標題會前往原站，站內全文可直接讀';return;}
  const list=mix(news.filter(i=>(topic==='全部'||i.topic===topic)&&(!source||i.source===source)&&(!q||i.title.toLowerCase().includes(q))));
  $('news-results').replaceChildren(...list.slice(0,limit).map(row));$('newsMore').hidden=list.length<=limit;
  $('newsStatus').textContent=(list.length?list.length+' 則':'沒有符合的新聞')+(updated?' · 更新於 '+new Date(updated).toLocaleString():'')+' · 點標題前往原站';
@@ -26,6 +58,7 @@ loadNews().then(r=>{
 $('newsQuery').oninput=$('newsSource').onchange=()=>{limit=PAGE;drawNews();};$('newsMore').onclick=()=>{limit+=PAGE;drawNews();};
 
 loadArticles().then(all=>{
+ articles=all;drawNews();
  const root=$('article-results'),draw=name=>root.replaceChildren(...mix(all.filter(i=>name==='全部'||i.source===name)).map(articleRow));
  chips($('articleTopics'),['全部',...new Set(all.map(i=>i.source))],'全部',draw);draw('全部');
 }).catch(()=>{$('article-results').textContent='文章暫時無法載入，請稍後重新整理。';});
