@@ -194,7 +194,9 @@ function around(){const out=[];if(busy())return out;if(edit)return editing();con
  if(room?.id==='records'&&music.playing())add(150,'Stop the music','停止播放',()=>{music.stop();hud();});
  if(room?.house)return [...out.sort((a,b)=>a.d-b.d).slice(0,3),{en:'Decorate',zh:'佈置家裡',k:'decorate',fn:()=>{stop();edit={sel:null,x:me.x};hud();toast('Drag things to move them.','用手指拖曳家具就能搬。');}}];
  return out.sort((a,b)=>a.d-b.d).slice(0,4);}
-let nearKey='';function actions(){near=around();const k=near.map(n=>n.k+n.en).join('|')+S.zh;if(k===nearKey)return;nearKey=k;const e=$('#acts');e.innerHTML='';for(const n of near)e.append(button(n.en,n.zh,()=>{n.fn();nearKey='~';},'act'));}
+/* The list waits while a finger is on it: a button that is rebuilt mid-tap never gets its click. */
+let nearKey='',pressing=false;$('#acts').addEventListener('pointerdown',()=>{pressing=true;});for(const e of ['pointerup','pointercancel','blur'])addEventListener(e,()=>setTimeout(()=>{pressing=false;}));
+function actions(){near=around();const k=near.map(n=>n.k+n.en).join('|')+S.zh;if(k===nearKey||pressing)return;nearKey=k;const e=$('#acts');e.innerHTML='';for(const n of near)e.append(button(n.en,n.zh,()=>{n.fn();nearKey='~';},'act'));}
 /* ---- HUD ---- */
 function hud(){$('#money b').textContent=`£${S.money}`;for(const k in S.need){const e=$(`#n-${k} i`);e.style.width=S.need[k]+'%';e.dataset.low=S.need[k]<25;}
  const h=$('#hold');h.hidden=!S.hold;if(S.hold&&h.dataset.k!==S.hold){h.dataset.k=S.hold;const q=h.querySelector('canvas').getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,96,96);const [sh,n]=bit(S.hold),k=S.hold,go=()=>{if(h.dataset.k===k)icon(q,sh,n,4,4,88,88);};img(sh).ok?go():img(sh).ready.then(go);}if(!S.hold)h.dataset.k='';
