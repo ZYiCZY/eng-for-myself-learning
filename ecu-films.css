@@ -1,0 +1,24 @@
+/* The film shelf and player. Colours come from the page they are on. */
+.fm{--fm-line:var(--line,#0003);--fm-on:var(--green,var(--brand,#2f6b4f));display:grid;gap:10px;min-width:0}
+.fm p{margin:0}.fm [hidden]{display:none!important}
+.fm button:not(.w),.fm select{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:4px 12px;background:var(--surface,#fffdf6);border:1.5px solid var(--fm-line);border-radius:12px;font-size:15px;touch-action:manipulation}
+.fm .fm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.fm button.fm-card{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;text-align:left;padding:8px;border-radius:14px}.fm .fm-card *{pointer-events:none}
+.fm .fm-text{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere;opacity:1}.fm .fm-text b{font-size:17px;line-height:1.2}.fm .fm-text span{display:block;font-size:13px;line-height:1.35;opacity:1}
+.fm .fm-tag{justify-self:start;font-style:normal;font-size:12px;padding:2px 8px;border-radius:8px;background:var(--accent-soft,#e6efdc)}
+.fm .fm-cover{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:2/3;padding:9px;border-radius:8px;color:#fff6e2;background:linear-gradient(160deg,#3b2a4f,#171326);overflow:hidden}.fm .fm-cover b{font:700 14px/1.15 "Alegreya","Noto Serif TC",serif;overflow-wrap:anywhere}.fm .fm-cover span{font-size:12px;opacity:.85;display:block}
+.fm .fm-cover[data-kind=comedy]{background:linear-gradient(160deg,#a5532e,#4a1f1c)}.fm .fm-cover[data-kind=fantasy]{background:linear-gradient(160deg,#2f6f6a,#142b3b)}.fm .fm-cover[data-kind=scifi]{background:linear-gradient(160deg,#355c91,#121d38)}
+.fm .fm-watch{display:grid;gap:10px;min-width:0}.fm .fm-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fm .fm-head b{display:block;font-size:19px;line-height:1.2}.fm .fm-head span{font-size:14px;display:block;opacity:.85}
+.fm .fm-stage{background:#14100f;border-radius:14px;overflow:hidden}.fm video{display:block;width:100%;aspect-ratio:16/9;max-height:62vh;max-height:62dvh;background:#000}
+.fm .fm-subs{min-height:5.6em;padding:8px 14px 12px;text-align:center;color:#fff6e2}.fm .fm-en{font-size:20px;font-weight:600;line-height:1.35}.fm .fm-zh{font-size:16px;line-height:1.4;opacity:.85;margin-top:2px}
+.fm .fm-en button.w{color:inherit}.fm .fm-note{font-size:14px;min-height:1.4em}
+.fm .fm-bar,.fm .fm-mine{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fm .fm-pick{display:flex;align-items:center;gap:6px;font-size:14px}.fm .fm-pick select{padding:4px 6px}
+.fm summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}.fm .fm-lines{max-height:300px;overflow:auto;display:grid;gap:2px}
+.fm button.fm-line{display:grid;grid-template-columns:58px 1fr;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;border-radius:6px;padding:6px 8px;content-visibility:auto;contain-intrinsic-size:auto 44px}.fm .fm-line small{opacity:.75;font-size:13px}.fm button.fm-line.on{border-left-color:var(--fm-on);background:var(--accent-soft,#e6efdc)}
+.fm .fm-stars{display:flex}.fm button.fm-star{background:none;border:0;min-width:44px;padding:0;font-size:26px;color:#a9671c}.fm button[aria-pressed=true]:not(.fm-star){outline:3px solid var(--fm-on);outline-offset:-2px}
+.fm textarea{flex:1 1 100%;font:inherit;font-size:16px;padding:8px 12px;border:1.5px solid var(--fm-line);border-radius:12px;background:var(--surface,#fffdf6);color:inherit;box-sizing:border-box;width:100%}
+.fm .fm-small{font-size:13px;line-height:1.5}.fm .fm-about p{margin-bottom:6px;line-height:1.5}.fm a{color:inherit;display:inline-block;padding:8px 0}
+@media(max-height:480px){.fm video{max-height:74dvh}.fm .fm-subs{min-height:3.4em}.fm .fm-en{font-size:17px}}
+.fm .fm-line span{font-size:16px;line-height:1.4;opacity:1;overflow-wrap:anywhere}
+/* On the island, a film gets the whole sheet. */
+.air:has(.fm-watch)>.now,.air:has(.fm-watch)>.tabs{display:none}#sheet:has(.fm-watch) .card{width:min(1040px,100%)}

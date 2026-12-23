@@ -1,6 +1,7 @@
 // Device backups contain private data, never uploaded. Existing records win conflicts.
 const TYPE='ecu-device-backup', VERSION=1;
 const KEYS={curriculum:'ecu_curriculum_v2',progress:'ecu_progress_v2',game:'ecu_game_v1',missions:'ecu_story_missions_v1',journey:'ecu_daily_journey_v1',skills:'ecu_skill_practice_v1',studio:'ecu_studio_v1'};
+import {FILM_KEY as FILMS,mergeFilms} from './film-log.js';
 const TOWN='ecu_town_v1'; // the walking island: a game save, kept apart from the study keys that guard a restore
 // Opening the home page starts an island by itself. One that nobody has played yet gives way to the one in a backup.
 export function townStarted(t){
@@ -27,7 +28,7 @@ function validGame(g){return g===null||obj(g)&&['xp','gold','defeatedCount','bes
 function validRecordMap(x){return x===null||obj(x)&&Object.values(x).every(obj);}
 export async function makeDeviceBackup(store,storage,listBooks){
  if(!store.isStorageOK)throw Error('主要資料儲存異常，請勿還原；可先個別匯出資料。');
- return copy({exportType:TYPE,backupVersion:VERSION,exportedAt:new Date().toISOString(),curriculum:store.getCurriculum(),progress:store.getProgress(),game:read(storage,KEYS.game),missions:read(storage,KEYS.missions),journey:read(storage,KEYS.journey),skills:read(storage,KEYS.skills),studio:read(storage,KEYS.studio),town:read(storage,TOWN),books:await listBooks()});
+ return copy({exportType:TYPE,backupVersion:VERSION,exportedAt:new Date().toISOString(),curriculum:store.getCurriculum(),progress:store.getProgress(),game:read(storage,KEYS.game),missions:read(storage,KEYS.missions),journey:read(storage,KEYS.journey),skills:read(storage,KEYS.skills),studio:read(storage,KEYS.studio),town:read(storage,TOWN),films:read(storage,FILMS),books:await listBooks()});
 }
 export function parseDeviceBackup(raw){
  const b=typeof raw==='string'?JSON.parse(raw):raw;
@@ -77,13 +78,13 @@ export function planDeviceMerge(local,incoming){
    if(!old){newBooks.push(book);bookMap.set(book.id,book);}else skippedBooks++;
  }
  const gameConflict=local.game!==null&&b.game!==null&&JSON.stringify(local.game)!==JSON.stringify(b.game);
- return {values:{curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{}),skills:recordMerge(local.skills||{},b.skills||{}),studio:recordMerge(local.studio||{},b.studio||{}),town:townStarted(local.town)?local.town:b.town??local.town??null},books:newBooks,summary:{studioEntries:Object.keys(recordMerge(local.studio||{},b.studio||{})).length-Object.keys(local.studio||{}).length,skillAttempts:Object.keys(recordMerge(local.skills||{},b.skills||{})).length-Object.keys(local.skills||{}).length,lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,addedMaterial,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
+ return {values:{curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{}),skills:recordMerge(local.skills||{},b.skills||{}),studio:recordMerge(local.studio||{},b.studio||{}),town:townStarted(local.town)?local.town:b.town??local.town??null,films:local.films||b.films?mergeFilms(local.films,b.films):null},books:newBooks,summary:{studioEntries:Object.keys(recordMerge(local.studio||{},b.studio||{})).length-Object.keys(local.studio||{}).length,skillAttempts:Object.keys(recordMerge(local.skills||{},b.skills||{})).length-Object.keys(local.skills||{}).length,lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,addedMaterial,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
 }
 export async function applyDeviceMerge(storage,plan,addBooks){
  const prev=new Map(),written=[];
- for(const [k,v] of Object.entries(plan.values)){if(v===null)continue;const key=k==='town'?TOWN:KEYS[k];if(key)prev.set(key,storage.getItem(key));}
+ for(const [k,v] of Object.entries(plan.values)){if(v===null)continue;const key=k==='town'?TOWN:k==='films'?FILMS:KEYS[k];if(key)prev.set(key,storage.getItem(key));}
  try{
-  for(const [k,v] of Object.entries(plan.values)){if(v===null)continue;const key=k==='town'?TOWN:KEYS[k];if(key){storage.setItem(key,JSON.stringify(v));written.push(key);}}
+  for(const [k,v] of Object.entries(plan.values)){if(v===null)continue;const key=k==='town'?TOWN:k==='films'?FILMS:KEYS[k];if(key){storage.setItem(key,JSON.stringify(v));written.push(key);}}
   await addBooks(plan.books);
  }catch(e){
   let rollback=true;for(const key of written.reverse()){try{const raw=prev.get(key);if(raw===null)storage.removeItem(key);else storage.setItem(key,raw);}catch{rollback=false;}}

@@ -2,6 +2,7 @@
 // Favourites are the same lists the phone keeps, so a station saved in one place is there in the other.
 import {mediaLink,mediaSearch} from '../../js/media-links.js';
 import {makeAir,https} from '../../js/air-player.js';
+import {mountFilms} from '../../js/film-player.js';
 import {mountStations,mountShows,makeShow} from '../../js/ecu-radio-view.js';
 const RADIO='ecu-radio-fav-v1',PODS='ecu-pod-sub-v1',MEDIA='ecu-pocket-media-v1',POS='ecu-pod-pos-';
 const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];}catch{return [];}};
@@ -14,9 +15,10 @@ const AWAY=[['BBC Learning English','英式英文，每天幾分鐘','https://ww
 const EVENT='ecu:audio-claim',outer=()=>{try{return window.parent!==window&&window.parent.document?window.parent:window;}catch{return window;}};
 export function claim(kind){const w=outer();try{w.dispatchEvent(new w.CustomEvent(EVENT,{detail:{kind,from:'island'}}));}catch{/* no one to tell */}}
 
-export function makeAirwaves({el,button,sheet,toast,hush,external,hour}){
+export function makeAirwaves({el,button,sheet,toast,hush,external,hour,lines}){
  const player=outer().ecuAir||makeAir(),{say}=player;
- let tab='ecu',draw=()=>{},telly=null,show=null;
+ let tab='ecu',draw=()=>{},telly=null,show=null,film=null; // film: the player on the films page or in the cinema
+ const screen=(root,o={})=>{film?.stop();const f=film=mountFilms(root,{say:lines,playing:()=>{if(external())return false;player.pause();hush();closeTelly();claim('embed');return true;},...o});show={pause:()=>f.pause()};return ()=>{f.stop();if(film===f)film=show=null;};};
  const forget=player.watch(()=>draw());addEventListener('pagehide',forget);
  function stop(){player.pause();show?.pause();if(telly)tellyPause();}
  function play(...a){hush();if(player.play(...a))closeTelly();}
@@ -39,7 +41,7 @@ export function makeAirwaves({el,button,sheet,toast,hush,external,hour}){
   throw Error('radio');}
  async function episodes(feed){const x=new DOMParser().parseFromString(await get(feed,'text',12000),'text/xml'),l=[...x.querySelectorAll('item')].slice(0,20).map(i=>({title:i.querySelector('title')?.textContent.trim()||'Untitled',url:https(i.querySelector('enclosure')?.getAttribute('url')||''),date:new Date(i.querySelector('pubDate')?.textContent||NaN)})).filter(e=>e.url);if(!l.length)throw Error('empty');return l;}
  /* ---- the sheet ---- */
- function open(which){if(which)tab=which;sheet('Radio & TV','ECU 電臺和電視、世界電臺、Podcast、歌曲試聽和 YouTube',b=>{b.classList.add('menu','deck','air');
+ function open(which){if(which)tab=which;sheet('Radio & TV','電臺、電視、電影、Podcast、歌曲試聽和 YouTube',b=>{b.classList.add('menu','deck','air');
   const top=el('div','now'),name=el('b'),state=el('p','zhalways'),row=el('div','row'),go=button('Play','播放',()=>player.toggle()),speed=document.createElement('select'),tabs=el('div','tabs'),page=el('div','page');state.setAttribute('role','status');
   speed.setAttribute('aria-label','播放速度');for(const v of [.75,1,1.25,1.5]){const o=el('option','',v+'×');o.value=v;speed.append(o);}speed.onchange=()=>player.setRate(+speed.value);row.append(go,speed);top.append(name,state,row);
   const text=(e,t)=>{if(e.textContent!==t)e.textContent=t;};
@@ -52,6 +54,7 @@ export function makeAirwaves({el,button,sheet,toast,hush,external,hour}){
   const line=(title,sub,fn,...more)=>{const li=el('li');li.append(button(title,sub,fn,'song'),...more);return li;},heart=(on,label,fn)=>{const h=el('button','heart',on?'♥':'♡');h.type='button';h.setAttribute('aria-label',label);h.setAttribute('aria-pressed',on);h.onclick=()=>{const v=fn();h.textContent=v?'♥':'♡';h.setAttribute('aria-pressed',v);};return h;};
   const toggle=(k,field,x)=>{const l=read(k),had=l.some(y=>y[field]===x[field]);if(!write(k,had?l.filter(y=>y[field]!==x[field]):[...l,x]))say('瀏覽器空間不足，沒有存到收藏。');return !had;};
   const PAGES={
+   films(){const box=el('div','fm');page.append(box);screen(box);},
    ecu(){const box=el('div','er');page.append(box);mountStations(box,{player,hour:hour(),before:()=>{hush();closeTelly();}});},
    radio(){const list=el('ul','kept found'),mine=el('ul','kept'),fav=x=>heart(read(RADIO).some(y=>y.url===x.url),'收藏 '+x.name,()=>{const v=toggle(RADIO,'url',x);own();return v;}),own=()=>{const l=read(RADIO).filter(x=>https(x.url));mine.replaceChildren(...l.map(x=>sound(x.url,line(x.name||'Radio','收藏的電臺',()=>play(x.url,x.name||'Radio','radio'),heart(true,'移除 '+x.name,()=>{const v=toggle(RADIO,'url',x);own();return v;})))));},
      find=async(q,c='')=>{const live=looking('找電臺中……');try{const l=await stations(q,c);if(live())list.replaceChildren(...(l.length?l.map(s=>sound(s.url_resolved,line(s.name.trim(),[s.country,s.tags?.split(',').slice(0,2).join('、')].filter(Boolean).join('・'),()=>play(s.url_resolved,s.name.trim(),'radio'),fav({name:s.name.trim(),url:s.url_resolved})))):[el('li','zhalways','找不到，換個字試試。')]));}catch{if(live())list.replaceChildren(el('li','zhalways','電臺目錄現在連不上，等一下再試。'));}};
@@ -69,9 +72,9 @@ export function makeAirwaves({el,button,sheet,toast,hush,external,hour}){
     const paste=search('Paste a YouTube link 貼上影片或播放清單網址',v=>{const m=mediaLink(v,'youtube');if(!m)return say('這不是 YouTube 的影片或播放清單網址。');const l=read(MEDIA);if(l.length<200&&!l.some(x=>x.kind==='youtube'&&x.url===m.url))write(MEDIA,[...l,{kind:'youtube',url:m.url,title:''}]);watch(v,'');});paste.lastChild.textContent='Watch';
     const out=(t,h)=>{const a=el('a','main link');a.href=h;a.target='_blank';a.rel='noopener noreferrer';a.append(el('b','',t[0]+' ↗'),el('span','',t[1]));return a;};own();
     page.append(ecu,el('h3','','YouTube'),...TV.map(([n,zh,u])=>button(n,zh,()=>watch(u,n),'main')),paste,list,...AWAY.map(([n,zh,u])=>out([n,zh+'（到 YouTube 看，複製網址回來就能在這裡播）'],u)),el('p','zhalways','用的是 YouTube 官方播放器，廣告和能不能播都由 YouTube 決定。貼過的影片會收在這裡，和網站手機共用。'));}};
-  const turnTo=k=>{tab=k;look++;show?.pause();show=null;page.textContent='';PAGES[k]();tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));};
-  for(const [k,en,zh] of [['ecu','ECU Radio','ECU 電臺'],['radio','World radio','世界電臺'],['pods','Podcasts','節目'],['songs','Songs','歌曲試聽'],['tv','Telly','電視、YouTube']]){const e=button(en,zh,()=>turnTo(k));e.dataset.k=k;tabs.append(e);}
-  b.append(top,tabs,page);turnTo(tab);draw();},()=>{draw=()=>{};show?.pause();show=null;});}
+  const turnTo=k=>{tab=k;look++;show?.pause();film?.stop();show=film=null;page.textContent='';PAGES[k]();tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));};
+  for(const [k,en,zh] of [['ecu','ECU Radio','ECU 電臺'],['radio','World radio','世界電臺'],['pods','Podcasts','節目'],['songs','Songs','歌曲試聽'],['tv','Telly','電視、YouTube'],['films','Films','整部電影']]){const e=button(en,zh,()=>turnTo(k));e.dataset.k=k;tabs.append(e);}
+  b.append(top,tabs,page);turnTo(tab);draw();},()=>{draw=()=>{};show?.pause();film?.stop();show=film=null;});}
  function off(){stop();closeTelly();}
- return {open,stop,off,sleep(){show?.pause();if(telly)tellyPause();},playing:()=>player.state().playing}; // the radio plays on while other pages are open
+ return {open,stop,off,screen,sleep(){show?.pause();if(telly)tellyPause();},playing:()=>player.state().playing}; // the radio plays on while other pages are open
 }

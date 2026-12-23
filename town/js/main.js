@@ -2,12 +2,15 @@
 import {INK,oval,poly,line,path,shadow,text,sky,cloud} from './kit.js';
 import {img,load,frame,icon,food,bust,person as paintPerson,size as frameSize,bit,FACES,FOODS,CREW,warm,held} from './sprites.js';
 import {places,FILMS} from './places.js';
+import {filmOf} from '../../js/film-library.js';
+import {changeFilms} from '../../js/film-log.js';
 import {W,H,BUILDINGS,THINGS,place,doorX,blocked,onRoad,route,ground,drawThing,drawBuilding,cars,moveCars,drawCar,drawScooter,minimap} from './island.js';
 import {NAMES,SHOPS,REPLY,CITIES,BORDER,MISSIONS} from './data.js';
 import {TALKS} from './friends.js';
 import {VOICE,CASES} from './voices.js';
 import * as music from './music.js';
 import * as R from './records.js';
+import {mountFilms} from '../../js/film-player.js';
 import {makeAirwaves,claim} from './airwaves.js';
 import {makeSpeaking,Listener,listen,ASK_MIC} from './speaking.js';
 import * as B from './bank.js';
@@ -160,11 +163,17 @@ G.shop=async id=>{const s=SHOPS[id];if(S.hold){toast(...FULL());return;}
  if(lv==='stretch'&&!s.gift&&!S.life){const q=pick(MORE),a=shuffle(q.a),k=await ask(s.who,...q.q,a);if(a[k][2])need('social',2);else await ask(s.who,...q.no,undefined,'laugh');}
  if(!pay(m[3],m[1],m[2]))return;await ask(s.who,en,zh,undefined,mood,own?{note:slipNote(j.text,found)}:{});if(r>0)need('social',3);else feel(r<0?'wow':'smile');G.give(m[0]);};
 G.ticket=async()=>{if(S.ticket!=null){await ask('usher','You already have a ticket. Screen 1 is on your right.','妳已經有票了，1 廳在右手邊。');return;}
- const i=await ask('usher','Good evening. Which film would you like to see?','您好，想看哪一部？',[...FILMS.map(f=>[`${f.title}  £8`,f.zh]),['Not today, thanks.','今天先不看。']]);if(i===FILMS.length)return;
+ const i=await ask('usher','Good evening. Which film would you like to see?','您好，想看哪一部？',[...FILMS.map(f=>[`${f.title}  £8`,f.zh]),['A full-length film, please.  £8','真正的電影，整部都能看'],['Not today, thanks.','今天先不看。']]);if(i>FILMS.length)return;
+ const real=i===FILMS.length?await new Promise(done=>{let f=null;sheet('Now showing','選一部，票價 £8。看不完沒關係，票會留著',b=>{const box=el('div','fm');b.append(box);mountFilms(box,{pick:x=>{f=x;sheet.close();}});},()=>done(f));}):null;if(i===FILMS.length&&!real)return;
  const j=await ask('usher','Near the front or towards the back?','要前面還是後面？',[['Towards the back, please.','後面，謝謝。'],['Near the front, please.','前面，謝謝。']]);
- if(!pay(8,'Cinema ticket','電影票'))return;S.ticket=i;save();hud();await ask('usher',(j?'Mind your neck! ':'Good choice. ')+'Here’s your ticket. Screen 1, on the right.',(j?'小心脖子痠！':'好選擇。')+'這是妳的票，右邊 1 廳。');};
-function startFilm(){film={f:FILMS[S.ticket||0],u:0};guests.forEach(o=>o.mood='smile');toast('Shh. The film is starting.','噓，電影開始了。');if(S.hold)setTimeout(eat,900);}
-async function endFilm(){const f=film;film=null;S.ticket=null;need('fun',35);feel('laugh');save();const who=follower?.name||'Chloe',i=await ask(who,follower?'So, what did you think?':'What did I think of it?',follower?'妳覺得怎麼樣？':'我覺得這部怎麼樣？',[['It had me on the edge of my seat.','我看得好緊張、好投入。'],['It was sweet, if a little short.','很溫馨，只是有點短。'],['I may have cried. Don’t tell anyone.','我可能哭了，別說出去。']]);feel(['wow','happy','sad'][i]);if(follower){need('social',10);remember(follower.name,'film',`watching “${f.f.title}” with you`,`跟妳一起看《${f.f.zh}》`,0,2);}}
+ if(!pay(8,'Cinema ticket','電影票'))return;S.ticket=real?real.id:i;save();hud();await ask('usher',(j?'Mind your neck! ':'Good choice. ')+'Here’s your ticket. Screen 1, on the right.',(j?'小心脖子痠！':'好選擇。')+'這是妳的票，右邊 1 廳。');};
+// A real film: she may leave when she likes. The ticket is only torn up once the film has really been watched.
+function showFilm(f){let seen=false,off=()=>{};guests.forEach(o=>o.mood='smile');
+ sheet(f.title,`${f.zh}（${f.year}）`,b=>{const box=el('div','fm');b.append(box);off=air.screen(box,{only:f.id,finished:()=>{seen=true;}});},()=>{off();
+  if(!seen){toast('Your ticket is still good. Sit down to carry on.','票還留著，再坐下就能從這裡接著看。');return;}
+  changeFilms(v=>v.stubs.push({id:'t'+Date.now(),film:f.id,d:Date.now(),seat:'',with:follower?.name||''}));void endFilm({f});});}
+function startFilm(){if(typeof S.ticket==='string'){const f=filmOf(S.ticket);if(f){showFilm(f);return;}S.ticket=0;}film={f:FILMS[S.ticket||0],u:0};guests.forEach(o=>o.mood='smile');toast('Shh. The film is starting.','噓，電影開始了。');if(S.hold)setTimeout(eat,900);}
+async function endFilm(f=film){film=null;S.ticket=null;need('fun',35);feel('laugh');save();const who=follower?.name||'Chloe',i=await ask(who,follower?'So, what did you think?':'What did I think of it?',follower?'妳覺得怎麼樣？':'我覺得這部怎麼樣？',[['It had me on the edge of my seat.','我看得好緊張、好投入。'],['It was sweet, if a little short.','很溫馨，只是有點短。'],['I may have cried. Don’t tell anyone.','我可能哭了，別說出去。']]);feel(['wow','happy','sad'][i]);if(follower){need('social',10);remember(follower.name,'film',`watching “${f.f.title}” with you`,`跟妳一起看《${f.f.zh}》`,0,2);}}
 /* ---- clothes ---- */
 function dressing(shop){let fit=S.fit;const T=shop?['Willow & Thread','試穿看看，喜歡再買']:['My wardrobe','點一下就換上'];
  sheet(...T,b=>{b.classList.add('dress');const mirror=pic(230,380,()=>{}),list=document.createElement('div'),foot=document.createElement('div');list.className='grid';foot.className='foot';const left=document.createElement('div');left.className='mirror';left.append(mirror,foot);b.append(left,list);
@@ -238,7 +247,7 @@ function deck(b){b.textContent='';const top=el('div','now'),name=el('b'),by=el('
  b.append(top,tabs,q,list,button('Radio & TV','電臺、Podcast、歌曲試聽、YouTube',()=>G.air(),'main'));if(SITE){const a=document.createElement('a');a.className='main link';a.href='../#/home/phone';a.target='_top';a.append(el('b','','More on the phone'),el('span','','匯入自己的音樂，或用 Apple Music 官方播放器'));a.onclick=()=>sheet.close();b.append(a);}
  fillList();const own=()=>R.tracks().filter(t=>t.file).length,had=own();setTimeout(()=>{if(b.isConnected&&!$('#sheet').hidden&&b.className.includes('deck')&&own()!==had)fillList();},900);} // her own files take a moment to come out of storage
 /* Radio, podcasts, song previews and the telly; and saying things aloud. */
-const air=makeAirwaves({el,button,sheet,toast,hush:()=>{music.stop();R.pause();hud();},external:()=>R.external()||localStorage.getItem('ecu-external-music-v1')==='1',hour:()=>Math.floor(now()%1440/60)});
+const air=makeAirwaves({el,button,sheet,toast,hush:()=>{music.stop();R.pause();hud();},external:()=>R.external()||localStorage.getItem('ecu-external-music-v1')==='1',hour:()=>Math.floor(now()%1440/60),lines:(p,text)=>wordy(p,text,'電影')});
 G.air=tab=>air.open(tab);
 const hushAll=()=>{music.stop();R.pause();air.stop();};
 const booth=makeSpeaking({el,button,sheet,level,levelRow,S:()=>S,save,claim,quiet:hushAll,portrait:(n,w)=>{const c=document.createElement('canvas');c.width=w*2;c.height=Math.round(w*2.4);c.style.width=w+'px';face(c,n);return c;},cheer:n=>{feel('happy');need('fun',3);if(n&&HOMES[n])need('social',2);}});
