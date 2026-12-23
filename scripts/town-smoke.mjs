@@ -2,7 +2,8 @@
 import {chromium,webkit} from 'playwright';
 const base=(process.env.SITE_URL||'http://127.0.0.1:8765/')+'town/index.html',engine=process.env.ECU_ENGINE||'chromium',shots=process.env.TOWN_SHOTS;
 let failed=0;const T0=(p,m)=>p.evaluate(m=>__town.setTime(m),m);
-const browser=await (engine==='webkit'?webkit:chromium).launch();
+/* WebKit for Linux paints through its own GPU threads (SkiaGPUWorker), which crash now and then on a machine that only pretends to have a GPU. Safari has no such threads: it paints with Core Graphics. So here WebKit paints with the processor. */
+const browser=await (engine==='webkit'?webkit.launch({env:{...process.env,WEBKIT_SKIA_ENABLE_CPU_RENDERING:'1',WEBKIT_SKIA_GPU_PAINTING_THREADS:'0'}}):chromium.launch());
 async function run(w,h,name,fn){const c=await browser.newContext({viewport:{width:w,height:h},hasTouch:true}),p=await c.newPage(),errs=[];p.on('crash',()=>console.log('CRASH',name,new Date().toISOString()));p.on('pageerror',e=>errs.push(e.message+' '+(e.stack||'').slice(0,200)));
  const u={p,shot:n=>shots?p.screenshot({path:`${shots}/t_${name}_${n}.jpg`,type:'jpeg',quality:75}):null,ff:s=>p.evaluate(s=>{for(let i=0;i<s*30;i++)__town.tick(1/30)},s),ok:(c,m)=>{console.log(c?'ok  ':'FAIL',name,m);if(!c)failed++;},st:()=>p.evaluate(()=>JSON.parse(JSON.stringify(__town.S()))),
   act:async r=>{await p.waitForTimeout(150);await p.locator('#acts button',{hasText:r}).first().click({timeout:8000});},say:async r=>{const l=p.locator('#talk .choices button');await l.first().waitFor({timeout:8000});await (r===undefined?l.first():l.filter({hasText:r}).first()).click({timeout:8000});await p.waitForTimeout(60);},
