@@ -12,7 +12,7 @@ try{
  // 3F of the library leads to the books.
  await page.goto(base+'#/reading',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
  const lift=page.locator('[data-astral-floor="1"]');await page.locator('[data-academic-books]').waitFor({state:'attached'});if(await lift.getAttribute('aria-pressed')!=='true')await lift.click();
- assert.equal(await page.locator('[data-academic-books] [data-press-volume]').count(),3);await fits('3F shelf');
+ await page.locator('[data-academic-books] [data-press-volume]').nth(2).waitFor();assert.equal(await page.locator('[data-academic-books] [data-press-volume]').count(),3);await fits('3F shelf');
  await page.locator('[data-astral-floor-panel="1"] [data-entry="university"]').click();
  await page.locator('#universityRoot [data-press-volume]').nth(2).waitFor();await fits('catalogue');
  await page.locator('[data-press-volume="how-memory-works"]').click();
