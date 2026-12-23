@@ -1777,7 +1777,7 @@ async function refreshNovelLibrary() {
   try{[uiState.novelBooks,uiState.dictCacheCount,uiState.bilingualCount]=await Promise.all([listBooksStrict(),getDictCacheCount(),bilingualCount()]);uiState.novelLibraryError=false;}
   catch(err){uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);}
   uiState.novelLibraryLoading=false;
-  if(['novels','home'].includes(uiState.view))render();
+  if(uiState.view==='novels')render(); // the island shows no books, and drawing it again would interrupt a walk
   if(uiState.view==='novels')void prepareBuiltInDictionary();
   if(uiState.view==='reading'&&!uiState.novelLoading&&$('novelFileInput'))$('novelFileInput').disabled=!!uiState.novelLibraryError;
 }
@@ -1826,12 +1826,13 @@ document.addEventListener('click',event=>{
  if(externalMusicMode()&&event.target.closest?.('[data-music-track],[data-music-switch],[data-music]:not([data-music="shuffle"])'))showToast('外部音樂模式已開啟，站內音樂暫停。請先關閉外部音樂模式。');
 });
 bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onShadow:opts=>openActingStudio(opts),onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
-window.addEventListener('hashchange',()=>routeFromHash());window.addEventListener('popstate',()=>routeFromHash());
+// A new #hash fires popstate and then hashchange. Going there twice would undo whatever was opened in between.
+let routedTo='';window.addEventListener('popstate',()=>{routedTo=location.href;routeFromHash();});window.addEventListener('hashchange',()=>{const done=routedTo===location.href;routedTo='';if(!done)routeFromHash();});
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));const writing=$('ieltsWritingTools'),start=Number(writing?.dataset.writingStart);if(writing&&start>0){const elapsed=Math.max(0,Math.floor((Date.now()-start)/1000)),e=$('writingElapsed'),remaining=$('writingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(writing.dataset.writingTarget)-elapsed);}const speaking=$('ieltsSpeakingTools'),ss=Number(speaking?.dataset.speakingStart);if(speaking&&ss>0){const elapsed=Math.max(0,Math.floor((Date.now()-ss)/1000)),e=$('speakingElapsed'),remaining=$('speakingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(speaking.dataset.speakingTarget)-elapsed);}},1000);
 window.ecuAppReady=true;
 // open-knowledge.html hands over one book or article to open; it goes through the normal shelf buttons.
 function openRequestedReading(){let r=null;try{r=JSON.parse(sessionStorage.getItem('ecu_open_request')||'null');sessionStorage.removeItem('ecu_open_request');}catch{}if(!r||typeof r!=='object')return;const b=document.createElement('button');b.hidden=true;for(const k of ['openPack','openArticle','libraryTextbook','libraryTitle'])if(typeof r[k]==='string')b.dataset[k]=r[k];document.body.append(b);b.click();b.remove();}
-refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);if(uiState.view==='home')render();});
+refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);});
 
 document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el=document.getElementById('scenarioWords'),v=e.target.value.trim();if(el)el.textContent=v?v.split(/\s+/).length:0;}});
 

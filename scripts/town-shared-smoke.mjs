@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/',engine=process.env.ECU_ENGINE||'chromium',shots=process.env.TOWN_SHOTS;
 const {defaultBrowserType,...phone}=devices[engine==='webkit'?'iPhone 15':'Pixel 7'],{defaultBrowserType:_,...tablet}=devices['iPad Pro 11'];
 const browser=await (engine==='webkit'?webkit:chromium).launch();
-try{await Promise.all([['phone',phone],['tablet',tablet],['landscape',{viewport:{width:844,height:390},hasTouch:true}],['desktop',{viewport:{width:1280,height:850}}]].map(async([name,options])=>{
+// WebKit draws in software here, and four islands at once starve each other on a small machine: two at a time there.
+const pairs=(list,run)=>engine==='webkit'?Promise.all([0,1].map(async k=>{for(let i=k;i<list.length;i+=2)await run(list[i]);})):Promise.all(list.map(run));
+try{await pairs([['phone',phone],['tablet',tablet],['landscape',{viewport:{width:844,height:390},hasTouch:true}],['desktop',{viewport:{width:1280,height:850}}]],async([name,options])=>{
  const context=await browser.newContext(options),page=await context.newPage(),errors=[];page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
  const step=async(label,fn)=>{try{await fn();console.log('ok   '+name+' '+label);}catch(e){throw Error(name+': '+label+': '+e.message);}},ready=async()=>{const el=await page.waitForSelector('#townHost iframe'),f=await el.contentFrame();await f.waitForFunction('window.__ready===true');return f;};
  const saved=()=>page.evaluate(()=>({town:JSON.parse(localStorage.getItem('ecu_town_v1')),first:JSON.parse(localStorage.getItem('ecu_studio_v1'))['island:life:v1']}));
@@ -20,4 +22,4 @@ try{await Promise.all([['phone',phone],['tablet',tablet],['landscape',{viewport:
   await f.click('#money');const rows=await f.locator('.book li').allTextContents();assert.equal(rows.length,3);assert.match(rows[0],/睡覺橘白小貓.*餘額 £265.*−£60/);assert.match(rows[1],/搬過來.*\+£250/);assert.match(rows[2],/餘額 £75/);await shot('book');assert(await f.evaluate(()=>{const b=document.querySelector('#sheet .book')||document.querySelector('#sheet');return b.scrollWidth<=b.clientWidth+1;}),'the book fits');await f.click('#sheet .x');});
  await step('a payment on the island is written down',async()=>{await f.evaluate(()=>{__town.S().hold=null;__town.G.wish();});const s=await saved();assert.equal(s.town.money,264);assert.equal(s.town.ledger.at(-1).n,-1);});
  assert.deepEqual(errors,[]);await context.close();console.log('town shared '+engine+' '+name+': passed');
-}));}finally{await browser.close();}
+});}finally{await browser.close();}

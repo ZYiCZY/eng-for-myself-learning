@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/',engine=process.env.ECU_ENGINE||'chromium',shots=process.env.TOWN_SHOTS;
 const {defaultBrowserType,...phone}=devices[engine==='webkit'?'iPhone 15':'Pixel 7'],{defaultBrowserType:_,...tablet}=devices['iPad Pro 11'];
 const browser=await (engine==='webkit'?webkit:chromium).launch();
-try{await Promise.all([['phone',phone],['tablet',tablet],['landscape',{viewport:{width:844,height:390},hasTouch:true}],['desktop',{viewport:{width:1280,height:850}}]].map(async([name,options])=>{
+// WebKit draws in software here, and four islands at once starve each other on a small machine: two at a time there.
+const pairs=(list,run)=>engine==='webkit'?Promise.all([0,1].map(async k=>{for(let i=k;i<list.length;i+=2)await run(list[i]);})):Promise.all(list.map(run));
+try{await pairs([['phone',phone],['tablet',tablet],['landscape',{viewport:{width:844,height:390},hasTouch:true}],['desktop',{viewport:{width:1280,height:850}}]],async([name,options])=>{
  const context=await browser.newContext(options),page=await context.newPage(),errors=[];page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
  const step=async(label,fn)=>{try{await fn();}catch(e){throw Error(name+': '+label+': '+e.message);}},ready=async()=>{const el=await page.waitForSelector('#townHost iframe'),f=await el.contentFrame();await f.waitForFunction('window.__ready===true');return f;};
  const shown=()=>page.locator('#townHost').isVisible();let f;
@@ -22,4 +24,4 @@ try{await Promise.all([['phone',phone],['tablet',tablet],['landscape',{viewport:
  await step('backup page puts the island away, home brings it back',async()=>{await page.evaluate(()=>{location.hash='#/data';});await page.waitForFunction(()=>!document.querySelector('#townHost iframe'));await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('ecu_town_v1'));s.money=91;localStorage.setItem('ecu_town_v1',JSON.stringify(s));location.hash='#/home';});f=await ready();assert.equal(await f.evaluate(()=>__town.S().money),91);});
  await step('a change from another tab is not written over',async()=>{const other=await context.newPage();await other.goto(base+'town/town.css');await other.evaluate(()=>{const s=JSON.parse(localStorage.getItem('ecu_town_v1'));s.money=123;localStorage.setItem('ecu_town_v1',JSON.stringify(s));});await page.waitForFunction(()=>JSON.parse(localStorage.getItem('ecu_town_v1')).money===123);await other.close();await page.evaluate(()=>document.querySelector('#mobileTabbar [data-entry="review"]').click());assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_town_v1')).money),123);});
  assert.deepEqual(errors,[]);await context.close();console.log('town home '+engine+' '+name+': passed');
-}));}finally{await browser.close();}
+});}finally{await browser.close();}
