@@ -37,7 +37,8 @@ jobs:
           node-version: '22'
       - run: node scripts/town-data-test.mjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Install the browser (a stalled download is started again)
+        run: for n in 1 2 3; do timeout 150 npx playwright install --with-deps ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
       - name: Walk through the island
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/town-server.log 2>&1 &
@@ -54,7 +55,7 @@ jobs:
           for n in $(seq 1 ${{ inputs.repeat || 1 }}); do
             echo "== walk $n"
             DEBUG=pw:browser TOWN_SHOTS=town-diagnostics node scripts/town-smoke.mjs 2>/tmp/browser.log || { bad=1; echo "-- what the browser said"; tail -n 60 /tmp/browser.log | cut -c1-400
-              echo "-- memory"; tail -n 60 /tmp/memory.log 2>/dev/null; sudo dmesg | tail -n 5
+              echo "-- memory"; tail -n 60 /tmp/memory.log 2>/dev/null || true; sudo dmesg | tail -n 5
               sleep 5; for c in $(grep -lE 'received signal SIG(ILL|ABRT)' /tmp/gdb.*.log); do echo "-- $c"; grep -vE '^.New|warning|^$' "$c" | tail -n 260 | cut -c1-260; done; }
           done
           exit $bad
