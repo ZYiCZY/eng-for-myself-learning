@@ -3,11 +3,12 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-world1';
-import {renderTownHome,mountTownHome} from './town-home.js?v=20261223-world1';
-import {mountMapHome} from './island-map-home.js?v=20261223-world1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-world2';
+import {renderTownHome,mountTownHome} from './town-home.js?v=20261223-world2';
+import {takeTown,renderTownMisses} from './town-review.js?v=20261223-world2';
+import {mountMapHome} from './island-map-home.js?v=20261223-world2';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-world1';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-world2';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
 import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-press4';
@@ -24,7 +25,7 @@ import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advan
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261218-rc5.4.2-listening';
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261223-world1';
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261223-world2';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
@@ -56,7 +57,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261223-print2';
+} from './extra-views.js?v=20261223-world4';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-b1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
@@ -454,6 +455,7 @@ function render() {
   applyTheme();
   renderNav();
 
+  if(['home','learn','review','vocab','grammar'].includes(uiState.view))takeTown(store); // words and sentences kept on the island
   const viewMap = {
     threads: () => '<div id="knowledgeRoot"></div><p class="row"><button type="button" class="btn sm" data-phone-home="1">← 返回手機桌面</button><button type="button" class="btn sm" data-phone-app="threads">返回 Threads 社群</button></p>',
     research: () => '<div id="knowledgeRoot"></div>',
@@ -482,7 +484,7 @@ function render() {
     british: () => examPanel('british'),
     ielts: () => examPanel('ielts'),
     toefl: () => examPanel('toefl'),
-    review: () => '<section class="card review-links"><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderReview(store, uiState),
+    review: () => '<section class="card review-links"><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderTownMisses()+renderReview(store, uiState),
     analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
     data: () => '<section class="card"><div class="eyebrow">ACCOUNT & BACKUP</div><h1>帳號與備份中心</h1><p>本機 JSON 保存學習文字與進度；私人 ZIP 保存支援的原始 PDF 與錄影；雲端為選用的手動快照。</p></section><section class="card" id="cloudBackupRoot"></section><div id="privateBackupRoot"></div><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
   };
@@ -512,7 +514,7 @@ function render() {
   `;
   mountMapHome();
   const town=uiState.view==='home'&&uiState.islandMode==='town'&&!uiState.islandClock;
-  mountTownHome(town,uiState.view==='data');
+  mountTownHome(town,uiState.view==='data',store);
   // The island's own links lead to #/home/phone and the like; #/home itself always means the island.
   if(town&&/^#\/home\/./.test(location.hash))history.replaceState(null,'','#/home');
   mountDeferredFeatures();
