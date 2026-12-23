@@ -241,8 +241,10 @@ try{
  await page.getByRole('button',{name:'顯示工具列'}).click();await page.getByRole('button',{name:'返回連續捲動'}).click();await page.locator('[data-novel-focus]').click();await page.setViewportSize(size);
  await page.goto(base+'open-knowledge.html#daily-news',{waitUntil:'domcontentloaded'});
  await page.locator('.ok-item').first().waitFor();
- assert.equal(await page.locator('#news-results .ok-item').count(),15);
+ await page.locator('#frontPage .np-lead [data-open-article]').first().waitFor();assert(await page.locator('#frontPage .np-sec').count()>=5,'Front page has topic sections');
+ assert(await page.locator('.np-feature img').evaluate(n=>n.decode().then(()=>n.naturalWidth>0)),'Front page picture loads');
  await page.locator('#newsTopics .ok-chip').nth(2).click();
+ assert.equal(await page.locator('#news-results .ok-item').count(),15);assert(await page.locator('#frontPage').isHidden());
  const chosen=await page.locator('#newsTopics .ok-chip[aria-pressed="true"]').textContent();
  assert((await page.locator('#news-results .ok-meta').allTextContents()).every(t=>t.includes(chosen)));
  const story=page.locator('#news-results .ok-item').first(),headline=await story.locator('.ok-title').textContent();
