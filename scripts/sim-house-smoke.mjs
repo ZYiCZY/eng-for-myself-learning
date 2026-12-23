@@ -23,8 +23,11 @@ try{
  const clear=await page.evaluate(()=>{const a=document.querySelector('.em-player .em-pixel-sprite').getBoundingClientRect(),b=document.querySelector('.em-pin.current').getBoundingClientRect();return {overlap:Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))/a.width,height:a.height};});
  assert(clear.overlap<.35,'Chloe starts behind the place name: '+JSON.stringify(clear));
  const frame=()=>page.evaluate(()=>document.querySelector('.em-player canvas').toDataURL()),still=await frame();
- await page.keyboard.down('ArrowRight');const frames=new Set();for(let i=0;i<8;i++){await page.waitForTimeout(70);frames.add(await frame());}await page.keyboard.up('ArrowRight');
- assert(frames.size>=3&&[...frames].some(f=>f!==still),'Walking must change the drawing');await shot('map',true);
+ // A slow software renderer may paint only a few frames a second, so wait for the poses instead of sampling a fixed time.
+ await page.evaluate(()=>{window.simTicks=0;const f=()=>{window.simTicks++;requestAnimationFrame(f);};f();});
+ await page.keyboard.down('ArrowRight');const frames=new Set(),end=Date.now()+10000;while(frames.size<3&&Date.now()<end){await page.waitForTimeout(60);frames.add(await frame());}
+ const walking=await page.evaluate(()=>({ticks:window.simTicks,walking:document.querySelector('.em-player').classList.contains('is-walking')}));await page.keyboard.up('ArrowRight');
+ assert(frames.size>=3&&[...frames].some(f=>f!==still),'Walking must change the drawing: '+frames.size+' poses, '+JSON.stringify(walking));await shot('map',true);
 
  await open();await fits('house');const before=await save();
  assert.equal((await snap()).guests.length,2);await page.locator('[data-sim-auto]').click();
