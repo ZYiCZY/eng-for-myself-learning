@@ -112,3 +112,5 @@ button#money{border-width:0 1.5px 0 0;color:inherit;font-family:inherit;cursor:p
 #talk .say,#talk .choices,#sheet .body,#toast>*,#task>*,.act>*,#word>*{zoom:var(--z,1)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three button{min-width:0;padding:6px 4px}
 .side{min-width:0;align-self:start;position:relative}.chartbox{overflow:auto;border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--card);touch-action:pan-x pan-y;overscroll-behavior:contain;max-height:min(66vh,620px)}.chartbox .chart{border:0;box-shadow:none;border-radius:0}.zoomers{display:flex;gap:6px;position:absolute;right:8px;bottom:8px}.zoomers button{min-width:48px;min-height:48px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;font-size:19px;line-height:1}.zoomers span{display:block;font-size:11px}.zoomers button:disabled{opacity:.5}
+/* Safari forgets a tap when the words it landed on are rewritten before the finger lifts. The button itself stays, so it takes the tap. */
+#time *,#money *,#phone *,#acts button *,.deck .now button *,.deck .song *{pointer-events:none}
