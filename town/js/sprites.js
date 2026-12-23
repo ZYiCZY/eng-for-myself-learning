@@ -1,7 +1,11 @@
 // Painted sprites: loading, cutting frames out of the sheets and placing people so their feet stay on the floor.
 import {ATLAS} from './atlas.js';
 const IM=new Map();
-export function img(name){let i=IM.get(name);if(i)return i;i=new Image();IM.set(name,i);i.crossOrigin='anonymous'; // keeps the canvas readable, so postcards can be saved
+/* Room paintings are about 5 MB each once decoded. Only the last few stay in memory, or an iPad runs out; `warm` keeps the rest in the browser's cache. */
+const WIDE=new Set(['sitting','kitchen','attic','garden','food','cafe','cinema','library','school','records','boutique','airport','hall','film1','film2','london','newyork','paris','tokyo','market','station','clinic','bay','ride']),KEEP=5;
+export const warm=n=>WIDE.has(n)?(IM.has(n)?Promise.resolve():fetch(`art/${n}.webp`).then(r=>r.arrayBuffer()).catch(()=>{})):img(n).ready;
+export const held=()=>[...IM.keys()].filter(n=>WIDE.has(n));
+export function img(name){let i=IM.get(name);if(WIDE.has(name)&&i){IM.delete(name);IM.set(name,i);}if(i)return i;if(WIDE.has(name)){const h=held();if(h.length>=KEEP)IM.delete(h[0]);}i=new Image();IM.set(name,i);i.crossOrigin='anonymous'; // keeps the canvas readable, so postcards can be saved
  i.ready=new Promise(r=>{let again=false;i.onload=()=>{i.ok=true;r();};i.onerror=()=>{if(again)return r();again=true;i.removeAttribute('crossorigin');i.src=`art/${name}.webp?again`;};});i.src=`art/${name}.webp`;return i;}
 export const load=names=>Promise.all(names.map(n=>img(n).ready));
 export const size=(sheet,i)=>ATLAS[sheet][i];
