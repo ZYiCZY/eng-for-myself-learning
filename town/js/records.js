@@ -1,7 +1,7 @@
 // The record shop's real music. It is the study site's own player and list, so a song chosen here is the one on the phone, with the same hearts.
 // Inside the site the page around the island plays it, and it carries on when another page opens. On its own page the island loads the player itself.
 const OWN='../../js/music-player.js?v=20261217-voice2';
-import {plannedOriginals,LABELS} from '../../js/ecu-originals.js?v=20261224-orig4';
+import {plannedOriginals,LABELS} from '../../js/ecu-originals.js?v=20261224-orig5';
 import {PREVIEW_STARTS} from '../../js/preview-starts.js';
 export const planned=plannedOriginals;
 export const label=t=>`《${t.album}》　${LABELS[t.label].join(' ')}`;
