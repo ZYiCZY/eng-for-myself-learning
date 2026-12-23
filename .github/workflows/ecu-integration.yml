@@ -20,6 +20,8 @@ on:
       - 'js/press-format.js'
       - 'js/press-figures.js'
       - 'university-press.css'
+      - 'newspaper.css'
+      - 'js/renderers.js'
       - 'books/press/**'
       - 'scripts/press-books-test.mjs'
       - 'scripts/university-press-smoke.mjs'
