@@ -308,7 +308,12 @@ python -m http.server 8765
 - 存檔在 `ecu_town_v1`，會隨裝置 JSON 備份匯出；還原時已有小島存檔的裝置保留自己的。明信片照片放在瀏覽器 IndexedDB `ecu_town`，不佔學習紀錄的空間，也不在這份 JSON 備份內，要從相簿另外備份。
 - 相簿最多 300 張（不再自動刪掉第 12 張以後的舊照片），記住同行的人、時間和任務，可在背面寫字。可以單張存檔、整本備份成 ZIP（JPEG＋`album.json`）並在別台裝置還原；還原只補缺的，不會重複也不會覆蓋。照片存不進裝置、相簿滿了、上次備份後又多了照片時會提醒。
 - 美術以專案 Figma 檔的 AI 生圖製作；對話、課文、短推理與三首曲子為原創，由 AI 協助編寫。沒有角色配音。
-- 檢查：`node scripts/town-data-test.mjs`、`node scripts/town-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
+- 英文（`town/js/english.js`）：和十位朋友的對話有簡單、自然、挑戰三種難度；對話、短推理和朋友的訊息裡有底線的字可以點開看意思並收下。可以自己打字回答，程式會和寫好的回答比對並檢查幾種常見錯誤，不是 AI，也不保證整句完全正確。收下的字和改過的句子由 `js/town-review.js` 加進網站的詞庫複習與文法筆記（每筆只加一次），學院錯題可在「複習」頁直接重做，不算正式成績。「純生活模式」會關掉查字標記、點餐問答、改錯提示和首頁的今日任務。
+- 音樂（`town/js/records.js`）：唱片行和選單的「Music」用網站原本的播放器與 37 首授權錄音，收藏和手機音樂 App 是同一份，自己匯入的檔案也會出現。載入失敗、外部音樂模式、iPhone 不能由網頁調音量時都會說明。Apple Music、YouTube、電臺與 Podcast 仍在原站手機，用官方播放器或公開來源。
+- 日期（`town/js/calendar.js`）：故事時間也有真實的年月日，可以自己選日期；四個城市顯示各自時間並計算夏令時間，小島時區可改。有學期、假期、節日，朋友的生日由使用者自己填。
+- 朋友（`town/js/together.js`）：每天傍晚有兩三組朋友相約，遇到時會聽見他們聊天，也能加入。除了好感度，還有信任和默契，會因守約、失約、禮物、任務、電影和合照改變；朋友會提起真的一起做過的事。
+- 平板：地圖和小島可以放大縮小，文字有三種大小，有省電模式；重新整理會回到原本的房間、同行的朋友和電影進度（上課答題與打工做到一半不會保留）。
+- 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 
 ## ECU University Press · 第四批：商學類（2026-12-23）
