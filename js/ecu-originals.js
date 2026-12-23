@@ -10,7 +10,7 @@ export const LABELS={
 };
 export const ORIGINALS=[
   {id:"windsor-morning",title:"Windsor Morning",artist:"The Windsor Chamber Ensemble",album:"English Country Sketches",label:"thameside_classical",mood:"🌅 清晨 · 現代古典",duration:"2:30",made:"Google Lyria 3.5"},
-  {id:"letters-by-the-fireplace",title:"Letters by the Fireplace",artist:"Eleanor Vance",album:"Ink & Ember",label:"thameside_classical",mood:"🔥 壁爐邊 · 鋼琴獨奏"},
+  {id:"letters-by-the-fireplace",title:"Letters by the Fireplace",artist:"Eleanor Vance",album:"Ink & Ember",label:"thameside_classical",mood:"🔥 壁爐邊 · 音樂盒圓舞曲",duration:"1:05",made:"Google Lyria 3.5"},
   {id:"a-rainy-afternoon-in-london",title:"A Rainy Afternoon in London",artist:"The Soho Quartet",album:"Under the Awning",label:"fog_and_brass",mood:"🌧 倫敦雨天 · 爵士",duration:"2:35",made:"Google Lyria 3.5"},
   {id:"the-midnight-library",title:"The Midnight Library",artist:"Archivist No. 7",album:"Quiet Stacks",label:"fog_and_brass",mood:"🌙 深夜圖書館 · 氛圍"},
   {id:"across-the-atlantic",title:"Across the Atlantic",artist:"Arthur & Co.",album:"Departure Gate 14",label:"meridian_soundworks",mood:"✈️ 旅行 · 電影感"},
