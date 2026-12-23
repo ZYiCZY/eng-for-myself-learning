@@ -1,0 +1,770 @@
+title: Following the Money
+subtitle: Accounting for Detectives
+level: B2
+subject: 會計與舞弊偵查
+colour: #3d5a2a
+intro: 虛構的巧克力公司帳面賺了八萬多英鎊，星期五卻發不出薪水，桌上還有一張紙條：「數一數箱子。」邊查帳，邊學三大報表、比率、內部控制與舞弊偵查。
+
+# A Profit and an Empty Till
+> Explain the difference between a profit and a pile of money.
+> Use the accounting equation to describe a business.
+> Record one event in two places.
+
+## The note on the desk
+Penhallow Chocolate has made sweets in the same harbour town for sixty years. According to its accounts, the year that ended on 31 December was a triumph: a profit of £84,000, the best in the company's history. It is now the second week of January. Wages of £31,000 are due on Friday, and there is £6,000 in the bank.
+Morwenna Penhallow, who owns the company, assumes that somebody has made a mistake. Then she finds a sheet of paper on her desk. It carries three words, printed in capital letters: COUNT THE BOXES. She locks the door and telephones Nadia Flint, a forensic accountant, whose job is to discover what numbers are hiding. The company, the town and everyone in this book are fictional. The methods are not.
+
+## What a business has and what it owes
+Flint begins with the oldest question in accounting: what does this business have, and who has a claim on it? The things it controls and expects to benefit from are its assets. Its debts to other people are liabilities. Whatever would remain for the owner after the debts were paid is called equity.
+These three are joined by an equation that is true by definition: assets equal liabilities plus equity. If the company borrows £10,000, it has more cash and an equally large debt. If it earns a profit, its assets grow and so does the owner's share. The two sides cannot drift apart, because they describe the same things from two points of view. A list of all three at a single moment is known as a balance sheet [1].
+@fig equation | The Penhallow balance sheet on 31 December, in thousands of pounds. Both sides come to 400.
+@table What Penhallow has and owes, 31 December (£ thousands)
+Item | Amount | Kind
+Cash in the bank | 6 | Asset
+Money owed by customers | 142 | Asset
+Chocolate and ingredients | 88 | Asset
+Machines and vans | 164 | Asset
+Money owed to suppliers | 96 | Liability
+Bank loan | 120 | Liability
+The owner's share | 184 | Equity
+@end
+
+## Every event leaves two footprints
+The table already explains part of the puzzle. The company is worth something, but very little of that value is money. Most of it is chocolate, machinery and promises from customers. Nobody can pay wages in promises.
+How were these figures collected? Like most companies, Penhallow uses double-entry bookkeeping, in which every event is recorded in two accounts. Merchants in Venice worked in this way for generations before the mathematician Luca Pacioli described it in a book printed in 1494 [2]. When Penhallow buys sugar for £500 in cash, sugar rises by £500 and cash falls by £500. One side of each entry is called a debit and the other a credit, and the totals must agree.
+```python
+entries = [
+    ("Buy sugar for cash",        "Inventory", "Cash",      500),
+    ("Sell chocolate on credit",  "Customers", "Sales",     900),
+    ("Customer pays part of it",  "Cash",      "Customers", 400),
+]
+balance = {}
+for event, debit, credit, amount in entries:
+    balance[debit] = balance.get(debit, 0) + amount
+    balance[credit] = balance.get(credit, 0) - amount
+
+for account, amount in balance.items():
+    print(f"{account:10} {amount:6}")
+print("Total:", sum(balance.values()))
+```
+```output
+Inventory     500
+Cash         -100
+Customers     500
+Sales        -900
+Total: 0
+```
+In this small program, debits are positive and credits are negative, so the total should always be zero. That is a useful test, but Flint knows its limits. If somebody records an invoice for sugar that never arrived, both sides will still agree. The books can balance perfectly and be perfectly false.
+@key
+A balanced set of books proves that the entries are complete in pairs. It does not prove that the events happened.
+@end
+@case The man who never goes on holiday
+The books are kept by Colin Reed, who has been the bookkeeper for nineteen years. He is polite, exact and visibly unhappy that Flint is there. In nineteen years, Morwenna says proudly, he has never taken more than two days off in a row.
+Flint writes this down, because it is a warning sign that every fraud investigator learns. Someone who is hiding something often cannot allow another person to do the job for a week. She also writes down a second explanation: some people simply like their work.
+@end
+
+@words
+asset | n. | something valuable that a business controls | 資產 | a valuable asset
+liability | n. | a debt or duty that a business owes to others | 負債 | assets and liabilities
+equity | n. | the owner's share after all debts are paid | 權益 | the owner's equity
+bookkeeping | n. | the work of recording a business's financial events | 簿記、記帳 | double-entry bookkeeping
+invoice | n. | a document that asks a customer to pay for something | 請款單、發票 | send an invoice
+claim | n. | a right to receive something | 請求權 | have a claim on the assets
+@end
+@quiz
+? Why can Penhallow not pay its wages easily?
+- It has made a loss.
++ Most of its assets are not cash.
+- It has no assets.
+- Its books do not balance.
+= 公司有資產，但多半是存貨、機器和客戶欠款，不是現金。
+? The company borrows £10,000 from the bank. What happens?
+- Equity rises by £10,000.
+- Only assets rise.
+- Liabilities fall by £10,000.
++ Assets and liabilities both rise by £10,000.
+= 現金增加，借款也增加，等式兩邊一起變。
+? What can a balanced set of books still contain?
++ An invoice for goods that never arrived
+- An entry with only one side
+- Two totals that disagree
+- Nothing false at all
+= 假交易也能兩邊都記，所以平衡不代表真實。
+? How does Flint treat the fact about Colin's holidays?
+- As proof of guilt
+- As something to ignore
++ As a sign with more than one explanation
+- As a joke
+= 她同時寫下兩種解釋，不急著下結論。
+@end
+@write Explain to a friend why a profitable company can be short of money.
+Profit and cash are not the same thing. A shop may sell a hundred chairs this month and allow its customers to pay in March. The sales look excellent, but the bank account does not change. Meanwhile, the shop still has to pay its workers and buy more wood. If it grows too fast, it can run out of money while it is making a profit.
+@end
+
+# When Is a Sale a Sale?
+> Read a simple income statement.
+> Explain why accountants separate earning from being paid.
+> Recognise a sale recorded in the wrong period.
+
+## A film, not a photograph
+A balance sheet is like a photograph: it shows one moment. The income statement is more like a film, since it describes what happened between two dates. It begins with sales, subtracts the costs of earning them, and ends with a profit or a loss.
+The first subtraction matters most in a factory. Cost of goods sold includes the cocoa, the sugar, the packaging and the factory wages behind the products that customers bought. What remains is called gross profit. Then come the expenses of running the company as a whole, such as office salaries, rent and electricity.
+@table Penhallow's income statement (£ thousands)
+Line | This year | Last year
+Sales | 920 | 800
+Cost of goods sold | 552 | 448
+Gross profit | 368 | 352
+Other operating expenses | 276 | 262
+Interest | 8 | 9
+Profit before tax | 84 | 81
+@end
+Tax is left out of this book in order to keep the figures simple. In real life, unfortunately, it cannot be left out of anything.
+
+## Earning and being paid
+Suppose that a café receives a box of truffles in December and pays for it in February. When did Penhallow make the sale? If accountants looked only at the bank account, the answer would be February, and December would look worse than it was. For this reason most companies use accrual accounting: income is recorded when it is earned, and costs are recorded when they are used, whenever the money moves.
+"Earned" needs a careful definition, because it is a tempting place to cheat. Under IFRS 15, an international standard, a company identifies what it has promised to a customer and records the revenue when it has kept that promise, usually when control of the goods passes to the customer [3]. An order is not a sale. A signed contract is not a sale. A van full of chocolate that is still in the warehouse is certainly not a sale.
+@fig cutoff | The invoice was written on 29 December, but control passed on 9 January. The sale belongs to the new year.
+
+## The best December ever
+Flint prints a list of December sales and notices that the last week is unusually good. Three large invoices, all dated 29 December, add up to £60,000. The customer is a chain of supermarkets. She walks to the warehouse and asks for the delivery notes. The goods left on 9 January.
+This is known as a cut-off error. The sale is real, the customer is real, and the money will probably arrive. Only the year is wrong. Yet the effect is considerable. The £60,000 of sales must be moved to January, and so must the £36,000 that the goods cost to make, because that chocolate was still in the building on New Year's Eve.
+```python
+sales, cost, expenses, interest = 920, 552, 276, 8
+early_sales, early_cost = 60, 36
+
+reported = sales - cost - expenses - interest
+corrected = (sales - early_sales) - (cost - early_cost) - expenses - interest
+print("Reported profit: ", reported)
+print("Corrected profit:", corrected)
+print("Difference:      ", reported - corrected)
+```
+```output
+Reported profit:  84
+Corrected profit: 60
+Difference:       24
+```
+Profit falls from £84,000 to £60,000. The record year has quietly become an ordinary one, and rather a disappointing one, since last year's profit was £81,000.
+@key
+When a period looks surprisingly good, examine its last few days first.
+@end
+@case A bonus and a new car
+The sales manager, Dev Marsh, is not embarrassed at all. "The order was signed," he says. "It was as good as sold." He also mentions, when asked directly, that his bonus depended on reaching £900,000 before the end of the year. Without the three invoices, the total was £860,000.
+Outside, his new car is parked beside an elderly van that belongs to the warehouse manager, Tess Quill. Flint admires both vehicles. Dev had a reason to hurry and he may have known the rule. But moving a sale by eleven days does not explain an empty bank account. The customer had not paid for those goods in either year.
+@end
+
+@words
+revenue | n. | the money that a business earns from its activities | 營業收入 | record revenue
+expense | n. | a cost that a business has during a period | 費用 | operating expenses
+gross profit | n. | sales minus the cost of the goods sold | 毛利 | a fall in gross profit
+accrual | n. | the recording of income and costs when they happen, not when cash moves | 應計（基礎） | accrual accounting
+bonus | n. | extra pay for good results | 獎金 | earn a bonus
+warehouse | n. | a building where goods are kept | 倉庫 | leave the warehouse
+@end
+@quiz
+? Which document describes a period rather than one moment?
++ The income statement
+- The balance sheet
+- A delivery note
+- A bank card
+= 損益表說的是「從某日到某日」發生的事。
+? When should Penhallow record the supermarket sale?
+- When the order was signed
+- When the invoice was printed
++ When control of the goods passed to the customer
+- When the bonus was paid
+= 依 IFRS 15，履行承諾、控制權移轉時才認列收入。
+? Why must £36,000 also be moved?
+- It was stolen.
+- It is Dev's bonus.
+- It is the interest on the loan.
++ The goods had not yet been used up, so their cost belongs with the later sale.
+= 收入移到一月，對應的成本也要一起移。
+? Why does the early sale not explain the missing cash?
+- It was a small sale.
++ The customer had not paid for it in December anyway.
+- Dev paid for it himself.
+- The goods were free.
+= 那筆錢本來就還沒收到，改記哪一年都不影響銀行餘額。
+@end
+@write Write a short, polite email that asks a colleague why a sale was recorded in December.
+Dear Dev, I am checking the sales for the last week of December. Three invoices to the supermarket are dated the 29th, but the delivery notes show that the goods left on 9 January. Could you tell me who asked for the invoices to be prepared, and when? I would also be grateful for a copy of the original order. There may be a simple explanation, and I would like to record it correctly.
+@end
+
+# Where Did the Cash Go?
+> Explain the three sections of a cash flow statement.
+> Turn a profit into a change in cash.
+> Separate an ordinary shortage from a suspicious one.
+
+## The statement that is hard to flatter
+Profit depends on judgements. Has this sale been earned? How long will that machine last? Will this customer pay? Reasonable people can disagree, and unreasonable people can take advantage. Cash is more stubborn. Either it is in the bank or it is not, and the bank keeps its own record.
+For this reason, experienced readers often turn first to the statement of cash flows. The international standard for it, IAS 7, divides the movements of cash into three groups: operating, investing and financing [4]. Operating cash comes from the daily business of making and selling. Investing cash is spent on things that last, such as machines. Financing cash moves between the company and the people who lend to it or own it.
+
+## From profit to cash
+Flint starts with the reported profit and asks, line by line, why the bank did not see it. First she adds back depreciation of £20,000. Depreciation spreads the cost of a machine over its useful life. It is a real cost, but no money leaves the company when it is recorded, because the machine was paid for long ago.
+Then she turns to the customers. At the start of the year they owed £64,000, and at the end they owed £142,000. The company has therefore sold £78,000 more than it has collected. Stocks of chocolate and ingredients have also grown, and that growth was paid for with cash. A small rise in the money owed to suppliers works in the other direction, since a bill that has not been paid is, for the moment, money kept.
+```python
+profit = 84
+operating = [("Depreciation added back", 20), ("More owed by customers", -78),
+             ("More stock on the shelves", -30), ("More owed to suppliers", 4)]
+other = [("New wrapping machine", -35), ("Loan repaid", -15)]
+opening = 56
+
+cash = profit
+for name, amount in operating:
+    cash += amount
+print("Cash from operations:", cash)
+for name, amount in other:
+    cash += amount
+print("Change in cash:", cash)
+print("Closing cash:", opening + cash)
+```
+```output
+Cash from operations: 0
+Change in cash: -50
+Closing cash: 6
+```
+@fig cashbridge | From £84,000 of profit to nothing at all. The money from operations disappears into unpaid invoices and stock.
+The answer agrees with the bank to the last pound. A year of record profit produced no operating cash whatsoever. Then the company bought a machine and repaid part of its loan, and its savings did the rest.
+
+## An innocent explanation, so far
+Is this a crime? Not necessarily. Companies that grow quickly often run short of money, because they pay for ingredients and labour weeks before their customers pay them. Business owners call this overtrading, and it has closed many honest firms.
+Part of the change is not even real. Dev's three invoices account for £60,000 of the £78,000 owed by customers, and the cost of those goods should be added back to stock. When Flint corrects both, the profit falls, the debts of the customers fall, the stock rises, and the change in cash is exactly the same as before. She finds this rather beautiful. You can rearrange the story of the year, but you cannot rearrange the bank.
+@table The same cash, two stories (£ thousands)
+Line | As reported | Corrected
+Profit | 84 | 60
+Depreciation | 20 | 20
+Customers | −78 | −18
+Stock | −30 | −66
+Suppliers | 4 | 4
+Cash from operations | 0 | 0
+@end
+@key
+Recording a sale early can change the profit. It cannot put money in the bank.
+@end
+@case Something still missing
+Morwenna is relieved. "So it's only bad timing?" Flint is not sure. If the business were healthy, an ordinary year of trading ought to have produced something. The corrected figures show that customers are paying at roughly the usual speed. The extra stock is explained by the supermarket order and by a large purchase of cocoa.
+What remains is a simple and uncomfortable fact. The company sold more than last year and kept less. Somewhere between the kitchen and the bank, chocolate has become more expensive to make. Flint asks for a list of every cost, for both years. And she asks who buys the boxes.
+@end
+
+@words
+cash flow | n. | the movement of money into and out of a business | 現金流量 | a cash flow statement
+depreciation | n. | the spreading of an asset's cost over its useful life | 折舊 | record depreciation
+stock | n. | goods and materials that a business is keeping | 存貨 | an increase in stock
+stubborn | adj. | refusing to change | 頑固的 | a stubborn fact
+lend | v. | to give money that must be returned later | 借出 | lend money to a company
+account for | phr. v. | to be the explanation or a stated part of something | 說明、佔 | account for the difference
+@end
+@quiz
+? Why is depreciation added back to profit?
+- It was a mistake.
+- It increases sales.
+- The machine was free.
++ It reduced the profit, but no cash left the company.
+= 折舊讓利潤變少，但當期並沒有付錢出去。
+? Customers owe more at the end of the year than at the start. What does this do to cash?
+- It increases cash from operations.
++ It reduces cash from operations.
+- It has no effect.
+- It is a financing activity.
+= 賣了但沒收到錢，營業現金就比利潤少。
+? What happens to the change in cash when the early sale is corrected?
++ It stays the same.
+- It falls by £24,000.
+- It rises by £60,000.
+- It becomes zero.
+= 利潤、應收和存貨一起變，現金不變。
+? What is "overtrading"?
+- Selling stolen goods
+- Trading in two countries
++ Growing faster than the available cash can support
+- Changing the price too often
+= 成長太快，付款跑在收款前面，老實的公司也會缺錢。
+@end
+@write Describe one regular cost and one unusual cost in your own month. Say how each affects your cash.
+Every month I pay about the same amount for my phone and my train pass, so I can plan for both. In September I also bought a second-hand laptop. It will last for several years, but the money left my account in one day. That month I had less cash than usual, although I had not become careless with money.
+@end
+
+# The Price of a Box
+> Calculate and compare simple ratios.
+> Explain why growth hides changes in cost.
+> Turn a strange number into a question.
+
+## Percentages have better eyesight
+Large numbers are bad witnesses. Costs rose by £104,000, but sales rose as well, so what should a reader feel: alarm or satisfaction? The usual solution is to compare each figure with sales. The result is a ratio, and ratios allow a big year and a small year to stand side by side.
+The gross margin is gross profit divided by sales. Last year it was 44 per cent. This year it is 40 per cent. Four points may sound harmless. On sales of £920,000 it means almost £37,000, which is more than the wages that cannot be paid on Friday.
+```python
+years = {"Last year": (800, 448, 64), "This year": (920, 552, 142), "Corrected": (860, 516, 82)}
+for name, (sales, cost, owed) in years.items():
+    margin = (sales - cost) / sales * 100
+    days = owed / sales * 365
+    print(f"{name}: gross margin {margin:.1f}%, customers take {days:.0f} days to pay")
+```
+```output
+Last year: gross margin 44.0%, customers take 29 days to pay
+This year: gross margin 40.0%, customers take 56 days to pay
+Corrected: gross margin 40.0%, customers take 35 days to pay
+```
+The second ratio is worth a pause. As reported, customers had begun to take 56 days to pay, nearly twice as long as before. With Dev's invoices removed, the figure is 35 days. A ratio that jumps is often the first sign that sales have been recorded too early. It would have led Flint to the warehouse even without the delivery notes.
+
+## Opening the total
+A total is a crowd, and to find one person you must ask everybody's name. Flint divides the cost of goods sold into its parts and calculates what each should have been if it had simply grown with sales. Cocoa is close. Sugar is close. Factory wages are a little lower than expected. Packaging is not close at all.
+@table Costs this year, compared with last year's pattern (£)
+Cost | Expected | Actual | Difference
+Cocoa and other ingredients | 248,400 | 249,900 | +1,500
+Factory wages | 172,500 | 170,600 | −1,900
+Energy and transport | 58,650 | 57,500 | −1,150
+Packaging | 35,650 | 74,000 | +38,350
+@end
+@fig packaging | Packaging doubled while everything else grew with sales.
+These figures describe what a normal year would look like. They do not say why this year was different. The price of card may have risen. The company may have introduced a more expensive box for the supermarket. Flint writes down five innocent explanations and begins to test them, because an investigator who skips this step tends to find guilty people everywhere.
+
+## Who sold us the boxes?
+The purchase records show that Penhallow has always bought its boxes from a firm called Trelawn Card, at 29 or 30 pence each. This year it paid Trelawn £35,170, almost exactly the expected amount. The rest, £38,830, went to a second supplier that did not appear in last year's books: Harbour Packing Services.
+There were eight invoices from Harbour, between March and November. Each describes "gift boxes, assorted". Each carries a signature from the warehouse to show that the goods arrived. The average price is about 35 pence a box, which is slightly high but not absurd. Whoever chose it understood what absurd would look like.
+@key
+Compare each cost with something that should move with it. A crime can hide in a total, but it is harder to hide in a ratio.
+@end
+@case An honest question
+"Why do we have two suppliers of boxes?" Flint asks at lunch, as though it hardly mattered.
+Dev shrugs; he sells the chocolate and does not wrap it. Morwenna thinks that Trelawn must have been too busy. Tess Quill says at once that Harbour is quicker when an order is urgent. Colin Reed stops eating. He opens his mouth, looks round the table and closes it again.
+Flint has asked four people one question, and she has received one answer that is helpful, two that are vague and one that is silent. She does not yet know which is the most important. Silence, she reminds herself, can mean guilt. It can also mean fear.
+@end
+
+@words
+ratio | n. | a comparison of two amounts, often as a percentage | 比率 | calculate a ratio
+margin | n. | profit as a share of sales | 利潤率 | a falling gross margin
+supplier | n. | a company that provides goods or services | 供應商 | a reliable supplier
+packaging | n. | boxes and materials used to wrap products | 包裝材料 | the cost of packaging
+absurd | adj. | clearly unreasonable | 荒謬的 | an absurd price
+vague | adj. | not clear or exact | 含糊的 | a vague answer
+@end
+@quiz
+? Why are ratios useful when two years have different sales?
+- They are always larger.
++ They allow figures of different sizes to be compared fairly.
+- They remove every error.
+- They replace the invoices.
+= 除以銷售額之後，大小不同的年度才能公平比較。
+? What did the unusual figure of 56 days suggest?
+- Customers were angry.
+- The bank had made a mistake.
+- Prices had fallen.
++ Some sales might have been recorded too early.
+= 應收天數突然拉長，常是提早認列銷售的徵兆。
+? What is suspicious about packaging?
++ It doubled although other costs grew with sales.
+- It was paid for in cash.
+- It is a very large part of all costs.
+- It fell when sales rose.
+= 其他成本都跟著銷售走，只有包裝多出約 £38,000。
+? Why does Flint list innocent explanations?
+- To protect Dev
+- To make the report longer
++ To avoid deciding too early that someone is guilty
+- Because the law forbids guilty ones
+= 先排除正常原因，才不會看誰都像犯人。
+@end
+@write Describe a number that has changed in your life or your school. Suggest two possible reasons and one way to test them.
+The number of books borrowed from our library fell by a third last year. Perhaps students have begun to read on their phones. It is also possible that the library shortened its opening hours. I would compare the months before and after the hours changed. If the fall began earlier, the opening hours cannot be the whole explanation.
+@end
+
+# The Shape of Honest Numbers
+> Describe Benford's law and its limits.
+> Look for patterns near an approval limit.
+> Explain why a pattern is a reason to look, not a verdict.
+
+## The first digit is not fair
+Take a long list of naturally occurring amounts, such as the populations of towns or the payments of a large company, and look only at the first digit of each. Most people expect each digit from 1 to 9 to appear equally often. In fact, 1 leads about 30 per cent of the numbers, and 9 fewer than 5 per cent. The physicist Frank Benford published evidence for this in 1938, using many different kinds of data [5], and the rule now carries his name.
+The reason is growth. An amount that starts at 100 must double before its first digit becomes 2, but an amount of 900 needs to grow by only a ninth to leave the nines behind. Things that grow by percentages spend a long time in the ones.
+```python
+from math import log10
+numbers = [round(100 * 1.03 ** n) for n in range(312)]
+for digit in range(1, 10):
+    share = sum(str(n)[0] == str(digit) for n in numbers) / len(numbers) * 100
+    print(digit, f"law {log10(1 + 1 / digit) * 100:4.1f}%", f"list {share:4.1f}%")
+```
+```output
+1 law 30.1% list 30.8%
+2 law 17.6% list 17.3%
+3 law 12.5% list 12.2%
+4 law  9.7% list 10.3%
+5 law  7.9% list  7.7%
+6 law  6.7% list  6.4%
+7 law  5.8% list  6.4%
+8 law  5.1% list  5.1%
+9 law  4.6% list  3.8%
+```
+The program takes £100 and makes it grow by 3 per cent, again and again. Nobody told the list about Benford, but it follows him closely.
+
+## Why investigators care
+People who invent numbers rarely know this. They try to look random, and so they use the digits too evenly or avoid amounts that seem suspicious to them. In the 1990s Mark Nigrini showed accountants how to compare the digits in a set of records with the expected pattern, and in 1999 he explained the method to a wide professional audience [6].
+The method has strict limits. It needs a large set of figures that cover several sizes, from tens to many thousands. It does not suit telephone numbers, prices that end in .99, or amounts with a fixed minimum or maximum. Penhallow has only 640 purchase invoices, which is barely enough to be worth drawing. And a difference proves nothing by itself. It tells an auditor which drawer to open.
+@fig benford | The expected share of each first digit. Honest payments often come close to this shape, but not always, and not in small sets.
+
+## Just under the line
+Flint does draw it. There are slightly too many fours. She sorts the invoices that begin with a four, and eight of them stand together like a family.
+@table Payments to Harbour Packing Services
+Month | Amount (£)
+March | 4,780
+April | 4,850
+May | 4,920
+June | 4,690
+August | 4,975
+September | 4,880
+October | 4,940
+November | 4,795
+@end
+To understand them, she needs one more fact, and it is written on a card above Colin's desk. Any payment of £5,000 or more must be signed by Morwenna Penhallow. Below that amount, the bookkeeper may pay without asking, as long as the warehouse has confirmed that the goods arrived.
+```python
+harbour = [4780, 4850, 4920, 4690, 4975, 4880, 4940, 4795]
+limit = 5000
+print("Total:", sum(harbour))
+print("Largest:", max(harbour), "Smallest:", min(harbour))
+print("Within 7% of the limit:", sum(limit * 0.93 <= x < limit for x in harbour), "of", len(harbour))
+```
+```output
+Total: 38830
+Largest: 4975 Smallest: 4690
+Within 7% of the limit: 8 of 8
+```
+@fig justunder | Every Harbour invoice sits just below the line at which the owner would have to look.
+Real orders come in all sizes, because real needs do. Eight orders in a row that stop just before the same line suggest somebody who knows where the line is.
+@key
+Ask what each person has to do at each amount. Then look closely at the payments just below the change.
+@end
+@case Three people who knew
+Who knew about the limit? Colin, obviously, since the card hangs above his head. Morwenna, who made the rule. And Tess, who once had to wait two days for a new forklift because Morwenna was on a boat.
+Dev, it turns out, had never heard of it. He had been selling chocolate for four years without wondering how anything was paid for. Flint believes him. She has noticed that people seldom pretend to be less competent than they are, unless they are asked about the photocopier.
+@end
+
+@words
+digit | n. | any of the numbers from 0 to 9 | 數字、位數 | the first digit
+random | adj. | without any plan or pattern | 隨機的 | a random number
+auditor | n. | a person who officially checks financial records | 稽核人員、審計員 | an independent auditor
+approve | v. | to agree officially to something | 核准 | approve a payment
+threshold | n. | the level at which something begins to apply | 門檻 | just below the threshold
+verdict | n. | an official decision about guilt; a final judgement | 裁決、定論 | reach a verdict
+@end
+@quiz
+? According to Benford's law, which first digit is the most common?
+- 9
+- 5
++ 1
+- They are all equal.
+= 以 1 開頭的大約佔三成。
+? For which list would the method be least suitable?
+- The populations of 3,000 towns
+- 50,000 payments of many sizes
+- Ten years of invoices from a large company
++ The telephone numbers of employees
+= 電話號碼是編派的，不是自然成長的數量。
+? What is suspicious about the Harbour invoices?
+- They are too large.
++ They all stop just before the owner's signature is needed.
+- They are all identical.
+- They begin with a one.
+= 每張都剛好低於 £5,000 的核准門檻。
+? What should an unusual pattern lead to?
++ A closer look at particular records
+- An immediate arrest
+- A new law
+- The end of the investigation
+= 模式只告訴你該翻哪一個抽屜，不能當判決。
+@end
+@write Explain Benford's law to someone who dislikes mathematics.
+Imagine that you write down the size of every town in a country and look only at the first digit. You might expect every digit to be equally popular. In reality, about three in ten of the numbers begin with a one, and very few begin with a nine. It happens because things grow slowly through the ones and quickly through the nines. Invented numbers often miss this pattern, so it can help us decide where to look.
+@end
+
+# Three Signatures
+> Explain why duties are divided between people.
+> Describe the three-way match.
+> Use the fraud triangle carefully.
+
+## Trust is not a control
+"I would trust Colin with my life," says Morwenna, "and Tess has been here since she was seventeen." Flint does not argue. She only points out that trust is a feeling, and that a control is something that works whether you trust people or not. Good controls protect honest employees too, since nobody can suspect a person who had no opportunity.
+A widely used framework from COSO, a group of American accounting and auditing bodies, describes internal control in five parts: the attitude of the organisation, the study of its risks, the control activities themselves, information and communication, and regular monitoring [7]. The most famous activity is probably the simplest. The person who asks for something, the person who receives it and the person who pays for it should not be the same.
+
+## Matching three pieces of paper
+In purchasing, that idea becomes the three-way match. Before an invoice is paid, somebody compares it with two other documents. The purchase order shows that the company really asked for the goods. The goods received note shows that they really arrived. If the three agree on the item, the quantity and the price, the invoice may be paid.
+@fig threeway | Three documents from three people. At Penhallow, two of the three came from the same desk.
+```python
+order    = {"H-01": 13500, "H-02": 13700, "T-88": 20000, "T-89": 20000}
+received = {"H-01": 13500, "H-02": 13700, "T-88": 20000, "T-89": 19400}
+invoiced = {"H-01": 13500, "H-02": 13700, "T-88": 20000, "T-89": 20000}
+signed_by = {"H-01": ("Quill", "Quill"), "H-02": ("Quill", "Quill"),
+             "T-88": ("Morwenna", "Quill"), "T-89": ("Morwenna", "Quill")}
+
+for n in order:
+    same = order[n] == received[n] == invoiced[n]
+    ordered_by, received_by = signed_by[n]
+    print(n, "match" if same else "DIFFERENT", "| one person" if ordered_by == received_by else "| two people")
+```
+```output
+H-01 match | one person
+H-02 match | one person
+T-88 match | two people
+T-89 DIFFERENT | two people
+```
+The result is a small lesson in itself. The delivery that fails the match is an honest one: Trelawn sent 600 boxes too few and later apologised. The Harbour orders match perfectly. Their weakness is not in the numbers but in the names. Tess Quill ordered the goods, and Tess Quill confirmed that they had arrived.
+How did that happen? Two years ago, the purchasing assistant left and was not replaced. Tess kindly offered to help. Nobody decided to remove a control. It simply went home one Friday and did not come back.
+
+## The triangle
+Why does an ordinary person steal from an employer? In 1953 the criminologist Donald Cressey published a study of people who had been trusted with money and had taken it. Typically, they had a financial problem that they felt unable to share, they saw a way of solving it secretly by using their position, and they found words that made the act acceptable to themselves [8]. Later writers turned this into the "fraud triangle" of pressure, opportunity and rationalisation. Cressey himself never used the phrase, and historians have shown that part of the idea came from an earlier researcher, Svend Riemer [9].
+@fig triangle | Pressure, opportunity and rationalisation. A company can do most about the second.
+The triangle is a guide to prevention, not a machine for finding thieves. Millions of people have money problems and never steal anything. An employer cannot see into a mind and should not try to. It can, however, lock a door.
+@key
+You cannot measure honesty. You can measure how many people must agree before money leaves the building.
+@end
+@case A week by the sea
+Flint suggests that Colin should take a holiday, starting tomorrow. He turns white and then, to everybody's surprise, he agrees. For five days another accountant sits in his chair. She opens every envelope, answers every telephone call and reconciles every account.
+She finds nothing. There are no strange letters and no angry customers. Colin's records are the neatest that she has ever seen. In the bottom drawer, however, she finds a pad of plain paper and a thick black pen. On the top sheet, if she holds it to the light, she can read the marks left by three words in capital letters.
+@end
+
+@words
+internal control | n. | a rule or process that protects a business from error and theft | 內部控制 | weak internal controls
+duty | n. | a task that is part of a job | 職責 | divide duties between people
+quantity | n. | how much or how many | 數量 | the quantity received
+opportunity | n. | a situation that makes something possible | 機會 | have the opportunity to steal
+rationalisation | n. | a reason that someone invents to excuse an action | 合理化（藉口） | a common rationalisation
+reconcile | v. | to compare two records and explain the differences | 核對、調節 | reconcile the accounts
+@end
+@quiz
+? What does the three-way match compare?
+- Three bank accounts
++ The order, the goods received note and the invoice
+- Three years of profit
+- The owner, the manager and the bookkeeper
+= 訂購單、驗收單、請款單三者一致才付款。
+? Why did the Harbour invoices pass the match?
+- The numbers were wrong.
+- Morwenna signed them.
++ One person had created both of the documents used to check them.
+- The bank approved them.
+= 訂購和驗收都是同一個人，數字當然會一致。
+? What does Flint say about the fraud triangle?
+- It identifies thieves automatically.
+- Cressey invented the name.
+- It applies only to bookkeepers.
++ It helps companies to prevent fraud rather than to accuse people.
+= 有壓力的人很多，偷竊的人很少；公司能管的是「機會」。
+? What does Colin's week away show?
++ His records contain nothing hidden, and he probably wrote the note.
+- He has stolen the money.
+- He had left the company.
+- He cannot use a pen.
+= 帳很乾淨，抽屜裡的紙還留著那三個字的壓痕。
+@end
+@write Suggest two controls for a student club that collects money for a trip.
+First, two members should count the cash together, and both should sign the total. Second, the person who collects the money should not be the person who pays for the bus. We could also show the bank statement at every meeting. These rules do not mean that we distrust the treasurer. They protect the treasurer if something goes missing.
+@end
+
+# Count the Boxes
+> Compare records with physical evidence.
+> Use data matching to connect separate lists.
+> Protect a person who reports a problem.
+
+## The bookkeeper's secret
+Flint visits Colin at home. He is painting a fence with enormous care. Yes, he wrote the note. In December he had been checking the packaging account, for his own satisfaction, and had worked out how many boxes the company must have. He had gone to the warehouse at lunchtime to look. Then he had realised whose signature was on all eight payments. It was his own.
+"I thought that nobody would believe me," he says. "I had paid them all. Every one of them had the right papers." In its study of 1,921 cases of fraud at work, the Association of Certified Fraud Examiners lists the warning signs that investigators met most often. Living beyond one's means came first, in 39 per cent of the cases [10]. A long service without holidays is a sign too, but a sign is not a person. In this company the new car belonged to a man with a bonus, and the bookkeeper without holidays was the witness.
+
+## A simple piece of arithmetic
+What Colin did is called a stock reconciliation, and it needs no computer. Whatever you had at the start, plus whatever you bought, minus whatever you used, should be on the shelf.
+```python
+opening = 0
+trelawn = 120000
+harbour = 110000
+used = 118000        # from the production log
+counted = 2000       # on the shelf, 31 December
+
+expected = opening + trelawn + harbour - used
+print("There should be:", expected)
+print("There are:      ", counted)
+print("Missing:        ", expected - counted)
+print("Without Harbour:", opening + trelawn - used)
+```
+```output
+There should be: 112000
+There are:       2000
+Missing:         110000
+Without Harbour: 2000
+```
+There are 110,000 boxes missing, which is precisely the number that Harbour is supposed to have delivered. If Harbour had never existed, the warehouse would contain exactly what it does contain. And 110,000 boxes would fill the building to the ceiling. They were never stolen. They were never there.
+@fig boxcount | The books describe a warehouse full of boxes. The shelf agrees with the version in which Harbour delivered nothing.
+Physical evidence has a special value, because it was not written by anybody. Flint therefore collects more of it. The gate of the yard records the number plate of every lorry. On the eight days when Harbour was said to have delivered, no lorry entered that cannot be explained.
+
+## Two lists that should never meet
+Who is Harbour Packing Services? The address on the invoices is a post box. The company was registered in February, one month before its first invoice. Its telephone number leads to a recorded message.
+But a payment has to arrive somewhere. Flint takes two lists that nobody at Penhallow had ever put side by side: the bank accounts of the suppliers, and the bank accounts to which wages have been paid. No account should appear on both.
+```python
+suppliers = {"Trelawn Card": "20-11-08 4471", "Harbour Packing": "31-07-55 9026",
+             "Cocoa Direct": "20-40-19 7730"}
+wages = {"C. Reed": "20-11-31 1185", "T. Quill": "31-02-14 6640",
+         "R. Quill (summer)": "31-07-55 9026", "D. Marsh": "40-22-09 3318"}
+
+for company, account in suppliers.items():
+    for person, own in wages.items():
+        if account == own:
+            print(company, "is paid into the account of", person)
+```
+```output
+Harbour Packing is paid into the account of R. Quill (summer)
+```
+@fig moneytrail | The invoices go one way and the money goes another. Both paths end at one family.
+R. Quill is Ross, the younger brother of Tess. He packed chocolates at Penhallow for one summer, three years ago, and his bank details were never deleted.
+@key
+Compare what was written with what can be counted, and compare lists that were kept by different people.
+@end
+@case What the match does not say
+Morwenna wants to go downstairs at once. Flint asks her to sit down. The match shows where the money went. It does not show who created the invoices, whether Ross knew what was happening, or who else may be involved. If they accuse Tess in the corridor, papers may disappear before lunch.
+Instead, Flint makes copies, records when and how she obtained each one, and locks the originals away. She also gives Morwenna one instruction about Colin: nobody is to be told where the note came from. A company that punishes the person who counts the boxes will not get a second note.
+@end
+
+@words
+physical | adj. | real and able to be touched | 實體的 | physical evidence
+reconciliation | n. | the process of checking that two records agree | 核對、調節 | a stock reconciliation
+register | v. | to put a name on an official list | 登記 | register a company
+match | n. | a case in which two things are the same | 相符 | find a match
+accuse | v. | to say that someone has done something wrong | 指控 | accuse someone of theft
+original | n. | the first document, not a copy | 正本 | keep the original
+@end
+@quiz
+? Why does Flint conclude that the boxes were never delivered?
+- Tess told her so.
+- The boxes were found elsewhere.
++ The shelf count fits the records only if Harbour delivered nothing.
+- The invoices had no price.
+= 拿掉 Harbour 的 110,000 個，帳面剛好等於架上的 2,000 個。
+? Which list was compared with the suppliers' bank accounts?
++ The accounts to which wages had been paid
+- The customers' addresses
+- The lorries' number plates
+- The list of machines
+= 供應商帳戶和薪資帳戶不該有交集，一比就露出破綻。
+? What does the matching account prove by itself?
+- That Tess wrote the invoices
+- That Ross planned the crime
+- That Colin is guilty
++ Where the money was sent
+= 它只證明錢流到哪裡，不能證明是誰做的。
+? Why must Colin's name be kept secret?
+- He asked for money.
++ People will not report problems if they are punished for it.
+- He wrote the note badly.
+- The police demanded it.
+= 保護舉報人，下次才會有人敢說。
+@end
+@write Describe how you would check whether a school's list of laptops is correct.
+I would begin with the shelf, not with the list. I would write down the number on every laptop that I could find, and only then compare my notes with the official record. After that I would do the opposite: choose ten names from the list and ask to see the machines. The first check finds laptops that were never recorded. The second finds records without laptops.
+@end
+
+# The Report
+> Separate facts, inferences and opinions.
+> Learn from a real accounting scandal.
+> Recommend changes that prevent a repeat.
+
+## A much larger set of boxes
+Penhallow is invented, but the lesson is not a small-town one. In 2002 the American telephone company WorldCom announced that its internal auditors had found an enormous error. The company paid other networks to carry its calls. These "line costs" were ordinary expenses, yet billions of dollars had been moved out of expenses and recorded as assets. In its announcement of June 2002 the company named transfers of $3.055 billion for 2001 and $797 million for the first quarter of 2002 [11].
+The trick was simple. An expense reduces this year's profit at once. An asset reduces profit slowly, over many years, through depreciation. If Penhallow treated a year's sugar as a machine, it too would have a wonderful year. The SEC, which regulates American financial markets, argued that under the accounting rules such costs had to be treated as expenses [12]. The investigation inside the company was led by its head of internal audit, Cynthia Cooper, who in May 2002 began to examine certain asset accounts [11].
+@table Two ways to flatter a profit
+Method | At Penhallow | At WorldCom
+What was done | Sales were recorded early | Expenses were recorded as assets
+What it changed | The year of the sale | The speed at which costs appear
+What could reveal it | Delivery notes; days to pay | Asset accounts without real assets
+What it did to cash | Nothing | Nothing
+@end
+
+## Saying exactly what you know
+Flint now writes her report. Every sentence belongs to one of three groups, and she never allows them to mix. A fact can be shown: eight payments, with a total of £38,830, went to an account that has also received the wages of R. Quill. An inference is a conclusion drawn from facts: it is unlikely that any goods were delivered. An opinion about guilt is not her business, and she does not offer one.
+@fig ladder | Each step needs more support than the one below. The report stops where the evidence stops.
+@table From the report
+Statement | Kind | Support
+Eight invoices lie between £4,690 and £4,975 | Fact | Copies of the invoices
+No Harbour lorry passed the gate on those days | Fact | The gate record
+The boxes were probably never delivered | Inference | Stock count, gate record, production log
+The person who signed knew this | Not stated | For the police and the court
+@end
+She also corrects the accounts. The false invoices are taken out of packaging and shown separately as a loss, so that readers can see what chocolate really costs to make.
+```python
+sales = 860
+recorded_cost = 516
+false_invoices = 38.83
+
+true_cost = recorded_cost - false_invoices
+print(f"True gross margin: {(sales - true_cost) / sales * 100:.1f}%  (last year 44.0%)")
+print("Profit after the loss:", 60)
+print(f"Profit without the theft: {60 + false_invoices:.1f}")
+```
+```output
+True gross margin: 44.5%  (last year 44.0%)
+Profit after the loss: 60
+Profit without the theft: 98.8
+```
+The margin is back where it was. The recipe had never changed, and nor had the efficiency of the kitchen. The business had been healthy all along, and somebody had been quietly eating from the box.
+
+## An interview on Thursday
+Tess Quill reads the report in silence. Then she begins to talk, although nobody has asked her a question. Ross had owed money to people who were not patient. She had meant to borrow £4,780, once, and to put it back in the summer. Nobody noticed. "It got easier," she says. "That was the worst part. Nobody even looked." She drove an old van because she had given all of it away.
+Pressure, opportunity, rationalisation: Cressey would have recognised every word. Flint takes no pleasure in it. She asks Tess to stop and to speak to a lawyer first, and Morwenna calls the police. Dev's bonus is calculated again, on £860,000. He complains, though not for long.
+
+## What changes on Monday
+Friday's wages are paid. The bank agrees to lend against the money that the supermarket owes, which is, at last, a real sale. The new controls fit on one page. Whoever orders goods may not receive them. A new supplier is checked by two people before the first payment. Supplier and wage accounts are compared every month. The packaging shelf is counted every quarter by somebody who does not work in the warehouse. Everyone takes at least one full week of holiday, including Colin, who has discovered that he enjoys painting fences.
+And there is now a box by the kitchen door for notes, with a real address on it. It is empty at the moment. Morwenna checks it anyway. She has learned that an empty box can mean two things, and that it is worth knowing which.
+@key
+A good investigation ends with fewer opportunities, not only with a guilty person.
+@end
+@case The question that remains
+On her last morning, Flint is offered a very large box of truffles. She counts them, out of habit. The label says twenty-four, and there are twenty-three.
+Morwenna looks at the ceiling. Colin looks at his shoes. "I believe," says Flint, writing nothing down, "that this one falls below the threshold."
+@end
+
+@words
+scandal | n. | a shocking event that damages public trust | 醜聞 | an accounting scandal
+inference | n. | a conclusion based on evidence | 推論 | draw an inference
+regulate | v. | to control an activity by means of rules | 監管 | regulate financial markets
+efficiency | n. | the ability to produce results without waste | 效率 | improve efficiency
+recommend | v. | to suggest that something should be done | 建議 | recommend a new control
+patient | adj. | able to wait calmly | 有耐心的 | a patient investor
+@end
+@quiz
+? How did WorldCom's entries increase its reported profit?
+- By inventing customers
+- By reducing the wages
++ By recording ordinary expenses as assets
+- By selling its machines
+= 費用當成資產，就會分很多年慢慢扣，當年利潤變漂亮。
+? Which sentence is an inference?
+- The invoice is for £4,780.
+- The account number appears on both lists.
+- The gate record shows no lorry.
++ The boxes were probably never delivered.
+= 它是由多項事實推出的結論，不是直接看到的。
+? Why does the report not say that Tess is guilty?
++ That decision belongs to the police and the court.
+- Flint likes her.
+- There were no documents.
+- The amount was too small.
+= 調查報告停在證據停下的地方。
+? Which new control closes the exact gap that was used?
+- Selling fewer truffles
++ Whoever orders goods may not receive them.
+- Paying Dev a larger bonus
+- Buying a new van
+= 關鍵漏洞就是「訂購」和「驗收」落在同一個人手上。
+@end
+@write Write the opening of a short report. State two facts, one inference and one thing that you do not know.
+On 12 January I counted the packaging in the warehouse and found 2,000 gift boxes. According to the purchase records, there should have been 112,000. It is therefore likely that a large number of the boxes on the invoices were never delivered. I have not been able to establish who prepared the invoices, and I suggest that the original files should be kept in a safe place while this is examined.
+@end
+
+@refs
+[1] U.S. Securities and Exchange Commission. Beginners' Guide to Financial Statements. | https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements
+[2] Pacioli, L. (1494). Summa de arithmetica, geometria, proportioni et proportionalita. Venice: Paganini. National Library of Scotland, ICAS collection. | https://www.nls.uk/collections/rare-books/collections/icas/pacioli
+[3] International Accounting Standards Board. IFRS 15 Revenue from Contracts with Customers. Explained in: ACCA, IFRS 15: applying the five-step model. | https://www.accaglobal.com/ie/en/member/discover/cpd-articles/corporate-reporting/mcqs/fivestep-model.html
+[4] IFRS Foundation. IAS 7 Statement of Cash Flows. | https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/
+[5] Benford, F. (1938). The law of anomalous numbers. Proceedings of the American Philosophical Society, 78(4), 551–572.
+[6] Nigrini, M. J. (1999). I've got your number. Journal of Accountancy, 187(5), 79–83.
+[7] Committee of Sponsoring Organizations of the Treadway Commission (2013). Internal Control: Integrated Framework.
+[8] Cressey, D. R. (1953). Other People's Money: A Study in the Social Psychology of Embezzlement. Glencoe, IL: Free Press.
+[9] Tickner, P., & Button, M. (2021). Deconstructing the origins of Cressey's Fraud Triangle. Journal of Financial Crime. | https://doi.org/10.1108/JFC-10-2020-0204
+[10] Association of Certified Fraud Examiners (2024). Occupational Fraud 2024: A Report to the Nations. | https://www.anchin.com/whitepapers/acfe-occupational-fraud-2024-a-report-to-the-nations/
+[11] WorldCom, Inc. (2003). Form 8-K, exhibit describing the restatement and the internal audit of 2002. SEC EDGAR. | https://www.sec.gov/Archives/edgar/data/0000723527/000093176303001013/dex22.txt
+[12] U.S. Securities and Exchange Commission (2002). Complaint: SEC v. WorldCom, Inc. | https://www.sec.gov/litigation/complaints/complr17588.htm
+@end

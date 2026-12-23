@@ -1,0 +1,783 @@
+title: Why We Buy
+subtitle: Marketing and the Mind of the Customer
+level: B1
+subject: 行銷與行為經濟
+colour: #a03c5a
+intro: 虛構的茶葉網店一個月內訂閱暴增七倍，老顧客卻一個個離開。實習生從一個「已經勾好的小方格」查起，邊查邊學定價、選擇、預設值、評論和 A/B 測試。
+
+# The Shop That Grew Too Fast
+> Explain what marketing is, and what it is not.
+> Describe a mental short cut.
+> Ask what a good result has cost.
+
+## A very good month
+Fern & Kettle is a small online shop. It sells tea, cups and teapots, and it has about a thousand orders a month. Customers can also buy a subscription: for £12, a new box of tea arrives every month. In July, 90 people started one.
+In August the number was 640.
+The owner, Ada Fern, tells the news to June Park, a student who is working at the shop for the autumn. "We have a consultant now," says Ada. "His name is Victor Lane. He changed the website, and look!" June looks. The line on the graph goes up like a rocket. Then she opens the shop's email and sees another number. There were 9 complaints in July. In August there were 214. The shop and the people in this story are not real, but every idea in it comes from real research.
+
+## What is marketing?
+Many people think that marketing means advertising. Advertising is only the part that we can see. Marketing begins much earlier, with a question: who needs something, and what is it worth to them? It includes the product, its price, the place where people buy it and the way the shop speaks to them.
+Good marketing helps a person to find something useful. Bad marketing helps a person to make a mistake. From the outside, the two can look the same, because both of them increase sales. The difference usually appears later.
+@table Two kinds of growth
+Question | Healthy growth | Unhealthy growth
+Why do people buy? | They want the product | They did not notice something
+What do they do next month? | Buy again | Complain or leave
+What do they tell friends? | "Try it" | "Be careful"
+@end
+
+## Short cuts in the mind
+Imagine that you had to study every kind of tea before you bought one. You would be thirsty for a long time. Because life is short, the mind uses quick rules. If a shop is busy, it is probably good. If something is expensive, it is probably better. If a friend likes it, I may like it too.
+In 1974 the psychologists Amos Tversky and Daniel Kahneman described several of these mental short cuts. They called them heuristics. They said that heuristics are very useful, but that they sometimes lead to serious and regular mistakes [1]. The word "regular" is important. If our mistakes were completely random, nobody could use them. Because they follow a pattern, a designer can help us to avoid them, or can wait for us to fall.
+@fig shortcuts | A quick rule is useful when the sign is honest. It fails when somebody has changed the sign.
+@key
+A short cut is not stupid. It becomes dangerous when another person controls the signs that you follow.
+@end
+
+## What does growth cost?
+June likes numbers, so she writes a small program. A sale is not the same as a profit, because every sale has costs. She includes the money that was returned to angry customers and the fee that Victor receives.
+```python
+price = 12
+tea_and_post = 7
+new_subscriptions = 640
+refunds = 310
+fee_for_each = 5
+
+sales = new_subscriptions * price
+profit = sales - new_subscriptions * tea_and_post - refunds * price - new_subscriptions * fee_for_each
+print("Sales from new subscriptions:", sales)
+print("What is left:", profit)
+```
+```output
+Sales from new subscriptions: 7680
+What is left: -3720
+```
+The best month in the history of the shop has lost £3,720. "Perhaps it is only the first month," says Ada. Perhaps. June decides to find out why so many people started a subscription, and why so many of them were angry about it.
+@case A letter from Mr Osei
+The first clue is written on real paper. Mr Osei has bought the same black tea every month for six years. "Dear Ms Fern," he writes, "I ordered one packet of tea. I have now received three boxes. I did not ask for them. I am seventy-one years old, and I can still count to one."
+June reads it twice. Mr Osei is careful. If he started a subscription without knowing it, then something on the page was hidden, and it was hidden well.
+@end
+
+@words
+marketing | n. | finding out what people need and offering it to them | 行銷 | a marketing plan
+subscription | n. | a regular payment to receive something regularly | 訂閱 | start a subscription
+complaint | n. | a statement that you are not happy with something | 抱怨、投訴 | make a complaint
+consultant | n. | a person who is paid to give expert advice | 顧問 | hire a consultant
+heuristic | n. | a quick rule for making a decision | 捷思、心理捷徑 | use a heuristic
+refund | n. | money that is given back to a customer | 退款 | ask for a refund
+@end
+@quiz
+? What is the difference between marketing and advertising?
+- They are the same.
+- Marketing is only for large shops.
++ Advertising is one part of marketing.
+- Advertising begins earlier.
+= 廣告只是看得見的一部分，行銷從「誰需要什麼」就開始了。
+? Why do people use heuristics?
++ They save time and are often good enough.
+- They are always correct.
+- Shops force people to use them.
+- They are difficult to learn.
+= 捷思又快又常常夠用，只是有時會出錯。
+? Why does the word "regular" matter in the study of mistakes?
+- It means that mistakes are rare.
+- It means that mistakes happen every month.
+- It means that nobody is responsible.
++ It means that mistakes follow a pattern that others can use.
+= 錯誤有規律，設計者才能幫我們避開，或故意利用。
+? What did June's program show?
+- August was a good month.
++ The new subscriptions lost money.
+- Tea was too cheap to post.
+- Victor worked without pay.
+= 扣掉茶、郵資、退款和顧問費之後是虧錢的。
+@end
+@write Describe one quick rule that you use when you buy something. Does it always work?
+When I am in a new city, I choose a restaurant that has many local people in it. It usually works, because they know the area better than I do. However, it failed once. The restaurant was full because it was raining, and the food was not good. The sign was real, but I did not understand the reason for it.
+@end
+
+# The First Number
+> Explain how the first number changes our judgement.
+> Read a discount carefully.
+> Compare two prices fairly.
+
+## A wheel with a secret
+In one famous experiment, people watched a wheel of numbers turn. The wheel was not honest. It always stopped at 10 or at 65. Then the people were asked a question that had nothing to do with the wheel: what percentage of the countries in the United Nations are African? Those who had seen 10 gave a middle answer of 25 per cent. Those who had seen 65 gave a middle answer of 45 per cent [1].
+Everybody could see that the wheel knew nothing about Africa. The number still pulled their answers towards it. This is called anchoring. An anchor holds a ship in one place, and a first number does something similar to our thoughts.
+@fig anchor | Two groups, one question. The wheel had no useful information, but it moved the answers.
+
+## Prices need a neighbour
+Is £24 a lot of money for a teapot? Most of us do not know. We look for something to compare it with. If the page says "Was £48, now £24", the first number becomes the anchor, and £24 seems small. If the teapot stands beside another one for £9, the same £24 seems large.
+The economist Richard Thaler wrote about this in 1985. He said that we get two kinds of value when we buy something. One is the value of the thing itself. The other is the pleasure of a good deal, and it depends on the price that we expected to pay [2]. This is why people sometimes come home with something they do not need and feel happy about it. They have not really bought a jacket. They have bought 60 per cent off.
+
+## Was it ever £48?
+On the new website, every teapot has an old price with a line through it. June looks at the shop's own records for the last two years. The blue teapot has cost £24 since the first day. The green one has cost £26. No teapot was ever sold for £48.
+```python
+page = {"Blue teapot": (48, 24), "Green teapot": (52, 26), "Glass cup": (9, 6)}
+history = {"Blue teapot": [24, 24, 24], "Green teapot": [26, 26, 26], "Glass cup": [9, 9, 6]}
+
+for name, (was, now) in page.items():
+    shown = round((was - now) / was * 100)
+    before = max(history[name])
+    real = round((before - now) / before * 100)
+    print(f"{name}: page says {shown}% off, records say {real}% off")
+```
+```output
+Blue teapot: page says 50% off, records say 0% off
+Green teapot: page says 50% off, records say 0% off
+Glass cup: page says 33% off, records say 33% off
+```
+Only the glass cup has a real discount. The other "old" prices were made up in August. A true anchor gives information: this cup used to cost £9. A false anchor only pushes.
+@table Three questions to ask about a discount
+Question | Why it helps
+What did it cost last month? | The old price may be real or invented
+What does it cost in other shops? | A second anchor makes the first one weaker
+Would I buy it at this price without the sign? | It separates the thing from the deal
+@end
+@key
+Before you decide if a price is good, decide what the thing is worth to you. Then look at the sign.
+@end
+
+## Parts and totals
+Another trick is to show a small first number and to add the rest later. The tea costs £6.50. Then there is a "packing fee", and then a "service fee". When customers see the total, they have already chosen the tea and typed their address, and they do not want to start again.
+This is sometimes called drip pricing, because the price comes slowly, like water from a tap. In the United States, a rule that began in May 2025 makes sellers of tickets for live events and of short stays in hotels and homes show the total price clearly from the start [3]. The rule does not cover tea. June still thinks that it is a good rule for tea.
+@case Who changed the prices?
+June asks Priya Nair, who writes the code for the website. Priya looks tired. "Victor sends me a list, and I put it on the site," she says. "I asked him where £48 came from. He told me that it was 'an emotional price'."
+"What is an emotional price?" asks June.
+"I think," says Priya, "that it is a price that isn't true." Then she says quietly, "Look at the code for the clock, too. I left a note in it."
+@end
+
+@words
+anchor | n. | a first number that changes later judgements | 錨點 | a price anchor
+discount | n. | an amount taken off the usual price | 折扣 | a 20 per cent discount
+compare | v. | to look at how things are similar or different | 比較 | compare two prices
+fee | n. | money that you pay for a service | 費用 | a service fee
+record | n. | information that is written down and kept | 紀錄 | look at the records
+invent | v. | to make up something that is not true | 捏造 | invent an old price
+@end
+@quiz
+? What did the experiment with the wheel show?
+- People know a lot about the United Nations.
++ A useless number can still change an answer.
+- Large numbers are easier to remember.
+- The wheel was honest.
+= 明知道轉盤沒有意義，數字還是會拉動判斷。
+? According to Thaler, why can a bargain feel good?
+- Cheap things are better.
+- The shop is friendly.
+- It is always useful.
++ We enjoy paying less than we expected.
+= 除了東西本身，「比預期便宜」也會帶來快樂。
+? What was wrong with "Was £48"?
++ The teapot had never cost £48.
+- The number was too small.
+- The teapot was broken.
+- The price was in the wrong place.
+= 店裡的紀錄顯示它一直都是 £24。
+? Why does drip pricing work?
+- The total is always low.
+- People enjoy fees.
++ People have already spent time and effort when they see the total.
+- It is a kind of discount.
+= 已經選好又填了資料，就懶得重來。
+@end
+@write You see a jacket with the sign "Was £120, now £60". Write what you would think and do.
+First I would ask myself if I need a jacket. Then I would look for the same one in two other shops, because the old price may not be real. If it costs about £65 everywhere, then £60 is a normal price and not a miracle. I would buy it only if I wanted it before I saw the sign.
+@end
+
+# The Clock and the Mug
+> Explain why losing feels stronger than winning.
+> Recognise false time pressure.
+> Use "loss" language honestly.
+
+## Losses are heavy
+Imagine that you find £20 in the street. You feel pleased. Now imagine that you lose £20 from your pocket. For many people, the second feeling is stronger, although the amount is the same. In 1979 Kahneman and Tversky made this idea a central part of prospect theory. We do not judge results alone. We judge them as gains and losses from the place where we are now, and losses count for more [4].
+@fig valuecurve | The curve is steeper on the side of losses. The same £20 has a bigger effect when it goes than when it comes.
+Researchers still discuss how strong this effect is and when it is weak. It is not the same for every person or for every amount. But it helps us to understand many things that shops say.
+
+## My mug is better than your mug
+In a well-known study, half of the people in a room were given a coffee mug, and the other half were not. Then they could buy and sell. If people simply knew how much they liked mugs, about half of the mugs should change hands, because the mugs were given out by chance. Far fewer did [5]. The people who had a mug wanted much more money for it than the others wanted to pay.
+Nothing special had happened to the mugs. They had only become "mine". This is called the endowment effect. It explains why shops say "Try it at home for 30 days". Before the test, you ask, "Do I want to buy this?" After it, you ask, "Do I want to lose this?"
+
+## Only nine minutes left
+On the new Fern & Kettle page there is a red clock. "Your price ends in 09:58." It makes a normal decision feel like a loss that is coming closer. June opens the page at ten in the morning. The clock shows ten minutes. She opens it on another computer at eleven. The clock shows ten minutes.
+She looks at the code, as Priya suggested.
+```python
+def seconds_left(visit_started, now):
+    # Ask me about this. - Priya
+    return max(0, visit_started + 600 - now)
+
+print("First visit, 10:00 ->", seconds_left(36000, 36000))
+print("After four minutes  ->", seconds_left(36000, 36240))
+print("After ten minutes   ->", seconds_left(36000, 36600))
+print("New visit, 11:00    ->", seconds_left(39600, 39600))
+```
+```output
+First visit, 10:00 -> 600
+After four minutes  -> 360
+After ten minutes   -> 0
+New visit, 11:00    -> 600
+```
+The clock does not measure the end of an offer. It measures the time since you arrived. When it reaches zero, nothing happens at all. If you come back tomorrow, it will kindly begin again.
+Real limits exist. A shop may have only four teapots, and a sale may truly end on Sunday. Telling people about a real limit is helpful. Inventing one is a lie with numbers on it.
+@table Real or false pressure?
+Message | How to check
+"Only 4 left" | Does the number change when people buy?
+"Ends on Sunday" | Is the price different on Monday?
+"Your price ends in 10 minutes" | Open the page again tomorrow
+"14 people are looking at this" | Where does the number come from?
+@end
+@key
+If a message makes you hurry, stop for a moment. A real offer can survive one question.
+@end
+@case Fourteen people
+There is another message on the page: "14 people are looking at this teapot." June asks Priya where it comes from. Priya shows her one short line. The computer chooses a number between 8 and 19 each time.
+At that moment June is the only visitor on the website. She knows this because she can see the real number on Priya's screen. It is 1. "So thirteen of them," says June, "are not people."
+@end
+
+@words
+loss | n. | having less than you had before | 損失 | a loss of £20
+gain | n. | having more than you had before | 獲得、收益 | gains and losses
+offer | n. | a special price or deal for a short time | 優惠 | a limited offer
+pressure | n. | a feeling that you must do something quickly | 壓力 | time pressure
+limit | n. | the greatest amount or the last time allowed | 限制 | a real limit
+steep | adj. | going up or down quickly | 陡的 | a steep curve
+@end
+@quiz
+? What does prospect theory say about gains and losses?
+- People feel nothing about small amounts.
+- Gains are always stronger.
++ Losses usually feel stronger than gains of the same size.
+- Only rich people notice losses.
+= 同樣 £20，失去的感受通常比得到更強。
+? In the mug study, why did few mugs change hands?
+- The mugs were ugly.
++ Owners asked for more than others wanted to pay.
+- Nobody had any money.
+- The rules did not allow it.
+= 一旦變成「我的」，要價就變高了，這叫稟賦效果。
+? What does the red clock really measure?
+- The end of the sale
+- The number of teapots
+- The time in London
++ The time since the visitor arrived
+= 它只是從你進站開始倒數，跟優惠期限無關。
+? When is it honest to say "Only 4 left"?
++ When there really are four left
+- When sales are slow
+- When the clock is red
+- When a competitor says it
+= 真的有限，說出來是幫忙；假的就是騙人。
+@end
+@write Write an honest message for a sale that ends on Sunday night.
+Our autumn sale ends this Sunday at midnight. All green teas are 15 per cent cheaper until then. On Monday they will go back to the prices that you can see in grey. If you are not sure which tea to choose, order a small packet first. We will still be here next week, and so will the tea.
+@end
+
+# Too Many Teas?
+> Describe a famous study and what happened after it.
+> Explain the decoy effect.
+> Organise choices so that people can decide.
+
+## Six jams or twenty-four
+A food shop in California once put jam on a table for customers to try. Sometimes there were 24 kinds, and sometimes there were only 6. The big table was more interesting: 60 per cent of the people who passed it stopped, but only 40 per cent stopped at the small one. Then something surprising happened. Of the people who stopped at the small table, about 30 per cent bought jam. At the big table it was only 3 per cent [6].
+Sheena Iyengar and Mark Lepper published this study in 2000, and it became very popular. Managers told each other that choice is bad. Many books repeated it.
+@fig jams | The larger table stopped more people. The smaller table sold more jam.
+
+## What happened next
+A good story is not the end of the science. In 2010 three researchers collected 50 experiments about too much choice, with more than 5,000 people. When they put all the results together, the average effect was almost zero [7]. In some studies, a lot of choice was bad. In others it was good. In many it made no real difference.
+So who was right? Probably everybody, but not everywhere. It may depend on how well people know what they want, how different the options are and how the options are arranged. The honest sentence is less exciting than the famous one: too much choice is sometimes a problem, and you must test it in your own shop.
+@key
+One study is a clue. Many studies together are closer to an answer.
+@end
+
+## Help people to choose
+Fern & Kettle has 58 teas. Mr Osei is happy, because he always buys the same one. New customers look at the list, scroll down for a while and leave. June does not think that the shop must throw away 50 teas. A library has thousands of books, and people still find one, because the books are in order.
+She draws three questions for the first page. Do you want caffeine? Do you like it strong or light? With milk or without?
+```python
+teas = [("Harbour Black", "yes", "strong", "milk"), ("Morning Gold", "yes", "light", "milk"),
+        ("Green Hill", "yes", "light", "no milk"), ("Smoke House", "yes", "strong", "no milk"),
+        ("Red Bush", "no", "strong", "milk"), ("Mint Garden", "no", "light", "no milk"),
+        ("Dark Berry", "no", "strong", "no milk"), ("River Oolong", "yes", "light", "no milk")]
+
+left = teas
+for position, answer in [(1, "yes"), (2, "light"), (3, "no milk")]:
+    left = [t for t in left if t[position] == answer]
+    print("After", repr(answer), "->", len(left), "teas")
+print([t[0] for t in left])
+```
+```output
+After 'yes' -> 5 teas
+After 'light' -> 3 teas
+After 'no milk' -> 2 teas
+['Green Hill', 'River Oolong']
+```
+Nothing was removed from the shop. Three easy questions did the work of one difficult question.
+
+## The teapot that nobody buys
+Now June looks at a page with three tea sets.
+@table The tea sets on the new page
+Set | Price | What is in it
+Small | £14 | A teapot
+Medium | £25 | A teapot and two cups
+Large | £26 | A teapot, two cups and four teas
+@end
+Who would choose the medium set? For one pound more, you get four teas. Almost nobody buys it, and that is its job. It makes the large set look excellent. In 1982 Joel Huber and his colleagues showed that a new option can move people towards another option that is clearly better than it [8]. This is called the decoy effect or the attraction effect.
+@fig decoy | The medium set is a decoy. It is there to be compared, not to be bought.
+Here, too, the story continued. In 2014 another group reported that the effect often disappears when people can see or try the products and do not only read numbers in a table [9]. The first researchers answered that it is strong when the conditions are right. The discussion goes on, which is what science sounds like when it is healthy.
+@case A strange winner
+Ada is proud of the tea sets. "Victor said that the large one would win," she says, "and it did." June checks the numbers. The large set sells well. The profit on it is 90 pence, because four teas are expensive to give away. The profit on the small set is £5.
+"So Victor's idea worked," says June, "but what was the idea for?" She has started to notice something. Each change makes one number bigger. It is never the number that the shop needs.
+@end
+
+@words
+choice | n. | the possibility to choose; the things you can choose from | 選擇 | too much choice
+option | n. | one thing that you can choose | 選項 | compare the options
+average | n. | a typical amount found by adding and dividing | 平均 | the average effect
+decoy | n. | something that is used to attract attention to another thing | 誘餌 | a decoy option
+arrange | v. | to put things in a particular order | 安排、排列 | arrange the teas
+researcher | n. | a person who studies something carefully | 研究者 | a group of researchers
+@end
+@quiz
+? What happened at the table with 24 jams?
++ More people stopped, but fewer of them bought jam.
+- Fewer people stopped, but they all bought jam.
+- Nobody liked the jam.
+- The jam was free.
+= 24 種吸引 60% 的人停下，但停下的人只有約 3% 買。
+? What did the study of 50 experiments find?
+- Choice is always bad.
+- Choice is always good.
+- The jam study was a lie.
++ The average effect was almost zero, but it changed from study to study.
+= 平均接近零，但各研究差異很大，要看情況。
+? Why do June's three questions help?
+- They hide the best teas.
++ They turn one hard decision into three easy ones.
+- They make the teas cheaper.
+- They remove 50 teas from the shop.
+= 沒有刪掉任何茶，只是把難題拆成簡單的小題。
+? What is the job of the medium tea set?
+- To earn the most money
+- To please Mr Osei
++ To make the large set look better
+- To replace the small set
+= 它是誘餌，用來讓大套組看起來特別划算。
+@end
+@write A friend cannot choose between many language courses. Write three questions that would help.
+First, how much time do you really have each week? Second, do you want to speak, to read or to pass an exam? Third, do you prefer to learn with other people or alone? If you answer these honestly, most of the courses will disappear from your list. Then you can try the first lesson of two or three.
+@end
+
+# The Box Already Ticked
+> Explain what a default is and why it is powerful.
+> Describe how extra steps change behaviour.
+> Name three kinds of dark pattern.
+
+## Doing nothing is a decision
+When you get a new phone, you probably keep most of its settings. Somebody chose them for you. A default is what happens if you do nothing. Defaults are powerful because doing nothing is easy, because we think that the default is a recommendation, and because changing it can feel like losing something.
+In 2003 Eric Johnson and Daniel Goldstein studied this with a very serious question. Would people agree to give their organs after their death? In their experiment, some people had to say yes in order to join, and others had to say no in order to leave. Many more people agreed when "yes" was the default [10]. The question was the same. Only the starting point had moved.
+@fig defaults | The same thousand orders, with a different starting point. Most people leave the box as they find it.
+
+## The smallest thing on the page
+June buys a packet of tea on the new website, slowly, as Mr Osei did. She reads every word. On the last page, under the address and above a large green button, there is a line in light grey letters: "Yes, send me the Tea Circle every month for £12. I can stop at any time." Beside it is a small box. It is already ticked.
+In July, the box was empty, and 90 people in 1,000 ticked it. In August it was full, and 640 people in 1,000 left it. June does not need to believe that 550 people suddenly fell in love with tea in the post.
+```python
+orders = 1000
+july, august = 90, 640
+print(f"Empty box: {july / orders:.0%} subscribed")
+print(f"Ticked box: {august / orders:.0%} subscribed")
+print("Extra people who did nothing:", august - july)
+print("Paid to the consultant:", august * 5, "pounds")
+```
+```output
+Empty box: 9% subscribed
+Ticked box: 64% subscribed
+Extra people who did nothing: 550
+Paid to the consultant: 3200 pounds
+```
+Is a default always bad? Not at all. Something has to happen when people do nothing. A good default is what most people would choose if they had time to think. For example, "Send my receipt by email" is a reasonable default. A monthly payment is not.
+
+## Easy to enter, hard to leave
+"I can stop at any time." June tries. There is no button on the page called "My account". After a long search, she finds a sentence that says that customers must telephone between ten and twelve on weekdays. She calls. A recorded voice thanks her for her patience, which by then is a little too early or a little too late.
+Every extra step loses some people. If a designer wants us to do something, the steps are taken away. If a designer does not want us to do it, steps are added.
+@table Steps on the new website
+Action | Steps
+Start a subscription | 0 (do nothing)
+Buy a packet of tea | 4
+Stop a subscription | 9, and a telephone call
+@end
+
+## A name for it
+Designs that push people into decisions they did not want are often called dark patterns. In 2019 a group led by Arunesh Mathur used a computer program to study about 53,000 product pages from about 11,000 shopping websites. They found 1,818 examples of dark patterns, and 183 websites were clearly deceiving their visitors [11].
+June makes a list for Ada. A box that is already ticked puts something into your shopping without asking. A false clock creates pressure. A difficult exit keeps you inside. They have seen all three this week, and it is only Wednesday.
+@key
+Ask two questions about any design. What happens if I do nothing? And how many steps do I need to change my mind?
+@end
+@case What Victor is paid for
+Ada takes the contract out of a drawer. She remembers that Victor's plan was cheap. He asked for no money at the beginning. Instead, the shop pays him £5 for each new subscription.
+"For each new one," June reads aloud. "It doesn't say anything about people who stay."
+Ada sits down. Victor had not made a mistake. He had done exactly what the shop was paying him to do. When you pay for a number, you usually get the number.
+@end
+
+@words
+default | n. | what happens if you do not choose | 預設值 | change the default
+setting | n. | a choice that controls how a machine works | 設定 | the phone's settings
+tick | v. | to put a mark in a box to say yes | 打勾 | tick the box
+receipt | n. | a paper or message that shows what you paid | 收據 | keep the receipt
+deceive | v. | to make someone believe something that is not true | 欺騙 | deceive a customer
+contract | n. | a written agreement | 合約 | sign a contract
+@end
+@quiz
+? What is a default?
+- The best option
+- An expensive option
+- A mistake in the code
++ What happens if a person does nothing
+= 預設值就是「你什麼都不做時會發生的事」。
+? What did Johnson and Goldstein change in their experiment?
++ The starting point of the choice
+- The price
+- The age of the people
+- The meaning of the question
+= 問題一樣，只是把「同意」變成不用動手的那一邊。
+? Which default is the most reasonable?
+- A monthly payment
+- Three extra boxes of tea
++ Sending the receipt by email
+- A two-year contract
+= 好的預設值是大多數人想清楚後也會選的。
+? Why did Victor want more new subscriptions?
+- He loved tea.
++ He was paid for each new one.
+- He owned the shop.
+- He wanted to help Mr Osei.
+= 合約只算「新增」，不管留不留得住。
+@end
+@write Find a default in an app or website that you use. Is it good for you? Explain.
+My video app starts the next video by itself. The company probably thinks that this is helpful. It is not good for me, because I often watch for an hour when I wanted to watch for ten minutes. Last month I turned it off. Now I must press a button to continue, and that small step gives me time to ask if I really want to.
+@end
+
+# Everybody Loves It
+> Explain why we follow other people.
+> Check whether reviews look real.
+> Describe what a rating can and cannot tell you.
+
+## The towel in the bathroom
+Hotels often ask guests to use their towels again. In 2008 a group of researchers tested different cards in hotel bathrooms. One card asked guests to help the environment. Another said that most guests used their towels again. With the first card, about 35 per cent of the guests joined in. With the second, it was about 44 per cent [12].
+What other people do is information. If everybody is running out of a building, you should probably run too. Psychologists call this social proof.
+@fig norm | A sentence about other guests worked better than a sentence about the environment in the American study.
+But remember the jam. In 2014 two German researchers did a similar study in two hotels. Both kinds of message were better than no message, but the sentence about other guests was not better than the usual one [13]. The first result was not false. It was simply not a law of nature.
+
+## Forty stars in the night
+"Look at our reviews," says Ada hopefully. "At least people like the tea!" There are 40 new reviews with five stars since August. June prints them and puts them on the floor. She does not begin with what they say. She begins with when they were written.
+Of the 40 reviews, 26 were written on the same two nights, between one and five o'clock in the morning. Usually the shop gets about two reviews a week, and most people write them after dinner.
+@fig reviewclock | Real reviews spread over the evening. The August reviews arrive together, in the middle of the night.
+Then she reads them. Rosie T. says that the tea is "a kettle-warm hug for the soul". Marcus says that the cup is "a kettle-warm hug on a cold day". A person called Best Tea Mum also has a hug.
+```python
+reviews = {
+    "Rosie T.":     "a kettle-warm hug for the soul and it came so fast",
+    "Marcus":       "truly a kettle-warm hug on a cold day and it came so fast",
+    "Best Tea Mum": "a kettle-warm hug in a cup my family is so happy",
+    "J. Osei":      "good strong black tea but the last packet was late",
+}
+
+def pieces(text):
+    w = text.split()
+    return {" ".join(w[i:i + 3]) for i in range(len(w) - 2)}
+
+names = list(reviews)
+for i, a in enumerate(names):
+    for b in names[i + 1:]:
+        shared = pieces(reviews[a]) & pieces(reviews[b])
+        print(f"{a} / {b}: {len(shared)}", sorted(shared)[:1])
+```
+```output
+Rosie T. / Marcus: 4 ['a kettle-warm hug']
+Rosie T. / Best Tea Mum: 1 ['a kettle-warm hug']
+Rosie T. / J. Osei: 0 []
+Marcus / Best Tea Mum: 1 ['a kettle-warm hug']
+Marcus / J. Osei: 0 []
+Best Tea Mum / J. Osei: 0 []
+```
+The program looks for groups of three words that two reviews share. Two people can both write "it came so fast". But three strangers do not find a "kettle-warm hug" by themselves.
+
+## How common are false reviews?
+Nobody knows exactly, because good false reviews are hard to see. Michael Luca and Georgios Zervas studied restaurant reviews on Yelp, a large American website. The website's own filter had hidden about 16 per cent of them [14]. That does not mean that 16 per cent were false. A filter makes mistakes in both directions. The researchers also found that restaurants with a weak reputation were more likely to have suspicious reviews.
+In August 2024 the American consumer agency, the FTC, announced a rule against false reviews. Under this rule, a business may not buy or sell reviews by people who do not exist or who never used the product [15]. Many other countries have similar laws.
+@table What a rating can and cannot tell you
+It can tell you | It cannot tell you
+That many people had the same problem | That you will have it
+What people talk about most | What silent customers think
+How opinions changed over time | Whether every writer is real
+@end
+@key
+Read the middle reviews first. People who give three stars usually explain why.
+@end
+@case A hug in the drawer
+June remembers something. She goes back to the drawer with the contract. Behind it is the first letter that Victor sent to the shop, with his ideas for advertisements. She reads the second line aloud.
+"Imagine your customer on a rainy evening. Your tea is not a drink. It is a kettle-warm hug."
+Nobody says anything for a moment. "I thought that it was quite a nice sentence," Ada says at last. "I remember being sorry that we never used it."
+@end
+
+@words
+review | n. | an opinion about a product, written by a customer | 評論 | write a review
+rating | n. | a score that shows how good something is | 評分 | a high rating
+stranger | n. | a person that you do not know | 陌生人 | trust a stranger
+suspicious | adj. | making you think that something is wrong | 可疑的 | a suspicious review
+reputation | n. | the opinion that people have of someone or something | 名聲 | a good reputation
+environment | n. | the natural world around us | 環境 | protect the environment
+@end
+@quiz
+? What is social proof?
+- A legal document
++ Using other people's behaviour as information
+- A photograph of a group
+- A test of friendship
+= 看別人怎麼做，來判斷自己該怎麼做。
+? What did the German hotel study add?
+- Towels are expensive.
+- Nobody read the cards.
++ The sentence about other guests was not always better.
+- The first study was a lie.
+= 換個地方結果就不同，原研究不是假的，只是不是定律。
+? Why are the August reviews suspicious?
++ Many were written on two nights and use the same unusual words.
+- They are too short.
+- They mention the price.
+- They were written after dinner.
+= 時間集中在半夜，又有相同的怪句子。
+? Does "16 per cent were hidden" mean that 16 per cent were false?
+- Yes, exactly.
+- Yes, but only in winter.
+- No, because all reviews are true.
++ No, because a filter can be wrong in both directions.
+= 過濾器會抓錯，也會漏抓，不能直接當成假評論的比例。
+@end
+@write Write an honest three-star review of something that you have used.
+I have used this lamp for two months. The light is soft and good for reading, and it looks nice on my desk. However, the switch is on the back, so I have to reach around it every time. The box also arrived a week late. I would buy it again if it were cheaper, but I would not recommend it to someone with a small table.
+@end
+
+# The Green Button
+> Explain how an A/B test works.
+> Describe the danger of stopping early.
+> Choose the right thing to measure.
+
+## Victor has proof
+Victor comes to the shop on Friday. He is friendly and well dressed, and he is not worried. "Opinions are cheap," he says. "I test things." He shows them a graph. Some customers saw a blue button, and others saw a green one. The green button won.
+June agrees with the first part. Testing is better than arguing. In an A/B test, visitors are divided into two groups by chance. One group sees page A, and the other sees page B. Everything else is the same. Because chance made the groups, a big difference at the end was probably caused by the page. Large websites run many tests like this, and there is a whole book about doing them in a way that you can trust [16].
+@fig abtest | Chance divides the visitors. Only one thing is different, so only one thing can explain a real difference.
+
+## A race that stops at the right moment
+"How long was the test?" asks June.
+"I stopped when green was winning," says Victor. "Why wait?"
+This is the problem. Think of two people who throw coins. If you watch for long enough, one of them will be ahead for a while, only by luck. If you may stop the game whenever you like, you can choose the winner.
+June writes a program to show it. In her program, the two buttons are exactly the same. One visitor in twenty buys something, and the colour changes nothing. An honest tester looks once, at the end. An impatient tester looks every day and stops as soon as there seems to be a winner.
+```python
+import random
+from math import sqrt
+random.seed(7)
+
+def seems_real(a, b, n):
+    p = (a + b) / (2 * n)
+    return abs(a - b) / n > 1.96 * sqrt(2 * p * (1 - p) / n)
+
+tests, honest, impatient = 1000, 0, 0
+for _ in range(tests):
+    a = b = 0
+    stopped = False
+    for day in range(1, 15):
+        a += sum(random.random() < 0.05 for _ in range(100))
+        b += sum(random.random() < 0.05 for _ in range(100))
+        if seems_real(a, b, day * 100):
+            stopped = True
+    honest += seems_real(a, b, 1400)
+    impatient += stopped
+print(f"Honest tester: false winner in {honest / tests:.0%} of tests")
+print(f"Impatient tester: false winner in {impatient / tests:.0%} of tests")
+```
+```output
+Honest tester: false winner in 5% of tests
+Impatient tester: false winner in 22% of tests
+```
+There was nothing to find, and the impatient tester still found it again and again. He was not lying. He was only looking too often and stopping when he was happy.
+@fig peeking | A lucky lead early in the test. If you stop at the highest point, luck looks like success.
+@key
+Decide how long a test will run before you start it. Then leave it alone.
+@end
+
+## Counting the wrong thing
+There is a second problem, and it is larger. What did the test measure? Victor counted clicks on the button. A click is easy to count. But the shop does not live on clicks. It lives on people who come back.
+@table Four things to measure
+Number | Easy to count? | What it can hide
+Clicks | Very easy | People who clicked by mistake
+New subscriptions | Easy | People who did not know
+Refunds and complaints | Easy, but nobody looks | People who leave in silence
+Customers who are still here after three months | Slow | Very little
+@end
+The last number is the best and the slowest, so people often forget about it. June suggests a simple rule. Every test needs one number that you hope will rise and one that must not rise. If subscriptions go up and complaints go up too, the test has not been won.
+
+## A fair test at last
+Ada decides to do her own test. For two weeks, half of the customers will see Victor's page, with the ticked box. The other half will see June's page. On June's page the box is empty, and beside it there is one clear sentence: "Get a different tea every month for £12. You can stop with one click." There is also a button that stops it with one click, because the sentence would not be true without it.
+They agree on the length before they begin. They write down what they will measure. Then they do the hardest part of the experiment, which is nothing, for fourteen days.
+@case A question about June
+"May I ask something?" says Victor at the door. "Do you really think that you are different? You chose your sentence carefully. You put it in a good place. You want people to say yes."
+June thinks about it all weekend. It is a fair question. She does want them to say yes. In the end she writes her answer on a piece of paper: "I want them to say yes, and to know that they said it."
+@end
+
+@words
+test | v. | to try something in order to see if it works | 測試 | test an idea
+by chance | phr. | without a plan; as a result of luck | 隨機、碰巧 | divide people by chance
+measure | v. | to find the size or amount of something | 測量 | measure the result
+impatient | adj. | not able to wait calmly | 沒耐心的 | an impatient customer
+click | n. | one press on a button or link | 點擊 | count the clicks
+success | n. | a good result | 成功 | look like success
+@end
+@quiz
+? Why are visitors divided by chance?
+- To save time
+- To please the customers
++ To make the two groups similar before the test
+- To hide the results
+= 隨機分組後兩組差不多，差異才能歸因於頁面。
+? What was wrong with Victor's test?
+- He used two colours.
++ He stopped it when his favourite was ahead.
+- He asked too many people.
+- He waited too long.
+= 看到贏了就停，會把運氣當成效果。
+? In June's program, how different were the two buttons?
+- Green was twice as good.
+- Blue was slightly better.
+- Nobody knows.
++ There was no difference at all.
+= 程式裡兩個按鈕完全一樣，所有「贏家」都是假的。
+? Which number tells the shop most about real success?
++ Customers who are still there after three months
+- Clicks on the green button
+- The size of the button
+- Visitors at midnight
+= 留下來的顧客最難數，也最有意義。
+@end
+@write Plan a small test for a school club that wants more members. What would you change, and what would you measure?
+We would write two messages about the club. Half of the new students, chosen by chance, would get the first one, and half would get the second. The only difference would be the first sentence. We would send them on the same day and wait two weeks. We would count the students who are still coming after one month, and not only those who come once for the free biscuits.
+@end
+
+# A Yes That Means Yes
+> Explain what a loyal customer is worth.
+> Decide when persuasion is fair.
+> Write a clear and honest offer.
+
+## The results
+The test ends on a Sunday. On Monday morning, everyone looks at the screen. The ticked box "won", of course. In both groups there were 1,000 orders. Victor's page brought 612 new subscriptions, and June's page brought 84.
+Victor smiles. "Now wait," says June. "We agreed to count the ones who stay."
+So they wait again. It is a long autumn. After three months, 53 of the 612 are still there. Of June's 84, there are 71.
+@table The same 1,000 orders, two pages
+What we counted | Ticked box | Empty box
+New subscriptions | 612 | 84
+Refunds | 297 | 2
+Complaints | 188 | 1
+Still there after three months | 53 | 71
+@end
+@fig staying | Three months later, the smaller number has become the bigger one.
+
+## What a customer is worth
+Why did this happen? A person who said yes on purpose was happy when the tea arrived. A person who said nothing was surprised, and then angry. Some of them stopped the subscription and also stopped buying tea. The shop lost customers that it had already had, and among them were people who had been with it for years.
+Shops call this customer lifetime value. It asks a simple question: how much will this person bring to the shop during all the time that he or she stays? A small profit every month, for a long time, is worth more than one surprise.
+```python
+def lifetime(profit_each_month, stays, months=36):
+    total, still_here = 0, 1.0
+    for _ in range(months):
+        total += profit_each_month * still_here
+        still_here *= stays
+    return total
+
+print(f"Chose it:       {lifetime(5, 0.95):.0f} pounds")
+print(f"Did not notice: {lifetime(5, 0.40):.0f} pounds")
+```
+```output
+Chose it:       84 pounds
+Did not notice: 8 pounds
+```
+In the first line, 95 of every 100 people stay each month. In the second, only 40 stay. June has not included refunds or angry letters. She does not need to.
+
+## Where is the line?
+All sellers try to persuade. A baker opens the door so that you can smell the bread. Is that a trick? Most people would say no. The bread is real, the smell is real, and you can walk past. So where is the line?
+June suggests three questions. Is it true? Would the customer be angry if we explained how it works? Is it as easy to say no as it is to say yes? The bread passes all three. The clock, the fourteen visitors and Rosie T. fail the first one. The ticked box fails the other two.
+@fig honesty | Three questions before a design goes on the page. One "no" is enough to stop it.
+@key
+Test your marketing with one sentence: "Would we be happy to show the customer exactly how this works?"
+@end
+@table Repairing the page
+Before | After
+"Was £48, now £24" | "£24"
+"Your price ends in 09:58" | "This price ends on Sunday 30 November"
+"14 people are looking at this" | "We sold 22 of these last month"
+A ticked box | An empty box and one clear sentence
+Telephone between ten and twelve | "Stop with one click"
+@end
+
+## Who was Rosie T.?
+Ada invites Victor for a last cup of tea and puts two pieces of paper on the table: his first letter, and the review by Rosie T. He looks at them for some time.
+He does not know Rosie, he says. He paid a company to "improve the shop's reputation". He gave them some sentences to make the work easier. "I never wrote a false word myself," he says. "And every number that I promised you went up."
+"That is true," says Ada. "It was my contract. I asked for the wrong number." She ends the agreement that afternoon. The false reviews are removed. All the customers receive an email that explains what happened, without the words "we are sorry if". Those who paid without knowing get their money back. It costs more than a new van.
+Some people never return. A surprising number do, and some of them write to say why. An honest email is so unusual that they read it twice.
+Priya builds the three easy questions about tea. She also takes her note out of the code for the clock, together with the clock. June goes back to university with a good reference, four kinds of tea and a very careful attitude to boxes.
+@case Mr Osei's order
+In December another letter arrives on real paper. "Dear Ms Fern," it says. "I see that the little box is now empty. I have thought about it for a week. Please send me the Tea Circle every month. I like to be asked."
+Ada puts the letter on the wall. Then she takes a pen and ticks the box herself, for him, once, because this time he has said yes.
+@end
+
+@words
+loyal | adj. | staying with a person, shop or product for a long time | 忠誠的 | a loyal customer
+persuade | v. | to make someone agree by giving reasons | 說服 | persuade a customer
+on purpose | phr. | because you want to; not by accident | 故意地、刻意地 | do something on purpose
+trick | n. | something that is done to deceive people | 詭計、花招 | a cheap trick
+attitude | n. | the way you think or feel about something | 態度 | a careful attitude
+reference | n. | a letter that says that someone did good work | 推薦信 | a good reference
+@end
+@quiz
+? What was the result after three months?
+- Both pages had the same number of subscribers.
+- Victor's page still had many more.
++ June's page had more people who stayed.
+- Nobody was left.
+= 勾好的方格一開始贏，三個月後只剩 53 人，比 71 人少。
+? What does customer lifetime value measure?
+- The age of a customer
+- The price of one order
+- The number of clicks
++ What a customer brings during all the time that he or she stays
+= 看的是整段往來期間，不是單次交易。
+? Why is the smell of bread fair?
++ It is real, open and easy to walk away from.
+- Bread is cheap.
+- Everybody buys it.
+- The baker is kind.
+= 是真的、攤在陽光下，而且隨時可以走開。
+? What was Ada's own mistake?
+- She sold too much tea.
++ She agreed to pay for a number that did not measure real success.
+- She read the reviews.
+- She answered Mr Osei.
+= 她付錢買「新增訂閱數」，就真的只得到那個數字。
+@end
+@write Write a short, honest message that invites people to join something you like.
+We meet every Thursday at six to speak English for an hour. There are usually eight of us, and nobody is perfect. You do not need to pay anything or bring a book. Come once and see if you like it. If you do not, you do not have to explain. If you do, we would be very happy to see you again the next week.
+@end
+
+@refs
+[1] Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124–1131. | https://doi.org/10.1126/science.185.4157.1124
+[2] Thaler, R. (1985). Mental accounting and consumer choice. Marketing Science, 4(3), 199–214. | https://doi.org/10.1287/mksc.4.3.199
+[3] Federal Trade Commission. Rule on Unfair or Deceptive Fees: one-page guide. | https://www.ftc.gov/system/files/ftc_gov/pdf/JunkFees_One-pager.pdf
+[4] Kahneman, D., & Tversky, A. (1979). Prospect theory: An analysis of decision under risk. Econometrica, 47(2), 263–291.
+[5] Kahneman, D., Knetsch, J. L., & Thaler, R. H. (1990). Experimental tests of the endowment effect and the Coase theorem. Journal of Political Economy, 98(6), 1325–1348. | https://doi.org/10.1086/261737
+[6] Iyengar, S. S., & Lepper, M. R. (2000). When choice is demotivating: Can one desire too much of a good thing? Journal of Personality and Social Psychology, 79(6), 995–1006. | https://faculty.washington.edu/jdb/345/345%20Articles/Iyengar%20&%20Lepper%20(2000).pdf
+[7] Scheibehenne, B., Greifeneder, R., & Todd, P. M. (2010). Can there ever be too many options? A meta-analytic review of choice overload. Journal of Consumer Research, 37(3), 409–425. | https://doi.org/10.1086/651235
+[8] Huber, J., Payne, J. W., & Puto, C. (1982). Adding asymmetrically dominated alternatives: Violations of regularity and the similarity hypothesis. Journal of Consumer Research, 9(1), 90–98.
+[9] Frederick, S., Lee, L., & Baskin, E. (2014). The limits of attraction. Journal of Marketing Research, 51(4), 487–507. | https://marketing.wharton.upenn.edu/wp-content/uploads/2016/10/The-Limits-of-Attraction.pdf
+[10] Johnson, E. J., & Goldstein, D. (2003). Do defaults save lives? Science, 302(5649), 1338–1339.
+[11] Mathur, A., Acar, G., Friedman, M. J., Lucherini, E., Mayer, J., Chetty, M., & Narayanan, A. (2019). Dark patterns at scale: Findings from a crawl of 11K shopping websites. Proceedings of the ACM on Human-Computer Interaction, 3(CSCW), Article 81. | https://arxiv.org/abs/1907.07032
+[12] Goldstein, N. J., Cialdini, R. B., & Griskevicius, V. (2008). A room with a viewpoint: Using social norms to motivate environmental conservation in hotels. Journal of Consumer Research, 35(3), 472–482. | https://econpapers.repec.org/RePEc:oup:jconrs:v:35:y:2008:i:3:p:472-482
+[13] Bohner, G., & Schlüter, L. E. (2014). A room with a viewpoint revisited: Descriptive norms and hotel guests' towel reuse behavior. PLoS ONE, 9(8), e104086. | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4118982/
+[14] Luca, M., & Zervas, G. (2016). Fake it till you make it: Reputation, competition, and Yelp review fraud. Management Science, 62(12), 3412–3427.
+[15] Federal Trade Commission (2024, August 14). Federal Trade Commission announces final rule banning fake reviews and testimonials. | https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials
+[16] Kohavi, R., Tang, D., & Xu, Y. (2020). Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing. Cambridge University Press. | https://doi.org/10.1017/9781108653985
+@end
