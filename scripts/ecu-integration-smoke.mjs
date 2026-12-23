@@ -263,6 +263,21 @@ try{
  const piece=page.locator('#article-results [data-open-article]').nth(1),pieceTitle=await piece.textContent();
  await piece.click();await page.locator('.reader-source').waitFor();
  assert.equal((await page.locator('#readerChapterTitle').textContent()).trim(),pieceTitle.trim());
+ // The page behind the headline is a newspaper page too: story first, folded tools after it, book layout only in focus mode.
+ const storyTop=async sel=>page.locator(sel).first().evaluate(n=>n.getBoundingClientRect().top+scrollY);
+ await page.locator('.news-page .news-name').waitFor();
+ assert(await storyTop('#novelReaderText')<await storyTop('[data-reader-panel="settings"]'),'Article text comes before the reader tools');
+ assert(await storyTop('#novelReaderText')<(page.viewportSize().height),'Article text starts on the first screen');
+ await page.locator('[data-reader-jump-panel="settings"]').click();assert(await page.locator('[data-reader-panel="settings"]').evaluate(n=>n.open));
+ await page.locator('[data-novel-focus]').click();await page.getByRole('button',{name:/逐頁模式/}).waitFor();assert.equal(await page.locator('.news-page').count(),0);
+ await page.locator('[data-novel-focus]').click();await page.locator('.news-page').waitFor();
+ // A press lesson opens as a magazine feature and keeps every tool.
+ await page.goto(base+'#/press');await page.locator('.mag-cover').click();await page.locator('.press-feature .pf-cover img').waitFor();
+ assert(await storyTop('.press-feature .lesson-reader-text')<await storyTop('.press-feature .study-tags, .press-feature .card'),'Story comes before the study notes');
+ await page.locator('.pf-tools summary').click();for(const sel of ['#accentSelect','[data-act="toggleSummary"]','[data-act="openGlobalDictionary"]','[data-act="openPronunciation"]','[data-open-studio]'])assert(await page.locator('.pf-tools '+sel).isVisible(),sel);
+ await page.locator('.pf-tools [data-act="toggleSummary"]').click();await page.locator('.pf-head .callout').waitFor();assert(await page.locator('.pf-tools details').evaluate(n=>n.open),'Tools stay open');
+ assert(await page.locator('.press-feature a[href^="https://"]').count()||await page.locator('.press-feature').filter({hasText:'自編仿外刊'}).count(),'Source or self-written label is shown');
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Magazine feature fits');
  assert.equal(errors.length,0,errors.join('; '));
  console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored','vocabulary and grammar answer lock, saved review and mobile overflow'],errors},null,2));
 }catch(e){
