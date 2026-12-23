@@ -18,6 +18,6 @@ export function shelfRows(books,log={},options={}){
 export function identicalBook(books,book){return books.find(b=>b.format===book.format&&b.chapters.length===book.chapters.length&&b.chapters.every((c,i)=>c.text===book.chapters[i].text));}
 export function mergeBookImport(existing,book){
  if(!existing)return book;
- const chapters=existing.chapters.map((c,i)=>({...c,tocTitle:book.chapters[i].tocTitle||c.tocTitle,headingTitle:book.chapters[i].headingTitle||c.headingTitle,sourcePath:book.chapters[i].sourcePath||c.sourcePath}));
- return {...existing,chapters,sourceFileName:book.sourceFileName||existing.sourceFileName};
+ const chapters=existing.chapters.map((c,i)=>({...c,tocTitle:book.chapters[i].tocTitle||c.tocTitle,headingTitle:book.chapters[i].headingTitle||c.headingTitle,sourcePath:book.chapters[i].sourcePath||c.sourcePath,...(book.chapters[i].figures?{figures:book.chapters[i].figures}:{})}));
+ return {...existing,...(book.pictures?{pictures:book.pictures}:{}),chapters,sourceFileName:book.sourceFileName||existing.sourceFileName};
 }

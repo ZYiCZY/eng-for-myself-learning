@@ -1,5 +1,6 @@
 import {resolveEpubPath} from './novel-chapters.js?v=20261215-audio1';
 import { lookupBilingual, traditional } from './dictionary.js?v=20261215-audio1';
+import {savePictures,dropPictures} from './book-pictures.js?v=20261223-book1';
 const DB_NAME = 'ecu_novels_db_v1';
 const DB_VERSION = 1;
 const STORE_BOOKS = 'books';
@@ -70,12 +71,16 @@ export async function listBooks() {
 }
 
 export async function saveBook(book) {
-  await txRun(STORE_BOOKS, 'readwrite', st => st.put(book));
-  return book;
+  const {pictures,...text}=book;
+  await txRun(STORE_BOOKS, 'readwrite', st => st.put(text));
+  // A full device may still have room for the text when the pictures do not fit.
+  if(pictures)await savePictures(book.id,pictures).catch(err=>console.warn('Book pictures not kept',err));
+  return text;
 }
 
 export async function deleteBook(id) {
   await txRun(STORE_BOOKS, 'readwrite', st => st.delete(id));
+  await dropPictures(id).catch(()=>{});
 }
 
 export async function getDictCacheCount() {
@@ -200,6 +205,19 @@ function cleanHtmlToParagraphs(html) {
   return (doc.body?.textContent || '').replace(/\s+\n/g, '\n').trim();
 }
 
+// Where each picture stands: after how many of the paragraphs that cleanHtmlToParagraphs keeps.
+function pagePictures(html){
+  const doc=new DOMParser().parseFromString(html,'text/html'),out=[];let before=0;
+  doc.querySelectorAll('script, style, nav').forEach(el=>el.remove());
+  for(const el of doc.querySelectorAll('h1, h2, h3, h4, p, li, blockquote, img, image')){
+    if(!/^(img|image)$/i.test(el.tagName)){if(!el.closest('svg')&&el.textContent.trim())before++;continue;}
+    const href=el.getAttribute('src')||el.getAttribute('xlink:href')||el.getAttribute('href');
+    // A picture inside a paragraph of text stands after that paragraph, which has been counted already.
+    if(href)out.push([before,href,(el.getAttribute('alt')||'').replace(/\s+/g,' ').trim().slice(0,300)]);
+  }
+  return out;
+}
+
 export async function parseNovelFile(file) {
   const ext = (file.name.split('.').pop() || '').toLowerCase();
   const baseTitle = file.name.replace(/\.[^.]+$/, '');
@@ -265,11 +283,11 @@ export async function parseNovelFile(file) {
     }
 
     // EPUB cover is optional and only raster images are accepted (no active SVG).
-    let coverData='';
+    let coverData='',coverPath='';
     try{
       const coverId=opfDoc.querySelector('meta[name="cover"]')?.getAttribute('content');
       const coverItem=[...opfDoc.querySelectorAll('manifest > item')].find(it=>(it.getAttribute('properties')||'').split(/\s+/).includes('cover-image')||(coverId&&it.getAttribute('id')===coverId));
-      const mime=coverItem?.getAttribute('media-type')||'';
+      const mime=coverItem?.getAttribute('media-type')||'';if(coverItem)coverPath=resolveEpubPath(opfPath,coverItem.getAttribute('href'));
       if(['image/jpeg','image/png','image/webp'].includes(mime)){
         const href=decodeURIComponent((coverItem.getAttribute('href')||'').split('#')[0]),entry=zip.file(baseDir+href)||zip.file(href);
         if(entry){const bytes=await entry.async('uint8array');if(bytes.length<=1500000){const data=await entry.async('base64');coverData='data:'+mime+';base64,'+data;}}
@@ -277,6 +295,18 @@ export async function parseNovelFile(file) {
     }catch{}
     const spineIds = [...opfDoc.getElementsByTagNameNS('*','itemref')].filter(el=>el.getAttribute('linear')!=='no').map(el=>el.getAttribute('idref')).filter(Boolean);
 
+    // Pictures are kept as files beside the text (raster only, at most 20 MB a book) and used when the book is exported.
+    const types=new Map(items.map(it=>[resolveEpubPath(opfPath,it.getAttribute('href')),it.getAttribute('media-type')])),pictures={};let pictureBytes=0,waiting=[];
+    const keepPictures=async(html,from)=>{
+      const out=[];
+      for(const [at,href,alt] of pagePictures(html)){
+        const path=resolveEpubPath(from,href),mime=types.get(path),entry=zip.file(path);
+        if(!entry||path===coverPath||!['image/jpeg','image/png','image/gif','image/webp'].includes(mime))continue;
+        if(!pictures[path]){const bytes=await entry.async('uint8array');if(pictureBytes+bytes.length>20e6)continue;pictureBytes+=bytes.length;pictures[path]=new Blob([bytes],{type:mime});}
+        out.push([at,path,alt]);
+      }
+      return out;
+    };
     const chapters = [];
     for (let i = 0; i < spineIds.length; i++) {
       const item=manifest.get(spineIds[i]);const href=item?.getAttribute('href');
@@ -286,11 +316,14 @@ export async function parseNovelFile(file) {
       if (!entry) continue;
       const html = await entry.async('text');
       const text = cleanHtmlToParagraphs(html);
-      if (text.length < 30) continue;
+      let figures=[];try{figures=await keepPictures(html,fullPath);}catch{}
+      // A page with only a picture goes in front of the next chapter.
+      if (text.length < 30) {waiting.push(...figures.map(f=>[0,f[1],f[2]]));continue;}
+      figures=[...waiting,...figures];waiting=[];
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const heading=doc.body?.querySelector('h1,h2,h3,h4')?.textContent?.replace(/\s+/g,' ').trim();
       const tocTitle=tocLabels.get(fullPath)||'';
-      chapters.push({id:spineIds[i],sourcePath:fullPath,tocTitle,headingTitle:heading&&heading.length<110?heading:'',title:tocTitle||(heading&&heading.length<110?heading:`Section ${chapters.length+1}`),text});
+      chapters.push({id:spineIds[i],sourcePath:fullPath,tocTitle,headingTitle:heading&&heading.length<110?heading:'',title:tocTitle||(heading&&heading.length<110?heading:`Section ${chapters.length+1}`),text,...(figures.length?{figures}:{})});
     }
 
     if (!chapters.length) {
@@ -305,6 +338,7 @@ export async function parseNovelFile(file) {
       format: 'epub',
       sourceFileName:file.name,
       coverData,
+      ...(Object.keys(pictures).length?{pictures}:{}),
       chapters,
       currentChapter: 0,
       fontSize: 18,

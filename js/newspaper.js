@@ -69,20 +69,27 @@ async function embed(url){
  const r=await fetch(url);if(!r.ok)throw Error('插圖下載失敗（'+r.status+'）');const blob=await r.blob();
  return new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>no(Error('插圖讀取失敗'));f.readAsDataURL(blob);});
 }
+export function saveFile(blob,title,ending){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(title.replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,120)||'article')+ending;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+// Prints only this sheet; the page itself stays as it is.
+export async function printSheet(css,html,after=()=>{}){
+ document.getElementById('paperPrint')?.remove();
+ const box=document.createElement('div');box.id='paperPrint';box.innerHTML='<style>#paperPrint{display:none}@media print{body>*:not(#paperPrint){display:none!important}#paperPrint{display:block}html,body{height:auto!important;overflow:visible!important;background:#fff!important}}'+css+'</style>'+html;
+ document.body.append(box);
+ await Promise.all([...box.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+ addEventListener('afterprint',()=>{box.remove();after();},{once:true});
+ window.print();
+}
 async function exportPage(root,kind){
  const picture=root.querySelector('.news-figure img,.pf-cover img'),image=picture?await embed(picture.src):'',{title,html}=paperDocument(root,image);
  if(kind==='html'){
   const fonts='https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Serif+TC:wght@600&family=Playfair+Display:wght@900&family=Source+Serif+4:wght@400;700&family=UnifrakturCook:wght@700&display=swap';
   const page='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><link rel="stylesheet" href="'+esc(fonts)+'"><style>body{margin:0;background:#f6f0e4}'+PRINT_CSS+'</style></head><body>'+html+'</body></html>';
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([page],{type:'text/html'}));a.download=(title.replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,120)||'article')+'.html';
-  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return '已下載，插圖已放進檔案裡。';
+  saveFile(new Blob([page],{type:'text/html'}),title,'.html');return '已下載，插圖已放進檔案裡。';
  }
- document.getElementById('paperPrint')?.remove();
- const box=document.createElement('div');box.id='paperPrint';box.innerHTML='<style>#paperPrint{display:none}@media print{body>*:not(#paperPrint){display:none!important}#paperPrint{display:block}html,body{height:auto!important;overflow:visible!important;background:#fff!important}}'+PRINT_CSS+'</style>'+html;
- document.body.append(box);
- await Promise.all([...box.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
- addEventListener('afterprint',()=>box.remove(),{once:true});
- window.print();return '在列印畫面選「儲存為 PDF」就能存檔。';
+ await printSheet(PRINT_CSS,html);return '在列印畫面選「儲存為 PDF」就能存檔。';
 }
 document.addEventListener('click',async e=>{
  const b=e.target.closest?.('[data-paper-export]');if(!b)return;

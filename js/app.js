@@ -51,15 +51,15 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261223-print1';
+} from './renderers.js?v=20261223-book1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261224-air1';
+} from './extra-views.js?v=20261224-air2';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
-import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-b1';
+import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-book1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
 import {
   deleteBook,
@@ -71,7 +71,7 @@ import {
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261215-audio1';
+} from './novels.js?v=20261223-book1';
 import {
   advanceBattleTurn,
   createBattleSession,
@@ -371,17 +371,18 @@ function hydratePhonePhotos(){
 // must never mount into a later page or duplicate an interactive panel.
 const deferredModules=new Map();
 const deferredFiles={
- knowledge:'./knowledge.js?v=20261223-news1',
+ bookExport:'./book-export.js?v=20261223-book1',
+ knowledge:'./knowledge.js?v=20261223-book1',
  floors:'./astral-floors.js?v=20261223-press5',
  university:'./university-press.js?v=20261223-press5',
  openLibrary:'./open-library.js?v=20261223-mystery1',
  mysteryShelf:'./mystery-shelf.js?v=20261223-mystery1',
- libraryFloors:'./library-floors.js?v=20261223-b1',
+ libraryFloors:'./library-floors.js?v=20261223-book1',
  art:'./astral-art.js?v=20261217-astral5',
  mystery:'./mystery-hub.js?v=20261217-mystery1',
  cases:'./original-cases.js?v=20261218-rc5.5c',
  cloud:'./cloud-backup.js?v=20261217-safe2',
- vault:'./astral-vault.js?v=20261217-astral7',
+ vault:'./astral-vault.js?v=20261223-book1',
  listeningPack:'./listening-pack.js?v=20261217-rc5.4b'
 };
 // One dropped download should not leave a feature missing. Some browsers remember a failed module address, so the second try uses a new one.
@@ -876,6 +877,11 @@ document.addEventListener('click', async e => {
   if(d.act==='clearReaderSelection'){clearReaderSelection();return;}
   if(d.act==='noteReaderSelection'||d.act==='bookmarkReaderSelection'){const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId),sel=uiState.readerSelection;if(!b||!sel||sel.bookId!==b.id||sel.ch!==(b.currentChapter||0))return;const i=sel.i;if(d.act==='noteReaderSelection'){const old=novelNote(b.id,sel.ch,i),value=window.prompt('段落筆記',old||sel.text);if(value===null)return;if(!saveStudio('novel-note:'+b.id+':'+sel.ch+':'+i,{kind:'novel-note',text:value.slice(0,10000)})){showToast('儲存失敗');return;}}else{const next={...b,bookmarks:{...b.bookmarks,[sel.ch]:i}};try{await saveBook(next);uiState.novelBooks=uiState.novelBooks.map(x=>x.id===b.id?next:x);}catch(err){showToast('儲存失敗：'+err.message);return;}}clearReaderSelection();render();restoreReaderPara(i);showToast('已儲存');return;}
   if(d.act==='resumeManualNovel'){const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!b)return;const manual=studioLog()['manual-resume:'+b.id];const ch=manual?.ch??b.currentChapter??0,i=manual?.paragraph??novelResume(b.id,ch)??b.bookmarks?.[ch]??0;if(!b.chapters[ch])return;const next={...b,currentChapter:ch};try{await saveBook(next);uiState.novelBooks=uiState.novelBooks.map(x=>x.id===b.id?next:x);clearReaderSelection();render();restoreReaderPara(i);}catch(err){showToast('讀取續讀位置失敗');}return;}
+  if(d.bookExport){
+    const book=uiState.novelBooks.find(b=>b.id===d.book),status=btn.closest('details').querySelector('[role=status]');if(!book)return;
+    btn.disabled=true;status.textContent='正在製作…';
+    try{status.textContent=await (await deferredModule('bookExport')).exportBook(book,d.bookExport);}catch(err){status.textContent='匯出沒有成功：'+err.message;}finally{btn.disabled=false;}return;
+  }
   if(d.shelfRetry!==undefined){await refreshNovelLibrary();return;}
   if(d.shelfApply!==undefined||d.shelfClear!==undefined){uiState.shelfOptions=d.shelfClear!==undefined?{query:'',format:'all',status:'all',sort:'recent',category:'all'}:{...uiState.shelfOptions,query:($('shelfQuery')?.value||'').slice(0,150)};render();return;}
   if(d.shelfCategory){

@@ -1,8 +1,8 @@
 import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261215-audio1';
-import {ENGRAVING_NOTE,engravingFor,exportMenu,paperDate,storyBands} from './newspaper.js?v=20261223-print1';
+import {ENGRAVING_NOTE,engravingFor,exportMenu,paperDate,storyBands} from './newspaper.js?v=20261223-book1';
 import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {shelfRows} from './library-shelf.js?v=20261223-b1';
+import {shelfRows} from './library-shelf.js?v=20261223-book1';
 import {LIBRARY_CATEGORIES,categoryCounts,categoryLabel} from './library-categories.js?v=20261223-b1';
 import {safeSource} from './library-pack.js?v=20261223-mystery1';
 import {SAMPLE_BOOK} from './reading-support.js?v=20261224-air1';
@@ -11,7 +11,7 @@ import {castConfig,portrait} from './academy-cast.js?v=20261215-audio1';
 import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261215-audio1';
 import { esc, getPosterForSeries } from './ui-shared.js?v=20261215-audio1';
 import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261215-audio1';
-import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261215-audio1';
+import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261223-book1';
 
 export { getPosterForSeries };
 
@@ -164,6 +164,7 @@ export function renderNovels(store, uiState) {
               <div class="row between mt-md">
                 <button type="button" class="btn primary sm" data-open-book="${esc(b.id)}">${state==='unread'?'開始閱讀':'繼續閱讀'} →</button><button type="button" class="btn sm" data-shelf-favourite="${esc(b.id)}" aria-pressed="${favourite}">${favourite?'取消最愛':'加入最愛'}</button>
                 <button type="button" class="btn sm" data-edit-book="${esc(b.id)}">編輯書籍</button><button type="button" class="btn danger sm" data-delete-book="${esc(b.id)}">移除</button>
+                <details class="paper-export shelf-export"><summary>匯出這本書</summary><div><button type="button" class="btn sm" data-book-export="epub" data-book="${esc(b.id)}">下載電子書（EPUB）</button><button type="button" class="btn sm" data-book-export="pdf" data-book="${esc(b.id)}">列印或存成 PDF</button><p class="small muted" role="status"></p></div></details>
               </div>
             </div>
           `).join('')}
