@@ -1,0 +1,622 @@
+title: Reading the Scene
+subtitle: Forensic Science for Mystery Readers
+level: B1
+subject: 鑑識科學
+colour: #36573f
+intro: 跟著虛構的「拉克菲爾德莊園失琴案」，看指紋、DNA、玻璃和時間證據到底能說什麼，最後自己破案。
+
+# The Room Before Anyone Touches It
+> Explain why the first hour at a scene matters.
+> Tell the difference between what you see and what you think it means.
+> Read a simple clue from broken glass.
+
+## A violin is missing
+It is a wild night in October. At Larkfield Hall, a large old house by the sea, five people have just finished dinner. At 9:40 they hear a crash. They run to the music room and find the window broken and the glass case empty. An old violin, worth more than the house itself, has gone.
+Sergeant Nora Quill arrives forty minutes later. She does not run into the room. She stands at the door with her hands in her pockets, and she looks. The house, the people and the violin are all invented for this book, but her habit is a real one. A scene can be studied many times, but it can be seen untouched only once.
+
+## Protect first, search later
+Every person who enters a room changes it a little. Shoes bring in mud and carry away dust. A helpful guest closes a window, picks up a glass or moves a chair. None of these people wants to destroy evidence. They do it because they want to be useful.
+For this reason, the first job is not to search. It is to keep people out, and to write down who has already been in. Next come photographs: first of the whole room, then of each part, then of small details with a ruler beside them. Only after that does anyone pick something up. The order is slow, but it cannot be reversed.
+@table Quill's first ten minutes
+Action | Reason
+Close the door and put someone beside it | Nobody else can change the room
+List everyone who came in | Their marks can be explained later
+Take photographs from the door | They show the room as it was
+Write down smells, lights and temperature | These disappear and cannot be photographed
+@end
+
+## What do you see, and what do you think?
+In her notebook Quill draws a line down the middle of the page. On the left she writes what she sees. On the right she writes what it could mean. "The window is broken" goes on the left. "A thief came in through the window" goes on the right.
+This looks childish, but it protects her. When an idea is exciting, it quickly begins to feel like a fact. In detective stories, the villain often depends on this. He leaves the police a scene with one easy meaning, and hopes that nobody will separate the two columns.
+
+## The glass is on the wrong side
+Now Quill looks at the window. When a stone goes through a window from outside, most of the glass normally falls into the room. Some pieces can fly back towards the person who broke it, so a few pieces on the wrong side prove little. But the main pile usually lies on the far side of the blow.
+@fig glass | Most of the glass usually falls away from the blow. Some small pieces can also fly back.
+On the carpet of the music room there are three tiny pieces. Outside, on the grass, there is a large pile. The carpet is also dry, although it has been raining hard. In the left column Quill writes: "Glass outside. Carpet dry." In the right column she writes, with a question mark: "Broken from inside?"
+@key
+Keep two lists. One is for what you can see, and one is for what it might mean.
+@end
+@case The helpful guest
+Clara Finch, a dealer in old instruments, tells Quill that she picked up a piece of glass from the carpet "so that nobody would cut a foot". She has put it in the bin.
+Quill does not get angry. She thanks Clara, writes down the time and the place, and takes the bin. A detective who shouts at an honest mistake will not hear about the next one. The piece of glass is no longer where it fell, but the story of how it moved is now part of the record.
+@end
+
+@words
+evidence | n. | facts or objects that help to show what is true | 證據 | collect evidence
+scene | n. | the place where something happened | 現場 | a crime scene
+untouched | adj. | not changed or moved by anyone | 未被動過的 | leave something untouched
+detail | n. | a small part of something | 細節 | notice a detail
+reverse | v. | to change something to the opposite order | 顛倒、逆轉 | reverse the order
+villain | n. | the bad person in a story | 反派 | the villain of the story
+@end
+@quiz
+? What is the first job at a scene?
+- Looking for fingerprints
++ Keeping people out and recording who has been in
+- Asking everyone for an alibi
+- Cleaning up the glass
+= 先保護現場並記錄誰進來過，之後才拍照和搜查。
+? Which sentence belongs in the "what I see" column?
+- The thief was in a hurry.
+- Someone hates the family.
++ The carpet is dry.
+- The window was the way in.
+= 只有「地毯是乾的」是看得到的事實，其他都是推測。
+? Why is the pile of glass on the grass interesting?
+- It proves who broke the window.
+- It is worth a lot of money.
+- It shows that the glass was old.
++ It suggests that the window was broken from inside.
+= 玻璃大多會朝受力的另一側掉落，外面一大堆代表可能是從屋內打破。
+? Why does Quill thank Clara?
++ She wants people to keep telling her about their mistakes.
+- Clara has solved the case.
+- The piece of glass is not important.
+- She is afraid of Clara.
+= 對誠實的失誤發脾氣，下次就沒有人敢說了。
+@end
+@write Describe the room you are in now. Write two sentences about what you see and two about what it might mean.
+There is a cup of cold coffee beside my laptop, and the curtains are closed. A coat is lying on the bed. Perhaps I started work early and forgot the coffee. The coat may mean that I plan to go out soon, but it is also possible that I am simply untidy.
+@end
+
+# The Mark of a Hand
+> Describe the main patterns in fingerprints.
+> Explain what a fingerprint cannot tell you.
+> Understand two different kinds of mistake.
+
+## Lines that stay with you
+Look closely at the tip of your finger. The small raised lines are called ridges. They make patterns, and most patterns belong to one of three families: loops, whorls and arches. The general pattern is not enough to identify anyone, because millions of people have loops. Examiners look at smaller details, such as the places where a ridge ends or divides into two.
+@fig ridges | Three families of pattern. The small details inside the pattern matter more than the family.
+When you touch a smooth surface, sweat and oil can leave a copy of these lines. Often the copy cannot be seen until powder or a chemical is used. Examiners call this a latent print. It is rarely perfect. It may be half a finger, twisted and mixed with dust.
+
+## Prints on the glass case
+In the music room, the powder shows many prints on the glass case. Four of them match Julian Marr, the nephew of the owner. Julian owes money to several people. A constable smiles, because the case already seems to be finished.
+Quill does not smile. "Julian lives here," she says. "I would be surprised if his prints were not on the case." A fingerprint can show that a person touched something. It does not show when, and it does not show why. A print from last Tuesday looks very much like a print from tonight.
+
+## How often are examiners wrong?
+Films show a computer that flashes the word MATCH. In real work, a computer usually offers a list of possible matches, and a trained person makes the decision. People can make mistakes, so it is fair to ask how many.
+In a study published in 2011, 169 examiners each compared about 100 pairs of prints. Sometimes they said that two prints came from the same finger when they did not. This is a false positive, and it happened in 0.1 per cent of the relevant cases. Sometimes they said that two prints were different when they came from the same finger. This is a false negative, and it happened in 7.5 per cent [1].
+The two mistakes are not equally serious. A false positive can send the police after an innocent person. A false negative can let a guilty person walk away. In the study, when a second examiner looked at the same prints independently, all of the false positives were found [1]. A second pair of eyes is cheap and valuable.
+@table Two ways to be wrong
+Name | What the examiner says | What is true
+False positive | "The same finger." | Different fingers
+False negative | "Different fingers." | The same finger
+@end
+
+## A question of freshness
+Can Quill find out how old the prints are? Researchers have tried many methods, but there is no simple test that gives an exact age. Heat, light, the surface and the person all make a difference.
+She can use the story of the object instead. The housekeeper, Petra Voss, says that she cleaned the case that morning at eight. If that is true, every print on it was made after eight. The date does not come from the fingerprint. It comes from a cloth and a careful memory.
+@key
+A fingerprint can say "this person touched this". It cannot say when or why.
+@end
+@case What Julian said
+Quill asks Julian when he last touched the case. "This afternoon," he says at once. "I showed the violin to Clara, or I tried to. Tomas had the key, so we only looked through the glass."
+Tomas Reed is the music teacher. He has played the violin at Larkfield Hall for eleven years, and he is the only person who opens the case. Quill makes two notes. Julian has explained his prints before being asked to. And Clara, an expert, has seen the violin only through glass.
+@end
+
+@words
+ridge | n. | a raised line on a surface | 脊線、隆起線 | the ridges of a fingerprint
+identify | v. | to discover or say who someone is | 辨認 | identify a person
+surface | n. | the outside or top part of something | 表面 | a smooth surface
+examiner | n. | a person who studies evidence carefully | 鑑定人員 | a fingerprint examiner
+innocent | adj. | not guilty of a crime | 無罪的 | an innocent person
+independently | adv. | without help or influence from others | 獨立地 | check something independently
+@end
+@quiz
+? Why are loops not enough to identify a person?
+- Loops change every year.
++ Very many people have them.
+- They cannot be seen.
+- Only children have them.
+= 斗、箕、弧只是大分類，要看更小的特徵點才能比對。
+? What is a false positive in this chapter?
+- A print that is too old
+- A missed match
++ Saying that two prints match when they do not
+- A computer that is broken
+= 偽陽性是「其實不同，卻說相同」，可能害到無辜的人。
+? How does Quill know that the prints were made after eight?
+- The powder changed colour.
+- Julian told her.
+- A machine measured their age.
++ The case was cleaned at that time.
+= 時間來自清潔的紀錄，不是指紋本身。
+? What does Julian's print prove?
++ He touched the case at some time.
+- He stole the violin.
+- He was there at 9:40.
+- He was lying.
+= 指紋只能說明碰過，不能說明時間和原因。
+@end
+@write Your fingerprints are on a friend's broken phone. Explain in three or four sentences why this does not prove that you broke it.
+My fingerprints show only that I touched the phone. I often hold it, because we look at photographs together. The prints do not show when I touched it or what I did. To find out who broke it, you would need to know who had the phone just before it was damaged.
+@end
+
+# A Very Small Witness
+> Explain in simple words what a DNA profile is.
+> Describe how DNA can move without its owner.
+> Say why a mixture is difficult to read.
+
+## A fingerprint without a finger
+In 1985 Alec Jeffreys and his colleagues in England described parts of human DNA that differ greatly from one person to another. They called the results DNA "fingerprints", and they pointed out that the method could be used to identify people [2]. Identical twins were the exception.
+Today a laboratory does not read all of your DNA to make a profile. It looks at a small number of places where people often differ. At each place, you have one form from your mother and one from your father. The list of these forms is the profile. A full profile from one person is very strong evidence about whose DNA it is.
+
+## It travels
+In 1997 two Australian researchers reported something surprising in a paper of only one page. Ordinary objects that people had touched carried enough DNA to make a profile. DNA could also pass from one person to another by touch, and then be found on an object [3].
+Think about what this means. You shake hands with a stranger, and he then opens a door. Some of your DNA may now be on a door that you have never seen. This does not happen every time, and the amount is usually small. But it can happen, and a good detective must keep it in mind.
+@fig transfer | DNA can reach a place that its owner has never visited.
+
+## The window latch
+The laboratory tests the metal latch on the music room window. It finds DNA from at least two people. One part fits Tomas Reed. The other part fits Clara Finch, who says that she has never touched that window.
+The constable thinks that Clara is lying. Quill asks a different question: "Who shook hands tonight?" Everyone did, it seems. Clara had arrived in the afternoon, but Tomas came home from the town only at seven, and he shook her hand in the hall. Petra remembers it because he complained about Clara's cold fingers.
+
+## Reading a mixture
+When DNA comes from one person, the result is quite clear. When it comes from two or three people, their forms appear together, and it can be hard to say which belongs to whom. Small amounts make the problem worse.
+In one study, 17 experts were given the same mixture from a real case. They did not all reach the same conclusion [4]. This does not mean that DNA is useless. It means that "we found DNA" is the beginning of a sentence. How much? From how many people? Could it have travelled? A careful expert answers these questions before the lawyer asks them.
+@table Three questions about a DNA result
+Question | Why it matters
+Is it from one person or several? | Mixtures are harder to read
+How much is there? | Tiny amounts can travel easily
+What was the person doing there? | DNA does not describe actions
+@end
+@key
+DNA is very good at "who". It is poor at "how", "when" and "why".
+@end
+@case Two sentences
+Idris Bell, the scientist, sends his report. Quill notices how carefully he writes. He does not say, "Clara Finch opened the window." He says, "The result is what we would expect if DNA from Tomas Reed and Clara Finch were present."
+Quill telephones to thank him. "The first sentence would be easier to use," she says. "Yes," says Idris, "and that is why I didn't write it."
+@end
+
+@words
+profile | n. | a set of facts that describes a person or thing | 圖譜、輪廓 | a DNA profile
+differ | v. | to be not the same | 不同 | differ from
+twin | n. | one of two children born at the same time | 雙胞胎之一 | identical twins
+mixture | n. | two or more things together | 混合物 | a mixture of
+latch | n. | a small metal part that keeps a window or door closed | 窗閂、門閂 | open the latch
+conclusion | n. | something you decide after thinking about facts | 結論 | reach a conclusion
+@end
+@quiz
+? What does a DNA profile show?
+- Every part of a person's DNA
++ A small number of places where people often differ
+- What a person did
+- A person's age
+= 圖譜只看少數幾個人與人常有差異的位置。
+? How might Clara's DNA have reached the latch?
+- By post
+- Through the rain
++ On the hand of someone who had shaken hers
+- From the violin
+= 這叫間接轉移：她握過 Tomas 的手，他再去碰窗閂。
+? What did the study of 17 experts show?
+- Experts are always wrong.
+- DNA cannot identify anyone.
+- Mixtures are never found.
++ Experts can read the same mixture differently.
+= 同一份混合檢體，專家也可能有不同判讀。
+? Why does Idris refuse to write "Clara opened the window"?
++ The DNA does not show what she did.
+- He is Clara's friend.
+- He has not finished the test.
+- He does not know her name.
+= DNA 能說是誰的，不能說那個人做了什麼動作。
+@end
+@write Explain to a younger student why DNA on a cup does not prove that a person was in the room. Use "may" or "could".
+DNA on the cup tells us that some of this person's cells reached it. The person may have used the cup in another place, and someone else could have carried it here. The DNA could also have come from a handshake. We need other evidence, such as a camera or a witness, before we say that the person was in the room.
+@end
+
+# When Did It Happen?
+> Build a timeline from different kinds of evidence.
+> Explain why time estimates need a range.
+> Use one event to put a limit on another.
+
+## The most useful question
+"Who did it?" is the famous question. "When?" is often more useful, because it lets you ask where everybody was. At Larkfield Hall, everyone agrees about the crash at 9:40. At that moment all five people were in the dining room. It seems that none of them can be the thief.
+But is the crash the same thing as the crime? Quill underlines the word "crash". People heard a noise and then found a broken window. They joined the two together. Nobody saw the window break.
+
+## Time in detective stories
+In many stories, a doctor looks at a body and says, "He died at a quarter past ten." Real doctors are much more careful. A body slowly becomes cooler, so its temperature gives some information. A German researcher, Claus Henssge, published a well-known chart that helps experts to use a single temperature measurement [5].
+Even so, clothes, body size, wind and water all change the speed of cooling. The honest answer is a range, such as "probably between eight and midnight". If a novel gives you an exact minute, enjoy it, but look at the author with suspicion.
+
+## Before and after
+A good method is to look for events that put a limit on time. If a newspaper lies under a cup, the cup was put down after the newspaper. If there is snow on a car but none under it, the car was there before the snow.
+Quill calls the weather station and learns that the rain began at 9:10. Then she asks a constable to lift the largest piece of glass from the grass and touch the ground below it. The grass around it is soaked. The grass under it is almost dry.
+@fig timeline | One dry patch of grass moves the broken window to a time before the rain.
+
+## The crash that was not a window
+If the grass under the glass is dry, the glass was already there when the rain began. So the window was broken before 9:10, half an hour before the crash. Water can run under glass, so Quill checks four pieces, not one. All four tell the same story.
+What did everybody hear at 9:40? Petra finds the answer in the yard. A heavy wooden shutter has fallen from the kitchen wall onto a metal bucket. The storm made the noise. The storm did not make the crime.
+Now the question changes. At 9:40 everyone was together. Where were they just before 9:10?
+@table Where they were before 9:10
+Person | What they say | Who agrees
+Julian | Making coffee | Petra
+Petra | In the kitchen | Julian
+Clara | On the phone in the hall | The phone record
+Tomas | Fetching some music | Nobody
+@end
+@key
+You may not know the exact time. Find something that must be earlier, and something that must be later.
+@end
+@case The honest clock
+In the hall there is an old clock which stopped years ago at 4:15. The constable jokes that at least it is right twice a day.
+Quill likes the clock. "It is always wrong in the same way," she says, "so it can't fool me. The dangerous clock is the one that is seven minutes slow." She asks everyone to show her the time on their phones and watches, and she writes down each difference.
+@end
+
+@words
+timeline | n. | a list or picture of events in order of time | 時間軸 | build a timeline
+range | n. | all the values between two limits | 範圍 | a range of times
+suspicion | n. | a feeling that something may be wrong | 懷疑 | look at someone with suspicion
+soaked | adj. | very wet | 濕透的 | soaked grass
+limit | n. | the point beyond which something cannot go | 界限 | put a limit on
+shutter | n. | a wooden or metal cover for a window | 百葉窗、窗板 | close the shutters
+@end
+@quiz
+? What mistake did everyone make about the crash?
+- They heard it at the wrong time.
++ They thought it was the sound of the window.
+- They did not hear it.
+- They thought it was thunder.
+= 聽到巨響、看到破窗，就把兩件事連在一起，其實沒有人看到窗戶破掉。
+? Why is dry grass under the glass important?
+- It shows that the glass is clean.
+- It shows who walked there.
++ It shows that the glass fell before the rain.
+- It shows that it never rained.
+= 玻璃在下雨前就在那裡，所以底下的草是乾的。
+? How do real experts normally describe a time of death?
+- As an exact minute
+- They always refuse to answer.
+- As a day of the week
++ As a range of time
+= 降溫速度受很多因素影響，誠實的答案是一段範圍。
+? Whose story has no support at this point?
++ Tomas
+- Petra
+- Clara
+- Julian
+= 表格中只有 Tomas 沒有人或紀錄可以證明。
+@end
+@write You come home and find the front door open. Write three sentences about how you could find the earliest and latest time when it was opened.
+My sister says that she closed the door when she left at half past eight, so it was opened after that. I came home at five, so it was opened before five. There is rain on the floor inside, and it rained only between two and three, so the door was probably already open at three.
+@end
+
+# Small Things That Stick
+> Explain how tiny traces move between people and places.
+> Compare a class of objects with one single object.
+> Ask what is missing as well as what is present.
+
+## Dust is a kind of diary
+When two things touch, small pieces often pass between them. A jumper leaves fibres on a chair. A garden leaves soil on a shoe. This idea is often connected with the French scientist Edmond Locard, who worked in Lyon early in the twentieth century. Detectives love it, because it promises that a visitor always leaves something behind.
+Be careful with the word "always". Traces can be too small to find, and they fall off with time. Most loose fibres disappear from clothes within hours of normal movement. If nobody finds a trace, that does not prove there was no contact.
+
+## One of many, or the only one?
+On the broken window Idris finds two green wool fibres. Tomas owns a green wool jacket. So does Julian. So do several thousand people in the county, because a local shop sold it cheaply last winter.
+Scientists use two useful ideas here. Class evidence says that something belongs to a group: this fibre comes from a jacket of this kind. Individual evidence says that it comes from one object and no other. Many clues in films are presented as individual when they are really class evidence. The difference is the difference between "a green jacket" and "your green jacket".
+@fig classes | Class evidence makes the group smaller. It does not always leave one person.
+
+## Glass in a shoe
+When a window breaks, tiny pieces of glass can fly back onto the person who broke it. Idris collects the shoes of all five people. In the soles of Tomas's shoes he finds four very small pieces of glass, and they are similar to the window.
+But Tomas ran into the music room with everybody else at 9:40, and there was a little glass on the carpet. He could have stepped on it then. Idris finds one piece in Julian's shoe too. The number is different, but the explanation could be the same.
+
+## What is not there
+Quill goes back to the music room and looks at the empty case. She has asked many times what is there. Now she asks what is not.
+There is no scratch around the lock. The case was opened with a key, or it was never locked. There is no mud on the carpet, no water, no leaf. A thief who came through that window in a storm would be the cleanest thief in England. And there is one more thing. Old violins leave a fine white dust from the bow, called rosin. After eleven years of playing, there should be plenty of it in the case. There is almost none.
+@table What the scene does not contain
+Missing | What we would expect
+Mud and water on the carpet | A person who came in from the garden
+Scratches on the lock | A thief without a key
+Rosin dust in the case | A violin that was played every week
+@end
+@key
+Look for the thing that ought to be there and is not.
+@end
+@case The boring answer
+The constable is excited about the green fibres. Quill asks him how many green jackets there are in the house. He counts. There are three, and one of them hangs on a hook beside that very window, where it moves whenever the wind blows.
+"That's a boring answer," he says. "Most answers are," says Quill. "We just don't write books about them."
+@end
+
+@words
+trace | n. | a very small amount or sign of something | 微量跡證、痕跡 | leave a trace
+fibre | n. | a thin thread from cloth or a plant | 纖維 | wool fibres
+contact | n. | the act of touching | 接觸 | come into contact with
+similar | adj. | almost the same | 相似的 | similar to
+sole | n. | the bottom part of a shoe | 鞋底 | the sole of a shoe
+expect | v. | to think that something will happen or be there | 預期 | expect to find
+@end
+@quiz
+? "This paint comes from a red car of one model." What kind of evidence is this?
++ Class evidence
+- Individual evidence
+- A confession
+- A timeline
+= 只縮小到「同款紅車」這個群體，還不是某一台車。
+? No fibres are found on a chair. What can we say?
+- Nobody ever sat there.
+- The chair was cleaned by a thief.
++ We cannot be sure that nobody sat there.
+- The laboratory made a mistake.
+= 找不到痕跡，不等於沒有接觸過；痕跡可能太小或已掉落。
+? Why are the pieces of glass in Tomas's shoes not enough?
+- Glass cannot stay in shoes.
++ He could have stepped on glass after the crash.
+- They came from a bottle.
+- The shoes belong to Julian.
+= 九點四十分大家都跑進房間，踩到碎玻璃也說得通。
+? What does the missing rosin suggest?
+- The room is always clean.
+- Nobody likes music.
+- The case was new.
++ The violin in the case may not have been the one that was played.
+= 常拉的琴應該留下松香粉；沒有，就要懷疑盒裡的琴。
+@end
+@write Think of a place you visited today. What small trace might you have left there, and what might you have carried away?
+I spent an hour in a café this morning. I probably left a few hairs and some fibres from my grey jumper on the chair. I may have carried away crumbs in my sleeve and the smell of coffee in my hair. Someone who examined my bag would also find the receipt.
+@end
+
+# Paper, Phones and Photographs
+> Describe how a document can be examined.
+> Explain what a digital record shows and does not show.
+> Compare two records to find a contradiction.
+
+## The letter in the desk
+In Tomas's desk Quill finds a letter. It says that the violin was examined two years ago and is "in excellent condition". At the bottom is the signature of a famous expert. The letter was used for the insurance.
+How do you examine a signature? One bad sign is that it is too good. When we sign our own name, we write fast, and no two signatures are exactly the same. When someone copies a signature slowly, the line can shake, and the pen can stop in strange places. If two signatures are identical in every small detail, one of them has probably been traced.
+
+## Light on paper
+Paper keeps secrets, but light can find some of them. If you hold a lamp low beside a page, small shadows show the marks of writing from the page above. Two black inks that look the same in daylight may look different under other kinds of light. This can show that a number was added later.
+Idris puts the low lamp beside the insurance letter. He finds no hidden words. But he finds that the signature sits in a shallow line, as if a hard point had followed it before the ink. It is a small thing. Quill puts it in the left column.
+
+## Your phone remembers
+Phones and computers keep records without being asked. A photograph may contain the time when it was taken, the kind of camera and sometimes the place. This hidden information is called metadata. It is useful, but it is not magic. If the clock in the camera is wrong, the time will be wrong too, and metadata can be changed by someone who knows how.
+@table What a digital record can and cannot say
+Record | It can show | It cannot show
+Phone call | The time and the two numbers | Who was holding the phone
+Photograph | A time from the camera clock | That the clock was right
+Door code | Which code was used | Whose finger pressed it
+@end
+
+## Two photographs of one violin
+Clara remembers that she took a photograph of the violin through the glass that afternoon. She often does this. Quill puts it beside an old photograph from the insurance file and makes both of them large.
+Wood is like a face. The lines in it, called the grain, are different in every piece. On the old photograph, a dark line runs to the left of the bridge. On Clara's photograph there is no dark line at all. The shape is the same. The colour is the same. The violin is not.
+"So this afternoon," says Quill slowly, "there was already nothing to steal."
+@key
+Records do not lie on purpose, but somebody chose what went into them. Compare two before you trust one.
+@end
+@case The question Clara did not ask
+Quill shows Clara the two photographs. Clara goes pale. "I was going to examine it tomorrow morning," she says. "With the case open. I told everyone at dinner."
+"When, exactly?" asks Quill. Clara thinks. It was during the soup, at about half past eight. Quill looks at her timeline. At half past eight, somebody at that table learned that an expert would hold the violin in twelve hours. Before ten past nine, the window was broken.
+@end
+
+@words
+signature | n. | your name written in your own way | 簽名 | a false signature
+insurance | n. | an agreement to pay you if something is lost or damaged | 保險 | an insurance letter
+trace | v. | to copy a line by following it | 描摹 | trace a signature
+metadata | n. | hidden information about a file | 中繼資料 | the metadata of a photograph
+grain | n. | the natural lines in wood | 木紋 | the grain of the wood
+identical | adj. | exactly the same | 完全相同的 | identical to
+@end
+@quiz
+? Why can a perfect copy of a signature be suspicious?
+- Famous people do not sign letters.
++ Real signatures are always slightly different from each other.
+- Good pens are expensive.
+- Signatures must be blue.
+= 本人快速簽名每次都有小差異；一模一樣反而像描的。
+? A photograph says it was taken at 3:00. What should you check?
+- The size of the photograph
+- The colour of the case
++ Whether the camera clock was correct
+- Who owns the paper
+= 中繼資料的時間來自相機時鐘，時鐘不準時間就不準。
+? How does Quill know that there were two violins?
+- They had different colours.
+- One was bigger.
+- Tomas told her.
++ The grain of the wood was different.
+= 木紋像人臉，每塊木頭都不同。
+? Why is half past eight important?
++ Somebody learned that the violin would be examined.
+- The rain began.
+- The window was broken.
+- Clara left the house.
+= 晚餐時 Clara 說隔天要開盒檢查，給了某人動手的理由。
+@end
+@write You find a receipt in a coat. Write three or four sentences about what it can tell you and what it cannot.
+The receipt shows that somebody bought two coffees at 4:15 on Friday. It also gives the name of the café. It does not show who paid, or who drank the second cup. The coat might have been borrowed, so I should not decide that its owner was there.
+@end
+
+# When Experts See What They Expect
+> Explain how other information can change a judgement.
+> Describe two simple ways to protect an expert from bias.
+> Notice the same problem in yourself.
+
+## The same prints, a different story
+In 2006 Itiel Dror and two colleagues published a clever and uncomfortable experiment. They took fingerprints that experts had judged, years earlier, to be a match. Then they showed the same prints to the same experts again. This time they gave them a story which suggested that the prints did not match. Most of the experts now gave a different answer from their own earlier one [6].
+The experiment was very small, with only five experts, so we should not use it to say how often this happens. But it shows clearly that it can happen. The prints had not changed. Only the story had.
+
+## Bias is not dishonesty
+It would be easy to laugh at those experts. That would miss the point. Bias does not mean that a person is lying or lazy. It means that the mind uses everything it knows, including things that should not matter. You do the same when a friend says that a film is terrible and you then notice every weak scene.
+A strong story is especially dangerous. If Quill tells the laboratory, "We are sure that it was Julian, he owes a lot of money," she has not given the scientist evidence. She has given him a direction.
+
+## Two simple protections
+The first protection is to leave things out. The person who compares two prints does not need to know who has confessed. The second is to change the order. An expert should describe the mark from the scene first, and write the description down. Only then should he look at the suspect's print. Otherwise he may find in the unclear mark exactly what he has just seen in the clear one.
+@fig order | First describe the unclear mark, then look at the suspect. The order protects the judgement.
+These steps cost very little. A large report on forensic science in the United States, published in 2009, asked for more research on exactly this kind of human error [7].
+
+## Quill makes the mistake herself
+Quill is proud of her two columns. But in the car she notices something. Since Tuesday she has asked Tomas eleven questions and Petra only two. She has begun to like her own idea.
+So she does an exercise. She pretends that Tomas is innocent, and tries to explain every fact in another way. The shoes: easy. The latch: he opens that window every summer. The letter: perhaps somebody gave it to him. She can explain each fact alone. What she cannot explain is all of them together.
+@table Trying the other story
+Fact | Innocent explanation | Is it a good one?
+Glass in his shoes | He ran in with the others | Yes
+DNA on the latch | He often opens the window | Yes
+Clara's DNA there too | He shook her hand that evening | Then he touched it after seven
+No rosin in the case | He cleaned it | He says that he never did
+@end
+@key
+Before you fall in love with an idea, spend ten minutes trying to prove it wrong.
+@end
+@case An envelope for Idris
+Quill sends one more object to the laboratory: the only key to the glass case. This time she writes nothing about where it was found or whom she suspects. The note says only, "Is there anything unusual on this?"
+Idris answers the same evening. "Traces of varnish, quite new, the kind that is used on musical instruments. Also, thank you for not telling me anything. It was very restful."
+@end
+
+@words
+bias | n. | an influence that pushes your judgement in one direction | 偏誤、偏見 | protect someone from bias
+judgement | n. | a decision or opinion after careful thought | 判斷 | make a judgement
+experiment | n. | a test to learn something | 實驗 | carry out an experiment
+suspect | n. | a person who may have done something wrong | 嫌疑人 | question a suspect
+confess | v. | to say that you did something wrong | 認罪、坦承 | confess to a crime
+unclear | adj. | difficult to see or understand | 不清楚的 | an unclear mark
+@end
+@quiz
+? What changed in the 2006 experiment?
+- The fingerprints
+- The experts
++ The story that the experts were told
+- The colour of the ink
+= 指紋和專家都相同，只有背景說法不同，多數人的判斷就變了。
+? Why should we not use that study to say how often bias happens?
+- It was done in Europe.
++ Only five experts took part.
+- It was about DNA.
+- The experts were dishonest.
+= 樣本太小，只能說明「可能發生」，不能估計有多常發生。
+? What should an expert do first?
+- Read the confession
+- Look at the suspect's print
+- Ask the police for their opinion
++ Describe the mark from the scene
+= 先描述現場的模糊痕跡並寫下來，再看嫌疑人的，才不會受影響。
+? Which fact shows that Tomas touched the latch that evening?
++ It also had DNA from Clara, whose hand he first shook at seven.
+- He was wearing a green jacket.
+- There was glass in his shoe.
+- He owned a key.
+= 他七點回家才和 Clara 握手；她的 DNA 若是經由他的手到窗閂上，他就是在那之後碰過。
+@end
+@write Describe a time when you expected something and then "saw" it. If you cannot remember one, invent an example.
+A classmate told me that our new teacher was very strict. In the first lesson I noticed that she did not smile and that she closed the door loudly. A week later I learned that she had been ill that day. She had not been strict at all; I had been looking for signs of it.
+@end
+
+# What Are the Chances?
+> Turn a small probability into a number of people.
+> Recognise the prosecutor's mistake.
+> Put all the evidence together and solve the case.
+
+## One in ten thousand
+Before the end, Quill has to stop a dangerous sentence. The profile from the window latch is only a partial one. It fits Tomas. Idris says that it would fit about one person in 10,000. The constable is delighted. "So the chance that he's innocent is one in 10,000!"
+It sounds reasonable, and it is wrong. William Thompson and Edward Schumann called this kind of mistake the prosecutor's fallacy [8]. The number tells us how rare the profile is. It does not tell us how likely it is that Tomas is innocent.
+
+## Count the people
+The easiest way to see the problem is to count. Imagine that the city and its area have 500,000 people. If one person in 10,000 fits the profile, about 50 people fit it. Tomas is one of the fifty. If we had no other evidence at all, he would be only one name on a list of fifty.
+@fig crowd | "One in 10,000" still means about 50 people in an area of 500,000.
+A short program shows how the list grows with the number of people.
+```python
+people_in = {"village": 2_000, "town": 50_000, "area": 500_000}
+one_in = 10_000
+
+for place, people in people_in.items():
+    fits = people / one_in
+    print(f"{place}: about {fits:g} people would fit by chance")
+```
+```output
+village: about 0.2 people would fit by chance
+town: about 5 people would fit by chance
+area: about 50 people would fit by chance
+```
+There is an opposite mistake. A defence lawyer may say, "Fifty people fit, so this evidence is worth nothing." That is wrong too. Before the test, there were half a million possible people. Now there are fifty, and only one of them was in the house with a key.
+
+## Evidence works in a team
+No single clue in this book solves the case. The glass, the dry grass, the DNA, the photograph and the key are each quite weak. Together they are strong, because one simple story explains all of them, and no other story does.
+We should also remember what each clue is worth. The 2009 report warned that many kinds of forensic evidence had not been tested enough. Among the methods used to connect a trace to one particular person or source, it said, only nuclear DNA analysis had been shown to do so consistently and with a high degree of certainty [7]. A good detective knows which of her tools are sharp.
+
+## The solution
+Stop here for a moment if you want to solve it yourself. Who broke the window, when, and why?
+@table Seven clues, one story
+Clue | What it tells us
+Glass outside, dry carpet | The window was broken from inside
+Dry grass under the glass | It was broken before 9:10
+No scratches on the lock | Somebody used a key
+DNA on the latch | Tomas touched it after seven
+No rosin, different grain | The violin in the case was already a copy
+Traced signature, new varnish on the key | Somebody had worked hard to hide the truth
+Clara's plan | The copy would be discovered the next morning
+@end
+Tomas sold the real violin two years ago and put a good copy in its place. He was safe while nobody looked closely. Then, over the soup, a dealer said that she would examine it in the morning. He had to make the copy disappear. He opened the case with his key, broke the window from inside, and hid the copy in his own cello case. The storm gave him a crash that he had not planned, and for one hour it almost saved him.
+@key
+A small probability is not a verdict. Ask how many other people it fits, and what else you know.
+@end
+@case The last conversation
+"You never opened my cello case," says Tomas. "How did you know?" Quill shows him her notebook. In the left column there are thirty-one facts. In the right column many ideas have been crossed out.
+"I didn't know," she says. "I had a story that I couldn't break. Then I asked you whether I could look in the case, and you said that the cello was too delicate to move." She closes the book. "At seven o'clock you had carried it in from the car in one hand. Petra held the door for you."
+@end
+
+@words
+probability | n. | how likely something is | 機率 | a small probability
+prosecutor | n. | the lawyer who tries to show that someone is guilty | 檢察官 | the public prosecutor
+fallacy | n. | a mistake in thinking that sounds correct | 謬誤 | a common fallacy
+rare | adj. | not found or seen often | 罕見的 | a rare profile
+verdict | n. | the decision at the end of a trial | 判決、裁定 | reach a verdict
+delicate | adj. | easily damaged | 脆弱的、精細的 | a delicate instrument
+@end
+@quiz
+? A profile fits one person in 10,000. In an area of 200,000 people, about how many fit?
+- 2
++ 20
+- 200
+- 2,000
+= 200,000 ÷ 10,000 ＝ 20 人。
+? What is the prosecutor's fallacy?
+- Saying that all evidence is useless
+- Using too many witnesses
++ Treating "how rare the profile is" as "how likely he is innocent"
+- Forgetting to test the DNA
+= 「圖譜有多罕見」和「他無辜的機率」是兩件不同的事。
+? Why did Tomas act that night and not a month earlier?
+- He was waiting for a storm.
+- He wanted the insurance money at once.
+- Julian asked him to.
++ An expert was going to open the case the next morning.
+= 晚餐時才得知隔天會被專家檢查，假琴即將曝光。
+? How can several weak clues be strong together?
++ One simple story explains them all, and no other story does.
+- Weak clues become strong with time.
+- The police prefer a long list.
+- Each of them proves the crime.
+= 單一線索都有別的解釋，但只有一個故事能同時解釋全部。
+@end
+@write Explain the solution to a friend who has not read the book. Use "because" and "so" at least once each.
+Tomas had sold the real violin and put a copy in the case. Clara wanted to examine it the next morning, so he had to make it disappear. He broke the window from inside before the rain began, because he wanted it to look like a robbery. The dry grass under the glass showed that the window had been broken long before the crash.
+@end
+
+@refs
+[1] Ulery, B. T., Hicklin, R. A., Buscaglia, J., & Roberts, M. A. (2011). Accuracy and reliability of forensic latent fingerprint decisions. Proceedings of the National Academy of Sciences, 108(19), 7733–7738. | https://doi.org/10.1073/pnas.1018707108
+[2] Jeffreys, A. J., Wilson, V., & Thein, S. L. (1985). Individual-specific "fingerprints" of human DNA. Nature, 316, 76–79. | https://doi.org/10.1038/316076a0
+[3] van Oorschot, R. A. H., & Jones, M. K. (1997). DNA fingerprints from fingerprints. Nature, 387, 767. | https://doi.org/10.1038/42838
+[4] Dror, I. E., & Hampikian, G. (2011). Subjectivity and bias in forensic DNA mixture interpretation. Science & Justice, 51(4), 204–208. | https://doi.org/10.1016/j.scijus.2011.08.004
+[5] Henssge, C. (1988). Death time estimation in case work. I. The rectal temperature time of death nomogram. Forensic Science International, 38(3–4), 209–236. | https://doi.org/10.1016/0379-0738(88)90168-5
+[6] Dror, I. E., Charlton, D., & Péron, A. E. (2006). Contextual information renders experts vulnerable to making erroneous identifications. Forensic Science International, 156(1), 74–78. | https://doi.org/10.1016/j.forsciint.2005.10.017
+[7] National Research Council (2009). Strengthening Forensic Science in the United States: A Path Forward. National Academies Press. | https://doi.org/10.17226/12589
+[8] Thompson, W. C., & Schumann, E. L. (1987). Interpretation of statistical evidence in criminal trials: The prosecutor's fallacy and the defense attorney's fallacy. Law and Human Behavior, 11(3), 167–187. | https://doi.org/10.1007/BF01044641
+@end

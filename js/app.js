@@ -9,7 +9,7 @@ import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-music1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-mystery1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-press2';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -370,8 +370,8 @@ function hydratePhonePhotos(){
 const deferredModules=new Map();
 const deferredLoaders={
  knowledge:()=>import('./knowledge.js?v=20261223-news1'),
- floors:()=>import('./astral-floors.js?v=20261223-mystery1'),
- university:()=>import('./university-press.js?v=20261223-press1'),
+ floors:()=>import('./astral-floors.js?v=20261223-press2'),
+ university:()=>import('./university-press.js?v=20261223-press2'),
  openLibrary:()=>import('./open-library.js?v=20261223-mystery1'),
  mysteryShelf:()=>import('./mystery-shelf.js?v=20261223-mystery1'),
  libraryFloors:()=>import('./library-floors.js?v=20261223-b1'),

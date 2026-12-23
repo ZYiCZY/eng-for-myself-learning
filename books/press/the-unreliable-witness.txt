@@ -1,0 +1,631 @@
+title: The Unreliable Witness
+subtitle: Psychology for Detectives
+level: B2
+subject: 犯罪心理
+colour: #6b2f45
+intro: 虛構的烏鴉劇院掉了一只古董懷錶，十二個人都在場，說法卻都不同。邊破案，邊學注意力、記憶、說謊與偵訊心理學。
+
+# What Nobody Noticed
+> Explain why people miss things that happen in front of them.
+> Distinguish looking from attending.
+> Avoid blaming witnesses for normal limits.
+
+## Twelve people and an empty box
+At the Corvid Theatre, a small company is rehearsing a Victorian thriller. In the second act an actor takes a gold pocket watch from a velvet box. Most theatres would use a cheap copy. The Corvid uses the real one, lent by a collector who enjoys the publicity. On Thursday night, at the end of rehearsal, the box is opened and the watch is gone.
+Detective Inspector Ines Rowe is cheerful when she arrives. Twelve people were in the building. The box stood in the middle of the stage, under a light. Surely somebody saw something. By midnight she has twelve statements and is considerably less cheerful. Nobody saw anything unusual, and no two people describe the same evening. The theatre and everyone in it are fictional; the problem is not.
+
+## The gorilla in the room
+In 1999 Daniel Simons and Christopher Chabris published an experiment that has since become famous. People watched a short film in which two teams passed basketballs, and they were asked to count the passes of one team. In the middle of the film, something unexpected happened. In some versions a person in a gorilla costume walked through the players. Across all the versions, about half of the viewers did not notice the unexpected event [1].
+The lesson is not that people are careless. The viewers who missed the gorilla were often working hard at the task they had been given. Attention is like a narrow beam of light. What lies inside the beam becomes clear, and what lies outside may never reach us at all, even when our eyes pass directly over it.
+@fig beam | Attention selects. An event outside the beam can be in full view and still go unnoticed.
+
+## Everyone had a gorilla
+Rowe now reads the statements differently. Instead of asking what each person saw, she asks what each person was doing. The lighting technician was following a list of forty-two changes. The understudy, Mina Sato, was whispering the lines of the leading actress. The stagehand, Gil Abbott, was counting the seconds until a heavy piece of scenery had to move.
+Each of them can describe one small part of the evening in extraordinary detail. The technician remembers that light number nineteen was late. None of them can say who stood beside the box at half past nine. They are not hiding anything. They were counting passes.
+@table What the witnesses were watching
+Witness | Task | What they noticed
+Lighting technician | The list of light changes | Number nineteen was late
+Mina Sato | The leading actress's lines | Two words were missed
+Gil Abbott | The timing of the scenery | It moved four seconds early
+@end
+
+## Better questions
+It follows that "Did you see anything unusual?" is a weak question. It assumes that unusual things announce themselves. A better approach is to begin with the task: "Tell me what you had to do between nine and ten." People remember their own work well, and other details often come attached to it.
+It also follows that "I didn't see anyone" is weak evidence that nobody was there. It may mean only that the witness was busy. Defence lawyers understand this very well. Detectives occasionally need to be reminded.
+@key
+Before you ask what a witness saw, find out what the witness was trying to do.
+@end
+@case The man in the grey coat
+One statement does stand out. The wardrobe assistant says that she saw "a man in a long grey coat" near the stage at about half past nine. She did not see his face.
+Rowe underlines it. Then she visits the wardrobe. On a rail by the door, within reach of anybody who passes, hang six long grey coats. They are the costumes for the police officers in the third act.
+@end
+
+@words
+rehearse | v. | to practise a play or performance | 排練 | rehearse a scene
+statement | n. | a formal account of what someone saw or did | 陳述、筆錄 | take a statement
+attention | n. | the act of concentrating on something | 注意力 | pay attention to
+unexpected | adj. | surprising because you did not think it would happen | 意料之外的 | an unexpected event
+assume | v. | to believe something without checking it | 假定 | assume that something is true
+understudy | n. | an actor who learns a part in case another actor cannot perform | 替補演員 | the understudy for a role
+@end
+@quiz
+? Why did many viewers miss the unexpected event?
+- They were not trying.
+- The film was too dark.
++ Their attention was occupied by a demanding task.
+- They had poor eyesight.
+= 不是不認真，而是注意力全用在數傳球上。
+? What does "I didn't see anyone" really show?
+- Nobody was there.
++ The witness did not notice anyone.
+- The witness is lying.
+- The witness was absent.
+= 「沒注意到」和「沒有人」不同。
+? Why does Rowe prefer to ask about people's tasks?
+- It makes them nervous.
+- She wants to check their contracts.
+- It is the fastest method.
++ Memories of their own work can bring back other details.
+= 人對自己手邊的工作記得最清楚，其他細節常會跟著浮現。
+? Why is the grey coat less useful than it seems?
++ Anyone could have taken one from the rail.
+- The assistant invented it.
+- Grey is difficult to see.
+- Only the police wear grey coats.
+= 門邊掛著六件一樣的戲服，誰都能穿。
+@end
+@write Describe a time when you failed to notice something obvious. Explain what your attention was on.
+Last winter I walked past my own brother in a station. I was reading the departure board and trying to work out whether I could still catch my train. He waved at me from two metres away. I had certainly looked in his direction, but my attention was entirely on the numbers.
+@end
+
+# A Face in a Row
+> Explain how a line-up can be fair or unfair.
+> Interpret a witness's confidence with care.
+> Describe why the first answer matters most.
+
+## The most convincing evidence
+Few moments in a courtroom are as powerful as a witness who points across the room and says, "That's him." It feels like direct access to the truth. Yet when DNA testing began to show that some prisoners had been innocent all along, researchers looked for what had gone wrong. In a review published in 2003, Gary Wells and Elizabeth Olson reported that mistaken identification by eyewitnesses was the largest single factor in those convictions [2].
+Those witnesses were rarely liars. Most of them believed what they said, which is precisely what made them convincing.
+
+## A fair row of faces
+In a line-up, a suspect appears among several other people, called fillers, who are known to be innocent. The idea is sensible: a witness who is only guessing will often choose a filler, and the error will be visible.
+Now imagine that the witness has described a tall man with a red beard, and that only one person in the row has a red beard. The witness does not need a memory at all. Anyone who has read the description could pick him out. A fair line-up contains fillers who all fit the description, so that only a real memory can separate them.
+@fig lineup | In the first row, the description alone picks out one person. In the second, memory has to do the work.
+
+## Instructions matter
+What the officer says is also important. "Which of these is the man?" suggests that he must be there. Many witnesses then choose the person who looks most like their memory, even if the real offender is absent. A better instruction states clearly that the person may or may not be present, and that it is acceptable to choose nobody.
+Ideally, the officer who runs the procedure does not know who the suspect is. A small smile, a pause or a gentle "take your time" can guide a witness without anyone intending it.
+@table Two ways to run a line-up
+Weak procedure | Stronger procedure
+The suspect stands out | Everyone fits the description
+"Which one is he?" | "He may or may not be here"
+The officer knows the answer | The officer does not know
+Confidence is recorded in court | Confidence is recorded immediately
+@end
+
+## How sure are you?
+For years, students were taught that a confident witness was no more accurate than a hesitant one. The picture is now more interesting. John Wixted and Gary Wells reviewed the evidence in 2017 and concluded that confidence can be highly informative, but only under good conditions: a fair line-up, a first test, and a statement of confidence made at once [3].
+What spoils it is time and encouragement. A witness who says "I think so, maybe" in October, and who is told that she has chosen the suspect, may be "absolutely certain" by the trial in March. The memory has not improved. Only the confidence has. The March answer is what the jury hears.
+@key
+Write down how sure the witness is the first time. Later certainty may have come from somewhere else.
+@end
+@case The wrong photograph
+A young constable, eager to help, shows the wardrobe assistant a photograph of Gil Abbott. "Was it him in the coat?" She hesitates. "It could be," she says.
+Rowe is unusually quiet when she hears about it. A single photograph is not a test, because there is no way to be wrong. Worse, the assistant has now seen Gil's face in connection with the coat. If she recognises him next week, nobody will be able to say where the memory comes from. Rowe records exactly what was asked and exactly what was answered, including the hesitation.
+@end
+
+@words
+line-up | n. | a row of people from which a witness tries to identify someone | 列隊指認 | a fair line-up
+conviction | n. | an official decision that someone is guilty | 有罪判決 | a wrongful conviction
+offender | n. | a person who has committed a crime | 犯罪者 | identify the offender
+hesitate | v. | to pause before doing or saying something | 猶豫 | hesitate before answering
+jury | n. | a group of people who decide whether someone is guilty | 陪審團 | convince the jury
+procedure | n. | the official or usual way of doing something | 程序 | follow a procedure
+@end
+@quiz
+? What is a "filler"?
+- A second suspect
++ A person known to be innocent who stands in the line-up
+- A police officer
+- A missing witness
+= filler 是已知無辜的陪襯者，用來測試證人是否真的記得。
+? Why should the officer not know who the suspect is?
+- To save time
+- To keep the witness calm
++ To prevent unintended hints
+- To make the line-up longer
+= 知道答案的人可能無意間用表情或語氣引導證人。
+? According to Wixted and Wells, when is confidence informative?
+- Always
+- Never
+- Only in court
++ When it is recorded at once, in a fair first test
+= 關鍵是公平的程序、第一次指認，並立刻記下信心程度。
+? What is wrong with showing one photograph?
++ The witness has no opportunity to reveal that she is guessing.
+- Photographs are illegal.
+- The photograph is too small.
+- It takes too long.
+= 只有一張照片，猜的也不會被發現，還會污染之後的記憶。
+@end
+@write Write clear and neutral instructions for a witness who is about to look at a line-up.
+You are going to see six people. The person you saw may or may not be among them, so please do not feel that you must choose somebody. Take as long as you need. If you recognise someone, tell me where you have seen him or her before, and how sure you are in your own words. I do not know which of these people is connected with the case.
+@end
+
+# Questions That Leave Fingerprints
+> Identify leading questions and rewrite them.
+> Explain how later information enters a memory.
+> Describe the main ideas of the cognitive interview.
+
+## A verb is enough
+In 1974 Elizabeth Loftus and John Palmer showed people films of traffic accidents and then asked how fast the cars had been going. When the question used the verb "smashed", the average estimate was 40.8 miles per hour. When it used "contacted", it was 31.8 [4]. The film was the same. A single word in the question had entered the answer.
+A question, in other words, is not a neutral container. It carries information, and a witness who wants to be helpful may pick that information up without noticing.
+
+## Leading questions
+A leading question contains the answer that the speaker expects. "He was carrying something, wasn't he?" does so openly. "What colour was his bag?" does so more quietly, because it takes for granted that there was a bag. The second kind is more dangerous, since neither person may realise what has happened.
+@table Repairing a question
+Leading | What it smuggles in | More open
+What colour was his bag? | That there was a bag | Was he carrying anything?
+When did they start arguing? | That there was an argument | What happened between them?
+How nervous was she? | That she was nervous | How did she seem to you?
+@end
+
+## Interviewing for memory
+In the 1980s psychologists developed an approach called the cognitive interview. It rests on simple ideas about memory. Witnesses are asked to picture the scene again, including sounds, smells and their own feelings. They are told to report everything, even details that seem trivial. They may be asked to describe the events in a different order, and above all they are not interrupted.
+@fig cognitive | Four ideas from the cognitive interview. Silence is part of the technique.
+Amina Memon, Christian Meissner and Joanne Fraser reviewed twenty-five years of research on the method. They found a large increase in the number of correct details, together with a small increase in errors [5]. That is an honest bargain. More memory brings slightly more noise, so the additional details still have to be checked.
+
+## What the assistant remembers
+Rowe returns to the wardrobe assistant. She does not mention Gil, the coat or the watch. She asks her to stand where she stood on Thursday, close her eyes, and describe the room.
+For almost a minute the assistant says nothing. Rowe waits, which is the hardest part of the technique. "I could smell oranges," the assistant says at last. "Somebody had been peeling an orange. And the coat was too long. It touched the floor. I thought, 'He'll trip over that.'" Neither detail appears in her first statement, because nobody had asked for anything except a face.
+@key
+Ask, then wait. Most interviewers interrupt just before the useful part.
+@end
+@case Reading the recording
+Rowe always records her interviews, and afterwards she reads the transcript with a red pen. She marks every fact that appeared first in one of her own questions and not in the witness's answers.
+In the first interviews of the night there are nine red marks. In this one there are none. "It isn't that she remembered more because I'm clever," Rowe tells the constable. "She remembered more because I kept quiet."
+@end
+
+@words
+neutral | adj. | not supporting any side or suggesting any answer | 中立的 | a neutral question
+smuggle | v. | to bring something in secretly | 夾帶、走私 | smuggle something in
+trivial | adj. | not important or serious | 瑣碎的 | a trivial detail
+interrupt | v. | to stop someone while they are speaking | 打斷 | interrupt a witness
+bargain | n. | an exchange in which each side gives something | 交換、協議 | an honest bargain
+transcript | n. | a written copy of spoken words | 逐字稿 | read the transcript
+@end
+@quiz
+? Which question is the most open?
+- What did the tall man say?
+- Why was she angry?
++ What happened after the lights went out?
+- How big was the knife?
+= 其他三句都偷偷帶進了資訊：高個子男人、生氣、刀。
+? What did the review of the cognitive interview find?
+- Fewer details and no errors
++ Many more correct details and slightly more errors
+- No difference
+- Only errors increased
+= 正確細節大幅增加，錯誤也略增，所以仍要查證。
+? Why does Rowe mark her own questions in red?
+- To correct the grammar
+- To make them shorter
++ To see which facts came from her and not from the witness
+- To send them to the newspaper
+= 找出哪些資訊其實是提問者先說出來的。
+? Which new detail suggests that the coat did not belong to its wearer?
+- The smell of oranges
+- The time
+- Its colour
++ It was too long and touched the floor.
+= 外套拖地代表穿的人比戲服預設的身材矮。
+@end
+@write Rewrite this question so that it is not leading, and explain the change: "How long did the man in the hat stand behind her?"
+A better version is: "Who else was near her, and what were they doing?" The original question takes for granted that there was a man, that he wore a hat and that he stood behind her. If the witness has not said these things herself, she may begin to include them in her memory. The new question leaves all three open.
+@end
+
+# The Myth of the Liar's Face
+> Evaluate common beliefs about signs of lying.
+> Interpret an accuracy of 54 per cent.
+> Calculate why weak detectors accuse innocent people.
+
+## Everyone knows a liar
+Ask people how to recognise a liar, and they will tell you that liars avoid your eyes, touch their nose and move about in their chair. The beliefs are popular, and detective fiction has been generous to them. An inspector narrows her eyes, sees a finger tremble, and knows.
+Charles Bond and Bella DePaulo collected the results of studies involving more than 24,000 judges, who tried to distinguish lies from truth without special equipment. On average they were right 54 per cent of the time [6]. Tossing a coin gives 50.
+
+## Where are the signs?
+Perhaps the judges were looking in the wrong place. In another large review, DePaulo and her colleagues examined 158 possible cues to deception. Many showed no clear connection with lying, or only a weak one [7]. Liars did tend to give fewer details, and to tell stories that made slightly less sense. But there was no equivalent of Pinocchio's nose.
+Nervousness is a particularly poor guide, because innocent people have excellent reasons to be nervous. They are being questioned by the police.
+@fig liegrid | Average results from Bond and DePaulo (2006). More than half of the lies were believed.
+
+## The arithmetic of suspicion
+The review contains another useful figure. People correctly identified 47 per cent of lies and 61 per cent of truths [6]. Suppose that Rowe uses this ability at an airport, where 10 travellers in every 1,000 are smuggling something.
+```python
+travellers, smugglers = 1000, 10
+honest = travellers - smugglers
+
+caught = smugglers * 0.47        # lies judged to be lies
+accused = honest * (1 - 0.61)    # truths judged to be lies
+
+print(f"Smugglers stopped: {caught:.0f}")
+print(f"Honest people stopped: {accused:.0f}")
+print(f"Chance that a stopped person is guilty: {caught / (caught + accused):.1%}")
+```
+```output
+Smugglers stopped: 5
+Honest people stopped: 386
+Chance that a stopped person is guilty: 1.2%
+```
+Nearly four hundred honest people are stopped in order to catch five smugglers. The problem is not only that the judgement is weak. It is also that guilty people are rare. Even a much better method would accuse many innocent travellers if it were applied to everyone.
+
+## What to do instead
+If faces are poor evidence, what remains? Content. A statement can be compared with door records, receipts and the statements of others. An experienced interviewer spends less time watching hands and more time collecting details that can be checked.
+@table From watching to checking
+Instead of thinking | Try asking
+"He looked away." | Can his account be verified?
+"She seems nervous." | Would anyone be calm in this chair?
+"I can always tell." | How often have I been told that I was wrong?
+@end
+@key
+You are probably not a good lie detector. Fortunately, a receipt is.
+@end
+@case The calm one and the nervous one
+Gil Abbott sweats, contradicts himself and drops his cup. Victor Hale, the director, leans back, looks Rowe in the eye and tells a smooth story about working on his notes in the café next door from nine until ten.
+"It's Abbott," whispers the constable. "Did you see his hands?" Rowe did. She also noticed that Gil's story could be checked in eleven places, and that Hale's could be checked in only one. She asks for the café's receipts.
+@end
+
+@words
+deception | n. | the act of making someone believe something untrue | 欺騙 | cues to deception
+cue | n. | a sign that gives information | 線索、提示 | a visual cue
+tremble | v. | to shake slightly | 顫抖 | tremble with fear
+verify | v. | to check that something is true | 查證 | verify an account
+account | n. | a description of what happened | 說法、敘述 | give an account of
+accuse | v. | to say that someone has done something wrong | 指控 | accuse someone of
+@end
+@quiz
+? What does an average accuracy of 54% suggest?
+- Most people are good at detecting lies.
++ People do only slightly better than chance.
+- Lies are always believed.
+- Liars are easy to recognise.
+= 丟銅板是 50%，54% 只好一點點。
+? Why is nervousness a poor sign of lying?
+- Liars never feel nervous.
+- It is impossible to see.
++ Honest people are also nervous when questioned.
+- It only happens at airports.
+= 無辜的人被警察問話也會緊張。
+? Why are so many honest travellers stopped in the example?
+- The program contains an error.
+- Honest people lie more often.
+- There are too many smugglers.
++ Honest people are far more numerous, so a small error rate affects many of them.
+= 誠實的人有 990 位，即使只誤判 39%，也有將近 390 人。
+? Why does Rowe ask for the receipts?
++ They can confirm or contradict Hale's account.
+- She is hungry.
+- Hale looks nervous.
+- Gil has asked her to.
+= 與其看表情，不如找可以查證的紀錄。
+@end
+@write A friend says, "I can always tell when somebody is lying." Reply politely, using at least one figure from the chapter.
+You may be better than average, but research suggests that most of us are not. When Bond and DePaulo combined many studies, people were right only 54 per cent of the time, which is close to guessing. I suspect that we remember the lies we discovered and never learn about the ones we believed. How would you find out about those?
+@end
+
+# Why Would Anyone Confess?
+> Explain why innocent people sometimes confess.
+> Identify conditions that increase the risk.
+> Evaluate a confession against independent evidence.
+
+## "I did it"
+On Saturday morning Gil Abbott walks into the police station and says that he stole the watch. The constable is delighted. The collector is delighted. The newspaper has already written the headline. Rowe alone looks worried.
+Most of us find a false confession almost impossible to imagine. Why would anyone admit to something that he had not done? Because we cannot answer the question, we conclude that it does not happen. DNA evidence has shown that it does [8].
+
+## The key that nobody pressed
+In 1996 Saul Kassin and Katherine Kiechel invited students to take part in what appeared to be a test of reaction time. They were warned not to press a certain key, because it would destroy the data. The computer then stopped working, and the students were accused of pressing the key. All of them were innocent, and all of them denied it at first. Even so, 69 per cent eventually signed a confession, and 28 per cent came to believe that they had really done it [9].
+The situation was far less serious than a crime, and the students did not face prison, so the figures cannot be transferred directly to a police station. What the experiment shows is that ordinary people can be led to confess, and in some cases to doubt their own memory.
+
+## What raises the risk
+A group of researchers led by Kassin later described the main risk factors. Some belong to the person: youth, mental illness, or a learning disability. Others belong to the situation: very long questioning, false claims about evidence, and hints that a confession will make things easier [8].
+@fig confess | How an innocent person can reach a confession. Each step seems reasonable at the time.
+There is also a sad irony. Innocent people may be less careful than guilty ones. They see no need for a lawyer, because they have nothing to hide. They believe that the truth will protect them.
+
+## Why it is so hard to undo
+Once a confession exists, everything else begins to bend around it. In experiments with people acting as jurors, a confession produced more guilty verdicts than an eyewitness or evidence about character [10]. Investigators stop looking. Weak evidence begins to appear strong.
+The remedy is to treat a confession as the start of an investigation and not as the end. Does it contain information that only the guilty person could know? Or does it contain only what the police, the newspaper and the neighbours already knew?
+@table Testing Gil's confession
+Question | What Gil says | What is true
+How did you open the box? | "I forced it." | It was opened with its key
+Where is the watch now? | "I threw it in the river." | Divers find nothing
+What was under the watch? | "Nothing." | A small card with a number
+@end
+@key
+A confession is a claim. Check it as you would check any other claim.
+@end
+@case A reason, but not a crime
+Rowe brings two cups of tea. "You haven't told me anything that wasn't in the paper," she says. "Who are you protecting?"
+Gil stares at the table. On Thursday he saw Mina, his closest friend, crying beside the stage at about half past nine. When he heard about the grey coat, he decided that she must have taken the watch to pay her rent. He had slept for three hours in two days. Confessing had seemed, he says, "like a way of making it stop".
+Mina had been crying because the leading actress had recovered, and the understudy would not be needed.
+@end
+
+@words
+confession | n. | a statement admitting that you did something wrong | 自白 | a false confession
+deny | v. | to say that something is not true | 否認 | deny an accusation
+vulnerable | adj. | easily hurt or influenced | 易受影響的、脆弱的 | a vulnerable suspect
+irony | n. | a situation that is the opposite of what you expect | 諷刺 | a sad irony
+juror | n. | a member of a jury | 陪審員 | convince the jurors
+investigation | n. | an official attempt to discover the facts | 調查 | open an investigation
+@end
+@quiz
+? What did the 1996 experiment demonstrate?
+- Most students are dishonest.
+- Computers cause stress.
++ Innocent people can be led to confess, and some may even believe it.
+- Confessions are always false.
+= 69% 簽了自白，28% 甚至相信自己真的按了鍵。
+? Why may innocent people be at particular risk?
++ They may think that they do not need a lawyer.
+- They are usually younger.
+- They enjoy attention.
+- They remember too much.
+= 覺得「我又沒做，不需要律師」，反而少了保護。
+? What makes a confession more believable?
+- It is long and emotional.
+- It was made at night.
+- The newspaper has printed it.
++ It contains correct details that were never made public.
+= 只有真正的犯人才知道、而且查證屬實的細節，才有分量。
+? Why did Gil confess?
+- He was offered money.
+- He had stolen the watch.
++ He was exhausted and thought that he was protecting a friend.
+- He wanted to be famous.
+= 他睡眠不足，又誤以為朋友偷了錶。
+@end
+@write Someone says, "I would never confess to something I hadn't done." Write a thoughtful answer.
+I would like to believe that about myself too. But most of us imagine the situation when we are rested and safe. After many hours without sleep, when someone insists that there is proof, the promise of going home may seem more real than a trial in the distant future. Knowing that it happens to ordinary people is a good reason to record interviews from beginning to end.
+@end
+
+# The Glow of the Expert
+> Evaluate the evidence for criminal profiling.
+> Recognise statements that fit almost anyone.
+> Ask useful questions of an expert.
+
+## A visitor from the city
+The collector, impatient, hires a consultant. Dr Alaric Penhallow wears a beautiful scarf and has written two books. He walks around the stage for twenty minutes, touches the velvet, and closes his eyes.
+"You are looking for somebody intelligent," he announces, "but frustrated. Someone who feels that his or her talent has not been fully recognised. This person can be charming, yet is privately insecure." The company is deeply impressed. Rowe looks around the theatre. He has just described everyone in it.
+
+## Statements that fit everybody
+Descriptions of this kind work because we do the work ourselves. We remember an example that fits and forget the ones that do not. Horoscopes depend on the same habit. "You are sometimes outgoing, but at other times you need to be alone" feels personal, and applies to nearly all of us.
+There is a simple test. Ask whether the statement could exclude anyone. "The person who did this is left-handed" could be wrong, and is therefore useful. "The person who did this has complicated feelings about authority" could not be wrong, and is therefore decoration.
+@fig exclude | A useful statement rules people out. A vague one leaves everybody in.
+
+## Does profiling work?
+Criminal profiling tries to describe an unknown offender on the basis of the crime. It is wonderfully dramatic, which is one reason why television loves it. In 2008 Brent Snook and his colleagues examined why people believe in it. They argued that the belief had grown without strong scientific support, helped by striking stories, by repetition, and by our respect for experts. Correct predictions were remembered, and incorrect ones were quietly forgotten [11].
+This does not mean that psychologists have nothing to offer the police. Much of this book describes research that has improved interviews and line-ups. The difference is that those methods have been tested by comparing them with alternatives.
+@table Questions for any expert
+Question | A reassuring answer | A worrying answer
+How do you know? | "Here is the study." | "Experience."
+How often are you wrong? | "About one time in ten." | "I don't keep a record."
+What would change your mind? | A clear example | A smile
+@end
+
+## Rowe asks
+"Thank you," says Rowe. "Is there anyone here whom your description would exclude?" Penhallow explains that the human mind is not a filing cabinet. "And how many of your previous descriptions were compared with the result?" He believes that numbers can be misleading.
+Rowe writes all of this down with great courtesy. An expert who cannot say when he would be wrong has not told you that he is right.
+@key
+If a description cannot leave anyone out, it cannot lead you to anyone.
+@end
+@case What the scarf concealed
+There is one useful minute in the visit. As he leaves, Penhallow complains about the smell of oranges in the director's office. "It's all over his desk," he says. "Most unprofessional."
+Rowe stops writing. The wardrobe assistant had smelled oranges beside the grey coat. She thanks the doctor, this time sincerely. A witness who does not know that he is a witness is sometimes the best kind.
+@end
+
+@words
+consultant | n. | an expert who is paid to give advice | 顧問 | hire a consultant
+frustrated | adj. | annoyed because you cannot achieve something | 受挫的 | feel frustrated
+vague | adj. | not clear or exact | 含糊的 | a vague description
+exclude | v. | to show that someone or something is not possible | 排除 | exclude a suspect
+striking | adj. | unusual and easily noticed | 醒目的、令人印象深刻的 | a striking example
+courtesy | n. | polite behaviour | 禮貌 | with great courtesy
+@end
+@quiz
+? Why does Penhallow's description impress the company?
+- It names the thief.
++ It is general enough for people to find their own examples.
+- It is based on DNA.
+- It is very short.
+= 含糊的描述讓大家自動對號入座。
+? Which statement is the most useful to an investigator?
+- The thief has a complicated past.
+- The thief can be friendly or cold.
+- The thief wanted something.
++ The thief is less than 170 centimetres tall.
+= 只有它可以把人排除，也可能被證明是錯的。
+? What did Snook and his colleagues argue?
+- Profiling is usually accurate.
+- Television invented psychology.
++ Belief in profiling had grown without strong scientific support.
+- Police should never speak to psychologists.
+= 他們認為這種信念主要靠故事、重複和對專家的敬意。
+? Which clue did Penhallow provide by accident?
++ The smell of oranges in the director's office
+- The colour of the coat
+- The name of the collector
+- The number on the card
+= 證人在灰外套旁聞過橘子味，導演的桌上也有。
+@end
+@write Write one vague statement about a thief and one that could be shown to be wrong. Explain the difference.
+Vague: "This person sometimes feels misunderstood." Testable: "This person was in the building after nine o'clock." Nobody can be ruled out by the first statement, because everyone feels misunderstood at times. The second excludes anyone who can prove that he or she had gone home, so it helps us even if it turns out to be false.
+@end
+
+# The Theory That Ate the Evidence
+> Define confirmation bias and give an example.
+> Explain why the same fact can support different theories.
+> Use a method for testing a favourite explanation.
+
+## Falling in love with an answer
+Rowe now has a suspect, and she knows that this is a dangerous moment. In a well-known review, Raymond Nickerson described confirmation bias as the tendency to seek or interpret evidence in ways that favour what we already believe [12]. It affects doctors, judges, scientists and detectives. It affects intelligent people as well as foolish ones, and perhaps the intelligent are better at defending their mistakes.
+Notice that the tendency has two parts. We look in places where we expect to find support, and when we find something ambiguous, we read it as support.
+
+## One fact, two stories
+Consider the café receipt. It shows that Victor Hale paid for a coffee at 9:04. If you believe him, it confirms that he was in the café. If you do not, it shows that he was careful to obtain proof, and that he paid long before ten. The paper is the same.
+@table The same fact in two theories
+Fact | If Hale is innocent | If Hale is guilty
+Receipt at 9:04 | He was in the café | He made sure to have a receipt
+Oranges on his desk | Many people eat oranges | He was beside the coat
+He was calm | He had nothing to hide | He had prepared
+@end
+A fact that fits both theories equally well does not help us to choose between them, however suspicious it feels. This is one of the most useful ideas in the book, and among the least natural.
+
+## Looking for the difference
+What Rowe needs is evidence that one theory predicts and the other does not. If Hale stayed in the café until ten, the waiter may remember clearing his table then. If he returned to the theatre, the stage door should have recorded his code.
+@fig discriminate | Evidence helps only when the two theories predict different things.
+She also uses a second habit: she gives the opposite theory to somebody else. The constable's task for the afternoon is to prove that Hale is innocent. He is told that he will be praised for succeeding. This is not a game. A person who is trying to defend a theory will find things that its enemy would never look for.
+
+## When the expert knows too much
+The same danger exists in the laboratory. When fingerprint experts were shown prints that they had once judged to be a match, but were told a story that suggested otherwise, most of them changed their decision [13]. The study was very small, but it is a useful warning. Rowe therefore sends the box to be examined without mentioning any name.
+@key
+Do not ask, "Does this fit my theory?" Ask, "Would I expect this if my theory were false?"
+@end
+@case The constable's afternoon
+At five o'clock the constable returns, embarrassed. "I tried," he says. "I really did. The waiter cleared the table at twenty past nine, and the cup was still full." He turns a page. "And the stage door opened at 9:22 with the code that belongs to Dr Penhallow's client. The collector."
+Rowe had been ready for Hale's code. She had not expected this one. She sits down, and turns to a clean page.
+@end
+
+@words
+tendency | n. | a habit of behaving in a certain way | 傾向 | a tendency to
+interpret | v. | to decide what something means | 解讀 | interpret evidence
+ambiguous | adj. | having more than one possible meaning | 模稜兩可的 | an ambiguous fact
+predict | v. | to say what will happen or be found | 預測 | predict a result
+opposite | adj. | completely different | 相反的 | the opposite theory
+embarrassed | adj. | feeling uncomfortable in front of others | 尷尬的 | feel embarrassed
+@end
+@quiz
+? Which behaviour is an example of confirmation bias?
+- Changing your mind after new evidence
++ Searching only for facts that support your suspect's guilt
+- Asking a colleague to disagree
+- Recording an interview
+= 只找支持自己想法的證據，就是確認偏誤。
+? Why is the receipt not decisive?
+- It is torn.
+- It has no date.
++ Both theories can explain it.
+- The waiter wrote it.
+= 兩種說法都講得通的事實，無法幫我們選擇。
+? Why does Rowe ask the constable to prove that Hale is innocent?
+- She wants to punish him.
+- She believes Hale.
+- There is no other work.
++ Someone defending the opposite theory will notice different things.
+= 換一個立場去找，會看到原本忽略的東西。
+? What was surprising about the stage door record?
+- It was empty.
+- It showed Hale's code.
++ It showed the collector's code.
+- It showed that nobody entered.
+= Rowe 準備好看到 Hale 的代碼，結果卻是收藏家的。
+@end
+@write Choose something you believe about a person or a place. Describe one fact that would make you doubt it.
+I believe that the restaurant near my office is always slow. If I am honest, I go there only at the busiest time of day. If a friend timed ten visits at different hours and most of them took less than fifteen minutes, I would have to change my mind. My belief may be about lunchtime and not about the restaurant.
+@end
+
+# The Quiet Interview
+> Explain why evidence should be revealed strategically.
+> Compare an accusation with an open account.
+> Connect all the evidence and explain the solution.
+
+## Put your cards away
+In films the detective throws a photograph onto the table and shouts. It is excellent theatre and poor technique. Once a guilty person has seen the evidence, he knows exactly what his story must explain.
+Maria Hartwig and her colleagues tested a different method with 82 police trainees. Some were trained to hold back what they knew, to ask for a free account, and to ask questions around the evidence before revealing it. Trained interviewers judged correctly in 85.4 per cent of cases, compared with 56.1 per cent for those without the training [14]. They had not become better at reading faces. They had made the statement do the work.
+@fig evidence | Ask first, reveal later. The contradiction must come from the speaker's own account.
+
+## Why it works
+A liar who does not know what you know has to guess. He may avoid a subject, or deny something that you can prove. An honest person generally mentions the same facts without being asked, because he sees no danger in them.
+The method is also fairer to the innocent. Someone who is told, "We know you were there," may become frightened and silent. Someone who is asked, "Tell me about your evening," has an opportunity to explain.
+@table Two ways to begin
+Showing first | Asking first
+"Your code opened the door at 9:22." | "Tell me about Thursday evening."
+The suspect builds a story around it | The suspect must choose what to mention
+Fear and honesty look the same | The account can be compared with the record
+@end
+
+## The collector's evening
+Rowe invites the collector, Edgar Lisle, to help her with "a few details". He is pleased to be consulted. He spent Thursday evening at home, he says. He has not visited the theatre since Monday. No, nobody else knows his door code. He is quite sure about that. He would remember.
+Rowe thanks him and writes it all down. Only then does she place the door record in front of him, and beside it the insurance contract that he signed three weeks ago. The watch is insured for five times its value.
+
+## Everything in its place
+Lisle needed money, and he needed a public place in which a famous object could vanish. He also needed a guide. Victor Hale was to be paid for telling him when the stage would be busiest, and for being visibly somewhere else. Hale went to the café, bought a coffee that he did not drink, and returned at twenty past nine by the front of the house. He peeled an orange, as he does when he is nervous, beside the rail of coats.
+Lisle came in by the stage door at 9:22. He put on a coat that was made for a taller man, opened the box with his own key, and walked away across the stage. Twelve people were working hard, and not one of them noticed.
+@table What each chapter contributed
+Idea | How it helped
+Attention | Nobody noticed, and nobody was lying
+First confidence | "It could be" was not an identification of Gil
+Open questions | The oranges and the long coat
+Checking, not watching | The receipt instead of the calm face
+Testing the confession | The key and the card
+Trying the other theory | The door record
+@end
+@key
+The best question is often the one that lets the other person decide what to leave out.
+@end
+@case Curtain
+Two weeks later the play opens. The leading actress has lost her voice, and Mina Sato goes on in her place. The watch in the velvet box is made of plastic.
+In the interval, the constable asks Rowe what she thinks of the inspector in the play, who has just identified a murderer by the way he holds a teacup. "He's marvellous," says Rowe. "I wouldn't let him near a real case." She looks along the row. In the seat beside her, somebody has begun to peel an orange. It takes her several seconds to stop looking at his hands.
+@end
+
+@words
+reveal | v. | to show something that was hidden | 揭露 | reveal the evidence
+strategic | adj. | planned in order to achieve something | 策略性的 | a strategic question
+contradiction | n. | a difference between two statements that cannot both be true | 矛盾 | a contradiction between
+insure | v. | to buy protection against loss or damage | 投保 | insure something for
+vanish | v. | to disappear suddenly | 消失 | vanish without a trace
+interval | n. | a short break in the middle of a play | 中場休息 | during the interval
+@end
+@quiz
+? What did the trained interviewers in the study do?
+- They watched the suspects' hands.
+- They shouted.
++ They asked for an account before revealing evidence.
+- They showed all the evidence at once.
+= 先聽對方說，再拿出證據，矛盾就會自己出現。
+? Why does revealing evidence late help?
+- It saves paper.
++ A liar does not know which facts must be explained.
+- Honest people become silent.
+- It is more dramatic.
+= 不知道警方掌握什麼，說謊的人就可能否認能被證明的事。
+? What was Hale's part in the plan?
+- He opened the box.
+- He wore the grey coat.
+- He wrote the insurance contract.
++ He told Lisle when the stage was busiest and arranged to be seen elsewhere.
+= 他提供時機，並製造自己不在場的樣子。
+? Which clue suggested that the person in the coat was not very tall?
++ The coat touched the floor.
+- The coffee was cold.
+- The code was used at 9:22.
+- The card had a number.
+= 戲服是為高個子做的，矮的人穿就會拖地。
+@end
+@write Write four opening questions for an interview with a witness to a small accident at school. Make sure that none of them is leading.
+Please tell me what you were doing just before it happened. What did you see and hear after that, in as much detail as you can? Who else was nearby, and where were they standing? Is there anything that I have not asked about and that you think I should know?
+@end
+
+@refs
+[1] Simons, D. J., & Chabris, C. F. (1999). Gorillas in our midst: Sustained inattentional blindness for dynamic events. Perception, 28(9), 1059–1074. | https://doi.org/10.1068/p281059
+[2] Wells, G. L., & Olson, E. A. (2003). Eyewitness testimony. Annual Review of Psychology, 54, 277–295. | https://doi.org/10.1146/annurev.psych.54.101601.145028
+[3] Wixted, J. T., & Wells, G. L. (2017). The relationship between eyewitness confidence and identification accuracy: A new synthesis. Psychological Science in the Public Interest, 18(1), 10–65. | https://doi.org/10.1177/1529100616686966
+[4] Loftus, E. F., & Palmer, J. C. (1974). Reconstruction of automobile destruction: An example of the interaction between language and memory. Journal of Verbal Learning and Verbal Behavior, 13(5), 585–589.
+[5] Memon, A., Meissner, C. A., & Fraser, J. (2010). The cognitive interview: A meta-analytic review and study space analysis of the past 25 years. Psychology, Public Policy, and Law, 16(4). | https://doi.org/10.1037/a0020518
+[6] Bond, C. F., & DePaulo, B. M. (2006). Accuracy of deception judgments. Personality and Social Psychology Review, 10(3), 214–234. | https://doi.org/10.1207/s15327957pspr1003_2
+[7] DePaulo, B. M., Lindsay, J. J., Malone, B. E., Muhlenbruck, L., Charlton, K., & Cooper, H. (2003). Cues to deception. Psychological Bulletin, 129(1), 74–118. | https://doi.org/10.1037/0033-2909.129.1.74
+[8] Kassin, S. M., Drizin, S. A., Grisso, T., Gudjonsson, G. H., Leo, R. A., & Redlich, A. D. (2010). Police-induced confessions: Risk factors and recommendations. Law and Human Behavior, 34(1), 3–38. | https://doi.org/10.1007/s10979-009-9188-6
+[9] Kassin, S. M., & Kiechel, K. L. (1996). The social psychology of false confessions: Compliance, internalization, and confabulation. Psychological Science, 7(3), 125–128.
+[10] Kassin, S. M., & Neumann, K. (1997). On the power of confession evidence: An experimental test of the fundamental difference hypothesis. Law and Human Behavior, 21(5), 469–484. | https://doi.org/10.1023/A:1024871622490
+[11] Snook, B., Cullen, R. M., Bennell, C., Taylor, P. J., & Gendreau, P. (2008). The criminal profiling illusion: What's behind the smoke and mirrors? Criminal Justice and Behavior, 35(10), 1257–1276. | https://doi.org/10.1177/0093854808321528
+[12] Nickerson, R. S. (1998). Confirmation bias: A ubiquitous phenomenon in many guises. Review of General Psychology, 2(2), 175–220. | https://pages.ucsd.edu/~cmckenzie/nickersonConfirmationBias.pdf
+[13] Dror, I. E., Charlton, D., & Péron, A. E. (2006). Contextual information renders experts vulnerable to making erroneous identifications. Forensic Science International, 156(1), 74–78. | https://doi.org/10.1016/j.forsciint.2005.10.017
+[14] Hartwig, M., Granhag, P. A., Strömwall, L. A., & Kronkvist, O. (2006). Strategic use of evidence during police interviews: When training to detect deception works. Law and Human Behavior, 30(5), 603–619. | https://doi.org/10.1007/s10979-006-9053-9
+@end
