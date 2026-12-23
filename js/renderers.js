@@ -213,6 +213,8 @@ function renderReadingWorkspace(store, lesson, uiState) {
   const wordCount = lesson.article.trim() ? lesson.article.trim().split(/\s+/).length : 0;
   const hasStrongLanguage = /\b(fuck|fucking|fucked|shit|bullshit|bastard)\b/i.test(lesson.article || '');
 
+  if (isPressReading(lesson)) return renderPressFeature(lesson, uiState, {split, wordCount, hasStrongLanguage}) + renderReadingAfter(lesson, uiState, rd, split) + '</div>';
+
   return `
     <div class="reading-container">
       <section class="card">
@@ -283,6 +285,14 @@ function renderReadingWorkspace(store, lesson, uiState) {
         ` : ''}
       </section>
 
+      ${renderReadingAfter(lesson, uiState, rd, split)}
+    </div>
+  `;
+}
+
+// Vocabulary, phrases, self-rating and notes: shared by every lesson reader.
+function renderReadingAfter(lesson, uiState, rd, split) {
+  return `
       <section class="card">
         <h2>本篇詞彙 · 混合學習</h2>
         <p class="small muted">新詞與已收錄詞在同一個流程回想；也可以直接點字查看解釋。</p>
@@ -324,8 +334,89 @@ function renderReadingWorkspace(store, lesson, uiState) {
           </div>
         </div>
       </section>
-    </div>
   `;
+}
+
+// Press lessons read as a magazine feature: cover, headline, story, then the study tools.
+function renderPressFeature(lesson, uiState, {split, wordCount, hasStrongLanguage}) {
+  const cover = getPressCover(lesson.episode), lab = isLabReading(lesson);
+  const paragraphs = lesson.article.split(/\n\s*\n/).map(p => p.trim());
+  const opening = paragraphs.findIndex(p => p.length > 140 && /^[A-Za-z]/.test(p) && !/^[A-Z][A-Z-]+ [A-Z]/.test(p));
+  const paragraphClass = (p, i) => i === opening ? ' pf-opening' : /^[A-Z][A-Z-]+ [A-Z]{2}/.test(p) ? ' pf-note' : '';
+  return `
+    <div class="reading-container press-feature">
+      <header class="pf-head">
+        <div class="pf-cover">
+          ${cover ? `<img src="${esc(cover.src)}" alt="" width="640" height="380" decoding="async" fetchpriority="high">` : ''}
+          <span class="pf-name">Island Review</span>
+        </div>
+        <p class="pf-kicker">${esc(cover?.label || lesson.series || 'PRESS')}</p>
+        <h1>${esc(lesson.title)}</h1>
+        ${cover ? `<p class="pf-deck">${esc(cover.teaser)}</p>` : ''}
+        <p class="pf-byline">${lab ? '<strong>自編仿外刊｜非真實新聞</strong> · ' : lesson.sourceName ? `<strong>教材改寫</strong>，資料來源 ${esc(lesson.sourceName)} · ` : ''}${wordCount} 字，約 ${Math.max(1, Math.round(wordCount / 200))} 分鐘</p>
+        ${hasStrongLanguage ? '<div class="callout"><strong>語言提示：</strong>本篇含劇集口語粗話（保留黑色幽默原劇語氣）。</div>' : ''}
+        <div class="pf-tools">
+          <button type="button" class="btn sm" data-act="speakArticle" data-lesson-id="${esc(lesson.id)}">▶ 朗讀全文</button>
+          <button type="button" class="btn sm" data-act="stopSpeak">■ 停止</button>
+          <button type="button" class="btn sm ${uiState.highlight ? 'selected' : ''}" data-act="toggleHighlight">${uiState.highlight ? '單字標記：開' : '單字標記：關'}</button>
+          <details data-reader-panel="press-tools" ${uiState.readerPanels?.["press-tools"] ? 'open' : ''}><summary>更多工具</summary><div class="row">
+            <select id="accentSelect" class="field" aria-label="真人發音口音" style="padding:5px 9px;font-size:12.5px">
+            ${[['en-GB','英式 (UK)'],['en-US','美式 (US)'],['compare','英美比較'],['mixed','多口音']].map(([v,t])=>`<option value="${v}" ${getAccent()===v?'selected':''}>${t}</option>`).join('')}
+          </select>
+            <button type="button" class="btn sm ${uiState.showSummary ? 'selected' : ''}" data-act="toggleSummary">${uiState.showSummary ? '隱藏中文摘要' : '顯示中文摘要'}</button>
+            <button type="button" class="btn sm" data-act="openGlobalDictionary">查字典</button>
+            <button type="button" class="btn sm" data-act="openPronunciation" data-lesson-id="${esc(lesson.id)}">跟讀錄音</button>
+            <button type="button" class="btn sm" data-open-studio="${esc(lesson.id)}">沉浸閱讀工作室 →</button>
+          </div></details>
+        </div>
+        ${uiState.showSummary && lesson.summary?.length ? `
+          <div class="callout mt-sm">
+            <strong>中文劇情／重點摘要</strong>
+            <ul style="margin:6px 0 0;padding-left:18px">
+              ${lesson.summary.map(s => `<li>${esc(s)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+        <div class="reading-progress" aria-hidden="true"><span id="readProgressBar" style="width:0%"></span></div>
+      </header>
+
+      <section class="reader-page" data-paper="auto">
+        <article class="article-body novel-body lesson-reader-text">
+          ${paragraphs.map((p, i) => p === '---' ? '<hr>' : `<div class="reading-paragraph${paragraphClass(p, i)}"><p>${highlightArticleParagraph(lesson, p, uiState.highlight)}</p></div>`).join('')}
+        </article>
+        <div class="eyebrow mt-md">END OF ${esc(lesson.episode || lesson.id)}</div>
+        ${lesson.quiz?.length ? `
+          <div class="callout info mt-md">
+            <strong>讀完了嗎？馬上驗收理解程度</strong>
+            <p class="small muted mt-sm mb-0">做完本篇 ${lesson.quiz.length} 題理解與詞彙檢核，確認剛才真的看懂而不是只看過。</p>
+            <div class="row mt-sm">
+              <button type="button" class="btn primary sm" data-start-lesson-quiz="${esc(lesson.id)}">開始本篇理解測驗（${lesson.quiz.length} 題）→</button>
+              <button type="button" class="btn sm" data-reading-deck>複習本篇詞卡 →</button>
+            </div>
+          </div>
+        ` : ''}
+      </section>
+
+      <section class="card">
+        <h2>關於這篇</h2>
+        ${lab ? '<p class="mt-sm"><strong>自編仿外刊｜非真實新聞</strong> · 人物、案例及事件為學習用虛構內容。</p>' : ''}
+        ${lesson.sourceUrl && /^https?:\/\//i.test(lesson.sourceUrl) ? `
+          <div class="callout info">
+            <strong>${isLabReading(lesson) ? '延伸閱讀（非本文原文）：' : '原文來源（教材為改寫）：'}</strong>${esc(lesson.sourceName || '參考資料')} ${lesson.publishedAt ? `(${esc(lesson.publishedAt)})` : ''} ·
+            <a href="${esc(lesson.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(lesson.sourceUrl)} ↗</a>
+          </div>
+        ` : ''}
+        <div class="mt-sm">${renderStudyTags(lesson)}</div>
+        <p class="small muted mt-sm">學習方向標籤代表適合練習的英文能力；非官方試題或難度認證。</p>
+        <div class="row small muted">
+          <span class="tag ok">${split.fresh.length} 個新增詞彙</span>
+          <span class="tag neutral">${split.review.length} 個舊詞複習</span>
+          <span class="tag neutral">${lesson.phrases.length} 個片語</span>
+          <span>約 ${wordCount} 字</span>
+        </div>
+        <p class="small muted mb-0">${esc(lesson.series || 'PRESS')} · ${esc(lesson.episode || lesson.id)}。閱讀建議：先流暢讀完語境，遇到卡住的標記詞再點擊查看英英解釋、繁中、搭配詞與發音。</p>
+      </section>
+`;
 }
 
 export function renderCinema(store, uiState, view='cinema') {
@@ -404,7 +495,7 @@ export function renderPress(store, uiState) {
     `;
   }
   const selected = pressLessons.find(l=>l.id===uiState.readingId);
-  if(selected){const i=pressLessons.indexOf(selected);return '<div class="row reading-nav"><button class="btn" data-reading-list="press">← 返回目錄</button>'+[pressLessons[i-1],pressLessons[i+1]].map((l,j)=>l?'<button class="btn" data-open-lesson="'+esc(l.id)+'" data-target-view="press">'+(j?'下一篇 →':'← 上一篇')+'</button>':'').join('')+'<span class="small muted">'+(i+1)+' / '+pressLessons.length+'</span></div>'+renderReadingWorkspace(store,selected,uiState);}
+  if(selected){const i=pressLessons.indexOf(selected);return '<div class="row reading-nav press-nav"><button class="btn" data-reading-list="press">← 返回目錄</button>'+[pressLessons[i-1],pressLessons[i+1]].map((l,j)=>l?'<button class="btn" data-open-lesson="'+esc(l.id)+'" data-target-view="press">'+(j?'下一篇 →':'← 上一篇')+'</button>':'').join('')+'<span class="small muted">'+(i+1)+' / '+pressLessons.length+'</span></div>'+renderReadingWorkspace(store,selected,uiState);}
   const query=String(uiState.readingSearch||'').trim().toLowerCase();
   const active={id:''};
   const matches=pressLessons.filter(l=>[l.title,l.series,l.episode,...(l.topics||[])].join(' ').toLowerCase().includes(query));
