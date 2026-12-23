@@ -1,5 +1,5 @@
 // The page for ECU's own stations and television, used by the island's Radio & TV and by the small player on every page.
-import {PROGRAMMES,SHOWS,PARTS,runOf,onNow,lineAt,levelOf,artOf,videoOf,programme} from './ecu-radio.js';
+import {PROGRAMMES,SHOWS,VIEWS,PARTS,runOf,onNow,lineAt,levelOf,artOf,videoOf,programme} from './ecu-radio.js';
 import {keepMediaWord,hasMediaWord} from './media-words.js';
 const make=doc=>(tag,cls='',text='')=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const write=(n,t)=>{if(n.textContent!==t)n.textContent=t;};
@@ -46,13 +46,16 @@ export function mountStations(root,{player,hour=new Date().getHours(),before=()=
 }
 export function mountShows(root,watch){
  const el=make(root.ownerDocument),grid=el('div','er-grid');
- for(const s of SHOWS){const img=el('img'),text=el('span','er-name');img.src=artOf(s);img.alt='';img.loading='lazy';text.append(el('b','',s.title),el('span','',s.channel+'．'+s.seconds+' 秒短片'),el('small','',s.zh));if(s.date)text.append(tag(el,s));const c=press(el,'er-card wide',()=>watch(s),img,text);c.dataset.show=s.id;grid.append(c);}
- root.append(grid,el('p','er-from','ECU 電視：AI 製作的短片，畫面是慢慢移動的海報，配上電臺主持人的聲音。'));
+ const card=s=>{const img=el('img'),text=el('span','er-name');img.src=artOf(s);img.alt='';img.loading='lazy';text.append(el('b','',s.title),el('span','',s.loop?'安靜的畫面．循環播放':s.channel+'．'+s.seconds+' 秒短片'),el('small','',s.zh));if(s.date)text.append(tag(el,s));const c=press(el,'er-card wide',()=>watch(s),img,text);c.dataset.show=s.id;return c;};
+ const quiet=el('div','er-grid');grid.append(...SHOWS.map(card));quiet.append(...VIEWS.map(card));
+ root.append(grid,el('strong','','Quiet views 安靜的畫面'),quiet,el('p','er-from','ECU 電視：AI 製作的短片，短片是慢慢移動的海報，配上電臺主持人的聲音；安靜的畫面是短短一段一直循環，不是電影。'));
 }
 /* One of ECU's own videos, with the words under the picture. */
 export function makeShow(doc,s){
  const el=make(doc),box=el('div','er-show'),v=el('video');v.src=videoOf(s);v.poster=artOf(s);v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('playsinline','');v.setAttribute('aria-label',s.title);
+ if(s.loop){v.loop=v.muted=true;v.volume=.6;}
  const note=el('p','er-note');note.setAttribute('role','status');v.addEventListener('error',()=>write(note,'影片讀不到。檢查網路後關掉再開一次。'));v.addEventListener('playing',()=>write(note,''));box.append(v,note);
+ if(s.loop)box.append(el('p','','先靜音播放，可以邊看邊聽電臺。想聽雨聲、火聲或火車聲，按影片上的喇叭。'));
  if(s.part){const p=PARTS[s.part],line=el('p','er-now'),more=el('details'),sum=el('summary','','逐字稿、中文和單字'),lines=el('div','er-lines');
   p.lines.forEach(([a,t])=>lines.append(press(el,'er-line',()=>{v.currentTime=a;void v.play().catch(()=>{});},t)));more.append(sum,lines,words(el,s.part,'ECU 電視：'+s.title));
   const say=()=>{const n=lineAt(p,v.currentTime);write(line,n<0?'':p.lines[n][1]);[...lines.children].forEach((b,i)=>b.classList.toggle('on',i===n));};v.addEventListener('timeupdate',say);v.addEventListener('seeked',say);say();box.append(line,more);}

@@ -53,6 +53,14 @@ export const SHOWS=[
  {id:'tv-music',channel:'ECU Music TV',seconds:28,title:'Album of the Week',zh:'本週專輯（專輯是虛構的）',file:'ecu-music-tv-album-of-the-week',art:'ecu-music-tv-poster',part:'windsor-album-of-the-week'},
  {id:'tv-ident',channel:'ECU Music TV',seconds:6,title:'ECU Radio One ident',zh:'電臺片頭，6 秒',file:'ecu-radio-one-6s-ident',art:'ecu-radio-one-logo'}
 ];
+/* Quiet views: nine seconds that go round and round, for company while she reads. They start silent, so the radio can play over them. The maker's mark in the corner stays. */
+export const VIEWS=[
+ {id:'view-fire-chair-right',title:'Fireside, snow outside',zh:'壁爐與雪夜'},
+ {id:'view-fire-chair-left',title:'A book by the fire',zh:'壁爐與書房'},
+ {id:'view-rain-red-bus',title:'Rain and a red bus',zh:'咖啡廳雨窗，紅色巴士'},
+ {id:'view-rain-black-car',title:'Rain on the window',zh:'雨窗，黑色老車'},
+ {id:'view-train',title:'Countryside by train',zh:'火車窗外的英國鄉村'}
+].map(v=>({...v,file:v.id,art:v.id,loop:true}));
 const HERE=new URL('../assets/radio/',import.meta.url).href,SITE=new URL('../',import.meta.url).href;
 export const artOf=x=>HERE+x.art+'.webp',videoOf=s=>HERE+s.file+'.mp4';
 /* What the player plays, in order. A song that has left the library is passed over. */

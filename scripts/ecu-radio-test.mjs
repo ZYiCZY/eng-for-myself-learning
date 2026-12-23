@@ -1,10 +1,10 @@
 // ECU's own radio and television: every file is there and as long as it says, every line falls in order, and what is invented says so.
 import assert from 'node:assert/strict';import {readFileSync,readdirSync,statSync} from 'node:fs';import {execFileSync} from 'node:child_process';
-import {PARTS,PROGRAMMES,SHOWS,artOf,videoOf,runOf,onNow,lineAt} from '../js/ecu-radio.js';import {ORIGINALS} from '../js/ecu-originals.js';
+import {PARTS,PROGRAMMES,SHOWS,VIEWS,artOf,videoOf,runOf,onNow,lineAt} from '../js/ecu-radio.js';import {MUSIC_TRACKS} from '../js/music-tracks.js';
 const root=new URL('../',import.meta.url),used=new Set(),file=u=>{const p=decodeURIComponent(new URL(u,root).pathname.split('/assets/radio/')[1].split('?')[0]);used.add(p);const s=statSync(new URL('assets/radio/'+p,root));assert(s.size>1000,p);return new URL('assets/radio/'+p,root).pathname;};
 let probe=true;try{execFileSync('ffprobe',['-version'],{stdio:'ignore'});}catch{probe=false;}
 const long=f=>+execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).toString();
-const talked=new Set(),songs=new Set(ORIGINALS.map(t=>t.id));
+const talked=new Set(),songs=new Set(MUSIC_TRACKS.map(t=>t.id));
 for(const p of PROGRAMMES){file(artOf(p));assert(p.station&&p.title&&p.zh,p.id);const run=runOf(p);assert(run.some(x=>x.part),p.id+' has someone speaking');
  for(const x of p.parts){if(x.talk){assert(PARTS[x.talk],x.talk);talked.add(x.talk);}}
  for(const x of run)if(x.part){const f=file(x.src||x.url);if(probe)assert(Math.abs(long(f)-x.part.seconds)<.6,x.id+' is as long as it says');}}
@@ -13,6 +13,7 @@ for(const [id,p] of Object.entries(PARTS)){assert(talked.has(id)||SHOWS.some(s=>
 const news=PROGRAMMES.find(p=>p.id.startsWith('news-'));assert.match(news.date,/^\d{4}-\d\d-\d\d$/);for(const x of news.parts)if(x.talk)assert(PARTS[x.talk].sources?.length,'real news names its sources');
 assert(PROGRAMMES.find(p=>p.id==='harbour-fm').parts.some(x=>x.talk&&PARTS[x.talk].fiction),'made-up news says so');
 for(const s of SHOWS){file(artOf(s));file(videoOf(s));if(s.part)assert(PARTS[s.part],s.part);if(probe)assert(Math.abs(long(file(videoOf(s)))-s.seconds)<=1,s.id+' is as long as it says');if(/news/.test(s.id))assert(s.date);}
+for(const v of VIEWS){file(artOf(v));file(videoOf(v));}
 for(let h=0;h<24;h++)assert(onNow(h),h+' o’clock');
 for(const f of readdirSync(new URL('assets/radio/',root),{recursive:true,withFileTypes:true}))if(f.isFile())assert([...used].some(u=>u.endsWith(f.name)),f.name+' is used');
 const missing=PROGRAMMES.flatMap(p=>p.parts.filter(x=>x.song&&!songs.has(x.song)).map(x=>p.id+': '+x.song));assert.deepEqual(missing,[],'every song is on the record shelf');
