@@ -10,7 +10,10 @@ on:
         default: '["life,trip","out,house","night,land","days","away","wide"]'
       playwright:
         description: Which Playwright (and so which WebKit) to walk with
-        default: '1.51.1'
+        default: '1.66.1'
+      trace:
+        description: Put 1 to report every drawing call (slower, and it can hide a crash that depends on timing)
+        default: ''
   pull_request:
     paths:
       - 'town/**'
@@ -36,14 +39,14 @@ jobs:
     env:
       ECU_ENGINE: ${{ matrix.engine }}
       TOWN_PART: ${{ matrix.part }}
-      TOWN_TRACE: ${{ (inputs.repeat || '1') != '1' && '1' || '' }}
+      TOWN_TRACE: ${{ inputs.trace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node scripts/town-data-test.mjs
-      - run: npm install --no-save --no-package-lock playwright@${{ inputs.playwright || '1.51.1' }}
+      - run: npm install --no-save --no-package-lock playwright@${{ inputs.playwright || '1.66.1' }}
       - name: Install the browser (a stalled download is started again)
         run: for n in 1 2 3; do timeout 150 npx playwright install --with-deps ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
       - name: Walk through the island

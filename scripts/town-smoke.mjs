@@ -2,8 +2,7 @@
 import {chromium,webkit} from 'playwright';
 const base=(process.env.SITE_URL||'http://127.0.0.1:8765/')+'town/index.html',engine=process.env.ECU_ENGINE||'chromium',shots=process.env.TOWN_SHOTS;
 let failed=0;const T0=(p,m)=>p.evaluate(m=>__town.setTime(m),m);
-/* WebKit for Linux paints through its own GPU threads (SkiaGPUWorker), which crash now and then on a machine that only pretends to have a GPU. Safari has no such threads: it paints with Core Graphics. So here WebKit paints with the processor. */
-const browser=await (engine==='webkit'?webkit.launch({env:{...process.env,WEBKIT_SKIA_ENABLE_CPU_RENDERING:'1',WEBKIT_SKIA_GPU_PAINTING_THREADS:'0'}}):chromium.launch());
+const browser=await (engine==='webkit'?webkit:chromium).launch();
 /* With TOWN_TRACE the page reports every canvas call before making it, so a hang shows which one never came back. */
 async function trace(p,ops){p.on('console',m=>{const t=m.text();if(t.startsWith('~')){ops.push(Date.now()%1e7+' '+t);if(ops.length>400)ops.splice(0,200);}});await p.addInitScript(()=>{const P=CanvasRenderingContext2D.prototype,say=a=>typeof a==='number'?Math.round(a*10)/10:a?.src?a.src.split('/').pop().slice(0,24)+(a.complete?'':'?'):a?.width?`canvas${a.width}x${a.height}`:String(a).slice(0,20);
  for(const k of ['drawImage','fill','stroke','fillText','strokeText','measureText','getImageData','putImageData','createPattern']){const f=P[k];P[k]=function(...a){console.debug('~'+k+' '+a.map(say).join(','));return f.apply(this,a);};}
