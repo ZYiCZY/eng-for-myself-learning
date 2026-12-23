@@ -3,6 +3,7 @@ import {text} from './kit.js';
 import {frame,CREW,size,img} from './sprites.js';
 import {rooms} from './house.js';
 import {outings} from './away.js';
+import {highstreet} from './highstreet.js';
 export const FILMS=[
  {id:'film1',title:'Who Ate the Last Scone?',zh:'誰吃掉了最後一顆司康？',shots:[['Midnight. One scone was left on the plate.','午夜。盤子裡只剩一顆司康。'],['Then the lights went out…','然後，燈熄了……'],['In the morning, only crumbs remained.','早上只剩下碎屑。'],['The detective noticed tiny footprints.','偵探注意到小小的腳印。'],['It was the owl all along!','原來一直都是貓頭鷹！'],['Case closed. “Next time,” she said, “just ask.”','結案。「下次，」她說，「直接開口就好。」']]},
  {id:'film2',title:'One Small Step',zh:'一小步',shots:[['She had always dreamed of the moon.','她一直夢想著登上月球。'],['Three. Two. One. Lift-off!','三、二、一，升空！'],['Up here, everything was silent.','在這裡，一切都好安靜。'],['One small step…','一小步……'],['…and one very long-distance call.','……還有一通非常遠的長途電話。'],['“Mum? You won’t believe where I am.”','「媽？妳一定不會相信我在哪裡。」']]}
@@ -18,41 +19,12 @@ export function places(G){
  const it=(id,l,t,r,b,name,o)=>({id,x:(l+r)/2,y:b,w:r-l,box:[l,t,r,b],name,...o});
  const out=(l,t,r,b,label='Go out')=>it('exit',l,t,r,b,'出門',{label,go:()=>G.leave()});
  const eatHere=['Sit down','坐下',i=>G.sit(i)];
- rooms(add,it,G,out,eatHere);outings(add,it,G,out,eatHere,behind,text);
- const stall=(id,l,r,who,shop,en,zh)=>it(id,l,170,r,525,zh,{who,sign:en,acts:[[`Order at ${en}`,zh+'點餐',()=>G.shop(shop)]]});
- add('food',{en:'Food Street',zh:'美食街',img:'food',start:[200,600],items:[
-  out(20,120,170,520),
-  stall('fish',185,415,'cook','fishshop','Fish & Chips','炸魚薯條攤'),stall('noodle',430,650,'ramen','noodleshop','Noodles','湯麵攤'),stall('crepe',665,885,'baker','crepeshop','Crêpes','可麗餅攤'),stall('bubble',895,1115,'bubbles','bubbleshop','Bubble Tea','珍奶攤'),
-  it('bench',1115,410,1280,535,'長椅',{seats:[seat(1226,556)],acts:[eatHere]}),
-  it('b1',330,560,560,668,'座位',{prop:1,seats:[seat(395,674),seat(495,674)],acts:[eatHere]}),
-  it('b2',730,560,960,668,'座位',{prop:1,seats:[seat(795,674),seat(895,674)],acts:[eatHere]})],
-  paint(g){const S=[['cook',290,372,520],['ramen',540,372,520],['baker',790,378,526],['bubbles',1050,372,520]];for(const [w,x,top,f] of S)behind(g,w,x,top,f,.44);for(const [s,x,y,c] of [['FISH & CHIPS',301,205,'#fff8e6'],['NOODLES',541,199,'#8a2f24'],['CRÊPES',778,198,'#a5426a'],['BUBBLE TEA',1007,205,'#2f6b4f']])text(g,s,x,y,25,c,'center',SERIF,800);}});
- add('cafe',{en:'The Copper Kettle',zh:'銅壺咖啡廳',img:'cafe',crop:110,start:[190,590],lo:520,items:[
-  out(0,60,150,430),
-  it('window',200,190,660,435,'窗邊座位',{seats:[seat(300,456),seat(430,456),seat(560,456)],acts:[eatHere]}),
-  it('bench',700,190,940,435,'座位',{seats:[seat(765,456),seat(870,456)],acts:[eatHere]}),
-  it('counter',955,60,1280,525,'櫃台',{acts:[['Order something','點餐',()=>G.shop('cafeshop')],['Start a shift','開始打工（賺錢）',()=>G.work()]]})],
-  paint(g){behind(g,'barista',1192,292,430,.5);}});
- add('cinema',{en:'The Picture House',zh:'電影院',img:'cinema',start:[190,580],items:[
-  out(0,60,190,495),
-  it('booth',200,70,405,498,'售票亭',{acts:[['Buy a ticket','買票',()=>G.ticket()]]}),
-  it('sofa',430,330,750,490,'沙發',{seats:[seat(520,508),seat(655,508)],acts:[eatHere]}),
-  it('snack',770,170,1060,498,'點心櫃台',{acts:[['Get some snacks','買零食',()=>G.shop('popcornshop')]]}),
-  it('hall',1068,60,1280,490,'1 號放映廳',{label:'Go into Screen 1',go:()=>G.enterHall()})],
-  paint(g){behind(g,'usher',302,306,440,.46);text(g,'TICKETS',302,120,25,'#ffe6a8','center',SERIF,800);}});
+ rooms(add,it,G,out,eatHere);outings(add,it,G,out,eatHere,behind,text);highstreet(add,it,G,out,eatHere,CREW,frame,text);
  const HX=[96,251,408,563,723,877,1032,1187];
  add('hall',{en:'Screen 1',zh:'1 號放映廳',img:'hall',lo:668,hi:706,start:[640,692],dark:true,items:[
-  it('exit',0,40,70,640,'出去',{label:'Leave the cinema hall',go:()=>G.enter('cinema',[1130,570])}),
+  it('exit',0,40,70,640,'出去',{label:'Leave the cinema hall',go:()=>G.enter('cinema',[1530,570])}),
   it('row',30,440,1250,650,'座位',{seats:HX.map(x=>seat(x,650,{hall:true})),acts:[['Take a seat','入座看電影',i=>G.sit(i)]]})],
   paint(g,t){const f=G.film(),X=269,Y=57,W=750,H=363;g.save();g.beginPath();g.rect(X,Y,W,H);g.clip();if(f){const im=img(f.id),i=f.shot,z=1.04+f.u*.1,sw=512/z,sh=sw*H/W;if(im.ok)g.drawImage(im,(i%3)*512+(512-sw)*(i%2?1-f.u:f.u),Math.floor(i/3)*512+(512-sh)*(.34+.16*f.u),sw,sh,X,Y,W,H);g.fillStyle='rgba(16,10,12,.66)';g.fillRect(X,Y,W,G.zh()?74:48);text(g,f.en,X+W/2,Y+26,27,'#fff7e2','center',SERIF,700);if(G.zh())text(g,f.zh,X+W/2,Y+56,19,'#f0dfbc','center',SERIF,500);const a=Math.max(0,1-f.u*8);if(a){g.fillStyle=`rgba(10,6,8,${a})`;g.fillRect(X,Y,W,H);}}else{text(g,'Please take your seats',X+W/2,Y+H/2-14,40,'#8a6a45','center',SERIF,700);text(g,'請入座，坐下電影就開始',X+W/2,Y+H/2+28,22,'#8a6a45','center',SERIF,500);}g.restore();}});
- add('boutique',{en:'Willow & Thread',zh:'服飾店',img:'boutique',start:[190,590],items:[
-  out(0,70,100,510),
-  it('rail1',345,140,620,390,'衣架',{y:500,acts:[['Browse the coats','看看外套',()=>G.clothes()]]}),
-  it('rail2',645,140,875,480,'衣架',{acts:[['Browse the dresses','看看洋裝',()=>G.clothes()]]}),
-  it('pouf',375,395,700,520,'軟凳',{seats:[seat(460,535),seat(610,535)],acts:[['Take a break','坐一下',i=>G.sit(i)]]}),
-  it('mirror',895,100,985,460,'鏡子',{acts:[['Look in the mirror','照鏡子換衣服',()=>G.wardrobe()]]}),
-  it('till',1125,330,1280,560,'店員',{acts:[['Talk to the shop owner','跟老闆娘說話',()=>G.clothes(true)]]})],
-  stand:[['tailor',1075,540]]});
  add('airport',{en:'Island Airport',zh:'機場',img:'airport',start:[190,590],items:[
   out(0,110,160,450),
   it('checkin',230,250,470,470,'報到櫃台',{acts:[['Check in','辦理登機',()=>G.checkin()]]}),

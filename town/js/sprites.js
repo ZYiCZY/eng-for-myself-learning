@@ -16,12 +16,13 @@ export function icon(g,sheet,i,x,y,w,h){const im=img(sheet);if(!im.ok)return;con
 export const FOODS=['fish','sandwich','noodles','onigiri','crepe','cocoa','bubble','icedlatte','coffee','tea','scone','icecream','popcorn','pretzel','croissant','muffin','cake','toast','cookies','espresso','strawberries','toffees','book','shell'];
 export const LARDER=['apples','bananas','carrots','potatoes','onions','leeks','garlic','bread','milk','butter','cheese','eggs','flour','sugar','pasta','tomatoes','soup','spaghetti','omelette','crumble','macaroni','pancakes','carrotcake','bananabread'];
 export const CAUGHT=['mackerel','crab','starfish','boot','lobster','bottle','seaweed','tin'];
+export const TREATS=['curry','samosas','lassi','pizza','garlicbread','lemonade','scarf','sunhat'];
 /* which sheet and frame a thing you can hold is painted on */
-export const bit=k=>FOODS.includes(k)?['snacks',FOODS.indexOf(k)]:LARDER.includes(k)?['larder',LARDER.indexOf(k)]:['catch',CAUGHT.indexOf(k)];
+export const bit=k=>FOODS.includes(k)?['snacks',FOODS.indexOf(k)]:LARDER.includes(k)?['larder',LARDER.indexOf(k)]:TREATS.includes(k)?['treats',TREATS.indexOf(k)]:['catch',CAUGHT.indexOf(k)];
 export const food=(g,k,x,y,s=44)=>icon(g,...bit(k),x-s/2,y-s,s,s);
 export const FACES=['smile','happy','laugh','wow','sad','angry','love','sleepy'];
 /* People who work on the island or live in the cities. */
-export const CREW={teacher:['teacher',0],cook:['staff',0],usher:['staff',1],tailor:['staff',2],agent:['staff',3],guard:['staff',4],cartman:['staff',5],baker:['staff',6],ramen:['staff',7],barista:['crew',0],bubbles:['crew',1],librarian:['crew',2],vinyl:['crew',3],lady:['crew',4],newyorker:['crew',5],painter:['crew',6],granny:['crew',7],grocer:['locals',0],master:['locals',1],doctor:['locals',2],reception:['locals',3],maggie:['locals',4],sailor:['locals',5]};
+export const CREW={teacher:['teacher',0],cook:['staff',0],usher:['staff',1],tailor:['staff',2],agent:['staff',3],guard:['staff',4],cartman:['staff',5],baker:['staff',6],ramen:['staff',7],barista:['crew',0],bubbles:['crew',1],librarian:['crew',2],vinyl:['crew',3],lady:['crew',4],newyorker:['crew',5],painter:['crew',6],granny:['crew',7],grocer:['locals',0],master:['locals',1],doctor:['locals',2],reception:['locals',3],maggie:['locals',4],sailor:['locals',5],asha:['vendors',0],marco:['vendors',1]};
 /* Portrait for dialogue: painted bust for Chloe, the platform's portraits for friends, a head-and-shoulders crop for staff. */
 export function bust(cv,who,mood='smile'){const g=cv.getContext('2d'),W=cv.width,H=cv.height;const draw=()=>{g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';
  if(who==='Chloe'){const im=img('faces'),[a,b,w,h]=ATLAS.faces[Math.max(0,FACES.indexOf(mood))],k=Math.max(W/w,H/h);g.drawImage(im,a,b,w,h,(W-w*k)/2,H-h*k,w*k,h*k);}
