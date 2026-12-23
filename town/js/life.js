@@ -9,20 +9,20 @@ export const day=m=>Math.floor(m/DAY),hour=m=>(m%DAY)/60,weekday=m=>day(m)%7,wee
 export const two=n=>String(n).padStart(2,'0'),clock=m=>`${Math.floor(hour(m))}:${two(Math.floor(m%60))}`;
 /* ---- places a friend can be ---- */
 export const WHERE={street:['in the street','在街上'],park:['by the fountain','在噴水池邊'],beach:['on the beach','在沙灘'],pier:['on the pier','在碼頭'],home:['at home','在家'],bed:['asleep','在睡覺'],
- cafe:['at the Copper Kettle','在銅壺咖啡廳'],food:['on Food Street','在美食街'],library:['in the Ivy Library','在常春藤圖書館'],records:['at the record shop','在唱片行'],cinema:['at the Picture House','在電影院'],boutique:['at Willow & Thread','在服飾店'],airport:['at the airport','在機場'],school:['at Asterwick Academy','在 Asterwick 學院']};
-export const INDOOR=['cafe','food','library','records','cinema','boutique','airport','school'];
+ cafe:['at the Copper Kettle','在銅壺咖啡廳'],food:['on Food Street','在美食街'],library:['in the Ivy Library','在常春藤圖書館'],records:['at the record shop','在唱片行'],cinema:['at the Picture House','在電影院'],boutique:['at Willow & Thread','在服飾店'],airport:['at the airport','在機場'],school:['at Asterwick Academy','在 Asterwick 學院'],market:['at Appleby’s, buying groceries','在 Appleby’s 雜貨店買菜'],station:['at the station','在火車站'],clinic:['at the surgery','在診所'],bay:['in Gull Bay','在海鷗灣']};
+export const INDOOR=['cafe','food','library','records','cinema','boutique','airport','school','market','station','bay'];
 /* Each entry is the hour something starts, then the place. The first line is for weekdays, the second for weekends. */
 const PLAN={
  Draco:['0bed 7home 8street 9school 12food 13school 16library 18street 20cinema 23bed','0bed 9home 10street 11boutique 13cafe 15street 17library 20street 22bed'],
- Percy:['0bed 8street 9school 12food 13school 16beach 19street 20records 22bed','0bed 9beach 12food 14beach 17records 19beach 22bed'],
- Luke:['0bed 6pier 8cafe 10airport 13street 16records 18pier 20street 23bed','0bed 7pier 10street 13records 15airport 17street 20cafe 21pier 23bed'],
- Harry:['0bed 8street 9school 12food 13school 16street 18cafe 20cinema 22bed','0bed 9street 11park 13food 15cinema 18street 20cafe 22bed'],
- Ron:['0bed 8food 9school 12food 13school 16street 18food 20cinema 22bed','0bed 10cafe 11street 13food 15park 18food 20street 22bed'],
+ Percy:['0bed 8street 9school 12food 13school 16beach 19street 20records 22bed','0bed 9beach 12food 14bay 18records 19beach 22bed'],
+ Luke:['0bed 6pier 8cafe 10airport 13street 16records 18pier 20street 23bed','0bed 7pier 9station 10bay 14records 16airport 18street 20cafe 21pier 23bed'],
+ Harry:['0bed 8street 9school 12food 13school 16street 18cafe 20cinema 22bed','0bed 9street 10market 12park 13food 15cinema 18street 20cafe 22bed'],
+ Ron:['0bed 8food 9school 12food 13school 16street 17market 18food 20cinema 22bed','0bed 10cafe 11street 13food 15park 18food 20street 22bed'],
  Hermione:['0bed 7cafe 8street 9school 12library 13school 16library 19street 21bed','0bed 8library 11street 13cafe 14library 18street 21bed'],
- Annabeth:['0bed 7park 8street 9school 12park 13school 16library 18street 20records 22bed','0bed 8pier 10street 12boutique 14library 17street 20cafe 22bed'],
- Eddie:['0bed 6street 8cafe 11street 13food 14airport 17street 20library 22bed','0bed 8street 10cafe 12street 16library 18street 21bed'],
+ Annabeth:['0bed 7park 8street 9school 12park 13school 16library 18street 20records 22bed','0bed 8pier 10bay 13street 14library 17street 20cafe 22bed'],
+ Eddie:['0bed 6street 8cafe 11market 13food 14airport 17street 20library 22bed','0bed 8street 10cafe 12street 16library 18street 21bed'],
  Freddy:['0bed 10street 12cafe 14boutique 16street 18records 20cinema 23street','0bed 11street 13food 15boutique 17street 20cinema 23street'],
- Susie:['0bed 6park 7street 9cafe 11library 13cafe 15street 18food 19street 22bed','0bed 8street 11cafe 13street 16boutique 18street 21bed']
+ Susie:['0bed 6park 7street 9cafe 11library 13cafe 15street 18food 19street 22bed','0bed 8street 11cafe 13market 15street 16boutique 18street 21bed']
 };
 const parsed=Object.fromEntries(Object.entries(PLAN).map(([n,l])=>[n,l.map(s=>s.split(' ').map(x=>{const [,h,p]=x.match(/^(\d+)(.+)$/);return [+h,p];}))]));
 export const NAMES10=Object.keys(PLAN);
