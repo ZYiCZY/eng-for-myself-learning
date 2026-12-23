@@ -3,7 +3,7 @@ import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=202
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
 import {shelfRows} from './library-shelf.js?v=20261223-b1';
 import {LIBRARY_CATEGORIES,categoryCounts,categoryLabel} from './library-categories.js?v=20261223-b1';
-import {safeSource} from './library-pack.js?v=20261223-news1';
+import {safeSource} from './library-pack.js?v=20261223-mystery1';
 import {SAMPLE_BOOK} from './reading-support.js?v=20261223-music1';
 import {creatureArt} from './creature-art.js?v=20261215-audio1';
 import {castConfig,portrait} from './academy-cast.js?v=20261215-audio1';
@@ -121,6 +121,7 @@ export function renderNovels(store, uiState) {
       </details>
     </div></details>
 
+    <details class="card" id="mysteryNovels"><summary>推理懸疑小說 · 站內全文（福爾摩斯、愛倫坡、原創新作…）</summary></details>
     <details class="card" id="openTextbooks"><summary>免費教科書 · 站內全文（心理、歷史、哲學、天文、行銷…）</summary></details>
 
     <section class="card">

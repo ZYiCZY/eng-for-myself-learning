@@ -1,5 +1,5 @@
 // ECU library packs: one JSON file holding several ready-to-read books with real chapters.
-// Used for the open textbooks in books/open/ and for private packs chosen from the device
+// Used for the open textbooks in books/open/, the mysteries in books/novels/ and private packs chosen from the device
 // (private packs are only parsed in this browser; nothing here uploads anything).
 const text=v=>String(v??'').replace(/\s+/g,' ').trim();
 export const safeSource=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}};
@@ -20,6 +20,7 @@ export function packBooks(data,now=new Date().toISOString()){
   const book={id,title,author,sourceTitle:title,sourceAuthor:author,sourceFileName:text(b.sourceFileName)||id+'.json',format:'txt',chapters,currentChapter:Math.max(0,first),fontSize:18,addedAt:now};
   // Pack titles are deliberate; without this a chapter named like its book is shown as 閱讀區段 N.
   book.chapterNames=Object.fromEntries(chapters.map((c,i)=>[i,c.title]));
+  if(typeof b.cover==='string'&&b.cover.length<400000&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.cover))book.coverData=b.cover;
   if(source)book.sourceUrl=source;if(text(b.licence))book.licence=text(b.licence);if(licenceUrl)book.licenceUrl=licenceUrl;
   return {book,category:text(b.category)};
  });
