@@ -1,6 +1,7 @@
 // ECU Original Music: the user's own AI-generated songs. They join the shared library in music-tracks.js, so the phone and the island's record shop both have them.
 // To add a song: put <id>.mp3 and <id>.webp in assets/music/originals/, then give its line `made` (the tool that made the audio) and `duration`.
 // Keep the loudness near the rest of the library, about -20 LUFS (they arrive much louder and are turned down without re-encoding).
+// A short preview can go with it as <id>-preview.mp3, with its length in seconds as `sample`; the shop then offers it before she buys.
 // A line without `made` has no recording yet. It is only listed as planned and never becomes a button. scripts/ecu-originals-test.mjs checks the files.
 export const LABELS={
   thameside_classical:["Thameside Classical","泰晤士古典唱片"],
@@ -13,14 +14,14 @@ export const ORIGINALS=[
   {id:"letters-by-the-fireplace",title:"Letters by the Fireplace",artist:"Eleanor Vance",album:"Ink & Ember",label:"thameside_classical",mood:"🔥 壁爐邊 · 音樂盒圓舞曲",duration:"1:05",made:"Google Lyria 3.5"},
   {id:"a-rainy-afternoon-in-london",title:"A Rainy Afternoon in London",artist:"The Soho Quartet",album:"Under the Awning",label:"fog_and_brass",mood:"🌧 倫敦雨天 · 爵士",duration:"2:35",made:"Google Lyria 3.5"},
   {id:"the-midnight-library",title:"The Midnight Library",artist:"Archivist No. 7",album:"Quiet Stacks",label:"fog_and_brass",mood:"🌙 深夜圖書館 · Lo-fi 讀書",duration:"2:34",made:"Google Lyria 3.5"},
-  {id:"across-the-atlantic",title:"Across the Atlantic",artist:"Arthur & Co.",album:"Departure Gate 14",label:"meridian_soundworks",mood:"✈️ 旅行 · 電影感"},
-  {id:"the-hidden-academy",title:"The Hidden Academy",artist:"The Astral Conservatoire Orchestra",album:"Founders' Bell",label:"meridian_soundworks",mood:"🏛 神祕學院 · 管弦樂"},
-  {id:"camp-beneath-the-stars",title:"Camp Beneath the Stars",artist:"Cedar Creek Collective",album:"Firefly Telemetry",label:"meridian_soundworks",mood:"⛺ 星空露營 · 木吉他"},
-  {id:"seoul-after-midnight",title:"Seoul After Midnight",artist:"HANNA",album:"Namsan Neon",label:"laneway_pop",mood:"🌃 首爾午夜 · City Pop"},
-  {id:"christmas-at-windsor",title:"Christmas at Windsor",artist:"The Windsor Chamber Ensemble",album:"Winter on the Estate",label:"thameside_classical",mood:"🎄 聖誕 · 管弦樂"},
-  {id:"somewhere-between-us",title:"Somewhere Between Us",artist:"Claire Lin",album:"Postcards Never Sent",label:"laneway_pop",mood:"💌 英文流行 · 有人聲"}
+  {id:"coffee-before-nine",title:"Coffee Before Nine",artist:"The Soho Quartet",album:"Copper Kettle Sessions",label:"fog_and_brass",mood:"☕ 早晨咖啡館 · 爵士鋼琴三重奏",duration:"2:08",sample:30,made:"Google Lyria 3.5"},
+  {id:"above-the-clouds",title:"Above the Clouds",artist:"Arthur & Co.",album:"Across the Atlantic",label:"meridian_soundworks",mood:"✈️ 旅行 · 電影感"},
+  {id:"beyond-the-hidden-platform",title:"Beyond the Hidden Platform",artist:"The Astral Conservatoire Orchestra",album:"The Hidden Academy",label:"meridian_soundworks",mood:"🏛 神祕學院 · 管弦樂"},
+  {id:"campfire-stories",title:"Campfire Stories",artist:"Cedar Creek Collective",album:"Camp Beneath the Stars",label:"meridian_soundworks",mood:"⛺ 營火 · 獨立民謠"},
+  {id:"somewhere-between-us",title:"Somewhere Between Us",artist:"Claire Lin",album:"Somewhere Between Us",label:"laneway_pop",mood:"💌 英文流行 · 抒情"},
+  {id:"saturday-in-the-city",title:"Saturday in the City",artist:"Claire Lin",album:"Somewhere Between Us",label:"laneway_pop",mood:"🌆 都市流行 · 輕快"}
 ];
 const DIR='./assets/music/originals/';
-export const originalTracks=()=>ORIGINALS.filter(o=>o.made).map(o=>({id:'ecu-'+o.id,title:o.title,composer:o.artist+'（虛構藝人）',performer:'AI 生成',mood:o.mood,duration:o.duration,src:DIR+o.id+'.mp3',cover:DIR+o.id+'.webp',album:o.album,label:o.label,original:true,
+export const originalTracks=()=>ORIGINALS.filter(o=>o.made).map(o=>({id:'ecu-'+o.id,title:o.title,composer:o.artist+'（虛構藝人）',performer:'AI 生成',mood:o.mood,duration:o.duration,src:DIR+o.id+'.mp3',cover:DIR+o.id+'.webp',preview:o.sample?DIR+o.id+'-preview.mp3':'',sample:o.sample||0,album:o.album,label:o.label,original:true,
   license:`AI 生成（${o.made}），為 ECU 製作，不是真人演奏`,sourceUrl:''}));
 export const plannedOriginals=()=>ORIGINALS.filter(o=>!o.made);

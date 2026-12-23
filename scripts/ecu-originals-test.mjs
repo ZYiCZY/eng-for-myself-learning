@@ -11,8 +11,9 @@ for(const o of ORIGINALS)assert(o.title&&o.artist&&o.album&&LABELS[o.label]&&/^[
 for(const t of originalTracks()){
  assert(MUSIC_TRACKS.some(x=>x.id===t.id),t.id+' is missing from the library');assert.match(t.license,/^AI 生成/);
  const [m,s]=t.duration.split(':').map(Number),real=seconds(readFileSync(t.src));assert(Math.abs(real-(m*60+s))<2,`${t.id}: listed ${t.duration}, really ${real.toFixed(1)} s`);
+ if(t.preview){const s=seconds(readFileSync(t.preview));assert(Math.abs(s-t.sample)<1&&s<real/2,`${t.id}: the preview is ${s.toFixed(1)} s`);}
  assert.equal(readFileSync(t.cover).toString('latin1',8,12),'WEBP',t.cover);
 }
 for(const o of plannedOriginals()){assert(!MUSIC_TRACKS.some(t=>t.id==='ecu-'+o.id));assert(!existsSync(dir+o.id+'.mp3'),o.id+' has a recording: add made and duration to its line');}
-for(const f of readdirSync(dir))assert(ORIGINALS.some(o=>o.made&&f.startsWith(o.id+'.')),f+' belongs to no song');
+for(const f of readdirSync(dir))assert(ORIGINALS.some(o=>o.made&&(f.startsWith(o.id+'.')||o.sample&&f===o.id+'-preview.mp3')),f+' belongs to no song');
 console.log(`originals: ${originalTracks().length} on the shelf, ${plannedOriginals().length} planned`);
