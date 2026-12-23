@@ -3,14 +3,14 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-home1';
-import {renderTownHome,mountTownHome} from './town-home.js?v=20261223-home1';
-import {mountMapHome} from './island-map-home.js?v=20261223-home1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-world1';
+import {renderTownHome,mountTownHome} from './town-home.js?v=20261223-world1';
+import {mountMapHome} from './island-map-home.js?v=20261223-world1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-home1';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-world1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-home1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-world1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -24,7 +24,7 @@ import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advan
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261218-rc5.4.2-listening';
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261223-home1';
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261223-world1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
@@ -56,7 +56,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261223-home1';
+} from './extra-views.js?v=20261223-world1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-b1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
@@ -1777,7 +1777,7 @@ async function refreshNovelLibrary() {
   try{[uiState.novelBooks,uiState.dictCacheCount,uiState.bilingualCount]=await Promise.all([listBooksStrict(),getDictCacheCount(),bilingualCount()]);uiState.novelLibraryError=false;}
   catch(err){uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);}
   uiState.novelLibraryLoading=false;
-  if(['novels','home'].includes(uiState.view))render();
+  if(uiState.view==='novels')render(); // the island shows no books, and drawing it again would interrupt a walk
   if(uiState.view==='novels')void prepareBuiltInDictionary();
   if(uiState.view==='reading'&&!uiState.novelLoading&&$('novelFileInput'))$('novelFileInput').disabled=!!uiState.novelLibraryError;
 }
@@ -1826,12 +1826,13 @@ document.addEventListener('click',event=>{
  if(externalMusicMode()&&event.target.closest?.('[data-music-track],[data-music-switch],[data-music]:not([data-music="shuffle"])'))showToast('外部音樂模式已開啟，站內音樂暫停。請先關閉外部音樂模式。');
 });
 bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onShadow:opts=>openActingStudio(opts),onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
-window.addEventListener('hashchange',()=>routeFromHash());window.addEventListener('popstate',()=>routeFromHash());
+// A new #hash fires popstate and then hashchange. Going there twice would undo whatever was opened in between.
+let routedTo='';window.addEventListener('popstate',()=>{routedTo=location.href;routeFromHash();});window.addEventListener('hashchange',()=>{const done=routedTo===location.href;routedTo='';if(!done)routeFromHash();});
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));const writing=$('ieltsWritingTools'),start=Number(writing?.dataset.writingStart);if(writing&&start>0){const elapsed=Math.max(0,Math.floor((Date.now()-start)/1000)),e=$('writingElapsed'),remaining=$('writingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(writing.dataset.writingTarget)-elapsed);}const speaking=$('ieltsSpeakingTools'),ss=Number(speaking?.dataset.speakingStart);if(speaking&&ss>0){const elapsed=Math.max(0,Math.floor((Date.now()-ss)/1000)),e=$('speakingElapsed'),remaining=$('speakingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(speaking.dataset.speakingTarget)-elapsed);}},1000);
 window.ecuAppReady=true;
 // open-knowledge.html hands over one book or article to open; it goes through the normal shelf buttons.
 function openRequestedReading(){let r=null;try{r=JSON.parse(sessionStorage.getItem('ecu_open_request')||'null');sessionStorage.removeItem('ecu_open_request');}catch{}if(!r||typeof r!=='object')return;const b=document.createElement('button');b.hidden=true;for(const k of ['openPack','openArticle','libraryTextbook','libraryTitle'])if(typeof r[k]==='string')b.dataset[k]=r[k];document.body.append(b);b.click();b.remove();}
-refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);if(uiState.view==='home')render();});
+refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);});
 
 document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el=document.getElementById('scenarioWords'),v=e.target.value.trim();if(el)el.textContent=v?v.split(/\s+/).length:0;}});
 
