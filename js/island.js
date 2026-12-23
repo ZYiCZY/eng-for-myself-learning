@@ -8,7 +8,7 @@ import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {portraitArt as portrait} from './portrait-art.js?v=20261217-thumb1';
 import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261217-voice8';
 import {renderIPhone16,IG_PROFILES,IG_POSTS,THREADS_POSTS,GMAIL_INBOX,MUSIC_TRACKS} from './iphone-os.js?v=20261223-music1';
-import {seen as sharedPurse,handBack,townMessages,FRIENDS as SHARED_FRIENDS} from '../town/js/shared.js?v=20261223-town11';
+import {seen as sharedPurse,handBack,townMessages,FRIENDS as SHARED_FRIENDS} from '../town/js/shared.js?v=20261224-town12';
 import {phoneState,applyPhoneSocial,syncPhone,eventFeed,replyFor,naturalReply,projectSharedMemories} from './phone-social.js?v=20261217-rc5.4b';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,c='')=>'<button type="button" class="btn '+c+'" '+a+'>'+e(t)+'</button>';

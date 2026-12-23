@@ -1,5 +1,5 @@
 // What was kept while playing on the island joins the word reviews and grammar notes; academy mistakes can be answered again here.
-import {kept,mend} from '../town/js/shared.js?v=20261223-town11';
+import {kept,mend} from '../town/js/shared.js?v=20261224-town12';
 import {lessonOf} from '../town/js/lessons.js?v=20261224-town12';
 import {studioLog,saveStudio} from './studios.js?v=20261218-speaking2';
 import {esc} from './ui-shared.js?v=20261215-audio1';

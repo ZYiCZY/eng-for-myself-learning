@@ -1,15 +1,16 @@
 // The island's timetable, messages and lessons: every friend has a full day, every line is filled in, every answer exists.
 import assert from 'node:assert/strict';
 import {NAMES10,TEXTS,WHERE,plan,today,fill,arriving,INDOOR,weekday,clock} from '../town/js/life.js';
-import {LESSONS} from '../town/js/lessons.js';
+import {LESSONS,everyLesson,lessonOf} from '../town/js/lessons.js';
 import {VOICE} from '../town/js/voices.js';
 assert.deepEqual([...NAMES10].sort(),Object.keys(VOICE).sort());assert.equal(weekday(5*1440),5);assert.equal(clock(9*60+5),'9:05');
 for(const n of NAMES10)for(const d of [0,5]){const l=today(n,d*1440);assert.equal(l[0][0],0);l.forEach(([h,p],i)=>{assert(WHERE[p],n+' '+p);assert(!i||h>l[i-1][0],n+' hours in order');});for(let h=0;h<24;h++)assert(plan(n,(d*24+h)*60).until>h);}
 for(const n of NAMES10){const T=TEXTS[n];for(const k of ['inv','yes','no','here','late','come','busy'])for(const s of fill(T[k],n,600))assert(s&&!/[{}]|undefined/.test(s),n+' '+k);assert(T.chat.length>1);for(const [m,...o] of T.chat){assert.equal(m.length,2);assert(o.length>1&&o.every(([a,b])=>a.length===2&&b.length===2));}}
 let mail=0,senders=new Set();for(let h=0;h<24*28;h++){const m=arriving(h);assert.deepEqual(m,arriving(h));if(!m)continue;mail++;senders.add(m.n);assert(m.at>=h*60&&m.at<h*60+60);if(m.ask==='inv'){assert(INDOOR.includes(m.place));assert.equal(plan(m.n,m.at).place,m.place);assert(m.until*60>m.at+60);}}
 assert(mail>28*3&&mail<28*10,'messages in four weeks: '+mail);assert(senders.size>=9,[...senders].join());
-for(const l of LESSONS){assert(l.teach.length===2&&l.qs.length===4,l.id);for(const x of l.qs){assert(x.a.length===3&&new Set(x.a).size===3&&x.a[x.ok]&&x.why&&x.whyZh,l.id+': '+x.s);}}
-console.log('Town data: '+NAMES10.length+' timetables, '+mail+' messages in 28 days, '+LESSONS.length+' lessons passed.');
+assert.equal(everyLesson().length,LESSONS.length*3);
+for(const l of everyLesson()){assert.equal(lessonOf(l.id).title,l.title);assert(l.teach.length===2&&l.qs.length===4,l.id);for(const x of l.qs){assert(x.a.length===3&&new Set(x.a).size===3&&x.a[x.ok]&&x.why&&x.whyZh,l.id+': '+x.s);}}
+console.log('Town data: '+NAMES10.length+' timetables, '+mail+' messages in 28 days, '+everyLesson().length+' lessons passed.');
 // The cottage: every piece is on a shelf once, has art, a price, and the first house is allowed as it stands.
 import {GOODS,SHELVES,PAINTS,firstHouse,tidy,allowed,VISIT} from '../town/js/house.js';
 import {ATLAS} from '../town/js/atlas.js';
@@ -35,3 +36,9 @@ const good=await pack([['a.jpg',jpg(500)],['b.jpg',jpg(300)],['c.jpg',E.encode('
 const hurt=good.slice();hurt[60]^=255;assert(!(await unzip(hurt)).has('a.jpg'),'a damaged picture is left out');await assert.rejects(unzip(E.encode('not a zip at all, sorry')));const mine=[];await assert.rejects(unpack(await pack([['x.txt',E.encode('x')]]),mine,NAMES10));assert.equal(mine.length,0);
 assert.deepEqual(clean(list[0],NAMES10),{k:'paris',id:'p2',d:'2026/12/23',w:['Percy'],note:'Hello'});assert.equal(clean(list[2],NAMES10),null);assert.equal(fileName(list[0],0,'Paris'),'001 Paris 2026-12-23.jpg');
 if(process.env.TOWN_ZIP)(await import('node:fs')).writeFileSync(process.env.TOWN_ZIP,good);console.log('Album: backup file passed.');}
+// Orders in three steps, and what there is to say aloud.
+{const V=await import('../town/js/service.js'),{LINES}=await import('../town/js/lines.js'),{QUESTIONS,heardWords}=await import('../town/js/speaking.js'),{existsSync}=await import('node:fs'),{CHARACTER_AUDIO}=await import('../js/character-voice-catalog.js');
+const trays=JSON.stringify(V.TRAYS);for(const l of ['easy','normal','stretch']){assert(V.waysAt(l).length>1,l);assert(V.shiftAt(l).length>2,l);assert.equal(QUESTIONS[l].length,4);for(const [q,z,s,a,az,use] of QUESTIONS[l])assert(q&&z&&a&&az&&s>=30&&s<=60&&use.length===3,q);}for(const k of V.TRAYS)painted(k);assert(trays.length>10);
+assert.deepEqual(Object.keys(LINES).sort(),[...NAMES10].sort());for(const n in LINES){assert.equal(LINES[n].map(l=>l[0]).join(''),'eennhh',n);for(const [,en,zh,tip,file] of LINES[n]){assert(zh&&tip,en);assert(existsSync(new URL('../assets/neural-audio/characters/'+file,import.meta.url)),file);assert(CHARACTER_AUDIO.some(a=>a.character===n&&a.text===en&&a.url.endsWith('/'+file)),n+' says it in their own voice: '+en);}}
+assert.deepEqual(heardWords('Yeah, that works. See you then.','well yeah works see you').map(x=>x[1]),[true,false,true,true,true,false]);assert(heardWords('This is gonna be fun.','this is going to be fun').every(x=>x[1]));assert(heardWords('Hello there',"").every(x=>!x[1]));
+console.log('Speaking: '+Object.values(LINES).flat().length+' lines, 12 questions passed.');}
