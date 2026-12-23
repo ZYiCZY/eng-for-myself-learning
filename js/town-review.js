@@ -3,14 +3,15 @@ import {kept,mend} from '../town/js/shared.js?v=20261224-town12';
 import {lessonOf} from '../town/js/lessons.js?v=20261224-town12';
 import {studioLog,saveStudio} from './studios.js?v=20261218-speaking2';
 import {esc} from './ui-shared.js?v=20261215-audio1';
+import {mediaWords} from './media-words.js';
 import {normalizeWordKey} from './schema.js?v=20261215-audio1';
 const TAKEN='town:taken',FROM='小島對話';
 // Each word and sentence is brought over once, so one deleted here does not come back.
 export function takeTown(store){
- const {words,slips}=kept();if(!words.length&&!slips.length)return 0;
+ const {words:talked,slips}=kept(),words=[...talked,...mediaWords().map(w=>({...w,heard:true}))];if(!words.length&&!slips.length)return 0;
  const taken=new Set(studioLog()[TAKEN]?.list||[]),fresh=[];
  for(const w of words){const key=normalizeWordKey(w.w),id='w:'+key;if(!key||taken.has(id))continue;
-  if(!store.getMasterVocabulary().some(x=>x.key===key)&&!store.addNovelWord({word:w.w,pos:w.pos,en:w.en,zh:w.zh,example:w.ex,bookTitle:FROM,categories:['小島單字']}).ok)continue;
+  if(!store.getMasterVocabulary().some(x=>x.key===key)&&!store.addNovelWord({word:w.w,pos:w.pos,en:w.en,zh:w.zh,example:w.ex,bookTitle:w.heard?w.from||'電臺':FROM,categories:[w.heard?'電臺單字':'小島單字']}).ok)continue;
   store.markWordSeen(key);fresh.push(id);}
  for(const x of slips){const id='s:'+x.d;if(taken.has(id)||!x.fix)continue;
   if(store.addNovelGrammar({title:x.fix,rule:(x.why||[]).map(y=>y.join(' ')).join('\n'),example:x.fix,note:'原本寫：'+x.t,bookTitle:FROM}).ok)fresh.push(id);}

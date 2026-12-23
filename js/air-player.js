@@ -2,32 +2,44 @@
 // On its own page (town/) the island makes one for itself. Every sound comes from its own public source; nothing is stored but how far an episode got.
 import {onAudioClaim} from './audio-arbiter.js';
 const POS='ecu-pod-pos-',EVENT='ecu:audio-claim';
+const AWAY='外部音樂模式開著。到網站手機的音樂 App 關閉後再播。';
 export const https=u=>{try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password?x.href:'';}catch{return '';}};
 const external=()=>{try{return localStorage.getItem('ecu-external-music-v1')==='1';}catch{return false;}};
 export function makeAir(){
  const audio=new Audio(),listeners=new Set();audio.preload='none';
- let now=null,note='',saved=0,turn=0,rate=1;
+ let now=null,note='',saved=0,turn=0,rate=1,run=null,step=0;
  const changed=()=>{for(const f of listeners)try{f();}catch{listeners.delete(f);/* the page that asked is gone */}};
  const say=t=>{note=t;changed();};
  const keep=force=>{if(!now?.key||!Number.isFinite(audio.currentTime)||!force&&Date.now()-saved<5000)return;saved=Date.now();try{localStorage.setItem(POS+now.key,String(Math.floor(audio.currentTime)));}catch{/* no room: the place is not kept */}};
+ const failed=()=>now.title+(run?' 讀不到。檢查網路後再按一次播放，或跳到下一段。':' 播不出來，可能是來源失效或有地區限制。換一個試試。');
  function pause(){if(audio.paused)return;keep(true);audio.pause();say('暫停：'+now.title);}
  function play(url,title,kind,key=''){
-  if(external()){say('外部音樂模式開著。到網站手機的音樂 App 關閉後再播。');return false;}
+  if(external()){say(AWAY);return false;}
   const u=https(url);if(!u){say('這個來源不是安全的公開網址，不能播。');return false;}
+  run=null;return begin(u,title,kind,key);
+ }
+ /* One of the site's own radio programmes: spoken parts and songs, one after another. `run` is the list from ecu-radio.js. */
+ function playRun(programme,list,at=0,from){
+  if(external()){say(AWAY);return false;}
+  if(!list[at])return false;
+  run={programme,list};step=at;const x=list[at];return begin(x.url,x.title+(x.sub?'｜'+x.sub:''),'ecu','',from??x.from);
+ }
+ function begin(u,title,kind,key,start=0){
   keep(true);audio.pause();window.dispatchEvent(new CustomEvent(EVENT,{detail:{kind:'radio',from:'air'}}));const me=++turn;now={title,kind,key,url:u};saved=Date.now();
-  if(audio.src!==u||kind==='radio'||audio.error||audio.ended)audio.src=u;audio.defaultPlaybackRate=audio.playbackRate=kind==='pod'?rate:1;let from=0;try{from=key&&audio.readyState<1?Number(localStorage.getItem(POS+key))||0:0;}catch{/* starts from the top */}
-  audio.onloadedmetadata=()=>{if(me===turn&&from>5&&audio.duration>from+5)audio.currentTime=from;};
+  if(audio.src!==u||kind==='radio'||audio.error||audio.ended)audio.src=u;audio.defaultPlaybackRate=audio.playbackRate=kind==='pod'||kind==='ecu'&&run.list[step].part?rate:1;let from=0;try{from=key&&audio.readyState<1?Number(localStorage.getItem(POS+key))||0:0;}catch{/* starts from the top */}
+  if(kind==='ecu'&&audio.readyState>0)audio.currentTime=start;
+  audio.onloadedmetadata=()=>{if(me!==turn)return;if(kind==='ecu'){if(start)audio.currentTime=start;}else if(from>5&&audio.duration>from+5)audio.currentTime=from;};
   say('連線中：'+title);
-  audio.play().then(()=>{if(me===turn)say('播放中：'+title);}).catch(e=>{if(me===turn&&e?.name!=='AbortError')say(e?.name==='NotAllowedError'?'瀏覽器擋下了這次播放，請再按一次。':title+' 播不出來，可能是來源失效或有地區限制。換一個試試。');});
+  audio.play().then(()=>{if(me===turn)say('播放中：'+title);}).catch(e=>{if(me===turn&&e?.name!=='AbortError')say(e?.name==='NotAllowedError'?'瀏覽器擋下了這次播放，請再按一次。':failed());});
   return true;
  }
  audio.addEventListener('timeupdate',()=>keep());audio.addEventListener('pause',()=>{keep(true);changed();});
- audio.addEventListener('ended',()=>{if(now?.key){try{localStorage.removeItem(POS+now.key);}catch{/* nothing kept */}now.key='';}say('播完了：'+(now?.title||''));});
- audio.addEventListener('error',()=>{if(now&&audio.getAttribute('src'))say(now.title+' 播不出來，可能是來源失效或有地區限制。換一個試試。');});
+ audio.addEventListener('ended',()=>{if(run&&step+1<run.list.length){playRun(run.programme,run.list,step+1);return;}if(now?.key){try{localStorage.removeItem(POS+now.key);}catch{/* nothing kept */}now.key='';}say('播完了：'+(now?.title||''));});
+ audio.addEventListener('error',()=>{if(now&&audio.getAttribute('src'))say(failed());});
  addEventListener('pagehide',()=>keep(true));
  onAudioClaim((kind,from)=>{if(from!=='air')pause();}); // music, a voice, a video or the phone's own radio: only one of them at a time
- return {play,pause,say,toggle(){if(!now)return;if(audio.paused)play(now.url,now.title,now.kind,now.key);else pause();},
+ return {play,playRun,pause,say,toggle(){if(!now)return;if(!audio.paused)pause();else if(!run)play(now.url,now.title,now.kind,now.key);else if(external())say(AWAY);else playRun(run.programme,run.list,step,audio.ended||audio.error?undefined:audio.currentTime);},
   setRate(v){rate=audio.defaultPlaybackRate=audio.playbackRate=v;},
-  state:()=>({now,note,rate,playing:!audio.paused}),
+  state:()=>({now,note,rate,playing:!audio.paused,run:run&&{programme:run.programme,step},at:audio.currentTime}),
   watch(f){listeners.add(f);return ()=>listeners.delete(f);}};
 }
