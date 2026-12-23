@@ -1,17 +1,20 @@
 // ECU University Press: catalogue, contents and chapter pages for the original textbooks in books/press/.
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages} from './press-format.js?v=20261223-press1';
-import {figureSvg} from './press-figures.js?v=20261223-press1';
+import {figureSvg} from './press-figures.js?v=20261223-press2';
 export const VOLUMES=[
  {slug:'how-memory-works',level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
- {slug:'designing-research',level:'C1',subject:'研究方法',colour:'#7a4b2a',title:'Designing Research You Can Defend',subtitle:'From a First Question to a Final Defence',zh:'題目、測量、抽樣到口試答辯'}
+ {slug:'designing-research',level:'C1',subject:'研究方法',colour:'#7a4b2a',title:'Designing Research You Can Defend',subtitle:'From a First Question to a Final Defence',zh:'題目、測量、抽樣到口試答辯'},
+ {slug:'reading-the-scene',level:'B1',subject:'鑑識科學',colour:'#36573f',title:'Reading the Scene',subtitle:'Forensic Science for Mystery Readers',zh:'古琴在暴風夜失蹤，用指紋、DNA 和玻璃破案'},
+ {slug:'the-unreliable-witness',level:'B2',subject:'犯罪心理',colour:'#6b2f45',title:'The Unreliable Witness',subtitle:'Psychology for Detectives',zh:'十二個人都在場，為什麼沒人看見？'},
+ {slug:'secrets-in-plain-sight',level:'B2',subject:'密碼學',colour:'#2d3e63',title:'Secrets in Plain Sight',subtitle:'Codes and Ciphers for Mystery Readers',zh:'燈塔、密信和被改過的日誌，程式可以自己跑'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();
 async function load(slug){
  if(!books.has(slug)){
-  const pending=fetch('./books/press/'+slug+'.txt?v=20261223-press1').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
+  const pending=fetch('./books/press/'+slug+'.txt?v=20261223-press2').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
   books.set(slug,pending);pending.then(b=>books.set(slug,b),()=>books.delete(slug));
  }
  return books.get(slug);

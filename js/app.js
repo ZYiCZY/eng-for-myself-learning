@@ -9,7 +9,7 @@ import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-music1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-mystery1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-press2';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -49,13 +49,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261223-paper1';
+} from './renderers.js?v=20261223-paper2';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261223-mystery1';
+} from './extra-views.js?v=20261223-paper3';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-b1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
@@ -370,8 +370,8 @@ function hydratePhonePhotos(){
 const deferredModules=new Map();
 const deferredLoaders={
  knowledge:()=>import('./knowledge.js?v=20261223-news1'),
- floors:()=>import('./astral-floors.js?v=20261223-mystery1'),
- university:()=>import('./university-press.js?v=20261223-press1'),
+ floors:()=>import('./astral-floors.js?v=20261223-press2'),
+ university:()=>import('./university-press.js?v=20261223-press2'),
  openLibrary:()=>import('./open-library.js?v=20261223-mystery1'),
  mysteryShelf:()=>import('./mystery-shelf.js?v=20261223-mystery1'),
  libraryFloors:()=>import('./library-floors.js?v=20261223-b1'),
@@ -1785,7 +1785,7 @@ document.addEventListener('selectionchange',()=>{if(document.querySelector('.pap
 let lookupRequest=0;async function readerLookup(word,context,title=''){const m=$('novelModal');if(!m)return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId),id=++lookupRequest;m.innerHTML='<p>查詢中…</p><button class="btn" data-act="closeNovelModal">關閉</button>';if(!m.open)m.showModal();try{const result=await lookupNovelWord(word,store);if(!m.open||id!==lookupRequest)return;m.innerHTML=result?renderNovelLookupModal(result,context.slice(0,600),title||b?.title||''):'<p>未找到詞條</p><button class="btn" data-act="closeNovelModal">關閉</button>';}catch{if(m.open&&id===lookupRequest)m.innerHTML='<p>查詢失敗</p><button class="btn" data-act="closeNovelModal">關閉</button>';}}
 let novelScrollTimer=null;
 window.addEventListener('scroll', () => {
-  if(uiState.view==='novels'&&uiState.activeBookId&&!uiState.backupBusy&&!novelScrollTimer){const id=uiState.activeBookId,chapterAtScroll=uiState.novelBooks.find(b=>b.id===id)?.currentChapter||0;novelScrollTimer=setTimeout(()=>{novelScrollTimer=null;if(uiState.view!=='novels'||uiState.activeBookId!==id||uiState.backupBusy)return;const book=uiState.novelBooks.find(b=>b.id===id),nodes=document.querySelectorAll('.novel-paragraph');if(!book||!nodes.length||(book.currentChapter||0)!==chapterAtScroll)return;const y=Math.max(80,($('readerTop')?.getBoundingClientRect().bottom||0)+16);let lo=0,hi=nodes.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(nodes[mid].getBoundingClientRect().bottom<y)lo=mid+1;else hi=mid;}const rect=nodes[lo].getBoundingClientRect();if(rect.bottom>0&&rect.top<window.innerHeight){const ch=book.currentChapter||0;if(novelResume(id,ch)!==lo){saveStudio('resume:'+id+':'+ch,{kind:'resume',paragraph:lo});const progress=readingProgress(book,ch,lo,studioLog());if($('novelLocalProgress'))$('novelLocalProgress').textContent='本章 '+progress.local+'%';if($('novelGlobalProgress'))$('novelGlobalProgress').textContent='全書 '+progress.position+'%';}}},650);}
+  if(uiState.view==='novels'&&uiState.activeBookId&&!uiState.backupBusy&&!novelScrollTimer){const id=uiState.activeBookId,chapterAtScroll=uiState.novelBooks.find(b=>b.id===id)?.currentChapter||0;novelScrollTimer=setTimeout(()=>{novelScrollTimer=null;if(uiState.view!=='novels'||uiState.activeBookId!==id||uiState.backupBusy)return;const book=uiState.novelBooks.find(b=>b.id===id),nodes=document.querySelectorAll('.novel-paragraph');if(!book||!nodes.length||(book.currentChapter||0)!==chapterAtScroll)return;const y=Math.max(80,($('readerTop')?.getBoundingClientRect().bottom||0)+16);let lo=0,hi=nodes.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(nodes[mid].getBoundingClientRect().bottom<y)lo=mid+1;else hi=mid;}const rect=nodes[lo].getBoundingClientRect();if(rect.bottom>0&&rect.top<window.innerHeight){const ch=book.currentChapter||0;if(novelResume(id,ch)!==lo){saveStudio('resume:'+id+':'+ch,{kind:'resume',paragraph:lo});const progress=readingProgress(book,ch,lo,studioLog());if($('novelLocalProgress'))$('novelLocalProgress').textContent=($('novelLocalProgress').dataset.label||'本章')+' '+progress.local+'%';if($('novelGlobalProgress'))$('novelGlobalProgress').textContent='全書 '+progress.position+'%';}}},650);}
   if (scrollRaf) return;
   scrollRaf = requestAnimationFrame(() => {
     scrollRaf = 0;
