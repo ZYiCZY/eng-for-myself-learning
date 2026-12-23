@@ -20,7 +20,7 @@ const destinations=[
  ...GROUPS.flatMap(group=>group.items.map(([id,label])=>({id,label,group:group.label}))),
  ...[['map','原本的英語島地圖'],['homes','拜訪朋友家'],['scene','目前地點'],['calendar','行事曆'],['phone','手機訊息'],['diary','日記'],['career','職業與薪資']].map(([id,label])=>({id,label,group:'英語島',mode:true}))
 ];
-const keywords={learn:'今天 每日 任務 今日 新詞 複習 雙考 TOEIC IELTS',listening:'聲音 語音 配音 角色 聲線 音檔 收藏 聽力 聽寫 voice audio Kokoro',threads:'脆 社群閱讀 EPUB PDF TXT',research:'paper 論文 學術 文獻',unknown:'演講 即興 臨場反應 抽題 口試',mystery:'推理解謎 案件 證據牆',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',university:'教科書 教材 textbook university press 心理學 資管 研究方法 鑑識科學 犯罪心理 密碼學 推理 懸疑 forensic cipher detective 計算機科學 網路 作業系統 資料結構 演算法 network operating system data structure B1 B2 C1',acting:'跟讀',career:'打工'};
+const keywords={learn:'今天 每日 任務 今日 新詞 複習 雙考 TOEIC IELTS',listening:'聲音 語音 配音 角色 聲線 音檔 收藏 聽力 聽寫 voice audio Kokoro',threads:'脆 社群閱讀 EPUB PDF TXT',research:'paper 論文 學術 文獻',unknown:'演講 即興 臨場反應 抽題 口試',mystery:'推理解謎 案件 證據牆',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',university:'教科書 教材 商學 會計 舞弊 行銷 行為經濟 accounting marketing textbook university press 心理學 資管 研究方法 鑑識科學 犯罪心理 密碼學 推理 懸疑 forensic cipher detective 計算機科學 網路 作業系統 資料結構 演算法 network operating system data structure B1 B2 C1',acting:'跟讀',career:'打工'};
 export function searchFeatures(input){
  const target=input.nextElementSibling;
  const query=input.value.trim().toLowerCase();
