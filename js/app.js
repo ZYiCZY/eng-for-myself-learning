@@ -7,6 +7,7 @@ import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20
 import {renderTownHome,mountTownHome} from './town-home.js?v=20261224-air1';
 import {takeTown,renderTownMisses} from './town-review.js?v=20261224-air1';
 import {mountMapHome} from './island-map-home.js?v=20261224-press9';
+import './mini-player.js?v=20261224-mini1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261224-exam4';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
@@ -1874,7 +1875,7 @@ document.addEventListener('input',event=>{
   if(event.target.matches('.feature-search input'))searchFeatures(event.target);
 });
 
-import {mountPocketMedia} from './pocket-media.js?v=20261224-air1';
+import {mountPocketMedia} from './pocket-media.js?v=20261224-mini1';
 import {syncMusicCard} from './iphone-os.js?v=20261223-music1';
 const mountMedia=()=>document.querySelectorAll('[data-pocket-media]:not([data-ready])').forEach(n=>mountPocketMedia(n,n.dataset.pocketMedia));
 new MutationObserver(()=>{mountMedia();syncMusicCard();}).observe(document.body,{childList:true,subtree:true});mountMedia();

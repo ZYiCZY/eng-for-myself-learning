@@ -14,7 +14,7 @@ export function claimAudio(kind){
 }
 export function onAudioClaim(handler){
  if(typeof window==='undefined')return ()=>{};
- const fn=e=>{const kind=e.detail?.kind;if(kind)handler(kind);};
+ const fn=e=>{const kind=e.detail?.kind;if(kind)handler(kind,e.detail.from);};
  window.addEventListener(EVENT,fn);
  return ()=>window.removeEventListener(EVENT,fn);
 }

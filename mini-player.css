@@ -1,0 +1,26 @@
+/* ♫ in the top bar and the side menu, and the panel it opens. */
+[data-mini-open]{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+[data-mini-open] i{font-style:normal;display:inline-block;line-height:1}
+[data-mini-open].turning{outline:2px solid var(--brand);outline-offset:-2px}
+.sidebar [data-mini-open]{width:100%;margin-bottom:8px}
+.mini-player{position:fixed;z-index:70;right:12px;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 150px));box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px #0004}
+.mini-player>*{flex:none}
+.mini-player [hidden]{display:none!important}
+.mini-now{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center}
+.mini-text{display:grid;gap:2px;min-width:0}
+.mini-text strong,.mini-text small{overflow-wrap:anywhere;line-height:1.3}
+.mini-row,.mini-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.mini-player .btn{min-height:44px;min-width:44px}
+.mini-player .mini-page{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;gap:8px;align-content:start}
+.mini-player .music-list{max-height:none;margin:4px 0}
+.mini-tabs [aria-pressed=true],.mini-station.on,.mini-player .music-row.active{outline:2px solid var(--brand);outline-offset:-2px;background:var(--accent-soft)}
+.mini-station{text-align:left;justify-content:flex-start;white-space:normal}
+.mini-station.on::before{content:'♫ '}
+.mini-vinyl{position:relative;width:64px;height:64px;border-radius:50%;background:conic-gradient(from 20deg,#fff0 0 8%,#fff3 13%,#fff0 18% 58%,#fff3 63%,#fff0 68%),repeating-radial-gradient(circle,#1b1b1d 0 1.5px,#2c2c30 1.5px 3px);box-shadow:0 2px 6px #0005}
+.mini-vinyl::before{content:'';position:absolute;inset:31%;border-radius:50%;background:#2f7d57}
+.mini-vinyl img{position:absolute;inset:29%;width:42%;height:42%;border-radius:50%;object-fit:cover}
+.mini-vinyl::after{content:'';position:absolute;inset:46%;border-radius:50%;background:var(--surface)}
+@keyframes mini-turn{to{transform:rotate(1turn)}}
+.mini-vinyl.turning,[data-mini-open].turning i{animation:mini-turn 4s linear infinite}
+@media(prefers-reduced-motion:reduce){.mini-vinyl.turning,[data-mini-open].turning i{animation:none}}
+.audio-on{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px;background:var(--accent-soft)}

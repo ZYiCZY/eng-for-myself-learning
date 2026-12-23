@@ -1,4 +1,4 @@
-// Three short original tunes for the record shop, played by the browser itself. No recordings.
+// The piano's notes, and three short tunes played by the browser itself. The tunes are off the shelves since 24 December 2026 (she did not like them); nothing plays them now.
 let ac,bus,timer=null,stopAt=null;
 const N=n=>440*2**((n-69)/12);
 export const RECORDS=[
