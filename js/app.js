@@ -901,6 +901,8 @@ document.addEventListener('click', async e => {
     try{const n=saveCategories(map);render();showToast('已採用 '+n+' 本的建議分類，仍可逐本修改');}catch(err){showToast('分類未能保存：'+err.message);}return;
   }
   if(d.openPack||d.openArticle||d.openPress||d.openNovel){
+    // A tap that comes before the shelf has been read waits for it instead of being lost.
+    if(uiState.novelLibraryLoading){showToast('正在讀取本機書庫…');await libraryReady;if(uiState.novelLibraryError)showToast('本機書庫讀取失敗，請重新整理');}
     if(uiState.novelLoading||uiState.novelLibraryLoading||uiState.novelLibraryError||!/^[a-z0-9-]*$/.test(d.openPack||d.openPress||d.openNovel||''))return;
     uiState.novelLoading=true;btn.disabled=true;if(d.openPack||d.openNovel)showToast(d.openNovel?'正在打開小說…':'正在下載教科書…');
     try{
@@ -1842,7 +1844,7 @@ setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view
 window.ecuAppReady=true;
 // open-knowledge.html hands over one book or article to open; it goes through the normal shelf buttons.
 function openRequestedReading(){let r=null;try{r=JSON.parse(sessionStorage.getItem('ecu_open_request')||'null');sessionStorage.removeItem('ecu_open_request');}catch{}if(!r||typeof r!=='object')return;const b=document.createElement('button');b.hidden=true;for(const k of ['openPack','openArticle','libraryTextbook','libraryTitle'])if(typeof r[k]==='string')b.dataset[k]=r[k];document.body.append(b);b.click();b.remove();}
-refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);});
+const libraryReady=refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);});
 
 document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el=document.getElementById('scenarioWords'),v=e.target.value.trim();if(el)el.textContent=v?v.split(/\s+/).length:0;}});
 
