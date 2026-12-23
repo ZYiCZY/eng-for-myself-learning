@@ -10,3 +10,9 @@ let mail=0,senders=new Set();for(let h=0;h<24*28;h++){const m=arriving(h);assert
 assert(mail>28*3&&mail<28*10,'messages in four weeks: '+mail);assert(senders.size>=9,[...senders].join());
 for(const l of LESSONS){assert(l.teach.length===2&&l.qs.length===4,l.id);for(const x of l.qs){assert(x.a.length===3&&new Set(x.a).size===3&&x.a[x.ok]&&x.why&&x.whyZh,l.id+': '+x.s);}}
 console.log('Town data: '+NAMES10.length+' timetables, '+mail+' messages in 28 days, '+LESSONS.length+' lessons passed.');
+// The cottage: every piece is on a shelf once, has art, a price, and the first house is allowed as it stands.
+import {GOODS,SHELVES,PAINTS,firstHouse,tidy,allowed,VISIT} from '../town/js/house.js';
+import {ATLAS} from '../town/js/atlas.js';
+const shelf=SHELVES.flatMap(s=>s[2]);assert.deepEqual([...shelf].sort(),Object.keys(GOODS).sort());for(const k in GOODS){const g=GOODS[k];assert(ATLAS[g[0]][g[1]],k);assert(g[4]>0&&g[5]>0&&['floor','rug','wall'].includes(g[6]),k);if(g[7]?.act==='sleep')assert.deepEqual(ATLAS.bedsleep[g[1]].slice(2),ATLAS.beds[g[1]].slice(2),k);}
+assert.deepEqual(tidy(firstHouse()),firstHouse());assert.deepEqual(tidy({items:'x'}),firstHouse());assert.equal(tidy({items:[{id:3,k:'nothing',r:'home',x:1,y:1},{id:4,k:'piano',r:'garden',x:1,y:1},{id:9,k:'piano',r:'',x:0,y:0}],paints:['navy','?'],paint:{home:'navy',moon:'navy'}}).items.length,1);assert(!allowed('piano','garden')&&allowed('bench','garden'));assert.deepEqual(Object.keys(VISIT).sort(),[...NAMES10].sort());assert(PAINTS.cream);
+console.log('Cottage: '+shelf.length+' pieces, '+Object.keys(PAINTS).length+' colours passed.');
