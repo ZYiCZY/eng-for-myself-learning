@@ -1,7 +1,7 @@
 // ECU University Press: catalogue, contents and chapter pages for the original textbooks in books/press/.
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages} from './press-format.js?v=20261223-press1';
-import {figureSvg} from './press-figures.js?v=20261223-press4';
+import {figureSvg} from './press-figures.js?v=20261223-press5';
 export const VOLUMES=[
  {slug:'how-memory-works',level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -11,13 +11,15 @@ export const VOLUMES=[
  {slug:'secrets-in-plain-sight',level:'B2',subject:'密碼學',colour:'#2d3e63',title:'Secrets in Plain Sight',subtitle:'Codes and Ciphers for Mystery Readers',zh:'燈塔、密信和被改過的日誌，程式可以自己跑'},
  {slug:'inside-computer-networks',level:'B1',subject:'計算機網路',colour:'#1d6a5f',title:'Inside Computer Networks',subtitle:'How a Message Finds Its Way',zh:'海邊旅館每晚兩點十三分斷網，從封包查到憑證'},
  {slug:'understanding-operating-systems',level:'B2',subject:'作業系統',colour:'#8a4a1f',title:'Understanding Operating Systems',subtitle:'The Manager Nobody Sees',zh:'博物館售票機每天同一分鐘卡死，還弄丟一筆捐款'},
- {slug:'the-art-of-data-structures',level:'B2',subject:'資料結構',colour:'#7b2d3a',title:'The Art of Data Structures',subtitle:'A Place for Everything',zh:'紅色行李箱被冒領，用雜湊表、樹和圖找出內應'}
+ {slug:'the-art-of-data-structures',level:'B2',subject:'資料結構',colour:'#7b2d3a',title:'The Art of Data Structures',subtitle:'A Place for Everything',zh:'紅色行李箱被冒領，用雜湊表、樹和圖找出內應'},
+ {slug:'following-the-money',level:'B2',subject:'會計與舞弊偵查',colour:'#3d5a2a',title:'Following the Money',subtitle:'Accounting for Detectives',zh:'帳面賺八萬卻發不出薪水，跟著鑑識會計師數箱子'},
+ {slug:'why-we-buy',level:'B1',subject:'行銷與行為經濟',colour:'#a03c5a',title:'Why We Buy',subtitle:'Marketing and the Mind of the Customer',zh:'茶葉網店訂閱暴增七倍，老顧客卻都跑了'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();
 async function load(slug){
  if(!books.has(slug)){
-  const pending=fetch('./books/press/'+slug+'.txt?v=20261223-press4').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
+  const pending=fetch('./books/press/'+slug+'.txt?v=20261223-press5').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
   books.set(slug,pending);pending.then(b=>books.set(slug,b),()=>books.delete(slug));
  }
  return books.get(slug);
