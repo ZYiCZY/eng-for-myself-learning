@@ -1,0 +1,822 @@
+title: Understanding Operating Systems
+subtitle: The Manager Nobody Sees
+level: B2
+subject: 作業系統
+colour: #8a4a1f
+intro: 虛構的馬洛博物館，售票機每天十一點零七分卡死，一筆四千英鎊的捐款也不見了。用行程、排程、鎖、記憶體和檔案系統把真相找出來。
+
+# The Manager Inside the Machine
+> Explain the two main roles of an operating system.
+> Describe what happens during a system call.
+> Distinguish user mode from kernel mode.
+
+## Seven minutes past eleven
+The Marlow Museum has one computer that matters. It sells tickets, records donations, prints reports and plays a recording of birdsong in the entrance hall. For eight years nobody has thought about it. Then, one Monday in April, it freezes at seven minutes past eleven. The queue reaches the car park. Somebody restarts it, and it behaves perfectly for the rest of the day.
+On Tuesday it freezes again. The time is 11:07.
+Ravi Sandoval is asked to look at it. The director, Dr Linnea Holt, has already decided what has happened. The museum has recently refused to sell a painting to a wealthy collector, and she suspects revenge. "It's sabotage," she says. "Machines don't have a sense of time." The museum and the people are fictional. The faults that Ravi will find are among the oldest in computing.
+
+## An illusionist and a referee
+An operating system has two jobs. The first is to make the machine pleasant to use. A disk is a surface covered with billions of tiny marks. The operating system lets you say "open the file called donations". Programs believe that they have the processor, the memory and the screen to themselves. It is a useful illusion, and it is maintained thousands of times each second.
+The second job is to share. Ten programs want the processor, and there may be only four cores. Two programs want the same printer. Somebody has to decide who goes first, prevent one program from reading another's secrets, and stay calm. Here the operating system is a referee.
+A well-known textbook, which is free to read online, divides the whole subject into three parts: virtualisation, concurrency and persistence [1]. They will be the three parts of Ravi's investigation too, although he does not know it yet.
+
+## Asking politely
+A program is not allowed to touch the disk or the network directly. If it were, one careless program could destroy everything. Modern processors therefore have at least two modes. Ordinary programs run in user mode, with limited rights. The core of the operating system, called the kernel, runs in kernel mode, with full rights.
+When a program needs something that it is not permitted to do, it makes a system call. The processor switches to kernel mode, the kernel checks the request, does the work and returns the result.
+@fig kernel | A system call crosses the border between user mode and kernel mode, and comes back.
+```python
+import os
+
+reader, writer = os.pipe()               # ask the kernel for a small channel
+sent = os.write(writer, b"One adult, two children")
+print("The kernel accepted", sent, "bytes")
+print("Read back:", os.read(reader, 100).decode())
+
+try:
+    os.read(999, 100)                    # a channel that we never opened
+except OSError as error:
+    print("Refused:", error.strerror)
+```
+```output
+The kernel accepted 23 bytes
+Read back: One adult, two children
+Refused: Bad file descriptor
+```
+The last request is refused politely. That refusal is one of the most valuable things that an operating system does.
+
+## Simple pieces that fit together
+In 1974 Dennis Ritchie and Ken Thompson described UNIX, a system which treated files, devices and communication between programs in a similar way [2]. The idea was elegant: learn a few operations, such as open, read, write and close, and you can use almost everything. Many systems in use today, including those in phones, have inherited this style.
+@table Two roles, many examples
+Role | Example | What would happen without it
+Illusionist | Files with names | You would have to remember positions on a disk
+Illusionist | Private memory | Programs would overwrite one another
+Referee | Sharing the processor | One program could stop all the others
+Referee | Permissions | Anyone could read the donations
+@end
+@key
+The operating system makes a difficult machine look simple, and makes many programs behave as neighbours.
+@end
+@case Two entries in a notebook
+Ravi begins with two questions. What does the machine do at 11:07 that it does not do at 11:06? And is the freeze the only strange thing that has happened?
+The second question produces a silence. Then Joss, the student who works at the ticket desk, says quietly that a donation has disappeared. On Monday a visitor gave four thousand pounds by card. Joss entered it and saw the words "Donation saved". After the restart it was not there. "I didn't take it," says Joss, before anybody has suggested it.
+@end
+
+@words
+freeze | v. | (of a computer) to stop responding | 當機、卡住 | the screen freezes
+sabotage | n. | deliberate damage to equipment or plans | 蓄意破壞 | an act of sabotage
+illusion | n. | something that seems real but is not | 幻象 | maintain an illusion
+referee | n. | a person who makes sure that rules are followed | 裁判 | act as a referee
+permit | v. | to allow | 允許 | be permitted to do something
+elegant | adj. | clever, simple and attractive | 優雅的 | an elegant idea
+@end
+@quiz
+? Why are ordinary programs run in user mode?
+- They are slower than the kernel.
++ A careless or dishonest program must not control the whole machine.
+- They do not need memory.
+- Users prefer it.
+= 限制權限，才不會讓一個程式毀掉整台機器。
+? What is a system call?
+- A telephone call to a technician
+- An error message
++ A request from a program to the kernel
+- A way of closing a file
+= 程式沒有權限做的事，要透過系統呼叫請核心代勞。
+? Which is an example of the operating system as a referee?
+- Giving names to files
+- Showing a picture
+- Hiding the shape of a disk
++ Deciding which program uses the processor next
+= 分配共享資源是裁判的角色。
+? What do we know about the donation so far?
++ The screen said that it was saved, but it was missing after the restart.
+- Joss has taken it.
+- The visitor cancelled it.
+- The collector removed it.
+= 目前只知道畫面顯示已儲存，重開後卻不見了。
+@end
+@write Explain to a museum visitor what an operating system does, without using technical words.
+Think of the staff that you don't notice today. Somebody opened the doors, decided how many people may enter each room, and made sure that no one touches the paintings. You only see a pleasant museum. An operating system does this inside a computer. It makes the place easy to use, and it stops the visitors from getting in one another's way.
+@end
+
+# Programs That Live
+> Distinguish a program from a process.
+> Compare processes and threads.
+> Describe the states of a process.
+
+## A recipe is not a dinner
+A program is a file. It lies on a disk and does nothing, like a recipe in a book. When the operating system starts it, it becomes a process: the recipe is being cooked, in a particular kitchen, at a particular moment. The same recipe can be cooked twice at the same time, and the two dinners have nothing to do with each other.
+A process has its own memory, its open files and a number, called a process ID. If it crashes, its neighbours normally continue. This separation is deliberate, and it is one of the reasons why one bad web page does not close your music.
+
+## Running, ready, blocked
+A process is not always working. Most of the time, most processes are waiting. A process is running when a processor core is carrying out its instructions. It is ready when it could run, but no core is free. It is blocked when it cannot continue until something happens: a key is pressed, a file arrives, a lock is released.
+@fig states | The three states of a process. A blocked process must become ready before it can run again.
+The distinction between ready and blocked is Ravi's first real tool. A machine in which everything is ready but slow has too much work. A machine in which everything is blocked has no work at all, and yet nothing moves.
+
+## Threads: two cooks, one kitchen
+A process can contain several threads. Threads are separate lines of work which share the same memory. Two cooks in one kitchen can pass ingredients to each other quickly. They can also reach for the same knife.
+@table Process or thread?
+Question | Two processes | Two threads in one process
+Is memory shared? | Not normally | Yes
+What if one crashes? | The other usually survives | Both usually end
+Is communication easy? | It needs the kernel | They read the same data
+What is the main danger? | Higher cost | Unexpected interference
+@end
+The ticket program uses threads. One thread serves the desk, one prints reports, and one saves donations. They share a list of today's sales.
+```python
+import threading
+
+sales = []
+
+def serve(desk, tickets):
+    for number in range(tickets):
+        sales.append(desk)
+
+threads = [threading.Thread(target=serve, args=("Desk A", 3)),
+           threading.Thread(target=serve, args=("Desk B", 2))]
+for thread in threads:
+    thread.start()
+for thread in threads:
+    thread.join()                        # wait until it has finished
+
+print("Total sales:", len(sales))
+print("Desk A sold:", sales.count("Desk A"))
+```
+```output
+Total sales: 5
+Desk A sold: 3
+```
+Both threads write into the same list. Here nothing goes wrong. In Chapter 4 we shall be less fortunate.
+
+## Looking at a frozen machine
+On Wednesday Ravi is ready at eleven o'clock. He has opened a small window that shows every process, its state and how much of the processor it is using. At 11:07 the ticket screen stops responding.
+The processor is almost idle. It is using two per cent. The ticket program has not crashed, and it is not busy. Its threads are all blocked. They are waiting for something, very patiently.
+@key
+A frozen program is not necessarily overworked. It may be waiting for something that will never happen.
+@end
+@case A quiet machine
+"So it isn't being attacked?" asks Dr Holt. She sounds almost disappointed.
+"An attack would usually make it busy," says Ravi. "This is the opposite. It's like coming into a kitchen and finding all the cooks standing still, each of them looking at another." He writes down the names of the blocked threads: desk, report, donations. The recording of birdsong, which is a separate process, continues cheerfully in the entrance hall.
+@end
+
+@words
+process | n. | a program that is being executed | 行程 | start a process
+thread | n. | a separate line of work within a process | 執行緒 | create a thread
+blocked | adj. | unable to continue until something happens | 被阻擋的 | a blocked process
+idle | adj. | not working or being used | 閒置的 | an idle processor
+interference | n. | an unwanted effect on something | 干擾 | unexpected interference
+necessarily | adv. | in a way that must be true | 必然地 | not necessarily
+@end
+@quiz
+? What is the difference between a program and a process?
+- A program is newer.
++ A process is a program that is being executed.
+- A process is always larger.
+- There is no difference.
+= 程式像食譜，行程是正在煮的那道菜。
+? A process is waiting for a file to arrive. What is its state?
+- Running
+- Ready
+- Finished
++ Blocked
+= 等待外部事件時是 blocked，事件發生後才回到 ready。
+? What do threads in the same process normally share?
++ Memory
+- Nothing
+- Only the screen
+- Their mistakes, but not their data
+= 同一行程的執行緒共用記憶體，溝通快，也容易互相干擾。
+? What does the idle processor tell Ravi?
+- The machine is under attack.
+- The machine needs more cores.
++ The threads are waiting and not working.
+- The birdsong is too loud.
+= CPU 幾乎沒在用，代表大家都在等，不是太忙。
+@end
+@write Describe an ordinary situation (a café, an airport) in which people are "running", "ready" and "blocked".
+At the airport, the passenger who is showing her passport is running. The people behind her are ready: they could go at once if a desk were free. A man by the wall is blocked, because he cannot join the queue until his daughter comes back with the tickets. More desks would help the queue, but they would not help him at all.
+@end
+
+# Who Goes Next?
+> Explain what a scheduler decides.
+> Compare first-come, first-served with round robin.
+> Evaluate a scheduling policy with numbers.
+
+## A processor with many admirers
+The part of the operating system that chooses the next process is the scheduler. It works in a fraction of a second, and it has no way of knowing the future. Should a short job go before a long one? Should an important job interrupt an ordinary one? Each answer pleases somebody and annoys somebody else.
+
+## First come, first served
+The most obvious policy is the one that we use at a bakery. It is simple, and it seems fair. But imagine that the person in front of you is ordering a wedding cake. Three customers who each want one roll must wait for an hour. The average waiting time is dreadful, although nobody has cheated.
+
+## Taking turns
+Another policy is round robin. Every process receives a short period, called a time slice. When it ends, the process goes to the back of the line. Nobody finishes quickly if there are many jobs, but everybody begins quickly. For a person at a screen, beginning quickly is what matters.
+@fig rr | The same three jobs under two policies. Round robin starts every job early.
+```python
+from collections import deque
+
+jobs = {"yearly report": 6, "ticket": 1, "receipt": 1}
+
+def first_come(jobs):
+    clock, finished = 0, {}
+    for name, need in jobs.items():
+        clock += need
+        finished[name] = clock
+    return finished
+
+def round_robin(jobs, time_slice=1):
+    clock, finished, line = 0, {}, deque(jobs.items())
+    while line:
+        name, need = line.popleft()
+        used = min(time_slice, need)
+        clock += used
+        if need > used:
+            line.append((name, need - used))
+        else:
+            finished[name] = clock
+    return finished
+
+for policy in (first_come, round_robin):
+    result = policy(jobs)
+    average = sum(result.values()) / len(result)
+    print(policy.__name__, result, f"average {average:.1f}")
+```
+```output
+first_come {'yearly report': 6, 'ticket': 7, 'receipt': 8} average 7.0
+round_robin {'ticket': 2, 'receipt': 3, 'yearly report': 8} average 4.3
+```
+Notice who pays. Under round robin the report finishes a little later, and the two small jobs no longer suffer. The total work has not changed. Only the order has.
+
+## The cost of changing your mind
+If short slices are good, why not make them extremely short? Because changing from one process to another is not free. The kernel must save the state of the first and restore the state of the second, and the processor's fast memory is suddenly full of the wrong things. This is a context switch. If the slice is almost as short as the switch, the machine spends its life changing its mind.
+@table Choosing a policy
+Policy | Strength | Weakness
+First come, first served | Simple | Short jobs suffer behind long ones
+Shortest job first | Low average time | Long jobs may wait for ever; lengths are rarely known
+Round robin | Quick response | More switching
+Priorities | Important work first | Unimportant work may starve
+@end
+When a process with low priority never gets a turn, we say that it starves. A common remedy is ageing: the longer you wait, the more important you become. It is a kind rule, and people have used it in hospitals and post offices for a long time.
+
+## A timetable on the wall
+Ravi's question is still about time. What happens at 11:07? The machine has a list of jobs which start automatically. He prints it. At 11:05 every morning, the ticket program prepares the "morning report" for the director. It has done so for eight years.
+"Then it can't be the report," says Dr Holt. "It never caused trouble before April."
+"No," says Ravi. "Not by itself."
+@key
+A scheduler cannot make more time. It can only decide who waits.
+@end
+@case What changed in April
+Joss remembers. Since the first of April, the museum has offered cheap tickets to school groups. They arrive when the train does. The train arrives at eleven o'clock, and the walk from the station takes six or seven minutes.
+Ravi draws two lines on a sheet of paper. One is the report, which begins at 11:05 and needs a few minutes. The other is the first school group, which buys thirty tickets at once. For eight years only one of the lines existed. Now they cross. "I think," he says, "that we're looking for two innocent people who meet in a narrow corridor."
+@end
+
+@words
+scheduler | n. | the part of a system that decides what runs next | 排程器 | the scheduler chooses
+policy | n. | a plan or set of rules for decisions | 策略、政策 | a scheduling policy
+slice | n. | a thin piece of something | 片 | a time slice
+response | n. | an answer or reaction | 回應 | a quick response
+starve | v. | to suffer because you do not get what you need | 飢餓、得不到資源 | a process may starve
+remedy | n. | a way of solving a problem | 補救辦法 | a common remedy
+@end
+@quiz
+? What is the main weakness of first come, first served?
+- It is difficult to explain.
++ Short jobs can wait behind a very long one.
+- It changes jobs too often.
+- It ignores the order of arrival.
+= 前面有個大工作，後面的小工作都要陪等。
+? Why should a time slice not be extremely short?
+- Users dislike it.
+- Jobs would never begin.
++ Too much time would be spent on switching.
+- The clock would become wrong.
+= 切換行程有成本，切太細會把時間都花在切換上。
+? What does ageing prevent?
++ Starvation
+- Context switches
+- System calls
+- Short jobs
+= 等越久優先權越高，就不會永遠輪不到。
+? What changed in April?
+- The report was invented.
+- The machine was replaced.
+- The train stopped running.
++ School groups began to buy tickets at about the time of the report.
+= 報表八年來都在跑，新的是同一時間來買票的學校團體。
+@end
+@write Your canteen has one queue for full meals and coffee. Suggest a better policy and mention one disadvantage.
+I would open a second queue for people who want only a drink, because they now wait for ten minutes behind others who are choosing a full meal. The average waiting time would fall. The disadvantage is that a person at the front of the long queue may feel cheated when somebody who arrived later leaves first. A sign that explains the reason would help.
+@end
+
+# Two Hands, One Till
+> Recognise a race condition.
+> Explain what a critical section is.
+> Use a lock to protect shared data.
+
+## The seat that was sold twice
+While he is waiting for Thursday, Ravi looks through the old complaints. One of them interests him. A year ago two visitors held tickets for the same seat at an evening lecture. Joss had apologised, and everybody had laughed. Ravi does not laugh. He asks for the exact time of both sales. They were made at two desks, in the same second.
+
+## Read, think, write
+To sell a seat, the program does three things. It reads how many seats are left. It checks that the number is greater than zero. It writes the number minus one. Each step is correct. The trouble is what may happen between them.
+Suppose that one seat is left. Desk A reads "1". Before it can write, the scheduler gives the processor to Desk B, which also reads "1". Both desks are satisfied. Both sell.
+```python
+def sell(steps):
+    seats, remembered, sold = 1, {}, []
+    for desk, action in steps:
+        if action == "read":
+            remembered[desk] = seats
+        elif action == "sell" and remembered[desk] > 0:
+            seats = remembered[desk] - 1
+            sold.append(desk)
+    return sold, seats
+
+lucky = [("A", "read"), ("A", "sell"), ("B", "read"), ("B", "sell")]
+unlucky = [("A", "read"), ("B", "read"), ("A", "sell"), ("B", "sell")]
+print("Lucky order:  ", sell(lucky))
+print("Unlucky order:", sell(unlucky))
+```
+```output
+Lucky order:   (['A'], 0)
+Unlucky order: (['A', 'B'], 0)
+```
+The same steps, in a different order, give a different result. This is a race condition: the outcome depends on timing which nobody controls. Notice the most unpleasant detail. At the end the counter says zero, exactly as it should. The record looks perfectly healthy.
+@fig race | Desk B reads before Desk A has written. Both of them believe that they have the last seat.
+
+## One at a time, please
+The part of the program that must not be shared is the critical section. We need a rule that only one thread may be inside it at any moment. Computer scientists call this mutual exclusion. In 1965 Edsger Dijkstra published a solution for any number of competing programs, in an article of a single page [3].
+In everyday programming we use a lock. A thread takes the lock before it enters, and gives it back when it leaves. Anybody else who wants it must wait.
+```python
+import threading
+
+seats, sold, lock = 1, [], threading.Lock()
+
+def sell_safely(desk):
+    global seats
+    with lock:                           # only one thread may enter
+        if seats > 0:
+            seats -= 1
+            sold.append(desk)
+
+desks = [threading.Thread(target=sell_safely, args=(d,)) for d in "ABCDE"]
+for d in desks:
+    d.start()
+for d in desks:
+    d.join()
+print("Tickets sold:", len(sold), "- seats left:", seats)
+```
+```output
+Tickets sold: 1 - seats left: 0
+```
+
+## Why races are so hard to find
+A race may be hidden for years, because the unlucky order is rare. It often disappears when you look for it, since looking changes the timing. A test that passes a thousand times proves very little. The better defence is thought: find all the data that is shared, and ask who protects it.
+@table Is it a critical section?
+Situation | Shared and changed? | Needs a lock?
+Two threads read a price list | Shared, not changed | No
+Two threads sell the last seat | Yes | Yes
+Each thread adds to its own list | Not shared | No
+Two threads write the same report | Yes | Yes
+@end
+@key
+If two threads share data and at least one of them changes it, something must protect it.
+@end
+@case Somebody had been careful
+Ravi opens the source code of the ticket program. He expects to find no locks at all. Instead he finds a comment from last spring: "Added locks after the double booking. Everything is safe now."
+There are two of them. One protects the list of sales. The other protects the printer and the report file. The programmer had been careful and responsible. Ravi has a sinking feeling. He has met this kind of carefulness before.
+@end
+
+@words
+race condition | n. | a fault in which the result depends on timing | 競爭條件 | cause a race condition
+outcome | n. | the result of something | 結果 | predict the outcome
+exclusion | n. | the act of not allowing someone in | 排除 | mutual exclusion
+critical | adj. | extremely important | 關鍵的 | a critical section
+shared | adj. | used by more than one person or program | 共用的 | shared data
+defence | n. | protection against something | 防禦 | the best defence
+@end
+@quiz
+? Why was the same seat sold twice?
+- Joss made a typing mistake.
++ Both desks read the number before either of them had changed it.
+- The counter was broken.
+- The visitors had lied.
+= 兩個櫃台都在對方寫入前讀到「剩一個」。
+? What does mutual exclusion guarantee?
+- That every thread runs faster
+- That nobody has to wait
+- That data is never changed
++ That only one thread is in the critical section at a time
+= 互斥保證同一時間只有一個執行緒在臨界區。
+? Why is a successful test weak evidence that there is no race?
++ The unlucky order may simply not have happened.
+- Tests always change the program.
+- Races occur only on old machines.
+- Locks make tests fail.
+= 沒遇到不代表不會發生，倒楣的順序很罕見。
+? Which case needs a lock?
+- Two threads read the same list that never changes.
+- One thread works alone.
++ Two threads add to the same total.
+- Two threads use separate files.
+= 共用而且會被修改，就需要保護。
+@end
+@write Two flatmates often buy milk on the same day. Explain why this is a race condition and suggest a "lock".
+Each of us looks into the fridge, sees that there is no milk, and goes to the shop. The trouble is the time between looking and buying, because neither knows what the other is doing. A note on the fridge door could be our lock. Whoever writes "I am buying milk" goes to the shop, and the other one waits until the note has been removed.
+@end
+
+# After You. No, After You
+> Explain how deadlock arises.
+> Name the four conditions for deadlock.
+> Prevent deadlock by ordering locks.
+
+## Thursday, 11:07
+On Thursday Ravi adds two lines to the program, which write a message whenever a thread asks for a lock or receives one. At 11:07 the screen freezes, as punctual as a church. He reads the messages.
+The report thread took the printer lock. Then it asked for the sales lock, because it wanted to count the tickets. The desk thread took the sales lock, because thirty children wanted tickets. Then it asked for the printer lock, because it wanted to print them.
+Each was holding what the other needed. Each was waiting, very politely, for the other to finish. They would have waited until the end of the world.
+@fig deadlock | Each thread holds one lock and waits for the other. The circle can never open by itself.
+
+## Four conditions
+This is a deadlock. In 1971 Coffman, Elphick and Shoshani published a survey of the subject, and the four conditions that they described are still taught today [4]. All four must be present.
+@table The four conditions
+Condition | In the museum
+Mutual exclusion | Only one thread may hold a lock
+Hold and wait | Each keeps its first lock while it asks for the second
+No pre-emption | Nobody may take a lock away by force
+Circular wait | The report waits for the desk, and the desk waits for the report
+@end
+The list is not only theory. Since all four are necessary, removing any one of them is enough. It is like a table with four legs, except that you want it to fall.
+
+## Everyone walks on the same side
+The simplest cure is usually to break the circle. Decide on an order for all the locks, and make every thread take them in this order. If everybody takes the sales lock first and the printer lock second, a circle cannot form.
+```python
+def circle(waits_for):
+    for start in waits_for:
+        seen, now = [start], waits_for[start]
+        while now in waits_for and now not in seen:
+            seen.append(now)
+            now = waits_for[now]
+        if now == start:
+            return " -> ".join(seen + [start])
+    return "no circle"
+
+before = {"report": "desk", "desk": "report"}
+after = {"report": "desk"}               # the desk already has both locks
+print("Different orders:", circle(before))
+print("Same order:      ", circle(after))
+```
+```output
+Different orders: report -> desk -> report
+Same order:       no circle
+```
+There are other methods. A thread can give up after a time, release everything and try again. A system can look for circles and stop one of the victims, as many databases do. Or a designer can ask whether two locks were needed in the first place.
+
+## Good intentions
+It is worth noticing how the fault was born. Before the locks, the program was wrong now and then. After the locks, it was correct, except when it stopped completely. The programmer had repaired one half of a problem and created the other.
+This is not a reason to avoid locks. It is a reason to write down the order in which they are taken, in a place where the next person will read it.
+@key
+Locks taken in different orders can form a circle. Choose one order, and write it down.
+@end
+@case An apology to a collector
+"So nobody did it," says Dr Holt. She has written a rather sharp letter to the collector, and is relieved that it is still on her desk.
+"The report did it, and the school did it," says Ravi. "Neither of them did anything wrong." He changes four lines, so that both threads take the sales lock first. On Friday, at 11:07, thirty children buy thirty tickets, and the report slides out of the printer. Joss applauds. Then he stops. "But the donation," he says, "is still missing."
+@end
+
+@words
+deadlock | n. | a situation in which nobody can continue | 死結 | reach a deadlock
+circular | adj. | shaped like or moving in a circle | 循環的 | a circular wait
+necessary | adj. | needed for something to happen | 必要的 | a necessary condition
+release | v. | to let something go | 釋放 | release a lock
+victim | n. | someone who is hurt or chosen to suffer | 犧牲者 | choose a victim
+relieved | adj. | happy that something bad has not happened | 鬆了一口氣的 | feel relieved
+@end
+@quiz
+? What is a deadlock?
+- A program that has crashed
++ A situation in which threads wait for one another and none can continue
+- A lock that nobody uses
+- A very slow process
+= 大家互相等待，誰也無法前進。
+? How many of the four conditions must be present?
+- Any one
+- Any two
++ All four
+- None
+= 四個條件都是必要的，拿掉任何一個就不會死結。
+? Which condition does a fixed order of locks remove?
+- Mutual exclusion
+- No pre-emption
+- Hold and wait
++ Circular wait
+= 大家照同一順序取鎖，就不可能形成循環。
+? Why had the fault not appeared before April?
++ The report and a large sale had not happened at the same moment.
+- There was no report.
+- The printer was new.
+- The locks had been removed.
+= 鎖去年春天就加了，但以前兩件事沒有同時發生。
+@end
+@write Two cars meet on a narrow bridge, and neither driver will go back. Describe the four conditions, and suggest a solution.
+Only one car can use the middle of the bridge, which is mutual exclusion. Each driver keeps the part that he or she already has while waiting for the rest. Nobody can lift a car away, and each is waiting for the other, so there is a circle. A sign that gives priority to one direction would solve it, because the other driver would then wait before entering the bridge.
+@end
+
+# A Desk That Is Too Small
+> Explain what virtual memory does.
+> Describe a page fault.
+> Compare methods of choosing which page to remove.
+
+## Every process has its own map
+Each process believes that it has a large, private memory which starts at address zero. This cannot be true of all of them. The operating system and the processor maintain the illusion together. The addresses that a program uses are virtual, and they are translated into real ones, called physical addresses, at every step.
+To keep the translation manageable, memory is divided into blocks of equal size, often 4 kilobytes. A block of virtual memory is a page, and a block of physical memory is a frame. For each process, a page table records which page is in which frame. It resembles the list at a hotel desk which says who is staying in which room.
+@fig paging | Two processes use the same page numbers. Their page tables lead to different frames.
+Protection comes almost free. A process cannot read another's memory, because it has no way of even naming it.
+
+## When the page is not there
+Physical memory is limited. A page that has not been used for some time can be moved to the disk, and its frame can be given to somebody else. If the process touches the page later, the processor raises an alarm. This is a page fault. The kernel fetches the page, corrects the table, and the program continues without ever knowing.
+The name is unfortunate. A page fault is an ordinary event and not a mistake. Some need no disk at all, for example when the page is in memory already and only the table must be completed. The trouble begins when there are too many. A disk is enormously slower than memory, and a machine that does nothing but fetch and remove pages is said to be thrashing.
+
+## Which page should go?
+Think of a small desk and a tall bookcase. When the desk is full, and you need another book, which one goes back? The best choice would be the book that you will not need for the longest time. Unfortunately that requires a view of the future. In practice, systems look at the past: a page that has been used recently will probably be used again soon.
+In 1968 Peter Denning described this with the idea of a working set, the collection of pages that a process has used most recently [5]. If the working sets of all the active processes fit into memory, everything runs well. If they do not, it is better to pause one process than to torture them all.
+@table Three ways to choose
+Method | Rule | Comment
+FIFO | Remove the page that arrived first | Simple, but it may remove a favourite
+LRU | Remove the page unused for the longest time | Good, but exact records are expensive
+Optimal | Remove the page needed furthest in the future | Impossible in practice; useful for comparison
+@end
+
+## More can be worse
+It seems obvious that more memory means fewer page faults. In 1969 Belady, Nelson and Shedler showed that with FIFO this is not always true [6]. You can check it yourself.
+```python
+from collections import deque
+
+def faults(pages, frames, method):
+    memory, count = deque(), 0
+    for page in pages:
+        if page in memory:
+            if method == "LRU":
+                memory.remove(page)
+                memory.append(page)      # now the most recently used
+            continue
+        count += 1
+        if len(memory) == frames:
+            memory.popleft()
+        memory.append(page)
+    return count
+
+pages = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]
+for method in ("FIFO", "LRU"):
+    for frames in (3, 4):
+        print(method, frames, "frames:", faults(pages, frames, method), "faults")
+```
+```output
+FIFO 3 frames: 9 faults
+FIFO 4 frames: 10 faults
+LRU 3 frames: 10 faults
+LRU 4 frames: 8 faults
+```
+With FIFO, the larger memory produces more faults. With LRU, this can never happen. An assumption that everybody holds is always worth a small experiment.
+@key
+Virtual memory gives each process a private world. It works well as long as the pages in active use fit into real memory.
+@end
+@case A wrong turning
+Ravi wonders whether the donation was lost because the machine ran out of memory. It is a reasonable idea, so he tests it properly. He looks at the record of page faults for Monday. There were few, and none at the time in question.
+He writes "not memory" in his notebook and underlines it. Joss is disappointed. "You've just lost an hour," he says. "No," says Ravi. "I've lost a suspect. That's progress." What he needs, he realises, is not the place where the program keeps things while it is running. It is the place where things survive when it is not.
+@end
+
+@words
+virtual | adj. | made to seem real by software | 虛擬的 | virtual memory
+physical | adj. | real; that can be touched | 實體的 | physical memory
+translate | v. | to change something into another form | 轉換 | translate an address
+fetch | v. | to go and bring something back | 取回 | fetch a page
+manageable | adj. | easy enough to deal with | 可處理的 | keep it manageable
+assumption | n. | something believed without proof | 假設 | test an assumption
+@end
+@quiz
+? Why can a process not normally read another process's memory?
+- It is too polite.
++ Its page table contains no route to it.
+- The memory is on the disk.
+- The two processes have different names.
+= 行程只能透過自己的分頁表存取記憶體，根本「叫不到」別人的位址。
+? Is a page fault always a mistake in the program?
+- Yes, the program must be repaired.
+- Yes, and it always needs the disk.
++ No, it is an ordinary event that the kernel handles.
+- No, it happens only when the computer starts.
+= 分頁錯誤是正常機制，有些甚至不需要讀磁碟。
+? What is thrashing?
+- Removing a process by force
+- Writing a file twice
+- A fault in the processor
++ Spending most of the time moving pages and not doing useful work
+= 工作集放不下時，機器忙著搬頁，沒在做正事。
+? What did the experiment with FIFO show?
++ More frames can sometimes cause more page faults.
+- LRU is always slower.
+- Memory should be as small as possible.
+- FIFO can see the future.
+= 這就是 Belady 異常：FIFO 下，頁框變多反而錯更多次。
+@end
+@write Your desk holds three books, and you are studying four subjects. Describe what happens and suggest two improvements.
+Every time I change the subject, I have to put one book back and fetch another, and in the end I spend more time walking than reading. This is thrashing. I could buy a larger desk, which corresponds to more memory. Or I could study only two subjects in one afternoon, so that everything I need stays within reach.
+@end
+
+# Saved Is a Strong Word
+> Explain what a file system records.
+> Describe why a "saved" file may be lost.
+> Use safe methods for writing important data.
+
+## Names, places and dates
+A file system turns a disk into something that people can understand. For every file it records metadata: the size, the owner, the times of change and the places on the disk where the content lies. Folders connect names to these records. When you rename a large film, nothing is copied. Only a name changes, and it takes no time at all.
+
+## The long way to the disk
+What happens when a program writes? You might imagine that the data goes straight to the disk. It does not. It passes through several waiting rooms.
+@fig writepath | A write passes through several buffers. A power cut destroys everything that has not reached the disk.
+There is a good reason. A disk is slow, and many small writes can be collected into one large one. So the program's library keeps some data, the kernel keeps some more in memory, and the device itself may have a small memory of its own. The call returns quickly and says "done". What it means is "I have it", and not "it is safe".
+@table What does "done" mean?
+Step | Survives a crash of the program? | Survives a power cut?
+Data in the program's own buffer | No | No
+Data accepted by the kernel | Yes | No
+Data confirmed after a successful sync | Yes | Yes, if the device is honest
+@end
+
+## Insisting
+If data really matters, a program has to insist. It empties its own buffer, and then it asks the kernel to push the data to the device and wait for the answer. On many systems the call is named fsync. Its manual page adds a warning that surprises almost everyone: the file is safe, but the entry in the folder that contains its name may need a sync of its own [7].
+There is also a well-known pattern for replacing a file. Never write over the only good copy. Write a new file, make sure that it is complete, and then change the name in one step.
+```python
+import os, tempfile
+
+def save_safely(path, text):
+    temporary = path + ".new"
+    with open(temporary, "w") as file:
+        file.write(text)
+        file.flush()                     # empty the program's own buffer
+        os.fsync(file.fileno())          # wait for the device
+    os.replace(temporary, path)          # change the name in one step
+
+with tempfile.TemporaryDirectory() as folder:
+    path = os.path.join(folder, "donations.txt")
+    save_safely(path, "0 pounds")
+    save_safely(path, "4000 pounds")
+    print(open(path).read())
+    print(os.listdir(folder))
+```
+```output
+4000 pounds
+['donations.txt']
+```
+At every moment, either the old file or the new one is there, whole. A reader never sees half of each.
+
+## Writing the plan first
+Many operations change several places at once. If the power fails in the middle, the disk is left in a state that makes no sense. Modern file systems therefore often keep a journal. They write down what they are about to do, then they do it, and then they cross it out. After a crash, the system reads the journal and either finishes the work or forgets it. Databases use the same idea.
+@key
+"Saved" may mean only "accepted". If you cannot afford to lose it, wait until the device has confirmed it.
+@end
+@case Four thousand pounds
+Ravi finds the function that saves donations. It writes the donation, shows "Donation saved", and leaves the rest to the system. Usually the data reaches the disk within half a minute or so. On that Monday the visitor gave the money at 11:06. At 11:07 the machine froze, and somebody pulled out the plug.
+"Pulled out the plug?" asks Ravi. There is a pause. "It wasn't answering," says Dr Holt. "And the queue was in the car park." She has gone slightly pink. The money itself, of course, was never lost. The bank had received it. What had disappeared was only the museum's memory of it.
+@end
+
+@words
+persistence | n. | the ability to continue to exist | 持久性 | data persistence
+buffer | n. | a place where data waits for a short time | 緩衝區 | empty the buffer
+insist | v. | to say firmly that something must happen | 堅持 | insist on an answer
+confirm | v. | to say that something is certain | 確認 | confirm that it is safe
+journal | n. | a written record of events | 日誌 | keep a journal
+pattern | n. | a method that can be used again | 模式、做法 | a well-known pattern
+@end
+@quiz
+? A write returns successfully. What can we be sure of?
+- The data will survive a power cut.
++ The system has accepted the data.
+- The file has a new name.
+- Nobody else can read it.
+= 寫入成功只代表系統收下了，不代表已經到磁碟。
+? Why do systems keep data in buffers?
+- To save electricity
+- To hide mistakes
++ To combine many small, slow operations
+- To make files private
+= 把很多小寫入合併成一次，磁碟才不會太慢。
+? What is the advantage of writing a new file and then renaming it?
+- It uses less space.
+- It is the fastest method.
+- It makes a journal unnecessary.
++ A complete version exists at every moment.
+= 不論何時中斷，不是舊檔完整就是新檔完整。
+? Why did the donation disappear from the museum's records?
++ The power was cut before the data had reached the disk.
+- Joss deleted it.
+- The bank refused it.
+- The report printed it.
+= 11:06 捐款、11:07 拔插頭，資料還在記憶體裡。
+@end
+@write Write a clear message that a program could show in place of "Saved", for three different stages.
+While the data is still on its way, the program could say, "Saving your donation. Please do not turn off the machine." When the device has confirmed it, it could say, "Your donation has been stored safely." If something goes wrong, it should be honest: "We could not store this donation. Please write down the number 2041 and call the office." The third message is the one that programmers most often forget.
+@end
+
+# The Rover, the Report and the Truth
+> Explain priority inversion.
+> Follow a method for investigating a system failure.
+> Connect all the evidence in the case.
+
+## A problem on another planet
+In July 1997 a spacecraft called Pathfinder landed on Mars. After it had started to collect weather data, its computer began to restart itself, again and again. The team on Earth had to repair it from a very great distance.
+Glenn Reeves, who led the software team, later explained the fault [8]. A task with low priority, which collected the weather data, held a shared resource. An important task needed the same resource, so it had to wait. That was normal, and it should have been short. But several tasks of medium priority were ready to run, and they pushed the unimportant task aside. So the unimportant task could not finish, and the important task waited for all of them. A guard, which checks that important work is finished in time, saw the delay and restarted the computer.
+@fig inversion | The high task waits for the low one, and the low one cannot run because of the medium one.
+This is priority inversion. The most important task had, in effect, become the least important. The remedy is called priority inheritance: while the low task holds something that the high task needs, it borrows the high priority. It finishes quickly, gives the resource back, and becomes unimportant again. The team changed the setting, tested it on a copy on Earth, and sent the change to Mars.
+
+## What the two machines have in common
+A museum and a spacecraft seem to have little in common. But both were built by careful people. In both, every part was correct on its own, and the fault lived in the meeting of the parts. In both, a restart hid the evidence and made the machine look healthy.
+```python
+def finished_at(inheritance):
+    # Work left for each task; the high task needs what the low task holds.
+    left, clock = {"low": 2, "medium": 5, "high": 1}, 0
+    while left["high"]:
+        clock += 1
+        if left["low"] and (inheritance or not left["medium"]):
+            left["low"] -= 1
+        elif left["low"]:
+            left["medium"] -= 1
+        else:
+            left["high"] -= 1
+    return clock
+
+print("Important task finished without inheritance:", finished_at(False))
+print("Important task finished with inheritance:   ", finished_at(True))
+```
+```output
+Important task finished without inheritance: 8
+Important task finished with inheritance:    3
+```
+
+## How to investigate
+Looking back, Ravi's method was more important than his knowledge.
+@table Six steps for a difficult fault
+Step | What Ravi did
+Describe exactly what happens | "It freezes at 11:07", and not "it's broken"
+Ask what is different | The schools in April
+Look before you restart | The threads were blocked and the processor was idle
+Make the system tell you | Messages at every lock
+Test an idea so that it can fail | "Not memory"
+Prove the repair | The same school, the same report, the same minute
+@end
+The third step is the hardest, because there is always a queue. A restart is sometimes the right decision. But spend one minute first, and write down what you see. After the restart it will be gone.
+
+## The solution
+Three faults were hidden in one quiet machine, and each had covered the next. Last spring a race sold one seat twice. The locks that cured the race made a deadlock possible. The deadlock waited for a year, until a train and a report arrived together. The people in the queue needed help, so the plug was pulled out, and the plug destroyed a donation that had been accepted but not yet stored.
+There was no thief, no collector and no saboteur. There was a chain of sensible decisions. Each of them looked harmless from where the person was standing.
+@key
+Large failures are often made of small, reasonable decisions that meet at the wrong moment.
+@end
+@case The last entry
+Dr Holt telephones the visitor, who is delighted to be thanked twice. A small sign now hangs beside the plug: "Please ask Ravi first. If he isn't here, take a photograph of the screen."
+Joss has decided to study computing. On his last day he brings Ravi a present, a kitchen timer in the shape of an egg. It has been set to 11:07. "Machines do have a sense of time," says the card. "They just never tell you what they're waiting for."
+@end
+
+@words
+priority | n. | the importance of something compared with other things | 優先權 | a high priority
+inversion | n. | the act of turning something the wrong way round | 反轉 | priority inversion
+borrow | v. | to use something that belongs to another for a time | 借用 | borrow a priority
+evidence | n. | facts that show what is true | 證據 | hide the evidence
+harmless | adj. | not dangerous | 無害的 | look harmless
+sensible | adj. | showing good judgement | 明智的 | a sensible decision
+@end
+@quiz
+? Why did the important task on Pathfinder have to wait so long?
+- Mars is far away.
+- It had the lowest priority.
++ Medium tasks prevented the low task from finishing and releasing the resource.
+- The weather was bad.
+= 低優先權的工作拿著資源，卻被中優先權的工作一直擠掉。
+? What does priority inheritance do?
++ It temporarily raises the priority of the task that holds the resource.
+- It removes all priorities.
+- It restarts the computer.
+- It gives the resource to the medium task.
+= 暫時借用高優先權，趕快做完並歸還資源。
+? Why should you look before you restart?
+- A restart is forbidden.
+- It makes the queue shorter.
+- The machine may be cold.
++ The restart destroys the evidence.
+= 重開後狀態就不見了，先拍照或記錄。
+? How were the three faults in the museum connected?
+- They had the same programmer and the same date.
++ The cure for the race allowed the deadlock, and the restart after it lost the donation.
+- They were all caused by the collector.
+- They were not connected.
+= 修競爭條件的鎖造成死結，死結後拔插頭讓捐款紀錄遺失。
+@end
+@write Write a short report for the director: what happened, why, and what has been changed. Do not blame anybody.
+The ticket machine froze because the morning report and a large group sale each waited for something that the other was holding. This became possible in April, when school groups started to arrive during the report. When the machine was switched off, a donation that had been accepted, but not yet written to the disk, was lost from our records. Both parts now ask for shared resources in the same order, and donations are confirmed only after they have been stored. We have also put a short checklist beside the machine.
+@end
+
+@refs
+[1] Arpaci-Dusseau, R. H., & Arpaci-Dusseau, A. C. Operating Systems: Three Easy Pieces. Arpaci-Dusseau Books. | https://pages.cs.wisc.edu/~remzi/OSTEP/
+[2] Ritchie, D. M., & Thompson, K. (1974). The UNIX time-sharing system. Communications of the ACM, 17(7), 365–375. | https://doi.org/10.1145/361011.361061
+[3] Dijkstra, E. W. (1965). Solution of a problem in concurrent programming control. Communications of the ACM, 8(9), 569. | https://doi.org/10.1145/365559.365617
+[4] Coffman, E. G., Elphick, M. J., & Shoshani, A. (1971). System deadlocks. ACM Computing Surveys, 3(2), 67–78. | https://doi.org/10.1145/356586.356588
+[5] Denning, P. J. (1968). The working set model for program behavior. Communications of the ACM, 11(5), 323–333. | https://doi.org/10.1145/363095.363141
+[6] Belady, L. A., Nelson, R. A., & Shedler, G. S. (1969). An anomaly in space-time characteristics of certain programs running in a paging machine. Communications of the ACM, 12(6), 349–353. | https://doi.org/10.1145/363011.363155
+[7] Linux man-pages project. fsync(2): synchronize a file's in-core state with storage device. | https://man7.org/linux/man-pages/man2/fsync.2.html
+[8] Reeves, G. E. (1997). What really happened on Mars? Email reproduced by Cornell University, CS 614. | https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder2.html
+@end
