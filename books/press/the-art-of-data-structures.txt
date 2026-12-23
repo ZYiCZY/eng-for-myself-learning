@@ -1,0 +1,829 @@
+title: The Art of Data Structures
+subtitle: A Place for Everything
+level: B2
+subject: 資料結構
+colour: #7b2d3a
+intro: 虛構的奧德蓋特車站失物招領處有四萬件東西。一只紅色行李箱被冒領了，對方怎麼會知道裡面有什麼？用陣列、雜湊表、樹和圖一路追到答案。
+
+# The Cost of Looking
+> Explain what a data structure is.
+> Compare linear search with binary search.
+> Read simple growth rates such as O(n) and O(log n).
+
+## Forty thousand lost things
+The lost property office at Aldergate Station contains forty thousand objects. There are nine hundred umbrellas, a wedding dress, two glass eyes and a stuffed crocodile. Tilda Marsh has worked there for thirty years, and can find almost anything. Unfortunately, she retires in June. Owen Pryce has been sent to put her memory into a computer.
+On his second day something goes wrong. At twenty past two in the afternoon, a polite man called Lorimer collects a red suitcase. He describes the contents perfectly: a typed novel, tied with a blue ribbon, and one brown glove. At three o'clock a woman arrives, out of breath. She is Sabine Arkwright, the author, and she describes exactly the same suitcase. The station and its people are invented. The methods with which Owen will find the answer are not.
+
+## A shape for information
+A data structure is a way of arranging information so that certain operations become easy. No arrangement makes everything easy. A dictionary is excellent if you know the word and want the meaning. It is useless if you know the meaning and want the word. So the first question is never "What is the best structure?" It is "What will you ask it to do?"
+
+## One by one, or half by half
+When Tilda looks for a card in an unsorted box, she must check the cards one by one. This is linear search. On average she will look through half of the box, and if the card is not there, through all of it.
+If the cards are sorted, there is something better. Open the box in the middle. If the card you want comes earlier, forget the second half. Then open the remaining half in the middle, and so on. This is binary search.
+```python
+def linear(cards, wanted):
+    looks = 0
+    for card in cards:
+        looks += 1
+        if card == wanted:
+            break
+    return looks
+
+def binary(cards, wanted):
+    low, high, looks = 0, len(cards) - 1, 0
+    while low <= high:
+        looks += 1
+        middle = (low + high) // 2
+        if cards[middle] == wanted:
+            break
+        if cards[middle] < wanted:
+            low = middle + 1
+        else:
+            high = middle - 1
+    return looks
+
+for size in (1_000, 40_000, 1_000_000):
+    cards = list(range(size))
+    print(f"{size:>9,} cards: one by one {linear(cards, size - 1):,}, by halves {binary(cards, size - 1)}")
+```
+```output
+    1,000 cards: one by one 1,000, by halves 10
+   40,000 cards: one by one 40,000, by halves 16
+1,000,000 cards: one by one 1,000,000, by halves 20
+```
+@fig growth | The work of a linear search grows with the box. The work of a binary search hardly changes.
+
+## How work grows
+Computer scientists describe this with a notation that ignores small details. We say that linear search takes O(n) time: if there are twice as many cards, there is twice as much work. Binary search takes O(log n) time: twice as many cards cost one extra look.
+@table Common growth rates
+Name | Written | If the data doubles
+Constant | O(1) | Nothing changes
+Logarithmic | O(log n) | One more step
+Linear | O(n) | Twice the work
+Quadratic | O(n²) | Four times the work
+@end
+The notation is about growth, not about seconds. For twenty cards, a simple method may well be faster. A free textbook by Pat Morin develops these ideas with mathematical care, and is a good next step after this one [1].
+Even simple ideas deserve respect. In 2006 Joshua Bloch, an experienced programmer, admitted that the binary search he had written for the Java library contained an error [2]. For extremely large arrays, the sum of low and high became too big for the number type, and turned negative. It had been there for about nine years. Python's whole numbers do not have this limit, but many languages do.
+@key
+Do not ask which structure is best. Ask which operations you need, and how the work grows.
+@end
+@case Two questions
+Tilda is upset. "He knew about the glove," she says. "Nobody could have guessed the glove."
+"Then he didn't guess," says Owen. "Either he had seen inside the case, or he had seen our description of it." Tilda looks at the old computer on the counter. The description had been typed into it at noon. The case itself had been locked in the store, and she has the only key around her neck.
+@end
+
+@words
+arrange | v. | to put things in a particular order | 安排、排列 | arrange information
+operation | n. | an action performed on data | 操作 | a common operation
+linear | adj. | in a line; growing at a steady rate | 線性的 | a linear search
+notation | n. | a system of written signs | 記法 | mathematical notation
+ignore | v. | to pay no attention to something | 忽略 | ignore small details
+retire | v. | to stop working because of age | 退休 | retire in June
+@end
+@quiz
+? What does binary search require?
+- A very small collection
++ Data that is in order
+- A fast computer
+- Two people
+= 每次丟掉一半的前提，是資料已經排序。
+? The number of cards doubles. What happens to the work of a binary search?
+- It doubles.
+- It becomes four times as great.
++ It increases by about one step.
+- It becomes zero.
+= 對數成長：資料加倍，只多看一次。
+? What does O(n) describe?
+- The exact number of seconds
+- The number of errors
+- The price of the computer
++ How the work grows with the size of the data
+= 大 O 描述的是成長趨勢，不是實際秒數。
+? Why does Owen suspect the computer?
++ The description was in it, and the case itself had been locked away.
+- It is old.
+- Tilda does not like it.
+- It printed a wrong date.
+= 行李箱鎖著，能看到內容描述的地方只剩電腦。
+@end
+@write Think of a collection you own (books, photographs, clothes). Say how it is arranged, and which question it answers badly.
+My books are arranged by colour, because it looks beautiful. If somebody asks for "the thin green one", I can find it in seconds. If I want everything by one author, however, I have to look at every shelf. An alphabetical order would solve this problem, and my living room would look like an office.
+@end
+
+# Shelves and Chains
+> Compare arrays and linked lists.
+> Explain why inserting may be expensive.
+> Choose between the two for a task.
+
+## Numbered shelves
+The store has long shelves with numbered places. If you want place 512, you walk straight to it. You do not have to pass the other 511. An array works in the same way. Its elements lie side by side in memory, all of the same size, so the machine can calculate where any one of them begins. Access by position takes constant time.
+The difficulty comes with change. Suppose that Tilda wants a new umbrella to stand in place 3, and nothing may be lost. Then the umbrella from place 3 must move to 4, that one to 5, and so on to the end of the shelf. One small wish moves nine hundred umbrellas.
+
+## A chain of notes
+There is another method, and Tilda used it for years with the overflow boxes. Each box carries a note: "The next box is under the stairs." The boxes can stand anywhere. To insert one, you change two notes, and nothing has to be carried.
+This is a linked list. Each element, called a node, stores a value and a reference to the next. Its weakness is plain. To find the fortieth box, you have to follow thirty-nine notes.
+@fig arrlist | In an array, places are calculated. In a linked list, each node leads to the next.
+```python
+class Node:
+    def __init__(self, item, next_node=None):
+        self.item, self.next = item, next_node
+
+chain = Node("umbrella", Node("hat", Node("crocodile")))
+
+def show(node):
+    items = []
+    while node:
+        items.append(node.item)
+        node = node.next
+    return " -> ".join(items)
+
+print(show(chain))
+chain.next = Node("red suitcase", chain.next)     # one new node, one changed link
+print(show(chain))
+```
+```output
+umbrella -> hat -> crocodile
+umbrella -> red suitcase -> hat -> crocodile
+```
+
+## The practical truth
+On paper the two look equal: each is good at what the other does badly. In practice, arrays win more often than beginners expect. Modern processors fetch neighbouring data together, so walking along an array is very quick, while jumping between scattered nodes is slow.
+@table Array or linked list?
+Operation | Array | Linked list
+Go to position i | O(1) | O(n)
+Insert at the front | O(n) | O(1)
+Insert after a node that you already hold | O(n) | O(1)
+Walk through everything | O(n), and fast | O(n), but often slower
+@end
+What about a list that grows? The lists of Python are arrays with some empty places at the end. Usually a new element simply takes the next one. When they are all full, the list moves to a larger area, which is expensive but rare. Shared among all the additions, the average cost remains constant. The Python documentation publishes tables of such costs [3].
+
+## A gap in the numbers
+Owen uses the numbers in the store to follow the suitcase. It had stood on shelf 12, place 7. The case was collected at 14:20, but according to Tilda's book, place 7 was still full at half past one. Nobody had carried it off early. Whoever informed Mr Lorimer had not needed to touch it.
+@key
+An array knows where everything is, and hates to move. A linked list moves easily, and never knows where anything is.
+@end
+@case The missing link
+Tilda's old notes have one more use. On the back of each label she writes the number of the item that came in before it and the one that came in after it. It is a chain that can be followed in both directions.
+Owen follows it. Item 4416 leads to 4417, the suitcase, and 4417 leads to 4418, a brown glove. A single one. It had been found later, on the same train, and somebody had added it to the description of the suitcase in the computer. "At what time did you write that down?" he asks. "Twenty to two," says Tilda. So whoever told Mr Lorimer about the glove had read the record after 13:40.
+@end
+
+@words
+element | n. | one item in a collection | 元素 | the first element
+insert | v. | to put something into something else | 插入 | insert an item
+reference | n. | a value that leads to another object | 參照、指標 | follow a reference
+node | n. | one point in a linked structure | 節點 | the next node
+scattered | adj. | spread over a wide area | 分散的 | scattered nodes
+average | adj./n. | the usual amount, found by sharing a total equally | 平均（的） | the average cost
+@end
+@quiz
+? Why is access by position fast in an array?
+- The elements are small.
+- Every element knows its neighbour.
++ The machine can calculate where the element is.
+- The array is always sorted.
+= 每格大小相同、連續排列，位置可以直接算出來。
+? What is the main weakness of a linked list?
+- It cannot grow.
++ You must follow the links to reach a position.
+- It uses no memory.
+- It cannot store words.
+= 沒有編號可算，只能一個一個跟著連結走。
+? Why are arrays often faster in practice, even when both take O(n)?
++ Neighbouring data is fetched together.
+- They contain fewer elements.
+- Links are illegal in some languages.
+- Processors dislike long lists.
+= 相鄰的資料會一起載入快取，走訪比較快。
+? What does the glove tell Owen?
+- The suitcase was empty.
+- Tilda has stolen it.
+- Lorimer had lost a glove.
++ Somebody read the record after 13:40.
+= 手套是 13:40 才補進電腦的，知道手套就代表在那之後看過紀錄。
+@end
+@write A music player lets you move songs up and down in a playlist and jump to song number 40. Which structure would you choose, and why?
+I would begin with an array. People jump to a song far more often than they move one, and a playlist rarely has more than a few hundred songs, so moving them costs almost nothing. If playlists had millions of songs and changed every second, I would think again. The decision depends on what people really do.
+@end
+
+# Last In, First Out
+> Explain how stacks and queues behave.
+> Recognise everyday uses of each.
+> Use an undo history as evidence.
+
+## A pile of plates
+Some of the most useful structures are useful because of what they forbid. A stack allows you to add something at the top and to take something from the top. That is all. The last thing in is the first thing out, as with a pile of plates.
+Programs are full of stacks. When one function calls another, the machine must remember where to return, and the most recent call finishes first. Your browser's back button works in a similar manner.
+
+## A line at the counter
+A queue has the opposite character. Things join at the back and leave from the front, so the first in is the first out. It is the structure of fairness. Printers, web servers and Tilda's counter all use it.
+@fig stackq | A stack gives back the newest item. A queue gives back the oldest.
+```python
+from collections import deque
+
+pile = []
+for item in ("hat", "scarf", "umbrella"):
+    pile.append(item)
+print("The stack returns:", pile.pop())
+
+line = deque(["Mr Lorimer", "a schoolboy", "Ms Arkwright"])
+line.append("a tourist")
+print("The queue serves:", line.popleft())
+print("Next:", line[0])
+```
+```output
+The stack returns: umbrella
+The queue serves: Mr Lorimer
+Next: a schoolboy
+```
+It is worth using the special queue here. Removing the first element of an ordinary Python list moves all the others, exactly as in the previous chapter.
+
+## Undo
+Every program that offers "undo" keeps a stack of changes. When you press the button, the newest change is taken from the top and reversed. People usually forget that this stack has a second meaning. It is a history.
+@table Stack or queue?
+Situation | Structure | Reason
+Undo in a text program | Stack | The newest change goes first
+Jobs for a printer | Queue | Nobody should be overtaken
+Checking that brackets match | Stack | The last one opened must close first
+Messages waiting for a slow server | Queue | They should be handled in order
+@end
+
+## What somebody undid
+Owen opens the record of item 4417 on the old computer and looks at its undo history. On the top there is one change that Tilda does not recognise. At 13:46 somebody added a single letter, "x", at the end of the description. At 13:47 the letter was removed. The record looks untouched. But the stack remembers.
+"You click on the text in order to read the whole of it," says Tilda. "It's a small screen. And then it's very easy to press something by mistake."
+@key
+A structure that limits what you can do also promises how things will behave. The order of a stack or a queue carries information.
+@end
+@case An accidental x
+So someone stood at this counter between 13:46 and 13:48, when the screen switched itself off. Tilda was in the store, looking for a wheelchair. The door to the office had been open, as it always is.
+Owen writes a list of the people who work near the office and have been seen there. Dev Rana carries luggage on the platforms. Marguerite Sole manages the café. Felix Thorne guards the east gate. All three have known Tilda for years, and all of them bring her cake. "It can't be any of them," she says. It is what everyone always says, and sometimes it is even true.
+@end
+
+@words
+stack | n. | a pile; a structure in which the last item in is the first out | 堆疊 | the top of the stack
+queue | n. | a line; a structure in which the first item in is the first out | 佇列 | join the queue
+forbid | v. | to not allow | 禁止 | forbid an action
+undo | v. | to reverse the effect of something | 復原 | undo a change
+bracket | n. | one of a pair of signs such as ( ) | 括號 | open a bracket
+overtake | v. | to pass someone who is in front of you | 超越 | be overtaken
+@end
+@quiz
+? Items A, B and C are pushed onto a stack in this order. Which comes out first?
+- A
+- B
++ C
+- All of them together
+= 後進先出，最後放的 C 最先出來。
+? Which task suits a queue?
++ Serving customers in order of arrival
+- Undoing the last change
+- Returning from a function
+- Finding a word in a dictionary
+= 先來先服務就是佇列。
+? Why is an undo history useful to Owen?
+- It contains the visitor's name.
+- It deletes mistakes.
+- It cannot be opened.
++ It records what was changed and in what order.
+= 復原堆疊同時也是修改歷史。
+? What did the letter "x" show?
+- Tilda made a spelling mistake.
++ Somebody had touched the record at 13:46.
+- The computer was broken.
+- The case contained ten objects.
+= 有人點進紀錄時不小心按到，留下時間。
+@end
+@write Describe one stack and one queue that you met today. Explain what would happen if each behaved like the other.
+The clean plates in our kitchen are a stack, because I always take the top one. If they were a queue, I would have to pull out the lowest plate, and lunch would end badly. The line for the bus was a queue. If it had been a stack, the person who arrived last would have entered first, and there would have been an argument.
+@end
+
+# The Clerk Who Never Searches
+> Explain how a hash table finds a key.
+> Describe a collision and one way to handle it.
+> Distinguish "same bucket" from "same key".
+
+## Going straight to the drawer
+Tilda has a trick. For every claim ticket, she adds the digits and looks at the last figure of the sum. That figure tells her which of ten drawers to open. Ticket 4417 gives 4 + 4 + 1 + 7, which is 16, so it goes in drawer 6. She never searches through the drawers. She calculates.
+This is the idea of a hash table. A hash function turns a key into a number, and the number chooses a place, called a bucket. If the function spreads the keys evenly, each bucket contains only a few, and looking something up takes constant time on average. It does not matter whether there are a thousand keys or a million, as long as the number of buckets grows as well.
+
+## When two keys meet
+Different keys may lead to the same bucket. Ticket 4471 also belongs in drawer 6. This is a collision. It is not an error, and with many keys it cannot be avoided. One simple solution is to keep a small list in each bucket, and to compare the complete key with every entry in it.
+@fig buckets | A hash function chooses the bucket. Inside it, the complete key must still be compared.
+```python
+buckets = [[] for _ in range(10)]
+
+def bucket_for(ticket):
+    return sum(int(digit) for digit in str(ticket)) % 10
+
+def store(ticket, item):
+    buckets[bucket_for(ticket)].append((ticket, item))
+
+def find(ticket):
+    for stored, item in buckets[bucket_for(ticket)]:
+        if stored == ticket:                      # compare the whole key
+            return item
+    return "nothing"
+
+store(4417, "red suitcase")
+store(4471, "walking stick")
+store(4418, "brown glove")
+print("Bucket 6 holds", buckets[6])
+print("4471 ->", find(4471))
+print("4714 ->", find(4714))
+```
+```output
+Bucket 6 holds [(4417, 'red suitcase'), (4471, 'walking stick')]
+4471 -> walking stick
+4714 -> nothing
+```
+The last ticket leads to the right bucket, and there is nothing for it there. Without the comparison, the program would have handed over the first suitcase in the drawer.
+
+## Good and bad functions
+Adding digits is a poor hash function. Any two tickets with the same digits in a different order collide. A good function mixes its input so thoroughly that similar keys land far apart. And the table must not be too full. When it is, it moves to a larger number of buckets, and every key has to be placed again.
+In the worst case, when all the keys collide, a hash table is only a slow list. It also has no useful order. If you ask for "all the items from Tuesday afternoon", it cannot help you, except by looking at everything.
+@table What a hash table is good at
+Question | Good choice?
+What is stored under ticket 4417? | Yes
+Have I seen this name before? | Yes
+What are the ten oldest items? | No
+Which tickets lie between 4400 and 4500? | No
+@end
+
+## A cousin that says "perhaps"
+In 1970 Burton Bloom described a smaller relative, now called a Bloom filter [4]. It does not store the keys at all. It can answer "certainly not" or "perhaps". It is sometimes wrong when it says "perhaps", and never when it says "certainly not". For checking a huge list before doing something slow, this is a wonderful bargain.
+@key
+A hash tells you where to look. Only the complete key tells you whether you have found it.
+@end
+@case The wrong ticket
+Tilda takes Mr Lorimer's ticket out of the drawer. She had checked it herself. The drawer was right, the suitcase was red, and he knew what was in it. She puts on her glasses. Then she sits down.
+The number on the ticket is 4471, a walking stick. "I looked in the right drawer," she says, "and I looked at the wrong end of the number." Owen gives her a cup of tea. The ticket was real. Somebody had given Mr Lorimer an old one which would fall into the same drawer, somebody who had watched Tilda work and understood her trick.
+@end
+
+@words
+bucket | n. | a container; a place in a hash table | 桶、儲存桶 | choose a bucket
+collision | n. | an event in which two things meet by accident | 碰撞 | avoid a collision
+evenly | adv. | in equal amounts | 平均地 | spread evenly
+thoroughly | adv. | completely and carefully | 徹底地 | mix thoroughly
+compare | v. | to look for differences and similarities | 比較 | compare the keys
+bargain | n. | something good for a low cost | 划算的交易 | a wonderful bargain
+@end
+@quiz
+? What does a hash function do in a hash table?
+- It hides the key from thieves.
+- It sorts the keys.
++ It turns a key into a number that chooses a bucket.
+- It deletes duplicates.
+= 雜湊函數把鍵變成數字，決定放在哪個桶。
+? What is a collision?
+- A damaged bucket
++ Two different keys that lead to the same bucket
+- Two people with the same ticket
+- A key that is too long
+= 不同的鍵算到同一個桶，就是碰撞。
+? Why must the complete key be compared?
++ Several keys may share a bucket.
+- The bucket may be locked.
+- Hash functions are secret.
+- It makes the search slower.
+= 桶對了不代表鍵相同，Tilda 就是少比這一步。
+? Which question suits a hash table badly?
+- Is this ticket known?
+- What is stored under this name?
+- Has this word appeared before?
++ Which items arrived between two and three o'clock?
+= 雜湊表沒有順序，範圍查詢要全部看過。
+@end
+@write Explain to Tilda, kindly, why her system was good and what small step was missing.
+Your drawers are a very good idea, Tilda. You never had to search, because a small calculation took you straight to the right place. The only danger is that several tickets can belong in the same drawer. So the drawer should be the beginning of the check and not the end. If we compare the whole number, digit by digit, the trick is safe, and it is still faster than any other office I know.
+@end
+
+# Branches
+> Explain how a binary search tree is ordered.
+> Describe why balance matters.
+> Use a tree to answer a question about a range.
+
+## Order and movement at once
+A sorted array is quick to search and slow to change. A linked list is quick to change and slow to search. A tree tries to offer both. In a binary search tree, each node has at most two children. Everything in the left branch is smaller, and everything in the right branch is larger. At each step one comparison removes a whole branch from the search.
+@fig bst | A balanced tree is shallow. The same keys, inserted in order, form a long chain.
+
+## The danger of good order
+Trees have a surprising weakness. If you insert keys which are already sorted, each new one goes to the right of the last. The result looks like a tree in a permanent storm. It is a linked list in disguise, and searching takes linear time again.
+```python
+def insert(tree, key):
+    if tree is None:
+        return {"key": key, "left": None, "right": None}
+    side = "left" if key < tree["key"] else "right"
+    tree[side] = insert(tree[side], key)
+    return tree
+
+def height(tree):
+    return 0 if tree is None else 1 + max(height(tree["left"]), height(tree["right"]))
+
+def build(keys):
+    tree = None
+    for key in keys:
+        tree = insert(tree, key)
+    return tree
+
+print("Mixed order: ", height(build([4, 2, 6, 1, 3, 5, 7])))
+print("Sorted order:", height(build([1, 2, 3, 4, 5, 6, 7])))
+```
+```output
+Mixed order:  3
+Sorted order: 7
+```
+Balanced trees correct themselves. After an insertion they check their shape, and turn a few links if one side has become too deep. Their height stays close to the logarithm of the number of keys, whatever order the keys arrive in.
+
+## Broad trees for slow places
+On a disk, every step is expensive, so it is better to have few levels and many keys in each node. In 1972 Rudolf Bayer and Edward McCreight published such a structure, the B-tree [5]. Its descendants still organise the indexes of most databases. With several hundred keys in every node, three or four steps are enough for hundreds of millions of records.
+
+## A question about time
+A tree can do something that a hash table cannot: it can answer questions about a range. Since smaller keys are always on the left, we can walk through all the keys between two limits and ignore the other branches.
+```python
+from bisect import bisect_left, bisect_right
+
+# A sorted list answers the same kind of question in a simple way.
+log = [("13:12", "store opened"), ("13:40", "record 4417 changed"),
+       ("13:46", "record 4417 changed"), ("13:48", "screen off"),
+       ("13:52", "staff check at three posts"), ("14:20", "item 4417 collected")]
+times = [time for time, _ in log]
+
+first, last = bisect_left(times, "13:41"), bisect_right(times, "13:55")
+for time, event in log[first:last]:
+    print(time, event)
+```
+```output
+13:46 record 4417 changed
+13:48 screen off
+13:52 staff check at three posts
+```
+@table Which structure, which question?
+Structure | Find one key | Find a range | Add a key
+Hash table | Very fast on average | Slow | Very fast on average
+Balanced tree | Fast | Fast | Fast
+Sorted array | Fast | Fast | Slow
+@end
+@key
+A tree is fast because it is ordered and shallow. Lose the balance, and you lose the speed.
+@end
+@case Fourteen minutes
+The range contains only three events. At 13:46 someone reads the record. At 13:48 the screen goes dark. And at 13:52, as every day, the station checks that its people are at work: each has to press a button at his or her own post.
+Dev pressed his on platform nine. Marguerite pressed hers in the café. Felix pressed his at the east gate. All of them did so within the same minute, 13:52. "Then they're all innocent," says Tilda with relief. "Perhaps," says Owen. "Or perhaps one of them walks quickly."
+@end
+
+@words
+branch | n. | a part that grows out of the main part | 分支 | the left branch
+balanced | adj. | with equal weight or depth on each side | 平衡的 | a balanced tree
+shallow | adj. | not deep | 淺的 | a shallow tree
+disguise | n. | something that hides what a thing really is | 偽裝 | a list in disguise
+descendant | n. | something that developed from an earlier form | 後代 | a direct descendant
+index | n. | an ordered structure for finding things quickly | 索引 | a database index
+@end
+@quiz
+? In a binary search tree, where are the smaller keys?
++ In the left branch
+- In the right branch
+- At the bottom
+- Anywhere
+= 左邊小、右邊大，每次比較就能排除一邊。
+? What happens if sorted keys are inserted into a simple tree?
+- It becomes perfectly balanced.
+- It refuses the keys.
++ It becomes a long chain.
+- It turns into a hash table.
+= 每個新鍵都往右掛，變成一條鏈，搜尋又變線性。
+? Why do B-trees have many keys in each node?
+- To look like real trees
++ To reduce the number of slow steps on a disk
+- To save electricity
+- To avoid sorting
+= 磁碟每讀一次都很貴，節點胖一點，層數就少。
+? Which question suits a tree better than a hash table?
+- What is stored under this exact key?
+- Is this key present?
+- How many buckets are there?
++ What happened between 13:41 and 13:55?
+= 有順序才能快速取出一段範圍。
+@end
+@write Explain why a list of names in alphabetical order may be a bad way to fill a simple tree.
+Every new name comes after the last one, so the tree always adds it on the right. In the end there are no real branches, only one long line. To find a name near the end of the alphabet, you would have to pass almost everybody else. Mixing the names first would help, and a tree that balances itself would help even more.
+@end
+
+# The Most Urgent Thing
+> Explain what a heap guarantees.
+> Compare two ideas for sorting.
+> Say why a stable sort can be useful.
+
+## Not sorted, only honest
+Every evening Tilda telephones owners. She does not need the whole list in order. She needs only the most urgent item: medicine before umbrellas. When she has dealt with it, she needs the next one, and in the meantime new things arrive.
+The structure for this is a heap. It is a tree with one simple rule: a parent is never less urgent than its children. Nothing is said about brothers and sisters. The most urgent item is therefore always at the top, and it can be read at once. Adding an item, or removing the top one, takes logarithmic time.
+@fig heap | In a heap, the smallest number is always at the top. The rest is only partly ordered.
+```python
+import heapq
+
+calls = []
+for urgency, item in [(5, "umbrella"), (1, "heart medicine"), (3, "passport"), (4, "teddy bear")]:
+    heapq.heappush(calls, (urgency, item))
+
+print("Call first:", heapq.heappop(calls)[1])
+heapq.heappush(calls, (2, "hearing aid"))
+print("Then:", [heapq.heappop(calls)[1] for _ in range(4)])
+```
+```output
+Call first: heart medicine
+Then: ['hearing aid', 'passport', 'teddy bear', 'umbrella']
+```
+A heap is economical. It needs no links, because it can be stored in an ordinary array: the children of place i are at places 2i + 1 and 2i + 2. J. W. J. Williams published it in 1964 as part of a sorting method, heapsort [6].
+
+## Divide and sort
+Take everything out of a heap, and it comes out sorted. But there are other ways. In 1962 C. A. R. Hoare described quicksort [7]. Choose one element. Put the smaller ones on its left and the larger ones on its right. Then do the same with each side. It is fast on average, and slow if the choices are unlucky.
+Merge sort works in the opposite direction. It sorts two halves and then joins them, always taking the smaller of the two front elements.
+@table Three ways to sort
+Method | Typical time | Worst time | Remark
+Quicksort | O(n log n) | O(n²) | Usually very fast in memory
+Heapsort | O(n log n) | O(n log n) | Needs hardly any extra space
+Merge sort | O(n log n) | O(n log n) | Stable, but needs extra space
+@end
+
+## Equal, but not exchangeable
+Suppose that two claims have the same date. After sorting by date, which comes first? A stable sort keeps equal elements in their earlier order. This sounds like a detail, but it lets you sort twice: first by name, then by date, and within every date the names are still in order. Python's own sorting method guarantees it [8].
+```python
+claims = [("Tue", "Lorimer"), ("Mon", "Webb"), ("Tue", "Arkwright"), ("Mon", "Adair")]
+claims.sort(key=lambda claim: claim[1])           # by name
+claims.sort(key=lambda claim: claim[0])           # by day; names stay in order
+print(claims)
+```
+```output
+[('Mon', 'Adair'), ('Mon', 'Webb'), ('Tue', 'Arkwright'), ('Tue', 'Lorimer')]
+```
+@key
+If you need only the first, do not sort everything. If you do sort, ask what should happen to equals.
+@end
+@case An old habit
+While he is testing the program, Owen sorts all the claims of the last two years, first by the item and then by the name of the claimant. He is only looking for mistakes. Four lines stand together. Lorimer, camera. Lorimer, camera. Lorimer, violin. Lorimer, red suitcase.
+"A very unlucky man," says Tilda. "Or a very lucky one," says Owen. Each of the four had been collected on an afternoon in the same week of the month. He asks the staff office for the rota. In that week, every month, the same three people have the early shift: Dev, Marguerite and Felix.
+@end
+
+@words
+urgent | adj. | needing attention at once | 緊急的 | an urgent call
+heap | n. | a tree in which the most important item is at the top | 堆積 | a binary heap
+guarantee | v. | to promise that something will happen | 保證 | guarantee the order
+economical | adj. | using no more than is necessary | 節省的 | an economical method
+stable | adj. | not changing the order of equal items | 穩定的 | a stable sort
+rota | n. | a list of who works when | 輪值表 | check the rota
+@end
+@quiz
+? What does a heap guarantee?
+- All items are sorted.
++ The most urgent item is at the top.
+- Brothers and sisters are equal.
+- No item is ever removed.
+= 堆積只保證父節點優先，最上面一定最緊急。
+? When is a heap better than a sorted list?
+- When nothing ever changes
+- When you want everything in order once
++ When new items keep arriving and you need only the most urgent
+- When there are two items
+= 不斷有新項目、又只要最優先的那個時，用堆積最划算。
+? What does "stable" mean for a sort?
+- It never fails.
+- It uses no memory.
+- It is always the fastest.
++ Equal elements keep their earlier order.
+= 相等的元素保持原本的先後順序。
+? What did sorting reveal by accident?
++ Lorimer had collected several valuable items.
+- Tilda had lost a camera.
+- The rota was wrong.
+- The violin belonged to Owen.
+= 排序後同名的四筆排在一起，規律就浮現了。
+@end
+@write You have forty tasks for the week. Would you sort them all or use a "heap"? Explain your choice.
+I would use a heap in my head. Every morning I need only the one task that matters most, and by the afternoon three new ones will have arrived. A perfectly sorted list of forty tasks would be out of date before lunch. On Friday, though, I might sort what is left, because then I want to see the whole picture.
+@end
+
+# The Shortest Way Between Two People
+> Represent places and connections as a graph.
+> Compare breadth-first search with Dijkstra's algorithm.
+> Use shortest times to test an alibi.
+
+## Dots and lines
+Some information is not a list or a tree. It is a network of relations: friends, roads, web pages, stations. A graph describes it with vertices, the dots, and edges, the lines between them. An edge may carry a number, called a weight, such as a distance or a time.
+The usual way to store a graph is an adjacency list. For each vertex, we write down its neighbours. For a station with thousands of places, in which every place has only a few doors, this is much smaller than a table of all pairs.
+
+## In circles or in depth
+How do you explore a graph? Breadth-first search visits all the neighbours, then the neighbours of the neighbours, like a ring on the surface of water. It uses a queue, and it finds the path with the fewest edges. Depth-first search follows one corridor to its end, returns and tries the next. It uses a stack, and is useful for mazes and for finding circles.
+@table Three ways to explore
+Method | Helper structure | Finds
+Breadth-first search | Queue | The path with the fewest steps
+Depth-first search | Stack | Whether there is a path or a circle
+Dijkstra's algorithm | Priority queue | The path with the smallest total weight
+@end
+Notice how the earlier chapters return. A single change of the helper structure changes the character of the search.
+
+## Fewest doors or fewest minutes?
+Between the office and the east gate there are two routes with the same number of doors. One leads through the great hall, which is full of tourists. The other is a service tunnel. Breadth-first search cannot tell them apart, because it counts only steps.
+In 1959 Edsger Dijkstra published a method for finding the path with the smallest total length [9]. It always continues from the nearest place which has not yet been settled. Once a place is settled, no shorter way to it can appear, provided that no edge has a negative weight.
+@fig station | The station as a graph. The numbers are walking times in minutes.
+```python
+import heapq
+
+minutes = {
+    ("office", "hall"): 2, ("hall", "cafe"): 3, ("hall", "platform 9"): 4,
+    ("hall", "east gate"): 5, ("office", "tunnel"): 1, ("tunnel", "east gate"): 3,
+}
+graph = {}
+for (a, b), time in minutes.items():
+    graph.setdefault(a, []).append((b, time))
+    graph.setdefault(b, []).append((a, time))
+
+def shortest(graph, start, closed=()):
+    best, waiting = {}, [(0, start)]
+    while waiting:
+        time, place = heapq.heappop(waiting)
+        if place in best or place in closed:
+            continue
+        best[place] = time
+        for neighbour, extra in graph[place]:
+            heapq.heappush(waiting, (time + extra, neighbour))
+    return best
+
+public = shortest(graph, "office", closed=("tunnel",))
+staff = shortest(graph, "office")
+for place in ("cafe", "platform 9", "east gate"):
+    print(f"{place}: {public[place]} min for the public, {staff[place]} min for staff")
+```
+```output
+cafe: 5 min for the public, 5 min for staff
+platform 9: 6 min for the public, 6 min for staff
+east gate: 7 min for the public, 4 min for staff
+```
+
+## Four minutes
+The screen went dark at 13:48. The buttons were pressed at 13:52. Whoever read the record had four minutes at most to return to his or her post.
+Through the hall, the east gate is seven minutes away, and this is what everybody would have told Owen. Through the tunnel it is four. The café needs five, and platform nine six, by any route.
+@key
+A graph turns "Is it possible?" into a question that can be calculated.
+@end
+@case The key to the tunnel
+Owen walks it himself, twice, with a watch. Four minutes, at a quick pace. The tunnel is not on the public map, and its door is locked. Only the guards have the key.
+"Felix brought me lemon cake that day," says Tilda after a long silence. "He asked whether anything interesting had come in." Owen does not say anything. A possible route is not a crime. It shows that Felix could have done it, and that the other two could not. The rest must come from somewhere else.
+@end
+
+@words
+vertex | n. | a point in a graph (plural: vertices) | 頂點 | the starting vertex
+edge | n. | a connection between two vertices | 邊 | the weight of an edge
+adjacent | adj. | next to something | 相鄰的 | adjacent places
+explore | v. | to travel through a place to learn about it | 探索 | explore a graph
+route | n. | a way from one place to another | 路線 | the shortest route
+alibi | n. | proof that a person was somewhere else | 不在場證明 | check an alibi
+@end
+@quiz
+? What does breadth-first search find in an unweighted graph?
+- The most beautiful path
+- The longest path
++ The path with the fewest edges
+- A sorted list
+= 廣度優先一圈一圈往外，最先到達的就是步數最少的路。
+? Which helper structure does Dijkstra's algorithm use here?
++ A priority queue
+- A stack
+- A hash table without keys
+- A linked list
+= 每次取出目前最近的地點，正是優先佇列（堆積）。
+? Why did breadth-first search not help Owen?
+- It does not work in stations.
+- It needs a key.
+- It found no route.
++ Both routes to the gate had the same number of steps.
+= 兩條路步數相同，要看分鐘數才分得出來。
+? What does the calculation prove?
+- Felix stole the suitcase.
++ Only Felix could have reached his post in time.
+- Tilda was wrong about the time.
+- The tunnel is dangerous.
+= 它只證明「做得到」，還不能證明「他做了」。
+@end
+@write Draw your school or office as a graph in words. Name four places, give walking times, and describe the shortest route between two of them.
+From the entrance to the library takes two minutes, and from the library to the canteen takes three. There is also a path from the entrance to the garden, four minutes, and from the garden to the canteen, two. Both routes to the canteen have two steps, but the one through the library takes five minutes and the other takes six. When it rains, the choice is easy.
+@end
+
+# A Place for Everything
+> Choose a structure by asking about operations.
+> Combine structures to solve one problem.
+> Explain how the case was solved.
+
+## Begin with the verbs
+When beginners design a program, they often begin with the nouns: a suitcase, a ticket, an owner. Experienced designers listen for the verbs. What will be added, found, removed, compared, and how often?
+Owen asked Tilda to describe one ordinary day, and wrote down only the verbs. They are the real specification of the system.
+@table From verbs to structures
+What Tilda does | How often | Structure
+Finds an item by its ticket | Hundreds of times a day | Hash table
+Lists the items from a period | Several times a day | Balanced tree or index
+Serves the next visitor | All day | Queue
+Telephones the most urgent owner | Every evening | Heap
+Reverses a mistake | Now and then | Stack
+Plans a walk through the store | Every hour | Graph
+@end
+@fig verbs | Start from the verb. The operation that you need most often leads to the structure.
+
+## Several structures, one truth
+Real systems combine structures. The same item can be reached through a hash table, by ticket, and through a tree, by time. Each path is quick. But now every change must be made in two places, and if one is forgotten, the system contradicts itself.
+```python
+class LostProperty:
+    def __init__(self):
+        self.by_ticket = {}                        # find one item
+        self.by_time = []                          # find a period
+
+    def add(self, ticket, time, item):
+        if ticket in self.by_ticket:
+            raise ValueError("This ticket already exists")
+        self.by_ticket[ticket] = item
+        self.by_time.append((time, ticket))
+        self.by_time.sort()
+
+    def collect(self, ticket, described):
+        item = self.by_ticket.get(ticket)          # the whole ticket, not the drawer
+        if item is None or item != described:
+            return "Please wait. We need to check this."
+        del self.by_ticket[ticket]
+        self.by_time = [entry for entry in self.by_time if entry[1] != ticket]
+        return "Here you are."
+
+office = LostProperty()
+office.add(4417, "12:00", "red suitcase")
+office.add(4471, "12:30", "walking stick")
+print(office.collect(4471, "red suitcase"))
+print(office.collect(4417, "red suitcase"))
+print("Left:", office.by_time)
+```
+```output
+Please wait. We need to check this.
+Here you are.
+Left: [('12:30', 4471)]
+```
+This is why a structure is usually hidden behind a few operations, such as "add" and "collect". Only one part of the program knows how the data is arranged, and it is responsible for keeping the two views in agreement. Tomorrow the arrangement may change, and nobody else will notice.
+
+## Simple first
+It is tempting to use something clever everywhere. Resist it. For two hundred items, a plain list is quick enough, easy to read and difficult to get wrong. Measure before you improve. The best structure is the simplest one that does the job, and the job includes being understood by the person who comes after you.
+
+## The solution
+Who helped Mr Lorimer? You have seen everything that Owen saw, so stop here if you would like to try.
+The glove had entered the record at 13:40, so the informer had read it after that. The undo history showed a hand at the keyboard at 13:46. The ticket, 4471, had been chosen by someone who knew the secret of Tilda's drawers. The sorted claims showed that it had happened before, always in the same week of the rota. And the graph left only one person who could have been at the counter at 13:48 and at his post at 13:52.
+Owen did not accuse Felix. He asked the station for the list of doors. Service doors keep a log of their own, and on that Tuesday the tunnel had been opened from the office side at 13:49. Mr Lorimer, it turned out, was married to Felix's sister. He sold what he collected. The red suitcase was still in his hall, because nobody had offered him a good price for a novel without an ending.
+@key
+Each structure answers one kind of question well. A difficult problem usually needs several good questions.
+@end
+@case The last chapter
+Sabine Arkwright comes to fetch her suitcase in person. She counts the pages, ties the blue ribbon and puts on the brown glove. "I never knew how to finish it," she says. "It's a detective story. I had a crime, but no way to solve it." She looks at the drawers, at the labels, and at the map of the station with numbers on every line. "May I sit here for an afternoon?"
+Tilda retires in June. On her last day Owen shows her the new system. She types a ticket number, and the answer appears before she has lifted her finger. "Very quick," she says. "Does it know where the crocodile is?" Owen looks it up. "Shelf 31, place 4." Tilda smiles. "It was," she says, and walks straight to the cupboard under the stairs.
+@end
+
+@words
+specification | n. | a detailed description of what is needed | 規格 | write a specification
+combine | v. | to join things together | 結合 | combine two structures
+contradict | v. | to say or show the opposite of something | 與…矛盾 | contradict itself
+tempting | adj. | attractive although perhaps unwise | 誘人的 | a tempting idea
+informer | n. | a person who secretly gives information | 告密者、內應 | a secret informer
+in agreement | phr. | having the same content or opinion | 一致 | keep them in agreement
+@end
+@quiz
+? What should you ask first when you choose a structure?
+- Which one is the newest?
++ Which operations will be needed, and how often?
+- Which one has the shortest name?
+- Which one uses a tree?
+= 先聽動詞：要做哪些操作、多常做。
+? What is the danger of storing the same item in two structures?
+- The program becomes too quick.
+- The item becomes heavier.
++ A change may reach one of them and not the other.
+- Hash tables dislike trees.
+= 兩份資料要同步更新，漏一邊就會互相矛盾。
+? Why is a plain list sometimes the best choice?
++ For small amounts of data it is fast enough and easy to understand.
+- It never makes mistakes.
+- It is always sorted.
+- It hides the data.
+= 資料少時簡單就夠快，也不容易寫錯。
+? Which evidence came from outside the lost property office?
+- The undo history
+- The sorted claims
+- The time of the glove
++ The log of the service door
+= 通道門的開啟紀錄是獨立來源，證實了前面的推論。
+@end
+@write Choose an app that you use every day. Name three verbs, and suggest a structure for each.
+I use a recipe app. I search for a recipe by its name, which suits a hash table or, if I type only the first letters, a sorted index. I look at the recipes that I opened last, and a stack would give me the newest first. In the evening it shows what must be eaten soon, and for this a heap ordered by date would be enough. I would not have guessed that one small app needs three structures.
+@end
+
+@refs
+[1] Morin, P. Open Data Structures: An Introduction. | https://opendatastructures.org/
+[2] Bloch, J. (2006). Extra, extra - read all about it: Nearly all binary searches and mergesorts are broken. Google Research Blog. | https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/
+[3] Python documentation. Time complexity of operations on built-in types. | https://docs.python.org/3/library/time-complexity.html
+[4] Bloom, B. H. (1970). Space/time trade-offs in hash coding with allowable errors. Communications of the ACM, 13(7), 422–426. | https://doi.org/10.1145/362686.362692
+[5] Bayer, R., & McCreight, E. (1972). Organization and maintenance of large ordered indexes. Acta Informatica, 1, 173–189. | https://doi.org/10.1007/BF00288683
+[6] Williams, J. W. J. (1964). Algorithm 232: Heapsort. Communications of the ACM, 7(6), 347–348.
+[7] Hoare, C. A. R. (1962). Quicksort. The Computer Journal, 5(1), 10–16. | https://doi.org/10.1093/comjnl/5.1.10
+[8] Python documentation. Sorting techniques: Sort stability and complex sorts. | https://docs.python.org/3/howto/sorting.html
+[9] Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. Numerische Mathematik, 1, 269–271. | https://doi.org/10.1007/BF01386390
+@end
