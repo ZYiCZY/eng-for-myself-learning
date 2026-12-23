@@ -1,0 +1,44 @@
+/* Windsor House, live */
+.sim-house{display:grid;gap:10px;max-width:1180px;margin:0 auto}
+.sim-house>*{min-width:0}
+.sim-bar{display:flex;align-items:center;gap:8px}
+.sim-title{flex:1;min-width:0;font-size:14px;color:var(--ink)}
+.sim-speed{display:flex;gap:4px}
+.sim-speed button{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.sim-speed button[aria-pressed=true]{background:var(--brand);color:#fffdf9;border-color:var(--brand)}
+.sim-stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-strong);background:#d9ccb0}
+.sim-canvas{display:block;width:100%;height:min(58dvh,480px);cursor:pointer;touch-action:manipulation}
+.sim-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.sim-menu{position:absolute;z-index:3;display:grid;gap:6px;padding:10px;max-width:min(260px,calc(100% - 12px));background:var(--surface);color:var(--ink);border:1px solid var(--accent);border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.sim-menu[hidden],.sim-talk[hidden],.sim-guests[hidden]{display:none}
+.sim-menu button,.sim-acts button,.sim-queue button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-alt);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.sim-menu button:hover,.sim-acts button:hover{border-color:var(--accent)}
+.sim-caption{position:absolute;left:10px;top:10px;max-width:calc(100% - 20px);display:grid;gap:1px;padding:6px 12px;border-radius:10px;background:rgba(19,52,41,.9);color:#fff6dc;font-size:15px;pointer-events:none}
+.sim-caption:empty{display:none}
+.sim-caption small{font-size:12px;opacity:.86}
+.sim-queue{display:flex;flex-wrap:wrap;gap:6px}
+.sim-queue:empty{display:none}
+.sim-queue button:first-child{border-color:var(--accent);background:var(--accent-soft)}
+.sim-needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.sim-need span{font-size:13px;color:var(--ink)}
+.sim-need small,.sim-wishes small{color:var(--muted)}
+.sim-track{height:10px;margin-top:3px;border-radius:6px;background:var(--surface-alt);border:1px solid var(--line);overflow:hidden}
+.sim-track i{display:block;height:100%;background:var(--ok);transition:width .3s linear}
+.sim-need.low .sim-track i{background:var(--bad)}
+.sim-wishes{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink)}
+.sim-wishes .done{color:var(--ok)}
+.sim-tools{gap:6px}
+.sim-acts{display:flex;flex-wrap:wrap;gap:6px}
+.sim-list h3{font-size:14px;margin:12px 0 6px}
+.sim-list summary{min-height:40px;display:flex;align-items:center;cursor:pointer}
+.sim-talk{padding:12px;border-radius:14px;border:1px solid var(--accent);background:var(--surface);color:var(--ink)}
+.sim-talk-head{display:flex;align-items:center;gap:10px}
+.sim-talk-head strong{flex:1}
+.sim-talk-head img{width:40px;height:46px;object-fit:cover;object-position:center 18%;border-radius:10px}
+.sim-line{font-family:var(--font-serif);font-size:17px;line-height:1.55;margin:8px 0 4px}
+.sim-me{margin:8px 0 0;color:var(--muted);text-align:right}
+.sim-choices{display:grid;gap:6px;margin-top:8px}
+.sim-choices .btn{white-space:normal;text-align:left;justify-content:flex-start}
+.sim-entry{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:10px 14px;border:1px solid var(--accent);border-radius:14px;background:var(--accent-soft);color:var(--ink)}
+@media(min-width:760px){.sim-canvas{height:auto;aspect-ratio:16/9;max-height:66dvh}.sim-needs{grid-template-columns:repeat(4,minmax(0,1fr))}.sim-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sim-talk{scroll-margin-bottom:96px}

@@ -247,3 +247,9 @@ html[data-theme="dark"] .em-world .em-paper-actions button{background:#1f2d27;co
 html[data-theme="dark"] .em-world .em-paper-actions button:last-child{background:#20493b;color:#fff6dc;border-color:#7ec2a0}
 .em-world .em-resident{width:46px}
 .em-world .em-resident .em-pixel-wrap{width:44px;height:60px}
+
+/* Residents stand in front of the place names and keep a readable size on phones */
+.em-world .em-canvas .em-resident{transform:translate(-50%,-100%) scale(max(1,var(--em-label-factor,1)));transform-origin:50% 100%;margin-top:0}
+.em-world .em-canvas .em-resident.em-npc-walker{z-index:1201!important}
+.em-world .em-canvas .em-resident.em-player{z-index:1202!important}
+.em-world .em-canvas .em-resident:hover,.em-world .em-canvas .em-resident:focus-visible{z-index:1250!important}
