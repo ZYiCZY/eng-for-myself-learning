@@ -16,6 +16,13 @@ on:
       - 'js/open-*.js'
       - 'open-knowledge.*'
       - 'books/open/**'
+      - 'js/university-press.js'
+      - 'js/press-format.js'
+      - 'js/press-figures.js'
+      - 'university-press.css'
+      - 'books/press/**'
+      - 'scripts/press-books-test.mjs'
+      - 'scripts/university-press-smoke.mjs'
       - 'js/extra-views.js'
       - 'scripts/study-workflow-test.mjs'
       - 'js/navigation.js'
@@ -34,7 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/toeic-variant-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/device-backup-test.mjs
+      - run: node scripts/toeic-variant-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/device-backup-test.mjs && node scripts/press-books-test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -56,6 +63,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/ecu-server.log 2>&1 &
           for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node scripts/ecu-integration-smoke.mjs
+          node scripts/university-press-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

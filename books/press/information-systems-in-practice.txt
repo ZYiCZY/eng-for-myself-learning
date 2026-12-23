@@ -1,0 +1,716 @@
+title: Information Systems in Practice
+subtitle: People, Processes, Data and Technology
+level: B2
+subject: 資訊管理
+colour: #1f5b73
+intro: 跟著一間虛構的連鎖書店 Harbour Books，走過流程分析、資料庫、SQL、導入、資安與成效評估。
+
+# More Than Software
+> Define an information system without reducing it to software.
+> Identify the four parts of a system in a real organisation.
+> Explain why changing one part affects the others.
+
+## A shop that could not answer a simple question
+Harbour Books is a small chain of three bookshops. It exists only in this textbook, but its difficulties are familiar to many real organisations. One Saturday a customer walks into the shop on Mill Street and asks for a novel that has just won a prize. The assistant checks the shelf. It is empty. "Do your other branches have it?" the customer asks. The assistant telephones the second shop, where nobody answers because it is busy. She telephones the third and waits while a colleague walks upstairs to look. After six minutes the customer thanks her politely and orders the book online, from somebody else.
+The owner, Daniel Osei, hears this story and reaches a quick conclusion: "We need new software." He may be right. But the telephone was working, the shelves were tidy, and the staff were doing their best. What failed was the way information moved between people. Before buying anything, Daniel needs to understand the system he already has.
+
+## Four parts, one system
+An information system is an arrangement of people, processes, data and technology that collects, stores and shares information for a purpose. The definition matters because it resists a common shortcut. Software is part of an information system, just as an engine is part of a journey. Nobody would describe a journey by describing only the engine.
+@fig parts | The four parts of an information system. Every line is a place where things can go wrong.
+Consider each part at Harbour Books. The people include shop assistants, a buyer who chooses new titles, and customers. The processes include receiving deliveries, selling, returning unsold books and answering questions. The data include titles, prices and the number of copies in each shop. The technology includes three tills, a shared spreadsheet and, as we have seen, a telephone.
+Each part looks acceptable when it is examined alone. The weakness is in the connections. The spreadsheet records how many copies were delivered, but it is updated only on Sunday evenings. As a result, the data describe last week's shop. The assistant knows this, so she does not trust the spreadsheet, and she telephones instead.
+
+## Why the parts move together
+Suppose Daniel installs a system that shows live stock in every branch. The technology has changed, but so has the process: every sale must now be scanned immediately, including the ones that used to be written on paper when the queue was long. The people change too. Assistants need training, and the buyer loses the quiet authority that came from being the only person who understood the spreadsheet. If Daniel ignores these effects, he will own excellent software containing poor data.
+This is why experienced analysts are suspicious of the sentence "It is only a technical change." Purely technical changes exist, but they are less common than they appear.
+@key
+When someone proposes new technology, ask three more questions: whose work will change, which process will change, and which data must now be correct?
+@end
+
+## Three levels of use
+Information systems are often described by the kind of decision they support. Operational systems handle everyday events, such as a sale or a delivery. Management reporting summarises those events so that somebody can see a pattern, for example which shop sells the most children's books. Analytical systems help with less routine questions, such as whether to open a fourth branch.
+The levels depend on one another. A report about best-selling titles is built from thousands of individual sales. If assistants record a sale under the wrong title because it is quicker, the error travels upwards. By the time it reaches a meeting, it looks like a fact.
+@case Six minutes on Saturday
+Daniel asks two assistants to note every question that they cannot answer within one minute. After a week they have 43 questions. Nineteen concern stock in another branch. Eleven concern orders that customers have already placed. The rest are varied.
+The exercise costs nothing, and it changes the discussion. Daniel had planned to buy a new website. The notes suggest that his staff need reliable stock information first, because a website that displays wrong stock figures would simply spread the problem to more people.
+@end
+
+@words
+arrangement | n. | a way in which things are organised | 安排、配置 | an arrangement of people and tools
+purpose | n. | the reason for which something exists or is done | 目的 | for a purpose; serve a purpose
+branch | n. | one of several shops or offices of the same organisation | 分店、分支機構 | a local branch
+stock | n. | the goods that a shop has available to sell | 庫存 | in stock; stock level
+suspicious | adj. | feeling that something may be wrong or untrue | 懷疑的 | be suspicious of
+operational | adj. | connected with everyday work | 營運的、作業層級的 | operational data
+summarise | v. | to give the main facts in a shorter form | 彙整、摘要 | summarise the results
+reliable | adj. | able to be trusted to be correct or to work well | 可靠的 | reliable information
+@end
+@quiz
+? Which statement best reflects the definition used in this chapter?
+- An information system is a set of programs.
+- An information system is any computer network.
++ Software is one element of an information system.
+- People use an information system but are not part of it.
+= 本章定義包含人、流程、資料、科技；軟體只是其中一部分。
+? Why did the assistant ignore the spreadsheet?
+- She had not been trained to open it.
++ She knew that its figures were out of date.
+- The owner had forbidden it.
+- It contained only prices.
+= 試算表只在週日晚上更新，她知道數字過時，所以寧可打電話。
+? "By the time it reaches a meeting, it looks like a fact." What is the author warning about?
+- Meetings take too long.
+- Reports should not be used.
++ Small recording errors can become convincing management information.
+- Facts change quickly.
+= 基層輸入錯誤經過彙總後，看起來就像可靠的事實。
+? What was the main benefit of the one-week list of questions?
+- It proved that the assistants were slow.
+- It showed that a website was necessary immediately.
++ It revealed which information problem was most frequent.
+- It reduced the number of customers.
+= 43 題裡 19 題問其他分店庫存，讓老闆知道該先解決哪個問題。
+@end
+@write Choose an organisation you know, such as a library, clinic or café. Describe its four parts and one weak connection between them.
+At my university library, the people are students and librarians, and the processes include borrowing, returning and reserving rooms. The data include the catalogue and the room bookings, and the technology includes a website and card readers. The weak connection is between the process and the data: students often leave a room early without cancelling, so the website shows it as occupied although it is empty.
+@end
+
+# Seeing the Process
+> Describe a process with events, activities and decisions.
+> Distinguish the current process from the intended one.
+> Find delays without blaming individuals.
+
+## The work nobody has written down
+Ask three employees how a customer order is handled, and you may hear three different answers. None of them is necessarily wrong. One describes the official procedure, one describes what happens on a quiet day, and one describes what happens in December. A process model makes these differences visible, so that people can discuss the work itself instead of defending their own version of it.
+A process is a set of activities that begins with an event and produces a result for somebody. At Harbour Books, the event might be "a customer asks for a book that is not on the shelf." The result might be "the customer has the book" or "the customer knows when it will arrive." Naming the start and the end sounds trivial, yet it prevents many arguments, because people often disagree about where their responsibility stops.
+
+## A small vocabulary of shapes
+Analysts frequently use a notation called BPMN, which stands for Business Process Model and Notation. It is maintained by the Object Management Group, and the current version is 2.0.2 [1]. The full standard is large, but a useful diagram needs only a few shapes. A circle marks an event. A rounded rectangle marks an activity. A diamond marks a point where the path divides. Horizontal lanes show who does what.
+@fig swimlane | The current process for a book that is not on the shelf. Each lane shows one role.
+Look at how often the path crosses from one lane to another. Each crossing is a handover: work passes from one person to the next. Handovers deserve attention because work tends to wait there. The assistant may need only twenty seconds to ask the question, but the answer waits until somebody in the other branch is free.
+
+## Working time and waiting time
+It is helpful to separate two measurements. Working time is the time during which someone is actually doing something. Waiting time is everything else. In many service processes, waiting is far longer than working, which means that asking people to work faster achieves very little.
+@table The Saturday request, minute by minute
+Step | Working time | Waiting time
+Check the shelf | 30 seconds | none
+Telephone the second branch | 20 seconds | 1 minute 40 seconds
+Telephone the third branch | 20 seconds | none
+Colleague searches upstairs | 1 minute | 2 minutes 10 seconds
+Total | 2 minutes 10 seconds | 3 minutes 50 seconds
+@end
+The table tells us that nearly two thirds of the six minutes was waiting. If the assistant had live stock information, both telephone calls would disappear, and with them the waiting. Notice also what the table does not say. It does not say that the colleague in the second branch was lazy. She was serving customers. A good process analysis looks for causes in the design of the work before it looks for faults in people.
+
+## From "as is" to "to be"
+Analysts call the present process the as-is model and the improved one the to-be model. There is a temptation to skip the first and draw only the second, because the future is more exciting. This is risky. If you do not understand why the current process contains a strange step, you may remove it and discover its purpose too late.
+At Harbour Books, for instance, assistants write a customer's telephone number in a paper notebook even when an order is entered in the computer. It looks like pointless duplication. In fact, the computer record can only be opened at the till, and the notebook allows a second person to call customers from the back room. The step is clumsy, but it solves a real problem. The to-be process must solve it too.
+@key
+Before you remove a step, find out what would happen without it, and ask the person who does it.
+@end
+@case Watching instead of asking
+Priya, a student on a work placement, is asked to model the returns process. In interviews she is told that it has five steps. She then spends an afternoon beside the returns desk and counts nine. Two of the additional steps involve correcting labels that the printer has cut off.
+Nobody had concealed this from her. The staff had repaired the labels for so long that they no longer regarded it as a step. Priya's model led to a new printer setting, which took four minutes to change.
+@end
+
+@words
+procedure | n. | the official or correct way of doing something | 程序、規程 | follow a procedure
+activity | n. | a task that is done as part of a process | 活動、作業 | perform an activity
+notation | n. | a system of symbols used to represent something | 標記法 | a graphical notation
+handover | n. | the act of passing work or responsibility to another person | 交接 | a handover between departments
+trivial | adj. | not important or not difficult | 瑣碎的、微不足道的 | a trivial detail
+temptation | n. | a strong wish to do something, often something unwise | 誘惑 | resist the temptation to
+duplication | n. | doing or making the same thing twice, often unnecessarily | 重複 | avoid duplication of effort
+conceal | v. | to hide something | 隱瞞 | conceal the truth from
+@end
+@quiz
+? In the diagram, what does a crossing between two lanes represent?
+- A mistake
++ Work passing from one role to another
+- The end of the process
+- A computer connection
+= 泳道代表角色，跨泳道就是交接（handover），也是最容易等待的地方。
+? What is the main lesson of the time table?
+- Assistants should walk faster.
+- The second branch needs more shelves.
++ Most of the delay was waiting, so faster work would help little.
+- Six minutes is acceptable.
+= 等待 3 分 50 秒、工作 2 分 10 秒；要減少等待，不是催人加快。
+? Why should the paper notebook not simply be removed?
+- It is legally required.
+- Customers like it.
++ It meets a need that the computer record does not meet.
+- It contains the only list of books.
+= 筆記本讓後場的人也能打電話給客人；新流程必須保留這個功能。
+? Why did the staff mention only five steps to Priya?
+- They wanted to mislead her.
+- They did not know the process.
+- The other steps were secret.
++ Some steps had become so habitual that they no longer noticed them.
+= 習慣成自然，不覺得那是一個步驟；所以除了訪談還要實地觀察。
+@end
+@write Describe a process you often take part in. State the starting event, the result, and the step where work waits longest.
+The process begins when I submit a request to borrow a laptop, and it ends when I receive one. I complete a form, a clerk checks my student record, and a technician prepares the machine. The longest wait occurs between the clerk and the technician, because approved forms are collected only once a day. Sending them electronically would remove that delay without requiring anyone to work faster.
+@end
+
+# Data Worth Trusting
+> Explain why accuracy is not the only measure of data quality.
+> Assess data using four categories.
+> Design simple rules that prevent errors at the point of entry.
+
+## Correct, and still useless
+Suppose a report states that the Mill Street shop held four copies of a certain novel at six o'clock last Sunday. Suppose this is perfectly accurate. On Saturday afternoon, with a customer waiting, it is of almost no use. The figure is true, but it is true about the wrong moment.
+Richard Wang and Diane Strong investigated what people who use data actually mean by quality. They found that data consumers have a much broader view than accuracy alone, and they organised the qualities into four categories: intrinsic, contextual, representational and accessibility [2].
+@fig quality | Four categories of data quality, with a question for each. Based on Wang and Strong (1996).
+
+## Applying the four categories
+Intrinsic quality concerns the data themselves. Are they accurate, and does the source deserve trust? Contextual quality concerns the task. Are the data relevant, complete and recent enough for this decision? The Sunday figure fails here. Representational quality concerns form. If one branch writes dates as 03/04 and another reads that as the third of April instead of the fourth of March, both have correct data and a serious misunderstanding. Accessibility concerns whether people can obtain the data when they need them, and whether access is suitably protected.
+The categories sometimes pull in different directions. Checking every record twice improves accuracy but delays publication. Opening a file to everyone improves access but may expose customers' addresses. There is no ideal level of quality in the abstract. There is only quality that is adequate for a particular use.
+@table One figure, four judgements
+Category | Question | "Mill Street: 4 copies, Sunday 18:00"
+Intrinsic | Is it correct? | Yes, it was counted by hand
+Contextual | Is it suitable for the task? | No, it is six days old
+Representational | Is it clear? | Partly; which edition is meant?
+Accessibility | Can staff see it? | Only on the office computer
+@end
+
+## Stopping errors at the door
+Errors are cheapest to prevent at the moment of entry. Once a wrong figure has been copied into three reports, correcting the original does not correct the copies. A sensible system therefore asks for as little typing as possible and checks what is typed.
+Some checks are simple. A price should not be negative. A delivery date should not be earlier than the order date. A book's ISBN contains a check digit, which means that many typing errors can be detected automatically. The short program below calculates it for a thirteen-digit ISBN: the digits are multiplied alternately by one and three, and the total must be divisible by ten.
+```python
+def valid_isbn13(text):
+    digits = [int(c) for c in text if c.isdigit()]
+    if len(digits) != 13:
+        return False
+    total = sum(d * (1 if i % 2 == 0 else 3) for i, d in enumerate(digits))
+    return total % 10 == 0
+
+print(valid_isbn13("978-0-306-40615-7"))
+print(valid_isbn13("978-0-306-40615-8"))
+print(valid_isbn13("978-0-306-4061-7"))
+```
+```output
+True
+False
+False
+```
+Such a check has limits, and it is important to be honest about them. It can show that a number is badly formed. It cannot show that the number belongs to the book in your hand. Validation detects the impossible, not the untrue.
+
+## Who owns the data?
+Many quality problems are really problems of responsibility. If everybody may edit the list of titles, nobody feels obliged to correct it. Organisations therefore name a data owner: a person who decides what a field means, who may change it, and what to do when two sources disagree. The role requires little technical knowledge. It requires authority and patience.
+@key
+Do not ask only whether the data are correct. Ask whether they are good enough for this decision, at this moment, for this person.
+@end
+@case The customer who was born in 1900
+Harbour Books invites customers to join a reading club, and the form requires a date of birth. After a month, a report claims that the largest age group is over 120. Assistants in a hurry have been entering the first date offered by the form: 1 January 1900.
+Daniel's first idea is to remind staff to be careful. Priya asks a different question: "What do we use the date for?" The answer is that children receive a different newsletter. The date is replaced by a single box, "Under 13", and the false birthdays stop. The best way to improve that field was to stop asking for it.
+@end
+
+@words
+accurate | adj. | correct in every detail | 準確的 | accurate figures
+relevant | adj. | connected with what is being discussed or decided | 相關的 | relevant to the task
+adequate | adj. | good enough for a particular purpose | 足夠的、合乎需求的 | adequate for
+expose | v. | to make something visible that should be protected | 使暴露 | expose personal data
+detect | v. | to discover something that is hard to notice | 偵測、發現 | detect an error
+validation | n. | the act of checking that data follow the rules | 驗證 | input validation
+obliged | adj. | having a duty to do something | 有義務的 | feel obliged to
+authority | n. | the power to make decisions | 權限、權力 | have the authority to
+@end
+@quiz
+? Why was the accurate Sunday figure not useful on Saturday?
+- It lacked intrinsic quality.
++ It lacked contextual quality.
+- It was written in the wrong language.
+- It had been stolen.
+= 數字正確，但對當下的任務來說太舊，屬於「情境（contextual）」品質不足。
+? What can a check digit show?
+- That the book is in stock
+- That the title is correct
++ That a number has probably been typed incorrectly
+- That the customer has paid
+= 檢查碼只能抓出格式不合法的號碼，不能證明號碼就是手上這本書。
+? "Validation detects the impossible, not the untrue." Which example is untrue but possible?
+- A price of minus five pounds
+- A delivery on 31 February
++ A customer of 34 recorded as 43
+- A twelve-digit ISBN-13
+= 43 歲是可能的數值，所以驗證規則抓不到，但它是錯的。
+? What solved the birthday problem?
+- Longer training
+- A stricter form
++ Collecting only the information that was really needed
+- Punishing the assistants
+= 只需要知道是否未滿 13 歲，就不必收集生日；少收集反而更準。
+@end
+@write Think of a form you have completed recently. Which question seemed unnecessary, and how might it reduce the quality of the data?
+A website asked for my telephone number before it would let me read an article. It did not explain why the number was needed, so I suspect that many visitors enter a false one. The organisation then holds a large collection of numbers that look valid but cannot be trusted. Making the question optional would probably produce fewer answers of much better quality.
+@end
+
+# Tables That Fit Together
+> Explain why repeated data cause problems.
+> Use primary and foreign keys to connect tables.
+> Read a simple entity-relationship diagram.
+
+## The trouble with one big sheet
+Harbour Books began with a single spreadsheet, as most small businesses do. Each row described a sale: the date, the title, the author, the price, the branch and the branch's telephone number. It was easy to understand, and for a year it was sufficient.
+Then the Mill Street branch changed its telephone number. The number appeared in 2,300 rows. Somebody used "find and replace", but in some rows the old number had been typed with a space, so those rows were not changed. The sheet now contained two numbers for one shop, and nothing in it could show which was correct.
+This is an update anomaly. The cause is not carelessness but structure: one fact was stored in thousands of places. In 1970 Edgar Codd proposed a different way to organise large collections of data, using relations, which most people now call tables [3]. His ideas became the foundation of relational databases.
+
+## One fact, one place
+The guiding principle is easy to state. Each table should describe one kind of thing, and each fact should be stored once. A branch has a telephone number, so the number belongs in a table of branches. A book has a title and a price, so those belong in a table of books. A sale connects a book, a branch and a moment in time.
+@fig er | Three tables and two relationships. One branch has many sales; one book has many sales.
+How does a sale "know" which branch it belongs to? Each table has a primary key, a value that identifies one row and no other. The sales table stores the key of the branch instead of repeating its name and number. A key that refers to another table is called a foreign key. If the telephone number changes, one row changes, and every sale is still connected to the correct branch.
+
+## Choosing a key
+A good key is unique, stable and dull. Names are poor keys, because two people may share one and because people change them. Telephone numbers are poor keys for the same reason. Many designers create a number that has no meaning at all. This seems wasteful, but a key without meaning never becomes false.
+An ISBN is a tempting key for a book. It works well for new books. However, Harbour Books also sells second-hand copies printed before ISBNs were introduced, as well as greeting cards. A design that is correct for ninety-five per cent of the stock will produce strange workarounds for the rest, so the shop uses its own number and stores the ISBN as an ordinary field that may be empty.
+
+## Rules that the database can keep
+A relational database does more than hold tables. It can refuse data that break the rules. In the example below, the second sale refers to a branch that does not exist, and the database rejects it. The example uses Python with SQLite, a small database that is included with Python, so you can run it on your own computer.
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys = ON")
+db.execute("CREATE TABLE branch (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT)")
+db.execute("""CREATE TABLE sale (
+  id INTEGER PRIMARY KEY,
+  branch_id INTEGER NOT NULL REFERENCES branch(id),
+  copies INTEGER NOT NULL CHECK (copies > 0))""")
+db.execute("INSERT INTO branch VALUES (1, 'Mill Street', '555-0101')")
+db.execute("INSERT INTO sale VALUES (1, 1, 2)")
+try:
+    db.execute("INSERT INTO sale VALUES (2, 9, 1)")
+except sqlite3.IntegrityError as error:
+    print("Rejected:", error)
+print("Sales stored:", db.execute("SELECT COUNT(*) FROM sale").fetchone()[0])
+```
+```output
+Rejected: FOREIGN KEY constraint failed
+Sales stored: 1
+```
+These rules are called constraints. They may appear unfriendly, particularly when they stop somebody who is in a hurry. Yet a database that politely accepts everything only postpones the argument, usually until the end of the month.
+@key
+Store each fact once. Connect facts with keys. Let the database refuse what cannot be true.
+@end
+@case The price that changed the past
+The new design stores each book's price once, in the book table. In March the shop raises the price of a cookery book from 18 to 20 pounds. The following day, the report for January shows higher income than it did before.
+Nothing was sold twice. The report multiplies old sales by the current price. The team had confused two facts: the price today and the price that a customer paid. They are different things, so each needs its own place. A column called price_paid is added to the sales table. "Store each fact once" is a good rule, but first you must decide what the facts are.
+@end
+
+@words
+sufficient | adj. | as much as is needed | 足夠的 | be sufficient for
+anomaly | n. | something that is different from what is normal or expected | 異常 | an update anomaly
+relational | adj. | organised in connected tables | 關聯式的 | a relational database
+identify | v. | to show or prove who or what something is | 識別 | identify a row uniquely
+unique | adj. | being the only one of its kind | 唯一的 | a unique key
+constraint | n. | a rule that limits what is allowed | 限制條件 | a database constraint
+workaround | n. | a way of avoiding a problem without solving it | 變通辦法 | find a workaround
+postpone | v. | to delay something until later | 延後 | postpone a decision
+@end
+@quiz
+? What was the real cause of the telephone number problem?
+- An assistant typed too slowly.
++ The same fact was stored in many rows.
+- The spreadsheet was too old.
+- The branch should not have moved.
+= 同一個事實存了 2,300 次，更新時一定容易不一致，這是結構問題。
+? In the sales table, branch_id is
+- a primary key.
++ a foreign key.
+- a telephone number.
+- an ISBN.
+= 它指向另一張表（branch）的主鍵，所以是外來鍵。
+? Why does the shop not use the ISBN as the key for every item?
+- ISBNs change every year.
+- ISBNs are secret.
++ Some items have no ISBN.
+- Customers cannot read them.
+= 二手舊書和卡片沒有 ISBN，主鍵不能是空的。
+? What mistake did the team make in the case?
+- They sold books twice.
+- They used a foreign key.
++ They treated the current price and the price paid as one fact.
+- They forgot to raise the price.
+= 「現在的定價」和「客人當時付的錢」是兩個不同的事實，要分開存。
+@end
+@write A school keeps one sheet with student name, class, class teacher and teacher's email. Explain the problem and suggest tables.
+If a teacher changes her email address, it must be corrected in the row of every student in her class, and some rows may be missed. I would create a teacher table with the name and email, a class table that refers to one teacher, and a student table that refers to one class. The email would then be stored once. Each table would have its own key, because two students or teachers may share a name.
+@end
+
+# Asking Good Questions with SQL
+> Read SELECT, JOIN and GROUP BY statements.
+> Recognise two common errors in reports.
+> Turn a vague question into one that data can answer.
+
+## A language for questions
+Data become valuable when somebody asks them something. SQL is the standard language for asking questions of a relational database. It is unusual among computer languages because you describe the result you want, not the steps for producing it. The database decides how to find it.
+We shall use a very small set of sales. Real tables are much larger, but the ideas do not change, and a small table has one great advantage: you can check the answer by hand.
+@table The branch and sale tables
+branch.id | branch.name | sale (copies, price_paid)
+1 | Mill Street | 2 at 9.00; 1 at 20.00
+2 | Station Road | 1 at 9.00
+3 | Old Harbour | no sales yet
+@end
+
+## Joining and grouping
+Daniel asks, "How much did each branch earn?" The answer needs both tables. The names are in one and the sales are in the other, so we join them where the keys match. We then group the rows by branch and add up the money.
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE branch (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE sale (id INTEGER PRIMARY KEY, branch_id INTEGER, copies INTEGER, price_paid REAL);
+INSERT INTO branch VALUES (1,'Mill Street'),(2,'Station Road'),(3,'Old Harbour');
+INSERT INTO sale VALUES (1,1,2,9.0),(2,1,1,20.0),(3,2,1,9.0);
+""")
+question = """
+SELECT branch.name, SUM(sale.copies * sale.price_paid) AS income
+FROM branch JOIN sale ON sale.branch_id = branch.id
+GROUP BY branch.id
+ORDER BY income DESC
+"""
+for row in db.execute(question):
+    print(row)
+```
+```output
+('Mill Street', 38.0)
+('Station Road', 9.0)
+```
+Read the query aloud, beginning with FROM. Take the branches, join them to their sales where the keys match, make one group for each branch, and show the name and the total. Many learners find that SQL becomes clearer when they read it in this order instead of from top to bottom.
+
+## The branch that vanished
+Look at the result again. Old Harbour is missing. There is no error message, and a manager who receives this report might not notice. An ordinary join keeps only rows that have a match on both sides, and Old Harbour has no sales to match.
+To keep every branch, we use a left join, which preserves all rows from the first table. Missing totals become empty values, so we also say what to display instead.
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE branch (id INTEGER PRIMARY KEY, name TEXT);
+CREATE TABLE sale (id INTEGER PRIMARY KEY, branch_id INTEGER, copies INTEGER, price_paid REAL);
+INSERT INTO branch VALUES (1,'Mill Street'),(2,'Station Road'),(3,'Old Harbour');
+INSERT INTO sale VALUES (1,1,2,9.0),(2,1,1,20.0),(3,2,1,9.0);
+""")
+question = """
+SELECT branch.name, COALESCE(SUM(sale.copies * sale.price_paid), 0) AS income
+FROM branch LEFT JOIN sale ON sale.branch_id = branch.id
+GROUP BY branch.id
+ORDER BY income DESC
+"""
+for row in db.execute(question):
+    print(row)
+```
+```output
+('Mill Street', 38.0)
+('Station Road', 9.0)
+('Old Harbour', 0)
+```
+The difference between the two queries is a single word, but the difference between the two meetings that follow might be considerable. "Two branches are earning money" and "One branch is earning nothing" describe the same data, and only one of them leads to a decision.
+
+## From a vague question to an answerable one
+"Is Station Road doing well?" sounds like a question for a database. It is not, at least not yet. Well compared with what? Last year, the other branches, or its rent? Over which period? Measured by income, by copies or by returning customers?
+Working with data often means negotiating the question. A helpful analyst does not say, "Your question is unclear." She offers alternatives: "I can compare its income with last spring, or with Mill Street this month. Which would help you to decide?"
+@key
+Before you trust a report, ask which rows are missing from it, and why.
+@end
+@case An average customer who does not exist
+A report states that Harbour Books customers buy an average of 3.1 books per visit. The marketing team designs an offer for people who buy three. Hardly anyone uses it.
+Priya lists the visits instead of averaging them. Most customers buy one book. A few schools buy forty at a time. The average lies in an empty space between two groups, and describes neither. The team replaces one offer with two: a loyalty card for individuals and a discount for schools. The arithmetic had been correct from the beginning.
+@end
+
+@words
+query | n. | a question sent to a database | 查詢 | run a query
+join | v. | to connect rows from two tables | 連接（資料表） | join two tables on a key
+preserve | v. | to keep something as it is | 保留 | preserve all rows
+vanish | v. | to disappear suddenly | 消失 | vanish from the report
+considerable | adj. | large enough to be important | 相當大的 | a considerable difference
+vague | adj. | not clear or exact | 模糊的 | a vague question
+negotiate | v. | to discuss something in order to reach an agreement | 協商 | negotiate the terms
+alternative | n. | something that you can choose instead | 替代方案 | offer an alternative
+@end
+@quiz
+? Why was Old Harbour absent from the first report?
+- Its name was spelled incorrectly.
++ An ordinary join drops branches without matching sales.
+- The database had deleted it.
+- It earned a negative amount.
+= 一般 JOIN 只留兩邊都有對應的列；沒有銷售紀錄的分店就不見了。
+? What does a left join guarantee?
+- All rows from both tables
+- Only rows with sales
++ All rows from the first table
+- Rows in alphabetical order
+= LEFT JOIN 保留左邊（第一張）表的所有列。
+? What is the best response to "Is Station Road doing well?"
+- "Yes, it earned 9 pounds."
+- "The database cannot answer that."
+- "Your question is wrong."
++ "Shall I compare it with last spring or with the other branches?"
+= 先把模糊問題變成可比較、可回答的問題，並給對方選項。
+? Why was the average of 3.1 misleading?
+- It had been calculated wrongly.
++ It combined two very different groups.
+- It was too precise.
+- Customers had lied.
+= 多數人買一本、少數學校買四十本，平均值落在中間，誰都不像。
+@end
+@write Rewrite this vague question so that data can answer it: "Do students like the library?"
+I would ask: "How many different students borrowed at least one book or used a study room each month this year, compared with the same months last year?" This does not measure liking directly, but it measures something visible and gives a comparison. To learn about opinions, I would add a short survey and state clearly that borrowing and satisfaction are not the same thing.
+@end
+
+# Choosing and Introducing a System
+> Write requirements that can be tested.
+> Compare buying, building and adapting.
+> Explain adoption using usefulness and ease of use.
+
+## What must it do?
+Daniel is now ready to choose a system. A supplier offers him a long list of features, and the list is impressive. The difficulty is that he has not yet decided what he needs. Without his own list, he can only compare one supplier's promises with another's.
+A requirement is a statement of what a system must do or what quality it must have. "The system should be fast" is a wish. "An assistant can see the stock of all three branches within five seconds" is a requirement, because two people can test it and agree on the result. Functional requirements describe what the system does. Non-functional requirements describe how well it does it: speed, security, availability and so on.
+@table From wish to requirement
+Wish | Requirement that can be tested
+It should be easy | A new assistant can record a sale without help after 20 minutes of training
+It should be safe | Only managers can change a price, and each change is recorded
+It should always work | Sales can still be recorded when the internet connection fails
+@end
+
+## Buy, build or adapt?
+Buying a finished product is usually quicker, and other customers have already discovered many of its faults. The disadvantage is that the organisation may have to change its own process to suit the product. Sometimes that is an improvement. Sometimes it destroys the very thing that made the organisation special.
+Building a system offers a closer fit, but the organisation then becomes responsible for it for as long as it is used. The first version is only a fraction of the total cost. Between these extremes lies adaptation: buying a standard product and changing its settings or adding small parts. There is a trap here as well, because every private change must be checked again whenever the supplier releases a new version.
+A reasonable rule is to buy what every shop needs and to build only what makes yours different. Accounting is the same everywhere. The way Harbour Books recommends novels to regular customers may not be.
+
+## Why good systems are ignored
+Suppose the system works perfectly and nobody uses it. This happens more often than suppliers admit. In 1989 Fred Davis published an influential study of why people accept or reject technology. He concentrated on two beliefs: perceived usefulness, which is the degree to which a person believes that a system would improve his or her work, and perceived ease of use [4].
+@fig tam | The central idea of the technology acceptance model, simplified from Davis (1989).
+In his studies, usefulness was more strongly connected with use than ease of use was. The results also suggested that ease of use may work partly through usefulness: when a system is simple, people find it more useful [4]. The practical message is that a beautiful screen will not rescue a tool that does not help anyone.
+The word "perceived" deserves attention. What matters is not what the designer knows but what the user believes, and beliefs are formed early. If the first week is painful, a later improvement may go unnoticed.
+
+## Introducing it gently
+There are several ways to change from an old system to a new one. A direct change happens on a single day: it is cheap and frightening. In a parallel change, both systems run together for a time, which is safer but doubles the work. In a pilot, one branch begins first and the others learn from it.
+For Harbour Books a pilot is attractive, because one shop can discover the problems while the other two continue as normal. The choice of shop matters. The most enthusiastic branch will produce the best results, but its experience may not predict what happens elsewhere.
+@key
+People do not adopt features. They adopt a better way of doing work that they already care about.
+@end
+@case Twelve extra seconds
+The pilot begins at Station Road. After two weeks, only sixty per cent of sales are scanned. Daniel suspects that the staff dislike change. Priya measures instead of guessing. Scanning takes twelve seconds longer than the old till, because the program asks for a customer number each time, even when the customer has none.
+On a Saturday, twelve seconds multiplied by a long queue is a serious cost, and the benefit is felt by other branches, not by the person at the till. The team makes the customer number optional and shows the assistants how often their data have helped another shop. A month later, 96 per cent of sales are scanned.
+@end
+
+@words
+requirement | n. | something that is needed or that must be done | 需求 | meet a requirement
+feature | n. | a part or function of a product | 功能、特色 | a useful feature
+adapt | v. | to change something to suit a new situation | 調整、改造 | adapt to; adapt a product
+perceive | v. | to understand or think of something in a particular way | 認知、覺得 | perceived usefulness
+adoption | n. | the act of starting to use something new | 採用 | user adoption
+influential | adj. | having a strong effect on people or events | 有影響力的 | an influential study
+pilot | n. | a small test before something is introduced everywhere | 試行 | run a pilot
+enthusiastic | adj. | showing great interest and excitement | 熱心的 | be enthusiastic about
+@end
+@quiz
+? Which is a testable requirement?
+- The screen should look modern.
+- The system should be popular.
++ A refund can be recorded in under one minute.
+- The supplier should be friendly.
+= 有明確數字與動作，兩個人測試會得到相同結論。
+? According to Davis's studies, which belief was more strongly related to use?
++ Perceived usefulness
+- Perceived ease of use
+- Price
+- Age
+= 摘要指出「有用性」與使用的相關比「易用性」更強。
+? What is the main disadvantage of adapting a bought product heavily?
+- It is illegal.
+- It cannot be tested.
++ Private changes may need work after every new version.
+- It is always slower than building.
+= 供應商每次更新，自己改過的部分都要重新檢查。
+? Why did assistants at Station Road avoid scanning?
+- They were lazy.
+- The scanner was broken.
++ It cost them time while the benefit went to others.
+- They had lost their customer numbers.
+= 成本在自己身上、好處在別的分店；拿掉必填欄位並讓他們看到成效就改善了。
+@end
+@write A clinic introduces an online booking system, but most patients still telephone. Suggest two possible reasons and how you would investigate them.
+Patients may not believe that online booking is more useful, perhaps because the telephone lets them ask a question at the same time. Alternatively, they may find the website difficult, particularly if it requires an account. I would ask thirty patients who telephoned what they had tried first, and I would watch five people attempt a booking. If most of them never tried the website, I would improve the explanation before I changed the design.
+@end
+
+# Security Is Everybody's Process
+> Explain confidentiality, integrity and availability.
+> Apply the principle of least privilege.
+> Use six functions to review an organisation's preparation.
+
+## Three promises
+When an organisation stores information about people, it makes three promises, whether or not it says them aloud. Confidentiality means that only the right people can see the information. Integrity means that it is not changed wrongly, by accident or on purpose. Availability means that it can be used when it is needed.
+The promises can conflict. Locking every computer after ten seconds protects confidentiality and makes the shop unable to serve anybody. Security is therefore not a state in which nothing can happen. It is a set of decisions about which risks to reduce, which to accept, and who has the right to decide.
+
+## As little access as possible
+In 1975 Jerome Saltzer and Michael Schroeder described a group of principles for protecting information in computer systems. One of them is still quoted every day: the principle of least privilege. Each program and each user should have only the access that is necessary for the job [5].
+The value of this principle is easiest to see when something goes wrong. If an assistant's password is stolen, the damage is limited to what the assistant could do. If every assistant is an administrator, one stolen password opens the entire shop.
+@table Access at Harbour Books
+Role | See stock | Record a sale | Change a price | Export customer list
+Assistant | Yes | Yes | No | No
+Manager | Yes | Yes | Yes | No
+Data owner | Yes | No | No | Yes, recorded
+Work placement student | Yes | No | No | No
+@end
+Access also has a time dimension. People change jobs, and their old permissions tend to follow them. After five years, an employee may have the access of five roles. A regular review, in which each manager confirms who still needs what, is tedious and extremely effective.
+
+## Six functions
+How can an organisation check that it has not forgotten something important? In February 2024 the United States National Institute of Standards and Technology published version 2.0 of its Cybersecurity Framework. It organises security outcomes under six functions: Govern, Identify, Protect, Detect, Respond and Recover [6]. The framework does not prescribe how each outcome must be achieved.
+@fig csf | The six functions of the NIST Cybersecurity Framework 2.0, with a question for a small shop.
+Small organisations often spend all their effort on Protect. They buy a product, choose strong passwords and feel safe. The other functions ask uncomfortable questions. If somebody copied the customer list last night, how would you know? If the main computer stopped now, who would do what in the first hour?
+
+## People are not the weakest link
+It is often said that people are the weakest link in security. The phrase is popular and not very helpful. An assistant who receives sixty messages a day and is expected to identify one dishonest one is being asked to perform perfectly at a task that machines also find difficult.
+A better question is what happens after a mistake. If staff are punished for clicking on a false link, they will hide the next one, and the organisation will lose the hours that matter most. If they can report it quickly and without shame, one person's mistake becomes everybody's warning.
+@key
+Assume that something will go wrong. Then ask how small you can keep it and how quickly you will notice.
+@end
+@case An invoice from a familiar name
+On a busy Friday, the Mill Street manager receives an email that appears to come from a regular supplier. The supplier's bank details have changed, it says, and a payment is overdue. The logo is correct and the tone is polite.
+She is about to pay. Then she remembers the new rule: any change of bank details must be confirmed by telephone, using a number that the shop already has, not the number in the message. The supplier has changed nothing. She reports the message, and within ten minutes the other two branches are warned. No clever technology was involved. A process gave an ordinary person permission to be slow.
+@end
+
+@words
+confidentiality | n. | the state of being kept private | 機密性 | protect confidentiality
+integrity | n. | the state of being complete and not wrongly changed | 完整性 | data integrity
+availability | n. | the state of being ready for use | 可用性 | high availability
+privilege | n. | a special right to do something; in computing, a permission | 權限、特權 | least privilege
+permission | n. | the right to do something | 許可、權限 | grant permission
+prescribe | v. | to say exactly what must be done | 規定、指定 | prescribe a method
+tedious | adj. | boring and taking a long time | 冗長乏味的 | a tedious task
+overdue | adj. | not paid or done by the expected time | 逾期的 | an overdue payment
+@end
+@quiz
+? A former employee's error changes 200 prices, and nobody notices. Which promise is broken first?
+- Confidentiality
++ Integrity
+- Availability
+- Ease of use
+= 資料被錯誤更改，是完整性（integrity）的問題。
+? What is the main benefit of least privilege?
+- It makes work faster.
+- It removes the need for passwords.
++ It limits the damage when an account is misused.
+- It allows everyone to help each other.
+= 帳號被盜時，損害只限於該帳號原本能做的事。
+? Which function does the question "How would we know?" belong to?
+- Protect
++ Detect
+- Recover
+- Govern
+= 「怎麼知道出事了」就是偵測（Detect）。
+? Why does the author object to calling people "the weakest link"?
+- People never make mistakes.
+- Machines detect everything.
++ It leads to blame, which discourages early reporting.
+- The phrase is too old.
+= 責怪會讓人隱瞞失誤，組織反而失去最關鍵的反應時間。
+@end
+@write Your club keeps members' names, addresses and payments in one shared file that all thirty members can edit. Recommend three changes.
+First, only the treasurer should be able to see and edit the payments, because other members do not need them. Second, the club should stop collecting addresses unless it actually posts something, since information that is not stored cannot be stolen. Third, somebody should keep a dated copy of the file each week, so that accidental changes can be reversed. I would also decide who removes access when a member leaves.
+@end
+
+# Did It Work?
+> Distinguish output from outcome.
+> Use a model of information systems success.
+> Interpret a simple controlled experiment.
+
+## The project is finished, but is it successful?
+The system is running in all three branches. It was delivered on time, and it cost slightly less than expected. Daniel is delighted. Is the project a success? He has described the project, not the result. A bridge can be completed on schedule in a place where nobody wants to cross.
+It helps to separate outputs from outcomes. An output is something that the project produces: a system, a training session, a report. An outcome is a change that somebody experiences: a customer finds the book, an assistant answers in twenty seconds. Outputs are easy to count, which is why organisations like to report them.
+
+## Six connected ideas
+William DeLone and Ephraim McLean reviewed a large body of research on how success had been measured, and in 2003 they published an updated version of their earlier model [7]. It distinguishes the quality of the system, the information and the service. These influence use and user satisfaction, which in turn are connected with net benefits.
+@fig success | A simplified form of the updated DeLone and McLean model (2003).
+The model works well as a checklist, because it prevents us from measuring only what is convenient. High use, for example, is not always good news. If staff open a screen forty times a day because they cannot remember where the information is, use has risen and quality has not. And when use is compulsory, the number of users says nothing about satisfaction.
+@table Measuring Harbour Books
+Idea | Possible measure | Possible trap
+System quality | Seconds to show stock | Measured on a quiet Tuesday
+Information quality | Difference between system and shelf | Counted only in the tidy branch
+Use | Searches per day | Many searches may mean confusion
+Satisfaction | Short staff survey | People may answer politely
+Net benefits | Requests that end in a sale | Other causes, such as a prize season
+@end
+
+## Compared with what?
+In the month after the change, sales rise by eight per cent. It is tempting to thank the system. But it was December. Without a comparison, a number is only a story.
+One solution is a controlled experiment. Ron Kohavi and his colleagues, who worked on large websites, argue that controlled experiments offer the best scientific design for establishing a causal relationship between a change and what users do [8]. Visitors are divided at random. One group sees the old page, and the other sees the new one. Since only the page differs systematically, a difference in behaviour that is too large to be explained by chance can be attributed to the page.
+Harbour Books tests two versions of its online request page. Of 1,000 visitors who see version A, 50 make a request. Of 1,000 who see version B, 65 do. Version B looks better by thirty per cent. How surprised should we be? The program below pretends that the versions are identical, shuffles the visitors ten thousand times, and counts how often chance alone produces a difference at least as large.
+```python
+import random
+random.seed(7)
+visitors = [1] * 115 + [0] * 1885      # 115 requests from 2,000 visitors
+observed = 65 - 50
+as_large = 0
+for _ in range(10000):
+    in_group_a = sum(random.sample(visitors, 1000))
+    in_group_b = 115 - in_group_a
+    if abs(in_group_b - in_group_a) >= observed:
+        as_large += 1
+print("Share of shuffles with a difference of 15 or more:", round(as_large / 10000, 2))
+```
+```output
+Share of shuffles with a difference of 15 or more: 0.18
+```
+A difference of this size appears quite often when nothing is really different. The honest conclusion is not "Version B is useless." It is "We do not know yet." The shop could collect more visitors, or it could decide that the choice is not important enough to study.
+
+## When you cannot run an experiment
+You cannot assign a town to have a bookshop at random. Often the best available evidence is a careful comparison: the same month last year, or a branch that has not changed yet. Such comparisons are weaker, and a good report says so. It names the other possible causes and explains why they are more or less likely.
+@key
+Decide how you will measure success before you begin. Afterwards, every number looks like good news.
+@end
+@case The question that started it all
+One year after the Saturday telephone calls, Daniel repeats the simple exercise from Chapter 1. For a week, assistants note every question that they cannot answer within a minute. Last year there were 43. This year there are 17, and only two concern stock in another branch.
+He does not claim that the system caused the whole difference, because two experienced assistants joined the shop in the spring. He does notice something new. Six customers asked whether a book would be suitable for a particular child. No database at Harbour Books contains the answer, but the assistants now have six minutes to talk about it.
+@end
+
+@words
+outcome | n. | the result or effect of an action | 成果、結果 | measure the outcome
+delighted | adj. | very pleased | 非常高興的 | be delighted with
+satisfaction | n. | a feeling of being pleased because you have what you wanted | 滿意度 | user satisfaction
+compulsory | adj. | that must be done because of a rule | 強制的 | compulsory training
+convenient | adj. | easy and not causing problems | 方便的 | a convenient measure
+random | adj. | happening by chance, without a pattern | 隨機的 | at random; random groups
+attribute | v. | to say that something is caused by something | 歸因於 | attribute A to B
+establish | v. | to show that something is true | 確立、證實 | establish a causal relationship
+@end
+@quiz
+? Which of these is an outcome?
+- Three training sessions were held.
+- The system was installed in May.
++ Customers now receive an answer in twenty seconds.
+- The report has forty pages.
+= outcome 是有人真的感受到的改變；其他都是專案的產出（output）。
+? Why might "searches per day" be misleading?
+- Searches cannot be counted.
++ A high number may show that people are confused.
+- It measures only customers.
+- It is always too low.
+= 查很多次也可能是找不到東西，所以使用量高不一定是好事。
+? What does the shuffling program show?
+- Version B is worse than version A.
+- Version B is certainly better.
++ A difference like this can easily appear by chance.
+- The visitors were not real.
+= 即使兩版完全相同，隨機洗牌也常出現這麼大的差距，所以還不能下結論。
+? Why does Daniel avoid claiming all the credit for the system?
+- He dislikes the supplier.
+- The numbers became worse.
+- He lost the first list.
++ Another change happened during the same year.
+= 春天來了兩位資深店員，這也是可能原因。
+@end
+@write A university says its new app is successful because 80 per cent of students have installed it. Write a short, polite response.
+The figure is encouraging, but installation is an output, not an outcome. Students may have installed the app because they were required to, and we do not know whether it helps them. I would like to know how many still use it after two months, and whether tasks such as reserving a room now take less time. It would also be useful to compare these results with the situation before the app was introduced.
+@end
+
+@refs
+[1] Object Management Group (2014). Business Process Model and Notation (BPMN), Version 2.0.2. | https://www.omg.org/spec/BPMN/2.0.2/
+[2] Wang, R. Y., & Strong, D. M. (1996). Beyond accuracy: What data quality means to data consumers. Journal of Management Information Systems, 12(4), 5–33. | https://doi.org/10.1080/07421222.1996.11518099
+[3] Codd, E. F. (1970). A relational model of data for large shared data banks. Communications of the ACM, 13(6), 377–387. | https://doi.org/10.1145/362384.362685
+[4] Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. MIS Quarterly, 13(3), 319–340. | https://doi.org/10.2307/249008
+[5] Saltzer, J. H., & Schroeder, M. D. (1975). The protection of information in computer systems. Proceedings of the IEEE. | https://www.cs.virginia.edu/~evans/cs551/saltzer/
+[6] National Institute of Standards and Technology (2024). The NIST Cybersecurity Framework (CSF) 2.0 (NIST CSWP 29). | https://doi.org/10.6028/NIST.CSWP.29
+[7] DeLone, W. H., & McLean, E. R. (2003). The DeLone and McLean model of information systems success: A ten-year update. Journal of Management Information Systems, 19(4), 9–30. | https://doi.org/10.1080/07421222.2003.11045748
+[8] Kohavi, R., Longbotham, R., Sommerfield, D., & Henne, R. M. (2009). Controlled experiments on the web: Survey and practical guide. Data Mining and Knowledge Discovery, 18(1), 140–181. | https://doi.org/10.1007/s10618-008-0114-1
+@end

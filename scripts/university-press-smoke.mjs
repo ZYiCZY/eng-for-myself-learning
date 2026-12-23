@@ -1,0 +1,75 @@
+// ECU University Press in the browser: catalogue, chapter tools, saved work, resume and the shelf copy.
+import {chromium,webkit,devices} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const base=process.env.SITE_URL||'http://127.0.0.1:8765/',target=process.env.ECU_ENGINE||'chromium';
+const {defaultBrowserType,...device}=devices[target==='webkit'?'iPhone 15':'Pixel 7'];
+const browser=await (target==='webkit'?webkit:chromium).launch({headless:true}),context=await browser.newContext(device),page=await context.newPage(),errors=[];
+page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
+const fits=async label=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),label+' overflows');
+const studio=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_studio_v1')||'{}'));
+try{
+ // 3F of the library leads to the books.
+ await page.goto(base+'#/reading',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
+ const lift=page.locator('[data-astral-floor="1"]');await page.locator('[data-academic-books]').waitFor({state:'attached'});if(await lift.getAttribute('aria-pressed')!=='true')await lift.click();
+ assert.equal(await page.locator('[data-academic-books] [data-press-volume]').count(),3);await fits('3F shelf');
+ await page.locator('[data-astral-floor-panel="1"] [data-entry="university"]').click();
+ await page.locator('#universityRoot [data-press-volume]').nth(2).waitFor();await fits('catalogue');
+ await page.locator('[data-press-volume="how-memory-works"]').click();
+ await page.locator('.up-contents li').nth(7).waitFor();assert.equal(await page.locator('.up-contents li').count(),8);await fits('contents');
+ await page.locator('.up-contents a').first().click();
+ await page.locator('.up-chapter h1').filter({hasText:/./}).waitFor();
+ assert.equal(await page.evaluate(()=>location.hash),'#/university/how-memory-works/1');
+ // A tapped word opens the dictionary with this sentence and book.
+ await page.locator('.up-chapter [data-press-word="memory"]').first().click();
+ await page.locator('#novelModal[open] #nwExample').waitFor();
+ assert((await page.locator('#novelModal').innerHTML()).includes('How Memory Works'));
+ await page.locator('#novelModal [data-act="closeNovelModal"]').first().click();
+ // Vocabulary goes to the word bank with a sentence from the chapter.
+ await page.locator('[data-press-save="0"]').click();await page.locator('[data-press-save="0"]').filter({hasText:'已加入'}).waitFor();
+ const card=await page.evaluate(()=>{for(let i=0;i<localStorage.length;i++){try{const w=JSON.parse(localStorage.getItem(localStorage.key(i)))?.novelWords?.find(x=>x.bookTitle==='How Memory Works');if(w)return w;}catch{}}});
+ assert(card?.zh&&/encod/i.test(card.example),'Saved word keeps its meaning and a chapter sentence');
+ // Answers lock, explain and survive a reload; retry clears them.
+ const first=page.locator('[data-press-question="0"]');await first.locator('[data-press-pick]').first().click();
+ await first.locator('.up-why').waitFor();assert.equal(await first.locator('.is-right').count(),1);assert(await first.locator('[data-press-pick]').first().isDisabled());
+ await page.locator('[data-press-writing]').fill('I forgot because I did not encode it.');
+ await page.locator('[data-press-done]').click();
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-press-question="0"] .up-why').waitFor();
+ assert.equal(await page.locator('[data-press-writing]').inputValue(),'I forgot because I did not encode it.');
+ assert.equal(await page.locator('[data-press-done]').getAttribute('aria-pressed'),'true');
+ await page.locator('[data-press-retry]').click();assert.equal(await page.locator('.up-why').count(),0);
+ assert.deepEqual((await studio())['press:how-memory-works:1'].answers,{});
+ // Back returns through the chapters; citations open the reference list without leaving the page.
+ await page.locator('.up-nav a').last().click();await page.waitForFunction(()=>location.hash.endsWith('/2')&&document.querySelector('.up-chapter header small')?.textContent.includes('Chapter 2'));
+ assert(await page.evaluate(()=>window.scrollY<5),'A new chapter starts at the top');
+ await page.locator('[data-press-ref]').first().click();assert(await page.locator('.up-refs').evaluate(n=>n.open));assert.equal(await page.evaluate(()=>location.hash),'#/university/how-memory-works/2');
+ await page.goBack();await page.waitForFunction(()=>document.querySelector('.up-chapter header small')?.textContent.includes('Chapter 1'));
+ // Every chapter renders inside a narrow phone.
+ await page.setViewportSize({width:320,height:640});
+ for(const slug of ['how-memory-works','information-systems-in-practice','designing-research'])for(let n=1;n<=8;n++){
+  await page.evaluate(h=>{location.hash=h;},'#/university/'+slug+'/'+n);
+  await page.waitForFunction(([s,n])=>location.hash.endsWith(s+'/'+n)&&document.querySelector('.up-chapter header small')?.textContent.endsWith('Chapter '+n)&&document.querySelectorAll('.up-question').length>3,[slug,n]);
+  await fits(slug+' '+n);
+ }
+ await page.setViewportSize(device.viewport);
+ // The contents page resumes, and the shelf copy opens in the ordinary reader without duplicates.
+ for(let i=0;i<2;i++){
+  await page.goto(base+'#/university/designing-research',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
+  assert((await page.locator('.up-title .btn.primary').textContent()).includes('繼續第 8 章'));
+  await page.locator('[data-open-press]:enabled').click();await page.locator('#novelReaderText').waitFor();
+  assert((await page.locator('.reader-book-name').textContent()).includes('Designing Research'));
+ }
+ await page.goto(base+'#/novels');await page.locator('[data-act="closeBook"]').click().catch(()=>{});
+ assert.equal(await page.locator('.book-shelf-card').filter({hasText:'Designing Research'}).count(),1);
+ // A failed download says so and can be retried.
+ await page.route('**/books/press/**',r=>r.abort());await page.goto(base+'#/home');await page.reload();
+ await page.goto(base+'#/university/how-memory-works');const again=page.getByRole('button',{name:'再試一次'});await again.waitFor();
+ await page.unroute('**/books/press/**');await again.click();await page.locator('.up-contents li').first().waitFor();
+ assert.equal(errors.length,0,errors.join('; '));
+ console.log('ECU University Press passed on '+target);
+}catch(e){
+ await mkdir('ecu-integration-diagnostics',{recursive:true});
+ await page.screenshot({path:'ecu-integration-diagnostics/press-'+target+'.png'}).catch(()=>{});
+ await writeFile('ecu-integration-diagnostics/press-'+target+'.json',JSON.stringify({message:e.message,errors,url:page.url()},null,2));
+ throw e;
+}finally{await browser.close();}

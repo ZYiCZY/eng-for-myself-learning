@@ -1,0 +1,598 @@
+title: How Memory Works
+subtitle: Psychology for Better Learning
+level: B1
+subject: 心理學
+colour: #5b4a7d
+intro: 用簡單的英文讀懂記憶心理學：為什麼會忘記、怎麼讀才記得住，最後做出自己的複習計畫。
+
+# What Is Memory?
+> Name the three steps of memory.
+> Tell the difference between knowing a fact and knowing how to do something.
+> Explain why "I can't remember" may have more than one cause.
+
+## A day full of memory
+Mei wakes up at seven. She turns off her alarm without looking at the phone. She remembers that she has a class at nine, and she knows the way to the bus stop. On the bus she sees a woman she has met before, but she cannot find the woman's name. All of this happens before breakfast, and all of it depends on memory.
+We often talk about memory as if it were one thing. People say, "I have a good memory" or "My memory is terrible." Psychologists see it differently. They describe memory as a group of processes. Some of them are fast and some are slow. Some of them work without any effort, and others need a lot of attention.
+
+## Three steps
+A useful way to begin is to divide memory into three steps. The first step is encoding. This means changing an experience into a form that the brain can keep. When Mei meets a new classmate and listens carefully to his name, she is encoding it. If she is looking at her phone at that moment, very little is encoded.
+The second step is storage. This means keeping information over time. Storage can last for a few seconds or for a whole life. The third step is retrieval. This means finding the information and bringing it back when you need it.
+@fig stages | The three steps of memory. A problem at any step can feel like "I forgot".
+These steps help us to ask better questions. Suppose you cannot answer a question in a test. Perhaps you never encoded the answer, because you were tired in class. Perhaps you encoded it, but it became weak over time. Or perhaps it is still there, but you cannot reach it at this moment. The feeling is the same, but the reasons are different, and so are the solutions.
+@key
+When you forget something, ask which step failed: encoding, storage or retrieval.
+@end
+
+## Different kinds of memory
+There are also different kinds of long-term memory. Your memory of your last birthday is a memory of an event. You can remember where you were and who was with you. Psychologists call this episodic memory. Your knowledge that Paris is the capital of France is different. You probably do not remember the day when you learned it. This is semantic memory: general knowledge about the world.
+Then there is procedural memory, which is memory for skills. You can ride a bicycle, but it is difficult to explain in words exactly how you do it. Skills usually grow slowly, through practice, and they often stay with us for a long time.
+@table Three kinds of long-term memory
+Kind | What it holds | Example
+Episodic | Events in your life | Your first day at university
+Semantic | Facts and meanings | The word "library" means a place with books
+Procedural | Skills and actions | Typing without looking at the keys
+@end
+Learning a language uses all three. You may remember the moment when a teacher explained a word. Later you forget the moment but keep the meaning. After much more practice, you use the word in conversation without thinking about it at all.
+@case Mei and the vocabulary list
+Mei is a university student in this book. She is not a real person, but her problems are common. On Sunday evening she reads a list of forty English words five times. On Monday morning she feels confident. On Friday she has a test, and she can remember only twelve of them.
+Mei says, "I have a bad memory." But look again. She read the words, so there was some encoding. She never practised bringing them back, so she had no practice in retrieval. She studied only once, so there was nothing to make storage stronger during the week. Her memory is probably normal. Her method is the problem, and a method can be changed.
+@end
+
+@words
+encode | v. | to change an experience into a form that the brain can keep | 編碼（把經驗轉成可記住的形式） | encode information / a memory
+storage | n. | the keeping of information over time | 儲存 | long-term storage
+retrieval | n. | the act of finding something in memory and bringing it back | 提取、取回 | retrieval practice; ease of retrieval
+process | n. | a series of actions that leads to a result | 過程、歷程 | a mental process
+episodic | adj. | connected with events in your own life | 情節的（個人經歷的） | episodic memory
+semantic | adj. | connected with facts and meaning | 語意的 | semantic knowledge
+procedural | adj. | connected with how to do something | 程序性的 | procedural memory
+attention | n. | the act of listening to, looking at or thinking about something carefully | 注意力 | pay attention to; need attention
+@end
+@quiz
+? Mei looks at her phone while a new classmate says his name. Later she does not know the name. Which step most probably failed?
++ Encoding
+- Storage
+- Retrieval
+- Procedural memory
+= 名字從一開始就沒有好好聽進去，所以是「編碼」失敗，不是後來忘掉。
+? Which example is semantic memory?
+- Remembering your last birthday party
++ Knowing that water freezes at 0°C
+- Riding a bicycle
+- Remembering what you ate this morning
+= 語意記憶是一般知識；生日和早餐是個人事件（episodic），騎車是技能（procedural）。
+? You cannot think of an actor's name, but you remember it an hour later. What does this show?
+- The name was never encoded.
+- The name was completely lost.
++ The name was stored, but retrieval was difficult at first.
+- The memory was procedural.
+= 一小時後想得起來，代表記憶一直都在，只是當下「提取」不出來。
+? "Skills usually grow slowly, through practice." Which activity fits this sentence best?
+- Learning today's date
++ Learning to play the piano
+- Remembering a phone number for ten seconds
+- Recognising a friend in a photo
+= 彈琴是程序性記憶，要靠長時間練習累積。
+@end
+@write Think of something you forgot this week. Which step may have failed? Write three or four sentences.
+On Tuesday I forgot to bring my student card. I knew that I needed it, so the information was stored. I think the problem was retrieval, because nothing reminded me when I was leaving home. Next time I will put the card next to my keys.
+@end
+
+# The Small Workspace
+> Explain what working memory does.
+> Describe the limit of working memory.
+> Use chunking to make information easier to hold.
+
+## Holding and using
+Read this sum and try to answer it without writing anything: 27 plus 45. To do it, you had to hold the numbers in your mind, add 7 and 5, remember the 1, and then add the rest. You were storing information and working with it at the same time. This is the job of working memory.
+Working memory is like a small desk. You can put a few things on it and use them. But the desk is not large, and if you put too many things on it, something falls off. When you read a long sentence in English, you must hold the beginning on your desk until you reach the end. If the sentence has several new words, the desk becomes full, and the meaning disappears.
+The psychologist Alan Baddeley and his colleagues have described working memory as a system with several parts. One part deals with sounds and words, another deals with pictures and places, and a central part directs attention [1]. This idea explains why you can look at a map and listen to directions at the same time, but you cannot easily listen to two people at the same time.
+
+## How small is small?
+In 1956 George Miller wrote a famous paper about "the magical number seven, plus or minus two" [2]. For many years, people repeated the idea that we can hold about seven things in mind. Later research suggests a smaller number. Nelson Cowan reviewed a wide variety of studies and concluded that the central limit is about four chunks [3].
+What is a chunk? It is a group of items that you treat as one unit. For most people, the letters N, H, K, B, B and C are six separate items. For someone who knows the television companies NHK and BBC, they are only two. The information has not changed. The knowledge of the reader has changed.
+@fig chunks | The same nine letters. Knowledge turns nine separate items into three chunks.
+
+## Why experts seem to have better memories
+This is one reason why experts look so clever. A good musician can look at a line of music and remember it, because she sees familiar patterns. A beginner sees many separate notes. The musician's desk is not much bigger. She simply puts larger pieces on it.
+The same thing happens in language learning. A beginner may read the words "on", "the", "other" and "hand" as four items. A more advanced reader sees "on the other hand" as one chunk, and has space left to think about the argument. This is a good reason to learn phrases and not only single words.
+@key
+You cannot easily make the desk bigger, but you can put larger, more meaningful pieces on it.
+@end
+
+## Protecting the workspace
+Because the workspace is small, it is easy to waste. A phone message, music with words, or a messy page can all take some of the space. If a task is difficult, these small things matter more. If a task is easy, you may not notice them.
+There are simple ways to protect working memory. You can write down the steps of a problem, so that the paper holds them for you. You can look up the most important new words before you read a difficult text. You can read a long sentence twice: the first time for the main verb, and the second time for the details.
+@case Two ways to give instructions
+A new assistant starts work in a small café. On Monday the manager says: "Open the door, turn on the machine, check the milk, clean the tables, put out the menu and then call the bakery about the bread." The assistant does three of these things and forgets the others.
+On Tuesday the manager changes the instructions. She says: "There are two jobs. First, prepare the kitchen: machine and milk. Second, prepare the room: door, tables, menu." She writes the phone call on a note. This time nothing is forgotten. The café is invented, but the principle is real: the manager made chunks, and she moved one item from the assistant's mind to paper.
+@end
+
+@words
+working memory | n. | the system that holds and uses information for a short time | 工作記憶 | the limits of working memory
+capacity | n. | the largest amount that something can hold | 容量 | limited capacity
+chunk | n. | a group of items that is treated as one unit | 組塊 | break into chunks
+limit | n. | the greatest amount that is possible or allowed | 限制、上限 | reach the limit
+conclude | v. | to decide that something is true after studying the facts | 得出結論 | conclude that + clause
+familiar | adj. | easy to recognise because you have seen it before | 熟悉的 | familiar pattern; be familiar with
+separate | adj. | not joined to other things | 分開的、個別的 | separate items
+review | v. | to look at many studies or facts again in order to judge them | 回顧、檢視 | review the evidence
+@end
+@quiz
+? What does the "desk" represent in this chapter?
+- Long-term memory
++ Working memory
+- A library
+- Attention only
+= 作者用小書桌比喻工作記憶：放得下、也能處理，但空間有限。
+? According to Cowan's review, the central limit of working memory is about
+- two chunks.
++ four chunks.
+- seven chunks.
+- nine chunks.
+= Cowan 2001 的回顧認為核心容量大約是四個組塊；「七」是 Miller 1956 較早的說法。
+? Why can an advanced reader understand a long English sentence more easily?
+- Her desk is ten times bigger.
+- She reads every word separately.
++ She sees some groups of words as one unit.
+- She never meets new words.
+= 重點是「組塊」：on the other hand 對她是一個單位，所以省下空間思考。
+? Which action protects working memory during a difficult task?
+- Listening to songs with words
+- Keeping all the steps in your head
++ Writing the steps on paper
+- Answering messages quickly
+= 把步驟寫下來，紙就幫你「拿著」，工作記憶可以專心處理問題。
+@end
+@write Give a five-step instruction (for example, how to borrow a book) in a way that is easy to remember. Use chunks.
+There are two parts. First, find the book: search the title online and write down the shelf number. Second, borrow it: take the book to the machine, scan your card and check the return date. I grouped the five steps into "find" and "borrow", so a new student only has to remember two things.
+@end
+
+# Making It Stick
+> Explain the difference between shallow and deep processing.
+> Turn a simple reading task into a deeper one.
+> Judge common study methods.
+
+## Same time, different result
+Two students spend ten minutes with the same page. Leo looks at the words and draws a yellow line under some of them. Mei stops after each paragraph and asks, "Why is this true?" and "Do I know an example?" They use the same amount of time, but they do not do the same thing in their minds.
+In 1972 Fergus Craik and Robert Lockhart suggested that memory depends on how we process information, not only on which "box" we put it in [4]. If we notice only the surface, for example the colour or the sound of a word, the processing is shallow. If we think about meaning and connect it with other knowledge, the processing is deep. In general, deep processing leaves a stronger memory.
+@table From shallow to deep: the word "bridge"
+Question | What you think about | Depth
+Is it written in capital letters? | How it looks | Shallow
+Does it rhyme with "fridge"? | How it sounds | Medium
+Could you build one across this river? | What it means and how it is used | Deep
+@end
+
+## Three questions that go deeper
+You do not need special tools to process something deeply. You need good questions. The first question is "Why?" If a book says that coffee can disturb sleep, ask why. Trying to answer connects the new fact to things you already know.
+The second question is "How is this like something else?" In the last chapter, working memory was compared to a desk. A comparison like this is not perfect, but it gives a new idea a place to live.
+The third question is "Can I explain it in my own words?" This one is uncomfortable, because it often shows that you understand less than you thought. That is exactly why it is useful. It is better to discover the problem on Tuesday evening than in the test on Friday.
+
+## The trouble with highlighting
+Many students read a text again and again, or mark sentences with a bright pen. These methods feel good. The page becomes familiar and colourful. But feeling familiar is not the same as being able to remember.
+John Dunlosky and his colleagues examined ten common learning techniques. Highlighting and rereading received a low rating, because they do not consistently improve students' results. Two methods received the highest rating: practice testing and distributed practice, which means spreading study over time [5]. We will look at both of them in later chapters.
+This does not mean that a bright pen is bad. Highlighting can be a first step, if there is a second step. You might mark one key sentence in each paragraph and then close the book and explain it. The pen helps you to choose, but the explanation helps you to learn.
+@key
+Do not ask, "How long did I study?" Ask, "What did my mind do during that time?"
+@end
+@case Learning the word "reluctant"
+Leo wants to learn the word "reluctant". His first method is to copy it twenty times. By the tenth time he is thinking about dinner. His hand is working, but his mind is somewhere else.
+His second method takes less time. He reads the meaning: not wanting to do something. He thinks about his little brother, who never wants to leave the swimming pool. He writes, "My brother was reluctant to go home." Then he compares it with "refuse". His brother did go home in the end, so he was reluctant, but he did not refuse. Now the word has a meaning, a picture, a sentence and a neighbour.
+@end
+
+@words
+shallow | adj. | not deep; dealing only with the surface | 淺層的 | shallow processing
+surface | n. | the outside or top part of something | 表面 | below the surface
+connect | v. | to join one thing with another | 連結 | connect A with/to B
+technique | n. | a particular way of doing something | 技巧、方法 | a learning technique
+consistently | adv. | in the same way every time | 一貫地、穩定地 | consistently improve
+highlight | v. | to mark words with a bright colour; to show that something is important | 畫重點；強調 | highlight a sentence
+distribute | v. | to spread something over an area or a period of time | 分散、分配 | distributed practice
+reluctant | adj. | not wanting to do something, and slow to do it | 不情願的 | be reluctant to do
+@end
+@quiz
+? Which question leads to the deepest processing of the word "garden"?
+- How many letters does it have?
+- Is it printed in green?
+- Does it begin with G?
++ What would you grow in yours, and why?
+= 只有最後一題要思考意義並連結自己的經驗。
+? What did Dunlosky and his colleagues find about rereading?
+- It is the best method for every student.
++ It does not consistently improve results.
+- It damages memory.
+- It works only for children.
+= 他們給重讀「低」評價，理由是效果不穩定；並沒有說它有害。
+? "Feeling familiar is not the same as being able to remember." What is the best example?
++ A page looks easy when it is open, but you cannot explain it when it is closed.
+- You remember a friend's face and name.
+- You forget a word because you never saw it.
+- You learn a skill by practising it.
+= 看著書覺得熟，闔上卻說不出來，就是「熟悉感」騙人。
+? Leo's brother was reluctant to leave the pool. What do we know?
+- He refused and stayed.
+- He was happy to leave.
++ He did not want to leave, but he may have left.
+- He was not at the pool.
+= reluctant 是「不情願」，仍可能去做；refuse 才是拒絕。
+@end
+@write Choose one new word from this chapter. Write its meaning, a sentence about your own life, and a word that is similar but not the same.
+My word is "shallow". It means not deep. The river near my grandmother's house is shallow, so children can play in it. A similar word is "low", but "low" is about height, and "shallow" is about depth.
+@end
+
+# Why We Forget
+> Describe the shape of the forgetting curve.
+> Explain interference with an example.
+> Use cues to help retrieval.
+
+## A very patient scientist
+In the 1880s, a German scientist called Hermann Ebbinghaus studied his own memory. He learned lists of short, meaningless syllables until he could repeat them. After some time he learned the same lists again and measured how much time he saved. If a list was much quicker to learn the second time, some memory was still there.
+He found that forgetting is fast at the beginning and slower later. The line on the graph goes down quickly in the first hours and then becomes almost flat. Today we call it the forgetting curve.
+@fig curve | The general shape of a forgetting curve. This is a drawing of the idea, not real data.
+Is this old result still true? In 2015 Jaap Murre and Joeri Dros repeated the study. One person spent 70 hours learning and relearning lists, after times from 20 minutes to 31 days. The results were similar to those of Ebbinghaus [6]. Notice how careful we must be, however. Both studies used only one person and lists without meaning. Your memory of a good story, or of a word that you use every day, will not follow exactly the same line.
+
+## When memories get in the way
+Time is not the only reason for forgetting. Memories can also disturb each other. This is called interference. If you change your password, your fingers may keep typing the old one. If you learn Spanish and Italian in the same month, similar words may become mixed.
+Interference is strongest when two things are similar. That is why it can be a mistake to learn "affect" and "effect" for the first time on the same evening. It is often easier to learn one of them well, use it for some days, and then add the other and compare them.
+
+## The right key
+Sometimes a memory is there, but you need a key to open the door. Psychologists call this key a cue. The smell of a certain soap may bring back a holiday from ten years ago. The first letter of a name may help you to find the rest.
+Good learners create cues on purpose. They connect a new idea to a question, a picture or a place. Later the question helps them to find the idea. This is also why the title of a chapter matters. Before you read your notes, look at the title and try to say what is under it.
+@key
+Early forgetting is normal. It is not a sign that you are bad at learning. It is a sign that it is time to review.
+@end
+@case The missing keys
+Mrs Lin comes home and cannot find her keys. She stands in the kitchen and tries to remember. Nothing comes. Then she goes back to the front door and walks through the house again. At the small table she suddenly remembers: the phone rang, and she put the keys inside her hat.
+The table, the hat and the path through the house worked as cues. She did not learn anything new. She changed the situation, and the memory became possible to reach.
+@end
+
+@words
+curve | n. | a line that bends | 曲線 | the forgetting curve
+forget | v. | to be unable to remember something | 忘記 | forget to do; forget doing
+interference | n. | the situation when one memory disturbs another | 干擾 | cause interference
+similar | adj. | almost the same, but not exactly | 相似的 | similar to; similar results
+cue | n. | something that helps you to remember | 提示、線索 | a memory cue
+meaningless | adj. | without any meaning | 無意義的 | meaningless syllables
+measure | v. | to find the size or amount of something | 測量 | measure the time / effect
+on purpose | phr. | because you want to, not by accident | 故意地、有意地 | do something on purpose
+@end
+@quiz
+? What is the usual shape of the forgetting curve?
+- Slow at first, then very fast
++ Fast at first, then slower
+- A straight line
+- A line that goes up
+= 一開始忘得快，之後變慢、曲線趨於平緩。
+? Why should we be careful with the results of these two studies?
+- They were never repeated.
+- They used many different languages.
++ They used one person and lists without meaning.
+- They lasted only one hour.
+= 兩個研究都只有一位受試者，而且用無意義音節，不能直接套用到所有學習。
+? Which situation is the best example of interference?
++ You write last year's date by mistake in January.
+- You cannot see the board from your seat.
+- You never learned a word.
+- You sleep for eight hours.
+= 舊的年份習慣干擾了新的，正是 interference。
+? What did the small table do for Mrs Lin?
+- It taught her a new fact.
++ It worked as a cue.
+- It increased her working memory.
+- It made her forget more.
+= 桌子是「線索」，幫她提取原本就存在的記憶。
+@end
+@write Describe two English words that you often confuse. Why do they interfere with each other? Write a cue for each one.
+I often confuse "borrow" and "lend", because both are about giving something for a short time. My cue for "borrow" is "I bring it to me". My cue for "lend" is "I let it leave". Now I think about the direction before I speak.
+@end
+
+# Memory Is Not a Video
+> Explain how questions can change a memory.
+> Separate confidence from correctness.
+> Explain why scientists repeat studies.
+
+## Building, not playing
+It is easy to imagine that memory works like a camera. We record a day, and later we play the film. But when you remember, you do not press a "play" button. You build the memory again from pieces. Most of the time the result is good enough. Sometimes a new piece enters, and we do not notice.
+In 1974 Elizabeth Loftus and John Palmer showed students short films of car accidents. Then they asked how fast the cars were going. The question was almost the same for everybody, but one verb changed. Some students read "when they smashed into each other". Others read "when they contacted each other". With "smashed", the average answer was 40.8 miles per hour. With "contacted", it was 31.8 [7].
+@fig loftus | One verb changed the average answer. Data from Loftus and Palmer (1974), first experiment.
+In a second experiment, students answered more questions one week later. One question was whether they had seen any broken glass. There was no broken glass in the film. Still, 16 of the 50 students in the "smashed" group said yes. In the "hit" group, 7 of 50 said yes [7].
+
+## What this means in real life
+This research does not say that memory is useless. In the "smashed" group, most students gave the correct answer about the glass. It says that memory can be changed by information that arrives later, and that a question can carry such information.
+This matters when a police officer talks to a witness, or when a doctor asks a patient about pain. A careful person asks an open question, such as "What did you see?", before a narrow one, such as "Was the car red?" It also matters among friends. If five people talk about the same party for an hour, they may finish with one shared story, and parts of it may not be true for any of them.
+It is also important to know that a confident voice is not proof. A person can be honest, sure and wrong at the same time.
+@key
+A memory can feel clear and still contain a mistake. For important facts, write them down early.
+@end
+
+## When a famous result does not return
+In 1975 two researchers asked divers to learn words on land or under water. The famous result was that divers remembered better when they were in the same place where they had learned the words. Many textbooks tell this story.
+In 2021 Jaap Murre published a new version of the experiment with sixteen divers. He did not find the same advantage [8]. Does this prove that place never matters? No. The new study was small, and there were differences between the two studies. But it tells us to be less sure, and it shows why scientists repeat old experiments.
+You can use the same habit as a reader. When you see a surprising claim, ask three questions. How many people took part? Has anybody repeated it? Does the headline say more than the study?
+@case The group project
+Three students are preparing a presentation. After a meeting, each of them remembers the plan differently. Ana is sure that the presentation is on Thursday. Ben remembers that he offered to make the slides, but Cara remembers that she did.
+Nobody is lying. They discuss it for some time and become a little angry. Then Ben opens the notes that he wrote during the meeting: Friday, and slides by Cara. From that day they finish every meeting in the same way. One person writes three lines: what we decided, who will do it, and when.
+@end
+
+@words
+record | v. | to store sounds, pictures or information | 記錄、錄製 | record a day / a meeting
+witness | n. | a person who sees something happen | 目擊者、證人 | an eyewitness; interview a witness
+smash | v. | to hit something very hard and break it | 猛撞、撞碎 | smash into something
+average | adj. | calculated by adding amounts and dividing by the number of amounts | 平均的 | the average answer
+experiment | n. | a scientific test to find out what happens | 實驗 | carry out an experiment
+confident | adj. | sure about something | 有信心的、確信的 | a confident voice; be confident that
+proof | n. | facts that show that something is true | 證明 | proof of; proof that
+claim | n. | a statement that something is true, which others may question | 主張、說法 | a surprising claim
+@end
+@quiz
+? What was different between the groups in the first car experiment?
+- The film
+- The age of the students
++ One verb in the question
+- The colour of the cars
+= 影片相同，只有問題裡的動詞不同（smashed、contacted 等）。
+? In the "smashed" group, how many of the 50 students said they had seen broken glass?
+- 7
++ 16
+- 34
+- 50
+= 16 人說有；也代表多數人（34 人）仍答對，所以不能說記憶完全不可靠。
+? Which question is the most careful one to ask a witness first?
+- Was the car going too fast?
+- Did you see the red car hit the bicycle?
++ What do you remember?
+- The driver was angry, wasn't he?
+= 開放式問題不會塞進新資訊；其他三題都帶了暗示。
+? What is the best conclusion from the 2021 diving study?
+- Place can never help memory.
+- The first researchers were dishonest.
+- All old studies are wrong.
++ We should be less certain about the famous result.
+= 單一小型重複實驗沒有重現結果，只能讓我們更保留，不能證明完全沒有效果。
+@end
+@write A friend says, "I remember it perfectly, so it must be true." Reply politely in three or four sentences.
+I understand that you feel very sure. However, research shows that people can feel sure and still be wrong, because we build memories again each time. Maybe we can look at the messages from that day. If they agree with you, then we will both be certain.
+@end
+
+# Testing Yourself
+> Explain the testing effect.
+> Understand why a useful method can feel worse.
+> Write good questions for yourself.
+
+## A test is not only a measurement
+Most of us think of a test as something that comes after learning. The teacher teaches, the student studies, and the test measures the result. But a test does something else as well. Each time you bring an answer back from memory, you make it easier to bring back again.
+Henry Roediger and Jeffrey Karpicke studied this with university students. The students read short texts. Some of them read the text again several times. Others tried to write down everything they could remember, without looking. Five minutes later, the students who had read again did better. But after two days or one week, the students who had tested themselves remembered much more [9].
+@fig testing | Rereading can win today, while testing wins later. This is a drawing of the pattern, not exact data.
+
+## Why our feelings give bad advice
+There was another interesting result. The students who read again and again were more confident about their memory, although they later remembered less [9]. In a study of foreign vocabulary, students' guesses about their future results had no connection with their real results [10].
+Why does this happen? Rereading feels smooth. The words are in front of you, so nothing seems to be missing. Testing feels rough. You stop, you search, and you make mistakes. It is natural to think, "This is going badly." But the effort is part of the learning, in the same way that tired legs are part of training for a race.
+@key
+If studying feels a little difficult, that may be a good sign. If it feels very easy, close the book and check.
+@end
+
+## How to do it
+You do not need a teacher or a computer. After you read a page, close the book and write three things that you remember. Then open it and correct them. The correction is important, because you do not want to practise a mistake.
+Flashcards are useful if you use them honestly. Say the answer before you turn the card. If you turn it first and think, "Yes, I knew that," you are only rereading in small pieces. Keep a card in the pile even after you have answered it correctly once. In the vocabulary study, words that were dropped from testing after one correct answer were remembered less well later than words that students continued to test [10].
+Good questions are also different from each other. "What is retrieval?" checks a definition. "Why does rereading feel better than it is?" checks understanding. "How could I use this in my history class?" checks whether you can use the idea in a new place. Try to write at least one question of each type.
+@table Three types of question
+Type | It checks | Example
+What | Facts and definitions | What is a cue?
+Why | Reasons and connections | Why do similar words interfere?
+How | Use in a new situation | How could a teacher use cues?
+@end
+@case Leo changes one thing
+Leo usually prepares for a test by reading his notes four times. This time he reads them once and then puts them in his bag. On an empty page he writes everything he can remember. It is not much, and he is disappointed. He takes out the notes and adds the missing points in red.
+Two days later he does it again. The page has more black and less red. He has not used more time than before. But now he can see exactly what he does not know, and he spends his time there. On the morning of the test he looks only at the red points.
+@end
+
+@words
+measurement | n. | the act of finding the size or amount of something | 測量 | an accurate measurement
+effort | n. | the energy that you need to do something | 努力、心力 | make an effort; require effort
+although | conj. | used to introduce a fact that makes the main idea surprising | 雖然 | although + clause
+rough | adj. | not smooth; difficult | 粗糙的；不順的 | a rough start
+correction | n. | a change that makes something right | 訂正、修正 | make a correction
+honestly | adv. | without cheating or lying | 誠實地 | answer honestly
+definition | n. | an explanation of the meaning of a word | 定義 | give a definition of
+disappointed | adj. | sad because something was not as good as you hoped | 失望的 | be disappointed with/by
+@end
+@quiz
+? Who remembered more after one week in Roediger and Karpicke's study?
++ Students who tested themselves
+- Students who read the text again
+- Both groups remembered the same
+- Students who did not read the text
+= 五分鐘後重讀組較好，但兩天和一週後，自我測驗組記得更多。
+? Why can rereading be a problem?
+- It takes no time.
++ It makes you feel that you know more than you do.
+- It is impossible to finish.
+- It teaches wrong facts.
+= 重讀很順，容易讓人過度自信。
+? You answer a flashcard correctly for the first time. What should you do?
+- Throw it away
+- Hide it for a year
++ Keep testing it later
+- Read the answer ten times
+= 研究發現，答對一次就不再測的單字，之後記得比較差。
+? Which is a "how" question?
+- What is interference?
+- Why is forgetting fast at first?
++ How could a nurse use this idea at work?
+- Who was Ebbinghaus?
+= how 題是把觀念用到新情境。
+@end
+@write Write one "what", one "why" and one "how" question about Chapter 4. Then answer the "why" question.
+What is a cue? Why can it be a mistake to learn "affect" and "effect" on the same evening? How could I use cues to remember people's names? Answer: The two words are similar in form and meaning, so they can interfere with each other. If I learn one of them well first, the second one has something clear to be compared with.
+@end
+
+# Spacing and Mixing
+> Explain the spacing effect.
+> Choose a sensible gap between reviews.
+> Decide when to mix different kinds of practice.
+
+## The same hour, cut into pieces
+Imagine that you have one hour to learn twenty words. You can study for sixty minutes on Sunday. Or you can study for twenty minutes on Sunday, twenty on Tuesday and twenty on Friday. The total time is the same. Which plan is better?
+For long-term memory, the second plan usually wins. This is called the spacing effect. It is one of the best supported ideas in the psychology of learning. In 2006 Nicholas Cepeda and his colleagues brought together the results of 317 experiments on this question [11].
+@fig spacing | The same sixty minutes. Spreading it out usually gives a longer memory.
+
+## How long should the gap be?
+There is no perfect number, because the best gap depends on how long you want to remember. In a later study, more than 1,350 people learned some facts, reviewed them after a gap, and took a final test up to one year later. For a test after one week, the best gap was about 20 to 40 per cent of that time. For a test after one year, it was about 5 to 10 per cent [12].
+We can change these numbers into days. If your test is in one week, review after about two days. If you want to remember something for a year, a gap of about three to five weeks is a sensible start. These are not strict rules. The study used one kind of material, and most of us review more than once. The main message is simple: if you want to remember for longer, wait longer between reviews.
+A short computer program can do the calculation. You do not need to understand every line. Look at the two numbers in the last lines and compare them with the text.
+```python
+def gap_in_days(days_until_test, low, high):
+    first = round(days_until_test * low)
+    last = round(days_until_test * high)
+    return first, last
+
+print("One week:", gap_in_days(7, 0.20, 0.40))
+print("One year:", gap_in_days(365, 0.05, 0.10))
+```
+```output
+One week: (1, 3)
+One year: (18, 36)
+```
+
+## Mixing different problems
+Spacing is about when you practise. There is also a question about order. Suppose you must learn three types of maths problem. You could do ten of type A, then ten of type B, then ten of type C. Or you could mix them.
+Doug Rohrer and Kelli Taylor compared these plans with university students. Those who mixed the problems did much better in a test one week later [13]. One possible reason is that mixed practice makes you choose. In a real test, nobody tells you, "This is a type B problem." You have to recognise it.
+Be careful, though. Mixing is not always the best way to begin. If everything is new, a few examples of the same type can help you to understand the method. After that, start to mix. Dunlosky and his colleagues gave mixed practice a "moderate" rating, because there was less evidence for it than for testing and spacing [5].
+@key
+Space it, and when you know the basics, mix it.
+@end
+@case A calendar for forty words
+Remember Mei and her forty words. This time the test is on Friday, and she starts on the Saturday before. She learns the words on Saturday for twenty-five minutes. On Monday she tests herself and marks the difficult ones. On Wednesday she tests herself again, and she mixes the new words with some from last month. On Thursday evening she needs only ten minutes.
+Her total time is about the same as before. The difference is that each session begins with a small amount of forgetting. It is not pleasant, but it gives her something to do: she has to bring the words back.
+@end
+
+@words
+gap | n. | a space or a period of time between two things | 間隔、空檔 | a gap between reviews
+spacing | n. | the arrangement of things with space or time between them | 間隔安排 | the spacing effect
+depend on | phr. v. | to be decided or changed by something | 取決於 | it depends on how / what
+sensible | adj. | showing good judgement; practical | 合理的、明智的 | a sensible plan
+strict | adj. | that must be followed exactly | 嚴格的 | a strict rule
+recognise | v. | to know what something is because you have seen it before | 認出 | recognise a pattern
+evidence | n. | facts that help to show that something is true | 證據 | evidence for/of; strong evidence
+moderate | adj. | not very high and not very low | 中等的 | a moderate rating
+@end
+@quiz
+? What is the spacing effect?
+- Learning is better when the room is large.
++ Learning lasts longer when study is spread over time.
+- Learning is faster when you study all night.
+- Learning works only with spaces between words.
+= 總時間一樣，分散在不同天通常記得更久。
+? You want to remember something for a year. What does the research suggest?
+- Review after one hour, once.
+- Never review.
++ Wait weeks, not hours, before a review.
+- Review every ten minutes.
+= 一年的 5–10% 大約是 18 到 36 天，也就是幾週。
+? Why might mixed practice help in a real test?
+- It is always easier.
+- It removes difficult problems.
++ You practise recognising the type of problem.
+- You do not need to know the method.
+= 考試不會告訴你這是哪一類題目，混合練習剛好訓練「辨認」。
+? When should you probably not start with mixing?
++ When every type of problem is completely new
+- When you already know the basics
+- One day before a review
+- When you have studied for a week
+= 全新的內容先看幾個同類例子，理解方法後再混合。
+@end
+@write You have a test in two weeks. Make a simple plan with at least three sessions. Say what you will do in each one.
+I will learn the material on the first Monday. On Thursday I will close my book and test myself, and I will mark the difficult parts. On the next Wednesday I will test myself again and mix old and new questions. On the evening before the test I will review only the difficult parts and go to bed early.
+@end
+
+# Sleep, Health and Your Own Plan
+> Describe how sleep supports memory.
+> Combine the ideas of the book in one plan.
+> Decide how to check whether your plan works.
+
+## What happens at night
+When you sleep, your body rests, but your brain does not stop. Researchers believe that sleep helps to make new memories more stable. This process is called consolidation. In an important review, Susanne Diekelmann and Jan Born described how new memories may become active again during deep sleep and may slowly become part of long-term knowledge [14].
+Sleep also matters before learning. It is difficult to pay attention when you are tired, and without attention there is little encoding. So a student who studies until four in the morning pays twice. She learns badly at night, and she listens badly the next day.
+There is still a lot that scientists do not know about sleep and memory. The effect depends on what people learn and when they sleep. But no serious researcher suggests that sleeping less is a good way to remember more.
+
+## Putting it all together
+You now have a small set of tools. Think about meaning. Test yourself. Leave time between sessions. Mix when you know the basics. Sleep. None of these tools is expensive, and none of them is secret. The difficult part is using them on an ordinary Tuesday, when you are busy.
+@fig cycle | A study cycle that uses the main ideas of this book.
+That is why a plan should be small. A plan that says "study English for two hours every day" often dies in the first week. A plan that says "after dinner, close the book and answer five questions" has a much better chance. It has a time, an action and an end.
+@table A small weekly plan
+Day | Action | Idea behind it
+Monday | Read two pages and ask "why?" | Deep processing
+Tuesday | Write what you remember, then correct it | Testing
+Thursday | Test Monday's pages again | Spacing
+Saturday | Mix this week's and last week's questions | Mixing
+Every night | Stop at a fixed time | Sleep
+@end
+
+## Is it working?
+Do not trust your feelings alone. Chapter 6 showed that students often judge their own learning badly. Collect a little evidence. Each Saturday, write down how many questions you answered without help. After four weeks, look at the numbers. If they do not improve, change one part of the plan, not everything. If you change everything, you will not know what helped.
+Be kind to yourself, too. Memory is influenced by health, worry and many other things that are not under your control. If memory problems are new, serious or frightening, a study plan is not the answer. Talk to a doctor.
+@key
+A good plan is small enough to do, and clear enough to check.
+@end
+@case Mei's second Sunday
+It is Sunday evening again. A month has passed. Mei has not become a genius, and she still forgets things. But something has changed. When she forgets a word, she no longer says, "I have a bad memory." She asks, "Did I understand it? Did I practise bringing it back? How long did I wait?"
+In the first week she remembered 21 of her 40 words on the day of the test. In the fourth week it was 31. These numbers come from an invented student, so they prove nothing. Your own numbers will be much more interesting. Start this week.
+@end
+
+@words
+stable | adj. | not likely to change or be lost | 穩定的 | a stable memory
+consolidation | n. | the process of making something stronger or more certain | 鞏固 | memory consolidation
+support | v. | to help something to be successful or to continue | 支持、有助於 | support memory
+combine | v. | to join two or more things together | 結合 | combine A with B
+ordinary | adj. | normal; not special | 平常的 | an ordinary day
+fixed | adj. | decided and not changing | 固定的 | at a fixed time
+influence | v. | to have an effect on something | 影響 | be influenced by
+judge | v. | to form an opinion about something | 判斷 | judge how well / whether
+@end
+@quiz
+? What does "consolidation" mean in this chapter?
+- Forgetting on purpose
++ Making new memories more stable
+- Learning during a dream
+- Reading before bed
+= 鞏固：讓新記憶變得更穩定。
+? Why does the student who studies until four in the morning "pay twice"?
+- She buys two books.
+- She takes two tests.
++ She learns badly at night and listens badly the next day.
+- She sleeps two times.
+= 晚上學習效率差，隔天又沒精神專心，所以是付出兩次代價。
+? Which plan has the best chance?
+- Be better at English.
+- Study a lot every day.
+- Never forget anything.
++ After dinner, close the book and answer five questions.
+= 有時間、有動作、有結束點，才容易真的做到。
+? Your plan is not working after four weeks. What does the chapter suggest?
+- Change everything at once.
++ Change one part and check again.
+- Stop sleeping.
+- Trust your feelings.
+= 一次只改一項，才知道是什麼真的有幫助。
+@end
+@write Write your own plan for one week. Include one testing session, one gap and one way to check the result.
+On Monday after dinner I will read one chapter and write three questions. On Wednesday I will answer them without looking and correct my answers in red. On Saturday I will answer them again. I will write down how many I got right on Wednesday and on Saturday, and then I will compare the two numbers.
+@end
+
+@refs
+[1] Baddeley, A. (2012). Working memory: Theories, models, and controversies. Annual Review of Psychology, 63, 1–29. | https://doi.org/10.1146/annurev-psych-120710-100422
+[2] Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. Psychological Review, 63(2), 81–97. | https://pubmed.ncbi.nlm.nih.gov/13310704/
+[3] Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. Behavioral and Brain Sciences, 24(1), 87–114. | https://doi.org/10.1017/S0140525X01003922
+[4] Craik, F. I. M., & Lockhart, R. S. (1972). Levels of processing: A framework for memory research. Journal of Verbal Learning and Verbal Behavior, 11(6), 671–684. | https://doi.org/10.1016/S0022-5371(72)80001-X
+[5] Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. Psychological Science in the Public Interest, 14(1), 4–58. | https://doi.org/10.1177/1529100612453266
+[6] Murre, J. M. J., & Dros, J. (2015). Replication and analysis of Ebbinghaus' forgetting curve. PLoS ONE, 10(7), e0120644. | https://doi.org/10.1371/journal.pone.0120644
+[7] Loftus, E. F., & Palmer, J. C. (1974). Reconstruction of automobile destruction: An example of the interaction between language and memory. Journal of Verbal Learning and Verbal Behavior, 13, 585–589.
+[8] Murre, J. M. J. (2021). The Godden and Baddeley (1975) experiment on context-dependent memory on land and underwater: A replication. Royal Society Open Science, 8(11), 200724. | https://doi.org/10.1098/rsos.200724
+[9] Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255. | https://doi.org/10.1111/j.1467-9280.2006.01693.x
+[10] Karpicke, J. D., & Roediger, H. L. (2008). The critical importance of retrieval for learning. Science, 319(5865), 966–968. | https://doi.org/10.1126/science.1152408
+[11] Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354–380. | https://doi.org/10.1037/0033-2909.132.3.354
+[12] Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H. (2008). Spacing effects in learning: A temporal ridgeline of optimal retention. Psychological Science, 19(11), 1095–1102. | https://doi.org/10.1111/j.1467-9280.2008.02209.x
+[13] Rohrer, D., & Taylor, K. (2007). The shuffling of mathematics problems improves learning. Instructional Science, 35, 481–498. | https://doi.org/10.1007/s11251-007-9015-8
+[14] Diekelmann, S., & Born, J. (2010). The memory function of sleep. Nature Reviews Neuroscience, 11(2), 114–126. | https://doi.org/10.1038/nrn2762
+@end

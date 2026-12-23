@@ -1,0 +1,633 @@
+title: Designing Research You Can Defend
+subtitle: From a First Question to a Final Defence
+level: C1
+subject: 研究方法
+colour: #7a4b2a
+intro: 從題目、因果圖、測量、抽樣到口試答辯，練習寫出經得起追問的研究。適合準備專題或研究所的人。
+
+# From Topic to Question
+> Convert a broad topic into an answerable research question.
+> Distinguish descriptive, relational and causal questions.
+> Identify the claim that a study would allow you to make.
+
+## A topic is not a question
+Most research begins with an enthusiasm: artificial intelligence, sleep, language learning, mobile games. Enthusiasm is indispensable, since it has to survive several months of tedious work, but it provides no direction. "I am interested in health apps" describes the researcher. It does not indicate what would count as an answer, and consequently it cannot tell you what to do on Monday morning.
+A research question is a commitment. It specifies who or what is being studied, which aspects are of interest, and what kind of answer is expected. The transition from topic to question is therefore largely a process of giving things up. Each decision excludes something that would also have been interesting, and the discomfort this produces is a fairly reliable sign that progress is being made.
+@fig funnel | Narrowing a topic. Each step gives something up and makes the answer easier to check.
+
+## Three kinds of question
+It is useful to ask early on what kind of claim you hope to make, because each kind demands different evidence. A descriptive question asks what is the case: how many first-year students use a reminder app, and for what purposes? A relational question asks whether two things vary together: do students who use reminders submit work earlier? A causal question asks whether changing one thing would change another: would giving reminders to students make them submit earlier?
+@table One topic, three claims
+Kind | Example | Minimum evidence
+Descriptive | How many students use reminders? | A sample that represents the students
+Relational | Do users submit earlier than non-users? | Both variables measured well for the same people
+Causal | Do reminders make students submit earlier? | A comparison in which other explanations are ruled out
+@end
+The difference between the second and the third is routinely blurred in ordinary prose. Verbs such as affect, improve, lead to and reduce are causal verbs. If your study merely observes that users of reminders submit earlier, a title promising "The Impact of Reminders" has already claimed more than the data can support. An examiner who notices the verb will not need to read further to find the first question.
+
+## Testing a question before you invest in it
+A promising question should survive four small tests. Is it answerable with resources that you actually have? Is it uncertain, in the sense that a reasonable person could expect either result? Would the answer matter to anyone, and can you name that person? Finally, can you describe a result that would show you to be wrong?
+The last test is the most revealing. If every conceivable result would be interpreted as support, the study is not an investigation but a performance. Suppose a student proposes to show that a new interface "enhances the user experience", and intends to rely on comments from friends. Positive comments will be quoted; negative ones will be described as suggestions for future work. Nothing could have gone wrong, and for precisely that reason, nothing will have been learned.
+@key
+Write down, before collecting anything, one result that would make you change your mind.
+@end
+@case The project that shrank
+Wen, an invented final-year student, wants to study "the influence of AI on education". Her supervisor asks which part of education, whose, and influence on what. Over three weeks the project becomes: "Among second-year students at one university, is the use of automated writing feedback associated with the number of revisions made before submission?"
+Wen is disappointed. The question now sounds small. Her supervisor replies that it is the first version for which she could be wrong, and that a modest answer to a clear question can be built upon, whereas a grand answer to a vague one can only be admired.
+@end
+
+@words
+indispensable | adj. | too important to be without | 不可或缺的 | indispensable to / for
+commitment | n. | a promise or firm decision to do something | 承諾、投入 | make a commitment
+exclude | v. | to deliberately leave something out | 排除 | exclude from consideration
+causal | adj. | relating to the connection between cause and effect | 因果的 | a causal claim
+blur | v. | to make a difference less clear | 使模糊 | blur the distinction between
+conceivable | adj. | able to be imagined or believed | 可想像的 | every conceivable result
+modest | adj. | not large or ambitious | 適度的、不誇大的 | a modest claim
+investigate | v. | to examine something carefully to discover the truth | 調查、探究 | investigate whether
+@end
+@quiz
+? Which title makes a causal claim?
+- Patterns of Phone Use among Commuters
+- The Relationship between Sleep and Mood
++ How Notifications Reduce Concentration
+- Students' Opinions of Online Lectures
+= reduce 是因果動詞；relationship 只說有關聯，patterns 與 opinions 是描述。
+? Why is discomfort described as a sign of progress?
+- Research ought to be unpleasant.
++ Narrowing a question means giving up interesting possibilities.
+- Supervisors prefer nervous students.
+- Good questions cannot be answered.
+= 聚焦就是取捨，會不捨得，代表真的在縮小範圍。
+? What is wrong with a study in which every result counts as support?
+- It is too expensive.
+- It must be qualitative.
+- It has too many participants.
++ It cannot show the researcher to be mistaken.
+= 不可能被推翻的研究，也就沒有真正檢驗任何事。
+? In Wen's final question, the phrase "is associated with" signals
+- an experiment.
+- a causal effect.
++ a relational claim.
+- a proven theory.
+= associated with 只宣稱兩者有關聯，與她能取得的觀察資料相稱。
+@end
+@write Take the topic "social media and students" and write one descriptive, one relational and one causal question. Then state which one you could realistically answer.
+Descriptive: How many minutes per day do first-year students at my university spend on short-video platforms? Relational: Is daily viewing time associated with self-reported sleep quality? Causal: Would removing these apps for two weeks improve sleep quality? I could realistically answer the second with a survey and screen-time records, provided that I avoid causal language in the title and conclusion.
+@end
+
+# Drawing Your Assumptions
+> Represent causal assumptions in a simple diagram.
+> Distinguish confounders, mediators and colliders.
+> Decide which variables should and should not be controlled.
+
+## Correlation, causation, and what lies between
+Every student can recite that correlation does not imply causation. Rather fewer can say what to do next. The slogan is accurate but unhelpful, because correlations are often produced by causes; the difficulty lies in establishing which ones. A more productive habit is to draw the alternatives.
+In a causal diagram, each variable is a point, and an arrow means "has an effect on". The drawing contains no data. It is a public statement of what you assume to be true, and its great merit is that somebody can disagree with a particular arrow instead of with your work in general. Julia Rohrer offers an accessible introduction to such diagrams for researchers who depend on observational data [1].
+
+## Three small structures
+@fig dag | Three structures that look similar and demand opposite treatment.
+In the first structure, a third variable affects both of the others. Suppose motivated students are more likely both to use a reminder app and to submit early. Motivation is a confounder. If it is ignored, users will appear to benefit from the app even if the app does nothing. Here, adjusting for motivation, or comparing students who are similarly motivated, brings us closer to the truth.
+In the second structure, the third variable lies on the path between cause and effect. If reminders lead students to start earlier, and starting earlier leads to earlier submission, then the starting date is a mediator. It is part of how the effect operates. Were we to compare only students who had started on the same day, we would remove the very mechanism we hoped to detect, and might conclude that reminders are useless.
+The third structure is the least intuitive. Here two variables both affect a third, called a collider. Imagine a scholarship that is awarded to students who are either exceptionally talented or exceptionally hard-working. Among all students, talent and effort may be unrelated. Among scholarship holders, however, those with less talent must have worked hard, or they would not be there. Studying only the winners creates a negative association that does not exist in the population.
+
+## Why "controlling for everything" is not caution
+It follows that adding more control variables does not automatically make an analysis more rigorous. Rohrer's warning is explicit: colliders and mediators should generally not be controlled for, because doing so can move an estimate away from the causal effect of interest [1]. Whether a variable is a confounder, a mediator or a collider is not a property that software can detect. It depends on the arrows, and the arrows come from knowledge of the subject.
+Consider how frequently a collider enters through the selection of participants. A survey distributed in a class at eight in the morning reaches students who attend at eight in the morning. A study of successful companies excludes the ones that did the same things and failed. No statistical adjustment was performed in either case, and yet the sample itself has been conditioned on an outcome.
+@key
+Do not ask, "What else can I control for?" Ask, "What do I believe causes what, and what does that imply?"
+@end
+@case The clinic that seemed to make people worse
+Wen's classmate Hao analyses records from a fictional counselling service. Students who attended more sessions report higher levels of stress. He is on the point of writing that counselling increases stress.
+He draws the diagram first. Stress at the beginning of term plausibly affects both the number of sessions and stress at the end of term. It is a confounder, and a strong one: people seek help because they are struggling. When he compares students who began with similar levels of stress, the pattern reverses. He nevertheless describes the result as consistent with a benefit, not as proof of one, since the diagram also contains an arrow from family support that he was unable to measure.
+@end
+
+@words
+recite | v. | to say something aloud from memory | 背誦 | recite a definition
+assumption | n. | something accepted as true without proof | 假設、前提 | make an assumption
+confounder | n. | a variable that affects both the supposed cause and the outcome | 干擾因子（混淆變項） | adjust for a confounder
+mediator | n. | a variable through which an effect operates | 中介變項 | act as a mediator
+collider | n. | a variable that is affected by two other variables | 碰撞變項 | condition on a collider
+intuitive | adj. | easy to understand without careful reasoning | 直覺的 | an intuitive explanation
+rigorous | adj. | careful, thorough and exact | 嚴謹的 | a rigorous analysis
+plausibly | adv. | in a way that seems reasonable or likely | 合理地 | plausibly affect
+@end
+@quiz
+? Coffee drinkers in a sample have more heart problems, but smokers in the sample drink more coffee. Smoking is potentially a
++ confounder.
+- mediator.
+- collider.
+- measurement error.
+= 抽菸同時影響喝咖啡與心臟問題，是典型的混淆變項，應該調整。
+? Why should the starting date not be controlled for when estimating the total effect of reminders?
+- It cannot be measured.
+- It is unrelated to submission.
++ It is part of the route by which reminders work.
+- It is affected by the sample size.
+= 它是中介變項；控制它等於把想觀察的效果拿掉。
+? Among scholarship holders, talent and effort are negatively associated. What explains this?
+- Talent reduces effort in everybody.
+- Effort destroys talent.
++ Selection depends on both of them.
+- The sample is too large.
+= 獎學金是碰撞變項，只看得獎者就會製造出母體裡不存在的負相關。
+? What is the chief advantage of drawing the diagram?
+- It proves the causal claim.
+- It replaces data collection.
+- It chooses the statistical test.
++ It exposes assumptions so that others can challenge them.
+= 圖不能證明因果，但能讓別人針對某一條箭頭提出質疑。
+@end
+@write Students who sit at the front of a classroom receive higher grades. Describe two causal stories, one of which involves a confounder.
+One possibility is that sitting at the front helps students to concentrate, which in turn raises their grades; concentration would then be a mediator. Another is that conscientious students both choose the front seats and study harder at home, in which case conscientiousness is a confounder and the seat itself may do nothing. Assigning seats at random would help to distinguish the two explanations, because seating would no longer depend on conscientiousness.
+@end
+
+# Measuring What You Mean
+> Move from an abstract concept to an observable measure.
+> Distinguish reliability from validity.
+> Recognise bias arising from the method itself.
+
+## The distance between a word and a number
+Researchers seldom measure what they talk about. They talk about motivation, satisfaction, intelligence or trust; they measure ticks on a questionnaire, minutes on a page or answers to twenty items. The step from the first to the second is called operationalisation, and it is where a great many studies quietly change their subject.
+Suppose that "engagement" is operationalised as time spent on a website. A student who finds the answer in one minute is recorded as less engaged than one who is hopelessly lost for fifteen. The measurement is precise, objective and largely irrelevant. Precision is not a substitute for meaning.
+
+## Consistent, and consistently wrong
+Reliability refers to consistency. A reliable instrument yields similar results under similar conditions: across time, across observers, or across items intended to capture the same thing. Validity concerns whether the interpretation we place on the scores is justified. A set of bathroom scales that always shows three kilograms too much is admirably reliable, and wrong every morning.
+@fig targets | Reliability and validity. A tight group is not enough; it must also be in the right place.
+For concepts that cannot be observed directly, the question of validity is particularly demanding. Lee Cronbach and Paul Meehl addressed it in 1955 in a paper on construct validity [2]. In essence, a test is not validated by a single impressive figure. One asks what the concept should be related to, what it should not be related to, and whether the scores behave accordingly. Validity is an argument supported by accumulated evidence, not a certificate that an instrument carries with it for ever.
+This has a practical consequence. "I used a validated scale" is an incomplete sentence. Validated for whom, in which language, and for what purpose? A questionnaire developed with American office workers may function differently when it has been translated and given to Taiwanese teenagers.
+
+## When the method creates the result
+Suppose that a single questionnaire asks people how useful a system is and, three lines later, how satisfied they are. The two sets of answers are likely to be correlated for reasons that have nothing to do with usefulness or satisfaction. Respondents were in the same mood, used the same five-point scale, and may have wished to appear consistent. Philip Podsakoff and his colleagues reviewed the many sources of such common method bias and the available remedies [3].
+Some remedies are statistical, but the better ones are matters of design. Obtain the outcome from a different source, such as system records. Separate the measurements in time. Protect respondents' anonymity and reassure them that there are no right answers. A problem prevented by design does not have to be explained away in the discussion.
+@table Improving a weak measure
+Concept | Weak measure | Why it is weak | Stronger option
+Engagement | Minutes on the page | Confusion also takes time | Tasks completed, plus a short interview
+Learning | "I learned a lot" | Confidence is not knowledge | A delayed test with new examples
+Usability | "Do you like it?" | Politeness and novelty | Success rate and time on set tasks
+@end
+@key
+Before trusting a number, describe a person who would score highly for the wrong reason.
+@end
+@case Four point six out of five
+A team builds an app that guides people through physical exercises, and reports that users rated it 4.6 out of 5 for effectiveness. During the defence an examiner asks what "effective" meant to a respondent. The team discovers that it does not know. Some users had judged whether the video was clear, some whether the exercises felt pleasant, and some whether the students seemed to have worked hard.
+The number was not false. It was the answer to a question that nobody had defined. In the revised report the team drops the word "effectiveness", presents the score as a rating of overall impression, and adds the proportion of movements performed correctly, as judged independently by two trained observers. The app and its participants are fictional; the question is asked in real examinations every year.
+@end
+
+@words
+operationalise | v. | to define a concept in terms of something observable | 操作化 | operationalise a concept as
+reliability | n. | the degree to which a measure gives consistent results | 信度 | test-retest reliability
+validity | n. | the degree to which an interpretation of scores is justified | 效度 | construct validity
+construct | n. | an abstract idea that is inferred, not directly observed | 構念 | measure a construct
+instrument | n. | a tool used to collect data, such as a questionnaire | 測量工具 | a research instrument
+respondent | n. | a person who answers questions in a survey | 受訪者、填答者 | survey respondents
+remedy | n. | a way of solving a problem | 補救方法 | a remedy for
+novelty | n. | the quality of being new and unusual | 新奇（感） | the novelty effect
+@end
+@quiz
+? The bathroom scales in the text are
+- valid but unreliable.
++ reliable but inaccurate.
+- neither reliable nor consistent.
+- both reliable and valid.
+= 每次都多三公斤：很一致（信度高），但數值系統性錯誤。
+? According to the chapter, how is construct validity established?
+- By a single high coefficient
+- By the reputation of the author
++ By accumulating evidence that scores behave as the concept predicts
+- By translating the questionnaire accurately
+= 效度是由多方證據支持的論證，不是一個數字或一張證書。
+? Which design change most directly reduces common method bias?
+- Adding more five-point items
+- Asking the same question twice
++ Taking the outcome from system records instead of self-report
+- Using a larger font
+= 自變項與結果來自不同來源，共同方法造成的相關就會降低。
+? What was the fundamental flaw in the 4.6 rating?
+- Too few people answered.
+- The average was calculated wrongly.
+- The users were dishonest.
++ The concept had not been defined for respondents.
+= 每個人對「有效」的理解不同，所以分數代表的意思不明。
+@end
+@write Propose an operational definition of "a good night's sleep" and identify one weakness of your own definition.
+I would define it as at least seven hours between falling asleep and waking, as recorded by a wearable device, together with a rating of four or more out of five on the question "How rested do you feel?" The combination is preferable to either measure alone. Its weakness is that devices may record quiet reading as sleep, so the duration could be overestimated for people who read in bed. A brief sleep diary would help me to identify such cases.
+@end
+
+# Choosing a Design
+> Match a research design to a type of claim.
+> Explain the strengths and limits of four common designs.
+> Justify a design in terms of alternatives.
+
+## No design is best; some are better suited
+Students frequently ask which method is most highly regarded. The question resembles asking which vehicle is best without mentioning the river. A design is a plan for ruling out alternative explanations, and its value depends on which alternatives threaten the claim you wish to make.
+@fig designs | Four designs placed by how much the researcher controls and how natural the setting is.
+
+## Four families
+An experiment assigns participants to conditions at random. Randomisation does not make the groups identical. It ensures that any remaining differences are due to chance, which statistics can handle, and not to choice, which it often cannot. The price is artificiality. People who know they are being observed, for twenty minutes, in an unfamiliar room, may not behave as they do at home.
+A survey asks many people the same questions. It is efficient for describing a population and for examining relationships, provided that the sample is defensible. It is poorly suited to establishing what causes what, since everything is measured and nothing is changed.
+An interview study or case study examines a small number of people or situations in depth. It is strong where the researcher does not yet know which questions to ask, or needs to understand how participants themselves make sense of events. It does not estimate how common something is, and it should not be criticised for failing to do what it never attempted.
+Finally, in information systems and engineering, research often involves building something. Alan Hevner and his colleagues describe design science as a paradigm that seeks to extend human and organisational capabilities by creating new and innovative artefacts [4]. This tradition is easily misunderstood by students. Building an app is not in itself research. It becomes research when the design addresses an identified problem, when the choices are justified by existing knowledge, and when the artefact is evaluated so that others can learn something from it.
+@table What each design can and cannot say
+Design | Strongest contribution | Typical weakness
+Experiment | Whether a change has an effect | Artificial setting; narrow question
+Survey | How common, how related | Causes remain ambiguous
+Interviews or case | How and why, in detail | Does not show how common
+Design science | Whether and how an artefact solves a problem | Evaluation is easily too friendly
+@end
+
+## Between random and nothing
+Randomisation is sometimes impossible or unethical. That does not leave us with mere impressions. We may compare the same people before and after a change, preferably alongside a group that did not experience it. A before-and-after study without a comparison group is vulnerable, because people improve, tire, grow older and learn from the first test, whether or not anything was done to them.
+Combining methods can also help, though only if each has a distinct job. "I conducted a survey and also some interviews" is a list. "The survey identified who abandoned the app in the first week; the interviews explored why" is a design.
+@key
+Justify your design by naming the rival explanation that it removes, and the one that it leaves standing.
+@end
+@case A question about the missing group
+A team evaluates its rehabilitation app with ten volunteers, who perform an exercise more accurately after two weeks. "Your participants improved," says the examiner. "How do you know the app was responsible?"
+A weak reply is that all ten participants were satisfied. A stronger reply acknowledges the problem: "We cannot separate the effect of the app from ordinary practice, because there was no comparison group. We chose this design because our aim was to discover whether people could use the system unaided at home, which they could. Testing its effect on recovery would require a randomised study, and we describe how we would conduct one in Section 6." The second reply concedes the point, and is much harder to attack.
+@end
+
+@words
+randomisation | n. | the use of chance to place participants in groups | 隨機分派 | the randomisation of participants
+artificial | adj. | not natural; created by people | 人為的、不自然的 | an artificial setting
+defensible | adj. | able to be supported by good reasons | 站得住腳的 | a defensible choice
+ambiguous | adj. | having more than one possible meaning | 模稜兩可的 | ambiguous evidence
+artefact | n. | an object or system made by people | 人工製品、產出物 | design an artefact
+vulnerable | adj. | easily attacked or harmed | 易受質疑的、脆弱的 | vulnerable to criticism
+rival | adj. | competing with another | 競爭的、對立的 | a rival explanation
+concede | v. | to admit that something is true, often unwillingly | 承認、讓步 | concede a point
+@end
+@quiz
+? What does randomisation actually achieve?
+- Groups that are exactly the same
++ Remaining differences that are attributable to chance
+- A natural setting
+- A larger sample
+= 隨機分派不保證兩組完全相同，但剩下的差異來自機率，可用統計處理。
+? Under what conditions does building an app become research?
+- When it is written without errors
+- When users enjoy it
++ When it addresses a problem, builds on knowledge and is evaluated informatively
+- When it uses artificial intelligence
+= 這是本章對設計科學的說明：問題、依據、評估三者缺一不可。
+? Which sentence describes a genuine mixed design?
+- We used two methods to be safe.
+- We conducted a survey and interviews.
++ The survey located the problem and the interviews explored its causes.
+- We asked the same questions twice.
+= 每種方法各有任務，才叫設計；其他只是把方法列出來。
+? Why is the second reply in the case harder to attack?
+- It uses more technical language.
+- It denies the weakness.
+- It blames the participants.
++ It limits the claim to what the design can support.
+= 先承認限制，再把主張縮到資料撐得住的範圍，對方就沒有攻擊點。
+@end
+@write Defend the choice of interviews for a study of why older adults abandon health apps. Address one likely criticism.
+Little is known about how older adults themselves explain the decision to stop, so a questionnaire written now would largely reflect my own guesses. Interviews allow unexpected reasons to emerge. A critic may object that twelve participants cannot represent all older adults. I accept this; the study does not estimate how common each reason is. Its aim is to identify a range of reasons, which a later survey could then count.
+@end
+
+# How Many, and Which Ones?
+> Explain what a sample represents.
+> Interpret statistical power.
+> Recognise why small studies exaggerate effects.
+
+## Who is missing?
+The first question to ask of a sample is not how large it is but how people entered it. A thousand replies gathered through a link shared among friends represent people who have friends like yours, saw the link, and felt like answering. Increasing the number to ten thousand would make the estimate more precise without making it any less biased. It would simply be wrong with greater confidence.
+Convenience samples are common, particularly in student projects, and they are not worthless. What matters is whether the reason that people were included could plausibly be related to the result. If you are studying how the human eye responds to flashes of light, students may be perfectly acceptable. If you are studying attitudes to university fees, they are not.
+
+## The probability of noticing
+Suppose an effect genuinely exists. Statistical power is the probability that your study will detect it. Power increases with the size of the sample, the size of the effect and the precision of measurement. By convention, researchers often aim for a power of 0.80, which still means accepting that one real effect in five will be missed.
+Jacob Cohen published a short and remarkably useful guide in 1992, which lists the sample sizes needed for common tests [5]. To detect a medium-sized difference between two independent groups, with the usual significance level of .05 and a power of .80, approximately 64 participants are required in each group. Many student projects have ten.
+Rather than accept this on authority, we can simulate it. The program below invents a world in which the effect is real and of medium size: 0.5 standard deviations. It then conducts four thousand imaginary studies for each sample size and records two things: how often the study "succeeds", and how large the effect appears to be in the successful ones.
+```python
+import random, statistics
+random.seed(11)
+
+def study(n, effect):
+    a = [random.gauss(0, 1) for _ in range(n)]
+    b = [random.gauss(effect, 1) for _ in range(n)]
+    difference = statistics.mean(b) - statistics.mean(a)
+    error = ((statistics.variance(a) + statistics.variance(b)) / n) ** 0.5
+    return difference, abs(difference / error) > 1.96
+
+for n in (20, 64, 150):
+    results = [study(n, 0.5) for _ in range(4000)]
+    found = [d for d, significant in results if significant]
+    print(n, "per group | detected:", round(len(found) / len(results), 2),
+          "| average effect when detected:", round(statistics.mean(found), 2))
+```
+```output
+20 per group | detected: 0.36 | average effect when detected: 0.82
+64 per group | detected: 0.8 | average effect when detected: 0.56
+150 per group | detected: 0.99 | average effect when detected: 0.5
+```
+
+## The curse of the lucky winner
+The first column confirms Cohen's figure. The last column is more disturbing. With twenty participants per group, the studies that did find the effect reported an average of 0.82, although the truth was 0.5. In a small study, only an unusually large difference reaches significance, so the successes are precisely those that luck has exaggerated.
+@fig power | With small samples, only exaggerated results cross the line. A drawing of the idea.
+If journals and students report only the successes, the literature fills with overestimates. This is one plausible contributor to a well-known finding. When the Open Science Collaboration repeated 100 psychological studies, the average replication effect was about half the size of the original [6]. The implication for a reader is clear: a surprising result from a small study deserves curiosity, not trust.
+What should you do when a large sample is out of reach? You can measure each person more precisely or more often, choose a question about a larger effect, or present the work openly as a feasibility study. What you should not do is stay silent about the problem, and hope.
+@key
+A small study that finds a large effect is not doubly impressive. It is doubly suspicious.
+@end
+@case Thirty questionnaires
+Wen has collected thirty replies, and her deadline is approaching. A friend suggests that she fill in twenty more herself, "just to make the statistics work." The suggestion is offered kindly, and it is fabrication. There is no version of it that is a technicality.
+Instead she rewrites her aim. The study will no longer test whether feedback is associated with revision. It will estimate, with its uncertainty, how strong that association might be, and report how difficult it was to recruit participants. The final sentence of her abstract reads: "With 30 participants, the data are compatible with anything from no association to a strong one." The examiner describes it as the most trustworthy sentence of the afternoon.
+@end
+
+@words
+bias | n. | a systematic error in one direction | 偏誤 | selection bias
+precise | adj. | exact; varying very little | 精確的 | a precise estimate
+power | n. | the probability of detecting an effect that exists | 檢定力 | statistical power
+convention | n. | a generally accepted way of doing something | 慣例 | by convention
+simulate | v. | to imitate a situation, often with a computer | 模擬 | simulate a study
+exaggerate | v. | to make something seem larger than it is | 誇大 | exaggerate an effect
+feasibility | n. | the degree to which something can be done | 可行性 | a feasibility study
+fabrication | n. | the act of inventing false information | 捏造 | data fabrication
+@end
+@quiz
+? What happens when a biased sample is made ten times larger?
+- The bias disappears.
++ The estimate becomes more precise but remains biased.
+- The estimate becomes less precise.
+- The power becomes zero.
+= 樣本變大只降低隨機誤差，抽樣方式造成的偏誤不會消失。
+? A power of 0.80 means that
+- 80% of results are true.
+- the effect is large.
++ a real effect of the assumed size would be detected in about 80% of such studies.
+- 80 participants are required.
+= 檢定力的前提是「效果真的存在且為假定大小」時被偵測到的機率。
+? In the simulation, why did the small studies report an average of 0.82?
+- The true effect was larger for them.
+- The program contained an error.
++ Only overestimates were large enough to be counted as detections.
+- They measured more precisely.
+= 小樣本需要很大的差距才會顯著，所以「成功」的都是被運氣放大的。
+? Which response to a small sample is acceptable?
+- Completing extra questionnaires oneself
+- Omitting the sample size
+- Claiming that the result is significant anyway
++ Reframing the study as an estimate with stated uncertainty
+= 誠實調整研究目的並說明不確定性；自己補問卷就是造假。
+@end
+@write A classmate says, "Our app was tested by 12 people and all of them improved, so it clearly works." Reply constructively.
+It is encouraging that everyone improved, and it suggests that a larger study would be worthwhile. However, twelve people cannot tell us how large the benefit is, and without a comparison group we do not know whether they would have improved through practice alone. I would describe the result as preliminary, report each person's scores instead of only the average, and explain what a properly powered comparison would involve.
+@end
+
+# What a P-value Does Not Say
+> State correctly what a p-value means.
+> Explain how flexible analysis produces false findings.
+> Report an estimate together with its uncertainty.
+
+## A definition worth memorising
+Few ideas in research are used so often and explained so badly. Informally, a p-value is the probability of obtaining data at least as extreme as yours if the statistical model, including the hypothesis of no effect, were correct. It is a statement about data given a hypothesis. It is not a statement about the hypothesis given the data.
+The distinction can appear pedantic until one reverses it in an ordinary setting. The probability that a person is wet, given that he has fallen into a river, is close to one. The probability that he has fallen into a river, given that he is wet, is considerably lower. There are also showers.
+
+## What it does not mean
+In 2016 the American Statistical Association took the unusual step of publishing a formal statement on the subject [7]. In the same year Sander Greenland and his colleagues listed twenty-five common misinterpretations of p-values, confidence intervals and power [8]. The table presents four that you are likely to meet, and quite possibly to write.
+@table Four sentences to avoid
+You may be tempted to write | The problem
+"p = .03, so there is a 97% chance that the effect is real" | The p-value is calculated by assuming no effect
+"p = .40, so there is no effect" | The study may simply lack power
+"p < .001, so the effect is large" | A tiny effect in a huge sample can do this
+"p = .049 is significant and p = .051 is not" | The evidence in the two cases is almost identical
+@end
+
+## The garden of small decisions
+There is a further problem, which arises before any p-value is written down. A researcher must decide when to stop collecting data, which participants to exclude, which outcome to emphasise and which variables to include. Each choice may be reasonable. If the choices are made after looking at the results, however, they offer many opportunities to arrive at a small p-value.
+Joseph Simmons, Leif Nelson and Uri Simonsohn demonstrated that such undisclosed flexibility can raise the rate of false-positive findings dramatically [9]. One familiar temptation is to check the result repeatedly and stop as soon as it becomes significant. The program below imagines a world in which there is no effect whatever, and a researcher who checks after every ten participants per group, up to one hundred.
+```python
+import random, statistics
+random.seed(5)
+
+def impatient_study():
+    a, b = [], []
+    for _ in range(10):
+        a += [random.gauss(0, 1) for _ in range(10)]
+        b += [random.gauss(0, 1) for _ in range(10)]
+        difference = statistics.mean(b) - statistics.mean(a)
+        error = ((statistics.variance(a) + statistics.variance(b)) / len(a)) ** 0.5
+        if abs(difference / error) > 1.96:
+            return True
+    return False
+
+false_alarms = sum(impatient_study() for _ in range(4000))
+print("False findings:", round(false_alarms / 4000, 2))
+```
+```output
+False findings: 0.22
+```
+The researcher believes that the error rate is five per cent. In this simulation it is roughly four times as high, and nothing dishonest was intended at any point. This is why the remedy is not greater virtue but greater openness: decide in advance, and disclose what changed.
+
+## Reporting so that readers can judge
+A significance test answers a narrow question. Readers generally want to know how large the effect is, how uncertain the estimate is, and whether anyone should care. An estimate with a confidence interval conveys far more than an asterisk. Compare "The new design was significantly faster (p < .05)" with "The new design saved 14 seconds per task, 95% CI [2, 26]". The second sentence permits a manager to conclude that even the optimistic figure may not justify the cost.
+@key
+Replace the question "Is it significant?" with three others: how large, how uncertain, and compared with what?
+@end
+@case Twenty comparisons
+Hao compares users and non-users on twenty different outcomes. One comparison yields p = .04: users are more likely to eat breakfast. He begins to construct an explanation, and finds one within minutes, because people are extremely good at explaining.
+His supervisor asks how many comparisons he made. With twenty independent tests and no real effects, one would expect about one result below .05 by chance alone. The breakfast finding is moved to a section headed "Exploratory results", together with the number of tests performed. It may still be true. It has simply not been tested yet.
+@end
+
+@words
+extreme | adj. | very far from what is usual or expected | 極端的 | at least as extreme as
+pedantic | adj. | too concerned with small details or rules | 吹毛求疵的 | a pedantic distinction
+misinterpretation | n. | an incorrect understanding | 誤解 | a common misinterpretation
+flexibility | n. | the ability to change or be changed easily | 彈性 | analytical flexibility
+disclose | v. | to make information known | 揭露 | disclose a decision
+interval | n. | a range between two values | 區間 | a confidence interval
+convey | v. | to communicate information or a feeling | 傳達 | convey uncertainty
+exploratory | adj. | done in order to discover something, not to test it | 探索性的 | an exploratory analysis
+@end
+@quiz
+? Which interpretation of p = .03 is correct?
+- The hypothesis of no effect has a 3% chance of being true.
+- The effect has a 97% chance of being real.
++ If there were no effect and the model were correct, data this extreme would occur about 3% of the time.
+- The effect is important.
+= p 值是「在沒有效果的前提下」看到這麼極端資料的機率，不是假設為真的機率。
+? A study of 15 people finds p = .40. What may we conclude?
+- There is definitely no effect.
+- The effect is negative.
++ The study did not provide clear evidence, and may have lacked power.
+- The hypothesis is 40% true.
+= 沒有證據不等於證明沒有；小樣本常常只是看不出來。
+? Why did the impatient researcher's error rate rise?
+- The samples were too large.
++ Repeated checking gave chance many opportunities.
+- The data were not random.
+- The effect was real.
+= 每檢查一次就多一次碰巧顯著的機會，累積起來遠超過 5%。
+? What should Hao do with the breakfast result?
+- Remove it without comment
+- Make it the title of the paper
+- Repeat the analysis until it is smaller
++ Report it as exploratory, with the number of tests performed
+= 不隱瞞也不誇大：註明做了二十次比較，留待之後正式檢驗。
+@end
+@write Rewrite this sentence so that it is more informative and more cautious: "The app significantly improved scores (p = .02)."
+Participants who used the app scored on average 6 points higher out of 100 than those who did not, 95% CI [1, 11]. The interval includes differences too small to matter in practice, so the size of the benefit remains uncertain. These figures are invented to demonstrate the form of the sentence; in a real report I would also state the number of participants and whether the comparison had been planned in advance.
+@end
+
+# Working with Words
+> Describe the stages of a thematic analysis.
+> Distinguish a topic from a theme.
+> Demonstrate how qualitative claims can be made credible.
+
+## Analysis is not collecting quotations
+Interviews produce words in alarming quantities. An hour of conversation may run to a dozen pages, and a student with fifteen interviews can feel buried. The usual escape is to select the most colourful sentences and arrange them under headings. The result is lively, and it is not an analysis, because the reader cannot tell how these sentences were chosen, or how many others contradicted them.
+Thematic analysis is one widely used approach. Virginia Braun and Victoria Clarke described it as a method for identifying and reporting patterns within data, and offered a set of phases together with a frank account of the ways in which it goes wrong [10].
+@fig thematic | Phases of a thematic analysis. The arrows back are part of the method, not a failure.
+
+## From codes to themes
+The researcher begins by reading everything, more than once. Initial codes are then attached to segments of text: short labels that capture what is interesting about them. Codes are subsequently grouped into candidate themes, which are checked against both the coded extracts and the full set of data. Only then are the themes defined, named and written up.
+The commonest weakness is to mistake a topic for a theme. "Cost" is a topic. It says what people talked about. "Paying for an app felt like admitting to being ill" is a theme. It says something about the meaning of cost, it could be disputed, and it organises evidence that might otherwise look unrelated. A helpful test is whether the heading is a complete thought. If the whole analysis could have been predicted from the interview questions, the themes are probably just the questions in disguise.
+@table From extract to theme
+Extract (invented) | Code | Theme
+"I hid the phone when my son came in." | Hiding use | Being seen as a patient
+"I'm not one of those people who need reminders." | Rejecting a label | Being seen as a patient
+"The free version is for healthy people." | Paying means illness | Being seen as a patient
+@end
+
+## How can anyone check?
+Qualitative research is not excused from scrutiny; it answers to different standards. The researcher's perspective inevitably shapes what is noticed, and pretending otherwise persuades nobody. It is more convincing to say who you are, what you expected, and what surprised you.
+Several practices strengthen a claim. Keep a dated record of decisions, so that another person can follow the path from data to conclusion. Search actively for cases that do not fit, and report them. Return to the full transcript before quoting, since a sentence can reverse its meaning when it loses its neighbour. Resist numerical language that the design cannot support. "Many participants" invites the question "How many?", and "80 per cent of our five interviewees" is four people wearing a statistic.
+@key
+A theme should tell the reader something that he or she could disagree with.
+@end
+@case The participant who spoiled the pattern
+Fourteen of Wen's fifteen interviewees said that automated feedback made them more confident. The fifteenth said it made her feel stupid, and described rewriting a paragraph nine times until the software stopped complaining.
+Wen's first impulse is to treat this as an exception. Her second is to reread the other fourteen with that sentence in mind. In six of them she finds a quieter version of the same experience: revising to satisfy the program and not the reader. The theme changes from "Feedback builds confidence" to "Confidence borrowed from the machine". The awkward case had not weakened the analysis. It had begun it.
+@end
+
+@words
+alarming | adj. | causing worry or fear | 驚人的、令人擔憂的 | alarming quantities
+contradict | v. | to say or show the opposite of something | 與……矛盾 | contradict a claim
+frank | adj. | honest and direct | 坦率的 | a frank account
+segment | n. | one part of something larger | 片段 | a segment of text
+candidate | n. | something that may be chosen | 候選者 | a candidate theme
+scrutiny | n. | careful and critical examination | 嚴格檢視 | subject to scrutiny
+transcript | n. | a written copy of spoken words | 逐字稿 | an interview transcript
+perspective | n. | a particular way of thinking about something | 觀點 | from the perspective of
+@end
+@quiz
+? Which heading is a theme and not merely a topic?
+- Price
+- Family members
+- Problems with technology
++ Asking for help felt like losing independence
+= 主題（theme）是一個完整、可以被反駁的想法；其他只是談話的類別。
+? Why are the backward arrows in the diagram important?
+- They show that the researcher made errors.
++ Checking themes against the data may require earlier steps to be revised.
+- They reduce the number of interviews.
+- They replace coding.
+= 回頭修改是方法的一部分，不是失敗。
+? What is wrong with "80 per cent of our five interviewees"?
+- The calculation is incorrect.
+- Percentages are forbidden in research.
++ It gives four people the appearance of a statistical estimate.
+- Interviews never involve numbers.
+= 五個人裡的四個人，直接說四位就好；百分比會造成有代表性的錯覺。
+? What did the fifteenth interview contribute?
+- It proved that the software is harmful.
+- It had to be removed from the data.
++ It revealed a pattern that was present, less visibly, in other interviews.
+- It showed that the sample was too small.
+= 反例讓她重讀資料，發現六份訪談裡也有同樣但較不明顯的經驗。
+@end
+@write Turn the topic "time" into a possible theme for a study of students who work part-time. Explain what evidence would challenge it.
+A possible theme is "Paid work makes study time feel stolen instead of scarce". It suggests that students resent the interruption more than the number of hours. The theme would be challenged if participants described work as a welcome structure that helps them to plan, or if those who work few hours expressed the same resentment as those who work many. I would look for such passages deliberately before settling on the name.
+@end
+
+# Ethics, Openness and the Defence
+> Apply three ethical principles to a small study.
+> Explain what preregistration can and cannot do.
+> Answer difficult questions about your own limitations.
+
+## People are not raw material
+Ethical review is sometimes experienced as paperwork that delays the interesting part. It is better understood as a set of questions that a thoughtful person would ask anyway. The Belmont Report, published in the United States in 1979, set out three principles for research involving human participants: respect for persons, beneficence and justice [11].
+Respect for persons requires that people should decide freely, on the basis of information they can understand. A consent form of four dense pages, signed in ten seconds, meets the requirement only on paper. Beneficence requires that likely benefits be maximised and possible harms reduced; the harms include embarrassment, wasted time and the careless loss of private data. Justice asks who bears the burden and who enjoys the result. It is not a coincidence that the people most frequently studied are often the easiest to reach.
+@table Three principles in a small student project
+Principle | A practical question | A practical step
+Respect for persons | Could a participant refuse my professor's student? | Recruit outside your own class; allow withdrawal
+Beneficence | What is the worst thing that could leak? | Collect less, store it securely, delete it on a stated date
+Justice | Who benefits if this works? | Test with the people for whom it is intended
+@end
+
+## Saying it in advance
+Earlier chapters described how flexible analysis can mislead an honest researcher. One response is preregistration: recording the question, the design and the analysis plan before the results are observed. Brian Nosek and his colleagues argue that the practice preserves the distinction between prediction and postdiction, that is, between testing an idea and generating one after the event [12].
+Preregistration is not a cage. Plans change for good reasons, and a deviation that is openly explained costs nothing. Neither is it a guarantee of quality, since a poor question can be preregistered perfectly. What it provides is a dated record that allows readers, including your future self, to distinguish what was expected from what was found. For a student project, a page sent to your supervisor before data collection accomplishes much of the same purpose.
+
+## Writing limitations that mean something
+The section on limitations is often written as a ritual apology: the sample was small, time was limited, future research is needed. Such sentences are true of virtually everything and therefore say nothing. A useful limitation has three parts. It names the problem, indicates the direction in which it might distort the result, and says what remains credible in spite of it.
+Compare two versions. "The sample was limited to one university." And: "All participants came from one university with compulsory writing courses, so they probably revise more than students elsewhere. The frequency of revision should therefore not be generalised; the reasons that students gave are less likely to depend on this." The second takes thirty more words, and answers the examiner before the question has been asked.
+
+## In the room
+A defence is not an attempt to prove that the work is flawless. The examiners know that it is not, and they are interested in whether you know. Three moves are useful in almost any difficult exchange. First, restate the question, to ensure that you are answering the one that was asked. Second, separate what your data show from what you believe. Third, if you do not know, say so, and describe how you would find out.
+@fig defence | Three moves for a difficult question.
+Phrases for this purpose are worth rehearsing aloud. "If I have understood correctly, you are asking whether…" "Our data do not allow us to say that; what they do show is…" "That is a fair criticism. We considered it, and decided… because…" "I don't know. One way to find out would be…" None of them is brilliant. All of them buy time for thought, and none commits you to a claim that you cannot support.
+@key
+The strongest sentence in a defence is often the one that states exactly where your claim ends.
+@end
+@case The last question
+The final examiner has said little. She closes the report and asks Wen, "If you had to begin again tomorrow, what would you do differently?"
+Wen has prepared for questions about her sample, her scale and her analysis, but not for this one. She restates it, to give herself a moment. Then she says that she would interview people before writing the questionnaire and not afterwards, because the most important finding had come from a sentence that her questionnaire had no box for. "So the interviews were not an addition," the examiner says. "No," Wen replies. "They were the beginning. I just did them last."
+@end
+
+@words
+consent | n. | permission given by someone who understands what is involved | 知情同意 | informed consent
+beneficence | n. | the principle of doing good and avoiding harm | 行善原則 | the principle of beneficence
+burden | n. | something difficult or unpleasant that must be carried | 負擔 | bear the burden
+preregistration | n. | the recording of a research plan before results are seen | 預先註冊 | preregistration of a study
+deviation | n. | a difference from what was planned or expected | 偏離 | a deviation from the plan
+distort | v. | to change something so that it is no longer accurate | 扭曲 | distort the result
+generalise | v. | to apply a conclusion to a wider group | 推論到更廣的對象 | generalise from/to
+flawless | adj. | without any mistakes | 完美無瑕的 | a flawless study
+@end
+@quiz
+? A long consent form is signed in ten seconds. Which principle is most clearly at risk?
++ Respect for persons
+- Beneficence
+- Justice
+- Reliability
+= 參與者沒有真正理解就同意，違反尊重自主的原則。
+? What does preregistration chiefly provide?
+- Proof that a hypothesis is true
+- A guarantee of good questions
++ A dated distinction between what was planned and what was discovered
+- Protection against all criticism
+= 它讓讀者分得出「事前預測」和「事後解釋」，但不保證品質。
+? Which limitation is the most informative?
+- Further research is needed.
+- The sample was small.
+- Time was limited.
++ Volunteers were probably more motivated, so completion rates may be overestimated.
+= 有指出問題，也說明會往哪個方向造成偏差。
+? An examiner asks something you cannot answer. What does the chapter recommend?
+- Change the subject
+- Repeat your conclusion with confidence
++ Admit it and describe how you would find out
+- Ask the examiner to move on
+= 承認不知道，並說明會怎麼查證，比硬答更可信。
+@end
+@write An examiner says, "Your participants were all your friends. Why should we believe this?" Reply using the three moves.
+If I have understood correctly, you are concerned that our friends may have rated the system generously. That is a fair criticism, and it applies directly to the satisfaction scores, which we therefore do not use as evidence of quality. What our data do show is that ten people completed the task without assistance, which was recorded by the system and does not depend on their opinion of us. I don't know whether strangers would persist for as long; recruiting through a clinic would be the way to find out.
+@end
+
+@refs
+[1] Rohrer, J. M. (2018). Thinking clearly about correlations and causation: Graphical causal models for observational data. Advances in Methods and Practices in Psychological Science, 1(1), 27–42. | https://doi.org/10.1177/2515245917745629
+[2] Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests. Psychological Bulletin, 52(4), 281–302. | https://doi.org/10.1037/h0040957
+[3] Podsakoff, P. M., MacKenzie, S. B., Lee, J.-Y., & Podsakoff, N. P. (2003). Common method biases in behavioral research: A critical review of the literature and recommended remedies. Journal of Applied Psychology, 88(5), 879–903. | https://doi.org/10.1037/0021-9010.88.5.879
+[4] Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research. MIS Quarterly, 28(1), 75–105. | https://doi.org/10.2307/25148625
+[5] Cohen, J. (1992). A power primer. Psychological Bulletin, 112(1), 155–159. | https://doi.org/10.1037/0033-2909.112.1.155
+[6] Open Science Collaboration (2015). Estimating the reproducibility of psychological science. Science, 349(6251), aac4716. | https://doi.org/10.1126/science.aac4716
+[7] Wasserstein, R. L., & Lazar, N. A. (2016). The ASA's statement on p-values: Context, process, and purpose. The American Statistician, 70(2), 129–133. | https://doi.org/10.1080/00031305.2016.1154108
+[8] Greenland, S., Senn, S. J., Rothman, K. J., Carlin, J. B., Poole, C., Goodman, S. N., & Altman, D. G. (2016). Statistical tests, P values, confidence intervals, and power: A guide to misinterpretations. European Journal of Epidemiology, 31(4), 337–350. | https://doi.org/10.1007/s10654-016-0149-3
+[9] Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011). False-positive psychology: Undisclosed flexibility in data collection and analysis allows presenting anything as significant. Psychological Science, 22(11), 1359–1366. | https://doi.org/10.1177/0956797611417632
+[10] Braun, V., & Clarke, V. (2006). Using thematic analysis in psychology. Qualitative Research in Psychology, 3(2), 77–101. | https://doi.org/10.1191/1478088706qp063oa
+[11] National Commission for the Protection of Human Subjects of Biomedical and Behavioral Research (1979). The Belmont Report. | https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html
+[12] Nosek, B. A., Ebersole, C. R., DeHaven, A. C., & Mellor, D. T. (2018). The preregistration revolution. Proceedings of the National Academy of Sciences, 115(11), 2600–2606. | https://doi.org/10.1073/pnas.1708274114
+@end
