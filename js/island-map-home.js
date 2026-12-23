@@ -1,6 +1,6 @@
 import {sceneImageURL} from './scene-image-url.js?v=1';
 import {musicState,trackListHTML,controlsHTML} from './music-player.js?v=20261217-voice2';
-import {featureSearch} from './navigation.js?v=20261223-press6';
+import {featureSearch} from './navigation.js?v=20261224-press7';
 import {zones,localTime} from './island-time.js';
 import {portraitUrl,portraitThumbnailUrl} from './portrait-art.js?v=20261217-thumb1';
 // English Island map-first home: land-clamped virtual joystick walking, smooth camera follow,

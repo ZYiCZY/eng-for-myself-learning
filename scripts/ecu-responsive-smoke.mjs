@@ -56,7 +56,7 @@ async function waitDeferred(page){
  const errors=await page.locator('#app').evaluate(el=>Array.from(el.querySelectorAll('*')).filter(n=>Object.entries(n.dataset||{}).some(([k,v])=>k.startsWith('ecuDeferred')&&v==='error')).length);
  assert.equal(errors,0,'Deferred feature failed to load');
 }
-async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('#app .footer-note').waitFor({state:'attached'});await waitDeferred(page);if(route.startsWith('university'))await page.locator('#universityRoot '+(route.includes('/')?'.up-chapter':'.up-volume')).first().waitFor();await page.waitForTimeout(150);}
+async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('#app .footer-note').waitFor({state:'attached'});await waitDeferred(page);if(route.startsWith('university'))await page.locator('#universityRoot '+(route==='university/exam'?'.up-exam-list':route.startsWith('university/exam/')?'.up-exam':route.includes('/')?'.up-chapter':'.up-volume')).first().waitFor();await page.waitForTimeout(150);}
 try{
  for(const [width,height] of sizes){
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<=1024});

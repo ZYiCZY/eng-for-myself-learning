@@ -1,0 +1,803 @@
+title: What the Numbers Admit
+subtitle: Statistics for People Who Have to Decide
+level: B2
+subject: 統計學
+colour: #5c2f6b
+intro: 虛構海港鎮韋克斯康每週六的救生艇摸彩，大號碼似乎中獎太多次。統計師佩特拉用機率、信賴區間、檢定與迴歸，分清楚什麼是運氣、什麼是制度的毛病、什麼是有人早就知道。
+
+# Looking Before Calculating
+> Describe data with a centre, a spread and a picture.
+> Choose between the mean and the median.
+> Explain why a summary can hide the most important thing.
+
+## A hamper every Saturday
+In the harbour town of Wexcombe there is a raffle every Saturday evening. A hundred tickets are sold, numbered from 1 to 100. A hundred wooden balls lie in a drum. One is drawn, and its number wins a hamper of food. The money pays for the lifeboat.
+For a year nobody complained. Then a fisherman said aloud in the pub what others had been thinking: "It's always the high numbers." The lifeboat committee asked Petra Lindqvist, a statistician who had moved to the town for its quiet, to look at the matter. The town, the raffle and its people are invented. The methods are those of an ordinary first course, such as the free OpenStax textbook [1].
+
+## Two centres
+A set of numbers can often be described by its centre and its spread. The mean is the sum divided by the count. The median is the value in the middle when the numbers are in order. If one very rich person enters a room, the mean income jumps, and the median hardly moves. We say that the median is robust.
+The spread is usually measured by the standard deviation. Take the distance of each value from the mean, square it, take the average of the squares, and then the square root. If the data are only a sample, divide by n − 1 and not by n. The sample mean lies a little too close to its own data, and this small change corrects for it.
+```python
+from statistics import mean, median, stdev, quantiles
+
+winners = [97, 63, 25, 88, 100, 79, 44, 93, 7, 72, 85, 99, 57, 68, 91, 38, 96, 80, 60, 82, 75, 94, 19, 100, 66, 87,
+           31, 98, 49, 78, 90, 61, 84, 53, 95, 74, 22, 92, 41, 77, 89, 12, 97, 70, 58, 100, 40, 69, 86, 46, 34, 3]
+
+print("Draws: ", len(winners))
+print("Mean:  ", round(mean(winners), 1), " (a fair drum: 50.5)")
+print("Median:", median(winners))
+print("Standard deviation:", round(stdev(winners), 1))
+print("Quartiles:", quantiles(winners, n=4))
+```
+```output
+Draws:  52
+Mean:   67.6  (a fair drum: 50.5)
+Median: 74.5
+Standard deviation: 27.4
+Quartiles: [46.75, 74.5, 90.75]
+```
+The mean winner is far above 50.5. That is interesting, but it is not yet an answer. Chance produces strange means too. How strange may they be? This question will need five more chapters.
+
+## Four pictures with the same numbers
+In 1973 Francis Anscombe published four small sets of data [2]. In all four, the mean, the variance and the correlation are practically the same. When they are drawn, they look completely different: a loose cloud, a curve, a line with one value far off, and a column with one lonely point.
+@fig anscombe | Three of Anscombe's four sets have nearly the same summary, and tell three different stories.
+```python
+from statistics import mean, variance, correlation
+
+x = [10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5]
+sets = {"cloud  ": [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68],
+        "curve  ": [9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74],
+        "outlier": [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73]}
+for name, y in sets.items():
+    print(f"{name}  mean {mean(y):.2f}  variance {variance(y):.2f}  correlation {correlation(x, y):.2f}")
+```
+```output
+cloud    mean 7.50  variance 4.13  correlation 0.82
+curve    mean 7.50  variance 4.13  correlation 0.82
+outlier  mean 7.50  variance 4.12  correlation 0.82
+```
+
+## What kind of number is it?
+@table Four levels of measurement
+Level | What it allows | Example
+Nominal | Only the same or different | Colour of a boat
+Ordinal | An order, but no distances | Small, medium, large
+Interval | Distances, but no true zero | Temperature in °C
+Ratio | Distances and proportions | Weight, money, age
+@end
+A ticket number looks like a ratio number, but it is only a name. Number 80 is not twice as much of anything as number 40. For Petra this is important. In a fair raffle the numbers on the balls should not matter at all.
+@key
+Draw the data first. A summary answers the question that you asked, and says nothing about the one that you forgot.
+@end
+@case Fifty-two slips of paper
+The organiser, Cyril Tench, keeps every winning number on a slip in a biscuit tin. "I never throw anything away," he says proudly. Petra sorts the slips on her kitchen table into five rows: 1 to 20, 21 to 40, and so on.
+The first row has four slips. The last one has twenty-one. She does not call anybody. She makes tea and writes on a sheet of paper: "How often would an honest drum do this?"
+@end
+
+@words
+raffle | n. | a game in which numbered tickets win prizes | 摸彩 | hold a raffle
+median | n. | the value in the middle | 中位數 | the median income
+spread | n. | how far values lie from each other | 離散程度 | a wide spread
+robust | adj. | not easily changed by extreme values | 穩健的 | a robust measure
+variance | n. | the average squared distance from the mean | 變異數 | sample variance
+outlier | n. | a value far away from the others | 離群值 | an extreme outlier
+@end
+@quiz
+? Nine people earn 30,000 and one earns 3,000,000. Which number describes a typical person better?
+- The mean
++ The median
+- The standard deviation
+- The largest value
+= 平均數被極端值拉高，中位數較穩健。
+? Why do we divide by n − 1 for the variance of a sample?
+- To make the result smaller
+- Because one value is always wrong
+- To save time
++ Because the sample mean lies too close to its own data
+= 用樣本平均會低估離散程度，除以 n − 1 修正偏誤。
+? What did Anscombe want to show?
++ Data with the same summary can look completely different.
+- The mean is always wrong.
+- Correlation proves a cause.
+- Small samples are useless.
+= 統計摘要相同，圖形卻可能完全不同，所以要先畫圖。
+? What level of measurement is a finishing position in a race (first, second, third)?
+- Nominal
+- Interval
++ Ordinal
+- Ratio
+= 有順序，但名次間的差距不一定相等。
+@end
+@write Describe your journeys to work or school with a centre and a spread. Which of the two matters more to you?
+On average I need thirty-five minutes. Most days lie between thirty and forty, but about once a month the train is late and I need over an hour. The average helps me when I plan my week. For an exam, however, the spread is far more important, and I leave the house as if the worst day had come.
+@end
+
+# Chances and Conditions
+> Calculate with conditional probability.
+> Use Bayes' theorem to turn a condition round.
+> Recognise Simpson's paradox.
+
+## A word that changes everything
+The probability of an event is a number between 0 and 1. For equally likely results it is a simple fraction. Things become interesting with the small word "if". P(A | B) is the probability of A if we already know that B is true. It is P(A and B) divided by P(B).
+Two events are independent if knowing one tells us nothing about the other. Then P(A and B) = P(A) × P(B). In a fair raffle, last week's number and this week's number are independent. The drum has no memory, although many players believe that it has one.
+
+## The wrong way round
+P(A | B) and P(B | A) are different things, and mixing them up is one of the most common mistakes in courts, hospitals and newspapers. Nearly all fishermen in Wexcombe own boots. Not nearly all owners of boots are fishermen.
+Suppose that a test finds a disease in 90 per cent of ill people, and gives a false alarm for 9 per cent of healthy people. One person in a hundred is ill. Your test is positive. How worried should you be?
+```python
+def after_positive(base_rate, hit_rate, false_alarm):
+    ill_and_positive = base_rate * hit_rate
+    well_and_positive = (1 - base_rate) * false_alarm
+    return ill_and_positive / (ill_and_positive + well_and_positive)
+
+once = after_positive(0.01, 0.90, 0.09)
+twice = after_positive(once, 0.90, 0.09)
+print(f"After one positive test:  {once:.1%}")
+print(f"After two (independent):  {twice:.1%}")
+```
+```output
+After one positive test:  9.2%
+After two (independent):  50.3%
+```
+@fig bayesgrid | Of a thousand people, nine are ill and positive, but about eighty-nine are healthy and positive.
+This is Bayes' theorem. What we believe afterwards depends on the evidence and also on what was likely before. If you forget the base rate, a rare thing suddenly looks common.
+
+## When the parts disagree with the whole
+In 1973 the University of California, Berkeley, looked at its applications for graduate study. About 44 per cent of 8,442 men were admitted, but only about 35 per cent of 4,321 women. It looked like a clear case. Peter Bickel and his colleagues then examined the departments one by one, and found no such general pattern against women [3]. More women had applied to departments that were hard to enter for everybody.
+When a pattern disappears or turns round after the data are divided into groups, we speak of Simpson's paradox. Here is a small example with invented numbers.
+```python
+departments = {"Easy": {"men": (60, 80), "women": (16, 20)}, "Hard": {"men": (4, 20), "women": (20, 80)}}
+for group in ("men", "women"):
+    parts = [departments[d][group] for d in departments]
+    each = "  ".join(f"{d} {yes / all_:.0%}" for d, (yes, all_) in zip(departments, parts))
+    print(f"{group:<6} {each}  together {sum(y for y, _ in parts) / sum(a for _, a in parts):.0%}")
+```
+```output
+men    Easy 75%  Hard 20%  together 64%
+women  Easy 80%  Hard 25%  together 36%
+```
+Women do better in each department and worse in total. Both statements are true. Which one matters depends on how the numbers came about, and no formula can tell you this. The careful authors of the Berkeley study added that the reasons why people choose a subject also deserve a question.
+@table Rules worth remembering
+Name | Rule
+Either A or B | P(A) + P(B) − P(A and B)
+Both | P(A) × P(B given A)
+Independent | P(A) × P(B)
+Bayes | P(B given A) × P(A) ÷ P(B)
+@end
+@key
+Always ask: "Given what?" And before you compare totals, ask who is hiding in the groups.
+@end
+@case The lucky Mrs Pym
+The pub already has a suspect. Dora Pym cleans the fish market. She buys five tickets every week, and she has won seven hampers in a year. "Seven!" says the fisherman. "What's the chance of that, if she's honest?"
+"That's a good question," says Petra. "But it isn't the one you want to ask. You want to know the chance that she's honest, if she has won seven times. Those are two different things, and there's a third one. Would you have told me about her if she had won twice?"
+@end
+
+@words
+conditional | adj. | depending on something else | 條件的 | conditional probability
+independent | adj. | not influenced by the other | 獨立的 | independent events
+evidence | n. | facts that support a belief | 證據 | strong evidence
+base rate | n. | how common something is in general | 基本率 | ignore the base rate
+paradox | n. | a statement that seems impossible but is true | 悖論 | a famous paradox
+admit | v. | to allow to enter; to agree that something is true | 錄取；承認 | admit a student
+@end
+@quiz
+? Two independent events have probabilities 0.5 and 0.4. How likely is it that at least one happens?
+- 0.9
+- 0.2
++ 0.7
+- 0.45
+= 0.5 + 0.4 − 0.5×0.4 = 0.7。
+? A disease is very rare and a test is quite good. What is true for most positive results?
++ They can easily be false alarms.
+- They are certainly correct.
+- They show that the disease is common.
+- They are independent of the disease.
+= 基本率很低時，健康的人多，誤報也多。
+? What happens in Simpson's paradox?
+- Two events are independent.
+- A sample is too small.
+- The mean equals the median.
++ A pattern in the groups turns round in the total.
+= 分組看與合併看的方向相反。
+? A fair coin has shown heads five times in a row. What is the chance of heads next time?
+- Less than 0.5
++ 0.5
+- More than 0.5
+- 1/64
+= 各次獨立，硬幣沒有記憶。
+@end
+@write Explain in simple words why "most accidents happen near home" does not mean that home is dangerous.
+The statement tells us where accidents happen, and not how dangerous each kilometre is. Most people drive near their home every day, and far away only on holiday. If I spend ninety per cent of my driving time close to home, many of my accidents will happen there, even if those roads are quite safe. I would need the number of accidents for each kilometre.
+@end
+
+# The Shapes of Chance
+> Use the binomial, Poisson and normal distributions.
+> Calculate an expected value.
+> Standardise a value with a z-score.
+
+## Counting successes
+A random variable is a number that depends on chance. Its expected value is the average that you would get after very many repetitions. Each ticket costs two pounds and wins a hamper worth sixty with probability 1/100. The expected win is sixty pence. The rest is a gift to the lifeboat, which is a good reason to buy a ticket. Wealth is not.
+If the same trial is repeated n times independently, with the same probability p each time, the number of successes has a binomial distribution. Its expected value is np, and its variance is np(1 − p).
+Mrs Pym holds five of a hundred tickets, so p = 0.05, and there were 52 draws. In a fair raffle she could expect 2.6 hampers.
+```python
+from math import comb, exp, factorial
+
+def binomial(k, n, p):
+    return comb(n, k) * p ** k * (1 - p) ** (n - k)
+
+seven_or_more = 1 - sum(binomial(k, 52, 0.05) for k in range(7))
+print(f"One player with five tickets wins 7 or more: {seven_or_more:.3f}")
+print(f"At least one of twenty such players does:    {1 - (1 - seven_or_more) ** 20:.2f}")
+
+poisson = 1 - sum(exp(-2.6) * 2.6 ** k / factorial(k) for k in range(7))
+print(f"Poisson approximation for one player:        {poisson:.3f}")
+```
+```output
+One player with five tickets wins 7 or more: 0.014
+At least one of twenty such players does:    0.25
+Poisson approximation for one player:        0.017
+```
+The second line treats the players as independent. They are not quite, because only one can win each week, but the result is close enough for a first thought. And the thought is important: it would be surprising if Mrs Pym had won seven times. It is not very surprising that somebody did.
+
+## Rare events
+The last line uses the Poisson distribution. It describes how many rare events happen in a fixed time, if they come independently and at a constant average rate λ: calls in an hour, printing mistakes on a page, ships in a night. Its mean and its variance are both λ. It is also a good approximation to the binomial if n is large and p is small.
+
+## The bell
+The normal distribution is the famous bell-shaped curve. It is described by a mean μ and a standard deviation σ. About 68 per cent of the values lie within one standard deviation of the mean, 95 per cent within two (more exactly 1.96), and 99.7 per cent within three.
+@fig bellcurve | The 68–95–99.7 rule for a normal distribution.
+To compare values from different scales, we standardise them: z = (x − μ) / σ. The z-score says how many standard deviations a value lies above or below the mean. A mark of 70 in a hard exam may be better than one of 80 in an easy one.
+```python
+from statistics import NormalDist
+
+hard, easy = NormalDist(55, 10), NormalDist(76, 8)
+print(f"70 in the hard exam: z = {hard.zscore(70):.2f}, better than {hard.cdf(70):.0%}")
+print(f"80 in the easy exam: z = {easy.zscore(80):.2f}, better than {easy.cdf(80):.0%}")
+print(f"Within 1.96 standard deviations: {2 * NormalDist().cdf(1.96) - 1:.1%}")
+```
+```output
+70 in the hard exam: z = 1.50, better than 93%
+80 in the easy exam: z = 0.50, better than 69%
+Within 1.96 standard deviations: 95.0%
+```
+@table Which distribution?
+Distribution | It counts or measures | Mean | Variance
+Binomial | Successes in n trials | np | np(1 − p)
+Poisson | Events in a fixed time | λ | λ
+Geometric | Trials until the first success | 1/p | (1 − p)/p²
+Exponential | Time until the next event | 1/λ | 1/λ²
+Normal | Sums of many small influences | μ | σ²
+@end
+@key
+Rare things happen every day to somebody. Ask how many people had the chance.
+@end
+@case Working late
+Petra meets Mrs Pym at the fish market at six in the morning. "I know what they say," says Mrs Pym. "I buy my tickets last, because I finish work last. I take what's left in the box."
+"And what is left?" "The end of the roll, of course. Ninety-something, usually." Petra writes it down. Tickets are sold in order. People who come late get high numbers. If the drum likes high numbers, then Mrs Pym need not have done anything at all, except clean a floor.
+@end
+
+@words
+trial | n. | one try of an experiment | 試驗 | repeat a trial
+expected value | n. | the long-run average | 期望值 | calculate the expected value
+distribution | n. | how values are spread over the possibilities | 分配、分布 | a normal distribution
+rate | n. | how often something happens in a unit of time | 速率、比率 | a constant rate
+approximation | n. | an answer close to the exact one | 近似 | a good approximation
+standardise | v. | to put on a common scale | 標準化 | standardise a score
+@end
+@quiz
+? A fair die is rolled 60 times. How many sixes are expected?
+- 6
+- 12
+- 36
++ 10
+= np = 60 × 1/6 = 10。
+? Which distribution fits the number of calls that arrive in an hour?
+- Normal
++ Poisson
+- Geometric
+- Uniform
+= 固定時間內的稀少獨立事件次數用卜瓦松分配。
+? A mean is 100 and the standard deviation is 15. What is the z-score of 130?
++ 2
+- 1.5
+- 30
+- 0.5
+= (130 − 100) / 15 = 2。
+? In a binomial distribution with n = 100 and p = 0.2, what is the standard deviation?
+- 16
+- 20
++ 4
+- 2
+= √(100×0.2×0.8) = √16 = 4。
+@end
+@write A newspaper reports that somebody has won the lottery twice. Is it a miracle? Write a short comment.
+For one particular person, winning twice is almost impossible. But millions of people play every week, and they have been doing so for decades. Nobody chose this winner before it happened. We only heard the name afterwards. So the right question is how likely it is that somebody, somewhere, wins twice, and that is not a miracle at all.
+@end
+
+# From a Few to All
+> Explain what a random sample is.
+> State the central limit theorem in your own words.
+> Tell the standard deviation from the standard error.
+
+## The soup and the spoon
+You do not have to eat the whole soup to know whether it needs salt. One spoon is enough, but only if you have stirred. This is the whole idea of sampling. The population is everything that we want to know about. The sample is what we have. The size of the spoon matters, but the stirring matters more.
+In a simple random sample, every member has the same chance to be chosen, and every group of the same size too. Other plans may be better if we know the population. In a stratified sample, we divide it into groups and draw from each. In a cluster sample, we draw whole groups, for example three schools, because travelling to every pupil would be too expensive.
+@table Two kinds of error
+Error | Comes from | Does a larger sample help?
+Random error | Chance | Yes
+Bias | A plan that favours some | No; you only become surer of the wrong answer
+@end
+
+## Averages behave better than single values
+Draw a sample, calculate its mean, and write it down. Do this many times. The means will vary, but less than the single values do. Their standard deviation is σ/√n and is called the standard error. To halve it, you need four times as many data.
+The central limit theorem adds something wonderful. Whatever the shape of the population (as long as its variance is finite), the distribution of the sample mean comes closer to a normal curve as n grows. For many shapes thirty is already enough. For very crooked ones it is not.
+```python
+import random
+from statistics import mean, stdev
+
+random.seed(1970)
+drum = range(1, 101)                                # flat, not a bell at all
+sigma = (sum((x - 50.5) ** 2 for x in drum) / 100) ** 0.5
+print(f"Single balls: standard deviation {sigma:.1f}")
+for n in (4, 16, 52):
+    means = [mean(random.choices(drum, k=n)) for _ in range(4000)]
+    print(f"n = {n:>2}: standard error {stdev(means):.2f}, by the formula {sigma / n ** 0.5:.2f}")
+```
+```output
+Single balls: standard deviation 28.9
+n =  4: standard error 14.44, by the formula 14.43
+n = 16: standard error 7.29, by the formula 7.22
+n = 52: standard error 4.01, by the formula 4.00
+```
+Now Petra has a first measure. The mean of 52 fair draws has a standard error of about 4.0. The mean in Wexcombe is about 17 above 50.5, which is more than four standard errors.
+
+## A drum that was not stirred
+In December 1969 the United States held a lottery to decide in which order young men would be called to the army in 1970. A capsule was prepared for every day of the year. The first birthday drawn would be called first. When people looked at the results, birthdays late in the year had received early numbers clearly more often than they should.
+Stephen Fienberg described the case in 1971 [4]. The capsules had been put into the box month after month, and the mixing had not been good enough to destroy this order. Nobody needed to cheat. For the following year the method was changed.
+@fig drumlayers | Balls that go in last lie on top. If the drum hardly turns, they stay there.
+@key
+A large sample reduces chance. Only good mixing reduces bias.
+@end
+@case Two turns
+On Saturday Petra stands at the back of the hall and watches. Cyril Tench takes the balls from a long tray with a hundred holes. He puts them into the drum in order, so that everyone can see that none is missing. It is a sensible idea. Then he turns the handle twice, opens the little door at the top, and a child takes a ball.
+"Always two turns?" asks Petra afterwards. "Always," says Mr Tench. "It's a heavy drum." He looks at her for a moment longer than the answer needs.
+@end
+
+@words
+population | n. | the whole group that we want to know about | 母體 | the target population
+sample | n. | a part chosen from the whole | 樣本 | a random sample
+bias | n. | an error that always points the same way | 偏誤 | a biased plan
+stratified | adj. | divided into layers or groups first | 分層的 | a stratified sample
+standard error | n. | the spread of an estimate from sample to sample | 標準誤 | a small standard error
+stir | v. | to move something round with a spoon | 攪拌 | stir the soup
+@end
+@quiz
+? A sample grows from 25 to 100. What happens to the standard error?
+- It stays the same.
++ It becomes half as large.
+- It becomes four times smaller.
+- It doubles.
+= 標準誤是 σ/√n，n 變 4 倍，標準誤變一半。
+? What does the central limit theorem speak about?
++ The distribution of sample means
+- The shape of every population
+- The size of a bias
+- The middle value of a sample
+= 說的是「樣本平均」的分布趨近常態，不是資料本身。
+? A survey asks a million visitors of one political website. What is its main problem?
+- The sample is too small.
+- The standard error is too large.
++ The sample is biased.
+- The mean cannot be calculated.
+= 樣本再大也消除不了偏誤。
+? A researcher divides students by year of study and draws 50 from each year. What is this?
+- A cluster sample
+- A convenience sample
+- A simple random sample
++ A stratified sample
+= 先分層，再從每層抽，就是分層抽樣。
+@end
+@write Someone wants to know how much people in your town read, and asks visitors in the library. Explain the problem and suggest a better plan.
+People in a library probably read more than others, so the result will be too high. Asking twice as many visitors would not help, because they would have the same habit. I would take a random list of addresses from the whole town and ask there. Some people will not answer, and I would try to find out whether they differ from those who do.
+@end
+
+# An Honest Range
+> Build a confidence interval for a mean and a proportion.
+> Say correctly what "95 per cent confident" means.
+> Explain why Student's t is needed for small samples.
+
+## A number with a margin
+"The mean is 67." This sentence sounds exact and hides how little we know. A confidence interval is more honest. It gives an estimate and a margin: estimate ± critical value × standard error. For 95 per cent and a normal distribution the critical value is 1.96.
+What do the 95 per cent mean? Not that the true value lies in this one interval with a probability of 95 per cent. The true value is fixed, and the interval either contains it or does not. The 95 per cent describe the method. If we repeated the whole study many times, about 95 of 100 intervals built like this would contain the true value.
+@fig ciladder | Twenty intervals from twenty samples. About one in twenty misses the true value, and it does not tell you so.
+```python
+import random
+from statistics import NormalDist
+
+random.seed(8)
+hits = 0
+for _ in range(2000):
+    sample = [random.gauss(100, 15) for _ in range(40)]
+    centre, margin = sum(sample) / 40, 1.96 * 15 / 40 ** 0.5
+    hits += centre - margin <= 100 <= centre + margin
+print(f"{hits / 2000:.1%} of the intervals contain the true mean")
+
+wins, draws = 21, 52                                # winners above 80
+share = wins / draws
+margin = 1.96 * (share * (1 - share) / draws) ** 0.5
+print(f"Share of winners above 80: {share:.0%}, interval {share - margin:.0%} to {share + margin:.0%}")
+```
+```output
+95.3% of the intervals contain the true mean
+Share of winners above 80: 40%, interval 27% to 54%
+```
+In a fair drum the share of winners above 80 should be 20 per cent. This value does not lie in the interval.
+
+## The brewer's problem
+Usually we do not know σ. We have to estimate it from the same sample. With a large sample this makes little difference. With a small one, the estimate itself is shaky, and intervals with 1.96 are too narrow.
+William Gosset met this problem at the Guinness brewery, where samples were small because experiments were expensive. He published his solution in 1908 under the name "Student" [5]. The t distribution looks like the normal curve but has heavier tails. It depends on the degrees of freedom, here n − 1. The more data we have, the more it resembles the normal distribution.
+@table Critical values for 95 per cent (two-sided)
+Degrees of freedom | t
+4 | 2.776
+9 | 2.262
+29 | 2.045
+100 | 1.984
+Normal | 1.960
+@end
+```python
+from statistics import mean, stdev
+
+takings = [187, 192, 176, 200, 181, 195, 169, 190, 184, 196]      # pounds, ten Saturdays
+error = stdev(takings) / len(takings) ** 0.5
+print(f"Mean {mean(takings)}, standard error {error:.2f}")
+print(f"With t = 2.262: {mean(takings) - 2.262 * error:.1f} to {mean(takings) + 2.262 * error:.1f}")
+print(f"With z = 1.960: {mean(takings) - 1.960 * error:.1f} to {mean(takings) + 1.960 * error:.1f}")
+```
+```output
+Mean 187, standard error 3.05
+With t = 2.262: 180.1 to 193.9
+With z = 1.960: 181.0 to 193.0
+```
+
+## How many do we need?
+We can turn the formula round. To estimate a proportion with a margin of m, we need about n = 1.96² × p(1 − p) / m². If we know nothing about p, we take 0.5, because this gives the largest n. For a margin of three percentage points, this means 1,068 people. Surprisingly, the size of the population hardly matters, as long as it is much larger than the sample.
+@key
+The 95 per cent belong to the method, not to the single interval. A wide interval is not a failure. It is the truth about a small sample.
+@end
+@case Two hundred pounds
+Petra also looks at the money. A hundred tickets at two pounds make two hundred. The box contains less, and not by the same amount each time. "Some people pay later," says Mr Tench. The interval runs from about 180 to 194. Two hundred is not in it.
+"So he steals," says the fisherman, who has followed her to the hall. "So the mean is probably below two hundred," says Petra. "The interval says that something is missing. It doesn't say who is missing it." She asks for the list of those who pay later. There are five names, and she cannot find three of them in the telephone book.
+@end
+
+@words
+interval | n. | the space between two values | 區間 | a confidence interval
+margin | n. | an amount on either side | 誤差範圍 | a margin of error
+estimate | n. | a value worked out from limited data | 估計值 | a rough estimate
+proportion | n. | a part compared with the whole | 比例 | estimate a proportion
+degrees of freedom | n. | the number of values that are free to vary | 自由度 | nine degrees of freedom
+tail | n. | the far end of a distribution | 尾部 | a heavy tail
+@end
+@quiz
+? What does "95 per cent confidence" describe?
+- The share of the data inside the interval
+- The probability that the sample is correct
++ How often such intervals contain the true value in the long run
+- The size of the standard error
+= 信心水準描述的是方法長期的成功率。
+? What happens to a confidence interval if we want 99 per cent instead of 95?
++ It becomes wider.
+- It becomes narrower.
+- It stays the same.
+- It moves to the right.
+= 要更有把握，區間就得更寬。
+? When is the t distribution especially important?
+- When the population is known completely
++ When the sample is small and σ is unknown
+- When the data are names
+- When n is larger than a million
+= 小樣本且 σ 未知，要用 t 分配。
+? A mean is 50, the standard error is 2 and n is large. What is the 95 per cent interval?
+- 48 to 52
+- 44 to 56
+- 49 to 51
++ About 46.1 to 53.9
+= 50 ± 1.96 × 2 = 46.08 到 53.92。
+@end
+@write A newspaper says: "Party A has 31 per cent and Party B 29 per cent, so A is ahead." The margin is three points. Write a short letter to the editor.
+Dear Editor, you write that Party A is ahead. With a margin of three points, however, your numbers fit a lead for A, a tie or even a lead for B. It would be more honest to say that the race is open. Please print the margin next to the result, and not only in small letters at the bottom of the page.
+@end
+
+# Could It Be Chance?
+> Write a null and an alternative hypothesis.
+> Interpret a p-value without the usual mistakes.
+> Explain two kinds of error, and the power of a test.
+
+## Playing the honest drum
+Finally we can ask Petra's question properly. We begin with a dull assumption, the null hypothesis H₀: the drum is fair, and a number above 80 wins with probability 0.2. The alternative hypothesis H₁ says that the probability is not 0.2. Now we imagine that H₀ is true, and ask how often we would see a result at least as extreme as ours. This probability is the p-value.
+```python
+from math import comb
+
+def chance_of(k, n=52, p=0.2):
+    return comb(n, k) * p ** k * (1 - p) ** (n - k)
+
+seen = 21
+as_extreme = sum(chance_of(k) for k in range(53) if chance_of(k) <= chance_of(seen))
+print(f"Expected above 80: {52 * 0.2:.1f}, seen: {seen}")
+print(f"p-value: {as_extreme:.5f}")
+
+z = (seen / 52 - 0.2) / (0.2 * 0.8 / 52) ** 0.5
+print(f"z = {z:.2f}")
+```
+```output
+Expected above 80: 10.4, seen: 21
+p-value: 0.00073
+z = 3.67
+```
+With a fair drum, fewer than one year in a thousand would look like this. Before the test we choose a limit α, often 0.05. If p is smaller than α, we reject H₀. If it is not, we do not reject it. We never "accept" it. A court that does not find somebody guilty has not proved that the person is innocent.
+
+## One small warning about honesty
+There is a problem. Petra chose the group "above 80" after she had seen the data. If you first look for the strangest corner, you will always find something strange. A careful person tests on new data, or uses a test for the whole picture at once. We shall do both in the next chapter.
+
+## Two ways to be wrong
+@table Two kinds of error
+Decision | H₀ is true | H₀ is false
+Reject H₀ | Type I error (probability α) | Correct (power, 1 − β)
+Do not reject H₀ | Correct | Type II error (probability β)
+@end
+A smaller α means fewer false alarms and more missed discoveries, if nothing else changes. The only way to improve both is to collect more or better data. The power of a test is the probability of finding an effect that really exists. It grows with the size of the effect, with the sample size and with α.
+@fig twoerrors | Moving the limit makes one error smaller and the other one larger.
+
+## What a p-value is not
+In 2016 the American Statistical Association published a statement about p-values, because they had been misused so often [6]. Among its principles are these. A p-value does not measure the probability that the hypothesis is true. It does not measure the size of an effect or its importance. Decisions should not be based only on whether p passes a certain limit.
+With a million data points, a difference that nobody would care about may have a tiny p-value. With ten, a difference that would change lives may have a large one. Therefore always report the size of the effect and an interval as well.
+@key
+The p-value asks how surprising the data are if nothing is going on. It does not say how likely it is that nothing is going on.
+@end
+@case A small number
+The committee meets in the lifeboat station. Petra gives them the p-value. There is a silence. "So Tench is guilty," says the fisherman. "So he isn't," says the chairwoman at the same moment, "because it could still be chance."
+"Neither," says Petra. "The drum doesn't treat the numbers alike. I'm quite sure of that now. But a drum can be unfair without a guilty person. You saw it: in order, and two turns. The question that my number can't answer is a different one. Did anybody know?"
+@end
+
+@words
+hypothesis | n. | an idea that can be tested (plural: hypotheses) | 假設 | the null hypothesis
+reject | v. | to refuse to accept | 拒絕 | reject the null hypothesis
+extreme | adj. | very far from the middle | 極端的 | an extreme result
+significant | adj. | unlikely to come from chance alone | 顯著的 | a significant result
+power | n. | the chance of finding a real effect | 檢定力 | the power of a test
+misuse | v. | to use in a wrong way | 誤用 | misuse a method
+@end
+@quiz
+? What is a p-value?
+- The probability that H₀ is true
+- The probability of a Type II error
+- The size of the effect
++ The probability of data at least this extreme if H₀ is true
+= p 值是「假設 H₀ 為真時，出現這麼極端資料的機率」。
+? A healthy person is told that he is ill (H₀: healthy). What kind of error is this?
++ Type I
+- Type II
+- Sampling error
+- No error
+= H₀ 為真卻拒絕它，是型一錯誤。
+? What increases the power of a test, if nothing else changes?
+- A smaller sample
+- A smaller α
++ A larger sample
+- A larger variance
+= 樣本變大，標準誤變小，檢定力上升。
+? The result is p = 0.30 with α = 0.05. What may we say?
+- H₀ has been proved.
++ There is not enough evidence against H₀.
+- The effect is exactly zero.
+- H₁ is true with 70 per cent.
+= 只能說「證據不足以拒絕」，不能說證明 H₀。
+@end
+@write Explain the two kinds of error with a smoke alarm in a kitchen.
+If the alarm rings because I have burned some toast, it is a false alarm. This is an error of the first kind. If there is a real fire and the alarm stays silent, it is an error of the second kind. I can make the alarm less sensitive to protect my breakfast. Then, however, the other error becomes more likely, and that one is much worse.
+@end
+
+# Comparing Groups
+> Choose a test for the data in front of you.
+> Calculate a chi-square statistic by hand.
+> Explain why ANOVA is better than many t-tests.
+
+## The whole picture at once
+Petra divides the numbers into five groups of twenty. In a fair drum, each group should win about 52 ÷ 5 = 10.4 times. The chi-square test adds up, over all groups, (observed − expected)² ÷ expected. If the sum is large, the picture does not fit the hypothesis. With five groups there are four degrees of freedom, and at the level of 5 per cent the critical value is 9.49.
+```python
+from math import exp
+
+observed = [4, 6, 8, 13, 21]
+expected = sum(observed) / 5
+parts = [(o - expected) ** 2 / expected for o in observed]
+chi2 = sum(parts)
+print("Parts:", [round(p, 2) for p in parts])
+print(f"Chi-square = {chi2:.2f}")
+print(f"p = {exp(-chi2 / 2) * (1 + chi2 / 2):.4f}")     # this short formula holds for 4 degrees of freedom
+```
+```output
+Parts: [3.94, 1.86, 0.55, 0.65, 10.8]
+Chi-square = 17.81
+p = 0.0013
+```
+@fig chibars | Winners in five groups. The dashed line shows what a fair drum would give on average.
+The same idea tests whether two features are connected, for example age and favourite newspaper. The expected number in each cell is then row total × column total ÷ grand total, and the degrees of freedom are (rows − 1)(columns − 1). A common rule says that the expected numbers should be at least about five.
+
+## An experiment with a handle
+Observation shows a pattern. An experiment shows what changes it. On two quiet Sundays Petra and some volunteers fill the drum in order and draw a ball, forty times with two turns and forty times with thirty. Before each draw, a coin decides which it will be, until both groups are full. This is randomisation. It protects against differences that nobody has thought of, such as tired arms in the evening.
+```python
+from statistics import mean, stdev
+
+two    = [96, 71, 88, 45, 99, 64, 83, 92, 37, 78, 100, 59, 86, 94, 28, 74, 90, 67, 97, 81,
+          52, 89, 95, 16, 76, 98, 62, 85, 41, 93, 79, 87, 33, 70, 91, 56, 84, 100, 48, 73]
+thirty = [14, 82, 47, 63, 5, 91, 38, 70, 26, 55, 99, 11, 44, 78, 32, 60, 87, 19, 51, 73,
+          3, 95, 41, 66, 29, 58, 84, 8, 49, 76, 35, 22, 93, 61, 17, 45, 80, 53, 30, 68]
+gap = mean(two) - mean(thirty)
+error = (stdev(two) ** 2 / 40 + stdev(thirty) ** 2 / 40) ** 0.5
+print(f"Two turns: {mean(two):.1f}   thirty turns: {mean(thirty):.1f}")
+print(f"Difference {gap:.1f}, standard error {error:.1f}, t = {gap / error:.2f}")
+print(f"Interval for the difference: {gap - 1.99 * error:.1f} to {gap + 1.99 * error:.1f}")
+```
+```output
+Two turns: 73.9   thirty turns: 51.5
+Difference 22.5, standard error 5.6, t = 4.01
+Interval for the difference: 11.3 to 33.6
+```
+With thirty turns the mean is close to 50.5. With two it is far above. The handle, and nothing else, was different.
+
+## More than two groups
+Suppose that you want to compare five drums. You could test every pair, which makes ten tests. If each has a 5 per cent chance of a false alarm, the chance of at least one would be about 40 per cent if the tests were independent. Analysis of variance, or ANOVA, asks one question instead: are all the means equal?
+It compares two kinds of variation. How much do the means of the groups differ from each other? How much do the values differ within the groups? The ratio is called F. If it is much larger than 1, the groups differ more than chance would explain. ANOVA does not say which group is different. For that we need further tests with a correction.
+@table Which test?
+Question | Data | Test
+Is one mean equal to a fixed value? | One group, numbers | One-sample t
+Do two separate groups differ? | Two groups, numbers | Two-sample t
+Did the same people change? | Before and after | Paired t
+Do three or more means differ? | Several groups, numbers | ANOVA (F)
+Do counts fit, or are two features connected? | Counts in groups | Chi-square
+@end
+@key
+Choose the test from the question and the kind of data, before you look at the result.
+@end
+@case The five names
+Meanwhile Petra has found the five people who "pay later". Two are cousins of Mr Tench in another county. Three are buried in the churchyard, and have been for some time. Their tickets are always the same: 96, 97, 98, 99 and 100.
+Those five tickets won eight times in 52 weeks. In a fair raffle they could expect 2.6 wins, just as Mrs Pym could. "But she didn't choose her numbers," Petra says to the chairwoman. "She took what was left in the box. And 96 to 100 were never left in the box."
+@end
+
+@words
+observed | adj. | really seen or counted | 觀察到的 | the observed number
+expected | adj. | predicted by the hypothesis | 期望的 | the expected number
+experiment | n. | a test in which we change one thing on purpose | 實驗 | run an experiment
+randomisation | n. | letting chance decide who gets what | 隨機分派 | randomisation protects us
+variation | n. | differences between values | 變異 | variation within a group
+paired | adj. | in twos that belong together | 成對的 | a paired test
+@end
+@quiz
+? The same twenty students take a test before and after a course. Which test fits?
+- Two-sample t
++ Paired t
+- Chi-square
+- ANOVA
+= 同一批人前後測，用成對 t 檢定。
+? A table has 3 rows and 4 columns. How many degrees of freedom does the chi-square test have?
+- 12
+- 7
++ 6
+- 11
+= (3 − 1)(4 − 1) = 6。
+? What does a significant result in ANOVA tell us?
++ Not all means are equal.
+- All means are different.
+- The first group is the best.
+- The variances are zero.
+= 只說明「至少有一組不同」，要再做事後比較。
+? Why does a coin decide who gets which treatment?
+- To make the groups larger
+- To make the result significant
+- To hide the result
++ To protect against differences that we do not know
+= 隨機分派能平衡未知的干擾因素。
+@end
+@write You want to know whether music helps you to learn words. Plan a small experiment with yourself as the only participant.
+I will learn a list of twenty words every evening for twenty days. Before I begin, a coin decides whether I may listen to music. The next morning I test myself and write down the score. The lists must be equally difficult, so I mix all the words first. At the end I compare the two groups of days. The result would be true for me, but perhaps not for others.
+@end
+
+# Lines and Causes
+> Read a simple regression.
+> Explain r and R² correctly.
+> Give three reasons why a correlation need not be a cause.
+
+## Drawing the best line
+Correlation, r, lies between −1 and 1. It measures how close the points lie to a straight line. Regression goes further and gives us the line: ŷ = a + bx. The method of least squares chooses a and b so that the sum of the squared vertical distances is as small as possible. The slope b is the covariance divided by the variance of x.
+The committee would like to sell more tickets, so Petra compares the temperature on ten Saturdays with the number of visitors in the hall.
+```python
+from statistics import linear_regression, correlation, mean
+
+degrees  = [4, 6, 9, 11, 13, 15, 18, 20, 22, 24]
+visitors = [61, 58, 72, 70, 81, 79, 94, 88, 101, 104]
+slope, start = linear_regression(degrees, visitors)
+r = correlation(degrees, visitors)
+print(f"visitors = {start:.1f} + {slope:.2f} x degrees")
+print(f"r = {r:.3f}, R squared = {r * r:.3f}")
+print(f"At 16 degrees: about {start + slope * 16:.0f} visitors")
+rest = [v - (start + slope * d) for d, v in zip(degrees, visitors)]
+print("Residuals:", [round(x, 1) for x in rest], " mean", abs(round(mean(rest), 6)))
+```
+```output
+visitors = 48.5 + 2.27 x degrees
+r = 0.970, R squared = 0.941
+At 16 degrees: about 85 visitors
+Residuals: [3.4, -4.2, 3.0, -3.5, 2.9, -3.6, 4.6, -6.0, 2.5, 0.9]  mean 0.0
+```
+@fig regressline | The line of least squares, with the residuals as short vertical lines.
+R² is the share of the variation in y that the line accounts for. In simple regression it is the square of r. A high R² does not prove that the line is the right model. Look at the residuals, the distances that remain. If they form a curve or a funnel, the model has missed something.
+And do not leave the area of your data. At 60 degrees the line promises a full hall. There would be nobody, for a different reason.
+
+## Back to the middle
+The word "regression" comes from Francis Galton. In 1886 he compared the height of parents with that of their adult children [7]. Very tall parents had tall children, but on average less extreme than themselves. Very short parents had children who were somewhat taller. He called it regression towards mediocrity.
+This happens whenever two measurements are not perfectly correlated, and no force is needed. A pupil with the best result this month will probably do a little worse next month. If you praised the pupil in between, do not conclude that praise is harmful.
+
+## Why two things move together
+@table Four explanations for a correlation
+Explanation | Example
+X causes Y | Warm evenings bring people out
+Y causes X | More fire engines at larger fires: the fire comes first
+Something else causes both | Ice cream and drowning, both caused by summer
+Chance or selection | You searched a thousand pairs and show the best one
+@end
+The strongest way to learn about causes is an experiment with randomisation, as with the handle of the drum. If this is impossible or cruel, careful people collect evidence of different kinds, measure the third factors that they can think of, and say openly which ones they could not measure.
+@key
+A line describes. An experiment explains. Do not ask the first to do the work of the second.
+@end
+@case What the numbers admit
+Cyril Tench does not need to be shown the calculations. "It was last spring," he says to the committee. "I noticed that the slips in the row above eighty were getting too thick for the tin. I thought: somebody ought to turn that drum properly. And then I thought: or not."
+He had not broken the drum. He had only known, and kept silent, and written the names of two cousins and three dead people on five tickets. The hampers had gone to the cousins, who sold them. "The numbers didn't prove that," Petra says later. "They proved that the drum was unfair. The rest was a list of names and a walk in a churchyard."
+Mr Tench pays back the money. The drum gets a motor and turns for a full minute. On the first Saturday of spring, number 97 wins, and the whole hall goes quiet. Then Mrs Pym, who has come late from work, holds up her ticket.
+"Well," says the fisherman after a while, "it has to win sometimes." "One time in a hundred," says Petra, and helps her to carry the hamper home.
+@end
+
+@words
+slope | n. | how steeply a line rises | 斜率 | a positive slope
+residual | n. | the part that the model does not explain | 殘差 | plot the residuals
+correlation | n. | how closely two things move together | 相關 | a strong correlation
+cause | n. | something that makes another thing happen | 原因 | cause and effect
+predict | v. | to say what will probably happen | 預測 | predict a value
+selection | n. | the act of choosing only some | 選擇 | selection of the data
+@end
+@quiz
+? A regression gives ŷ = 20 + 3x. What happens to the prediction if x grows by 2?
+- It grows by 3.
+- It grows by 26.
+- It falls by 6.
++ It grows by 6.
+= 斜率 3，x 增加 2，預測值增加 6。
+? The correlation is r = −0.8. What is R²?
+- −0.64
++ 0.64
+- 0.8
+- 0.4
+= R² = (−0.8)² = 0.64。
+? What does regression to the mean explain?
++ Why an extreme result is often followed by a less extreme one
+- Why the mean equals the median
+- Why correlation proves a cause
+- Why samples must be large
+= 兩次測量不完全相關時，極端值之後通常較接近平均。
+? Towns with more storks have more babies. What is the most sensible first thought?
+- Storks bring babies.
+- Babies attract storks.
++ Larger areas may have more of both.
+- The numbers must be wrong.
+= 先想第三個因素：地方大，兩者都多。
+@end
+@write Find a sentence of the form "People who do X live longer." Name two explanations other than "X makes you live longer".
+"People who play tennis live longer." It may be true that the sport is healthy. But people who are already ill do not play tennis, so the healthy ones are selected from the start. Besides, tennis costs money and time, and people who have both may also have better doctors and safer jobs. To know more, I would compare players with similar people who do not play.
+@end
+
+@refs
+[1] Illowsky, B., & Dean, S. (2023). Introductory Statistics 2e. OpenStax. | https://openstax.org/books/introductory-statistics-2e/pages/preface
+[2] Anscombe, F. J. (1973). Graphs in statistical analysis. The American Statistician, 27(1), 17–21. | https://doi.org/10.1080/00031305.1973.10478966
+[3] Bickel, P. J., Hammel, E. A., & O'Connell, J. W. (1975). Sex bias in graduate admissions: Data from Berkeley. Science, 187(4175), 398–404. | https://doi.org/10.1126/science.187.4175.398
+[4] Fienberg, S. E. (1971). Randomization and social affairs: The 1970 draft lottery. Science, 171(3968), 255–261. | https://doi.org/10.1126/science.171.3968.255
+[5] Student (1908). The probable error of a mean. Biometrika, 6(1), 1–25. | https://doi.org/10.1093/biomet/6.1.1
+[6] Wasserstein, R. L., & Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. The American Statistician, 70(2), 129–133. | https://doi.org/10.1080/00031305.2016.1154108
+[7] Galton, F. (1886). Regression towards mediocrity in hereditary stature. The Journal of the Anthropological Institute of Great Britain and Ireland, 15, 246–263. | https://doi.org/10.2307/2841583
+@end

@@ -1,0 +1,885 @@
+title: The Shortest Way Home
+subtitle: Algorithms for People Who Want to Know Why
+level: B2
+subject: 演算法
+colour: #8b3f1d
+intro: 虛構的雷克穆爾快遞行，每週替修道院送一本古書去修復，回來時卻總是輕了幾公克。調度員瑪倫用二分搜尋、排序、貪婪、動態規劃和最短路徑，一步一步縮小範圍。
+
+# What Makes a Method Good
+> Say what an algorithm is, and what it is not.
+> Compare growth rates with big O notation.
+> Use an invariant to argue that a method is correct.
+
+## A book that loses weight
+Swift & Daughter has carried parcels through the city of Larkmoor for ninety years. Every Monday, the abbey on the hill gives the company an old book. It goes to a bookbinder on the other side of the city, is repaired, and comes back on Thursday. Last month the librarian, Sister Agnes, did something unusual. She weighed a book before it left and after it returned. It had lost eleven grams.
+Eleven grams is about two large sheets of old paper. In a book of maps, two sheets may be worth more than a van. The dispatcher, Maren Holt, has been asked to find out where they go. The city, the company and the abbey are invented. Her methods are the ordinary contents of a course on algorithms.
+
+## A recipe with promises
+An algorithm is a finite list of clear steps that turns an input into the desired output. It must come to an end, and each step must be so clear that nobody has to guess. A cooking recipe that says "add enough salt" is not an algorithm. A program is an algorithm written in a language that a machine understands.
+We ask two questions about every algorithm. Is it correct for all inputs, and not only for those that we have tried? And how does its work grow when the input grows?
+
+## Growth, not seconds
+Seconds depend on the machine. Growth does not. If a method compares every parcel with every other, then a thousand parcels need about half a million comparisons, and ten times as many parcels need a hundred times as many. We say that it takes O(n²) time. Constants and smaller terms are left out, because for large n the fastest-growing part decides.
+@table How long would it take? (a million simple steps per second)
+Growth | n = 20 | n = 1,000
+log n | at once | at once
+n log n | at once | 0.01 seconds
+n² | at once | 1 second
+2ⁿ | 1 second | longer than the age of the universe
+@end
+Three letters are in use. O gives an upper limit, Ω a lower limit, and Θ says that both are the same. People often write O when they mean Θ, and usually nobody is hurt.
+Be careful with another pair of words. "Worst case" and "upper limit" are not the same thing. The worst case is a kind of input. The upper limit is a statement about growth. You can give an upper limit for the best case too.
+
+## Why should I believe you?
+Testing shows that a method worked yesterday. A proof shows that it will work tomorrow. A useful tool is the loop invariant, a sentence that is true before the first round, stays true in every round, and tells us what we want to know at the end.
+Here Maren looks for the heaviest parcel. The invariant is: "best is the heaviest of all the parcels seen so far." Before the second parcel it is true. Each round keeps it true. When no parcels are left, "seen so far" means "all".
+```python
+def heaviest(weights):
+    best = weights[0]
+    for seen, weight in enumerate(weights[1:], start=2):
+        best = max(best, weight)
+        assert best == max(weights[:seen])        # the invariant, checked in every round
+    return best
+
+print(heaviest([420, 95, 1310, 640, 1295]))
+for n in (10, 100, 1000):
+    print(f"{n:>5} parcels: {n - 1:>4} comparisons for the heaviest, {n * (n - 1) // 2:>7,} for every pair")
+```
+```output
+1310
+   10 parcels:    9 comparisons for the heaviest,      45 for every pair
+  100 parcels:   99 comparisons for the heaviest,   4,950 for every pair
+ 1000 parcels:  999 comparisons for the heaviest, 499,500 for every pair
+```
+@fig growthrace | For small inputs the methods look alike. For large ones the shape of the curve decides.
+A free textbook by Jeff Erickson, written with much humour, goes deeper into nearly every topic in this book [1].
+@key
+First ask whether it is right. Then ask how the work grows. Only then ask how fast the machine is.
+@end
+@case Sixteen pairs of hands
+Maren writes down every place where the book changes hands between the abbey and the bookbinder and back. There are sixteen. "Weigh it sixteen times," says her colleague Corin Bexley, who drives the van.
+"And if the thief sees the scales?" asks Maren. The manager, Adrian Swift, thinks that the whole matter is a waste of time. "Old paper dries out," he says. Maren looks it up. Paper does lose weight in dry air. It does not lose exactly eleven grams, four weeks in a row.
+@end
+
+@words
+finite | adj. | having an end | 有限的 | a finite list
+invariant | n. | a statement that stays true | 不變量 | a loop invariant
+proof | n. | an argument that shows something must be true | 證明 | a short proof
+constant | n. | a number that does not change | 常數 | ignore a constant
+desired | adj. | wanted | 想要的 | the desired result
+dispatcher | n. | a person who sends out vehicles or goods | 調度員 | the dispatcher's desk
+@end
+@quiz
+? Which growth is the slowest?
+- n
+- n log n
++ log n
+- n²
+= 對數成長最慢：資料加倍只多一步。
+? A method uses 3n² + 50n + 7 steps. How do we write its growth?
++ Θ(n²)
+- Θ(3n)
+- Θ(50n)
+- Θ(n³)
+= 保留成長最快的項，去掉係數和低次項。
+? What is a loop invariant?
+- A loop that never ends
+- A number that grows
+- A test with random data
++ A statement that is true before and after every round
+= 不變量在每一輪前後都成立，結束時就能推出正確性。
+? Doubling the input makes a program four times slower. What is its growth, probably?
+- Linear
++ Quadratic
+- Logarithmic
+- Exponential
+= 輸入變 2 倍、時間變 4 倍，符合 n²。
+@end
+@write Take a daily routine, such as making tea. Rewrite one vague step so that it could be part of an algorithm.
+My recipe says, "Leave the tea until it is strong enough." Nobody can follow this without tasting. A clear step would be: "Wait four minutes, and then take out the bag." The tea may not be perfect for everyone, but every person who follows the instruction will get the same cup.
+@end
+
+# Divide and Conquer
+> Explain the three steps of divide and conquer.
+> Read a simple recurrence.
+> Apply the master theorem to common cases.
+
+## Half of the city at a time
+Somewhere among the sixteen handovers the book becomes lighter. Before that point it is heavy, and after it, it is light. So Maren needs only one weighing in the middle. If the book is still heavy there, the loss happens later. If it is light, it happened earlier. Each week, half of the possibilities disappear. After four weighings, one handover is left.
+This is binary search. It is usually shown with numbers in a sorted list, but the true condition is more general. There must be a line, with "no" on one side and "yes" on the other.
+```python
+def first_light(is_light, low, high):
+    """The first handover at which the book is already light."""
+    weighings = 0
+    while low < high:
+        middle = (low + high) // 2
+        weighings += 1
+        if is_light(middle):
+            high = middle
+        else:
+            low = middle + 1
+    return low, weighings
+
+place, weighings = first_light(lambda handover: handover >= 12, 1, 16)
+print("Lost just before handover", place, "- found with", weighings, "weighings")
+```
+```output
+Lost just before handover 12 - found with 4 weighings
+```
+
+## Three steps
+Divide and conquer is a family of methods with the same plan. Divide the problem into smaller problems of the same kind. Solve each of them, usually by the same method. Combine the answers.
+Merge sort is the classical example. Divide the list into halves, sort each half, and merge the two sorted halves. Merging is easy, since the smallest remaining item is always at the front of one of the two.
+@fig mergesort | Merge sort divides until nothing is left to sort, and then merges on the way back.
+```python
+def merge_sort(items):
+    if len(items) < 2:
+        return items
+    middle = len(items) // 2
+    left, right = merge_sort(items[:middle]), merge_sort(items[middle:])
+    merged = []
+    while left and right:
+        merged.append(left.pop(0) if left[0] <= right[0] else right.pop(0))
+    return merged + left + right
+
+print(merge_sort([38, 27, 43, 3, 9, 82, 10]))
+```
+```output
+[3, 9, 10, 27, 38, 43, 82]
+```
+For clarity, this version removes items from the front of a Python list, which is slow for long lists. A serious version would move two positions along the lists.
+
+## Counting the work
+How much work is this? Let T(n) be the time for n items. We solve two problems of half the size, and merging touches every item once. So T(n) = 2T(n/2) + n. Such an equation is a recurrence. Imagine it as a tree. On each level the merging costs n altogether, and there are about log n levels. The result is n log n.
+For recurrences of the form T(n) = aT(n/b) + f(n), there is a shortcut called the master theorem. Compare f(n) with n to the power of log_b a, which measures how many small problems there are at the bottom.
+@table The master theorem in three lines
+If f(n) is | Then T(n) is | Example
+Clearly smaller | Θ(n^(log_b a)) | 4T(n/2) + n → n²
+About equal | Θ(f(n) · log n) | 2T(n/2) + n → n log n
+Clearly larger (and well behaved) | Θ(f(n)) | 2T(n/2) + n² → n²
+@end
+"Clearly" means by a factor of some power of n. There are recurrences between the cases for which the theorem is silent, and then you must draw the tree yourself.
+
+## When dividing does not help
+Dividing is useful only if the parts are independent and the combining is cheap. The Fibonacci numbers are a famous bad example. Each number is the sum of the two before it. If you compute them by simple recursion, the same small problems are solved again and again, and the time explodes. We shall see the cure in Chapter 5.
+@key
+Cut the problem, solve the parts, join the answers. The cost lies in the number of parts and in the joining.
+@end
+@case Between eleven and twelve
+On the fourth Thursday Maren has her answer. The weight is lost between handover 11 and handover 12. She looks at her list. At 11, on Wednesday evening, the book enters the night store at the depot. At 12, on Thursday morning, it leaves.
+"So it isn't the bookbinder," she says. "And it isn't the road." Nobody carries the book anywhere during this time. It lies on a shelf behind a locked door. Three people have a key: Corin Bexley, Lottie Marsh from the sorting room, and Adrian Swift.
+@end
+
+@words
+conquer | v. | to win against; to get control of | 征服、解決 | divide and conquer
+merge | v. | to join two things into one | 合併 | merge two lists
+recurrence | n. | an equation that uses itself | 遞迴關係式 | solve a recurrence
+condition | n. | something that must be true | 條件 | the condition of a loop
+factor | n. | a number by which something is multiplied | 倍數、因子 | a factor of ten
+explode | v. | to grow suddenly and very fast | 爆炸、暴增 | the time explodes
+@end
+@quiz
+? How many weighings are needed at most to find one point among 64 places?
+- 32
++ 6
+- 64
+- 8
+= log₂64 = 6，每次砍掉一半。
+? What is the solution of T(n) = T(n/2) + 1?
+- Θ(n)
+- Θ(n log n)
+- Θ(1)
++ Θ(log n)
+= 每次只留一半、做固定的事，就是二分搜尋。
+? What is the solution of T(n) = 3T(n/2) + n?
++ Θ(n^log₂3)
+- Θ(n log n)
+- Θ(n)
+- Θ(n³)
+= log₂3 ≈ 1.58 大於 1，由底層的小問題主導。
+? Why is simple recursion bad for Fibonacci numbers?
+- The numbers are negative.
+- The problem cannot be divided.
++ The same small problems are solved many times.
+- Merging is too expensive.
+= 子問題大量重複，應該把答案存起來。
+@end
+@write Describe how you would find the page of a paper dictionary on which your surname would appear. Why does it work?
+I open the dictionary in the middle and look at the first word on the page. If my name comes later in the alphabet, I forget everything to the left. Then I open the rest in the middle again. It works because the words are in order, so one look tells me something about hundreds of pages. In a pile of loose pages it would tell me nothing.
+@end
+
+# Putting Things in Order
+> Compare the common sorting methods.
+> Explain why comparison sorting cannot beat n log n.
+> Say when a sort must be stable.
+
+## Quicksort
+In 1962 Tony Hoare published a method that is still at the heart of many libraries [2]. Choose one item, the pivot. Put the smaller items on its left and the larger ones on its right. Then do the same with each side. There is nothing to combine at the end.
+Everything depends on the pivot. If it falls near the middle, the work is n log n. If it is always the smallest item, each round removes only one, and the work is n². This happens, for example, if the first item is always chosen and the list is already sorted. Choosing the pivot at random makes such bad luck extremely unlikely.
+```python
+def comparisons(items, choose):
+    if len(items) < 2:
+        return 0
+    pivot = choose(items)
+    smaller = [x for x in items if x < pivot]
+    larger = [x for x in items if x > pivot]
+    return len(items) - 1 + comparisons(smaller, choose) + comparisons(larger, choose)
+
+ordered = list(range(500))
+print("First item as pivot: ", comparisons(ordered, lambda items: items[0]))
+print("Middle item as pivot:", comparisons(ordered, lambda items: items[len(items) // 2]))
+```
+```output
+First item as pivot:  124750
+Middle item as pivot: 3498
+```
+
+## A wall that nobody can climb
+Can somebody invent a method that sorts by comparing, and needs fewer than n log n comparisons? No. Each comparison has two possible answers. So a method that makes k comparisons can distinguish at most 2^k situations. But n items can stand in n! different orders, and each of them needs its own treatment. Therefore 2^k must be at least n!, and k must be at least about n log n.
+@fig decisiontree | Three items can stand in six orders, so two comparisons can never be enough.
+This is a remarkable kind of statement. It is not about the methods that we know, but about all the methods that anyone will ever find.
+
+## Around the wall
+The wall stands only for methods that compare. If the keys are small whole numbers, we can count them instead. Counting sort asks how often each value occurs. Radix sort handles long numbers digit by digit, beginning with the last one. With d digits and r possible values for a digit, it takes about d × (n + r) steps.
+@table Sorting methods compared
+Method | Average | Worst | Extra space | Stable?
+Insertion sort | n² | n² | Very little | Yes
+Merge sort | n log n | n log n | n | Yes
+Quicksort | n log n | n² | Little | Usually not
+Heapsort | n log n | n log n | Very little | No
+Radix sort | d(n + r) | d(n + r) | n + r | Yes
+@end
+Insertion sort looks weak in this table. For very short lists, or for lists that are almost in order, it is excellent, and good libraries use it for exactly these cases.
+
+## Why stability matters
+A sort is stable if items with equal keys keep the order that they had before. Radix sort depends on it completely. When it sorts by the tens, the order that was made by the ones must survive.
+```python
+def radix(numbers, digits):
+    for place in range(digits):
+        boxes = [[] for _ in range(10)]
+        for number in numbers:                     # reading in order keeps it stable
+            boxes[number // 10 ** place % 10].append(number)
+        numbers = [number for box in boxes for number in box]
+        print("After place", place + 1, numbers)
+    return numbers
+
+radix([329, 457, 657, 839, 436, 720, 355], 3)
+```
+```output
+After place 1 [720, 355, 436, 457, 657, 329, 839]
+After place 2 [720, 329, 436, 839, 355, 457, 657]
+After place 3 [329, 355, 436, 457, 657, 720, 839]
+```
+@key
+Comparison has a price that nobody can lower. If you know more about your data, you need not pay it.
+@end
+@case The list of doors
+The door of the night store writes a line each time that it is opened: a key number and a time. The lines of a month come from two machines, and they are not in order. Maren sorts them by time, and then, with a stable sort, by key. Now the lines of each person stand together, and within each group the times are still in order.
+Every Wednesday the store is opened twice in the evening. The first time is always at seven, when Lottie brings the parcels. The second time is between nine and ten. It is always done with the spare key, which hangs in the office and belongs to nobody.
+@end
+
+@words
+pivot | n. | the item around which others are arranged | 樞紐 | choose a pivot
+stable | adj. | keeping the order of equal items | 穩定的 | a stable sort
+random | adj. | by chance, without a plan | 隨機的 | a random choice
+distinguish | v. | to see the difference between | 區分 | distinguish two cases
+survive | v. | to continue to exist | 保留下來 | the order survives
+spare | adj. | extra; kept for the case of need | 備用的 | a spare key
+@end
+@quiz
+? When is quicksort slow?
+- When the pivot is always near the middle
++ When the pivot is always the smallest or largest item
+- When the items are different
+- When the list is short
+= 樞紐每次都選到極端值，切割不平衡，退化成 n²。
+? What is the smallest number of comparisons that is always enough to sort three items?
+- 1
+- 2
++ 3
+- 6
+= 3! = 6 種順序，2 次比較只能分辨 4 種，至少要 3 次。
+? Which method is stable and never slower than n log n?
++ Merge sort
+- Quicksort
+- Heapsort
+- Selection sort
+= 合併排序最差也是 n log n，而且穩定。
+? Why must each round of radix sort be stable?
+- To save memory
+- To make numbers shorter
+- To avoid negative numbers
++ To keep the order made by the earlier rounds
+= 同位數字相同時，要維持前面位數已排好的先後。
+@end
+@write You have a list of songs sorted by title. You want them sorted by artist, and by title within each artist. Explain what to do.
+The list is already sorted by title, so I only need to sort it once more, this time by artist. The sort must be stable. Then two songs by the same artist will stay in the order in which they stood before, and that order was alphabetical. If the sort is not stable, the titles of each artist may end up in a mess.
+@end
+
+# Taking the Best Bite First
+> Explain when a greedy choice is safe.
+> Build a Huffman code.
+> Show with an example that greedy methods can fail.
+
+## The temptation
+A greedy algorithm takes the choice that looks best at the moment and never thinks again. It is simple and fast. Sometimes it is also perfect, and sometimes it is badly wrong. The art is to know which.
+
+## How many jobs in one evening?
+On Wednesday evening the depot has one loading bay, and many jobs that would like to use it. Maren wants to know how many can be done. Which job should come first? The shortest? The one that begins first? Both ideas can fail. The right greedy choice is the job that ends first.
+Why is it safe? Suppose that somebody has a perfect plan which begins with another job. Replace that first job by the one that ends first. It ends no later, so nothing after it is disturbed, and the number of jobs is the same. Therefore there is always a perfect plan that begins with our choice. This is called an exchange argument.
+```python
+jobs = [("wash the vans", 19.0, 21.5), ("abbey parcels", 19.0, 19.5), ("letters", 19.25, 20.0),
+        ("furniture", 19.5, 20.5), ("flowers", 20.5, 21.0), ("stocktaking", 20.0, 22.0), ("milk", 21.0, 21.75)]
+
+plan, free_from = [], 0
+for name, start, end in sorted(jobs, key=lambda job: job[2]):      # earliest end first
+    if start >= free_from:
+        plan.append(name)
+        free_from = end
+print(len(plan), "jobs:", ", ".join(plan))
+```
+```output
+4 jobs: abbey parcels, furniture, flowers, milk
+```
+
+## Short signs for common letters
+In 1952 David Huffman, then a student, found the best way to give each letter its own row of bits [3]. Common letters should have short codes, and rare letters may have long ones. No code may be the beginning of another, so that the receiver always knows where a letter ends.
+His method is greedy. Take the two rarest items and join them into one, whose frequency is the sum. Repeat until a single tree is left. The way from the root to a letter is its code: 0 for left and 1 for right.
+@fig huffman | The rarest letters are joined first, so they end up deepest in the tree.
+```python
+import heapq
+
+def huffman(frequencies):
+    heap = [(count, letter) for letter, count in frequencies.items()]
+    heapq.heapify(heap)
+    length = dict.fromkeys(frequencies, 0)
+    while len(heap) > 1:
+        a, b = heapq.heappop(heap), heapq.heappop(heap)
+        for letter in a[1] + b[1]:
+            length[letter] += 1                    # everything below moves one level down
+        heapq.heappush(heap, (a[0] + b[0], a[1] + b[1]))
+    return length
+
+counts = {"a": 45, "b": 13, "c": 12, "d": 16, "e": 9, "f": 5}
+length = huffman(counts)
+print(length)
+print("Average bits per letter:", sum(counts[x] * length[x] for x in counts) / 100)
+```
+```output
+{'a': 1, 'b': 3, 'c': 3, 'd': 3, 'e': 4, 'f': 4}
+Average bits per letter: 2.24
+```
+With a fixed length, six letters would need three bits each. The Huffman code saves about a quarter.
+
+## Where greed fails
+Suppose that a country has coins of 1, 3 and 4. You want to pay 6 with as few coins as possible. The greedy method takes 4, then 1, then 1: three coins. But 3 and 3 are only two. With the coins of most real countries the greedy method happens to work, and this is exactly why people trust it too much.
+@table Greedy or not?
+Problem | Is a simple greedy method perfect?
+Most jobs in one room | Yes: earliest end first
+Best code for letters | Yes: join the two rarest
+Cheapest network of cables | Yes: cheapest edge without a circle
+Fewest coins, any set of coins | No
+Most valuable load for a van, whole parcels only | No
+@end
+@key
+A greedy method is only as good as its proof. If you cannot exchange, do not trust it.
+@end
+@case A full evening
+According to Maren's plan, the loading bay was busy until a quarter to ten on the last Wednesday. Corin was loading milk. Lottie was tying flowers from half past eight to nine and then went home on the bus, whose driver remembers her.
+"So who was in the building between nine and ten, and not at the bay?" asks Corin. "Only somebody who doesn't carry things," says Maren. She does not say the name yet. A plan shows what was possible. It does not show what happened.
+@end
+
+@words
+greedy | adj. | wanting as much as possible at once | 貪婪的 | a greedy choice
+temptation | n. | a wish to do something that may be unwise | 誘惑 | resist a temptation
+exchange | v. | to give one thing for another | 交換 | exchange two jobs
+frequency | n. | how often something happens | 頻率 | the frequency of a letter
+rare | adj. | not common | 罕見的 | a rare letter
+prefix | n. | the beginning of a word or code | 前綴 | a prefix code
+@end
+@quiz
+? To fit as many meetings as possible into one room, which should be chosen first?
+- The shortest
+- The one that starts first
++ The one that ends first
+- The most important
+= 最早結束的留下最多剩餘時間，可用交換論證證明。
+? In a Huffman tree, where are the rarest letters?
++ Far from the root
+- At the root
+- Always on the left
+- They are left out
+= 最少見的先合併，位置最深、編碼最長。
+? Coins of 1, 5 and 8 are available. How many coins does the greedy method use for 10, and what is the best number?
+- 2 and 2
+- 3 and 3
+- 4 and 2
++ 3 and 2
+= 貪婪：8+1+1 共 3 枚；最佳：5+5 共 2 枚。
+? What does an exchange argument show?
+- That all plans are equally good
++ That a perfect plan can be changed to contain the greedy choice
+- That the input is sorted
+- That a method is fast
+= 把最佳解換成含有貪婪選擇的解，而且不變差。
+@end
+@write Give an example from daily life in which the best choice now leads to a worse result later.
+On Friday evenings I always do the most pleasant homework first. It feels like the best choice at that moment. On Sunday night, however, only the hard tasks remain, and I am tired. A plan that looked at the whole weekend would put one hard task on Saturday morning, although nobody would call that attractive.
+@end
+
+# Never Solve It Twice
+> Recognise a problem that suits dynamic programming.
+> Fill a table for coins, a knapsack and two texts.
+> Compare dynamic programming with greedy methods.
+
+## A notebook for answers
+We have met two failures. Simple recursion solved the same Fibonacci problems again and again. The greedy method paid with too many coins. The same idea cures both: solve every small problem once, and write the answer down.
+This is dynamic programming. It suits problems with two qualities. The best solution contains best solutions of smaller problems, which is called optimal substructure. And the same small problems are needed many times, which is called overlap. You may work from the top, with recursion and a notebook (memoisation), or from the bottom, by filling a table.
+```python
+def fewest_coins(total, coins):
+    best = [0] + [None] * total
+    for amount in range(1, total + 1):
+        options = [best[amount - coin] for coin in coins if coin <= amount]
+        best[amount] = 1 + min(options)
+    return best
+
+print("Amount:", list(range(9)))
+print("Coins: ", fewest_coins(8, [1, 3, 4]))
+```
+```output
+Amount: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+Coins:  [0, 1, 2, 1, 1, 2, 2, 2, 2]
+```
+Each entry asks: "Which coin did I use last?" Whichever it was, the rest had to be paid as well as possible, and this answer is already in the table.
+
+## The van
+A van can carry five kilograms of small parcels. Each parcel has a weight and a value, and cannot be divided. For every parcel there are two possibilities: leave it, or take it and have less room for the others. So best(i, w), the best value with the first i parcels and capacity w, is the larger of best(i − 1, w) and value + best(i − 1, w − weight).
+@fig dptable | Each cell of the knapsack table looks at only two earlier cells.
+This is the 0/1 knapsack problem. The table has n × W cells, so the time is O(nW). This looks harmless, but W is a number and not a length. With one more digit in W, the table becomes ten times as large. Such a running time is called pseudo-polynomial.
+
+## Two stories, one thread
+How similar are two texts? One measure is the longest common subsequence: the longest row of items that appears in both, in the same order, but not necessarily side by side. If the last items are equal, they belong to the answer. If not, one of them must be left out, and we take the better possibility.
+```python
+def common(a, b):
+    table = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i, x in enumerate(a, 1):
+        for j, y in enumerate(b, 1):
+            table[i][j] = table[i-1][j-1] + 1 if x == y else max(table[i-1][j], table[i][j-1])
+    result, i, j = [], len(a), len(b)
+    while i and j:                                 # walk back through the table
+        if a[i-1] == b[j-1]:
+            result.append(a[i-1]); i -= 1; j -= 1
+        elif table[i-1][j] >= table[i][j-1]:
+            i -= 1
+        else:
+            j -= 1
+    return result[::-1]
+
+door   = ["19:00 in", "19:06 out", "21:20 in", "21:41 out", "06:30 in"]
+report = ["19:00 in", "19:06 out", "06:30 in", "06:34 out"]
+shared = common(door, report)
+print("In both:       ", shared)
+print("Only the door: ", [line for line in door if line not in shared])
+print("Only the report:", [line for line in report if line not in shared])
+```
+```output
+In both:        ['19:00 in', '19:06 out', '06:30 in']
+Only the door:  ['21:20 in', '21:41 out']
+Only the report: ['06:34 out']
+```
+Programs that show the changes between two versions of a file work with this idea, and so do biologists who compare genes.
+
+## Greedy, divide or table?
+@table Three strategies
+Strategy | Choices | Small problems
+Greedy | One, at once, never changed | One remains
+Divide and conquer | None; everything must be solved | Independent
+Dynamic programming | All are compared | Overlapping, stored in a table
+@end
+@key
+If you are solving the same small problem again, stop and buy a notebook.
+@end
+@case Two missing lines
+Each month the manager writes a report about the night store for the insurance company. He says that he copies it from the door. Maren compares the two. The report leaves out two lines on every Wednesday: 21:20 in, 21:41 out.
+A forgotten line is a mistake. The same two lines, forgotten four times, are a decision. "But perhaps he is protecting somebody," says Lottie. "Corin is always home late on Thursdays, and he won't say why." Maren writes this down too. An honest list contains the things that one does not like.
+@end
+
+@words
+overlap | n. | a part that is shared | 重疊 | overlap between problems
+optimal | adj. | the best possible | 最佳的 | an optimal solution
+capacity | n. | the amount that something can hold | 容量 | the capacity of a van
+subsequence | n. | items in the same order, not always next to each other | 子序列 | a common subsequence
+measure | n. | a way of judging size or quality | 衡量方式 | a measure of similarity
+decision | n. | a choice made after thinking | 決定 | make a decision
+@end
+@quiz
+? Which two qualities suggest dynamic programming?
+- Random input and small numbers
++ Optimal substructure and overlapping small problems
+- Sorted data and a pivot
+- Independent parts and cheap merging
+= 最佳子結構＋重疊子問題，就是動態規劃的訊號。
+? A van holds 5 kg. Parcels (weight, value): (2, 3), (3, 4), (4, 5), (5, 6). What is the best value?
+- 6
+- 5
+- 8
++ 7
+= 取 2 kg 和 3 kg 的，價值 3 + 4 = 7。
+? What is the length of the longest common subsequence of "ABCBDAB" and "BDCABA"?
+- 3
+- 5
++ 4
+- 6
+= 例如 BCBA（或 BDAB），長度 4。
+? Why is O(nW) for the knapsack not truly polynomial?
++ W is a value, and its size grows quickly with the number of digits.
+- The table is too small.
+- n is always larger than W.
+- The items cannot be sorted.
+= W 是數值；輸入長度是它的位數，所以叫擬多項式。
+@end
+@write Explain memoisation to a child who is learning the multiplication table.
+Imagine that you work out seven times eight by adding, and it takes you a whole minute. If you write "56" on a small card, you will never need that minute again. The next time you only look at the card. You can even use it for seven times nine, because that is just seven more. A computer does the same with difficult questions.
+@end
+
+# Walking Through a Network
+> Compare breadth-first and depth-first search.
+> Put tasks into a possible order.
+> Find circles in a graph.
+
+## Points and lines
+A graph consists of points, called vertices, and connections, called edges. Streets and crossings are a graph. So are friendships, web pages with their links, and tasks that must wait for other tasks. If the connections have a direction, the graph is directed. If they have a length or a price, it is weighted.
+
+## Two ways to explore
+Imagine that you enter an unknown building. You may first look into every room on your floor, then into every room that can be reached from those, and so on. This is breadth-first search, or BFS. It uses a queue. Since it moves outwards in rings, it finds the route with the smallest number of edges.
+Or you may follow one corridor to its end, go back to the last open door, and follow the next one. This is depth-first search, or DFS. It uses a stack, or recursion. It is the natural tool for finding circles and for putting things in order.
+@table Two ways to explore a graph
+Question | BFS | DFS
+What does it use? | A queue | A stack or recursion
+In what order? | Near things first | One path to the end
+Good for | Fewest steps | Circles, order, connected parts
+Time with adjacency lists | O(V + E) | O(V + E)
+@end
+
+## What must come first?
+Some tasks must wait for others. An order that respects every arrow is a topological order. In 1962 Arthur Kahn described a simple method [4]. Count the arrows that arrive at each task. Take any task with none. Remove it together with its arrows, and repeat. If tasks remain and every one of them is waiting for another, there is a circle, and no order exists.
+@fig toposort | An order is possible if there is always a task that waits for nothing.
+```python
+from collections import deque
+
+def order(arrows):
+    tasks = {task for arrow in arrows for task in arrow}
+    waiting = {task: sum(after == task for _, after in arrows) for task in tasks}
+    ready, result = deque(sorted(t for t in tasks if not waiting[t])), []
+    while ready:
+        task = ready.popleft()
+        result.append(task)
+        for before, after in arrows:
+            if before == task:
+                waiting[after] -= 1
+                if not waiting[after]:
+                    ready.append(after)
+    return result if len(result) == len(tasks) else "impossible: there is a circle"
+
+facts = [("take spare key", "open store"), ("open store", "unpack book"), ("unpack book", "cut maps"),
+         ("cut maps", "pack book"), ("pack book", "leave store"), ("leave store", "return key")]
+print(" > ".join(order(facts)))
+print(order(facts + [("return key", "take spare key")]))
+```
+```output
+take spare key > open store > unpack book > cut maps > pack book > leave store > return key
+impossible: there is a circle
+```
+The second answer is worth a moment of thought. If the key had to be returned before it could be taken, nothing could ever begin.
+
+## Coming back to the same place
+In a directed graph, DFS finds a circle when it meets a vertex that is still on its present path. Deadlocks between programs are found in this way, and so are spreadsheets in which two cells wait for each other.
+@key
+Breadth-first finds the nearest. Depth-first finds the structure. A circle means that nothing can come first.
+@end
+@case Twenty-one minutes
+Maren asks the bookbinder, Mr Pell, how long it takes to remove two sheets from an old book so that nobody notices. He does not like the question. "To open the thread, take them out and close it again?" he says. "Twenty minutes, for somebody who has learned it."
+She draws the tasks and their arrows. There is only one possible order, and it fits into the twenty-one minutes between the two lines at the door. "Who at your company has learned it?" asks Mr Pell. "I had an apprentice once from your firm. For two years. He was very talented. Then his father died, and he had to take over the office."
+@end
+
+@words
+vertex | n. | a point in a graph (plural: vertices) | 頂點 | visit a vertex
+edge | n. | a connection between two points | 邊 | an edge with a weight
+explore | v. | to travel through in order to learn about | 探索 | explore a graph
+direction | n. | the way in which something points | 方向 | the direction of an arrow
+respect | v. | to follow a rule or an order | 遵守 | respect every arrow
+apprentice | n. | a person who learns a trade by working | 學徒 | a bookbinder's apprentice
+@end
+@quiz
+? Which method finds the route with the fewest edges in an unweighted graph?
+- Depth-first search
++ Breadth-first search
+- Radix sort
+- Huffman's method
+= BFS 一圈一圈往外，先到的就是最少邊數。
+? When does a directed graph have no topological order?
+- When it has many vertices
+- When it has two starting points
+- When it is not connected
++ When it contains a circle
+= 有環就沒有誰能排第一。
+? A graph has V vertices and E edges, stored in adjacency lists. How long does DFS take?
++ O(V + E)
+- O(V²) in every case
+- O(E log V)
+- O(log V)
+= 每個頂點、每條邊各看固定次數。
+? Tasks: A before B, A before C, B before D, C before D. Which order is impossible?
+- A, B, C, D
+- A, C, B, D
++ A, B, D, C
+- Both A, B, C, D and A, C, B, D
+= C 必須在 D 之前，所以 A B D C 不合法。
+@end
+@write Make a list of four tasks for a small party. Say which must wait for others, and give one possible order.
+I have to send invitations, buy food, clean the flat and cook. Cooking must wait for the food, and buying must wait until I know who is coming. Cleaning can happen at any time before the guests arrive. One possible order is: invite, buy, clean, cook. I could also clean first, but I know from experience that this is a mistake.
+@end
+
+# The Shortest Way
+> Follow Dijkstra's method by hand.
+> Say when Bellman–Ford is needed.
+> Build a minimum spanning tree.
+
+## From the depot to the abbey
+On a map with distances, the route with the fewest streets need not be the shortest. In 1959 Edsger Dijkstra published a method that is now in every navigation system in some form [5].
+Give the start the distance 0 and every other place "unknown". Then repeat: among the places that are not finished, take the one with the smallest distance, and declare it finished. For each of its neighbours, ask whether the way through this place is shorter than what we have. If it is, write down the new distance. This last step is called relaxation.
+@fig dijkstra | From the depot, places are finished in the order of their distance.
+```python
+import heapq
+
+roads = {("Depot", "Market"): 2, ("Depot", "Bridge"): 4, ("Market", "Bridge"): 1,
+         ("Bridge", "Hospital"): 5, ("Market", "Hospital"): 8, ("Hospital", "Abbey"): 3, ("Bridge", "Abbey"): 10}
+near = {}
+for (a, b), km in roads.items():
+    near.setdefault(a, []).append((b, km))
+    near.setdefault(b, []).append((a, km))
+
+def shortest(start):
+    best, heap, finished = {start: 0}, [(0, start)], []
+    while heap:
+        distance, place = heapq.heappop(heap)
+        if place in finished:
+            continue
+        finished.append(place)
+        for other, km in near[place]:
+            if distance + km < best.get(other, float("inf")):
+                best[other] = distance + km
+                heapq.heappush(heap, (best[other], other))
+    return best, finished
+
+best, finished = shortest("Depot")
+for place in finished:
+    print(f"{place:<9}{best[place]:>3} km")
+```
+```output
+Depot      0 km
+Market     2 km
+Bridge     3 km
+Hospital   8 km
+Abbey     11 km
+```
+
+## Why it works, and when it does not
+When a place is declared finished, no better way to it can appear later. Any other way would have to go through an unfinished place that is already at least as far away, and roads only make a way longer. Look at the last words again. If an edge could have a negative length, the argument would fail, and the answer might be wrong.
+Negative numbers sound strange for roads, but they are normal for money. In such cases we use the method of Bellman and Ford, which goes back to several authors in the 1950s, among them Richard Bellman [6]. It relaxes every edge, V − 1 times. That is slower, but negative edges do no harm. If something still improves in one more round, there is a circle that becomes cheaper each time you go around it, and no shortest way exists.
+@table Which method for which network?
+Situation | Method | Time
+No weights | BFS | O(V + E)
+Weights, none negative | Dijkstra with a heap | O((V + E) log V)
+Negative weights possible | Bellman–Ford | O(V · E)
+All pairs of places | Floyd–Warshall | O(V³)
+@end
+
+## The cheapest net
+Another question sounds similar and is different. The city wants to connect all five places with cable, as cheaply as possible. It does not matter how far it is from one place to another, only that everything is connected. The answer is a minimum spanning tree.
+In 1956 Joseph Kruskal showed that a greedy method is perfect here [7]. Sort the edges by price. Take the cheapest. Skip an edge if it would close a circle. Stop when everything is connected, which needs exactly V − 1 edges. Prim's method grows a single tree from one place instead, and always adds the cheapest edge that leads out of it.
+```python
+roads = {("Depot", "Market"): 2, ("Depot", "Bridge"): 4, ("Market", "Bridge"): 1,
+         ("Bridge", "Hospital"): 5, ("Market", "Hospital"): 8, ("Hospital", "Abbey"): 3, ("Bridge", "Abbey"): 10}
+group = {place: place for road in roads for place in road}
+
+def leader(place):
+    while group[place] != place:
+        place = group[place]
+    return place
+
+total = 0
+for (a, b), km in sorted(roads.items(), key=lambda road: road[1]):
+    if leader(a) != leader(b):
+        group[leader(a)] = leader(b)
+        total += km
+        print(f"{a}-{b} {km}")
+print("Cable:", total, "km")
+```
+```output
+Market-Bridge 1
+Depot-Market 2
+Hospital-Abbey 3
+Bridge-Hospital 5
+Cable: 11 km
+```
+@fig mst | The cheapest net connects everything and contains no circle.
+@key
+A shortest path is about one journey. A spanning tree is about connecting everybody. They use the same map and answer different questions.
+@end
+@case Five kilometres too many
+From the depot to the abbey it is eleven kilometres, so there and back makes twenty-two. On Thursdays Corin's van shows twenty-seven. Maren asks him directly.
+Corin turns red. "There's an old horse behind the hospital," he says. "It used to pull our wagons, before my time. Nobody visits it. I bring it carrots." Maren checks. The way past the field adds exactly five kilometres, and the horse is real. It is called Dijkstra, though nobody remembers why.
+"A difference needs an explanation," she says that evening to Lottie. "It isn't always the explanation that one expects."
+@end
+
+@words
+distance | n. | the length of the space between two places | 距離 | the shortest distance
+declare | v. | to say officially | 宣告 | declare it finished
+relaxation | n. | the step of improving a known distance | 鬆弛（最短路徑的更新步驟） | relaxation of an edge
+negative | adj. | below zero | 負的 | a negative weight
+spanning | adj. | reaching across everything | 生成的、涵蓋全部的 | a spanning tree
+navigation | n. | the finding of the right way | 導航 | a navigation system
+@end
+@quiz
+? Why does Dijkstra's method not allow negative edges?
+- They cannot be stored.
+- They make the graph a tree.
++ A finished place could later get a shorter way.
+- They make the heap too small.
+= 已確定的點可能因負邊又變短，前提就不成立。
+? How many edges does a spanning tree of 10 vertices have?
++ 9
+- 10
+- 11
+- 45
+= 生成樹有 V − 1 條邊。
+? Edges: AB 2, BC 3, AC 4, CD 1. What does the minimum spanning tree cost?
+- 5
+- 10
+- 7
++ 6
+= 取 1、2、3，AC 會成環，總共 6。
+? You want the distances between all pairs of 100 cities. Which method is made for this?
+- Breadth-first search
++ Floyd–Warshall
+- Kruskal
+- Binary search
+= Floyd–Warshall 一次求出所有點對的最短距離。
+@end
+@write Your navigation system offers a shorter route and a faster one. Explain how both can come from the same method.
+The method does not know what the numbers on the roads mean. If I write kilometres on them, it finds the shortest route. If I write minutes, it finds the fastest one, which may use a longer road without traffic lights. I could even write down how ugly each road is. The method stays the same, and only the question changes.
+@end
+
+# When No Good Way Is Known
+> Distinguish P, NP and NP-complete.
+> Explain why trying everything fails.
+> Name honest ways to deal with a hard problem.
+
+## One more parcel
+Finally, Maren wants a round trip. The van should leave the depot, visit every customer once and return, on the shortest possible route. It looks like the problem of the last chapter. It is not. This is the travelling salesman problem, and nobody knows a method that is both always exact and always fast.
+You could try everything. With 5 customers there are 60 different round trips (120 orders, and each can be driven in two directions). With 10 there are almost two million. With 20 there are more than 10¹⁸.
+```python
+from itertools import permutations
+from math import dist
+
+customers = [(1, 6), (3, 1), (5, 5), (6, 2), (8, 6), (9, 1), (4, 8)]
+depot = (0, 0)
+
+def length(route):
+    stops = [depot, *route, depot]
+    return sum(dist(a, b) for a, b in zip(stops, stops[1:]))
+
+best = min(permutations(customers), key=length)
+route, left = [], list(customers)
+while left:                                        # always go to the nearest one
+    here = route[-1] if route else depot
+    nearest = min(left, key=lambda place: dist(here, place))
+    left.remove(nearest)
+    route.append(nearest)
+print(f"All {len(list(permutations(customers))):,} orders tried: {length(best):.1f} km")
+print(f"Always to the nearest:   {length(route):.1f} km")
+```
+```output
+All 5,040 orders tried: 30.6 km
+Always to the nearest:   39.2 km
+```
+@fig tour | Always going to the nearest customer is quick to decide, and often leaves a long way home.
+
+## P and NP
+P is the class of yes-or-no problems that can be solved in polynomial time, such as n or n³. NP is the class of problems for which a "yes" can be checked in polynomial time if somebody gives us the right hint. Is there a tour shorter than 100 kilometres? If you show me one, I can add up its length in a moment. Finding it is another matter.
+NP does not mean "not polynomial". Every problem in P is also in NP. Whether every problem in NP is also in P is the most famous open question of computer science. Most experts believe that the answer is no, but nobody has proved it.
+
+## The hardest ones hang together
+In 1971 Stephen Cook showed that there is a problem in NP to which every other problem in NP can be translated in polynomial time [8]. A year later Richard Karp added twenty-one well-known problems with the same quality [9]. They are called NP-complete. If someone ever finds a fast exact method for one of them, all the others fall as well.
+To show that a new problem X is NP-complete, you need two steps. Show that a solution of X can be checked quickly. Then take a problem that is known to be NP-complete and translate it into X. The direction matters, and it is often confused. We translate the known hard problem into the new one, and so we learn that the new one is at least as hard.
+@table Four words that are easily mixed up
+Class | Meaning
+P | Can be solved in polynomial time
+NP | A "yes" can be checked in polynomial time
+NP-hard | At least as hard as everything in NP
+NP-complete | NP-hard, and itself in NP
+@end
+
+## Living with hard problems
+"NP-complete" is not the end of the work. It tells you which promise to give up. If the input is small, try everything, but cleverly: backtracking leaves a path as soon as it cannot succeed, and branch and bound leaves it as soon as it cannot beat the best result so far. If a good answer is enough, use an approximation with a guarantee, or a heuristic without one. And look again at your own problem. It may have a special quality that makes it easy.
+Searching in a text shows how much a special quality can help. The method that Robert Boyer and J Moore published in 1977 begins to compare at the end of the word [10]. If the letter that it meets does not occur in the word at all, the method jumps forward by the whole length of the word. It often finds a word without looking at every letter of the text.
+@key
+Some problems have no known fast and exact method. Say so, and choose openly what you will give up.
+@end
+@case The last line
+Maren puts her pages in order and takes them to Mrs Swift, who is the "Daughter" in the company's name and is now eighty-one. There is no single proof on them. There is a place, found by weighing. There is a time, found by sorting. There are two lines that were left out four times, a task that takes twenty minutes, and a man who learned it.
+Mrs Swift reads slowly. Then she calls her grandson. Adrian does not deny it for long. The office was in debt, he says, and a dealer had asked for maps. He had never taken more than two sheets at once. "Because you thought that nobody weighs a book," says his grandmother.
+The police find six of the eight sheets at the dealer's. Mr Pell puts them back, and it takes him rather longer than twenty minutes. On the following Thursday Maren drives to the abbey herself. It is not the shortest route. She has a bag of carrots on the seat beside her.
+@end
+
+@words
+exact | adj. | completely correct | 精確的 | an exact solution
+hint | n. | a small piece of help | 提示 | give a hint
+polynomial | adj. | growing like a fixed power of n | 多項式的 | polynomial time
+heuristic | n. | a practical method without a guarantee | 啟發式方法 | a simple heuristic
+approximation | n. | an answer that is close to the right one | 近似 | a good approximation
+guarantee | n. | a firm promise | 保證 | without a guarantee
+@end
+@quiz
+? What does it mean that a problem is in NP?
+- It cannot be solved.
+- It needs exponential time.
++ A "yes" answer can be checked in polynomial time.
+- It has no polynomial method.
+= NP 是「能快速驗證」，不是「非多項式」。
+? You want to show that X is NP-hard. What do you do?
+- Translate X into a known easy problem
+- Translate X into a known hard problem
+- Test X with many inputs
++ Translate a known NP-hard problem into X
+= 方向是「已知難題 → X」，表示 X 至少一樣難。
+? Somebody finds a polynomial method for one NP-complete problem. What follows?
++ P = NP
+- P ≠ NP
+- Only that problem becomes easy.
+- Nothing at all
+= 所有 NP 問題都能化約成它，因此全部可解。
+? What does backtracking do?
+- It sorts the results.
++ It leaves a path as soon as it cannot lead to a solution.
+- It always takes the nearest point.
+- It stores every answer in a table.
+= 回溯法一發現走不通就退回，不必試完全部。
+@end
+@write A customer demands "the perfect route, for five hundred stops, in one second". Write a friendly and honest answer.
+I can't promise you the perfect route, and nobody else can either, because no fast method is known that is always perfect for this problem. What I can offer is a route that is found within a second and is usually only a little longer than the best one. If you give me the whole night, I can probably improve it further. Would two per cent more fuel be acceptable to you?
+@end
+
+@refs
+[1] Erickson, J. (2019). Algorithms. | https://jeffe.cs.illinois.edu/teaching/algorithms/
+[2] Hoare, C. A. R. (1962). Quicksort. The Computer Journal, 5(1), 10–16. | https://doi.org/10.1093/comjnl/5.1.10
+[3] Huffman, D. A. (1952). A method for the construction of minimum-redundancy codes. Proceedings of the IRE, 40(9), 1098–1101. | https://doi.org/10.1109/JRPROC.1952.273898
+[4] Kahn, A. B. (1962). Topological sorting of large networks. Communications of the ACM, 5(11), 558–562. | https://doi.org/10.1145/368996.369025
+[5] Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. Numerische Mathematik, 1, 269–271. | https://doi.org/10.1007/BF01386390
+[6] Bellman, R. (1958). On a routing problem. Quarterly of Applied Mathematics, 16(1), 87–90. | https://doi.org/10.1090/qam/102435
+[7] Kruskal, J. B. (1956). On the shortest spanning subtree of a graph and the traveling salesman problem. Proceedings of the American Mathematical Society, 7(1), 48–50. | https://doi.org/10.1090/S0002-9939-1956-0078686-7
+[8] Cook, S. A. (1971). The complexity of theorem-proving procedures. Proceedings of the Third Annual ACM Symposium on Theory of Computing, 151–158. | https://doi.org/10.1145/800157.805047
+[9] Karp, R. M. (1972). Reducibility among combinatorial problems. In Complexity of Computer Computations (pp. 85–103). Plenum Press. | https://doi.org/10.1007/978-1-4684-2001-2_9
+[10] Boyer, R. S., & Moore, J S. (1977). A fast string searching algorithm. Communications of the ACM, 20(10), 762–772. | https://doi.org/10.1145/359842.359859
+@end

@@ -12,7 +12,7 @@ try{
  // 3F of the library leads to the books.
  await page.goto(base+'#/reading',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
  const lift=page.locator('[data-astral-floor="1"]');await page.locator('[data-academic-books]').waitFor({state:'attached'});if(await lift.getAttribute('aria-pressed')!=='true')await lift.click();
- await page.locator('[data-academic-books] [data-press-volume]').nth(12).waitFor();assert.equal(await page.locator('[data-academic-books] [data-press-volume]').count(),13);await fits('3F shelf');
+ await page.locator('[data-academic-books] [data-press-volume]').nth(14).waitFor();assert.equal(await page.locator('[data-academic-books] [data-press-volume]').count(),15);await fits('3F shelf');
  await page.locator('[data-astral-floor-panel="1"] [data-entry="university"]').click();
  await page.locator('#universityRoot [data-press-volume]').nth(2).waitFor();await fits('catalogue');
  await page.locator('[data-press-volume="how-memory-works"]').click();
@@ -46,7 +46,7 @@ try{
  await page.goBack();await page.waitForFunction(()=>document.querySelector('.up-chapter header small')?.textContent.includes('Chapter 1'));
  // Every chapter renders inside a narrow phone.
  await page.setViewportSize({width:320,height:640});
- for(const slug of ['how-memory-works','information-systems-in-practice','designing-research','reading-the-scene','the-unreliable-witness','secrets-in-plain-sight','inside-computer-networks','understanding-operating-systems','the-art-of-data-structures','following-the-money','why-we-buy','the-clockmakers-computer','the-night-train-database'])for(let n=1;n<=8;n++){
+ for(const slug of ['how-memory-works','information-systems-in-practice','designing-research','reading-the-scene','the-unreliable-witness','secrets-in-plain-sight','inside-computer-networks','understanding-operating-systems','the-art-of-data-structures','following-the-money','why-we-buy','the-clockmakers-computer','the-night-train-database','the-shortest-way-home','what-the-numbers-admit'])for(let n=1;n<=8;n++){
   await page.evaluate(h=>{location.hash=h;},'#/university/'+slug+'/'+n);
   await page.waitForFunction(([s,n])=>location.hash.endsWith(s+'/'+n)&&document.querySelector('.up-chapter header small')?.textContent.endsWith('Chapter '+n)&&document.querySelectorAll('.up-question').length>3,[slug,n]);
   await fits(slug+' '+n);

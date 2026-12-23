@@ -17,7 +17,7 @@
 | 每日學習與考試中心 | 每日詞卡、弱點與錯題、TOEIC 計時練習、IELTS、TOEFL、教材綜合測驗；個人目標 TOEIC 870／IELTS 6.5；近七日專項題實際作答、首次／最近正確率與弱點統計。 |
 | Cinema & Press Lab | 原創劇集、外刊精讀、字詞查詢、搭配、文法、同義改寫、逐句閱讀與自編測驗；有來源的外刊附原文連結。 |
 | 星際圖書館 | 樓層、閱讀長廊、私人書庫、六種座位場景、日夜天氣、勿擾模式、多人陪讀與共同討論。 |
-| ECU 自編教材 | ECU University Press：十三本原創全英文教材（心理學、資訊管理、研究方法、鑑識科學、犯罪心理、密碼學、計算機網路、作業系統、資料結構、會計與舞弊偵查、行銷與行為經濟、計算機概論、資料庫），含圖解、案例、程式碼、詞彙、練習與參考文獻。 |
+| ECU 自編教材 | ECU University Press：十五本原創全英文教材（心理學、資訊管理、研究方法、鑑識科學、犯罪心理、密碼學、計算機網路、作業系統、資料結構、會計與舞弊偵查、行銷與行為經濟、計算機概論、資料庫、演算法、統計學），含圖解、案例、程式碼、詞彙、練習與參考文獻。 |
 | 推理懸疑小說 | 圖書館 2F、我的書架與偵探事務所：原創推理 *The Seventh Cup*，加上十本公版經典全文（福爾摩斯、愛倫坡、布朗神父、《月光石》等），站內閱讀、點字查詞。經典取自 [Standard Ebooks](https://standardebooks.org/)（編輯部分為 CC0），逐本標示來源；封面為公版畫作，原創封面以 Figma AI 繪製。 |
 | 小說與 Threads Library | 共用私人書架，支援 EPUB／PDF／TXT 等文件匯入（可擷取文字的文件）、閱讀進度、字典、筆記、收藏與原文閱讀。 |
 | Research Lab | 論文閱讀、引用整理、參考資料、研究筆記、Paper Dungeon 與知識圖譜；另有獨立學術英文工作室（18 題客觀題、五種角色答辯情境），不需匯入論文。 |
@@ -319,6 +319,14 @@ python -m http.server 8765
 - 平板：地圖和小島可以放大縮小，文字有三種大小，有省電模式；重新整理會回到原本的房間、同行的朋友和電影進度（上課答題與打工做到一半不會保留）。
 - 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
+
+## ECU University Press · 第六批：演算法與統計（2026-12-24）
+
+- 新增兩本全英文教材，考試線八科從此各有英文教材：*The Shortest Way Home*（B2 演算法，21 頁：複雜度、分治、排序、貪婪、動態規劃、圖論、最短路徑、NP）與 *What the Numbers Admit*（B2 統計學，20 頁：敘述統計、貝氏、機率分配、抽樣、信賴區間、檢定、卡方與變異數分析、迴歸）。各用一個虛構案件貫穿。
+- 新增 17 張圖解；書中 Python 的輸出由 `scripts/press-books-test.mjs` 實際執行比對。
+- 修正：書架還沒讀完時就按「開始閱讀」，現在會等書架讀完再打開，不會沒反應（第五批一併修正）。
+- 內容由 AI 協助編寫，尚未經學科專家審訂。書目以網頁搜尋核對。
+- 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
 
 ## ECU University Press · 第五批：資管所考試線（2026-12-23）
 

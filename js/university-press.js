@@ -1,8 +1,8 @@
 // ECU University Press: catalogue, contents and chapter pages for the original textbooks in books/press/.
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages} from './press-format.js?v=20261223-press1';
-import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261223-exam1';
-import {figureSvg} from './press-figures.js?v=20261223-press6';
+import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-exam2';
+import {figureSvg} from './press-figures.js?v=20261224-press7';
 export const VOLUMES=[
  {slug:'how-memory-works',level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -16,13 +16,15 @@ export const VOLUMES=[
  {slug:'following-the-money',level:'B2',subject:'會計與舞弊偵查',colour:'#3d5a2a',title:'Following the Money',subtitle:'Accounting for Detectives',zh:'帳面賺八萬卻發不出薪水，跟著鑑識會計師數箱子'},
  {slug:'why-we-buy',level:'B1',subject:'行銷與行為經濟',colour:'#a03c5a',title:'Why We Buy',subtitle:'Marketing and the Mind of the Customer',zh:'茶葉網店訂閱暴增七倍，老顧客卻都跑了'},
  {slug:'the-clockmakers-computer',level:'B1',subject:'計算機概論',colour:'#4a5a23',title:'The Clockmaker’s Computer',subtitle:'How Computers Work, from Switches to Learning Machines',zh:'鐘錶匠留下八個上鎖的抽屜，從二進位一路解到機器學習'},
- {slug:'the-night-train-database',level:'B2',subject:'資料庫',colour:'#27476e',title:'The Night Train Database',subtitle:'How to Store the Truth Once',zh:'同一個臥鋪賣給兩個人，廚房卻多送了十一份早餐'}
+ {slug:'the-night-train-database',level:'B2',subject:'資料庫',colour:'#27476e',title:'The Night Train Database',subtitle:'How to Store the Truth Once',zh:'同一個臥鋪賣給兩個人，廚房卻多送了十一份早餐'},
+ {slug:'the-shortest-way-home',level:'B2',subject:'演算法',colour:'#8b3f1d',title:'The Shortest Way Home',subtitle:'Algorithms for People Who Want to Know Why',zh:'古書每週送修都輕了十一公克，用二分搜尋一路追到圖論'},
+ {slug:'what-the-numbers-admit',level:'B2',subject:'統計學',colour:'#5c2f6b',title:'What the Numbers Admit',subtitle:'Statistics for People Who Have to Decide',zh:'小鎮摸彩老是大號碼中獎，是運氣還是有人早就知道'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();
 async function load(slug){
  if(!books.has(slug)){
-  const pending=fetch('./books/press/'+slug+'.txt?v=20261223-press6').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
+  const pending=fetch('./books/press/'+slug+'.txt?v=20261224-press7').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
   books.set(slug,pending);pending.then(b=>books.set(slug,b),()=>books.delete(slug));
  }
  return books.get(slug);
