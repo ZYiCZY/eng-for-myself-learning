@@ -1,6 +1,6 @@
 // Open textbooks (3F and the shelf) and licensed full-text articles plus varied headlines (1F).
-import {safeSource} from './library-pack.js?v=20261222-open1';
-import {chips,newsRow,mix,loadNews,loadArticles,articleRow} from './knowledge-ui.js?v=20261223-f1';
+import {safeSource} from './library-pack.js?v=20261223-mystery1';
+import {chips,newsRow,mix,loadNews,loadArticles,articleRow} from './knowledge-ui.js?v=20261223-mystery1';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 const link=(url,label)=>{const a=el('a',label);a.href=safeSource(url);a.target='_blank';a.rel='noopener noreferrer';return a;};
 const get=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();};
