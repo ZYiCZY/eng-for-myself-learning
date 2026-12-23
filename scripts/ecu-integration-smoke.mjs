@@ -295,6 +295,10 @@ try{
  await page.locator('.pf-tools [data-act="toggleSummary"]').click();await page.locator('.pf-head .callout').waitFor();assert(await page.locator('.pf-tools [data-reader-panel]').evaluate(n=>n.open),'Tools stay open');
  assert(await page.locator('.press-feature a[href^="https://"]').count()||await page.locator('.press-feature').filter({hasText:'自編仿外刊'}).count(),'Source or self-written label is shown');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Magazine feature fits');
+ // A feature file that fails to download once is fetched again; the library shelf still appears.
+ const flaky=await browser.newPage(device);let dropped=0;
+ await flaky.route(/\/js\/mystery-shelf\.js/,r=>dropped++?r.continue():r.abort());
+ await flaky.goto(base+'#/reading');await flaky.locator('.mystery-book').first().waitFor({state:'attached'});assert.equal(dropped,2,'The dropped feature file was fetched again');await flaky.close();
  assert.equal(errors.length,0,errors.join('; '));
  console.log(JSON.stringify({target,base,tests:['daily evidence','P5/P7 entry','floor art decoded','floor restored','case unlock','future clues hidden','case saved and restored','vocabulary and grammar answer lock, saved review and mobile overflow'],errors},null,2));
 }catch(e){

@@ -369,23 +369,25 @@ function hydratePhonePhotos(){
 // Route-scoped feature modules. Retain successful module promises; a stale render
 // must never mount into a later page or duplicate an interactive panel.
 const deferredModules=new Map();
-const deferredLoaders={
- knowledge:()=>import('./knowledge.js?v=20261223-news1'),
- floors:()=>import('./astral-floors.js?v=20261223-press2'),
- university:()=>import('./university-press.js?v=20261223-press2'),
- openLibrary:()=>import('./open-library.js?v=20261223-mystery1'),
- mysteryShelf:()=>import('./mystery-shelf.js?v=20261223-mystery1'),
- libraryFloors:()=>import('./library-floors.js?v=20261223-b1'),
- art:()=>import('./astral-art.js?v=20261217-astral5'),
- mystery:()=>import('./mystery-hub.js?v=20261217-mystery1'),
- cases:()=>import('./original-cases.js?v=20261218-rc5.5c'),
- cloud:()=>import('./cloud-backup.js?v=20261217-safe2'),
- vault:()=>import('./astral-vault.js?v=20261217-astral7'),
- listeningPack:()=>import('./listening-pack.js?v=20261217-rc5.4b')
+const deferredFiles={
+ knowledge:'./knowledge.js?v=20261223-news1',
+ floors:'./astral-floors.js?v=20261223-press2',
+ university:'./university-press.js?v=20261223-press2',
+ openLibrary:'./open-library.js?v=20261223-mystery1',
+ mysteryShelf:'./mystery-shelf.js?v=20261223-mystery1',
+ libraryFloors:'./library-floors.js?v=20261223-b1',
+ art:'./astral-art.js?v=20261217-astral5',
+ mystery:'./mystery-hub.js?v=20261217-mystery1',
+ cases:'./original-cases.js?v=20261218-rc5.5c',
+ cloud:'./cloud-backup.js?v=20261217-safe2',
+ vault:'./astral-vault.js?v=20261217-astral7',
+ listeningPack:'./listening-pack.js?v=20261217-rc5.4b'
 };
+// One dropped download should not leave a feature missing. Some browsers remember a failed module address, so the second try uses a new one.
+const loadModule=file=>import(file).catch(err=>{console.warn('Module retry: '+file,err);return new Promise(r=>setTimeout(r,400)).then(()=>import(file+'&retry=1'));});
 function deferredModule(key){
  if(!deferredModules.has(key)){
-  const pending=deferredLoaders[key]().catch(err=>{deferredModules.delete(key);throw err;});
+  const pending=loadModule(deferredFiles[key]).catch(err=>{deferredModules.delete(key);throw err;});
   deferredModules.set(key,pending);
  }
  return deferredModules.get(key);
