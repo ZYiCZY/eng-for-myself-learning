@@ -5,6 +5,12 @@ on:
       repeat:
         description: How many times to walk each part (to catch a crash that only happens sometimes)
         default: '1'
+      parts:
+        description: Which parts to walk, as a JSON list
+        default: '["life,trip","out,house","night,land","days","away","wide"]'
+      playwright:
+        description: Which Playwright (and so which WebKit) to walk with
+        default: '1.51.1'
   pull_request:
     paths:
       - 'town/**'
@@ -25,18 +31,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
-        part: ['life,trip', 'out,house', 'night,land', 'days', 'away', 'wide']
+        engine: ${{ fromJSON((inputs.repeat || '1') != '1' && '["webkit"]' || '["chromium","webkit"]') }}
+        part: ${{ fromJSON(inputs.parts || '["life,trip", "out,house", "night,land", "days", "away", "wide"]') }}
     env:
       ECU_ENGINE: ${{ matrix.engine }}
       TOWN_PART: ${{ matrix.part }}
+      TOWN_TRACE: ${{ (inputs.repeat || '1') != '1' && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node scripts/town-data-test.mjs
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npm install --no-save --no-package-lock playwright@${{ inputs.playwright || '1.51.1' }}
       - name: Install the browser (a stalled download is started again)
         run: for n in 1 2 3; do timeout 150 npx playwright install --with-deps ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
       - name: Walk through the island
@@ -46,17 +53,19 @@ jobs:
           mkdir -p town-diagnostics
           if [ "${{ inputs.repeat || 1 }}" != 1 ]; then # hunting a crash: keep the browser's memory use and a stack trace
             sudo apt-get install -y -qq gdb >/dev/null 2>&1
+            # what each thread of a page process is waiting for, every second
+            (while sleep 1; do date +%T; for p in $(pgrep -f 'WPEWebProcess' || true); do echo "$p $(sudo cat /proc/$p/wchan 2>/dev/null) $(sudo head -n 6 /proc/$p/stack 2>/dev/null | cut -d' ' -f2 | paste -sd' ')"; done; done) >/tmp/waits.log 2>&1 &
             (while sleep 1; do date +%T; ps -eo pid,rss,pcpu,stat,comm | grep -iE 'web(kit)?.*process' || true; done) >/tmp/memory.log 2>&1 &
             # WebKit writes no core files, so a debugger sits beside every page process and speaks up only when one dies
             (declare -A seen; while sleep .3; do for p in $(pgrep -f 'WPEWebProcess' || true); do [ -n "${seen[$p]}" ] && continue; seen[$p]=1
-              sudo gdb -batch -p "$p" -ex 'handle all nostop noprint pass' -ex 'handle SIGILL SIGABRT stop print' -ex continue -ex 'bt 45' -ex 'thread apply all bt 14' >"/tmp/gdb.$p.log" 2>&1 & done; done) >/dev/null 2>&1 &
+              sudo gdb -batch -p "$p" -ex 'handle all nostop noprint pass' -ex 'handle SIGILL SIGABRT stop print' -ex continue -ex 'p $_siginfo' -ex 'info registers' -ex 'x/14i $pc-30' -ex 'bt 60' >"/tmp/gdb.$p.log" 2>&1 & done; done) >/dev/null 2>&1 &
           fi
           bad=0
           for n in $(seq 1 ${{ inputs.repeat || 1 }}); do
             echo "== walk $n"
             DEBUG=pw:browser TOWN_SHOTS=town-diagnostics node scripts/town-smoke.mjs 2>/tmp/browser.log || { bad=1; echo "-- what the browser said"; tail -n 60 /tmp/browser.log | cut -c1-400
-              echo "-- memory"; tail -n 60 /tmp/memory.log 2>/dev/null || true; sudo dmesg | tail -n 5
-              sleep 5; for c in $(grep -lE 'received signal SIG(ILL|ABRT)' /tmp/gdb.*.log); do echo "-- $c"; grep -vE '^.New|warning|^$' "$c" | tail -n 260 | cut -c1-260; done; }
+              echo "-- memory"; tail -n 60 /tmp/memory.log 2>/dev/null || true; sudo dmesg | tail -n 5; echo "-- waits"; tail -n 70 /tmp/waits.log 2>/dev/null || true
+              sleep 5; for c in $(grep -lE 'received signal SIG(ILL|ABRT)' /tmp/gdb.*.log); do echo "-- $c"; grep -vE '^.New|warning|^$' "$c" | tail -n 160 | cut -c1-260; done; }
           done
           exit $bad
       - uses: actions/upload-artifact@v4
