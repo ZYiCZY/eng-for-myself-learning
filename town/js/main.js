@@ -294,8 +294,9 @@ function around(){const out=[];if(busy())return out;if(edit)return editing();con
  if(room?.id==='records'&&(music.playing()||R.playing()))add(150,'Stop the music','停止播放',()=>{music.stop();R.pause();hud();});
  if(room?.house)return [...inReach(out,3),{en:'Decorate',zh:'佈置家裡',k:'decorate',fn:()=>{stop();edit={sel:null,x:me.x};hud();toast('Drag things to move them.','用手指拖曳家具就能搬。');}}];
  return inReach(out,4);}
-// The nearest few. In a crowd, eating what she is holding keeps the last place, or she could be stuck with it.
-function inReach(all,n){all.sort((a,b)=>a.d-b.d);const e=all.find(o=>o.k==='Eat it now'),top=all.slice(0,n);if(e&&!top.includes(e))top[n-1]=e;return top;}
+// The nearest few. In a crowd, eating what she holds and stopping the music keep their places, or she could be stuck with them.
+const KEEP=['Eat it now','Stop the music'];
+function inReach(all,n){all.sort((a,b)=>a.d-b.d);const must=all.filter(o=>KEEP.includes(o.k)),near=all.filter(o=>!must.includes(o)).slice(0,n-must.length);return [...near,...must].sort((a,b)=>a.d-b.d);}
 /* The list waits while a finger is on it: a button that is rebuilt mid-tap never gets its click. */
 let nearKey='',pressing=false;$('#acts').addEventListener('pointerdown',()=>{pressing=true;});for(const e of ['pointerup','pointercancel','blur'])addEventListener(e,()=>setTimeout(()=>{pressing=false;}));
 function actions(){near=around();const k=near.map(n=>n.k+n.en).join('|')+S.zh;if(k===nearKey||pressing)return;nearKey=k;const e=$('#acts');e.innerHTML='';for(const n of near)e.append(button(n.en,n.zh,()=>{n.fn();nearKey='~';},'act'));}
