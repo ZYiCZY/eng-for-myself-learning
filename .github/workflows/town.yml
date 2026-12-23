@@ -23,6 +23,13 @@ on:
       - 'js/pocket-media.js'
       - 'js/media-links.js'
       - 'js/ecu-originals.js'
+      - 'js/ecu-radio*.js'
+      - 'js/air-player.js'
+      - 'js/mini-player.js'
+      - 'js/media-words.js'
+      - 'ecu-radio.css'
+      - 'assets/radio/**'
+      - 'scripts/ecu-radio-test.mjs'
       - 'js/music-tracks.js'
       - 'js/island.js'
       - 'scripts/shared-purse-test.mjs'
@@ -41,6 +48,13 @@ on:
       - 'js/pocket-media.js'
       - 'js/media-links.js'
       - 'js/ecu-originals.js'
+      - 'js/ecu-radio*.js'
+      - 'js/air-player.js'
+      - 'js/mini-player.js'
+      - 'js/media-words.js'
+      - 'ecu-radio.css'
+      - 'assets/radio/**'
+      - 'scripts/ecu-radio-test.mjs'
       - 'js/music-tracks.js'
       - 'js/island.js'
       - 'scripts/shared-purse-test.mjs'
@@ -70,7 +84,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/town-data-test.mjs && node scripts/shared-purse-test.mjs && node scripts/town-english-test.mjs && node scripts/town-calendar-test.mjs && node scripts/town-bank-test.mjs && node scripts/ecu-originals-test.mjs
+      - run: node scripts/town-data-test.mjs && node scripts/shared-purse-test.mjs && node scripts/town-english-test.mjs && node scripts/town-calendar-test.mjs && node scripts/town-bank-test.mjs && node scripts/ecu-originals-test.mjs && node scripts/ecu-radio-test.mjs
       - run: npm install --no-save --no-package-lock playwright@${{ inputs.playwright || '1.66.1' }}
       - uses: actions/cache@v4
         with:

@@ -1,7 +1,8 @@
 // The home page is the walking island (town/). It lives in one frame that stays loaded, asleep, while other pages are open.
 import {dailyWordStatus} from './journey.js?v=20261217-rc5.4';
 import {kept} from '../town/js/shared.js?v=20261224-town12';
-import {takeTown} from './town-review.js?v=20261224-air1';
+import {takeTown} from './town-review.js?v=20261224-ebc1';
+import {WORDS_KEY} from './media-words.js';
 import * as player from './music-player.js?v=20261217-voice2';
 window.ecuMusic=player; // the island's record shop plays through the same player
 const host=()=>document.getElementById('townHost');
@@ -30,6 +31,7 @@ document.addEventListener('click',e=>{if(e.target.closest?.('[data-town-menu]'))
 // The island saves in its own frame; the strip above it follows what was kept and whether study is wanted at all.
 let last='';
 addEventListener('storage',e=>{
+ if(e.key===WORDS_KEY){if(study)takeTown(study);return;}
  if(e.key!=='ecu_town_v1'||!study||!document.body.classList.contains('town-home'))return;
  const k=kept(),now=[k.words.length,k.slips.length,k.life].join();if(now===last)return;last=now;takeTown(study);
  const strip=document.querySelector('.town-strip');if(strip)strip.outerHTML=renderTownHome(study);

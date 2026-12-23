@@ -238,7 +238,7 @@ function deck(b){b.textContent='';const top=el('div','now'),name=el('b'),by=el('
  b.append(top,tabs,q,list,button('Radio & TV','電臺、Podcast、歌曲試聽、YouTube',()=>G.air(),'main'));if(SITE){const a=document.createElement('a');a.className='main link';a.href='../#/home/phone';a.target='_top';a.append(el('b','','More on the phone'),el('span','','匯入自己的音樂，或用 Apple Music 官方播放器'));a.onclick=()=>sheet.close();b.append(a);}
  fillList();const own=()=>R.tracks().filter(t=>t.file).length,had=own();setTimeout(()=>{if(b.isConnected&&!$('#sheet').hidden&&b.className.includes('deck')&&own()!==had)fillList();},900);} // her own files take a moment to come out of storage
 /* Radio, podcasts, song previews and the telly; and saying things aloud. */
-const air=makeAirwaves({el,button,sheet,toast,hush:()=>{music.stop();R.pause();hud();},external:()=>R.external()||localStorage.getItem('ecu-external-music-v1')==='1'});
+const air=makeAirwaves({el,button,sheet,toast,hush:()=>{music.stop();R.pause();hud();},external:()=>R.external()||localStorage.getItem('ecu-external-music-v1')==='1',hour:()=>Math.floor(now()%1440/60)});
 G.air=tab=>air.open(tab);
 const hushAll=()=>{music.stop();R.pause();air.stop();};
 const booth=makeSpeaking({el,button,sheet,level,levelRow,S:()=>S,save,claim,quiet:hushAll,portrait:(n,w)=>{const c=document.createElement('canvas');c.width=w*2;c.height=Math.round(w*2.4);c.style.width=w+'px';face(c,n);return c;},cheer:n=>{feel('happy');need('fun',3);if(n&&HOMES[n])need('social',2);}});

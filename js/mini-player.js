@@ -1,6 +1,7 @@
 // Music and radio on every page. The ♫ button sits in the top bar (and the side menu on a wide screen) and turns while something plays; it opens a small panel that does not cover the whole page.
 import {musicState,trackListHTML,paint} from './music-player.js?v=20261217-voice2';
 import {makeAir,https} from './air-player.js';
+import {mountStations} from './ecu-radio-view.js';
 export const air=window.ecuAir=makeAir();
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;return n;};
 const btn=(text,fn,cls='btn sm')=>{const b=el('button',cls,text);b.type='button';b.onclick=fn;return b;};
@@ -21,7 +22,7 @@ function open(from){close();opener=from;from.setAttribute('aria-expanded','true'
  const x=btn('✕',close,'btn sm mini-close');x.setAttribute('aria-label','關閉音樂面板');top.append(art,text,x);
  const marks=()=>page.querySelectorAll('[data-url]').forEach(b=>{const on=onAir&&air.state().now?.url===b.dataset.url;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
  const PAGES={songs(){page.innerHTML=trackListHTML();},
-  radio(){page.textContent='';const l=stations();for(const s of l){const b=btn(s.name||'Radio',()=>{if(air.state().now?.url===https(s.url)&&air.state().playing)air.pause();else air.play(s.url,s.name||'Radio','radio');},'btn mini-station');b.dataset.url=https(s.url);page.append(b);}
+  radio(){page.textContent='';const own=el('div','er');page.append(own);mountStations(own,{player:air});page.append(el('strong','','世界電臺'));const l=stations();for(const s of l){const b=btn(s.name||'Radio',()=>{if(air.state().now?.url===https(s.url)&&air.state().playing)air.pause();else air.play(s.url,s.name||'Radio','radio');},'btn mini-station');b.dataset.url=https(s.url);page.append(b);}
    page.append(el('p','small muted',l.length?'這是妳收藏的電臺。聽單字發音或影片時，電臺會先暫停，再按一次就能繼續。':'還沒有收藏的電臺。到英語島的「Radio & TV」找到喜歡的，按 ♡ 就會出現在這裡。'),btn('到英語島找電臺和 Podcast →',islandRadio));}};
  const show=k=>{for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.k===k);PAGES[k]();paint();update();};
  for(const [k,t] of [['songs','♫ 歌曲'],['radio','📻 電臺']]){const b=btn(t,()=>show(k));b.dataset.k=k;tabs.append(b);}

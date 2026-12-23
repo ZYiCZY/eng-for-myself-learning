@@ -1,0 +1,19 @@
+/* ECU's own stations and television. The colours come from the page it is on: the island and the study site name them differently. */
+.er{--er-line:var(--line,#0003);--er-on:var(--green,var(--brand,#2f6b4f));--er-soft:var(--accent-soft,#e6efdc);display:grid;gap:10px;min-width:0}
+.er [hidden]{display:none!important}.er p{margin:0}
+.er button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}.er button *{pointer-events:none}
+.er .er-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.er .er-card{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;width:100%;min-height:88px;padding:8px;text-align:left;background:var(--surface,#fffdf6);border:1.5px solid var(--er-line);border-radius:14px}
+.er .er-card.wide{grid-template-columns:112px 1fr}.er .er-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}.er .er-card.wide img{aspect-ratio:16/9}
+.er .er-name{display:grid;gap:2px;min-width:0;opacity:1;font-size:inherit;overflow-wrap:anywhere}.er .er-name b{font-size:16px;line-height:1.2}.er .er-name span,.er .er-name small{display:block;font-size:13px;line-height:1.35;opacity:1}
+.er .er-tag{justify-self:start;font-style:normal;font-size:12px;line-height:1.3;padding:2px 8px;border-radius:8px;background:var(--er-soft);color:var(--ink)}
+.er .er-card.on,.er .er-step.on{outline:3px solid var(--er-on);outline-offset:-2px;background:var(--er-soft)}
+.er .er-head{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}.er .er-head img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.er .er-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}.er .er-step{display:grid;width:100%;min-height:48px;padding:6px 12px;text-align:left;background:var(--surface,#fffdf6);border:1.5px solid var(--er-line);border-radius:12px}.er .er-step small{font-size:13px}
+.er .er-lines{display:grid;gap:2px}.er .er-line{padding:8px 10px;min-height:44px;text-align:left;background:none;border:0;border-left:4px solid transparent;border-radius:6px;font-size:17px;line-height:1.45;width:100%}.er .er-line.on{border-left-color:var(--er-on);background:var(--er-soft)}
+.er .er-talk,.er .er-words{display:grid;gap:8px;justify-items:start}.er .er-words>*{max-width:100%}
+.er .er-small{min-height:44px;width:auto;padding:6px 14px;background:var(--surface,#fffdf6);border:1.5px solid var(--er-line);border-radius:12px;font-size:14px}.er .er-small:disabled{opacity:.65;cursor:default}.er .er-back{justify-self:start}
+.er .er-vocab{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%}.er .er-vocab li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--er-line);padding-bottom:6px}.er .er-vocab span{font-size:15px;flex:1 1 150px}
+.er .er-ask{display:grid;gap:6px;justify-items:start}.er .er-from{font-size:13px;line-height:1.5;overflow-wrap:anywhere}.er .er-from a{color:inherit;display:inline-block;padding:4px 0}
+.er .er-show{display:grid;gap:8px}.er video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}.er .er-now{min-height:3em;font-size:17px;line-height:1.45}.er .er-note:empty{display:none}.er summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.er .er-levels{display:flex;flex-wrap:wrap;gap:6px}.er .er-levels [aria-pressed=true]{outline:3px solid var(--er-on);outline-offset:-2px;background:var(--er-soft)}
