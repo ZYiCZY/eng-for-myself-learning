@@ -2,7 +2,7 @@ import {sceneImageURL} from './scene-image-url.js?v=1';
 import {zones,localTime} from './island-time.js';
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
 import {miniature} from './island-miniatures.js?v=20261215-audio1';
-import {renderMapHome} from './island-map-home.js?v=20261223-town1';
+import {renderMapHome} from './island-map-home.js?v=20261223-home1';
 import {academyStatus} from './academy.js?v=20261215-audio1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {portraitArt as portrait} from './portrait-art.js?v=20261217-thumb1';
@@ -1272,7 +1272,7 @@ export function renderIsland(store,ui={},log=studioLog()){
   return renderMapHome(store,s,{offer:guestOffer(s),episode,episodeDone:!!epState.done,episodeStep:(epState.picks||[]).length,episodeTotal:(episode.steps||[]).length,unread,people})+renderLifeOffer(s,true);
  }
  const head='<section class="island-header card"><div class="island-profile">'+portrait('Chloe', s.outfit)+'<div><div class="eyebrow">ENGLISH ISLAND · DAILY LIFE</div><h1>Welcome home, Chloe.</h1><p>Day '+s.day+' · '+clockText(s.minute)+' · '+['早晨','下午','晚上'][s.slot]+' · £'+s.cash+'</p><div class="row" style="gap:10px;align-items:center"><span class="small muted">穿搭：'+e({casual:'日常便服',school:'學院制服',camp:'混血營服裝',evening:'晚間禮服',coat:'羊毛外套'}[s.outfit])+'</span><label class="small muted" style="gap:6px">心情 <select class="field" id="islandMood" style="padding:4px 8px;font-size:13px">'+['curious','relaxed','tired','excited'].map(x=>'<option '+(s.mood===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div></div></div>'
-  +'<div class="island-nav">'+b('data-island-mode="map"','🗺 返回島嶼地圖',mode==='map'?'primary':'')+b('data-island-mode="phone"','📱 手機'+(unread?' ('+unread+')':''),mode==='phone'?'primary':'')+b('data-island-mode="diary"','日記',mode==='diary'?'primary':'')+b('data-island-mode="calendar"','行事曆',mode==='calendar'?'primary':'')+b('data-island-mode="homes"','拜訪朋友',mode==='homes'?'primary':'')+b('data-island-mode="career"','職業與薪資',mode==='career'?'primary':'')+b('data-daily-deck','今日詞卡'+(due?' ('+due+'待複習)':''))+b('data-entry="game"','冒險世界')+'</div>'
+  +'<div class="island-nav">'+b('data-island-mode="town"','🏝 回到小島')+b('data-island-mode="map"','🗺 原本的地圖',mode==='map'?'primary':'')+b('data-island-mode="phone"','📱 手機'+(unread?' ('+unread+')':''),mode==='phone'?'primary':'')+b('data-island-mode="diary"','日記',mode==='diary'?'primary':'')+b('data-island-mode="calendar"','行事曆',mode==='calendar'?'primary':'')+b('data-island-mode="homes"','拜訪朋友',mode==='homes'?'primary':'')+b('data-island-mode="career"','職業與薪資',mode==='career'?'primary':'')+b('data-daily-deck','今日詞卡'+(due?' ('+due+'待複習)':''))+b('data-entry="game"','冒險世界')+'</div>'
   +timePanel
   +'<details class="island-controls-drawer" '+(ui.islandClock?'open':'')+'><summary>⚙ 時間調整、語言顯示與重設日常存檔（Day '+s.day+' · '+clockText(s.minute)+'）</summary><div class="mt-sm">'
   +'<div class="row">'+b('data-island-clock="open"','推進時間 '+clockText(s.minute))+b('data-island-clock="set"','手動調時')+b('data-island-action="day1"','↩ 調回 Day 1（只改時間）')+b('data-island-action="undo-time" '+(s.clockUndo.length?'':'disabled'),'↶ 復原時間')+'</div>'
