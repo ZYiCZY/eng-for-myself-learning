@@ -1,0 +1,734 @@
+title: Inside Computer Networks
+subtitle: How a Message Finds Its Way
+level: B1
+subject: 計算機網路
+colour: #1d6a5f
+intro: 虛構的海鷗旅館，每晚兩點十三分就斷網。跟著夜班櫃台一步一步查，學會封包、位址、路由、DNS、TCP 和憑證。
+
+# A Message in Pieces
+> Explain why messages are divided into packets.
+> Say what a protocol is.
+> Describe the layers of a network in simple words.
+
+## Thirteen minutes past two
+Hana Okoro works at night at the Gull Hotel, a small hotel by the sea. She is also studying computing, and the desk is a quiet place to read. On Monday, at thirteen minutes past two in the morning, the telephone rings. "The internet has stopped," says the man in room 12. Two minutes later, room 7 calls. Then room 15.
+By six o'clock everything works again. On Tuesday the same thing happens, at the same time. The owner, Colette Dray, is sure that somebody is doing it on purpose. A new hotel has just opened across the road. "Find out who it is," she tells Hana. The hotel and its guests are invented, but every idea in this book is used in real networks.
+
+## Not one road, but many parcels
+When you send a photograph, your phone does not open a private road to your friend. It cuts the photograph into small pieces called packets. Each packet carries some of the data and a label. The label, called a header, says where the packet comes from and where it is going.
+The packets travel through the same cables as everybody else's packets. They may take different roads, and they may arrive in the wrong order. The other computer reads the labels and puts the pieces together again.
+@fig packets | One photograph travels as many packets. They may arrive in a different order.
+Why not send the photograph in one piece? Think of a narrow bridge. If a very long train is crossing, everybody else must wait. If the train is divided into cars, others can go between them. And if one car is lost, you replace one car, not the whole train.
+
+## Agreements between strangers
+Computers from different companies can talk to each other because they follow the same rules. A set of rules for communication is a protocol. It says what a message looks like, and what each side should do when a message arrives.
+You use protocols every day. When you answer the telephone, you say "Hello", and the other person says who they are. Nobody planned that conversation, but both people know the order. In 1974 Vinton Cerf and Robert Kahn described a protocol that could join different kinds of network together [1]. Their ideas grew into the internet that we use now.
+
+## Layers: everybody has one job
+A network has many jobs to do, so the work is divided into layers. Each layer does its own job and trusts the layer below.
+@table Four layers
+Layer | Its question | Example
+Application | What do we want to say? | A web page
+Transport | Did everything arrive? | TCP
+Internet | Which way should it go? | IP
+Link | How do we reach the next machine? | Wi-Fi or a cable
+@end
+@fig layers | A message goes down through the layers, along the cable, and up again on the other side.
+Layers are useful for a detective too. When something is broken, you can ask one layer at a time. Is the cable in? Is there an address? Does the name work? Does the page open? Hana writes these four questions on a card and puts it beside the telephone.
+@key
+Divide a large problem into layers, and ask one simple question at each layer.
+@end
+@case Notes from the first night
+Hana does not look for a guilty person. She looks for facts. She writes down which rooms called, when they called, and exactly what each guest saw.
+Room 12: "No internet." Room 7: "A strange page about security." Room 15: "My film stopped, but my wife's phone is fine." Hana reads the last sentence three times. They were in the same room, at the same time, on the same Wi-Fi. If somebody had cut the cable, both phones would have failed.
+@end
+
+@words
+packet | n. | a small piece of data sent through a network | 封包 | send a packet
+header | n. | the part of a packet that says where it goes | 標頭 | read the header
+protocol | n. | a set of rules for communication | 通訊協定 | follow a protocol
+layer | n. | one level in a system | 層 | the bottom layer
+transport | n. | the act of moving something from one place to another | 傳輸、運送 | the transport layer
+on purpose | phr. | not by accident | 故意 | do something on purpose
+@end
+@quiz
+? Why is a large file divided into packets?
+- To make it secret
++ To share the network and to replace only the parts that are lost
+- To make the file smaller
+- To give it a name
+= 切成小塊可以和別人共用線路，掉了一塊也只要補一塊。
+? What is a protocol?
+- A kind of cable
+- A computer company
++ A set of rules for communication
+- A lost packet
+= 通訊協定就是雙方約定好的規則。
+? Which layer asks "Which way should it go?"
+- Application
+- Transport
+- Link
++ Internet
+= 網際網路層負責位址和路徑。
+? Why is the guest's sentence about two phones important?
++ It shows that the Wi-Fi itself was still working.
+- It proves that the guest is lying.
+- It shows that the hotel is too old.
+- It means that the film was too long.
+= 同房間、同 Wi-Fi，一支能用一支不能，代表不是整條線斷掉。
+@end
+@write Your friend's phone cannot open a web page. Write four short questions, one for each layer, that you could ask.
+Is your phone connected to the Wi-Fi? Does it have an address? Can you open any other page, or is it only this one? What exactly does the message on the screen say? I would ask them in this order, because each question depends on the one before it.
+@end
+
+# Every Machine Has an Address
+> Explain what an IP address is.
+> Tell the difference between an IP address and a MAC address.
+> Read a prefix such as /24.
+
+## Two kinds of name tag
+A machine on a network usually has two addresses, and they do different jobs. The first is the MAC address. The factory gives it to the network card, and it looks like this: 3C:5A:B4:10:22:7F. It is used only between neighbours on the same local network.
+The second is the IP address. It depends on where the machine is connected, and it can change. A MAC address is a little like your fingerprint. An IP address is like the address on an envelope. When you move house, your fingerprints stay the same, but your address does not.
+
+## Reading an IP address
+An older kind of address, IPv4, is made of 32 bits [2]. We write it as four numbers between 0 and 255, such as 192.168.40.17. There are about 4.3 billion possible addresses. That seemed enough at first. It was not. The newer kind, IPv6, uses 128 bits [3], and it looks longer: 2001:db8::17.
+An address has two parts. The first part names the network, and the second part names the machine in it. The prefix tells us where the first part ends. In 192.168.40.0/24, the first 24 bits, which are the first three numbers, belong to the network. The last number is free for machines.
+@fig prefix | The prefix /24 divides the address. The first three numbers name the network.
+```python
+import ipaddress
+
+hotel = ipaddress.ip_network("192.168.40.0/24")
+print("Addresses in the network:", hotel.num_addresses)
+
+for phone in ["192.168.40.17", "192.168.1.23"]:
+    print(phone, "in the hotel?", ipaddress.ip_address(phone) in hotel)
+```
+```output
+Addresses in the network: 256
+192.168.40.17 in the hotel? True
+192.168.1.23 in the hotel? False
+```
+
+## Private addresses
+Some addresses are private. Anyone may use them at home or in an office, and they are not used on the public internet. There are three groups of them, and one begins with 192.168 [4]. This is why your phone and the phone of a person in another country can both have the address 192.168.1.23 without a problem. When your messages leave home, a router puts a public address on them. This is called address translation.
+@table The three private ranges
+Range | Prefix
+10.0.0.0 to 10.255.255.255 | 10.0.0.0/8
+172.16.0.0 to 172.31.255.255 | 172.16.0.0/12
+192.168.0.0 to 192.168.255.255 | 192.168.0.0/16
+@end
+
+## The first clue
+On the third night Hana is ready. When room 15 calls, she walks upstairs and asks politely to see both phones. She opens the network settings and copies down the numbers.
+The wife's phone, which works, has the address 192.168.40.17. The husband's phone, which does not, has the address 192.168.1.23. Hana looks at her book. The hotel's network is 192.168.40.0/24. So where does 192.168.1.23 come from?
+@key
+An address tells you more than "which machine". It tells you which network the machine believes it is in.
+@end
+@case A letter with the wrong town
+Mr Bram Visser, a retired telephone engineer, stays at the Gull every winter. He does not sleep well, and he has started to visit the desk at two o'clock with a pot of tea.
+"Imagine a postman in this town," he says, "who finds that half of the houses have put up signs with the name of another town. The houses haven't moved. But no letter will reach them." Hana nods slowly. "So who is putting up the signs?" she asks. "Now that," says Mr Visser, "is a much better question than who cut the cable."
+@end
+
+@words
+address | n. | information that shows where someone or something is | 位址、地址 | an IP address
+prefix | n. | the first part of something | 前綴 | the network prefix
+neighbour | n. | someone or something very near | 鄰居 | a neighbour on the network
+private | adj. | only for one person or group | 私有的 | a private address
+translation | n. | the act of changing something into another form | 轉換、翻譯 | address translation
+range | n. | a group of numbers between two limits | 範圍 | a range of addresses
+@end
+@quiz
+? Which address usually changes when you connect in a new place?
++ The IP address
+- The MAC address
+- The street address of the factory
+- The page address
+= IP 位址取決於你接在哪個網路，換地方就會變。
+? In 192.168.40.0/24, which part names the network?
+- 0
+- 24
++ 192.168.40
+- 40.0
+= /24 表示前 24 個位元，也就是前三個數字。
+? Why can two phones in different homes have the same private address?
+- One of them is broken.
+- They have the same owner.
+- The factory made a mistake.
++ Private addresses are used only inside each local network.
+= 私有位址只在各自的區域網路內使用。
+? What was strange about the husband's phone?
+- It had no battery.
++ Its address belonged to a different network.
+- It had two MAC addresses.
+- It used the public internet.
+= 旅館是 192.168.40.x，他的卻是 192.168.1.x。
+@end
+@write Explain the difference between a MAC address and an IP address to your grandmother. Use a comparison.
+The MAC address is like your date of birth. You get it at the beginning, and it stays with you. The IP address is like the number of your hotel room. It tells people where to find you now, and the next guest may have the same number next week. A letter needs the room number, but the hotel also likes to know who you are.
+@end
+
+# Finding the Way
+> Explain what a router does.
+> Use the longest matching prefix.
+> Describe what a default gateway is for.
+
+## One step at a time
+A router is a machine that joins networks together. When a packet arrives, the router reads the destination address and chooses the next step. It does not know the whole journey. It knows only which neighbour is a good choice for this address.
+Think of asking for directions in a strange city. Nobody explains the complete way. One person says, "Go to the station and ask there." At the station, somebody says, "Take the second street." You arrive because every person knows the next step.
+
+## The table inside the router
+A router keeps a list called a forwarding table. Each line says: for addresses that begin like this, send the packet there. Sometimes two lines match the same address. Then the router chooses the line with the longest prefix, because it is the most exact [5].
+@table A small forwarding table
+Destination | Send it to
+0.0.0.0/0 | The internet company
+172.30.0.0/16 | The main building
+172.30.12.0/24 | The library
+@end
+A packet for 172.30.12.8 matches all three lines. The library line has the longest prefix, so the packet goes to the library. The first line, with /0, matches every address in the world. It is called the default route. It is used only when nothing better is found.
+@fig route | All three lines match the address. The longest prefix wins.
+```python
+import ipaddress
+
+table = {
+    "0.0.0.0/0": "internet company",
+    "172.30.0.0/16": "main building",
+    "172.30.12.0/24": "library",
+}
+
+def next_step(address):
+    address = ipaddress.ip_address(address)
+    matches = [ipaddress.ip_network(line) for line in table
+               if address in ipaddress.ip_network(line)]
+    best = max(matches, key=lambda network: network.prefixlen)
+    return table[str(best)]
+
+for address in ["172.30.12.8", "172.30.50.1", "8.8.8.8"]:
+    print(address, "->", next_step(address))
+```
+```output
+172.30.12.8 -> library
+172.30.50.1 -> main building
+8.8.8.8 -> internet company
+```
+
+## The door out of the hotel
+Your phone has a small table too. If the destination is in the same local network, the phone sends the packet directly. If not, it sends the packet to one special machine, called the default gateway. For most homes, the gateway is the box from the internet company.
+So a phone needs to know three things: its own address, its prefix and its gateway. If the gateway is wrong, the phone can still speak to its neighbours. But everything for the outside world goes to the wrong door.
+
+## The second clue
+Hana looks at the two phones again. This time she copies one more line. The good phone has the gateway 192.168.40.1. That is the hotel's router, a grey box in the office. The bad phone has the gateway 192.168.1.1.
+There is no machine with that address in the hotel's plan. Hana checks it twice. Then she asks the bad phone to say hello to 192.168.1.1. This small test is called a ping. She expects silence.
+The answer comes back in four thousandths of a second.
+@key
+A router needs to know only the next step. If the first step is wrong, the rest does not matter.
+@end
+@case Something is there
+"It answered?" says Mr Visser. He puts down his cup. "In four milliseconds?"
+"Is that good?" asks Hana. "It's near," he says. "A machine in another country would need much longer. This one is on your own network. It's probably in this building." They both look at the ceiling. It is half past two, and somewhere in the Gull Hotel there is a machine that nobody has mentioned.
+@end
+
+@words
+router | n. | a machine that joins networks and forwards packets | 路由器 | restart the router
+destination | n. | the place where something is going | 目的地 | the destination address
+forward | v. | to send something on to the next place | 轉送 | forward a packet
+default | adj./n. | used when nothing else is chosen | 預設（的） | the default route
+gateway | n. | a machine that leads to another network | 閘道 | the default gateway
+exact | adj. | completely correct and detailed | 精確的 | the most exact match
+@end
+@quiz
+? What does a router know about a packet's journey?
+- The whole road
+- Only the first machine
+- The name of the sender
++ A good next step
+= 路由器只決定下一站，不知道整條路。
+? An address matches a /16 line and a /24 line. Which one is used?
++ The /24 line
+- The /16 line
+- Both lines
+- Neither line
+= 前綴越長越精確，所以選 /24。
+? When is the default route used?
+- Always
++ When no better line matches
+- Only at night
+- When the packet is large
+= /0 符合所有位址，只有沒有更好的選擇時才用。
+? What does the fast answer to the ping suggest?
+- The internet company is awake.
+- The phone is broken.
++ The unknown machine is close, probably in the hotel.
+- The gateway does not exist.
+= 四毫秒就回應，代表它就在附近的區域網路裡。
+@end
+@write Describe the way from your home to a place you like, but tell the reader only the next step at each point.
+Leave my building and ask at the corner shop. The shop will send you to the bus stop. The driver of bus 12 will tell you when to get off, and there you will see a sign to the park. Nobody in this story knows the whole way, but you will arrive.
+@end
+
+# What's in a Name?
+> Explain what DNS does.
+> Describe a name search step by step.
+> Test whether a problem is about names or about roads.
+
+## People like names, machines like numbers
+You can remember the name of a website. You probably cannot remember its address. The Domain Name System, or DNS, connects the two. You give it a name, and it gives you information about that name, such as an IP address. The basic design was published in 1987, and it is still used today [6].
+Some people call DNS the telephone book of the internet. The comparison is useful, but no single book exists. The information is divided between a great number of servers, and each one is responsible for a small part.
+
+## Reading a name backwards
+A name such as www.gull-hotel.example is read from right to left. The last part is the largest group. When a DNS server does not know the answer, it asks from the top down.
+@table Looking for www.gull-hotel.example
+Step | Who is asked | The answer
+1 | A root server | "Ask the people who look after .example."
+2 | The .example server | "Ask the server for gull-hotel.example."
+3 | The server for gull-hotel.example | "Here is the address."
+@end
+@fig dns | Your phone asks one helper. The helper asks the others and remembers the answer.
+Your phone does not make this journey itself. It asks one helper, called a resolver, and the resolver does the walking.
+
+## The value of a good memory
+If every phone asked for every name every time, the system would be very slow. So the resolver remembers answers for some time. This memory is called a cache. Each answer comes with a number of seconds, the time to live, which says how long it may be kept.
+A cache is a good thing, but it explains a common mystery. When a website moves to a new address, some people see the new page at once, and others still see the old one. Nobody is wrong. Some memories are simply older than others.
+```python
+cache = {}
+
+def look_up(name, now):
+    if name in cache and now < cache[name][1]:
+        return "from memory"
+    cache[name] = ("203.0.113.5", now + 300)   # keep for 300 seconds
+    return "asked again"
+
+for second in [0, 60, 299, 301]:
+    print(second, look_up("www.gull-hotel.example", second))
+```
+```output
+0 asked again
+60 from memory
+299 from memory
+301 asked again
+```
+
+## Is it the name or the road?
+When a page does not open, there is an easy test. Try to reach a machine by its number and not by its name. If the number works and the name does not, DNS is the problem. If neither works, look at the road.
+On Wednesday night Hana tries both on the bad phone. The name does not work. The number does not work either. It is not only DNS. Everything from this phone goes to the machine at 192.168.1.1, and nothing comes out on the other side.
+@key
+"The internet is down" is not one problem. Test the name and the number separately.
+@end
+@case A theory from the owner
+Colette comes down in her dressing gown. "It's the hotel across the road," she says. "They have a young man with a laptop."
+Hana takes a clean sheet of paper. "If it's him," she says, "why does it always begin at the same minute? Why does it stop at six? And why are some phones never touched?" Colette has no answer. Neither has Hana. But she has noticed that two of her three questions are about time, and people are rarely so punctual.
+@end
+
+@words
+domain | n. | an area of names on the internet | 網域 | a domain name
+resolver | n. | a server that finds the answer to a name question | 解析器 | ask the resolver
+cache | n. | a place where data is kept for quick use | 快取 | clear the cache
+responsible | adj. | having the duty to look after something | 負責的 | responsible for
+separately | adv. | not together | 分開地 | test them separately
+punctual | adj. | always at the correct time | 準時的 | a punctual guest
+@end
+@quiz
+? What does DNS do?
+- It makes pages prettier.
++ It connects names to information such as addresses.
+- It protects your password.
+- It repairs lost packets.
+= DNS 用名稱查出對應的資料，例如 IP 位址。
+? Why do some people see an old page after a website moves?
+- Their phone is old.
+- The website has two owners.
++ An older answer is still in a cache.
+- DNS reads names backwards.
+= 快取裡的舊答案還沒過期。
+? A number works, but the name does not. Where is the problem?
++ DNS
+- The cable
+- The gateway
+- The Wi-Fi password
+= 路是通的，只有名稱查詢失敗，就是 DNS 的問題。
+? Which of Hana's facts makes the young man less likely?
+- He has a laptop.
+- He lives across the road.
+- He is young.
++ The problem begins at the same minute every night.
+= 每晚同一分鐘開始，比較像機器定時，而不是人。
+@end
+@write Explain in three or four sentences what happens when you type the name of a website for the first time.
+My phone does not know the address, so it asks a resolver. The resolver asks a root server, which sends it to the next server, until it finds the one that is responsible for the name. Then it gives the address to my phone and keeps a copy for a while. If my sister opens the same page a minute later, the answer is much faster.
+@end
+
+# Did You Get That?
+> Explain how TCP makes delivery reliable.
+> Compare TCP and UDP.
+> Choose a suitable protocol for a task.
+
+## A road with no promise
+The Internet Protocol does its best, but it makes no promise. A busy router may throw packets away. Two packets may change places on the road. Sometimes one arrives twice. If IP worked at a post office, there would be a sign on the wall: "We usually deliver."
+Some programs need more than "usually". If you send a contract, every letter must arrive, in the right order. This is the job of TCP, the Transmission Control Protocol [7].
+
+## Counting and answering
+TCP is built from simple ideas. First, the two sides say hello. One says, "Can we talk?" The other says, "Yes. Can you hear me?" The first says, "Yes, I can." This is the three-way handshake.
+@fig handshake | The three-way handshake. After it, both sides know that the other can hear them.
+Then the sender numbers the data. The receiver says how far it has received everything without a hole. If the answer does not come in time, the sender sends the missing part again.
+```python
+arrived = {1: "The key ", 2: "is under ", 4: "red chair."}   # part 3 was lost
+sent = {1: "The key ", 2: "is under ", 3: "the ", 4: "red chair."}
+
+def next_needed(parts):
+    number = 1
+    while number in parts:
+        number += 1
+    return number
+
+missing = next_needed(arrived)
+print("Please send part", missing)
+arrived[missing] = sent[missing]
+print("".join(arrived[n] for n in sorted(arrived)))
+```
+```output
+Please send part 3
+The key is under the red chair.
+```
+TCP also watches the road. When many packets are lost, it slows down, because the road is probably full. When things go well, it becomes faster again. This is polite, and it keeps the network usable for everyone.
+
+## When late is worse than lost
+Now think of a telephone call. One small piece of sound is lost. Should we wait for it and send it again? By the time it arrives, the speaker has finished the sentence. In a live call, a small hole is better than a long wait.
+For such cases there is UDP. It sends a message with almost nothing added. There is no handshake, no order and no second try [8]. A program that uses UDP can add only the parts that it needs.
+@table TCP and UDP
+Question | TCP | UDP
+Does it say hello first? | Yes | No
+Are lost parts sent again? | Yes | Not by UDP itself
+Is the order kept? | Yes | No
+A typical use | Sending a file | A live call
+@end
+
+## Whose job is it?
+In 1984 three researchers, Saltzer, Reed and Clark, wrote about where such work belongs. Even if every machine on the road is careful, they said, the two ends must still check the final result [9]. The road can help, but only the ends know what "correct" means.
+It is a good rule for people too. The post office can promise that your letter arrived. Only your friend can tell you that it was understood.
+@key
+Reliable delivery is made from numbers, answers and patience. It costs time, so use it when you need it.
+@end
+@case Why the film stopped, but not at once
+The man in room 15 says that his film did not stop at 2:13. It stopped a little later. Hana wonders whether her times are wrong.
+Mr Visser explains that a film is loaded some minutes ahead. "It was living on its savings," he says. So the first moment when a guest calls is not the first moment when something happens. Hana goes back to her list and draws a line a few minutes before each call. The lines now stand close together. Everything begins just after two o'clock.
+@end
+
+@words
+reliable | adj. | able to be trusted to work well | 可靠的 | reliable delivery
+promise | n./v. | to say that you will certainly do something | 承諾 | make a promise
+handshake | n. | the act of shaking hands; a greeting between machines | 交握、握手 | a three-way handshake
+receiver | n. | the person or machine that gets something | 接收者 | the receiver answers
+typical | adj. | usual for a group or kind | 典型的 | a typical use
+savings | n. | money or things kept for later | 積蓄 | live on your savings
+@end
+@quiz
+? How does a TCP sender know that something is missing?
+- The router telephones.
+- The cable becomes hot.
++ The expected answer does not come.
+- The file changes its name.
+= 收不到確認回應，就會重送。
+? Why is UDP useful for a live call?
++ Waiting for a lost piece would be worse than losing it.
+- It never loses packets.
+- It is safer than TCP.
+- It keeps everything in order.
+= 即時通話裡，遲到比遺失更糟。
+? What does TCP do when many packets are lost?
+- It closes the network.
+- It sends everything twice as fast.
+- It changes the address.
++ It slows down.
+= 掉很多封包通常代表路塞住了，所以放慢。
+? Why did the guests' calls come later than the real beginning?
+- Their clocks were wrong.
++ Films had already loaded some minutes ahead.
+- They were too polite.
+- The telephone was slow.
+= 影片有預先載入的緩衝，要用完才會停。
+@end
+@write Choose TCP or UDP for each: an online game, a bank payment, a weather sensor. Give reasons.
+I would use TCP for the bank payment, because every part must arrive and the order matters. For the game I would use UDP, since an old position is useless when a new one is coming. The weather sensor could use UDP as well. If one temperature is lost, another will follow a minute later.
+@end
+
+# Fast, Wide and Far
+> Tell the difference between bandwidth and latency.
+> Calculate how long a download takes.
+> Explain why a "faster" connection sometimes does not feel faster.
+
+## Two meanings of "fast"
+People say, "My internet is fast." This can mean two different things. Bandwidth is how much data can pass in one second. Latency is how long one small message needs to arrive.
+Imagine a lorry full of books that drives across the country. It carries a huge amount of data, so the bandwidth is excellent. But the first page arrives tomorrow. The latency is terrible. A telephone call is the opposite. It carries very little, but you hear it at once.
+@fig pipes | Bandwidth is how wide the pipe is. Latency is how long the journey takes.
+
+## Bits and bytes
+Internet companies count in bits. Files are usually measured in bytes, and one byte is eight bits. So a connection of 100 megabits per second can move at most 12.5 megabytes in a second. Many people think that they have been cheated, when they have only met the number eight.
+```python
+def download_seconds(megabytes, megabits_per_second, latency_ms):
+    return latency_ms / 1000 + megabytes * 8 / megabits_per_second
+
+for name, size in [("short message", 0.002), ("film", 4000)]:
+    for speed, latency in [(100, 20), (100, 200), (500, 200)]:
+        seconds = download_seconds(size, speed, latency)
+        print(f"{name}: {speed} Mbit/s, {latency} ms -> {seconds:.2f} s")
+```
+```output
+short message: 100 Mbit/s, 20 ms -> 0.02 s
+short message: 100 Mbit/s, 200 ms -> 0.20 s
+short message: 500 Mbit/s, 200 ms -> 0.20 s
+film: 100 Mbit/s, 20 ms -> 320.02 s
+film: 100 Mbit/s, 200 ms -> 320.20 s
+film: 500 Mbit/s, 200 ms -> 64.20 s
+```
+Look at the short message. Five times more bandwidth makes almost no difference to it. Only the latency matters. Now look at the film. The latency is nothing, and the bandwidth is everything. This program is simple, because real connections also need time to say hello and to grow faster. But the lesson is true.
+
+## The speed of light is not negotiable
+Latency has a limit that no company can remove. A signal in a glass cable travels about 200,000 kilometres in a second. From Taipei to London and back, along a cable of perhaps 12,000 kilometres, it needs at least 120 milliseconds. You can buy a wider pipe. You cannot buy a shorter planet.
+@table Which one do you need?
+Activity | More important
+Downloading a large game | Bandwidth
+Playing it with friends | Latency
+A video call | Both, but latency first
+Sending photographs at night | Bandwidth
+@end
+
+## Full buffers
+There is one more place where time disappears. Routers have a waiting room for packets, called a buffer. When too many packets arrive, they stand in a line. If one guest sends a thousand holiday photographs, everybody's small messages wait behind them. The connection has not become narrower. The waiting room is full.
+@key
+More bandwidth lets more people through. It does not make the road shorter.
+@end
+@case The guest in room 12
+For one day, everybody suspects the guest in room 12, who makes videos and uploads them at night. It would be a neat answer: too much data, a full waiting room, a slow hotel.
+Hana tests it. A full waiting room makes everything slow. It does not give a phone a different address. And when the guest goes out on Thursday evening, the problem comes at 2:13 as usual. She crosses out room 12, and buys the guest a coffee, because half the hotel has been unfriendly at breakfast.
+@end
+
+@words
+bandwidth | n. | the amount of data that can pass in a second | 頻寬 | more bandwidth
+latency | n. | the time that a message needs to arrive | 延遲 | low latency
+upload | v. | to send data from your machine to another | 上傳 | upload a video
+measure | v. | to find the size or amount of something | 測量 | measured in bytes
+buffer | n. | a place where data waits for a short time | 緩衝區 | a full buffer
+neat | adj. | simple and clever; tidy | 俐落的、整齊的 | a neat answer
+@end
+@quiz
+? What is latency?
+- The size of a file
++ The time one message needs to arrive
+- The number of guests
+- The price of a connection
+= 延遲是一則訊息到達所需的時間。
+? A connection gives 80 megabits per second. How many megabytes is that at most?
+- 80
+- 640
++ 10
+- 8
+= 80 ÷ 8 ＝ 10，一個位元組有八個位元。
+? You play a game with friends far away. What helps most?
+- A larger screen
+- More bandwidth
+- A longer cable
++ Lower latency
+= 遊戲傳的資料少，重點是來回時間要短。
+? Why did Hana cross out room 12?
++ Heavy traffic cannot explain a wrong address.
+- The guest was friendly.
+- The videos were very short.
+- The guest had left the hotel for ever.
+= 流量大只會變慢，不會讓手機拿到別的網路的位址。
+@end
+@write A friend wants to pay for a faster connection because their video calls are slow. Write some advice.
+Before you pay more, find out what "slow" means. A video call does not need a very wide pipe, but it needs a quick answer. Try a call when nobody else at home is using the internet. If it is better then, somebody's uploads may be filling the line. If it is still bad, test it beside the router, because weak Wi-Fi is a common reason.
+@end
+
+# The Padlock on the Page
+> Explain what HTTPS protects.
+> Say what a certificate proves and does not prove.
+> React safely to a certificate warning.
+
+## Postcards and envelopes
+Old web pages travelled like postcards. Every machine on the way could read them, and could even change them. Today most pages use HTTPS. The letters HTTP name the rules for asking for pages [10]. The S means that a second protocol, TLS, puts each message into a locked envelope [11].
+TLS does three things. It hides the content from people on the way. It shows whether the content has been changed. And it helps you to check that you are speaking to the right server.
+
+## Who are you, really?
+The third job is the most difficult. How can your phone know that a server is really the one with this name? The server shows a certificate. It is a small document that says: this key belongs to this name. A company that your phone already trusts has signed it.
+@fig certificate | The certificate connects a name to a key. Your phone checks the signature, the name and the date.
+Your phone checks several things. Is the signature good? Is the name on the certificate the same as the name that I asked for? Is the date still valid? If one answer is no, the phone stops and shows a warning.
+@table What the padlock means
+It means | It does not mean
+Nobody on the way can read the page | The people who made the page are honest
+The page was not changed on the way | The information is true
+The server controls this name | The name is the one you wanted
+@end
+The last line is important. A thief can buy the name gu11-hotel.example, with two ones, and get a perfect certificate for it. The padlock will be there. Read the name, not only the padlock.
+
+## A warning is a clue
+Most warnings are not attacks. A certificate may be too old. The clock in the phone may be wrong. Or another machine has answered in place of the server. On the Wi-Fi of a hotel or an airport, this often happens when a login page wants to appear first.
+Whatever the reason, do not type a password on such a page. Ask first who is answering.
+
+## The third clue
+Hana remembers room 7: "a strange page about security". She asks the guest, a teacher called Ines, for the exact words. Ines has a photograph of the screen. It says that the certificate for the website was not valid. The certificate did not carry the name of the website. It carried the name of a well-known brand of home router.
+So the mysterious machine has a brand. It answers when a phone asks for a web page, and it shows its own certificate. It is not hiding at all. It is a small box for a living room, and it is trying to be helpful.
+@key
+A certificate warning says, "This is not who you asked for." Find out who it is before you continue.
+@end
+@case The search
+On Friday Hana and Mr Visser walk through the hotel with a list of rooms. They look behind the television in the bar. They look in the office, the kitchen and the lift room. They find eleven umbrellas and a tennis trophy, but no router.
+"We're looking in the daytime," says Hana suddenly. "At six o'clock it goes away. Perhaps it isn't gone. Perhaps it's only off." Mr Visser stops on the stairs. "And what," he asks, "in a hotel, turns itself on at two in the morning?"
+@end
+
+@words
+certificate | n. | an official document that proves something | 憑證 | a valid certificate
+valid | adj. | legally or officially acceptable | 有效的 | valid until May
+warning | n. | something that tells you about danger | 警告 | ignore a warning
+honest | adj. | telling the truth and not cheating | 誠實的 | an honest company
+appear | v. | to begin to be seen | 出現 | appear on the screen
+brand | n. | the name of a product made by one company | 品牌 | a well-known brand
+@end
+@quiz
+? What does HTTPS protect?
+- The truth of the information
+- The battery of the phone
++ The content of the page while it travels
+- The computer from every virus
+= HTTPS 保護傳輸途中的內容，不保證內容是真的。
+? What does a certificate connect?
+- A cable and a wall
+- Two web pages
+- A password and a person
++ A name and a key
+= 憑證說明這把金鑰屬於這個名稱。
+? A page has a padlock, but the name is spelled strangely. What should you do?
++ Do not trust it, because a thief can have a certificate too.
+- Trust it, because of the padlock.
+- Type your password quickly.
+- Change your clock.
+= 有鎖頭只代表連線加密，網址本身要自己看清楚。
+? What did the certificate in room 7 tell Hana?
+- The hotel's name
++ The unknown machine was a home router.
+- The name of the thief
+- The guest's password
+= 憑證上是家用路由器的品牌，不是網站的名字。
+@end
+@write You see a certificate warning on the Wi-Fi of an airport. Write what you would do, step by step.
+First, I would not type anything on that page. Then I would check the time on my phone, because a wrong clock can cause the same warning. Next I would see whether the airport has its own login page. If the warning came back, I would turn off the Wi-Fi and use my mobile connection for anything important.
+@end
+
+# Who Gave You That Address?
+> Explain how a machine gets an address automatically.
+> Use a method to find a network problem.
+> Solve the case with evidence from every layer.
+
+## The helpful machine at the desk
+When you arrive at a hotel, nobody expects you to choose your own room. You ask at the desk. When a phone joins a network, it does the same. The Dynamic Host Configuration Protocol, or DHCP, gives it an address, a gateway and usually a DNS server [12].
+The conversation has four steps. The phone cannot know who is at the desk, so it shouts to everyone in the local network.
+@table Four messages
+Step | Who speaks | In simple words
+Discover | The phone | "Can anyone give me an address?"
+Offer | A server | "You could have this one."
+Request | The phone | "Yes, I'd like that one."
+Acknowledge | The server | "It is yours for one hour."
+@end
+@fig dhcp | If two servers hear the question, both can answer. The phone often takes the first offer.
+The address is not a gift. It is a loan with an end, called a lease. When half of the time has passed, the phone normally asks the same server to keep it. If it leaves the network, or if the lease ends, it must start again.
+
+## Two desks in one hotel
+Now look at the first message again. The phone shouts, and it usually believes the first good answer. What happens if there are two servers? The basic protocol has no way to check which one is right. It is a race.
+```python
+# How many thousandths of a second each server needed to answer
+answers = {
+    "wife": {"hotel router": 3, "unknown router": 5},
+    "husband": {"hotel router": 6, "unknown router": 4},
+    "room 7": {"hotel router": 9, "unknown router": 4},
+    "room 9": {"hotel router": 2, "unknown router": 4},
+}
+
+for guest, times in answers.items():
+    winner = min(times, key=times.get)
+    print(f"{guest}: address from the {winner}")
+```
+```output
+wife: address from the hotel router
+husband: address from the unknown router
+room 7: address from the unknown router
+room 9: address from the hotel router
+```
+The numbers here are invented, but they explain the strangest fact of the first night. Two phones in one room asked the same question, and different servers were quicker. It was only luck.
+Why do so many phones ask at the same time? Hana finds the reason in the settings of the hotel's own Wi-Fi. Every night at ten past two it restarts to install updates. It takes a few seconds, and nobody has ever noticed. But after a restart, every phone has to join again, and every phone shouts.
+
+## A method for next time
+Hana's card has grown. It now has six questions, and she always asks them in the same order, from the cable to the page.
+@table From the bottom to the top
+Question | What it tests
+Is the machine connected? | The link
+Does it have an address in the right network? | DHCP
+Can it reach its gateway? | The local network
+Can it reach a number outside? | The road
+Can it find a name? | DNS
+Does the page open without a warning? | The application and TLS
+@end
+Stop at the first "no". Everything above it will fail as well, but the reason is here. On the first night, the second question already had the answer: the address was in the wrong network.
+
+## The solution
+What turns itself on in a hotel at two in the morning? Try to answer before you read on.
+Electricity is cheaper at night, so the Gull washes its sheets then. In the linen room in the basement there is a timer on the wall. It gives power to the dryer at two o'clock and takes it away at six. There are two sockets on the timer. In the second one, behind a shelf of towels, Hana finds a small white router with a green light.
+It takes about three minutes to start. At ten past two the Wi-Fi restarts, and all the phones ask for an address. The white router answers too, quickly and politely, with addresses that lead nowhere. By 2:13 the telephone is ringing. At six o'clock the power goes off. The white router lends its addresses for only a few minutes at a time, so the phones soon have to ask again, and now only the right server answers.
+@key
+Ask who gave the answer, not only what the answer was.
+@end
+@case Nobody's crime
+The router belongs to Piet, who repairs things in the hotel. The Wi-Fi in the basement was weak, and he wanted music while he folded sheets. He had brought the old box from home, connected it to the hotel's cable, and used the only free socket. It worked for one evening. Then he forgot about it.
+Piet is terribly sorry. Colette is quiet for a moment, and then goes across the road with a cake for the young man with the laptop. Hana puts a label on every socket in the basement. Mr Visser brings the tea at two o'clock, as usual. At 2:13 they both look at the telephone. It does not ring.
+@end
+
+@words
+automatically | adv. | without a person doing it | 自動地 | connect automatically
+lease | n. | an agreement to use something for a time | 租約 | the lease ends
+loan | n. | something that you borrow and must return | 借用、貸款 | give a loan
+offer | n./v. | to say that someone can have something | 提供 | accept an offer
+timer | n. | a machine that turns something on or off at a set time | 定時器 | set the timer
+socket | n. | the place in a wall where you connect a plug | 插座 | a free socket
+@end
+@quiz
+? What does DHCP give to a phone?
+- A password and a photograph
++ An address and a gateway
+- A certificate
+- More bandwidth
+= DHCP 會給位址、閘道，通常還有 DNS 伺服器。
+? Why did some phones keep working at 2:13?
+- They were more expensive.
+- They used another hotel's Wi-Fi.
+- They had no address.
++ The hotel's own router answered them first.
+= 兩台伺服器同時回應，手機通常接受先到的那個，全看運氣。
+? Why does the problem stop at six o'clock?
++ The timer turns off the power in the linen room.
+- The guests wake up.
+- The internet company repairs it.
+- The certificates end.
+= 定時器六點斷電，那台路由器就關掉了。
+? In Hana's method, what should you do after the first "no"?
+- Ask all the other questions again
+- Restart the whole hotel
++ Stop and look for the reason at that step
+- Go to the last question
+= 上面的步驟都會跟著失敗，原因就在第一個「否」。
+@end
+@write Write a short, friendly notice for hotel staff that explains why nobody should connect their own router.
+Dear all, please do not connect your own router to the hotel's cables. It may start to give addresses to our guests, and their phones will then try to leave by the wrong door. The guests will think that the internet is broken, although our own machines are working. If the Wi-Fi is weak where you work, tell Hana, and we will find a proper solution. Music in the linen room is welcome.
+@end
+
+@refs
+[1] Cerf, V. G., & Kahn, R. E. (1974). A protocol for packet network intercommunication. IEEE Transactions on Communications, 22(5), 637–648. | https://doi.org/10.1109/TCOM.1974.1092259
+[2] Postel, J. (Ed.) (1981). Internet Protocol. RFC 791. | https://www.rfc-editor.org/rfc/rfc791
+[3] Deering, S., & Hinden, R. (2017). Internet Protocol, Version 6 (IPv6) Specification. RFC 8200. | https://www.rfc-editor.org/rfc/rfc8200
+[4] Rekhter, Y., et al. (1996). Address Allocation for Private Internets. RFC 1918. | https://www.rfc-editor.org/rfc/rfc1918
+[5] Baker, F. (Ed.) (1995). Requirements for IP Version 4 Routers. RFC 1812. | https://www.rfc-editor.org/rfc/rfc1812
+[6] Mockapetris, P. (1987). Domain Names: Concepts and Facilities. RFC 1034. | https://www.rfc-editor.org/rfc/rfc1034
+[7] Eddy, W. (Ed.) (2022). Transmission Control Protocol (TCP). RFC 9293. | https://www.rfc-editor.org/rfc/rfc9293
+[8] Postel, J. (1980). User Datagram Protocol. RFC 768. | https://www.rfc-editor.org/rfc/rfc768
+[9] Saltzer, J. H., Reed, D. P., & Clark, D. D. (1984). End-to-end arguments in system design. ACM Transactions on Computer Systems, 2(4), 277–288. | https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.txt
+[10] Fielding, R., Nottingham, M., & Reschke, J. (Eds.) (2022). HTTP Semantics. RFC 9110. | https://www.rfc-editor.org/rfc/rfc9110
+[11] Rescorla, E. (2018). The Transport Layer Security (TLS) Protocol Version 1.3. RFC 8446. | https://www.rfc-editor.org/rfc/rfc8446
+[12] Droms, R. (1997). Dynamic Host Configuration Protocol. RFC 2131. | https://www.rfc-editor.org/rfc/rfc2131
+@end
