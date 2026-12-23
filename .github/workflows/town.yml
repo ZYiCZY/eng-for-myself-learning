@@ -1,6 +1,10 @@
 name: Chloe's Island (town)
 on:
   workflow_dispatch:
+    inputs:
+      repeat:
+        description: How many times to walk each part (to catch a crash that only happens sometimes)
+        default: '1'
   pull_request:
     paths:
       - 'town/**'
@@ -39,7 +43,12 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/town-server.log 2>&1 &
           for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/town/ >/dev/null && break; sleep 1; done
           mkdir -p town-diagnostics
-          TOWN_SHOTS=town-diagnostics node scripts/town-smoke.mjs
+          bad=0
+          for n in $(seq 1 ${{ inputs.repeat || 1 }}); do
+            echo "== walk $n"
+            DEBUG=pw:browser TOWN_SHOTS=town-diagnostics node scripts/town-smoke.mjs 2>/tmp/browser.log || { bad=1; echo "-- what the browser said"; tail -n 60 /tmp/browser.log | cut -c1-400; }
+          done
+          exit $bad
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

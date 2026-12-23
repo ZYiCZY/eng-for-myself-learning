@@ -3,11 +3,11 @@ import {chromium,webkit} from 'playwright';
 const base=(process.env.SITE_URL||'http://127.0.0.1:8765/')+'town/index.html',engine=process.env.ECU_ENGINE||'chromium',shots=process.env.TOWN_SHOTS;
 let failed=0;const T0=(p,m)=>p.evaluate(m=>__town.setTime(m),m);
 const browser=await (engine==='webkit'?webkit:chromium).launch();
-async function run(w,h,name,fn){const c=await browser.newContext({viewport:{width:w,height:h},hasTouch:true}),p=await c.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message+' '+(e.stack||'').slice(0,200)));
+async function run(w,h,name,fn){const c=await browser.newContext({viewport:{width:w,height:h},hasTouch:true}),p=await c.newPage(),errs=[];p.on('crash',()=>console.log('CRASH',name,new Date().toISOString()));p.on('pageerror',e=>errs.push(e.message+' '+(e.stack||'').slice(0,200)));
  const u={p,shot:n=>shots?p.screenshot({path:`${shots}/t_${name}_${n}.jpg`,type:'jpeg',quality:75}):null,ff:s=>p.evaluate(s=>{for(let i=0;i<s*30;i++)__town.tick(1/30)},s),ok:(c,m)=>{console.log(c?'ok  ':'FAIL',name,m);if(!c)failed++;},st:()=>p.evaluate(()=>JSON.parse(JSON.stringify(__town.S()))),
   act:async r=>{await p.waitForTimeout(150);await p.locator('#acts button',{hasText:r}).first().click({timeout:8000});},say:async r=>{const l=p.locator('#talk .choices button');await l.first().waitFor({timeout:8000});await (r===undefined?l.first():l.filter({hasText:r}).first()).click({timeout:8000});await p.waitForTimeout(60);},
   at:(x,y)=>p.evaluate(([x,y])=>{const T=__town;T.goTo(T.me.x,T.me.y);T.me.x=x;T.me.y=y;T.me.path=[];T.tick(1/30)},[x,y]),near:n=>p.evaluate(n=>{const T=__town,f=T.folk.find(f=>f.name===n);T.hold(n);f.rest=99;T.me.path=[];T.me.x=f.x+34;T.me.y=f.y;T.tick(1/30)},n)};
- try{await p.goto(base);await p.waitForFunction('window.__ready',null,{timeout:40000});await p.waitForTimeout(500);await fn(u);}catch(e){failed++;console.log('FAIL',name,e.message.slice(0,500));await u.shot('fail');}
+ try{await p.goto(base);await p.waitForFunction('window.__ready',null,{timeout:40000});await p.waitForTimeout(500);await fn(u);}catch(e){failed++;console.log('FAIL',name,e.message.slice(0,500));await Promise.resolve(u.shot('fail')).catch(()=>{});}
  if(errs.length)failed++;console.log(name,'page errors:',errs.length,errs.slice(0,3).join('\n'));await c.close();}
 const life=[1180,820,'pad',async u=>{const {p}=u;let s;const T=f=>p.evaluate(f);
  await u.at(540,840);await u.act('Go into your home');u.ok(await T(()=>__town.room()?.id==='home'),'enter home');
