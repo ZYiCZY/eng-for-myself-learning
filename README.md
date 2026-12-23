@@ -17,7 +17,7 @@
 | 每日學習與考試中心 | 每日詞卡、弱點與錯題、TOEIC 計時練習、IELTS、TOEFL、教材綜合測驗；個人目標 TOEIC 870／IELTS 6.5；近七日專項題實際作答、首次／最近正確率與弱點統計。 |
 | Cinema & Press Lab | 原創劇集、外刊精讀、字詞查詢、搭配、文法、同義改寫、逐句閱讀與自編測驗；有來源的外刊附原文連結。 |
 | 星際圖書館 | 樓層、閱讀長廊、私人書庫、六種座位場景、日夜天氣、勿擾模式、多人陪讀與共同討論。 |
-| ECU 自編教材 | ECU University Press：六本原創全英文教材（心理學、資訊管理、研究方法，以及推理主題的鑑識科學、犯罪心理、密碼學），含圖解、案例、程式碼、詞彙、練習與參考文獻。 |
+| ECU 自編教材 | ECU University Press：九本原創全英文教材（心理學、資訊管理、研究方法、鑑識科學、犯罪心理、密碼學、計算機網路、作業系統、資料結構），含圖解、案例、程式碼、詞彙、練習與參考文獻。 |
 | 推理懸疑小說 | 圖書館 2F、我的書架與偵探事務所：原創推理 *The Seventh Cup*，加上十本公版經典全文（福爾摩斯、愛倫坡、布朗神父、《月光石》等），站內閱讀、點字查詞。經典取自 [Standard Ebooks](https://standardebooks.org/)（編輯部分為 CC0），逐本標示來源；封面為公版畫作，原創封面以 Figma AI 繪製。 |
 | 小說與 Threads Library | 共用私人書架，支援 EPUB／PDF／TXT 等文件匯入（可擷取文字的文件）、閱讀進度、字典、筆記、收藏與原文閱讀。 |
 | Research Lab | 論文閱讀、引用整理、參考資料、研究筆記、Paper Dungeon 與知識圖譜；另有獨立學術英文工作室（18 題客觀題、五種角色答辯情境），不需匯入論文。 |
@@ -309,6 +309,14 @@ python -m http.server 8765
 - 美術以專案 Figma 檔的 AI 生圖製作；對話、課文、短推理與三首曲子為原創，由 AI 協助編寫。沒有角色配音。
 - 檢查：`node scripts/town-data-test.mjs`、`node scripts/town-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
+
+## ECU University Press · 第三批：計算機科學完整版（2026-12-23）
+
+- 把三份計算機科學短讀物擴寫成完整教材，各八章、約 20–21 頁，並各用一個虛構事件貫穿：*Inside Computer Networks*（B1）、*Understanding Operating Systems*（B2）、*The Art of Data Structures*（B2）。
+- 新增 25 張圖解與 25 段可執行的 Python，輸出由 `scripts/press-books-test.mjs` 實際執行比對。
+- 原本的短讀物保留在圖書館 3F，標示為「精簡版」。
+- 內容由 AI 協助編寫，尚未經學科專家審訂。書目以 RFC 編號、原始論文或官方文件核對；Williams（1964）未附連結。
+- 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
 
 ## ECU University Press · 第二批：推理懸疑相關的知識（2026-12-23）
 
