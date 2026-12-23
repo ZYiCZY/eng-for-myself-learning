@@ -21,6 +21,8 @@ on:
       - 'js/press-figures.js'
       - 'university-press.css'
       - 'newspaper.css'
+      - 'js/newspaper.js'
+      - 'assets/engravings/**'
       - 'js/renderers.js'
       - 'books/press/**'
       - 'books/novels/**'
