@@ -249,7 +249,10 @@ app('music',MORNING,[
  ['搜尋、收藏與單曲循環，重新開啟後仍保留',async t=>{
   await t.open('音樂');const row=t.view.locator('.music-item:visible'),all=await row.count(),search=t.view.getByLabel('搜尋內建歌曲');
   await search.fill('CHOPIN');assert.ok(await row.count()>0&&await row.count()<all);assert.ok((await row.allInnerTexts()).every(x=>/chopin/i.test(x)));
-  const name=await row.first().locator('strong').innerText();await t.btn('收藏 '+name).click();
+  const name=await row.first().locator('strong').innerText();
+  await t.page.evaluate(()=>{window.taps=[];for(const n of ['pointerdown','pointerup','click','change'])addEventListener(n,e=>taps.push(n+' '+(e.target.className||e.target.tagName)+' '+(e.target.isConnected?'':'gone ')+(e.target.getAttribute?.('aria-label')||'')+' '+Math.round(e.clientY||0)),true);});
+  await t.btn('收藏 '+name).click();
+  assert.equal(await t.btn('收藏 '+name).getAttribute('aria-pressed'),'true','the heart did not take: '+JSON.stringify(await t.page.evaluate(()=>[taps,localStorage.getItem('ecu_music_v1'),document.querySelectorAll('[data-music-fav]').length])));
   await search.fill('zzzz');await t.view.getByText('找不到符合的歌曲').waitFor();await search.fill('');assert.equal(await row.count(),all);
   await t.btn('單曲循環').click();await t.load();await t.open('音樂');
   assert.equal(await t.btn('單曲循環').getAttribute('aria-pressed'),'true');await t.btn('♥ 收藏').click();
