@@ -24,4 +24,7 @@ await assert.rejects(applyDeviceMerge(storage,p,async()=>{throw Error('Simulated
 assert.deepEqual([...memory.entries()].sort(),before);
 let added=[];await applyDeviceMerge(storage,p,async books=>{added=books});
 assert.deepEqual(added,[book]);assert.equal(JSON.parse(memory.get('ecu_studio_v1'))['note:1'].text,'Keep local');
+// The walking island's save travels with the backup: a phone that has none receives it, a phone that has one keeps its own.
+const town={money:88,need:{food:50}};assert.equal(planDeviceMerge(local,{...incoming,town}).values.town.money,88);assert.equal(planDeviceMerge({...local,town:{money:5,need:{}}},{...incoming,town}).values.town.money,5);assert.equal(planDeviceMerge(local,incoming).values.town,null);assert.throws(()=>parseDeviceBackup({...incoming,town:{money:'x'}}));
+await applyDeviceMerge(storage,planDeviceMerge(local,{...incoming,town}),async()=>{});assert.equal(JSON.parse(memory.get('ecu_town_v1')).money,88);
 console.log('Device backup: format validation, conflict preservation, same-count content change, storage stamp, rollback and success passed.');

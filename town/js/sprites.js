@@ -1,0 +1,33 @@
+// Painted sprites: loading, cutting frames out of the sheets and placing people so their feet stay on the floor.
+import {ATLAS} from './atlas.js';
+const IM=new Map();
+export function img(name){let i=IM.get(name);if(i)return i;i=new Image();IM.set(name,i);i.crossOrigin='anonymous'; // keeps the canvas readable, so postcards can be saved
+ i.ready=new Promise(r=>{let again=false;i.onload=()=>{i.ok=true;r();};i.onerror=()=>{if(again)return r();again=true;i.removeAttribute('crossorigin');i.src=`art/${name}.webp?again`;};});i.src=`art/${name}.webp`;return i;}
+export const load=names=>Promise.all(names.map(n=>img(n).ready));
+export const size=(sheet,i)=>ATLAS[sheet][i];
+/* One frame with its foot point at (x,y). */
+export function frame(g,sheet,i,x,y,s=1,flip=false){const im=img(sheet);if(!im.ok)return;const [a,b,w,h,ax]=ATLAS[sheet][i];g.save();g.translate(x,y);g.scale(flip?-s:s,s);g.drawImage(im,a,b,w,h,-ax,-h,w,h);g.restore();}
+/* One frame centred in a box, for buttons and icons. */
+export function icon(g,sheet,i,x,y,w,h){const im=img(sheet);if(!im.ok)return;const [a,b,fw,fh]=ATLAS[sheet][i],k=Math.min(w/fw,h/fh);g.drawImage(im,a,b,fw,fh,x+(w-fw*k)/2,y+(h-fh*k)/2,fw*k,fh*k);}
+export const FOODS=['fish','sandwich','noodles','onigiri','crepe','cocoa','bubble','icedlatte','coffee','tea','scone','icecream','popcorn','pretzel','croissant','muffin','cake','toast','cookies','espresso','strawberries','toffees','book','shell'];
+export const food=(g,k,x,y,s=44)=>icon(g,'snacks',FOODS.indexOf(k),x-s/2,y-s,s,s);
+export const FACES=['smile','happy','laugh','wow','sad','angry','love','sleepy'];
+/* People who work on the island or live in the cities. */
+export const CREW={teacher:['teacher',0],cook:['staff',0],usher:['staff',1],tailor:['staff',2],agent:['staff',3],guard:['staff',4],cartman:['staff',5],baker:['staff',6],ramen:['staff',7],barista:['crew',0],bubbles:['crew',1],librarian:['crew',2],vinyl:['crew',3],lady:['crew',4],newyorker:['crew',5],painter:['crew',6],granny:['crew',7]};
+/* Portrait for dialogue: painted bust for Chloe, the platform's portraits for friends, a head-and-shoulders crop for staff. */
+export function bust(cv,who,mood='smile'){const g=cv.getContext('2d'),W=cv.width,H=cv.height;const draw=()=>{g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';
+ if(who==='Chloe'){const im=img('faces'),[a,b,w,h]=ATLAS.faces[Math.max(0,FACES.indexOf(mood))],k=Math.max(W/w,H/h);g.drawImage(im,a,b,w,h,(W-w*k)/2,H-h*k,w*k,h*k);}
+ else if(CREW[who]){const [s,i]=CREW[who],im=img(s),[a,b,w,h,ax]=ATLAS[s][i],c=h*.34,cw=c*W/H;g.drawImage(im,Math.max(a,a+ax-cw/2),b,Math.min(cw,w),c,Math.max(0,(cw/2-ax)/cw*W),H*.05,Math.min(cw,w)/cw*W,H*.95);}
+ else{const im=img('p-'+who.toLowerCase()),k=Math.max(W/im.naturalWidth,H/im.naturalHeight);g.drawImage(im,(W-im.naturalWidth*k)/2,0,im.naturalWidth*k,im.naturalHeight*k);}};
+ const im=who==='Chloe'?img('faces'):CREW[who]?img(CREW[who][0]):img('p-'+who.toLowerCase());cv.dataset.w=who+mood;if(im.ok)draw();else im.ready.then(()=>{if(cv.dataset.w===who+mood&&im.ok)draw();});}
+/* A person. o: sheet, x,y feet, s scale, step, dir, vert, moving, seat, back, eat, pose, t */
+export function person(g,o){const {sheet,x,y,s,t}=o;let f=0,flip=o.dir<0,dy=0;const beat=Math.floor((o.step||0)*2.6)%2,b2=Math.floor((o.step||0)*3)%2;
+ if(o.seat){f=o.eat?5:4;flip=false;}
+ else if(o.moving){if(o.vert<0){f=3;flip=!!b2;}else if(o.vert>0){f=0;flip=!!b2;}else f=beat?1:2;dy=(o.vert?b2:beat)?0:-7*s;}
+ else if(o.pose==='wave')f=6;
+ else if(o.pose==='gasp'||o.mood==='wow')f=7;
+ else if(o.pose==='dance'){const n=Math.floor(t*3.2);f=[6,0,6,7][n%4];flip=n%2===1;dy=-Math.abs(Math.sin(t*3.2*Math.PI))*26*s;}
+ else if(o.pose==='cheer'){f=6;dy=-Math.abs(Math.sin(t*7))*46*s;}
+ else if(o.pose==='work')f=5;
+ else{f=o.back?3:0;flip=false;}
+ const br=o.moving?1:1+Math.sin(t*2+x)*.004;g.save();g.translate(x,y+dy);g.scale(1,br);frame(g,sheet,f,0,0,s,flip);g.restore();}

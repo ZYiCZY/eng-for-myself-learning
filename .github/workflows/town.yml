@@ -1,0 +1,48 @@
+name: Chloe's Island (town)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'town/**'
+      - 'scripts/town-*.mjs'
+      - '.github/workflows/town.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'town/**'
+      - 'scripts/town-*.mjs'
+      - '.github/workflows/town.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        part: ['life,trip', 'out', 'night,land', 'days']
+    env:
+      ECU_ENGINE: ${{ matrix.engine }}
+      TOWN_PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/town-data-test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Walk through the island
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/town-server.log 2>&1 &
+          for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/town/ >/dev/null && break; sleep 1; done
+          mkdir -p town-diagnostics
+          TOWN_SHOTS=town-diagnostics node scripts/town-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: town-${{ matrix.engine }}-${{ strategy.job-index }}
+          path: town-diagnostics/
+          if-no-files-found: ignore
