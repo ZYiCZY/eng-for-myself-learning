@@ -1,5 +1,5 @@
 // 資管所考試線：八科中文重點、名詞對照與間隔複習練習。網址 #/university/exam 與 #/university/exam/<科目>。
-import {SUBJECTS} from './exam-line-data.js?v=20261224-exam2';
+import {SUBJECTS} from './exam-line-data.js?v=20261224-exam3';
 export const BOX_DAYS=[1,3,7,16,35];
 const pad=n=>String(n).padStart(2,'0'),day=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 export const today=()=>day(new Date());
