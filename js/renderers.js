@@ -5,6 +5,7 @@ import { practiceHistory } from './skill-lab.js?v=20261215-audio1';
 import { getGrammarMistakes } from './academy.js?v=20261215-audio1';
 import { renderJourney } from './journey.js?v=20261215-audio1';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
+import { exportMenu } from './newspaper.js?v=20261223-print1';
 import { getPressCover } from './press-covers.js?v=20261215-audio1';
 import { LEVEL_LABELS } from './store.js?v=20261215-audio1';
 import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261215-audio1';
@@ -359,6 +360,7 @@ function renderPressFeature(lesson, uiState, {split, wordCount, hasStrongLanguag
           <button type="button" class="btn sm" data-act="speakArticle" data-lesson-id="${esc(lesson.id)}">▶ 朗讀全文</button>
           <button type="button" class="btn sm" data-act="stopSpeak">■ 停止</button>
           <button type="button" class="btn sm ${uiState.highlight ? 'selected' : ''}" data-act="toggleHighlight">${uiState.highlight ? '單字標記：開' : '單字標記：關'}</button>
+          ${exportMenu()}
           <details data-reader-panel="press-tools" ${uiState.readerPanels?.["press-tools"] ? 'open' : ''}><summary>更多工具</summary><div class="row">
             <select id="accentSelect" class="field" aria-label="真人發音口音" style="padding:5px 9px;font-size:12.5px">
             ${[['en-GB','英式 (UK)'],['en-US','美式 (US)'],['compare','英美比較'],['mixed','多口音']].map(([v,t])=>`<option value="${v}" ${getAccent()===v?'selected':''}>${t}</option>`).join('')}
@@ -399,9 +401,9 @@ function renderPressFeature(lesson, uiState, {split, wordCount, hasStrongLanguag
 
       <section class="card">
         <h2>關於這篇</h2>
-        ${lab ? '<p class="mt-sm"><strong>自編仿外刊｜非真實新聞</strong> · 人物、案例及事件為學習用虛構內容。</p>' : ''}
+        ${lab ? '<p class="mt-sm" data-press-source><strong>自編仿外刊｜非真實新聞</strong> · 人物、案例及事件為學習用虛構內容。</p>' : ''}
         ${lesson.sourceUrl && /^https?:\/\//i.test(lesson.sourceUrl) ? `
-          <div class="callout info">
+          <div class="callout info" data-press-source>
             <strong>${isLabReading(lesson) ? '延伸閱讀（非本文原文）：' : '原文來源（教材為改寫）：'}</strong>${esc(lesson.sourceName || '參考資料')} ${lesson.publishedAt ? `(${esc(lesson.publishedAt)})` : ''} ·
             <a href="${esc(lesson.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(lesson.sourceUrl)} ↗</a>
           </div>
