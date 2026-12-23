@@ -46,3 +46,7 @@ export function handBack(state,s=store()){
 }
 export const townMessages=(n,s=store())=>{const l=readTown(s)?.inbox?.[n];return Array.isArray(l)?l:[];};
 export const firstMessages=(n,s=store())=>{const l=readFirst(s)?.privateThreads?.[n];return Array.isArray(l)?l.filter(h=>Array.isArray(h?.lines)):[];};
+/* ---- the English side: words kept and lessons to go over ---- */
+export const kept=(s=store())=>{const t=readTown(s),list=k=>Array.isArray(t?.[k])?t[k].filter(obj):[];return {words:list('words'),slips:list('slips'),miss:Array.isArray(t?.miss)?t.miss.filter(x=>typeof x==='string'):[],life:!!t?.life};};
+// A question from the academy answered correctly on the review page leaves the island's list too.
+export function mend(key,s=store()){const t=readTown(s);if(!t||!Array.isArray(t.miss)||!t.miss.includes(key))return true;try{s.setItem(TOWN_KEY,JSON.stringify({...t,miss:t.miss.filter(k=>k!==key)}));return true;}catch{return false;}}

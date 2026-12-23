@@ -1,9 +1,8 @@
 // The island day: a clock, where everyone is at each hour, and the messages friends send. All written for this island.
 /* ---- clock ----
-   Story time runs only while the game is open: one minute a second. Real time follows this device.
+   Story time runs only while the game is open: one minute a second. Real time follows the zone the island is set to.
    Both are kept as whole minutes from the start of a Monday, so a day number and a weekday can be read from either. */
-const DAY=1440,MONDAY=Date.UTC(2024,0,1)/6e4; // 1 January 2024 was a Monday
-export const realMinutes=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/6e4-MONDAY+d.getHours()*60+d.getMinutes();};
+const DAY=1440;
 export const WEEK=[['Monday','星期一'],['Tuesday','星期二'],['Wednesday','星期三'],['Thursday','星期四'],['Friday','星期五'],['Saturday','星期六'],['Sunday','星期日']];
 export const day=m=>Math.floor(m/DAY),hour=m=>(m%DAY)/60,weekday=m=>day(m)%7,weekend=m=>weekday(m)>4;
 export const two=n=>String(n).padStart(2,'0'),clock=m=>`${Math.floor(hour(m))}:${two(Math.floor(m%60))}`;
@@ -27,8 +26,11 @@ const PLAN={
 const parsed=Object.fromEntries(Object.entries(PLAN).map(([n,l])=>[n,l.map(s=>s.split(' ').map(x=>{const [,h,p]=x.match(/^(\d+)(.+)$/);return [+h,p];}))]));
 export const NAMES10=Object.keys(PLAN);
 /* What a friend is doing at a moment: {place, from, until}, hours of that day. */
-export function plan(n,m){const l=parsed[n][weekend(m)?1:0],h=hour(m);let i=l.length-1;while(i>0&&l[i][0]>h)i--;return {place:l[i][1],from:l[i][0],until:l[i+1]?.[0]??24};}
-export const today=(n,m)=>parsed[n][weekend(m)?1:0];
+// Weekends, and school holidays once the calendar says when they are.
+let off=weekend;export const setOff=f=>{off=f;};
+let dates=()=>null;export const setDates=f=>{dates=f;}; // evenings arranged with another friend
+export function plan(n,m){const l=parsed[n][off(m)?1:0],h=hour(m);let i=l.length-1;while(i>0&&l[i][0]>h)i--;const own={place:l[i][1],from:l[i][0],until:l[i+1]?.[0]??24},w=own.place==='bed'?null:dates(n,m);return w?{place:w.place,from:w.from,until:w.until}:own;}
+export const today=(n,m)=>parsed[n][off(m)?1:0];
 /* ---- messages ----
    inv: an invitation, {p} becomes the place. yes/no: the reply. here: answer to "Where are you?". late: they were asleep.
    come: they agree to come and find you. busy: they can't. chat: small conversations, each [message, [your line, their answer]...]. */
