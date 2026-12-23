@@ -3,13 +3,14 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-town1';
-import {mountMapHome} from './island-map-home.js?v=20261223-town1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261223-home1';
+import {renderTownHome,mountTownHome} from './town-home.js?v=20261223-home1';
+import {mountMapHome} from './island-map-home.js?v=20261223-home1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-music1';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261223-home1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-town1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261223-home1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -23,7 +24,7 @@ import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advan
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261218-rc5.4.2-listening';
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261223-town1';
+import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261223-home1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
@@ -55,7 +56,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261223-paper3';
+} from './extra-views.js?v=20261223-home1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-b1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
@@ -82,7 +83,7 @@ import {
 const store = createStore();
 
 const uiState = {
-  view: 'home',islandMode:'map',islandChat:'',phoneApp:'home',phoneSub:'',islandDecor:null,islandClock:null,islandStep:15,islandSetDay:null,islandSetTime:'',readingId:null,readingSearch:'',lastEnroll:null,
+  view: 'home',islandMode:'town',islandChat:'',phoneApp:'home',phoneSub:'',islandDecor:null,islandClock:null,islandStep:15,islandSetDay:null,islandSetTime:'',readingId:null,readingSearch:'',lastEnroll:null,
   lessonTrack: 'all',
   lessonTopic: 'all',
   highlight: true,
@@ -291,7 +292,7 @@ function enterPage(view){
  // Explicit menu selection returns to that area's lobby, not a stale exercise.
  // In-memory sessions and persistent attempts remain available from resume controls.
  if(['cinema','press','mystery'].includes(view)){uiState.readingId=null;uiState.readingSearch='';uiState.mysteryReading=false;}
- if(view==='home'){uiState.islandMode='map';uiState.islandChat='';uiState.islandClock=null;}
+ if(view==='home'){uiState.islandMode='town';uiState.islandChat='';uiState.islandClock=null;}
  if(view==='grammar'){uiState.academyMode='home';uiState.learningGame=null;}
  if(view==='vocab'){uiState.lexMode='home';uiState.learningGame=null;}
  if(view==='listening'&&uiState.skillSessions.listening?.finishedAt)delete uiState.skillSessions.listening;if(view==='game'){uiState.guildTab='map';uiState.expeditionOpen=false;uiState.atlasReturn=false;}
@@ -458,7 +459,7 @@ function render() {
     university: () => '<div id="universityRoot"></div>',
     universe: () => '<div id="universeRoot"></div>',
     acting: () => renderActing(uiState),
-    home: () => (uiState.islandMode==='map'?renderDailyShortcut(store,practiceHistory()):'')+renderIsland(store,uiState),
+    home: () => uiState.islandMode==='town'&&!uiState.islandClock?renderTownHome(store):(uiState.islandMode==='map'?renderDailyShortcut(store,practiceHistory()):'')+renderIsland(store,uiState),
     overview: () => renderHome(store,uiState),
     learn: () => renderJourney(store,practiceHistory(),studioLog())+renderHub('learn',store)+'<details class="card"><summary>接續上次與其他快捷操作</summary>'+renderDashboard(store,'',dashboardResumes())+'</details>',
     reading: () => renderHub('reading',store),
@@ -508,6 +509,10 @@ function render() {
     </footer>
   `;
   mountMapHome();
+  const town=uiState.view==='home'&&uiState.islandMode==='town'&&!uiState.islandClock;
+  mountTownHome(town,uiState.view==='data');
+  // The island's own links lead to #/home/phone and the like; #/home itself always means the island.
+  if(town&&/^#\/home\/./.test(location.hash))history.replaceState(null,'','#/home');
   mountDeferredFeatures();
   lastReadPct = -1;
   lastTopBtnHidden = null;
@@ -1812,7 +1817,8 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview','acting','threads','research','unknown','universe','university',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
+const HOME_MODES=['map','phone','diary','calendar','homes','career','scene'];
+function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','exams','overview','acting','threads','research','unknown','universe','university',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='home'){uiState.islandMode=HOME_MODES.includes(id)?id:'town';uiState.islandChat='';uiState.islandClock=null;}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
 routeFromHash(true);
 render();
 bindMusic();

@@ -6,7 +6,7 @@ const {defaultBrowserType,...phone}=devices[engine==='webkit'?'iPhone 15':'Pixel
 const browser=await (engine==='webkit'?webkit:chromium).launch();
 try{for(const [name,options] of [['phone',phone],['desktop',{viewport:{width:1280,height:900}}]]){
  const context=await browser.newContext(options),page=await context.newPage(),errors=[];page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
+ await page.goto(base+'#/home/map',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
  await page.locator('.em-player canvas.em-pixel-sprite').waitFor();
  const clear=await page.evaluate(()=>{const a=document.querySelector('.em-player .em-pixel-sprite').getBoundingClientRect(),b=document.querySelector('.em-pin.current').getBoundingClientRect();return {overlap:Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))/a.width,height:a.height};});
  assert(clear.overlap<.35,'Chloe starts behind the place name: '+JSON.stringify(clear));

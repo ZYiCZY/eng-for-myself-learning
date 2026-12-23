@@ -27,4 +27,6 @@ assert.deepEqual(added,[book]);assert.equal(JSON.parse(memory.get('ecu_studio_v1
 // The walking island's save travels with the backup: a phone that has none receives it, a phone that has one keeps its own.
 const town={money:88,need:{food:50}};assert.equal(planDeviceMerge(local,{...incoming,town}).values.town.money,88);assert.equal(planDeviceMerge({...local,town:{money:5,need:{}}},{...incoming,town}).values.town.money,5);assert.equal(planDeviceMerge(local,incoming).values.town,null);assert.throws(()=>parseDeviceBackup({...incoming,town:{money:'x'}}));
 await applyDeviceMerge(storage,planDeviceMerge(local,{...incoming,town}),async()=>{});assert.equal(JSON.parse(memory.get('ecu_town_v1')).money,88);
+// Opening the home page starts an empty island; that one gives way to a backup, a played one does not.
+const untouched={money:60,need:{},outfits:['cardigan','pyjamas'],bond:{},done:{},album:[],inbox:{Percy:[{en:'hi'}]}};assert.equal(planDeviceMerge({...local,town:untouched},{...incoming,town}).values.town.money,88);assert.equal(planDeviceMerge({...local,town:{...untouched,bond:{Percy:1}}},{...incoming,town}).values.town.money,60);
 console.log('Device backup: format validation, conflict preservation, same-count content change, storage stamp, rollback and success passed.');

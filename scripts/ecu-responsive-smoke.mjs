@@ -5,7 +5,7 @@ const engine=process.env.ECU_ENGINE||'chromium';
 const browser=await {chromium,webkit,firefox}[engine].launch({headless:true});
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
 const sizes=[[320,568],[390,844],[412,915],[768,1024],[1024,768],[844,390],[1440,900]];
-const routes=['university','university/information-systems-in-practice/4','university/designing-research/2','home','learn','reading','exams','overview','cinema','mystery','press','novels','threads','research','unknown','universe','studio','acting','game','missions','vocab','grammar','exam','toeic','listening','recall','british','ielts','toefl','review','analytics','data'];
+const routes=['university','university/information-systems-in-practice/4','university/designing-research/2','home','learn','reading','exams','overview','home/map','cinema','mystery','press','novels','threads','research','unknown','universe','studio','acting','game','missions','vocab','grammar','exam','toeic','listening','recall','british','ielts','toefl','review','analytics','data'];
 const dir='ecu-responsive-diagnostics/'+engine;
 await mkdir(dir,{recursive:true});
 const results=[],failures=[];
@@ -134,7 +134,7 @@ try{
    assert.equal(await group.count(),0);assert.equal(await inv.count(),0);
    await page.evaluate(raw=>{if(raw===null)localStorage.removeItem('ecu_studio_v1');else localStorage.setItem('ecu_studio_v1',raw)},beforeStudio);
    // Verify that map thumbnail paths are either generated derivatives or the approved same-character originals.
-   await goto(page,'home');
+   await goto(page,'home/map');
    const portraitPaths=await page.locator('.em-npcs img').evaluateAll(nodes=>nodes.map(n=>({src:n.getAttribute('src'),fallback:n.dataset.portraitFull||''})));
    for(const item of portraitPaths){
     assert(/assets\/portraits\/(?:figma-v1\/[^/]+\.png|thumb-v1\/[^/]+\.webp)\?v=/.test(item.src||''));
@@ -288,7 +288,7 @@ try{
    await audit(page,'library-dark',width,height);
    await goto(page,'home');
    await audit(page,'island-dark',width,height);
-   await goto(page,'home');
+   await goto(page,'home/map');
    await page.locator('.em-profile [data-island-mode="phone"]').click();
    await page.locator('.iphone16-screen').waitFor();
    // Reopening the phone intentionally retains the previous app. Explicitly return to the launcher.
@@ -363,7 +363,7 @@ try{
  const blocked=[];
  try{
   await isolated.route(/\/assets\/(?:optimized\/social\/[^/?]+\.webp|social\/[^/?]+\.png)(?:\?|$)/i,async route=>{blocked.push(route.request().url());await route.abort();});
-  await goto(imagePage,'home');
+  await goto(imagePage,'home/map');
   await imagePage.locator('.em-profile [data-island-mode="phone"]').click();
   await imagePage.locator('.ip-dock [data-phone-app="ig"]').click();
   const picture=imagePage.locator('.ip-ig-post .ip-picture.ip-ig-photo img').first();

@@ -1,0 +1,18 @@
+/* Home = the walking island: a thin study strip, the island, then the tab bar. */
+#townHost iframe{display:block;width:100%;height:100%;border:0;background:#8fd0dc}
+.town-strip{display:flex;align-items:center;gap:8px;height:52px;padding:0 12px;box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--line)}
+.town-strip p{flex:1 1 auto;min-width:0;margin:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.town-strip p span{color:var(--muted)}
+.town-strip .btn{flex:none;min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+body.town-home{--town-tabs:0px;--town-top:env(safe-area-inset-top,0px)}
+body.town-home .main-wrap{display:block;min-height:0}
+body.town-home .main-content{padding:var(--town-top) 0 0!important;max-width:none!important;margin:0!important;background:var(--surface)}
+body.town-home .mobile-bar,body.town-home .topbar,body.town-home .footer-note,body.town-home #backToTopBtn{display:none!important}
+body.town-home #townHost{height:calc(100vh - 52px - var(--town-tabs) - var(--town-top));height:calc(100dvh - 52px - var(--town-tabs) - var(--town-top))}
+@media(max-width:1100px){
+ body.town-home{--town-tabs:calc(64px + env(safe-area-inset-bottom,0px))}
+ body.town-home .mobile-tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;height:var(--town-tabs);min-height:0;box-sizing:border-box}
+}
+@media(max-width:899px){.town-strip .town-wide{display:none}}
+@media(max-width:360px){.town-strip p strong{display:none}}
+@media(min-width:1101px){.town-strip [data-town-menu]{display:none}}
