@@ -1,0 +1,26 @@
+/* "My music" (js/music-library.js): the same panel on the site and inside the island, in each one's own colours. */
+.ml{display:grid;gap:8px;align-content:start;min-width:0;--ml-on:var(--accent-soft,#d9ead3);--ml-edge:var(--brand,var(--green,#2f6b4f))}
+.ml [hidden]{display:none!important}
+.ml>*,.ml-row>*{min-width:0}
+.ml-row,.ml-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ml .ml-btn{width:auto;flex:none;min-height:44px;min-width:44px;margin:0;padding:4px 12px;font-size:15px;max-width:100%;overflow-wrap:anywhere}
+.ml .ml-btn:disabled{opacity:.45}
+.ml .ml-field{flex:1 1 130px;width:100%;min-width:0;min-height:44px;margin:0;padding:6px 10px;box-sizing:border-box;font:inherit;font-size:16px;color:inherit;background:var(--surface,#fffdf5);border:1.5px solid var(--line);border-radius:10px}
+.ml-chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px}
+.ml .ml-chips .ml-btn{white-space:nowrap;max-width:none}
+.ml-chips .ml-cap{flex:none;position:sticky;left:0;z-index:1;padding:10px 6px 10px 0;background:var(--surface,var(--paper,#fdf8ea));opacity:1}
+.ml-cap{flex:1 1 100%;font-size:13px;font-weight:700;opacity:.8}
+.ml .ml-note{margin:0;font-size:13px;line-height:1.5;opacity:.85}
+.ml .ml-note:empty{display:none}
+.ml .ml-btn[aria-pressed=true]:not(.ml-icon),.ml .ml-song.on .ml-play{background:var(--ml-on)!important;outline:2px solid var(--ml-edge);outline-offset:-2px}
+.ml .ml-sure{background:#b8483c!important;color:#fff!important}
+.ml-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ml-song{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:0;padding:0;border:0}
+.ml .ml-play{flex:1 1 150px;min-width:0;width:auto;min-height:48px;margin:0;padding:6px 12px;display:grid;align-content:center;gap:2px;text-align:left;font:inherit;color:inherit;background:var(--surface,#f8efd9);border:1px solid var(--line);border-radius:12px;cursor:pointer;overflow-wrap:anywhere}
+.ml-play b{font-size:15px;line-height:1.25}.ml-play span{font-size:12px;line-height:1.3;opacity:.8}
+.ml-play *{pointer-events:none}
+.ml .playing .ml-play b::before{content:'♫ '}
+.ml .ml-icon{padding:4px 8px;font-size:18px}
+.ml-more{flex:1 1 100%;display:grid;gap:10px;padding:10px;border:1px dashed var(--line);border-radius:12px;box-sizing:border-box;min-width:0}
+.ml-edit{display:grid;gap:8px}
+.ml-label{display:grid;gap:3px;font-size:13px;font-weight:700;margin:0}

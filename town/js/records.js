@@ -19,11 +19,12 @@ export async function open(){if(deck)return deck;
  try{if(window.parent!==window&&window.parent.ecuMusic){deck=window.parent.ecuMusic;home=window.parent;return deck;}}catch{/* framed by someone else */}
  const m=await import(OWN);for(const t of m.musicTracks())for(const k of ['src','cover'])if(t[k]?.startsWith('./assets/'))t[k]='.'+t[k]; // this page sits one folder deeper
  m.bindMusic();deck=m;home=window;return m;}
+export const library=()=>deck;
 export const state=()=>deck?deck.musicState():null;
 export const playing=()=>!!state()?.playing;
 export const tracks=()=>deck?deck.musicTracks():[];
 const tune=()=>dispatchEvent(new Event('town:tune')); // the radio and the telly make way
-export const play=id=>{tune();return deck.playTrack(id);},pause=()=>deck?.pauseMusic(),next=()=>{tune();return deck.nextTrack(1);};
+export const play=(id,view)=>{tune();return deck.library?deck.library.play(id,view):deck.playTrack(id);},pause=()=>deck?.pauseMusic(),next=()=>{tune();return deck.nextTrack(1);};
 export const external=()=>!!deck?.externalMusicMode();
 const pref=()=>{try{return JSON.parse(localStorage.getItem('ecu_music_v1'))||{};}catch{return {};}};
 export const hearts=()=>new Set(Array.isArray(pref().favorites)?pref().favorites:[]);

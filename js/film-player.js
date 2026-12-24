@@ -78,7 +78,7 @@ export function mountFilms(root,{say=(p,t)=>{p.textContent=t;},playing=()=>true,
   subs.append(line,lineZh);stage.append(v);if(modes)stage.append(subs);
   const head=el('div','fm-head');if(!only)head.append(press('← 所有電影',shelf));const name=el('div');name.append(el('b','',f.title),el('span','',`${f.zh}（${f.year}）．${lengthText(f.seconds)}`));head.append(name);
   box.append(head,stage,note,bar);if(!modes)box.append(el('p','fm-small',f.silent?'這部是默片，英文都在畫面的字卡上，看不懂就按暫停。':'這部沒有字幕檔，適合練純聽力。'));if(modes)box.append(script);box.append(mine,about);root.replaceChildren(box);opinion();load(look.low,start);
-  for(const [lang,put] of [['en',l=>en=l],['zh',l=>zh=l]])if(f.subs[lang])cuesOf(f,lang).then(l=>{if(dead)return;put(l);draw(true);captions();}).catch(()=>{if(!dead)tell((lang==='en'?'英文':'中文')+'字幕現在抓不到，影片還是可以看。');});
+  for(const [lang,put] of [['en',l=>en=l],['zh',l=>zh=l]])if(f.subs[lang])cuesOf(f,lang).then(l=>{if(dead)return;put(l);draw(true);captions();}).catch(()=>{if(!dead&&!v.error&&!none())tell((lang==='en'?'英文':'中文')+'字幕現在抓不到，影片還是可以看。');});
  }
  const f=only&&filmOf(only);if(f)open(f);else shelf();
  return {video:()=>video,pause:()=>video?.pause(),stop:()=>{stop();stop=()=>{};}};

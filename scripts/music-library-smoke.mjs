@@ -1,0 +1,46 @@
+// "My music" from the ♫ panel and from the island: bring songs in, sort them, make a playlist, and find the same library in both places and after a reload.
+import assert from 'node:assert/strict';import {createRequire} from 'node:module';
+const pw=createRequire(import.meta.url)('playwright'),engine=process.env.ECU_ENGINE||'chromium',base=process.env.SITE_URL||'http://127.0.0.1:8765/',shots=process.env.SHOTS;
+// A quiet second of sound; each file is a little different, so none is taken for a copy of another.
+const wav=n=>{const b=Buffer.alloc(44+16000);b.write('RIFF',0);b.writeUInt32LE(36+16000,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(8000,24);b.writeUInt32LE(16000,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(16000,40);b.writeInt16LE(n,44);return b;};
+const song=(name,n)=>({name,mimeType:'audio/wav',buffer:wav(n)});
+const browser=await pw[engine].launch(engine==='chromium'?{args:['--autoplay-policy=no-user-gesture-required']}:{});
+// WebKit reports a download of our own that a reload cut short as an access control error.
+const cutShort=m=>engine==='webkit'&&m.includes(new URL(base).host+'/')&&m.endsWith('due to access control checks.');
+const run=async(name,viewport)=>{
+ const ctx=await browser.newContext({viewport,hasTouch:name==='phone',serviceWorkers:'block'}),page=await ctx.newPage(),errors=[];page.setDefaultTimeout(20000);page.on('pageerror',e=>{if(!cutShort(e.message))errors.push(e.message);});
+ const shot=n=>shots?page.screenshot({path:`${shots}/${n}-${name}.png`}):null,ok=t=>console.log('ok   '+name+' '+t);
+ const open=async()=>{await page.goto(base+'#/learn',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await ear();};
+ const ear=async()=>{await page.locator('[data-mini-open]:visible').first().click();await page.locator('.mini-player .ml-song').first().waitFor();};
+ const box=page.locator('.mini-player'),row=(t,b=box)=>b.locator('.ml-song',{hasText:t}),said=async t=>{const n=box.locator('.ml-note[role=status]');await n.filter({hasText:t}).waitFor().catch(async()=>{throw Error('wanted “'+t+'”, the panel says “'+await n.textContent()+'”');});};
+ const fits=async()=>{const r=await page.evaluate(()=>{const p=document.querySelector('.mini-player').getBoundingClientRect(),g=document.querySelector('.mini-page');return [p.left>=0,p.right<=innerWidth,p.bottom<=innerHeight+1,g.scrollWidth<=g.clientWidth+1,document.documentElement.scrollWidth<=innerWidth+1];});assert(r.every(Boolean),'the panel fits: '+r);};
+ // A list made in the phone's Music app before this change must still be there.
+ await ctx.addInitScript(()=>{if(!localStorage.getItem('ecu-local-playlists-v2'))localStorage.setItem('ecu-local-playlists-v2',JSON.stringify({lists:[{id:'default',name:'舊清單',ids:[]}],active:'default'}));});
+ if(name==='desktop')await ctx.addInitScript(()=>{const put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(v,...a){if(v?.file instanceof Blob)throw new DOMException('no files here','DataCloneError');return put.call(this,v,...a);};}); // as in a private window of Safari
+ await open();await box.getByRole('button',{name:/^舊清單/}).waitFor();
+ await box.locator('input[type=file]').setInputFiles([song('Rain Walk.wav',1),song('Bus Home.wav',2),song('Rain Again.wav',1),{name:'notes.txt',mimeType:'text/plain',buffer:Buffer.from('no')}]);
+ await said('匯入了 2 首；1 首已經有了；1 個不是能播的音樂檔');assert.equal(await box.locator('.ml-song').count(),2);await fits();await shot('music-imported');ok('songs come in from the ♫ panel, copies and other files are refused');
+ await box.getByRole('button',{name:'＋ 新分類'}).click();await box.getByLabel('新分類的名稱').fill('讀書用');await box.getByRole('button',{name:'好',exact:true}).click();
+ await box.getByRole('button',{name:'讀書用'}).and(box.locator('[aria-pressed=true]')).waitFor();await box.getByRole('button',{name:'全部'}).click();
+ for(const t of ['Rain Walk','Windsor Morning']){await box.getByLabel('整理 '+t).click();await box.locator('.ml-more select').selectOption({label:'讀書用'});await box.getByLabel('整理 '+t).click();}
+ await box.getByRole('button',{name:'讀書用'}).click();assert.equal(await box.locator('.ml-song').count(),2);ok('a category holds her song and a built-in one');
+ await box.getByRole('button',{name:'全部'}).click();await box.getByLabel('整理 Bus Home').click();await fits();await shot('music-sort');
+ await box.locator('.ml-more').getByRole('button',{name:'＋ 新清單'}).click();await box.getByLabel('新播放清單的名稱').fill('通勤');await box.getByRole('button',{name:'好',exact:true}).click();await box.locator('.ml-more').getByRole('button',{name:'✓ 通勤'}).waitFor();
+ await box.getByLabel('整理 Rain Walk').click();await box.locator('.ml-more').getByRole('button',{name:'＋ 通勤'}).click();
+ await box.getByRole('button',{name:'通勤（2）',exact:true}).click();await box.getByLabel('整理 Rain Walk').click();await box.getByRole('button',{name:'↑ 往前'}).click();
+ assert.match(await box.locator('.ml-song').first().textContent(),/Rain Walk/);await box.getByLabel('歌名').fill('Rain Walk Two');await box.getByLabel('歌手').fill('Me');await box.getByRole('button',{name:'儲存'}).click();await said('改好了');await row('Rain Walk Two').waitFor();ok('a playlist is made, filled and put in order, and a song is renamed');
+ if(engine==='chromium'){await box.getByRole('button',{name:'▶ 播放這 2 首'}).click();
+  const played=[];for(let i=0;i<60&&played.length<3;i++){const id=await page.evaluate(()=>window.ecuMusic.musicState().track.title);if(played.at(-1)!==id)played.push(id);await page.waitForTimeout(100);}
+  assert.deepEqual(played,['Rain Walk Two','Bus Home','Rain Walk Two'],'the list plays round');ok('the playlist plays its own songs and goes round');}
+ await page.reload();await page.waitForFunction(()=>window.ecuAppReady===true);await ear();await box.getByRole('button',{name:'通勤（2）',exact:true}).click();assert.match(await box.locator('.ml-song').first().textContent(),/Rain Walk Two/);await box.getByRole('button',{name:/^舊清單/}).waitFor();ok('everything is still there after a reload');
+ await box.locator('.mini-close').click();await page.evaluate(()=>{location.hash='#/home';});const f=page.frameLocator('#townHost iframe');await page.waitForFunction(()=>document.querySelector('#townHost iframe')?.contentWindow?.__ready,null,{timeout:60000});
+ const inside=page.frames().find(x=>/\/town\//.test(x.url()));await inside.evaluate(()=>window.__town.G.listen());const deck=f.locator('.deck');await deck.locator('.tabs button',{hasText:'My music'}).click();
+ await deck.getByRole('button',{name:'通勤（2）',exact:true}).click();await row('Rain Walk Two',deck).waitFor();
+ await deck.locator('.ml input[type=file]').setInputFiles([song('Harbour Lights.wav',5)]);await deck.getByRole('button',{name:'通勤（3）',exact:true}).waitFor();
+ await row('Harbour Lights',deck).scrollIntoViewIfNeeded();assert(await inside.evaluate(()=>{const b=document.querySelector('#sheet .body');return b.scrollWidth<=b.clientWidth+1;}),'the panel fits the island sheet');await shot('music-island');ok('the island shows the same lists, and a song brought in there joins the open one');
+ await row('Harbour Lights',deck).locator('.ml-play').click();if(engine==='chromium')await page.waitForFunction(()=>window.ecuMusic.musicState().track.title==='Harbour Lights');
+ await page.evaluate(()=>{window.ecuMusic.pauseMusic();location.hash='#/learn';});await ear();await box.getByRole('button',{name:'通勤（3）',exact:true}).click();await box.getByLabel('整理 Harbour Lights').click();await box.getByRole('button',{name:'刪除這首'}).click();await box.getByRole('button',{name:/再按一次刪除/}).click();await said('刪除了');
+ await box.getByRole('button',{name:'通勤（2）',exact:true}).waitFor();await box.getByRole('button',{name:'刪除清單'}).click();await box.getByRole('button',{name:/再按一次刪除/}).click();await box.getByRole('button',{name:'我匯入的',exact:true}).click();assert.equal(await box.locator('.ml-song').count(),2);ok('a song and a list are deleted on the second tap, and the other songs stay');
+ assert.deepEqual(errors,[]);await ctx.close();};
+const results=await Promise.allSettled([run('phone',{width:360,height:740}),run('desktop',{width:1280,height:800})]);await browser.close();const bad=results.filter(r=>r.status==='rejected');for(const r of bad)console.error(r.reason);if(bad.length)process.exit(1);
+console.log('my music, '+engine+': passed');
