@@ -1,5 +1,5 @@
 import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261215-audio1';
-import {ENGRAVING_NOTE,engravingFor,exportMenu,paperDate,storyBands} from './newspaper.js?v=20261223-book1';
+import {ENGRAVING_NOTE,engravingFor,exportMenu,paperDate,storyBands} from './newspaper.js?v=20261224-read1';
 import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
 import {shelfRows} from './library-shelf.js?v=20261223-book1';
@@ -17,7 +17,7 @@ export { getPosterForSeries };
 
 const chapterRecordLabel=(b,ch,log)=>chapterRecord(b,ch,log).completed?"本章已讀（取消）":"讀完本章 · 標記已讀";
 const articleCredit=a=>{const at=a.lastIndexOf(' · ');return at<0?['',a]:[a.slice(0,at),a.slice(at+3)];};
-const renderSource=(b,name)=>{const url=safeSource(b.sourceUrl);if(!url)return '';const lic=safeSource(b.licenceUrl);return `<p class="small muted reader-source">來源：<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${name?`看 ${esc(name)} 原文 ↗`:esc(url)}</a>${b.licence?' · 授權：'+(lic?`<a href="${esc(lic)}" target="_blank" rel="noopener noreferrer">${esc(b.licence)}</a>`:esc(b.licence)):''}</p>`;};
+const renderSource=(b,name)=>{if(b.licence==='ECU 自編內容')return '<p class="small muted reader-source">ECU 自編文章，AI 協助編寫，不是新聞報導。查證用的資料列在文末。</p>';const url=safeSource(b.sourceUrl);if(!url)return '';const lic=safeSource(b.licenceUrl);return `<p class="small muted reader-source">來源：<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${name?`看 ${esc(name)} 原文 ↗`:esc(url)}</a>${b.licence?' · 授權：'+(lic?`<a href="${esc(lic)}" target="_blank" rel="noopener noreferrer">${esc(b.licence)}</a>`:esc(b.licence)):''}</p>`;};
 // Licensed articles keep the links of the original: a small ↗ (drawn in CSS, so the text itself is unchanged) follows the linked words.
 export function linkedParagraph(para,links=[]){
   let out='',last=0;

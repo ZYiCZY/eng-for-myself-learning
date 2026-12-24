@@ -201,13 +201,17 @@ try{
  await goto('reading');
  const lobbyToggle=page.locator('[data-astral-floor="1"]');if(await lobbyToggle.getAttribute('aria-pressed')==='true')await lobbyToggle.click();
  const lobby=page.locator('#astralFloorLobby');
- await lobby.locator('[data-lobby-news] .ok-item').nth(4).waitFor();
+ await lobby.locator('[data-lobby-articles] .ok-item').nth(4).waitFor();
+ // What a reader sees first opens here; anything that leaves the site waits in a closed fold.
+ assert.equal(await lobby.locator('a[target="_blank"]:visible').count(),0,'1F shows no outside link before the fold is opened');
  assert.equal(await page.locator('[data-astral-floor=""]').getAttribute('aria-pressed'),'true','1F is marked as the current floor');
  assert.equal(await page.locator('[data-astral-floor]').count(),5);
  await page.locator('[data-astral-floor=""] .has-floor-art').waitFor({timeout:45000});
  await page.waitForFunction(()=>document.querySelectorAll('.astral-floor-thumb.has-floor-art').length===5,null,{timeout:45000});
  for(const width of [320,412,710,768,1440]){await page.setViewportSize({width,height:900});const row=await page.locator('[data-astral-floor]').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().top));assert(row.every(t=>Math.abs(t-row[0])<2),'All five floors share one row at '+width+'px');}
  await page.setViewportSize(device.viewport);
+ await lobby.locator('[data-lobby-news] summary').click();await lobby.locator('[data-lobby-news] .ok-item').nth(4).waitFor();
+ assert((await lobby.locator('[data-lobby-news] .ok-item .ok-meta').allTextContents()).every(t=>t.includes('在原網站讀')),'Outside headlines say so');
  await lobby.locator('[data-lobby-news] .ok-chip').nth(1).click();const topic=await lobby.locator('[data-lobby-news] .ok-chip').nth(1).textContent();
  assert((await lobby.locator('[data-lobby-news] .ok-item .ok-meta').allTextContents()).every(t=>t.includes(topic)),'1F topic filter');
  const articles=lobby.locator('[data-lobby-articles]');
@@ -243,21 +247,31 @@ try{
  await page.locator('.ok-item').first().waitFor();
  await page.locator('#frontPage .np-lead [data-open-article]').first().waitFor();assert(await page.locator('#frontPage .np-sec').count()>=5,'Front page has topic sections');
  assert(await page.locator('.np-feature img').evaluate(n=>n.decode().then(()=>n.naturalWidth>0)),'Front page picture loads');
- await page.locator('#newsTopics .ok-chip').nth(2).click();
- assert.equal(await page.locator('#news-results .ok-item').count(),15);assert(await page.locator('#frontPage').isHidden());
+ assert.equal(await page.locator('main a[target="_blank"]:visible').count(),0,'The front page has no outside link');
+ await page.locator('#newsTopics .ok-chip').nth(1).click();await page.locator('#news-results .ok-item').first().waitFor();
+ assert(await page.locator('#frontPage').isHidden());
  const chosen=await page.locator('#newsTopics .ok-chip[aria-pressed="true"]').textContent();
- assert((await page.locator('#news-results .ok-meta').allTextContents()).every(t=>t.includes(chosen)));
- const story=page.locator('#news-results .ok-item').first(),headline=await story.locator('.ok-title').textContent();
+ assert((await page.locator('#news-results .ok-item>.ok-meta:first-child').allTextContents()).every(t=>t.includes(chosen)));
+ assert.equal(await page.locator('#news-results .ok-item').count(),await page.locator('#news-results [data-open-article]').count(),'Every result opens here');
+ await page.locator('#outsideNews summary').click();await page.locator('#outsideTopics .ok-chip').nth(2).click();
+ assert.equal(await page.locator('#outside-results .ok-item').count(),15);
+ const outsideTopic=await page.locator('#outsideTopics .ok-chip[aria-pressed="true"]').textContent();
+ assert((await page.locator('#outside-results .ok-meta').allTextContents()).every(t=>t.includes(outsideTopic)&&t.includes('在原網站讀')));
+ const story=page.locator('#outside-results .ok-item').first(),headline=await story.locator('.ok-title').textContent();
  await story.locator('[data-act="save"]').click();await story.locator('[data-act="read"]').click();
  await story.locator('[data-act="note"]').click();await story.locator('textarea').fill('My note');await story.locator('.ok-note .btn').click();
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
- await page.reload({waitUntil:'domcontentloaded'});await page.locator('.ok-item').first().waitFor();
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('#outside-results .ok-item').first().waitFor({state:'attached'});
  await page.locator('.ok-tabs a[href="#saved-news"]').click();
  assert.equal((await page.locator('#saved-news-list .ok-title').first().textContent()),headline);
  assert.equal(await page.locator('#saved-news-list .is-read').count(),1);
  assert.equal(await page.locator('#news-notes-list .ok-note-text').textContent(),'My note');
  await page.locator('.ok-tabs a[href="#books"]').click();
- await page.locator('#q').fill('psychology');assert(await page.locator('#inAppBooks [data-open-pack="psychology-2e"]').isVisible());
+ await page.locator('#storyBooks [data-open-novel]').first().waitFor();await page.locator('#openBooks [data-open-pack]').first().waitFor();
+ assert.equal(await page.locator('#books a[target="_blank"]:visible').count(),0,'Books that open here come first; outside ones are folded');
+ await page.locator('#q').fill('psychology');assert(await page.locator('#openBooks [data-open-pack="psychology-2e"]').isVisible());
+ await page.locator('#q').fill('CS50x');assert(await page.locator('#outsideBooks a[href^="https://cs50"]').isVisible(),'A search with no book here opens the outside list');
+ await page.locator('#q').fill('');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
  await page.locator('.ok-tabs a[href="#articles"]').click();
  const piece=page.locator('#article-results [data-open-article]').nth(1),pieceTitle=await piece.textContent();
@@ -287,6 +301,12 @@ try{
  await page.locator('[data-reader-jump-panel="settings"]').click();assert(await page.locator('[data-reader-panel="settings"]').evaluate(n=>n.open));
  await page.locator('[data-novel-focus]').click();await page.getByRole('button',{name:/逐頁模式/}).waitFor();assert.equal(await page.locator('.news-page').count(),0);
  await page.locator('[data-novel-focus]').click();await page.locator('.news-page').waitFor();
+ // ECU's own articles say what they are, list their sources and use a matching engraving; a shared link opens the article.
+ await page.goto('about:blank');await page.goto(base+'open-knowledge.html?feature=who-invented-bubble-tea');await page.locator('.news-page #readerChapterTitle').filter({hasText:'Who Invented Bubble Tea?'}).waitFor();
+ assert.match(await page.locator('.news-rail .reader-source').textContent(),/ECU 自編文章，AI 協助編寫，不是新聞報導/);
+ assert.match(await page.locator('.news-figure img').getAttribute('src'),/engravings\/food\.webp/);
+ assert(await page.locator('#novelReaderText a.reader-link[href^="https://"]').count()>=3,'Sources are linked');
+ assert.match(await exported('.news-page','#novelReaderText .reader-paragraph>p'),/ECU 自編/);
  // A press lesson opens as a magazine feature and keeps every tool.
  await page.goto(base+'#/press');await page.locator('.mag-cover').click();await page.locator('.press-feature .pf-cover img').waitFor();
  assert(await storyTop('.press-feature .lesson-reader-text')<await storyTop('.press-feature .study-tags, .press-feature .card'),'Story comes before the study notes');

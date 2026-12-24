@@ -7,20 +7,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:wght@900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css?v=20261217-r6">
 <link rel="stylesheet" href="./reader-library.css?v=20261222-lib1">
-<link rel="stylesheet" href="./open-knowledge.css?v=20261223-f1art">
-<link rel="stylesheet" href="./newspaper.css?v=20261223-book1">
+<link rel="stylesheet" href="./open-knowledge.css?v=20261224-read1">
+<link rel="stylesheet" href="./newspaper.css?v=20261224-read1">
 </head>
 <body class="ok-page newspaper">
 <header class="ok-top"><div class="ok-wrap">
 <div class="ok-bar"><a class="btn sm" href="./#/reading">← 圖書館</a><button type="button" class="btn sm" id="okTheme" aria-label="切換深淺色模式">🌙</button></div>
 <div class="np-masthead"><h1>The Island Courier</h1><p><span>島嶼日報</span><span id="npDate" lang="en"></span></p></div>
 </div></header>
-<nav class="ok-tabs" aria-label="分頁"><div class="ok-wrap"><a href="#daily-news">新聞</a><a href="#articles">站內全文</a><a href="#books">教材</a><a href="#saved-news">收藏</a></div></nav>
+<nav class="ok-tabs" aria-label="分頁"><div class="ok-wrap"><a href="#daily-news">新聞</a><a href="#articles">全部文章</a><a href="#books">書</a><a href="#saved-news">收藏</a></div></nav>
 <main class="ok-wrap">
-<section id="daily-news" data-ok-tab><div class="ok-tools"><div class="ok-chips" id="newsTopics" role="group" aria-label="新聞主題"></div><div class="ok-row"><input id="newsQuery" class="field" type="search" placeholder="搜尋標題" aria-label="搜尋新聞標題"><select id="newsSource" class="field" aria-label="新聞來源"></select></div></div><p class="small muted" id="newsStatus" role="status">載入新聞中…</p><div id="frontPage" class="np-front"></div><div id="news-results"></div><button type="button" class="btn ok-more" id="newsMore" hidden>再看 15 則</button></section>
-<section id="articles" data-ok-tab hidden><p class="small muted">授權允許轉載的文章，點開就在 ECU 閱讀器裡讀，可點字查詞。</p><div class="ok-chips" id="articleTopics" role="group" aria-label="文章來源"></div><div id="article-results" role="status">載入文章中…</div></section>
+<section id="daily-news" data-ok-tab><div class="ok-tools"><div class="ok-chips" id="newsTopics" role="group" aria-label="新聞主題"></div><div class="ok-row"><input id="newsQuery" class="field" type="search" placeholder="搜尋標題" aria-label="搜尋新聞標題"></div></div><p class="small muted" id="newsStatus" role="status">載入新聞中…</p><div id="frontPage" class="np-front"></div><div id="news-results"></div><button type="button" class="btn ok-more" id="newsMore" hidden>再看 15 篇</button>
+<details class="ok-outside" id="outsideNews"><summary>其他報社的標題（要到原網站讀）</summary><p class="small muted">BBC、The Guardian、NPR 等報社沒有開放轉載，這裡只能放標題，點了會離開 ECU。</p><div class="ok-chips" id="outsideTopics" role="group" aria-label="外站新聞主題"></div><select id="newsSource" class="field" aria-label="外站新聞來源"></select><p class="small muted" id="outsideStatus" role="status">載入標題中…</p><div id="outside-results"></div><button type="button" class="btn ok-more" id="outsideMore" hidden>再看 15 則</button></details></section>
+<section id="articles" data-ok-tab hidden><p class="small muted">全部都能在站內讀完，可點字查詞。來源和授權連結在每篇文章裡。</p><div class="ok-chips" id="articleTopics" role="group" aria-label="文章來源"></div><div id="article-results" role="status">載入文章中…</div></section>
 <section id="books" data-ok-tab hidden><label class="sr-only" for="q">搜尋書名、學科或來源</label><input id="q" class="field" type="search" placeholder="搜尋書名、學科或來源"><p id="count" class="small muted" role="status"></p>
-<section class="card" id="inAppBooks"><h2>站內可讀全文</h2><div class="ok-grid">
+<section class="card ok-shelf" id="storyBooks"><h2>推理懸疑小說</h2></section>
+<section class="card ok-shelf" id="inAppBooks"><h2>ECU 自編教材</h2><div class="ok-grid">
 <article class="ok-book"><h3>How Memory Works</h3><p>ECU 自編 · B1 心理學 · 八章，有圖解與練習</p><a class="btn sm" href="./#/university/how-memory-works">開啟教材</a></article>
 <article class="ok-book"><h3>Information Systems in Practice</h3><p>ECU 自編 · B2 資訊管理 · 八章，有圖解與練習</p><a class="btn sm" href="./#/university/information-systems-in-practice">開啟教材</a></article>
 <article class="ok-book"><h3>Designing Research You Can Defend</h3><p>ECU 自編 · C1 研究方法 · 八章，有圖解與練習</p><a class="btn sm" href="./#/university/designing-research">開啟教材</a></article>
@@ -40,15 +42,12 @@
 <article class="ok-book"><h3>Understanding Operating Systems</h3><p>ECU 原創 · B1–B2 · 六章</p><button type="button" class="btn sm" data-library-textbook="understanding-operating-systems" data-library-title="Understanding Operating Systems">站內閱讀</button></article>
 <article class="ok-book"><h3>The Art of Data Structures</h3><p>ECU 原創 · B1–B2 · 七章</p><button type="button" class="btn sm" data-library-textbook="art-of-data-structures" data-library-title="The Art of Data Structures">站內閱讀</button></article>
 </div></section>
-<h2 class="ok-external">外部官方網站</h2><p class="small muted">教材免費閱讀不代表證書、印刷版或附加服務免費；授權及地區限制以官方為準。</p>
-<details class="card ok-subject"><summary><h2>跨領域探索</h2><span class="tag neutral">12</span></summary><div class="ok-grid">
+<section class="card ok-shelf" id="openBooks"><h2>OpenStax 大學教科書</h2></section>
+<details class="ok-outside" id="outsideBooks"><summary>其他網站的書和課程（要離開 ECU）</summary><p class="small muted">教材免費閱讀不代表證書、印刷版或附加服務免費；授權及地區限制以官方為準。</p>
+<details class="card ok-subject"><summary><h2>跨領域探索</h2><span class="tag neutral">8</span></summary><div class="ok-grid">
 <article class="ok-book"><h3>Anatomy and Physiology 2e</h3><p>跨領域探索 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/anatomy-and-physiology-2e" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/anatomy-and-physiology-2e</small></article>
 <article class="ok-book"><h3>Chemistry 2e</h3><p>跨領域探索 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/chemistry-2e" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/chemistry-2e</small></article>
-<article class="ok-book"><h3>Introduction to Philosophy</h3><p>跨領域探索 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/introduction-philosophy" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/introduction-philosophy</small></article>
-<article class="ok-book"><h3>World History Volume 1</h3><p>跨領域探索 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/world-history-volume-1" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/world-history-volume-1</small></article>
-<article class="ok-book"><h3>World History Volume 2</h3><p>跨領域探索 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/world-history-volume-2" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/world-history-volume-2</small></article>
 <article class="ok-book"><h3>American Government 3e</h3><p>跨領域探索 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/american-government-3e" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/american-government-3e</small></article>
-<article class="ok-book"><h3>Introduction to Anthropology</h3><p>跨領域探索 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/introduction-anthropology" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/introduction-anthropology</small></article>
 <article class="ok-book"><h3>Smarthistory</h3><p>跨領域探索 · 官方公開閱讀或課程資料入口</p><a href="https://smarthistory.org/" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://smarthistory.org/</small></article>
 <article class="ok-book"><h3>Open Yale Courses</h3><p>跨領域探索 · 官方公開閱讀或課程資料入口</p><a href="https://oyc.yale.edu/" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://oyc.yale.edu/</small></article>
 <article class="ok-book"><h3>Stanford Encyclopedia of Philosophy</h3><p>跨領域探索 · 官方公開閱讀或課程資料入口</p><a href="https://plato.stanford.edu/" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://plato.stanford.edu/</small></article>
@@ -65,13 +64,11 @@
 <article class="ok-book"><h3>Project Gutenberg</h3><p>經典文學</p><a href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer">官方閱讀／課程 ↗</a><small class="ok-url">https://www.gutenberg.org/</small></article>
 <article class="ok-book"><h3>Standard Ebooks</h3><p>排版精美的經典 EPUB</p><a href="https://standardebooks.org/" target="_blank" rel="noopener noreferrer">官方閱讀／課程 ↗</a><small class="ok-url">https://standardebooks.org/</small></article>
 </div></details>
-<details class="card ok-subject"><summary><h2>商學、法律與研究</h2><span class="tag neutral">10</span></summary><div class="ok-grid">
+<details class="card ok-subject"><summary><h2>商學、法律與研究</h2><span class="tag neutral">8</span></summary><div class="ok-grid">
 <article class="ok-book"><h3>Financial Accounting</h3><p>商學、法律與研究 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/principles-financial-accounting" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/principles-financial-accounting</small></article>
 <article class="ok-book"><h3>Managerial Accounting</h3><p>商學、法律與研究 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/principles-managerial-accounting" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/principles-managerial-accounting</small></article>
 <article class="ok-book"><h3>Principles of Finance</h3><p>商學、法律與研究 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/principles-finance" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/principles-finance</small></article>
-<article class="ok-book"><h3>Business Ethics</h3><p>商學、法律與研究 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/business-ethics" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/business-ethics</small></article>
 <article class="ok-book"><h3>Business Law I Essentials</h3><p>商學、法律與研究 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/business-law-i-essentials" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/business-law-i-essentials</small></article>
-<article class="ok-book"><h3>Principles of Marketing</h3><p>商學、法律與研究 · 官方公開閱讀或課程資料入口</p><a href="https://openstax.org/details/books/principles-marketing" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openstax.org/details/books/principles-marketing</small></article>
 <article class="ok-book"><h3>Research Methods in Psychology</h3><p>商學、法律與研究 · 官方公開閱讀或課程資料入口</p><a href="https://opentextbc.ca/researchmethods/" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://opentextbc.ca/researchmethods/</small></article>
 <article class="ok-book"><h3>Social Science Research: Principles, Methods, and Practices</h3><p>商學、法律與研究 · 官方公開閱讀或課程資料入口</p><a href="https://digitalcommons.usf.edu/oa_textbooks/3/" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://digitalcommons.usf.edu/oa_textbooks/3/</small></article>
 <article class="ok-book"><h3>World Bank Open Knowledge Repository</h3><p>商學、法律與研究 · 官方公開閱讀或課程資料入口</p><a href="https://openknowledge.worldbank.org/" target="_blank" rel="noopener noreferrer">官方來源 ↗</a><small class="ok-url">https://openknowledge.worldbank.org/</small></article>
@@ -90,19 +87,16 @@
 <article class="ok-book"><h3>ScienceDaily</h3><p>研究新聞</p><a href="https://www.sciencedaily.com/" target="_blank" rel="noopener noreferrer">官方閱讀／課程 ↗</a><small class="ok-url">https://www.sciencedaily.com/</small></article>
 <article class="ok-book"><h3>Aeon</h3><p>哲學與心理</p><a href="https://aeon.co/" target="_blank" rel="noopener noreferrer">官方閱讀／課程 ↗</a><small class="ok-url">https://aeon.co/</small></article>
 </div></details>
-<details class="card ok-subject"><summary><h2>大學教材擴充 · 原文書籍</h2><span class="tag neutral">15</span></summary><p>請從官方頁面選擇免費網頁版或官方提供的 PDF／EPUB，再匯入 ECU 私人書庫。各書下載格式與授權以原站為準。</p><div class="ok-grid">
+<details class="card ok-subject"><summary><h2>大學教材擴充 · 原文書籍</h2><span class="tag neutral">12</span></summary><p>請從官方頁面選擇免費網頁版或官方提供的 PDF／EPUB，再匯入 ECU 私人書庫。各書下載格式與授權以原站為準。</p><div class="ok-grid">
 <article class="ok-book"><h3>Think Python</h3><p>Python</p><a href="https://allendowney.github.io/ThinkPython/" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://allendowney.github.io/ThinkPython/</small></article>
 <article class="ok-book"><h3>Think Stats</h3><p>統計與資料分析</p><a href="https://allendowney.github.io/ThinkStats/" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://allendowney.github.io/ThinkStats/</small></article>
 <article class="ok-book"><h3>Mathematics for Machine Learning</h3><p>線性代數、機率、機器學習</p><a href="https://mml-book.github.io/" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://mml-book.github.io/</small></article>
 <article class="ok-book"><h3>Introduction to Statistical Learning</h3><p>統計學習、Python、R</p><a href="https://www.statlearning.com/" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://www.statlearning.com/</small></article>
 <article class="ok-book"><h3>Computer Networking: Principles, Protocols and Practice</h3><p>網路協定</p><a href="https://www.computer-networking.info/" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://www.computer-networking.info/</small></article>
 <article class="ok-book"><h3>Information Systems for Business and Beyond</h3><p>MIS</p><a href="https://opentextbook.site/informationsystems2019/" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://opentextbook.site/informationsystems2019/</small></article>
-<article class="ok-book"><h3>OpenStax Psychology 2e</h3><p>心理學</p><a href="https://openstax.org/details/books/psychology-2e" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://openstax.org/details/books/psychology-2e</small></article>
-<article class="ok-book"><h3>OpenStax Astronomy 2e</h3><p>天文學</p><a href="https://openstax.org/details/books/astronomy-2e" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://openstax.org/details/books/astronomy-2e</small></article>
 <article class="ok-book"><h3>OpenStax Principles of Economics 3e</h3><p>經濟學</p><a href="https://openstax.org/details/books/principles-economics-3e" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://openstax.org/details/books/principles-economics-3e</small></article>
 <article class="ok-book"><h3>OpenStax Principles of Management</h3><p>管理學</p><a href="https://openstax.org/details/books/principles-management" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://openstax.org/details/books/principles-management</small></article>
 <article class="ok-book"><h3>OpenStax Introduction to Business</h3><p>商學</p><a href="https://openstax.org/details/books/introduction-business" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://openstax.org/details/books/introduction-business</small></article>
-<article class="ok-book"><h3>OpenStax Introduction to Sociology 3e</h3><p>社會學</p><a href="https://openstax.org/details/books/introduction-sociology-3e" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://openstax.org/details/books/introduction-sociology-3e</small></article>
 <article class="ok-book"><h3>OpenStax Biology 2e</h3><p>生物學</p><a href="https://openstax.org/details/books/biology-2e" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://openstax.org/details/books/biology-2e</small></article>
 <article class="ok-book"><h3>OpenStax University Physics Volume 1</h3><p>物理</p><a href="https://openstax.org/details/books/university-physics-volume-1" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://openstax.org/details/books/university-physics-volume-1</small></article>
 <article class="ok-book"><h3>OpenStax Introductory Statistics 2e</h3><p>統計學</p><a href="https://openstax.org/details/books/introductory-statistics-2e" target="_blank" rel="noopener noreferrer">官方教材／下載入口 ↗</a><small class="ok-url">https://openstax.org/details/books/introductory-statistics-2e</small></article>
@@ -122,8 +116,7 @@
 <article class="ok-book"><h3>Hugging Face Learn</h3><p>AI 與 LLM</p><a href="https://huggingface.co/learn" target="_blank" rel="noopener noreferrer">官方閱讀／課程 ↗</a><small class="ok-url">https://huggingface.co/learn</small></article>
 <article class="ok-book"><h3>PortSwigger Web Security Academy</h3><p>資安實驗</p><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">官方閱讀／課程 ↗</a><small class="ok-url">https://portswigger.net/web-security</small></article>
 </div></details>
-<details class="card ok-subject"><summary><h2>資訊管理與研究所</h2><span class="tag neutral">7</span></summary><div class="ok-grid">
-<article class="ok-book"><h3>Foundations of Information Systems</h3><p>MIS、企業資訊系統</p><a href="https://openstax.org/details/books/foundations-information-systems" target="_blank" rel="noopener noreferrer">官方閱讀／課程 ↗</a><small class="ok-url">https://openstax.org/details/books/foundations-information-systems</small></article>
+<details class="card ok-subject"><summary><h2>資訊管理與研究所</h2><span class="tag neutral">6</span></summary><div class="ok-grid">
 <article class="ok-book"><h3>Introduction to Computer Science</h3><p>計算機概論</p><a href="https://openstax.org/books/introduction-computer-science/pages/preface" target="_blank" rel="noopener noreferrer">官方閱讀／課程 ↗</a><small class="ok-url">https://openstax.org/books/introduction-computer-science/pages/preface</small></article>
 <article class="ok-book"><h3>Open Data Structures</h3><p>資料結構</p><a href="https://opendatastructures.org/" target="_blank" rel="noopener noreferrer">官方閱讀／課程 ↗</a><small class="ok-url">https://opendatastructures.org/</small></article>
 <article class="ok-book"><h3>Operating Systems: Three Easy Pieces</h3><p>作業系統</p><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/" target="_blank" rel="noopener noreferrer">官方閱讀／課程 ↗</a><small class="ok-url">https://pages.cs.wisc.edu/~remzi/OSTEP/</small></article>
@@ -148,8 +141,9 @@
 <details class="card ok-subject"><summary><h2>FUNDAY 私人藏書</h2><span class="tag neutral">1</span></summary><div class="ok-grid">
 <article class="ok-book"><h3>私人教材只放在你的裝置</h3><p>到書架選取 PDF、TXT、EPUB，或 ECU 書籍包（.json）一次匯入多本。原始檔案與閱讀紀錄請自行備份。</p><a class="btn sm" href="./#/novels">前往書架匯入</a></article>
 </div></details>
+</details>
 </section>
 <section id="saved-news" data-ok-tab hidden><h2>收藏的新聞</h2><div id="saved-news-list"></div><h2>我的新聞筆記</h2><div id="news-notes-list"></div></section>
 </main>
-<script type="module" src="./js/open-knowledge-page.js?v=20261223-book1"></script>
+<script type="module" src="./js/open-knowledge-page.js?v=20261224-read1"></script>
 </body></html>

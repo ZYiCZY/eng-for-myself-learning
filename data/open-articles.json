@@ -7308,6 +7308,785 @@
    ],
    "updated": "2026-12-23T06:16:30.316057+00:00",
    "error": false
+  },
+  "EFF": {
+   "topic": "科技・數位權利",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "items": [
+    {
+     "title": "Meeting the Moment: A Secure Internet Is a Free Internet",
+     "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-secure-internet-free-internet",
+     "date": "Wed, 23 Dec 2026 17:50:27 +0000",
+     "author": "Thorin Klosowski",
+     "words": 902,
+     "text": "Even if you’ve only been half-paying attention, you know this has been a landmark year in computer security. We’ve seen days-long outages, the discovery of more critical security bugs than anyone knows what to do with, another round of compromised Android devices available for purchase at major retailers like Amazon, and zero-click spyware delivered through behavioral ads. These issues are only going to get more prevalent in the coming year, but EFF is here to explain what is going on, build tools to help you protect yourself, and cut through the hyperbole to deliver sensible advice.\n\nComputer security is the linchpin of so much of how we interact with the internet. It protects our personal privacy, allows us to shop online without fear of identity theft, safeguards our ability to speak anonymously, speak privately, speak without censorship, and so much more. If these issues are important to you, join the fight and donate today.\n\nEFF is building a world where strong security is the default for everyone. Much of our security work functions quietly, in the background, like a software update that doesn’t require a restart. For example, Certbot, our tool to help website owners simplify and automate HTTPS certificate set-up and renewal on over 50 million domains, had its ten-year anniversary. When government and industry warned of issues of foundational cryptographic ciphers and called for an immediate upgrade to post-quantum cryptography late this year, the team jumped into action to explain what that means to real people and service providers, and ship the necessary changes for Certbot as well. We will continue this work into the new year to ensure Certbot remains rock-solid as the web transitions to post-quantum encryption.\n\nComputer security is the linchpin of so much of how we interact with the internet.\n\nCertbot isn’t the only free security and privacy tool EFF makes available. Privacy Badger, our tracker blocker web extension, which has over 4 million users, finally launched on the Safari web browser this fall. And Surveillance Self-Defense, our multilingual repository of personal security guidance, launched three new guides (Privacy Considerations with AI Tools, Online Privacy for Parents and Youth, and Creating and Managing Signal Groups) and nine updates to existing guides. When it comes to research and investigations, we released a blog series on doxxing safety and a deep dive into the effectiveness of hidden camera finding apps (spoiler: they’re not super effective).\n\nWe’ve continued our efforts in our long-running Coders’ Rights Project, assisting dozens of security researchers as they navigate the legal challenges of disclosure, and providing legal defense when needed. We also filed amicus briefs in court cases, especially those related to the overreach of the Computer Fraud and Abuse Act (CFAA). For example, this year we weighed in in a case this year in an anti-scraping lawsuit filed by Amazon against Perplexity AI. As we explained in our brief, “the CFAA requires unauthorized ‘access,’ and tools like Perplexity’s Comet browser do not access Amazon’s servers—users do.” The court agreed, noting that EFF’s explanation “articulates the nature of the system most clearly.”\n\nWe can look back at the last few months to get a view into the year ahead. As we learned in October, software vulnerabilities are being discovered at a shockingly fast clip, and one of the best things we can do is fund open source to help strengthen the backbone of the internet. As we learned with PHP, the often unsung projects of the internet are the ones that need the most support in the future. The accelerated rollout of artificial intelligence (AI) tools has made it all the more critical to invest in people and systems to keep our software, networks, governments, and interconnected world stable.\n\nSpeaking of AI, this past year we’ve been laser-focused on two elements of AI and security that will continue to be major conversations for 2027: regulatory policy and how AI tools interact with secure communication apps. In coming years, there are going to be many conversations around AI regulation, and given the past year’s worth of data breaches and hacks, cybersecurity will be a big part of that conversation. We created a framework as a starting point for what this sort of policy should look like, providing both a means to better protect the public and a means to hold companies accountable. We also testified in Congress this year, pushing against the proliferation of AI-powered mass surveillance tools.\n\nWe have also seen an increased threat of AI tools and agents accessing secure messaging apps. In January, we launched our Encrypt It Already campaign pushing companies to implement strong digital safeguards. We’ve seen wins giving users stronger controls over what an AI tool can access, and we've seen app developers themselves fight back. This will continue to be a hot topic in the coming year, and the companies that make operating systems and AI agents need to seriously consider strengthening the options and documentation available to both users and developers.\n\nIt’s not just AI and encryption, of course. States and countries continue to try to ban various encryption tools or create backdoors. We’ve fought against bills trying to ban VPNs in Utah and won.\n\nWe have a lot of work in front of us. Effective security gives you the freedom and confidence to exercise all of your other rights, and EFF is committed to realizing that promise for everyone. We can’t do it without your help.",
+     "links": [
+      [
+       0,
+       137,
+       "https://www.eff.org/deeplinks/2026/11/outage-chaos-who-turned-all-computer"
+      ],
+      [
+       0,
+       183,
+       "https://www.eff.org/deeplinks/2026/10/vulnerability-apocalypse-and-why-we-should-fund-open-source"
+      ],
+      [
+       0,
+       263,
+       "https://www.eff.org/deeplinks/2026/06/primed-malware-stop-selling-compromised-android-devices"
+      ],
+      [
+       0,
+       374,
+       "https://www.eff.org/deeplinks/2026/10/lessons-learned-adfection"
+      ],
+      [
+       1,
+       349,
+       "https://eff.org/yir"
+      ],
+      [
+       2,
+       214,
+       "https://certbot.eff.org/"
+      ],
+      [
+       2,
+       333,
+       "https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites"
+      ],
+      [
+       2,
+       363,
+       "https://www.eff.org/deeplinks/2016/05/announcing-certbot-new-tls-robot"
+      ],
+      [
+       2,
+       584,
+       "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you"
+      ],
+      [
+       2,
+       673,
+       "https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites"
+      ],
+      [
+       4,
+       210,
+       "https://www.eff.org/deeplinks/2026/10/announcing-privacy-badger-safari-macos"
+      ],
+      [
+       4,
+       241,
+       "https://ssd.eff.org/"
+      ],
+      [
+       4,
+       365,
+       "https://ssd.eff.org/module/privacy-considerations-with-ai-tools"
+      ],
+      [
+       4,
+       403,
+       "https://ssd.eff.org/module/online-privacy-for-parents-and-youth"
+      ],
+      [
+       4,
+       444,
+       "https://ssd.eff.org/module/creating-and-managing-signal-groups"
+      ],
+      [
+       4,
+       572,
+       "https://www.eff.org/deeplinks/2026/08/doxxing-safety-pt-i-prevention-and-footprint-management"
+      ],
+      [
+       4,
+       641,
+       "https://www.eff.org/deeplinks/2026/12/we-tested-20-apps-claim-find-hidden-cameras-they-were-confusing-often-unreliable"
+      ],
+      [
+       5,
+       70,
+       "https://www.eff.org/issues/coders"
+      ],
+      [
+       5,
+       459,
+       "https://www.eff.org/deeplinks/2026/08/appeals-court-agrees-eff-building-web-browser-doesnt-violate-cfaa"
+      ],
+      [
+       6,
+       399,
+       "https://www.eff.org/deeplinks/2026/10/vulnerability-apocalypse-and-why-we-should-fund-open-source"
+      ],
+      [
+       7,
+       459,
+       "https://www.eff.org/deeplinks/2026/11/effs-ai-cybersecurity-policy-framework"
+      ],
+      [
+       7,
+       631,
+       "https://www.eff.org/deeplinks/2026/06/eff-testifies-congress-protecting-americans-rights-government-ai"
+      ],
+      [
+       8,
+       149,
+       "https://encryptitalready.org/"
+      ],
+      [
+       8,
+       223,
+       "https://www.eff.org/deeplinks/2026/10/victory-you-can-now-exclude-apps-siri-ai"
+      ],
+      [
+       8,
+       339,
+       "https://www.eff.org/deeplinks/2026/11/signal-now-blocks-ai-agents"
+      ],
+      [
+       9,
+       64,
+       "https://www.eff.org/deeplinks/2026/10/canadians-are-running-out-time-oppose-dangerous-c-22-surveillance-bill"
+      ],
+      [
+       9,
+       195,
+       "https://www.eff.org/deeplinks/2026/10/court-agrees-eff-utahs-vpn-law-demands-technical-impossibility"
+      ]
+     ]
+    },
+    {
+     "title": "EFF to 8th Circuit: South Dakota Law Criminalizing Online Abortion Speech is Unlawful and Unconstitutional",
+     "url": "https://www.eff.org/deeplinks/2026/12/eff-8th-circuit-south-dakota-law-criminalizing-online-abortion-speech-unlawful-and",
+     "date": "Tue, 22 Dec 2026 22:04:26 +0000",
+     "author": "Devanshi Nishar",
+     "words": 865,
+     "text": "In a world where access to abortion is under attack, the internet has become one of the last places many people can turn for safe, accurate information about reproductive healthcare. This month, EFF joined the Digital Defense Fund (DDF) in filing a friend-of-the-court brief to protect that information lifeline. The brief, submitted to the U.S. Court of Appeals for the Eighth Circuit in Mayday Health v. Rhoden, argues that enforcing a South Dakota law against “advertising” information about abortion would violate Section 230 of the Communications Decency Act and the First Amendment.\n\nThe law, H.B. 1274, threatens the online speech rights of advocacy and education groups who provide information and resources about reproductive healthcare. The law makes it a felony to “dispense, distribute, sell, or advertise” anything for the purpose of “an unlawful abortion.” South Dakota wants to enforce the advertising ban against groups that merely provide information about medication abortion, including information shared online.\n\nMayday Health is one of those groups. Mayday is a non-profit that provides education about medication abortions and how to access them in the United States. It shares information offline and online, where its website is a huge part of how it reaches people. Mayday does not sell, dispense, or distribute any medication itself—it simply provides information and links to external healthcare providers. By going after websites like Mayday’s, South Dakota is trying to censor and criminalize protected speech by claiming it encourages or facilitates a crime.\n\nMayday Health has been targeted by South Dakota in the past, before H.B. 1274 was passed. Last year, South Dakota’s Attorney General Marty Jackley sued them over billboards that read “Pregnant? Don’t want to be?” and pointed people to Mayday’s website. That dispute settled in March 2026. Weeks later, the governor signed H.B. 1274 into law, and his press release tied the new law to the Mayday fight.\n\nMayday, along with South Dakota attorney Nancy Turbak Berry, sued the state’s governor and attorney general to block enforcement of H.B. 1274. The trial court granted a preliminary injunction, barring South Dakota from enforcing the law against Mayday and Turbak while the litigation proceeds. The state then appealed to the Eighth Circuit.\n\nIn our amicus brief, EFF and DDF offered two main arguments challenging South Dakota’s enforcement of H.B. 1274 against Mayday.\n\nFirst, Section 230 of the Communications Decency Act generally prevents websites from being held liable for publishing and linking to content created or developed by a third party. Congress passed the law so that websites could host and share other people’s speech without facing legal risk over every word of it. We argue that this protection covers Mayday’s website. Mayday’s site links to outside providers and external sources of information about medication abortion, but Mayday had no role in creating or developing that linked content. Instead, Mayday is engaging in editorial functions by curating which websites and sources of information to include on its own site—decisions protected by Section 230. If South Dakota objects to what the linked sites say, Section 230 doesn’t allow it to go after Mayday instead.\n\nThe stakes go well beyond Mayday. If states could punish websites for linking to information they don’t like, many sites would take down lawful, even lifesaving, information rather than risk prosecution.\n\nSecond, Mayday’s speech is protected by the First Amendment. South Dakota’s law targets speech because of the subject matter discussed. This is a content-based restriction on speech, and it is presumptively unconstitutional unless it passes a demanding test called “strict scrutiny.” Here, the trial court noted that South Dakota had not provided evidence to even “attempt to satisfy strict scrutiny.”\n\nSouth Dakota argued that a lower First Amendment standard should apply to Mayday’s website by claiming the website is commercial speech. But commercial speech generally means speech that proposes a commercial transaction, and Mayday isn’t selling abortion pills. It’s a nonprofit that offers free information and links to other resources. Accepting donations or selling merchandise to fund that work doesn’t turn its educational speech into a commercial ad. And while it’s true that commercial speech receives less protection under the First Amendment than some other forms of speech, it still receives some protection. Even if Mayday’s website were commercial speech, South Dakota still fails the less stringent First Amendment standard for commercial speech.\n\nSouth Dakota fought hard to keep EFF and DDF’s brief out of court. Parties routinely consent to friend-of-the-court briefs, even ones supporting the other side. But here, South Dakota initially gave consent and then revoked that consent only three days before our brief was due. South Dakota went on to write over twenty pages arguing why the court shouldn’t accept EFF and DDF’s brief. The Eighth Circuit nevertheless accepted our brief shortly thereafter.\n\nJust as South Dakota doesn’t want people to access information about medication abortion, it didn’t want the court to consider our arguments. But Mayday’s speech, including its online speech, is protected by Section 230 and by the First Amendment. EFF will continue to fight online censorship and advocate for the right to speak freely about reproductive justice in the digital world.\n\nThank you to the Harvard Cyberlaw Clinic for their work and counsel on this brief.",
+     "links": [
+      [
+       0,
+       236,
+       "https://digitaldefensefund.org/"
+      ],
+      [
+       0,
+       274,
+       "https://www.eff.org/document/mayday-health-v-rhoden-eff-and-ddf-friend-court-brief"
+      ],
+      [
+       0,
+       412,
+       "https://litigationtracker.law.georgetown.edu/litigation/mayday-health-et-al-v-rhoden-et-al-2/"
+      ],
+      [
+       0,
+       563,
+       "https://www.eff.org/issues/cda230"
+      ],
+      [
+       1,
+       18,
+       "https://sdlegislature.gov/Session/Bill/26881/306636"
+      ],
+      [
+       2,
+       13,
+       "https://www.mayday.health/"
+      ],
+      [
+       3,
+       151,
+       "https://courthousenews.com/south-dakota-sues-nonprofit-over-gas-station-abortion-ads/"
+      ],
+      [
+       3,
+       363,
+       "https://atg.sd.gov/OurOffice/Media/pressreleasesdetail.aspx?id=2964#gsc.tab=0"
+      ],
+      [
+       4,
+       65,
+       "https://www.courthousenews.com/wp-content/uploads/2026/05/mayday-complaint.pdf"
+      ],
+      [
+       6,
+       52,
+       "https://www.eff.org/issues/cda230"
+      ],
+      [
+       7,
+       25,
+       "https://www.eff.org/deeplinks/2026/02/op-ed-weakening-section-230-would-chill-online-speech"
+      ],
+      [
+       11,
+       292,
+       "https://www.eff.org/pages/stop-censoring-abortion"
+      ],
+      [
+       11,
+       362,
+       "https://www.eff.org/issues/reproductive-justice"
+      ]
+     ]
+    },
+    {
+     "title": "Section 702: Reauthorized But Still Needs a Warrant Requirement",
+     "url": "https://www.eff.org/deeplinks/2026/12/section-702-reauthorized-still-needs-warrant-requirement",
+     "date": "Tue, 22 Dec 2026 21:32:12 +0000",
+     "author": "Matthew Guariglia",
+     "words": 438,
+     "text": "Days before it adjourned for the year, Congress passed a short-term reauthorization of Section 702 of the Foreign Intelligence Surveillance Act (FISA), the invasive spying program that sweeps up the emails, texts, and other online communications of millions of Americans. The extension allows mass collection of private communications under Section 702 to continue operating until June 7, 2027, giving lawmakers more time to engage in substantial negotiations once the new Congress begins in January. Even with the added provision of a transparency report, this short-term extension still does not provide the much-needed reforms we’ve been demanding.\n\nThe program expired in June of 2026, in large part because lawmakers were locked in a stalemate over whether domestic law enforcement should be required to get a warrant to query and read the private communications collected from Americans.\n\nThis short-term extension still does not provide the much-needed reforms we’ve been demanding.\n\nThe final version of the bill to reauthorize the program only emerged after House Republican leadership tried—and failed—several times to push through versions of the bill earlier this year that would reauthorize the program for up to three years. Importantly, the bill also forces the Administration to release a long overdue transparency report from the Foreign Intelligence Surveillance Court. The report should provide much needed public oversight before the negotiations for a long-term reauthorization continue.\n\nEFF has argued against 702 in Congress and in the courts for more than three decades, and any extension without a warrant requirement puts Americans’ civil liberties at risk. It is disappointing that House leadership repeatedly failed to listen to the demands of their members and blocked serious consideration of reasonable transparency and protection measures.\n\nHowever, there is notable growing, fierce opposition to warrantless mass surveillance that has led even the most ardent supporters of the 702 program to make public statements about the need for more privacy and more protections. Incoming Chair of the House Permanent Select Committee on Intelligence Jim Himes called for judicial warrant requirements for the first time ahead of the reauthorization vote. He said on the House floor that \"Put simply, we need to reauthorize section 702, but we also need to reform it. Over the past several months, I have been working productively with Mr. Raskin and others to come up with a set of reforms that does just that, including instituting, for the first time, a judicial warrant requirement.\" EFF looks forward to working with new Congressional leadership to put those protections in place.\n\nBottom line: Congress must listen to the people and listen to concerned lawmakers in both parties. Section 702 of FISA needs a warrant requirement.",
+     "links": [
+      [
+       0,
+       150,
+       "https://www.eff.org/document/eff-position-section-702-november-2025"
+      ],
+      [
+       1,
+       35,
+       "https://www.eff.org/deeplinks/2026/06/victory-702-has-expired"
+      ],
+      [
+       1,
+       169,
+       "https://www.eff.org/deeplinks/2026/06/702-ultimatum-warrant-requirement-or-bust"
+      ],
+      [
+       4,
+       26,
+       "https://www.eff.org/702-spying"
+      ],
+      [
+       5,
+       413,
+       "https://www.govinfo.gov/content/pkg/CREC-2026-12-16/pdf/CREC-2026-12-16-house.pdf"
+      ]
+     ]
+    },
+    {
+     "title": "In This Challenge, We All Win",
+     "url": "https://www.eff.org/deeplinks/2026/12/challenge-we-all-win",
+     "date": "Tue, 22 Dec 2026 08:06:07 +0000",
+     "author": "Aaron Jue",
+     "words": 375,
+     "text": "We are at an inflection point of extraordinary technological possibility and peril—exactly what EFF was purpose-built to tackle. All we need is you on our side.\n\nDonate TODAY\n\nJoin THE MOVEMENT FOR PRIVACY & FREE EXPRESSION\n\nDonate to EFF by December 31 and you’ll help unlock Year-End Challenge grants from EFF’s Board of Directors. As the number of members grows, EFF gets a series of challenge grants that grow larger after each milestone. Your participation brings us closer to the final goal of 4,000 year-end supporters and a potential grant of $20,000!\n\nStand up and be counted when you join EFF. Supporters like you allow EFF to intervene with singular expertise and deliver major wins where they matter most for your privacy and free expression. This year alone, the EFF team:\n\n• Filed lawsuits and backed communities across the country to turn concerns about Flock surveillance into organized political power\n\n• Asked the Ninth Circuit to rule that reverse location warrants are unconstitutional.\n\n• Secured a major privacy victory by holding the government to account for illegal data sharing with DOGE.\n\n• Protected the right to speak, report, and record, whether you're a journalist writing truthfully about a surveillance tech CEO or a bystander filming immigration agents.\n\nEFF members refuse to stand idle while governments and companies try to dictate our future. And now, EFF is putting you in control of how you interact with AI with our new AI summary-blocking tool Just the Links, a Surveillance Self-Defense guide on protecting your privacy and security when using AI tools, pushing for laws against AI-based surveillance pricing, and much more. It’s all possible thanks to supporters like you.\n\nEFF’s Senior Translations Manager Carlos Wertheman shows off his Privacy Badger Crewneck with a friend in Peru.\n\nHave you seen the new member shirts and swag? Spark curiosity about privacy and free expression when you get yours. Not only do members keep EFF's lights on, they are some of the world’s best advocates for digital rights.\n\nEvery person makes a difference in the online rights movement, and every person counts in EFF's Year-End Challenge. Donate ANY amount by December 31 to unlock our Boss-level grant of $20,000 at 4,000 supporters!\n\nJoin EFF\n\nUnlock the Future of Digital Rights",
+     "links": [
+      [
+       1,
+       12,
+       "https://supporters.eff.org/donate/year-end-challenge--D"
+      ],
+      [
+       3,
+       108,
+       "https://supporters.eff.org/donate/year-end-challenge--D"
+      ],
+      [
+       5,
+       16,
+       "https://www.eff.org/deeplinks/2026/11/were-asking-appeals-court-require-warrant-alpr-searches"
+      ],
+      [
+       5,
+       58,
+       "https://www.eff.org/deeplinks/2026/10/require-police-get-warrant-search-alpr-data"
+      ],
+      [
+       6,
+       64,
+       "https://www.eff.org/deeplinks/2026/11/were-asking-ninth-circuit-hold-reverse-location-warrants-categorically"
+      ],
+      [
+       7,
+       105,
+       "https://www.eff.org/deeplinks/2026/10/victory-court-rules-opms-disclosure-personal-records-doge-unlawful"
+      ],
+      [
+       8,
+       170,
+       "https://www.eff.org/deeplinks/2026/07/eff-guide-recording-law-enforcement"
+      ],
+      [
+       9,
+       211,
+       "https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews"
+      ],
+      [
+       9,
+       306,
+       "https://ssd.eff.org/module/privacy-considerations-with-ai-tools"
+      ],
+      [
+       9,
+       362,
+       "https://www.eff.org/deeplinks/2026/07/san-francisco-dont-fall-industry-defense-surveillance-pricing"
+      ],
+      [
+       12,
+       211,
+       "https://supporters.eff.org/donate/year-end-challenge--D"
+      ],
+      [
+       13,
+       8,
+       "https://supporters.eff.org/donate/year-end-challenge--D"
+      ]
+     ]
+    },
+    {
+     "title": "Victory! New York Governor Vetoes Threat to the Open Web",
+     "url": "https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web",
+     "date": "Mon, 21 Dec 2026 18:54:10 +0000",
+     "author": "Katharine Trendacosta",
+     "words": 279,
+     "text": "New York’s Stealth Crawler Protection Act, a bill that would have made it impossible for automated tools to gather information from the public web without disclosing the identity and purpose of the people behind the tools, has been vetoed by Governor Kathy Hochul. We applaud this decision and what it means for the open web.\n\nAs EFF and 17 other civil rights organizations wrote in a letter to Governor Hochul, this bill “threatens digital privacy, compromises the foundational architecture of the internet, and will ultimately stifle the very independent journalism it seeks to protect.” The bill targets automated tools that gather publicly available information from the internet called “stealth crawlers.” Many people associate stealth crawlers with AI, but all kinds of publicly beneficial work relies on these tools. Researchers, journalists, cybersecurity professionals, and even privacy advocates like EFF all depend on anonymous crawlers for work that serves the public. So do many, many others. This bill would have put all of that important work at risk. Bills like New York’s sweep far beyond AI, and do not meaningfully address the technological or potential harms of AI-related web scraping. These policies would chill beneficial crawling by allowing publishers to veto lawful public access, giving them the power to block not just bad actors, but also security professionals, researchers, dissidents, or anyone who has not paid for a license to view public text. This needlessly undermines the free and open internet.\n\nWe thank Governor Hochul for recognizing these harms and acting to protect a free and functional internet. EFF will continue to fight for solutions that narrowly target the harms caused by AI-related crawling—without undermining free expression and the open web.",
+     "links": [
+      [
+       0,
+       41,
+       "https://www.nysenate.gov/legislation/bills/2025/S9934/amendment/A"
+      ],
+      [
+       1,
+       64,
+       "https://www.eff.org/document/ny-s9934a-stealth-crawlers-request-veto"
+      ],
+      [
+       1,
+       781,
+       "https://www.eff.org/deeplinks/2026/07/stealth-crawlers-are-not-threat-open-web-bills-targeting-them-would-be"
+      ]
+     ]
+    },
+    {
+     "title": "The Copyright Office Belongs in a Library, Not in the President’s Hands",
+     "url": "https://www.eff.org/deeplinks/2026/12/copyright-office-belongs-library-not-presidents-hands",
+     "date": "Fri, 18 Dec 2026 20:11:08 +0000",
+     "author": "Joe Mullin",
+     "words": 614,
+     "text": "Congress has handed the president control over the U.S. Copyright Office, a change that big entertainment and publishing companies have been pushing for more than a decade, and that EFF has opposed just as long. The change was included in a last-minute funding bill passed last week and signed by President Trump on Dec. 12.\n\nGetting the Copyright Office away from its current overseer, the Library of Congress, has been on the wishlist of big content companies for a long time. That’s because the Library of Congress doesn’t work for them—it works for the people. The Library’s stated mission is “to further the progress of knowledge and creativity for the benefit of the American people.” Since the purpose of copyright set out in the Constitution is “to promote the Progress of Science and useful Arts,” having it part of the Library is sensible. It’s been there for 156 years.\n\nIn 2015, the Association of American Publishers backed legislation to remove the Copyright Office from the Library of Congress. Two years later, major movie and recording studios also made it clear they were on board, and urged Congress to make the head of the Office, called the Register, a presidential appointee. EFF pushed back again, and the idea was appropriately shelved.\n\nWhile much of the discussion about this change has focused on its implications for AI policy, the bigger issue is the same one that librarians were concerned about in 2015—industry capture. The biggest copyright holders have long sought to get the Copyright Office away from the influence of an institution whose mission is to expand public access to knowledge.\n\nLibraries are committed to public access, intellectual freedom, and the advancement of knowledge. That’s especially true of the Library of Congress, the world’s largest library. Those values should have a role in administering copyright law.\n\nThe Copyright Office does much more than register copyrighted works. It often advises Congress on copyright issues. The Office also decides when to grant exemptions to the “anti-circumvention” laws contained in Section 1201 of the DMCA. This tri-annual exemption process is cumbersome and imperfect, but it’s important. It determines whether people can bypass digital locks to repair their own devices, conduct security research, or engage in other lawful uses of copyrighted works. EFF has proposed new or expanded exemptions many times to protect actions like jailbreaking and modifying phones, repairing digital devices, and making sure security researchers can find, investigate, and report flaws in our devices.\n\nBecause of these important jobs, we need a Register of Copyrights who doesn’t just respond to the needs of copyright owners. This leader must understand copyright’s limits as well as its protections, and how limitations like fair use serve the public. They should not be beholden to the politics of any presidential administration. And the Copyright Office must not be captured by industry more than it already is.\n\nSome news reports have suggested the goal is to get a Copyright Office with more pro-AI views. But make no mistake—it’s not the big AI companies that have been pushing for this change for more than a decade. It’s the big entertainment companies.\n\nThe purpose of copyright law is supposed to be to benefit the public and advance knowledge, not to advance the interests of whatever industries happen to be close to the president. Congress should reverse this sneaky move and return the Copyright Office to its rightful place in the Library of Congress. And if it won’t do that, Congress should at least pass new rules to reduce industry capture at the Office, such as putting the brakes on the \"revolving door\" between leadership positions at the Office and high-paying jobs in the content industries.",
+     "links": [
+      [
+       0,
+       210,
+       "https://www.eff.org/deeplinks/2015/07/copyright-office-belongs-library"
+      ],
+      [
+       0,
+       265,
+       "https://www.reuters.com/legal/litigation/potential-boon-ai-firms-funding-bill-would-give-trump-control-over-us-copyright-2026-12-11/"
+      ],
+      [
+       0,
+       323,
+       "https://www.reuters.com/legal/government/what-does-trumps-new-power-over-copyright-office-mean-ai-2026-12-16/"
+      ],
+      [
+       1,
+       267,
+       "https://www.house.gov/the-house-explained/legislative-branch-partners/library-of-congress"
+      ],
+      [
+       1,
+       553,
+       "https://www.copyright.gov/history/copyright-exhibit/history-co/"
+      ],
+      [
+       2,
+       66,
+       "https://www2.publishersweekly.com/pw/by-topic/digital/copyright/article/67092-plan-for-independent-copyright-office-meets-resistance.html"
+      ],
+      [
+       2,
+       236,
+       "https://copyrightalliance.org/wp-content/uploads/2017/04/H.R.-1695-Industry-Ltr-FINAL.pdf"
+      ],
+      [
+       2,
+       337,
+       "https://www.eff.org/deeplinks/2018/09/dont-turn-register-copyrights-presidential-pawn"
+      ],
+      [
+       4,
+       176,
+       "https://www.loc.gov/static/portals/visit/documents/brochure-english-2026.pdf"
+      ],
+      [
+       5,
+       298,
+       "https://www.eff.org/deeplinks/2018/10/new-exemptions-dmca-section-1201-are-welcome-dont-go-far-enough"
+      ],
+      [
+       5,
+       700,
+       "https://www.eff.org/deeplinks/2018/08/telling-truth-about-defects-technology-should-never-ever-ever-be-illegal-ever"
+      ],
+      [
+       8,
+       461,
+       "https://publicknowledge.org/wp-content/uploads/2021/11/Final_Captured_Systemic_Bias_at_the_US_Copyright_Office.pdf"
+      ]
+     ]
+    },
+    {
+     "title": "Reclaiming Control: We’ve Launched a Zine!",
+     "url": "https://www.eff.org/deeplinks/2026/12/reclaiming-control-weve-launched-zine",
+     "date": "Fri, 18 Dec 2026 16:46:21 +0000",
+     "author": "Paige Collings",
+     "words": 226,
+     "text": "We’ve launched a zine! That might sound like an anachronism at a time when all our essential services are being moved online—but this is exactly why we’re doing it.\n\nThe zine was first presented earlier this year in collaboration with LUkmA at the \"Privacy Index\" exhibition in London, which tracked surveillance from lens-based observations to its contemporary form. The exhibition asked those attending to recognize patterns of self-censorship in the surveillance-heavy world, and explored what refusal will look like.\n\nWithin that context, we created a zine to help walk you through a few simple steps that can go a long way in refusing these systems, protecting your privacy, and building an online space that feels as free and safe as speaking with people close to you in real life.\n\nThe zine walks you through taking back control when:\n\n• Sending messages online\n\n• Posting on social media\n\n• Online dating\n\n• Attending protests\n\nWe know that these are not complete solutions to the nefarious and pervasive problems of surveillance and control online. Those require structural change and sustained advocacy, and that's what we at EFF spend each day trying to fight against. But good digital practices begin with knowledge about your own situation and that of your community, and together we can make changes to protect ourselves and our loved ones.\n\nDownload the full zine here.",
+     "links": [
+      [
+       0,
+       21,
+       "https://www.eff.org/files/2026/12/18/take_back_ctrl_2026.pdf"
+      ],
+      [
+       1,
+       96,
+       "https://lumka.com/exhibitions/privacyindex"
+      ],
+      [
+       2,
+       38,
+       "https://www.eff.org/files/2026/12/18/take_back_ctrl_2026.pdf"
+      ],
+      [
+       9,
+       27,
+       "https://www.eff.org/files/2026/12/18/take_back_ctrl_2026.pdf"
+      ]
+     ]
+    },
+    {
+     "title": "Google, Don’t Stop with Schools. Give Everyone a Choice Over AI in Search.",
+     "url": "https://www.eff.org/deeplinks/2026/12/google-dont-stop-schools-give-everyone-choice-over-ai-search",
+     "date": "Thu, 17 Dec 2026 21:52:28 +0000",
+     "author": "Rory Mir",
+     "words": 527,
+     "text": "Google announced that as part of an FTC settlement, it will let schools choose a version of its search tools without AI features. This is a big win for the growing movement of parents and educators demanding more control over the use of AI in schools. But as a trillion-dollar monopolist Google must go further to ensure all users have control over AI tools.\n\nEFF has been clear: Google tying AI Overviews to search—pushing this often-unwanted feature on its billions of users without an off-switch—is clumsy self-preferencing from a monopolist. AI Overviews are part of the search engine’s long trail of enshittification by implementing features which discourage people from leaving the site where they can be surveilled and advertised to. With a topic as sensitive as AI in schools, you and your community should decide how to access knowledge online. That is why EFF recently launched Just The Links, a new extension that puts you back in control of search with a way to turn off AI overviews.\n\nIn a recent FTC settlement, the commission agreed, saying Google “deceptively and unfairly” integrated Gemini chatbot features into search without the ability to turn it off. As such, Google agreed to give schools control over AI in search.\n\nBut everyone, not just schools, deserves control over how they engage with AI. Tools like EFF’s Just the Links may help people in the know, but it would be better for Google to make this off switch built-in for everyone.\n\nHere’s how Google should do it.\n\n• No login: No one should have to trade their privacy for control, so AI Overview settings should be available and persistent without requiring users to be logged in.\n\n• No installs: Bing forces you to set up an extension to turn off AI Overview. As the service provider, this is an unnecessary technical barrier to put on users.\n\n• Granular control: Simply redirecting users to “web view”, a version of search which also removes non-AI features like a calculator or map preview, is not enough.\n\n• Delegable: There should be an easy way for developers to automate this control on behalf of users, like through unique URLs or other parameters.\n\nBefore Google insults its own engineers by arguing any of these are not feasible, we’d like to point out that user-respecting alternatives like DuckDuckGo* and Brave search already do this, and our extension shows that it is possible for Google right now.\n\nSo while Google gets its act together, and while schools reevaluate their contracts with Google entirely, EFF has their back with Just the Links. Administrators for schools, libraries, and other organizations can deploy it on managed devices.\n\nSwitching to a privacy- and autonomy-respecting alternative to Google is still worthwhile, but so long as Google has a monopoly in search it might not be so easy to make the switch. That’s why there is still a great need for strong antitrust enforcement and support for interoperability and delegability from policymakers. Google’s recent announcement is a welcome change for schools, but all users deserve more control over AI tools.\n\n*DuckDuckGo is an EFF donor. EFF donors do not influence our agenda or our positions.",
+     "links": [
+      [
+       0,
+       16,
+       "https://blog.google/products-and-platforms/products/education/ai-products-controls/"
+      ],
+      [
+       0,
+       50,
+       "https://www.cnet.com/tech/services-and-software/google-ftc-settlement-schools-opt-out-ai-search/"
+      ],
+      [
+       0,
+       287,
+       "https://www.eff.org/deeplinks/2025/02/how-do-you-solve-problem-google-search-courts-must-enable-competition-while"
+      ],
+      [
+       1,
+       12,
+       "https://www.eff.org/deeplinks/2026/11/google-forcing-ai-students-bs"
+      ],
+      [
+       1,
+       18,
+       "https://www.eff.org/deeplinks/2026/11/google-forcing-ai-students-bs"
+      ],
+      [
+       1,
+       107,
+       "https://www.businessofapps.com/data/google-statistics/"
+      ],
+      [
+       1,
+       166,
+       "https://www.eff.org/deeplinks/2026/11/google-summaries-arent-about-ai-theyre-about-lock"
+      ],
+      [
+       1,
+       184,
+       "https://www.eff.org/deeplinks/2025/02/how-do-you-solve-problem-google-search-courts-must-enable-competition-while"
+      ],
+      [
+       1,
+       261,
+       "https://www.eff.org/deeplinks/2023/04/platforms-decay-lets-put-users-first"
+      ],
+      [
+       1,
+       423,
+       "https://www.eff.org/deeplinks/2026/11/google-forcing-ai-students-bs"
+      ],
+      [
+       1,
+       542,
+       "https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews"
+      ],
+      [
+       2,
+       26,
+       "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"
+      ],
+      [
+       2,
+       197,
+       "https://blog.google/products-and-platforms/products/education/ai-products-controls/"
+      ],
+      [
+       3,
+       110,
+       "https://www.eff.org/pages/just-links"
+      ],
+      [
+       9,
+       39,
+       "https://www.npr.org/2026/12/16/nx-s1-6081681/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement"
+      ],
+      [
+       9,
+       207,
+       "https://www.eff.org/pages/just-links"
+      ],
+      [
+       10,
+       144,
+       "https://www.eff.org/pages/just-links"
+      ],
+      [
+       11,
+       303,
+       "https://www.eff.org/deeplinks/2020/07/legislative-path-interoperable-internet"
+      ]
+     ]
+    },
+    {
+     "title": "Brazil Passes Crucial Law Stepping Up Digital Competition",
+     "url": "https://www.eff.org/deeplinks/2026/12/brazil-passes-crucial-law-stepping-digital-competition",
+     "date": "Thu, 17 Dec 2026 14:36:13 +0000",
+     "author": "Veridiana Alimonti",
+     "words": 688,
+     "text": "Brazil has just passed a powerful new Digital Markets law to rein in Big Tech (PL 4675/2025). The new law will help ensure that digital markets are competitive, with more options for consumers and more space for innovation, we said in a joint statement this week urging approval of the bill in the Brazilian Senate.\n\nThe new law strengthens the instruments that Brazil’s competition authority, Cade, has to tackle concentration, market dominance, and anticompetitive practices in digital ecosystems. It amends Brazil's antitrust law with key changes for that purpose.\n\nThe law creates a new special unit within Cade to analyze and monitor competition in digital markets in Brazil, looking at their interrelations and complexities. This new unit is responsible for leading two proceedings the new law introduces. One is to designate “economic agents systemically relevant in digital markets”—mostly Big Tech platforms like the ones known as “gatekeepers” under the EU’s Digital Markets Act. Another is to set special obligations for those designated companies.\n\nFor a digital platform to be considered “systemically relevant,” it must meet two sets of criteria. On the quantitative side, the platform’s parent company must collect BRL 50 billion (about $10 billion USD) of annual revenue globally or BRL 5 billion (about $ 1 billion USD) of annual revenue in Brazil.\n\nOn the qualitative side, it must be the gatekeeper of a digital ecosystem formed by multiple products, services, or complementary assets and fulfill six other cumulative requirements. They were non-cumulative at first, but digital platforms’ pressure led to a stricter scope for designation, potentially limiting the group of companies that will be regulated. The final decision is taken by Cade’s administrative court, which is the authority’s highest body.\n\nUnlike in the EU, there are no automatic obligations that unfold from the designation. Instead, special obligations are established case-by-case through a separate proceeding, and the new law brings a non-exhaustive list of what these could be. Designated companies might be required to disclose their structure for charging fees and sharing revenues, enable data portability, provide mechanisms for interoperability, and allow for the installation of third-party applications, among many others. Again, Cade’s court will decide which obligations apply to specific products and services.\n\nThe new law states that the interoperability of products and services must preserve their quality, integrity, and security, in conditions set by Cade’s decision. This means that the authority must safeguard privacy-enhancing implementations, like end-to-end encryption, when defining interoperability as a special obligation.\n\nAs with Brazil’s Open Banking System, it’s important that Cade ensures that only the user’s qualified consent (i.e., previous, explicit, informed, and free) sets in motion sharing of their data for interoperability purposes. Interoperability, data protection, and security can and must work together. We have elaborated on crucial approaches and steps that policymakers should take to achieve this goal.\n\nFollowing the approval, it's up to Cade to regulate its implementation, and civil society will have the opportunity to weigh in through public hearing and consultation. There are also participation mechanisms in both proceedings established by the law. Yet, the authority is allowed to forego consultation when defining special obligations. Cade’s further regulation should fix that gap to ensure proper civil society participation in both. Cade can also set up an Advisory Council on Competition in Digital Markets with balanced and plural multi-stakeholder participation.\n\nBrazil has now passed a crucial piece of legislation that importantly enhances the country’s competition law. It draws on lessons learned from other jurisdictions, like the European Union and the United Kingdom, to adopt a preventive approach in promoting competition in digital ecosystems. It establishes legislative changes crafted to address the limitations of traditional antitrust law, such as non-conventional pricing of digital products and the difficulty of investigating the market effects of easily changeable, opaque, and highly integrated online services.\n\nEFF believes that an open, diverse, and competitive digital environment, where grassroots innovation and user choice can thrive, is a powerful antidote for many issues we currently face in our increasingly digital lives. We will monitor the implementation of the law and continue working to leverage competition rules for fighting enshittification and bolstering privacy and free expression.",
+     "links": [
+      [
+       0,
+       252,
+       "https://www.eff.org/document/joint-statement-support-brazils-digital-markets-bill-46752025"
+      ]
+     ]
+    },
+    {
+     "title": "California’s Incarcerated Youth Need Access to Technology as Law Requires",
+     "url": "https://www.eff.org/press/releases/californias-incarcerated-youth-need-access-technology-law-requires",
+     "date": "Thu, 17 Dec 2026 08:00:00 +0000",
+     "author": "Karen Gullo",
+     "words": 643,
+     "text": "SAN FRANCISCO — California county probation facilities appear to be falling short of their obligations under state law to provide incarcerated youth with access to computer technology and the internet for education, Electronic Frontier Foundation (EFF) and Youth Law Center (YLC) reported today. “Connection in Detention: Access to Technology for Education and Family Relationships at California Juvenile Halls,” analyzes hundreds of county juvenile agency documents responding to EFF and YLC requests for records describing policies and practices for complying with AB 2448, which aims to ensure that confinement doesn’t cut youth off from the tools they need to learn, connect, and prepare for life after release. Signed into law in 2018, AB 2448 requires that youth in custody have access to technology for education and authorizes access to technologies—such as video visits—to maintain family relationships. Youth in juvenile facilities have often already experienced disrupted schooling and exclusion from mainstream education pathways. Authored by Assemblymember Mike Gipson with support from YLC and EFF, AB 2448 recognizes that technology access is a basic need for educational equity, family connection, college and career readiness, and a successful transition home. But the report raises significant questions about whether counties are complying in a consistent, transparent, or youth-centered way. It found that some counties have few or no documents outlining policies or procedures for AB 2448 compliance, while a few denied having any policies or procedures, saying county offices of education oversee educational programs for incarcerated youth. “If NASA can live stream from the International Space Station, then California juvenile justice systems can provide virtual and computer-based opportunities to incarcerated youth,” said Dave Maass, EFF Director of Investigations. “County probation agencies should be doing everything in their power to develop in-house policies for complying with AB 2448, which envisions detained youth having the same online classroom experience and receiving opportunities for postsecondary education that other California students enjoy.” The news isn’t all bad—the report showed some counties have developed robust systems, collaborative relationships between probation and education agencies, and concrete pathways to higher education that point toward what full implementation of AB 2448 can look like. Others, however, lack basic documentation, use access to technology as a carrot to control behavior, and take the position that policies about access to technology in education are not their department, pointing to local education agencies. “Young people in the juvenile justice system have the same dreams, talents, and potential as any other young person — yet while their peers use technology every day to learn, explore opportunities, and plan their futures, young people in detention can be cut off from even the most basic digital tools,” said Jennifer Rodriguez, YLC Executive Director. “California has made historic investments to open doors to college for these youth, but those opportunities mean little if they can't get online to attend class, connect with a professor, or continue their education when they return home.” The report makes recommendations for realizing the statute’s goals, including requiring active partnerships between probation departments, county offices of education, and post-secondary institutions, treating access to technology for education and visitation as a right not a disciplinary tool, and requiring county probation facilities to develop and publish clear and thorough policies. “If these recommendations are implemented—grounded in clear policies, youth-informed oversight, and alignment with non-custodial education systems—AB 2448 can move from a patchwork of uneven practices to a durable, statewide infrastructure that genuinely connects detained youth to their families, their schooling, and their futures,” said Maass.\n\nEFF's mission is to ensure that technology supports freedom, justice, and innovation for all people of the world. We work across strategy – litigating, lobbying lawmakers, pressuring companies, building and analyzing tech products, and educating and mobilizing the public – to create policies, laws, and tools that protect every aspect of your life.\n\nFor the “Connection in Detention” report: https://www.eff.org/document/connection-detention\n\nFor this press release: https://www.eff.org/press/releases/californias-incarcerated-youth-need-access-technology-law-requires",
+     "links": [
+      [
+       0,
+       412,
+       "https://www.eff.org/document/connection-detention"
+      ],
+      [
+       0,
+       748,
+       "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB2448"
+      ],
+      [
+       0,
+       1193,
+       "https://www.ylc.org/breaking-ylc-sponsored-ab-2448-signed-into-law/"
+      ],
+      [
+       2,
+       91,
+       "https://www.eff.org/document/connection-detention"
+      ],
+      [
+       3,
+       125,
+       "https://www.eff.org/press/releases/californias-incarcerated-youth-need-access-technology-law-requires"
+      ]
+     ]
+    },
+    {
+     "title": "Cryptography Research Ban from OpenAI and Anthropic Doesn’t Make Us Safer",
+     "url": "https://www.eff.org/deeplinks/2026/12/cryptography-research-ban-openai-and-anthropic-doesnt-make-us-safer",
+     "date": "Wed, 16 Dec 2026 20:20:49 +0000",
+     "author": "Jacob Hoffman-Andrews",
+     "words": 218,
+     "text": "Recently news broke about cryptographic weaknesses, discovered independently by OpenAI and Anthropic. The details of the weaknesses are still a secret, but those who secure the internet (including EFF and Let’s Encrypt) have been hastening to upgrade to newer, stronger algorithms.\n\nMeanwhile, the two AI companies involved have issued a joint statement that they are “increasing safeguards around our commercial and internal models to prevent them from helping to develop new attacks on widely used cryptography.”\n\nIn computer security, finding weaknesses isn’t just a means to attack systems, it’s also a means to make them stronger. A cryptographer who develops a new attack on a cryptosystem and publishes it makes the world safer, both because the attack may inspire future, better systems, and because users and deployers will upgrade to those new systems faster. At the same time, it’s true that when a widespread weakness is found, it is often helpful to give defenders time to upgrade before the details become public. OpenAI and Anthropic are likely trying to protect the public by slowing public discovery of cryptographic results, but the result will be to slow down the folks best equipped to keep us safe.\n\nWe’re with the cryptographers: Restricting cryptographic research is a mistake. We call on OpenAI and Anthropic to change course on cryptographic research limitations.",
+     "links": [
+      [
+       0,
+       50,
+       "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you"
+      ],
+      [
+       0,
+       218,
+       "https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites"
+      ],
+      [
+       1,
+       60,
+       "https://www.anthropic.com/news/joint-statement-cryptography"
+      ],
+      [
+       1,
+       70,
+       "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+      ],
+      [
+       3,
+       29,
+       "https://cryptography-letter.ai/"
+      ]
+     ]
+    },
+    {
+     "title": "Why Did the Cop Search the Flock ALPR Data? \"Because.\"",
+     "url": "https://www.eff.org/deeplinks/2026/12/why-did-cop-search-flock-alpr-data-because",
+     "date": "Mon, 14 Dec 2026 22:01:02 +0000",
+     "author": "Rindala Alajaji",
+     "words": 529,
+     "text": "\"BECAUSE.\"\n\nThat's the one-word reason a San Joaquin County deputy sheriff cited to justify 28 searches of automated license plate reader (ALPR) data through the Flock network in 2025. The deputy ran six other searches using the misspelling \"becasue.\"\n\nWhen a cop searches Flock ALPR data, they are generally required to leave a description of the reason for the search. Over the last year, EFF has analyzed search logs from thousands of agencies, uncovering reasons related to protests and racist language. The logs also revealed a widespread lack of accountability, with officers entering \"LOL,\" \"LMAO,\" or even just mashing their keyboards when asked for justification. These findings come from the same kind of Network Audit Logs that have also revealed searches related to immigration enforcement and abortion.\n\nBut perhaps nothing better captures the recklessness and hubris of these searches than the (at least) 33 agencies nationwide where an official ran an ALPR search and, when prompted to explain why, simply wrote \"because.\"\n\nOr, as one Flock user at the Missouri's Callaway County Sheriff's Office put it: \"BECAUSE I SAID SO.\"\n\nClick here for the PDF version.\n\nVirtually every standard policy (and several state laws) governing ALPR usage require officials to document a legitimate reason for each search, such as the type of crime under investigation or case number. \"Because\" is not a legitimate reason. Yet some of those searches were allowed to probe more than 6,300 camera networks nationwide, most of which belong to other agencies.\n\nEFF reached out to the San Joaquin County Sheriff's Office for comment a week before publication. We will post their response, if and when we receive one.\n\nCops around the country are responding to the crisis of public trust over their automated license plate readers by promising new regulations and \"guardrails.\" But that's what they said the last time, and the time before that.\n\nMeanwhile, the companies building the tech are touting new \"accountability features,\" some of which actually make our research, and other independent oversight, harder. Flock Safety claims it has improved its system by requiring officers to select from a dropdown list of crimes before running a search. In reality, this update has only made it easier for cops to hide improper searches behind the veneer of uniformity. Replacing free text justifications with one-click excuses is a huge loss for transparency.\n\nThere is no policy solution or software patch for mass surveillance: ALPR use must end.\n\nWhy? BECAUSE.\n\nBECAUSE: it invites this exact abuse without accountability.\n\nBECAUSE: it enables racial and ethnic profiling and disproportionate policing.\n\nBECAUSE: it chills protected First Amendment speech.\n\nBECAUSE: it turns reproductive healthcare into a nationwide search.\n\nBECAUSE: the databases become stalking tools for abusers who happen to wear badges.\n\nBECAUSE: this data can be vulnerable to cybersecurity breaches.\n\nBECAUSE: the systems make mistakes, plunging innocent people into traumatic encounters with law enforcement.\n\nBECAUSE: we all deserve to be able to live our lives like no one's recording.\n\nBECAUSE: it is indiscriminate, warrantless mass surveillance.\n\nAnd while we’re at it…. \"JUST BECAUSE.\"\n\nFed up with Flock?\n\nSupport EFF's Fight Against Mass Surveillance\n\nSpecial thanks to Fil Corbett at The Wind, who flagged this issue for us.",
+     "links": [
+      [
+       2,
+       233,
+       "https://www.eff.org/deeplinks/2025/11/how-cops-are-using-flock-safetys-alpr-network-surveil-protesters-and-activists"
+      ],
+      [
+       2,
+       253,
+       "https://www.eff.org/deeplinks/2025/11/license-plate-surveillance-logs-reveal-racist-policing-against-romani-people"
+      ],
+      [
+       2,
+       350,
+       "https://www.eff.org/deeplinks/2026/09/high-crime-lmao-how-cops-are-treating-mass-surveillance-joke"
+      ],
+      [
+       2,
+       548,
+       "https://www.404media.co/floridas-wildlife-cops-are-searching-thousands-of-flock-cameras-for-ice/"
+      ],
+      [
+       2,
+       561,
+       "https://www.eff.org/deeplinks/2025/10/flock-safety-and-texas-sheriff-claimed-license-plate-search-was-missing-person-it"
+      ],
+      [
+       5,
+       31,
+       "https://www.eff.org/files/2026/12/11/flock_because_-_for_publication.pdf"
+      ],
+      [
+       6,
+       44,
+       "https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1516/Enrolled"
+      ],
+      [
+       6,
+       50,
+       "https://www.revisor.mn.gov/statutes/2026/cite/13.824"
+      ],
+      [
+       6,
+       55,
+       "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00014-R00SB-00397-PA.PDF"
+      ],
+      [
+       8,
+       198,
+       "https://information.auditor.ca.gov/reports/2019-118/responses.html"
+      ],
+      [
+       8,
+       212,
+       "https://www.salon.com/2012/09/17/big_brother_is_in_your_car/#:~:text=Dale,happening%2C%20Stockton%20said"
+      ],
+      [
+       9,
+       263,
+       "https://www.flocksafety.com/blog/offense-type-dropdown-a-simpler-more-accurate-audit"
+      ],
+      [
+       10,
+       27,
+       "https://www.eff.org/deeplinks/2026/10/effs-state-legislative-agenda-end-alpr-mass-surveillance#_Toc243395407"
+      ],
+      [
+       10,
+       45,
+       "https://www.eff.org/deeplinks/2025/06/flock-safetys-feature-updates-cannot-make-automated-license-plate-readers-safe"
+      ],
+      [
+       11,
+       12,
+       "https://www.eff.org/deeplinks/2026/11/surveillance-isnt-safety-comic-about-organizing-against-surveillance"
+      ],
+      [
+       13,
+       47,
+       "https://www.eff.org/deeplinks/2025/11/license-plate-surveillance-logs-reveal-racist-policing-against-romani-people"
+      ],
+      [
+       14,
+       51,
+       "https://www.eff.org/deeplinks/2025/11/how-cops-are-using-flock-safetys-alpr-network-surveil-protesters-and-activists"
+      ],
+      [
+       15,
+       66,
+       "https://www.eff.org/deeplinks/2025/05/she-got-abortion-so-texas-cop-used-83000-cameras-track-her-down"
+      ],
+      [
+       16,
+       44,
+       "https://www.washingtonpost.com/technology/2026/08/02/how-police-officers-used-vast-network-cameras-spy-their-exes/"
+      ],
+      [
+       17,
+       36,
+       "https://www.eff.org/deeplinks/2024/06/new-alpr-vulnerabilities-prove-mass-surveillance-public-safety-threat"
+      ],
+      [
+       18,
+       107,
+       "https://www.investigatetv.com/video/2026/12/07/flock-says-alerts-are-just-leads-body-camera-video-raises-questions-about-how-police-use-them/"
+      ],
+      [
+       19,
+       52,
+       "https://www.scientificamerican.com/article/how-being-watched-changes-how-you-think/"
+      ],
+      [
+       20,
+       60,
+       "https://www.eff.org/deeplinks/2026/08/effs-policy-position-alpr-surveillance-eliminate-it-and-reduce-its-harms"
+      ],
+      [
+       22,
+       18,
+       "https://supporters.eff.org/donate/help-stop-alprs-like-flock"
+      ],
+      [
+       24,
+       41,
+       "https://thewind.org/"
+      ]
+     ]
+    }
+   ],
+   "updated": "2026-12-24T00:39:57.427140+00:00",
+   "error": false
   }
  }
 }

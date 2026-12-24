@@ -16,8 +16,8 @@ function noteEditor(item,row,done){
  box.append(area,save);row.append(box);area.focus();
 }
 export function newsRow(item,onChange=()=>{}){
- const row=el('article',null,'ok-item'),meta=el('div',null,'ok-meta'),a=el('a',item.title,'ok-title'),actions=el('div',null,'ok-actions');row.dataset.newsUrl=item.url;
- meta.append(el('b',item.source));if(ago(item.date))meta.append(el('span',ago(item.date)));if(item.topic)meta.append(el('span',item.topic));
+ const row=el('article',null,'ok-item is-outside'),meta=el('div',null,'ok-meta'),a=el('a',item.title,'ok-title'),actions=el('div',null,'ok-actions');row.dataset.newsUrl=item.url;
+ meta.append(el('b',item.source));if(ago(item.date))meta.append(el('span',ago(item.date)));if(item.topic)meta.append(el('span',item.topic));meta.append(el('span','在原網站讀 ↗'));
  a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';
  const act=(name,on,fn)=>{const b=el('button',null,'ok-act');b.type='button';b.dataset.act=name;const set=v=>{b.textContent=v?on[1]:on[0];b.setAttribute('aria-pressed',String(v));};b.onclick=()=>fn(set);actions.append(b);return set;};
  const isRead=()=>load(KEYS.read,[]).includes(item.url),isSaved=()=>load(KEYS.saved,[]).some(x=>x.url===item.url);
@@ -38,14 +38,21 @@ export async function loadNews(){
  for(const [source,s] of Object.entries(data.sources||{})){if(s.updated>updated)updated=s.updated;for(const i of s.items||[]){const url=safeSource(i.url);if(url)items.push({...i,url,source,topic:s.topic||'其他'});}}
  if(!items.length)throw Error();return {items,updated};
 }
+// Full text comes from two files: licensed articles (refreshed daily) and ECU's own features (books/features/). One failing does not hide the other.
 export async function loadArticles(){
- const r=await fetch('./data/open-articles.json',{cache:'no-cache'});if(!r.ok)throw Error();
- return Object.entries((await r.json()).sources||{}).flatMap(([source,s])=>(s.items||[]).filter(i=>safeSource(i.url)&&i.text).map(i=>({...i,source,topic:s.topic,licence:s.licence,licenceUrl:s.licenceUrl})));
+ const lists=await Promise.all(['open-articles','ecu-features'].map(async name=>{try{const r=await fetch('./data/'+name+'.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return Object.entries((await r.json()).sources||{});}catch(e){console.warn(name,e);return [];}}));
+ const items=lists.flat().flatMap(([source,s])=>(s.items||[]).filter(i=>safeSource(i.url)&&i.text).map(i=>({...i,source,topic:s.topic,section:i.section||sectionOf(source,s.topic),licence:s.licence,licenceUrl:s.licenceUrl})));
+ if(!items.length)throw Error('no articles');return items;
 }
-// The title button carries data-open-article; whoever hosts the row opens it in the reader.
+// Each full-text source belongs to one section of the paper.
+const SECTIONS={'Global Voices':'國際時事','Eurasianet':'國際時事','African Arguments':'國際時事','Mongabay':'自然・科學','NASA':'自然・科學','KFF Health News':'健康・教育・社會','The Hechinger Report':'健康・教育・社會','360info':'健康・教育・社會','EFF':'科技・網路','The Public Domain Review':'文化藝術','Library of Congress Folklife':'文化藝術','Library of Congress Film & Sound':'文化藝術','Library of Congress':'歷史・人文','Library of Congress Newspapers & Comics':'歷史・人文','US National Archives':'歷史・人文','Wikipedia featured article':'每日百科'};
+const ORDER=['國際時事','生活・美食・旅遊','文化藝術','自然・科學','科技・網路','商業・消費','健康・教育・社會','運動','歷史・人文','每日百科'],sectionOf=(source,topic)=>SECTIONS[source]||topic||'其他';
+export const sections=items=>{const has=[...new Set(items.map(i=>i.section))];return [...ORDER.filter(s=>has.includes(s)),...has.filter(s=>!ORDER.includes(s))];};
+const time=i=>{const t=+new Date(i.date);return t<=Date.now()?t:0;};
+export const newestFirst=items=>mix([...items].sort((a,b)=>time(b)-time(a)));
+// The title button carries data-open-article; whoever hosts the row opens it in the reader, which shows the source and licence links.
 export function articleRow(i){
  const row=el('article',null,'ok-item'),meta=el('div',null,'ok-meta'),b=el('button',i.title,'ok-title'),foot=el('div',null,'ok-meta');b.type='button';b.dataset.openArticle=i.url;
- const link=(u,t)=>{const a=el('a',t);a.href=safeSource(u);a.target='_blank';a.rel='noopener noreferrer';return a;};
- meta.append(el('b',i.source),el('span',i.topic));
- foot.append(el('span','約 '+Math.max(1,Math.round(i.words/180))+' 分鐘 · '+i.words+' 字'),el('span',ago(i.date)),link(i.url,'原文 ↗'),link(i.licenceUrl,i.licence));row.append(meta,b,foot);return row;
+ meta.append(el('b',i.source),el('span',i.section));
+ if(i.level)foot.append(el('span',i.level));foot.append(el('span','約 '+Math.max(1,Math.round(i.words/180))+' 分鐘 · '+i.words+' 字'),...(i.source==='ECU 自編'?[]:[el('span',ago(i.date))]),el('span',i.licence));row.append(meta,b,foot);return row;
 }
