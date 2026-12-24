@@ -194,6 +194,11 @@ function parseSimpleCsvLine(line) {
   return out;
 }
 
+// EPUB pages are XHTML, where <script src="x"/> or <title/> is a complete element. The HTML parser ignores that slash and
+// swallows the rest of the page as script or title text, so write the closing tag out before parsing.
+const VOID_TAGS=/^(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/i;
+const closeEmptyTags=xhtml=>xhtml.replace(/<([a-z][\w:.-]*)((?:\s+[^\s=>\/"']+(?:\s*=\s*(?:"[^"]*"|'[^']*'))?)*)\s*\/>/gi,(all,name,attrs)=>VOID_TAGS.test(name)?all:'<'+name+attrs+'></'+name+'>');
+
 function cleanHtmlToParagraphs(html) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   doc.querySelectorAll('script, style, nav, svg').forEach(el => el.remove());
@@ -270,7 +275,7 @@ export async function parseNovelFile(file) {
     // EPUB3 navigation first, EPUB2 NCX as fallback. Relative paths use the TOC file's own directory.
     for(const item of items.filter(it=>/\bnav\b/.test(it.getAttribute('properties')||''))){
       const path=resolveEpubPath(opfPath,item.getAttribute('href')),entry=zip.file(path);if(!entry)continue;
-      const nav=new DOMParser().parseFromString(await entry.async('text'),'text/html');
+      const nav=new DOMParser().parseFromString(closeEmptyTags(await entry.async('text')),'text/html');
       const nodes=[...nav.querySelectorAll('nav')];const toc=nodes.find(n=>/\btoc\b/.test(n.getAttribute('epub:type')||'')||n.getAttribute('role')==='doc-toc')||nodes[0];
       for(const a of toc?.querySelectorAll('a[href]')||[])put(path,a.getAttribute('href'),a.textContent);
     }
@@ -307,18 +312,22 @@ export async function parseNovelFile(file) {
       }
       return out;
     };
-    const chapters = [];
+    // Fonts are often listed as encrypted in books that open normally; only encrypted chapters mean a locked book.
+    const lockFile=zip.file('META-INF/encryption.xml'),locked=new Set(lockFile?[...new DOMParser().parseFromString(await lockFile.async('text'),'application/xml').getElementsByTagNameNS('*','CipherReference')].map(el=>resolveEpubPath('',el.getAttribute('URI'))):[]);
+    if(spineIds.some(id=>manifest.has(id)&&locked.has(resolveEpubPath(opfPath,manifest.get(id).getAttribute('href')))))throw new Error('這本 EPUB 有 DRM 加密保護，章節內容被鎖住，網站無法讀取。');
+    const chapters = [];let pages=0,missing=0,withPictures=0;
     for (let i = 0; i < spineIds.length; i++) {
       const item=manifest.get(spineIds[i]);const href=item?.getAttribute('href');
       if(!href||/\bnav\b/.test(item.getAttribute('properties')||''))continue;
       const fullPath=resolveEpubPath(opfPath,href);
       const entry=zip.file(fullPath);
-      if (!entry) continue;
-      const html = await entry.async('text');
+      pages++;
+      if (!entry) {missing++;continue;}
+      const html = closeEmptyTags(await entry.async('text'));
       const text = cleanHtmlToParagraphs(html);
       let figures=[];try{figures=await keepPictures(html,fullPath);}catch{}
       // A page with only a picture goes in front of the next chapter.
-      if (text.length < 30) {waiting.push(...figures.map(f=>[0,f[1],f[2]]));continue;}
+      if (text.length < 30) {if(/<(?:img|image|svg)\b/i.test(html))withPictures++;waiting.push(...figures.map(f=>[0,f[1],f[2]]));continue;}
       figures=[...waiting,...figures];waiting=[];
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const heading=doc.body?.querySelector('h1,h2,h3,h4')?.textContent?.replace(/\s+/g,' ').trim();
@@ -327,7 +336,10 @@ export async function parseNovelFile(file) {
     }
 
     if (!chapters.length) {
-      throw new Error('EPUB 檔案中沒有可讀取的文字章節（可能為加密 DRM 或純圖片檔）。');
+      throw new Error(!pages?'這本 EPUB 的目錄沒有列出任何章節，檔案可能不完整。'
+        :missing===pages?`這本 EPUB 的目錄列了 ${pages} 個章節，但檔案裡都找不到，可能沒有下載完整。`
+        :withPictures?`這本 EPUB 的 ${pages} 頁裡沒有文字，內容是圖片（例如漫畫或掃描書），目前只能匯入有文字的書。`
+        :`已打開這本 EPUB 的 ${pages} 個章節檔，但裡面都沒有找到文字。檔案沒有加密，可能是內容空白或格式特殊。`);
     }
 
     return {
