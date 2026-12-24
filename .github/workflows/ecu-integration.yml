@@ -98,8 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [webkit]
-        turn: [1, 2, 3, 4, 5]
+        engine: [chromium, webkit]
     env:
       ECU_ENGINE: ${{ matrix.engine }}
     steps:
@@ -124,10 +123,20 @@ jobs:
         run: |
           python scripts/serve.py 8765 >/tmp/ecu-server.log 2>&1 &
           for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          for n in 1 2 3 4; do echo "RESULT $n $(timeout 100 node scripts/paper-layer-smoke.mjs 2>&1 | grep '^Error\|passed\|Assertion' | cut -c1-200 | head -1)"; done
+          node scripts/ecu-integration-smoke.mjs
+          node scripts/university-press-smoke.mjs
+          node scripts/mystery-shelf-smoke.mjs
+          node scripts/book-export-smoke.mjs
+          node scripts/select-lookup-smoke.mjs
+          node scripts/ereader-smoke.mjs
+          node scripts/toeic-reading-smoke.mjs
+          node scripts/paper-layer-smoke.mjs
+          node scripts/voice-bar-smoke.mjs
+          node scripts/music-library-smoke.mjs
+          node scripts/island-residents-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ecu-integration-${{ matrix.engine }}-${{ matrix.turn }}
+          name: ecu-integration-${{ matrix.engine }}
           path: ecu-integration-diagnostics/
           if-no-files-found: ignore
