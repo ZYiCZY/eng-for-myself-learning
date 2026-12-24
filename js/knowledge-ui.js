@@ -12,7 +12,7 @@ function noteEditor(item,row,done){
  const old=row.querySelector('.ok-note');if(old){old.remove();return;}
  const box=el('div',null,'ok-note'),area=el('textarea',null,'field'),save=el('button','儲存筆記','btn primary sm');
  area.maxLength=4000;area.placeholder='單字、摘要或自己的想法';area.setAttribute('aria-label','新聞筆記');area.value=load(KEYS.notes,{})[item.url]||'';save.type='button';
- save.onclick=()=>{const v=load(KEYS.notes,{}),t=area.value.trim();delete v[item.url];if(t)v[item.url]=t;for(const k of Object.keys(v).slice(0,Math.max(0,Object.keys(v).length-500)))delete v[k];if(store(KEYS.notes,v,row)){box.remove();done(!!t);}};
+ save.onclick=()=>{const v=load(KEYS.notes,{}),t=area.value.trim();delete v[item.url];if(t)v[item.url]=t;for(const k of Object.keys(v).slice(0,Math.max(0,Object.keys(v).length-Math.max(500,Object.keys(load(KEYS.notes,{})).length))))delete v[k];if(store(KEYS.notes,v,row)){box.remove();done(!!t);}};
  box.append(area,save);row.append(box);area.focus();
 }
 export function newsRow(item,onChange=()=>{}){
@@ -22,8 +22,8 @@ export function newsRow(item,onChange=()=>{}){
  const act=(name,on,fn)=>{const b=el('button',null,'ok-act');b.type='button';b.dataset.act=name;const set=v=>{b.textContent=v?on[1]:on[0];b.setAttribute('aria-pressed',String(v));};b.onclick=()=>fn(set);actions.append(b);return set;};
  const isRead=()=>load(KEYS.read,[]).includes(item.url),isSaved=()=>load(KEYS.saved,[]).some(x=>x.url===item.url);
  const paint=v=>{row.classList.toggle('is-read',v);setRead(v);};
- const mark=v=>{const list=load(KEYS.read,[]).filter(x=>x!==item.url);if(v)list.push(item.url);if(store(KEYS.read,list.slice(-1000),row))paint(v);};
- const setSaved=act('save',['☆ 收藏','★ 已收藏'],set=>{const had=isSaved(),list=load(KEYS.saved,[]).filter(x=>x.url!==item.url);if(!had)list.push({title:item.title,url:item.url,source:item.source,date:item.date});if(store(KEYS.saved,list.slice(-500),row)){set(!had);onChange();}});
+ const mark=v=>{const list=load(KEYS.read,[]).filter(x=>x!==item.url);if(v)list.push(item.url);if(store(KEYS.read,list.slice(-Math.max(1000,load(KEYS.read,[]).length)),row))paint(v);};
+ const setSaved=act('save',['☆ 收藏','★ 已收藏'],set=>{const had=isSaved(),list=load(KEYS.saved,[]).filter(x=>x.url!==item.url);if(!had)list.push({title:item.title,url:item.url,source:item.source,date:item.date});if(store(KEYS.saved,list.slice(-Math.max(500,load(KEYS.saved,[]).length)),row)){set(!had);onChange();}});
  const setNote=act('note',['✎ 筆記','✎ 有筆記'],set=>noteEditor(item,row,v=>{set(v);onChange();}));
  const setRead=act('read',['○ 未讀','✓ 已讀'],()=>mark(!isRead()));
  a.addEventListener('click',()=>mark(true));
