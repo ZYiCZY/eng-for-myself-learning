@@ -414,6 +414,15 @@ python -m http.server 8765
 - 首頁圖片使用站內插畫與主題版畫。樣式集中在 `newspaper.css`。
 - 狀態：已提交；Chromium 模擬手機與桌面檢查通過；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
 
+## 新聞、外刊和書：站內能讀的排前面
+
+- `open-knowledge.html` 首頁和圖書館 1F 只放點開就能在站內讀的文章；BBC、The Guardian 等不能轉載的標題收進「其他報社的標題（要到原網站讀）」，預設收合。書的分頁先列推理小說、ECU 自編教材和 OpenStax，外站資源收在最後；站內已有全文的 10 本 OpenStax 不再重複列外站連結。
+- 文章依版面分區（國際、生活、文化、科學、科技、商業、健康教育、運動、歷史）。來源與授權連結在每篇文章內頁。
+- 新增 ECU 自編專題第一批 10 篇（`books/features/*.md`，AI 協助編寫，頁面註明「不是新聞報導」並附查證資料）。改稿後執行 `python3 scripts/build-ecu-features.py` 產生 `data/ecu-features.json`。
+- 新增全文來源 EFF（數位權利與科技，CC BY 4.0，https://www.eff.org/copyright ）。
+- 新增 5 張主題版畫（運動、飲食、商店、機器、城市；AI 繪製，Figma 節點 141:20 到 141:24）。
+- 小島圖書館可直接開今天的報紙和整本的書。
+
 ## 存檔與題庫可靠性（2026-12-24）
 
 - 兩個分頁同時開著時，單字、作答、筆記和匯入的教材會合在一起；以前後存的分頁會蓋掉先存的。程式在 `js/store.js`。
