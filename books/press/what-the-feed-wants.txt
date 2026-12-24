@@ -1,0 +1,609 @@
+title: What the Feed Wants
+subtitle: Attention, Outrage and the News in Your Pocket
+level: C1
+subject: 時事與媒體
+colour: #2b3a4a
+intro: 一則「別喝鎮上的水」的貼文一夜傳遍全國。地方報記者 Priya 往回追是誰寫的，才發現事情比「假新聞」更複雜。讀懂注意力、憤怒、演算法、AI 假臉，和該怎麼查證。
+
+# The Price of Free
+> Explain what is meant by the attention economy.
+> Distinguish between a user, a customer and a product.
+> Set out the facts of the Ashcombe rumour.
+
+## A Tuesday evening
+At 9.14 on a Tuesday evening in October, somebody posted a photograph of a printed page. The heading read "Water Safety Notice: Ashcombe", and the first line below it said that residents should not drink the tap water until further notice, as three children had been admitted to hospital. Above the photograph were six words: "They are NOT telling us this."
+Ashcombe is a town of about 19,000 people, and it does not exist, though you have probably been to somewhere very like it. By midnight the post had been shared eleven thousand times. By breakfast there was no bottled water left in any shop within thirty kilometres, and a man had been hit with a shopping basket. The council issued a statement at ten in the morning. The water was perfectly safe, no child was in hospital, and no such notice had ever been sent. The statement was shared 212 times.
+Priya Nair was one of the two remaining journalists at the Ashcombe Courier, which had once employed twenty-six. "Fake news," said her editor, Bill. "Write that it is fake, and go home." Priya wrote it. She did not go home. It seemed to her that "fake" was where the question began. Somebody had typed that page. Who, and what for?
+
+## What information consumes
+In 1971, long before anybody had a telephone in a pocket, the economist Herbert Simon made a remark that has aged extraordinarily well. In a world rich in information, he said, something else must become scarce, namely whatever it is that information consumes. And what information consumes is the attention of those who receive it. "Hence a wealth of information creates a poverty of attention" [1].
+Attention has some awkward properties. You cannot save it for next week. You cannot manufacture more of it. There are twenty-four hours in a day, and every company that wants an hour of yours is competing not only with its rivals but with your friends, your homework and your sleep. An attention economy is one in which the scarce good, the one worth fighting over, is no longer the content but the eyes.
+Most of the services that deliver our news are free. That is, we do not pay for them with money. Advertisers do, and what they are buying is the likelihood that you will look at something for long enough to be influenced by it. There is an old saying that if you are not paying, you are the product. This is slightly unfair. You do get something: maps, messages, cat videos, a cousin in Canada. But it is a useful reminder of who the customer is, because businesses, by and large, listen to their customers.
+
+## A machine for guessing
+A feed is a list that has been put in order for you. The order is the whole point. On an ordinary day there may be thousands of items that you could be shown, and you will look at perhaps a hundred. A ranking system therefore makes a prediction for every one: how likely is this person to click, to comment, to share, to stay?
+Notice what the system does not know. It has no idea whether an item is true, whether it is good for you, or whether you will be glad tomorrow that you saw it. It knows what people like you did next. It is less an evil genius than a very attentive waiter who has observed that you always finish the chips, and who therefore keeps bringing chips.
+@table Three questions that are easily confused
+Question | Who asks it? | Can a click answer it?
+Will this person look? | The ranking system | Yes
+Will this person be glad to have looked? | The person, later | Hardly
+Is it true? | A journalist, a scientist, a court | No
+@end
+@key
+A feed is not a window. It is a list of guesses about what will keep you there.
+@end
+@case The wrong kind of fake
+Priya enlarged the photograph until the letters turned into squares. Whoever had made the page had done some odd things. If you want to frighten people, you invent a disease. This text named one, cryptosporidiosis, which is real, is spread by water and is spelt correctly by almost nobody. It gave the boiling time for water, one minute, and that was correct too.
+At the very bottom, half cut off by the edge of the picture, there was a line of small print. All that could be read was the upper half of a few letters, and then a number: "9B".
+"People who lie are usually lazier than this," she told Bill. "It reads as if somebody wanted us to learn something."
+@end
+
+@words
+scarce | adj. | not available in sufficient quantity | 稀少的 | a scarce resource
+consume | v. | to use up | 消耗 | consume attention
+property | n. | a quality or characteristic of something | 特性 | awkward properties
+rival | n. | a competitor | 對手 | a business rival
+ranking | n. | the order of things according to importance or likelihood | 排序 | a ranking system
+prediction | n. | a statement about what will probably happen | 預測 | make a prediction
+statement | n. | a formal announcement | 聲明 | issue a statement
+resident | n. | a person who lives in a particular place | 居民 | local residents
+@end
+@quiz
+? What did Simon identify as the scarce thing in a world rich in information?
+- Reliable machines
++ The attention of the people who receive it
+- Money for research
+- The number of publishers
+= 資訊消耗的是注意力，所以資訊越多、注意力越稀少。
+? Why does the author find "you are the product" slightly unfair?
+- Users actually pay a great deal.
+- Advertisers receive nothing.
++ Users do receive something of value in return.
+- Nobody uses these services voluntarily.
+= 使用者確實換到地圖、訊息、影片，但這句話提醒我們真正的客戶是廣告主。
+? What is the point of the comparison with the waiter?
++ The system serves what we took before, without asking whether it is good for us.
+- Waiters should be replaced by computers.
+- The system is deliberately cruel.
+- Chips are unhealthy.
+= 它只根據你過去的行為猜，不知道對你好不好，也不知道真假。
+? What strikes Priya as strange about the notice?
+- It was written by hand.
+- It had been printed by the council.
+- It contained no facts at all.
++ Its details were too careful and correct for a lazy lie.
+= 病名拼對、煮沸時間也對，不像隨便造謠的人會寫的。
+@end
+@write Look at the first five items in one of your feeds. For each, say why it may have been chosen for you. Then comment on the list in two sentences.
+The first is a dog, because I watched a dog yesterday. The second is an angry post about bicycles, on which three of my friends have commented. The third is an advertisement for shoes that I have already bought. The fourth is a news item about an earthquake, and the fifth is another dog. Nothing here is false, as far as I can tell, and nothing was chosen because it matters. It is a portrait of my last twenty-four hours, painted by somebody who was in a hurry.
+@end
+
+# If It Bleeds
+> Summarise evidence for a negativity bias in the news.
+> Explain why each headline can be accurate and the whole picture misleading.
+> Interpret a small effect correctly.
+
+## Seventeen countries
+There is an old joke in newsrooms that good news is no news, and a harsher saying that "if it bleeds, it leads". Is this the fault of journalists, or of the rest of us?
+In a study in seventeen countries on six continents, Stuart Soroka and his colleagues sat people down in front of real television news stories while instruments recorded the state of their bodies, among other things how their hearts behaved and how much their skin sweated. On average, negative stories stirred people more than positive ones did. The word "average" deserves a little attention, however. The differences between individuals were very large, and a good number of viewers did not show the pattern at all [2]. The authors drew two conclusions. The bias is real enough to explain why news that wants an audience tends to be dark. And editors who believe that nobody will ever look at anything else are probably wrong.
+
+## A hundred and five thousand headlines
+Bodies are one thing, and clicks are another. The website Upworthy used to test its headlines by showing different versions of the same story to different visitors, chosen at random. Years later the records were given to researchers. There were around 105,000 variations, which had been seen more than 370 million times. Since the story was the same and only the headline differed, this was as close to a clean experiment as one could hope for.
+For a headline of average length, each additional negative word increased the click rate by 2.3 per cent. Positive words reduced it [3].
+What are we to make of 2.3 per cent? Read carelessly, it sounds as if two more people in every hundred would click. It does not mean that. If ten people in a thousand click on a headline, the extra word will bring that to about 10.2. For you, reading one headline over coffee, the effect is negligible. But a newsroom that publishes fifty stories a day and watches the numbers on a wall will learn, without anybody ever having decided it, which words to use. Small pressures, applied constantly in one direction, bend trees.
+@table One pressure, three scales
+Scale | What one negative word does
+A single reader | Practically nothing
+One headline | A slight advantage over its twin
+A whole industry over ten years | A noticeably darker world on the front page
+@end
+
+## True, true, true and false
+The uncomfortable thing is that every one of those stories may be accurate. A plane that crashes is news, and a hundred thousand that land are not. Nothing in the report is untrue, and yet a person who has read such reports for twenty years may be badly mistaken about how dangerous flying is. News tells us about exceptions, and we use it to estimate the rule.
+The remedy is not to demand cheerful news. It is to ask, whenever a story alarms you, the most boring question available: out of how many?
+@key
+Accurate stories can add up to an inaccurate picture. Ask what is normal before you judge what is new.
+@end
+@case Three children
+"Three children in hospital," said Priya. "Where does that come from?" She rang the hospital. On that Tuesday there had in fact been children from Ashcombe on the ward, and there had been four, not three. One had a broken arm, two had asthma, and one had put a bead in his nose.
+"So on any day of the year there are three or four children from Ashcombe in hospital," she said. "If you want it to be a scandal, you only need to leave out the word 'usually'."
+But the notice had not been posted by somebody who knew about the bead. The number three was invented. It was a neat, reasonable number, such as one would put into an example.
+@end
+
+@words
+bias | n. | a tendency to lean in one direction | 偏誤、偏向 | a negativity bias
+stir | v. | to cause a strong feeling or reaction | 激起 | stir an audience
+at random | phr. | by chance, without a pattern | 隨機地 | chosen at random
+negligible | adj. | too small to matter | 微不足道的 | a negligible effect
+accurate | adj. | correct in every detail | 準確的 | an accurate report
+remedy | n. | a way of putting something right | 補救方法 | the remedy for a problem
+exception | n. | a case that does not follow the rule | 例外 | report an exception
+scandal | n. | something that shocks people morally | 醜聞 | cause a scandal
+@end
+@quiz
+? What do the individual differences in the seventeen-country study suggest?
+- The instruments did not work.
++ There may be an audience for more positive news as well.
+- People in most countries dislike news.
+- Only journalists have a negativity bias.
+= 平均有負面偏誤，但個人差異很大，不是人人都只看壞消息。
+? Ten in a thousand people click on a headline. What does one more negative word do, according to the study?
+- About thirty-three in a thousand will click.
+- About twelve in a thousand will click.
++ About 10.2 in a thousand will click.
+- Nobody will click.
+= 2.3% 是「相對」增加：10 × 1.023 ≈ 10.2，不是多 2.3 個百分點。
+? Why was the Upworthy material so valuable for research?
++ Different versions of the same story had been shown to randomly chosen visitors.
+- It contained only negative stories.
+- It had been written by scientists.
+- Every reader had been interviewed.
+= 同一則新聞、不同標題、隨機分配，等於現成的實驗。
+? How can accurate stories mislead?
+- By containing small mistakes
+- By being too long
+- By quoting experts
++ By showing exceptions without saying how rare they are
+= 每則都是真的，但只報例外，讀久了會誤判常態。
+@end
+@write Take an alarming headline from this week and rewrite it so that it is still true but includes "out of how many". Then explain in three sentences what has changed.
+Original: "Two injured in e-scooter horror." New version: "Two people were injured on e-scooters last month; the city counted about 90,000 rides." The facts about the injured people are the same, and they still matter. But the reader can now compare. It is a worse headline and a better sentence.
+@end
+
+# What Travels
+> Describe how true and false stories spread online.
+> Explain the role of novelty.
+> Avoid three common misreadings of the evidence.
+
+## Falsehood flies
+"Falsehood flies, and truth comes limping after it," wrote Jonathan Swift in 1710. It took three centuries and a very large computer to check.
+Soroush Vosoughi, Deb Roy and Sinan Aral followed some 126,000 stories on Twitter between 2006 and 2017, shared by about three million people. All of the stories had been examined by independent fact-checking organisations, so the researchers knew which were true and which were false. Then they watched them travel. The false ones went farther, faster, deeper and more broadly than the true ones, in every category of information, and the difference was greatest for politics [4]. A false story was about 70 per cent more likely to be passed on.
+The first suspicion fell on robots, the automatic accounts that fill such networks. The team removed them and looked again. The bots had spread truth and falsehood at about the same rate. The difference was us.
+
+## Something new
+Why would people prefer the false? Nobody opens an app in order to be deceived. The researchers noticed that false stories were more novel: they differed more from what people had been reading in the weeks before. In the replies there was more surprise, fear and disgust. Replies to true stories contained more sadness, anticipation, joy and trust.
+Think about what this means for the storyteller. Reality is under an obligation to be the way it is. It repeats itself, it is full of qualifications, and it frequently ends in the middle. An invented story can be exactly as surprising as you like. To pass on something new is also a kind of gift. It says that I was here first and that I thought of you. We may share a thing without quite believing it, much as we repeat a good joke without asking whether there really was a man who walked into that bar.
+@fig cascade | The notice and the correction. The same town, the same people, the same day.
+
+## Three misreadings
+@table What the Twitter study does not say
+Misreading | Why it is wrong
+"Most of what is online is false." | The study compared how stories spread; it did not measure how much of everything is false
+"Lies always win." | It describes averages, and many false stories vanish at once
+"It is the same on every platform today." | It studied one network up to 2017
+@end
+There is a fourth caution, and it is subtler. The stories in the study were those that fact-checkers had chosen to examine. A true story about a new bus stop is never examined by anybody. We are comparing the famous false with the famous true, and that is not quite the whole world.
+@key
+False stories do not spread because people love lies. They spread because they are free to be more surprising than reality.
+@end
+@case Going upstream
+Following a story back to its source is dull work. You look for the earliest copy, then for an earlier one, and it feels like walking up a river in shoes. By Thursday, Priya had a list of forty accounts and three cups of cold tea.
+The version that had made the story famous, with "They are NOT telling us this", came from an account called Karen Whitlock, Mum of Two. But at 8.52, twenty-two minutes earlier, the same photograph had appeared in a closed group for parents at Ashcombe High School. The words above it had been different. A father had written: "Is this real?? Found it in Jamie's bag."
+It was a question. In twenty-two minutes it had lost its question mark.
+@end
+
+@words
+falsehood | n. | an untrue statement | 不實之事、謊言 | spread falsehoods
+independent | adj. | not controlled by others | 獨立的 | an independent organisation
+novelty | n. | the quality of being new and unusual | 新奇 | the appeal of novelty
+disgust | n. | a strong feeling of dislike | 厭惡 | a look of disgust
+deceive | v. | to make someone believe something untrue | 欺騙 | deceive the public
+obligation | n. | something that you must do | 義務 | under an obligation
+qualification | n. | a statement that limits another one | 但書、限定條件 | add a qualification
+subtle | adj. | not obvious; needing careful thought | 微妙的 | a subtle difference
+@end
+@quiz
+? What happened when the bots were removed from the analysis?
+- True stories became faster than false ones.
+- The study had to be stopped.
+- No stories were left.
++ False stories still spread farther than true ones.
+= 機器人散播真假的速度差不多，差別是人造成的。
+? Why may an invented story have an advantage?
++ It can be made as surprising as its author likes.
+- It is usually shorter.
+- It is always better written.
+- It has been checked more often.
+= 真實世界常常重複又有但書，編出來的可以任意精采。
+? Which statement is supported by the study?
+- Most online information is false.
+- False news always succeeds.
++ On Twitter, the false stories examined spread more widely on average.
+- All platforms behave in the same way today.
+= 研究只比較被查核過的故事在 2006–2017 年 Twitter 上的傳播。
+? What was the crucial change between 8.52 and 9.14?
+- The photograph was replaced.
++ A question was turned into a claim.
+- The father deleted the group.
+- The school published a statement.
+= 家長原本問「這是真的嗎？」，二十二分鐘後變成「他們瞞著我們」。
+@end
+@write Have you ever passed on something that turned out to be untrue? Describe why it was attractive to share. Write five or six sentences.
+A few years ago I told everybody that a famous actor had moved to our street. A neighbour had said so, and I never asked how she knew. It was attractive because it made our very ordinary street interesting, and me along with it. I remember that I was a little annoyed when somebody asked for proof. When I finally met the "actor", he turned out to be a dentist with good hair. I did not tell people that part nearly as often.
+@end
+
+# The Uses of Anger
+> Explain how moral language spreads within groups.
+> Consider what outrage is good for.
+> Recognise text that is designed to provoke.
+
+## Twenty per cent a word
+Some words are emotional: afraid, delighted. Some are moral: duty, fair. And some are both at once: shame, evil, betray, greedy. William Brady and his colleagues examined more than half a million messages on three controversial political subjects. For each additional moral-emotional word, a message was passed on about 20 per cent more. But the effect had a border. It worked mainly inside political camps and much less between them [5].
+That border matters more than the number. An angry sentence about the other side is not really addressed to the other side. It is addressed to our own, and it says: I am one of you. The people who are being shouted about seldom hear it, and when they do, they hear only the shouting.
+
+## In defence of outrage
+It would be easy to conclude that anger is bad and calm is good. That is too comfortable, and it is most comfortable for those who have nothing to be angry about. Slavery was not abolished by people who had a balanced view of it. Outrage is a signal that a rule has been broken, and it brings together strangers who would never have moved alone.
+But consider how it used to work. If you wanted to be outraged in a village, you had to do it to somebody's face. It cost you something. You might be hit, you might be wrong, and you would certainly meet at the baker's. Online, anger costs nothing. It is rewarded instantly with small red numbers, and there is an unlimited supply of strangers doing terrible things, one of which has been selected for you from among eight billion people. An instinct that was made for a village is being fed with the planet.
+@table Outrage in two settings
+Question | In a village | In a feed
+Whom do you see? | People whom you know | The worst example from anywhere
+What does it cost? | Courage, perhaps a friendship | Nothing
+What is the reward? | The rule is repaired, sometimes | Approval, immediately
+How does it end? | You have to go on living together | It does not; it is replaced
+@end
+
+## Written to be hated
+Some posts are meant to be answered with fury. The recipe that ruins a national dish, the opinion that no real person holds, the obvious mistake in a sum: each of them invites ten thousand corrections, and to a ranking system ten thousand corrections look like ten thousand people having a lovely time. There is a word for it, rage bait. The author does not mind being called an idiot. The author is being paid by the insult.
+The defence is almost childishly simple. When you feel the heat rise, ask: who profits if I answer?
+@key
+Anger is information about what we value. It is not information about whether a story is true.
+@end
+@case Karen Whitlock, Mum of Two
+Priya read everything that Karen Whitlock had ever posted. It did not take long. The account was eleven weeks old. Karen was furious about schools, about parking, about a hospital in one town and a bridge in another. She was a mother of two in all of these places, and she lived in none of them. She never answered a question. And once a week, between two pieces of fury, she mentioned a water filter.
+It was a perfectly ordinary filter. It cost £39.99, and there was a link.
+"She has not invented the notice," said Priya. "She found it. She goes round looking for frightened people, the way that some birds follow a plough." "Then who is she?" said Bill. Priya turned the screen towards him. A friendly woman of about forty smiled out of it. She had brown hair, small earrings and tired, kind eyes. "That," said Priya, "is an excellent question. Have a look at the earrings."
+@end
+
+@words
+outrage | n. | strong anger about something that seems wrong | 義憤、憤慨 | public outrage
+moral | adj. | concerned with right and wrong | 道德的 | moral language
+controversial | adj. | causing strong disagreement | 有爭議的 | a controversial subject
+betray | v. | to be disloyal to | 背叛 | betray a friend
+abolish | v. | to end a system or law officially | 廢除 | abolish slavery
+instinct | n. | a natural way of behaving that is not learned | 本能 | a social instinct
+provoke | v. | to cause a reaction, often anger | 挑起、激怒 | provoke a response
+fury | n. | extreme anger | 狂怒 | full of fury
+@end
+@quiz
+? What does the "border" in Brady's results mean?
+- Messages cannot leave a country.
++ Moral anger spreads mostly among people who already agree.
+- Angry messages are always deleted.
+- Only three subjects can be studied.
+= 道德情緒字眼主要在同陣營裡擴散，跨陣營效果小很多。
+? Why does the author defend outrage?
+- It makes people healthier.
+- It is always justified.
+- It cannot be avoided.
++ It can show that a rule has been broken and make people act together.
+= 沒有義憤，奴隸制度不會被廢除；問題在於它被無限供應又零成本。
+? Why do insults help the author of rage bait?
++ The system counts every answer as engagement.
+- Insults are illegal and can be reported.
+- The author enjoys good arguments.
+- They improve the recipe.
+= 系統分不出讚美和咒罵，留言越多就推給越多人。
+? What does Karen's history suggest?
+- She is a worried mother from Ashcombe.
+- She works for the water company.
++ She uses other people's fear to sell something.
+- She wrote the original notice.
+= 帳號才十一週、到處當「兩個孩子的媽」，每週推一次濾水器。
+@end
+@write Rewrite an outraged post in calm language without losing its point. Then say which version you would share, and why. Write five or six sentences.
+Outraged: "The greedy council is STEALING our children's playground!" Calm: "The council plans to sell the playground on Mill Road, and it has not asked the families who use it." Both say that something is wrong. The first tells me whom to hate, and the second tells me what to ask at the next meeting. I would like to say that I would share the second one. To be honest, I would click on the first.
+@end
+
+# Is It the Algorithm?
+> Summarise a large experiment on social media feeds.
+> Weigh its result against the criticism it received.
+> Avoid blaming a single cause.
+
+## Everybody's favourite villain
+By now you may have a culprit in mind. Surely it is the algorithm. It feeds us what makes us angry, it locks us into bubbles with people who think as we do, and if we could only switch it off, we should all be reasonable again.
+This is a hypothesis, and unlike most opinions about the internet it has been tested. During the American election campaign of 2020, researchers from several universities, working with the company Meta, changed the feeds of a large number of consenting users on Facebook and Instagram. For three months these people did not get a ranked feed. They simply saw the newest posts first.
+@table What changed when the ranking was switched off
+Measure | Result
+Time spent on the platforms | Much lower
+Political content seen | Higher
+Content from untrustworthy sources seen | Higher
+Uncivil content on Facebook | Lower
+Polarisation, political knowledge and other attitudes | No significant change
+@end
+Several of these results point in opposite directions, which is generally a good sign that one is dealing with reality. The ranking had kept people on the site for longer. It had also protected them, to some degree, from unreliable sources. And removing it did not make anybody measurably less polarised [6].
+
+## The argument about the experiment
+That looked like good news for the company, and critics examined it closely. In 2024 another group pointed out that Facebook had introduced dozens of emergency measures around the election in order to reduce misinformation. The "normal" feed, with which the new one was being compared, had therefore not been quite normal at that moment. The authors of the original study replied that their results were valid for the period that they had studied, and agreed that one should not simply transfer them to other periods [7].
+Nobody in this exchange was a fool or a liar. This is what it looks like when knowledge is being made. A result is published, somebody finds a weak spot, and the claim becomes smaller and more solid.
+There are other limits. Three months is not ten years. If all your friends are still on the ranked feed, your own unranked one is made out of what they have seen. And an experiment on individuals cannot tell us what happens when a whole society reorganises its politics, its newspapers and its evenings around such systems.
+
+## More than one hand
+So what can we say? The systems shape what we see and how long we stay. Whether they have changed what we believe is much less clear. Political polarisation had been rising in the United States since long before there were feeds, and in some countries with just as many telephones it has hardly risen at all.
+"The algorithm did it" has a great attraction. It turns a hard question about ourselves into a complaint about a machine. It may be partly true. It is never the whole story, and in Ashcombe, as you will see, the machine was only one of five or six hands that pushed.
+@key
+When an explanation has only one cause, it is usually a story. Look for the other hands.
+@end
+@case Five hands
+On Friday, Priya drew a line on a large piece of paper. At one end she wrote "a page in Jamie's bag", and at the other "a man hit with a basket". Then she tried to put in everybody who had pushed.
+A father had asked an honest question. Another parent, frightened, had copied the photograph into a second group without the question. Karen had found it and added six words. A radio presenter had read it out, "just to let you know what people are saying". A supermarket had put up a sign, "Water: two per customer", and somebody had photographed the sign. And the council had taken almost thirteen hours to write four sentences, because three departments had to approve them.
+"Whose fault was it?" asked Bill. "Take away any one of them," said Priya, "and you have a small rumour in a small town." She looked at the beginning of the line. There was still a gap in front of Jamie's bag.
+@end
+
+@words
+hypothesis | n. | an idea that can be tested | 假設 | test a hypothesis
+consenting | adj. | having agreed to take part | 同意參與的 | consenting adults
+polarisation | n. | the division of people into opposing groups | 極化 | political polarisation
+significant | adj. | large enough not to be explained by chance | 顯著的 | a significant change
+valid | adj. | based on sound reasoning or method | 有效的 | a valid result
+culprit | n. | the person or thing that is to blame | 罪魁禍首 | find the culprit
+misinformation | n. | false information, whether or not it is spread on purpose | 錯誤資訊 | reduce misinformation
+transfer | v. | to apply something from one situation to another | 轉用、移轉 | transfer a result
+@end
+@quiz
+? What did people see when the ranking was switched off?
+- Only posts from their families
+- No political posts at all
++ More political content and more content from untrustworthy sources
+- The same posts in the same order
+= 改成時間排序後，政治內容和不可靠來源反而變多，不文明內容（Facebook）變少。
+? What was the main point of the later criticism?
++ The feed used for comparison had been changed by temporary emergency measures.
+- The users had not agreed to take part.
+- The study had been carried out in Europe.
+- The researchers had invented the data.
+= 選舉期間 Facebook 有臨時措施，所以「正常組」其實不太正常。
+? Why does the author find it encouraging that some results point in opposite directions?
+- It means that the study failed.
+- It makes the article longer.
+- It proves that algorithms are good.
++ Reality is usually more complicated than a neat story.
+= 結果有好有壞，比較像真實世界，而不是為了證明某個立場。
+? What does Priya's line on the paper show?
+- Karen alone was responsible.
++ Many people had each added a small push.
+- The council had invented the rumour.
+- The father had wanted to cause panic.
+= 少了任何一個人推一把，都只會是小鎮的小謠言。
+@end
+@write Choose a problem that people like to blame on one thing, such as phones, parents or exams. Name three other causes and say how you would test one of them. Write six sentences.
+People say that my generation sleeps badly because of phones. Phones may well play a part. But school begins very early, homework ends very late, and coffee is sold on every corner. To test the first of these, a city could let half of its schools start one hour later, chosen by chance. After one term we could compare how long the pupils sleep, using watches and not opinions. If the difference is large, we should perhaps apologise to the phones.
+@end
+
+# The Third Time You Hear It
+> Explain the illusory truth effect.
+> Describe how corrections can be written well.
+> Reflect on why knowledge does not always protect us.
+
+## Easy means true
+Which of these two sentences seems more believable: one that you have never met before, or one that sounds familiar? Psychologists have known since the 1970s that repetition makes a statement seem truer. They call it the illusory truth effect. When we meet a sentence again, we process it more easily, and we mistake the ease for evidence. It feels right, and we rarely ask where the feeling came from.
+One would hope that this happens only with things about which we know nothing. Lisa Fazio and her colleagues tested the hope. They used statements that contradicted what the participants knew perfectly well, for instance that the sari is the name of the short skirt that Scottish men wear. They repeated some of them. The repeated ones were rated as truer, even by people who, when asked directly, could name the kilt without hesitation [8].
+Knowledge had not disappeared. It had simply not been consulted. We carry a library in our heads, and most of the time we do not go to the shelves, because the man at the door seems to know the answer.
+
+## How a denial can help a rumour
+Think what this means for the council. "The water in Ashcombe does NOT cause illness" contains "water", "Ashcombe" and "illness", in that order. A week later, a busy person will remember that there was something about the water in Ashcombe and illness.
+Does this mean that corrections do more harm than good? For a while, some researchers feared so. Later and larger studies have been more reassuring: on the whole, corrections do help people to believe less of what is false, though the effect fades with time. The sensible conclusion is not to stay silent but to correct well.
+@table The same correction, twice
+Weak | Better
+"It is NOT true that the water is poisoned" | "Ashcombe's water is safe to drink; it was tested at six this morning"
+Repeats the rumour three times | Mentions it once, after the fact
+Leaves a hole: then where did the page come from? | Fills the hole: the page comes from a school lesson
+Arrives after thirteen hours | Arrives early and says what is not yet known
+@end
+The third line is the one that people forget. The mind dislikes a gap. If you take away an explanation and put nothing in its place, the old one will be back by the evening.
+
+## A repeated face
+It is not only statements. A face that we have seen often seems more trustworthy, a tune that we have heard often seems better, and a politician whose name is on every lamp post seems, somehow, to be a serious candidate. This need not be a trick. In the world in which our minds developed, things that came round again and again and did not kill you were probably all right. It is a good rule for berries. It is less good for sentences, since anybody can repeat a sentence for almost nothing.
+@key
+Familiar is a feeling and not a fact. When something seems obviously true, ask where you have heard it before.
+@end
+@case 9B
+"It is a class," said Bill suddenly on Monday. He had been looking at the enlarged photograph while he ate a sandwich. "I was in 9B. Not here, but there is always a 9B."
+Priya telephoned the school. She was passed from one person to another, and in the end she was speaking to a geography teacher named Owen Marsh, who sounded as if he had not slept for a week.
+"It is mine," he said. "It is a worksheet. We do a unit on crisis management. The children are the town council, the hospital and the press, and they get a notice and have to decide what to do. I wrote 'EXERCISE' on it. It is at the bottom, in the small print." There was a pause. "I used the name of our own town because I thought that it would be more engaging."
+"And how did the lesson go?" asked Priya. "Very well," said Mr Marsh miserably. "The group that played the council took far too long to answer. We had a long discussion about it."
+@end
+
+@words
+illusory | adj. | seeming real but not real | 虛幻的 | illusory truth
+repetition | n. | the act of saying or doing something again | 重複 | the effect of repetition
+statement | n. | something that is said or written as a fact | 陳述 | a false statement
+hesitation | n. | a pause because one is unsure | 猶豫 | without hesitation
+consult | v. | to look for information in a source | 查閱、諮詢 | consult a dictionary
+denial | n. | a statement that something is not true | 否認 | issue a denial
+reassuring | adj. | making one feel less worried | 令人安心的 | a reassuring result
+engaging | adj. | interesting and holding the attention | 引人投入的 | an engaging lesson
+@end
+@quiz
+? What was surprising about Fazio's study?
+- People could not remember the statements.
++ Repetition worked even on statements that people knew to be false.
+- Only children were influenced.
+- Knowledge removed the effect completely.
+= 明明知道答案的人，重複聽到錯的說法，還是會覺得它比較像真的。
+? Why does a good correction include an explanation of the source?
++ Otherwise the gap invites the old story to return.
+- It makes the text longer.
+- The law requires it.
+- Readers enjoy school lessons.
+= 只說「不是真的」會留下空洞，舊的說法很快又補回來。
+? What do later studies suggest about corrections?
+- They nearly always backfire.
+- They work for ever.
+- They only work in newspapers.
++ They generally help, although the effect weakens with time.
+= 整體有用，但會隨時間淡掉，所以要寫得好、早點發。
+? Why is Mr Marsh's answer about the lesson ironic?
+- The children had learned nothing.
+- He had not written the worksheet.
++ The real council had made the same mistake as the pupils who played it.
+- The notice had been meant for the newspapers.
+= 課堂上扮演議會的學生「回應太慢」，現實中的議會也拖了十三小時。
+@end
+@write Write a good correction for the Ashcombe rumour, to be posted at 10 p.m. on the first evening, before everything is known. Use no more than five sentences.
+Ashcombe's tap water is safe to drink; the last test was at six this evening, and the next result will be posted here at midnight. The hospital has no patients with an illness caused by water. A photograph of a printed notice is going round, and it was not written by the council or the water company. We do not yet know who made it, and we are asking the schools and printers. If you know where the page comes from, please call this number.
+@end
+
+# Faces of Nobody
+> Describe what studies show about AI-generated faces.
+> Explain the "liar's dividend".
+> Discuss what counts as evidence when images can be made.
+
+## Kind eyes
+Karen Whitlock's earrings did not match. The left one was a small ring. The right one was something between a ring and a leaf. And behind her head the garden fence turned, without any explanation, into a hedge.
+It used to be possible to catch an artificial face in this way, by counting fingers and teeth. It is becoming harder every month. As early as 2022, Sophie Nightingale and Hany Farid asked several hundred people to sort photographs into real faces and faces made by a computer. The result was about what you would get by tossing a coin. Another group was given some training first and was told after each answer whether it was right. It reached 59 per cent. A third group was simply asked how trustworthy each face looked. The artificial ones were rated slightly higher than the real ones [9].
+Slightly, about 8 per cent, and nobody is certain why. One possibility is that such systems tend to produce rather average faces, and we find averages pleasant. Real people are lopsided. Nobody has kinder eyes than a person who does not exist.
+
+## The second lie
+The obvious danger is that we shall believe in things that never happened. The less obvious one may be worse. The lawyers Robert Chesney and Danielle Citron called it the liar's dividend [10]. As soon as everybody knows that pictures and voices can be made, a person who has been caught on film can shrug and say that it was made. The better known the fakes are, the easier it becomes to deny what is real.
+So the warning "Do not believe everything you see" is only half a piece of advice. Somebody who believes nothing is not a critical thinker. They have simply been defeated from the other side. If all sources are equally doubtful, one might as well choose the one that is most agreeable, and this is precisely what a good many powerful people would like us to do.
+@table Two ways of being wrong
+Point | Believing too much | Believing too little
+Motto | "I saw it myself." | "They all lie."
+Who profits? | The person who makes fakes | The person who has been caught
+Feels like | Being well informed | Being clever
+Remedy | Ask for the source | Ask which source is better, and why
+@end
+
+## Where the evidence moves
+For about 150 years a photograph was something like a witness. That period is ending, and it was perhaps an exception. Before photography, people also had to decide what to believe, and they asked the old questions. Who says so? How could they know? What happens to them if they are wrong? Who else saw it? The proof moves out of the picture and into the chain of people who stand behind it. A picture from a named photographer, in a paper that will print a correction if it is wrong, is worth more than a perfect one from nowhere.
+@key
+Do not ask only whether an image looks real. Ask who will stand up and answer for it.
+@end
+@case A document that nobody wanted
+Priya's article appeared on Wednesday. It was fair to the teacher and to the father, and rather hard on the water filter. On Thursday morning there was a brown envelope on her desk with no name on it.
+It contained four pages, on the paper of the council. A report from the spring. It had nothing to do with germs. In sixty-one houses on the east side of the town, the old lead pipes should have been replaced two years earlier. The residents had not been informed. "Recommendation: no public statement at this time."
+She rang the council's press office. The answer was quick this time; it had taken less than a minute. "After last week," said the pleasant voice, "I am surprised that you of all people would fall for another fake document about our water."
+Priya thanked him, put down the telephone and sat quite still. Then she got up and closed the door, and she began to count the holes that the staples had made in the paper.
+@end
+
+@words
+artificial | adj. | made by people or machines; not natural | 人造的 | an artificial face
+toss a coin | phr. | to throw a coin in the air to decide something by chance | 擲硬幣 | like tossing a coin
+lopsided | adj. | with one side different from the other | 歪斜不對稱的 | a lopsided smile
+dividend | n. | a benefit that comes from something | 紅利 | the liar's dividend
+deny | v. | to say that something is not true | 否認 | deny an accusation
+critical | adj. | judging carefully | 批判性的 | critical thinking
+precisely | adv. | exactly | 正是、精確地 | precisely what they want
+inform | v. | to tell somebody officially | 告知 | inform the residents
+@end
+@quiz
+? How well did untrained people recognise the artificial faces?
++ About as well as by guessing
+- Almost perfectly
+- In 59 per cent of the cases
+- They refused to answer
+= 沒受過訓練的人和擲硬幣差不多；59% 是受過訓練那組。
+? What is the liar's dividend?
+- Money earned with fake photographs
+- The fine for making a fake video
++ The advantage that guilty people gain because real evidence can be called fake
+- A reward for finding false news
+= 大家都知道影像可以造假後，真的被拍到的人也能說「那是假的」。
+? Why is believing nothing not a solution?
+- It takes too much time.
++ It leaves us with no reason to prefer good sources to bad ones.
+- It is against the law.
+- It makes us trust photographs.
+= 什麼都不信，就分不出好壞來源，剛好便宜了被抓到的人。
+? How does the council's press officer use last week's events?
+- He admits the mistake and apologises.
+- He offers Priya a new report.
+- He asks who sent the envelope.
++ He uses the earlier false notice to dismiss a document that may be real.
+= 這正是「說謊者紅利」：拿上週的假通知當藉口否認真文件。
+@end
+@write A video shows a local politician insulting a waiter. He says that it was made by AI. What would you want to know before you decide? Write six sentences.
+I would first ask who published the video and whether that person has a name. Then I would ask whether somebody else was in the restaurant, because a real scene usually has more than one witness. The waiter could simply be asked. I would want to know what the politician did that evening and whether he denies having been there or only denies the words. I would not try to decide it from his mouth or his hands, since I am no expert, and even experts are struggling. Until I knew more, I would share neither the video nor the denial.
+@end
+
+# Reading Sideways
+> Use lateral reading to check a source.
+> Summarise evidence on small habits that improve sharing.
+> Draw together the argument of the book.
+
+## What the fact-checkers did
+Sam Wineburg and Sarah McGrew gave forty-five people the same task: look at some unfamiliar websites and decide which can be trusted. Ten of them were historians with doctorates. Twenty-five were students at Stanford University. Ten were professional fact-checkers.
+The historians and the students did what we were all taught to do. They read carefully, from top to bottom. They looked at the design, the logo, the references, the "About us" page. And many of them were taken in, because everything on a website has been put there by the owner of the website.
+The fact-checkers hardly read at all. After a few seconds they left. They opened new tabs and asked what the rest of the world said about this organisation. Who pays for it? Who has criticised it? Only then, if it was worth it, did they come back and read. They needed a fraction of the time, and they were right more often [11]. The authors called it lateral reading, reading sideways. To judge a house, do not study the wallpaper. Go out and ask the neighbours.
+@table Reading down and reading sideways
+Point | Vertical | Lateral
+Where do you look? | At the page itself | At what others say about it
+What can fool you? | Good design, serious language | Fewer things, though not nothing
+Time | Often long | Usually short
+Best for | Texts that you already have reason to trust | Anything that you have never heard of
+@end
+
+## Small brakes
+You will not do this for every item, and nobody does. Fortunately, less can also help. Gordon Pennycook and his colleagues found that people are quite good at telling accurate headlines from false ones when they are asked to. While sharing, they are simply thinking of other things. When users were asked to judge the accuracy of a single, unrelated headline, the quality of what they shared afterwards improved [12]. The question "Is it true?" had only been waiting outside the door.
+Others have tried a kind of vaccination. Short videos that explained tricks, such as false choices, scapegoats and emotional language, made viewers better at recognising these tricks later, whatever their politics [13].
+And one can leave for a while. In a large experiment before the American elections of 2018, people were paid to deactivate Facebook for four weeks. They went on living. They spent more time with family and friends and were a little happier. They were also less polarised, and they knew less about the news [14]. As so often, nobody gave them everything at once.
+
+## What we owe each other
+It would be wrong to close with a list of personal habits, as though the reader were the only one with duties. Filters can be regulated, companies can be made to open their books, and local newspapers can be paid for. But one part cannot be delegated. Each time that you pass something on, you are, for a hundred people, the press. You are nobody's algorithm. You can stop.
+@key
+Leave the page, ask who stands behind it, and only then decide whether it deserves your attention.
+@end
+@case Four pages
+Priya did not publish the report. Not yet. First she read sideways. She found the engineer whose name stood on page four, retired and living by the sea. "Of course it is real," he said. "I wrote it. I still have my copy, with the coffee on it." She walked down three streets on the east side and asked sixty-one households one question: had anybody written to them? She asked the council for its answer in writing, and she gave it two days and the numbers of the pages.
+The article came out on a Tuesday, two weeks after the evening on which it had all begun. The headline was not exciting. "Lead pipes in 61 homes: council knew in spring." There was a list of the streets and an explanation of what lead does and does not do. There was a telephone number for free tests. At the end stood the council's reply, complete. It no longer contained the word "fake".
+It was shared 640 times. The notice from Mr Marsh's lesson had by then passed two hundred thousand.
+"Is that a defeat?" asked Bill. Priya thought about it. By Friday, fifty-eight of the sixty-one families had rung the number. "It depends on what you count," she said.
+Class 9B invited her to speak about crisis management. She brought the two pages with her, the exercise and the report, and laid them side by side on a desk, without saying which was which. "You have ten minutes," she told them. "You may leave the room, you may use the telephone, and you may ask anybody you like." There was a short, astonished silence. Then all of them were out of the door at once, and Jamie, she was pleased to see, was in front.
+@end
+
+@words
+lateral | adj. | sideways | 側向的、橫向的 | lateral reading
+vertical | adj. | going straight up or down | 垂直的 | vertical reading
+fraction | n. | a small part | 一小部分 | a fraction of the time
+be taken in | phr. | to be deceived | 受騙 | be taken in by a website
+scapegoat | n. | a person who is blamed for what others have done | 代罪羔羊 | look for a scapegoat
+regulate | v. | to control by rules | 監管 | regulate a company
+delegate | v. | to give a task to somebody else | 委派、交給別人 | delegate a duty
+deserve | v. | to be worthy of | 值得 | deserve attention
+@end
+@quiz
+? Why were careful readers taken in by the websites?
+- They read too quickly.
+- They could not read English well.
++ Everything they examined had been provided by the site itself.
+- They trusted only the fact-checkers.
+= 網頁上的設計、logo、「關於我們」都是站主自己放的，越仔細看越容易被騙。
+? What did Pennycook's research suggest about sharing?
++ People often share without thinking about accuracy, although they care about it.
+- People enjoy spreading lies.
+- People cannot recognise false headlines.
+- People share only what they have read completely.
+= 大家在意真假，只是分享時沒在想；輕輕提醒一下就會變好。
+? What was the mixed result of leaving Facebook for four weeks?
+- People were unhappier but better informed.
+- Nothing changed at all.
+- People became angrier and more political.
++ People were a little happier and less polarised, but knew less about the news.
+= 有得有失：心情好一點、極化少一點，但新聞知識也變少。
+? What does Priya mean by "It depends on what you count"?
+- Newspapers should stop counting.
++ Reaching the 58 families mattered more than the number of shares.
+- The council had counted the houses wrongly.
+- The first notice was more important.
+= 分享數輸很多，但 61 戶中有 58 戶打了電話，真正需要的人收到了。
+@end
+@write Choose a claim that you saw this week. Leave the page, check it sideways and report what you found. Write seven or eight sentences.
+A post said that a café in my city charges people for sitting too long. It had a photograph of a bill and a great many angry comments. I left the post and looked for the café itself. It has a page with a normal menu, and nothing about time. Then I searched for the name together with the word "bill" and found the same photograph in an article from three years ago, about a café in another country. The article had a journalist's name and the owner's answer. So the bill was real, but it was neither from my city nor from this week. I did not leave a comment. I sent the article to the one friend who had sent me the post, and I began with "I almost believed it too".
+@end
+
+@refs
+[1] Simon, H. A. (1971). Designing organizations for an information-rich world. In M. Greenberger (Ed.), Computers, Communications, and the Public Interest. Johns Hopkins Press.
+[2] Soroka, S., Fournier, P., & Nir, L. (2019). Cross-national evidence of a negativity bias in psychophysiological reactions to news. Proceedings of the National Academy of Sciences, 116(38), 18888–18892. | https://pubmed.ncbi.nlm.nih.gov/31481621/
+[3] Robertson, C. E., Pröllochs, N., Schwarzenegger, K., Pärnamets, P., Van Bavel, J. J., & Feuerriegel, S. (2023). Negativity drives online news consumption. Nature Human Behaviour, 7(5), 812–822. | https://pubmed.ncbi.nlm.nih.gov/36928780/
+[4] Vosoughi, S., Roy, D., & Aral, S. (2018). The spread of true and false news online. Science, 359(6380), 1146–1151. | https://pubmed.ncbi.nlm.nih.gov/29590045/
+[5] Brady, W. J., Wills, J. A., Jost, J. T., Tucker, J. A., & Van Bavel, J. J. (2017). Emotion shapes the diffusion of moralized content in social networks. Proceedings of the National Academy of Sciences, 114(28), 7313–7318. | https://pubmed.ncbi.nlm.nih.gov/28652356/
+[6] Guess, A. M., Malhotra, N., Pan, J., et al. (2023). How do social media feed algorithms affect attitudes and behavior in an election campaign? Science, 381(6656), 398–404. | https://pubmed.ncbi.nlm.nih.gov/37498999/
+[7] American Association for the Advancement of Science. (2024). Science publishes eLetter on 2023 study by Guess et al., as well as response by Guess et al. EurekAlert. | https://www.eurekalert.org/news-releases/1058771
+[8] Fazio, L. K., Brashier, N. M., Payne, B. K., & Marsh, E. J. (2015). Knowledge does not protect against illusory truth. Journal of Experimental Psychology: General, 144(5), 993–1002. | https://pubmed.ncbi.nlm.nih.gov/26301795/
+[9] Nightingale, S. J., & Farid, H. (2022). AI-synthesized faces are indistinguishable from real faces and more trustworthy. Proceedings of the National Academy of Sciences, 119(8), e2120481119. | https://pubmed.ncbi.nlm.nih.gov/35165187/
+[10] Chesney, R., & Citron, D. K. (2019). Deep fakes: A looming challenge for privacy, democracy, and national security. California Law Review, 107, 1753–1820. | https://law.utexas.edu/faculty/publications/2019-deep-fakes-a-looming-challenge-for-privacy-democracy-and-national-security/
+[11] Wineburg, S., & McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. Teachers College Record, 121(11), 1–40. | https://purl.stanford.edu/yk133ht8603
+[12] Pennycook, G., Epstein, Z., Mosleh, M., Arechar, A. A., Eckles, D., & Rand, D. G. (2021). Shifting attention to accuracy can reduce misinformation online. Nature, 592, 590–595. | https://pubmed.ncbi.nlm.nih.gov/33731933/
+[13] Roozenbeek, J., van der Linden, S., Goldberg, B., Rathje, S., & Lewandowsky, S. (2022). Psychological inoculation improves resilience against misinformation on social media. Science Advances, 8(34), eabo6254. | https://pubmed.ncbi.nlm.nih.gov/36001675/
+[14] Allcott, H., Braghieri, L., Eichmeyer, S., & Gentzkow, M. (2020). The welfare effects of social media. American Economic Review, 110(3), 629–676. | https://www.nber.org/papers/w25514
+@end

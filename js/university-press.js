@@ -2,7 +2,7 @@
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages,volumeWords} from './press-format.js?v=20261225-press10';
 import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-safe1';
-import {figureSvg} from './press-figures.js?v=20261224-press9';
+import {figureSvg} from './press-figures.js?v=20261225-press11';
 export const VOLUMES=[
  {slug:'how-memory-works',topics:['心理學'],level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',topics:['資訊','商管'],level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -36,13 +36,19 @@ export const VOLUMES=[
  {slug:'behind-the-headline',topics:['時事'],chapters:5,level:'B2',subject:'時事',colour:'#444b54',title:'Behind the Headline',subtitle:'How to Read the News without Being Read by It',zh:'標題、民調、通膨、假新聞，怎麼讀才不被牽著走'},
  {slug:'who-owns-a-masterpiece',topics:['藝術'],chapters:6,level:'C1',subject:'藝術',colour:'#6e3b1f',title:'Who Owns a Masterpiece?',subtitle:'Theft, Forgery, Empire and the Law of Beautiful Things',zh:'失竊的蒙娜麗莎、假維梅爾和貝寧青銅器'},
  {slug:'what-experts-mean-by-maybe',topics:['時事','政治'],chapters:6,level:'C2',subject:'時事',colour:'#3a3f58',title:'What Experts Mean by "Maybe"',subtitle:'On Uncertainty, Trust and the Words between Yes and No',zh:'「很可能」到底是幾成？從情報到地震審判'},
- {slug:'the-detectives-fallacy',topics:['推理'],chapters:6,level:'C2',subject:'推理與邏輯',colour:'#4a1f2e',title:'The Detective’s Fallacy',subtitle:'Essays on Clues, Certainty and Sherlock Holmes',zh:'福爾摩斯說他從不猜，其實他一直在猜'}
+ {slug:'the-detectives-fallacy',topics:['推理'],chapters:6,level:'C2',subject:'推理與邏輯',colour:'#4a1f2e',title:'The Detective’s Fallacy',subtitle:'Essays on Clues, Certainty and Sherlock Holmes',zh:'福爾摩斯說他從不猜，其實他一直在猜'},
+ {slug:'the-quiet-army',topics:['健康','科學'],level:'B1',subject:'健康醫學',colour:'#7a3340',title:'The Quiet Army',subtitle:'How Your Body Fights Back',zh:'安靜的軍隊：發燒、抗體、疫苗，和一場四十人的晚餐'},
+ {slug:'how-clever-is-a-crow',topics:['自然','心理學'],level:'B1',subject:'動物行為',colour:'#2f4a3a',title:'How Clever Is a Crow?',subtitle:'Animal Minds and How We Test Them',zh:'烏鴉、章魚、蜜蜂有多聰明？先問測驗公不公平'},
+ {slug:'learning-to-look',topics:['藝術'],level:'B2',subject:'藝術',colour:'#8a5a1c',title:'Learning to Look',subtitle:'How Paintings Work on You',zh:'一張明信片上的影子，教你看懂構圖、光線和顏色'},
+ {slug:'the-long-way-round',topics:['旅遊'],level:'B2',subject:'旅遊與文化',colour:'#1d5f8a',title:'The Long Way Round',subtitle:'Why We Travel and What It Does to Us',zh:'一本 1962 年的旅行日記，用時鐘和地圖找出它去過哪'},
+ {slug:'who-keeps-the-keys',topics:['政治','時事'],level:'B2',subject:'政治學',colour:'#5a2a2a',title:'Who Keeps the Keys?',subtitle:'Power, Rules and How Democracies Hold Together',zh:'新憲法印出來少了三個字，是誰刪的？'},
+ {slug:'what-the-feed-wants',topics:['時事','資訊','心理學'],level:'C1',subject:'時事與媒體',colour:'#2b3a4a',title:'What the Feed Wants',subtitle:'Attention, Outrage and the News in Your Pocket',zh:'一則「別喝自來水」一夜瘋傳，往回追是誰寫的'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();
 async function load(slug){
  if(!books.has(slug)){
-  const pending=fetch('./books/press/'+slug+'.txt?v=20261225-press10').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
+  const pending=fetch('./books/press/'+slug+'.txt?v=20261225-press11').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
   books.set(slug,pending);pending.then(b=>books.set(slug,b),()=>books.delete(slug));
  }
  return books.get(slug);

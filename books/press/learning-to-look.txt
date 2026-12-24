@@ -1,0 +1,602 @@
+title: Learning to Look
+subtitle: How Paintings Work on You
+level: B2
+subject: 藝術
+colour: #8a5a1c
+intro: 小美術館有一幅畫：空蕩的港口邊，地上有個影子，卻沒有人。跟著管理員 Marguerite 學會看構圖、透視、光影、顏色和符號，自己找出那個人去了哪裡。
+
+# Twenty-Eight Seconds
+> Describe how long people really look at paintings.
+> Practise a slow way of looking.
+> State the problem of the shadow.
+
+## The empty bench
+There is a small museum in a port town in the north, and in its last room there is a bench that nobody uses. The bench faces a painting called The Harbour, Early Morning. It is not famous. It shows a stone quay, a few boats, a warehouse and a pale sky with a low sun. Visitors walk in, look at the label, look at the picture, take a photograph and leave.
+Marguerite Sund had been the attendant in that room for nineteen years. An attendant is paid to watch the visitors, but after the first month you know what visitors do, and so she watched the painting instead. One wet Thursday, in her nineteenth year, she saw something that she had never seen before. She stood up, went closer, and stood there until the bell rang for closing time.
+On the stones of the quay, in the lower right corner, there was a shadow. It was long and thin, and at the end of it was what might have been a hat. It was the shadow of a person. And there was no person.
+
+## How we look
+Before you decide that Marguerite was unusually slow, consider how most of us behave. In 2015, researchers quietly timed visitors in front of famous works at the Art Institute of Chicago. The average time per painting was a little under 29 seconds. The median was 21, which means that half of the visitors stayed for less than that. The most common time was ten seconds, and that included the time for reading the label. The results were very similar to those of a study in New York fourteen years before, except that many people now used part of the time to take pictures of themselves [1].
+Ten seconds is long enough to recognise something. "A harbour. Boats. Nice." The brain is quick at naming things, and as soon as a thing has a name, we tend to stop seeing it. This is useful in traffic. It is a poor way to meet a painting, on which somebody may have worked for a year.
+
+## A slower method
+There is a simple exercise that many museums and schools use. Look at a picture and answer three questions, in this order. What do I see? What do I think is going on? What do I see that makes me say that?
+The order matters. The first question asks only for facts: a woman, a blue cloth, an open window. The second allows a story. The third sends you back to the picture to pay for your story with evidence. If you do this for five minutes, the picture usually changes at least twice. People who are asked to do it often complain during the second minute, because they believe that they have seen everything. The third minute is where it begins.
+@table Two visits to the same painting
+After ten seconds | After five minutes
+"A harbour in the morning" | The warehouse doors are shut and the ropes are dry
+"It is peaceful" | Nobody is working, and that is strange for a harbour
+"The sun is rising" | The sun is low, but is it rising or setting?
+"There is nobody there" | There is a shadow of somebody
+@end
+@key
+Naming is not the same as looking. Give a picture enough time to contradict your first idea.
+@end
+@case The label
+Marguerite read the label for the first time in years. "Aksel Thorne (1841–1902). The Harbour, Early Morning. Oil on canvas, 1883. Gift of the Lindqvist family, 1931." It said nothing about a shadow.
+The next day she showed it to the director, a kind and busy man. He looked for about four seconds. "A mistake," he said. "Painters make mistakes, Marguerite." "In nineteen years I have not seen another one in it," she answered. "He put the correct number of stones in the wall. I have counted them." The director looked at her with a new expression. "Well," he said. "Find out, then."
+@end
+
+@words
+quay | n. | a stone platform where boats stop | 碼頭 | stand on the quay
+attendant | n. | a person whose job is to look after a public place | 管理員、服務員 | a museum attendant
+median | n. | the middle value in a list of numbers in order | 中位數 | the median time
+label | n. | a small sign that gives information | 標籤、說明牌 | read the label
+recognise | v. | to know what something is because you have seen it before | 認出 | recognise a scene
+contradict | v. | to say or show that something is wrong | 反駁、與……矛盾 | contradict an idea
+canvas | n. | strong cloth on which a painter paints | 畫布 | oil on canvas
+expression | n. | the look on a person's face | 表情 | a surprised expression
+@end
+@quiz
+? What does a median of 21 seconds tell us?
+- Every visitor stayed for 21 seconds.
++ Half of the visitors stayed for less than 21 seconds.
+- Most paintings can be understood in 21 seconds.
+- The average was exactly 21 seconds.
+= 中位數是排序後正中間的值，所以有一半的人看得比 21 秒還短。
+? Why does naming a thing often end our looking?
++ The brain treats the job as finished once it knows what the thing is.
+- Names are usually wrong.
+- Museums ask us to name things quickly.
+- Paintings do not contain real things.
+= 「喔，是港口」之後大腦就收工了，後面的細節就看不到。
+? What is the purpose of the third question in the exercise?
+- To make the story longer
+- To check the name of the artist
+- To save time
++ To connect your story to evidence in the picture
+= 「你看到什麼讓你這樣說？」逼你回畫面找證據。
+? Why does Marguerite reject the idea of a mistake?
+- The director is not an artist.
+- She does not like the painting.
++ The painter was careful everywhere else in the picture.
+- The label mentions the shadow.
+= 連牆上石頭的數量都對，這麼仔細的畫家不太可能隨手多畫一個影子。
+@end
+@write Choose any picture near you and look at it for three minutes. Write five sentences, using the three questions.
+I see a photograph of my grandparents in front of a shop. I think that they have just had an argument. What makes me say that is the space between them, because my grandfather is standing half a step away. At first I only noticed that they were smiling. After two minutes I saw that her hand is closed very tightly around her bag.
+@end
+
+# Where Your Eye Goes
+> Explain what composition means.
+> Describe how a painter leads the eye.
+> Tell what happened to Rembrandt's Night Watch.
+
+## An invisible guide
+You believe that you look at a picture freely. In fact, somebody was there before you and arranged the walk.
+Composition is the arrangement of the parts of a picture: what is large and small, what is near the edge, what is left empty. A painter has no voice and no arrows, but has several quiet ways to say "look here". We look at faces before we look at anything else. We look at the place where the lightest light meets the darkest dark. We follow lines, such as a road, an arm or the edge of a table. And we look where the people in the picture are looking, because that is what humans do in any room.
+Try this with a portrait. Cover the eyes with your thumb, and see how quickly the rest of the face becomes a landscape. Take your thumb away, and you cannot look anywhere else.
+
+## Balance and tension
+Most pictures try to feel balanced, but balance does not mean that the left is the same as the right. A small dark shape near the edge can balance a big pale one near the middle, in the way that a child at the end of a seesaw can lift an adult who sits close to the centre. Hang a heavy thing on one side with nothing against it, and the viewer feels slightly uncomfortable. Sometimes that is exactly what the painter wants.
+Empty space has weight too. If a woman stands on the left and looks to the right, the empty part in front of her becomes the place where she is going, or the thing that she is waiting for. Move her to the right edge, still looking right, and she seems to be leaving the world.
+@table Four ways to lead the eye
+Tool | What the viewer does | Example
+Contrast | Goes to the point where light meets dark | A white collar against a black coat
+Lines | Follows them | A row of trees, an arm that points
+Gaze | Looks where the figures look | Everybody turns towards a door
+Isolation | Notices the thing that stands alone | One red hat in a grey crowd
+@end
+
+## When somebody moves the edge
+Because all this depends on the edges, cutting a picture is like cutting the end off a sentence. It has happened to great works. In 1715 Rembrandt's enormous painting of a company of Amsterdam's guards, which we call The Night Watch, was moved to the town hall. It did not fit between two doors. So they cut it. Strips were taken off all four sides, the largest on the left, and nobody knows what became of them.
+We do know what was lost, because somebody had made a small copy earlier. In 2021 the Rijksmuseum used that copy, and a computer that had been trained on Rembrandt's style, to print the missing parts and hang them around the original for some months [2]. Visitors were surprised, and not only because of the extra figures. In the painting that we know, the captain stands in the centre. In the painting that Rembrandt made, he stood to the right of it, and the whole company seemed to be marching out into the empty space on the left. We had been admiring a still photograph of something that was meant to move.
+@key
+The edge is part of the picture. If somebody changes the edge, they change what the picture says.
+@end
+@case A bad balance
+Marguerite cut a frame out of cardboard and held it up in front of the postcard of The Harbour. Something had always bothered her about it, and now she could say what it was. The warehouse, the tall mast and the group of boats were all on the left and in the middle. On the right there was nothing except stones, a low sun and the shadow.
+"It is like a boat with everybody on one side," she told her niece Ida-Marie, who was studying physics and had come for the weekend. "Perhaps he liked it like that," said Ida-Marie. "Perhaps. Or perhaps something heavy used to stand there." She moved the cardboard slowly to the right, past the edge of the postcard, until the frame showed half the harbour and half the kitchen table.
+@end
+
+@words
+composition | n. | the way the parts of a picture are arranged | 構圖 | a balanced composition
+arrange | v. | to put things in a particular order | 安排、排列 | arrange the figures
+contrast | n. | a clear difference between two things | 對比 | strong contrast
+gaze | n. | a long look; the direction in which someone looks | 凝視、目光 | follow her gaze
+isolation | n. | the state of being alone or apart | 孤立 | stand in isolation
+tension | n. | a feeling that something is not at rest | 張力、緊張 | create tension
+strip | n. | a long narrow piece | 長條 | cut off a strip
+frame | n. | the border around a picture | 畫框 | a wooden frame
+@end
+@quiz
+? Which part of a portrait do we usually look at first?
+- The background
+- The hands
++ The eyes
+- The frame
+= 人天生先看臉，尤其是眼睛，畫家會利用這一點。
+? How can a small dark shape balance a large pale one?
+- It must be painted in the centre.
++ It has more visual weight, especially when it is near the edge.
+- It must have the same size.
+- It has to be a human figure.
+= 像翹翹板：小但深、離中心遠，也能平衡大而淺的形狀。
+? What did the reconstruction of The Night Watch show about the captain?
+- He was added by another painter.
+- He was not looking at anybody.
+- He was cut out in 1715.
++ He was not originally in the centre.
+= 四邊被裁掉後他才「變成」在正中央，原本的構圖更有前進的動感。
+? What is Marguerite beginning to suspect?
++ The painting may once have continued to the right.
+- The postcard has been printed badly.
+- The boats were added later.
+- Her niece has taken something.
+= 右邊太空、又有影子，她懷疑右邊原本還有東西。
+@end
+@write Describe a photograph that you took. Where does the eye go first, and why? What would change if you cut one side? Write five sentences.
+In my photograph of the beach, the eye goes first to a small yellow umbrella, because everything else is grey. After that it follows the line of the water to the left. There is a lot of empty sky, and it makes the umbrella look lonely. If I cut the left side, the line of the water would lead nowhere. The picture would become a picture of an umbrella and not of a long, empty day.
+@end
+
+# The Invented Window
+> Explain linear perspective in simple terms.
+> Understand that perspective is a choice and not a law.
+> Use a vanishing point as evidence.
+
+## A hole in a small panel
+Some time in the early fifteenth century, the architect Filippo Brunelleschi stood in the doorway of the cathedral in Florence and did something that looked like a magic trick. He had painted the building opposite, the Baptistery, on a small wooden panel. There was a hole in the panel. You had to stand on the right spot, hold the back of the panel against your face, look through the hole and hold up a mirror in your other hand. In the mirror you saw the painting. Then you took the mirror away, and there was the real building, and nothing seemed to have changed [3].
+The panel is lost, and scholars still argue about how he did it. But the idea did not get lost. A few years later the writer Leon Battista Alberti explained the method for painters. Think of the picture, he said, as an open window.
+
+## How it works
+Stand on a long straight road, and the two sides seem to meet far away. They do not really meet, or driving would be more exciting. But the farther away a thing is, the smaller the picture of it in your eye, and so the gap between the two sides shrinks until it is nothing. The place where it becomes nothing is called the vanishing point. It lies on the horizon, and the horizon in a picture is always at the height of the painter's eyes.
+@fig vanishing | Lines that run away from you meet at one point. That point is at the height of the viewer's eyes.
+In a picture with one vanishing point, all the lines that run straight away from you, such as the tops of walls, the edges of floors and the rows of windows, point to the same spot. This gives the painter two powers. The first is depth: a flat wall opens. The second is attention. If every line in the room points to one place, you will look there. In Leonardo's Last Supper, the lines of the ceiling and the walls meet at the head of Christ. You do not need to know anything about geometry to feel that he is the centre. You are being pulled.
+
+## Not a law
+It is tempting to think that artists before Brunelleschi were bad at drawing. That is unfair. They were answering other questions. In many medieval pictures the most important person is the largest, because size shows importance and not distance. In a Chinese hand scroll there is no single vanishing point, because you are not standing in one place. You unroll the scroll, and you walk. Your eye goes up a mountain, down to a bridge and into a boat, and the painter has prepared a view for each stop.
+Linear perspective shows what one eye would see, from one point, at one moment. Nobody lives like that. We have two eyes, and we never stand still. It is a wonderful invention, but it is an invention.
+@table Three answers to "How do I paint a world on a flat surface?"
+Approach | Where is the viewer? | What does size show?
+Linear perspective | In one fixed place | Distance
+Many medieval paintings | Nowhere in particular | Importance
+Chinese hand scrolls | Moving through the picture | The stage of the walk
+@end
+@key
+Perspective tells you where the painter stood. If you can find the vanishing point, you can find the viewer.
+@end
+@case Two pieces of string
+Ida-Marie looked at the postcard as a physicist would. She laid one piece of string along the top of the warehouse and another along the line where the quay met the water. "They should meet at the vanishing point," she said. They did. It was not in the middle of the picture. It was far to the right, about four fifths of the way across.
+"Well, a painter can put it anywhere," said Marguerite. "He can," said Ida-Marie. "But look at his other pictures." The museum owned two more by Thorne, and there was a book with thirty. They put strings on all of them. In every one, the vanishing point was close to the centre. He was a man of habit. In only one picture was it far to the side, and it was the one with the shadow.
+Ida-Marie did a small sum on the back of an envelope. "If the point was in the middle, as usual," she said, "then the painting was once about sixty per cent wider."
+@end
+
+@words
+perspective | n. | a way of showing depth on a flat surface | 透視法；觀點 | linear perspective
+panel | n. | a flat piece of wood | 木板、畫板 | paint on a wooden panel
+vanishing point | n. | the point where lines seem to meet far away | 消失點 | find the vanishing point
+horizon | n. | the line where the sky seems to meet the land or sea | 地平線 | on the horizon
+geometry | n. | the study of lines, shapes and angles | 幾何 | the geometry of a room
+scholar | n. | a person who studies a subject deeply | 學者 | scholars disagree
+medieval | adj. | connected with the Middle Ages in Europe | 中世紀的 | a medieval painting
+invention | n. | something new that a person has made or thought of | 發明 | a clever invention
+@end
+@quiz
+? What does the height of the horizon in a picture tell you?
+- The height of the buildings
++ The height of the painter's eyes
+- The time of day
+- The size of the canvas
+= 地平線永遠和畫家眼睛同高，所以可以推測畫家站在哪裡。
+? Why was the important person often the largest in medieval pictures?
+- The painters could not measure.
+- That person stood closest to the viewer.
++ Size was used to show importance.
+- Large figures were easier to paint.
+= 他們不是畫錯，而是用大小表示重要性，不是表示距離。
+? How does a hand scroll differ from linear perspective?
++ It prepares many views for a viewer who moves.
+- It uses two vanishing points at the same height.
+- It can only show buildings.
+- It has no space at all.
+= 手卷是邊展開邊「走」，沒有固定的觀看位置。
+? Suppose Thorne always put the point in the middle. What does a point at four fifths suggest?
+- He was standing in a boat.
+- The strings were too short.
+- The quay was not straight.
++ A large part of the right side may be missing.
+= 如果 0.8 的位置原本是正中央，全寬就是 1.6，也就是比現在寬 60%。
+@end
+@write Stand in a corridor or on a street and look for the vanishing point. Describe what you see in five sentences.
+I am standing in the corridor of my school. The lines of the floor, the lamps and the tops of the doors all run towards one place at the end. It is on the window, exactly at the height of my eyes. When I sit down on the floor, the point moves down with me. I had never noticed that I carry the horizon around with my own head.
+@end
+
+# Light That Tells the Truth
+> Describe how painters use light and shadow.
+> Read the direction of light in a scene.
+> Decide whether a scene shows morning or evening.
+
+## The lamp outside the picture
+In 1600 people in Rome went into a church to see something new. Caravaggio had painted a dark room, in which some men sat at a table and counted money. Christ stands at the right, almost hidden. A beam of light comes in above his hand, crosses the wall and falls on the faces of the men. We never see where it comes from. We only see what the light has chosen.
+Strong contrast between light and dark is called chiaroscuro, from the Italian words for clear and dark. It does several jobs at once. It makes flat faces look round. It hides what does not matter. And it creates a moment, because light like that will not last. Rembrandt learned from it, and later so did photographers and the makers of crime films. When a detective stands under a single lamp with half a face in the dark, Caravaggio is standing behind the camera.
+
+## Shadows have rules
+A painter may invent a face, but shadows are difficult to invent, because they obey geometry. In sunlight, all shadows on flat ground run in the same direction. Their length depends on the height of the sun. At noon in summer they are short, and near sunrise or sunset they stretch across a whole street.
+So a shadow gives you three facts: where the light is, how high it is and what stands in its way. It can even describe a thing that is outside the picture. Painters have used this for centuries. A shadow on a wall can announce a visitor before he enters, and the viewer feels a small shock, because the message has arrived before the person.
+Artists do break the rules. Sometimes they make two suns, because the picture looks better, and most people never notice. But a careful painter who breaks a rule usually has a reason, and a careful viewer may ask for it.
+
+## Morning or evening?
+Here is a problem that sounds easy. You see a painting with a low sun over water. Is the sun rising or setting? In the picture itself the two can look identical, because the light passes through the same thick layer of air.
+@table Clues about the time of day
+Clue | Points to morning | Points to evening
+Direction | The sun stands in the east | The sun stands in the west
+People | Shops are opening, few people | People are going home, windows are lit
+Air | Mist over cool land and water | Often more dust and smoke
+Ground | Wet with dew | Dry, if there was no rain
+@end
+None of these is a proof alone. The first is the strongest, if you know the place. In 1872 Claude Monet looked out of a window in the port of Le Havre and painted the sun over the harbour. For a long time people discussed whether Impression, Sunrise was really a sunrise. Others were able to answer by studying maps of the old harbour, to work out which way the window faced. The title, it turned out, was right.
+@key
+In a painting, light is a decision. In a real place, it is also evidence.
+@end
+@case The wrong end of the day
+Ida-Marie printed an old map of the town, and they took it to the quay. The warehouse was still there. It had become a restaurant. They found the place where Thorne must have stood, and Marguerite held up the postcard.
+"Where is the sun in the picture?" asked Ida-Marie. "There, low over the water, on the right. The shadow comes from that side too." "And what direction is that?" Marguerite looked at the map, and then she looked at the sea. "West," she said slowly. "This coast faces west. The sun never rises over this water. It goes down there."
+The famous early morning was an evening. The label had been wrong for more than ninety years, and thousands of visitors had enjoyed the fresh morning air in it. "So who wrote the title?" asked Ida-Marie. "It was not Thorne," said Marguerite. "He knew where he lived."
+@end
+
+@words
+beam | n. | a line of light | 光束 | a beam of light
+chiaroscuro | n. | strong contrast between light and dark in art | 明暗對照法 | the use of chiaroscuro
+obey | v. | to follow a rule or order | 遵守 | obey the rules
+stretch | v. | to reach across a distance | 延伸 | stretch across the street
+identical | adj. | exactly the same | 完全相同的 | look identical
+mist | n. | thin cloud near the ground | 薄霧 | morning mist
+dew | n. | small drops of water that form on the ground at night | 露水 | wet with dew
+announce | v. | to tell people that something is coming | 宣告、預告 | announce a visitor
+@end
+@quiz
+? What did Caravaggio's light do for the viewer?
+- It showed every detail of the room.
+- It made the painting cheaper.
++ It chose what mattered and hid the rest.
+- It proved that the window was open.
+= 強烈的明暗對比等於在替觀眾選重點。
+? Why are shadows more difficult to invent than faces?
++ They must agree with the position of the light.
+- They are always black.
+- Nobody looks at them.
+- They need more paint.
+= 影子要符合光源方向和高度，亂畫就會前後矛盾。
+? What did people study to test the title of Monet's painting?
+- The colour of the paint tubes
+- Monet's eyes
+- The price of the picture
++ Which way the window faced in the old harbour
+= 知道窗戶朝哪個方向，就能判斷太陽是升起還是落下。
+? How does Ida-Marie show that the title of The Harbour is wrong?
+- The shadow is too short for morning.
++ The sun is over the sea, and on this coast the sea is in the west.
+- There are too many people on the quay.
+- Thorne never painted mornings.
+= 這裡的海在西邊，太陽在海面上只可能是日落。
+@end
+@write Look at the shadows in the room or street where you are now. What can you say about the light? Write four or five sentences.
+The shadow of my cup falls to the left, so the light must come from the right. It has a sharp edge, because there is only one strong lamp. My own shadow on the wall is much larger than I am, since I am sitting close to the lamp. If somebody painted this table and put the shadow on the other side, I would feel that something was wrong. I might not be able to say what it was.
+@end
+
+# The Colour That Is Not There
+> Explain why the same colour can look different.
+> Tell the difference between hue and brightness.
+> Describe how paint itself has a history.
+
+## Neighbours
+Take a small grey square and put it on a white page. Then put exactly the same grey on a black page. On white it looks dark. On black it looks pale and almost bright. You can know that the two are the same, you can measure them, and you will still see two different greys.
+Colour works in the same way. A dull red next to green begins to burn. Snow in shadow looks blue beside a yellow lamp. We never see a colour alone. We see a relation. Painters learned this by experience long before scientists explained it, and the French chemist Michel Eugène Chevreul wrote a large book about it in 1839. He had been asked why the black wool from a famous tapestry factory looked weak. There was nothing wrong with the wool. The trouble came from the colours next to it.
+
+## A sun that is not brighter
+Every colour has at least two sides. One is hue, which is what we normally mean by red, blue or orange. The other is brightness, or luminance: how light it would look in a black and white photograph. Different parts of the visual system deal with the two. Roughly speaking, the part that finds position, depth and movement pays little attention to hue. It mostly sees light and dark.
+Now go back to Monet's harbour. The sun is a strong orange disc in a grey-blue sky, and it seems to tremble and shine. The scientist Margaret Livingstone measured it and found something odd. The sun has almost exactly the same luminance as the sky around it [4]. In a black and white copy, it nearly disappears. The part of your brain that sees colour says, "There is a bright orange sun." The part that finds things in space says, "I cannot find anything there." Between the two answers, the sun starts to move.
+She also wrote about the smile of the Mona Lisa. It is painted in very soft shadows, with no clear edges. We see soft, broad shapes better at the side of our vision than in the centre. When you look at her eyes, the smile is there. When you look straight at the mouth, it goes away [5]. For five hundred years people have called her mysterious. Part of the mystery may be in our eyes.
+
+## The price of blue
+Colour is also a material, and materials cost money. For centuries the finest blue in Europe was ultramarine. It was made from a stone, lapis lazuli, that came from the mountains of what is now Afghanistan. The name means "from beyond the sea". It could cost as much as gold, so a contract might say exactly how much of it had to be used, and where. When you see the Virgin Mary in a deep blue cloak, you are looking at respect, and also at a bill.
+In the nineteenth century chemists learned to make a cheap ultramarine, and many new colours with it. Around the same time, in 1841, an American painter named John Goffe Rand patented a metal tube for paint. Painters had worked outdoors before, but it was now much easier to carry a whole box of colours to a field or a harbour.
+@table What a colour can tell you
+Question | What it may show
+Which pigment is it? | The earliest possible date of the paint
+Was it expensive? | Who paid, and what they wanted to honour
+Has it changed? | Some reds have faded, and old varnish turns yellow
+What is next to it? | Why it looks as it does
+@end
+@key
+We do not see colours one by one. We see differences between neighbours.
+@end
+@case A line of old paint
+The director found some money, and a conservator named Dr Osei came for two days with lamps and a microscope. She did not touch the picture for the first hour. "People expect me to clean," she said. "First I look at the back."
+On the back, the cloth had been folded over the wood and fixed with nails, as usual. But on the left side, at the top and at the bottom, the folded part was bare. On the right side it was painted. There were stones on it, and a little of the evening sky, going round the corner and out of sight.
+"Nobody paints a fold," said Dr Osei. "On three sides, this is where he stopped. On the fourth, somebody took the painting off its frame, cut it, and bent what was left over a smaller one." Under the microscope the paint on the fold was broken into a thousand tiny pieces. "And it was dry when they did it. This was done many years after he finished."
+@end
+
+@words
+hue | n. | what we call a colour, such as red or blue | 色相 | a warm hue
+luminance | n. | how light or dark something looks | 亮度 | equal luminance
+relation | n. | the way in which two things are connected | 關係 | the relation between colours
+tremble | v. | to shake slightly | 顫動 | seem to tremble
+pigment | n. | a coloured powder used to make paint | 顏料 | an expensive pigment
+contract | n. | a written agreement | 合約 | sign a contract
+fade | v. | to lose colour slowly | 褪色 | the red has faded
+conservator | n. | a person who protects and repairs works of art | 文物修復師 | a painting conservator
+@end
+@quiz
+? What was wrong with the black wool in Chevreul's story?
+- It had been washed too often.
++ Nothing; the colours beside it made it look weak.
+- It was not really black.
+- It came from the wrong country.
+= 毛線本身沒問題，是旁邊的顏色讓它看起來不夠黑。
+? Why does the sun in Impression, Sunrise seem to tremble?
+- Monet's hand was shaking.
+- The canvas is loose.
++ Its hue is different from the sky, but its luminance is almost the same.
+- It is much brighter than everything else.
+= 負責顏色的系統看得到它，負責位置與明暗的系統卻找不到它。
+? What might a large amount of ultramarine show in an old painting?
++ Somebody was ready to pay a great deal
+- The painter was short of money
+- The picture was made outdoors
+- The painting is a copy
+= 群青以前貴如黃金，用很多代表出錢的人很重視這幅畫。
+? Why is the painted fold so important?
+- It proves that Thorne used cheap cloth.
+- It shows that the painting was once cleaned.
+- It means that the stones were added later.
++ It shows that the picture continued beyond the right edge.
+= 正常不會在折進去的地方作畫；三邊沒有、只有右邊有，代表右邊被裁過。
+@end
+@write Find two objects with nearly the same colour. Put each next to something different. Describe what happens in four or five sentences.
+I have two green cards from the same box. I put one on a red book and one on a green leaf. On the red book the card looks bright and almost electric. On the leaf it looks grey and tired. I know that they are the same, but I cannot make my eyes believe it.
+@end
+
+# Signs and Secrets
+> Explain what a symbol is and how its meaning can change.
+> Discuss several readings of the Arnolfini Portrait.
+> Tell the difference between evidence and a good story.
+
+## The dog under the bed
+In London there is a small painting of a man and a woman who are holding hands in a room. Jan van Eyck finished it in 1434. There is a dog, a pair of wooden shoes, some oranges by the window, one burning candle in broad daylight and a round mirror on the back wall. Above the mirror, in beautiful letters, somebody has written in Latin, "Jan van Eyck was here, 1434".
+For much of the twentieth century, many people learned to read this picture like a code. The dog means that the couple will be faithful. The single candle is the eye of God. The shoes have been taken off because the ground is holy. And so the painting is a wedding, and the words on the wall are the signature of a witness.
+It is a wonderful reading. It may also be wrong. Many historians now doubt that it shows a wedding at all. The National Gallery says only that the man is probably an Italian merchant who worked in Bruges, and that the woman is his wife [6]. The dog may mean faith. It may also be a dog, and an expensive one. Oranges were costly in the north, and so were the furs and the glass. Perhaps the message is simply, "We are rich, and Jan van Eyck knows us."
+
+## Symbols and their lives
+A symbol is a thing that stands for another thing. A skull stands for death, a pair of scales for justice, a dove for peace. Symbols work because a group of people has agreed about them. This is also their weakness. When the group changes, the meaning can change or die.
+In the seventeenth century Dutch painters filled tables with silver, half-eaten pies, watches and flowers. To us it looks like lunch. Many buyers at the time also saw a warning: flowers fade, watches stop, and you too will leave the table. Such a picture is called a vanitas, after the words in the Bible about vanity. The owner could enjoy the silver and feel serious about it at the same time, which is a very human arrangement.
+White is worn at weddings in some countries and at funerals in others. An owl was a sign of wisdom in ancient Athens and a sign of foolishness in many Dutch prints. No dictionary of symbols is safe without a date and a place.
+@table Testing a symbol
+Question | If the answer is no
+Did people at that time and place know this meaning? | We may be putting our own ideas into the picture
+Do other pictures from the same circle use it like this? | It may be only a thing
+Does the rest of the picture support it? | It may be a coincidence
+Would the picture look strange without the symbolic reading? | A simple reading may be enough
+@end
+
+## The pleasure and the danger
+Looking for secrets is great fun, and books about hidden codes sell better than books about varnish. But notice how the trick is done. In any detailed picture there are hundreds of things. If you allow yourself to choose three and forget the rest, you can prove nearly anything. A good reading has to do more. It must explain the things that you did not choose.
+@key
+A symbol is not hidden in the object. It lives in an agreement between people, and we have to show that the agreement existed.
+@end
+@case A box in the attic
+The label said "Gift of the Lindqvist family, 1931". There was still a Lindqvist in the town, an old dentist, and in his attic there was a box. In it Marguerite found a photograph from about 1900. It showed a dining room, and on the wall of the dining room, above a sideboard, hung The Harbour. It was much wider.
+The photograph was brown and small, but she could see it. On the right, where there was now only a wall and a frame, a woman stood on the quay in a dark coat, with a flat hat. She was not waving. Her back was half turned to the boats, and in her hand she carried something square.
+"A suitcase," said Marguerite. "Or a birdcage," said the dentist. "Or a box of fish." They looked at each other and laughed. It is extraordinary how quickly one wants a story. "What do we actually see?" said Marguerite. "A woman. A coat. Something square."
+@end
+
+@words
+symbol | n. | a thing that stands for an idea | 象徵、符號 | a symbol of peace
+faithful | adj. | loyal to a person or promise | 忠誠的 | a faithful partner
+witness | n. | a person who sees something happen | 見證人、證人 | act as a witness
+merchant | n. | a person who buys and sells goods | 商人 | a rich merchant
+skull | n. | the bones of the head | 頭骨 | paint a skull
+vanity | n. | too much pride; the emptiness of worldly things | 虛榮、虛空 | a warning about vanity
+coincidence | n. | two things happening together by chance | 巧合 | a pure coincidence
+agreement | n. | a decision or understanding that people share | 共識、協議 | reach an agreement
+@end
+@quiz
+? What do many historians now doubt about the Arnolfini Portrait?
+- That Van Eyck painted it
+- That the man was a merchant
++ That it shows a wedding
+- That there is a mirror in it
+= 簽名和年份都還在，被質疑的是「這是婚禮」這個解讀。
+? Why do symbols need a date and a place?
+- Because all symbols are secret
++ Because their meaning depends on what a group of people agreed
+- Because painters often forgot them
+- Because museums require it on the label
+= 同一隻貓頭鷹在雅典代表智慧，在荷蘭版畫裡可能代表愚蠢。
+? Why is it easy to "prove" a hidden code in a detailed picture?
++ You can choose a few details and ignore all the others.
+- Painters always hide codes.
+- Old varnish changes the colours.
+- Computers can find them.
+= 細節太多，只挑三個符合的就能說出任何故事。
+? What do Marguerite and the dentist do well with the photograph?
+- They decide at once that it is a suitcase.
+- They hide the photograph.
+- They ask the museum to pay for it.
++ They separate what they see from what they guess.
+= 先說「看到一個方方的東西」，不急著說是行李箱。
+@end
+@write Choose an object in your room and invent a symbolic meaning for it. Then explain why another person might not agree. Write five sentences.
+There is a small plant on my desk that has survived three exams. For me it is a symbol of patience, because I forgot to water it and it did not die. A visitor would only see a rather ugly plant. The meaning is not in the leaves, but in the story, and nobody else knows it. If somebody painted my desk, a historian might write that the plant stands for poverty.
+@end
+
+# My Child Could Do That
+> Discuss why abstract art annoys people.
+> Describe an experiment with children, animals and artists.
+> Give an opinion with reasons.
+
+## The angriest room in the museum
+Walk through a large museum and listen. In the rooms with old masters people whisper. In the room with a white canvas and one red line, they laugh, or they become angry. "My child could do that." Sometimes they add the price.
+It is a fair remark, and it deserves better than a cold look. What are people angry about? Usually not about the red line. They feel that somebody is playing a trick on them, and that everyone else is pretending to understand. In other words, it is a question about honesty.
+So what happened? For about four hundred years, European painting had been getting better and better at showing how the world looks. Then, in 1839, the world met photography. A machine could now do in minutes what a portrait painter did in weeks. Some painters became photographers. Others began to ask what a painting could do that a camera could not. It could show how a moment feels and not only how it looks. It could show three sides of a guitar at once. In the end somebody asked whether it had to show a thing at all. Nobody asks a piece of music what it is a picture of.
+
+## The test
+Two psychologists, Angelina Hawley-Dolan and Ellen Winner, decided to take the remark seriously. They made pairs of pictures. In each pair one was by a well-known abstract painter. The other looked similar, but it was by a child, a chimpanzee, a monkey or an elephant. They showed them to students of art and to students of other subjects and asked two questions. Which one do you like more? Which one is the better work of art?
+Sometimes there were labels, and sometimes the labels were false: "chimpanzee" stood under the work of the artist. Even then, people chose the professional work more often than chance would predict, both when they said what they liked and when they judged quality. Art students liked the professional works more often than the others did, but when it came to judging which was better, the two groups were about the same [7].
+We should not make this larger than it is. People did not choose the artist every time, and many of the choices were wrong. But the result was not what the angry visitor expects. When people explained their choices, they spoke about intention: this one looks planned, somebody meant this. They saw a mind.
+@table What the experiment does and does not show
+It suggests | It does not show
+People can often tell the works apart | That they can always do so
+Labels do not decide everything | That labels have no effect
+We look for intention in a picture | That every abstract painting is good
+@end
+
+## Upside down
+And yet the art world is not always sure of itself. Piet Mondrian made New York City I in 1941 from coloured strips of tape. It has been in a museum in Düsseldorf since 1980. In 2022 a curator announced that it had probably been hanging upside down for more than seventy years. In a photograph from the artist's studio, the thick group of lines is at the top and not at the bottom. The museum decided to leave it as it was, because the old tape is dry and might fall off if the picture were turned [8].
+The angry visitor may enjoy this story, and why not? But there are two ways to understand it. One is, "You see, nobody can tell the difference." The other is that somebody looked at it for long enough to notice, after seventy years in which thousands of people had given it ten seconds each. Marguerite cut the article out of the newspaper and kept it in her pocket.
+@key
+"I could do that" is about skill. "Somebody meant this" is about intention. A painting can be judged for both.
+@end
+@case The vote
+The museum held a public meeting about The Harbour. Dr Osei had made a computer picture of the whole painting, with the woman back in her place, and two images were shown side by side.
+"The small one is better," said a young man at the back. "It is about being alone. The big one is just a picture of somebody leaving." Some people were angry with him. Marguerite was not. She looked again, and she saw what he meant. An unknown person with scissors had made a different painting, a more modern one, with an absence in the middle of it.
+"But nobody meant it," said a teacher. "Does that matter?" asked the young man. The discussion went on for two hours, and the director had to send people home. "Nineteen years," said Marguerite to the empty bench, "and today they looked."
+@end
+
+@words
+abstract | adj. | not showing real things in a way we recognise | 抽象的 | abstract art
+annoy | v. | to make somebody a little angry | 惹惱 | annoy the visitors
+pretend | v. | to act as if something is true when it is not | 假裝 | pretend to understand
+intention | n. | what somebody means or plans to do | 意圖 | the artist's intention
+chance | n. | the way things happen without a plan | 機率、偶然 | better than chance
+curator | n. | a person who is in charge of a museum collection | 策展人 | a museum curator
+absence | n. | the fact that somebody or something is not there | 缺席、不在 | feel an absence
+skill | n. | the ability to do something well | 技巧 | show great skill
+@end
+@quiz
+? According to the text, what are many angry visitors really worried about?
+- The size of the room
++ Whether somebody is being dishonest with them
+- The safety of children
+- The quality of the photograph
+= 他們覺得別人在裝懂、自己被耍，其實是在問「這誠實嗎」。
+? How did photography change painting?
+- It made painting illegal.
+- It proved that paintings were always wrong.
+- It allowed painters to copy faster.
++ It made painters ask what only painting could do.
+= 相機能做到「像」，畫家就開始找相機做不到的事。
+? What happened when the labels were false?
++ People still chose the professional work more often than chance.
+- Everybody believed the label.
+- Nobody could answer.
+- Only art students gave an answer.
+= 標籤寫「黑猩猩」，大家還是比較常選專業畫家的作品，但並不是每次都選對。
+? Why did the museum not turn the Mondrian round?
+- The curator changed her mind.
+- Visitors voted against it.
++ The tape was fragile, and the picture could be damaged.
+- Nobody knew where the top was.
+= 膠帶又乾又鬆，翻過來可能會掉，所以維持原狀。
+@end
+@write Do you agree with the young man at the meeting? Give your opinion and one reason against it. Write five or six sentences.
+I agree with him in part. The small picture asks a question, and the large one gives an answer, and I often prefer a question. The empty stones make me look for somebody. On the other hand, Thorne spent months on the woman, and somebody removed her without asking him. I think that both can be true. The small picture may be stronger, and cutting it was still wrong.
+@end
+
+# What Moves You
+> Explain how familiarity changes our taste.
+> Describe what the brain does with a picture that moves us.
+> Follow the story of The Harbour to its end.
+
+## Do you like it, or do you know it?
+Why are some paintings famous? The simple answer is that they are the best. The psychologist James Cutting was not sure. He looked at French Impressionist paintings and counted how often each one had appeared in books in the library of Cornell University. Some had appeared hundreds of times, others only once or twice. Then he showed pairs to adults and asked which one they preferred. On the whole, they preferred the pictures that had been printed more often, and it did not matter whether they remembered seeing them before [9].
+Perhaps the often-printed ones were simply better? So he showed the rare ones to a class of students several times during a course, without any comment. By the end, the preference for the famous pictures had disappeared. Seeing something again and again makes it feel right. Psychologists call this mere exposure.
+Does this mean that your taste is not your own? Partly, and it is good to know it. The painting that you "naturally" love may have been on a biscuit tin in your grandmother's kitchen. But there is a hopeful side. If taste grows from meeting things, then you can feed it. A picture that means nothing to you today may need a second visit, and not a better viewer.
+
+## When a picture hits you
+Now and then something else happens. You turn a corner, and a picture stops you. Your breath changes. You may not even think that it is beautiful.
+Edward Vessel and his colleagues put people in a brain scanner and showed them more than a hundred works of art. They asked them to say how strongly each one moved them, from one to four. In the visual parts of the brain, the activity grew step by step with the number. But in a group of areas called the default mode network, there was little difference between one, two and three. Only at four did something happen [10].
+This network is usually busy when we are not looking at the world at all. It is active when we remember, imagine the future or think about ourselves. While we look at things outside, it normally becomes quiet. For the most moving pictures it did not. It is as if the picture had found a door between outside and inside. And people did not agree about which pictures these were. One person's four was another person's one.
+So the question "Is it good?" has at least two parts. Part of it can be discussed with evidence: the composition, the light, the skill, the history. And part of it is between you and the picture, and nobody in the world can answer it for you.
+@table Two kinds of question about a painting
+We can argue about it with evidence | Only you can answer it
+How is it built? | Does it move me?
+When was it made, and with what? | What does it remind me of?
+What did it mean to people at the time? | Would I like to live with it?
+Has somebody changed it? | Do I want to come back?
+@end
+@key
+Taste is partly what you have met and partly who you are. You can change the first by looking more.
+@end
+
+## A method to take with you
+Next time you are in a museum, do not try to see everything. Walk through a room quickly and choose one picture. Give it five minutes. Find the place where your eye goes first, and ask how the painter did it. Find the light. Look for the vanishing point, if there is one. Notice one thing that does not fit. Then read the label, and see whether you agree with it.
+@case The woman on the quay
+In the spring a letter came from Canada. A woman had read about the painting on the internet, and she thought that the figure on the quay was her great-grandmother, Johanne Thorne, who was the painter's sister. In 1883 she had left for America against the wishes of her family. She was the one who carried something square. It had been a paintbox. She had been the better painter of the two, the letter said, but no one would teach her here.
+Who cut the picture? Nobody knows. The photograph showed that it was whole in 1900. In 1931, when it was given to the museum, it was small. Perhaps the family moved to a house with a narrower wall. Perhaps, after some quarrel, somebody did not want to look at her any more. "What do we see that makes us say that?" said Marguerite, and she crossed out the last sentence of her report.
+The painting was not changed. Next to it there is now a print of the old photograph and a new label. "Aksel Thorne, The Harbour, Evening, 1883. The right side of this painting was cut off between about 1900 and 1931. The shadow belongs to a woman who is no longer in the picture. Please sit down. It takes about five minutes."
+The bench is almost never empty now. Marguerite had to ask for a chair.
+@end
+
+@words
+preference | n. | a greater liking for one thing than another | 偏好 | a strong preference
+exposure | n. | the state of meeting or seeing something | 接觸 | repeated exposure
+familiarity | n. | the state of knowing something well | 熟悉 | familiarity with a picture
+taste | n. | what you like and choose | 品味 | good taste; a matter of taste
+moving | adj. | causing strong feeling | 動人的 | a moving picture
+scanner | n. | a machine that makes pictures of the inside of the body | 掃描儀 | a brain scanner
+quarrel | n. | an angry argument | 爭吵 | a family quarrel
+mere | adj. | nothing more than | 僅僅的 | mere exposure
+@end
+@quiz
+? What did Cutting do to test whether the famous pictures were simply better?
+- He asked experts to vote.
++ He showed the rare pictures several times during a course.
+- He removed the famous pictures from the library.
+- He asked people to paint copies.
+= 讓罕見的畫也多出現幾次，偏好名畫的現象就消失了，可見熟悉感影響很大。
+? What was special about the pictures that received a four?
+- Everybody agreed about them.
+- They were always the most famous.
++ They were linked with activity in a network that we use when we think about ourselves.
+- They were the brightest.
+= 只有最感動的作品，才讓「回想自己」時會用到的網路活躍起來，而且每個人選的不同。
+? Which question can be argued with evidence?
++ Has the painting been cut?
+- Does it move me?
+- Would I like to live with it?
+- Does it remind me of home?
+= 有沒有被裁過可以用折邊、照片證明；感不感動只有自己知道。
+? Why does Marguerite cross out her last sentence?
+- It was too long.
+- The letter from Canada was false.
+- The director did not like it.
++ It was a guess about a quarrel, and there was no evidence for it.
+= 「家人吵架」是很好的故事，但沒有證據，所以刪掉。
+@end
+@write Describe a picture, song or film that moved you. Say what can be explained and what cannot. Write six sentences.
+There is a song that my father used to play in the car. I can explain some of its effect. It is slow, the voice is very close, and the last line stops before you expect it. My music teacher says that it is not a very good song, and he has reasons. But when I hear it, I am eight years old, it is raining, and we are nearly home. Nobody can argue with that, and I do not need them to agree.
+@end
+
+@refs
+[1] Smith, L. F., Smith, J. K., & Tinio, P. P. L. (2017). Time spent viewing art and reading labels. Psychology of Aesthetics, Creativity, and the Arts, 11(1), 77–85. | https://doi.org/10.1037/aca0000049
+[2] The Irish Times. (2021, June 23). Rembrandt's damaged "The Night Watch" made whole again. | https://www.irishtimes.com/news/world/europe/rembrandt-s-damaged-the-night-watch-made-whole-again-1.4602606
+[3] Smarthistory. Linear perspective: Brunelleschi's experiment. | https://smarthistory.org/linear-perspective
+[4] Livingstone, M. (2002). Vision and Art: The Biology of Seeing. Harry N. Abrams.
+[5] Livingstone, M. S. (2000). Is it warm? Is it real? Or just low spatial frequency? Science, 290(5495), 1299. | https://pubmed.ncbi.nlm.nih.gov/11185401/
+[6] The National Gallery, London. Jan van Eyck, The Arnolfini Portrait, 1434. | https://www.nationalgallery.org.uk/paintings/jan-van-eyck-the-arnolfini-portrait
+[7] Hawley-Dolan, A., & Winner, E. (2011). Seeing the mind behind the art: People can distinguish abstract expressionist paintings from highly similar paintings by children, chimps, monkeys, and elephants. Psychological Science, 22(4), 435–441. | https://pubmed.ncbi.nlm.nih.gov/21372327/
+[8] The Art Newspaper. (2022, October 31). Has a Piet Mondrian work been exhibited upside down for 75 years? | https://www.theartnewspaper.com/2022/10/31/has-a-piet-mondrian-work-been-exhibited-upside-down-for-75-years
+[9] Cutting, J. E. (2003). Gustave Caillebotte, French Impressionism, and mere exposure. Psychonomic Bulletin & Review, 10(2), 319–343. | https://pubmed.ncbi.nlm.nih.gov/12921411/
+[10] Vessel, E. A., Starr, G. G., & Rubin, N. (2012). The brain on art: Intense aesthetic experience activates the default mode network. Frontiers in Human Neuroscience, 6, 66. | https://pubmed.ncbi.nlm.nih.gov/22529785/
+@end

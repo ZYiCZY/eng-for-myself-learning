@@ -1,0 +1,607 @@
+title: Who Keeps the Keys?
+subtitle: Power, Rules and How Democracies Hold Together
+level: B2
+subject: 政治學
+colour: #5a2a2a
+intro: 小島總統鎖上議會大門四十天之後，九個人要重寫憲法。表決通過的條文印出來，卻少了三個字。跟著最年輕的委員 Miriam 找出是誰刪的，順便讀懂分權、總統制與內閣制、法院和抗爭。
+
+# The Locked Door
+> Explain what a state is and what a constitution does.
+> Discuss why good people also need rules.
+> Describe the missing words.
+
+## Forty days
+Santa Orla is an island that you will not find on any map, because it was invented for this book. It has 300,000 people, two newspapers, one volcano and, until last year, a constitution that nobody had read.
+Then President Dray lost a vote in the Assembly. The next morning the members came to work and found the doors locked. There was a notice: "Closed for urgent repairs." No workers ever came. The repairs lasted for forty days. During that time the president made laws alone, by signing them at breakfast. When people looked into the constitution to see whether this was allowed, they found a single sentence: "The president shall open and close the Assembly." Whoever wrote it had been thinking of ceremonies, with a ribbon and a band. It did not say when, or for how long, or what would happen if he simply did not open it again.
+In the end he went. Chapter 7 will explain how. A group of nine people was elected to write a new constitution. The youngest of them was Miriam Vale, a law clerk of twenty-nine. This is mostly her story.
+
+## Who may use force?
+Let us start with the hardest fact about politics. If a stranger locks you in a room, it is a crime. If a police officer does it after a court has decided, it is the law. The act is the same. What is different?
+In a lecture in 1919 the German sociologist Max Weber gave a famous answer. A state, he said, is a community that successfully claims the monopoly of the legitimate use of physical force in a certain territory. Every word matters. "Monopoly" means that nobody else is allowed to do it. "Legitimate" means that people in general accept it as right. A gang also has force. What it does not have is our agreement that it should.
+This explains why politics is not only talk. Behind every law, even a law about dogs in parks, there is at the very end a person with a key. So the first question of politics is not "Is power good or bad?" We need it, or the strongest neighbour will make the rules. The first question is: who watches the person with the key?
+
+## If men were angels
+In 1788 the writers of the Federalist Papers were trying to persuade people to accept a new constitution for the United States. In number 51 James Madison put the problem in one line: "If men were angels, no government would be necessary." But, he went on, government is run by people too, and they are not angels either. So there are two tasks. You must first enable the government to control the governed, and then oblige it to control itself [1].
+A constitution is the set of rules about who can make rules. It says how power is won, how it is used, how it is taken away and which things no government may do, even if most people want it. An ordinary law tells citizens what to do. A constitution tells the powerful what they may not do.
+@table Ordinary law and constitution
+Question | Ordinary law | Constitution
+Who is it mainly speaking to? | Citizens | Those in power
+How is it changed? | Usually by a simple majority | Usually by a harder method
+Example | Drive on the left | No one may be held in prison without a court
+@end
+@key
+Do not write rules for the leader you trust. Write them for the leader you fear, because one day that person may win.
+@end
+@case Three words
+After five months the group of nine had finished. The most difficult article was number 9, about emergencies. An island with a volcano needs a government that can act quickly. After three nights of argument they agreed on this sentence: "In an emergency the president may close the Assembly for thirty days, and only once." They voted. Eight were in favour and one was against.
+Two weeks later the printed book came back. Miriam opened it on the ferry, proud and sleepy, and read Article 9. "In an emergency the president may close the Assembly for thirty days."
+She read it again. She turned the page, as if the words might have rolled over to the other side. And only once. They were gone. Without them, the president could close the Assembly for thirty days, and then for thirty days more, for ever.
+@end
+
+@words
+constitution | n. | the basic rules about how a country is governed | 憲法 | write a constitution
+assembly | n. | a group of people elected to make laws | 議會 | a member of the Assembly
+monopoly | n. | complete control that nobody else shares | 壟斷、獨占 | a monopoly of force
+legitimate | adj. | accepted as right and according to rules | 正當的、合法的 | legitimate power
+territory | n. | an area of land that a state controls | 領土 | within its territory
+govern | v. | to control and lead a country | 統治、治理 | govern a country
+majority | n. | more than half of a group | 多數 | a simple majority
+emergency | n. | a sudden and dangerous situation | 緊急狀態 | declare an emergency
+@end
+@quiz
+? What was wrong with the old sentence about opening and closing the Assembly?
+- It had been written by the president.
++ It gave a power without setting any limits.
+- It was too long to understand.
+- It was against the law.
+= 寫的人只想到典禮，沒寫什麼時候、多久、不開門怎麼辦，就變成漏洞。
+? In Weber's definition, what makes the state different from a gang?
+- The state has more weapons.
+- The state never uses force.
+- The gang has no territory.
++ People in general accept the state's use of force as right.
+= 差別在 legitimate：大家承認它有權這樣做。
+? What are the two tasks of government, according to Madison?
++ To control the people it governs and to control itself
+- To collect taxes and build roads
+- To win elections and to keep power
+- To find angels and to elect them
+= 先讓政府管得了事，再讓政府管得住自己。
+? Why are three missing words so serious?
+- They make the sentence ungrammatical.
+- They were the longest words in the article.
++ Without them, a short exception could be repeated for ever.
+- They change the name of the president.
+= 沒有「只能一次」，三十天可以一直接著三十天，等於回到原來的問題。
+@end
+@write Think of a rule at your school or workplace that gives somebody power. What limit does it need? Write five sentences.
+In my office the manager may ask people to stay late "when it is necessary". Nobody has ever said who decides what is necessary. Our manager is fair, so until now there has been no problem. But she will leave one day, and the rule will stay. I would add that nobody can be asked to stay late more than twice a month without agreeing to it in writing.
+@end
+
+# Three Keys, or Five
+> Explain the separation of powers.
+> Describe the five branches in Taiwan's system.
+> Say why slow government can be a good thing.
+
+## Never in one pocket
+There is an old idea in banking. For the most important door, you need two keys, and two different people carry them. Neither of them is suspected of anything. The bank simply does not want its safety to depend on one person's character.
+In 1748 the French writer Montesquieu applied this to government. There are three kinds of power, he said. One makes the laws, which is the legislative power. One carries them out, which is the executive power. And one judges cases, which is the judicial power. If the same person holds two of them, freedom is in danger, and if one person holds all three, everything is lost. Imagine that somebody writes a law against you on Monday, arrests you on Tuesday and decides on Wednesday that you are guilty.
+Separating the keys is only half of the idea. The other half is that each must be able to stop the others a little. A president can refuse to sign a law. A parliament can refuse to give money. A court can say that both have gone too far. These are called checks and balances. Madison's advice was that ambition must be made to fight ambition [1]. He did not expect politicians to be modest. He expected each of them to guard their own key.
+@fig powers | Three powers, and three ways in which each can say no to another.
+
+## Five branches
+Three is a tradition and not a law of nature. Taiwan's government, for example, has five branches, each called a Yuan. Sun Yat-sen, whose ideas stand behind that constitution, added two offices that he knew from the long history of Chinese government.
+@table The five Yuans
+Branch | Main work | Montesquieu's three?
+Executive Yuan | Carries out the laws and runs the ministries | Yes
+Legislative Yuan | Makes laws and decides on the budget | Yes
+Judicial Yuan | Is responsible for the courts and the Constitutional Court | Yes
+Examination Yuan | Looks after examinations and rules for public servants | No
+Control Yuan | Investigates public servants and checks public money | No
+@end
+The idea behind the fourth is that a government should not be able to fill its offices with its friends. The idea behind the fifth is that somebody should have the job of looking for mistakes. Whether these need a whole branch of their own is a question on which people in Taiwan themselves have disagreed for many years. In other countries the same work is done by a commission or an audit office. The important thing is that somebody does it and cannot easily be dismissed for doing it well.
+
+## The value of being slow
+People often complain that democracy is slow. They are right. A law has to pass through several rooms, and in each of them somebody can say no. A single strong leader could do in one afternoon what a parliament does in a year.
+But consider what else could be done in one afternoon. The slowness is a price, and what we buy with it is time to notice mistakes. The danger comes from both sides. With too few checks, one person can do anything. With too many, nobody can do anything, and people who are tired of waiting begin to dream of a strong leader. A good constitution looks for a point between these two, and it is never quite the right one.
+@key
+The separation of powers does not depend on good people. It uses the jealousy of ordinary ones.
+@end
+@case Who had the text?
+Miriam did not go to the newspapers. She made a list. Between the vote and the printing, four people had held the text of Article 9.
+The first was Lina Soto, the leader of the reform party and the heroine of the island. She had stood on a car in front of the locked doors, and she would almost certainly be the next president. The second was old Judge Amadi, the chairman, who had read every page aloud. The third was Mr Pell, a former minister of President Dray, and the only one who had voted no. The fourth was the printer.
+"It was Pell, of course," said her brother. "He was Dray's man." "You may be right," said Miriam. "But look at it. If I ask who is bad, I get Pell. If I ask who could do it without being checked, I get all four." She had just noticed that nobody had compared the printed text with the one on which they had voted. There had been one key, and it had been in one pocket.
+@end
+
+@words
+legislative | adj. | connected with making laws | 立法的 | legislative power
+executive | adj. | connected with carrying out laws | 行政的 | the executive branch
+judicial | adj. | connected with courts and judges | 司法的 | judicial independence
+branch | n. | one part of a government or organisation | 部門、分支 | a branch of government
+ambition | n. | a strong wish to be successful or powerful | 野心、抱負 | political ambition
+budget | n. | a plan of how money will be spent | 預算 | pass a budget
+investigate | v. | to try to find out the facts | 調查 | investigate a complaint
+dismiss | v. | to remove somebody from a job | 解職 | dismiss a minister
+@end
+@quiz
+? Why does the bank use two keys?
+- It does not trust the two workers.
++ It does not want to depend on one person's character.
+- Two keys are cheaper than one.
+- The door is too heavy.
+= 不是懷疑誰，而是制度不該靠單一個人的人品。
+? What did Madison mean when he said that ambition must be made to fight ambition?
+- Politicians should not be ambitious.
+- Only the most ambitious person should win.
++ Each branch will defend its own power and so limit the others.
+- Elections should be more exciting.
+= 不期待大家謙虛，而是讓每個部門為了守住自己的權力去擋別人。
+? Which two Yuans go beyond Montesquieu's three powers?
++ Examination and Control
+- Judicial and Executive
+- Legislative and Control
+- Executive and Examination
+= 考試院管公務員考銓，監察院負責調查與審計。
+? What does the case show about the printed text?
+- Pell is certainly guilty.
+- The printer cannot read.
+- The judge wanted to be president.
++ Nobody was responsible for checking the last step.
+= 沒有人比對表決版和印刷版，等於只有一把鑰匙、放在一個口袋裡。
+@end
+@write Your student club has one person who collects the money, spends it and reports on it. Write to the club and suggest a change. Use five sentences.
+Dear all, I am not writing because I suspect anybody. Jun has looked after our money for two years, and he has done it very well. But at the moment he collects it, spends it and checks it himself. I suggest that a second person should look at the numbers every three months. This would protect the club, and it would also protect Jun if somebody asks a question.
+@end
+
+# President or Prime Minister?
+> Compare presidential and parliamentary systems.
+> Explain the idea of dual legitimacy.
+> Describe what "semi-presidential" means.
+
+## Two families
+Most democracies belong to one of two families, and it is easy to tell them apart if you ask one question. Who can remove the head of the government?
+In a parliamentary system, voters choose a parliament, and the parliament chooses a prime minister. The prime minister stays as long as the parliament is willing. If it loses confidence, it can vote the government out next Tuesday. Britain, Japan and Germany work like this. There is usually also a king, a queen or a president, who opens hospitals and says wise things at New Year.
+In a presidential system, voters choose twice. They choose a parliament, and separately they choose a president, who leads the government for a fixed number of years. The parliament cannot remove the president simply because it disagrees. It has to prove something much worse. The United States and most of Latin America belong to this family.
+@fig twosystems | One vote or two? In the first system the parliament can remove the government. In the second it normally cannot.
+
+## The perils of a second winner
+In 1990 the political scientist Juan Linz wrote a short article that is still discussed today. He was worried about presidents. Suppose that the president comes from one party and the majority in parliament from another. Both have been elected. Both can say, "The people chose me." Who is right? There is no democratic principle that can answer this, said Linz, because both of them are. He called it dual legitimacy [2].
+He had other worries. A fixed term makes the system stiff. If a president turns out to be hopeless after one year, the country must wait for three or five more. And there is only one winner. In a parliament, a party with 20 per cent can join a government. Nobody can have 20 per cent of a presidency.
+Not everybody agreed. Critics answered that many presidential systems had failed because they were in poor countries with a history of military rule, and not because they had presidents. Parliamentary systems have their own illness. After its election in June 2010, Belgium needed 541 days to form a government, because the parties could not agree. The buses still ran, but it was not an advertisement.
+@table Strengths and weaknesses
+Point | Parliamentary | Presidential
+Removing a bad leader | Can be quick | Must usually wait for the end of the term
+Stability | Governments may fall often | The date of the next election is known
+If power is divided | A new coalition can be formed | Two winners may block each other
+Voters know who will lead | Not always | Yes
+@end
+
+## In between
+Some countries try to have both. In a semi-presidential system, there is an elected president and also a prime minister, or premier, who must live with the parliament. France is the best-known example. Taiwan is usually put into this group as well. Voters elect the president directly. The president appoints the premier and, since a change in 1997, has not needed the agreement of the Legislative Yuan to do so. The Legislative Yuan can pass a vote of no confidence against the premier. If it does, the president may dissolve it, and then there are new elections.
+Such a system can work in very different ways, although the text does not change. If the president's party also has the majority in parliament, the president is strong. If it does not, everything depends on the behaviour of the people in the rooms. That is a thing which no article can fully describe.
+@key
+Ask of any system: what happens when the two winners disagree?
+@end
+@case Lina's argument
+Miriam went to see Lina Soto first, because she admired her and wanted to cross out her name. Lina received her at midnight, with cold pizza and twelve telephones.
+"Between us, I never liked 'only once'," said Lina. "Think of the volcano. If it goes on for fifty days, what do I do on day thirty-one? Call a hundred politicians back into a building full of ash?" "You could have said this in the debate." "I did say it. I lost." She smiled. "Then I accepted it. That is the game."
+It was a good answer. On the ferry home Miriam wrote it down, and then she noticed something. Lina had said "what do I do", and not "what does the president do". She had not been elected yet. It was not a crime. But Miriam did not cross out the name.
+@end
+
+@words
+parliament | n. | a group of elected people who make laws | 國會 | a member of parliament
+term | n. | the fixed time that somebody holds a position | 任期 | a four-year term
+confidence | n. | trust in a government | 信任 | a vote of no confidence
+appoint | v. | to choose somebody for a job | 任命 | appoint a minister
+dissolve | v. | to officially end a parliament before a new election | 解散 | dissolve parliament
+coalition | n. | a group of parties that govern together | 聯合政府、聯盟 | form a coalition
+principle | n. | a basic rule or idea | 原則 | a democratic principle
+stability | n. | the state of not changing suddenly | 穩定 | political stability
+@end
+@quiz
+? What is the quickest way to tell a parliamentary system from a presidential one?
+- Look at whether there is a king.
+- Count the political parties.
++ Ask whether the parliament can vote the head of government out.
+- Look at the size of the country.
+= 內閣制國會可用不信任投票換掉政府首長，總統制通常不行。
+? What is "dual legitimacy"?
++ Two elected powers can both claim to speak for the people.
+- A president wins two elections.
+- Two countries share one parliament.
+- A law must be signed twice.
+= 總統和國會都是選出來的，意見不同時沒有原則能說誰比較對。
+? How did critics answer Linz?
+- They said that parliaments never have problems.
+- They said that Belgium has a president.
+- They said that he had invented his examples.
++ They said that poverty and military history may explain many of the failures.
+= 失敗的國家往往還有貧窮、軍人干政等因素，不能全怪總統制。
+? What makes Miriam keep Lina's name on the list?
+- Lina refused to talk to her.
++ Lina already spoke as if the power belonged to her.
+- Lina had voted against the constitution.
+- Lina was a friend of the printer.
+= 她說「我第三十一天怎麼辦」，已經把自己當成總統在想規則。
+@end
+@write Which system would you choose for Santa Orla, a small island with a volcano? Give two reasons and one doubt. Write six sentences.
+I would choose a parliamentary system. After President Dray, people want a leader who can be removed quickly, without waiting for years. On a small island there are several groups, and a coalition could give each of them a part. My doubt is about the volcano, because a government that falls every six months cannot prepare for a disaster. So I would add one rule from Germany. The parliament can only remove a prime minister if it elects a new one at the same time.
+@end
+
+# Nine People in Black
+> Explain judicial review.
+> Discuss why unelected judges can overrule elected politicians.
+> Describe an important decision of Taiwan's Constitutional Court.
+
+## A letter that was not delivered
+On his last night as president of the United States, in 1801, John Adams was busy signing papers. He was giving jobs to his friends. In the hurry, some of the letters were not delivered, and one of them belonged to a man named William Marbury. The new government found the letter and refused to send it. Marbury went to the Supreme Court.
+Chief Justice John Marshall was in a difficult position. If he ordered the government to deliver the letter, it would probably ignore him, and everybody would see how weak the court was. If he did nothing, everybody would see it too. His solution, in 1803, was elegant. Marbury has a right to his job, he wrote. But the law that allows him to come directly to this court goes against the constitution, and such a law is not valid. So he gave the government its victory in the small matter, and he took something much bigger for the court: the power to say that a law is unconstitutional [3].
+This is called judicial review, and many countries have it today in one form or another. Some give it to all courts. Others, such as Germany and Taiwan, have a special constitutional court.
+
+## Why should nine people decide?
+It is a strange arrangement if you think about it. Millions of people vote. Their representatives argue for months and pass a law. Then a few judges whom nobody has elected say no. How can that be democratic?
+There are two main answers. The first is that the constitution was also made by the people, in a calmer hour, and the judges only remind them of their own promise. It is like a man who tells his friends in the evening, "Whatever I say later, do not give me my car keys." At midnight he will be angry. The friends are still right.
+The second answer is about minorities. A majority can protect itself with votes. A small group cannot. If 95 people out of 100 decide that the other five may not open a shop, the vote is correct and the result is wrong. Somebody has to be able to say so, and it is easier for a person who does not need to win the next election.
+Courts are powerful in a curious way. They have no army and no money. Alexander Hamilton wrote that they have "neither force nor will, but merely judgment". A court has power only because others choose to obey, and that is why judges must explain their reasons.
+
+## Interpretation 748
+On 24 May 2017 Taiwan's Constitutional Court published a decision about marriage. The Civil Code did not allow two people of the same sex to marry. The court said that this violated two promises in the constitution, the freedom of marriage and the right to equality. It did not write a new law itself. It gave the lawmakers two years to do it, and it said what would happen if they did not: the couples could then simply register their marriage [4].
+What followed shows how the keys work together. In a referendum in 2018, a majority of the voters supported questions that were against changing the Civil Code. The court's decision could not be removed by that. In May 2019, a few days before the end of the two years, the Legislative Yuan passed a special law, separate from the Civil Code. Many people on both sides were not completely happy. But court, voters and parliament had each done something, and each had to take account of the others.
+@table What each actor did
+Actor | What it did | What it could not do alone
+The court | Said that the old rule was unconstitutional | Write the details of a new law
+The voters | Showed what the majority wanted about the Civil Code | Cancel a constitutional right
+The parliament | Passed a special law in time | Ignore the decision
+@end
+@key
+A court protects the promises that a majority may want to forget on a difficult day.
+@end
+@case The judge's pencil
+Judge Amadi lived in a house full of clocks. He was eighty-one, and he had once sent a minister to prison. He poured tea and listened, and when Miriam had finished, he was silent for some time.
+"I read the pages aloud before the vote," he said. "After the vote I never saw them again. But I can tell you something about texts." He took down the printed book. "Look at Article 12. We wrote 'shall not'. Here it says 'may not'. Look at 15. We had two commas, and here there is one. Somebody has gone through the whole book with great care and made the language beautiful. It is good work. A machine did not do this. An enemy did not do it either. An enemy would have changed one line and left the commas alone."
+Miriam looked at the page. "So the person was helping," she said. "Most damage in my long experience," said the judge, "was done by people who were helping."
+@end
+
+@words
+judicial review | n. | the power of a court to decide if a law agrees with the constitution | 司法審查 | the right of judicial review
+unconstitutional | adj. | against the constitution | 違憲的 | declare a law unconstitutional
+valid | adj. | legally acceptable | 有效的 | a valid law
+representative | n. | a person chosen to act for others | 代表 | elected representatives
+minority | n. | a smaller group within a larger one | 少數、少數群體 | protect a minority
+violate | v. | to go against a rule or right | 違反、侵犯 | violate a right
+referendum | n. | a vote by all the people on one question | 公民投票 | hold a referendum
+equality | n. | the state of having the same rights | 平等 | the right to equality
+@end
+@quiz
+? Why was Marshall's decision clever?
+- He gave Marbury the job and the money.
++ He avoided an order that might be ignored, and he won a larger power for the court.
+- He asked the president to decide.
+- He wrote a new constitution.
+= 小事讓政府贏，大事卻確立了「法院可以宣告法律違憲」。
+? What does the story of the car keys explain?
+- Judges should not drive.
+- Friends are more reliable than courts.
+- Laws should be made in the evening.
++ People may bind themselves in a calm hour against their own later wishes.
+= 憲法是人民冷靜時先立的約，法官只是提醒大家遵守。
+? What did Taiwan's Constitutional Court do in 2017?
++ It said that the old rule violated the constitution and gave the lawmakers two years.
+- It wrote a new Civil Code by itself.
+- It held a referendum.
+- It cancelled all marriages.
+= 法院宣告違憲並給兩年期限，細節仍由立法院立法。
+? What does the judge conclude from the commas?
+- The printer was in a hurry.
+- The judge himself had made mistakes.
++ The person who changed the text wanted to improve it.
+- The book was a complete forgery.
+= 敵人只會改一行，不會費心修潤全書的標點，所以是「想幫忙」的人。
+@end
+@write Should judges be able to stop a law that most people support? Give your opinion and an example. Write six sentences.
+I think that they should, but only when a basic right is in danger. Imagine that a town votes to close the only school of a small religious group. The majority may be large, but the children in that school have the same rights as everybody else. A judge who does not need votes can say this more easily than a mayor. However, judges should not stop a law only because they find it stupid. Stupid laws are the business of the next election.
+@end
+
+# The Useful Enemy
+> Explain why democracies need parties and opposition.
+> Describe how lobbying works.
+> Tell the difference between an opponent and an enemy.
+
+## Nobody loves a party
+Ask people what they think about political parties, and you will rarely hear anything kind. Parties quarrel, they want money, and they repeat the same sentences in chorus. Many of the first writers about democracy hoped to do without them.
+Then try to imagine a parliament with a hundred members and no parties. Every vote is a new adventure. A voter must study a hundred personalities. Nobody can promise anything, because no one knows who will agree. After the election, whom do you blame? A party is a kind of brand. It tells you roughly what you will get, and if the soup is bad, you know which kitchen it came from.
+Parties also carry the boring work. They find candidates, train them, bring people of different regions together and force them to turn a hundred wishes into one programme. When parties become weak, politics does not become pure. It often becomes a competition between famous faces.
+
+## A person who is paid to disagree
+The strangest invention of democracy is not the vote. Many dictators hold votes. It is the opposition: a group of people whose public job it is to say that the government is wrong, and who are paid for it out of taxes. In Britain the largest party outside the government is called "His Majesty's Loyal Opposition", and those two words together are a small miracle. You may be against the government and loyal to the country.
+Why is this useful? Because every government makes mistakes, and its friends will be the last to mention them. The opposition is a free alarm system. It rings too often, and sometimes there is no fire. You should still not remove the batteries.
+Everything depends on one distinction. An opponent is somebody whom you want to defeat. An enemy is somebody who must disappear. In a healthy democracy, losing is unpleasant but not dangerous. You go home, you write angry articles, and you try again in four years. If losing means prison, nobody can afford to lose, and then nobody will leave office peacefully.
+
+## The people in the corridor
+Between elections, other voices speak. Lobbyists are people who are paid to persuade politicians. The word sounds dirty, but the activity is not always so. When a new law about fishing is written, the fishermen know things that the minister does not know. So do the scientists, and so do the people who like to swim.
+The problem is that these voices are not equally loud. Suppose that a rule gives a hundred companies one million each, and that it costs each citizen three coins a year. The hundred companies will hire excellent lawyers. No citizen will take a day off work for three coins. The benefit is concentrated and the cost is spread, and so a small group can often win against almost everybody. Political scientists have studied this for a long time.
+@table Making influence visible
+Tool | What it does | Weakness
+A public list of lobbyists | Shows who is speaking to whom | People meet for dinner instead
+Limits on gifts to parties | Makes it harder to buy influence | Money finds other ways
+A waiting time before ministers join companies | Reduces the wish to please a future boss | Hard to control
+A free press | Tells people what is going on | Needs time and money itself
+@end
+@key
+An opponent wants your seat. An enemy wants there to be no more seats. Do not confuse the two.
+@end
+@case Mr Pell drinks coffee
+Mr Pell was the obvious suspect, and he knew it. "Please sit down," he said. "You have come to ask whether the monster did it."
+He had been a minister of President Dray for two years. He had also, Miriam now learned, been the only one who had refused to sign the notice about the repairs. "Nobody asked me about that," he said. "It did not fit the story." And why had he voted against the new constitution? "Because of Article 9. I thought that thirty days were too long. I wanted ten. You will find it in the notes, if anybody reads the notes."
+Miriam felt her face become hot. She had sat next to him for five months, and each time he had spoken, she had thought about her shopping. "If I wanted an endless emergency," said Mr Pell, "I would have to be a very strange man, to vote against it for being too long." He gave her more coffee. "You should listen to your opponents, Miss Vale. We are the only ones who read your work to find mistakes."
+@end
+
+@words
+opposition | n. | the parties that are not in the government | 反對黨、反對派 | the leader of the opposition
+opponent | n. | a person on the other side in a contest | 對手 | a political opponent
+loyal | adj. | faithful to a person, group or country | 忠誠的 | loyal to the country
+candidate | n. | a person who tries to be elected | 候選人 | a candidate for president
+lobbyist | n. | a person who is paid to influence politicians | 遊說者 | meet a lobbyist
+influence | n. | the power to affect what others do | 影響力 | have influence on
+concentrated | adj. | together in a small group or place | 集中的 | concentrated benefits
+suspect | n. | a person who may have done something wrong | 嫌疑人 | the main suspect
+@end
+@quiz
+? Why does the author compare a party to a brand?
+- Parties sell products.
++ It tells voters roughly what to expect and whom to blame.
+- All parties are the same.
+- Parties need beautiful logos.
+= 選民不必研究一百個人，看黨就大概知道會得到什麼、該怪誰。
+? What does "loyal opposition" express?
+- The opposition always agrees with the king.
+- The opposition is paid to be silent.
++ One can be against the government and still faithful to the country.
+- The government chooses the opposition.
+= 反對政府不等於背叛國家，這是民主很重要的觀念。
+? Why can a small group often win against almost everybody?
++ Its benefit is large, while each other person loses only a little.
+- Small groups have better ideas.
+- Citizens are not allowed to complain.
+- Politicians do not read letters.
+= 好處集中、代價分散，沒有人會為了三塊錢請假去抗議。
+? What did Miriam learn about Mr Pell?
+- He had written the notice about repairs.
+- He had changed Article 9 for Dray.
+- He had never read the constitution.
++ He had wanted a stricter limit than the others.
+= 他投反對票是因為嫌三十天太長、想要十天，根本沒理由刪掉限制。
+@end
+@write Think of somebody whose opinion annoys you. What is one thing that this person might be right about? Write five sentences.
+My aunt believes that phones should be forbidden at the table, and she says it at every meal. It annoys me, because she makes a speech and the food gets cold. But I have to admit that my cousins and I talk more when the phones are in the kitchen. She may be wrong about the reason, but she is right about the result. Next time I will put my phone away before she begins.
+@end
+
+# The Fish and the Fence
+> Explain the problem of shared resources.
+> Describe what Elinor Ostrom discovered.
+> Apply her principles to a new case.
+
+## A story about sheep
+In 1968 the biologist Garrett Hardin told a short story that became one of the most quoted in the social sciences. Imagine a field that is open to everybody. Each farmer keeps sheep there. If one farmer adds another sheep, he gets the whole profit from it, and the damage to the grass is shared by all. So he adds one, and another. Every other farmer thinks in the same way. Nobody is evil, and in the end there is no grass. Hardin called it the tragedy of the commons.
+You can see it everywhere: in the sea, in the air, in the kitchen of a shared flat. For a long time people thought that there were only two solutions. Either the state must control the field, or it must be divided and sold, so that every farmer takes care of a private piece.
+
+## A woman who went and looked
+Elinor Ostrom, an American political scientist, did something simple. She asked whether it was true. She and her colleagues collected cases from all over the world of people who shared something, such as a forest, a fishing ground or a system of canals. Some of them had destroyed it. But many had not. Without waiting for the state and without selling the field, they had made rules of their own, and some of these rules had worked for hundreds of years [5].
+In the Swiss village of Törbel, farmers have shared mountain grass since the Middle Ages. An old rule says that nobody may send more cows up in summer than he can feed in winter. In Valencia, in Spain, a court of farmers meets every Thursday at noon at a door of the cathedral. It settles quarrels about water. It speaks quickly, writes little and needs no lawyers.
+In 2009 Ostrom became the first woman to win the Nobel Prize in economics. She had not proved that Hardin was always wrong. She had shown that his farmers had one strange disability. In his story, they never talked to each other.
+
+## What the successful ones share
+@table Some of Ostrom's principles
+Principle | In simple words
+Clear boundaries | Everybody knows who may use it and who may not
+Rules that fit the place | A rule for a river is not a rule for a forest
+A voice for the users | Those who must follow the rules can help to change them
+Watching | Somebody checks, often the users themselves
+Small punishments first | The first mistake costs little, and the third costs a lot
+A cheap way to settle quarrels | A quick meeting, and not five years in court
+@end
+Look at the fifth line again. In many of these places, somebody who breaks a rule for the first time only has to pay a small sum, or is laughed at. It is not softness. A small punishment tells everybody that the rule is alive, and it does not turn a neighbour into an enemy.
+There is a wider lesson here. Between the state on one side and the market on the other, there is a third thing, for which we do not have a good word: people who organise themselves. A democracy that has forgotten how to do this at the bottom will have trouble at the top.
+@key
+People can look after a shared thing if they can talk, make rules, watch each other and settle quarrels cheaply.
+@end
+@case The printer's shelf
+The printing house of Santa Orla belonged to nobody. That is to say, it belonged to eleven printers who shared the machines, the paper and the rent. On the wall hung a sheet with their rules, and next to it a small red box, into which you had to put a coin if you left ink on the floor.
+"We never change a word," said the woman at the machine. "Rule four. We are eleven people with eleven opinions. If each of us corrected the texts, there would be war." She went to a shelf. "But we keep everything. Rule seven, because customers always say that it was our mistake." She pulled out a brown envelope and gave it to Miriam.
+Inside was the text of the constitution, exactly as it had reached them. In Article 9 the last three words had been crossed out with a single straight line, in green ink. In the margin stood two letters: "O.K."
+"Who brought this?" asked Miriam. The printer looked at her with surprise. "It came from the Assembly, by messenger. But everybody on the island knows that green pen. She signs everything with it. She signed my son's cast when he broke his arm."
+@end
+
+@words
+resource | n. | something useful, such as water, land or fish | 資源 | shared resources
+profit | n. | money that you gain | 利潤 | make a profit
+tragedy | n. | a very sad event or story | 悲劇 | the tragedy of the commons
+canal | n. | a man-made river for water or boats | 運河、水渠 | a system of canals
+settle | v. | to end an argument or problem | 解決 | settle a quarrel
+boundary | n. | a line that marks the edge of something | 界線 | clear boundaries
+punishment | n. | something unpleasant for a person who breaks a rule | 懲罰 | a small punishment
+margin | n. | the empty space at the side of a page | 頁邊空白 | write in the margin
+@end
+@quiz
+? Why does each farmer in Hardin's story add another sheep?
+- He wants to destroy the field.
+- The state tells him to.
++ He gets the whole profit, while the damage is shared.
+- Sheep need company.
+= 好處歸自己、壞處大家分，每個人這樣想，草地就沒了。
+? What did Ostrom show?
++ Many groups had managed shared resources well with their own rules.
+- Only the state can protect a forest.
+- Fields should always be sold.
+- Hardin's story can never happen.
+= 她去看真實案例，發現很多社群自己訂規則，維持了好幾百年。
+? Why can a small first punishment be better than a heavy one?
+- It brings in more money.
+- It frightens everybody at once.
+- It is never noticed.
++ It shows that the rule is alive without making an enemy.
+= 讓大家知道規則有效，又不會把鄰居逼成敵人。
+? Why was the envelope still there?
+- The messenger had forgotten it.
++ The printers had a rule about keeping every original.
+- The printer suspected Lina.
+- The law required it.
+= 第七條規定保留所有原稿，因為客人老是說是他們印錯。
+@end
+@write You share a kitchen with four people, and it is always dirty. Use three of Ostrom's principles to make a plan. Write five or six sentences.
+First, we should meet for ten minutes and make the rules together, because nobody obeys a rule that somebody else has put on the fridge. We will say clearly who uses the kitchen, so that visitors are the responsibility of the person who brings them. Each week a different person checks on Sunday evening. The first time that you leave dishes, you buy the soap. The second time, you cook for everybody. If there is a quarrel, we talk about it on the same day and not in a long message at midnight.
+@end
+
+# The Square
+> Explain why peaceful protest can be powerful.
+> Read the results of a study critically.
+> Describe how President Dray lost power.
+
+## Power leaks
+Look at a dictator on television. He seems to be holding everything. But consider how he spends his day. Somebody drives the car. Somebody prints the orders, somebody else carries them, and a thousand others stop traffic, count money, keep the lights on and stand in front of doors. If these people stay at home, the man on the screen has only his two hands.
+This idea is old. In the sixteenth century a young Frenchman, Étienne de La Boétie, asked why so many people obey one man, and answered: because they do. Gandhi built a movement on it. Power does not only press down from above. It is held up from below, and it can leak.
+
+## Counting campaigns
+Is this only a beautiful thought? Two researchers, Maria Stephan and Erica Chenoweth, decided to count. They collected data on 323 large campaigns between 1900 and 2006 that wanted to change a government, end an occupation or create a new state. Some used weapons, and others were mainly nonviolent. The result surprised them. The nonviolent campaigns had succeeded in 53 per cent of the cases, and the violent ones in 26 per cent [6].
+Why might that be? The authors pointed to numbers. Few people are able or willing to carry a gun. A strike, a boycott or a walk through the streets is open to grandmothers. Large and mixed crowds have cousins in the police, and a policeman who sees his aunt in the front row begins to think. When a government hurts peaceful people, it often loses friends. When it shoots at people who shoot, it can call it war.
+Now be a careful reader. The figure of 53 per cent also means that almost half of the peaceful campaigns failed, some of them terribly. It is not certain that the method caused the success, for peaceful movements may be more likely in places where success is easier anyway. Later work by Chenoweth has suggested that the success rate of nonviolent campaigns has fallen in more recent years, as governments have learned. The study tells us about chances. It does not tell any single person what to do.
+@table Reading the result
+The study suggests | It does not say
+Nonviolent campaigns succeeded about twice as often | That peaceful protest always works
+Large and mixed participation seems to matter | That numbers alone are enough
+Violence often makes it easier to refuse change | That those who fought had no reasons
+@end
+
+## A right that needs rules
+In a democracy the right to assemble is not a gift. It is part of the alarm system. But a street is also needed by ambulances and shopkeepers, so there are rules about time and place. These rules must be the same for everybody. A simple test is to ask whether you would accept the rule if your opponents were marching.
+@key
+A government depends on the daily cooperation of thousands of ordinary people. That is its strength, and also its weak point.
+@end
+@case How the door was opened
+On the thirty-eighth day of the repairs, the ferry workers of Santa Orla did not come to work. On the thirty-ninth, the bakers gave out bread in front of the Assembly, and people brought chairs. By evening there were forty thousand of them. That is a lot on an island of three hundred thousand. Nobody threw anything. Somebody had written on a sheet, "We have come to help with the repairs", and they had really brought ladders and paint.
+On the fortieth morning, the president ordered the guard at the door to clear the square. The guard was a man named Tomas, and he had been there for twenty-two years. He looked at the ladders. His sister was holding one. He took the key from his belt, opened the door, and went home for breakfast. By lunchtime the president had resigned.
+Everybody remembers Lina Soto on the roof of the car. There is a photograph, and it is a wonderful photograph. Hardly anybody remembers Tomas. Miriam did, that evening, as she sat with the brown envelope on her knees. She had been on the square herself. She had shouted Lina's name until she lost her voice.
+"It would be so much easier," she thought, "if it had been Pell."
+@end
+
+@words
+protest | n. | a public act that shows people disagree | 抗議 | a peaceful protest
+campaign | n. | a series of planned actions to reach a goal | 運動 | a nonviolent campaign
+nonviolent | adj. | not using physical force | 非暴力的 | nonviolent resistance
+boycott | n. | a refusal to buy or use something as a protest | 抵制 | organise a boycott
+occupation | n. | the control of a country by a foreign army | 占領 | end an occupation
+cooperation | n. | working together or giving help | 合作 | depend on cooperation
+participation | n. | the act of taking part | 參與 | mass participation
+resign | v. | to give up a job or position | 辭職 | the president resigned
+@end
+@quiz
+? What does "power can leak" mean?
+- Secrets are always discovered.
+- Leaders grow old.
++ A ruler becomes weak when the people who carry out orders stop helping.
+- Palaces need repairs.
+= 權力靠很多人每天配合撐著，他們不配合，權力就流失。
+? According to the study, how often did nonviolent campaigns succeed?
++ In about half of the cases
+- In almost every case
+- In a quarter of the cases
+- Never without weapons
+= 53%，約是暴力運動（26%）的兩倍，但也表示將近一半失敗。
+? Why should we not say that peaceful methods certainly caused the success?
+- The researchers did not count correctly.
+- There were no violent campaigns.
+- The study is too short.
++ They may be more common in places where success is easier anyway.
+= 相關不等於因果：也許本來就比較容易成功的地方，才會出現和平運動。
+? Who actually opened the door of the Assembly?
+- Lina Soto
++ The guard, Tomas
+- President Dray
+- Mr Pell
+= 大家記得車頂上的 Lina，但真正拿鑰匙開門的是守衛 Tomas。
+@end
+@write A city wants to forbid all protests within one kilometre of the parliament. Write a short letter with your opinion. Use six sentences.
+Dear Mayor, I understand that the streets near the parliament must stay open for buses and ambulances. But a protest that nobody in the parliament can hear is only a walk. One kilometre is much too far. I suggest that groups should tell the city two days before and keep one lane free. The rule must be the same for groups that you like and for groups that you do not like. Please also say in writing who decides, and how quickly one can complain.
+@end
+
+# And Only Once
+> Describe how democracies can die slowly.
+> Explain the role of unwritten rules.
+> Follow the case to its end and give your own opinion.
+
+## Not with tanks
+When people think of the end of a democracy, they often imagine soldiers in front of a television station. It happens. But in their book How Democracies Die, Steven Levitsky and Daniel Ziblatt describe another way, which has become common since the end of the Cold War. The leader has been elected. The changes are legal, or look legal. The courts are "reformed", the newspapers are bought by friends or drowned in court cases, and the rules of the next election are changed a little. There is no single day on which one could say, "Now it is over." Each step has a reason, and each reason sounds sensible [7].
+They also ask what holds a democracy together before that. Good written rules are not enough. Many countries copied excellent constitutions and lost their freedom anyway. The authors point to two habits that stand nowhere in the text. The first is mutual toleration: we accept that our opponents have the right to exist, to compete and to govern. The second is forbearance, which means not using your legal power to the very end, just because you can. A president could perhaps pardon all of his friends. A parliament could perhaps refuse every budget. If everybody plays to the limit of the rules, the game breaks.
+@table How a guardrail breaks
+Step | What is said | What to ask
+1 | "This is an emergency." | Who decides when it is over?
+2 | "Only our side is patriotic." | May the others still win?
+3 | "The judges are against the people." | Who will check the government now?
+4 | "It is only a small technical change." | Then why is it needed, and why now?
+@end
+
+## Loyalty to the rules
+Here is the difficult part. It is easy to defend the rules against someone you dislike. Everybody does it, and it proves nothing. The test comes when the person who breaks them is on your side, is right about most things and is in a hurry to do good. Then you will hear a quiet voice. It says that this case is different.
+Democracy asks for something rather unnatural. It asks us to care about how we win even more than about winning. We are not born with that. It has to be learned by each generation, and it can be forgotten by one.
+@key
+The rules are not tested by the opponents whom we fear. They are tested by the friends whom we love.
+@end
+@case The green pen
+Miriam put the page on the table between the pizza boxes. Lina Soto looked at it for a long time.
+"I had been awake for thirty hours," she said at last. "I was correcting the commas. I wanted it to be beautiful. And then I came to that line, and I thought of the ash, and the children in the north. I thought, 'They were tired when they voted. They will thank me.'" She pushed the page away. "It was for the island, Miriam. You know me."
+"Yes," said Miriam. "That is why I came at night and not with a camera. I know you. I would trust you with it. But you will not be there for ever. After you comes somebody, and after that somebody comes another Dray, and he will find it. He will not even have to break anything."
+"And if I say no?" said Lina. "The elections are in nine weeks." There was a long silence. One of the twelve telephones rang and stopped. Miriam noticed that her hands were shaking. "Then I will read both versions aloud tomorrow in front of the Assembly," she said. "I will cry while I do it, and then I will probably vote for you."
+Lina laughed. It was not a happy laugh, but it was a real one. Then she picked up the green pen.
+The next morning she stood in front of the nine and told them herself. Some people shouted. Mr Pell did not. He moved that the words should be put back, and that from now on two people from different parties should compare every printed law with the text on which the vote had been taken. It became Article 31. On the island they call it "the two keys".
+Lina Soto lost some votes because of that morning, and she won the election all the same. In her third year the volcano woke up. She closed the Assembly for thirty days. On the thirtieth day there was still ash in the streets, and her advisers had prepared a very sensible paper. She read it, and she said that it was a good paper. Then she sent somebody to find Tomas, because he had the key.
+@end
+
+@words
+toleration | n. | acceptance of people or ideas that you do not like | 容忍 | mutual toleration
+mutual | adj. | felt or done by each towards the other | 互相的 | mutual respect
+forbearance | n. | choosing not to use a power that you have | 克制 | show forbearance
+guardrail | n. | something that stops people from falling | 護欄 | the guardrails of democracy
+patriotic | adj. | loving your country | 愛國的 | a patriotic song
+pardon | v. | to officially forgive a crime | 赦免 | pardon a prisoner
+technical | adj. | connected with small practical details | 技術性的 | a technical change
+version | n. | one form of a text that has several forms | 版本 | compare two versions
+@end
+@quiz
+? What is new about the way of ending democracy that the authors describe?
+- It always begins with tanks.
+- It happens only in poor countries.
++ Elected leaders do it step by step, often with legal means.
+- It is announced on television.
+= 不是軍人政變，而是民選領袖用看似合法的小步驟，慢慢掏空。
+? What is forbearance?
+- Forgetting the rules
++ Not using a legal power to its limit
+- Winning every vote
+- Waiting for the next election
+= 有權力但克制不用到底；如果人人都用到極限，制度就會壞掉。
+? Why did Lina remove the three words?
+- She wanted to help Dray.
+- She did not see them.
+- The printer had asked her to.
++ She believed that it was better for the island in an emergency.
+= 她是出於好意，但好意的例外，也會留給後來的壞人用。
+? Why does the book end with the thirtieth day?
++ It shows that Lina kept to a limit even when there was a good reason to break it.
+- It shows that the volcano was harmless.
+- It shows that Tomas had become president.
+- It shows that the Assembly was no longer needed.
+= 火山灰還在、理由也很充分，她仍然照規定開門，這就是「規則的考驗」。
+@end
+@write Was Miriam right to give Lina the chance to tell the truth herself? What would you have done? Write six or seven sentences.
+I think that she was right, but it was risky. If Lina had destroyed the page, only the printers would have known. On the other hand, a public attack nine weeks before the election might have looked like a trick, and people would have talked about Miriam and not about Article 9. By going to Lina first, she treated her as an opponent and not as an enemy. She also told her clearly what would happen if she refused. I would have made a copy of the page before I took the ferry. Trust is a fine thing, but so is a second key.
+@end
+
+@refs
+[1] Madison, J. (1788). The Federalist No. 51. Yale Law School, The Avalon Project. | https://avalon.law.yale.edu/18th_century/fed51.asp
+[2] Linz, J. J. (1990). The perils of presidentialism. Journal of Democracy, 1(1), 51–69. | https://muse.jhu.edu/pub/1/article/225694
+[3] National Archives (United States). Marbury v. Madison (1803). | https://www.archives.gov/milestone-documents/marbury-v-madison
+[4] Judicial Yuan, Republic of China (Taiwan). (2017). J.Y. Interpretation No. 748. | https://www2.judicial.gov.tw/FYDownload/en/p03_01.asp?expno=748
+[5] Ostrom, E., Burger, J., Field, C. B., Norgaard, R. B., & Policansky, D. (1999). Revisiting the commons: Local lessons, global challenges. Science, 284(5412), 278–282. | https://pubmed.ncbi.nlm.nih.gov/10195886/
+[6] Stephan, M. J., & Chenoweth, E. (2008). Why civil resistance works: The strategic logic of nonviolent conflict. International Security, 33(1), 7–44. | https://doi.org/10.1162/isec.2008.33.1.7
+[7] Levitsky, S., & Ziblatt, D. (2018). How Democracies Die. Crown.
+@end

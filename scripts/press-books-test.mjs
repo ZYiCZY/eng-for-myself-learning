@@ -44,7 +44,8 @@ for(const file of files){
  }
  for(const n of cited)assert(known.has(n),at('citation ['+n+'] has no reference'));
  for(const n of known)assert(cited.has(n),at('reference ['+n+'] is never cited'));
- if(!short)assert(figures&&cases&&programs,at('needs figures, cases and programs'));
+ if(!short)assert(figures&&cases,at('needs figures and cases'));
+ if(!short&&['資訊','科學'].includes(listed.topics[0]))assert(programs,at('needs programs'));
  if(!bilingual)assert(cases&&book.refs.length,at('needs cases and references'));
  assert.equal(volumePack(slug,book).books[0].chapters.length,book.chapters.length+(book.refs.length?1:0));
  console.log(slug+': '+pages+' pages, '+figures+' figures, '+cases+' cases, '+programs+' programs, '+book.refs.length+' references');

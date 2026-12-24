@@ -1,0 +1,600 @@
+title: The Long Way Round
+subtitle: Why We Travel and What It Does to Us
+level: B2
+subject: 旅遊與文化
+colour: #1d5f8a
+intro: Nadia 帶著外公 1962 年的旅行日記重走一遍，卻發現日記裡有一座城市，他可能從來沒去過。一路讀旅行的歷史、時差、地圖怎麼騙人，也讀照片和記憶。
+
+# The Best Part Comes First
+> Describe what research says about holidays and happiness.
+> Explain why waiting can be a pleasure.
+> Introduce the diary and its mystery.
+
+## A blue notebook
+When Nadia's grandfather died, he left her a watch that did not work and a blue notebook. The notebook had a title on the first page, in careful capital letters: GREAT JOURNEY, SPRING 1962. Paris, Barcelona, Madrid, Lisbon, and home by ship.
+Everybody in the family knew about the Great Journey. He had told the story at every birthday, about the trains, the oranges and the man with the parrot. He never travelled again. Nadia was twenty-six, she had just left a job that she did not like, and she decided to follow the notebook, city by city, with the same stops. She read it four times before she left. It was only on the fourth reading that she noticed how different the pages about Lisbon were from all the others.
+
+## Happier before than after
+Let us begin with an uncomfortable question. Does travel make people happy?
+In the Netherlands, researchers asked more than 1,500 adults about their happiness. Some of them later went on holiday and some did not, and all of them were asked again afterwards. The travellers were happier than the others, but look at when: before they left. After they came home, there was in general no difference between those who had been away and those who had stayed. Only people who described their holiday as very relaxed kept a little extra happiness, and it did not last long [1].
+The authors were careful. Perhaps people who can afford a holiday are happier anyway. But they thought that a good part of the effect was anticipation, the pleasure of looking forward. A trip of ten days can give you three months of imaginary trips, and in the imaginary ones it never rains, and nobody has a blister.
+
+## What is it good for, then?
+If this sounds sad, consider that "Did it make me happier two weeks later?" is a narrow question. We do not ask it about books or friendships. Travel does other things. It breaks habits, so that for some days you notice doors, breakfast and the sound of traffic. It makes you incompetent, which is healthy for a grown person. When you cannot buy a stamp without help, you learn how much of your confidence at home is only practice. And it gives you stories, which are used for many years afterwards.
+Nadia's grandfather had one journey and sixty years of telling it. By the narrow measure it was over in a month. By another, it never stopped.
+@table When does a trip give us something?
+Time | What we may get | How to have more of it
+Before | Anticipation | Book early, read, make lists, learn ten words
+During | Attention, difficulty, surprise | Plan less for each day
+After | Memory and stories | Write things down, tell them, look again
+@end
+@key
+A journey is longer than its dates. It begins when you first imagine it and ends when you stop telling it.
+@end
+@case The Lisbon pages
+In Paris her grandfather had written about the price of an egg. In Barcelona his shoe broke. In Madrid he was ill from bad fish, and he described it with more detail than anybody needs. Then came Lisbon, and there was not one meal, not one price and not one person with a name.
+"The city rises from the noble river on its seven hills," he wrote, "and the traveller's eye is delighted by the white houses and the splendid square, open on one side to the water." Nadia read it aloud to her mother on the telephone. "That does not sound like him," she said. There was a short silence. "No," said her mother. "He never said 'delighted' in his life."
+@end
+
+@words
+anticipation | n. | the feeling of looking forward to something | 期待 | with great anticipation
+afford | v. | to have enough money for something | 負擔得起 | afford a holiday
+blister | n. | a painful swelling on the skin filled with liquid | 水泡 | get a blister
+incompetent | adj. | not able to do something well | 不熟練的、無能的 | feel incompetent
+confidence | n. | the feeling that you can do something | 信心 | lose confidence
+narrow | adj. | limited; not wide | 狹窄的 | a narrow question
+noble | adj. | grand and impressive | 高貴的、壯麗的 | a noble river
+splendid | adj. | very beautiful or impressive | 輝煌的 | a splendid square
+@end
+@quiz
+? When were the Dutch travellers clearly happier than the others?
++ Before they left
+- Two months after the trip
+- Only on the last day
+- During the flight home
+= 出發前比較快樂，回來後大多和沒出門的人差不多。
+? Why does the author call the happiness question "narrow"?
+- It was asked in only one country.
++ It measures only one of the things that travel can do.
+- It is impossible to answer.
+- It was asked too early in the morning.
+= 旅行還會打破習慣、帶來故事，不能只看兩週後快不快樂。
+? What does "it makes you incompetent" mean here?
+- You become lazy after a holiday.
+- You lose your job.
+- You forget your own language.
++ You cannot do simple things easily in a new place.
+= 連買郵票都要人幫忙，才發現平常的自信多半只是熟練。
+? Why do the Lisbon pages seem strange?
+- They are written in another language.
+- They are longer than the rest.
++ They have grand words, but no small personal details.
+- They describe an accident.
+= 其他城市都有價錢、食物、倒楣事，里斯本卻只有漂亮的空話。
+@end
+@write Describe a trip that you are looking forward to, or would like to take. What do you already enjoy about it? Write five sentences.
+In the summer I want to take a slow train along the east coast. I have already chosen the side of the train on which I will sit. In the evening I look at pictures of small stations and wonder who gets off there. In my imagination it is always sunny, and I always have a window. Perhaps the real trip will be hot and crowded, but nobody can take these evenings away from me.
+@end
+
+# The Man Who Could Not Stop
+> Tell the story of Ibn Battuta.
+> Explain why scholars doubt some parts of his book.
+> Discuss the difference between a lie and a convention.
+
+## From Tangier to everywhere
+In June 1325 a young man of twenty-one left his home in Tangier, on the north coast of Africa. He was travelling to Mecca, as every Muslim hopes to do once in life. He rode alone, he wrote later, and he wept, because leaving his parents hurt him so much. The journey should have taken a year or two. He came home after about twenty-four.
+His name was Ibn Battuta. He crossed the Middle East, sailed down the coast of East Africa, spent years in India as a judge and lived for a while on the Maldive Islands, where he married several times and criticised the clothes. When he finally returned, he went to Spain, and then across the Sahara to Mali, as if he had forgotten how to sit down. Added together, his travels may have covered more than 110,000 kilometres, almost all before anybody had an engine [2].
+How could he do it? Not alone, whatever he says. From Morocco to India there was a world in which people shared a religion, a legal language and the habit of helping travellers. An educated man who knew Islamic law could arrive in a strange city, go to the mosque or the college, and find a bed, a conversation and often a job. The network carried him. We like to imagine the great traveller as a lonely figure against the sky. More often there is a good system behind him.
+
+## But was he there?
+Around 1355 the ruler of Morocco ordered him to tell his story. He dictated it to a young writer, Ibn Juzayy. The result is one of the great travel books of the world. It also has problems.
+Some of the dates are impossible. Some of the descriptions, of Mecca, Medina and Damascus among others, were copied from the book of an earlier traveller, Ibn Jubayr, who had been there more than a century before [2]. Several scholars doubt that he ever visited the city of Bulghar in the far north, and some have doubts about parts of his journey in China.
+Does this make him a liar? Be careful. In his time, a writer who used the words of a respected older author was not hiding a crime. He was making the book better. Readers wanted a complete picture of the world, and if the traveller had forgotten what the walls of a city looked like, the writer could supply good walls. He had been to Damascus. He simply used somebody else's Damascus to describe it.
+@table What kind of doubt is it?
+Problem | Possible reason | What it means for us
+Wrong dates | Memory after twenty years | Normal; check with other sources
+Borrowed descriptions | A habit of the time | He may have been there, but these are not his eyes
+Places that he could not have reached in time | Added to complete the book | Do not use them as evidence
+Personal, strange or embarrassing details | He probably remembered them | Often the most reliable parts
+@end
+@key
+Beautiful general sentences are easy to borrow. Small, awkward details are hard to invent.
+@end
+@case A shop in Lyon
+Nadia read about Ibn Battuta on the train to Lyon, and she put the book down on her knees. Borrowed descriptions. She took out the blue notebook and looked again at the noble river.
+In Lyon she changed trains, and near the station there was a shop with old books. She asked for guidebooks to Portugal from before 1962. The owner had two. The first was useless. In the second, on page 41, she read: "The city rises from the noble river on its seven hills, and the traveller's eye is delighted..."
+She paid eight euros for it and sat down on a bench. It was all there, word for word, even the splendid square. So he had copied it. "That does not prove that you were not there," she said to the notebook. "Ibn Battuta was in Damascus." But she was no longer sure.
+@end
+
+@words
+weep | v. | to cry because you are sad | 哭泣 | weep for his parents; wept, wept
+criticise | v. | to say what is bad about something | 批評 | criticise the clothes
+network | n. | a system of connected people or things | 網絡 | a network of friends
+dictate | v. | to say words for somebody else to write down | 口述 | dictate a letter
+borrow | v. | to take and use something that belongs to another | 借用 | borrow a description
+reliable | adj. | that you can trust | 可靠的 | a reliable source
+awkward | adj. | embarrassing or difficult | 尷尬的 | an awkward detail
+convention | n. | the normal way of doing something in a group | 慣例 | follow a convention
+@end
+@quiz
+? What made it possible for Ibn Battuta to travel so far?
+- He was a rich king.
+- He travelled with an army.
++ A shared religion, law and custom gave him help in many cities.
+- There were good maps of the whole world.
+= 背後有一個共享宗教和法律的網絡，到哪都找得到床和工作。
+? Why was copying Ibn Jubayr perhaps not a "crime" at the time?
++ Using respected older texts was an accepted habit.
+- Nobody could read.
+- Ibn Jubayr had asked him to do it.
+- The two men were brothers.
+= 當時引用前人名著是慣例，目的是讓書更完整。
+? Which detail is most likely to be from real memory?
+- "The city has strong and noble walls."
+- "The people are famous for their wisdom."
+- "The gardens please the eye."
++ "I fell into a canal, and a baker laughed at me."
+= 尷尬的小事很難抄、也沒必要編，反而最可信。
+? What does the guidebook from Lyon prove?
+- The grandfather never went to Lisbon.
++ The description of Lisbon was copied.
+- The guidebook copied the grandfather.
+- The notebook was written by somebody else.
+= 只能證明「文字是抄的」，不能證明「人沒去過」，這就是 Ibn Battuta 的教訓。
+@end
+@write Write two descriptions of a place that you know: one that anybody could copy, and one that only you could write. Then say which is better. Use five or six sentences.
+Taichung is a pleasant city with mild weather and many parks. Anybody could write that. Here is mine: at the corner near my old school, a man sells sweet potatoes and always gives you one more than you paid for, but only if you do not say thank you. If you thank him, he becomes shy and closes the lid. The second one is better, because you can believe that somebody stood there.
+@end
+
+# Five Hundred People and a Shilling
+> Explain how travel became an industry.
+> Describe the first trip of Thomas Cook.
+> Tell the difference between a traveller and a tourist, and question it.
+
+## Two kinds of education
+In the eighteenth century a rich young Englishman could finish his education with a Grand Tour. He went to Paris to learn manners and to Italy to learn about art, with a teacher who was supposed to keep him away from trouble. It took a year or more. He came back with paintings, some with Italian vases and some with an illness that was not mentioned at dinner.
+Ordinary people did not travel for pleasure. They walked to the next market. They moved to find work, or because of war. Many people died without ever having been thirty kilometres from the place where they were born.
+Then came the railway, and with it a serious man who did not drink.
+
+## 5 July 1841
+Thomas Cook was a printer and a religious man in the middle of England. He believed that alcohol was destroying the lives of poor workers, and one day, on the road to a meeting against drink, he had an idea. What if the railway could carry people to the meeting, cheaply and all together? On 5 July 1841 about five hundred passengers paid one shilling each for the journey from Leicester to Loughborough and back. It was only about eighteen kilometres each way. There was a band, and there were speeches, and there was tea [3].
+It was not the first special train in history. But Cook saw what others did not. People were not only paying for the distance. They were paying somebody else to worry. In the following years he took groups to Scotland, to the Great Exhibition in London and then to Switzerland, Italy and Egypt. He arranged tickets and hotels, and coupons that you could use to pay for them. A school teacher or a shop girl, and especially a woman alone, could now go to a foreign country safely. Newspapers laughed at "Cook's hordes". Rich travellers complained that the wrong people were looking at the Alps.
+
+## The word that nobody wants
+Listen to that complaint, because it has never stopped. "I am a traveller, you are a tourist, they are a crowd." Nearly everybody who visits a famous place wishes that the others were not there. In 2025, people made about 1.5 billion trips to foreign countries [4], and it is difficult to believe that all of them were off the beaten track.
+In 1973 the sociologist Dean MacCannell suggested what is going on [5]. Modern people feel that real life is somewhere else, in a fishing village or a small kitchen, and they travel to find it. The places know this. So they build a front that looks like a back: the "secret" bar with a website, the "family" kitchen with forty chairs. He called this staged authenticity. The visitor is not stupid, and the host is not evil. Each of them is trying to give the other what is wanted.
+@table Front and back
+What you see | Where it may belong | A useful question
+A dance show at eight o'clock | Front, and honest about it | Was it good?
+A market where nobody speaks English | Probably back | Am I in the way?
+A "secret local place" on a list | A front that looks like a back | Who wrote the list?
+A laundry, a bus, a school gate | Back | What do I notice?
+@end
+@key
+We often look down on tourists because we do not want to be one. But the freedom to be a tourist was won only recently, and not by everybody.
+@end
+@case The parrot in Barcelona
+In Barcelona the notebook became easy to follow. "Slept at the Pensión Miramar, 4th floor, lift broken. The landlady's brother has a parrot that can swear in two languages." The boarding house was now a shop for telephones. But the woman in the bakery next door was over eighty, and Nadia showed her the page.
+The old woman read it slowly, and then she laughed until she had to sit down. "Paquito!" she said. "He used to insult the priest from the balcony."
+Nadia walked down to the sea in a strange mood. So the parrot was true. Every ridiculous thing in the notebook was true. It was only the splendid things that she could not trust.
+@end
+
+@words
+industry | n. | a kind of business | 產業 | the travel industry
+manners | n. | polite ways of behaving | 禮儀 | learn good manners
+passenger | n. | a person who travels in a train, bus or plane | 乘客 | carry passengers
+coupon | n. | a piece of paper that can be used to pay for something | 券 | a hotel coupon
+horde | n. | a large crowd (often said with dislike) | 一大群（帶貶義） | hordes of tourists
+authenticity | n. | the quality of being real | 真實性 | staged authenticity
+host | n. | a person who receives visitors | 主人 | host and guest
+swear | v. | to use rude words | 罵髒話 | swear in two languages; swore, sworn
+@end
+@quiz
+? What was Cook's first reason for organising a train?
+- He wanted to become rich quickly.
++ He wanted to bring people to a meeting against alcohol.
+- He wanted to visit Egypt.
+- He worked for the railway company.
+= 他是禁酒運動者，一開始是為了把人載去參加聚會。
+? What did Cook understand that others did not?
+- Trains were faster than horses.
+- People liked music.
++ People would pay to have the problems of travel taken away.
+- Switzerland was beautiful.
+= 他賣的不只是車票，而是「有人幫你操心」。
+? What is "staged authenticity"?
++ A performance of real life, prepared for visitors
+- A theatre in a small village
+- A mistake in a guidebook
+- A law that protects old houses
+= 明明是給遊客看的「前台」，卻布置得像真實生活的「後台」。
+? What has Nadia noticed about the notebook by now?
+- Nothing in it is true.
+- Her grandfather hated Barcelona.
+- The parrot was invented.
++ The small, silly details can be checked, but the grand ones cannot be trusted.
+= 會罵人的鸚鵡是真的，反而「壯麗的廣場」是抄來的。
+@end
+@write Are you a traveller or a tourist? Use an example and be honest. Write five sentences.
+I would like to say that I am a traveller, but I have a photograph of myself in front of a famous tower. I stood in a line for forty minutes to take it. On the same day I got on the wrong bus and ended up near a school, and I bought soup from a woman who did not want to be interesting. I was a tourist in the morning and lost in the afternoon. I remember the afternoon better, but I was happy with both.
+@end
+
+# Every Map Tells Lies
+> Explain why a flat map of the world must be wrong.
+> Describe what the Mercator map is good for.
+> Ask useful questions about any map.
+
+## An orange on the table
+Peel an orange and try to press the skin flat on a table. It tears. You can stop it from tearing only by stretching some parts more than others. This is the whole problem of maps, and no computer has solved it, because it cannot be solved. The surface of a ball cannot become flat without damage. A map maker can choose only what to damage.
+In 1569 Gerardus Mercator made a choice that changed history. He was thinking of sailors. A sailor wants to draw a straight line from one port to another, read the angle from the compass and follow it. On Mercator's map this works. To make it possible, he had to stretch the world more and more towards the north and the south. On his map, directions are right and sizes are wrong.
+How wrong? Greenland looks as large as Africa. In reality Africa is about fourteen times larger. Europe looks big and important, while Indonesia looks like some crumbs near the edge, although from west to east it is as wide as the United States.
+@fig mercator | The same two places. On the left, as they look on a Mercator map; on the right, their real sizes.
+Was it a plot to make Europe look great? Mercator wanted to help ships. But a map made for the sea was later hung on the walls of classrooms, where nobody was sailing, and generations of children learned the wrong sizes. A tool is not good or bad alone. It is good for something.
+
+## The beautiful lie under London
+In 1931 Harry Beck, who had worked as an engineering draughtsman, made a new plan of the London Underground. The old map showed the true position of the lines, and the centre was so crowded that nobody could read it. Beck noticed something simple. When you are under the ground, you do not care where you are. You care which line you are on, where you change and how many stops are left. So he used only straight lines and fixed angles, and he made the crowded centre larger and the long lines outside shorter. It looks like the plan of an electric machine.
+The company was afraid that it was too strange, but people loved it at once. The map is false in nearly every distance. It is also one of the clearest pieces of information ever designed. Most of the world's underground maps are its grandchildren. But visitors still pay the price. They travel by train between two stations that are three minutes apart on foot.
+@table What does the map keep, and what does it give up?
+Map | Keeps | Gives up
+Mercator | Directions | Sizes
+Equal-area maps | Sizes | Shapes
+London Underground | Order and connections | Distances
+The map on your phone | Your position and the way | The view of the whole
+@end
+
+## Questions for any map
+Who made it, and for whom? What has been left out? What is in the middle? A map from Japan puts the Pacific in the centre, and suddenly Europe is a small thing at the edge. Where is north, and why is it at the top? There is no "up" in space.
+A map without any lies would have to be as large as the world and as detailed, and then you would not need it. You could simply look out of the window.
+@key
+All maps lie in order to be useful. Ask what this one is useful for, and to whom.
+@end
+@case The map in the notebook
+Between the pages for Madrid and Lisbon, Nadia's grandfather had drawn a small map of his route. It was a good map. He had been a carpenter, and he had a carpenter's hand. In Paris there was a cross at the Rue Lepic, with "egg!" beside it. In Barcelona there was the parrot. In Madrid he had marked a hospital, twice.
+In Lisbon there was only the name of the city, the river and a square. It was the square from the guidebook. There was no hotel, no restaurant and no arrow.
+"He drew what he had walked," Nadia wrote on a postcard to her mother. "In Lisbon he drew what he had read." She did not send it. She was in Madrid by now, and the night train to Lisbon that he had taken did not exist any more. She bought a bus ticket.
+@end
+
+@words
+stretch | v. | to pull something so that it becomes longer or wider | 拉長、拉伸 | stretch the map
+compass | n. | an instrument that shows where north is | 指南針 | read a compass
+crumb | n. | a very small piece of bread or cake | 碎屑 | crumbs on the table
+plot | n. | a secret plan to do something bad | 陰謀 | a plot against the king
+crowded | adj. | full of people or things | 擁擠的 | a crowded map
+connection | n. | a place or way in which things are joined | 連接、轉乘 | miss a connection
+distort | v. | to change the shape of something so that it is wrong | 扭曲、變形 | distort the size
+route | n. | the way from one place to another | 路線 | plan a route
+@end
+@quiz
+? Why must every flat map of the world contain errors?
+- Map makers are not careful.
++ The surface of a ball cannot be made flat without stretching or tearing.
+- The Earth changes its size.
+- Computers are too slow.
+= 像橘子皮壓平一定會裂，球面攤平就一定要犧牲某些東西。
+? What was Mercator's map designed to do well?
+- To compare the sizes of countries
+- To decorate classrooms
+- To show the Pacific in the centre
++ To help sailors follow a direction
+= 直線等於固定方位角，方便航海；代價是面積嚴重變形。
+? Why was Beck's false map so useful?
++ Underground, the order of stations matters more than real distances.
+- It showed every street.
+- It was printed on better paper.
+- It was drawn to scale.
+= 在地下搭車只在意哪條線、哪裡轉車、還有幾站。
+? What is missing from the map of Lisbon in the notebook?
+- The name of the city
+- The river
++ Anything that he had done himself
+- The square
+= 其他城市都有他親身經歷的標記，里斯本只有書上寫得到的東西。
+@end
+@write Draw or imagine a map of your neighbourhood for a new friend. What do you leave out, and why? Write five sentences.
+My map shows my house, the noodle shop, the bus stop and the dog that you should not touch. I left out the bank, because I have never been inside it. The road to the park looks short, although it takes fifteen minutes, because I always enjoy that walk. A postman would draw a completely different map of the same streets. Mine is not a map of the area, but a map of my week.
+@end
+
+# Time Moves
+> Explain why we have time zones.
+> Describe what jet lag is and why flying east is harder.
+> Use a clock as evidence.
+
+## When every town had its own noon
+Noon used to be simple. It was the moment when the sun stood highest over your own street. In a town farther west, it came a little later. In Britain, the clocks in Bristol ran about ten minutes behind the clocks in London, and nobody minded, because nobody could travel fast enough to notice.
+Then came the trains. A timetable with a different time for every town is a nightmare, and two trains on one track with different ideas about the time are worse than that. The railway companies began to use London time everywhere, and the towns slowly followed. Some of them put two minute hands on the town clock, one for God's time and one for the railway's.
+In October 1884, delegates from twenty-five countries met in Washington and agreed to measure the world from a line through Greenwich, in London. In theory, the globe was cut into slices of fifteen degrees, one hour each. In practice, governments decide. China has one official time for the whole country, so in the far west the sun may rise at ten in the morning in winter. Nepal is five hours and forty-five minutes ahead of Greenwich. And Spain lies almost directly south of Britain, but its clocks show the time of Berlin.
+
+## The clock that you cannot change
+You can turn the hands of a watch in one second. But there is another clock inside your brain, and it does not listen. It tells your body when to be sleepy, when to be hungry and when to be warm. It runs at a little more than twenty-four hours, and light resets it every day. When you cross many time zones in one night, the inner clock is still at home. This is jet lag, and it is not the same as being tired from the flight.
+Most people find it easier to fly west than to fly east. Flying west makes your day longer. You stay up late, and your inner clock, which is a little slow by nature, does not mind that very much. Flying east makes the day shorter. You are asked to fall asleep when your body thinks that it is the middle of the afternoon. As a rough rule, the clock needs about one day for each time zone, often less when you go west and more when you go east. Light at the right hour is the strongest help. Light at the wrong hour can push the clock the wrong way [6].
+@table Two directions
+What changes | Flying west | Flying east
+Your day becomes | Longer | Shorter
+At night you | Become sleepy too early | Cannot fall asleep
+In the morning you | Wake up too early | Cannot wake up
+For most people it is | Easier | Harder
+@end
+@key
+We made clock time so that trains would not crash. The body still keeps the older kind.
+@end
+@case The clock in the station
+It was on the bus, at about four in the morning, that Nadia understood. The driver said something to the passengers in Portuguese, and several people reached for their wrists. They moved their watches. She looked at her telephone. A moment earlier it had been ten past four. Now it was ten past three.
+She turned on her light and opened the notebook with cold hands. "Left Madrid at ten in the evening," her grandfather had written. "Nine hours exactly. When I stepped down in Lisbon, the great clock in the station showed seven."
+Ten in the evening and nine hours: that makes seven in the morning, in Madrid. But in March 1962, as today, the clocks in Portugal were one hour behind the clocks in Spain. The great clock in the station should have shown six.
+A tired traveller can make a mistake about many things. He can forget the name of a hotel or the colour of a door. But he had written that he looked at the clock. He had not looked at it. He had sat at a table somewhere with a timetable, and he had added nine to ten.
+@end
+
+@words
+noon | n. | twelve o'clock in the day | 正午 | at noon
+timetable | n. | a list of the times when trains or buses leave | 時刻表 | read a timetable
+delegate | n. | a person who is sent to speak for a group | 代表 | delegates from many countries
+official | adj. | decided or approved by a government | 官方的 | the official time
+reset | v. | to put a clock or machine back to the right position | 重設 | reset the clock; reset, reset
+jet lag | n. | the bad effects of flying across time zones | 時差 | suffer from jet lag
+rough | adj. | not exact | 大略的 | a rough rule
+wrist | n. | the part of the arm next to the hand | 手腕 | a watch on her wrist
+@end
+@quiz
+? Why did local times become a problem in the nineteenth century?
+- The sun became less regular.
+- Clocks were too expensive.
++ Trains connected towns that used different times.
+- People slept longer.
+= 火車跨城市行駛，各地時間不同就沒辦法排時刻表，還會撞車。
+? Why is flying east usually harder?
++ You have to sleep earlier than your body wants to.
+- The flights are always longer.
+- There is less light in the east.
+- The inner clock stops.
+= 往東等於一天變短，要在身體覺得還是下午時入睡。
+? What is wrong with the grandfather's arrival in Lisbon?
+- The train could not take nine hours.
+- There was no station in Lisbon.
+- He left on the wrong day.
++ The local clock would have shown an hour earlier.
+= 葡萄牙比西班牙慢一小時，馬德里的 7 點在里斯本是 6 點。
+? Why is this clue stronger than the copied description?
+- Clocks are more beautiful than rivers.
++ He says that he saw something which nobody there could have seen.
+- The guidebook also mentions the clock.
+- His handwriting changes on that page.
+= 抄文字的人仍可能去過；但「看到大鐘指七點」在當地不可能發生。
+@end
+@write You are flying east across seven time zones. Write advice to yourself for the first two days, in five sentences.
+Do not trust your stomach, because it is still living at home. Go outside in the morning light when it is already late morning here, and walk even if you feel like a ghost. Do not sleep for three hours in the afternoon, however kind the sofa looks. Do not plan an important meeting for the first day. Remember that this will pass, at about one hour a day.
+@end
+
+# On Getting Lost
+> Describe what the brain does when we find our way.
+> Discuss what we lose when a machine navigates for us.
+> Judge how strong a study is.
+
+## The Knowledge
+To drive a black taxi in London, you must first pass a test that is simply called the Knowledge. Candidates learn thousands of streets and places by heart, and they need years. You can see them on small motorbikes in the rain, with a map fixed in front of them, talking to themselves.
+In 2000 a team led by Eleanor Maguire looked at the brains of London taxi drivers and compared them with those of other people. In the drivers, the back part of the hippocampus was larger. The hippocampus is a small structure deep in the brain that is important for memory and for finding our way. The longer somebody had driven a taxi, the larger this part was. The front part, however, was smaller [7]. There seemed to be a price.
+Perhaps people with a large hippocampus simply like to become taxi drivers? A good question. Later the same group followed learners over several years, and they found changes in those who passed the test and not in those who failed. The adult brain, it seems, can still move its furniture.
+
+## The voice that says "turn left"
+What happens when we stop doing this work? In 2020 two researchers in Montreal tested fifty regular drivers in a virtual world, where they had to find their way without help. Those who had used GPS more in their lives had weaker spatial memory. Thirteen people came back three years later. Those who had used GPS most in the meantime had lost more [8].
+Now read that again like a detective. Fifty people is not many, and thirteen is very few. The researchers did not decide by chance who would use GPS. They did ask whether people with a bad sense of direction were simply more likely to use it, and they did not find that. Still, this is a clue and not a verdict. It fits an old idea: what you do not practise, you slowly lose.
+Nobody has to throw the telephone into a river. A person who is alone at midnight in a strange city should use every satellite in the sky. But there is a difference between being guided and knowing where you are. The voice tells you to turn left in two hundred metres. It does not tell you that you have just passed the river, that the hill is to the north, or that the smell of bread comes from the street that you will want tomorrow.
+
+## How to be lost
+There is an art to it, and it has rules. Choose the time and the place: daylight, a city that is reasonably safe, no train to catch. Look back often, because a street looks different on the way home. Collect landmarks, which should be things that cannot move. "The red car" is a famous mistake. Decide that you will ask one person for help, and then ask two.
+Most people know this strange change of feeling. For ten minutes, being lost is unpleasant. Then, if nothing bad happens, the street becomes very clear, as if somebody had cleaned the glass. You have no plan to look at, so you look at the street.
+@table Being guided and finding your way
+Point | Being guided | Finding your way
+You pay attention to | The next instruction | Landmarks and directions
+If the battery dies | You are lost | You are where you were
+Good for | Speed, safety, driving at night | Learning a place
+Afterwards you remember | That you arrived | How it all fits together
+@end
+@key
+Arriving and knowing where you are are two different skills. A machine can give you the first.
+@end
+@case Four hundred steps
+Lisbon at half past six in the morning was blue and cold. Nadia turned off her telephone. She had no address to look for. In the notebook there was only the square, and so she went down to the river, because water is always at the bottom.
+The square was indeed splendid, and it was indeed open on one side to the water. She was, she had to admit, delighted. But then she did what her grandfather would have done if he had been there. She got lost. She climbed about four hundred steps, was shouted at by a woman with a broom, and drank a coffee that cost less than a stamp. She wrote it all down: the price, the broom, the blister on her left foot.
+At a corner near the top she stopped to breathe, and she thought, "You would have loved this. There would have been six pages." And for the first time she asked the right question. It was not whether he had been here. It was why he had not come.
+@end
+
+@words
+candidate | n. | a person who takes a test or wants a job | 考生、候選人 | a candidate for the test
+by heart | phr. | so that you can remember it exactly | 背下來 | learn by heart
+spatial | adj. | connected with space and position | 空間的 | spatial memory
+virtual | adj. | made by a computer to seem real | 虛擬的 | a virtual city
+verdict | n. | a final decision, especially by a court | 判決、定論 | reach a verdict
+landmark | n. | something easy to recognise that helps you find your way | 地標 | look for landmarks
+satellite | n. | a machine that travels round the Earth in space | 衛星 | a signal from a satellite
+admit | v. | to agree that something is true, often unwillingly | 承認 | she had to admit
+@end
+@quiz
+? What did the first study of taxi drivers find?
+- Their brains were larger in every part.
++ One part of the hippocampus was larger and another was smaller.
+- They could not remember faces.
+- They were born with a better memory.
+= 後側比較大、前側反而比較小，似乎有代價。
+? Why were later studies of learners important?
+- They used younger drivers.
+- They were done in Paris.
+- They proved that GPS is dangerous.
++ They helped to show that the learning itself was connected with the change.
+= 長期追蹤同一批人，才能排除「海馬迴大的人本來就愛開計程車」。
+? Why should we be careful with the GPS study?
++ The groups were small, and nobody was given GPS by chance.
+- It was done by drivers.
+- It found no difference at all.
+- It took place in the real world.
+= 只有 50 人、追蹤 13 人，又不是隨機分配，只能當線索。
+? What has changed in Nadia's thinking?
+- She believes again that he was there.
+- She is angry with her mother.
++ She now asks for the reason and not only for the fact.
+- She wants to go home at once.
+= 從「他有沒有來」變成「他為什麼沒來」。
+@end
+@write Describe a time when you were lost. What did you notice that you would normally miss? Write five or six sentences.
+Last winter I got off the bus one stop too early, and my phone was dead. At first I was angry and walked fast in the wrong direction. Then I slowed down, because it did not help. I saw a shop that repairs only umbrellas, and an old man who was teaching a child to whistle. It took me half an hour to find the main road. I have looked for the umbrella shop since then, with a map, and I cannot find it.
+@end
+
+# The Camera and the Memory
+> Explain how taking photographs can change memory.
+> Describe the peak-end rule.
+> Suggest how to remember a trip better.
+
+## Point, shoot, forget
+A museum in Connecticut. Students are walking from object to object. In front of some objects they are told to look. In front of others they are told to look and to take a photograph. The next day they are tested. Which objects do they remember better?
+Many people expect the photographs to help. In the study by Linda Henkel, they did not. The students remembered fewer of the objects that they had photographed, and fewer details about them. It was as if the mind had said, "The camera has it. I am free." But there was a second experiment, and it is the more useful one. When the students zoomed in on one part of the object, a hand or a handle, the effect disappeared. They even remembered the parts that were outside the picture [9].
+So the camera is not the enemy. The question is what it does to your attention. A quick shot of the whole thing sends the thing away. A close picture makes you decide what matters, and to decide you have to look.
+
+## The end of the story
+Memory does not store a holiday the way a camera stores a film. It keeps some scenes and throws away the rest. Which scenes?
+Daniel Kahneman and a doctor named Donald Redelmeier studied something less pleasant than a holiday. They asked patients to report their pain, minute by minute, during a medical procedure. Afterwards they asked how bad it had been in total. You would expect longer procedures to be remembered as worse. That was not what they found. What people remembered depended mostly on two things: the worst moment and the last few minutes. The length made surprisingly little difference [10].
+This is called the peak-end rule. We should be careful when we carry a result from a hospital to a beach, but many travellers will recognise it. Ten good days and a terrible last night at the airport become "that terrible trip". Seven days are not remembered as half of fourteen. If you can choose, do not save money on the last evening.
+@table Planning for the person who will remember
+Problem | What you can do
+We photograph everything and keep little | Take fewer pictures, and take them close
+Days that are all the same melt together | Do one different thing each day
+The end counts more than it should | Plan a calm and good last day
+Details go first | Write three lines every night: a price, a smell, a sentence
+@end
+
+## A notebook is not a camera
+What is the difference between a photograph and a page in a diary? A photograph can be taken without thinking. A page cannot be written without choosing. "The landlady's brother has a parrot that can swear in two languages." There is no picture of that parrot. There does not need to be.
+And a page can do one more thing that a photograph does badly. It can describe what did not happen.
+@key
+You remember what you paid attention to. A picture or a page helps only if it makes you look.
+@end
+@case The last page
+That evening Nadia called her mother and told her everything: the guidebook, the map, the clock. It was quiet for so long that she thought the line was dead.
+"What are the dates?" asked her mother. "In the notebook. For Lisbon." Nadia looked. "The ninth to the sixteenth of March." "I was born on the twelfth of March," said her mother. "In 1962. Six weeks too early. They always said that he came home in time. I never asked from where."
+Nadia turned to the last page. It had always seemed to be the least interesting one. There was only a list of money. She read it now line by line. Hospital in Madrid. Telegram. Then, on the tenth of March: "Aeroplane, Madrid to home, one seat. All the money that is left." Next to it, very small, he had drawn a parrot.
+@end
+
+@words
+procedure | n. | a medical operation or treatment | （醫療）處置、程序 | a painful procedure
+zoom in | phr. v. | to make a picture show a smaller area more closely | 拉近鏡頭 | zoom in on a detail
+peak | n. | the highest or strongest point | 高峰 | the peak of the pain
+store | v. | to keep something for later | 儲存 | store information
+melt | v. | to become soft and run together | 融化、混在一起 | melt together
+landlady | n. | a woman who rents rooms to people | 女房東 | talk to the landlady
+telegram | n. | a short message sent by electric signal in the past | 電報 | receive a telegram
+recognise | v. | to see that something is familiar or true | 認出、有同感 | recognise a feeling
+@end
+@quiz
+? What happened when students zoomed in on a detail?
+- They forgot the whole museum.
+- They remembered only the detail.
++ The bad effect of taking pictures disappeared.
+- They needed more time to walk.
+= 拉近拍要先決定看哪裡，注意力回來了，記憶就沒有變差。
+? According to the peak-end rule, what matters most in memory?
++ The strongest moment and the final part
+- The total length
+- The first five minutes
+- The number of photographs
+= 最強烈的時刻和結尾影響最大，長短反而影響不大。
+? Why does the author say we should be careful with this rule?
+- It was invented by a travel company.
+- The patients did not tell the truth.
+- Nobody has pain on holiday.
++ The study was about medical pain and not about holidays.
+= 把醫院的結果套用到旅遊要小心，情境不同。
+? What does the list of money show?
+- He was a careless man.
++ He flew home from Madrid because of the birth.
+- He bought a parrot.
+- He went to Lisbon by plane.
+= 4 月 10 日花光所有錢從馬德里飛回家，女兒 12 日早產出生。
+@end
+@write Write tonight's three lines: a price, a smell and a sentence that you heard today. Then explain in two sentences why you chose them.
+Sixty dollars for a bowl of rice that used to cost fifty. The smell of rain on hot stone, just before the rain. "It is not raining, it is only the sky practising," said a small girl to her brother. I chose them because no photograph would show any of the three. In a year they will bring back this day, although nothing important happened.
+@end
+
+# Coming Home
+> Discuss the problem of too many visitors.
+> Say what a good guest does.
+> Understand why the grandfather wrote the Lisbon pages.
+
+## A city that is loved too much
+Venice has fewer than 50,000 people in its old centre, and every year many millions of visitors come to look at them. Bakeries become souvenir shops, because a mask earns more than bread. Flats become holiday flats. A child in Venice may have to leave the city to buy socks.
+In 2024 the city tried something new. On certain busy days, people who came only for the day had to pay five euros. In 2025 the number of such days was higher, and those who booked late paid ten. More than 700,000 people paid that year, and the city collected over five million euros. Did it make the city emptier? Critics say that it did not, and on the busiest day almost 25,000 visitors paid the fee [11]. It is hard to frighten somebody with the price of a coffee when they have flown across an ocean.
+Venice is only the most famous case. The difficulty is general. What visitors want is a place where real life goes on. When enough of them come, real life moves out. Economists would call the beauty of a town a common good. Nobody owns it, everybody uses it, and each of us adds only a little to the damage.
+
+## A good guest
+You may feel guilty and decide to stay at home, but many places live from visitors, and an empty hotel does not make a cook happy. A better idea is to think of yourself as a guest. A guest does not ask, "What can I take?" A guest looks around and asks, "How do things work here?"
+@table From customer to guest
+A customer asks | A guest asks
+What is the number one sight? | What is it like here on a Tuesday in November?
+Why is it closed? | When do people here rest?
+Do they speak English? | How do I say good morning and thank you?
+Where can I take the best picture? | Would I like to be photographed at work?
+@end
+It costs almost nothing. Stay longer in fewer places. Go when others do not. Spend your money where the owner lives upstairs. Learn ten words. And when you are home, remember that you live in somebody's faraway place.
+
+## What we bring back
+The oldest travel stories are not about leaving. The Odyssey is ten years of trying to get home. Something odd happens at the end of a journey: the kitchen is the same, and you are looking at it as if it were foreign. For some days you notice your own doors, your own breakfast and the sound of your own traffic. This may be the best thing that travel gives us, and nobody sells it.
+@key
+Travel changes two places: the one that you visit and the one that you return to.
+@end
+@case Why he wrote it
+Nadia's mother found the last piece in a drawer. It was a letter from 1962, from her own mother, written in the hospital. "You must not be sad about Lisbon. You have talked about it for five years, and I have ruined it by a week. Tell me about it anyway. Tell me everything, and I will close my eyes."
+So he had told her. He sat next to the bed with a guidebook that he had bought for the trip, and he gave her the noble river, the seven hills and the splendid square, open on one side to the water. Because he was a carpenter and liked to finish things, he wrote it all down afterwards and drew a small map.
+It was not a lie to make himself look bigger. It was a present. But he had been an honest man, and Nadia thought that it had bothered him a little. He had left the clock at seven, where anybody could find it. And he had never told the Lisbon part at birthdays. Now she understood why.
+She stayed for a week. On the last evening, which she had planned with some care, she took the blue notebook to the river. After the splendid square there were eleven empty pages. She wrote the date, the price of the coffee, and something about a woman with a broom. Then she drew a small arrow on his map, and beside it she wrote "blister!". It was in a carpenter's city, in a carpenter's notebook, and it was the first true thing that anyone in the family had ever written about Lisbon.
+@end
+
+@words
+souvenir | n. | a thing that you buy to remember a place | 紀念品 | a souvenir shop
+fee | n. | money that you pay to do something | 費用 | pay an entrance fee
+critic | n. | a person who says what is wrong with something | 批評者 | critics of the plan
+common good | n. | something useful that belongs to everybody | 公共財、共同利益 | protect a common good
+guilty | adj. | feeling bad because you have done something wrong | 內疚的 | feel guilty
+guest | n. | a person who is invited or who stays in another's place | 客人 | a good guest
+ruin | v. | to destroy or spoil something | 毀掉 | ruin a holiday
+foreign | adj. | from or in another country; strange to you | 外國的、陌生的 | feel foreign
+@end
+@quiz
+? Why do bakeries in Venice become souvenir shops?
+- Nobody there likes bread.
++ Visitors bring in more money than the people who live there.
+- The law requires it.
+- Flour is too expensive to transport.
+= 遊客帶來的收入比居民買麵包高，真實生活就被擠出去。
+? What did the entrance fee do?
+- It ended the crowds completely.
+- It was paid by nobody.
+- It closed the old centre.
++ It brought in money, but critics say that the crowds stayed.
+= 2025 年收了五百多萬歐元，但批評者認為人潮沒有明顯變少。
+? What is the difference between a customer and a guest in this chapter?
++ A guest tries to understand how the place lives.
+- A guest does not pay for anything.
+- A customer stays longer.
+- A guest never takes photographs.
+= 客人會先問「這裡的人怎麼生活」，不是只問「我能拿到什麼」。
+? Why did the grandfather write the Lisbon pages?
+- To impress his friends at birthdays
+- To sell them to a publisher
++ To give his wife the journey that she thought she had ruined
+- To hide the cost of the aeroplane
+= 妻子早產住院，他唸旅遊書給她聽，把那段旅程當禮物寫下來。
+@end
+@write Write the first half page of your own notebook about the place where you live, as if you had just arrived. Use at least one price, one mistake and one person. Write six or seven sentences.
+Arrived at noon, hot. The bus costs fifteen dollars, and you must pay when you get off, or perhaps when you get on. I did both. A woman at the fruit shop corrected my pronunciation of "guava" three times and then gave me one for nothing. In the evening everybody walks around the school in the same direction, like the hands of a clock. I walked the other way by mistake and said good evening to forty people. I think I could live here.
+@end
+
+@refs
+[1] Nawijn, J., Marchand, M. A., Veenhoven, R., & Vingerhoets, A. J. (2010). Vacationers happier, but most not happier after a holiday. Applied Research in Quality of Life, 5(1), 35–47. | https://pubmed.ncbi.nlm.nih.gov/20234864/
+[2] University of California, Berkeley, ORIAS. The travels of Ibn Battuta: Writing the Rihla, 1355. | https://orias.berkeley.edu/resources-teachers/travels-ibn-battuta/journey/writing-rihla-1355
+[3] Leicestershire County Council. Green Plaque unveiled to honour Thomas Cook. | https://www.leicestershire.gov.uk/news/green-plaque-unveiled-to-honour-thomas-cook
+[4] UN Tourism. (2026). International tourist arrivals up 4% in 2025 reflecting strong travel demand around the world. | https://www.untourism.int/news/international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world
+[5] MacCannell, D. (1973). Staged authenticity: Arrangements of social space in tourist settings. American Journal of Sociology, 79(3), 589–603. | https://doi.org/10.1086/225585
+[6] Sack, R. L. (2010). Jet lag. New England Journal of Medicine, 362(5), 440–447. | https://pubmed.ncbi.nlm.nih.gov/20130253/
+[7] Maguire, E. A., Gadian, D. G., Johnsrude, I. S., Good, C. D., Ashburner, J., Frackowiak, R. S. J., & Frith, C. D. (2000). Navigation-related structural change in the hippocampi of taxi drivers. Proceedings of the National Academy of Sciences, 97(8), 4398–4403. | https://pubmed.ncbi.nlm.nih.gov/10716738/
+[8] Dahmani, L., & Bohbot, V. D. (2020). Habitual use of GPS negatively impacts spatial memory during self-guided navigation. Scientific Reports, 10, 6310. | https://pubmed.ncbi.nlm.nih.gov/32286340/
+[9] Henkel, L. A. (2014). Point-and-shoot memories: The influence of taking photos on memory for a museum tour. Psychological Science, 25(2), 396–402. | https://pubmed.ncbi.nlm.nih.gov/24311477/
+[10] Redelmeier, D. A., & Kahneman, D. (1996). Patients' memories of painful medical treatments: Real-time and retrospective evaluations of two minimally invasive procedures. Pain, 66(1), 3–8. | https://pubmed.ncbi.nlm.nih.gov/8857625/
+[11] Euronews. (2025, September 8). Venice's daytripper fee raised 5 million in 2025, but did it curb overtourism? | https://euronews.com/2025/09/08/venices-daytripper-fee-raised-5-million-in-2025-but-did-it-curb-overtourism
+@end
