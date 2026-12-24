@@ -1,9 +1,9 @@
 // Checks the exam line: structure of every subject, and the arithmetic behind the calculated answers.
 import assert from 'node:assert/strict';
-import {readdir} from 'node:fs/promises';
+import {readdir,readFile} from 'node:fs/promises';
 import {SUBJECTS} from '../js/exam-line-data.js';
 import {WRITTEN} from '../js/exam-written-data.js';
-import {BOX_DAYS,PASS,scoreOf,answered,isDue,today,plusDays} from '../js/exam-line.js';
+import {BOX_DAYS,PASS,scoreOf,answered,isDue,today,plusDays,questionItems,writtenItems,stateOf,writtenState,firstTry,accuracy} from '../js/exam-line.js';
 import {VOLUMES} from '../js/university-press.js';
 const slugs=new Set(VOLUMES.map(v=>v.slug)),files=new Set(await readdir(new URL('../books/press/',import.meta.url)));
 assert.equal(new Set(SUBJECTS.map(s=>s.id)).size,8);
@@ -16,7 +16,7 @@ for(const s of SUBJECTS){
  for(const [q,right,wrong,why] of s.questions){assert(q&&right&&why,s.id+' '+q);assert.equal(wrong.length,3,q);assert.equal(new Set([right,...wrong]).size,4,'repeated option: '+q);}
  assert.equal(new Set(s.questions.map(q=>q[0])).size,s.questions.length);total+=s.questions.length;
 }
-const answer=(id,n)=>SUBJECTS.find(s=>s.id===id).questions[n][1],is=(id,n,v)=>assert.equal(answer(id,n),String(v),id+' '+n);
+const answer=(id,n)=>SUBJECTS.find(s=>s.id===id).questions.find(q=>q[4]===n)[1],is=(id,n,v)=>assert.equal(answer(id,n),String(v),id+' '+n);
 // Computer science
 is('cs',0,'−'+(256-0b11110110));is('cs',1,0x3B);is('cs',5,Math.round((.9*5+.1*105)*10)/10+' ns');is('cs',6,5+20-1);is('cs',13,30/50*100+'%');
 // Data structures
@@ -37,7 +37,7 @@ is('os',8,Math.round(.9*110+.1*210)+' ns');
 {const lcs=(a,b)=>!a||!b?0:a[0]===b[0]?1+lcs(a.slice(1),b.slice(1)):Math.max(lcs(a.slice(1),b),lcs(a,b.slice(1)));is('algo',7,lcs('ABCBD','ACBD'));}
 {const up={},find=x=>up[x]?find(up[x]):x;let sum=0;for(const [a,b,w] of [['A','B',1],['B','C',2],['A','C',3],['C','D',4],['B','D',5]]){const x=find(a),y=find(b);if(x!==y){up[x]=y;sum+=w;}}is('algo',9,sum);}
 // Second set (weighted towards the topics that come up most often)
-const show=a=>'['+a.join(', ')+']',index=(id,start)=>{const i=SUBJECTS.find(s=>s.id===id).questions.findIndex(q=>q[0].startsWith(start));assert(i>=0,id+' '+start);return i;},at=(id,start,v)=>is(id,index(id,start),v);
+const show=a=>'['+a.join(', ')+']',index=(id,start)=>{const q=SUBJECTS.find(s=>s.id===id).questions.find(q=>q[0].startsWith(start));assert(q,id+' '+start);return q[4];},at=(id,start,v)=>is(id,index(id,start),v);
 {const f=n=>n<2?n:f(n-1)+2*f(n-2);at('cs','f(0)',f(5));}
 at('cs','十進位 26.375',(26.375).toString(2));at('cs','4 顆 2 TB',(4-1)*2+' TB');assert.equal(0xF7&0x0F,7);
 {const h=n=>n?n.h:0,mk=(k,l,r)=>({k,l,r,h:1+Math.max(h(l),h(r))}),right=n=>mk(n.l.k,n.l.l,mk(n.k,n.l.r,n.r)),left=n=>mk(n.r.k,mk(n.k,n.l,n.r.l),n.r.r);
@@ -53,7 +53,7 @@ at('ds','陣列 A[10][8]',1000+(3*8+5)*4);at('ds','環狀佇列',(6+5)%8);
 at('mis','網站本月',50/2000*100+'%');at('mis','廣告花了',6000/15+' 元');at('mis','月初有',40/1000*100+'%');
 at('stat','公正骰子',21/6);{const x=[2,4,6],m=4;at('stat','樣本資料 2',x.reduce((s,v)=>s+(v-m)**2,0)/(x.length-1));}at('stat','H₀','t＝'+(54-50)/(8/Math.sqrt(16))+'，自由度 '+(16-1));
 at('net','/22',2**10-2);{const m=(~0<<12)>>>0;at('net','/20',[24,16,8,0].map(b=>m>>>b&255).join('.'));}
-{const n=ip=>ip.split('.').reduce((s,x)=>s*256+ +x,0),net=ip=>Math.floor(n(ip)/2**11),q=SUBJECTS.find(s=>s.id==='net').questions[index('net','主機 172.16.9.10')];assert.equal(net(q[1]),net('172.16.9.10'));for(const w of q[2])assert.notEqual(net(w),net('172.16.9.10'));}
+{const n=ip=>ip.split('.').reduce((s,x)=>s*256+ +x,0),net=ip=>Math.floor(n(ip)/2**11),q=SUBJECTS.find(s=>s.id==='net').questions.find(q=>q[0].startsWith('主機 172.16.9.10'));assert.equal(net(q[1]),net('172.16.9.10'));for(const w of q[2])assert.notEqual(net(w),net('172.16.9.10'));}
 at('net','TCP 慢啟動',2**4+' MSS');
 at('os','程式連續',2**3);
 {const need={A:6,B:2,C:5},have={A:3,B:2,C:2},orders=['ABC','ACB','BAC','BCA','CAB','CBA'].filter(o=>{let free=10-7;for(const p of o){if(need[p]>free)return false;free+=have[p];}return true;});assert.equal(orders.length,1);at('os','某資源',[...orders[0]].join(' → '));}
@@ -66,8 +66,22 @@ at('algo','在 1,000',Math.floor(Math.log2(1000))+1);at('algo','河內塔',2**5-
 {const d={S:0,A:Infinity,B:Infinity,C:Infinity};for(let i=0;i<3;i++)for(const [a,b,w] of [['S','A',4],['S','B',1],['B','A',2],['A','C',1],['B','C',6]])d[b]=Math.min(d[b],d[a]+w);at('algo','有向邊',d.C);}
 {const w=n=>n<2?1:w(n-1)+w(n-2);at('algo','每次可走',w(6));}at('algo','只靠',Math.log2(32));
 {const up={},find=x=>up[x]?find(up[x]):x;for(const [a,b] of ['AB','BC','DE'])if(find(a)!==find(b))up[find(a)]=find(b);at('algo','無向圖有 A',new Set([...'ABCDEF'].map(find)).size);}
-// Existing records are keyed by position, so the first 101 questions must stay where they were.
-assert.deepEqual([['cs',13,'模型抓出'],['ds',11,'只用佇列'],['mis',11,'依波特五力'],['stat',12,'想知道「性別」'],['net',11,'8 Mbps'],['os',11,'RR 排程'],['db',12,'當機後讀日誌'],['algo',12,'下列函數']].filter(([id,n,start])=>index(id,start)!==n),[]);
+// Records are kept under each question's own number. The register says which question every number belongs to, for good.
+// A new question: add it to scripts/exam-ids.json. Only the wording was corrected: change the wording there too. A different question: give it a new number.
+const register=JSON.parse(await readFile(new URL('./exam-ids.json',import.meta.url),'utf8'));
+for(const s of SUBJECTS){
+ assert.deepEqual(Object.fromEntries(s.questions.map(q=>[q[4],q[0]])),register.questions[s.id],s.id+' question numbers');assert.equal(new Set(s.questions.map(q=>q[4])).size,s.questions.length,s.id+' repeats a number');
+ assert.deepEqual(Object.fromEntries(WRITTEN[s.id].map(w=>[w.id,{title:w.title,marks:w.marks.map(m=>m[1])}])),register.written[s.id],s.id+' written numbers');assert.equal(new Set(WRITTEN[s.id].map(w=>w.id)).size,WRITTEN[s.id].length);
+}
+// A record made before the numbers were written down (press-exam:<subject>:<place in the list>) still finds its question after the bank is shuffled, added to and reworded.
+{
+ const log={};for(const {s,n,q} of questionItems())log['press-exam:'+s.id+':'+n]={box:n%5,due:'2027-01-0'+(1+n%9),seen:n+1,correct:n,last:'right',was:q[1]};
+ for(const {s,n,w} of writtenItems())log['press-written:'+s.id+':'+n]={text:w.title,ticks:[true],box:1,due:'2027-01-01'};
+ const moved=SUBJECTS.map(s=>({...s,questions:[['新題','對',['錯一','錯二','錯三'],'因為',900],...s.questions.map(q=>['（修過字）'+q[0],...q.slice(1)]).reverse()]}));
+ const bank=Object.fromEntries(Object.entries(WRITTEN).map(([k,l])=>[k,[{...l[0],id:900,title:'新的'},...[...l].reverse()]]));
+ for(const x of questionItems(moved)){const v=stateOf(log,x);if(x.n===900)assert.equal(v,null);else{assert.equal(v.was,x.q[1]);assert.equal(v.seen,x.n+1);}}
+ for(const x of writtenItems(moved,bank))assert.equal(writtenState(log,x).text,x.n===900?'':x.w.title);
+}
 // Written questions: every rubric adds up to ten, and the worked numbers are recomputed.
 assert.deepEqual(Object.keys(WRITTEN).sort(),SUBJECTS.map(s=>s.id).sort());
 const writtenCount=Object.values(WRITTEN).flat().length;
@@ -107,5 +121,11 @@ const d='2027-03-01';let r=answered(null,true,d);
 assert.deepEqual([r.box,r.due],[1,plusDays(d,BOX_DAYS[1])]);assert(!isDue(r,d));
 assert.equal(answered(r,true,d).box,1,'Practice before the date does not move a question on');
 r=answered(r,true,r.due);assert.equal(r.box,2);r=answered(r,false,d);assert.deepEqual([r.box,r.due],[0,plusDays(d,1)]);
+// Started before midnight and answered after it: the date of the answer counts. A day earlier abroad only makes a question wait.
+{const late=answered({box:1,due:d,seen:1,correct:1,last:'right'},true,plusDays(d,1));assert.deepEqual([late.box,late.due],[2,plusDays(d,1+BOX_DAYS[2])]);assert(!isDue({due:d},plusDays(d,-1)));}
+// First and latest tries are counted apart, and an old record that cannot say how the first try went is left out.
+{let v=answered(null,false,d);v=answered(v,true,v.due);assert.deepEqual([v.first,v.last,v.seen,v.correct],['wrong','right',2,1]);
+ assert.equal(firstTry({seen:3,correct:3,last:'right'}),'right');assert.equal(firstTry({seen:2,correct:0,last:'wrong'}),'wrong');assert.equal(firstTry({seen:2,correct:1,last:'right'}),'');assert.equal(answered({box:1,due:d,seen:2,correct:1,last:'right'},true,d).first,undefined);
+ const [a,b,c]=questionItems(),k=x=>'press-exam:'+x.s.id+':'+x.n;assert.deepEqual(accuracy({[k(a)]:v,[k(b)]:{due:d,seen:2,correct:1,last:'wrong'}},[a,b,c]),{first:0,firsts:1,latest:1,seen:2});}
 assert.equal(plusDays('2027-12-31',1),'2028-01-01');assert.match(today(),/^\d{4}-\d\d-\d\d$/);
 console.log('Exam line: '+SUBJECTS.length+' subjects, '+total+' questions, '+writtenCount+' written questions');

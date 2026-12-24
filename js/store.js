@@ -9,6 +9,7 @@ import {
 
 export const CURRICULUM_KEY = 'ecu_curriculum_v2';
 export const PROGRESS_KEY = 'ecu_progress_v2';
+export const DAMAGED = ':damaged';
 export const DAY_MS = 86400000;
 export const SRS_INTERVALS_DAYS = [0, 1, 3, 7]; // 0: 不熟, 1: 認得, 2: 熟悉, 3: 會使用
 export const LEVEL_LABELS = ['不熟', '認得', '熟悉', '會使用'];
@@ -100,6 +101,17 @@ export function createInitialProgress() {
   };
 }
 
+const usableProgress = p => Boolean(p) && typeof p === 'object' && Boolean(p.wordStates) && Array.isArray(p.attempts);
+function tidyProgress(p) {
+  const initial = createInitialProgress();
+  p.settings = { ...initial.settings, ...(p.settings || {}) };
+  p.reading = p.reading || {};
+  p.novelWords = Array.isArray(p.novelWords) ? p.novelWords : [];
+  p.novelGrammar = Array.isArray(p.novelGrammar) ? p.novelGrammar : [];
+  p.unverifiedNotes = Array.isArray(p.unverifiedNotes) ? p.unverifiedNotes : initial.unverifiedNotes;
+  return p;
+}
+
 function getDefaultStorage() {
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
@@ -113,11 +125,14 @@ function getDefaultStorage() {
 
 export function createStore(storageAdapter = getDefaultStorage()) {
   let storageOK = Boolean(storageAdapter);
+  const lastRaw = {}; // what this page last read or wrote, so a change made by another tab can be noticed
+  const locked = new Set(); // saves that could not be read and could not be set aside: left alone
 
   function readKey(key) {
     if (!storageAdapter) return null;
     try {
       const raw = storageAdapter.getItem(key);
+      lastRaw[key] = raw;
       return raw ? JSON.parse(raw) : null;
     } catch {
       storageOK = false;
@@ -125,13 +140,26 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     }
   }
 
+  // A save that cannot be used is put aside before a new one takes its place.
+  function setAside(key) {
+    if (!lastRaw[key]) return;
+    storageOK = false;
+    try {
+      storageAdapter.setItem(key + DAMAGED, lastRaw[key]);
+    } catch {
+      locked.add(key);
+    }
+  }
+
   function writeKey(key, value) {
-    if (!storageAdapter) {
+    if (!storageAdapter || locked.has(key)) {
       storageOK = false;
       return false;
     }
     try {
-      storageAdapter.setItem(key, JSON.stringify(value));
+      const raw = JSON.stringify(value);
+      storageAdapter.setItem(key, raw);
+      lastRaw[key] = raw;
       return true;
     } catch {
       storageOK = false;
@@ -141,6 +169,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
 
   let curriculum = readKey(CURRICULUM_KEY);
   if (!curriculum || !Array.isArray(curriculum.lessons) || curriculum.lessons.length === 0) {
+    setAside(CURRICULUM_KEY);
     curriculum = createInitialCurriculum();
     writeKey(CURRICULUM_KEY, curriculum);
   } else {
@@ -150,23 +179,44 @@ export function createStore(storageAdapter = getDefaultStorage()) {
   }
 
   let progress = readKey(PROGRESS_KEY);
-  if (!progress || typeof progress !== 'object' || !progress.wordStates || !Array.isArray(progress.attempts)) {
+  if (!usableProgress(progress)) {
+    setAside(PROGRESS_KEY);
     progress = createInitialProgress();
     writeKey(PROGRESS_KEY, progress);
   } else {
-    progress.settings = {
-      ...createInitialProgress().settings,
-      ...(progress.settings || {})
-    };
-    progress.reading = progress.reading || {};
-    progress.novelWords = Array.isArray(progress.novelWords) ? progress.novelWords : [];
-    progress.novelGrammar = Array.isArray(progress.novelGrammar) ? progress.novelGrammar : [];
-    progress.unverifiedNotes = Array.isArray(progress.unverifiedNotes)
-      ? progress.unverifiedNotes
-      : createInitialProgress().unverifiedNotes;
+    tidyProgress(progress);
   }
 
   let masterCache = null;
+
+  // Every open tab keeps its own copy in memory. Before a change is made, take in what another tab has saved since,
+  // so that saving adds this change to it instead of putting an old copy back.
+  function refresh() {
+    let changed = false;
+    for (const key of [CURRICULUM_KEY, PROGRESS_KEY]) {
+      let raw = null, next = null;
+      try {
+        raw = storageAdapter?.getItem(key) ?? null;
+        if (!raw || raw === lastRaw[key]) continue;
+        next = JSON.parse(raw);
+      } catch {
+        continue;
+      }
+      if (key === CURRICULUM_KEY) {
+        if (!Array.isArray(next?.lessons) || !next.lessons.length) continue;
+        next.lessons = next.lessons.map(normalizeLesson);
+        curriculum = reconcileBuiltin(next);
+      } else {
+        if (!usableProgress(next)) continue;
+        next.activeLessonId = progress.activeLessonId; // the lesson open here stays open
+        progress = tidyProgress(next);
+      }
+      lastRaw[key] = raw;
+      masterCache = null;
+      changed = true;
+    }
+    return changed;
+  }
   function saveCurriculum() {
     masterCache=null;
     curriculum.updatedAt = new Date().toISOString();
@@ -183,6 +233,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     get isStorageOK() {
       return storageOK;
     },
+    refresh,
     getCurriculum() {
       return curriculum;
     },
@@ -196,12 +247,14 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       return this.getLesson(progress.activeLessonId);
     },
     setActiveLesson(id) {
+      refresh();
       if (curriculum.lessons.some(l => l.id === id)) {
         progress.activeLessonId = id;
         saveProgress();
       }
     },
     updateSettings(partial) {
+      refresh();
       progress.settings = { ...progress.settings, ...partial };
       saveProgress();
     },
@@ -219,6 +272,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       };
     },
     markWordSeen(word, now = Date.now()) {
+      refresh();
       const key = normalizeWordKey(word);
       if (!key) return;
       const cur = progress.wordStates[key];
@@ -237,11 +291,13 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       }
     },
     undoNewWord(word,seenAt) {
+      refresh();
       const key=normalizeWordKey(word), cur=progress.wordStates[key];
       if(!cur?.seen||cur.seenAt!==seenAt||cur.reviewCount||cur.lastReviewedAt)return false;
       delete progress.wordStates[key];saveProgress();return storageOK;
     },
     rateWord(word, level, { isDelayedReview = false, now = Date.now() } = {}) {
+      refresh();
       const key = normalizeWordKey(word);
       if (!key) return;
       const clamped = Math.max(0, Math.min(3, Number(level) || 0));
@@ -263,6 +319,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     },
     // Undo only the most recent rating if no later review changed this word.
     undoWordRating(word,before,after) {
+      refresh();
       const key=normalizeWordKey(word),cur=progress.wordStates[key];
       if(!key||!cur||JSON.stringify(cur)!==JSON.stringify(after))return false;
       const oldUpdated=progress.updatedAt;
@@ -273,6 +330,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       progress.wordStates[key]=cur;progress.updatedAt=oldUpdated;masterCache=null;return false;
     },
     saveReadingFeedback(lessonId, { understanding, notes, done }) {
+      refresh();
       const prev = progress.reading[lessonId] || {};
       progress.reading[lessonId] = {
         understanding: Math.max(0, Math.min(100, Number(understanding ?? prev.understanding ?? 50))),
@@ -284,6 +342,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       saveProgress();
     },
     recordQuizAttempt({ lessonId, questionId, type, word, selected, correct, source = 'site-exam', now = Date.now() }) {
+      refresh();
       const attempt = {
         attemptId: `att_${now}_${Math.random().toString(36).slice(2, 7)}`,
         lessonId,
@@ -313,9 +372,11 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       return attempt;
     },
     previewImport(rawInput) {
+      refresh();
       return previewCurriculumImport(rawInput, curriculum.lessons);
     },
     applyImport(rawInput) {
+      refresh();
       const preview = previewCurriculumImport(rawInput, curriculum.lessons);
       if (!preview.ok) {
         return { ok: false, preview };
@@ -507,6 +568,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       return progress.novelWords || [];
     },
     addNovelWord({ word, pos = '', en = '', zh = '', coll = '', example = '', bookTitle = '', categories = ['小說單字'] }) {
+      refresh();
       const cleanWord = String(word || '').trim();
       const key = normalizeWordKey(cleanWord);
       if (!key) return { ok: false, error: '請輸入單字' };
@@ -539,6 +601,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       return { ok: true, item };
     },
     removeNovelWord(word) {
+      refresh();
       const key = normalizeWordKey(word);
       progress.novelWords = (progress.novelWords || []).filter(w => normalizeWordKey(w.word) !== key);
       saveProgress();
@@ -547,6 +610,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       return progress.novelGrammar || [];
     },
     addNovelGrammar({ title, rule, example, note = '', bookTitle = '' }) {
+      refresh();
       const cleanTitle = String(title || '').trim();
       const cleanExample = String(example || '').trim();
       if (!cleanTitle || !cleanExample) return { ok: false, error: '請填寫文法標題與小說例句' };
@@ -564,6 +628,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       return { ok: true, item };
     },
     removeNovelGrammar(id) {
+      refresh();
       progress.novelGrammar = (progress.novelGrammar || []).filter(g => g.id !== id);
       saveProgress();
     },
@@ -653,6 +718,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       };
     },
     restoreBackup(rawInput) {
+      refresh();
       let data;
       try {
         data = typeof rawInput === 'string' ? JSON.parse(rawInput) : rawInput;
@@ -700,6 +766,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       return { ok: false, error: '無法辨識的備份類型（請使用本系統匯出的教材、學習紀錄或完整備份檔）。' };
     },
     resetProgressOnly() {
+      refresh();
       progress = createInitialProgress();
       saveProgress();
     }

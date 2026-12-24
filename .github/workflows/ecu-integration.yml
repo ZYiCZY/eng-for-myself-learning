@@ -49,6 +49,9 @@ on:
       - 'js/navigation.js'
       - 'js/app.js'
       - 'js/device-backup.js'
+      - 'js/store.js'
+      - 'scripts/study-store-test.mjs'
+      - 'scripts/exam-ids.json'
       - 'scripts/device-backup-test.mjs'
       - 'scripts/ecu-integration-smoke.mjs'
       - '.github/workflows/ecu-integration.yml'
@@ -62,7 +65,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/toeic-variant-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/device-backup-test.mjs && node scripts/press-books-test.mjs && node scripts/exam-line-test.mjs
+      - run: node scripts/toeic-variant-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/device-backup-test.mjs && node scripts/study-store-test.mjs && node scripts/press-books-test.mjs && node scripts/exam-line-test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
