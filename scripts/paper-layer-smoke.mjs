@@ -2,8 +2,10 @@
 import assert from 'node:assert/strict';import {chromium,webkit} from 'playwright';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/',engine=process.env.ECU_ENGINE||'chromium',shots=process.env.PAPER_SHOTS,browser=await({chromium,webkit})[engine].launch(engine==='chromium'?{args:['--autoplay-policy=no-user-gesture-required']}:{});
 const VIEWS=[['phone',{viewport:{width:390,height:844},hasTouch:true}],['desktop',{viewport:{width:1280,height:850}}]];
+// WebKit reports a download of our own that a reload cut short as an access control error.
+const cutShort=m=>engine==='webkit'&&m.includes(new URL(base).host+'/')&&m.endsWith('due to access control checks.');
 try{await Promise.all(VIEWS.map(async([name,options])=>{
- const context=await browser.newContext(options),page=await context.newPage(),errors=[];page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message));
+ const context=await browser.newContext(options),page=await context.newPage(),errors=[];page.setDefaultTimeout(20000);page.on('pageerror',e=>{if(!cutShort(e.message))errors.push(e.message);});
  let loads=0;page.on('load',()=>loads++);
  const step=async(label,fn)=>{try{await fn();console.log('ok   '+name+' '+label);}catch(e){if(shots)await page.screenshot({path:shots+'/'+name+'-fail.png'}).catch(()=>{});throw Error(name+': '+label+': '+e.message);}};
  const shot=async n=>{if(shots)await page.screenshot({path:shots+'/'+name+'-'+n+'.png'});};
