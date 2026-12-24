@@ -1147,11 +1147,11 @@ export function renderData(store, uiState) {
     </section>
 
     <section class="card">
-      <h2>1. 匯入教材 JSON（支援預覽驗證與無損合併）</h2>
+      <h2>1. 匯入教材 JSON 或 ZIP</h2>
       <p class="small muted">完全相容 v1（原始 <code>EP01_lesson.json</code>）與 v2（新劇集、外刊、既有集數增補 Patch、多集教材包）。</p>
 
       <div class="row mt-sm">
-        <input type="file" id="importFileInput" class="field" accept=".json,application/json">
+        <p class="small">教材 ZIP 可放子資料夾，最多 100 份 ECU 教材 JSON，解壓後共 10 MB。其他檔案會略過。選檔後先預覽，確認才匯入。音檔請用上方「影音收藏與私人音樂」。</p><input type="file" id="importFileInput" class="field" accept=".json,application/json,.zip,application/zip">
         <button type="button" class="btn sm" data-load-example="patch">載入 EP.01 增補範例</button>
         <button type="button" class="btn sm" data-load-example="episode">載入 EP.02 新集範例</button>
         <button type="button" class="btn sm" data-load-example="press">載入外刊範例</button>
