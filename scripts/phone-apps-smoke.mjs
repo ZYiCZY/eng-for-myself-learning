@@ -20,6 +20,13 @@ function wav(seconds=1){
  b.write('RIFF',0);b.writeUInt32LE(36+n,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);
  b.writeUInt32LE(8000,24);b.writeUInt32LE(8000,28);b.writeUInt16LE(1,32);b.writeUInt16LE(8,34);b.write('data',36);b.writeUInt32LE(n,40);return b;
 }
+// In parts when asked, as the real site does: WebKit now and then gives up on a song it can only have whole.
+const sendSong=async(route,file)=>{
+ const asked=/^bytes=(\d+)-(\d*)$/.exec((await route.request().allHeaders()).range||''),head={'accept-ranges':'bytes'};
+ if(!asked||+asked[1]>=file.length)return route.fulfill({headers:head,contentType:'audio/wav',body:file});
+ const from=+asked[1],to=Math.min(asked[2]?+asked[2]:file.length-1,file.length-1);
+ return route.fulfill({status:206,headers:{...head,'content-range':`bytes ${from}-${to}/${file.length}`},contentType:'audio/wav',body:file.subarray(from,to+1)});
+};
 // A new query each time: going to a new #hash alone keeps the old page, whose late hashchange would close the phone again.
 let visits=0;
 async function session(time){
@@ -260,7 +267,7 @@ app('music',MORNING,[
  }],
  ['單曲循環會重播同一首；關掉後接下一首',async t=>{
   // Every song is replaced by a one-second file so that it really reaches its end.
-  await t.page.route('**/assets/music/*.mp3',r=>r.fulfill({contentType:'audio/wav',body:wav()}));
+  await t.page.route('**/assets/music/*.mp3',r=>sendSong(r,wav()));
   await t.page.evaluate(()=>{window.songEnds=0;const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!this.watched){this.watched=true;this.addEventListener('ended',()=>window.songEnds++);}return play.call(this);};});
   const title=()=>t.view.locator('.ip-music-meta h3').innerText();await t.view.locator('.ip-track-row').nth(5).click();const name=await t.view.locator('.ip-track-row').nth(5).locator('strong').innerText();
   await t.page.waitForFunction(()=>window.songEnds>=2);assert.equal(await title(),name);
@@ -270,7 +277,7 @@ app('music',MORNING,[
   const row=t.view.locator('.ip-track-row').nth(9),src=await t.page.evaluate(async()=>(await import('./js/music-tracks.js?v=20261217-voice2')).MUSIC_TRACKS[9].src.replace('./','')),url=base+src;
   await t.page.route(url,r=>r.fulfill({contentType:'audio/mpeg',body:'not a song'}));await row.click();
   const note=t.view.locator('.ip-music-now [data-music-error]');await note.waitFor();assert.match(await note.innerText(),/播放失敗/);
-  await t.page.unroute(url);await t.page.route(url,r=>r.fulfill({contentType:'audio/wav',body:wav(5)}));await t.btn('播放音樂').click();await t.view.locator('.vinyl.playing').waitFor();await note.waitFor({state:'hidden'});await t.btn('暫停音樂').click();await t.page.unroute(url);
+  await t.page.unroute(url);await t.page.route(url,r=>sendSong(r,wav(5)));await t.btn('播放音樂').click();await t.view.locator('.vinyl.playing').waitFor();await note.waitFor({state:'hidden'});await t.btn('暫停音樂').click();await t.page.unroute(url);
  }],
  ['市集唱片角落：內建曲目可選來播放',async t=>{
   await t.open('地圖');await t.view.locator('[data-island-action="go"][data-island-value="market"]').first().click();await t.page.locator('summary',{hasText:'開啟唱片與電臺'}).click();

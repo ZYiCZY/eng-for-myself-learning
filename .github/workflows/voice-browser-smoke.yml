@@ -50,7 +50,7 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.install }}
       - name: Test local website in a real browser
         run: |
-          python -m http.server 8765 --bind 127.0.0.1 > /tmp/voice-server.log 2>&1 &
+          python scripts/serve.py 8765 > /tmp/voice-server.log 2>&1 &
           for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node scripts/voice-browser-smoke.mjs
       - name: Check publicly deployed site

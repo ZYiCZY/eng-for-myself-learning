@@ -16,6 +16,7 @@ on:
       - 'js/music-player.js'
       - 'scripts/phone-apps-smoke.mjs'
       - 'scripts/media-notes.mjs'
+      - 'scripts/serve.py'
       - '.github/workflows/phone-apps.yml'
   push:
     branches: [main]
@@ -29,6 +30,7 @@ on:
       - 'js/music-player.js'
       - 'scripts/phone-apps-smoke.mjs'
       - 'scripts/media-notes.mjs'
+      - 'scripts/serve.py'
       - '.github/workflows/phone-apps.yml'
 permissions:
   contents: read
@@ -64,7 +66,7 @@ jobs:
         run: for n in 1 2 3; do timeout 150 npx playwright install ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
       - name: Work through every phone app
         run: |
-          python -m http.server 8765 --bind 127.0.0.1 >/tmp/phone-server.log 2>&1 &
+          python scripts/serve.py 8765 >/tmp/phone-server.log 2>&1 &
           for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node scripts/phone-apps-smoke.mjs
       - uses: actions/upload-artifact@v4
