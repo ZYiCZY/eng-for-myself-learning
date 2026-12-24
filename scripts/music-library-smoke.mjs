@@ -5,8 +5,10 @@ const pw=createRequire(import.meta.url)('playwright'),engine=process.env.ECU_ENG
 const wav=n=>{const b=Buffer.alloc(44+16000);b.write('RIFF',0);b.writeUInt32LE(36+16000,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(8000,24);b.writeUInt32LE(16000,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(16000,40);b.writeInt16LE(n,44);return b;};
 const song=(name,n)=>({name,mimeType:'audio/wav',buffer:wav(n)});
 const browser=await pw[engine].launch(engine==='chromium'?{args:['--autoplay-policy=no-user-gesture-required']}:{});
+// WebKit reports a download of our own that a reload cut short as an access control error.
+const cutShort=m=>engine==='webkit'&&m.includes(new URL(base).host+'/')&&m.endsWith('due to access control checks.');
 const run=async(name,viewport)=>{
- const ctx=await browser.newContext({viewport,hasTouch:name==='phone',serviceWorkers:'block'}),page=await ctx.newPage(),errors=[];page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message));
+ const ctx=await browser.newContext({viewport,hasTouch:name==='phone',serviceWorkers:'block'}),page=await ctx.newPage(),errors=[];page.setDefaultTimeout(20000);page.on('pageerror',e=>{if(!cutShort(e.message))errors.push(e.message);});
  const shot=n=>shots?page.screenshot({path:`${shots}/${n}-${name}.png`}):null,ok=t=>console.log('ok   '+name+' '+t);
  const open=async()=>{await page.goto(base+'#/learn',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await ear();};
  const ear=async()=>{await page.locator('[data-mini-open]:visible').first().click();await page.locator('.mini-player .ml-song').first().waitFor();};
