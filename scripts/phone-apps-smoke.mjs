@@ -1,6 +1,7 @@
 // Works through every app on the island phone: taps the real buttons, then checks the result the player sees.
 // Usage: serve the repository on :8765, then `node scripts/phone-apps-smoke.mjs` (optional: PHONE_APP=ig, ECU_ENGINE=webkit).
 import {chromium,webkit,devices} from 'playwright';
+import {watchMedia,mediaNotes} from './media-notes.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
@@ -22,7 +23,7 @@ function wav(seconds=1){
 // A new query each time: going to a new #hash alone keeps the old page, whose late hashchange would close the phone again.
 let visits=0;
 async function session(time){
- const context=await browser.newContext({...device,acceptDownloads:true}),page=await context.newPage(),errors=[];
+ const context=await browser.newContext({...device,acceptDownloads:true}),page=(await watchMedia(context),await context.newPage()),errors=[];
  page.setDefaultTimeout(target==='webkit'?15000:6000);
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))errors.push(r.status()+' '+r.url());});
@@ -335,7 +336,7 @@ app('calendar',MORNING,[
 async function run(suite){
  const {context,t}=await session(suite.time);
  for(const [name,fn] of suite.steps){
-  let error='';try{await fn(t);}catch(e){error=String(e.message||e).split('\n').slice(0,12).join(' | ');await t.page.screenshot({path:dir+'/'+suite.id+'-'+suite.steps.findIndex(x=>x[0]===name)+'.png'}).catch(()=>{});}
+  let error='';try{await fn(t);}catch(e){error=String(e.message||e).split('\n').slice(0,12).join(' | ')+(suite.id==='music'?await mediaNotes(t.page):'');await t.page.screenshot({path:dir+'/'+suite.id+'-'+suite.steps.findIndex(x=>x[0]===name)+'.png'}).catch(()=>{});}
   if(!error&&t.errors.length)error='page error: '+t.errors.join('; ');t.errors.length=0;
   results.push({app:suite.id,name,ok:!error,error});console.log((error?'FAIL ':'ok   ')+suite.id+' · '+name+(error?'\n     '+error:''));
  }

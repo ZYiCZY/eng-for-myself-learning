@@ -18,6 +18,7 @@ on:
     paths:
       - 'town/**'
       - 'scripts/town-*.mjs'
+      - 'scripts/media-notes.mjs'
       - 'js/town-home.js'
       - 'js/town-review.js'
       - 'js/pocket-media.js'
@@ -53,6 +54,7 @@ on:
     paths:
       - 'town/**'
       - 'scripts/town-*.mjs'
+      - 'scripts/media-notes.mjs'
       - 'js/town-home.js'
       - 'js/town-review.js'
       - 'js/pocket-media.js'
