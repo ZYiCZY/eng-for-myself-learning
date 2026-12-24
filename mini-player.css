@@ -24,3 +24,13 @@
 .mini-vinyl.turning,[data-mini-open].turning i{animation:mini-turn 4s linear infinite}
 @media(prefers-reduced-motion:reduce){.mini-vinyl.turning,[data-mini-open].turning i{animation:none}}
 .audio-on{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px;background:var(--accent-soft)}
+/* A voice that goes on after its player is closed, or that belongs to a listening question on the page. */
+#voiceBar{position:fixed;z-index:58;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong,var(--line));border-radius:14px;box-shadow:0 8px 28px #0004}
+#voiceBar p{flex:1;min-width:0;margin:0;display:grid;line-height:1.35}
+#voiceBar strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9rem}
+#voiceBar span{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#voiceBar .btn{flex:none;min-width:44px;min-height:44px;margin:0}
+@media(max-width:1100px){body>#voiceBar{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
+dialog:has(>#voiceBar){padding-bottom:84px}
+body:has(>#voiceBar) .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media(max-width:1100px){body:has(>#voiceBar) .toast{bottom:calc(152px + env(safe-area-inset-bottom,0px))}}
