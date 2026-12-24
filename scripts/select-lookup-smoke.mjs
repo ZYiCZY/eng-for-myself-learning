@@ -55,10 +55,10 @@ try{
  // Download it (two parts stand in for all 702), then look a word up with the network cut again.
  await cut.context.route('**/dict/generated/manifest.json',r=>r.fulfill({json:{version:1,wordCount:2,shards:['be','wo']}}));
  await cut.context.route(/dict\/generated\/(be|wo)\.json/,r=>r.fulfill({json:r.request().url().endsWith('be.json')?{because:['因為','','','']}:{world:['世界','','','']}}));
- await go(cut.page,'#/reading');await cut.page.reload();await cut.page.waitForFunction(()=>window.ecuAppReady===true);
+ await go(cut.page,'#/reading');await cut.page.reload({waitUntil:'domcontentloaded'});await cut.page.waitForFunction(()=>window.ecuAppReady===true);
  await cut.page.locator('.mobile-bar [data-act="openGlobalDictionary"]').click();cut.page.once('dialog',d=>d.accept());await cut.page.locator('#novelModal [data-act="installFullOffline"]').click();
  await cut.page.locator('#novelModal [data-dict-status]').getByText('離線字典下載完成').waitFor();
- await cut.context.route(blocked,r=>r.abort());await cut.page.reload();await cut.page.waitForFunction(()=>window.ecuAppReady===true);
+ await cut.context.route(blocked,r=>r.abort());await cut.page.reload({waitUntil:'domcontentloaded'});await cut.page.waitForFunction(()=>window.ecuAppReady===true);
  await cut.page.locator('.mobile-bar [data-act="openGlobalDictionary"]').click();await cut.page.locator('#globalDictQuery').fill('because');await cut.page.locator('[data-act="globalDictSearch"]').click();
  await cut.page.locator('#globalDictResult .word-zh').getByText('因為').waitFor();
  assert.deepEqual(errors,[]);console.log('Selection lookup verified in '+target);
