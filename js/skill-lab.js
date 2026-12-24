@@ -1,4 +1,5 @@
 import {VARIANT_ITEMS,FAMILY_LABELS,familyFor,familyReviewPlan,selectPart5} from './toeic-variants.js?v=1';
+import {TR5,TR6,TR7,NEW_FAMILIES,lastSeen,setSeen,leastSeen} from './toeic-reading.js?v=20261224-toeic1';
 import { EXTRA_PACKS } from './exam-packs.js?v=20261218-rc5.4.2-listening';
 // Original practice items; not official TOEIC questions or score conversion.
 const q=(id,stem,options,answer,why,skill)=>({id,stem,options,answer,why,skill});
@@ -252,7 +253,7 @@ const READING_TRANSFER_SETS=[
   }
 ];
 const LEGACY_READING_META=[["update","has been moved = has been transferred",[[1,"The briefing has been moved to Room D."]],["舊地點","正確：新地點","寄件單位非地點","午餐區不是會議地點"]],["update","unchanged = stay the same",[[0,"Please bring the revised cost estimate."],[1,"Its start time and other arrangements are unchanged."]],["未要求報名表","維修不是攜帶要求","正確：原要求保留","未要求菜單"]],["detail","notify = tell / inform",[[1,"Anyone with dietary requirements should notify Nina by 5 p.m. today."]],["供應商非聯絡人","維修組非聯絡人","與會者非指定聯絡人","正確：Nina"]],["quantity","shortage = not enough",[[0,"Item: 20 desk lamps"],[1,"Only 15 lamps arrived this morning."],[2,"The remaining five lamps will arrive on 14 June at no additional charge."]],["正確：20 − 15","12 是運費數字","15 是已收到數量","20 是原訂數量"]],["time","remaining = still left",[[2,"The remaining five lamps will arrive on 14 June at no additional charge."]],["首次送貨日期","正確：補貨日期","訓練室開放日期","退款時限"]],["quantity","refund = give money back",[[0,"A delivery fee of £12 has been paid."],[2,"We will also refund the original delivery fee within five business days."]],["訂單繼續履行","補貨不額外收費","正確：退原運費","開幕並未延期"]],["update","transferred to = moved to",[[1,"Your booking has been transferred to Room 310 at the same time."]],["舊房間","正確：新房間","報到處非閱讀地點","未提及此辦公室"]],["time","at least = no less than",[[0,"from 2 to 4 p.m. in Room 204."],[0,"Please check in at the reception desk at least ten minutes before the reservation."],[1,"Your booking has been transferred to Room 310 at the same time."]],["正確：2:00 減十分鐘","預約開始時間","已晚於開始時間","預約結束時間"]],["quantity","replacement = substitute",[[0,"Six seats are included."],[1,"The replacement room has eight seats."]],["時段不變","仍需報到","正確：八席比六席多","未提及費用"]],["quantity","early registration = signing up in advance",[[0,"Early registration for the Northbridge Research Conference costs £45 until 4 February."],[1,"Thank you for registering on 2 February."]],["兩種費率差額","正確：2 月 2 日適用早鳥價","標準費率","不需合計兩種費率"]],["update","digital edition = electronic version",[[0,"A printed programme is included."],[1,"The printed programme has been replaced by a digital edition."]],["未改工作坊費用","未提日期改變","未宣布價格調整","正確：紙本改電子"]],["detail","bring = take with you",[[2,"Bring a laptop."]],["已改電子版","未要求收據","正確：筆電","未要求申請表"]]];
-const READING_FAMILIES={update:'跨篇更新與同義改寫',detail:'細節與條件定位',quantity:'數量、費用與比較',time:'時間與日期辨析'};
+const READING_FAMILIES={update:'跨篇更新與同義改寫',detail:'細節與條件定位',quantity:'數量、費用與比較',time:'時間與日期辨析',...NEW_FAMILIES};
 const BASE_READING_SETS=[p7a,p7b,p7c,p7d,...READING_TRANSFER_SETS].map((set,si)=>({...set,items:set.items.map((q,qi)=>{const m=LEGACY_READING_META[si*3+qi];return m?{...q,family:m[0],paraphrase:m[1],evidence:m[2],distractors:m[3]}:{...q,family:['update','update','time','detail','time','detail'][si*3+qi-12]};})}));
 export const READING_SETS=[...BASE_READING_SETS,...[
   {
@@ -711,7 +712,8 @@ READING_SETS.push({
     }
   ]
 });
-const readingIndex=new Map(READING_SETS.flatMap(set=>set.items.map(q=>[q.id,{family:q.family,group:set.title}])));
+const ALL_READING=[...READING_SETS,...TR7];
+const readingIndex=new Map(ALL_READING.flatMap(set=>set.items.map(q=>[q.id,{family:q.family,group:set.title}])));
 export function readingReviewPlan(history={},now=Date.now()){
  const plans=new Map();
  const rows=Object.values(history).filter(r=>r?.mode==='part7'&&readingIndex.has(r.questionId)&&typeof r.correct==='boolean'&&Number.isFinite(Date.parse(r.at))).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
@@ -792,14 +794,17 @@ export function makePractice(mode,store,history=practiceHistory()){
  const plan=reviewPlan(history,mode);
  const rank=id=>{const p=plan.get(id);return !p?1:p.status==='due'?0:p.status==='mastered'?2:3;};
  const priority=(a,b)=>rank(a.id)-rank(b.id)||(plan.get(a.id)?.due||0)-(plan.get(b.id)?.due||0);
- if(mode==='part5'){items=selectPart5(P5,history,plan,shuffle);target=300;}
- if(mode==='part6'){items=attach(p6,'reading');target=240;}
+ if(mode==='part5'){items=selectPart5([...P5,...TR5],history,plan,shuffle);target=300;}
+ const seen=lastSeen(history);
+ if(mode==='part6'){const due=set=>set.items.some(q=>rank(q.id)===0);items=attach(leastSeen([p6,...TR6],seen).sort((a,b)=>Number(due(b))-Number(due(a)))[0],'reading');target=240;}
  if(mode==='part7'){
  const readingPlan=readingReviewPlan(history);
  const transferCount=set=>set.items.filter(q=>{const p=readingPlan.get(q.family);return p?.status==='due'&&!p.used.includes(set.title);}).length;
  const score=set=>Math.min(...set.items.map(x=>rank(x.id)));
  const dueCount=set=>set.items.filter(x=>rank(x.id)===0).length;
- items=shuffle(READING_SETS).sort((a,b)=>Number(transferCount(b)>0)-Number(transferCount(a)>0)||score(a)-score(b)||transferCount(b)-transferCount(a)||dueCount(b)-dueCount(a)).slice(0,2).flatMap(set=>attach(set,'reading'));target=items.length*80;
+ const chosen=[];let count=0;
+ for(const set of shuffle(ALL_READING).sort((a,b)=>Number(transferCount(b)>0)-Number(transferCount(a)>0)||score(a)-score(b)||transferCount(b)-transferCount(a)||dueCount(b)-dueCount(a)||setSeen(a,seen)-setSeen(b,seen))){if(count>=6)break;chosen.push(set);count+=set.items.length;}
+ items=chosen.flatMap(set=>attach(set,'reading'));target=items.length*80;
  }
  if(mode==='listening'){items=LISTEN.flatMap(s=>attach(s,'listening'));target=0;}
  if(mode==='dictation')items=prioritise(DICTATION.map(([id,expected])=>({id,expected,kind:'dictation',skill:'聽寫'}))).slice(0,5);
@@ -834,7 +839,7 @@ export function gradePractice(s,input,now=Date.now()){
 export function advancePractice(s,now=Date.now()){
  if(!s?.result)return false;s.index++;s.questionStarted=now;s.result=null;s.hint=false;s.plays=0;s.draft='';s.rated=null;if(s.index>=s.items.length)s.finishedAt=now;return true;
 }
-const MODES={british:['British English Club · 情境挑戰','12 個真實生活語境 · 🇬🇧 英式','幽默、反諷、俚語、委婉拒絕'],ieltsReading:['Academic Reading · T/F/NG','11 題','證據定位、False vs Not given'],ieltsListening:['Listening · 筆記填空','10 題 · 🇬🇧 英式','時間、費用與字詞拼寫'],toeflReading:['Reading · 2026 題型','6 題','Complete the Words、生活及學術閱讀'],toeflListening:['Listening · 2026 美式聽力','7 題 · 🇺🇸 美式口音','校園對話、公告、海洋與心理學講座'],toeflBuild:['Writing · Build a Sentence','3 題','重組句子'],listenWord:['聽音辨字','最多 8 詞','聽英語拼寫單字'],collocation:['搭配詞與一字多義','8 題','用語境分辨同一單字不同用法'],part5:['Part 5 · 句子填空','10 題｜5 分鐘建議目標','文法、詞性、連接詞、字彙'],part6:['Part 6 · 段落填空','4 題｜4 分鐘建議目標','連貫與句子插入'],part7:['Part 7 · 多篇閱讀','6–8 題｜依題數計時','雙篇、三篇文件連結'],listening:['Blind Listening · 盲聽','3 組音訊／6 題','不先顯示原文'],dictation:['Dictation · 聽寫','5 句／輪','漏字、錯字、額外字詞比對'],recall:['Word Summoning · 拼字召喚','最多 10 詞／輪','優先到期與不熟詞彙']};
+const MODES={british:['British English Club · 情境挑戰','12 個真實生活語境 · 🇬🇧 英式','幽默、反諷、俚語、委婉拒絕'],ieltsReading:['Academic Reading · T/F/NG','11 題','證據定位、False vs Not given'],ieltsListening:['Listening · 筆記填空','10 題 · 🇬🇧 英式','時間、費用與字詞拼寫'],toeflReading:['Reading · 2026 題型','6 題','Complete the Words、生活及學術閱讀'],toeflListening:['Listening · 2026 美式聽力','7 題 · 🇺🇸 美式口音','校園對話、公告、海洋與心理學講座'],toeflBuild:['Writing · Build a Sentence','3 題','重組句子'],listenWord:['聽音辨字','最多 8 詞','聽英語拼寫單字'],collocation:['搭配詞與一字多義','8 題','用語境分辨同一單字不同用法'],part5:['Part 5 · 句子填空','10 題｜5 分鐘建議目標','文法、詞性、連接詞、字彙'],part6:['Part 6 · 段落填空','每次一篇 4 題｜4 分鐘建議目標','連貫與句子插入'],part7:['Part 7 · 文章閱讀','6–10 題｜依題數計時','單篇、雙篇、三篇，附原文證據'],listening:['Blind Listening · 盲聽','3 組音訊／6 題','不先顯示原文'],dictation:['Dictation · 聽寫','5 句／輪','漏字、錯字、額外字詞比對'],recall:['Word Summoning · 拼字召喚','最多 10 詞／輪','優先到期與不熟詞彙']};
 export function readingStats(records=[]){
  const rows=records.filter(r=>r?.mode==='part7'&&typeof r.correct==='boolean'&&readingIndex.has(r.questionId));
  return Object.entries(READING_FAMILIES).map(([id,label])=>{
@@ -870,7 +875,7 @@ export function renderSkillLab(view,s,store){
  const prompt=q.kind==='recall'?'<div class="skill-clue"><span class="tag">'+esc(q.pos||'Vocabulary')+'</span><h3>'+esc(q.en)+'</h3><p>'+esc(q.zh)+'</p>'+(s.hint?'<p>提示：'+esc(q.expected[0])+' 開頭，'+q.expected.length+' 個字元。</p>':'')+'</div>':q.kind==='dictation'?'<h3>請輸入聽到的完整句子。</h3>':'<h3>'+esc(q.stem)+'</h3>';
  const controls=isText?'<label for="skillInput" class="small">你的英文答案</label><textarea id="skillInput" class="field" rows="'+(q.kind==='dictation'?3:2)+'" autocomplete="off" autocapitalize="off" spellcheck="false" '+(r?'disabled':'')+' placeholder="Type in English...">'+esc(r?.input??s.draft??'')+'</textarea>'+(!r?'<div class="row mt-sm">'+(q.kind==='recall'&&!s.hint?'<button class="btn" data-skill-hint>召喚提示</button>':'')+'<button class="btn primary" data-skill-submit>確認答案</button></div>':''):
  '<div class="stack">'+q.options.map((o,i)=>'<button class="btn skill-option '+(r&&i===q.answer?'skill-correct':r&&i===r.input?'skill-wrong':'')+'" data-skill-choice="'+i+'" '+(r?'disabled':'')+'>'+(r&&i===q.answer?'✓ ':r&&i===r.input?'✕ ':'')+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join('')+'</div>';
- const readingEvidence=r&&['part7','ieltsReading'].includes(s.mode)&&q.evidence?'<section class="skill-document"><h3>Evidence Locator · 原文證據</h3>'+q.evidence.map(([i,quote])=>'<p><strong>'+esc(q.docs[i][0])+'</strong> · '+esc(quote)+'</p>').join('')+'<h3>Paraphrase · 同義改寫</h3><p>'+esc(q.paraphrase)+'</p><h3>Distractor Analysis · 選項辨析</h3>'+q.distractors.map((reason,i)=>'<p>'+String.fromCharCode(65+i)+'. '+esc(reason)+'</p>').join('')+'</section>':'';
+ const readingEvidence=r&&['part7','ieltsReading'].includes(s.mode)&&q.evidence?'<section class="skill-document"><h3>Evidence Locator · 原文證據</h3>'+q.evidence.map(([i,quote])=>'<p><strong>'+esc(q.docs[i][0])+'</strong> · '+esc(quote)+'</p>').join('')+(q.paraphrase?'<h3>Paraphrase · 同義改寫</h3><p>'+esc(q.paraphrase)+'</p>':'')+(q.distractors?'<h3>Distractor Analysis · 選項辨析</h3>'+q.distractors.map((reason,i)=>'<p>'+String.fromCharCode(65+i)+'. '+esc(reason)+'</p>').join(''):'')+'</section>':'';
  const listeningEvidence=r&&s.mode==='ieltsListening'&&q.evidence?'<section class="skill-document"><h3>Listening Evidence · 聽力證據</h3><p>'+esc(q.evidence)+'</p><h3>Paraphrase · 同義替換</h3><p>'+esc(q.paraphrase)+'</p>'+(!r.correct?'<p class="small">建議檢查：'+esc(({ 'number-time-review':'數字／時間辨識與格式','word-limit-review':'字數限制或多填文字','spelling-word-review':'拼字或聽錯單字','answer-review':'答案辨識'})[r.reviewCategory]||'答案辨識')+'。僅依答案分類，不能確定實際錯因。</p>':'')+'<details><summary>完整逐字稿</summary><p>'+esc(q.transcript)+'</p></details></section>':'';
  const feedback=r?'<div class="callout '+(r.correct?'ok':'bad')+' mt-md"><strong>'+(r.correct?'✓ 答對了':'✕ 需要再練習')+'</strong>'+(q.kind==='dictation'?'<p>'+esc(q.expected)+'</p><p>字詞準確率 '+r.accuracy+'%（忽略大小寫及標點）</p><div class="dictation-diff">'+r.changes.map(c=>'<span class="diff-'+c.kind+'">'+esc(c.kind==='match'?c.expected:c.kind==='missing'?'漏：'+c.expected:c.kind==='extra'?'多：'+c.actual:c.actual+' → '+c.expected)+'</span>').join('')+'</div>':q.kind==='recall'?'<p>答案：<strong>'+esc(q.expected)+'</strong></p><p>熟練度自評（可不評）：</p><div class="row">'+['不熟','認得','熟悉','會使用'].map((x,i)=>'<button type="button" class="btn sm '+(s.rated===i?'selected':'')+'" data-skill-rate="'+i+'" '+(s.rated!==null&&s.rated!==undefined?'disabled':'')+'>'+x+'</button>').join('')+'</div>':['fill','text'].includes(q.kind)?'<p>參考答案：<strong>'+esc(q.expected)+'</strong></p><p class="small muted">固定答案比對；合理但未收錄的表達可能不被接受。</p>':'<p>'+esc(q.why)+'</p>')+'</div><button class="btn primary mt-sm" data-skill-next>下一題 →</button>':'';
  return hero+'<section class="card"><div class="row between"><div><div class="eyebrow">'+esc(MODES[s.mode][0])+'</div><h2>第 '+(s.index+1)+' / '+s.items.length+' 題</h2></div><button type="button" class="btn sm" data-skill-exit>結束本輪</button></div><div class="journey-bar"><span style="width:'+Math.round(s.index/s.items.length*100)+'%"></span></div>'+(s.target?'<p class="small muted">建議時間 '+Math.round(s.target/60)+' 分鐘 · 已用 <span id="skillElapsed">'+Math.floor((Date.now()-s.started)/1000)+'</span> 秒（不強制交卷）</p>':'')+docs+sound+prompt+controls+readingEvidence+listeningEvidence+feedback+'</section>';
