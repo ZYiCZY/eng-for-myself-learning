@@ -1,0 +1,44 @@
+// Two pages of the site open at once, in a real browser: study, exam line, first island map and the walking island. Then an old backup, brought back twice.
+import {chromium,webkit} from 'playwright';
+import assert from 'node:assert/strict';
+import {readFile,mkdir} from 'node:fs/promises';
+const base=process.env.SITE_URL||'http://127.0.0.1:8765/',engine=process.env.ECU_ENGINE||'chromium';
+const browser=await (engine==='webkit'?webkit:chromium).launch(),context=await browser.newContext({viewport:{width:1100,height:800},acceptDownloads:true}),errors=[];
+const step=async(label,fn)=>{try{await fn();console.log('ok   '+label);}catch(e){await mkdir('town-diagnostics',{recursive:true});for(const [i,p] of context.pages().entries())await p.screenshot({path:'town-diagnostics/tabs_'+engine+'-'+i+'.png'}).catch(()=>{});throw Error(label+': '+e.message);}};
+const open=async hash=>{const p=await context.newPage();p.setDefaultTimeout(20000);p.on('pageerror',e=>errors.push(e.message));await p.goto(base+hash,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.ecuAppReady===true);return p;};
+const read=(p,k)=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)||'null'),k);
+// The page's own copy of a module, not a second one.
+const url=(p,name)=>p.evaluate(n=>performance.getEntriesByType('resource').map(r=>r.name).find(x=>x.includes('/js/'+n+'?')),name);
+const press=async p=>{await p.bringToFront();await p.locator('[data-press-save]:enabled').first().click();};
+try{
+ const a=await open('#/university/how-memory-works/1'),b=await open('#/university/designing-research/1');await a.locator('[data-press-save="0"]').waitFor();await b.locator('[data-press-save="0"]').waitFor();
+ await step('words saved in two tabs are all kept',async()=>{
+  await press(a);await press(a);await press(b);await press(a);await press(b);
+  await a.waitForFunction(()=>JSON.parse(localStorage.getItem('ecu_progress_v2')).novelWords.length===5);const p=await read(a,'ecu_progress_v2');
+  assert.deepEqual([3,2],['How Memory Works','Designing Research'].map(t=>p.novelWords.filter(w=>w.bookTitle.startsWith(t)).length));assert(p.novelWords.every(w=>p.wordStates[w.word.toLowerCase().trim()]?.seen));});
+ await step('and each tab counts what the other one saved, without reloading',async()=>{
+  for(const p of [a,b]){await p.bringToFront();await p.evaluate(()=>{location.hash='#/home/map';});await p.locator('#dailyStudyShortcut').waitFor();assert.match(await p.locator('#dailyStudyShortcut').innerText(),/5\s*[\/／]\s*\d+/);}});
+ await step('the exam line keeps answers from both tabs',async()=>{
+  for(const [p,id] of [[a,'cs'],[b,'ds']]){await p.bringToFront();await p.evaluate(h=>{location.hash=h;},'#/university/exam/'+id);await p.locator('[data-exam-start]').click();await p.locator('[data-exam-pick]').first().waitFor();}
+  for(let i=0;i<3;i++)for(const p of [a,b]){await p.bringToFront();await p.locator('[data-exam-pick]').first().click();await p.locator('[data-exam-next]').click();}
+  const log=await read(a,'ecu_studio_v1'),n=id=>Object.keys(log).filter(k=>k.startsWith('press-exam:'+id+':')).length;assert.deepEqual([n('cs'),n('ds')],[3,3]);
+  await a.bringToFront();await a.locator('[data-exam-home]').click();assert.match(await a.locator('[data-exam-accuracy]').innerText(),/第一次就答對 \d／3 題，最近一次答對 \d／3 題/);});
+ let backup;
+ await step('two walking islands: one payment, one item, nothing counted twice',async()=>{
+  const x=await context.newPage(),y=await context.newPage();for(const p of [x,y]){p.setDefaultTimeout(30000);p.on('pageerror',e=>errors.push(e.message));await p.bringToFront();await p.goto(base+'town/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ready===true);}
+  const wish=async p=>{await p.bringToFront();await p.evaluate(()=>window.dispatchEvent(new Event('focus'))).catch(()=>{});
+   // A tab left behind loads the newer save by itself, so wait for the page that has it.
+   await p.waitForFunction(()=>window.__ready===true&&__town.S().ledger.length===JSON.parse(localStorage.getItem('ecu_town_v1')).ledger.length);await p.evaluate(()=>{__town.S().hold=null;__town.G.wish();});};
+  await wish(x);const first=await read(x,'ecu_town_v1');await wish(y);await wish(x);const t=await read(x,'ecu_town_v1');assert.equal(t.money,first.money-2);t.ledger.forEach((l,i)=>i&&assert.equal(l.b,t.ledger[i-1].b+l.n));assert.equal(t.ledger.at(-1).b,t.money);
+  await x.close();await y.close();});
+ await step('a backup is made, and more is learned after it',async()=>{
+  await a.bringToFront();await a.goto(base+'#/data',{waitUntil:'domcontentloaded'});await a.reload();await a.waitForFunction(()=>window.ecuAppReady===true);
+  const [file]=await Promise.all([a.waitForEvent('download'),a.locator('[data-act="exportFull"]').last().click()]);backup=await file.path();assert.equal(JSON.parse(await readFile(backup,'utf8')).progress.novelWords.length,5);
+  await b.evaluate(()=>{location.hash='#/university/designing-research/2';});await b.locator('.up-chapter header small').filter({hasText:'Chapter 2'}).waitFor();await press(b);await b.waitForFunction(()=>JSON.parse(localStorage.getItem('ecu_progress_v2')).novelWords.length===6);});
+ await step('the old backup twice: nothing doubled, nothing newer lost',async()=>{
+  const island=await read(b,'ecu_town_v1'),kept=async()=>{const p=await read(b,'ecu_progress_v2'),s=await read(b,'ecu_studio_v1');return [p.novelWords.length,p.attempts.length,Object.keys(p.wordStates).length,Object.keys(s).filter(k=>k.startsWith('press-exam:')).length];},was=await kept();
+  for(let i=0;i<2;i++){await a.bringToFront();await a.reload();await a.waitForFunction(()=>window.ecuAppReady===true);await a.locator('#restoreFileInput').setInputFiles(backup);await a.locator('[data-act="restoreBackup"]').click();await a.locator('.backup-preview').filter({hasText:'單字紀錄 0 筆'}).waitFor();
+   await Promise.all([a.waitForEvent('load'),a.locator('[data-act="confirmDeviceBackup"]').click()]);await a.waitForFunction(()=>window.ecuAppReady===true);assert.deepEqual(await kept(),was);}
+  assert.deepEqual((await read(b,'ecu_town_v1')).ledger,island.ledger);});
+ assert.deepEqual(errors,[]);console.log('Two tabs passed on '+engine);
+}finally{await browser.close();}

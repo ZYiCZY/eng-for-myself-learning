@@ -1,6 +1,6 @@
 // 資管所考試線：八科中文重點、名詞對照與間隔複習練習。網址 #/university/exam 與 #/university/exam/<科目>。
-import {SUBJECTS} from './exam-line-data.js?v=20261224-exam4';
-import {WRITTEN} from './exam-written-data.js?v=20261224-exam4';
+import {SUBJECTS} from './exam-line-data.js?v=20261224-safe1';
+import {WRITTEN} from './exam-written-data.js?v=20261224-safe1';
 export const BOX_DAYS=[1,3,7,16,35];
 const pad=n=>String(n).padStart(2,'0'),day=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 export const today=()=>day(new Date());
@@ -8,25 +8,31 @@ export const plusDays=(date,n)=>{const [y,m,d]=date.split('-').map(Number);retur
 export const isDue=(state,date)=>!!state?.due&&state.due<=date;
 // box 0: missed, comes back tomorrow. Each right answer on or after its date waits longer: 3, 7, 16, then 35 days.
 export function answered(state,right,date){
- const seen=(state?.seen||0)+1,correct=(state?.correct||0)+(right?1:0);
- if(!right)return {box:0,due:plusDays(date,BOX_DAYS[0]),seen,correct,last:'wrong'};
- if(state?.due&&state.due>date)return {box:state.box,due:state.due,seen,correct,last:'right'};
+ const seen=(state?.seen||0)+1,correct=(state?.correct||0)+(right?1:0),last=right?'right':'wrong',first=state?.seen?firstTry(state):last;
+ const count={seen,correct,last,...(first?{first}:{})};
+ if(!right)return {box:0,due:plusDays(date,BOX_DAYS[0]),...count};
+ if(state?.due&&state.due>date)return {box:state.box,due:state.due,...count};
  const box=Math.min((state?.box||0)+1,BOX_DAYS.length-1);
- return {box,due:plusDays(date,BOX_DAYS[box]),seen,correct,last:'right'};
+ return {box,due:plusDays(date,BOX_DAYS[box]),...count};
 }
+// How the first try went. Records from before this was kept only tell us when every try went the same way; otherwise it stays unknown.
+export const firstTry=s=>s?.first||(!s?.seen?'':s.correct===s.seen?'right':!s.correct?'wrong':'');
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=(id,n)=>'press-exam:'+id+':'+n;
-const all=SUBJECTS.flatMap(s=>s.questions.map((q,n)=>({s,n,q})));
+// n is the question's own number, never its place in the list, so records stay with their question when the bank is reordered.
+export const questionItems=(subjects=SUBJECTS)=>subjects.flatMap(s=>s.questions.map(q=>({s,n:q[4],q})));
+export const writtenItems=(subjects=SUBJECTS,bank=WRITTEN)=>subjects.flatMap(s=>bank[s.id].map(w=>({s,n:w.id,w})));
+const all=questionItems();
 const writtenKey=(id,n)=>'press-written:'+id+':'+n;
-const written=SUBJECTS.flatMap(s=>WRITTEN[s.id].map((w,n)=>({s,n,w})));
+const written=writtenItems();
 export const PASS=8;
 export const scoreOf=(w,ticks)=>w.marks.reduce((sum,[,points],i)=>sum+(ticks?.[i]?points:0),0);
-const writtenState=(log,x)=>{const v=log[writtenKey(x.s.id,x.n)];return {text:typeof v?.text==='string'?v.text:'',previous:typeof v?.previous==='string'?v.previous:'',ticks:Array.isArray(v?.ticks)?v.ticks:[],review:v&&typeof v.due==='string'?v:null};};
+export const writtenState=(log,x)=>{const v=log[writtenKey(x.s.id,x.n)];return {text:typeof v?.text==='string'?v.text:'',previous:typeof v?.previous==='string'?v.previous:'',ticks:Array.isArray(v?.ticks)?v.ticks:[],review:v&&typeof v.due==='string'?v:null};};
 function writtenNote(log,items,date){
  const states=items.map(x=>writtenState(log,x).review),due=states.filter(v=>isDue(v,date)).length;
  return '手寫題寫過 '+states.filter(Boolean).length+'／'+items.length+' 題'+(due?'，今天要再寫 '+due+' 題':'');
 }
-const stateOf=(log,x)=>{const v=log[key(x.s.id,x.n)];return v&&typeof v.due==='string'?v:null;};
+export const stateOf=(log,x)=>{const v=log[key(x.s.id,x.n)];return v&&typeof v.due==='string'?v:null;};
 function tally(log,items,date){
  const states=items.map(x=>stateOf(log,x));
  return {total:items.length,seen:states.filter(Boolean).length,due:states.filter(s=>isDue(s,date)).length};
@@ -37,6 +43,12 @@ export function pickRound(log,items,date,size=10){
  const due=items.filter(x=>isDue(stateOf(log,x),date)),fresh=items.filter(x=>!stateOf(log,x));
  return [...shuffle(due),...shuffle(fresh)].slice(0,size);
 }
+// First tries and latest answers, counted apart; first tries nobody wrote down are left out.
+export function accuracy(log,items){
+ const states=items.map(x=>stateOf(log,x)).filter(Boolean),firsts=states.map(firstTry).filter(Boolean);
+ return {first:firsts.filter(v=>v==='right').length,firsts:firsts.length,latest:states.filter(v=>v.last==='right').length,seen:states.length};
+}
+const accuracyNote=(log,items)=>{const a=accuracy(log,items);return a.seen?'<p class="small muted" data-exam-accuracy>'+(a.firsts?'第一次就答對 '+a.first+'／'+a.firsts+' 題，':'')+'最近一次答對 '+a.latest+'／'+a.seen+' 題</p>':'';};
 const count=t=>'做過 '+t.seen+'／'+t.total+' 題'+(t.due?'，今天要複習 '+t.due+' 題':'');
 export function examCard(log){
  const t=tally(log,all,today());
@@ -45,14 +57,14 @@ export function examCard(log){
 export const subjectFor=slug=>SUBJECTS.find(s=>s.books[0]===slug);
 function overview(log){
  const date=today(),t=tally(log,all,date);
- return '<a class="btn" href="#/university">← 全部教材</a><section class="card up-head up-exam-head"><div class="eyebrow">EXAM LINE</div><h1>資管所考試線</h1><p>先讀中文重點，再做題。想用英文讀同一科，點進科目可以打開 ECU 教材。</p><p class="small muted" data-exam-total>'+count(t)+'。'+writtenNote(log,written,date)+'。</p>'
+ return '<a class="btn" href="#/university">← 全部教材</a><section class="card up-head up-exam-head"><div class="eyebrow">EXAM LINE</div><h1>資管所考試線</h1><p>先讀中文重點，再做題。想用英文讀同一科，點進科目可以打開 ECU 教材。</p><p class="small muted" data-exam-total>'+count(t)+'。'+writtenNote(log,written,date)+'。</p>'+accuracyNote(log,all)
   +(t.due||t.seen<t.total?'<button type="button" class="btn primary" data-exam-start>'+(t.due?'複習今天到期的題目':'八科混合練習')+'</button>':'<p>今天沒有到期的題目。可以進任一科自由練習。</p>')+'</section>'
   +'<ul class="up-exam-list">'+SUBJECTS.map(s=>{const p=tally(log,all.filter(x=>x.s===s),date);return '<li><a class="card" href="#/university/exam/'+s.id+'" data-exam-subject="'+s.id+'"><strong>'+e(s.zh)+'</strong><small>'+count(p)+'</small><small>'+writtenNote(log,written.filter(x=>x.s===s),date)+'</small></a></li>';}).join('')+'</ul>'
   +'<p class="small muted">題目與重點由 AI 協助自編，不是學校的考古題，也未經老師審訂。各校範圍以當年簡章為準。</p>';
 }
 function subject(s,log,volumes){
  const items=all.filter(x=>x.s===s),t=tally(log,items,today());
- return '<a class="btn" href="#/university/exam">← 八科</a><article class="card up-exam"><header><h1>'+e(s.zh)+'</h1><p class="small muted">'+count(t)+'</p><button type="button" class="btn primary" data-exam-start>'+(t.due?'複習今天到期的題目':t.seen<t.total?'開始練習':'再練一次')+'</button></header>'
+ return '<a class="btn" href="#/university/exam">← 八科</a><article class="card up-exam"><header><h1>'+e(s.zh)+'</h1><p class="small muted">'+count(t)+'</p>'+accuracyNote(log,items)+'<button type="button" class="btn primary" data-exam-start>'+(t.due?'複習今天到期的題目':t.seen<t.total?'開始練習':'再練一次')+'</button></header>'
   +'<h2>手寫題</h2><p class="small muted">先自己寫，再對照步驟，依給分重點幫自己打分數。</p><ul class="up-written-list">'+written.filter(x=>x.s===s).map(x=>{const v=writtenState(log,x),r=v.review;return '<li><button type="button" class="up-option" data-exam-written="'+x.n+'"><strong>'+e(x.w.title)+'</strong><small>'+(r?(isDue(r,today())?'今天要再寫，上次 ':'上次 ')+scoreOf(x.w,v.ticks)+'／10 分':v.text?'寫到一半':'約 '+x.w.minutes+' 分鐘')+'</small></button></li>';}).join('')+'</ul>'
   +'<h2>重點</h2>'+s.notes.map(([h,l])=>'<h3>'+e(h)+'</h3><ul>'+l.map(x=>'<li>'+e(x)+'</li>').join('')+'</ul>').join('')
   +'<h2>名詞</h2><dl class="up-exam-terms">'+s.terms.map(([en,zh])=>'<div><dt lang="en">'+e(en)+'</dt><dd>'+e(zh)+'</dd></div>').join('')+'</dl>'
