@@ -58,6 +58,9 @@ on:
       - 'island-map-home.css'
       - 'scripts/island-residents-smoke.mjs'
       - 'js/extra-views.js'
+      - 'js/ereader.js'
+      - 'ereader.css'
+      - 'scripts/ereader-smoke.mjs'
       - 'scripts/study-workflow-test.mjs'
       - 'js/navigation.js'
       - 'js/app.js'
@@ -115,6 +118,7 @@ jobs:
           node scripts/mystery-shelf-smoke.mjs
           node scripts/book-export-smoke.mjs
           node scripts/select-lookup-smoke.mjs
+          node scripts/ereader-smoke.mjs
           node scripts/paper-layer-smoke.mjs
           node scripts/voice-bar-smoke.mjs
           node scripts/island-residents-smoke.mjs
