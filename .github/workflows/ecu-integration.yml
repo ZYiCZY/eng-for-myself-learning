@@ -32,6 +32,10 @@ on:
       - 'js/human-audio.js'
       - 'mini-player.css'
       - 'scripts/voice-bar-smoke.mjs'
+      - 'js/music-player.js'
+      - 'js/music-library.js'
+      - 'music-library.css'
+      - 'scripts/music-library-smoke.mjs'
       - 'js/book-export.js'
       - 'js/novels.js'
       - 'js/book-pictures.js'
@@ -117,6 +121,7 @@ jobs:
           node scripts/select-lookup-smoke.mjs
           node scripts/paper-layer-smoke.mjs
           node scripts/voice-bar-smoke.mjs
+          node scripts/music-library-smoke.mjs
           node scripts/island-residents-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()

@@ -8,7 +8,7 @@ import {renderTownHome,mountTownHome} from './town-home.js?v=20261224-paper1';
 import {takeTown,renderTownMisses} from './town-review.js?v=20261224-ebc1';
 import {mountMapHome} from './island-map-home.js?v=20261224-press9';
 import './paper-layer.js'; // before this file's own router
-import './mini-player.js?v=20261224-paper1';
+import './mini-player.js?v=20261224-mine1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261224-exam4';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
