@@ -1,0 +1,316 @@
+title: The Body Keeps Time
+subtitle: The Science of Sleep and the Inner Clock
+level: B2
+subject: 健康醫學
+colour: #2c3e66
+intro: 從果蠅的基因到夜班護理師，讀懂生理時鐘、睡眠壓力與咖啡因的研究。每個數字都有文獻；這是英文讀本，不是醫療建議。
+
+# A Clock without Hands
+> Explain what a circadian rhythm is.
+> Describe the evidence that the clock is internal.
+Put a plant that opens its leaves by day into a dark cupboard, and for some time it will go on opening and closing them. Nobody has told it that the sun has risen. Something inside the plant is keeping time.
+Humans have such a clock as well. Body temperature falls at night and rises before we wake. Hormones appear and disappear on a schedule. Rhythms like these, which last about a day, are called circadian, from the Latin words for "about" and "day".
+The word "about" matters. For decades, scientists believed that the human clock ran on a day of roughly twenty-five hours, because volunteers who lived without clocks tended to go to bed later and later. But those volunteers were allowed to switch lamps on and off, and light itself moves the clock. When a group at Harvard repeated the work under carefully controlled dim light, the average period turned out to be 24.18 hours, in young and old people alike. [1]
+Eleven minutes is a small error for a watch made of living cells. But it is an error all the same, and errors add up. Without any correction, you would drift away from the world by more than an hour every week. The clock therefore needs to be reset each day, and we shall see how in the third chapter.
+@key
+The clock is inside us: it continues without signals from outside. The world does not drive it. The world corrects it.
+@end
+Notice what kind of mistake the early researchers made. Their measurements were honest, and their volunteers really did follow a longer day. What they had missed was that the experiment itself, with its friendly bedside lamps, was changing the thing they wanted to measure.
+@words
+circadian | adj. | lasting about one day | 晝夜節律的 | circadian rhythm; the circadian clock
+internal | adj. | inside the body or a system | 內在的 | an internal clock
+hormone | n. | a chemical that carries messages in the body | 荷爾蒙 | release a hormone
+volunteer | n. | a person who offers to take part | 自願者 | healthy volunteers
+drift | v. | to move slowly away without control | 漂移、逐漸偏離 | drift away from
+reset | v. | to put a clock or machine back to the right state | 重設、校正 | reset the clock every day
+@end
+@quiz
+? What does the plant in the cupboard show?
+- Plants need no light to live.
++ Some rhythms continue without signals from outside.
+- Leaves open only in the sun.
+- The cupboard was not completely dark.
+= 沒有陽光也照樣開合，代表計時的東西在植物體內。
+? Why did early studies suggest a day of about twenty-five hours?
+- The volunteers were dishonest.
+- The clocks were broken.
+- Older people sleep less.
++ The volunteers controlled their own lamps, and light moved the clock.
+= 實驗設計本身影響了要測量的東西。
+? Which statement about the 24.18-hour result is correct?
++ It was similar in young and older people.
+- It was true only for the young.
+- It shows that humans need no light.
+- It is longer than the old estimate.
+= in young and old people alike [1]。
+? "The world corrects it" means that signals from outside
+- create the clock.
+- stop the clock.
++ keep the clock in step with the real day.
+- make the clock faster every day.
+= 外界不是驅動時鐘，而是每天幫它校正。
+@end
+@write Explain in your own words why "about" is the important part of "circadian".
+The inner clock does not run for exactly twenty-four hours. Because it is slightly too long, it would slowly move away from the real day. This is why the body needs light every day to correct it.
+@end
+
+# The Flies That Could Not Tell the Time
+> Follow the logic of a classic genetic experiment.
+> Explain how a molecular clock can work.
+In the late 1960s, a student named Ronald Konopka began to look for flies that got the time wrong. His supervisor, Seymour Benzer, was interested in whether single genes could shape behaviour. Many colleagues thought the idea was hopeless. Behaviour, they said, was far too complicated.
+Fruit flies normally come out of their cases at dawn, and they are active on a cycle of about twenty-four hours. Konopka exposed flies to a chemical that causes mutations and then searched among their descendants for the ones that kept strange hours. He found three. One kind had a cycle of 19 hours. Another had a cycle of 28 hours. The third had no rhythm at all.
+Then came the real surprise. All three changes appeared to be in the same gene. [2] It was as if somebody had found one screw in a watch which, turned one way, made it fast, turned the other way, made it slow, and, when removed, stopped it.
+The gene was called period. Later work, for which Jeffrey Hall, Michael Rosbash and Michael Young received the Nobel Prize in 2017, showed how such a gene could keep time. In simple terms, the cell uses the gene to make a protein. The protein slowly collects and finally switches off its own gene. Then the protein breaks down, the gene switches on again, and the cycle starts once more.
+@case The kitchen tap
+Imagine a tap that fills a bucket. When the bucket is full, its weight pulls a string that closes the tap. But the bucket has a small hole. The water slowly runs out, the bucket rises, the string becomes loose, and the tap opens again.
+Nobody is watching this system, and there is no clock in it. Yet it opens and closes at regular times. Change the size of the hole, and you change the length of the "day". This is, very roughly, what the mutations did.
+@end
+The lesson reaches beyond flies. Similar genes have been found in many animals, including humans. A question that sounded philosophical, how living things know the time, turned out to have an answer that you could breed, count and test.
+@words
+gene | n. | a part of DNA that carries information for the body | 基因 | a single gene
+mutation | n. | a change in a gene | 突變 | cause a mutation
+descendant | n. | a child, grandchild and so on | 後代 | among their descendants
+behaviour | n. | the way a person or animal acts | 行為 | shape behaviour
+protein | n. | a substance that does much of the work in cells | 蛋白質 | make a protein
+switch off | v. | to stop something from working | 關閉 | switch off a gene
+@end
+@quiz
+? What was surprising about the three kinds of flies?
+- They all died young.
++ Their different problems seemed to come from one gene.
+- They could not see light.
+- They had no genes in common.
+= 太快、太慢、完全沒節律，竟然都指向同一個基因 [2]。
+? In the tap example, what does the full bucket represent?
++ The protein that switches off its own gene
+- The sun
+- The fly
+- The scientist
+= 水桶滿了會關水龍頭，就像蛋白質累積後關掉自己的基因。
+? What would happen if the hole in the bucket were smaller?
+- The tap would never open.
+- The cycle would be shorter.
++ The cycle would be longer.
+- Nothing would change.
+= 洞小、水流得慢，等水桶變輕就更久，週期變長。
+? Why did colleagues doubt the project?
+- Flies are expensive.
+- The chemical was dangerous.
+- The clock had already been explained.
++ They thought behaviour was too complicated for single genes.
+= Behaviour, they said, was far too complicated.
+@end
+@write Describe another everyday system that regulates itself, as the tap does.
+A fridge regulates itself. When it gets too warm, the motor starts. When it is cold enough, the motor stops. Nobody has to watch it, but the temperature stays almost the same.
+@end
+
+# Light Finds Another Way In
+> Explain how light resets the clock.
+> Interpret an experiment that rules out other explanations.
+If the clock needs correction, how does the news of daylight reach it? The master clock in mammals sits deep in the brain, in a pair of tiny areas called the suprachiasmatic nucleus, or SCN. No light shines there. The message must come from the eyes.
+For more than a century, textbooks described two kinds of light-sensitive cells in the eye: rods, for dim light, and cones, for colour. It seemed obvious that they must inform the clock as well. But there was an awkward fact. Mice without working rods and cones could still set their clocks by light, although they could not see.
+In 2002, David Berson and his colleagues recorded from the cells in the rat eye that send their fibres to the SCN. They blocked every signal from rods and cones. The cells went on responding to light. They were themselves sensitive to it. [3] A third kind of light detector had been sitting in the eye all along, not making pictures, but measuring brightness.
+@key
+An eye does two jobs. It shows you the world, and it tells your body what time it is.
+@end
+This has practical consequences. Some blind people, whose image-forming cells no longer work, still have clocks that follow the day. Others, who have lost their eyes, may drift through the weeks, sleepy at noon and awake at midnight.
+It also explains why the timing of light matters. Bright light in the evening tells the clock that the day is not over, and pushes it later. Bright light in the early morning pulls it earlier. An ordinary room at night is far darker than a cloudy day outside, yet it is brighter than anything our ancestors met after sunset, except for a fire.
+@words
+sensitive | adj. | reacting easily to something | 敏感的 | sensitive to light
+awkward | adj. | difficult to deal with or explain | 棘手的、尷尬的 | an awkward fact
+fibre | n. | a long thin part of a nerve cell | 纖維 | nerve fibres
+block | v. | to stop something from passing | 阻斷 | block a signal
+detector | n. | something that notices the presence of a thing | 偵測器 | a light detector
+consequence | n. | a result of something | 後果、影響 | practical consequences
+@end
+@quiz
+? Why was the fact about the mice "awkward"?
+- Mice do not sleep at night.
++ It did not fit the idea that rods and cones inform the clock.
+- The mice were too old.
+- Nobody could repeat it.
+= 沒有視桿、視錐細胞還能對時，跟教科書的說法不合。
+? Why did Berson's team block the signals from rods and cones?
+- To make the rats sleep
+- To protect the eye
++ To show that the cells responded to light by themselves
+- To test colour vision
+= 排除其他訊號來源後仍有反應，才能證明細胞自己感光。
+? What happens if you see bright light late in the evening?
++ The clock is pushed later.
+- The clock is pulled earlier.
+- The clock stops.
+- Nothing, because the eyes are tired.
+= 傍晚的亮光告訴時鐘「白天還沒結束」，就會往後延。
+? What do the third kind of cells mainly measure?
+- Colour
+- Movement
+- Faces
++ Brightness
+= not making pictures, but measuring brightness.
+@end
+@write Give advice to someone who cannot fall asleep before 3 a.m. Use what you know about light.
+Try to go outside soon after you wake up, because morning light can move the clock earlier. In the evening, use fewer and softer lamps. The change will take several days, so keep the same time for getting up.
+@end
+
+# Two Forces and a Cup of Coffee
+> Explain the two-process model of sleep.
+> Evaluate a study about caffeine.
+The clock alone does not explain why you are exhausted after a night without sleep. In 1982, Alexander Borbély proposed a model that is still taught today. Sleep, he argued, depends on two processes. [4]
+One is the clock, which opens and closes the gate for sleep at roughly the same hours each day. The other is sleep pressure. From the moment you wake up, pressure builds, like sand running into a bag. When you sleep, the bag is emptied. You fall asleep easily when the bag is heavy and the gate is open.
+The model explains a familiar mystery. After a night without sleep, many people feel terrible at four in the morning but strangely better at nine, although they have now been awake even longer. The bag is heavier, but the clock has begun its day.
+Where does coffee come in? While we are awake, a substance called adenosine collects in the brain and is part of the feeling of sleepiness. Caffeine sits in the places where adenosine would act, and hides the message. It does not empty the bag. It only covers the scales.
+How late is too late? In one study, volunteers took 400 milligrams of caffeine, about the amount in several cups of coffee, at bedtime, three hours before it, or six hours before it. Compared with a placebo, sleep was disturbed at all three times. [5] Notice the limits, however. The dose was large, and people differ greatly in how fast they remove caffeine. The study does not prove that a small tea at four o'clock will ruin your night. It does suggest that "I drink coffee after dinner and sleep perfectly" deserves a careful test.
+@table What each process does
+Process | What drives it | What you notice
+The clock | The inner day, corrected by light | Sleepy and alert at similar times each day
+Sleep pressure | Hours since you last slept | The longer awake, the sleepier
+Caffeine | Hides one signal of pressure | Less sleepy, but no less in need of sleep
+@end
+@words
+exhausted | adj. | extremely tired | 筋疲力盡的 | feel exhausted
+propose | v. | to suggest an idea for others to consider | 提出 | propose a model
+pressure | n. | a force that builds up and pushes | 壓力 | sleep pressure builds
+placebo | n. | something that looks like a drug but has no active part | 安慰劑 | compared with a placebo
+disturb | v. | to interrupt or make worse | 干擾 | disturb your sleep
+dose | n. | the amount of a drug taken at one time | 劑量 | a large dose
+@end
+@quiz
+? Why may someone feel better at 9 a.m. after a night without sleep?
+- The sleep pressure has gone.
++ The clock has begun its daytime phase.
+- They have had enough rest.
+- Adenosine disappears at sunrise.
+= 睡眠壓力更重了，但生理時鐘進入白天，所以感覺比較清醒。
+? "It only covers the scales" means that caffeine
++ hides the feeling of sleepiness without removing the need for sleep.
+- makes you lose weight.
+- empties the bag of sand.
+- destroys adenosine.
+= 只是遮住秤上的數字，沙袋的重量沒有變。
+? What did the caffeine study compare?
+- Coffee and tea
+- Young and old people
+- Weekdays and weekends
++ A fixed dose at three different times, and a placebo
+= 固定 400 毫克，在睡前 0、3、6 小時，和安慰劑比較 [5]。
+? Which conclusion goes too far?
+- A large dose six hours before bed can disturb sleep.
+- People react differently to caffeine.
++ Any tea in the afternoon will ruin everyone's night.
+- The dose in the study was large.
+= 研究用的是大劑量，不能推到所有人的一小杯茶。
+@end
+@write Design a simple one-week test to find out whether coffee affects your own sleep.
+For three days I will drink no coffee after noon, and for three days I will drink one cup at five o'clock. Every morning I will write down when I fell asleep and how I feel. I will keep my bedtime the same, so that only one thing changes.
+@end
+
+# The Debt You Cannot Feel
+> Describe the results of a sleep restriction experiment.
+> Explain why self-judgement can fail.
+Can you train yourself to need less sleep? Many people believe that they have. In 2003, Hans Van Dongen and his colleagues published an experiment that should worry them.
+Forty-eight healthy adults took part. For fourteen days, some of them were allowed eight hours in bed each night, some six and some four. Another group stayed awake for three nights. During the day, all of them did tests of attention and memory.
+The people with eight hours did well. In the six-hour and four-hour groups, performance fell, and it went on falling, day after day. By the end, the restricted groups made as many errors as people who had gone without sleep for up to two whole nights. [6]
+The most important result was a different one. The volunteers were also asked how sleepy they felt. In the first days, the numbers rose. Then they almost stopped rising. The people were getting worse, but they thought that they had adapted.
+@key
+Tiredness damages the very judgement that you would need in order to notice it.
+@end
+How serious is it? In a study in Australia, people who had been awake for 17 to 19 hours performed on some tests as badly as, or worse than, people with a blood alcohol level of 0.05 per cent, a level at which driving is already illegal in many countries. [7] Nobody would say, "I have had a few drinks, but I am used to it." Yet after a long day, we take the car keys.
+We should be careful with these findings as well. Laboratory tests are dull, and real work can wake us up. People differ, and a few truly need less sleep than others. But if you are sure that you are one of them, remember that the volunteers were sure, too.
+@words
+debt | n. | something that you owe | 債 | build up a sleep debt
+restrict | v. | to limit | 限制 | restrict sleep to six hours
+performance | n. | how well a person does a task | 表現 | performance fell
+adapt | v. | to change so as to fit a new situation | 適應 | adapt to less sleep
+judgement | n. | the ability to decide sensibly | 判斷力 | trust your own judgement
+legal limit | n. | the most that the law allows | 法定上限 | above the legal limit
+@end
+@quiz
+? What happened to performance in the six-hour group?
+- It improved after a week.
+- It fell once and then stayed the same.
++ It went on falling over the two weeks.
+- It did not change.
+= performance fell, and it went on falling, day after day.
+? What was the most important result, according to the writer?
++ People did not notice how much worse they were getting.
+- Four hours is enough.
+- Memory is more important than attention.
+- Young people sleep badly.
+= 表現一直變差，自己覺得的睡意卻幾乎不再上升。
+? What is the comparison with alcohol meant to show?
+- Tired people should drink.
+- Alcohol helps people sleep.
+- All drivers are tired.
++ Being awake for long can harm performance to a similar degree.
+= 醒著 17 到 19 小時，某些測驗表現和酒測值 0.05% 相當或更差 [7]。
+? Why does the writer mention that "the volunteers were sure, too"?
+- To praise them
++ To warn readers against trusting their own feeling
+- To say that the study was wrong
+- To show that they were experts
+= 實驗裡的人也很確定自己適應了，結果並沒有。
+@end
+@write A colleague says, "I only need five hours." Write a polite answer that uses evidence.
+You may be right, because people do differ. However, in one experiment, people who slept too little felt that they had adapted while their test results kept getting worse. It might be worth sleeping longer for a week and comparing how you work.
+@end
+
+# Living against the Clock
+> Discuss how society and the body disagree about time.
+> Give balanced advice based on evidence.
+Your body has a time, and your society has another one. When they do not agree, you live in two time zones without leaving home.
+Some people are naturally early, and some are late. Teenagers in particular tend to shift later, which is one reason why they are hard to wake for school. On free days, late types sleep until their own clock wakes them. Till Roenneberg and his colleagues call the difference between free days and work days social jetlag. In a large survey, more social jetlag went together with higher body weight. [8]
+Went together with: read that phrase carefully. A survey can show that two things appear in the same people. It cannot show, by itself, that one causes the other. People who work at night may also eat different food, earn less or have more stress.
+@case Two weeks of night shifts
+Mina is a nurse in this book, and she is invented, but her problem is not. She works at night for two weeks and then returns to days. On her first free day, she comes home at eight in the bright morning, with her clock shouting that it is time to be awake.
+She cannot change the hospital. She can wear dark glasses on the way home, keep her bedroom dark and cool, and ask her family not to call before three. She can take the bus instead of the car. And she can ask the head nurse whether the shifts could move forward, from day to evening to night, rather than jump back and forth.
+@end
+What should the rest of us do? The honest answer is modest. Keep a similar time for getting up, also at the weekend. Look for daylight in the morning, and let the evening be dim. Move the last strong coffee to an earlier hour. If you have slept badly for weeks, or if you stop breathing or fall asleep at the wheel, see a doctor, because these are not questions for a book.
+Above all, stop treating sleep as time stolen from life. Three billion years of evolution have produced creatures that rest in time with a turning planet. It would be strange if we were the only ones who had found something better to do.
+@words
+survey | n. | a study that asks many people questions | 調查 | a large survey
+cause | v. | to make something happen | 導致 | cause a problem
+shift | n. | a period of work in a day or night | 輪班 | work night shifts
+invented | adj. | not real; made up | 虛構的 | an invented example
+modest | adj. | here, not very large or dramatic | 有限的、樸實的 | a modest answer
+evolution | n. | the slow change of living things over generations | 演化 | millions of years of evolution
+@end
+@quiz
+? What is social jetlag?
+- Tiredness after a flight
++ The difference between your sleep times on free days and work days
+- A fear of social events
+- Working at night
+= 放假和上班日的作息落差，就像人在家卻在跨時區。
+? Why does the writer stress "went together with"?
+- To show that weight causes jetlag
+- To make the sentence longer
+- To say that the survey was small
++ To remind readers that correlation is not causation
+= 調查只能看到兩件事一起出現，不能直接說誰造成誰。
+? Which step can Mina take herself?
++ Keep her bedroom dark and cool
+- Change the turning of the planet
+- Close the hospital at night
+- Remove her inner clock
+= 她改變不了醫院，但可以控制光線、溫度和回家的方式。
+? What is the tone of the final paragraph?
+- Angry
+- Bored
++ Gently ironic
+- Frightened
+= 「只有我們找到比睡覺更好的事？那還真奇怪」是溫和的反諷。
+@end
+@write Should schools start later for teenagers? Give one argument for and one difficulty.
+A later start would fit the clock of most teenagers, so they might sleep longer and learn better. However, many parents must be at work early, and younger children would need somebody at home. A school could try it for one term and compare the results.
+@end
+@refs
+[1] Czeisler, C. A., Duffy, J. F., Shanahan, T. L., et al. (1999). Stability, precision, and near-24-hour period of the human circadian pacemaker. Science, 284(5423), 2177-2181. | https://pubmed.ncbi.nlm.nih.gov/10381883/
+[2] Konopka, R. J., & Benzer, S. (1971). Clock mutants of Drosophila melanogaster. Proceedings of the National Academy of Sciences, 68(9), 2112-2116. | https://pubmed.ncbi.nlm.nih.gov/5002428/
+[3] Berson, D. M., Dunn, F. A., & Takao, M. (2002). Phototransduction by retinal ganglion cells that set the circadian clock. Science, 295(5557), 1070-1073. | https://pubmed.ncbi.nlm.nih.gov/11834835/
+[4] Borbély, A. A. (1982). A two process model of sleep regulation. Human Neurobiology, 1(3), 195-204. | https://pubmed.ncbi.nlm.nih.gov/7185792/
+[5] Drake, C., Roehrs, T., Shambroom, J., & Roth, T. (2013). Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. Journal of Clinical Sleep Medicine, 9(11), 1195-1200. | https://pubmed.ncbi.nlm.nih.gov/24235903/
+[6] Van Dongen, H. P. A., Maislin, G., Mullington, J. M., & Dinges, D. F. (2003). The cumulative cost of additional wakefulness. Sleep, 26(2), 117-126. | https://pubmed.ncbi.nlm.nih.gov/12683469/
+[7] Williamson, A. M., & Feyer, A. M. (2000). Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication. Occupational and Environmental Medicine, 57(10), 649-655. | https://pubmed.ncbi.nlm.nih.gov/10984335/
+[8] Roenneberg, T., Allebrandt, K. V., Merrow, M., & Vetter, C. (2012). Social jetlag and obesity. Current Biology, 22(10), 939-943. | https://pubmed.ncbi.nlm.nih.gov/22578422/
+@end

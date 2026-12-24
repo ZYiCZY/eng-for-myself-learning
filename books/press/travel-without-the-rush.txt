@@ -1,0 +1,262 @@
+title: Travel without the Rush
+subtitle: How to See Less and Enjoy More
+level: B1
+subject: 旅遊
+colour: #1b6b63
+intro: 五天跑六個城市，回家只記得火車站。跟著兩個朋友的旅行，學計畫、時差、省錢和當個好客人的英文。
+
+# Six Cities in Five Days
+> Compare two ways of travelling.
+> Talk about plans and mistakes in the past.
+Last spring, Ivy and Jon planned their first big trip together. Ivy made a list. It had six cities, eleven museums and one volcano. They had five days.
+On the first day, everything went well. On the second day, they got up at five to catch a train, and they fell asleep on it and missed the mountains. By the third day, Jon could not remember whether the church with the blue ceiling was in the second city or the third. On the fourth day, they had an argument in front of a fountain about a sandwich.
+"What did you like best?" a friend asked them later. They looked at each other. "The train station in the rain," said Jon. "We missed our train, so we sat there for two hours. An old man taught us a card game."
+It is a strange answer, but many travellers will understand it. A long list of places feels like good value. But when every hour has a plan, there is no space for anything to happen.
+@table Two ways to plan the same five days
+Question | The fast way | The slow way
+How many beds? | Five | One or two
+What is a good day? | We saw everything on the list | Something surprised us
+What do you do when it rains? | Get angry | Find a café and stay
+What do you remember? | Stations | People, smells and mistakes
+@end
+Slow travel does not mean that you must stay for a month. It means that you choose. One city, three things you really want to see, and one empty afternoon. The empty afternoon is not a mistake in the plan. It is the plan.
+@words
+volcano | n. | a mountain that can throw out fire and hot rock | 火山 | climb a volcano
+miss | v. | to be too late for something, or not see it | 錯過 | miss the train
+argument | n. | an angry talk between people who disagree | 爭吵 | have an argument about
+value | n. | how much something is worth for its price | 價值 | good value for money
+traveller | n. | a person who is on a trip | 旅行者 | a young traveller
+space | n. | here, free time or room for something | 空間 | leave space for surprises
+@end
+@quiz
+? What did Jon and Ivy like best?
+- The blue ceiling
+- The volcano
++ The time at the station after they missed a train
+- The sandwich
+= The train station in the rain... An old man taught us a card game.
+? Why could Jon not remember the church?
++ They had seen too many places too quickly.
+- He did not like churches.
+- He was asleep.
+- It was closed.
+= 三天跑好幾個城市，全部混在一起了。
+? What does "It is the plan" mean?
+- The travellers made a mistake.
+- Every hour must be full.
+- They forgot to plan.
++ Free time is left on purpose.
+= 空白的下午不是漏排，是故意留的。
+? Which sentence describes slow travel best?
+- You must stay for a month.
++ You choose a few things and leave some time free.
+- You never use trains.
+- You travel alone.
+= Slow travel does not mean that you must stay for a month. It means that you choose.
+@end
+@write Describe a trip that went wrong. What do you remember now?
+Two years ago we went to the beach, and it rained for three days. We played cards and cooked soup. I do not remember being angry. I remember the soup.
+@end
+
+# Before You Go
+> Make a useful packing list.
+> Ask a hotel clear questions by email.
+Ivy has a rule now: pack your bag, and then take out one third. You will wear the same comfortable shoes every day. You will not read four books.
+Some things, however, should never stay at home. Take your passport and check its last date, because some countries want it to be good for several months after your trip. Take your medicine in its own box, with a note of its name. Keep these things in the small bag that stays with you, not in the suitcase that goes under the plane.
+Money is easier than it used to be, but do not depend on one card. Machines break, and banks stop cards when they see something unusual. Two cards in two different places and a little cash will solve most problems.
+It is also polite, and useful, to learn five words of the local language: hello, please, thank you, sorry and delicious. You may say them badly. People will smile, and the smile is the reason to do it.
+@case An email to a small hotel
+Dear Sir or Madam,
+We have a booking for two people from 4 to 7 May, under the name Ivy Tan. Our train arrives at 22.40. Will somebody be at the front desk at that time?
+We would also like to know whether there is a lift, because my friend has a bad knee. Finally, is it possible to leave our bags at the hotel after we check out on the last day?
+Thank you very much for your help.
+Kind regards, Ivy Tan
+@end
+Look at the email again. It gives the name and the dates first. Then it asks three clear questions, and each one has a reason. A busy person can answer it in one minute. That is good writing in any language.
+@words
+pack | v. | to put things in a bag for a trip | 打包 | pack your bag; a packing list
+comfortable | adj. | nice to wear or sit in | 舒適的 | comfortable shoes
+depend on | v. | to need something in order to be all right | 依賴 | depend on one card
+cash | n. | money in coins and notes | 現金 | pay in cash
+arrive | v. | to get to a place | 抵達 | arrive at 22.40
+lift | n. | a machine that carries people up and down (US: elevator) | 電梯 | take the lift
+@end
+@quiz
+? Where should you keep your medicine?
+- In the big suitcase
+- At home
++ In the small bag that stays with you
+- In your shoes
+= Keep these things in the small bag that stays with you. 託運的可能會遲到或弄丟。
+? Why does the writer suggest two cards?
++ One card may stop working.
+- Two cards are cheaper.
+- Hotels ask for two.
+- Cash is not allowed.
+= Machines break, and banks stop cards...
+? Why does Ivy write about her friend's knee?
+- To get a lower price
++ To explain why she asks about a lift
+- To make the hotel sad
+- To cancel the booking
+= 每個問題都附上理由，對方比較好幫忙。
+? What makes the email good?
+- It is very long.
+- It uses difficult words.
+- It has no name.
++ It gives the facts first and asks clear questions.
+= 先給名字和日期，再問三個清楚的問題。
+@end
+@write Write a short email to a hotel. Ask two questions and give a reason for one of them.
+Dear Sir or Madam, I have a booking for 12 June under the name Chen. Is breakfast included? Could I have a quiet room, because I must work in the evening? Kind regards, Lin Chen
+@end
+
+# Your Body Is Still at Home
+> Explain what jet lag is.
+> Give advice about the first two days of a trip.
+Ivy once flew across eight time zones. At three in the morning she was wide awake in a dark hotel room, eating nuts. At three in the afternoon, in the best museum in the city, she fell asleep on a bench.
+This is jet lag. Your body has a clock inside it. The clock tells you when to sleep, when to eat and when to be warm. It follows the light at home, and it cannot jump eight hours in one night. For a few days, your watch is in the new city, but your body is still in the old one.
+The best tool is light. Daylight tells the clock what time it is, and it can move the clock earlier or later, depending on when you see it. [1] The clock usually finds it easier to go to bed later than earlier. That is why flying west is often easier than flying east.
+What can you do? Keep the first day simple. Walk outside in the daylight, eat at local times, and try not to sleep for four hours in the afternoon. A short nap is fine. Do not drive a car when you have just crossed the world. And if you take medicine at fixed times, ask your doctor or pharmacist before you go.
+@key
+Do not plan the most important thing for the first day. The city will be there tomorrow, and so will you.
+@end
+@words
+time zone | n. | an area where all clocks show the same time | 時區 | cross eight time zones
+wide awake | adj. | not sleepy at all | 完全清醒的 | wide awake at 3 a.m.
+jet lag | n. | tiredness after a long flight to another time zone | 時差反應 | suffer from jet lag
+nap | n. | a short sleep in the day | 小睡 | take a nap
+local | adj. | of the place where you are | 當地的 | at local time; local food
+fixed | adj. | not changing | 固定的 | at fixed times
+@end
+@quiz
+? What causes jet lag?
+- Bad food on the plane
++ The body's clock still follows the time at home.
+- Sitting in a small seat
+- Cold weather
+= your body is still in the old one. 體內的時鐘還停在家裡的時間。
+? What is the best tool to move the body's clock?
+- Nuts
+- A long nap
+- Coffee
++ Light
+= The best tool is light.
+? Why is flying west often easier?
++ It is easier for the body to go to bed later.
+- The flight is shorter.
+- The sun is stronger.
+- There are fewer people.
+= 往西飛等於晚一點睡，比提早睡容易。
+? What does the writer say about the first day?
+- See everything at once.
+- Drive to the hotel.
++ Keep it simple.
+- Stay in bed.
+= Keep the first day simple.
+@end
+@write A friend will fly to another continent. Give three pieces of advice.
+Go outside in the daylight on your first day. Eat when the local people eat. Do not plan anything important for the first morning.
+@end
+
+# Being a Good Guest
+> Discuss the problem of too many visitors.
+> Express both sides of a question.
+A city is not a museum. People live there. They need to buy bread, take children to school and sleep at night.
+In some famous places, this has become difficult. Flats are rented to visitors for a few days, so local families cannot find a home. Shops that sold vegetables now sell magnets. Everybody comes in the same months and stands in the same street to take the same photograph.
+Venice is the best-known example. In April 2024, the city began an experiment. On 29 busy days, visitors who came only for the day had to pay five euros to enter the old city. People who stayed in a hotel did not have to pay, although they had to register. [2]
+Was it a good idea? Some people said that it was fair, because day visitors use the city but leave little money there. Others said that five euros would not stop anybody, and that a city should not have an entrance like a theme park. Both sides wanted the same thing: a city that is still alive.
+You cannot solve this problem alone, but you can choose how you visit. Go in a quiet month. Stay longer in one place. Eat where there is no picture of the food on the door. Speak softly at night. Ask before you take a photograph of a person, and accept it when the answer is no.
+@case The laundry
+In a narrow street, Jon sees a line of white shirts between two windows. It is a perfect picture. Then a woman comes out, sees his camera and closes the window hard.
+Jon puts the camera away. "Sorry," he says. "They are very white." The woman looks at him for a moment. Then she laughs. "Vinegar," she says. "In the water." He has no photograph of that street. But he washes his shirts with vinegar now.
+@end
+@words
+guest | n. | a person who visits another person's home | 客人 | a good guest
+rent | v. | to pay, or be paid, for the use of a home | 租、出租 | rent a flat
+experiment | n. | something you try in order to learn from it | 實驗 | begin an experiment
+register | v. | to put your name on an official list | 登記 | register online
+entrance | n. | the way into a place | 入口 | the main entrance
+narrow | adj. | not wide | 狹窄的 | a narrow street
+@end
+@quiz
+? Why is it hard for local families to find a home in some cities?
+- The houses are too old.
++ Many flats are rented to visitors.
+- Families prefer hotels.
+- There are no schools.
+= Flats are rented to visitors for a few days.
+? Who had to pay five euros in Venice in 2024?
++ People who came only for the day, on certain busy days
+- Everybody who lived there
+- All hotel guests
+- Only children
+= 只有特定 29 天、當天來回的遊客要付。
+? What did people on both sides want?
+- More magnets
+- A theme park
+- No visitors at all
++ A city that is still alive
+= Both sides wanted the same thing: a city that is still alive.
+? What did Jon get instead of a photograph?
+- A shirt
+- A new camera
++ A small conversation and some useful advice
+- A meal
+= 他收起相機、道歉，反而得到一段對話和洗衣秘訣。
+@end
+@write Should visitors pay to enter a famous city? Give one reason for and one reason against.
+A fee can help the city pay for cleaning, so it seems fair. However, it may stop poor people from visiting, and rich people will come anyway.
+@end
+
+# The Way Home
+> Tell a travel story in a clear order.
+> Say what a trip has changed.
+On the last evening of their second trip, Ivy and Jon sat on the steps of a small square. They had stayed in one town for five days. They had seen three of the eleven things in the guidebook.
+But the baker knew them now. "The usual?" she asked every morning, and that made them happier than any museum. Jon had learned the numbers from one to twenty. Ivy had found a path along the river that was not on any map she had seen.
+"What shall we tell people?" asked Jon. "We did nothing."
+It is hard to tell the story of a slow trip, because nothing big happened. One trick is to choose one hour and tell it well. Where were you? What could you hear? What went wrong? What did somebody say?
+Ivy tried it on the train home. "It was seven in the evening," she wrote. "The bells were ringing, and they were not together. One was always late. An old man on the next step said, 'That one has been late since 1962.' Nobody has ever repaired it. He said that they would miss it."
+She read it to Jon. "That's it," he said. "That's the whole trip."
+When you come home, do not wash everything away on the first day. Cook one thing that you ate there. Send a card to the hotel. And look at your own street as if you had only five days in it. Which way would you walk? Whom would you talk to? Somewhere, a visitor is standing in front of your bakery and thinking that it is the best place in the world.
+@words
+square | n. | an open place in a town with buildings around it | 廣場 | in the main square
+the usual | phr. | the same thing that you always order | 老樣子 | "The usual?" asked the baker.
+guidebook | n. | a book that tells visitors about a place | 旅遊指南 | according to the guidebook
+trick | n. | here, a clever way to do something | 訣竅 | a useful trick
+ring | v. | to make the sound of a bell | （鐘）響 | The bells are ringing.
+repair | v. | to make something work again | 修理 | repair the clock
+@end
+@quiz
+? Why did the baker's question make them happy?
+- The bread was free.
++ It showed that she knew them.
+- She spoke their language.
+- She sold magnets.
+= "The usual?" 代表她記得他們，他們像當地人了。
+? What is the writer's trick for telling a travel story?
+- Tell everything in order.
+- Show all the photographs.
++ Choose one hour and tell it well.
+- Read from the guidebook.
+= choose one hour and tell it well.
+? Why has nobody repaired the late bell?
++ People love it as it is.
+- It is too expensive.
+- Nobody has noticed.
+- The old man broke it.
+= He said that they would miss it. 修好了大家反而會想念。
+? What does the last paragraph ask you to do?
+- Travel again soon
+- Move to a new town
+- Open a bakery
++ See your own street with a visitor's eyes
+= look at your own street as if you had only five days in it.
+@end
+@write Choose one hour from a trip or from last week. Tell it in four or five sentences.
+It was six in the morning, and the market was still dark. A man was washing fish and singing. He sang the same line again and again. "I only know one line," he told me. I bought a fish that I did not need.
+@end
+@refs
+[1] Sack, R. L. (2010). Clinical practice. Jet lag. The New England Journal of Medicine, 362(5), 440-447. | https://pubmed.ncbi.nlm.nih.gov/20130253/
+[2] Euronews Travel. (25 April 2024). Venice entry fee: Here are all the dates when you'll have to pay to visit in 2024. | https://www.euronews.com/2024/04/25/venice-entry-fee-here-are-all-the-dates-when-youll-have-to-pay-to-visit-in-2024
+@end

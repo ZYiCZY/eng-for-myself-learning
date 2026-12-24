@@ -1,0 +1,322 @@
+title: What Experts Mean by "Maybe"
+subtitle: On Uncertainty, Trust and the Words between Yes and No
+level: C2
+subject: 時事
+colour: #3a3f58
+intro: 「很可能」是幾成？從冷戰情報、氣候報告到義大利地震審判，看一個含糊的字怎麼改變決策、信任，甚至讓專家坐上被告席。
+
+# A Serious Possibility
+> Follow an argument about the imprecision of ordinary words.
+> Appreciate irony in institutional prose.
+In March 1951 the American intelligence community completed a secret estimate on Yugoslavia. Would the Soviet Union and its allies attack before the year was out? The authors laboured over the wording and concluded that an attack "should be considered a serious possibility".
+A few days later a senior official at the State Department chatted with Sherman Kent, whose office had produced the text, and asked, almost in passing, what the phrase had meant. Kent replied that, personally, he put the odds at around 65 to 35 in favour of an attack. The official was startled. He had read the same words and taken them to mean something considerably lower.
+Kent, who was not a man to leave a splinter in his hand, went back to the colleagues who had signed the estimate and asked each of them for a number. They had debated the wording of the document together. Their private odds ranged from about 20 to 80 at one end to 80 to 20 at the other. [1] They had agreed, it emerged, on a phrase, and on nothing else.
+It would be comforting to call this carelessness, but it was closer to the reverse. The phrase had survived precisely because it was vague. A sentence to which everyone can assent is often a sentence in which everyone has heard himself. Consensus had been achieved at the price of content, and nobody had noticed the transaction.
+Kent spent years arguing that a small set of expressions should be tied to numerical ranges, so that "probable" would mean one thing on every desk. He divided his colleagues, with some affection, into mathematicians and poets. The poets held that language ought not to be put in irons, and that a number lends a guess an air of precision it has not earned. The mathematicians answered that a guess does not become more honest by being mumbled.
+@key
+Vagueness is not the same as modesty. A modest speaker tells you how little he knows. A vague one lets you find out later.
+@end
+Both camps had a point, and the quarrel is not over. This book is about what lies between them: the narrow, crowded territory of probably, conceivably, not inconsistent with, and we cannot rule out.
+@words
+imprecision | n. | lack of exactness | 不精確 | the imprecision of ordinary words
+assent | v. | to agree, often formally | 同意 | assent to a proposal
+consensus | n. | general agreement in a group | 共識 | reach a consensus
+splinter | n. | a tiny sharp piece of wood in the skin | （扎進皮膚的）刺 | remove a splinter
+in passing | phr. | briefly, while talking about something else | 順帶地 | mention in passing
+mumble | v. | to speak unclearly and quietly | 含糊地說 | mumble an answer
+@end
+@quiz
+? What did Kent's enquiry among his colleagues reveal?
+- That one of them had lied
++ That agreement on wording had concealed deep disagreement about the odds
+- That the estimate had been leaked
+- That most of them expected no attack
+= 字句是一起定的，心裡的機率卻從兩成到八成都有。
+? "Nobody had noticed the transaction" suggests that
++ meaning had been given up in exchange for agreement without anyone realising it.
+- money had changed hands.
+- the document had been sold.
+- the officials had not signed.
+= 用「內容」換到「共識」，這筆交易沒人察覺。
+? What was the poets' strongest objection to numbers?
+- Numbers are ugly.
+- Officials cannot count.
++ A number may suggest more precision than the evidence supports.
+- Numbers are secret.
+= a number lends a guess an air of precision it has not earned.
+? How does the key idea distinguish the modest from the vague speaker?
+- The modest speaker says less.
+- The vague speaker is always wrong.
+- The modest speaker avoids all estimates.
++ The modest speaker is open about the limits of his knowledge.
+= 謙虛的人會明說自己知道多少；含糊的人讓你事後才發現。
+@end
+@write "A guess does not become more honest by being mumbled." Defend or attack this claim in a short paragraph.
+I am inclined to defend it. When a forecaster says that something "may well" happen, the phrase protects the forecaster rather than the listener, since no outcome could ever refute it. A stated range can be criticised, compared and improved. If the number later looks foolish, that embarrassment is exactly the information we needed.
+@end
+
+# The Ear of the Listener
+> Interpret experimental findings about probability language.
+> Consider why defining terms may not be enough.
+Suppose that we side with the mathematicians and simply define our words. The Intergovernmental Panel on Climate Change has done so for years. In its reports, "likely" indicates a probability of 66 to 100 per cent, "very likely" 90 to 100, and "virtually certain" 99 to 100. [2] The scale is printed where readers can find it. The matter would seem to be closed.
+David Budescu and his colleagues reopened it. They gave volunteers sentences from an IPCC report and asked what probability each expression conveyed. The answers departed markedly from the official scale, and, more disquietingly, they went on departing from it when the scale was put in front of the readers. [3] In general, people pulled the words towards the middle. Statements meant to express near-certainty were heard as rather more than an even chance.
+Why should a definition, plainly given, have so little purchase? One reason is that nobody comes to such words as a beginner. "Likely" has been with us since childhood, attached to rain, to buses and to the promises of uncles. A footnote cannot compete with a biography.
+Another is that we do not listen for probability alone. We listen for intention. When a surgeon says that complications are "unlikely", the patient hears not only a frequency but a tone, a wish to reassure, perhaps a wish to have been heard to warn. Words of chance are also words of manner. They tell us how worried to be, and how much blame is being placed in advance.
+@table One word, two conversations
+What is said | What the speaker may intend | What the listener may hear
+"It is unlikely" | Fewer than one case in ten | You needn't worry
+"It cannot be ruled out" | The evidence is thin, but not nil | They are hiding something
+"There is some evidence" | Two small studies | Science has shown
+@end
+The researchers proposed a remedy of appealing simplicity: print the word and the number together, "very likely (greater than 90 per cent)", every time, in the sentence itself. It is inelegant. It interrupts the music. That, one begins to suspect, is its merit.
+@words
+convey | v. | to communicate an idea or feeling | 傳達 | convey a sense of
+markedly | adv. | in a way that is easy to notice | 明顯地 | differ markedly from
+disquieting | adj. | causing worry | 令人不安的 | a disquieting result
+purchase | n. | here, a firm hold or influence | 著力點、影響力 | have little purchase on
+remedy | n. | a way of dealing with a problem | 補救辦法 | propose a remedy
+rule out | v. | to decide that something is impossible | 排除（可能性） | cannot be ruled out
+@end
+@quiz
+? What was the most disquieting result?
+- Volunteers refused to answer.
+- The IPCC scale was wrong.
++ Readers misjudged the terms even with the definitions in front of them.
+- People thought that every statement was certain.
+= 就算把對照表放在眼前，解讀還是偏離 [3]。
+? "A footnote cannot compete with a biography" means that
++ lifelong habits of use outweigh a formal definition.
+- books about people are more popular.
+- footnotes are too small to read.
+- scientists should tell life stories.
+= 從小用到大的語感，不是一個註腳能蓋過的。
+? Why is the proposed remedy called "inelegant"?
+- It is expensive.
+- It uses too few words.
+- It was invented by mathematicians.
++ It breaks the flow of the sentence with numbers.
+= 每次都附數字會打斷句子的節奏，但作者認為這正是優點。
+? In the table, what may "It cannot be ruled out" lead listeners to suspect?
+- That the evidence is strong
++ That something is being concealed
+- That the danger is over
+- That the speaker is joking
+= 說的人只是保留餘地，聽的人卻覺得「他們在隱瞞」。
+@end
+@write Find a phrase of probability in a recent article. What number would you give it, and what else does it tell you?
+The article says that the bridge "should" reopen in spring. I would put that at about seventy per cent. But the word also suggests that a promise is being avoided, and that somebody else will be to blame if the date slips.
+@end
+
+# Six Days in L'Aquila
+> Reconstruct a controversial case fairly.
+> Distinguish between failing to predict and falsely reassuring.
+In the first months of 2009 the Italian city of L'Aquila was shaken by hundreds of small earthquakes. People slept badly; some slept in their cars. On 31 March a commission of experts and officials met in the city. Six days later, in the early hours of 6 April, a far stronger earthquake struck, killing 309 people.
+In 2012 seven men who had taken part in that meeting, six of them scientists or engineers and one a senior official, were convicted of manslaughter and sentenced to six years in prison. Much of the world's press reported that Italy had jailed scientists for failing to predict an earthquake. Protest followed, as well it might, since no one can predict an earthquake in that sense.
+But that was not the charge. The prosecution argued that the risk had been assessed superficially, and that the public had been given reassurance to which it was not entitled. [4] Relatives testified that, on earlier nights, tremors had sent whole families into the squares by old habit, and that this time, having heard that there was no particular danger, they had stayed indoors.
+In 2014 an appeal court acquitted the six experts. The conviction of the seventh, the official who had spoken soothingly to the press, was upheld with a reduced sentence, and the country's highest court confirmed the outcome in the following year. [4] The law thus drew a line, at last, between those who had discussed the uncertainty and the one through whom it had been turned into comfort.
+@case What might have been said
+Imagine the spokesman's sentence rewritten: "Most swarms like this one end without a large earthquake. A few do not, and nobody can tell you which this is. Your city stands in a region of high danger, many of its houses are old, and that was true last year as well. If you are in the habit of going outside when the ground shakes, we see no reason to give it up."
+It contains no prediction. It would have calmed nobody. It would also have been true, and it would have left the decision with the people whose ceilings were at stake.
+@end
+It is easy, at a distance, to despise reassurance. Officials who have watched a panic know that fear can kill, too. Yet the wish to calm is exactly the wish that most needs watching, since it comes to us disguised as kindness. "Don't worry" is a statement about the listener's feelings that is regularly mistaken for a statement about the ground.
+@words
+manslaughter | n. | the crime of causing a death without planning it | 過失致死 | convicted of manslaughter
+superficial | adj. | not careful or deep | 膚淺的、草率的 | a superficial assessment
+testify | v. | to make a formal statement in court | 作證 | testify against
+acquit | v. | to decide officially that someone is not guilty | 宣判無罪 | acquit the accused
+uphold | v. | to confirm that a decision was correct | 維持（判決） | uphold a conviction
+at stake | phr. | that could be lost | 攸關、有風險的 | lives were at stake
+@end
+@quiz
+? According to the text, what did much of the press get wrong?
+- The number of victims
+- The date of the earthquake
++ The nature of the charge
+- The names of the scientists
+= 起訴的不是「沒預測到」，而是評估草率、給了不該給的保證 [4]。
+? Why was the outcome different for the seventh man?
++ He had publicly reassured people.
+- He was the only scientist.
+- He had left the city.
+- He had predicted the earthquake.
+= 他是對媒體說安撫話的官員，法院在這裡劃了線。
+? What is the purpose of the rewritten statement?
+- To predict the earthquake
+- To blame the residents
+- To calm the city
++ To show that honest uncertainty could still guide behaviour
+= 不預測、不安撫，但說清楚已知和未知，把決定留給居民。
+? "A statement about the listener's feelings... mistaken for a statement about the ground" criticises
+- people who are easily frightened.
++ the confusion of comfort with evidence.
+- geologists who avoid the press.
+- the use of the word "ground".
+= 「別擔心」說的是心情，不是地質狀況，兩者常被混為一談。
+@end
+@write Rewrite this sentence honestly for the public: "There is no danger; everything is under control."
+We have found a fault in one of the two safety systems. The second is working, and we think that an accident is very unlikely, but we cannot say that it is impossible. Until the repair is finished on Thursday, we ask you to keep children away from the river.
+@end
+
+# The Uses of Doubt
+> Recognise strategic uncertainty.
+> Separate reasonable doubt from manufactured doubt.
+So far we have treated uncertainty as something that speakers fail to express. It may also be something that they produce.
+The method is simple, and it has served a number of industries well. One need not prove that a product is safe. It is sufficient to insist that the matter is "still being debated", to fund one more study, and to call with a grave face for "sound science". Doubt has the great commercial advantage that it need never arrive. It has only to keep the door from closing.
+What makes the tactic hard to expose is that it borrows the best manners of science. A good researcher does say that more work is needed. A good researcher does list the limitations. The impostor quotes these confessions back at her, in public, as if they were defeats.
+How, then, is one to tell the two apart? Not by the presence of doubt but by its behaviour. Genuine doubt is specific: it says what is not known and what would settle the matter. It is even-handed, falling on convenient and inconvenient findings alike. And it moves. When the evidence comes in, it shrinks, or shifts to a new and narrower question. Manufactured doubt is general, it is one-eyed, and it is immortal.
+@table Two kinds of doubt
+Question | Genuine doubt | Manufactured doubt
+What exactly is uncertain? | Names it | "The whole question"
+What would change your mind? | Describes the evidence | Changes the subject
+Who gains from delay? | Usually nobody | Usually the speaker
+@end
+@key
+Ask the doubter what would satisfy him. If the answer is "nothing", you are no longer discussing the evidence.
+@end
+The opposite vice deserves a paragraph of its own. There are defenders of science so weary of the impostors that they have begun to suppress their own hesitations, fearing that any admission will be used against them. The temptation is understandable, and it is a trap. A certainty that is later withdrawn does more damage than a doubt that was honestly displayed, because it teaches the public that the experts knew and did not say.
+@words
+sufficient | adj. | enough for a purpose | 足夠的 | It is sufficient to
+tactic | n. | a method used to achieve something | 手法、策略 | expose a tactic
+impostor | n. | a person who pretends to be someone else | 冒充者 | an impostor in a white coat
+even-handed | adj. | fair to all sides | 公正的 | an even-handed account
+manufacture | v. | here, to invent something false on purpose | 捏造、製造 | manufactured doubt
+suppress | v. | to hold back or hide | 壓抑、隱瞞 | suppress one's doubts
+@end
+@quiz
+? "Doubt... need never arrive" means that manufactured doubt
+- is always late.
++ succeeds merely by delaying a conclusion.
+- cannot be expressed in words.
+- arrives only in court.
+= 它不必得出結論，只要一直拖住、不讓門關上就贏了。
+? Which sign points to genuine doubt?
+- It never changes.
+- It concerns the whole question.
++ It says what evidence would settle the matter.
+- It protects the speaker.
+= Genuine doubt is specific: 說得出缺什麼證據、什麼能改變看法。
+? What "trap" do some defenders of science fall into?
++ Hiding their own uncertainty for fear of misuse
+- Accepting money from industry
+- Publishing too many studies
+- Debating impostors in public
+= 怕被拿來做文章，就把猶豫藏起來，結果更傷信任。
+? The word "confessions" in the third paragraph refers to
+- crimes admitted in court.
+- secrets sold to the press.
+- religious statements.
++ researchers' open statements of limitations.
+= 指研究者坦白寫出的研究限制，被冒充者拿來當成「認輸」。
+@end
+@write Think of a debate in which someone says "we need more research". Is the doubt genuine? Give your reasons.
+A company says that more research is needed on the noise of its night flights. I would call the doubt manufactured, because the company does not say what the research should measure, and the flights continue in the meantime. If it proposed a date, a method and a limit it would accept, I would think again.
+@end
+
+# Does Honesty Cost Trust?
+> Evaluate evidence against a common assumption.
+> Notice the limits of an experimental result.
+Behind much official silence lies an assumption so widespread that it is seldom stated: the public cannot bear uncertainty. Tell people that you are not sure, and they will turn to somebody who is.
+The assumption is plausible. It is also testable. Anne Marthe van der Bles and her colleagues ran five experiments with 5,780 participants, one of them on the website of BBC News. Readers were given facts and figures on subjects such as unemployment and migration, sometimes with an indication of how uncertain the figure was, sometimes without. Did trust collapse when the doubt was shown?
+It did not. People noticed the uncertainty, as they were meant to. But their trust in the numbers, and in those who supplied them, fell only slightly, and mostly when the uncertainty was put into words. A numerical range did little harm. [5]
+Let us apply the lesson of the previous chapters and resist the urge to celebrate. The experiments measured trust shortly after reading. They dealt with statistics, not with the ceiling over one's bed. A reader calmly comparing two versions of a news item is not a frightened parent at midnight. What the study undermines is the confident claim that candour must be punished. It does not follow that candour is always rewarded.
+@key
+The right reply to "People can't handle uncertainty" is itself uncertain, but it is no longer empty: on the evidence so far, they handle it better than their officials suppose.
+@end
+There is something else that experiments of this kind can hardly capture. Trust is not a quantity in a tank, to be topped up or drained. It is a history. A forecaster who has said "I don't know" on nine occasions acquires, on the tenth, a remarkable power: when she says "Leave now", people leave.
+@words
+assumption | n. | something accepted as true without proof | 假設 | challenge an assumption
+plausible | adj. | seeming likely to be true | 似乎合理的 | a plausible explanation
+collapse | v. | to fall down or fail suddenly | 崩潰 | trust collapsed
+undermine | v. | to make something weaker | 削弱、動搖 | undermine a claim
+candour | n. | honest and open speech | 坦率 | speak with candour
+acquire | v. | to gain | 獲得 | acquire a reputation
+@end
+@quiz
+? What did the five experiments mainly find?
+- Trust collapsed when doubt was shown.
+- Nobody noticed the uncertainty.
++ Trust fell only slightly, mostly with verbal rather than numerical uncertainty.
+- Numbers were trusted less than words.
+= 只有小幅下降，而且主要是用文字表達不確定的時候 [5]。
+? Why does the writer "resist the urge to celebrate"?
+- The study was too small.
+- The authors were biased.
+- The results were negative.
++ The conditions of the study differ from a real emergency.
+= 讀統計數字和半夜地震不一樣，不能直接推論。
+? Which claim does the study weaken?
++ That openness about doubt necessarily destroys trust
+- That trust has a history
+- That numbers are useful
+- That officials are sometimes silent
+= 它動搖的是「坦白一定會被懲罰」這個說法。
+? What gives the forecaster her power on the tenth occasion?
+- Her official title
++ Her record of admitting ignorance
+- The size of the storm
+- A numerical range
+= 平常老實說「我不知道」，真的說「快走」時大家才會信。
+@end
+@write A mayor asks you whether to publish an uncertain flood forecast. Advise him in four sentences.
+Publish it, and publish the range as a number rather than as "possible flooding". Say what you do not yet know and when you will know more. Tell people what they can sensibly do tonight at little cost. If the water does not come, explain afterwards why the warning was still right.
+@end
+
+# A Grammar of Honest Doubt
+> Apply the book's argument to your own writing.
+> Produce calibrated, accountable statements.
+We may now try to say what an honest "maybe" looks like. It has, I think, four parts, and most of the trouble in this book came from leaving one of them out.
+First, a number, or at least a range. Not because the number is right, but because it can be wrong, and a statement that cannot be wrong has told us nothing.
+Second, a reason. "About seventy per cent, because the last four such projects ran late" may be examined, contested, improved. "About seventy per cent" can only be obeyed or ignored.
+Third, a hinge: what would change your mind, and when you expect to know. This is the part that the impostor cannot supply, and the part that turns an opinion into an enquiry.
+Fourth, a consequence. Uncertainty is not a mood. It bears on something: whether to take an umbrella, move a hospital, sign. An expert who lays out the odds and then falls silent about what they imply has done half the work; one who announces what must be done and hides the odds has done somebody else's.
+@case Two weather forecasts
+"There may be some rain at times, possibly heavy in places."
+"There is about a one in three chance of heavy rain between four and seven. It depends on whether the wind turns before noon, so look again at lunchtime. If your wedding is outdoors, I should book the tent."
+The first cannot be mistaken. The second can, and that is why one would invite its author to the wedding.
+@end
+There remains the matter of tone. The language of doubt has its own vanity. One can hedge so exquisitely that the reader admires the hedge and never sees the field. "It might perhaps be suggested that the results are not wholly inconsistent with a possible effect" is not caution. It is a man backing out of a room.
+Better to say plainly what one thinks, how strongly and on what grounds, and then to stop. The poets were right that numbers are cold. The mathematicians were right that vagueness is not warmth. Between them there is room for a voice that says: this is what I know, this is where it ends, and here, for what it is worth, is what I would do in your place.
+@words
+hinge | n. | the part on which a door turns; here, what a judgement depends on | 鉸鏈；關鍵 | the hinge of the argument
+contest | v. | to argue against | 質疑、爭辯 | contest a claim
+hedge | v. | to avoid a direct statement | 閃爍其詞、留餘地 | hedge one's answer
+exquisitely | adv. | in an extremely delicate way | 極其精巧地 | exquisitely phrased
+vanity | n. | too much pride in yourself | 虛榮 | the vanity of experts
+grounds | n. | reasons for thinking or doing something | 理由、依據 | on what grounds
+@end
+@quiz
+? Why is it valuable that a number "can be wrong"?
+- Errors are entertaining.
+- It protects the speaker.
++ Only a claim that can fail tells us something about the world.
+- Numbers are easy to change.
+= 永遠不會錯的話等於沒說。
+? What does the "hinge" add to a statement?
+- A polite ending
++ The condition under which the speaker would think again
+- A second number
+- The name of the expert
+= 說清楚什麼會讓你改變想法、什麼時候會知道。
+? What is wrong with an expert who "hides the odds" and announces what must be done?
++ He takes over a decision that belongs to others.
+- He works too slowly.
+- He gives too much information.
+- He is probably an impostor.
+= 他做了「別人該做的」決定，剝奪了大家判斷的機會。
+? "A man backing out of a room" is an image of
+- good manners.
+- sudden illness.
+- scientific caution.
++ evasion presented as care.
+= 看起來小心翼翼，其實是在逃避表態。
+@end
+@write Make one honest forecast about your own life, using all four parts: number, reason, hinge and consequence.
+I would say there is a sixty per cent chance that I will finish the course by June, because I have kept up for eight of the last ten weeks. If I miss two weeks in March, I will lower the figure. For now it is high enough that I shall register for the exam, but not high enough that I shall tell my friends.
+@end
+@refs
+[1] Kent, S. (1964). Words of estimative probability. Studies in Intelligence, 8(4). Central Intelligence Agency. | https://www.cia.gov/resources/csi/static/Words-of-Estimative-Probability.pdf
+[2] Mastrandrea, M. D., et al. (2010). Guidance note for lead authors of the IPCC Fifth Assessment Report on consistent treatment of uncertainties. IPCC. | https://www.ipcc.ch/site/assets/uploads/2018/05/uncertainty-guidance-note.pdf
+[3] Budescu, D. V., Broomell, S., & Por, H.-H. (2009). Improving communication of uncertainty in the reports of the Intergovernmental Panel on Climate Change. Psychological Science, 20(3), 299-308. | https://pubmed.ncbi.nlm.nih.gov/19207697/
+[4] Eos (American Geophysical Union). (2015). Six cleared of manslaughter in L'Aquila; seventh conviction upheld. | https://eos.org/articles/six-laquila-seven-acquitted-appeal
+[5] van der Bles, A. M., van der Linden, S., Freeman, A. L. J., & Spiegelhalter, D. J. (2020). The effects of communicating uncertainty on public trust in facts and numbers. Proceedings of the National Academy of Sciences, 117(14), 7672-7683. | https://pubmed.ncbi.nlm.nih.gov/32205438/
+@end

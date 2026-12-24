@@ -1,0 +1,270 @@
+title: My First Trip
+subtitle: Easy English for the Airport, Hotel and Street
+level: A1
+subject: 旅遊
+colour: #1f6f8b
+intro: 第一次自己出國要說的話。跟著 Amy 過海關、住旅館、點餐、問路，每一句都有中文。
+
+# At the Airport || 在機場
+> Understand easy airport questions. || 聽懂機場的簡單問題。
+> Give short, clear answers. || 用短句回答。
+Amy is at the airport. It is her first trip alone. || Amy 在機場。這是她第一次一個人旅行。
+She has one big suitcase and one small bag. || 她有一個大行李箱和一個小包包。
+"Good morning. Your passport, please," says the woman. || 「早安。請給我你的護照，」那位女士說。
+"Here you are," says Amy. || 「給你，」Amy 說。
+"Do you have any bags?" || 「你有行李嗎？」
+"Yes. One suitcase." || 「有。一個行李箱。」
+"A window seat or an aisle seat?" || 「要靠窗還是靠走道的位子？」
+"A window seat, please." || 「請給我靠窗的位子。」
+"This is your boarding pass. Go to Gate 12." || 「這是你的登機證。請到 12 號登機門。」
+"What time?" asks Amy. || 「幾點？」Amy 問。
+"Nine thirty. Have a good flight!" || 「九點半。祝你一路順風！」
+Amy looks at the paper. Her name is on it. She smiles. || Amy 看著那張紙。上面有她的名字。她笑了。
+@words
+airport | n. | a place for planes | 機場 | at the airport
+suitcase | n. | a big box for your clothes on a trip | 行李箱 | a heavy suitcase
+passport | n. | a small book you need to visit other countries | 護照 | show your passport
+seat | n. | a place to sit | 座位 | a window seat
+boarding pass | n. | the paper you need to get on a plane | 登機證 | your boarding pass
+gate | n. | the door to your plane | 登機門 | Gate 12
+@end
+@quiz
+? What does the woman ask for first? || 那位女士先要什麼？
+- A ticket for the bus
++ A passport
+- A window
+= Your passport, please. 請給我護照。
+? Where does Amy want to sit? || Amy 想坐哪裡？
++ By the window
+- By the aisle
+- By the door
+= A window seat, please. aisle seat 是靠走道。
+? Where is her plane? || 她的飛機在哪裡？
+- Gate 9
+- Gate 30
++ Gate 12
+= Go to Gate 12. 九點半是時間，不是登機門。
+@end
+@write The woman asks, "A window seat or an aisle seat?" Answer her. || 對方問要靠窗或靠走道，回答她。
+An aisle seat, please. Thank you.
+@end
+
+# Welcome to the City || 到了
+> Answer questions at passport control. || 回答入境問題。
+> Say how long you will stay. || 說出要待多久。
+The plane lands. Amy is tired but excited. || 飛機降落了。Amy 很累，但是很興奮。
+She stands in a long line. || 她排在長長的隊伍裡。
+"Next, please," says the officer. || 「下一位，」海關人員說。
+"Hello," says Amy. Her heart is fast. || 「你好，」Amy 說。她心跳很快。
+"Why are you here?" || 「你為什麼來這裡？」
+"I am here on holiday." || 「我來度假。」
+"How long will you stay?" || 「你會待多久？」
+"Five days." || 「五天。」
+"Where will you stay?" || 「你會住哪裡？」
+"At the Green Hotel." She shows him the address. || 「Green 旅館。」她給他看地址。
+The officer looks at her passport. Then he smiles. "Enjoy your trip." || 海關人員看她的護照。然後他笑了。「祝你玩得開心。」
+Amy walks out. Everything is new. || Amy 走出去。一切都是新的。
+@words
+land | v. | a plane comes down to the ground | 降落 | The plane lands.
+line | n. | people who wait one after another | 隊伍 | stand in line
+holiday | n. | days with no work | 假期 | on holiday
+stay | v. | to live in a place for a short time | 停留、住 | stay for five days
+address | n. | the number and street of a place | 地址 | the hotel address
+enjoy | v. | to have a good time | 享受 | Enjoy your trip!
+@end
+@quiz
+? Why is Amy here? || Amy 為什麼來？
+- For work
+- For school
++ For a holiday
+= I am here on holiday. 來度假。
+? How long will she stay? || 她會待多久？
++ Five days
+- Nine days
+- Two weeks
+= Five days. How long 是問「多久」。
+? What does she show the officer? || 她給海關人員看什麼？
+- Her suitcase
++ The hotel address
+- Her phone number
+= She shows him the address. 旅館的地址。
+@end
+@write The officer asks, "How long will you stay?" Answer in two sentences. || 對方問你待多久，用兩句回答。
+I will stay for four days. I am here on holiday.
+@end
+
+# At the Hotel || 在旅館
+> Check in to a hotel. || 辦理入住。
+> Say there is a problem. || 說房間有問題。
+"Good evening. I have a booking," says Amy. "My name is Amy Lin." || 「晚安。我有訂房，」Amy 說。「我叫 Amy Lin。」
+"Welcome, Ms Lin. Room 305. Here is your key card." || 「歡迎，林小姐。305 號房。這是您的房卡。」
+"What time is breakfast?" || 「早餐是幾點？」
+"From seven to ten, on the first floor." || 「七點到十點，在一樓。」
+"Is there Wi-Fi?" || 「有無線網路嗎？」
+"Yes. The password is on the card." || 「有。密碼在卡片上。」
+Amy goes up to her room. It is small and clean. || Amy 上去她的房間。房間小小的，很乾淨。
+But there is a problem. There is no hot water! || 但是有一個問題。沒有熱水！
+She calls the front desk. "Excuse me. The hot water does not work." || 她打電話給櫃臺。「不好意思。熱水不能用。」
+"I am sorry. We can give you a new room." || 「很抱歉。我們可以給您換一個房間。」
+Room 402 has hot water, and it has a view of the river. || 402 號房有熱水，還看得到河。
+"This is better," says Amy. || 「這間更好，」Amy 說。
+@words
+booking | n. | you ask for a room before you come | 預訂 | I have a booking.
+key card | n. | a card that opens your room | 房卡 | your key card
+floor | n. | one level of a building | 樓層 | the first floor
+password | n. | secret letters and numbers | 密碼 | the Wi-Fi password
+clean | adj. | not dirty | 乾淨的 | a clean room
+work | v. | to do what a thing should do | （機器）能用、運作 | It does not work.
+@end
+@quiz
+? What time does breakfast start? || 早餐幾點開始？
++ Seven o'clock
+- Ten o'clock
+- Three o'clock
+= From seven to ten. 七點開始，十點結束。
+? What is the problem in Room 305? || 305 號房有什麼問題？
+- It is dirty.
+- There is no Wi-Fi.
++ There is no hot water.
+= The hot water does not work.
+? What is good about Room 402? || 402 號房好在哪裡？
+- It is near the kitchen.
++ It has a view of the river.
+- It is bigger than a house.
+= It has a view of the river. view 是風景、視野。
+@end
+@write The light in your room does not work. Call the front desk. || 房間的燈壞了，打給櫃臺。
+Excuse me. The light in my room does not work. Can you help me?
+@end
+
+# Something to Eat || 吃點東西
+> Order food and drink. || 點餐。
+> Say what you cannot eat. || 說出不能吃的東西。
+Amy is hungry. She finds a small restaurant. || Amy 肚子餓了。她找到一家小餐廳。
+"A table for one, please." || 「一位，謝謝。」
+The waiter gives her a menu. There are no pictures! || 服務生給她菜單。沒有圖片！
+"What is good here?" asks Amy. || 「這裡什麼好吃？」Amy 問。
+"The chicken with rice is very popular." || 「雞肉飯很受歡迎。」
+"Does it have peanuts? I cannot eat peanuts." || 「裡面有花生嗎？我不能吃花生。」
+"No, it does not." || 「沒有。」
+"Great. I would like the chicken, please. And a glass of water." || 「太好了。我要雞肉飯，謝謝。還有一杯水。」
+The food comes. It is hot and very good. || 餐點來了。熱熱的，很好吃。
+"Can I have the bill, please?" || 「可以給我帳單嗎？」
+"Of course. Cash or card?" || 「當然。付現還是刷卡？」
+"Card, please. Thank you. It was delicious." || 「刷卡，謝謝。很好吃。」
+@words
+menu | n. | a list of food in a restaurant | 菜單 | read the menu
+waiter | n. | a person who brings your food | 服務生 | ask the waiter
+popular | adj. | many people like it | 受歡迎的 | a popular dish
+would like | phr. | a nice way to say "want" | 想要（客氣） | I would like some tea.
+bill | n. | the paper that says how much to pay | 帳單 | pay the bill
+delicious | adj. | very good to eat | 好吃的 | It is delicious.
+@end
+@quiz
+? What can Amy not eat? || Amy 不能吃什麼？
+- Chicken
++ Peanuts
+- Rice
+= I cannot eat peanuts. 她不能吃花生。
+? What does she drink? || 她喝什麼？
+- Tea
+- Coffee
++ Water
+= And a glass of water. 一杯水。
+? How does she pay? || 她怎麼付錢？
++ By card
+- With cash
+- By phone
+= Card, please. 刷卡。cash 是現金。
+@end
+@write Order one food and one drink. Use "I would like". || 點一樣食物和一樣飲料，用 I would like。
+I would like the fish with rice, please. And a cup of tea.
+@end
+
+# Where Is the Museum? || 博物館在哪裡？
+> Ask the way. || 問路。
+> Understand left, right and straight on. || 聽懂左轉、右轉、直走。
+Today Amy wants to see the museum. || 今天 Amy 想去看博物館。
+Her phone has no battery. She asks a woman on the street. || 她的手機沒電了。她問街上的一位女士。
+"Excuse me. Where is the museum?" || 「不好意思。博物館在哪裡？」
+"Go straight on. Then turn left at the bank." || 「直走。然後在銀行左轉。」
+"Sorry, can you say that again, slowly?" || 「抱歉，可以再說一次，說慢一點嗎？」
+"Straight on. At the bank, turn left. It is next to the park." || 「直走。在銀行左轉。它在公園旁邊。」
+"Is it far?" || 「很遠嗎？」
+"No, it is about ten minutes on foot." || 「不遠，走路大概十分鐘。」
+Amy walks. She sees the bank. She turns left. || Amy 走著。她看到銀行。她左轉。
+There is the park. And there is the museum! || 公園在那裡。博物館也在那裡！
+But the door is closed. It is Monday. || 但是門關著。今天是星期一。
+Amy laughs. She sits in the park and eats an apple. || Amy 笑了。她坐在公園裡吃一顆蘋果。
+@words
+museum | n. | a building with old or beautiful things to see | 博物館 | visit a museum
+straight on | phr. | do not turn left or right | 直走 | Go straight on.
+turn | v. | to go left or right | 轉彎 | turn left
+next to | prep. | at the side of | 在……旁邊 | next to the park
+far | adj. | not near | 遠的 | Is it far?
+closed | adj. | not open | 關著的 | The shop is closed.
+@end
+@quiz
+? Where does Amy turn left? || Amy 在哪裡左轉？
++ At the bank
+- At the park
+- At the hotel
+= Turn left at the bank. 在銀行左轉。
+? How long does it take on foot? || 走路要多久？
+- One hour
++ About ten minutes
+- About two minutes
+= It is about ten minutes on foot. on foot 是走路。
+? Why does Amy not go in? || Amy 為什麼沒進去？
+- It is too expensive.
+- She is lost.
++ The museum is closed.
+= But the door is closed. 那天是星期一，沒有開。
+@end
+@write A visitor asks you, "Where is the station?" Tell them the way. || 有人問你車站怎麼走，告訴他。
+Go straight on. Turn right at the bank. The station is next to the park.
+@end
+
+# Help! || 救命，幫幫我！
+> Ask for help. || 請人幫忙。
+> Say what you lost. || 說出掉了什麼。
+It is Amy's last day. She is on the bus. || 今天是 Amy 的最後一天。她在公車上。
+She gets off the bus. Then she stops. || 她下了公車。然後她停下來。
+Where is her small bag? It is on the bus! || 她的小包包在哪裡？在公車上！
+Her passport is in that bag. || 她的護照在那個包包裡。
+She runs to the bus station. "Please help me. I lost my bag." || 她跑到公車站。「請幫幫我。我的包包掉了。」
+"What does it look like?" asks a man. || 「它長什麼樣子？」一位男士問。
+"It is small and black. It has a yellow star on it." || 「小小的，黑色的。上面有一顆黃色的星星。」
+"Which bus?" "Number 28." || 「哪一班公車？」「28 號。」
+The man makes a phone call. Amy waits. || 那位男士打了一通電話。Amy 等著。
+Ten minutes later, a driver comes in. He has a black bag with a yellow star! || 十分鐘後，一位司機走進來。他拿著一個有黃色星星的黑包包！
+"Thank you, thank you!" says Amy. || 「謝謝，謝謝！」Amy 說。
+On the plane she writes one sentence: "People are kind." || 在飛機上，她寫下一句話：「人們很善良。」
+@words
+get off | v. | to leave a bus or train | 下（車） | get off the bus
+lost | v. | you had it, and now you do not (past of lose) | 弄丟了 | I lost my bag.
+look like | phr. | words to ask how a thing is to see | 看起來像 | What does it look like?
+which | det. | a word to ask about one of many | 哪一個 | Which bus?
+driver | n. | a person who drives a bus or car | 司機 | the bus driver
+kind | adj. | good to other people | 善良的 | a kind person
+@end
+@quiz
+? What is in the small bag? || 小包包裡有什麼？
+- Her suitcase
++ Her passport
+- Her lunch
+= Her passport is in that bag.
+? What is on the bag? || 包包上有什麼？
++ A yellow star
+- A black cat
+- The number 28
+= It has a yellow star on it. 28 是公車號碼。
+? Who brings the bag back? || 誰把包包帶回來？
+- A police officer
+- A woman on the street
++ A driver
+= A driver comes in. 是司機。
+@end
+@write You lost your bag. What does it look like? || 你的包包掉了，它長什麼樣子？
+It is big and blue. It has two books in it.
+@end

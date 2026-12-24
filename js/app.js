@@ -375,10 +375,10 @@ function hydratePhonePhotos(){
 // must never mount into a later page or duplicate an interactive panel.
 const deferredModules=new Map();
 const deferredFiles={
- bookExport:'./book-export.js?v=20261224-read2',
+ bookExport:'./book-export.js?v=20261225-press10',
  knowledge:'./knowledge.js?v=20261224-read2',
- floors:'./astral-floors.js?v=20261224-read2',
- university:'./university-press.js?v=20261224-safe1',
+ floors:'./astral-floors.js?v=20261225-press10',
+ university:'./university-press.js?v=20261225-press10',
  openLibrary:'./open-library.js?v=20261224-read2',
  mysteryShelf:'./mystery-shelf.js?v=20261224-read2',
  libraryFloors:'./library-floors.js?v=20261224-dict1',
@@ -935,7 +935,7 @@ document.addEventListener('click', async e => {
     uiState.novelLoading=true;btn.disabled=true;if(d.openPack||d.openNovel)showToast(d.openNovel?'正在打開小說…':'正在下載教科書…');
     try{
       const res=await fetch(d.openPack?'./books/open/'+d.openPack+'.json':d.openNovel?'./books/novels/'+d.openNovel+'.json':d.openPress?'./books/press/'+d.openPress+'.txt':'./data/'+(/[?]feature=[a-z0-9-]+$/.test(d.openArticle)?'ecu-features':'open-articles')+'.json',{cache:'no-cache'});if(!res.ok)throw Error('下載失敗（'+res.status+'）');
-      let pack;if(d.openPress){const {parseVolume,volumePack}=await import('./press-format.js?v=20261223-press1');pack=volumePack(d.openPress,parseVolume(await res.text()));}else pack=await res.json();
+      let pack;if(d.openPress){const {parseVolume,volumePack}=await import('./press-format.js?v=20261225-press10');pack=volumePack(d.openPress,parseVolume(await res.text()));}else pack=await res.json();
       if(d.openArticle){let found=null;for(const [name,source] of Object.entries(pack.sources||{})){const item=(source.items||[]).find(i=>i.url===d.openArticle);if(item){found=articlePack(name,source,item);break;}}if(!found)throw Error('文章已更新，請重新整理');pack=found;}
       const {added,duplicates}=planPack(await listBooksStrict(),packBooks(pack),identicalBook),entry=added[0];
       if(entry){await saveBook(entry.book);if(isCategory(entry.category))saveCategories({[entry.book.id]:entry.category});}

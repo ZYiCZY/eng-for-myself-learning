@@ -1,0 +1,270 @@
+title: Good Morning, Rosa
+subtitle: A First Book for New Readers
+level: A1
+subject: 日常生活
+colour: #b5562f
+intro: 給剛開始學英文的人。每一句都很短，下面有中文，可以打開，也可以藏起來。跟著 Rosa 過一個禮拜：起床、買菜、煮湯、打電話。
+
+# Good Morning || 早安
+> Say what you do in the morning. || 說出早上做的事。
+> Say the time. || 說出時間。
+This is Rosa. She is sixty-two years old. || 這是 Rosa。她六十二歲。
+Rosa lives in a small house near the sea. || Rosa 住在海邊的一間小房子裡。
+She gets up at six o'clock. She opens the window. || 她六點起床。她打開窗戶。
+"Good morning, sea!" she says. || 「早安，大海！」她說。
+She has a cat. The cat's name is Button. || 她有一隻貓。貓的名字叫 Button。
+Button is orange and very fat. Button is hungry. || Button 是橘色的，很胖。Button 肚子餓了。
+Rosa gives the cat some fish. Then she makes tea. || Rosa 給貓一點魚。然後她泡茶。
+She has tea, bread and one egg. It is a good breakfast. || 她喝茶，吃麵包和一顆蛋。這是很棒的早餐。
+Today Rosa has a new book. It is an English book. || 今天 Rosa 有一本新書。是一本英文書。
+"I am old," she says. "But I can learn." || 「我年紀大了，」她說。「但是我可以學。」
+Button looks at her. "Meow," says the cat. || Button 看著她。「喵，」貓說。
+"Yes," says Rosa. "One page every day." || 「對，」Rosa 說。「每天一頁。」
+@words
+get up | v. | to leave your bed in the morning | 起床 | get up at six
+window | n. | you open it to see outside | 窗戶 | open the window
+hungry | adj. | you want to eat | 肚子餓的 | I am hungry.
+breakfast | n. | the first food of the day | 早餐 | have breakfast
+learn | v. | to get to know new things | 學習 | learn English
+every day | phr. | on all days | 每天 | read every day
+@end
+@quiz
+? What time does Rosa get up? || Rosa 幾點起床？
+- Five o'clock
++ Six o'clock
+- Eight o'clock
+= 書裡說 She gets up at six o'clock.
+? What is Button? || Button 是什麼？
++ A cat
+- A book
+- A fish
+= The cat's name is Button. Button 是貓的名字。
+? What is new today? || 今天有什麼是新的？
+- A window
+- A house
++ An English book
+= Today Rosa has a new book. 是一本英文書。
+@end
+@write What do you do in the morning? Write two sentences. || 你早上做什麼？寫兩句。
+I get up at seven o'clock. I have coffee and bread.
+@end
+
+# At the Market || 在市場
+> Ask "How much is it?" || 會問「多少錢？」
+> Name some food. || 說出幾種食物。
+It is Tuesday. Rosa goes to the market. || 今天星期二。Rosa 去市場。
+The market is big and noisy. Many people are here. || 市場很大，也很吵。這裡有很多人。
+Rosa sees red tomatoes. She likes tomatoes. || Rosa 看到紅番茄。她喜歡番茄。
+"Hello," she says. "How much are the tomatoes?" || 「你好，」她說。「番茄多少錢？」
+"Two dollars a bag," says the man. || 「一袋兩塊錢，」那個男人說。
+"One bag, please." || 「請給我一袋。」
+Then she sees some fish. The fish is fresh. || 然後她看到魚。魚很新鮮。
+"How much is this fish?" || 「這條魚多少錢？」
+"Ten dollars." || 「十塊錢。」
+"Oh! That is expensive," says Rosa. || 「哇！那很貴，」Rosa 說。
+The woman smiles. "For you, eight dollars." || 那個女人笑了。「算你八塊錢。」
+"Thank you! My cat is happy, too." || 「謝謝！我的貓也很開心。」
+@words
+market | n. | a place with many small shops | 市場 | go to the market
+noisy | adj. | with a lot of sound | 吵的 | a noisy street
+How much | phr. | words to ask about money | 多少錢 | How much is it?
+bag | n. | you put things in it | 袋子 | a bag of tomatoes
+fresh | adj. | new and good to eat | 新鮮的 | fresh fish
+expensive | adj. | it costs a lot of money | 貴的 | too expensive
+@end
+@quiz
+? What day is it? || 今天星期幾？
++ Tuesday
+- Thursday
+- Sunday
+= It is Tuesday. 星期二。小心 Tuesday 和 Thursday 長得很像。
+? How much are the tomatoes? || 番茄多少錢？
+- Ten dollars a bag
+- Eight dollars a bag
++ Two dollars a bag
+= Two dollars a bag 是「一袋兩塊錢」。
+? How much does Rosa pay for the fish? || Rosa 付多少錢買魚？
+- Ten dollars
++ Eight dollars
+- Two dollars
+= 一開始是十塊，後來 For you, eight dollars.
+@end
+@write You are at the market. Ask about two things. || 你在市場。問兩樣東西多少錢。
+How much is this fish? How much are the apples?
+@end
+
+# Soup for Dinner || 晚餐喝湯
+> Follow easy steps. || 看懂簡單的步驟。
+> Use first, then and last. || 會用 first、then、last。
+Rosa is in the kitchen. She wants to make soup. || Rosa 在廚房。她想煮湯。
+She has fish, tomatoes, an onion and some water. || 她有魚、番茄、一顆洋蔥和一些水。
+First, she washes the tomatoes. || 首先，她洗番茄。
+Then she cuts the onion. Her eyes are wet! || 然後她切洋蔥。她的眼睛濕濕的！
+"I am not sad," she tells Button. "It is the onion." || 「我沒有難過，」她告訴 Button。「是洋蔥。」
+Next, she puts everything in a big pot. || 接著，她把所有東西放進大鍋子。
+She waits for twenty minutes. The kitchen is warm. || 她等二十分鐘。廚房很溫暖。
+Last, she adds a little salt. Not too much. || 最後，她加一點鹽。不要太多。
+The soup smells good. Button jumps on the chair. || 湯聞起來很香。Button 跳上椅子。
+"No, Button. The soup is hot." || 「不行，Button。湯很燙。」
+Rosa gives the cat a small piece of fish. || Rosa 給貓一小塊魚。
+They eat together. It is raining outside, but they are happy. || 他們一起吃。外面在下雨，但是他們很開心。
+@words
+kitchen | n. | the room for cooking | 廚房 | in the kitchen
+wash | v. | to clean with water | 洗 | wash the tomatoes
+cut | v. | to use a knife on food | 切 | cut an onion
+pot | n. | you cook soup in it | 鍋子 | a big pot
+a little | phr. | not much | 一點點 | a little salt
+hot | adj. | not cold at all | 熱的、燙的 | hot soup
+@end
+@quiz
+? What does Rosa do first? || Rosa 先做什麼？
+- She adds salt.
++ She washes the tomatoes.
+- She cuts the onion.
+= First, she washes the tomatoes. First 是「首先」。
+? Why are her eyes wet? || 她的眼睛為什麼濕濕的？
+- She is sad.
+- It is raining.
++ She cuts an onion.
+= It is the onion. 是因為切洋蔥。
+? How long does she wait? || 她等多久？
++ Twenty minutes
+- Two minutes
+- Twelve minutes
+= She waits for twenty minutes. twenty 是 20，twelve 是 12。
+@end
+@write How do you make tea? Use "first" and "then". || 你怎麼泡茶？用 first 和 then。
+First, I make the water hot. Then I put the tea in the cup.
+@end
+
+# A Video Call || 視訊電話
+> Talk about your family. || 說說你的家人。
+> Say how you feel. || 說出心情。
+It is eight o'clock in the evening. The phone rings. || 現在是晚上八點。電話響了。
+It is Rosa's son, Leo. He lives in a big city. || 是 Rosa 的兒子 Leo。他住在大城市。
+"Hi, Mum! How are you?" || 「嗨，媽！你好嗎？」
+"I am fine. I am a little tired. And you?" || 「我很好。我有一點累。你呢？」
+"I am busy, but I am OK." || 「我很忙，但是還好。」
+"Mum, I can only see your hair," says Leo. || 「媽，我只看得到你的頭髮，」Leo 說。
+Rosa moves the phone. "And now?" || Rosa 移動手機。「現在呢？」
+"Now I can see the cat." || 「現在我看得到貓。」
+Rosa laughs. She moves the phone again. || Rosa 笑了。她再移動手機。
+"There you are!" says Leo. || 「看到你了！」Leo 說。
+"Leo, listen," says Rosa. She says in English, "I am learning English. I read every day." || 「Leo，你聽，」Rosa 說。她用英文說：「我在學英文。我每天讀書。」
+Leo is quiet. Then he says, "Mum, that is wonderful." || Leo 安靜了一下。然後他說：「媽，太棒了。」
+@words
+ring | v. | the sound a phone makes | （電話）響 | The phone rings.
+son | n. | your boy child | 兒子 | my son
+tired | adj. | you want to rest | 累的 | a little tired
+busy | adj. | with a lot to do | 忙的 | a busy day
+laugh | v. | to make a happy sound | 笑 | laugh at a joke
+wonderful | adj. | very, very good | 很棒的 | That is wonderful.
+@end
+@quiz
+? Who is Leo? || Leo 是誰？
+- Rosa's cat
++ Rosa's son
+- Rosa's friend
+= It is Rosa's son, Leo. son 是兒子。
+? How is Leo? || Leo 好嗎？
++ Busy but OK
+- Hungry
+- Very sad
+= I am busy, but I am OK.
+? What does Leo see first? || Leo 一開始看到什麼？
+- The sea
+- The cat
++ Rosa's hair
+= I can only see your hair. 一開始只有頭髮，後來才看到貓。
+@end
+@write How are you today? Write two sentences. || 你今天好嗎？寫兩句。
+I am fine today. I am a little tired, but I am happy.
+@end
+
+# Where Are My Keys? || 我的鑰匙在哪裡？
+> Say where things are. || 說出東西在哪裡。
+> Use in, on and under. || 會用 in、on、under。
+It is Friday. Rosa wants to go out. || 今天星期五。Rosa 想出門。
+But where are her keys? || 但是她的鑰匙在哪裡？
+Are they on the table? No, they are not. || 在桌上嗎？不在。
+Are they in her bag? No. There is only an old ticket. || 在包包裡嗎？沒有。只有一張舊車票。
+Are they under the bed? No, but her blue sock is there. || 在床底下嗎？沒有，但是她的藍襪子在那裡。
+"Hello, sock," says Rosa. || 「你好啊，襪子，」Rosa 說。
+She looks in the kitchen. She looks in the bathroom. || 她看廚房。她看浴室。
+Button is asleep on the red chair. || Button 在紅椅子上睡覺。
+Rosa hears a small sound. Clink! || Rosa 聽到小小的聲音。叮！
+"Button, please get up." The cat does not get up. || 「Button，請起來。」貓不起來。
+Rosa picks up the fat cat. The keys are under Button! || Rosa 把胖貓抱起來。鑰匙在 Button 下面！
+"You are a very bad cat," she says. But she is smiling. || 「你是一隻很壞的貓，」她說。但是她在笑。
+@words
+key | n. | you open a door with it | 鑰匙 | my house keys
+under | prep. | below something | 在……下面 | under the bed
+ticket | n. | a small paper for a bus or train | 票 | a bus ticket
+asleep | adj. | not awake | 睡著的 | The cat is asleep.
+hear | v. | to get a sound with your ears | 聽見 | hear a sound
+pick up | v. | to take something with your hands | 拿起、抱起 | pick up the cat
+@end
+@quiz
+? What is under the bed? || 床底下有什麼？
+- The keys
+- The ticket
++ A blue sock
+= No, but her blue sock is there. 床下是襪子，不是鑰匙。
+? Where is Button asleep? || Button 在哪裡睡覺？
++ On the red chair
+- On the bed
+- In the bag
+= Button is asleep on the red chair.
+? Where are the keys? || 鑰匙在哪裡？
+- In the kitchen
++ Under the cat
+- On the table
+= The keys are under Button!
+@end
+@write Where is your phone? Where are your keys? || 你的手機在哪裡？鑰匙在哪裡？
+My phone is on the table. My keys are in my bag.
+@end
+
+# Sunday by the Sea || 海邊的星期天
+> Say what people are doing now. || 說出大家正在做什麼。
+> Read a full short story in English. || 用英文讀完一個小故事。
+Today is Sunday. The sun is out. || 今天是星期天。太陽出來了。
+Somebody knocks on the door. Rosa opens it. || 有人敲門。Rosa 打開門。
+It is Leo! He has flowers and a big bag. || 是 Leo！他帶了花和一個大袋子。
+"Surprise!" he says. Rosa is so happy. || 「驚喜！」他說。Rosa 好開心。
+They walk to the sea. The water is blue and cold. || 他們走到海邊。海水又藍又冷。
+Children are playing. An old man is reading. || 小孩在玩。一位老先生在看書。
+Leo and Rosa are eating ice cream. || Leo 和 Rosa 在吃冰淇淋。
+"I have something for you," says Leo. || 「我有東西要給你，」Leo 說。
+It is a book. It is a little longer than her first book. || 是一本書。比她的第一本書長一點點。
+"Oh," says Rosa. "This one is difficult." || 「喔，」Rosa 說。「這本很難。」
+"One page every day," says Leo. || 「每天一頁，」Leo 說。
+Rosa looks at the sea. Then she opens the book. || Rosa 看著大海。然後她打開書。
+@words
+knock | v. | to hit a door softly with your hand | 敲（門） | knock on the door
+flower | n. | a pretty part of a plant | 花 | red flowers
+surprise | n. | something you do not know about before | 驚喜 | a nice surprise
+walk | v. | to go on your feet | 走路 | walk to the sea
+children | n. | more than one child | 小孩們 | three children
+difficult | adj. | not easy | 困難的 | a difficult book
+@end
+@quiz
+? Who is at the door? || 誰在門口？
+- An old man
++ Leo
+- A child
+= It is Leo! 是她的兒子。
+? What are Leo and Rosa eating? || Leo 和 Rosa 在吃什麼？
+- Soup
+- Fish
++ Ice cream
+= Leo and Rosa are eating ice cream.
+? What is in Leo's bag for Rosa? || Leo 帶了什麼給 Rosa？
++ A book
+- A phone
+- A key
+= It is a book. 比第一本長一點點。
+@end
+@write Look around you. What are people doing now? || 看看四周，大家正在做什麼？
+My friend is reading. I am drinking tea. The dog is sleeping.
+@end

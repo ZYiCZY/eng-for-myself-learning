@@ -1,0 +1,319 @@
+title: Who Owns a Masterpiece?
+subtitle: Theft, Forgery, Empire and the Law of Beautiful Things
+level: C1
+subject: 藝術
+colour: #6e3b1f
+intro: 從失竊的蒙娜麗莎、騙過納粹的假維梅爾，到克林姆的金色肖像與貝寧青銅器：四個真實案子，一個難題，藝術品到底屬於誰？
+
+# The Empty Hooks
+> Trace how a theft changed the status of a painting.
+> Weigh a thief's motives against the evidence.
+On a Monday in August 1911, when the Louvre was closed to the public, a man lifted a small wooden panel off four iron hooks and walked out of the building with it. A day passed before anyone raised the alarm. Staff who noticed the gap assumed that the picture had been taken away to be photographed.
+The man was Vincenzo Peruggia, an Italian handyman who had once worked at the museum. For more than two years the "Mona Lisa" lay in his lodgings in Paris while the police of several countries searched for a criminal of appropriate brilliance. Late in 1913 he wrote to a dealer in Florence, offered to return the painting to Italy, and was arrested. He spent about seven months in prison. [1]
+What had he wanted? In court, he presented himself as a patriot who had brought home a treasure stolen by Napoleon. The story was attractive and, as history, false: Leonardo had taken the painting to France himself, and it had entered the royal collection there in the sixteenth century. Peruggia had also expected to be paid. Yet many Italians cheered him, because the feeling behind the story was real, even if the facts were not.
+Consider what the theft did to the object. Before 1911, the picture was admired by people who knew about pictures. Afterwards, its face had been printed in newspapers across the world, and crowds had queued to stare at the bare wall. Absence turned out to be the most effective advertisement ever devised.
+@key
+Ownership is a legal fact. Belonging is a story. Disputes about art become bitter when the two point in different directions.
+@end
+This book follows that gap between fact and story through four cases. In each of them somebody holds an object, somebody else says "ours", and both can produce reasons.
+@words
+panel | n. | a flat board, here one that carries a painting | 木板（畫） | a wooden panel
+lodgings | n. | a rented room or rooms | 租屋處 | in his lodgings
+patriot | n. | someone who loves and defends their country | 愛國者 | present oneself as a patriot
+devise | v. | to invent a plan or method | 設計、想出 | devise a scheme
+bitter | adj. | full of anger and hurt | 激烈怨恨的 | a bitter dispute
+raise the alarm | phr. | to warn people about a danger or crime | 發出警報 | raise the alarm at once
+@end
+@quiz
+? Why did nobody react at first to the empty space?
+- The museum was used to thefts.
+- The guards had been paid.
++ Staff supposed there was an ordinary explanation.
+- The painting was unknown.
+= 大家以為畫被拿去拍照，所以沒人警覺。
+? "A criminal of appropriate brilliance" is ironic because
++ the police imagined a genius, while the thief was an ordinary worker.
+- Peruggia was a famous scientist.
+- the police were criminals.
+- the painting was not brilliant.
+= 警方假設小偷一定很高明，結果只是個工人。
+? What is wrong with Peruggia's patriotic story?
+- He was not Italian.
+- Napoleon had never been to Italy.
+- The painting was a copy.
++ The painting had come to France long before Napoleon.
+= 達文西自己把畫帶到法國，十六世紀就進了王室收藏。
+? What distinction does the key idea draw?
+- Between old and modern art
++ Between legal ownership and the feeling of belonging
+- Between theft and forgery
+- Between museums and dealers
+= Ownership is a legal fact. Belonging is a story.
+@end
+@write Is a false story that expresses a real feeling still a lie? Argue in four or five sentences.
+It is, if the person telling it knows that it is false. Peruggia's story expressed a genuine sense of loss, and that deserves attention. But a feeling cannot repair a fact. If we accept invented history whenever it is moving, we give an advantage to whoever tells the best tale.
+@end
+
+# The Man Who Improved on Vermeer
+> Explain how a forgery deceived experts.
+> Discuss what a forgery takes from its audience.
+In May 1945, Allied officers sorting through the collection of Hermann Göring found a Vermeer that nobody had heard of. The trail led to an Amsterdam painter and dealer, Han van Meegeren. Selling national treasures to the enemy was a grave offence. After some weeks in custody, he made a defence that no one had expected. He could not have sold a Vermeer to Göring, he said, because he had painted it himself.
+To prove it, he painted another, under guard.
+Van Meegeren had been selling invented Old Masters for years. He mixed his paint with a synthetic resin, a relative of early plastic, so that it hardened quickly and passed the simple tests that dealers used. [2] More cleverly, he did not copy existing pictures. He supplied what scholars were hoping for: religious scenes from a period of Vermeer's life about which almost nothing was known. In 1937 Abraham Bredius, one of the most respected specialists in the field, had greeted the first of them as Vermeer's masterpiece.
+Look at those paintings today and it is difficult to believe that they fooled anybody. The heavy eyelids and hollow cheeks belong to the 1930s, not to the 1660s. A forgery flatters the taste of its own time, and because we share that taste, we do not see it as taste at all. We see it as quality. Only when fashion moves on does the date become visible, like a tidemark.
+In 1947 van Meegeren was sentenced to one year. He died before he could serve it. By then, a good part of the public thought of him as the man who had cheated Göring.
+@case An uncomfortable experiment
+Suppose a gallery shows you a portrait. You stand before it for ten minutes and are moved. On the way out, a guard tells you that it was finished last spring in a garage.
+Not one brushstroke has changed. If you feel robbed, ask what has been taken. It cannot be the colour or the drawing. It may be the belief that across three and a half centuries another person had been looking back at you.
+@end
+@words
+forgery | n. | a false copy made to deceive | 贗品 | detect a forgery
+offence | n. | a crime | 罪行 | a grave offence
+custody | n. | the state of being held by the police | 拘押 | in custody
+synthetic | adj. | made by a chemical process, not natural | 合成的 | a synthetic resin
+flatter | v. | to please by praising or agreeing too much | 奉承、迎合 | flatter someone's taste
+greet | v. | here, to receive something in a certain way | （以某種態度）迎接 | greet the discovery as
+@end
+@quiz
+? Why did van Meegeren confess to forgery?
+- He wanted to be famous.
++ Forgery was a lesser crime than selling a national treasure to the enemy.
+- The police had found his garage.
+- He had promised Bredius.
+= 賣國寶給敵人罪更重，承認造假反而能脫罪。
+? What was especially clever about his choice of subjects?
++ They filled a gap that scholars wished to see filled.
+- They were exact copies.
+- They were cheap.
+- Vermeer had described them in letters.
+= 他補上學者「希望存在」的那一段，所以大家願意相信。
+? What does "like a tidemark" suggest?
+- Water had damaged the works.
+- Forgeries lose their value.
++ The date becomes visible only after the fashion has withdrawn.
+- Museums are often near the sea.
+= 潮水退了才看得到痕跡；時代品味過去後，破綻才顯現。
+? What is the experiment in the garage designed to show?
+- That modern paintings are bad
+- That guards should be silent
+- That colour does not matter
++ That our response depends partly on what we believe about the origin
+= 筆觸一筆未改，感受卻變了，可見我們在意的不只是畫面。
+@end
+@write If a forgery gives as much pleasure as an original, is anything wrong with it? Respond to the strongest opposing view.
+One could say that pleasure is all we want from art, and that a good forgery therefore harms nobody. But we also use paintings as evidence about the past, and a false one corrupts that evidence. A forged Vermeer does not merely imitate an artist; it rewrites what we think he was.
+@end
+
+# A Portrait in Gold
+> Follow a legal dispute through several stages.
+> Distinguish a wish from a legal transfer.
+In 1907 Gustav Klimt finished a portrait of Adele Bloch-Bauer, a Viennese patron of the arts. Her face and hands emerge from a field of gold like someone rising out of water. For decades the painting hung in Vienna as a kind of national emblem.
+Adele died in 1925. In her will she had asked her husband, Ferdinand, to leave the Klimt paintings to the Austrian state gallery after his own death. In 1938 the Nazis took power in Austria. Ferdinand, who was Jewish, fled, and his property was seized. He died in exile in 1945, having left what he owned to his nieces and nephew.
+After the war the gallery kept the paintings and relied on Adele's will. One of the nieces, Maria Altmann, had escaped to California. In the late 1990s, when she was over eighty, new research in the archives persuaded her that the official account was wrong. She went to court.
+The first question was not who owned the paintings, but where one was permitted to ask. In 2004 the Supreme Court of the United States held that she could sue Austria in an American court. The two sides then agreed to let a panel of Austrian arbitrators decide. In January 2006 the panel ruled for the family: Adele had probably never owned the pictures, so her wish could not bind the man who did. [3]
+@table The same facts, read twice
+Fact | Read by the gallery | Read by the family
+Adele's will of 1923 | A gift to the nation | A request, not a command
+Ferdinand's flight | A tragedy outside the case | The reason he could not choose freely
+Fifty years on the wall | Proof of care | Proof of delay
+@end
+Five paintings went to the heirs. The golden portrait was sold that summer for a price reported at 135 million dollars and now hangs in a museum in New York. Some Viennese put up posters that said goodbye to it. Others asked why the farewell to Adele had moved the city more than the departure of the people who had sat in her drawing room.
+@words
+patron | n. | a person who supports artists with money | 贊助人 | a patron of the arts
+will | n. | a legal document saying who gets your property after death | 遺囑 | leave something in your will
+seize | v. | to take by force or legal power | 沒收、奪取 | seize property
+exile | n. | life outside your country because you cannot return | 流亡 | die in exile
+arbitrator | n. | a person chosen to settle a dispute outside court | 仲裁人 | a panel of arbitrators
+heir | n. | a person who receives property after a death | 繼承人 | the rightful heirs
+@end
+@quiz
+? What did the Supreme Court decide in 2004?
+- That the family owned the paintings
++ That the case against Austria could be heard in the United States
+- That the will was false
+- That the portrait must be sold
+= 只決定「能不能在美國告」，沒有決定誰擁有。
+? Why did Adele's wish not settle the matter?
+- It was never written down.
+- The gallery refused it.
+- She changed her mind in 1938.
++ The paintings were probably her husband's property.
+= 仲裁認為畫大概從來不屬於她，她無權處分。
+? In the table, "Proof of delay" expresses the view that
++ the long display shows how long justice was postponed.
+- the paintings arrived late.
+- the gallery took good care of them.
+- the family forgot them.
+= 同樣是掛了五十年，家屬看到的是正義遲到五十年。
+? What is implied by the final sentence?
+- Posters are a poor art form.
+- The city had always been kind.
++ Public grief for an object can hide indifference to people.
+- Adele should have left Vienna.
+= 捨不得畫，卻不曾同樣在意被迫離開的人。
+@end
+@write Explain the difference between a legal right and a moral claim, using this case.
+A legal right depends on documents and rules, such as who actually owned the paintings in 1925. A moral claim depends on what was done to people. Here the panel could rest its decision on ownership, but the case only makes sense against the background of persecution, which no contract describes.
+@end
+
+# The Bronzes of Benin
+> Analyse the language used to describe removal.
+> Understand why returning an object raises further questions.
+In February 1897 a British military force attacked Benin City, the capital of an old and wealthy kingdom in what is now southern Nigeria. The palace was looted and much of the city burned. Thousands of objects were carried away: brass plaques that had covered the pillars of the court, carved ivory tusks, portrait heads of kings. They were sold, partly to pay for the expedition, and within a few years they stood in museums across Europe and America.
+Notice the vocabulary. The museum labels of the last century preferred "acquired in 1897", or spoke of a "punitive expedition", a phrase that contains its own verdict: somebody deserved to be punished. A label is a small space, but a good deal can be hidden in it.
+In 2022 Germany signed an agreement to transfer ownership of about 1,100 objects from its museums to Nigeria, and that December its foreign minister flew to Abuja with the first group of about twenty. [4] The word used was not "loan" or "gift". It was "return".
+Then the question took a new form. To whom, exactly? To the Nigerian state, which had not existed in 1897? To a national museum? Or to the Oba, the king of Benin, whose great-great-grandfather had been driven from the palace? In 2023 Nigeria's president formally recognised the Oba as owner, and some European institutions, which had expected the objects to go on public display, hesitated. Two years later, with the Oba's consent, the national museum commission took charge of arranging returns. [5]
+@key
+The question "Should it go back?" is often used to postpone a second question: "Who are we to set conditions?"
+@end
+It is reasonable to care where fragile things are kept. But a person who recovers a stolen bicycle is not usually asked to prove that he will ride it well. Those who insist on guarantees ought at least to explain why the same guarantees were not demanded of the army that took the plaques down.
+@words
+loot | v. | to steal during a war or disorder | 掠奪 | loot a palace
+plaque | n. | a flat decorated plate fixed to a wall | 飾板 | a brass plaque
+punitive | adj. | intended as a punishment | 懲罰性的 | a punitive expedition
+verdict | n. | a judgement or decision | 判決、定論 | reach a verdict
+restitution | n. | the return of something to its rightful owner | 返還 | demand restitution
+fragile | adj. | easily broken or damaged | 易碎的、脆弱的 | fragile objects
+@end
+@quiz
+? Why does the writer object to "punitive expedition"?
+- It is grammatically wrong.
++ It assumes that the victims deserved punishment.
+- It is too modern.
+- It exaggerates the violence.
+= 這個詞本身就下了判斷：有人「該罰」。
+? What is significant about the word "return"?
+- It means that Germany will lend the objects.
+- It is cheaper than a gift.
+- It has no legal meaning.
++ It admits that the objects belonged elsewhere.
+= 不是借、不是送，而是「還」，等於承認原本就不屬於自己。
+? Why did some institutions hesitate in 2023?
++ They were unsure that the objects would be on public display.
+- The objects were fake.
+- The Oba refused them.
+- Nigeria had asked for money.
+= 所有權歸國王後，歐洲機構擔心不會公開展示。
+? What is the function of the bicycle comparison?
+- To show that art is less useful
+- To joke about museums
++ To suggest that setting conditions on returned property is odd
+- To explain Nigerian law
+= 拿回失竊腳踏車的人，不必證明自己騎得好。
+@end
+@write Rewrite this label honestly in two or three sentences: "Brass plaque, Benin. Acquired 1897."
+Brass plaque from the royal palace of Benin. It was taken by British soldiers when they attacked and looted the city in 1897, and it was later sold to this museum. Its return is under discussion.
+@end
+
+# The Paper Trail
+> Explain provenance and why gaps matter.
+> Read a legal limit critically.
+Every object of value has two biographies. One tells how it was made. The other, its provenance, tells through whose hands it has passed. Dealers love the first and are sometimes reluctant to discuss the second.
+In 1970 the member states of UNESCO adopted a convention against the illicit trade in cultural property. Countries that join promise, among other things, to prevent their museums from acquiring objects stolen from museums or monuments elsewhere, and to help return them. But the promise looks forward. It concerns objects taken after the convention has entered into force for the states involved. [6] Whatever was carried off before that is left to negotiation, conscience and patience.
+The date has nevertheless acquired a life of its own. Many museums now ask whether an object can be shown to have left its country of origin before 1970. An honest rule thus produces a strange temptation. A phrase such as "from an old Swiss collection" becomes worth money, and people begin to manufacture old Swiss collections.
+A second landmark came in 1998, when representatives of 44 countries met in Washington to discuss art confiscated by the Nazis. The principles they accepted are not binding. They call for archives to be opened, for owners to be sought and for "a just and fair solution". [7] The phrase is deliberately wide. In some cases it has meant return, in others payment, and in others a sentence on the wall.
+@case A gap of eleven years
+An auction house, invented for this chapter, offers a small bronze horse. "Private collection, Geneva, since 1965," says the catalogue. A graduate student asks for the evidence. There is a letter, typed and signed, from the late owner. There is a photograph.
+The student looks at the photograph for a long time. The horse stands on a table, next to a telephone. She takes the picture to her aunt, who collects old telephones. The model was first sold in 1976.
+@end
+Nobody in this story has told a lie that could be proved. The owner is dead, and the dealer "acted in good faith". But a date that rested on a letter now rests on nothing. Most provenance research looks like this: no sword fights, a great deal of furniture.
+@words
+provenance | n. | the history of who has owned an object | 來源、流傳紀錄 | provenance research
+illicit | adj. | not allowed by law | 非法的 | the illicit trade in
+convention | n. | here, an agreement between countries | 公約 | adopt a convention
+binding | adj. | that must be obeyed | 有約束力的 | legally binding
+confiscate | v. | to take property officially | 沒收 | confiscated art
+in good faith | phr. | honestly, without knowing of a problem | 善意地、不知情地 | act in good faith
+@end
+@quiz
+? What is the main limit of the 1970 convention?
+- It covers only paintings.
++ It does not reach back to earlier removals.
+- It applies only to Switzerland.
+- It forbids all trade.
+= The promise looks forward. 只管生效之後被拿走的東西。
+? What "strange temptation" does the date create?
+- Museums throw away their records.
+- Countries leave UNESCO.
++ Sellers invent earlier histories for their objects.
+- Students become dealers.
+= 只要「證明」1970 年前就離境，就比較好賣，於是有人捏造來源。
+? How does the student expose the problem?
++ By dating another object in the photograph
+- By testing the bronze
+- By questioning the owner
+- By finding the original receipt
+= 電話機型號 1976 年才上市，照片不可能是 1965 年拍的。
+? What does "a sentence on the wall" refer to?
+- A prison sentence
+- Graffiti
+- A legal contract
++ A label that acknowledges the object's history
+= 有些案子的「解決」只是在牆上的說明牌寫清楚來歷。
+@end
+@write Should museums refuse every object with a gap in its provenance? Consider one consequence of a strict rule.
+A strict rule would remove the reward for looting, and that is a strong argument. It would also mean that many honest objects with lost papers disappear into private houses, where nobody can study them. A better rule might be to publish every gap and invite claims before buying.
+@end
+
+# Whose Is It, Then?
+> Compare competing principles of ownership.
+> Construct a balanced conclusion.
+We have met a thief who called himself a patriot, a forger who became a hero, a niece who waited sixty years, and a kingdom that is still waiting. Is there a principle that covers them all?
+Three are usually offered. The first says that things belong to whoever holds good title, and that the law should settle the rest. Its virtue is clarity. Its weakness is that laws have often been written by those who did the taking.
+The second says that great works belong to humanity and should be kept where most people can see them safely. It sounds generous. Yet it is most often heard from institutions that already have the works, and "humanity" turns out to need a visa for London, Paris or New York.
+The third says that things belong where they mean most: to the people for whom they are not art at all, but ancestors, prayers or evidence. This principle listens to loss. It is also hard to apply, because meaning changes, communities divide, and nobody can speak for the dead without choosing which dead to speak for.
+@table Three principles and their blind spots
+Principle | Asks | Tends to forget
+Legal title | Who has the papers? | Who wrote the law
+Universal museum | Who can see it? | Who cannot get there
+Cultural belonging | To whom does it matter? | That "they" may disagree
+@end
+Perhaps the wish for a single principle is itself the mistake. We do not settle every human quarrel with one rule. We look at how the thing was taken, what has happened since, who is asking and what they would do. A theft in wartime is not a sale made in poverty, and neither is a gift that the giver came to regret.
+What we can demand is candour. Let the label say how the object came to the room. Let the archive be open. Let the person who asks for a thing back be received as somebody with a case, not as somebody with a grievance.
+In the Louvre, behind glass, the woman on the wooden panel looks past the raised telephones with an expression that has been described as mysterious for so long that it is hard to see it freshly. Try. She has been a king's bathroom decoration, an emperor's bedroom companion, a prisoner in a workman's room and a national emblem of a country in which she was not painted. If she is smiling, it may be at the word "own".
+@words
+title | n. | here, the legal right to own something | 所有權 | hold good title to
+virtue | n. | a good quality or advantage | 優點 | the virtue of clarity
+generous | adj. | willing to give | 慷慨的 | a generous gesture
+regret | v. | to wish that you had not done something | 後悔 | come to regret
+candour | n. | honest and open speech | 坦率 | demand candour
+grievance | n. | a feeling of having been treated unfairly | 不滿、冤屈 | have a grievance against
+@end
+@quiz
+? What criticism is made of the "universal museum" principle?
+- It is illegal.
+- It ignores safety.
++ It favours institutions and visitors who already have access.
+- It has no supporters.
+= 「全人類」要看，還得先拿到簽證。
+? According to the table, legal title tends to forget
++ who made the rules in the first place.
+- who can see the object.
+- that papers can be lost.
+- that communities disagree.
+= 法律常常是拿走東西的人寫的。
+? What does the writer recommend instead of one principle?
+- Leaving every decision to courts
+- Returning everything immediately
+- Keeping everything where it is
++ Judging each case openly, with attention to how the object was taken
+= 看怎麼拿走的、後來怎樣、誰在要，而且過程要坦白。
+? What is the effect of the last sentence?
+- It proves that the portrait is smiling.
++ It questions the very idea of possessing such a work.
+- It returns to the thief's motives.
+- It suggests that the painting is fake.
+= 幾百年來換過這麼多主人，「擁有」這個詞顯得有點可笑。
+@end
+@write Choose one object in a museum you know. In a paragraph, say who might claim it and what you would want to find out first.
+Our city museum has a carved house post made by an indigenous community. The museum has papers from a sale in the 1930s, but the family of the carver may say that the seller had no right to sell it. I would first want to know who signed, what was paid and whether the community was asked. Only then would I ask where it should stand.
+@end
+@refs
+[1] History.com. Theft of Mona Lisa is discovered. This Day in History, August 22; see also reports of Peruggia's trial. Published accounts differ on some dates. | https://www.history.com/this-day-in-history/august-22/theft-of-mona-lisa-is-discovered
+[2] Colby College. Han van Meegeren (1889-1947). Copies, Fakes and Forgeries. | https://web.colby.edu/copiesfakesforgeries/?p=236
+[3] University of Geneva, Art-Law Centre. Case note: Six Klimt paintings, Maria Altmann and Austria. See also Republic of Austria v. Altmann, 541 U.S. 677 (2004). | https://plone.unige.ch/art-adr/cases-affaires/6-klimt-paintings-2013-maria-altmann-and-austria/
+[4] The Art Newspaper. (22 December 2022). Germany kicks off major Benin bronze restitution with return of 20 artefacts to Nigeria. | https://www.theartnewspaper.com/2022/12/22/germany-kicks-off-major-benin-bronze-restitution-with-return-of-20-artefacts-to-nigeria
+[5] The Art Newspaper. (26 April 2023). Who will museums partner with over Benin bronzes now? For the 2025 arrangement, see Africanews, 26 February 2025, Nigeria's museum to oversee return of Benin bronzes. | https://www.theartnewspaper.com/2023/04/26/who-will-museums-partner-with-over-benin-bronzes-now-eyebrows-raised-as-latest-nigerian-government-announcement-makes-oba-owner-of-artefacts
+[6] UNESCO. (1970). Convention on the Means of Prohibiting and Preventing the Illicit Import, Export and Transfer of Ownership of Cultural Property, Article 7. English text in Tractatenblad 1972, 50. | https://zoek.officielebekendmakingen.nl/behandelddossier/trb-1972-50.pdf
+[7] U.S. Department of State. (1998). Washington Conference Principles on Nazi-Confiscated Art. | https://webarchive.library.unt.edu/web/20090506184554/http://www.state.gov/www/regions/eur/981203_heac_art_princ.html
+@end

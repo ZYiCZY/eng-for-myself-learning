@@ -337,6 +337,16 @@ python -m http.server 8765
 - 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`ecu-radio-test.mjs`、`films-test.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 
+## ECU University Press · 第九批：A1 到 C2 的分類書架（2026-12-25）
+
+- 新增 18 本自編書（`books/press/`），共 33 本：A1 五本、A2 六本、B1 兩本、B2 兩本、C1 一本、C2 兩本。
+- 書架可以依程度（A1 到 C2）和 12 個分類挑書：生活、旅遊、健康、心理學、推理、藝術、自然、科學、資訊、商管、政治、時事。每個分類都有書；沒有符合的組合會停用，不會點進空頁。
+- A1、A2 每一段附中文，可以藏起來，選擇會記在本機；字體較大，每章 3 題小測驗。B1 以上全英文，附詞彙、案例與 4 題測驗。新書是 5 到 6 章的短書，不是完整教科書。
+- 書封的書名不再斷在單字中間；「計算機科學短讀」改名為「計算機科學精簡版」，和完整教材分開，既有紀錄不受影響。
+- 檢查：`scripts/press-books-test.mjs`（章數、中文、題目、分類、參考資料）與 `scripts/university-press-smoke.mjs`（篩選、中文開關、每一章在窄手機上不超出畫面）。
+- 內容由 AI 協助編寫，尚未經學科專家審訂；健康內容不是醫療建議。插畫封面尚未製作。
+- 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
+
 ## ECU University Press · 第八批：考試線手寫題（2026-12-24）
 
 - 八科各 3 題、共 24 題手寫題（`js/exam-written-data.js`）：先自己寫（打字或寫在紙上），再看參考步驟，依給分重點勾選、算出 10 分制的分數。8 分以上隔幾天再寫，不到 8 分隔天再寫。

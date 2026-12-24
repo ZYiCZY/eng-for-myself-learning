@@ -5,8 +5,8 @@ import {bookIdentity} from './book-identity.js?v=20261215-audio1';
 import {safeSource} from './library-pack.js?v=20261223-mystery1';
 import {ENGRAVING_NOTE,engravingFor,printSheet,saveFile} from './newspaper.js?v=20261224-read2';
 import {loadPictures} from './book-pictures.js?v=20261223-book1';
-import {VOLUMES} from './university-press.js?v=20261224-safe1';
-import {parseVolume} from './press-format.js?v=20261223-press1';
+import {VOLUMES} from './university-press.js?v=20261225-press10';
+import {parseVolume} from './press-format.js?v=20261225-press10';
 import {figureSvg} from './press-figures.js?v=20261224-press9';
 import {zip} from '../town/js/photos.js';
 
@@ -57,7 +57,7 @@ function volumeChapters(book){
  const chapters=book.chapters.map((c,n)=>{let figure=0,table=0;
   const block=b=>{switch(b.type){
    case 'section':return '<h2>'+esc(b.title)+'</h2>';
-   case 'p':return p(b.text);
+   case 'p':return p(b.text)+(b.zh?'<p class="bx-note" xml:lang="zh-Hant" lang="zh-Hant">'+esc(b.zh)+'</p>':'');
    case 'figure':return '<figure>'+figureSvg(b.id,b.caption).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll('var(--surface)','#fff')+'<figcaption>Figure '+(n+1)+'.'+(++figure)+' '+esc(b.caption)+'</figcaption></figure>';
    case 'table':return '<p class="bx-note">Table '+(n+1)+'.'+(++table)+' '+esc(b.caption)+'</p><table><thead><tr>'+b.head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+b.rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
    case 'code':return '<pre>'+esc(b.text)+'</pre>';

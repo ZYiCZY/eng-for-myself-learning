@@ -1,0 +1,268 @@
+title: How Do You Feel Today?
+subtitle: Easy English about Your Body and Health
+level: A1
+subject: 健康
+colour: #2f7d5b
+intro: 身體不舒服、看醫生、拿藥、睡覺和散步，用最簡單的英文說清楚。這是英文讀本，不是醫療建議；真的不舒服請看醫生。
+
+# My Body || 我的身體
+> Name parts of the body. || 說出身體部位。
+> Say what hurts. || 說出哪裡痛。
+Mr Chen is a teacher. He teaches a morning exercise class. || 陳先生是老師。他教早上的運動課。
+Ten people come to the park at seven o'clock. || 十個人七點來到公園。
+"Good morning! Put your hands up," he says. || 「早安！把手舉高，」他說。
+"Now touch your head. Touch your shoulders." || 「現在摸你的頭。摸你的肩膀。」
+"Touch your knees. Touch your feet!" || 「摸你的膝蓋。摸你的腳！」
+Mrs Wu cannot touch her feet. "My back hurts," she says. || 吳太太摸不到她的腳。「我的背痛，」她說。
+"That is OK. Go slowly," says Mr Chen. "Stop when it hurts." || 「沒關係。慢慢來，」陳先生說。「痛就停。」
+"My knee hurts," says an old man. || 「我的膝蓋痛，」一位老先生說。
+"Then sit on the chair. Move your arms." || 「那就坐在椅子上。動動你的手臂。」
+Everybody moves. Everybody laughs. || 大家都在動。大家都在笑。
+After class, Mrs Wu feels warm and happy. || 下課後，吳太太覺得溫暖又開心。
+@words
+head | n. | the top part of your body | 頭 | touch your head
+shoulder | n. | the part between your neck and your arm | 肩膀 | my left shoulder
+knee | n. | the middle part of your leg | 膝蓋 | My knee hurts.
+back | n. | the part of your body behind you | 背 | back pain
+hurt | v. | to give you pain | 痛 | My foot hurts.
+slowly | adv. | not fast | 慢慢地 | go slowly
+@end
+@quiz
+? Where is the class? || 在哪裡上課？
+- In a school
++ In the park
+- In a hospital
+= Ten people come to the park.
+? What hurts? Mrs Wu says: || 吳太太說哪裡痛？
++ Her back
+- Her knee
+- Her head
+= My back hurts. 膝蓋痛的是老先生。
+? What does Mr Chen say about pain? || 痛的時候，陳先生怎麼說？
+- Go faster.
+- Go home.
++ Stop when it hurts.
+= Stop when it hurts. 痛就停。
+@end
+@write What hurts? Write two sentences with "My ... hurts". || 哪裡痛？用 My ... hurts 寫兩句。
+My shoulder hurts. My feet hurt, too.
+@end
+
+# I Am Not Well || 我不舒服
+> Say how you feel. || 說出身體的感覺。
+> Name easy health problems. || 說出簡單的症狀。
+It is Wednesday. Mrs Wu does not come to class. || 今天星期三。吳太太沒來上課。
+Her friend Mei calls her. "Are you OK?" || 她的朋友 Mei 打電話給她。「你還好嗎？」
+"No. I am not well," says Mrs Wu. || 「不好。我不舒服，」吳太太說。
+"What is wrong?" || 「怎麼了？」
+"I have a cough. And I have a headache." || 「我咳嗽。而且我頭痛。」
+"Do you have a fever?" || 「你有發燒嗎？」
+"Yes. It is 38.5." || 「有。38.5 度。」
+"Since when?" "Since Monday." || 「從什麼時候開始？」「從星期一。」
+"Three days! Go and see a doctor," says Mei. || 「三天了！去看醫生，」Mei 說。
+"But I do not like doctors." || 「可是我不喜歡醫生。」
+"I will come with you," says Mei. || 「我陪你去，」Mei 說。
+"OK," says Mrs Wu. "You are a good friend." || 「好吧，」吳太太說。「你真是好朋友。」
+@words
+well | adj. | not sick | 健康的、身體好的 | I am not well.
+cough | n. | air comes out of your mouth with a sound | 咳嗽 | a bad cough
+headache | n. | pain in your head | 頭痛 | have a headache
+fever | n. | your body is too hot | 發燒 | a high fever
+since | prep. | from that time to now | 自從 | since Monday
+doctor | n. | a person who helps sick people | 醫生 | see a doctor
+@end
+@quiz
+? What is wrong with Mrs Wu? || 吳太太怎麼了？
+- Her foot hurts.
+- She is tired of class.
++ She has a cough, a headache and a fever.
+= I have a cough. And I have a headache. 還有發燒 38.5 度。
+? When did it start? || 什麼時候開始的？
++ On Monday
+- On Wednesday
+- On Friday
+= Since Monday. since 是「從……開始」。
+? Who will go with her? || 誰要陪她去？
+- Mr Chen
++ Mei
+- Nobody
+= I will come with you, says Mei.
+@end
+@write You are not well. Tell a friend what is wrong. || 你不舒服，告訴朋友怎麼了。
+I am not well. I have a headache, and I am very tired.
+@end
+
+# At the Doctor's || 看醫生
+> Answer a doctor's questions. || 回答醫生的問題。
+> Tell the doctor what you cannot take. || 說出不能吃的藥。
+"Come in and sit down," says the doctor. || 「請進，請坐，」醫生說。
+"What is the problem?" || 「有什麼問題？」
+"I have a cough and a fever," says Mrs Wu. || 「我咳嗽，還發燒，」吳太太說。
+"Open your mouth, please. Say 'ah'." "Ahhh." || 「請張開嘴。說『啊』。」「啊——」
+"Now breathe in. Breathe out." || 「現在吸氣。吐氣。」
+"Do you take any medicine every day?" || 「你每天有吃什麼藥嗎？」
+"Yes. I take one for my heart. Here is the list." || 「有。我吃一種心臟的藥。這是清單。」
+"Very good! That list helps me," says the doctor. || 「太好了！這張清單對我很有幫助，」醫生說。
+"Do you have any allergies?" || 「你有對什麼過敏嗎？」
+"Sorry, what is an allergy?" || 「抱歉，allergy 是什麼意思？」
+"Is there any food or medicine that makes you sick?" || 「有沒有什麼食物或藥會讓你不舒服？」
+"No, there is not." "Good. Rest at home and drink water. Come back on Friday if you still have a fever." || 「沒有。」「好。在家休息，多喝水。如果還發燒，星期五再回來。」
+@words
+breathe | v. | to take in air | 呼吸 | breathe in and out
+medicine | n. | you take it when you are sick | 藥 | take medicine
+heart | n. | it moves the blood in your body | 心臟 | heart medicine
+list | n. | words one under another | 清單 | a list of your medicine
+allergy | n. | one food or thing makes your body sick | 過敏 | a peanut allergy
+rest | v. | to stop work and be quiet | 休息 | rest at home
+@end
+@quiz
+? What does Mrs Wu give the doctor? || 吳太太給醫生什麼？
+- Some money
++ A list of her medicine
+- A letter from Mei
+= Here is the list. 平常吃的藥，寫成一張清單。
+? She does not know the word "allergy". What does she do? || 她不懂 allergy，她怎麼做？
++ She asks.
+- She says yes.
+- She goes home.
+= Sorry, what is an allergy? 聽不懂就問，不要亂答。
+? When should she come back? || 她什麼時候要回來？
+- Every day
+- On Monday
++ On Friday, if she still has a fever
+= Come back on Friday if you still have a fever.
+@end
+@write The doctor asks, "What is the problem?" Write two sentences. || 醫生問你怎麼了，寫兩句。
+I have a bad cough. It started on Sunday.
+@end
+
+# How to Take It || 藥怎麼吃
+> Read an easy medicine label. || 看懂簡單的藥袋。
+> Use before and after. || 會用 before 和 after。
+Mrs Wu and Mei go to the pharmacy. || 吳太太和 Mei 去藥局。
+"Take this three times a day," says the pharmacist. || 「這個一天吃三次，」藥師說。
+"Before food or after food?" asks Mrs Wu. || 「飯前還是飯後？」吳太太問。
+"After food. One tablet each time." || 「飯後。一次一顆。」
+"And this one?" "Only at night. It can make you sleepy." || 「那這個呢？」「只在晚上吃。它可能會讓你想睡。」
+"Can I drive?" "No, not after this one." || 「我可以開車嗎？」「不行，吃這個以後不行。」
+Mrs Wu writes everything down. || 吳太太全部寫下來。
+Morning: one white tablet. Noon: one white tablet. || 早上：一顆白色的。中午：一顆白色的。
+Evening: one white tablet. Before bed: one blue tablet. || 晚上：一顆白色的。睡前：一顆藍色的。
+She puts the paper on the kitchen wall. || 她把紙貼在廚房牆上。
+"Now I cannot forget," she says. || 「現在我不會忘記了，」她說。
+@words
+pharmacy | n. | a shop for medicine | 藥局 | go to the pharmacy
+three times a day | phr. | morning, noon and evening | 一天三次 | Take it three times a day.
+after | prep. | later than | 在……之後 | after food
+tablet | n. | medicine that is small and hard | 藥片 | one tablet
+sleepy | adj. | you want to sleep | 想睡的 | feel sleepy
+forget | v. | to not remember | 忘記 | Do not forget.
+@end
+@quiz
+? When does she take the white tablets? || 白色的藥什麼時候吃？
+- Before food
++ After food
+- Only at night
+= After food. One tablet each time. 飯後，一次一顆。
+? How many white tablets does she take in one day? || 白色的一天總共吃幾顆？
+- One
+- Two
++ Three
+= 一天三次，一次一顆，所以是三顆。
+? Why can she not drive after the blue tablet? || 吃了藍色的為什麼不能開車？
++ It can make her sleepy.
+- It is very big.
+- It is for her heart.
+= It can make you sleepy. 可能會想睡。
+@end
+@write Write a note for a friend: how to take one medicine. || 幫朋友寫一張紙條：藥怎麼吃。
+Take one tablet after breakfast. Do not drive after this.
+@end
+
+# A Good Night || 睡個好覺
+> Talk about sleep. || 說說睡眠。
+> Give easy advice with "do not". || 用 do not 給簡單的建議。
+Mrs Wu is better now. The fever is gone. || 吳太太現在好多了。燒退了。
+But she cannot sleep at night. || 但是她晚上睡不著。
+"What do you do before bed?" asks Mei. || 「你睡前都做什麼？」Mei 問。
+"I watch videos on my phone. And I drink tea." || 「我用手機看影片。然後我喝茶。」
+"What kind of tea?" "Black tea. It is strong." || 「哪一種茶？」「紅茶。很濃。」
+"Aha!" says Mei. || 「啊哈！」Mei 說。
+"Do not drink strong tea at night. Drink it in the morning." || 「晚上不要喝濃茶。早上再喝。」
+"Do not take your phone to bed. Read a book." || 「不要帶手機上床。看書。」
+"Go to bed at the same time every night." || 「每天晚上同一個時間上床。」
+That night Mrs Wu puts her phone in the kitchen. || 那天晚上，吳太太把手機放在廚房。
+She opens a book. She reads one page, two pages... || 她打開一本書。她讀了一頁、兩頁……
+On page three, she is asleep. || 到第三頁，她睡著了。
+@words
+better | adj. | more good, or less sick | 比較好的 | I feel better.
+sleep | v. | to close your eyes and rest at night | 睡覺 | sleep well
+strong | adj. | (of tea or coffee) with a lot of taste | 濃的 | strong tea
+same | adj. | not different | 同樣的 | at the same time
+night | n. | the dark part of the day | 晚上 | every night
+page | n. | one side of paper in a book | 頁 | on page three
+@end
+@quiz
+? What is Mrs Wu's new problem? || 吳太太的新問題是什麼？
+- She has a fever.
++ She cannot sleep.
+- She cannot read.
+= But she cannot sleep at night. 燒已經退了。
+? What does Mei say about strong tea? || Mei 對濃茶怎麼說？
+- Drink it before bed.
+- Never drink it.
++ Drink it in the morning.
+= Do not drink strong tea at night. Drink it in the morning. 不是完全不能喝。
+? Where is the phone now? || 手機現在在哪裡？
++ In the kitchen
+- In her bed
+- At Mei's house
+= Mrs Wu puts her phone in the kitchen.
+@end
+@write Give a friend two pieces of advice about sleep. || 給朋友兩個睡覺的建議。
+Do not look at your phone in bed. Go to bed at ten every night.
+@end
+
+# A Walk After Dinner || 晚餐後散步
+> Talk about good habits. || 說說好習慣。
+> Say how often you do something. || 說出多久做一次。
+It is Saturday. Mrs Wu is back in the park. || 今天星期六。吳太太回到公園。
+"Welcome back!" says Mr Chen. || 「歡迎回來！」陳先生說。
+"How often do you walk?" he asks the class. || 「你們多久走路一次？」他問全班。
+"Every day!" says Mei. "Sometimes," says the old man. || 「每天！」Mei 說。「有時候，」老先生說。
+"Never," says Mrs Wu. "I always take the bus." || 「從來不走，」吳太太說。「我都搭公車。」
+"Start small," says Mr Chen. "Ten minutes after dinner." || 「從小事開始，」陳先生說。「晚餐後十分鐘。」
+That evening, Mrs Wu and Mei walk around the park. || 那天晚上，吳太太和 Mei 繞著公園走。
+They talk about food, children and old songs. || 她們聊食物、小孩和老歌。
+"How long did we walk?" asks Mrs Wu. || 「我們走了多久？」吳太太問。
+Mei looks at her watch. "Forty minutes!" || Mei 看看手錶。「四十分鐘！」
+"No! It felt like ten." || 「不會吧！感覺像十分鐘。」
+"Same time tomorrow?" "Same time tomorrow." || 「明天同一時間？」「明天同一時間。」
+@words
+often | adv. | many times | 常常 | How often?
+sometimes | adv. | not always, but on some days | 有時候 | I sometimes walk.
+never | adv. | not at any time | 從不 | I never smoke.
+always | adv. | every time | 總是 | always take the bus
+start small | phr. | begin with a little | 從小事開始 | Start small.
+tomorrow | adv. | the day after today | 明天 | See you tomorrow.
+@end
+@quiz
+? How often does Mei walk? || Mei 多久走路一次？
+- Never
+- Sometimes
++ Every day
+= "Every day!" says Mei.
+? What does Mr Chen tell Mrs Wu to do? || 陳先生要吳太太做什麼？
++ Walk for ten minutes after dinner
+- Run every morning
+- Take the bus
+= Ten minutes after dinner. 先從十分鐘開始。
+? How long do they walk? || 她們走了多久？
+- Ten minutes
++ Forty minutes
+- Four hours
+= Forty minutes! 感覺像十分鐘，其實走了四十分鐘。
+@end
+@write How often do you walk? Use "always", "sometimes" or "never". || 你多久走路一次？用 always、sometimes 或 never。
+I sometimes walk after dinner. I never run.
+@end

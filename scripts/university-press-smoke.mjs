@@ -2,6 +2,7 @@
 import {chromium,webkit,devices} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
+import {VOLUMES,TOPICS,LEVELS,pickVolumes} from '../js/university-press.js';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/',target=process.env.ECU_ENGINE||'chromium';
 const {defaultBrowserType,...device}=devices[target==='webkit'?'iPhone 15':'Pixel 7'];
 const browser=await (target==='webkit'?webkit:chromium).launch({headless:true}),context=await browser.newContext(device),page=await context.newPage(),errors=[];
@@ -12,9 +13,23 @@ try{
  // 3F of the library leads to the books.
  await page.goto(base+'#/reading',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
  const lift=page.locator('[data-astral-floor="1"]');await page.locator('[data-academic-books]').waitFor({state:'attached'});if(await lift.getAttribute('aria-pressed')!=='true')await lift.click();
- await page.locator('[data-academic-books] [data-press-volume]').nth(14).waitFor();assert.equal(await page.locator('[data-academic-books] [data-press-volume]').count(),15);await fits('3F shelf');
+ await page.locator('[data-academic-books] [data-press-volume]').nth(VOLUMES.length-1).waitFor();assert.equal(await page.locator('[data-academic-books] [data-press-volume]').count(),VOLUMES.length);await fits('3F shelf');
+ // The shelf can be narrowed on this floor as well, and put back.
+ await page.locator('[data-academic-books] [data-press-level="A1"]').click();assert.equal(await page.locator('[data-academic-books] [data-press-volume]').count(),pickVolumes({level:'A1'}).length);await page.locator('[data-academic-books] [data-press-level=""]').click();
  await page.locator('[data-astral-floor-panel="1"] [data-entry="university"]').click();
  await page.locator('#universityRoot [data-press-volume]').nth(2).waitFor();await fits('catalogue');
+ const shown=()=>page.locator('#universityRoot [data-press-volume]').evaluateAll(n=>n.map(x=>x.dataset.pressVolume).sort());
+ for(const [level] of [...LEVELS,['']]){await page.locator('#universityRoot [data-press-level="'+level+'"]').click();assert.deepEqual(await shown(),pickVolumes({level}).map(v=>v.slug).sort(),'level '+level);}
+ for(const topic of [...TOPICS,'']){await page.locator('#universityRoot [data-press-topic="'+topic+'"]').click();assert.deepEqual(await shown(),pickVolumes({topic}).map(v=>v.slug).sort(),'subject '+topic);}
+ // A subject with no A1 book is switched off, and the choice is still there after reading a book.
+ await page.locator('#universityRoot [data-press-level="A1"]').click();assert(await page.locator('#universityRoot [data-press-topic="政治"]').isDisabled());
+ // No word of a title is cut on its cover.
+ const cutCovers=()=>page.locator('#universityRoot .up-cover strong').evaluateAll(n=>n.filter(x=>x.scrollWidth>x.clientWidth+1||x.parentElement.scrollHeight>x.parentElement.clientHeight+1||x.firstChild.data.split(' ').some((w,i,all)=>{const r=document.createRange(),at=all.slice(0,i).join(' ').length+(i?1:0);r.setStart(x.firstChild,at);r.setEnd(x.firstChild,at+w.length);return r.getClientRects().length>1;})).map(x=>x.textContent));
+ await page.locator('[data-press-volume="good-morning-rosa"]').click();await page.locator('.up-contents a').first().click();
+ await page.locator('.up-chapter.is-easy .up-zh').first().waitFor();const chinese=()=>page.locator('.up-chapter .up-zh').evaluateAll(n=>n.filter(x=>x.getClientRects().length).length);
+ assert(await chinese()>10,'Chinese under each line');await page.locator('[data-press-chinese]').click();assert.equal(await chinese(),0);
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('[data-press-chinese]').filter({hasText:'顯示中文'}).click();assert(await chinese()>10);
+ await page.goto(base+'#/university');await page.locator('#universityRoot [data-press-level=""]').click();assert.deepEqual(await cutCovers(),[]);
  await page.locator('[data-press-volume="how-memory-works"]').click();
  await page.locator('.up-contents li').nth(7).waitFor();assert.equal(await page.locator('.up-contents li').count(),8);await fits('contents');
  await page.locator('.up-contents a').first().click();
@@ -46,9 +61,9 @@ try{
  await page.goBack();await page.waitForFunction(()=>document.querySelector('.up-chapter header small')?.textContent.includes('Chapter 1'));
  // Every chapter renders inside a narrow phone.
  await page.setViewportSize({width:320,height:640});
- for(const slug of ['how-memory-works','information-systems-in-practice','designing-research','reading-the-scene','the-unreliable-witness','secrets-in-plain-sight','inside-computer-networks','understanding-operating-systems','the-art-of-data-structures','following-the-money','why-we-buy','the-clockmakers-computer','the-night-train-database','the-shortest-way-home','what-the-numbers-admit'])for(let n=1;n<=8;n++){
+ for(const {slug,chapters=8} of VOLUMES)for(let n=1;n<=chapters;n++){
   await page.evaluate(h=>{location.hash=h;},'#/university/'+slug+'/'+n);
-  await page.waitForFunction(([s,n])=>location.hash.endsWith(s+'/'+n)&&document.querySelector('.up-chapter header small')?.textContent.endsWith('Chapter '+n)&&document.querySelectorAll('.up-question').length>3,[slug,n]);
+  await page.waitForFunction(([s,n])=>location.hash.endsWith(s+'/'+n)&&document.querySelector('.up-chapter header small')?.textContent.endsWith('Chapter '+n)&&document.querySelectorAll('.up-question').length>=3,[slug,n]);
   await fits(slug+' '+n);
  }
  await page.setViewportSize(device.viewport);
