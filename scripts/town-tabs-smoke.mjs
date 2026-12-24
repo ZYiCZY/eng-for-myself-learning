@@ -25,17 +25,20 @@ try{
   await a.bringToFront();await a.locator('[data-exam-home]').click();assert.match(await a.locator('[data-exam-accuracy]').innerText(),/第一次就答對 \d／3 題，最近一次答對 \d／3 題/);});
  let backup;
  await step('two walking islands: one payment, one item, nothing counted twice',async()=>{
-  const x=await context.newPage(),y=await context.newPage();for(const p of [x,y]){p.setDefaultTimeout(30000);p.on('pageerror',e=>errors.push(e.message));await p.bringToFront();await p.goto(base+'town/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ready===true);}
+  const x=await context.newPage(),y=await context.newPage();for(const p of [x,y]){p.setDefaultTimeout(30000);p.on('pageerror',e=>errors.push(e.message));
+   // Under automation every page believes it is in front. Here only the one in hand does, as on a real screen. Saves are noted, in case one goes missing.
+   await p.addInitScript(()=>{document.hasFocus=()=>sessionStorage.getItem('front')==='1';const put=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='ecu_town_v1'&&this===localStorage)put.call(sessionStorage,'saves',(sessionStorage.getItem('saves')||'')+' '+Date.now()%1e6+':£'+JSON.parse(v).money);return put.call(this,k,v);};});
+   await p.bringToFront();await p.goto(base+'town/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ready===true);}
   // Safari shows one tab what another saved a few milliseconds later. Nobody can tap in two tabs faster than that, but it has to arrive:
   // a plain page that only watches must have it within a second. (The other island loads itself again when it hears of a save, which takes longer.)
   const w=await context.newPage();await w.goto(base+'town/town.css');const has=n=>(JSON.parse(localStorage.getItem('ecu_town_v1')||'null')?.ledger?.length||0)>=n;
-  let n=0;const wish=async(p,other)=>{const r=await p.evaluate(()=>{__town.S().hold=null;__town.G.wish();return [__town.S().ledger.length,JSON.parse(localStorage.getItem('ecu_town_v1')).ledger.length];});n=r[0];assert.equal(r[1],n,'a payment was shown but not saved');await w.waitForFunction(has,n,{timeout:1000,polling:20});await other.waitForFunction(has,n);},
+  let n=0;const wish=async(p,other)=>{const r=await p.evaluate(()=>{__town.S().hold=null;__town.G.wish();return [__town.S().ledger.length,JSON.parse(localStorage.getItem('ecu_town_v1')).ledger.length];});n=r[0];assert.equal(r[1],n,'a payment was shown but not saved');await w.waitForFunction(has,n,{timeout:1000,polling:20}).catch(async()=>{const l=[];for(const q of [p,other,w])l.push(await q.evaluate(()=>(sessionStorage.getItem('saves')||'')+' | sees £'+JSON.parse(localStorage.getItem('ecu_town_v1'))?.money));throw Error('a save did not arrive, or was written over: '+l.join(' ; '));});await other.waitForFunction(has,n);},
    // A tab left behind loads the newer save by itself at the first touch.
-   turn=async p=>{await p.bringToFront();await p.evaluate(()=>window.dispatchEvent(new Event('focus'))).catch(()=>{});await p.waitForFunction(n=>window.__ready===true&&__town.S().ledger.length>=n,n);};
+   turn=async p=>{for(const q of [x,y])await q.evaluate(on=>sessionStorage.setItem('front',on),q===p?'1':'0');await p.bringToFront();await p.evaluate(()=>window.dispatchEvent(new Event('focus'))).catch(()=>{});await p.waitForFunction(n=>window.__ready===true&&__town.S().ledger.length>=n,n);};
   await turn(x);await wish(x,y);const first=await read(x,'ecu_town_v1');await turn(y);await wish(y,x);await turn(x);await wish(x,y);const t=await read(x,'ecu_town_v1');assert.equal(t.money,first.money-2);t.ledger.forEach((l,i)=>i&&assert.equal(l.b,t.ledger[i-1].b+l.n));assert.equal(t.ledger.at(-1).b,t.money);
   // An island open beside this one, which nobody is touching, writes nothing on its own; the one in hand still saves as time passes.
   const writes=p=>p.evaluate(()=>{const was=localStorage.getItem('ecu_town_v1');for(let i=0;i<130;i++)__town.tick(.05);return localStorage.getItem('ecu_town_v1')!==was;});
-  await turn(y);await y.evaluate(()=>{document.hasFocus=()=>false;});assert.equal(await writes(y),false,'an untouched window saved by itself');await y.evaluate(()=>{document.hasFocus=()=>true;});assert.equal(await writes(y),true,'the island in hand did not save');
+  await turn(y);await y.evaluate(()=>sessionStorage.setItem('front','0'));assert.equal(await writes(y),false,'an untouched window saved by itself');await y.evaluate(()=>sessionStorage.setItem('front','1'));assert.equal(await writes(y),true,'the island in hand did not save');
   await x.close();await y.close();await w.close();});
  await step('a backup is made, and more is learned after it',async()=>{
   await a.bringToFront();await a.goto(base+'#/data',{waitUntil:'domcontentloaded'});await a.reload();await a.waitForFunction(()=>window.ecuAppReady===true);
