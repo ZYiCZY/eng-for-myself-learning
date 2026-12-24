@@ -12,11 +12,20 @@ jobs:
   listen:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chrome, webkit]
+    env:
+      ECU_ENGINE: ${{ matrix.engine }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.66.1
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps webkit
+        if: matrix.engine == 'webkit'
       - run: node scripts/radio-live.mjs
+        env:
+          TRY: https://radionz-ice.streamguys1.com/national.mp3 https://stream-ice.radionz.co.nz/national.mp3 https://kexp.streamguys1.com/kexp160.aac https://kexp-mp3-128.streamguys1.com/kexp128.mp3 https://live-aacplus-64.kexp.org/kexp64.aac https://17813.live.streamtheworld.com/CBLAFM_CBC_SC https://ais-arn.streamguys1.com/au_004_icy https://icecast.rte.ie/radio1 https://live-radio01.mediahubaustralia.com/PBW/mp3/ https://media-ssl.musicradio.com/LBCUK https://n27a-eu.rcs.revma.com/nkdfurztxp3vv

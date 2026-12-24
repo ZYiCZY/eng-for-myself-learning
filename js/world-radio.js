@@ -11,7 +11,7 @@ export const WORLD=[
  {id:'kqed',kind:'news',name:'KQED',about:'美國舊金山・公共電臺',url:'https://streams.kqed.org/kqedradio',home:'https://www.kqed.org/radio'},
  {id:'rnz',kind:'news',name:'RNZ National',about:'紐西蘭・新聞和生活',url:'https://stream-ice.radionz.co.nz/national_mp3',home:'https://www.rnz.co.nz/national'},
  {id:'lbc',kind:'news',name:'LBC UK',about:'英國・聽眾打電話聊時事',url:'https://media-ice.musicradio.com/LBCUKMP3',home:'https://www.lbc.co.uk/'},
- {id:'icrt',kind:'music',name:'ICRT FM100',about:'臺灣・英語主持和流行音樂',url:'https://n09.rcs.revma.com/nkdap62nhnruv',home:'https://www.icrt.com.tw/'},
+ {id:'icrt',kind:'music',name:'ICRT FM100',about:'臺灣・英語主持和流行音樂',url:'https://n27a-eu.rcs.revma.com/nkdfurztxp3vv',home:'https://www.icrt.com.tw/'},
  {id:'kexp',kind:'music',name:'KEXP 90.3',about:'美國西雅圖・獨立音樂',url:'https://kexp-mp3-128.streamguys1.com/kexp128.mp3',home:'https://www.kexp.org/'},
  {id:'paradise',kind:'music',name:'Radio Paradise',about:'美國・搖滾到世界音樂，沒有廣告',url:'https://stream.radioparadise.com/mp3-128',home:'https://radioparadise.com/'},
  {id:'kcrw',kind:'music',name:'KCRW Eclectic24',about:'美國洛杉磯・整天選歌',url:'https://streams.kcrw.com/e24_mp3',home:'https://www.kcrw.com/'},
