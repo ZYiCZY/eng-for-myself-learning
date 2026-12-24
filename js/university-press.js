@@ -1,7 +1,7 @@
 // ECU University Press: catalogue, contents and chapter pages for the original textbooks in books/press/.
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages} from './press-format.js?v=20261223-press1';
-import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-exam4';
+import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-safe1';
 import {figureSvg} from './press-figures.js?v=20261224-press9';
 export const VOLUMES=[
  {slug:'how-memory-works',level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},

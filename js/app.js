@@ -26,12 +26,12 @@ import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advan
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261218-rc5.4.2-listening';
-import { makeDeviceBackup, parseDeviceBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261224-film1';
+import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261224-safe1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
 import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261215-audio1';
-import { createStore } from './store.js?v=20261215-audio1';
+import { createStore, CURRICULUM_KEY, PROGRESS_KEY } from './store.js?v=20261224-safe1';
 import {
   EXAMPLE_NEW_EPISODE,
   EXAMPLE_PATCH_EP01,
@@ -52,7 +52,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261223-book1';
+} from './renderers.js?v=20261224-read1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -375,7 +375,7 @@ const deferredFiles={
  bookExport:'./book-export.js?v=20261224-read1',
  knowledge:'./knowledge.js?v=20261224-read1',
  floors:'./astral-floors.js?v=20261224-read1',
- university:'./university-press.js?v=20261224-press9',
+ university:'./university-press.js?v=20261224-safe1',
  openLibrary:'./open-library.js?v=20261224-read1',
  mysteryShelf:'./mystery-shelf.js?v=20261224-read1',
  libraryFloors:'./library-floors.js?v=20261223-book1',
@@ -413,7 +413,9 @@ function deferredMount(root,key,load,mount){
 // Cross-tab storage updates can leave the in-memory study store stale.
 let backupExternalChange=false;
 window.addEventListener('storage',event=>{
- if(event.storageArea===localStorage&&isDeviceBackupKey(event.key))backupExternalChange=true;
+ if(event.storageArea!==localStorage)return;
+ if(isDeviceBackupKey(event.key))backupExternalChange=true;
+ if(event.key===PROGRESS_KEY||event.key===CURRICULUM_KEY)store.refresh(); // the next page drawn here shows what the other tab saved
 });
 function clearDevicePreview(){
  uiState.deviceBackupIncoming=null;uiState.deviceBackupPreview=null;uiState.deviceBackupRevision=null;
@@ -1572,7 +1574,9 @@ document.addEventListener('click', async e => {
           const incoming=parseDeviceBackup(parsed);
           await prepareDevicePreview(incoming);return;
         }
-        if (!window.confirm('這是舊版備份，還原會取代對應的本機資料。建議先匯出完整裝置備份。仍要還原嗎？')) return;
+        const older=fromOldBackup(parsed,store);
+        if(older){await prepareDevicePreview(older);return;}
+        if (!window.confirm('這份舊版備份的格式不完整，沒辦法合併，還原會取代對應的本機資料。建議先匯出完整裝置備份。仍要還原嗎？')) return;
         const res = store.restoreBackup(text);
         if (res.ok) {
           uiState.quizSession = null;

@@ -2,6 +2,7 @@
 const TYPE='ecu-device-backup', VERSION=1;
 const KEYS={curriculum:'ecu_curriculum_v2',progress:'ecu_progress_v2',game:'ecu_game_v1',missions:'ecu_story_missions_v1',journey:'ecu_daily_journey_v1',skills:'ecu_skill_practice_v1',studio:'ecu_studio_v1'};
 import {FILM_KEY as FILMS,mergeFilms} from './film-log.js';
+import {normalizeLesson} from './schema.js?v=20261215-audio1';
 const TOWN='ecu_town_v1'; // the walking island: a game save, kept apart from the study keys that guard a restore
 // Opening the home page starts an island by itself. One that nobody has played yet gives way to the one in a backup.
 export function townStarted(t){
@@ -12,6 +13,7 @@ const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const safeKey=k=>typeof k==='string'&&k.length>0&&!['__proto__','constructor','prototype'].includes(k);
 const copy=x=>JSON.parse(JSON.stringify(x));
 const date=x=>Date.parse(x)||0;
+const same=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
 function read(storage,key){const s=storage.getItem(key);return s===null?null:JSON.parse(s);}
 function union(local=[],incoming=[],key=x=>x.id){
  const out=[...local], seen=new Set(local.map(key));
@@ -36,6 +38,12 @@ export function parseDeviceBackup(raw){
  if(!obj(b.curriculum)||!Array.isArray(b.curriculum.lessons)||!b.curriculum.lessons.length||!b.curriculum.lessons.every(validLesson)||new Set(b.curriculum.lessons.map(l=>l.id)).size!==b.curriculum.lessons.length||!validProgress(b.progress))throw Error('教材或學習紀錄格式不完整。');
  if(!Array.isArray(b.books)||!b.books.every(validBook)||new Set(b.books.map(x=>x.id)).size!==b.books.length||!validGame(b.game)||!validRecordMap(b.missions)||!validRecordMap(b.journey)||!validRecordMap(b.skills??null)||!validRecordMap(b.studio??null)||b.town!=null&&(!obj(b.town)||!obj(b.town.need)||!Number.isFinite(b.town.money)))throw Error('書庫、RPG 或附加紀錄格式不完整。');
  return b;
+}
+// The older exports held only the lessons, only the study record, or both. In the shape of a device backup they can be merged like one, instead of replacing what is here.
+export function fromOldBackup(old,store){
+ if(!obj(old)||!['ecu-progress','ecu-curriculum','ecu-full-backup'].includes(old.exportType))return null;
+ const lessons=old.exportType==='ecu-progress'?store.getCurriculum():old.curriculum,progress=old.exportType==='ecu-curriculum'?{wordStates:{},reading:{},attempts:[]}:old.progress;
+ try{return parseDeviceBackup({exportType:TYPE,backupVersion:VERSION,exportedAt:old.exportedAt||null,curriculum:{...copy(lessons),lessons:copy(lessons).lessons.map(normalizeLesson)},progress:copy(progress),game:null,missions:null,journey:null,skills:null,studio:null,town:null,films:null,books:[]});}catch{return null;}
 }
 // Compare actual values, not counts. Keep the revision in memory only.
 export function backupRevision(snapshot){
@@ -78,16 +86,27 @@ export function planDeviceMerge(local,incoming){
    if(!old){newBooks.push(book);bookMap.set(book.id,book);}else skippedBooks++;
  }
  const gameConflict=local.game!==null&&b.game!==null&&JSON.stringify(local.game)!==JSON.stringify(b.game);
- return {values:{curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{}),skills:recordMerge(local.skills||{},b.skills||{}),studio:recordMerge(local.studio||{},b.studio||{}),town:townStarted(local.town)?local.town:b.town??local.town??null,films:local.films||b.films?mergeFilms(local.films,b.films):null},books:newBooks,summary:{studioEntries:Object.keys(recordMerge(local.studio||{},b.studio||{})).length-Object.keys(local.studio||{}).length,skillAttempts:Object.keys(recordMerge(local.skills||{},b.skills||{})).length-Object.keys(local.skills||{}).length,lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,addedMaterial,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
+ const townKept=townStarted(local.town),islandSave=!b.town?'none':!townKept?'imported':same(local.town,b.town)?'same':'kept';
+ return {islandBefore:{[TOWN]:local.town??null,[FILMS]:local.films??null},values:{curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{}),skills:recordMerge(local.skills||{},b.skills||{}),studio:recordMerge(local.studio||{},b.studio||{}),town:townKept?local.town:b.town??local.town??null,films:local.films||b.films?mergeFilms(local.films,b.films):null},books:newBooks,summary:{town:islandSave,studioEntries:Object.keys(recordMerge(local.studio||{},b.studio||{})).length-Object.keys(local.studio||{}).length,skillAttempts:Object.keys(recordMerge(local.skills||{},b.skills||{})).length-Object.keys(local.skills||{}).length,lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,addedMaterial,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
 }
 export async function applyDeviceMerge(storage,plan,addBooks){
- const prev=new Map(),written=[];
- for(const [k,v] of Object.entries(plan.values)){if(v===null)continue;const key=k==='town'?TOWN:k==='films'?FILMS:KEYS[k];if(key)prev.set(key,storage.getItem(key));}
+ const jobs=[],written=[];
+ for(const [k,v] of Object.entries(plan.values)){
+  const key=k==='town'?TOWN:k==='films'?FILMS:KEYS[k];if(v===null||!key)continue;
+  const raw=storage.getItem(key);
+  // The island and the films save from their own pages and are not part of the preview's check: leave them alone when nothing is added, and stop if they moved on.
+  if(plan.islandBefore&&Object.hasOwn(plan.islandBefore,key)){
+   if(same(v,plan.islandBefore[key]))continue;
+   if(!same(read(storage,key),plan.islandBefore[key]))throw Error('小島或電影紀錄剛剛有變動，請重新預覽再合併。');
+  }
+  jobs.push({key,raw,next:JSON.stringify(v)});
+ }
  try{
-  for(const [k,v] of Object.entries(plan.values)){if(v===null)continue;const key=k==='town'?TOWN:k==='films'?FILMS:KEYS[k];if(key){storage.setItem(key,JSON.stringify(v));written.push(key);}}
+  for(const j of jobs){storage.setItem(j.key,j.next);written.push(j);}
   await addBooks(plan.books);
  }catch(e){
-  let rollback=true;for(const key of written.reverse()){try{const raw=prev.get(key);if(raw===null)storage.removeItem(key);else storage.setItem(key,raw);}catch{rollback=false;}}
+  // Put back only what this merge wrote; anything saved since by another page stays.
+  let rollback=true;for(const j of written.reverse()){try{if(storage.getItem(j.key)!==j.next){rollback=false;continue;}if(j.raw===null)storage.removeItem(j.key);else storage.setItem(j.key,j.raw);}catch{rollback=false;}}
   throw Error((rollback?'合併未完成；主要本機資料已回復。':'合併失敗且部分資料可能已寫入，請保留備份。')+' '+e.message);
  }
 }
