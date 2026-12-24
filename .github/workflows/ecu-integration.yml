@@ -118,7 +118,7 @@ jobs:
         run: |
           python -m http.server 8765 --bind 127.0.0.1 >/tmp/ecu-server.log 2>&1 &
           for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          for n in 1 2 3 4 5 6 7 8; do echo "RUN $n"; timeout 100 node scripts/paper-layer-smoke.mjs 2>&1 | grep -v '^ok' | cut -c1-500 | head -60; done
+          for n in 1 2 3 4 5 6 7 8 9 10; do for p in 1 ''; do echo "RESULT $n plain=$p $(PLAIN=$p timeout 90 node scripts/paper-layer-smoke.mjs 2>&1 | grep '^Error\|passed\|Assertion' | cut -c1-200 | head -1)"; done; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
