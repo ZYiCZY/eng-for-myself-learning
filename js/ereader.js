@@ -6,7 +6,6 @@ import {SAMPLE_BOOK} from './reading-support.js?v=20261224-exam4';
 import {studioLog} from './studios.js?v=20261215-audio1';
 
 const clock=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
-setInterval(()=>{const now=clock();document.querySelectorAll('.er-clock').forEach(n=>{if(n.textContent!==now)n.textContent=now;});},5000);
 const btn=(attrs,label,cls='')=>`<button type="button" class="er-btn ${cls}" ${attrs}>${label}</button>`;
 const key=(attrs,sign,label,cls='')=>`<button type="button" class="er-key ${cls}" ${attrs}><i aria-hidden="true">${sign}</i><span>${label}</span></button>`;
 const device=(cls,screen,keys)=>`<div class="ereader ${cls}"><div class="er-body"><div class="er-brand" aria-hidden="true">ECU Reader</div><div class="er-screen">${screen}</div><div class="er-keys">${keys}</div></div>`;
@@ -65,6 +64,7 @@ export function renderEreaderBook(ui,p){
 
 // One panel of the menu at a time; it stays open while a setting redraws the page.
 export function mountEreader(ui){
+  setInterval(()=>{const now=clock();document.querySelectorAll('.er-clock').forEach(n=>{if(n.textContent!==now)n.textContent=now;});},5000);
   // Going somewhere closes the menu first, so the page is what comes back.
   const leave=event=>{
     const to=event.target.closest?.('.ereader :is([data-novel-goto],[data-novel-jump],[data-act="resumeManualNovel"],.reader-page-end [data-act="novelNextCh"],.reader-page-end [data-act="novelPrevCh"])')||(event.type==='change'&&event.target.closest?.('.ereader #novelChapterSelect'));
