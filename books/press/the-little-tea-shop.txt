@@ -1,0 +1,201 @@
+title: The Little Tea Shop
+subtitle: How a Small Business Works
+level: A2
+subject: 商管
+colour: #8c5a16
+intro: Hana 開了一間小茶店，第一個月居然賠錢。跟著她弄懂價錢、成本、利潤和客人，用簡單英文讀商業。故事和數字都是虛構的。
+
+# A Dream with Eight Chairs || 八張椅子的夢想
+> Meet a small business. || 認識一間小店。
+> Understand cost. || 理解成本。
+Hana worked in an office for eleven years. Every day at four o'clock she made tea for her team. Everybody loved it. "You should open a shop," they said. || Hana 在辦公室工作了十一年。每天下午四點，她會為同事泡茶。大家都很喜歡。「你應該開店，」他們說。
+So she did. She found a small shop near the train station. It has eight chairs, one long table and a big window. || 所以她真的開了。她在火車站附近找到一間小店。裡面有八張椅子、一張長桌和一扇大窗戶。
+Before she sold one cup, she paid for many things: cups, lights, a sign and the first month's rent. Rent is the money you pay to use a place. || 還沒賣出一杯茶，她就付了很多錢：杯子、燈、招牌和第一個月的房租。房租是使用一個地方要付的錢。
+Some costs stay the same every month. The rent is 1,200 dollars if Hana sells a thousand cups or no cups at all. These are called fixed costs. || 有些成本每個月都一樣。不管 Hana 賣一千杯還是一杯都沒賣，房租都是 1,200 元。這叫固定成本。
+Other costs grow when she sells more. Every cup needs tea, milk and a paper cup. That is about one dollar for each drink. || 有些成本會隨著賣得多而增加。每一杯都需要茶、牛奶和紙杯。每杯大約一塊錢。
+On the first morning, Hana opened the door and waited. The first customer was a man who wanted to know the way to the station. || 第一天早上，Hana 打開門，等著。第一個客人是一位要問車站怎麼走的先生。
+@words
+business | n. | work that sells things to make money | 生意 | a small business
+rent | n. | money you pay to use a place | 房租 | pay the rent
+cost | n. | the money you must pay | 成本、費用 | fixed costs
+customer | n. | a person who buys something | 客人、顧客 | the first customer
+sign | n. | words or a picture outside a shop | 招牌 | a new sign
+fixed | adj. | it does not change | 固定的 | a fixed price
+@end
+@quiz
+? Which is a fixed cost? || 哪一個是固定成本？
+- Tea
+- Milk
++ Rent
+= 不管賣幾杯，房租都是 1,200 元。
+? What happens to the cost of milk when Hana sells more? || Hana 賣得越多，牛奶的成本會怎樣？
++ It goes up.
+- It stays the same.
+- It goes down to zero.
+= Other costs grow when she sells more.
+? What did the first person in the shop want? || 第一個進店的人想要什麼？
+- A cup of tea
++ The way to the station
+- A job
+= He wanted to know the way to the station. 他沒有買茶。
+@end
+@write You want to open a small shop. What will you sell? What must you pay for? || 你想開小店。要賣什麼？要付哪些錢？
+I want to sell bread. I must pay for the rent, an oven, flour and sugar.
+@end
+
+# Full of People, Empty of Money || 人很多，錢很少
+> Understand profit. || 理解利潤。
+> Do a simple calculation in English. || 用英文做簡單計算。
+In the first month, the shop was busy. Hana sold 600 cups of tea for two dollars each. She was tired and happy. "We are doing well!" she told her sister Emi. || 第一個月店裡很忙。Hana 賣了 600 杯茶，一杯兩塊錢。她又累又開心。「我們生意很好！」她告訴妹妹 Emi。
+Emi is an accountant. She took out a pencil. "How much money came in?" || Emi 是會計師。她拿出鉛筆。「進來多少錢？」
+"Six hundred cups times two dollars. That is 1,200 dollars." || 「600 杯乘以兩塊錢。是 1,200 元。」
+"And how much went out?" || 「那出去多少？」
+"The rent is 1,200. And one dollar for each cup, so 600 more. That is... 1,800 dollars." Hana put down her cup. || 「房租 1,200。每杯一塊錢，所以再加 600。那是……1,800 元。」Hana 放下杯子。
+"So you lost 600 dollars," said Emi. "Sales are not profit. Profit is what is left after you pay for everything." || 「所以你賠了 600 元，」Emi 說。「營業額不是利潤。利潤是付完所有錢之後剩下的。」
+"But the shop was full!" || 「但是店裡都是人！」
+"A full shop can still lose money. How long did people stay?" Hana thought about the student who bought one tea and stayed for four hours. || 「店裡坐滿也可能賠錢。客人都待多久？」Hana 想到那個買一杯茶、坐四個小時的學生。
+@words
+profit | n. | the money left after you pay all the costs | 利潤 | make a profit
+sales | n. | all the money from the things you sell | 營業額 | sales went up
+accountant | n. | a person who works with a company's numbers | 會計師 | ask an accountant
+lose money | phr. | to pay out more than you get | 賠錢 | The shop loses money.
+times | prep. | the word for × | 乘以 | six times two
+left | adj. | still there after the rest is gone | 剩下的 | what is left
+@end
+@quiz
+? How much money came in? || 進來多少錢？
+- 600 dollars
++ 1,200 dollars
+- 1,800 dollars
+= 600 杯 × 2 元 = 1,200 元。
+? How much did Hana lose? || Hana 賠了多少？
++ 600 dollars
+- 1,200 dollars
+- Nothing
+= 1,200 進來，1,800 出去，賠 600 元。
+? What is profit? || 利潤是什麼？
+- All the money that comes in
+- The money for the rent
++ The money left after all the costs
+= Profit is what is left after you pay for everything.
+@end
+@write You sell ten cakes for three dollars each. The costs are twenty dollars. What is your profit? || 你賣十個蛋糕，一個三塊錢，成本二十塊。利潤多少？
+Ten cakes times three dollars is thirty dollars. The costs are twenty dollars, so my profit is ten dollars.
+@end
+
+# The Price of a Cup || 一杯茶的價錢
+> Talk about prices. || 說說價錢。
+> Understand why cheaper is not always better. || 理解為什麼便宜不一定好。
+"I know!" said Hana. "I will make the tea cheaper. One dollar fifty! Then more people will come." || 「我知道了！」Hana 說。「我把茶賣便宜一點。一塊五！這樣會有更多人來。」
+Emi shook her head. "Each cup costs you one dollar. At two dollars, one cup gives you one dollar for the rent. At one fifty, it gives you only fifty cents. You must sell twice as many cups. You have eight chairs!" || Emi 搖搖頭。「每一杯的成本是一塊錢。賣兩塊，一杯可以給你一塊錢去付房租。賣一塊五，只剩五毛。你要賣兩倍的杯數。你只有八張椅子！」
+"So I must make it more expensive?" || 「所以我要賣貴一點？」
+"Maybe. But then people ask: why should I pay more? You must give them a reason." || 「也許。但是客人會問：我為什麼要多付錢？你要給他們一個理由。」
+Hana thought about it all night. The next day she put a new menu on the wall. The normal tea was still two dollars. Next to it was "Hana's Four O'Clock Tea": a good tea in a real pot, with a small cookie, for four dollars. || Hana 想了一整晚。隔天她在牆上貼了新菜單。普通的茶還是兩塊錢。旁邊是「Hana 的四點鐘茶」：好茶用真的茶壺裝，配一塊小餅乾，四塊錢。
+The pot and the cookie cost her one more dollar. But now each one gave her two dollars, not one. || 茶壺和餅乾讓她多花一塊錢。但是現在每一份可以給她兩塊錢，而不是一塊。
+In the first week, half of the customers chose the four o'clock tea. "It feels like a small holiday," said one woman. || 第一個禮拜，一半的客人選了四點鐘茶。「感覺像小小的假期，」一位女士說。
+@words
+price | n. | how much you pay for something | 價錢 | a high price
+cheap | adj. | it costs a little money | 便宜的 | cheap tea
+twice | adv. | two times | 兩倍、兩次 | twice as many
+cent | n. | a small part of a dollar | 分 | fifty cents
+reason | n. | why something happens | 理由 | give a reason
+menu | n. | a list of food and drinks | 菜單 | a new menu
+@end
+@quiz
+? At one dollar fifty, how much is left from each cup? || 賣一塊五，每杯剩多少？
++ Fifty cents
+- One dollar
+- One dollar fifty
+= 1.5 − 1（成本）= 0.5 元，也就是五毛。
+? What do customers get for four dollars? || 四塊錢可以得到什麼？
+- Two normal teas
++ Tea in a pot and a cookie
+- A longer time to sit
+= A good tea in a real pot, with a small cookie.
+? How much does each four-dollar tea give Hana after its costs? || 每份四塊錢的茶，扣掉成本剩多少？
+- One dollar
+- Four dollars
++ Two dollars
+= 成本是 1 + 1 = 2 元，4 − 2 = 2 元。
+@end
+@write Do you pay more for something you like? What is it, and why? || 你會為喜歡的東西多付錢嗎？是什麼？為什麼？
+I pay more for good shoes. I walk a lot, and cheap shoes hurt my feet.
+@end
+
+# Listen to the People || 聽聽客人怎麼說
+> Ask customers simple questions. || 問客人簡單的問題。
+> Understand feedback. || 看懂回饋意見。
+Business was better, but the mornings were quiet. Hundreds of people walked past the window on their way to the train. Nobody came in. || 生意變好了，但是早上很安靜。幾百個人經過窗戶去搭火車。沒有人進來。
+Hana did something very simple. She stood outside with small free cups of tea and asked people one question: "What do you need in the morning?" || Hana 做了一件很簡單的事。她站在外面，拿著免費的小杯茶，問大家一個問題：「你早上需要什麼？」
+She wrote down every answer. "I have three minutes." "I want something hot." "I cannot carry a cup and my bag." "I don't know if you are open." || 她寫下每個回答。「我只有三分鐘。」「我想喝熱的。」「我沒辦法同時拿杯子和包包。」「我不知道你們有沒有開。」
+Nobody said, "Your tea is bad." Nobody said, "It is too expensive." The problem was time, not price. || 沒有人說「你的茶不好喝」。沒有人說「太貴了」。問題是時間，不是價錢。
+So Hana changed three things. She put a big OPEN sign in the window. She made the morning tea ready before the trains came. And she bought cups with a strong lid. || 所以 Hana 改了三件事。她在窗戶上掛一個大大的 OPEN。她在火車來之前先把早茶準備好。她買了蓋子很牢的杯子。
+The next Monday, there was a line outside the door. It was a short line, but it was a line. || 下個星期一，門外有人排隊。隊伍很短，但是真的有人排隊。
+@words
+quiet | adj. | without many people or sounds | 安靜的 | a quiet morning
+free | adj. | you do not pay for it | 免費的 | a free cup
+need | v. | to have to have something | 需要 | What do you need?
+feedback | n. | what people tell you about your work | 回饋意見 | ask for feedback
+lid | n. | the top that closes a cup or pot | 蓋子 | a strong lid
+ready | adj. | you can use it now | 準備好的 | The tea is ready.
+@end
+@quiz
+? What was the real problem in the morning? || 早上真正的問題是什麼？
+- The price
++ Time
+- The taste
+= The problem was time, not price.
+? How did Hana find it? || Hana 怎麼發現的？
+- She read a book.
+- She made the tea cheaper.
++ She asked people and wrote down the answers.
+= 她站在外面問：What do you need in the morning?
+? Why did she buy cups with a lid? || 她為什麼買有蓋子的杯子？
++ People carry bags and walk to the train.
+- They are more beautiful.
+- They are free.
+= I cannot carry a cup and my bag. 客人要邊走邊拿。
+@end
+@write Write three questions for the customers of a shop. || 寫三個可以問店裡客人的問題。
+What do you like about our shop? What is difficult for you? When do you need us most?
+@end
+
+# One Year Later || 一年以後
+> Read simple results. || 看懂簡單的成果。
+> Talk about what you learned. || 說說學到了什麼。
+It is four o'clock on a rainy Thursday. All eight chairs are full, and Emi is behind the table with a pencil. || 下雨的星期四，四點鐘。八張椅子都坐滿了，Emi 拿著鉛筆坐在桌子後面。
+"This month you had 4,300 dollars in sales," she says. "Your costs were 3,500. What is your profit?" || 「這個月你的營業額是 4,300 元，」她說。「成本是 3,500 元。利潤多少？」
+"Eight hundred dollars," says Hana at once. She does not need a pencil now. || 「八百元，」Hana 馬上說。她現在不需要鉛筆了。
+It is not a lot of money. In her old job, she got more. "Are you sorry you left the office?" asks Emi. || 這不是很多錢。她以前的工作賺得更多。「你後悔離開辦公室嗎？」Emi 問。
+Hana looks around. The student is still here, but now he helps her on Saturdays. The man who asked the way to the station comes every morning. || Hana 看看四周。那個學生還在，但是現在他星期六會來幫忙。那個問車站怎麼走的先生，每天早上都來。
+"I learned that a good idea is not enough," she says. "You must know your numbers, and you must listen. But no, I am not sorry." || 「我學到光有好點子不夠，」她說。「你要懂自己的數字，也要會聽。但是，不，我不後悔。」
+"Good," says Emi. "Then can I have a tea? I will pay." || 「很好，」Emi 說。「那可以給我一杯茶嗎？我會付錢。」
+"Four dollars," says Hana. "You know my costs." || 「四塊錢，」Hana 說。「你知道我的成本。」
+@words
+result | n. | what you get at the end | 結果 | good results
+enough | pron. | as much as you need | 足夠 | It is not enough.
+be sorry | phr. | to wish you did something different | 後悔 | I am not sorry I left.
+still | adv. | now as before | 仍然 | He is still here.
+numbers | n. | here, the money that comes in and goes out | 數字（帳目） | know your numbers
+idea | n. | a new thought | 點子 | a good idea
+@end
+@quiz
+? What is the profit this month? || 這個月的利潤是多少？
+- 4,300 dollars
+- 3,500 dollars
++ 800 dollars
+= 4,300 − 3,500 = 800 元。
+? What does Hana say is not enough? || Hana 說什麼不夠？
++ A good idea
+- Eight chairs
+- Eight hundred dollars
+= A good idea is not enough. 還要懂數字、會聽。
+? What is funny about the last line? || 最後一句好笑在哪裡？
+- Emi does not like tea.
++ Emi knows exactly how much the tea costs Hana.
+- Hana gives the tea for free.
+= Emi 是會計師，成本是她算的，但還是要付四塊錢。
+@end
+@write What did you learn from a job or a school project? || 你從工作或學校的作業學到什麼？
+I learned to ask for help early. My first project was late because I did not ask anybody.
+@end

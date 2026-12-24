@@ -1,0 +1,236 @@
+title: Small Questions about the Sky
+subtitle: Easy Science for Curious People
+level: A2
+subject: 科學
+colour: #34508c
+intro: 天空為什麼是藍的？月亮為什麼會變形？打雷為什麼慢半拍？用小孩也會問的問題，讀懂簡單的科學英文。
+
+# Why Is the Sky Blue? || 天空為什麼是藍色的？
+> Explain a simple cause. || 說明簡單的原因。
+> Use because and so. || 會用 because 和 so。
+A little girl asks her grandfather, "Why is the sky blue?" Her grandfather opens his mouth and closes it again. It is a very good question. || 小女孩問爺爺：「天空為什麼是藍色的？」爺爺張開嘴巴，又閉上。這是個很好的問題。
+Sunlight looks white, but it is really many colours together. You can see them in a rainbow: red, orange, yellow, green, blue and violet. || 陽光看起來是白色的，其實是很多顏色合在一起。你在彩虹裡看得到：紅、橙、黃、綠、藍、紫。
+When sunlight comes into the air, it hits very, very small parts of the air. Red light goes past them easily. Blue light does not. It jumps in every direction, again and again. || 陽光進到空氣裡，會碰到空氣中非常非常小的東西。紅光很容易通過，藍光不行。它會往四面八方跳，一次又一次。
+So blue light comes to our eyes from every part of the sky. That is why the sky is blue. [1] || 所以藍光從天空的每個地方來到我們的眼睛。這就是天空是藍色的原因。[1]
+And in the evening? Then the sun is low, and its light goes through much more air. Most of the blue is lost on the way. Red and orange are left, so we get a beautiful sunset. || 那傍晚呢？太陽很低，陽光要穿過更多的空氣。大部分的藍光在路上就不見了。剩下紅色和橙色，所以有美麗的夕陽。
+"So the sky is not really blue," says the girl. "It is just very good at sharing blue." || 「所以天空不是真的藍色，」小女孩說。「它只是很會分享藍色。」
+@words
+sunlight | n. | the light from the sun | 陽光 | bright sunlight
+air | n. | we breathe it | 空氣 | fresh air
+direction | n. | the way something goes | 方向 | in every direction
+low | adj. | near the ground | 低的 | The sun is low.
+sunset | n. | the time when the sun goes down | 日落 | a red sunset
+share | v. | to give some to other people | 分享 | share your food
+@end
+@quiz
+? What is sunlight made of? || 陽光是由什麼組成的？
+- Only white light
++ Many colours together
+- Only blue light
+= It is really many colours together.
+? Which light jumps in every direction? || 哪種光會四處跳？
++ Blue light
+- Red light
+- No light
+= Blue light... jumps in every direction. 紅光很容易通過。
+? Why is a sunset red? || 夕陽為什麼是紅色的？
+- The sun gets cold.
+- The sun is angry.
++ Most of the blue is lost on the long way through the air.
+= 光走的路比較長，藍光在路上散掉了，剩下紅和橙。
+@end
+@write Explain one thing with "because" or "so". || 用 because 或 so 解釋一件事。
+The street is wet because it rained last night. It was cold, so I wore a coat.
+@end
+
+# Why Does the Moon Change? || 月亮為什麼會變？
+> Describe the shapes of the moon. || 描述月亮的形狀。
+> Correct a common mistake. || 改正一個常見的錯誤。
+Some nights the moon is round like a plate. Some nights it is thin like a smile. Does the moon really change? No, it is always a ball. || 有些晚上月亮圓得像盤子。有些晚上它細得像微笑。月亮真的變了嗎？沒有，它一直都是一顆球。
+The moon has no light of its own. It only shows us light from the sun. Half of the moon is always bright, and the other half is always dark. || 月亮自己不會發光。它只是把太陽的光照給我們看。月亮永遠有一半是亮的，另一半是暗的。
+The moon goes around the Earth in about one month. As it moves, we see the bright half from different sides. || 月亮大約一個月繞地球一圈。它移動的時候，我們會從不同的方向看到亮的那一半。
+Many people think the thin moon is in the Earth's shadow. This is a common mistake. That only happens a few times a year, when the moon goes dark or red for a few hours. We call it a lunar eclipse. || 很多人以為細細的月亮是被地球的影子遮住。這是常見的錯誤。那種情況一年只有幾次，月亮會變暗或變紅幾個小時。我們叫它月食。
+You can see it with a lamp and an orange. Stand in a dark room, hold the orange in front of you and turn around slowly. Watch the light on the orange. That is your moon. || 你可以用一盞燈和一顆橘子來看。站在暗暗的房間裡，把橘子拿在前面，慢慢轉一圈。看橘子上的光。那就是你的月亮。
+@words
+round | adj. | like a ball or a plate | 圓的 | a round moon
+thin | adj. | not thick or fat | 細的、薄的 | a thin line
+half | n. | one of two equal parts | 一半 | the bright half
+shadow | n. | the dark shape behind a thing when there is light | 影子 | the Earth's shadow
+mistake | n. | something that is wrong | 錯誤 | a common mistake
+eclipse | n. | when the moon or sun goes dark for a short time | 日食、月食 | a lunar eclipse
+@end
+@quiz
+? Where does moonlight come from? || 月光從哪裡來？
+- From the moon
+- From the Earth
++ From the sun
+= It only shows us light from the sun.
+? Why do we see different shapes? || 為什麼看到不同的形狀？
++ We see the bright half from different sides.
+- The Earth's shadow covers the moon every night.
+- The moon gets smaller.
+= 不是地球的影子，是看的方向不同。
+? What do you need to see this at home? || 在家裡試需要什麼？
+- A knife and an apple
++ A lamp and an orange
+- A phone and a cup
+= You can see it with a lamp and an orange.
+@end
+@write Look at the moon tonight, or remember it. Describe it. || 看看今晚的月亮，描述它。
+Tonight the moon is almost round. It is yellow and low, just over the houses.
+@end
+
+# Why Is Thunder Late? || 打雷為什麼慢半拍？
+> Compare the speed of two things. || 比較兩樣東西的速度。
+> Learn how to stay safe in a storm. || 學會雷雨時怎麼保護自己。
+There is a white light in the sky. One, two, three, four... BOOM! Why does the sound come later? || 天空閃了一道白光。一、二、三、四……轟！為什麼聲音比較慢？
+The light and the sound begin at the same time. The light is called lightning, and the sound is called thunder. || 光和聲音是同時開始的。光叫做閃電，聲音叫做雷聲。
+But light is very fast. It reaches your eyes at once. Sound is much slower. It needs about three seconds to travel one kilometre. || 但是光非常快，馬上就到你的眼睛。聲音慢多了。它走一公里大約要三秒。
+So you can count. See the light and start: one, two, three. If you hear the thunder after six seconds, the lightning was about two kilometres away. || 所以你可以數。看到光就開始：一、二、三。如果六秒後聽到雷聲，閃電大約在兩公里外。
+If you can hear thunder, you are near enough to be in danger. Go inside a building or a car. Do not stand under a tree, and do not stay in the water. || 如果聽得到雷聲，你就已經近到有危險。進到建築物或車子裡。不要站在樹下，也不要待在水裡。
+When the counting gets longer, the storm is going away. The dog can come out from under the bed. || 當你數得越來越久，暴風雨就要走了。狗可以從床底下出來了。
+@words
+lightning | n. | the white light in the sky in a storm | 閃電 | a flash of lightning
+thunder | n. | the loud sound in a storm | 雷聲 | hear thunder
+at once | phr. | now, with no waiting | 立刻 | come at once
+second | n. | a very short time; sixty make a minute | 秒 | three seconds
+storm | n. | bad weather with wind and rain | 暴風雨 | a big storm
+danger | n. | when something can hurt you | 危險 | in danger
+@end
+@quiz
+? You hear thunder nine seconds after the light. How far is it? || 閃電後九秒聽到雷聲，有多遠？
+- About nine kilometres
++ About three kilometres
+- About one kilometre
+= 聲音走一公里約三秒，9 ÷ 3 = 3 公里。
+? Which is faster? || 哪個比較快？
++ Light
+- Sound
+- They are the same.
+= But light is very fast. Sound is much slower.
+? Where should you go in a storm? || 雷雨時該去哪裡？
+- Under a tree
+- Into the sea
++ Into a building
+= Go inside a building or a car.
+@end
+@write What do you do when there is a storm? || 暴風雨的時候你都做什麼？
+I close the windows and turn on a small light. I count the seconds after the lightning.
+@end
+
+# Why Do Stars Twinkle? || 星星為什麼會眨眼？
+> Talk about things that are far away. || 說說很遠的東西。
+> Understand look, seem and really. || 分清楚 look、seem 和 really。
+Look at a star on a clear night. It seems to shake a little. We say that it twinkles. || 在晴朗的晚上看一顆星星。它好像在輕輕抖動。我們說它在閃爍（twinkle）。
+The star is not really shaking. Its light travels for years through empty space, and nothing happens to it. Then, in the last second, it comes into our air. || 星星不是真的在抖。它的光在空空的太空裡走了好多年，什麼事都沒有。然後在最後一刻，它進到我們的空氣裡。
+Air is always moving. Some of it is warm and some is cold. It pushes the thin line of light a little to the left and a little to the right. So the star seems to dance. || 空氣一直在動。有的溫暖，有的冷。它把那條細細的光推左一點、推右一點。所以星星好像在跳舞。
+Here is a useful trick. If a bright point does not twinkle, it is probably a planet, like Venus or Jupiter. Planets are much closer, so their light is wider and more steady. || 有一個好用的小技巧。如果一個亮點不會閃，它可能是行星，像金星或木星。行星近得多，所以光比較寬，也比較穩。
+And there is something stranger. The light you see is old. The light of some stars started its trip before you were born. When you look at the sky, you look at the past. || 還有更奇怪的事。你看到的光是舊的。有些星星的光，在你出生前就出發了。當你看著天空，你看到的是過去。
+@words
+star | n. | a point of light in the night sky | 星星 | a bright star
+twinkle | v. | to shine with a light that changes | 閃爍 | The stars twinkle.
+seem | v. | to look like something is true | 似乎 | It seems to move.
+space | n. | the empty place outside the Earth | 太空 | travel in space
+planet | n. | a big ball that goes around a star, like the Earth | 行星 | the planet Venus
+the past | n. | the time before now | 過去 | look at the past
+@end
+@quiz
+? What makes a star twinkle? || 是什麼讓星星閃爍？
+- The star is shaking.
++ Moving air pushes its light.
+- The moon covers it.
+= Air is always moving... It pushes the thin line of light.
+? A bright point does not twinkle. What is it probably? || 亮點不會閃，可能是什麼？
+- A very old star
+- A plane
++ A planet
+= It is probably a planet, like Venus or Jupiter.
+? Why do we "look at the past"? || 為什麼說「看到過去」？
++ The light left the star a long time ago.
+- Stars are in old books.
+- The sky is dark.
+= The light of some stars started its trip before you were born.
+@end
+@write Write about the night sky where you live. || 寫寫你家的夜空。
+In my city I can only see a few stars. The street lights are too bright.
+@end
+
+# Where Does Rain Come From? || 雨從哪裡來？
+> Describe a process in order. || 按順序說明一個過程。
+> Use first, next, then and finally. || 會用 first、next、then、finally。
+The water in your glass is very old. It was in the sea, in a cloud and maybe in a dinosaur. The Earth uses the same water again and again. || 你杯子裡的水非常老。它待過海裡、雲裡，也許還待過恐龍的肚子裡。地球一直重複用同樣的水。
+First, the sun warms the sea. Some of the water becomes a gas that we cannot see. It goes up into the sky. || 首先，太陽曬熱大海。一部分的水變成我們看不見的氣體，往天空上升。
+Next, the air gets colder. High in the sky, the gas becomes very small drops of water. Millions of these drops together make a cloud. || 接著，空氣變冷。在高高的天上，氣體變成很小的水滴。幾百萬個水滴在一起，就是一朵雲。
+Then the small drops meet and become bigger. When they are too heavy, they fall. That is rain. If the air is very cold, it is snow. || 然後，小水滴碰在一起，變得更大。太重的時候就掉下來。那就是雨。如果空氣非常冷，就是雪。
+Finally, the water runs into rivers and goes back to the sea. The trip begins again. || 最後，水流進河裡，回到大海。旅程又重新開始。
+You can see a small cloud in your kitchen. Look over a pot of hot soup. The white "smoke" is not smoke. It is very small drops of water. || 你在廚房就看得到一朵小小的雲。看看熱湯鍋的上面。那白白的「煙」不是煙，是非常小的水滴。
+@words
+gas | n. | something like air | 氣體 | water becomes a gas
+drop | n. | a very small ball of water | 水滴 | a drop of rain
+become | v. | to change into | 變成 | become bigger
+fall | v. | to go down | 落下 | Rain falls.
+finally | adv. | at the end | 最後 | Finally, we went home.
+smoke | n. | the grey air from a fire | 煙 | smoke from a fire
+@end
+@quiz
+? What happens first? || 最先發生什麼？
+- Drops fall from a cloud.
++ The sun warms the sea.
+- The air gets colder.
+= First, the sun warms the sea.
+? When does the water fall? || 水什麼時候會掉下來？
+- When the drops are too small
+- When it is dark
++ When the drops are too heavy
+= When they are too heavy, they fall.
+? What is the white thing over hot soup? || 熱湯上面白白的是什麼？
++ Small drops of water
+- Smoke
+- Salt
+= It is very small drops of water.
+@end
+@write Explain how to make tea or coffee. Use first, then and finally. || 用 first、then、finally 說明怎麼泡茶或咖啡。
+First, heat the water. Then put the tea in the pot and add the water. Finally, wait for three minutes.
+@end
+
+# How to Ask a Good Question || 怎麼問一個好問題
+> Learn how people test an idea. || 認識人們怎麼測試想法。
+> Ask questions with why, how and what if. || 會用 why、how、what if 提問。
+You have now read five small questions. None of them is stupid. For a long time, the cleverest people in the world did not know the answers. || 你已經讀了五個小問題。沒有一個是笨問題。很長一段時間，世界上最聰明的人也不知道答案。
+Science is not a list of facts. It is a way of asking. It has three steps: look, guess and test. || 科學不是一張事實的清單。它是一種提問的方式。它有三個步驟：觀察、猜測、測試。
+For example, Mina sees that the bread in her kitchen goes bad very fast. That is looking. She thinks, "Maybe it is too warm here." That is a guess. || 例如，Mina 發現廚房的麵包很快就壞掉。這是觀察。她想：「也許這裡太熱了。」這是猜測。
+So she puts one piece of bread in the kitchen and one in the fridge. The bread is the same, and the bags are the same. Only one thing is different. That is a good test. || 所以她把一片麵包放在廚房，一片放在冰箱。麵包一樣，袋子也一樣。只有一件事不同。這就是好的測試。
+After five days, the bread in the kitchen is green. The bread in the fridge is not. Now she knows a little more than before. || 五天後，廚房的麵包變綠了，冰箱的沒有。現在她比以前多知道一點點。
+Sometimes the guess is wrong. That is fine. A wrong guess and a good test teach you more than a right guess and no test. || 有時候猜錯了。沒關係。猜錯但有好好測試，比猜對卻沒有測試，能教你更多。
+So go outside, look up and ask. || 所以，走出去，抬頭看，然後問問題。
+@words
+stupid | adj. | not clever | 笨的 | not a stupid question
+clever | adj. | good at learning and thinking | 聰明的 | a clever idea
+fact | n. | something that is true | 事實 | a list of facts
+test | v. | to try something to see if it is right | 測試 | test an idea
+fridge | n. | a cold box for food | 冰箱 | in the fridge
+What if...? | phr. | words to begin a new idea | 如果……會怎樣？ | What if it is too cold?
+@end
+@quiz
+? What are the three steps? || 三個步驟是什麼？
+- Read, write and talk
++ Look, guess and test
+- Ask, answer and forget
+= It has three steps: look, guess and test.
+? Why is Mina's test good? || Mina 的測試為什麼好？
++ Only one thing is different.
+- She uses a lot of bread.
+- She already knows the answer.
+= 其他都一樣，只有地方不同，才知道是不是溫度的關係。
+? What does the writer say about a wrong guess? || 作者怎麼看「猜錯」？
+- It is a waste of time.
+- It is dangerous.
++ It can still teach you something.
+= A wrong guess and a good test teach you more...
+@end
+@write Write one question about the world. What is your guess? || 寫一個關於世界的問題，再寫你的猜測。
+Why do cats sleep so much? I guess they save their energy for the night.
+@end
+@refs
+[1] NASA. Space Place in a Snap: Why Is the Sky Blue? | https://plus.nasa.gov/video/space-place-in-a-snap-why-is-the-sky-blue-2/
+@end

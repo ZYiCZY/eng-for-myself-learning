@@ -1,0 +1,271 @@
+title: How a Vote Counts
+subtitle: Elections and Power in Plain English
+level: B1
+subject: 政治
+colour: #7d2e2e
+intro: 三分之一的選票，為什麼能拿到將近三分之二的席次？用一座虛構小鎮和英國、紐西蘭的真實選舉，讀懂投票制度。只解釋制度，不替任何政黨說話。
+
+# Who Decides?
+> Explain why groups need rules for making decisions.
+> Tell the difference between direct and representative democracy.
+Imagine a small town called Millbrook. It has nine thousand people, one bridge and one large empty field. The town has enough money to do one thing with the field. Some people want a swimming pool. Others want a clinic. A third group wants to leave the field alone.
+Who should decide? One person could decide for everybody. That would be quick, but nobody could stop a bad decision. The whole town could meet and talk until everybody agrees. That would be fair, but it might take years.
+Most modern countries use something between these two. They let people vote. In a direct vote, or referendum, the people answer the question themselves. In a representative system, the people choose a few others, and those people study the questions and decide.
+Both ways have a price. A referendum is clear, but it often gives only two answers to a complicated question. Representatives have time to read and discuss, but they may forget the people who sent them there. This is why most systems also need regular elections: a day when voters can say "thank you" or "goodbye".
+@key
+An election does two jobs. It chooses who has power, and it gives people a peaceful way to take that power back.
+@end
+In Millbrook, they decide to elect a council of ten members. It sounds simple. But there is a question that almost nobody asks before the first election: how do we turn nine thousand votes into ten seats? As we will see, the answer can change everything.
+@words
+election | n. | a time when people vote to choose someone for a position | 選舉 | hold an election; win an election
+representative | n. | a person chosen to speak or decide for others | 代表 | elect a representative
+referendum | n. | a vote in which people decide one question directly | 公投 | hold a referendum on
+council | n. | a group chosen to run a town or city | 議會、委員會 | a member of the council
+seat | n. | here, a position in a council or parliament | 席次 | win a seat; lose seats
+peaceful | adj. | without violence | 和平的 | a peaceful change of power
+@end
+@quiz
+? What is the main advantage of a referendum?
+- It is always correct.
++ The answer from the people is clear and direct.
+- It gives many possible answers.
+- It is decided by experts.
+= 公投的好處是直接、清楚；缺點是常常只有兩個選項。
+? Why are regular elections important in a representative system?
+- They make the council bigger.
+- They save money.
++ They let voters remove people who do a bad job.
+- They stop people from disagreeing.
+= 定期選舉讓選民可以和平地把權力收回來。
+? What question does the last paragraph raise?
++ How to change votes into seats
+- How to build a pool
+- How to find more voters
+- How to stop the election
+= how do we turn nine thousand votes into ten seats? 這正是全書的主題。
+? "Both ways have a price" means that both ways
+- cost the same money.
++ have disadvantages.
+- must be paid for by voters.
+- are illegal.
+= price 在這裡是比喻，指要付出的代價、缺點。
+@end
+@write Think of a group you belong to. How does it make decisions? Is that fair?
+In my study group, one person makes the plan and the others agree. It is quick, but it is not always fair. I think we should vote when the question is important.
+@end
+
+# The Winner Takes the Seat
+> Explain how a first-past-the-post system works.
+> Read a table of votes and seats.
+The first plan in Millbrook is to divide the town into ten areas. In each area, the person with the most votes wins one seat. The others win nothing. This is called first past the post, a name that comes from horse racing.
+The plan has real advantages. Voters write one mark on the paper. The result is quick. And every area has one person who must answer the phone when the street lights break.
+But look at what can happen. Three parties take part: Bridge, River and Hill.
+@table Votes in three of Millbrook's ten areas (an invented example)
+Area | Bridge | River | Hill | Winner
+North | 400 | 350 | 150 | Bridge
+Centre | 380 | 370 | 150 | Bridge
+South | 390 | 360 | 150 | Bridge
+@end
+Bridge wins all three seats. Did most people vote for Bridge? No. Add the numbers: Bridge has 1,170 votes out of 2,700, or about 43 per cent. More than half of the voters wanted somebody else, but they have no seat at all.
+This is not only a problem in invented towns. In the general election in the United Kingdom in July 2024, Labour won 411 of the 632 seats in England, Scotland and Wales. That is about 65 per cent of the seats. Its share of the votes there was 35.4 per cent. In the same election, Reform UK received 15.0 per cent of the votes and won 5 seats. The Liberal Democrats received fewer votes, 12.8 per cent, but won 72 seats. [1]
+How is that possible? It depends on where the voters live. A party whose supporters are spread thinly across the country comes second or third in many places and wins few of them. A party whose supporters live close together can win many areas with fewer votes.
+@key
+Under first past the post, it matters how many votes you get, but it also matters where you get them.
+@end
+@words
+divide | v. | to separate something into parts | 劃分 | divide the town into areas
+party | n. | here, a political group with shared ideas | 政黨 | a political party
+share | n. | the part of the total that one group has | 占比 | a share of the vote
+supporter | n. | a person who wants a party or team to win | 支持者 | loyal supporters
+spread | v. | to cover a wide area | 分散 | spread thinly across the country
+general election | n. | an election for the whole national parliament | 大選 | in the general election of 2024
+@end
+@quiz
+? In the Millbrook table, what share of the votes did Bridge get?
+- About 65 per cent
+- 100 per cent
++ About 43 per cent
+- About 15 per cent
+= 1,170 ÷ 2,700 ≈ 43%，卻拿到三席全部。
+? Which party in the 2024 UK example got more votes but fewer seats than the Liberal Democrats?
++ Reform UK
+- Labour
+- Bridge
+- None
+= Reform UK 得票 15.0%、5 席；自由民主黨 12.8%、72 席。
+? Why can a party with many votes win few seats?
+- Its voters are too old.
++ Its voters are spread across many areas and it comes second or third.
+- It has a bad name.
+- The votes are counted twice.
+= 支持者太分散，每一區都差一點，就拿不到席次。
+? What is an advantage of this system?
+- Every vote produces a seat.
+- Small parties win easily.
+- It needs no counting.
++ Each area has one clear representative.
+= every area has one person who must answer... 每一區都有一個明確負責的人。
+@end
+@write Look at the table again. How would a voter for River feel? Write three sentences.
+A voter for River may feel that the vote was wasted. River lost by only ten votes in the Centre, but it got no seat. The voter might stay at home next time.
+@end
+
+# Sharing the Seats
+> Explain proportional representation.
+> Discuss what a threshold is for.
+"This is not fair," says a teacher in Millbrook. "If a party gets 40 per cent of the votes, it should get 40 per cent of the seats." Her idea is called proportional representation. The whole town votes together, and the ten seats are shared.
+If Bridge gets 40 per cent, it takes four seats. River, with 40 per cent, also takes four. Hill, with 20 per cent, takes two. Suddenly Hill is not invisible any more. Fewer votes are wasted, and the council looks more like the town.
+But now nobody has more than half of the seats. Before the council can build anything, two parties must work together. This is called a coalition. A coalition can be slow, and it can break. It can also force people to listen to each other. Whether you see that as a strength or a weakness depends on what you want from politics: speed or balance.
+There is another question. Should a party with only one per cent of the votes get a seat? If the answer is yes, there may be fifteen tiny parties. For this reason, many countries use a threshold: a smallest share that a party must reach.
+New Zealand is a famous example of a country that changed. For a long time it used first past the post. In a referendum in 1993, 53.9 per cent of voters chose a new system called mixed member proportional, or MMP. The first election under it was in 1996. No party won a majority, and it took about two months to form a coalition government. [2]
+In New Zealand's system, people have two votes: one for a local representative and one for a party. A party gets a share of the seats if it reaches five per cent of the party vote or wins at least one local seat. [2] The voters keep a local face, and the parliament keeps the balance.
+@key
+No system gives everything. First past the post makes clear winners. Proportional systems make parliaments that look like the voters.
+@end
+@words
+proportional | adj. | having the right size compared with something else | 成比例的 | proportional representation
+wasted | adj. | used without any good result | 浪費的 | a wasted vote
+coalition | n. | two or more parties that govern together | 聯合政府 | form a coalition
+threshold | n. | the lowest level at which something starts to count | 門檻 | reach the five per cent threshold
+majority | n. | more than half | 過半、多數 | win a majority
+balance | n. | a situation in which different sides have the right weight | 平衡 | keep the balance
+@end
+@quiz
+? Hill gets 20 per cent of the votes for ten seats. How many seats does it get in a proportional system?
+- None
+- One
++ Two
+- Four
+= 10 席的 20% 就是 2 席。
+? What is a threshold for?
+- To make voting faster
++ To stop very small parties from filling the parliament
+- To choose the leader
+- To give the winner more seats
+= 門檻避免小黨林立，讓議會比較容易運作。
+? What happened after New Zealand's first MMP election?
+- One party won a majority at once.
+- The country went back to the old system.
+- Nobody voted.
++ Parties needed about two months to form a coalition.
+= No party won a majority, and it took about two months.
+? What are the two votes in MMP for?
++ A local representative and a party
+- A leader and a second leader
+- This year and next year
+- Two different parties
+= one for a local representative and one for a party.
+@end
+@write Which matters more to you: a quick decision or a decision that includes many groups? Give one reason.
+I think including many groups matters more. A quick decision can be changed after the next election, but people accept a decision when they had a part in it.
+@end
+
+# Three Choices, No Winner
+> Follow a simple puzzle about majority voting.
+> Understand why the order of votes matters.
+Millbrook has its council now. It meets to decide about the field. There are three choices: a pool, a clinic or nothing. There are three groups on the council, and each group has the same number of votes.
+@table What each group wants (an invented example)
+Group | First choice | Second choice | Third choice
+A | Pool | Clinic | Nothing
+B | Clinic | Nothing | Pool
+C | Nothing | Pool | Clinic
+@end
+"Let's vote on two at a time," says the mayor. Pool against clinic: groups A and C prefer the pool, so the pool wins. Clinic against nothing: groups A and B prefer the clinic, so the clinic wins.
+So the pool beats the clinic, and the clinic beats nothing. Then surely the pool beats nothing? They vote. Groups B and C prefer nothing. Nothing wins!
+The council has gone round in a circle. Each group has a clear opinion, but together they do not. A French thinker, the Marquis de Condorcet, described this puzzle in the eighteenth century, and it still carries his name.
+@case The mayor's quiet power
+The mayor of Millbrook wants a pool. She has understood the puzzle, so she chooses the order of the votes. First: clinic or nothing? The clinic wins, and "nothing" is out. Then: clinic or pool? The pool wins.
+If she had started with pool against nothing, the pool would have been out in the first round. She did not change one vote. She only changed the order. When you hear that "the people have decided", it is worth asking who wrote the question, and in which order.
+@end
+Does this mean that voting is useless? Not at all. In real life, a perfect circle like this is not common. But it teaches us to be modest. "What the people want" is not always one simple thing waiting to be counted.
+@words
+mayor | n. | the head of a town or city | 市長、鎮長 | the mayor of the town
+prefer | v. | to like one thing more than another | 偏好 | prefer the pool to the clinic
+beat | v. | to win against | 打敗 | The pool beats the clinic.
+puzzle | n. | a problem that is interesting to think about | 難題、謎題 | solve a puzzle
+order | n. | which thing comes first, second and so on | 順序 | in this order
+modest | adj. | not too sure about how much you know | 謙虛的 | be modest about
+@end
+@quiz
+? Which choice wins when the vote is "clinic or nothing"?
++ Clinic
+- Nothing
+- Pool
+- It is equal.
+= A 和 B 都把 clinic 排在 nothing 前面。
+? Why does the council go round in a circle?
+- The members do not understand the question.
+- The mayor counts badly.
++ Each choice loses to one other choice.
+- There are too many members.
+= pool 贏 clinic、clinic 贏 nothing、nothing 又贏 pool。
+? How does the mayor get her pool?
+- She pays the members.
++ She chooses the order of the votes.
+- She votes twice.
+- She removes group C.
+= 她沒有改任何一票，只改了投票順序。
+? What lesson does the chapter draw?
+- Voting is useless.
+- The mayor is always right.
+- Circles happen in every vote.
++ "What the people want" may not be one simple thing.
+= 重點是要謙虛看待「民意」，不是說投票沒用。
+@end
+@write Three friends cannot agree on a film. How could they decide? Explain your idea.
+Each friend can give three points to the first film, two to the second and one to the third. The film with the most points wins. If two films are equal, they can see the shorter one.
+@end
+
+# After the Party
+> Describe what limits a government after an election.
+> Read political promises with care.
+The election is over. The posters come down. What happens now is less exciting, but it matters more.
+Winning an election does not mean that you can do anything. In a healthy democracy, power is divided. One group makes the laws, another carries them out, and courts decide whether the rules have been broken. Journalists ask questions. A law protects people who lost, because next time they may win.
+Why do we need all this? Because a majority can be wrong, and it can be cruel. If six people in a room vote to take the coats of the other four, the vote is clear, but it is not justice. Some rights should not depend on winning.
+Voters have work to do as well. A promise like "We will make Millbrook great" cannot be tested. A promise like "We will open a clinic with two doctors before next June" can. When you read a promise, ask four things: What exactly will happen? When? Who will pay? What will you stop doing?
+@key
+Do not only ask whether you like a promise. Ask how you would know, one year later, that it was kept.
+@end
+In Millbrook, the council built a small pool. It opened four months late, and it cost more than planned. The next year, two members lost their seats, and a woman who had never been in politics before won one of them. Her first question was about the money for the clinic.
+Nobody in the town called this a great day for democracy. But that is what it was.
+@words
+law | n. | a rule made by a government | 法律 | make a law; break the law
+court | n. | the place where judges decide about the law | 法院 | go to court
+justice | n. | fair treatment | 正義 | fight for justice
+right | n. | something the law must allow you to have or do | 權利 | protect people's rights
+promise | n. | words that say you will surely do something | 承諾 | keep a promise; break a promise
+cruel | adj. | causing pain to others without caring | 殘忍的 | a cruel decision
+@end
+@quiz
+? What is the point of the example about the coats?
+- Coats are expensive.
+- Six people are always right.
++ A majority vote can still be unfair.
+- Rooms should be warm.
+= the vote is clear, but it is not justice. 多數決不等於公平。
+? Which promise can be tested?
++ "We will open two new bus lines by December."
+- "We will bring back hope."
+- "We will always listen."
+- "We will be the best town."
+= 有具體內容和期限，才能檢查有沒有做到。
+? Who decides whether the rules have been broken?
+- Journalists
++ The courts
+- The mayor
+- The party that won
+= courts decide whether the rules have been broken.
+? Why does the writer call the ending "a great day for democracy"?
+- The pool was beautiful.
+- Everybody agreed.
+- The clinic was built.
++ Voters could judge the council and change it peacefully.
+= 不完美，但選民可以檢查、換人，這就是民主在運作。
+@end
+@write Write one promise that a politician could make in your town. Make sure it can be tested.
+Before the end of next year, we will repair all the street lights on Station Road. The money will come from the parking fees.
+@end
+@refs
+[1] House of Commons Library. Results for a UK general election on 4 July 2024: Great Britain, by party. | https://electionresults.parliament.uk/general-elections/6/countries/1
+[2] Electoral Commission New Zealand. The introduction of MMP; and NZHistory, New Zealanders go to the polls in first MMP election. | https://elections.nz/democracy-in-nz/25-years-of-mmp/the-introduction-of-mmp/
+@end

@@ -1,0 +1,203 @@
+title: Safe Online
+subtitle: Easy English for Phones, Passwords and Scams
+level: A2
+subject: 資訊
+colour: #2a5d8f
+intro: 假的簡訊、奇怪的連結、記不住的密碼。用簡單的英文看懂手機上的字，也學會保護自己。書裡的訊息都是編的例子。
+
+# A Message from the Bank? || 銀行傳來的訊息？
+> Notice the signs of a fake message. || 看出假訊息的特徵。
+> Understand hurry words. || 看懂催促你的字。
+Grace is at home when her phone makes a sound. There is a new message. || Grace 在家裡，手機響了一聲。有一則新訊息。
+"YOUR BANK CARD IS CLOSED. Click here NOW to open it again. You have 30 minutes." || 「您的銀行卡已停用。請立刻點這裡重新開通。您有 30 分鐘。」
+Grace is afraid. She needs her card! Her finger is over the blue link. || Grace 很害怕。她需要那張卡！她的手指就在藍色連結上方。
+Then she stops. She reads the message again, slowly. It does not say her name. It does not say which bank. And why only 30 minutes? || 然後她停下來。她再慢慢讀一次訊息。上面沒有她的名字，也沒有說是哪一家銀行。而且為什麼只有 30 分鐘？
+Fake messages often do two things. First, they make you afraid or very happy. Second, they tell you to hurry. When we hurry, we do not think well. || 假訊息常常做兩件事。第一，讓你害怕或非常開心。第二，叫你快一點。我們一急，就想不清楚。
+Grace does not click. She takes her bank card out of her bag. There is a phone number on the back. She calls that number. || Grace 沒有點。她從包包裡拿出銀行卡。背面有電話號碼。她打了那個號碼。
+"Your card is fine," says the woman at the bank. "That message was not from us. Thank you for calling." || 「您的卡沒有問題，」銀行的小姐說。「那則訊息不是我們發的。謝謝您打來。」
+@words
+message | n. | words that somebody sends you | 訊息 | a new message
+click | v. | to press something on a screen | 點擊 | click the link
+link | n. | blue words that open a page | 連結 | a strange link
+fake | adj. | not real | 假的 | a fake message
+hurry | v. | to do something fast | 趕快 | Don't hurry.
+scam | n. | a trick to take your money | 詐騙 | a phone scam
+@end
+@quiz
+? What is strange about the message? || 這則訊息哪裡奇怪？
+- It is too long.
++ It does not say her name or the bank's name.
+- It has a picture.
+= It does not say her name. It does not say which bank.
+? Why do fake messages say "now"? || 假訊息為什麼說「現在、立刻」？
++ So that you do not have time to think
+- Because the bank is busy
+- To be polite
+= When we hurry, we do not think well.
+? Which number does Grace call? || Grace 打哪個號碼？
+- The number in the message
+- Her friend's number
++ The number on her card
+= There is a phone number on the back. 要用自己找到的號碼，不要用訊息裡的。
+@end
+@write A friend gets this message. What do you tell them? || 朋友收到這種訊息，你會怎麼說？
+Do not click the link. Call the bank. Use the number on your card.
+@end
+
+# A Password You Can Remember || 記得住的密碼
+> Make a strong password. || 設一個強的密碼。
+> Read the words on a login page. || 看懂登入頁面的字。
+Grace has one password for everything. It is "grace1960". Her nephew Paul puts his hand over his eyes. "Aunt Grace! That is your name and your birthday!" || Grace 所有東西都用同一個密碼，是「grace1960」。她的外甥 Paul 摀住眼睛。「阿姨！那是你的名字和生日！」
+"It is easy to remember," says Grace. || 「很好記啊，」Grace 說。
+"It is easy to guess, too. And if somebody finds it once, they can open everything." || 「也很好猜。而且只要有人知道一次，就能打開所有東西。」
+Paul tells her about a better way. A long password is stronger than a short, difficult one. Take four words that do not go together, and make a funny picture in your head. || Paul 告訴她一個更好的方法。長的密碼比短而難的密碼更強。拿四個不相干的字，在腦中做一個好笑的畫面。
+Grace closes her eyes. "A blue elephant drinks soup on Friday." She laughs. She will not forget that. || Grace 閉上眼睛。「一隻藍色大象星期五喝湯。」她笑了。她不會忘記這個。
+"Good, but do not use that one now. You said it out loud!" says Paul. "And use a different password for your email. Your email is the key to all your other doors." || 「很好，但是現在不要用這個了。你說出來了！」Paul 說。「還有，電子郵件要用不同的密碼。你的信箱是其他所有門的鑰匙。」
+Then he shows her one more thing: when she logs in, the phone asks for a code, too. "Never tell anybody this code," he says. "Not the bank, not the police, not me." || 然後他教她一件事：登入時，手機也會要一組驗證碼。「永遠不要把這個碼告訴任何人，」他說。「銀行不行，警察不行，我也不行。」
+@words
+password | n. | secret letters or words that open your account | 密碼 | a strong password
+guess | v. | to try to find the answer without knowing | 猜 | easy to guess
+strong | adj. | here, hard to break or guess | 強的 | a strong password
+log in | v. | to open your account with a password | 登入 | log in to your email
+code | n. | here, a short number that you use only once | 驗證碼 | a six-number code
+account | n. | your own place on a website or in a bank | 帳號、帳戶 | open an account
+@end
+@quiz
+? Why is "grace1960" a bad password? || 「grace1960」為什麼不好？
++ It is her name and the year she was born.
+- It is too long.
+- It has no pictures.
+= That is your name and your birthday! 太好猜了。
+? Which password idea is best? || 哪個做法最好？
+- One short password for everything
+- Your phone number
++ Four words that do not go together
+= 長的、不相干的字，比短的難記密碼更強。
+? Who can you tell your code to? || 驗證碼可以告訴誰？
+- The bank
++ Nobody
+- The police
+= Never tell anybody this code. 誰問都不要給。
+@end
+@write Make a funny sentence with four words that do not go together. Do not use it as your real password! || 用四個不相干的字造一個好笑的句子。不要拿來當真的密碼！
+A sad potato plays the piano in the rain.
+@end
+
+# Is This Photo True? || 這張照片是真的嗎？
+> Check a picture or story before you share it. || 分享之前先查證。
+> Ask polite questions about news. || 有禮貌地問消息的來源。
+Grace is in a chat group with her old school friends. This morning, Helen sends a photo. A shark is swimming in the street! "Terrible! This is our city today!" writes Helen. || Grace 跟老同學有一個聊天群組。今天早上，Helen 傳了一張照片。街上有一隻鯊魚在游泳！「太可怕了！這是我們城市今天的樣子！」Helen 寫道。
+Six friends send crying faces. Two of them send the photo to other groups. || 六個朋友傳了哭臉。其中兩個把照片傳到別的群組。
+Grace looks out of the window. It is raining, but there is no water in the street. || Grace 看看窗外。在下雨，但是街上沒有積水。
+She thinks of three questions. Who made this? When was it made? Can I find it in another place? || 她想到三個問題。誰做的？什麼時候做的？在別的地方找得到嗎？
+She looks at two news sites that she knows. There is nothing about a shark. Then Paul helps her to search with the picture. The same shark is in many other photos, in many other cities, for many years. || 她看了兩個她認識的新聞網站。沒有任何鯊魚的消息。然後 Paul 幫她用圖片搜尋。同一隻鯊魚出現在很多照片、很多城市，已經好多年了。
+How can she tell Helen? She does not want to make her feel bad. She writes: "Helen, I was worried, too! I looked for more news, but I could not find any. I think it is an old joke. I am glad you are safe." || 她要怎麼告訴 Helen？她不想讓她難過。她寫：「Helen，我也很擔心！我找了更多消息，但是都沒有。我想這是老笑話了。很高興你平安。」
+Helen sends a laughing face. "Oh no. I sent it to my son, too!" || Helen 傳了笑臉。「天啊，我還傳給我兒子了！」
+@words
+share | v. | here, to send something to other people | 分享、轉傳 | share a photo
+search | v. | to look for something, often online | 搜尋 | search online
+worried | adj. | not happy because you think of a problem | 擔心的 | I was worried.
+joke | n. | something funny | 玩笑 | an old joke
+news site | n. | a website with news | 新聞網站 | check a news site
+source | n. | where something comes from | 來源 | Who is the source?
+@end
+@quiz
+? What does Grace do first? || Grace 先做了什麼？
+- She shares the photo.
+- She calls the police.
++ She looks out of the window.
+= Grace looks out of the window. 街上沒有積水。
+? What does she find out? || 她發現什麼？
++ The same shark is in many old photos.
+- The shark is in the river.
+- Helen made the photo.
+= The same shark is in many other photos... for many years.
+? How does Grace write to Helen? || Grace 怎麼跟 Helen 說？
+- Angrily
++ Kindly
+- She does not write.
+= 先說自己也擔心，再說沒找到消息，不讓對方難堪。
+@end
+@write A friend shares a story that is not true. Write a kind message. || 朋友轉傳了假消息，寫一則友善的訊息。
+Hi! I read your story and I looked for more news. I think it is not true. Maybe we should wait before we share it.
+@end
+
+# "Mum, It's Me" || 「媽，是我」
+> Understand a common phone scam. || 認識常見的電話詐騙。
+> Say no and end a call. || 會拒絕並結束通話。
+One evening, Grace gets a call from a number she does not know. || 某天晚上，Grace 接到一通不認識的號碼。
+"Aunt Grace, it's me," says a young man. The sound is bad. "I had an accident. I have a new number. I need money, quickly. Please don't tell anybody." || 「阿姨，是我，」一個年輕人說。聲音很不清楚。「我出車禍了。我換了新號碼。我需要錢，快點。拜託不要告訴別人。」
+It sounds like Paul. Today, computers can copy a person's voice, so a voice alone is not enough. || 聽起來像 Paul。現在電腦可以模仿一個人的聲音，所以光聽聲音是不夠的。
+Grace's heart is beating fast. But she remembers: hurry, secret, money. When these three come together, stop. || Grace 心跳得很快。但是她記得：趕快、祕密、錢。這三個一起出現的時候，就要停下來。
+"What did we eat last Sunday?" she asks. There is no answer. || 「我們上星期天吃了什麼？」她問。沒有回答。
+"I am going to end this call now," says Grace. "I will call Paul on his old number." || 「我現在要掛電話了，」Grace 說。「我會打 Paul 的舊號碼。」
+She calls. Paul is at home. He is washing the dishes. "What accident?" he asks. || 她打過去。Paul 在家裡。他在洗碗。「什麼車禍？」他問。
+The next day, they choose a family question. Only the family knows the answer. It is not in any photo or on any website. || 隔天，他們選了一個家人之間的問題。只有家人知道答案。它不在任何照片或網站上。
+@words
+accident | n. | something bad that happens, for example with a car | 意外、車禍 | have an accident
+voice | n. | the sound you make when you speak | 聲音 | a young voice
+copy | v. | to make another one that is the same | 複製、模仿 | copy a voice
+beat | v. | (of the heart) to move again and again | （心）跳動 | My heart is beating fast.
+end a call | phr. | to stop talking on the phone | 掛電話 | I will end this call.
+choose | v. | to pick one | 選擇 | choose a question
+@end
+@quiz
+? Which three things together mean "stop"? || 哪三件事一起出現就要停？
++ Hurry, secret, money
+- Friend, family, food
+- Phone, computer, email
+= Remember: hurry, secret, money.
+? Why is the voice not enough? || 為什麼光聽聲音不夠？
+- Phones are too quiet.
+- Paul never calls.
++ Computers can copy a voice.
+= Today, computers can copy a person's voice.
+? How does Grace check? || Grace 怎麼確認？
+- She sends a little money.
++ She calls Paul on his old number.
+- She waits until tomorrow.
+= I will call Paul on his old number. 用自己原本就有的號碼打回去。
+@end
+@write Somebody on the phone wants your code. What do you say? || 電話裡有人要你的驗證碼，你會怎麼說？
+I do not give my code to anybody. I am going to end this call now.
+@end
+
+# My Phone, My Rules || 我的手機，我的規則
+> Understand permission messages. || 看懂「允許」的訊息。
+> Write your own safety list. || 寫自己的安全清單。
+Grace wants a new app for the weather. She opens it. The phone asks: "Allow this app to use your location?" || Grace 想要一個新的天氣 App。她打開它。手機問：「允許這個 App 使用您的位置嗎？」
+A weather app needs to know where you are. That is normal. She chooses "Only while using the app". || 天氣 App 需要知道你在哪裡。這很正常。她選了「只在使用 App 時」。
+Then it asks: "Allow this app to see your contacts?" Your contacts are the names and phone numbers of your friends. Why does the weather need my friends? || 然後它又問：「允許這個 App 讀取您的聯絡人嗎？」聯絡人是你朋友的名字和電話。天氣為什麼需要我的朋友？
+Grace presses "Don't allow". The app still works. || Grace 按了「不允許」。App 還是可以用。
+That evening, she writes a list and puts it on the fridge. || 那天晚上，她寫了一張清單貼在冰箱上。
+"One: If they say hurry, I go slowly. Two: I never share a code. Three: I call back on a number I know. Four: I check before I share. Five: I say yes to updates, because updates close open doors." || 「一：他們說快，我就慢。二：我絕不給驗證碼。三：我用我知道的號碼打回去。四：轉傳之前先查。五：更新我都說好，因為更新會把開著的門關上。」
+Paul reads it. "Can I take a photo of this?" he asks. "My friends need it, too." || Paul 讀了一遍。「我可以拍下來嗎？」他問。「我的朋友也需要。」
+"Yes," says Grace. "This one you can share." || 「可以，」Grace 說。「這個可以分享。」
+@words
+allow | v. | to say yes, you can | 允許 | allow this app
+location | n. | the place where you are | 位置 | use your location
+contacts | n. | the names and numbers in your phone | 聯絡人 | see your contacts
+app | n. | a program on your phone | 應用程式 | a weather app
+update | n. | a new version that repairs problems | 更新 | install the update
+rule | n. | something you must always do | 規則 | my five rules
+@end
+@quiz
+? Which question is strange for a weather app? || 天氣 App 問哪個問題很奇怪？
+- "Can I use your location?"
++ "Can I see your contacts?"
+- "Can I show the temperature?"
+= 天氣不需要你朋友的電話。
+? What happens when Grace presses "Don't allow"? || 按「不允許」之後怎麼了？
++ The app still works.
+- The phone stops.
+- The app is deleted.
+= The app still works.
+? Why does she say yes to updates? || 為什麼要更新？
+- They are pretty.
+- They are fast.
++ They repair safety problems.
+= Updates close open doors. 更新會補上漏洞。
+@end
+@write Write three phone rules for your family. || 為家人寫三條手機規則。
+Never share a code. Call back on a number you know. Ask someone before you send money.
+@end

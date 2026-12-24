@@ -1,0 +1,269 @@
+title: A Year in the Garden
+subtitle: Easy English about Plants, Weather and Seasons
+level: A1
+subject: 自然
+colour: #4f7a28
+intro: 春天種下一顆種子，看它長大、開花、結果。用最簡單的英文認識天氣、植物和小動物。
+
+# Spring: One Small Seed || 春天：一顆小種子
+> Name things in a garden. || 說出花園裡的東西。
+> Say what a plant needs. || 說出植物需要什麼。
+It is March. The winter is over. || 現在是三月。冬天結束了。
+Mr Green has a small garden. The ground is brown and empty. || Green 先生有一個小花園。土地是棕色的，空空的。
+He has a seed in his hand. It is a sunflower seed. || 他手上有一顆種子。是向日葵的種子。
+"It is so small!" says his neighbour, Lily. || 「好小喔！」鄰居 Lily 說。
+"Yes, but it can be taller than me," says Mr Green. || 「對，但是它可以長得比我高，」Green 先生說。
+He makes a hole in the soil. He puts the seed in. || 他在土裡挖一個洞。他把種子放進去。
+He covers it and gives it water. || 他把它蓋起來，然後澆水。
+"What does it need?" asks Lily. || 「它需要什麼？」Lily 問。
+"Water, warm soil and time," he says. "Later, it needs sunlight." || 「水、溫暖的土和時間，」他說。「之後，它需要陽光。」
+Every morning Lily looks at the soil. || 每天早上 Lily 都看著泥土。
+Nothing. Nothing. Nothing. || 什麼都沒有。沒有。沒有。
+Then, on day nine, there is a small green line! || 然後，第九天，出現一條小小的綠線！
+@words
+seed | n. | a small thing that becomes a plant | 種子 | plant a seed
+ground | n. | the earth under your feet | 地面 | on the ground
+soil | n. | plants live in it | 土壤 | warm soil
+hole | n. | an empty place in the ground | 洞 | make a hole
+need | v. | you must have it | 需要 | need water
+sunlight | n. | the light from the sun | 陽光 | a lot of sunlight
+@end
+@quiz
+? What does Mr Green put in the soil? || Green 先生把什麼放進土裡？
+- A flower
++ A seed
+- An egg
+= It is a sunflower seed.
+? What does the plant need later? || 植物之後需要什麼？
+- More holes
+- Snow
++ Sunlight
+= Later, it needs sunlight.
+? When does Lily see something green? || Lily 什麼時候看到綠色？
++ On day nine
+- On day one
+- In winter
+= On day nine, there is a small green line!
+@end
+@write What does a plant need? Write two sentences. || 植物需要什麼？寫兩句。
+A plant needs water. It needs sunlight, too.
+@end
+
+# Rain and Sun || 下雨和出太陽
+> Talk about the weather. || 說說天氣。
+> Use "It is ...-ing". || 會用 It is ...-ing。
+It is April. It is raining again. || 現在是四月。又在下雨了。
+Lily is sad. "I do not like rain," she says. || Lily 很難過。「我不喜歡下雨，」她說。
+"But the garden likes it," says Mr Green. || 「但是花園喜歡，」Green 先生說。
+They stand at the window and look out. || 他們站在窗邊往外看。
+The leaves are shining. A bird is having a bath! || 葉子閃閃發亮。有一隻鳥在洗澡！
+Then the wind blows, and the clouds go away. || 然後風吹來，雲走了。
+The sun comes out. It is warm. || 太陽出來了。很溫暖。
+"Look up!" says Mr Green. || 「抬頭看！」Green 先生說。
+There is a rainbow over the houses. || 房子上面有一道彩虹。
+"Red, orange, yellow, green, blue..." says Lily. || 「紅、橙、黃、綠、藍……」Lily 說。
+"Do you like rain now?" || 「你現在喜歡下雨了嗎？」
+"A little," says Lily. || 「一點點，」Lily 說。
+@words
+weather | n. | is it sunny, rainy or cold today? | 天氣 | good weather
+leaf | n. | a green, flat part of a plant (more than one: leaves) | 葉子 | green leaves
+wind | n. | air that moves | 風 | a strong wind
+cloud | n. | a white or grey thing in the sky | 雲 | dark clouds
+warm | adj. | a little hot, and nice | 溫暖的 | a warm day
+rainbow | n. | many colours in the sky after rain | 彩虹 | see a rainbow
+@end
+@quiz
+? Who likes the rain? || 誰喜歡下雨？
++ The garden
+- Lily, at first
+- The clouds
+= But the garden likes it. Lily 一開始不喜歡。
+? What is the bird doing? || 鳥在做什麼？
+- It is sleeping.
+- It is eating.
++ It is having a bath.
+= A bird is having a bath!
+? What is over the houses? || 房子上面有什麼？
+- A sunflower
++ A rainbow
+- A bird
+= There is a rainbow over the houses.
+@end
+@write How is the weather today? || 今天天氣怎麼樣？
+It is raining today. It is a little cold.
+@end
+
+# Small Visitors || 小小的客人
+> Name small animals in a garden. || 說出花園裡的小動物。
+> Say what they do. || 說出牠們做什麼。
+It is May. The sunflower is as tall as Lily's knee. || 現在是五月。向日葵到 Lily 的膝蓋那麼高。
+Today the garden has many visitors. || 今天花園有很多客人。
+A bee is on a yellow flower. It is looking for food. || 一隻蜜蜂在黃色的花上。牠在找食物。
+"Do not be afraid," says Mr Green. "The bee is busy." || 「不要怕，」Green 先生說。「蜜蜂很忙。」
+A ladybird is walking on a leaf. It is red with black spots. || 一隻瓢蟲在葉子上走。牠是紅色的，有黑點。
+"Ladybirds help me," he says. "They eat small insects that eat my plants." || 「瓢蟲會幫我，」他說。「牠們吃那些吃我植物的小蟲。」
+Under the ground, there is a worm. || 地底下有一條蚯蚓。
+"Ugh!" says Lily. || 「噁！」Lily 說。
+"Worms are good for the soil," says Mr Green. || 「蚯蚓對土壤很好，」Green 先生說。
+But there is one more visitor. It is a snail. || 但是還有一位客人。是蝸牛。
+The snail is eating a leaf of the sunflower! || 蝸牛在吃向日葵的葉子！
+Lily picks it up and puts it on the grass. "Eat this," she says. || Lily 把牠拿起來，放在草地上。「吃這個，」她說。
+@words
+bee | n. | a small animal that makes honey | 蜜蜂 | a busy bee
+ladybird | n. | a small red insect with black spots | 瓢蟲 | a red ladybird
+insect | n. | a very small animal with six legs | 昆蟲 | small insects
+worm | n. | a long, soft animal in the soil | 蚯蚓、蟲 | a worm in the soil
+snail | n. | a slow animal with a house on its back | 蝸牛 | a slow snail
+grass | n. | the short green plant on the ground | 草 | on the grass
+@end
+@quiz
+? What do ladybirds eat? || 瓢蟲吃什麼？
+- Sunflowers
++ Small insects
+- Worms
+= They eat small insects that eat my plants.
+? Which animal is good for the soil? || 哪一種動物對土壤好？
++ The worm
+- The snail
+- The bird
+= Worms are good for the soil.
+? What does Lily do with the snail? || Lily 把蝸牛怎麼了？
+- She eats it.
+- She takes it home.
++ She puts it on the grass.
+= Lily picks it up and puts it on the grass.
+@end
+@write Write about one small animal. What does it do? || 寫一種小動物，牠做什麼？
+The bee is small and yellow. It goes from flower to flower.
+@end
+
+# Summer: So Tall! || 夏天：好高！
+> Compare two things. || 比較兩樣東西。
+> Use taller, hotter and longer. || 會用 taller、hotter、longer。
+It is July. It is very hot. || 現在是七月。非常熱。
+The days are long now. The nights are short. || 現在白天很長。晚上很短。
+The sunflower is taller than Lily. || 向日葵比 Lily 還高。
+It is taller than Mr Green, too! || 它也比 Green 先生高！
+The big flower is open. It is like a small sun. || 大大的花開了。像一個小太陽。
+At noon the leaves are tired. They hang down. || 中午時，葉子累了。它們垂下來。
+"Water!" says Lily. "Quick!" || 「水！」Lily 說。「快！」
+"Not at noon," says Mr Green. "The sun is too strong. The water will dry too fast." || 「不要在中午，」Green 先生說。「太陽太強了。水會乾得太快。」
+So they wait. They sit under a tree and drink lemonade. || 所以他們等。他們坐在樹下喝檸檬水。
+In the evening it is cooler. They water the garden. || 傍晚比較涼。他們替花園澆水。
+The next morning the leaves are up again. || 隔天早上，葉子又挺起來了。
+@words
+hot | adj. | very warm | 熱的 | a hot day
+than | conj. | a word to compare two things | 比 | taller than me
+open | adj. | not closed | 打開的 | The flower is open.
+noon | n. | twelve o'clock in the day | 中午 | at noon
+dry | v. | to lose water | 變乾 | dry in the sun
+cool | adj. | a little cold, and nice | 涼爽的 | a cool evening
+@end
+@quiz
+? Who is taller than Mr Green? || 誰比 Green 先生高？
+- Lily
+- The tree house
++ The sunflower
+= It is taller than Mr Green, too!
+? When do they water the garden? || 他們什麼時候澆水？
+- At noon
++ In the evening
+- At midnight
+= In the evening it is cooler. They water the garden.
+? Why not at noon? || 為什麼不在中午澆？
++ The water will dry too fast.
+- The water is too cold.
+- Mr Green is asleep.
+= The sun is too strong. The water will dry too fast.
+@end
+@write Compare two things in your home. || 比較家裡的兩樣東西。
+The table is bigger than the chair. My room is cooler than the kitchen.
+@end
+
+# Autumn: A Gift || 秋天：禮物
+> Talk about change. || 說說變化。
+> Say thank you in different ways. || 用不同方式道謝。
+It is October. The leaves are red and yellow. || 現在是十月。葉子又紅又黃。
+The sunflower is not beautiful now. Its head is brown and heavy. || 向日葵現在不漂亮了。它的頭是棕色的，很重。
+Lily is sad. "Is it dead?" || Lily 很難過。「它死了嗎？」
+"Look closer," says Mr Green. || 「靠近一點看，」Green 先生說。
+In the brown flower there are seeds. Hundreds of seeds! || 棕色的花裡有種子。好幾百顆種子！
+"One seed made all of these?" || 「一顆種子長出這麼多？」
+"Yes. One small seed." || 「對。一顆小種子。」
+They put the seeds in three bags. || 他們把種子放進三個袋子。
+"This bag is for the birds. Winter is hard for them." || 「這一袋給小鳥。冬天對牠們來說很辛苦。」
+"This bag is for next spring." || 「這一袋留到明年春天。」
+"And this bag is for you." || 「這一袋給你。」
+"Thank you so much!" says Lily. "That is very kind of you." || 「非常謝謝你！」Lily 說。「你人真好。」
+@words
+beautiful | adj. | very nice to look at | 漂亮的 | a beautiful garden
+heavy | adj. | it is hard to pick up | 重的 | a heavy bag
+dead | adj. | not living now | 死的 | a dead tree
+hundred | num. | 100 | 一百 | hundreds of seeds
+hard | adj. | not easy | 困難的、辛苦的 | a hard winter
+next | adj. | the one after this | 下一個 | next spring
+@end
+@quiz
+? What is in the brown flower? || 棕色的花裡有什麼？
+- Insects
++ Seeds
+- Water
+= Hundreds of seeds! 好幾百顆種子。
+? How many bags do they have? || 他們有幾袋？
+- One
+- Two
++ Three
+= They put the seeds in three bags.
+? Who is the first bag for? || 第一袋給誰？
++ The birds
+- Lily
+- Mr Green's son
+= This bag is for the birds.
+@end
+@write Somebody gives you flowers. Say thank you in two ways. || 有人送你花，用兩種方式道謝。
+Thank you so much! That is very kind of you.
+@end
+
+# Winter: The Garden Sleeps || 冬天：花園睡著了
+> Read a quiet story to the end. || 讀完一個安靜的故事。
+> Talk about plans with "will". || 用 will 說計畫。
+It is January. The garden is white and quiet. || 現在是一月。花園又白又安靜。
+Lily puts seeds outside for the birds. || Lily 把種子放在外面給小鳥。
+A small bird comes. Then two. Then five. || 來了一隻小鳥。然後兩隻。然後五隻。
+Mr Green is ill. He stays in bed this week. || Green 先生生病了。這個禮拜他待在床上。
+So Lily visits him. She brings hot soup. || 所以 Lily 去看他。她帶了熱湯。
+"How is my garden?" he asks. || 「我的花園怎麼樣？」他問。
+"It is sleeping," says Lily. || 「它在睡覺，」Lily 說。
+She gives him a small pot with soil in it. || 她給他一個裝了土的小花盆。
+"There is a seed in here," she says. "Put it near the window." || 「裡面有一顆種子，」她說。「把它放在窗邊。」
+"What does it need?" asks Mr Green. He is smiling. || 「它需要什麼？」Green 先生問。他在笑。
+"Water, warm soil and time," says Lily. || 「水、溫暖的土和時間，」Lily 說。
+"In spring, we will plant it together." || 「春天的時候，我們會一起把它種下去。」
+@words
+quiet | adj. | with no sound | 安靜的 | a quiet house
+outside | adv. | not in the house | 外面 | go outside
+ill | adj. | sick | 生病的 | He is ill.
+visit | v. | to go and see a person or place | 拜訪 | visit a friend
+will | v. | a word for the future | 將會 | We will plant it.
+together | adv. | with each other | 一起 | eat together
+@end
+@quiz
+? What does Lily put outside? || Lily 把什麼放在外面？
+- Soup
+- A pot
++ Seeds
+= Lily puts seeds outside for the birds.
+? Why is Mr Green in bed? || Green 先生為什麼在床上？
++ He is ill.
+- It is night.
+- He is angry.
+= Mr Green is ill.
+? What will they do in spring? || 春天他們要做什麼？
+- Sell the garden
++ Plant the seed together
+- Buy a new house
+= In spring, we will plant it together.
+@end
+@write What will you do next spring? || 明年春天你要做什麼？
+I will plant some flowers. I will walk in the park every day.
+@end

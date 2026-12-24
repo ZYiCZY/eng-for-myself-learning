@@ -1,0 +1,322 @@
+title: The Detective’s Fallacy
+subtitle: Essays on Clues, Certainty and Sherlock Holmes
+level: C2
+subject: 推理與邏輯
+colour: #4a1f2e
+intro: 福爾摩斯說他從不猜，其實他一直在猜。從《血字的研究》、畫裡的耳朵到加州法庭的「一千兩百萬分之一」，六篇隨筆拆解推理的魅力與陷阱。
+
+# You Have Been in Afghanistan
+> Analyse a famous scene as a piece of reasoning.
+> Separate the pleasure of a conclusion from its validity.
+It is one of the most celebrated introductions in fiction. A tired young doctor is led into a laboratory, a stranger grips his hand, and says: "You have been in Afghanistan, I perceive." [1]
+Some chapters later the stranger explains. Here is a gentleman of a medical type, but with the air of a military man: an army doctor, then. His face is dark, but his wrists are fair, so he has come from the tropics. He is haggard; he has been ill. He holds his left arm stiffly; he has been wounded. "Where in the tropics could an English army doctor have seen much hardship and got his arm wounded? Clearly in Afghanistan." [1] The whole train of thought, Holmes adds, did not occupy a second.
+It is irresistible, and we should resist it. Doctors who are not soldiers have been known to stand up straight. A dark face may come from a month's sailing. A stiff arm may come from a fall downstairs. An English officer in those years might have been wounded in several parts of the world, and Afghanistan, for that matter, is not in the tropics.
+Each step is reasonable. None is compelled. If we were to grant each of five such steps a generous eighty per cent, and suppose for the sake of argument that they were independent, the chain as a whole would hold only about one time in three. Holmes is right because Conan Doyle has arranged that he shall be right. The author built the lock after he had cut the key.
+@key
+A chain of probable steps does not lead to a probable conclusion. Each link weakens the chain, and elegance adds no strength.
+@end
+None of this diminishes the scene. It tells us where to look for its charm. We do not admire Holmes because his argument is sound. We admire him because for the length of a paragraph the world appears to be legible: every cuff and callus is a sentence, and somebody, at last, can read.
+@words
+haggard | adj. | looking ill and exhausted | 憔悴的 | a haggard face
+compel | v. | to force; here, to make logically necessary | 迫使；使必然 | a compelled conclusion
+sound | adj. | (of an argument) correct and reliable | （論證）健全的 | a sound argument
+diminish | v. | to make smaller or less important | 減損 | diminish the effect
+legible | adj. | clear enough to read | 可讀的、看得懂的 | a legible world
+callus | n. | an area of hard skin, often from work | 繭 | a callus on the thumb
+@end
+@quiz
+? What is the point of the "eighty per cent" calculation?
+- Holmes is usually wrong.
++ Several probable steps together can give an improbable result.
+- Eighty per cent is a low figure.
+- Doyle was bad at arithmetic.
+= 0.8 的五次方約 0.33，每一步都合理，整串卻只有三分之一。
+? "The author built the lock after he had cut the key" means that
++ the case was designed to fit the solution.
+- Holmes was a locksmith.
+- Doyle wrote the ending last.
+- the clues were hidden.
+= 答案先決定，線索再配合，所以福爾摩斯當然會對。
+? Which detail does the writer correct in passing?
+- Watson's profession
+- The colour of his wrists
++ The location of Afghanistan
+- The date of the meeting
+= Afghanistan... is not in the tropics. 阿富汗不在熱帶。
+? According to the final paragraph, what is the source of the scene's charm?
+- Its scientific accuracy
+- Watson's modesty
+- The speed of the dialogue
++ The illusion that the world can be read like a text
+= 那一段讓人覺得世界是「讀得懂的」。
+@end
+@write Deduce three things about a stranger from one object, in the manner of Holmes. Then add one sentence that spoils the deduction.
+The umbrella is expensive but badly repaired: its owner was once rich, is now careful, and lives alone, since a wife or husband would have bought a new one. The handle is worn on the left, so the owner is left-handed. Unfortunately, the umbrella was borrowed.
+@end
+
+# Three Ways to Reach a Conclusion
+> Define deduction, induction and abduction precisely.
+> Reassess Holmes's description of his own method.
+Holmes calls what he does deduction. Philosophers have been wincing ever since.
+Deduction, strictly speaking, is the kind of reasoning in which the conclusion cannot be false if the premises are true. All the guests had keys; Miss Hale was a guest; therefore Miss Hale had a key. It is perfectly safe, and it is perfectly unadventurous. Nothing appears in the conclusion that was not already folded up in the premises.
+Induction goes from cases to a rule. The dog has barked at every stranger this month; the dog barks at strangers. It adds something, and so it takes a risk. Tomorrow's stranger may bring a sausage.
+The third kind had no generally accepted name until the American philosopher Charles Sanders Peirce took it in hand. He came to call it abduction, and he gave its form in three lines. The surprising fact, C, is observed. But if A were true, C would be a matter of course. Hence, there is reason to suspect that A is true. [2]
+Read the last line again and observe how little it claims. Not "A is true". Not even "A is probable". There is reason to suspect. Abduction does not close an enquiry. It opens one. It tells you which drawer to try first.
+@table One wet umbrella, three kinds of reasoning
+Kind | Example | Risk
+Deduction | Everyone who came in wet left an umbrella. Hale came in wet. So Hale left one. | None, if the premises hold
+Induction | On ten rainy days Hale took a taxi. So she takes taxis when it rains. | The eleventh day
+Abduction | Her umbrella is dry, although it is raining. A taxi would explain that. | So would a friend with a car
+@end
+This is what detectives do, and doctors, and mechanics, and anyone who has ever come home to a broken window. "I never guess," says Holmes in a later story. "It is a shocking habit, destructive to the logical faculty." [3] On the contrary. He guesses incessantly, and superbly. What distinguishes him from the police is not that he refrains from conjecture but that his conjectures are better furnished, and that, on his good days, he goes out and tests them.
+@words
+premise | n. | a statement on which an argument is based | 前提 | true premises
+wince | v. | to show pain or embarrassment on your face | 皺眉、畏縮 | wince at a mistake
+conjecture | n. | an idea based on incomplete information | 推測 | a bold conjecture
+incessantly | adv. | without stopping | 不停地 | talk incessantly
+refrain from | v. | to stop yourself from doing something | 克制 | refrain from guessing
+faculty | n. | here, a natural ability of the mind | （心智）能力 | the logical faculty
+@end
+@quiz
+? Why is deduction called "unadventurous"?
+- It is seldom used.
++ Its conclusion adds nothing that the premises did not contain.
+- It often fails.
+- It needs many examples.
+= 結論早就包在前提裡，所以安全，但也沒有新東西。
+? What does Peirce's schema entitle us to conclude about A?
+- That it is certain
+- That it is more probable than not
++ That it is worth suspecting
+- That it is false
+= there is reason to suspect that A is true，只是值得懷疑、去查。
+? What sort of inference is "The grass is wet, so perhaps it rained"?
++ Abduction
+- Deduction
+- Induction
+- None of these
+= 從驚訝的事實回推可能的解釋；也可能是灑水器。
+? What, in the writer's view, really sets Holmes apart?
+- He never guesses.
+- He uses only deduction.
+- He distrusts evidence.
++ His guesses are well informed, and he sometimes tests them.
+= 他不是不猜，而是猜得有根據，狀態好時還會去驗證。
+@end
+@write Describe a small mystery from daily life. Offer two rival explanations and say how you would test them.
+My neighbour's newspaper has been lying outside for three days. Either she is travelling, or she is ill. The first would make me expect dark windows and a full letter box; the second, a light at night. Since the cost of being wrong differs so much, I would not test at all. I would knock.
+@end
+
+# The Ear in the Painting
+> Connect detection with the history of art and medicine.
+> Follow a comparative argument.
+In the 1870s a series of articles appeared in Germany which claimed that the great museums were full of wrongly labelled paintings. The author gave a Russian name. He turned out to be an Italian physician, Giovanni Morelli, and his method caused a scandal that lasted for decades.
+Do not look, said Morelli, at the famous features, the smile or the raised eyes. Those are what every pupil imitates. Look at what nobody thinks worth imitating: the lobe of an ear, the shape of a fingernail. There the painter's hand runs on without supervision, and there he gives himself away.
+The historian Carlo Ginzburg, in an essay that has itself become a classic, set Morelli beside two of his contemporaries. [4] Holmes reads the ash of a cigar. Freud, who knew Morelli's articles and said so, attends to the slip of the tongue. In each case a trifle that the subject has not troubled to control betrays a truth he would have preferred to keep. And all three men, Ginzburg observes, had to do with medicine: Morelli had qualified as a doctor, Freud was one, and so was Conan Doyle. Behind them stands the physician at the bedside, inferring from symptoms a disease that he cannot see.
+Further back still, he suggests, there is the hunter, crouched over a print in the mud, who may have been the first to tell a story, because he alone could read in silent tracks a coherent sequence of events.
+@key
+A clue is a detail that someone forgot to control.
+@end
+It is an exhilarating argument, and it carries a warning inside it. Knowledge of this kind is always about the individual case: this ear, this patient, this track. It cannot be repeated in a laboratory with the same ear. Its practitioners therefore speak in the accents of science while relying on something closer to connoisseurship, the trained eye that sees at once and explains afterwards. When the eye is good, the results are astonishing. When it is not, nothing in the method tells you so.
+Morelli himself was sometimes wrong. He was wrong with exactly the same confidence.
+@words
+scandal | n. | an event that shocks people | 醜聞、軒然大波 | cause a scandal
+trifle | n. | something of little importance | 瑣事、小細節 | a mere trifle
+betray | v. | here, to reveal without meaning to | 洩漏 | betray the truth
+coherent | adj. | logical and well connected | 連貫的 | a coherent sequence
+exhilarating | adj. | very exciting | 令人振奮的 | an exhilarating argument
+connoisseurship | n. | expert judgement in matters of taste | 鑑賞力 | rely on connoisseurship
+@end
+@quiz
+? Why did Morelli study earlobes and fingernails?
+- They are the most beautiful parts.
++ They are painted without attention and so reveal the individual hand.
+- They are easier to photograph.
+- Pupils always copy them.
+= 沒人會刻意模仿的小地方，才洩漏畫家自己的手。
+? What do Morelli, Freud and Holmes have in common, according to Ginzburg?
+- They all lived in Vienna.
+- They distrusted doctors.
++ They read overlooked details as signs of something hidden.
+- They wrote detective stories.
+= 三人都從別人忽略的小細節看出隱藏的真相 [4]。
+? What "warning" does the argument contain?
++ The method gives no internal signal when it fails.
+- The method is illegal.
+- Hunters cannot be trusted.
+- Museums refuse to change labels.
+= 看對看錯時一樣有自信，方法本身不會告訴你錯了。
+? What is the effect of the last two sentences?
+- They praise Morelli's accuracy.
+- They dismiss art history.
+- They show that he was dishonest.
++ They separate confidence from correctness.
+= 他錯的時候和對的時候一樣有把握，信心不能當證據。
+@end
+@write What does a person's handwriting, desk or shopping basket really tell you? Where does the evidence stop?
+A tidy desk tells me that the desk was tidied. It may suggest an orderly mind, a visitor expected at three, or an owner who hides everything in a drawer. The evidence stops at the drawer; beyond that I am writing a novel.
+@end
+
+# Whatever Remains
+> Test a famous maxim against its hidden assumption.
+> Use the language of possibility with precision.
+"How often have I said to you that when you have eliminated the impossible whatever remains, however improbable, must be the truth?" [3]
+It is the most quoted sentence in detective fiction, and as a matter of logic it is unassailable. If the list of possibilities is complete, and if all but one have been struck out, the survivor is the truth, however absurd it looks. The trouble is in the first "if". Who made the list?
+In "The Sign of the Four" the list is short: the door, the window, the chimney, the roof. A locked room is a machine for making lists complete. That is why the genre is so fond of them, and of islands, trains and houses cut off by snow. The snow is not there for atmosphere. It is there to guarantee the premise.
+Outside, there is seldom any snow. The possibilities that ruin us are not the ones that we considered and wrongly rejected. They are the ones that never occurred to us, and by their nature they send no word. A detective who has eliminated four suspects and arrests the fifth has shown only that he could think of five people.
+@case The rival's gloves
+A manuscript disappears from a locked library in a college that does not exist. Four people had keys. Three have been cleared. The dean, who admires Holmes, announces that the fourth must be guilty, however improbable that may seem, and it does seem improbable, since she is eighty-one and had written the manuscript herself.
+A week later it is found behind the radiator, where it slid when a window was opened. No one had stolen it. "Theft by one of four persons" was not a list of the possibilities. It was a list of the possibilities given that there had been a theft.
+@end
+There is a further difficulty, and it is a matter of degree. In life we do not eliminate; we merely make unlikely. The witness was probably honest, the clock was probably right. If each rejected explanation retains some small chance, and what remains is itself wildly improbable, then the sensible course may be to go back and distrust one of the eliminations. When all the likely doors are shut and only the ridiculous one stands open, consider whether you have tried the handles.
+@key
+"Whatever remains" is only as good as the list you started with. Before you strike anything out, ask what is not on it.
+@end
+@words
+maxim | n. | a short statement of a general rule | 格言 | a famous maxim
+unassailable | adj. | impossible to attack or question | 無懈可擊的 | an unassailable argument
+strike out | v. | here, to remove from a list | 劃掉 | strike out a name
+genre | n. | a type of literature or art | 類型 | the detective genre
+retain | v. | to keep | 保留 | retain some doubt
+absurd | adj. | completely unreasonable | 荒謬的 | however absurd it looks
+@end
+@quiz
+? Under what condition is Holmes's maxim logically valid?
+- If the truth is improbable
++ If the list of possibilities is complete
+- If the detective is experienced
+- If the room is small
+= 清單必須完整，剔除到最後剩下的才一定是真的。
+? What is the real function of the snow in detective stories?
++ To guarantee that no unknown possibility can enter
+- To create a romantic mood
+- To hide footprints
+- To delay the police
+= 大雪封路，才能保證嫌疑人清單是完整的。
+? What mistake did the dean make?
+- He lost the key.
+- He trusted the wrong witness.
++ He assumed that there had been a theft at all.
+- He had never read Holmes.
+= 清單只包含「有人偷」的情況，沒想到根本沒有竊案。
+? "Consider whether you have tried the handles" advises us to
+- break down the door.
+- accept the ridiculous explanation.
+- call a locksmith.
++ re-examine the explanations that we believed were excluded.
+= 只剩荒謬答案時，先回頭檢查是不是太早排除了別的可能。
+@end
+@write Something is missing from your home. List the possibilities, then add the one that was not on your first list.
+My passport is gone. I packed it, I lent it to the bank, or it was stolen. After an hour I add a fourth: I am looking for a blue passport, and I renewed it last year. The new one is green, and it is lying in front of me.
+@end
+
+# One in Twelve Million
+> Explain two statistical errors in a real trial.
+> Restate a probability so that it answers the right question.
+In June 1964 an elderly woman was pushed to the ground in an alley in Los Angeles, and her purse was taken. Witnesses described a young white woman with a blond ponytail running away and getting into a partly yellow car driven by a Black man with a beard and a moustache. A few days later the police arrested a couple, the Collinses, who more or less matched.
+The identifications were shaky, so the prosecutor called a teacher of mathematics. Suppose, he said, that one car in ten is partly yellow, that one girl in ten wears a ponytail, that one couple in a thousand is an interracial couple in a car. He multiplied his figures together and arrived at one in twelve million. That, the jury was given to understand, was the chance that the couple in the dock were innocent. They convicted.
+In 1968 the Supreme Court of California reversed the conviction of Malcolm Collins, in an opinion that is still read with relish by teachers of statistics. [5] The figures had been invented on the spot. They were also not independent: men with beards are rather likely to have moustaches, and to multiply the two as if they were separate dice is to count the same whisker twice.
+But suppose that the number had been right. The deepest error would remain. One in twelve million would be the chance that a couple picked at random fits the description. It is not the chance that a couple who fit it are innocent. In a region with millions of couples, there might well be another. In an appendix, the court worked it out: even on the prosecutor's own figures, the probability that a second such couple existed was more than forty per cent.
+@table Two questions that sound alike
+Question | What it asks | Whose question it is
+How rare is the description? | If a person is innocent, how likely is a match? | The laboratory's
+How likely is guilt? | If there is a match, how likely is innocence? | The jury's
+@end
+To slide from the first to the second is now called the prosecutor's fallacy. It is easily committed because the two sentences contain the same words. All popes are Catholics; it does not follow that a Catholic taken at random is likely to be the pope.
+@key
+Rarity is not guilt. Before a match can convict, ask how many others would match, and what else points to this one.
+@end
+@words
+prosecutor | n. | the lawyer who argues that someone is guilty | 檢察官 | the prosecutor's case
+jury | n. | the citizens who decide in a trial | 陪審團 | persuade the jury
+reverse | v. | here, to cancel an earlier legal decision | 撤銷（原判） | reverse a conviction
+independent | adj. | here, not affecting each other's probability | （機率）獨立的 | independent events
+at random | phr. | without any plan or pattern | 隨機地 | picked at random
+relish | n. | great enjoyment | 津津有味 | read with relish
+@end
+@quiz
+? Why was it wrong to multiply the figures for beard and moustache?
+- The figures were too large.
+- The jury could not follow.
++ The two features often occur together.
+- Witnesses had seen neither.
+= 兩個特徵不是獨立事件，相乘等於把同一件事算兩次。
+? What does "one in twelve million" describe, even if correct?
+- The chance that the couple were innocent
++ The chance that a random couple fits the description
+- The number of couples in California
+- The chance of a robbery
+= 它是「隨便一對會符合」的機率，不是「符合的這對無罪」的機率。
+? What did the court's appendix show?
++ Another matching couple was quite likely to exist.
+- The Collinses were certainly innocent.
+- The witnesses had lied.
+- There were twelve million couples.
+= 照檢方自己的數字算，還有另一對的機率超過四成 [5]。
+? The remark about the pope illustrates that
+- religion has no place in court.
+- popes are rare.
+- statistics are always misleading.
++ "if A then B" is different from "if B then A".
+= 教宗都是天主教徒，不代表隨便一個天主教徒就是教宗。
+@end
+@write A test for a rare illness is "99 per cent accurate", and yours is positive. Explain to a friend why you may well be healthy.
+Imagine ten thousand people, of whom ten are ill. The test finds nearly all ten, but it also wrongly marks about one per cent of the healthy, which is a hundred people. So most of those with a positive result are fine. I shall take a second test before I write my will.
+@end
+
+# In Defence of the Fallacy
+> Reflect on why flawed reasoning satisfies us.
+> Read an essay that argues against its own thesis.
+I have spent five chapters taking a toy apart, and it would be churlish not to put it back together.
+Why do we go on reading stories whose logic would not survive an afternoon in court? One answer is that they console. A murder in life is stupid. It is committed by someone's cousin, for money, badly, and at the end of the trial nobody understands anything better. A murder in a novel means something. The spilled salt, the stopped clock and the dog that did nothing in the night-time were all pointing the same way, and we feel, when the lamp is lit in the last chapter, that inattention was our only misfortune.
+That is false, and it is a falsehood that one can live on. But there is a better answer. The detective story teaches a virtue that its logic does not deserve: it teaches us to look. A reader who has been fooled by a teacup in chapter three will watch the teacups in chapter nine. Watson sees the stairs every day and has never counted them. We blush, and the next morning, for perhaps a minute, we count our own.
+@key
+Holmes is a poor model for concluding and an excellent model for noticing. Take the eyes and leave the certainty.
+@end
+The great detectives, besides, are not quite so certain as their admirers. Even Holmes, in the very story in which he claims never to guess, concedes a few lines earlier that he "could only say what was the balance of probability". [3] There he is, for the space of a line, an honest man: a person with a good eye, a bold hypothesis and a decent sense of the odds.
+So let me end with a detective who does not exist. She enters the room and looks at it for longer than is comfortable. She says what she sees before she says what it means. She has an idea, and calls it an idea. She asks what else would explain the wet coat, and who is not on the list, and how many people in this town own yellow cars. Then she goes out in the rain to try to prove herself wrong.
+She would solve fewer cases, and none of them in the drawing room. No one would gasp. But I should rather like to have her on the jury, and I should like, on the whole, to be a little more like her when I come home and find the window broken.
+@words
+churlish | adj. | rude and ungenerous | 不近人情的、失禮的 | It would be churlish to refuse.
+console | v. | to comfort someone who is sad | 安慰 | stories that console
+inattention | n. | failure to notice or listen | 疏忽 | a moment of inattention
+blush | v. | to become red in the face from shame | 臉紅 | blush with embarrassment
+concede | v. | to admit, often unwillingly | 承認、讓步 | concede a point
+gasp | v. | to breathe in suddenly from surprise | 倒抽一口氣 | The audience gasped.
+@end
+@quiz
+? What consolation do detective stories offer, according to the essay?
+- Criminals are always punished.
++ Events are meaningful, and only our attention failed.
+- Murder is rare.
+- Courts make no mistakes.
+= 每個細節都有意義，看不懂只是因為不夠留心。
+? What does "Take the eyes and leave the certainty" recommend?
+- Reading fewer novels
+- Trusting witnesses more
++ Imitating Holmes's observation but not his confidence
+- Avoiding all conclusions
+= 學他怎麼看，不要學他那麼篤定。
+? Why does the writer quote "the balance of probability"?
++ To show that Holmes himself sometimes speaks as a careful reasoner
+- To prove that Holmes was a mathematician
+- To mock Watson
+- To date the story
+= 福爾摩斯自己也說過只是「機率上比較可能」，那一刻最誠實 [3]。
+? What is the imaginary detective's defining habit?
+- She gathers everyone in the drawing room.
+- She never forms a hypothesis.
+- She trusts her first impression.
++ She tries to prove herself wrong.
+= She goes out in the rain to try to prove herself wrong. 主動找反證。
+@end
+@write "It is a falsehood that one can live on." Can a false story be good for us? Answer in a short paragraph of your own.
+I believe that it can, provided that we know where we have put it. A novel that makes suffering intelligible gives us practice in hoping, much as a rehearsal gives an actor practice in standing on a stage. The danger begins when we carry the stage into the street and expect our neighbours to have motives as tidy as a murderer's.
+@end
+@refs
+[1] Doyle, A. C. (1887). A Study in Scarlet. Public domain text: Standard Ebooks. | https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet
+[2] Stanford Encyclopedia of Philosophy. Peirce on Abduction. Supplement to Abduction. | https://plato.stanford.edu/entries/abduction/peirce.html
+[3] Doyle, A. C. (1890). The Sign of the Four. Public domain text: Standard Ebooks. | https://standardebooks.org/ebooks/arthur-conan-doyle/the-sign-of-the-four
+[4] Ginzburg, C. (1980). Morelli, Freud and Sherlock Holmes: Clues and scientific method. History Workshop Journal, 9(1), 5-36. | https://scilit.com/publications/0c2c530bc8de993b6daa244b61236d63
+[5] People v. Collins, 68 Cal. 2d 319 (1968). Supreme Court of California. | https://scocal.stanford.edu/opinion/people-v-collins-22583
+@end

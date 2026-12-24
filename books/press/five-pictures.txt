@@ -1,0 +1,242 @@
+title: Five Pictures and Their Stories
+subtitle: Easy English for Looking at Art
+level: A2
+subject: 藝術
+colour: #a0522d
+intro: 站在名畫前面不知道要說什麼？從五幅真實的作品開始，學會用簡單的英文說你看到什麼、感覺到什麼。
+
+# How to Look || 怎麼看一幅畫
+> Use three questions to look at a picture. || 用三個問題看畫。
+> Say where things are in a picture. || 說出東西在畫的哪裡。
+Many people walk through a museum too fast. They look at a painting for a few seconds, take a photo and go to the next one. Later, they cannot remember anything. || 很多人在博物館走得太快。他們看一幅畫幾秒鐘，拍張照，就去看下一幅。後來什麼都不記得。
+Try something different. Choose one picture and stay with it for three minutes. It feels long at first. || 試試不一樣的方法。選一幅畫，陪它三分鐘。一開始會覺得很久。
+Ask yourself three questions. First: what can I see? Do not say "beautiful" or "strange" yet. Just say the things: a woman, a blue dress, a dog on the left. || 問自己三個問題。第一：我看到什麼？先不要說「漂亮」或「奇怪」。只要說東西：一個女人、一件藍洋裝、左邊有一隻狗。
+Second: what is happening? Is it morning or night? Are the people happy? || 第二：發生什麼事？是早上還是晚上？裡面的人開心嗎？
+Third: how do I feel, and why? There is no wrong answer to this question. || 第三：我有什麼感覺，為什麼？這個問題沒有錯的答案。
+You do not need to know a lot about art. You only need your eyes and a little time. || 你不需要懂很多藝術。你只需要眼睛和一點時間。
+@words
+painting | n. | a picture made with paint | 畫作 | a famous painting
+museum | n. | a building where you can see art or old things | 博物館、美術館 | visit a museum
+choose | v. | to take one from many | 選擇 | choose one picture
+on the left | phr. | on the side of your left hand | 在左邊 | the dog on the left
+happen | v. | to take place | 發生 | What is happening?
+art | n. | paintings, music and other beautiful things people make | 藝術 | modern art
+@end
+@quiz
+? What should you do first? || 首先該做什麼？
+- Say if the picture is good
++ Say the things you can see
+- Take a photo
+= First: what can I see? Just say the things.
+? How long should you stay with one picture? || 一幅畫看多久？
+- Three seconds
+- Three hours
++ Three minutes
+= Stay with it for three minutes.
+? Which question has no wrong answer? || 哪個問題沒有錯的答案？
++ How do I feel, and why?
+- What can I see?
+- Who made it?
+= There is no wrong answer to this question.
+@end
+@write Look at a picture near you. Write three things you can see. || 看看身邊的一張圖，寫三樣你看到的東西。
+I can see a mountain. There is a small house on the right. The sky is grey.
+@end
+
+# Yellow on Yellow: Sunflowers || 黃上加黃：向日葵
+> Talk about colour. || 說說顏色。
+> Learn why Van Gogh painted flowers for a friend. || 知道梵谷為什麼為朋友畫花。
+In 1888, Vincent van Gogh lived in a yellow house in Arles, in the south of France. He was waiting for a friend, the painter Paul Gauguin. || 1888 年，梵谷住在法國南部亞爾的一間黃色房子裡。他在等一個朋友，畫家高更。
+He wanted the guest room to look nice, so he painted sunflowers for it. One of these paintings is now in the National Gallery in London. [1] || 他想讓客房漂亮一點，所以為它畫了向日葵。其中一幅現在在倫敦的國家美術館。[1]
+Look at the colours. The flowers are yellow. The vase is yellow. The table and the wall are yellow, too! Most painters use a dark wall to make yellow flowers bright. Van Gogh did not. || 看看顏色。花是黃的。花瓶是黃的。桌子和牆也是黃的！大部分畫家會用深色的牆，讓黃花更亮。梵谷沒有這樣做。
+Now look at the flowers. Some are young and open. Some are old, with their heads down. They are not perfect, and that is why they look alive. || 現在看花。有些年輕，盛開著。有些老了，垂著頭。它們不完美，所以看起來像活的。
+The paint is thick. In some places it stands up from the picture like real seeds. || 顏料很厚。有些地方凸起來，像真的種子。
+Gauguin came in October. The two friends were often angry with each other, and he left after about nine weeks. But he liked the sunflowers very much. || 高更在十月來了。兩個朋友常常吵架，大約九個星期後他就走了。但是他非常喜歡那些向日葵。
+@words
+guest | n. | a person who visits your home | 客人 | a guest room
+vase | n. | you put flowers in it | 花瓶 | a yellow vase
+bright | adj. | with a lot of light or strong colour | 明亮的 | a bright colour
+perfect | adj. | with nothing wrong | 完美的 | nobody is perfect
+alive | adj. | living, not dead | 活著的 | look alive
+thick | adj. | not thin | 厚的 | thick paint
+@end
+@quiz
+? Why did Van Gogh paint sunflowers in 1888? || 梵谷 1888 年為什麼畫向日葵？
+- To sell them to a museum
++ To make a room nice for his friend
+- To teach children
+= He wanted the guest room to look nice.
+? What is unusual about the colours? || 顏色有什麼特別？
++ Almost everything is yellow.
+- The flowers are blue.
+- The wall is black.
+= 花、花瓶、桌子和牆都是黃色的。
+? What happened with Gauguin? || 高更後來怎麼了？
+- He never came.
+- He stayed for many years.
++ He left after about nine weeks.
+= He left after about nine weeks. 兩個人常吵架。
+@end
+@write What is your favourite colour? What things in your home have this colour? || 你最喜歡什麼顏色？家裡有什麼是這個顏色？
+My favourite colour is green. My cup is green, and I have a green chair.
+@end
+
+# A Wave and a Mountain || 一道浪和一座山
+> Compare big and small in a picture. || 比較畫裡的大和小。
+> Learn how a print is made. || 認識版畫怎麼做。
+A giant wave stands over the sea. Its white foam looks like fingers. Under it there are long boats with men inside. They hold on and put their heads down. || 一道巨浪立在海上。白色的浪花像手指。浪下面有長長的船，船上有人。他們緊緊抓住，低著頭。
+Can you see the mountain? It is very small, in the middle, with snow on the top. That is Mount Fuji, the highest mountain in Japan. || 你看到山了嗎？它很小，在中間，山頂有雪。那是富士山，日本最高的山。
+The Japanese artist Hokusai made this picture around 1831. He was about seventy years old. People call it "The Great Wave". [2] || 日本藝術家北齋大約在 1831 年做了這幅畫。他那時大約七十歲。人們叫它「神奈川沖浪裏」，英文是 The Great Wave。[2]
+It is not a painting. It is a print. Workers cut the picture into wood, put colour on the wood and pressed paper on it. So they could make thousands of copies. || 它不是畫在紙上的畫，是版畫。工人把圖刻在木頭上，塗上顏色，再把紙壓上去。所以可以印出幾千張。
+In those days a print was not expensive. Normal people could buy one and take it home. || 那時候版畫不貴。一般人可以買一張帶回家。
+The strong blue was special, too. It was a new colour from Europe. A picture that looks very Japanese to us has a little of the whole world in it. || 那個強烈的藍色也很特別。它是從歐洲來的新顏色。一幅在我們看來很日本的畫，裡面有一點點全世界。
+@words
+wave | n. | a line of water that moves on the sea | 海浪 | a giant wave
+giant | adj. | very, very big | 巨大的 | a giant tree
+foam | n. | the white part on top of a wave | 泡沫、浪花 | white foam
+print | n. | a picture made by pressing paper on wood or metal | 版畫 | a Japanese print
+press | v. | to push hard | 壓 | press the paper
+copy | n. | one of many things that are the same | 一份、副本 | thousands of copies
+@end
+@quiz
+? What is the small thing in the middle? || 中間小小的是什麼？
+- A boat
++ Mount Fuji
+- A white bird
+= It is very small, in the middle... That is Mount Fuji.
+? Why were there thousands of copies? || 為什麼有幾千張？
+- Hokusai painted every day.
+- People made photos of it.
++ It was a print made from wood.
+= 版畫可以一直印，所以有很多張。
+? What was new about the blue? || 藍色有什麼新奇的地方？
++ It came from Europe.
+- It came from the sea.
+- It was very cheap in Japan.
+= It was a new colour from Europe.
+@end
+@write You are in one of the boats. What do you see and hear? || 你在其中一艘船上。你看到、聽到什麼？
+I see a wall of water above me. I hear the wind and the other men. I am very afraid.
+@end
+
+# The Girl Who Looks Back || 回頭看的女孩
+> Describe a person's face and clothes. || 描述一個人的臉和衣服。
+> Say when you are not sure. || 會說「不確定」。
+A girl turns her head and looks at you. Her mouth is a little open. Maybe she wants to say something. || 一個女孩轉過頭來看你。她的嘴微微張開。也許她想說什麼。
+She wears a blue and yellow cloth on her head and a big pearl in her ear. Behind her, everything is dark. So we look only at her. || 她頭上包著藍色和黃色的布，耳朵戴著一顆大珍珠。她的後面都是黑的，所以我們只會看著她。
+The Dutch painter Johannes Vermeer made this picture around 1665. It is called "Girl with a Pearl Earring", and it lives in a museum in The Hague, in the Netherlands. [3] || 荷蘭畫家維梅爾大約在 1665 年畫了這幅畫。它叫做「戴珍珠耳環的少女」，收藏在荷蘭海牙的一間美術館。[3]
+Who is she? Nobody knows. Perhaps she is not a real person at all. In those days, Dutch painters often painted interesting faces without a name. || 她是誰？沒有人知道。也許她根本不是真實的人。那個時候，荷蘭畫家常常畫有趣的臉，不寫名字。
+Look closely at the pearl. It is only a few touches of white and grey paint. Your eye does the rest. || 仔細看那顆珍珠。它只是幾筆白色和灰色的顏料。其他的是你的眼睛補上的。
+There is a novel about her, and a film, too. But they are stories. The painting keeps its secret. || 有一本寫她的小說，也有電影。但那些是故事。這幅畫一直守著它的祕密。
+@words
+pearl | n. | a small, round, white thing from the sea | 珍珠 | a pearl earring
+earring | n. | you wear it on your ear | 耳環 | gold earrings
+behind | prep. | at the back of | 在……後面 | behind her
+perhaps | adv. | maybe | 也許 | Perhaps she is right.
+closely | adv. | from a short distance, with care | 仔細地 | look closely
+secret | n. | something that other people do not know | 祕密 | keep a secret
+@end
+@quiz
+? Why is the wall behind her dark? || 她後面為什麼是黑的？
+- It is night.
++ So that we look only at her
+- The painter had no more paint.
+= Everything is dark. So we look only at her.
+? Who is the girl? || 女孩是誰？
+- Vermeer's sister
+- A famous singer
++ Nobody knows.
+= Who is she? Nobody knows.
+? What is the pearl made of, when you look closely? || 仔細看，珍珠是什麼做的？
++ A few touches of paint
+- A real pearl
+- A piece of glass
+= It is only a few touches of white and grey paint.
+@end
+@write Describe a person in a photo. Use "perhaps" once. || 描述照片裡的一個人，用一次 perhaps。
+The man has short hair and a red coat. He is smiling. Perhaps he is on holiday.
+@end
+
+# The Most Famous Smile || 最有名的微笑
+> Learn why a painting became famous. || 知道一幅畫怎麼變有名。
+> Tell a true story in the past. || 用過去式說一個真實的故事。
+Every day, thousands of people stand in front of one small painting in Paris. It is the "Mona Lisa" by Leonardo da Vinci. Many visitors say the same thing: "It is so small!" || 每天有幾千個人站在巴黎的一幅小畫前面。那是達文西的「蒙娜麗莎」。很多人都說同一句話：「好小喔！」
+Leonardo began it more than five hundred years ago. He worked on it for years. Look at the corners of her mouth and eyes. There are no hard lines, only soft shadows. That is why her smile seems to change. || 達文西在五百多年前開始畫它。他畫了好幾年。看她的嘴角和眼角：沒有硬硬的線，只有柔和的陰影。所以她的微笑好像會變。
+But the painting was not always this famous. In August 1911, a man took it off the wall of the Louvre and walked out with it. || 但是這幅畫不是一直都這麼有名。1911 年 8 月，一個男人把它從羅浮宮的牆上拿下來，帶著它走出去。
+Newspapers all over the world printed her face. People even came to the museum to look at the empty place on the wall. || 全世界的報紙都印了她的臉。甚至有人去博物館看牆上那個空位。
+The thief was Vincenzo Peruggia, a man who once worked at the museum. The painting was in his room in Paris for more than two years. In 1913 he tried to sell it in Italy, and the police caught him. [4] || 小偷是佩魯賈，他以前在這間博物館工作過。那幅畫在他巴黎的房間裡放了兩年多。1913 年他想在義大利賣掉它，被警察抓到了。[4]
+So why is she so famous? Because of Leonardo, because of her smile and, a little, because of a thief. || 所以她為什麼這麼有名？因為達文西，因為她的微笑，還有一點點，因為一個小偷。
+@words
+famous | adj. | many people know it | 有名的 | a famous smile
+corner | n. | the place where two sides meet | 角落 | the corner of her mouth
+shadow | n. | a dark place where light does not come | 陰影 | soft shadows
+empty | adj. | with nothing in it | 空的 | an empty wall
+thief | n. | a person who takes other people's things | 小偷 | catch a thief
+sell | v. | to give something for money | 賣 | try to sell it
+@end
+@quiz
+? Why does her smile seem to change? || 她的微笑為什麼好像會變？
++ There are only soft shadows, no hard lines.
+- The painting is broken.
+- The light in the room moves.
+= There are no hard lines, only soft shadows.
+? What did people do after the theft? || 畫被偷之後，人們做了什麼？
+- They forgot the painting.
++ They came to see the empty wall.
+- They closed the museum forever.
+= People even came to look at the empty place on the wall.
+? Where was the painting for more than two years? || 那兩年多，畫在哪裡？
+- In Italy
+- In the police station
++ In the thief's room in Paris
+= The painting was in his room in Paris.
+@end
+@write Tell a true story in the past. Use four sentences. || 用過去式說一個真實的故事，四句。
+Last year I lost my phone. I looked everywhere. Then my friend called it. It was in the fridge!
+@end
+
+# Your Own Museum || 你自己的美術館
+> Give your opinion politely. || 有禮貌地說意見。
+> Agree and disagree. || 表示同意和不同意。
+Three friends are drinking tea after a visit to a museum. || 三個朋友看完美術館，在喝茶。
+"I did not like the big blue one," says Dan. "It was just blue! I can do that." || 「我不喜歡那幅大大的藍色的，」Dan 說。「就只是藍色！我也會。」
+"Maybe," says Mia, "but you didn't. I think it was very quiet. I felt like I was under the sea." || 「也許吧，」Mia 說，「但是你沒有做啊。我覺得它很安靜。我覺得自己好像在海底。」
+"I see what you mean," says Oscar, "but I prefer pictures with people. I like to guess their stories." || 「我懂你的意思，」Oscar 說，「但是我比較喜歡有人的畫。我喜歡猜他們的故事。」
+Nobody is wrong here. They looked at the same picture and saw three different things. || 這裡沒有人是錯的。他們看同一幅畫，看到三種不同的東西。
+You can make a museum, too. Take a small box or a page in a notebook. Put in five pictures: a photo, a postcard, a ticket or a drawing by a child. || 你也可以做一間美術館。拿一個小盒子或筆記本的一頁。放進五張圖：一張照片、一張明信片、一張票，或小孩畫的畫。
+Under each one, write one sentence that begins with "I like this because...". || 在每一張下面，寫一句用「I like this because...」開頭的話。
+That is all an art book is: somebody looked for a long time and then wrote down why. || 藝術書其實就是這樣：有人看了很久，然後寫下為什麼。
+@words
+opinion | n. | what you think about something | 意見 | in my opinion
+prefer | v. | to like one thing more | 比較喜歡 | I prefer tea.
+I see what you mean | phr. | I understand you | 我懂你的意思 | I see what you mean, but...
+different | adj. | not the same | 不同的 | three different things
+postcard | n. | a card with a picture that you send | 明信片 | send a postcard
+drawing | n. | a picture made with a pen or pencil | 圖畫 | a child's drawing
+@end
+@quiz
+? What does Mia think about the blue painting? || Mia 覺得藍色的畫怎麼樣？
+- It is easy to make.
++ It is quiet, like the sea.
+- It needs people.
+= I felt like I was under the sea.
+? "I see what you mean, but..." is a way to: || 這句話是用來：
+- say you are angry
+- ask a question
++ disagree politely
+= 先說「我懂」，再說不同的意見，比較有禮貌。
+? What do you write under each picture? || 每張圖下面要寫什麼？
++ Why you like it
+- The price
+- The name of a museum
+= I like this because...
+@end
+@write Choose one picture from this book. Do you like it? Why? || 選書裡的一幅作品，你喜歡嗎？為什麼？
+I like the wave because it is strong and beautiful. I prefer it to the flowers.
+@end
+@refs
+[1] The National Gallery, London. Vincent van Gogh, Sunflowers (1888), inventory number NG3863. Museum catalogue.
+[2] The Metropolitan Museum of Art. Hokusai's "Great Wave": Under the Wave off Kanagawa, about 1830-32. | https://www.metmuseum.org/articles/great-wave
+[3] Mauritshuis, The Hague. Johannes Vermeer, Girl with a Pearl Earring, about 1665, inventory number 670. Museum catalogue.
+[4] History.com. Theft of Mona Lisa is discovered. This Day in History, August 22. | https://www.history.com/this-day-in-history/august-22/theft-of-mona-lisa-is-discovered
+@end

@@ -1,0 +1,267 @@
+title: Behind the Headline
+subtitle: How to Read the News without Being Read by It
+level: B2
+subject: 時事
+colour: #444b54
+intro: 標題、民調、通膨數字、瘋傳的影片，怎麼讀才不會被牽著走？時事天天變，這本教的是不會過期的讀法。例子裡的城市和報導都是虛構的，研究則有出處。
+
+# What Counts as News?
+> Explain how events are selected for the news.
+> Recognise the pull of negative stories.
+Yesterday, about a hundred thousand planes landed safely. You did not read about any of them. News is not a picture of the world. It is a list of the exceptions.
+Editors choose. They look for events that are new, close, dramatic or connected with famous people. A fire that begins at noon is news. A river that has been getting dirtier for thirty years is news only on the day when somebody publishes a report. Slow changes, however important, have no obvious morning on which to appear.
+Bad events also have an advantage over good ones. Researchers showed news videos to people in seventeen countries and measured changes in their bodies, such as heart rate and sweat. On average, people reacted more strongly to the negative reports. But individuals differed widely, and the authors suggested that there might be more room for positive news than editors tend to believe. [1]
+So the selection is not a plot. It is the result of many small decisions, made in a hurry by people who know what we click on. We are part of the machine.
+@key
+Ask two questions of any front page. Why is this here today? And what, equally important, is not here?
+@end
+@case A week in Port Ellery
+In the invented city of Port Ellery, the newspaper printed eleven stories about a shark that had been seen near the beach. Nobody was hurt. In the same week, a short paragraph on page nine said that the city would stop testing the water in four schools, in order to save money.
+A reader wrote to complain. The editor's answer was honest: "The shark had a photograph."
+@end
+@words
+exception | n. | something that does not follow the usual pattern | 例外 | a list of exceptions
+editor | n. | the person who decides what is printed | 編輯 | a newspaper editor
+dramatic | adj. | exciting and surprising | 戲劇性的 | a dramatic event
+on average | phr. | usually, when you look at the whole group | 平均而言 | on average, people reacted more
+individual | n. | a single person | 個人 | individuals differ widely
+plot | n. | here, a secret plan | 陰謀 | a plot against the public
+@end
+@quiz
+? Why does the writer mention planes that landed safely?
+- To show that flying is boring
++ To show that ordinary events are not reported
+- To criticise pilots
+- To give today's news
+= 平安降落的飛機不會上新聞，新聞報的是例外。
+? What problem do slow changes have?
+- They are never important.
+- Nobody can measure them.
++ There is no single day on which they become "news".
+- They have no victims.
+= Slow changes have no obvious morning on which to appear.
+? What did the seventeen-country study find?
+- Everybody prefers bad news.
+- People do not react to news at all.
+- Good news raises heart rates most.
++ Stronger average reactions to negative news, with large individual differences
+= 平均對負面新聞反應較強，但個人差異很大 [1]。
+? What does "The shark had a photograph" reveal?
++ Pictures influence which stories are chosen.
+- The shark was dangerous.
+- The editor was lying.
+- The schools had no water.
+= 有照片的故事比較容易占版面，不代表比較重要。
+@end
+@write Look at one front page or news app today. Name one important topic that is missing.
+Today's app shows a storm, a football match and a court case. I could not find anything about housing costs, although many people worry about them. Perhaps nothing "happened" today, so there was no story.
+@end
+
+# The Headline Is Not the Story
+> Notice how word choice changes meaning.
+> Compare a headline with the text below it.
+A headline has two jobs. It must tell you what the story says, and it must make you open it. When the two jobs disagree, the second one often wins.
+Consider three headlines about the same invented event: a city council voted to raise bus fares by five per cent.
+@table One event, three headlines
+Headline | What it makes you feel | What it leaves out
+Council raises bus fares by 5 per cent | Little | The reason
+Bus passengers hit by new price shock | Anger | The size of the rise
+City acts to save night buses | Relief | That passengers will pay
+@end
+None of them is false. Each simply chooses a different hero and a different victim. Verbs do much of this work. A politician can "say", "admit", "claim" or "insist". "Say" is neutral. "Admit" suggests guilt. "Claim" suggests that you should not believe it.
+Look out for three more signals. The first is a question: "Is your kitchen making you ill?" If the answer were clearly yes, the headline would say so. The second is "could", "may" or "linked to", which often means that a connection was found but not a cause. The third is a quotation without a name. "Experts" and "critics" are not people.
+There is a simple exercise. Read the headline and write down what you expect. Then read to the end and correct your note. The last paragraphs, which few people reach, are often where the doubt has been put.
+@words
+headline | n. | the title of a news story | 標題 | a shocking headline
+fare | n. | the price of a trip by bus, train or taxi | 車資 | raise bus fares
+neutral | adj. | not supporting one side | 中立的 | a neutral verb
+admit | v. | to agree, often unwillingly, that something is true | 承認 | admit a mistake
+claim | v. | to say something is true without proof | 聲稱 | claim that
+guilt | n. | the fact of having done something wrong | 罪過 | suggest guilt
+@end
+@quiz
+? Which headline hides the fact that passengers will pay more?
+- Council raises bus fares by 5 per cent
+- Bus passengers hit by new price shock
++ City acts to save night buses
+- All of them
+= 表格第三列：left out 的正是乘客要付錢。
+? What does the verb "claim" suggest?
++ The statement may not be true.
+- The speaker is guilty.
+- The speaker is an expert.
+- Nothing at all; it is neutral.
+= claim 暗示「他自己說的，還沒證實」。
+? What does "linked to" often mean in a headline?
+- A cause has been proved.
++ A connection has been found, but perhaps not a cause.
+- The story is false.
+- Two companies work together.
+= 有關聯不等於有因果。
+? Why should you read the last paragraphs?
+- They are the most exciting.
+- They repeat the headline.
+- They are written by the editor.
++ Doubts and limits are often placed there.
+= the last paragraphs... are often where the doubt has been put.
+@end
+@write Write two honest headlines for the same event, one positive and one negative.
+Event: the library will close for six months for repairs. Positive: Library to get new roof and longer opening hours. Negative: Students lose library for six months before exams.
+@end
+
+# Numbers That Look Certain
+> Interpret a margin of error.
+> Explain what an inflation rate does and does not say.
+Numbers calm us. They look like facts that have already been checked. But every number in the news has a history, and it helps to ask how it was made.
+Take a poll. One thousand people are asked how they will vote, and candidate A leads candidate B by 48 to 45. The report says that the margin of error is three points. Many readers think: the lead is three, so A is just ahead. That is wrong twice.
+First, the margin belongs to each share, not to the lead. A's true share might be anywhere from about 45 to 51, and B's from 42 to 48. The margin for the difference between them is roughly twice as large. [2] This race is too close to call. Second, the margin covers only the luck of who happened to be asked. It does not cover people who refused to answer, or changed their minds, or did not tell the truth.
+Now take inflation. "Inflation falls to two per cent" sounds as if prices were falling. They are not. They are still rising, only more slowly. If a loaf cost 100 last year and 110 this year, inflation was ten per cent. If it costs 112 next year, inflation is below two per cent, and the bread has never been more expensive.
+The rate is also an average over a large basket of goods. A family that spends most of its money on rent and food may feel something quite different from the figure on the screen. When people say, "That number can't be right," they may be wrong about the statistics and right about their lives.
+@key
+Before you react to a number, ask: compared with what, measured how, and an average of whom?
+@end
+@words
+poll | n. | a survey of what people think | 民調 | an opinion poll
+margin of error | n. | the amount by which a survey result may differ from the truth | 誤差範圍 | a margin of error of three points
+lead | n. | the distance between first and second place | 領先幅度 | a three-point lead
+inflation | n. | a general rise in prices | 通貨膨脹 | high inflation; inflation falls
+loaf | n. | a whole piece of bread | 一條（麵包） | a loaf of bread
+figure | n. | here, an official number | 數字 | the latest figures
+@end
+@quiz
+? A leads B by 48 to 45 with a margin of three points. What is the best conclusion?
+- A will win.
+- B will win.
++ The race is too close to call.
+- The poll is useless.
+= 兩人差距的誤差大約是單一數字的兩倍，3 分的領先不夠 [2]。
+? Which problem is NOT covered by the margin of error?
++ Some people refused to answer.
+- By chance, the sample was not perfect.
+- A different thousand people might answer differently.
+- The share could be a little higher or lower.
+= 誤差範圍只算抽樣的運氣，不包含拒答或說謊。
+? "Inflation falls to two per cent" means that prices are
+- falling.
+- staying the same.
+- falling by two per cent.
++ still rising, but more slowly.
+= 通膨率下降，是漲得比較慢，不是變便宜。
+? Why may a family's experience differ from the inflation rate?
+- Families cannot count.
++ The rate is an average, and the family buys a different mix of things.
+- The rate is always false.
+- Families do not buy bread.
+= 平均的菜籃子不一定像你家的菜籃子。
+@end
+@write Explain to a friend why "inflation is falling" does not mean "things are getting cheaper".
+Inflation tells us how fast prices rise. If it falls from ten to two per cent, prices still go up, but slowly. Things would only get cheaper if inflation were below zero.
+@end
+
+# Why Lies Travel Well
+> Summarise a study about false news.
+> Practise lateral reading.
+Three researchers at MIT studied about 126,000 stories that had spread on Twitter between 2006 and 2017 and that fact-checkers had judged to be true or false. The false ones spread farther, faster, deeper and more broadly than the true ones. [3]
+The obvious suspects were robots. But when the authors separated out the automatic accounts, robots turned out to have spread true and false stories at about the same rate. The difference was made by people. False stories were more novel, and people like to be the first to share something new. We do not usually pass on lies because we are wicked. We pass them on because they are interesting.
+What can one reader do? A group at Stanford watched historians, students and professional fact-checkers as they judged unfamiliar websites. The historians, who are trained to read closely, often stayed on the page. They studied its design, its tone and its "About us" section, and some of them were deceived.
+The fact-checkers did something that looked almost lazy. After a few seconds, they left. They opened new tabs and asked what other people said about the site. They reached better conclusions in less time. The authors call this lateral reading. [4]
+@key
+Do not ask a stranger whether he is honest. Ask his neighbours.
+@end
+@case The institute with a beautiful logo
+A friend sends you a report from the "Global Centre for Family Nutrition". It has a calm blue logo, forty footnotes and a doctor in a white coat. It says that breakfast cereal makes children more intelligent.
+You could read all forty footnotes. Or you could open a new tab and search for the name of the centre together with the word "funding". In this invented case, the second result is a newspaper article. The centre has one employee, and the money comes from a company that makes breakfast cereal.
+@end
+The report may still be right. Money is a reason to look more carefully, not proof of a lie. But now you know what kind of careful reading it needs.
+@words
+spread | v. | to reach more and more people or places | 散播 | spread false news
+suspect | n. | someone or something that may be guilty | 嫌疑人 | the obvious suspect
+novel | adj. | new and unusual | 新奇的 | a novel idea
+deceive | v. | to make someone believe something false | 欺騙 | be deceived by
+lateral | adj. | sideways | 橫向的 | lateral reading
+funding | n. | money given for a special purpose | 資金來源 | who provides the funding
+@end
+@quiz
+? What did the MIT study find about robots?
+- They spread only lies.
++ They spread true and false stories at about the same rate.
+- They were more careful than people.
+- They did not exist before 2017.
+= 機器人兩種都一樣轉，造成差別的是人 [3]。
+? Why, according to the text, do people share false stories?
+- They are paid.
+- They are wicked.
++ The stories feel new and interesting.
+- They cannot read.
+= 假新聞比較「新奇」，人喜歡搶先分享。
+? What do fact-checkers do that historians often did not?
+- Read every footnote
+- Study the logo
+- Telephone the author
++ Leave the page and see what others say about it
+= lateral reading：開新分頁，看別人怎麼說這個網站 [4]。
+? What is the right conclusion about the cereal report?
++ It needs extra care, because the source has an interest in the result.
+- It must be false.
+- It must be true, because it has footnotes.
+- Breakfast is dangerous.
+= Money is a reason to look more carefully, not proof of a lie.
+@end
+@write You receive a surprising health story. Describe the first three things you would do.
+First, I would not share it. Second, I would search for the name of the organisation and see who pays for it. Third, I would check whether two serious sources report the same thing.
+@end
+
+# A Diet, Not a Fast
+> Develop a sensible routine for following the news.
+> Argue for a position with a concession.
+Some people read the news every ten minutes and feel that the world is ending. Others have stopped reading altogether and feel much better. Both have a point, and both pay a price.
+Constant updates bring anxiety without understanding. In the first hour after a disaster, most of what is said is wrong. Numbers change, witnesses contradict one another, and old photographs appear with new captions. A person who waits until the next morning loses nothing and saves an evening of errors.
+Yet turning away completely is a privilege. Those who can afford not to know are usually those who will not be hurt. A tenant needs to know about the new rent law. A parent needs to know about the water in the schools of Port Ellery. A democracy whose calmest citizens have stopped paying attention is left to the angriest ones.
+Between the two there is a diet. Choose a time, once or twice a day, and keep the notifications off. Choose two or three sources that correct their mistakes in public, and at least one with which you often disagree. Read one long article for every ten short ones. Pay for something, if you can, because reporting that costs nothing is paid for by somebody.
+@key
+The aim is not to know everything first. It is to understand a few things well enough to act on them.
+@end
+And then act, at whatever size suits you. Write the letter about the water. Go to the meeting with eight people in it. News that leads to nothing but worry is only weather. News that leads to a question, asked aloud in a room, is something else.
+@words
+anxiety | n. | a feeling of worry that does not go away | 焦慮 | cause anxiety
+witness | n. | a person who saw an event | 目擊者 | witnesses contradict one another
+contradict | v. | to say the opposite | 互相矛盾、反駁 | contradict a statement
+privilege | n. | an advantage that only some people have | 特權 | It is a privilege to
+tenant | n. | a person who pays rent for a home | 房客 | the rights of tenants
+notification | n. | a message that an app sends to your screen | 通知 | turn off notifications
+@end
+@quiz
+? What does the writer say about the first hour after a disaster?
+- It is the best time to read.
+- Photographs are always real.
++ Much of the information is wrong.
+- Nobody is reporting.
+= most of what is said is wrong，數字會改、舊照片會冒出來。
+? Why is ignoring the news called a privilege?
++ People who can ignore it are usually safe from its effects.
+- It is forbidden for most people.
+- It is expensive.
+- It makes you famous.
+= 能不關心的人，往往是不會受影響的人。
+? Which habit does the writer NOT recommend?
+- Reading a source you often disagree with
+- Turning notifications off
+- Reading some long articles
++ Checking every ten minutes
+= 每十分鐘看一次只會帶來焦慮。
+? "News that leads to nothing but worry is only weather" suggests that
+- weather reports are useless.
++ worry without action changes nothing.
+- the news is mostly about storms.
+- we should stop reading.
+= 像天氣一樣，只能擔心、不能改變；有行動才有意義。
+@end
+@write Describe your own news diet. What will you change this week, and why?
+I look at the news too often at night, and it makes me anxious. This week I will read it once, after breakfast, and turn off the notifications. I may miss something for a few hours, but I will probably understand more.
+@end
+@refs
+[1] Soroka, S., Fournier, P., & Nir, L. (2019). Cross-national evidence of a negativity bias in psychophysiological reactions to news. Proceedings of the National Academy of Sciences, 116(38), 18888-18892. | https://pubmed.ncbi.nlm.nih.gov/31481621/
+[2] Pew Research Center. (2016). Understanding the margin of error in election polls. | https://www.pewresearch.org/short-reads/2016/09/08/understanding-the-margin-of-error-in-election-polls/
+[3] Vosoughi, S., Roy, D., & Aral, S. (2018). The spread of true and false news online. Science, 359(6380), 1146-1151. | https://pubmed.ncbi.nlm.nih.gov/29590045/
+[4] Wineburg, S., & McGrew, S. (2019). Lateral reading and the nature of expertise: Reading less and learning more when evaluating digital information. Teachers College Record, 121(11), 1-40. | https://cor.inquirygroup.org/research/lateral-reading-and-the-nature-of-expertise
+@end

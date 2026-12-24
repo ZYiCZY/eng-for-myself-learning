@@ -1,0 +1,266 @@
+title: Who Took the Cake?
+subtitle: A Very Easy Mystery
+level: A1
+subject: 推理故事
+colour: #7a2f4f
+intro: 最簡單的推理故事。奶奶的生日蛋糕不見了，家裡有五個人和一隻狗。用很短的英文句子找線索，你也來猜猜看。
+
+# The Birthday Cake || 生日蛋糕
+> Meet the people in the story. || 認識故事裡的人。
+> Find the problem. || 找出發生了什麼事。
+It is Grandma's birthday. She is eighty today. || 今天是奶奶的生日。她今天八十歲。
+The family is in her house. It is raining. || 全家人都在她家。外面在下雨。
+There is Uncle Ben. He is always hungry. || 這是 Ben 叔叔。他總是肚子餓。
+There is Aunt Sue. She has a new white dress. || 這是 Sue 阿姨。她穿著一件新的白洋裝。
+There is Tom. He is six. There is Nina. She is twelve. || 這是 Tom。他六歲。這是 Nina。她十二歲。
+And there is Biscuit. Biscuit is a small brown dog. || 還有 Biscuit。Biscuit 是一隻小棕狗。
+The cake is on the kitchen table. It is a big chocolate cake. || 蛋糕在廚房的桌上。是一個大巧克力蛋糕。
+At four o'clock, Nina goes into the kitchen. || 四點的時候，Nina 走進廚房。
+She stops. She looks at the table. || 她停下來。她看著桌子。
+The plate is there. The cake is not. || 盤子在。蛋糕不在。
+"Grandma!" says Nina. "Somebody took the cake!" || 「奶奶！」Nina 說。「有人拿走蛋糕了！」
+@words
+birthday | n. | the day you were born | 生日 | Happy birthday!
+family | n. | your mother, father, sisters and brothers | 家人 | a big family
+dress | n. | clothes for a woman or girl | 洋裝 | a white dress
+plate | n. | you put food on it | 盤子 | an empty plate
+took | v. | past of take | 拿走了 | Who took it?
+somebody | pron. | a person, but we do not know who | 某個人 | Somebody is here.
+@end
+@quiz
+? How old is Grandma today? || 奶奶今天幾歲？
+- Eighteen
++ Eighty
+- Eight
+= She is eighty today. eighty 是 80，eighteen 是 18。
+? What is white? || 什麼是白色的？
++ Aunt Sue's dress
+- The dog
+- The cake
+= She has a new white dress. 記住這件白洋裝。
+? What is on the table at four o'clock? || 四點時桌上有什麼？
+- A cake
+- A dog
++ A plate
+= The plate is there. The cake is not.
+@end
+@write Who do you think took the cake? || 你覺得是誰拿了蛋糕？
+I think Uncle Ben took the cake. He is always hungry.
+@end
+
+# Look, Don't Touch || 看就好，不要碰
+> Look for clues. || 找線索。
+> Say what you can see. || 說出看到的東西。
+Nina likes detective stories. She has a small notebook. || Nina 喜歡偵探故事。她有一本小筆記本。
+"Nobody move!" she says. "Do not touch the table." || 「誰都不要動！」她說。「不要碰桌子。」
+She looks at the floor. The floor is clean. || 她看地板。地板很乾淨。
+There is no chocolate on the floor. Not one piece. || 地板上沒有巧克力。一點都沒有。
+She looks at the window. The window is closed. || 她看窗戶。窗戶關著。
+She looks at the back door. The door is a little open. || 她看後門。門開了一點點。
+There is water near the door. || 門邊有水。
+And on the wall, there is a coat. The coat is wet. || 牆上有一件外套。外套是濕的。
+"Whose coat is this?" asks Nina. || 「這是誰的外套？」Nina 問。
+Nobody answers. || 沒有人回答。
+Nina writes in her book: "1. Clean floor. 2. Open door. 3. Wet coat." || Nina 在本子上寫：「1. 乾淨的地板。2. 開著的門。3. 濕外套。」
+@words
+clue | n. | a small thing that helps you find an answer | 線索 | look for clues
+notebook | n. | a small book you write in | 筆記本 | write in a notebook
+nobody | pron. | no person | 沒有人 | Nobody answers.
+floor | n. | you walk on it in a room | 地板 | a clean floor
+wet | adj. | with water on it | 濕的 | a wet coat
+whose | det. | a word to ask "who has it?" | 誰的 | Whose coat is this?
+@end
+@quiz
+? What is on the floor under the table? || 桌子下的地板上有什麼？
++ Nothing. It is clean.
+- Chocolate
+- A plate
+= There is no chocolate on the floor. 這是第一個線索。
+? Which is open? || 哪一個是開著的？
+- The window
++ The back door
+- The notebook of Uncle Ben
+= The door is a little open. 窗戶是關著的。
+? Why is the wet coat a clue? || 濕外套為什麼是線索？
+- Coats are always wet.
+- It is a nice coat.
++ Somebody was outside in the rain.
+= 外面在下雨，外套是濕的，表示有人出去過。
+@end
+@write Look at your room. Write three things you can see. || 看看你的房間，寫出三樣看到的東西。
+I can see a bed. I can see a blue bag. There is a cup on the table.
+@end
+
+# Four Questions || 四個問題
+> Ask "Where were you?" || 會問「你那時在哪裡？」
+> Use was and were. || 會用 was 和 were。
+"Where were you at half past three?" asks Nina. || 「三點半的時候你在哪裡？」Nina 問。
+"I was in the living room," says Uncle Ben. "I was asleep." || 「我在客廳，」Ben 叔叔說。「我睡著了。」
+"That is true," says Grandma. "He was very noisy!" || 「是真的，」奶奶說。「他打呼很大聲！」
+"I was with Grandma," says Aunt Sue. "We were on the sofa." || 「我跟奶奶在一起，」Sue 阿姨說。「我們坐在沙發上。」
+Nina looks at the white dress. There is no chocolate on it. || Nina 看看那件白洋裝。上面沒有巧克力。
+"And you, Tom?" || 「你呢，Tom？」
+Tom looks at his shoes. "I was in my room." || Tom 看著他的鞋子。「我在我的房間。」
+Nina looks at his shoes, too. They are wet. || Nina 也看著他的鞋子。鞋子是濕的。
+"Was Biscuit with you?" || 「Biscuit 跟你在一起嗎？」
+"Yes. No. I don't know," says Tom. His face is red. || 「對。不對。我不知道，」Tom 說。他的臉紅了。
+Nina writes: "4. Wet shoes. 5. Red face." || Nina 寫：「4. 濕鞋子。5. 紅臉。」
+@words
+half past three | phr. | 3:30 | 三點半 | at half past three
+living room | n. | the room with a sofa and a TV | 客廳 | in the living room
+true | adj. | right, not a lie | 真的 | That is true.
+shoes | n. | you wear them on your feet | 鞋子 | wet shoes
+face | n. | your eyes, nose and mouth are on it | 臉 | a red face
+were | v. | past of are | 是、在（過去式） | Where were you?
+@end
+@quiz
+? Where was Uncle Ben? || Ben 叔叔那時在哪裡？
+- In the kitchen
++ In the living room
+- In the garden
+= I was in the living room. 奶奶也說是真的。
+? Who was with Aunt Sue? || 誰跟 Sue 阿姨在一起？
+- Tom
+- Nobody
++ Grandma
+= I was with Grandma. 兩個人都在沙發上。
+? What does Nina see about Tom? || Nina 發現 Tom 怎麼了？
++ His shoes are wet.
+- His dress is white.
+- He is asleep.
+= They are wet. 他說在房間，鞋子卻是濕的。
+@end
+@write Where were you at three o'clock yesterday? || 昨天三點你在哪裡？
+I was at home. I was with my sister.
+@end
+
+# In the Rain || 在雨裡
+> Follow the clues. || 跟著線索走。
+> Say where people go. || 說出人往哪裡走。
+Nina puts on her coat. She opens the back door. || Nina 穿上外套。她打開後門。
+The garden is wet and green. || 花園又濕又綠。
+On the path, there are small footprints. || 小路上有小小的腳印。
+They are not dog feet. They are a child's shoes. || 不是狗的腳。是小孩的鞋子。
+The footprints go to the old garden house. || 腳印走到舊的花園小屋。
+Nina walks slowly. She hears a sound. || Nina 慢慢走。她聽到聲音。
+"Woof!" It is Biscuit. The dog is in front of the door. || 「汪！」是 Biscuit。狗在門前面。
+"Good dog," says Nina. "What is in there?" || 「乖狗狗，」Nina 說。「裡面是什麼？」
+She opens the door. It is dark. || 她打開門。裡面很暗。
+Then she sees a small light. One light, two lights, ten lights! || 然後她看到小小的光。一個、兩個、十個光！
+Nina puts her hand over her mouth. || Nina 用手摀住嘴巴。
+"Oh, Tom," she says. || 「喔，Tom，」她說。
+@words
+garden | n. | a place with flowers near a house | 花園 | in the garden
+path | n. | a small way to walk on | 小路 | walk on the path
+footprint | n. | the mark of a foot on the ground | 腳印 | small footprints
+in front of | prep. | not behind | 在……前面 | in front of the door
+dark | adj. | with no light | 暗的 | a dark room
+light | n. | you need it to see | 光、燈 | a small light
+@end
+@quiz
+? Whose footprints are they? || 是誰的腳印？
+- The dog's
++ A child's
+- Uncle Ben's
+= They are a child's shoes. 是小孩的鞋印。
+? Where do they go? || 腳印走去哪裡？
++ To the garden house
+- To the street
+- To the kitchen
+= The footprints go to the old garden house.
+? What does Nina see in the dark? || Nina 在黑暗中看到什麼？
+- A cat
+- Nothing
++ Small lights
+= Then she sees a small light... ten lights! 猜猜看是什麼？
+@end
+@write What do you think is in the garden house? || 你覺得花園小屋裡有什麼？
+I think the cake is in the garden house. I think Tom is making a surprise.
+@end
+
+# The Answer || 答案
+> Understand why somebody did something. || 看懂一個人為什麼這樣做。
+> Use because. || 會用 because。
+In the garden house, there is a table with a red cloth. || 花園小屋裡有一張桌子，鋪著紅布。
+On the table is the cake. Tom's paper stars are on the wall. || 桌上是蛋糕。牆上有 Tom 的紙星星。
+There are ten small lights around the cake. || 蛋糕旁邊有十盞小燈。
+Tom comes in. He is crying. || Tom 走進來。他在哭。
+"I am sorry," he says. "It is a surprise for Grandma." || 「對不起，」他說。「這是要給奶奶的驚喜。」
+"Why here?" asks Nina. || 「為什麼在這裡？」Nina 問。
+"Because this was Grandpa's room. She loves this room." || 「因為這裡以前是爺爺的房間。她很愛這個房間。」
+"Why did you say you were in your room?" || 「你為什麼說你在自己的房間？」
+"Because a surprise is a secret!" || 「因為驚喜是祕密啊！」
+Nina laughs. She closes her notebook. || Nina 笑了。她合上筆記本。
+"Come on," she says. "Get the family. Bring umbrellas." || 「走吧，」她說。「去叫大家。帶雨傘。」
+@words
+cloth | n. | clothes are made of it | 布 | a red cloth
+cry | v. | water comes from your eyes | 哭 | He is crying.
+sorry | adj. | you feel bad about something | 抱歉的 | I am sorry.
+because | conj. | a word that gives the "why" | 因為 | because I love you
+secret | n. | something you do not tell | 祕密 | keep a secret
+umbrella | n. | it keeps you dry in the rain | 雨傘 | bring an umbrella
+@end
+@quiz
+? Who took the cake? || 是誰拿走蛋糕？
+- Uncle Ben
+- Biscuit
++ Tom
+= 腳印、濕鞋子和紅臉都指向 Tom。
+? Why did he take it? || 他為什麼拿走？
++ To make a surprise for Grandma
+- To eat it
+- To give it to the dog
+= It is a surprise for Grandma.
+? Why is this room special? || 這個房間為什麼特別？
+- It is new.
++ It was Grandpa's room.
+- It is very big.
+= Because this was Grandpa's room.
+@end
+@write Why do you like your home? Use "because". || 你為什麼喜歡你的家？用 because。
+I like my home because it is quiet.
+@end
+
+# Happy Birthday, Grandma || 奶奶，生日快樂
+> Finish your first mystery. || 讀完第一個推理故事。
+> Tell the story again in easy words. || 用簡單的話再說一次故事。
+Five people and one dog walk in the rain. || 五個人和一隻狗走在雨中。
+"Where are we going?" asks Grandma. || 「我們要去哪裡？」奶奶問。
+"It is a secret," says Tom. || 「這是祕密，」Tom 說。
+Nina opens the door. The small lights are like stars. || Nina 打開門。小小的燈像星星一樣。
+Grandma does not say a word. She sits in Grandpa's chair. || 奶奶一句話都沒說。她坐在爺爺的椅子上。
+Then she says, "This is the best birthday." || 然後她說：「這是最棒的生日。」
+They sing. Uncle Ben sings very badly. || 他們唱歌。Ben 叔叔唱得很難聽。
+They eat the cake. Aunt Sue gets chocolate on her white dress! || 他們吃蛋糕。Sue 阿姨的白洋裝沾到巧克力了！
+"Now we have a clue," says Nina. Everybody laughs. || 「現在有線索了，」Nina 說。大家都笑了。
+"Nina," says Grandma, "you are a good detective." || 「Nina，」奶奶說，「你是個好偵探。」
+"But one thing," says Uncle Ben. "Where is the other half of the cake?" || 「可是有一件事，」Ben 叔叔說。「另外半個蛋糕呢？」
+They all look at the dog. Biscuit's face is brown. But Biscuit is always brown... || 大家看著狗。Biscuit 的臉是棕色的。但是 Biscuit 本來就是棕色的……
+@words
+star | n. | a small light in the night sky | 星星 | like stars
+best | adj. | better than all others | 最好的 | the best birthday
+sing | v. | to make music with your mouth | 唱歌 | sing a song
+badly | adv. | not well | 糟糕地 | sing badly
+detective | n. | a person who finds answers to crimes | 偵探 | a good detective
+half | n. | one of two same parts | 一半 | half of the cake
+@end
+@quiz
+? How many people walk in the rain? || 有幾個人走在雨中？
+- Four
++ Five
+- Six
+= Five people and one dog. 奶奶、Ben、Sue、Tom、Nina。
+? What happens to the white dress? || 白洋裝怎麼了？
+- It is lost.
+- It is wet.
++ It gets chocolate on it.
+= Aunt Sue gets chocolate on her white dress!
+? Who is the last mystery about? || 最後的謎題是關於誰？
++ The dog
+- The uncle
+- The cat
+= They all look at the dog. 答案留給你猜。
+@end
+@write Tell the story in three sentences. || 用三句話說這個故事。
+The cake is gone. Nina looks for clues. Tom took it because he wanted to make a surprise.
+@end

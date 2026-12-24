@@ -1,0 +1,203 @@
+title: What Feelings Tell Us
+subtitle: Easy Psychology for Every Day
+level: A2
+subject: 心理學
+colour: #6a4c93
+intro: 生氣、緊張、難過、嫉妒，每一種感覺都在告訴我們一件事。用簡單的英文說出心情，也學會怎麼安慰別人。這是英文讀本，不能代替專業的心理協助。
+
+# Name It || 說出它的名字
+> Use more exact words for feelings. || 用更準確的字說感覺。
+> Understand why names help. || 理解為什麼說出來有幫助。
+"How are you?" "Fine." We say this every day, but it does not tell us much. || 「你好嗎？」「還好。」我們每天都這樣說，但是它沒告訴我們什麼。
+Nora comes home from work and closes the door hard. "What is wrong?" asks her husband, Sam. "I feel bad," she says. || Nora 下班回家，用力關上門。「怎麼了？」她先生 Sam 問。「我覺得很糟，」她說。
+Bad is a very big box. What is in the box? Is she angry? Is she tired? Is she worried, or sad, or lonely? || 「糟」是一個很大的箱子。箱子裡是什麼？她生氣嗎？累嗎？擔心、難過，還是孤單？
+Nora sits down and thinks. "I worked on a plan for three weeks. Today my boss gave it to another person. I feel... disappointed." || Nora 坐下來想。「我為一個計畫忙了三個禮拜。今天老闆把它交給別人。我覺得……失望。」
+When she finds the right word, something changes. The feeling does not go away, but it becomes smaller. Now it has a name and a reason. || 找到對的字之後，有什麼改變了。感覺沒有消失，但是變小了。現在它有名字，也有原因。
+Scientists have tested this. In one study, people looked at angry or sad faces. When they chose a word for the feeling, a part of the brain that reacts to danger became less active. [1] || 科學家測試過這件事。在一項研究裡，人們看著生氣或難過的臉。當他們選一個字來說那個感覺時，大腦裡對危險起反應的部位比較不活躍。[1]
+So the next time you feel bad, open the box and look for the right word. || 所以下次你覺得很糟的時候，打開箱子，找找看對的字。
+@words
+feeling | n. | what you have in your heart, like joy or fear | 感覺、心情 | a strong feeling
+disappointed | adj. | sad because something was not as good as you hoped | 失望的 | I feel disappointed.
+lonely | adj. | sad because you are alone | 孤單的 | feel lonely
+reason | n. | why something happens | 原因 | a good reason
+brain | n. | the part of your body in your head that thinks | 大腦 | a part of the brain
+react | v. | to do something because something else happens | 反應 | react to danger
+@end
+@quiz
+? Why does Nora feel bad? || Nora 為什麼覺得很糟？
+- She is ill.
+- She lost her job.
++ Her boss gave her plan to another person.
+= Today my boss gave it to another person.
+? What happens when she finds the right word? || 找到對的字之後怎麼了？
+- The feeling goes away.
++ The feeling becomes smaller.
+- She gets angry.
+= The feeling does not go away, but it becomes smaller.
+? "Bad is a very big box" means: || 「糟是一個很大的箱子」意思是：
++ The word "bad" can mean many feelings.
+- Nora has a big box.
+- Bad feelings are big.
+= 「糟」裡面可以是生氣、累、難過、失望……
+@end
+@write How do you feel now? Do not use "good", "bad" or "fine". || 你現在感覺怎麼樣？不要用 good、bad、fine。
+I feel calm because I finished my work. I am also a little hungry.
+@end
+
+# Anger Is a Red Light || 生氣是紅燈
+> Understand what anger is for. || 理解生氣的作用。
+> Use I-sentences. || 會用「我」開頭的句子。
+Many people think anger is a bad feeling. But anger is like a red light in a car. It says: look, something is wrong here. || 很多人覺得生氣是不好的感覺。但是生氣就像車上的紅燈。它說：看，這裡有問題。
+We often feel angry when something is not fair, or when somebody goes over a line that is important to us. The red light is useful. Driving through it is not. || 當事情不公平，或有人越過對我們很重要的界線時，我們常會生氣。紅燈是有用的。闖過去就不好了。
+Sam forgets to wash the dishes again. Nora's face is hot. She wants to say, "You never help! You are so lazy!" || Sam 又忘記洗碗。Nora 的臉熱熱的。她想說：「你從來不幫忙！你好懶！」
+But what happens after a sentence like that? Sam will say, "That is not true!" Then they will talk about the word "never", and nobody will wash the dishes. || 但是說了這種話之後會怎樣？Sam 會說：「才不是這樣！」然後他們會吵「從來」這兩個字，沒有人去洗碗。
+Nora breathes slowly. She drinks a glass of water. Then she uses a sentence with "I": || Nora 慢慢呼吸。她喝了一杯水。然後她用「我」開頭說：
+"I feel angry when the dishes are still here in the evening, because I am tired, too. Can you do them before dinner?" || 「晚上看到碗還在這裡，我會生氣，因為我也很累。你可以在晚餐前洗嗎？」
+This sentence has a feeling, a reason and a question. Sam can answer it. "You are right," he says. "I will do them now." || 這句話有感覺、有原因，也有一個請求。Sam 可以回答它。「你說得對，」他說。「我現在就洗。」
+@words
+anger | n. | the feeling when you are angry | 怒氣 | feel anger
+fair | adj. | the same and right for everybody | 公平的 | It is not fair.
+useful | adj. | it helps you | 有用的 | a useful tool
+lazy | adj. | not wanting to work | 懶惰的 | a lazy day
+breathe | v. | to take air in and out | 呼吸 | breathe slowly
+dishes | n. | plates, cups and pots after a meal | 碗盤 | wash the dishes
+@end
+@quiz
+? What is anger like? || 生氣像什麼？
++ A red light that shows a problem
+- A fast car
+- A glass of water
+= Anger is like a red light in a car.
+? Why is "You never help!" not a good sentence? || 「你從來不幫忙！」為什麼不好？
+- It is too long.
++ They will fight about the word "never".
+- It is too polite.
+= They will talk about the word "never". 焦點跑掉了，碗還是沒洗。
+? What are the three parts of Nora's sentence? || Nora 的句子有哪三部分？
+- A name, a time and a place
+- A joke, a story and an answer
++ A feeling, a reason and a question
+= A feeling, a reason and a question.
+@end
+@write Write one sentence: "I feel ... when ..., because ... Can you ...?" || 照這個句型寫一句。
+I feel worried when you come home late, because I do not know where you are. Can you send me a message?
+@end
+
+# The Butterflies in Your Stomach || 肚子裡的蝴蝶
+> Talk about being nervous. || 說說緊張的感覺。
+> Try two ways to feel calmer. || 試兩種讓自己平靜的方法。
+Tomorrow Nora must speak in front of forty people. Her hands are cold, and her heart is fast. In English we say, "I have butterflies in my stomach." || 明天 Nora 要在四十個人面前說話。她的手冷冷的，心跳很快。英文裡我們說：「我肚子裡有蝴蝶。」意思是很緊張。
+Why does the body do this? It thinks there is danger, so it makes you ready to run. A long time ago, this saved us from wild animals. But you cannot run away from a meeting. || 身體為什麼這樣？它以為有危險，所以讓你準備好逃跑。很久以前，這讓我們躲過野獸。但是你沒辦法逃離一場會議。
+Being nervous is not a sign that you are weak. It is a sign that this is important to you. || 緊張不代表你軟弱。它代表這件事對你很重要。
+Two things can help. The first is slow breathing. Breathe in while you count to four, and breathe out while you count to six. Do it five times. || 有兩件事可以幫忙。第一是慢慢呼吸。吸氣數到四，吐氣數到六。做五次。
+The second is practice. Nora says her first two sentences again and again: in the shower, on the bus, to the cat. The beginning is the hardest part. || 第二是練習。Nora 把開頭兩句說了又說：洗澡時說、公車上說、對貓說。開頭是最難的部分。
+The next day, the butterflies are still there. But after two minutes, she sees a woman in the first row who is smiling. The butterflies are flying in the same direction now. || 隔天，蝴蝶還在。但是兩分鐘後，她看到第一排有一位女士在微笑。現在蝴蝶都往同一個方向飛了。
+@words
+nervous | adj. | a little afraid before something important | 緊張的 | feel nervous
+stomach | n. | the place in your body where food goes | 胃、肚子 | butterflies in my stomach
+weak | adj. | not strong | 虛弱的、軟弱的 | feel weak
+calm | adj. | quiet and not afraid | 平靜的 | stay calm
+practice | n. | doing something many times to get better | 練習 | a lot of practice
+row | n. | a line of chairs or people | 排 | in the first row
+@end
+@quiz
+? What does "butterflies in my stomach" mean? || 「肚子裡有蝴蝶」是什麼意思？
+- I am hungry.
+- I am ill.
++ I am nervous.
+= 英文用這句話說「很緊張」。
+? Why does the body get ready to run? || 身體為什麼準備逃跑？
++ It thinks there is danger.
+- It wants to do sport.
+- It is cold.
+= It thinks there is danger, so it makes you ready to run.
+? What does Nora practise? || Nora 練習什麼？
+- Her last sentence
++ Her first two sentences
+- Her smile
+= Nora says her first two sentences again and again.
+@end
+@write When do you feel nervous? What helps you? || 你什麼時候會緊張？什麼對你有幫助？
+I feel nervous before an exam. I listen to one quiet song, and then I feel calmer.
+@end
+
+# When a Friend Is Sad || 朋友難過的時候
+> Comfort another person in English. || 用英文安慰別人。
+> Know what not to say. || 知道什麼話不要說。
+Nora's friend Tess has lost her dog. He was with her for fourteen years. Tess is sitting on a bench and crying. || Nora 的朋友 Tess 失去了她的狗。牠陪了她十四年。Tess 坐在長椅上哭。
+Nora wants to help. Her first ideas are: "Don't cry." "It was only a dog." "You can get a new one." She means well, but all these sentences say the same thing: please stop feeling this. || Nora 想幫忙。她最先想到的是：「別哭了。」「只是一隻狗。」「你可以再養一隻。」她是好意，但是這些話都在說同一件事：請不要再有這種感覺。
+So she sits down and says, "I am so sorry. He was a lovely dog." Then she is quiet. || 所以她坐下來說：「我很難過。牠是很可愛的狗。」然後她安靜下來。
+Being quiet with a sad person is not easy. We want to fill the silence. But often the best help is just to stay. || 安靜地陪著難過的人不容易。我們會想填滿沉默。但是常常最好的幫忙就是待在那裡。
+After some time, Tess starts to talk. She tells Nora about the day he ate a whole birthday cake. They both laugh, and Tess cries again, and that is all right. || 過了一會兒，Tess 開始說話。她告訴 Nora，有一天牠吃掉了整個生日蛋糕。兩個人都笑了，Tess 又哭了，這樣也沒關係。
+"Do you want to talk, or shall we walk a little?" asks Nora. It is a good question, because Tess can choose. || 「你想聊聊，還是我們去走一走？」Nora 問。這是個好問題，因為 Tess 可以選擇。
+If a friend is very sad for a long time and cannot sleep, eat or work, a walk is not enough. Then the kindest thing is to help them find a doctor. || 如果朋友難過很久，睡不著、吃不下、沒辦法工作，散步是不夠的。這時候最體貼的，是幫他們找醫生。
+@words
+comfort | v. | to help a sad person feel better | 安慰 | comfort a friend
+mean well | phr. | to want to help, but maybe do it badly | 出於好意 | He means well.
+silence | n. | when there is no sound | 沉默 | a long silence
+lovely | adj. | very nice | 可愛的、美好的 | a lovely dog
+whole | adj. | all of something | 整個的 | a whole cake
+kind | adj. | good to other people | 體貼的 | a kind friend
+@end
+@quiz
+? What is the problem with "Don't cry"? || 「別哭了」有什麼問題？
+- It is bad English.
++ It tells the person to stop feeling.
+- It is too quiet.
+= All these sentences say: please stop feeling this.
+? What does Nora say first? || Nora 先說了什麼？
+- "You can get a new one."
+- "It was only a dog."
++ "I am so sorry."
+= I am so sorry. He was a lovely dog.
+? When is a walk not enough? || 什麼時候散步不夠？
++ When a person is very sad for a long time and cannot sleep or eat
+- When it is raining
+- When the dog is old
+= Then the kindest thing is to help them find a doctor.
+@end
+@write Your friend did not pass an exam. Write two kind sentences. || 朋友考試沒過，寫兩句體貼的話。
+I am so sorry. I know you worked hard for it. Do you want to talk about it?
+@end
+
+# Three Small Good Things || 三件小小的好事
+> Talk about good moments. || 說說美好的時刻。
+> Start a simple habit. || 開始一個簡單的習慣。
+Our mind has a strange habit. Ten people say something nice to us, and one person says something bad. At night, which one do we remember? || 我們的心有個奇怪的習慣。十個人對我們說好話，一個人說壞話。晚上我們會記得哪一個？
+This habit is old. A person who missed a beautiful flower was fine. A person who missed a lion was not. So we look for the lion all day long. || 這個習慣很古老。沒看到美麗的花的人，沒事。沒看到獅子的人，就有事了。所以我們一整天都在找獅子。
+We cannot stop this habit, but we can give the flowers a little more time. || 我們沒辦法停止這個習慣，但是可以多給花一點時間。
+Nora keeps a small notebook next to her bed. Every night she writes three small good things and why they happened. They must be small. || Nora 在床邊放一本小筆記本。每天晚上她寫三件小小的好事，還有為什麼會發生。一定要很小。
+"One: the bus driver waited for me, because he saw me run. Two: the soup was good, because Sam used my mother's recipe. Three: Tess sent me a photo of the park. She is walking again." || 「一：公車司機等我，因為他看到我在跑。二：湯很好喝，因為 Sam 用了我媽媽的食譜。三：Tess 傳給我公園的照片。她又開始散步了。」
+Some nights it is easy. Some nights she sits there for ten minutes and writes, "Three: this day is over." That is all right, too. || 有些晚上很容易。有些晚上她坐了十分鐘，寫下：「三：這一天結束了。」這樣也可以。
+She does not feel happy every day. Nobody does. But now, on the way home, she sometimes thinks, "Oh, that is one for the notebook." || 她不是每天都快樂。沒有人是。但是現在，回家路上她有時候會想：「喔，這個可以寫進筆記本。」
+@words
+habit | n. | something you do again and again | 習慣 | a good habit
+mind | n. | the part of you that thinks and remembers | 心智、頭腦 | in my mind
+miss | v. | here, to not see something | 錯過、沒看到 | miss the bus
+recipe | n. | a list that tells you how to cook something | 食譜 | my mother's recipe
+moment | n. | a very short time | 時刻 | a happy moment
+over | adj. | finished | 結束的 | The day is over.
+@end
+@quiz
+? Why do we remember the bad thing? || 我們為什麼記得壞事？
+- Bad things are more interesting.
++ Long ago, it was important to see danger.
+- We like lions.
+= 沒看到獅子的人會有危險，所以我們習慣注意壞事。
+? What does Nora write every night? || Nora 每晚寫什麼？
+- Three big plans
+- Three problems
++ Three small good things and why they happened
+= Three small good things and why they happened.
+? What does the writer say about being happy? || 作者怎麼看快樂？
++ Nobody is happy every day.
+- You must be happy every day.
+- Only notebooks make us happy.
+= She does not feel happy every day. Nobody does.
+@end
+@write Write three small good things from today. || 寫下今天三件小小的好事。
+My coffee was hot. A child waved at me on the train. I finished this book!
+@end
+@refs
+[1] Lieberman, M. D., Eisenberger, N. I., Crockett, M. J., Tom, S. M., Pfeifer, J. H., & Way, B. M. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. Psychological Science, 18(5), 421-428. | https://pubmed.ncbi.nlm.nih.gov/17576282/
+@end

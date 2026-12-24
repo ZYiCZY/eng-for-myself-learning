@@ -1,0 +1,232 @@
+title: Animals That Travel
+subtitle: Long Journeys by Air, Land and Sea
+level: A2
+subject: 自然
+colour: #2b6777
+intro: 有的鳥從北極飛到南極，有的蝴蝶要好幾代才走完一趟。用簡單的英文認識動物的長途旅行，下面有中文可以對照。
+
+# Why Do Animals Leave Home? || 動物為什麼離家？
+> Understand the word migration. || 認識 migration（遷徙）這個字。
+> Give two reasons why animals travel. || 說出動物旅行的兩個原因。
+Every autumn, something strange happens in the sky. Birds that lived near our homes all summer come together in big groups. One morning, they are gone. || 每年秋天，天空都會發生奇怪的事。整個夏天住在我們附近的鳥，會聚成一大群。某天早上，牠們就不見了。
+They did not die, and they are not lost. They are on a long journey. We call this journey migration. || 牠們沒有死，也沒有迷路。牠們正在長途旅行。我們把這種旅行叫做遷徙。
+Many animals migrate because of food. In winter, there are few insects in cold countries, so birds that eat insects must go somewhere warmer. || 很多動物是為了食物而遷徙。冬天時，寒冷的國家昆蟲很少，所以吃昆蟲的鳥必須去比較溫暖的地方。
+Others travel to have their babies in a safe place. Some whales leave cold water full of food and swim to warm water to give birth. || 有些動物旅行，是為了在安全的地方生寶寶。有些鯨魚會離開食物很多的冷水，游到溫暖的水域生產。
+A migration is not a holiday. It is dangerous, and it takes a lot of energy. But for these animals, staying at home is more dangerous. || 遷徙不是度假。它很危險，也很耗體力。但是對這些動物來說，留在家裡更危險。
+@words
+migration | n. | a long journey that animals make every year | 遷徙 | bird migration
+journey | n. | a trip from one place to another | 旅程 | a long journey
+insect | n. | a small animal with six legs | 昆蟲 | eat insects
+safe | adj. | not in danger | 安全的 | a safe place
+give birth | phr. | to have a baby | 生產 | give birth in warm water
+energy | n. | the power to move and work | 能量、體力 | take a lot of energy
+@end
+@quiz
+? What is migration? || 遷徙是什麼？
+- A holiday for animals
++ A long journey that animals make
+- A kind of bird
+= We call this journey migration. 而且書裡說 not a holiday。
+? Why do birds that eat insects leave cold countries? || 吃昆蟲的鳥為什麼離開寒冷的國家？
+- They want to see the sea.
+- They are lost.
++ There is little food in winter.
+= In winter, there are few insects. 冬天昆蟲很少。
+? Why do some whales swim to warm water? || 有些鯨魚為什麼游到溫暖的水域？
++ To have their babies
+- To find more food
+- To sleep
+= They swim to warm water to give birth. 食物多的是冷水。
+@end
+@write Why do people move to a new place? Give two reasons. || 人為什麼搬家？寫兩個原因。
+Some people move because they have a new job. Others move because they want to live near their family.
+@end
+
+# The Bird That Sees Two Summers || 看見兩個夏天的鳥
+> Follow a journey from north to south. || 跟著一趟從北到南的旅程。
+> Read big numbers. || 讀懂大數字。
+The Arctic tern is a small white bird with a black head and a red beak. It weighs about as much as an apple. || 北極燕鷗是一種小白鳥，黑色的頭，紅色的嘴。牠的重量大概跟一顆蘋果一樣。
+In the northern summer, it lives in cold places like Greenland. There it has its babies. When the summer ends, it does not stop in Spain or Africa. It flies all the way to the sea near Antarctica. || 北半球的夏天，牠住在格陵蘭這類寒冷的地方，在那裡生寶寶。夏天結束時，牠不會停在西班牙或非洲，而是一路飛到南極附近的海。
+In the south, it is now summer again. So the tern has two summers every year and sees more daylight than almost any other animal. || 南邊現在又是夏天。所以燕鷗每年有兩個夏天，看到的日光幾乎比任何動物都多。
+How far does it go? For many years, people could only guess. Then scientists put very small machines on the legs of eleven terns. Each machine weighed 1.4 grams. || 牠飛多遠？很多年來，人們只能猜。後來科學家在十一隻燕鷗的腳上裝了很小的機器。每台只有 1.4 公克。
+The answer surprised everybody. Some birds travelled more than 80,000 kilometres in one year. That is like going around the Earth two times. [1] || 答案讓大家都嚇一跳。有些鳥一年飛超過八萬公里。那就像繞地球兩圈。[1]
+@words
+beak | n. | the hard mouth of a bird | 鳥嘴 | a red beak
+weigh | v. | to be a number of grams or kilos | 重量為 | It weighs 100 grams.
+daylight | n. | the light of the day | 日光 | more daylight
+guess | v. | to give an answer when you are not sure | 猜 | I can only guess.
+scientist | n. | a person who studies the world | 科學家 | a team of scientists
+surprise | v. | to give someone news they did not think of | 使驚訝 | It surprised me.
+@end
+@quiz
+? Where does the Arctic tern have its babies? || 北極燕鷗在哪裡生寶寶？
++ In the cold north
+- In Spain
+- Near Antarctica
+= It lives in cold places like Greenland. There it has its babies.
+? Why does it see two summers? || 牠為什麼有兩個夏天？
+- It never sleeps.
++ It goes south when the north gets cold.
+- It lives in a hot country.
+= 北邊夏天結束時，南邊正好開始夏天。
+? How did scientists learn the real distance? || 科學家怎麼知道真正的距離？
+- They followed the birds by plane.
+- They asked sailors.
++ They put small machines on the birds.
+= Scientists put very small machines on the legs of eleven terns.
+@end
+@write Describe a bird you know. What colour is it? Where does it live? || 描述一種你認識的鳥。
+The sparrow is small and brown. It lives near our houses and eats seeds.
+@end
+
+# Butterflies with No Map || 沒有地圖的蝴蝶
+> Understand a journey that takes many lives. || 理解要好幾代才走完的旅程。
+> Use the word generation. || 會用 generation（世代）。
+The monarch is an orange and black butterfly from North America. It is so light that you cannot feel it on your hand. || 帝王斑蝶是北美洲的橘黑色蝴蝶。牠輕到停在你手上你都感覺不到。
+In autumn, millions of monarchs fly south. Many of them travel thousands of kilometres to a few mountains in Mexico. There they sleep together on the trees. The branches look orange. || 秋天時，幾百萬隻帝王斑蝶往南飛。很多會飛幾千公里，到墨西哥的幾座山上。牠們在那裡一起睡在樹上。樹枝看起來都是橘色的。
+In spring, they start to go north again. But here is the surprising part. The butterflies that left do not finish the journey. They stop, lay eggs and die. || 春天時，牠們又開始往北。但是最驚人的在這裡：出發的蝴蝶走不完這趟路。牠們停下來、產卵，然後死去。
+Their children fly the next part, and then their children's children. The butterflies that fly to Mexico next autumn have never been there. Their grandparents' parents made the last trip. || 牠們的孩子飛下一段，再來是孩子的孩子。明年秋天飛去墨西哥的蝴蝶，從來沒去過那裡。上一次去的，是牠們祖父母的父母那一輩。
+Nobody shows them the way. They use the sun, and scientists think they can also feel the magnetic field of the Earth. || 沒有人帶路。牠們利用太陽，科學家認為牠們也能感覺到地球的磁場。
+@words
+butterfly | n. | an insect with big, colourful wings | 蝴蝶 | an orange butterfly
+million | num. | 1,000,000 | 百萬 | millions of butterflies
+branch | n. | an arm of a tree | 樹枝 | on the branches
+lay eggs | phr. | to make eggs, as birds and insects do | 產卵 | lay eggs on a leaf
+generation | n. | parents are one, their children are the next | 世代 | the next generation
+magnetic field | n. | the power around the Earth that moves a compass | 磁場 | feel the magnetic field
+@end
+@quiz
+? What happens to the butterflies that leave Mexico in spring? || 春天離開墨西哥的蝴蝶後來怎麼了？
+- They fly all the way to the north and back.
++ They lay eggs and die before the end.
+- They stay in Mexico.
+= They stop, lay eggs and die. 旅程由下一代接著走。
+? Why are the trees in Mexico orange? || 墨西哥的樹為什麼是橘色的？
++ They are full of butterflies.
+- It is autumn.
+- They have orange fruit.
+= They sleep together on the trees.
+? How do the new butterflies find the way? || 新的蝴蝶怎麼找到路？
+- Their parents teach them.
+- They follow birds.
++ They use the sun and maybe the Earth's magnetic field.
+= Nobody shows them the way. 沒有誰教牠們。
+@end
+@write What did you learn from your parents or grandparents? || 你從父母或祖父母那裡學到什麼？
+I learned to cook from my grandmother. She taught me to make rice soup.
+@end
+
+# Home by Smell || 聞著味道回家
+> Follow the steps of a fish's life. || 跟著一條魚的一生。
+> Use before, after and until. || 會用 before、after、until。
+A salmon begins its life in a small, cold river. It is not longer than your finger. It stays there until it is strong enough. || 鮭魚的生命從又小又冷的河開始。牠不比你的手指長。牠一直待到夠強壯為止。
+Then it swims down the river to the sea. Before it leaves, it does something important: it learns the smell of its river. || 然後牠順著河游到海裡。離開之前，牠會做一件重要的事：記住這條河的味道。
+The salmon lives in the sea for one year or more. It eats and grows. The sea is huge, and the small river is far away. || 鮭魚在海裡住一年或更久。牠吃東西，長大。大海很大，小河很遠。
+But one day it turns around. Near the coast, it follows the smell of home. Most of them find the river where they were born. || 但是有一天，牠掉頭了。靠近海岸時，牠跟著家的味道走。大部分的鮭魚都找得到自己出生的河。
+Now the hard part begins. The fish must swim up the river, against the water. It jumps over rocks. Bears wait for it. After it leaves its eggs in the cold water, a Pacific salmon usually dies. || 現在最難的部分開始了。魚必須逆著水往上游。牠跳過石頭。熊在等牠。把卵留在冷水裡之後，太平洋鮭魚通常就會死去。
+In spring, small fish open their eyes in the same river. || 春天時，小魚在同一條河裡睁開眼睛。
+@words
+river | n. | a long line of water that goes to the sea | 河 | a cold river
+smell | n. | what your nose finds | 氣味 | the smell of home
+until | conj. | up to this time | 直到 | wait until morning
+coast | n. | the land next to the sea | 海岸 | near the coast
+follow | v. | to go after something | 跟隨 | follow the smell
+against | prep. | in the other direction from | 逆著 | swim against the water
+@end
+@quiz
+? What does the salmon learn before it goes to the sea? || 鮭魚去海裡之前記住什麼？
+- How to jump
+- The way to Mexico
++ The smell of its river
+= It learns the smell of its river.
+? Why is the trip up the river hard? || 往上游的路為什麼難？
++ The fish swims against the water.
+- The water is too warm.
+- There is no water.
+= Swim up the river, against the water.
+? What usually happens to a Pacific salmon after it leaves its eggs? || 太平洋鮭魚產卵之後通常會怎樣？
+- It goes back to the sea.
++ It dies.
+- It takes care of the small fish.
+= A Pacific salmon usually dies.
+@end
+@write Which smell makes you think of home? || 什麼味道讓你想到家？
+The smell of fresh bread makes me think of home. My father baked every Sunday.
+@end
+
+# The Great Walk || 大步走
+> Picture a journey on land. || 想像一趟陸地上的旅程。
+> Talk about danger. || 說說危險。
+Not all travellers fly or swim. In East Africa, more than a million wildebeest walk in a big circle every year. A wildebeest looks a little like a cow with a beard. || 不是所有旅行者都用飛的或游的。在東非，每年有超過一百萬隻牛羚走一個大圈。牛羚看起來有點像長了鬍子的牛。
+They follow the rain, because rain brings new grass. Zebras often walk with them. || 牠們跟著雨走，因為雨會帶來新的草。斑馬常常跟牠們一起走。
+The most dangerous place is the river. The animals on the bank stop and look at the water. They know that crocodiles are there. || 最危險的地方是河。岸上的動物停下來看著水。牠們知道鱷魚在那裡。
+They wait for a long time. Then one animal jumps, and suddenly thousands jump after it. || 牠們等了很久。然後一隻跳下去，突然幾千隻都跟著跳。
+Many reach the other side. Some do not. But the group is safer than one animal alone, because it has thousands of eyes and ears. || 很多隻到了對岸。有些沒有。但是一大群比一隻安全，因為牠們有幾千雙眼睛和耳朵。
+@words
+circle | n. | a round shape | 圓圈 | walk in a circle
+beard | n. | the hair on a man's face | 鬍子 | a long beard
+grass | n. | a green plant that covers the ground | 草 | eat grass
+dangerous | adj. | it can hurt you | 危險的 | a dangerous river
+crocodile | n. | a big animal with many teeth that lives in rivers | 鱷魚 | a hungry crocodile
+suddenly | adv. | fast, when you do not think it will happen | 突然 | Suddenly it jumped.
+@end
+@quiz
+? Why do the wildebeest follow the rain? || 牛羚為什麼跟著雨走？
++ Rain brings new grass.
+- They like swimming.
+- They want to be clean.
+= Rain brings new grass. 有雨才有新的草。
+? What is in the river? || 河裡有什麼？
+- Zebras
+- Salmon
++ Crocodiles
+= They know that crocodiles are there.
+? Why do they travel in a big group? || 為什麼要一大群一起走？
+- It is faster.
++ It is safer.
+- It is quiet.
+= The group is safer than one animal alone.
+@end
+@write Do you like to travel alone or in a group? Why? || 你喜歡一個人還是一群人旅行？為什麼？
+I like to travel in a small group. It is safer, and we can share our food.
+@end
+
+# How We Can Help || 我們可以怎麼幫忙
+> Understand problems and answers. || 看懂問題和解決方法。
+> Say what people can do. || 說出人可以做什麼。
+Migrating animals need a home at the start, a home at the end and safe places in the middle. If one of these is gone, the journey can fail. || 遷徙的動物需要起點的家、終點的家，還有中間安全的地方。只要少了一個，旅程就可能失敗。
+People build roads, walls and tall buildings. We cut down trees and put dams across rivers. At night, city lights confuse birds, and many birds hit glass windows. || 人們蓋馬路、圍牆和高樓。我們砍樹，在河上蓋水壩。晚上，城市的燈光讓鳥分不清方向，很多鳥會撞上玻璃窗。
+But there is good news, too. Some countries build green bridges over big roads, so animals can cross. Some rivers have special steps for fish. || 但是也有好消息。有些國家在大馬路上蓋綠色的橋，讓動物可以過去。有些河有給魚走的特別階梯。
+Small things help as well. Turn off the lights that you do not need at night. Plant flowers for butterflies. If you see a tired bird on the ground, keep cats and dogs away. || 小事也有幫助。晚上關掉不需要的燈。為蝴蝶種花。如果看到地上有疲倦的鳥，不要讓貓狗靠近。
+The animals cannot read our maps, and they do not know our borders. For them, it is all one world. || 動物看不懂我們的地圖，也不知道我們的國界。對牠們來說，全部都是同一個世界。
+@words
+fail | v. | to not go well | 失敗 | The plan can fail.
+dam | n. | a big wall across a river | 水壩 | build a dam
+confuse | v. | to make someone not understand | 使困惑 | The lights confuse birds.
+bridge | n. | you use it to go over a road or river | 橋 | cross the bridge
+turn off | v. | to stop a light or machine | 關掉 | turn off the light
+border | n. | the line between two countries | 國界 | cross the border
+@end
+@quiz
+? What is a problem for birds at night? || 晚上什麼對鳥是問題？
+- Flowers
++ City lights
+- Green bridges
+= City lights confuse birds.
+? What is a green bridge for? || 綠色的橋是做什麼用的？
+- For cars
+- For fish
++ For animals to cross a road
+= So animals can cross. 讓動物過馬路。
+? What does the last paragraph mean? || 最後一段是什麼意思？
++ Animals need many countries to work together.
+- Animals can read maps.
+- Borders stop animals from flying.
+= 動物不管國界，所以保護牠們要很多國家一起做。
+@end
+@write What can you do to help birds or butterflies? || 你可以怎麼幫助鳥或蝴蝶？
+I can turn off my balcony light at night. I can also plant some flowers.
+@end
+@refs
+[1] Egevang, C., Stenhouse, I. J., Phillips, R. A., Petersen, A., Fox, J. W., & Silk, J. R. D. (2010). Tracking of Arctic terns Sterna paradisaea reveals longest animal migration. Proceedings of the National Academy of Sciences, 107(5), 2078-2081. | https://pmc.ncbi.nlm.nih.gov/articles/PMC2836663/
+@end

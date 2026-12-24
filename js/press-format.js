@@ -1,6 +1,8 @@
 // Plain-text format of the ECU University Press volumes in books/press/*.txt.
 // One paragraph per line; the same parser is used by the page and by scripts/press-books-test.mjs.
 const cells=line=>line.split(' | ').map(c=>c.trim());
+// Easy readers carry their Chinese on the same line: "English || 中文".
+const pair=line=>{const [text,zh='']=line.split(' || ');return {text:text.trim(),zh:zh.trim()};};
 export function parseVolume(source){
  const lines=String(source).replace(/\r/g,'').split('\n'),book={chapters:[],refs:[]};
  let i=0,chapter=null;
@@ -11,9 +13,9 @@ export function parseVolume(source){
   const line=lines[i].trim();
   if(!line)continue;
   if(!chapter&&!line.startsWith('# ')){const m=/^([a-z]+): (.+)$/.exec(line);if(!m)fail('書籍資料格式不正確');book[m[1]]=m[2];continue;}
-  if(line.startsWith('# ')){chapter={title:line.slice(2),goals:[],blocks:[]};book.chapters.push(chapter);continue;}
+  if(line.startsWith('# ')){const t=pair(line.slice(2));chapter={title:t.text,zh:t.zh,goals:[],goalsZh:[],blocks:[]};book.chapters.push(chapter);continue;}
   const add=(type,data)=>chapter.blocks.push({type,...data});
-  if(line.startsWith('> '))chapter.goals.push(line.slice(2));
+  if(line.startsWith('> ')){const t=pair(line.slice(2));chapter.goals.push(t.text);chapter.goalsZh.push(t.zh);}
   else if(line.startsWith('## '))add('section',{title:line.slice(3)});
   else if(line.startsWith('```')){
    const lang=line.slice(3),code=[];
@@ -30,7 +32,7 @@ export function parseVolume(source){
    const items=[];
    for(const row of block()){
     const mark=row[0],text=row.slice(2),q=items.at(-1);
-    if(mark==='?')items.push({prompt:text,options:[],answer:-1,why:''});
+    if(mark==='?'){const t=pair(text);items.push({prompt:t.text,promptZh:t.zh,options:[],answer:-1,why:''});}
     else if(!q)fail('題目格式不正確');
     else if(mark==='+'||mark==='-'){if(mark==='+'){if(q.answer>=0)fail('題目有兩個正解');q.answer=q.options.length;}q.options.push(text);}
     else if(mark==='=')q.why=text;
@@ -38,10 +40,10 @@ export function parseVolume(source){
    }
    add('quiz',{items});
   }
-  else if(line.startsWith('@write '))add('write',{prompt:line.slice(7),model:block().join('\n')});
+  else if(line.startsWith('@write ')){const t=pair(line.slice(7));add('write',{prompt:t.text,promptZh:t.zh,model:block().join('\n')});}
   else if(line==='@refs')book.refs=block().map(row=>{const [body,url='']=cells(row),m=/^\[(\d+)\] (.+)$/.exec(body);if(!m)fail('參考文獻格式不正確');return {n:Number(m[1]),text:m[2],url};});
   else if(line.startsWith('@'))fail('不認得的標記 '+line);
-  else add('p',{text:line});
+  else add('p',pair(line));
  }
  return book;
 }
@@ -64,6 +66,6 @@ export const volumePages=book=>Math.max(1,Math.round(volumeWords(book)/300));
 export function volumePack(slug,book){
  const text=b=>b.type==='p'?b.text:b.type==='section'?b.title:b.type==='figure'?'Figure. '+b.caption:b.type==='key'?'Key idea. '+b.lines.join(' '):b.type==='case'?[b.title,...b.lines].join('\n\n'):b.type==='table'?[b.caption,...b.rows.map(r=>r.map((c,i)=>b.head[i]+': '+c).join('. ')+'.')].join('\n\n'):b.type==='code'?b.text:'';
  const chapters=book.chapters.map(c=>({title:c.title,text:c.blocks.map(text).filter(Boolean).join('\n\n')}));
- chapters.push({title:'References',text:book.refs.map(r=>'['+r.n+'] '+r.text+(r.url?' '+r.url:'')).join('\n\n')});
+ if(book.refs.length)chapters.push({title:'References',text:book.refs.map(r=>'['+r.n+'] '+r.text+(r.url?' '+r.url:'')).join('\n\n')});
  return {format:'ecu-library-pack',version:1,books:[{id:'ecu-press-'+slug,title:book.title,author:'ECU University Press',category:'study',chapters}]};
 }
