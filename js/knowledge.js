@@ -2,7 +2,7 @@ import {listBooksStrict,parseNovelFile,saveBook,lookupNovelWord} from './novels.
 import {mountAcademicEnglish} from './academic-english.js?v=20261217-rc5.4';
 import {mountAssetVault} from './astral-vault.js?v=20261224-dict1';
 import {mountCitation,mountReferenceShelf,mountPaperDungeon,mountKnowledgeGraph} from './astral-research.js?v=20261217-astral6';
-import {putAsset,getAsset,removeAsset} from './astral-assets.js?v=20261217-astral4';
+import {putAsset,getAsset,removeAsset} from './astral-assets.js?v=20261217-astral7';
 import {articlePack,packBooks,planPack} from './library-pack.js?v=20261223-mystery1';
 import {loadArticles,mix} from './knowledge-ui.js?v=20261224-read2';
 import {studioLog,saveStudio,novelResume,novelNote} from './studios.js?v=20261215-audio1';
