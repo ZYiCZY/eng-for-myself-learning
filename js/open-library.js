@@ -1,5 +1,5 @@
 // Open textbooks (3F and the shelf) and licensed full-text articles plus varied headlines (1F).
-import {chips,newsRow,mix,loadNews,loadArticles,articleRow,sections,newestFirst} from './knowledge-ui.js?v=20261224-read1';
+import {chips,newsRow,mix,loadNews,loadArticles,articleRow,sections,newestFirst} from './knowledge-ui.js?v=20261224-read2';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 const get=async path=>{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r.json();};
 export function mountOpenTextbooks(root){

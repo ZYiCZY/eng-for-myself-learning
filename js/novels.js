@@ -1,5 +1,5 @@
 import {resolveEpubPath} from './novel-chapters.js?v=20261215-audio1';
-import { lookupBilingual, traditional } from './dictionary.js?v=20261215-audio1';
+import { lookupBilingual, traditional, dictionaryReachable } from './dictionary.js?v=20261224-dict1';
 import {savePictures,dropPictures} from './book-pictures.js?v=20261223-book1';
 const DB_NAME = 'ecu_novels_db_v1';
 const DB_VERSION = 1;
@@ -487,6 +487,7 @@ export async function lookupNovelWord(rawWord, store) {
     // Offline or network error
   }
 
+  const unreachable = !(await dictionaryReachable(key));
   return {
     word: clean,
     pos: '',
@@ -495,7 +496,8 @@ export async function lookupNovelWord(rawWord, store) {
     zh: '',
     coll: '',
     example: '',
-    source: '尚未收錄（可點劍橋字典查詢並手動填入存檔）',
+    source: unreachable ? '連不上字典' : '尚未收錄（可點劍橋字典查詢並手動填入存檔）',
+    unreachable,
     alreadyInBank: false,
     cambridgeUrl: getCambridgeUrl(clean)
   };

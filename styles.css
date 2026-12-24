@@ -766,6 +766,7 @@ textarea.code-field {
 }
 
 .word-hit {
+  cursor: pointer;
   font: inherit;
   color: var(--brand);
   background: var(--brand-soft);

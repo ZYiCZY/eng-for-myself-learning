@@ -27,9 +27,10 @@ export function searchFeatures(input){
  target.hidden=!query;
  const matches=destinations.filter(({id,label,group})=>
   [id,label,group,keywords[id]].join(' ').toLowerCase().includes(query));
+ const dict='字典 查字 單字 離線 下載 翻譯 dictionary lexicon offline'.includes(query)?'<button type="button" class="btn sm" data-act="openGlobalDictionary">查字典・下載離線字典</button>':'';
  const town='小島 散步 生活 走路 打工 機場 學校 朋友 town island life'.includes(query)?'<a class="btn sm" href="./town/">走進小島 · 散步生活</a>':'';
  target.innerHTML=query?matches.map(({id,label,mode})=>
-  button((mode?'data-island-mode':'data-entry')+'="'+id+'"',label,'sm')).join('')+town||'<small>找不到相符功能</small>':'';
+  button((mode?'data-island-mode':'data-entry')+'="'+id+'"',label,'sm')).join('')+dict+town||'<small>找不到相符功能</small>':'';
 }
 // Five primary entries. Learning pages are reached from the island buildings (café, market, beach…)
 // or from the 書庫 / 考試 hubs. Nothing is removed: the folded "所有頁面" list keeps every page one tap away.
@@ -49,7 +50,7 @@ export function primaryOf(view){
 export function groupedNav(view,due=0){
  const current=primaryOf(view);
  const main=PRIMARY.map(([id,icon,label,desc])=>'<button type="button" class="nav-btn nav-primary '+(id===current?'active':'')+'" data-entry="'+id+'" '+(id===current?'aria-current="page"':'')+'><span class="nav-primary-icon" aria-hidden="true">'+e(icon)+'</span><span class="nav-primary-text"><strong>'+e(label)+'</strong><small>'+e(desc)+'</small></span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('');
- return featureSearch()+'<div class="nav-primary-list">'+main+'</div><details class="nav-group nav-all"><summary class="nav-group-label">更多功能</summary>'+allPagesNav(view,due)+'</details>';
+ return featureSearch()+'<button type="button" class="btn nav-dictionary" data-act="openGlobalDictionary">查字典・下載離線字典</button><div class="nav-primary-list">'+main+'</div><details class="nav-group nav-all"><summary class="nav-group-label">更多功能</summary>'+allPagesNav(view,due)+'</details>';
 }
 function allPagesNav(view,due=0){
  return GROUPS.filter(g=>g.items.some(([id])=>!PRIMARY.some(([p])=>p===id))).map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.filter(([id])=>!PRIMARY.some(([p])=>p===id)).map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');

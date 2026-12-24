@@ -1,10 +1,10 @@
-import {listBooksStrict,parseNovelFile,saveBook,lookupNovelWord} from './novels.js?v=20261223-book1';
+import {listBooksStrict,parseNovelFile,saveBook,lookupNovelWord} from './novels.js?v=20261224-dict1';
 import {mountAcademicEnglish} from './academic-english.js?v=20261217-rc5.4';
-import {mountAssetVault} from './astral-vault.js?v=20261223-book1';
+import {mountAssetVault} from './astral-vault.js?v=20261224-dict1';
 import {mountCitation,mountReferenceShelf,mountPaperDungeon,mountKnowledgeGraph} from './astral-research.js?v=20261217-astral6';
 import {putAsset,getAsset,removeAsset} from './astral-assets.js?v=20261217-astral4';
 import {articlePack,packBooks,planPack} from './library-pack.js?v=20261223-mystery1';
-import {loadArticles,mix} from './knowledge-ui.js?v=20261224-read1';
+import {loadArticles,mix} from './knowledge-ui.js?v=20261224-read2';
 import {studioLog,saveStudio,novelResume,novelNote} from './studios.js?v=20261215-audio1';
 
 const $=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
