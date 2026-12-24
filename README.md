@@ -414,6 +414,12 @@ python -m http.server 8765
 - 首頁圖片使用站內插畫與主題版畫。樣式集中在 `newspaper.css`。
 - 狀態：已提交；Chromium 模擬手機與桌面檢查通過；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
 
+## 多益閱讀題庫
+
+- 2026-12-24 新增 213 題自編題（`js/toeic-reading-data.js`，AI 協助編寫，不是官方考題）：Part 5 80 題、Part 6 10 篇 40 題、Part 7 25 組 93 題（單篇、雙篇、三篇）。每題有中文解析，Part 7 附原文證據。
+- 限時閱讀（`#/toeic`）有 Part 5 30 題、短版 30 題、半份 50 題。沒看過的先出，都看過才從最久沒看的開始；文章和整組題目同一頁。專項練習也用同一份題庫。
+- 加題：正確答案寫在第一個選項，畫面上的位置由程式決定；題號可以新增，不能改也不能重用。檢查：`scripts/toeic-reading-test.mjs`、`scripts/toeic-reading-smoke.mjs`。
+
 ## 新聞、外刊和書：站內能讀的排前面
 
 - `open-knowledge.html` 首頁和圖書館 1F 只放點開就能在站內讀的文章；BBC、The Guardian 等不能轉載的標題收進「其他報社的標題（要到原網站讀）」，預設收合。書的分頁先列推理小說、ECU 自編教材和 OpenStax，外站資源收在最後；站內已有全文的 10 本 OpenStax 不再重複列外站連結。
