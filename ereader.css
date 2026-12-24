@@ -1,0 +1,122 @@
+/* The e-reader (js/ereader.js): a grey device on a library table, with an ink page inside. */
+body:has(.ereader){overflow:hidden}
+body:has(.ereader) :is(.sidebar,.mobile-bar,.mobile-tabbar,.topbar,.footer-note,.back-to-top),body:has(.ereader) #app>:not(.ereader){display:none!important}
+.ereader{--paper:#eceae2;--ink-text:#1d1d1b;--ink-soft:#5a5953;--ink-line:#b9b6ab;position:fixed;inset:0;z-index:50;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden;overflow:clip;box-sizing:border-box;padding:max(8px,env(safe-area-inset-top,0px)) 8px max(8px,env(safe-area-inset-bottom,0px));background:#3a2a1c}
+.ereader.reader-library{max-width:none;margin:0}
+.ereader::before{content:'';position:absolute;inset:-30px;background:url('./assets/astral-library/floors/reading-room-1f.jpg') center/cover;filter:blur(14px) brightness(.62) saturate(.85)}
+.er-body{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:100%;height:100%;max-width:560px;max-height:960px;box-sizing:border-box;padding:0 13px;border-radius:26px;background:linear-gradient(140deg,#4a4b4d,#2f3032 34%,#28292b 70%,#1f2021);box-shadow:inset 0 1px 1px #ffffff5c,inset 0 0 0 1.5px #17181a,inset 0 -3px 5px #0008,0 2px 3px #0007,0 24px 50px #000a}
+.er-brand{padding:7px 0 6px;text-align:center;font:600 11px/1 var(--font-sans,system-ui);letter-spacing:.02em;color:#9b9c9e}
+.er-screen{position:relative;overflow:hidden;overflow:clip;min-height:0;border-radius:4px;background:var(--paper);color:var(--ink-text);box-shadow:0 0 0 1px #0e0f10,0 1px 0 1px #ffffff26}
+/* The screen sits a little below the frame. */
+.er-screen::after{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;border-radius:inherit;box-shadow:inset 0 3px 7px #0000003d,inset 2px 0 4px #0000001c,inset -2px 0 4px #0000001c}
+.er-keys{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:9px 0 11px}
+.er-key{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;min-width:92px;padding:0 12px;border:0;border-radius:12px;background:linear-gradient(#3e3f42,#2b2c2e);color:#e9e8e4;font:600 14px/1 var(--font-sans,system-ui);cursor:pointer;box-shadow:inset 0 1px 0 #ffffff2e,0 1px 2px #000a,0 0 0 1px #18191a;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.er-key i{font:400 20px/1 var(--font-sans,system-ui)}
+.er-key:active{background:#232426;box-shadow:inset 0 2px 4px #000a,0 0 0 1px #18191a}
+.ereader :focus-visible{outline:3px solid #d9a441;outline-offset:2px}
+
+/* Messages appear above the text, clear of the lines being read. */
+body:has(.ereader) .toast{top:calc(44px + env(safe-area-inset-top,0px));bottom:auto}
+
+/* The page */
+.ereader .reader-page{--reader-sheet:var(--paper);--reader-text:var(--ink-text);--reader-edge:var(--ink-line);position:absolute;inset:0;display:flex;flex-direction:column;margin:0;padding:12px 24px 10px;border:0;border-radius:0;background:var(--reader-sheet);box-shadow:none;touch-action:pan-y pinch-zoom;box-sizing:border-box}
+.ereader .reader-page[data-paper=white]{--reader-sheet:#fafaf8}
+.ereader .reader-page[data-paper=paper]{--reader-sheet:#f3e9d2;--reader-text:#2c271d}
+.ereader .reader-page[data-paper=night],html[data-theme=dark] .ereader .reader-page[data-paper=auto]{--reader-sheet:#191a1a;--reader-text:#d2d0c8;--reader-edge:#4a4a47}
+.er-status,.er-foot{flex:none;display:flex;justify-content:space-between;gap:12px;font:500 12px/1.4 var(--font-sans,system-ui);font-variant-numeric:tabular-nums;color:inherit;opacity:.72}
+.er-status-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.er-foot{padding-top:8px}
+.ereader #novelReaderText.novel-body{flex:1 1 0;min-height:0;max-width:none;width:100%;width:round(down,100%,2px);margin:12px 0 0;column-width:100vw;column-count:1;column-gap:0;column-fill:auto;overflow:hidden;touch-action:pan-y pinch-zoom;font-family:Georgia,'Source Serif 4','Times New Roman',serif;box-sizing:border-box}
+.ereader .reader-page .reader-paragraph{margin:0 0 .75em;orphans:2;widows:2;scroll-margin:0}
+.er-head{padding:9% 0 1.6em;break-after:avoid}
+.ereader .reader-page h2{margin:6px auto 0;font-size:clamp(22px,1.5em,30px);text-wrap:balance}
+/* Room for letters that lean past their line, so the next page never shows at the edge. */
+.ereader #novelReaderText>*{padding-inline:3px!important}
+.er-end{padding-top:1em;break-inside:avoid}
+.ereader .reader-page-end{justify-content:center;gap:8px;margin:14px 0 0;border-color:var(--reader-edge);max-width:none}
+.ereader .reader-page-end .btn{min-height:44px;background:none;border:1px solid currentColor;color:inherit;box-shadow:none}
+.ereader .reader-page-end .btn:disabled{opacity:.4}
+.ereader .reader-source{color:inherit;opacity:.8}.ereader .reader-source a{color:inherit}
+@keyframes er-turn{0%{opacity:.12;filter:contrast(2)}100%{opacity:1;filter:none}}
+.ereader #novelReaderText.er-turned{animation:er-turn .2s steps(3,end)}
+@media(prefers-reduced-motion:reduce){.ereader #novelReaderText.er-turned{animation:none}}
+.ereader[data-paper-font=sans] #novelReaderText.novel-body{font-family:system-ui,sans-serif}
+.ereader[data-paper-font=mono] #novelReaderText.novel-body{font-family:ui-monospace,monospace}
+.ereader[data-paper-margin=narrow] .reader-page{padding-inline:14px}
+.ereader[data-paper-margin=wide] .reader-page{padding-inline:clamp(34px,10%,64px)}
+
+/* The menu comes down over the page */
+.er-scrim{position:absolute;inset:0;z-index:3;width:100%;border:0;background:#0003;cursor:pointer}
+.er-menu{position:absolute;inset:0 0 auto;z-index:4;display:flex;flex-direction:column;gap:10px;max-height:100%;box-sizing:border-box;padding:12px 14px 14px;background:var(--paper);color:var(--ink-text);border-bottom:2px solid var(--ink-text);--ink:var(--ink-text);--muted:var(--ink-soft);--line:var(--ink-line);--surface:var(--paper);--surface-alt:var(--paper);--accent:var(--ink-text);--accent-soft:#dcd9ce}
+.paper-chrome-hidden :is(.er-menu,.er-scrim){display:none}
+.er-menu-top{display:flex;align-items:center;gap:10px}
+.er-menu .reader-book-name{flex:1;min-width:0;display:grid;text-align:center}
+.er-menu .reader-book-name :is(strong,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.er-menu .reader-book-name small{font-size:12px}
+.er-btn,.er-menu .btn{flex:none;min-height:44px;padding:6px 11px;border:1px solid var(--ink-text);border-radius:6px;background:none;box-shadow:none;color:var(--ink-text);font:600 14px/1.2 var(--font-sans,system-ui);cursor:pointer}
+.er-btn[aria-expanded=true]{background:var(--ink-text);color:var(--paper)}
+.er-tabs{display:flex;flex-wrap:wrap;gap:7px}
+.er-panel{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding-top:10px;border-top:1px solid var(--ink-line);font-size:14px}
+.er-panel>*{margin-bottom:10px}
+.er-panel label{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.er-panel .row,.paper-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.er-panel .field{width:auto;max-width:100%;min-height:44px;background:#f8f7f2;color:var(--ink-text);border:1px solid var(--ink-soft)}
+.er-panel .card{padding:0;border:0;background:none;box-shadow:none}
+.er-panel .reader-toc{max-height:none}
+.er-seek .paper-seek{display:block;width:100%;min-height:36px;margin:0;accent-color:var(--ink-text)}
+.ereader.paper-leisure :is([data-er-panel=study],[data-er-panel=tools],[data-er-body=study],[data-er-body=tools],[data-act=markNovelRead]){display:none!important}
+.ereader .reader-selection{position:absolute;bottom:84px;z-index:12;width:min(530px,calc(100% - 40px));box-sizing:border-box}
+
+/* The home screen */
+.er-home .er-screen{display:flex;flex-direction:column}
+.er-home .er-status{padding:12px 20px 0}
+.er-shelf{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px 20px 24px;scrollbar-width:thin;scrollbar-color:var(--ink-line) transparent}
+.er-shelf .er-title{margin:10px 0 14px;font:700 27px/1.2 var(--font-serif);color:inherit}
+.er-shelf h2{margin:24px 0 12px;padding-top:12px;border-top:1px solid var(--ink-text);font:700 17px/1.3 var(--font-serif);color:inherit}
+.er-shelf p{font-size:15px;line-height:1.7;color:inherit}
+.er-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:18px 13px}
+.er-book,.er-now{padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.er-book{display:flex;flex-direction:column;gap:4px;min-width:0}
+.er-book>strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 14px/1.3 var(--font-serif);overflow-wrap:anywhere}
+.er-shelf small{font-size:12.5px;color:var(--ink-soft)}
+/* Covers are drawn in ink, as the screen has no colour. */
+.er-shelf :is(.er-book,.er-now)>:is(img,.er-jacket){display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;box-sizing:border-box;border:1px solid var(--ink-text);border-radius:2px;filter:grayscale(1) contrast(1.06);box-shadow:1px 2px 4px #0004}
+.er-shelf .er-jacket{display:flex;flex-direction:column;justify-content:space-between;padding:12% 9%;background:#dad7cb;overflow:hidden}
+.er-jacket b{font:700 14px/1.2 var(--font-serif);overflow-wrap:anywhere}.er-shelf .er-jacket small{font-size:11px;color:inherit}
+.er-now{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;width:100%}
+.er-now>span:last-child{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}
+.er-now strong{font:700 20px/1.25 var(--font-serif)}.er-now em{font-style:normal;font-size:14px}
+.er-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+
+/* The way in from the library and the shelf */
+.er-door{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px}
+.er-door img{display:block;width:clamp(84px,24vw,132px);height:auto}
+.er-door h2{margin:0 0 6px}.er-door p{margin:0 0 12px}.er-door .btn{min-height:44px}
+
+@media(min-width:700px) and (min-height:600px){
+ .ereader{padding:3vh 24px}
+ .er-body{width:auto;height:min(94vh,860px);aspect-ratio:.735;max-width:100%;padding-inline:26px;border-radius:30px}
+ .er-brand{padding:11px 0 9px}
+ .ereader .reader-page{padding:18px 44px 16px}
+ .ereader[data-paper-layout=wide] .er-body{height:min(97vh,1180px);aspect-ratio:.82;max-height:none}
+ .ereader[data-paper-layout=wide] .reader-page{padding-inline:58px}
+ .ereader[data-paper-margin=narrow] .reader-page{padding-inline:22px}
+ .ereader[data-paper-margin=wide] .reader-page{padding-inline:15%}
+ .er-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+ .er-home .er-status,.er-shelf{padding-inline:32px}
+ .er-menu{padding:16px 22px 18px}
+}
+/* Two pages side by side when the device lies flat. */
+@media(min-width:700px) and (orientation:landscape){
+ .ereader[data-paper-layout=spread] .er-body{width:min(100%,1240px);max-width:none;height:min(94vh,860px);aspect-ratio:auto}
+ .ereader[data-paper-layout=spread] #novelReaderText.novel-body{column-width:auto;column-count:2}
+ .ereader[data-paper-layout=spread] .reader-page{padding-inline:26px}
+ .ereader[data-paper-layout=spread] #novelReaderText :is(.reader-paragraph,.er-head,.er-end){padding-inline:22px!important}
+}
+/* A phone on its side: every line counts. */
+@media(max-height:480px){.er-brand{display:none}.er-body{grid-template-rows:minmax(0,1fr) auto;max-width:none;padding-top:8px}.er-keys{padding:5px 0 6px}.er-key{min-height:44px}.er-head{padding-top:0}.ereader .reader-page{padding-block:6px}}
+@media(max-width:380px){.er-key{min-width:78px;padding:0 8px}}
+.ereader:fullscreen,.ereader.paper-full-view{padding:0}
+.ereader:is(:fullscreen,.paper-full-view) .er-body{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0}
+.ereader:is(:fullscreen,.paper-full-view):not([data-paper-layout=spread]) .reader-page{padding-inline:max(24px,calc(50% - 21em))}
+.er-blank{break-before:column;height:1px}
