@@ -19,18 +19,20 @@ export async function traditional(text){
 const bundledBases=[new URL('../dict/generated/',import.meta.url).href,'https://raw.githubusercontent.com/ZYiCZY/eng-for-myself-learning/main/dict/generated/'];
 let bundlePromise=null,bundleAt=0;
 const shardPromises=new Map();
-async function jsonAt(base,path){const c=new AbortController(),timer=setTimeout(()=>c.abort(),6000);try{const r=await fetch(base+path,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}}
+async function jsonAt(base,path,wait=6000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),wait);try{const r=await fetch(base+path,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}}
 export async function bundledDictionary(){
  if(bundlePromise&&Date.now()-bundleAt<60000)return bundlePromise;
- bundleAt=Date.now();bundlePromise=(async()=>{for(const base of bundledBases){try{const m=await jsonAt(base,'manifest.json');if(m.version===1&&m.wordCount>0&&Array.isArray(m.shards))return {...m,base};}catch{}}return null;})();return bundlePromise;
+ bundleAt=Date.now();bundlePromise=(async()=>{for(const base of bundledBases){try{const m=await jsonAt(base,'manifest.json');if(m.version===1&&m.wordCount>0&&Array.isArray(m.shards))return {...m,base};}catch{}}bundlePromise=null;return null;})();return bundlePromise;
 }
 function shardKey(w){const p=w.slice(0,2);return /^[a-z]{1,2}$/.test(p)?p:'_other';}
 async function bundledShard(m,id){
  if(!m?.shards.includes(id))return null;
  const key=m.base+id;
- if(!shardPromises.has(key)){if(shardPromises.size>=12)shardPromises.delete(shardPromises.keys().next().value);shardPromises.set(key,jsonAt(m.base,id+'.json').catch(()=>{shardPromises.delete(key);return null;}));}
+ if(!shardPromises.has(key)){if(shardPromises.size>=12)shardPromises.delete(shardPromises.keys().next().value);shardPromises.set(key,jsonAt(m.base,id+'.json',30000).catch(()=>{shardPromises.delete(key);return null;}));}
  return shardPromises.get(key);
 }
+// False when the word's part of the dictionary could not be fetched, so "no such word" is never claimed while offline.
+export async function dictionaryReachable(word){const m=await bundledDictionary();if(!m)return false;const id=shardKey(String(word).trim().toLowerCase());return !m.shards.includes(id)||!!(await bundledShard(m,id));}
 async function cacheBundled(entry){try{const d=await db();await new Promise((ok,bad)=>{const tx=d.transaction(STORE,'readwrite'),st=tx.objectStore(STORE),req=st.get(entry.word);req.onsuccess=()=>{if(!req.result)st.put(entry);};tx.oncomplete=ok;tx.onabort=()=>bad(tx.error);tx.onerror=()=>bad(tx.error);});d.close();}catch{}}
 
 export async function lookupBilingual(word){

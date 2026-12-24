@@ -29,6 +29,7 @@ html:not([data-theme=dark]) .newspaper{--bg:#fbfbf9;--surface:#fff;--surface-alt
 .np-lead p,.np-feature p{margin:12px 0 0;font:400 1.06rem/1.55 var(--np-serif)}
 .np-go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:var(--brand);font:700 .95rem var(--font-sans);text-decoration:none;cursor:pointer}
 .np-go:hover{text-decoration:underline}
+.np-own{margin-top:26px}
 .np-feature img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .newspaper .np-feature h2{margin:10px 0 0;font-size:clamp(25px,2.5vw,32px);line-height:1.12;text-wrap:balance}
 .np-feature h2 a{color:inherit;text-decoration:none}.np-feature h2 a:hover{text-decoration:underline}

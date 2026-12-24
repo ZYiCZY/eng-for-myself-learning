@@ -8,9 +8,9 @@
 
 | 狀態 | 版本 | 依據 |
 | --- | --- | --- |
-| 已提交 | `f8c6bad` | PR 42 合併到 main |
-| CI 通過 | `f8c6bad` | 七個觸發的工作流程都成功：[整合](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51417947417)、[三瀏覽器版面](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51417947538)、[小島](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51417947520)、[手機 App](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51417947496)、[素材](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51417947424)、[語音](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51417947377)、[Pages](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51417945185) |
-| 已部署 | `f8c6bad` | GitHub 的 github-pages 部署紀錄，2026-12-24 03:24；正式首頁載入的 `app.js` 版本與這個提交相同 |
+| 已提交 | `17fef84` | PR 43、44、45、46 都已合併到 main |
+| CI 通過 | `17fef84` **沒有全過** | 成功：[整合](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51481831430)、[手機 App](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51481831367)、[素材](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51481831452)、[語音](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51481831428)、[Pages](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51481829709)。失敗：[小島](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51481831538) 的 WebKit 兩分頁檢查（原因見下方 AUD-002），以及[三瀏覽器版面](https://github.com/ZYiCZY/eng-for-myself-learning/actions/runs/51481831394) 的 Firefox |
+| 已部署 | `17fef84` | Pages 部署成功；之後只有每日新聞的自動更新（`9601f2b`） |
 | 實機確認 | 沒有 | 都是模擬手機、平板、電腦；沒有在真的 iPhone／iPad 上驗收 |
 
 沒有觸發、所以不算通過的工作流程：產生字典、各階段角色配音、選角、真人音訊鏡像、雲端編碼、縮圖與場景衍生檔、每日新聞。
@@ -46,7 +46,7 @@
 | --- | --- | --- |
 | AUD-001 | README 停在 RC5.2，屬實 | 建立本表，README 改寫 |
 | AUD-002 | **重現一個真的問題**：兩個分頁同時學習，後存的會把先存的單字、作答、筆記整份蓋掉 | 每次寫入前先併入另一頁的存檔；加上兩分頁瀏覽器測試 |
-| AUD-002 | 小島本身已有防護：另一頁存過就不再寫，會重新載入 | 沒有改，補兩分頁付款測試 |
+| AUD-002 | 小島本身已有防護：另一頁存過就不再寫，會重新載入。但 Safari 核心（WebKit）要幾毫秒才讓另一頁看到新存檔；兩個小島視窗同時顯示時，沒人碰的那個每 5 秒的自動存檔若剛好落在這幾毫秒內，會蓋掉剛付的一筆 | 只有正在操作的視窗會自動存檔。在 WebKit 量到：同一瞬間兩頁都付款時 6 次丟 4 次，相隔 50 毫秒以上 18 次都沒丟 |
 | AUD-002 | 舊版進度備份是整份取代；還原寫入前有一小段時間沒有核對小島 | 舊備份改成預覽合併；寫入前再核對一次 |
 | AUD-003 | 未啟用；規則與手動快照已寫好 | 沒有改，等使用者決定 |
 | AUD-004 | 風險屬實，但**舊題從上線到現在順序沒變過**，沒有紀錄錯位 | 每題寫入固定題號，等於原本的位置，所以舊紀錄不用搬；題號登記在 `scripts/exam-ids.json` |

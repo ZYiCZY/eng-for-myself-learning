@@ -48,3 +48,12 @@ main.ok-wrap{padding-top:16px;padding-bottom:64px}
 .astral-floor-button strong{font-size:.72rem;line-height:1.35;padding:0 4px;text-align:center}
 .astral-floor-thumb{font-size:1rem;aspect-ratio:1}
 }
+
+/* Lists that lead to another site stay folded under what can be read here. */
+.ok-outside{margin:28px 0 0;border-top:1px solid var(--line-strong)}
+.ok-outside>summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;color:var(--muted);font-weight:600;list-style:none}
+.ok-outside>summary::-webkit-details-marker{display:none}
+.ok-outside>summary::after{content:"＋";margin-left:auto}.ok-outside[open]>summary::after{content:"－"}
+.is-outside .ok-title::after{content:" ↗";color:var(--muted);font-weight:400}
+.ok-page .ok-shelf{margin-top:14px}.ok-page .ok-shelf>h2{margin-bottom:8px}
+#outsideNews>.field{max-width:320px}

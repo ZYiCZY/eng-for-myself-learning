@@ -1,5 +1,5 @@
 // Shows the shared private shelf on each Astral Library floor. Same records everywhere, no copies.
-import {listBooksStrict} from './novels.js?v=20261223-book1';
+import {listBooksStrict} from './novels.js?v=20261224-dict1';
 import {studioLog} from './studios.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
 import {shelfRows} from './library-shelf.js?v=20261223-book1';

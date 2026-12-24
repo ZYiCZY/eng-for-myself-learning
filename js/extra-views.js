@@ -1,5 +1,5 @@
 import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261215-audio1';
-import {ENGRAVING_NOTE,engravingFor,exportMenu,paperDate,storyBands} from './newspaper.js?v=20261223-book1';
+import {ENGRAVING_NOTE,engravingFor,exportMenu,paperDate,storyBands} from './newspaper.js?v=20261224-read2';
 import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
 import {shelfRows} from './library-shelf.js?v=20261223-book1';
@@ -11,13 +11,13 @@ import {castConfig,portrait} from './academy-cast.js?v=20261215-audio1';
 import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261215-audio1';
 import { esc, getPosterForSeries } from './ui-shared.js?v=20261215-audio1';
 import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261215-audio1';
-import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261223-book1';
+import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261224-dict1';
 
 export { getPosterForSeries };
 
 const chapterRecordLabel=(b,ch,log)=>chapterRecord(b,ch,log).completed?"本章已讀（取消）":"讀完本章 · 標記已讀";
 const articleCredit=a=>{const at=a.lastIndexOf(' · ');return at<0?['',a]:[a.slice(0,at),a.slice(at+3)];};
-const renderSource=(b,name)=>{const url=safeSource(b.sourceUrl);if(!url)return '';const lic=safeSource(b.licenceUrl);return `<p class="small muted reader-source">來源：<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${name?`看 ${esc(name)} 原文 ↗`:esc(url)}</a>${b.licence?' · 授權：'+(lic?`<a href="${esc(lic)}" target="_blank" rel="noopener noreferrer">${esc(b.licence)}</a>`:esc(b.licence)):''}</p>`;};
+const renderSource=(b,name)=>{if(b.licence==='ECU 自編內容')return '<p class="small muted reader-source">ECU 自編文章，AI 協助編寫，不是新聞報導。查證用的資料列在文末。</p>';const url=safeSource(b.sourceUrl);if(!url)return '';const lic=safeSource(b.licenceUrl);return `<p class="small muted reader-source">來源：<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${name?`看 ${esc(name)} 原文 ↗`:esc(url)}</a>${b.licence?' · 授權：'+(lic?`<a href="${esc(lic)}" target="_blank" rel="noopener noreferrer">${esc(b.licence)}</a>`:esc(b.licence)):''}</p>`;};
 // Licensed articles keep the links of the original: a small ↗ (drawn in CSS, so the text itself is unchanged) follows the linked words.
 export function linkedParagraph(para,links=[]){
   let out='',last=0;
@@ -81,7 +81,7 @@ export function renderNovels(store, uiState) {
         <section class="reader-page" data-paper="${esc(["auto","paper","white","night"].includes(activeBook.readerPaper)?activeBook.readerPaper:"auto")}">${news?`<a class="news-name" href="./open-knowledge.html" title="回到報紙頭版">The Island Courier</a><p class="news-date" lang="en">${paperDate()} · <span class="news-outlet">${esc(outlet)}</span></p>`:`<div class="reader-chapter-label">${esc(label.tag)}</div>`}<h2 id="readerChapterTitle">${esc(label.label)}</h2>${news?`<p class="news-byline">${credit?`By ${esc(credit)} · `:""}${wordCount} 字，約 ${Math.max(1,Math.round(wordCount/200))} 分鐘</p><div class="news-cols">`:renderSource(activeBook)}<article id="novelReaderText" class="article-body novel-body" data-tap="${activeBook.tapLookup!==false}" style="font-size:${Math.min(28,Math.max(14,Number(fontSize)||18))}px;line-height:${[1.5,1.8,2,2.2].includes(Number(activeBook.lineHeight))?Number(activeBook.lineHeight):1.8}">${news&&paras.length?newsStory:paras.map(paragraph).join("")||'<p class="muted">本章無文字內容。</p>'}</article>${news?`${newsRail}</div><div class="row between reader-page-end">${label.kind==="body"?`<button class="btn sm" data-act="markNovelRead">${chapterRecordLabel(activeBook,chIdx,log).replace('本章','本篇')}</button>`:""}<a class="np-go" href="./open-knowledge.html">回到報紙頭版 →</a></div>`:`<div class="row between reader-page-end"><button class="btn" data-act="novelPrevCh" ${chIdx===0?"disabled":""}>← 上一章</button>${label.kind==="body"?`<button class="btn sm" data-act="markNovelRead">${chapterRecordLabel(activeBook,chIdx,log)}</button>`:""}<button class="btn primary" data-act="novelNextCh" ${chIdx>=labels.length-1?"disabled":""}>下一章 →</button></div>`}</section>
         ${news?settingsPanel+toolsPanel:""}
         ${label.kind==="body"?`<details class="reader-panel" data-reader-panel="study" ${newsPanel("study")}><summary>閱讀進度與本章練習</summary><div class="reader-panel-content">${renderChapterStudy(activeBook,chIdx,log)}</div></details>`:""}
-        <div class="reader-selection" id="readerSelection" hidden><div class="row between"><strong id="readerSelectedText"></strong><button class="btn sm" data-act="clearReaderSelection">×</button></div><div class="row"><button class="btn primary sm" data-act="lookupNovelSelection">查字／加入單字</button><button class="btn sm" data-act="openNovelGrammarModal">加入句型／文法</button><button class="btn sm" data-act="noteReaderSelection">段落筆記</button><button class="btn sm" data-act="bookmarkReaderSelection">書籤</button></div></div>
+        <div class="reader-selection" id="readerSelection" hidden><div class="row between"><strong id="readerSelectedText"></strong><button class="btn sm" data-act="clearReaderSelection" aria-label="關閉">×</button></div><div id="readerSelectionMeaning" class="lookup-out" role="status"></div><div class="row"><button class="btn primary sm" data-act="lookupNovelSelection">查字／加入單字</button><button class="btn sm" data-act="openNovelGrammarModal">加入句型／文法</button><button class="btn sm" data-act="noteReaderSelection">段落筆記</button><button class="btn sm" data-act="bookmarkReaderSelection">書籤</button></div></div>
         ${news?newsNav:`<nav class="reader-bottom" aria-label="閱讀導覽">${uiState.novelFocus?`<button class="btn sm" data-reader-step="-1" aria-label="向上閱讀一頁">‹ 上一頁</button><button class="btn sm" data-reader-step="1" aria-label="向下閱讀一頁">下一頁 ›</button>`:""}<button class="btn sm" data-act="novelPrevCh" ${chIdx===0?"disabled":""}>上一章</button><button class="btn sm" data-reader-jump-panel="toc">章節目錄</button><button class="btn sm" data-act="novelNextCh" ${chIdx>=labels.length-1?"disabled":""}>下一章</button><button class="btn sm" data-reader-jump-panel="settings">閱讀設定</button></nav>`}
       </div>`;
   }
@@ -114,7 +114,7 @@ export function renderNovels(store, uiState) {
       <details data-reader-panel="dictionary" ${panel("dictionary")}><summary>字典設定與離線下載</summary>
         <div class="dict-install-panel"><div class="eyebrow">ECDICT · OFFLINE DICTIONARY</div><h3>內建繁體英漢字典</h3><p class="small">${uiState.bundleCount?`內建字典共 ${uiState.bundleCount.toLocaleString()} 個單字與片語。`:"正在確認內建字典資料。"} 本機已有 ${(uiState.bilingualCount||0).toLocaleString()} 個詞條。查詢會自動載入繁體資料，不必自行上傳。</p>
         <button type="button" class="btn primary" data-act="installBilingual" ${uiState.dictInstalling?'disabled':''}>${uiState.dictInstalling?'正在安裝…':'備用：下載完整字典'}</button>
-        <button type="button" class="btn" data-act="installFullOffline" ${uiState.dictInstalling?"disabled":""}>下載完整繁體離線字典（選用）</button><p class="small muted">首次完整下載需要網路、足夠儲存空間與較長時間；一般查詢不必下載。</p><p class="small muted" id="dictInstallStatus" role="status">${esc(uiState.dictInstallStatus||'自動載入，無需匯入')}</p>
+        <button type="button" class="btn" data-act="installFullOffline" ${uiState.dictInstalling?"disabled":""}>下載完整繁體離線字典（選用）</button><p class="small muted">首次完整下載需要網路、足夠儲存空間與較長時間；一般查詢不必下載。</p><p class="small muted" id="dictInstallStatus" data-dict-status role="status">${esc(uiState.dictInstallStatus||'自動載入，無需匯入')}</p>
         <label class="small" for="ecdictFileInput">選用：匯入其他自備字典 ZIP / CSV（非必要）：</label><input type="file" id="ecdictFileInput" class="field" accept=".csv,.zip" ${uiState.dictInstalling?'disabled':''}>
         <p class="small muted"><a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT 來源及 MIT 授權</a> · <a href="https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict.csv" target="_blank" rel="noopener">原始 CSV</a> · <a href="https://github.com/nk2028/opencc-js" target="_blank" rel="noopener">OpenCC</a></p></div>
         <div class="row mt-sm"><input id="libraryDictQuery" type="search" class="field" style="flex:1;min-width:120px" placeholder="輸入英文單字或片語"><button type="button" class="btn primary" data-act="libraryDictionarySearch">查詢字典</button></div><p class="small muted">查字順序：<strong>① ECU ${store.getMasterVocabulary().length} 去重累計詞庫</strong> → <strong>② 內建 ECDICT 與本機快取</strong> → <strong>③ 線上英英字典（查過自動存本機離線）＋ 劍橋英漢雙解連結</strong>。</p>
@@ -238,7 +238,7 @@ export function renderNovelLookupModal(data, contextSentence, bookTitle, standal
     </div>
 
     ${data.en ? `<p class="word-en mt-sm" style="margin-bottom:4px">${esc(data.en)}</p>` : ''}
-    ${data.zh ? `<p class="word-zh" style="margin-bottom:8px;white-space:pre-wrap">${esc(data.zh)}</p>` : '<p class="small muted">此字暫無中文釋義。可安裝英漢字典，或使用上方劍橋繁中連結。</p>'}
+    ${data.zh ? `<p class="word-zh" style="margin-bottom:8px;white-space:pre-wrap">${esc(data.zh)}</p>` : data.unreachable?'<p>現在連不上字典，這台裝置也沒有這個字的離線資料。連上網路後再查一次；想在沒網路時也能查，請先下載離線字典。</p><button type="button" class="btn sm" data-act="openGlobalDictionary">離線字典</button>':'<p class="small muted">此字暫無中文釋義，可使用上方劍橋繁中連結。</p>'}
 
     ${data.matchedAs?`<p class="small muted">原形匹配：${esc(data.matchedAs)}</p>`:""}
     ${standalone?`<button type="button" class="btn" data-act="closeNovelModal">關閉</button>`:`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">

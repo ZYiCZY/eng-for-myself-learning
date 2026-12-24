@@ -32,6 +32,7 @@ FULL={  # name: (topic, kind, address, licence label, licence link)
  "Eurasianet":("中亞・高加索時事","page","https://eurasianet.org/rss","CC BY-ND 4.0",BY+"by-nd/4.0/"),
  "African Arguments":("非洲時事・文化","rss","https://africanarguments.org/feed/","CC BY-NC-SA 4.0",BY+"by-nc-sa/4.0/"),
  "The Public Domain Review":("藝術・文學・文化史","page","https://publicdomainreview.org/rss.xml","CC BY-SA 4.0",BY+"by-sa/4.0/"),
+ "EFF":("科技・數位權利","rss","https://www.eff.org/rss/updates.xml","CC BY 4.0",CCBY4),  # https://www.eff.org/copyright
  "Wikipedia featured article":("每日一題・各種主題","wiki","https://en.wikipedia.org","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"),
  "Library of Congress":("歷史・文化","rss","https://blogs.loc.gov/loc/feed/",PD,LOC),
  "Library of Congress Folklife":("民俗・音樂","rss","https://blogs.loc.gov/folklife/feed/",PD,LOC),
@@ -60,7 +61,7 @@ NOT_A_STORY=re.compile(r"^(?:listen|watch|exclusive|podcast)\b",re.I)
 SPAM=re.compile(r"casino|kazino|казино|\bbet(?:ting)?\b|baji|pin-?up|poker|slots?\b|париматч|паріматч",re.I)
 # Partner or agency pieces carry someone else's rights, so they are not copied.
 THIRD_PARTY=re.compile(r"partnership agreement|content[- ]sharing|republished|originally (?:published|appeared)|is reproduced|Associated Press|Reuters contributed|©|all rights reserved|guest (?:post|blog)|(?:used|reprinted) (?:with|by) permission|Copyright \(c\)|partner post",re.I)
-DULL=re.compile(r"\bAPOD\b|awards? |contract|media (?:advisory|invited)|invites media|coverage",re.I)  # APOD text belongs to its authors
+DULL=re.compile(r"EFFector|\bAPOD\b|awards? |contract|media (?:advisory|invited)|invites media|coverage",re.I)  # APOD text belongs to its authors
 TAIL=re.compile(r"^(?:share|details|related terms|explore more|[–-]+ ?end ?[–-]+|subscribe.*|want to read more.*|keep exploring|discover more topics.*|about the author|like this:?|share this:?)$",re.I)
 OWN_NOTICE=re.compile(r"originally published under creative commons by (?:360info|global voices)[^.]*\.?|first appeared on KFF Health News and is republished here under|Image ©",re.I)  # the publisher's own reuse line
 APPEARED=re.compile(r"The post .+ appeared first on .+",re.I|re.S)  # added by the feed software, not part of the story
