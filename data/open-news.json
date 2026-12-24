@@ -64,7 +64,7 @@
      "date": "Wed, 23 Dec 2026 16:54:36 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian World": {
@@ -131,12 +131,17 @@
      "date": "Wed, 23 Dec 2026 17:14:53 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "NPR News": {
    "topic": "國際時事",
    "items": [
+    {
+     "title": "U.S. and China agree to extend their trade truce for 6 months until July",
+     "url": "https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce",
+     "date": "Thu, 24 Dec 2026 01:33:05 -0500"
+    },
     {
      "title": "Snow and heavy rains are making a mess of Christmas holiday travel",
      "url": "https://www.npr.org/2026/12/23/nx-s1-6090353/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel",
@@ -181,19 +186,19 @@
      "title": "Trump has transformed government's oversight offices. Ethics groups sound the alarm",
      "url": "https://www.npr.org/2026/12/23/g-s1-160778/trump-nominations-inspector-general",
      "date": "Wed, 23 Dec 2026 05:00:00 -0500"
-    },
-    {
-     "title": "Psychedelics are nearing FDA approval, but strict limits could remain",
-     "url": "https://www.npr.org/2026/12/23/nx-s1-6088899/psilocybin-mdma-dea-schedule",
-     "date": "Wed, 23 Dec 2026 05:00:00 -0500"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "BBC Culture & Arts": {
    "topic": "文化藝術",
    "items": [
+    {
+     "title": "How a small audio drama studio is landing big names",
+     "url": "https://www.bbc.co.uk/news/articles/cmlydqkk7gdko?at_medium=RSS&at_campaign=rss",
+     "date": "Thu, 24 Dec 2026 06:46:25 GMT"
+    },
     {
      "title": "Five of Clint Eastwood's essential films and how to watch them",
      "url": "https://www.bbc.co.uk/news/articles/c64ggdnn21peo?at_medium=RSS&at_campaign=rss",
@@ -225,11 +230,6 @@
      "date": "Thu, 24 Dec 2026 03:00:39 GMT"
     },
     {
-     "title": "Lily Collins hints Emily in Paris could return after final series",
-     "url": "https://www.bbc.co.uk/news/articles/cqrkg3pj5157o?at_medium=RSS&at_campaign=rss",
-     "date": "Wed, 23 Dec 2026 04:06:40 GMT"
-    },
-    {
      "title": "Rapper 50 Cent pardoned of drug-related crimes he committed at 19",
      "url": "https://www.bbc.co.uk/news/articles/cm700wj5n2n1o?at_medium=RSS&at_campaign=rss",
      "date": "Tue, 22 Dec 2026 22:37:13 GMT"
@@ -255,7 +255,7 @@
      "date": "Tue, 22 Dec 2026 12:51:13 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Culture": {
@@ -322,7 +322,7 @@
      "date": "Tue, 22 Dec 2026 15:02:18 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Books": {
@@ -389,7 +389,7 @@
      "date": "Thu, 17 Dec 2026 07:00:06 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Film": {
@@ -456,7 +456,7 @@
      "date": "Thu, 05 Nov 2026 11:00:22 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Music": {
@@ -523,7 +523,7 @@
      "date": "Mon, 21 Dec 2026 11:00:32 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Lifestyle": {
@@ -590,7 +590,7 @@
      "date": "Thu, 17 Dec 2026 16:59:15 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Food": {
@@ -657,7 +657,7 @@
      "date": "Tue, 22 Dec 2026 13:00:04 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Travel": {
@@ -724,7 +724,7 @@
      "date": "Mon, 09 Nov 2026 07:00:02 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Fashion": {
@@ -791,7 +791,7 @@
      "date": "Fri, 20 Nov 2026 07:00:24 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "Atlas Obscura": {
@@ -858,7 +858,7 @@
      "date": "Mon, 21 Dec 2026 12:00:00 -0500"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "BBC Health": {
@@ -925,7 +925,7 @@
      "date": "Tue, 15 Dec 2026 11:00:43 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Wellness": {
@@ -992,7 +992,7 @@
      "date": "Wed, 07 Oct 2026 06:00:35 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "NPR Health": {
@@ -1049,7 +1049,7 @@
      "date": "Tue, 22 Dec 2026 07:20:54 -0500"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "Smithsonian Magazine": {
@@ -1106,7 +1106,7 @@
      "date": "Wed, 23 Dec 2026 12:45:00 +0000"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "Aeon": {
@@ -1173,7 +1173,7 @@
      "date": "Fri, 11 Dec 2026 11:00:00 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Conversation": {
@@ -1240,7 +1240,7 @@
      "date": "2026-12-16T13:58:45Z"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "BBC Science": {
@@ -1307,7 +1307,7 @@
      "date": "Tue, 22 Dec 2026 12:25:25 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Science": {
@@ -1374,7 +1374,7 @@
      "date": "Wed, 23 Dec 2026 18:30:39 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Environment": {
@@ -1441,7 +1441,7 @@
      "date": "Sun, 12 Jul 2026 12:00:18 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "Quanta Magazine": {
@@ -1473,7 +1473,7 @@
      "date": "Mon, 14 Dec 2026 14:50:19 +0000"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "Knowable Magazine": {
@@ -1540,7 +1540,7 @@
      "date": "Thu, 19 Nov 2026 12:37:19 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Education": {
@@ -1607,7 +1607,7 @@
      "date": "Sun, 22 Nov 2026 13:00:28 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Society": {
@@ -1674,7 +1674,7 @@
      "date": "Thu, 24 Dec 2026 05:00:53 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "ProPublica": {
@@ -1741,12 +1741,17 @@
      "date": "Fri, 18 Dec 2026 20:50:00 +0000"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "BBC Sport": {
    "topic": "運動",
    "items": [
+    {
+     "title": "Premier League cult heroes - tell us your stories",
+     "url": "https://www.bbc.co.uk/sport/football/articles/c5vg21m8emlro?at_medium=RSS&at_campaign=rss",
+     "date": "Thu, 24 Dec 2026 06:20:16 GMT"
+    },
     {
      "title": "Van Gerwen through but seeds tumble at Ally Pally",
      "url": "https://www.bbc.co.uk/sport/darts/articles/c6wyyevvn0weo?at_medium=RSS&at_campaign=rss",
@@ -1766,11 +1771,6 @@
      "title": "Woods to use career money exemption to play on 2027 Tour",
      "url": "https://www.bbc.co.uk/sport/golf/articles/c5n442ze87xdo?at_medium=RSS&at_campaign=rss",
      "date": "Wed, 23 Dec 2026 21:25:13 GMT"
-    },
-    {
-     "title": "Who is in Ballon d'Or contention at halfway point?",
-     "url": "https://www.bbc.co.uk/sport/football/articles/c6x2w93xw0lro?at_medium=RSS&at_campaign=rss",
-     "date": "Wed, 23 Dec 2026 17:45:27 GMT"
     },
     {
      "title": "Doumbe charges Paul at chaotic weigh-in",
@@ -1808,7 +1808,7 @@
      "date": "Thu, 20 Aug 2026 05:52:21 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Sport": {
@@ -1875,7 +1875,7 @@
      "date": "Wed, 23 Dec 2026 23:26:01 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "BBC Business": {
@@ -1942,7 +1942,7 @@
      "date": "Tue, 22 Dec 2026 00:01:13 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "The Guardian Business": {
@@ -2009,7 +2009,7 @@
      "date": "Sat, 19 Dec 2026 12:00:38 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   },
   "BBC Technology": {
@@ -2076,7 +2076,7 @@
      "date": "Sat, 19 Dec 2026 23:05:29 GMT"
     }
    ],
-   "updated": "2026-12-24T06:24:36.714963+00:00",
+   "updated": "2026-12-24T07:05:58.456685+00:00",
    "error": false
   }
  }
