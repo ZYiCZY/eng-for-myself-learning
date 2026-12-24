@@ -14,7 +14,7 @@ import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-suppo
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
 import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261224-ereader1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261224-ereader1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261224-hub3';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -28,7 +28,7 @@ import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advan
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261224-toeic1';
-import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261224-safe1';
+import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261224-hub3';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
@@ -55,7 +55,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261224-read2';
+} from './renderers.js?v=20261224-hub3';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -495,7 +495,7 @@ function render() {
     toefl: () => examPanel('toefl'),
     review: () => '<section class="card review-links"><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderTownMisses()+renderReview(store, uiState),
     analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
-    data: () => '<section class="card"><div class="eyebrow">ACCOUNT & BACKUP</div><h1>帳號與備份中心</h1><p>本機 JSON 保存學習文字與進度；私人 ZIP 保存支援的原始 PDF 與錄影；雲端為選用的手動快照。</p></section><section class="card" id="cloudBackupRoot"></section><div id="privateBackupRoot"></div><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
+    data: () => '<section class="card"><div class="eyebrow">ACCOUNT & BACKUP</div><h1>備份與資料管理</h1><p>換裝置前，先下載學習紀錄，再另存私人原檔。</p><div class="ecu-backup-actions"><button type="button" class="btn primary" data-act="exportFull">下載裝置 JSON</button><button type="button" class="btn" data-backup-jump="restoreFileInput">還原與合併</button><button type="button" class="btn" data-backup-jump="importFileInput">匯入教材</button><button type="button" class="btn" data-backup-jump="deviceHealthResultBtn">儲存檢查</button></div><p class="small"><strong>裝置 JSON</strong>　學習進度、書庫文字、小島存檔、電影紀錄及新聞收藏、已讀和筆記。</p><p class="small"><strong>私人 ZIP</strong>　支援的 PDF 與錄影。請另存 EPUB、音樂和錄音原檔，另行匯出播放清單。</p><p class="small muted">雲端快照需另外設定及手動執行。清除瀏覽器資料前，請確認檔案已下載。</p></section><section class="card" id="cloudBackupRoot"></section><div id="privateBackupRoot"></div><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" id="deviceHealthResultBtn" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
   };
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
@@ -717,6 +717,11 @@ document.addEventListener('click', async e => {
 
   if(uiState.view==='acting'&&d.stageDone){if(stageDone(d.stageDone)){showToast('已記錄一輪朗讀');render();}else showToast('練習紀錄未保存');return;}
   if(uiState.view==='acting'&&stageAction(d,uiState)){stopSpeaking();const y=window.scrollY;render();if(d.stageOpen||d.stageHome!==undefined||d.stageLibrary!==undefined)window.scrollTo(0,0);else requestAnimationFrame(()=>window.scrollTo(0,y));return;}
+  if(d.backupJump){
+    const target=$(d.backupJump);
+    if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'center'});}
+    return;
+  }
   if(d.entry){enterPage(d.entry);return;}
   if(d.resumeTimed!==undefined){uiState.timedOpen=true;uiState.examPanels.toeic='timed';navigate('toeic');return;}
   if(d.resumeRaid!==undefined){uiState.expeditionOpen=true;uiState.guildTab='raid';navigate('game');return;}
@@ -1026,9 +1031,9 @@ document.addEventListener('click', async e => {
     const fmtBytes=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KiB';
     lines.push('網站版本：V9.0 RC5.4 · 20261217-rc5.4');
     lines.push('主要學習資料：'+(store.isStorageOK?'正常':'異常'));const c=store.getCurriculum();lines.push('內建教材同步：'+(c.seedSyncVersion||'尚未遷移')+' · '+c.lessons.length+' 個單元');lines.push('舊教材衝突保留：'+Object.keys(c.seedRecovery||{}).length+' 個單元（完整備份可取回原內容）');
-    try{const t=localStorage.getItem('ecu_last_full_backup_at_v1');const days=t&&Number.isFinite(Date.parse(t))?Math.floor((Date.now()-Date.parse(t))/86400000):null;lines.push('最近完整備份建立時間：'+(days!==null?new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+(days>=7?'（已超過 '+days+' 天，建議立即備份）':''):'尚無本機紀錄（建議立即匯出）'));let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=new TextEncoder().encode(k+(localStorage.getItem(k)||'')).length;}lines.push('本機文字資料（UTF-8 估計）：'+fmtBytes(bytes)+'；不含 IndexedDB 書籍與音訊');}catch{lines.push('無法讀取本機備份日期或文字資料容量');}
+    try{const t=localStorage.getItem('ecu_last_full_backup_at_v1');const days=t&&Number.isFinite(Date.parse(t))?Math.floor((Date.now()-Date.parse(t))/86400000):null;lines.push('最近裝置 JSON 建立時間：'+(days!==null?new Date(t).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+(days>=7?'（已超過 '+days+' 天，建議立即備份）':''):'尚無本機紀錄（建議立即匯出）'));let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=new TextEncoder().encode(k+(localStorage.getItem(k)||'')).length;}lines.push('本機文字資料（UTF-8 估計）：'+fmtBytes(bytes)+'；不含 IndexedDB 書籍與音訊');}catch{lines.push('無法讀取本機備份日期或文字資料容量');}
     try{const books=await listBooksStrict();lines.push('本機書庫：可讀取 '+books.length+' 本 / '+books.reduce((n,b)=>n+(b.chapters?.length||0),0)+' 章');const bad=books.filter(b=>!b.id||!b.chapters?.length||b.chapters.some(c=>typeof c.text!=='string')).length;lines.push('書籍結構異常：'+bad+' 本');}catch(err){lines.push('書庫讀取失敗：'+err.message);}
-    try{const backup=await makeDeviceBackup(store,localStorage,listBooksStrict);parseDeviceBackup(JSON.stringify(backup));lines.push('裝置備份：JSON 往返驗證通過');}catch(err){lines.push('備份驗證失敗：'+err.message);}
+    try{const backup=await makeDeviceBackup(store,localStorage,listBooksStrict);parseDeviceBackup(JSON.stringify(backup));lines.push('裝置備份：JSON 格式驗證通過','島嶼日報：已讀 '+(backup.newsRead?.length||0)+' 篇、收藏 '+(backup.newsSaved?.length||0)+' 篇、筆記 '+Object.keys(backup.newsNotes||{}).length+' 則');}catch(err){lines.push('備份驗證失敗：'+err.message);}
     try{const n=await bilingualCount(),m=await bundledDictionary();lines.push('本機英漢詞條：'+n.toLocaleString());lines.push('內建字典：'+(m?m.wordCount.toLocaleString()+' 詞':'目前無法取得資料清單'));}catch{lines.push('字典讀取失敗');}
     try{const q=await navigator.storage?.estimate?.();if(q)lines.push('網站儲存用量（瀏覽器估計）：'+fmtBytes(q.usage||0)+' / '+fmtBytes(q.quota||0));else lines.push('瀏覽器未提供儲存用量');}catch{lines.push('無法取得容量估計');}
     lines.push('未修改任何書籍或學習紀錄。');if(el.isConnected)el.textContent=lines.join('\n');return;
@@ -1559,7 +1564,7 @@ document.addEventListener('click', async e => {
     }
     case 'exportFull': {
       uiState.backupBusy=true;
-      try{const backup=await makeDeviceBackup(store,localStorage,listBooksStrict);parseDeviceBackup(JSON.stringify(backup));downloadJson(backup,`ecu-device-backup-${new Date().toISOString().slice(0,10)}.json`);try{localStorage.setItem('ecu_last_full_backup_at_v1',backup.exportedAt);}catch{}showToast('已建立裝置備份下載');}
+      try{const backup=await makeDeviceBackup(store,localStorage,listBooksStrict);parseDeviceBackup(JSON.stringify(backup));downloadJson(backup,`ecu-device-backup-${new Date().toISOString().slice(0,10)}.json`);try{localStorage.setItem('ecu_last_full_backup_at_v1',backup.exportedAt);}catch{}showToast('已開始下載裝置 JSON，請確認檔案已儲存');}
       catch(err){showToast('備份失敗：'+err.message);}
       finally{uiState.backupBusy=false;}
       break;
@@ -1587,7 +1592,7 @@ document.addEventListener('click', async e => {
         }
         const older=fromOldBackup(parsed,store);
         if(older){await prepareDevicePreview(older);return;}
-        if (!window.confirm('這份舊版備份的格式不完整，沒辦法合併，還原會取代對應的本機資料。建議先匯出完整裝置備份。仍要還原嗎？')) return;
+        if (!window.confirm('這份舊版備份的格式不完整，沒辦法合併，還原會取代對應的本機資料。建議先匯出裝置 JSON。仍要還原嗎？')) return;
         const res = store.restoreBackup(text);
         if (res.ok) {
           uiState.quizSession = null;
