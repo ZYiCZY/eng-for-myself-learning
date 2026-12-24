@@ -16,3 +16,7 @@ body.town-home #townHost{height:calc(100vh - 52px - var(--town-tabs) - var(--tow
 @media(max-width:899px){.town-strip .town-wide{display:none}}
 @media(max-width:360px){.town-strip p strong{display:none}}
 @media(min-width:1101px){.town-strip [data-town-menu]{display:none}}
+/* The whole screen for the island, without leaving the page that plays the music. */
+.town-small{position:absolute;z-index:1;left:10px;top:calc(104px + env(safe-area-inset-top,0px));min-width:44px;min-height:44px;border-radius:50%}
+body.town-full .town-strip,body.town-full .mobile-tabbar,body.town-full .sidebar{display:none!important}
+body.town-full #townHost{position:fixed;inset:0;z-index:50;height:auto;padding-top:env(safe-area-inset-top,0px);background:var(--surface)}

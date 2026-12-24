@@ -63,7 +63,7 @@ try{
   const page=await context.newPage(),errors=[];page.setDefaultTimeout(15000);
   page.on('pageerror',e=>errors.push(e.message));
   // Name the module and reason when a deferred feature fails, so a failed run can be traced.
-  page.on('console',m=>{if(/ECU feature unavailable/.test(m.text()))console.log('['+width+'x'+height+'] '+page.url()+' '+m.text());});page.on('requestfailed',r=>{if(/\.m?js(\?|$)/.test(r.url()))console.log('['+width+'x'+height+'] request failed '+r.url()+' '+r.failure()?.errorText);});
+  page.on('console',m=>{if(/ECU feature unavailable/.test(m.text()))console.log('['+width+'x'+height+'] '+page.url()+' '+m.text());});page.on('requestfailed',r=>{if(/\.m?js(\?|$)/.test(r.url()))console.log('['+width+'x'+height+'] request failed '+r.url()+' '+r.failure()?.errorText);});page.on('response',r=>{if(/\.m?js(\?|$)/.test(r.url())&&!/javascript/.test(r.headers()['content-type']||''))console.log('['+width+'x'+height+'] '+r.status()+' '+r.url()+' came as '+JSON.stringify(r.headers()));});
   try{
    // Every main route on narrow phone, tablet and desktop; remaining widths focus on complex layouts.
    const selected=[320,768,1440].includes(width)?routes:['university','university/information-systems-in-practice/4','home','reading','threads','research','novels','mystery','universe','toeic','ielts','data'];

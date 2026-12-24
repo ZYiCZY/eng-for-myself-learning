@@ -9,24 +9,27 @@ const host=()=>document.getElementById('townHost');
 const frame=()=>host()?.querySelector('iframe')||null;
 const tell=name=>{try{frame()?.contentWindow?.dispatchEvent(new Event(name));}catch{/* still loading */}};
 export function renderTownHome(store){
- if(kept().life)return '<section class="town-strip" id="dailyStudyShortcut"><button type="button" class="btn sm" data-town-menu aria-label="開啟全站選單">☰</button><p><strong>純生活模式</strong> <span>學習都在選單裡</span></p><a class="btn sm" href="./town/" aria-label="小島全螢幕">⛶</a></section>';
+ if(kept().life)return '<section class="town-strip" id="dailyStudyShortcut"><button type="button" class="btn sm" data-town-menu aria-label="開啟全站選單">☰</button><p><strong>純生活模式</strong> <span>學習都在選單裡</span></p><button type="button" class="btn sm" data-town-full aria-label="小島全螢幕">⛶</button></section>';
  const s=dailyWordStatus(store);
  return '<section class="town-strip" id="dailyStudyShortcut"><button type="button" class="btn sm" data-town-menu aria-label="開啟全站選單">☰</button>'
   +'<p><strong>今日任務</strong> <span>新詞 '+s.learned+'/'+s.goal+' · 到期 '+s.due+'</span></p>'
   +'<button type="button" class="btn sm town-wide" data-daily-deck>混合詞卡</button><button type="button" class="btn sm town-wide" data-skill-start="part5">Part 5</button><button type="button" class="btn sm town-wide" data-skill-start="part7">Part 7</button>'
-  +'<button type="button" class="btn sm primary" data-entry="learn">今日學習 →</button><a class="btn sm" href="./town/" aria-label="小島全螢幕">⛶</a></section>';
+  +'<button type="button" class="btn sm primary" data-entry="learn">今日學習 →</button><button type="button" class="btn sm" data-town-full aria-label="小島全螢幕">⛶</button></section>';
 }
 // The backup page reads and writes the island's save, so the island is put away completely first.
 let study=null;
 export function mountTownHome(open,release=false,store=null){
  const h=host();if(!h)return;study=store;
- document.body.classList.toggle('town-home',open);
+ document.body.classList.toggle('town-home',open);if(!open)full(false);
  if(release){h.replaceChildren();h.hidden=true;return;}
  if(!open){if(!h.hidden)tell('town:sleep');h.hidden=true;return;}
  const waking=h.hidden;h.hidden=false;
  if(!frame()){const f=document.createElement('iframe');f.title='小島 Chloe’s Island';f.allow='autoplay; web-share; fullscreen; microphone; encrypted-media; picture-in-picture';f.src='./town/';h.append(f);return;}
  if(waking)tell('town:wake');
 }
+// The whole screen for the island. It used to be a page of its own, and leaving this page stops the music.
+function full(on){document.body.classList.toggle('town-full',on);let b=document.querySelector('.town-small');if(on&&!b){b=document.createElement('button');b.type='button';b.className='btn sm town-small';b.textContent='✕';b.setAttribute('aria-label','離開小島全螢幕');b.onclick=()=>{full(false);document.querySelector('[data-town-full]')?.focus();};host().append(b);}if(!on)b?.remove();}
+document.addEventListener('click',e=>{if(e.target.closest?.('[data-town-full]'))full(true);});
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-town-menu]'))document.getElementById('menuBtn')?.click();});
 // The island saves in its own frame; the strip above it follows what was kept and whether study is wanted at all.
 let last='';

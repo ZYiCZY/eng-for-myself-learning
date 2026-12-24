@@ -4,10 +4,11 @@ import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=2
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
 import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261224-exam4';
-import {renderTownHome,mountTownHome} from './town-home.js?v=20261224-ebc1';
+import {renderTownHome,mountTownHome} from './town-home.js?v=20261224-paper1';
 import {takeTown,renderTownMisses} from './town-review.js?v=20261224-ebc1';
 import {mountMapHome} from './island-map-home.js?v=20261224-press9';
-import './mini-player.js?v=20261224-ebc1';
+import './paper-layer.js'; // before this file's own router
+import './mini-player.js?v=20261224-paper1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261224-exam4';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
@@ -1858,9 +1859,10 @@ bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessi
 // A new #hash fires popstate and then hashchange. Going there twice would undo whatever was opened in between.
 let routedTo='';window.addEventListener('popstate',()=>{routedTo=location.href;routeFromHash();});window.addEventListener('hashchange',()=>{const done=routedTo===location.href;routedTo='';if(!done)routeFromHash();});
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));const writing=$('ieltsWritingTools'),start=Number(writing?.dataset.writingStart);if(writing&&start>0){const elapsed=Math.max(0,Math.floor((Date.now()-start)/1000)),e=$('writingElapsed'),remaining=$('writingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(writing.dataset.writingTarget)-elapsed);}const speaking=$('ieltsSpeakingTools'),ss=Number(speaking?.dataset.speakingStart);if(speaking&&ss>0){const elapsed=Math.max(0,Math.floor((Date.now()-ss)/1000)),e=$('speakingElapsed'),remaining=$('speakingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(speaking.dataset.speakingTarget)-elapsed);}},1000);
-window.ecuAppReady=true;
+window.ecuAppReady=true;window.addEventListener('ecu:paper-open',()=>{clearReaderSelection();stopSpeaking();});window.dispatchEvent(new Event('ecu:ready'));
 // open-knowledge.html hands over one book or article to open; it goes through the normal shelf buttons.
 function openRequestedReading(){let r=null;try{r=JSON.parse(sessionStorage.getItem('ecu_open_request')||'null');sessionStorage.removeItem('ecu_open_request');}catch{}if(!r||typeof r!=='object')return;const b=document.createElement('button');b.hidden=true;for(const k of ['openPack','openArticle','openNovel','libraryTextbook','libraryTitle'])if(typeof r[k]==='string')b.dataset[k]=r[k];document.body.append(b);b.click();b.remove();}
+window.addEventListener('ecu:open-request',()=>void libraryReady.then(openRequestedReading));
 const libraryReady=refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);});
 
 document.addEventListener('input',e=>{if(e.target.id==='scenarioDraft'){const el=document.getElementById('scenarioWords'),v=e.target.value.trim();if(el)el.textContent=v?v.split(/\s+/).length:0;}});

@@ -1,0 +1,21 @@
+// A listening question stays in sight while its recording plays, and closing the voice player does not stop the voice.
+import assert from 'node:assert/strict';import {chromium,webkit} from 'playwright';
+const base=process.env.SITE_URL||'http://127.0.0.1:8765/',engine=process.env.ECU_ENGINE||'chromium',shots=process.env.VOICE_SHOTS,browser=await({chromium,webkit})[engine].launch(engine==='chromium'?{args:['--autoplay-policy=no-user-gesture-required']}:{});
+try{await Promise.all([['phone',{viewport:{width:390,height:844},hasTouch:true}],['desktop',{viewport:{width:1280,height:850}}]].map(async([name,options])=>{
+ const context=await browser.newContext(options),page=await context.newPage(),errors=[];page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message));
+ const step=async(label,fn)=>{try{await fn();console.log('ok   '+name+' '+label);}catch(e){if(shots)await page.screenshot({path:shots+'/'+name+'-fail.png'}).catch(()=>{});throw Error(name+': '+label+': '+e.message);}};
+ const shot=async n=>{if(shots)await page.screenshot({path:shots+'/'+name+'-'+n+'.png'});},bar=page.locator('#voiceBar'),full=page.locator('#humanAudioDialog[open]');
+ const sounding=()=>page.waitForFunction(()=>{const a=document.getElementById('humanAudioElement');return !a.paused&&a.currentTime>0;}),still=()=>page.evaluate(()=>{const a=document.getElementById('humanAudioElement');return a.paused||!a.src;});
+ await page.goto(base+'#/listening');await page.waitForFunction(()=>window.ecuAppReady);
+ await step('the questions can be read and answered while the story plays',async()=>{await page.locator('[data-human-lesson]').first().click();await page.locator('[data-human-lesson-play]').click();await sounding();assert.equal(await full.count(),0,'nothing covers the questions');await bar.waitFor();
+  const first=page.locator('[data-human-lesson-answer]').first();await page.waitForFunction(()=>!document.querySelector('[data-human-lesson-answer]').disabled);await shot('lesson');await first.click();await page.waitForFunction(()=>document.querySelector('[data-human-lesson-answer]').disabled);await sounding();
+  assert.doesNotMatch(await bar.textContent(),/North Wind/,'the bar does not give the answer away');});
+ await step('the bar pauses, starts again and stops',async()=>{await bar.getByRole('button',{name:'暫停'}).click();assert(await still());await bar.getByRole('button',{name:'播放',exact:true}).click();await sounding();await bar.getByRole('button',{name:'從頭聽'}).click();await sounding();await bar.getByRole('button',{name:'停止並關閉'}).click();assert(await still());assert.equal(await bar.count(),0);await page.locator('[data-human-lesson-close]').first().click();});
+ await step('closing the voice player leaves the voice going',async()=>{await page.locator('[data-human-id="northwind-gb"]:visible').first().click();await full.waitFor();await sounding();await page.locator('[data-human-close]').click();await bar.waitFor();await sounding();await shot('bar');
+  const box=await bar.boundingBox(),size=page.viewportSize();assert(box.x>=0&&box.x+box.width<=size.width&&box.y+box.height<=size.height);
+  await bar.getByRole('button',{name:'打開完整播放器'}).click();await full.waitFor();await sounding();assert.equal(await bar.count(),0);await page.locator('[data-human-close]').click();await bar.waitFor();});
+ await step('a listening exercise keeps its question in sight too',async()=>{await bar.getByRole('button',{name:'停止並關閉'}).click();await page.locator('[data-skill-start="listening"]').first().evaluate(b=>b.click());await page.locator('[data-skill-play]').first().click();await sounding();assert.equal(await full.count(),0);await bar.waitFor();assert(await page.locator('[data-skill-choice]').first().isVisible());await page.locator('.toast.show').waitFor();const t=await page.locator('.toast.show').boundingBox(),b=await bar.boundingBox();await shot('exercise');assert(t.y+t.height<=b.y+1,'the message does not cover the bar');});
+ await step('another page stops it',async()=>{await page.evaluate(()=>{location.hash='#/reading';});await page.waitForFunction(()=>!document.getElementById('voiceBar'));assert(await still());});
+ assert.deepEqual(errors,[]);await context.close();
+}));}finally{await browser.close();}
+console.log('voice bar, '+engine+': passed');
