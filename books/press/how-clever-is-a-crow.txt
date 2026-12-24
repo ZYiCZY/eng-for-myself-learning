@@ -1,0 +1,611 @@
+title: How Clever Is a Crow?
+subtitle: Animal Minds and How We Test Them
+level: B1
+subject: 動物行為
+colour: #2f4a3a
+intro: 西班牙濕地的研究站一直掉東西：手套、緞帶、鑰匙，而且全是白色的。跟著學生 Elena 認識會彎鐵絲的烏鴉、會跳舞指路的蜜蜂和認得自己的大象，最後找出小偷。
+
+# The Horse Who Could Count
+> Tell the story of Clever Hans.
+> Explain why a test needs somebody who does not know the answer.
+> Describe the mystery at the field station.
+
+## A star in Berlin
+In the first years of the twentieth century, one of the most famous minds in Germany belonged to a horse. His name was Hans, and people came from far away to stand in a yard in Berlin and ask him questions. What is seven plus five? Hans hit the ground twelve times with his foot and stopped. What day comes after Tuesday? How many people here are wearing hats? He could answer nearly everything.
+His owner, Wilhelm von Osten, was not a cheat. He never asked for money. He was a retired teacher who had spent years giving Hans lessons, with numbers and a blackboard, and he truly believed that the horse could think like a schoolboy. A group of experts visited, and they found no trick.
+Then a young scientist named Oskar Pfungst asked a different kind of question. He did not ask, "Is Hans clever?" He asked, "When does Hans fail?"
+
+## When does he fail?
+Pfungst tested Hans in two situations. In the first, the person who asked the question knew the answer. Hans was nearly always right. In the second, the person did not know it. For example, one man whispered a number in the horse's ear, another man whispered a second number, and nobody knew the total. Now Hans was nearly always wrong. He also failed when he could not see the person who asked.
+So the horse was not reading the numbers. He was reading the people. When someone asks a question and waits, the body becomes a little tight. When the right number of hits arrives, the head moves up slightly, perhaps by less than a millimetre. Nobody did this on purpose, and nobody knew that they were doing it. Hans knew. He watched, he waited, and when he saw the small change, he stopped [1].
+@fig blindtest | The same horse and the same question. Only one thing changes: does the person know the answer?
+Some people felt disappointed. But think about it again. Hans could not count, but he could read a human face better than the humans around him. He was clever. He was only clever in a different way from the one that people wanted.
+
+## The lesson for the rest of this book
+Scientists still speak of the "Clever Hans effect". It means that an animal, or a person, picks up a signal from the tester without the tester knowing. The best protection is a blind test, in which the person who gives the test does not know the right answer.
+There is a second lesson too. We often ask, "Is this animal as clever as we are?" That is a strange exam, in which the human writes the questions and also gets the highest mark. A better question is, "What problems does this animal have to solve in its own life, and how does it solve them?"
+@key
+Ask when an animal fails, not only when it succeeds. The failures show you what it is really doing.
+@end
+@case The first thing to disappear
+Elena was a student from Seville. In February she began six months of work at a small field station in the wetlands of southern Spain, where a team studied birds. On her third day, a white cotton glove disappeared from the wall outside. In the next week she lost a white ribbon and a shopping bag. Then, one morning in March, the key of the boat was gone. It had a large white plastic label, and she had left it on the table for five minutes.
+"It is the magpies," said Paco, the cook. "Everybody knows that magpies steal things that shine." Elena looked at the empty table. It seemed a good answer. It was also the first one that anybody had thought of, and she had just read about a horse.
+@end
+
+@words
+cheat | n. | a person who is not honest in a game or test | 騙子、作弊的人 | he was not a cheat
+expert | n. | a person who knows a lot about a subject | 專家 | ask an expert
+fail | v. | to not succeed | 失敗 | fail a test
+signal | n. | a movement or sound that gives information | 訊號 | give a signal; pick up a signal
+on purpose | phr. | because you want to, not by accident | 故意 | do something on purpose
+blind test | n. | a test in which people do not know the right answer or group | 盲測 | do a blind test
+wetland | n. | an area of land that is covered with shallow water | 濕地 | a bird in the wetlands
+magpie | n. | a black and white bird with a long tail | 喜鵲 | a magpie's nest
+@end
+@quiz
+? When did Hans usually fail?
+- When the question was about hats
++ When the person asking did not know the answer
+- When his owner was happy
+- When the number was larger than five
+= 提問的人不知道答案，Hans 就沒有線索可看，所以答錯。
+? What was Hans really doing?
+- Counting quietly
+- Copying another horse
++ Watching for a small movement in the person's body
+- Listening to his owner's voice
+= 他看的是人不自覺的細微動作，不是數字。
+? What makes a test "blind"?
++ The tester does not know which answer is right.
+- The animal's eyes are covered.
+- The test happens at night.
+- The results are thrown away.
+= 盲測是指施測的人不知道正確答案，就不會不小心洩漏。
+? Why is Elena not satisfied with Paco's answer?
+- She does not like magpies.
+- She saw a person take the key.
+- Magpies do not live in Spain.
++ It is a common story, but nobody has tested it.
+= 「大家都這樣說」不是證據，要先檢查。
+@end
+@write Have you ever given somebody a signal without wanting to? Write four sentences about it.
+My sister always knows when I have bought her a present. I try to look normal, but I talk too much and I do not look at her bag. I do not do it on purpose. She is like Clever Hans, because she reads my face and not my words.
+@end
+
+# A Hook from a Straight Wire
+> Describe what Betty the crow did.
+> Explain why information from the wild can change a result from the laboratory.
+> Say what makes something a tool.
+
+## Betty
+On some islands in the Pacific, in New Caledonia, lives a crow that uses tools every day. It takes a thin stick, pushes it into a hole in a dead tree and pulls out a fat insect. Sometimes it bites a stick until there is a small hook at the end.
+In 2002 a team in Oxford had two of these crows, a male and a female named Betty. They put a little bucket of meat at the bottom of a tube. The bucket had a handle, and next to the tube lay two wires, one with a hook and one straight. The scientists wanted to see which one a bird would choose. But the male took the hook away. Betty was left with the straight wire. She tried it, and it did not work. Then she pushed one end of the wire into a corner, pulled the other end sideways and bent it into a hook. She lifted out the bucket and ate the meat.
+Was it luck? The team gave her a straight wire again and again. In nine of the next ten successful tries she bent it first [2]. Newspapers around the world wrote about her. Here was a bird that seemed to have an idea: "I need a hook, so I will make one."
+
+## Fourteen years later
+Then the story became more interesting. In 2016 another team reported what they had seen when wild crows of the same kind were given plant stems. Many of the birds bent their sticks. They pushed one end against something hard and pulled the other end, just as Betty had done with the wire [3]. Bending is, it seems, something that these crows do naturally.
+Does this mean that Betty was not clever? Not exactly. She used the movement with a new material, and she did it at a useful moment. But we can no longer be sure that she sat in front of the tube and invented the hook in her head. There is a simpler possibility. She may have done what her kind does with sticks, and it worked.
+Science moves like this. Nobody lied in 2002. The facts are the same, but we know more about the background, and so the facts mean something different.
+@key
+A surprising act in the laboratory may be an ordinary act in the forest. To understand an animal, you need to see both.
+@end
+
+## The octopus and the coconut
+What is a tool? Most definitions say that a tool is a thing from outside the body, which an animal uses to change something or to reach a goal. A bird that carries a stick to a tree has a tool. A bird that sits on a branch does not.
+In the sea near Indonesia, divers filmed small octopuses with half coconut shells, which people had thrown away. The octopus cleaned the shell, put it under its body and walked over the sand on stiff arms, as if it were wearing a very large shoe. Walking like that is slow and dangerous. The shell was no use at all during the walk. But when there was danger later, the octopus sat inside it, and if it had two halves, it closed them like a box [4].
+This matters because the animal paid a price now for something that would be useful later. An octopus is a relative of the snail. Its last common family member with us lived more than five hundred million years ago. If it can do such things, then a clever mind is not something that nature built only once.
+@table Is it a tool?
+Action | Tool or not? | Why
+A crow pulls an insect out with a stick | Tool | The stick is held and used to reach a goal
+A cat sleeps on a chair | Not a tool | The chair is only a place
+An octopus carries a shell for later | Usually called a tool | It is moved and kept for a future use
+A dog scratches its ear with its foot | Not a tool | The foot is part of the body
+@end
+@case Elena sets a table
+Elena decided to test Paco's idea. She put ten small things on a wooden table outside: five that shone, such as coins and pieces of foil, and five that did not. She wrote a list, set up a camera and went away.
+After two days, everything that shone was still there. A coin had fallen on the ground, but nobody had wanted it. Two things had disappeared: a white plastic spoon and a piece of white string. The camera had taken eleven hours of film of an empty table, and then its battery had died.
+"So your magpie does not like silver," she told Paco. "Perhaps he is not hungry," said Paco. "You do not eat a spoon," said Elena, and she wrote a new word at the top of the page: WHITE.
+@end
+
+@words
+hook | n. | a bent piece of metal or wood for catching or pulling things | 鉤子 | make a hook
+wire | n. | thin metal in the form of a thread | 鐵絲、金屬線 | a straight wire
+bend | v. | to push something so that it is no longer straight | 折彎 | bend a wire; bent, bent
+tool | n. | a thing that you use to do a job | 工具 | use a tool
+invent | v. | to make or think of something new | 發明 | invent a machine
+background | n. | the facts that help you to understand something | 背景 | know the background
+shell | n. | the hard outer part of a nut, egg or sea animal | 殼 | a coconut shell
+goal | n. | something that you want to do or reach | 目標 | reach a goal
+@end
+@quiz
+? What was surprising about Betty in 2002?
+- She refused to eat meat.
++ She bent a straight wire into a hook and used it.
+- She taught the male crow to count.
+- She chose the straight wire because it was shorter.
+= 她把直的鐵絲折成鉤子，才拿到桶子裡的肉。
+? How did the 2016 report change the meaning of the story?
++ It showed that wild crows of this kind also bend sticks.
+- It showed that Betty never existed.
+- It showed that the wire was already bent.
+- It showed that crows cannot learn.
+= 野生同種烏鴉本來就會折樹枝，所以不一定是 Betty 當場「發明」的。
+? Why do scientists find the octopus and the shell so interesting?
+- The shell helps it to walk faster.
+- It eats the coconut later.
+- It has a mind just like ours.
++ It carries something difficult now for use in the future.
+= 走路時殼只會礙事，它是為了「之後」才帶著走。
+? What does Elena's first test suggest?
+- The thief likes shining things.
+- The thief is a hungry animal.
++ The thief may choose things that are white.
+- There is no thief.
+= 會發亮的都還在，不見的兩樣都是白色的。
+@end
+@write Think of an animal you know. Describe one clever thing that it does, and one simpler explanation. Write four or five sentences.
+My neighbour's cat waits by the door at six o'clock every evening. It looks as if the cat can tell the time. But there is a simpler explanation. At that hour the bus stops outside, and perhaps the cat hears it. I could test this on a day when there is no bus.
+@end
+
+# Where, What and When
+> Explain what kind of memory the scrub jays showed.
+> Understand why the experiment needed a favourite food that goes bad.
+> Discuss what we can and cannot know about animal memory.
+
+## The bird with a thousand cupboards
+Many birds hide food in autumn and find it again in winter. Some of them have hundreds of hiding places, and some have thousands. This alone is wonderful. I cannot find my glasses, and I have only one house.
+But is it the same as the way you remember your last birthday? You do not only know facts about that day. You can go back to it. You remember what happened, where it was and when it was, all tied together. Psychologists call this episodic memory, and for a long time many of them thought that only people had it. Animals, they said, live in the present. A bird knows where a nut is, as you know where your kitchen is, but it does not remember the moment of hiding it.
+How could anybody test that? We cannot ask a bird about its past.
+
+## Worms and nuts
+Nicola Clayton and Anthony Dickinson found a way, and it is one of the most beautiful experiments in this book. They worked with scrub jays, blue birds from western North America. A scrub jay likes peanuts, but it loves wax worms. There is one problem with wax worms. After some days they go bad, and then they taste terrible. Peanuts stay good.
+First the birds learned this fact about worms. Then each bird hid worms in one place and peanuts in another. If a bird could look for its food after only a few hours, it went to the worms. That is not surprising. But if it had to wait for five days, it went to the peanuts and left the worms alone [5].
+Think about what the bird has to know. What did I hide? Where did I hide it? And how long ago was that? It needs all three. The scientists also removed the food and changed the sand before the birds came back, so that no smell could help them. The birds were not smelling the answer. They were using the past.
+@table What the jays did
+Time since hiding | Where they looked first | What it needs
+A few hours | Where the worms were | What and where
+Five days | Where the peanuts were | What, where and when
+@end
+
+## A careful word
+Notice what the authors wrote in their title. They did not say "episodic memory". They said "episodic-like memory". They were careful. The birds behaved as if they remembered an event. Whether there is a feeling of going back, a small film inside the head of the jay, is something that the experiment cannot show.
+This is not a weakness. It is honest. In fact, we have the same problem with other people. I believe that you have feelings and memories, but I have never seen one. I only see what you do and hear what you say, and I think that you are probably like me. With a jay, "probably like me" is a bigger step.
+@key
+Good researchers say what an animal did. They are careful with claims about what it felt.
+@end
+@case A calendar of thefts
+Elena thought about the jays, and she made a table with three columns: what, where and when. She asked everybody at the station and looked at old notes from other years.
+What? A glove, a ribbon, a bag, a spoon, some string, a paper cup, a key with a plastic label. Everything was light, and everything was white. Where? Always outside, and always in open places that you could see from above. When? Here was the surprise. In the notes of three different years, things had disappeared in March and April, and almost never in summer or autumn.
+"A person who steals does not stop in May," she said. "Something happens in spring." Paco put down his knife. "In spring," he said, "everything here has only one idea."
+@end
+
+@words
+hide | v. | to put something where others cannot find it | 藏 | hide food; hid, hidden
+peanut | n. | a nut that grows under the ground in a shell | 花生 | hide a peanut
+go bad | phr. | to become too old to eat | 腐壞 | the fish has gone bad
+episodic memory | n. | memory of events in your own life | 情節記憶 | test episodic memory
+present | n. | the time now | 現在 | live in the present
+experiment | n. | a careful test to find out if something is true | 實驗 | do an experiment
+behave | v. | to act in a particular way | 表現、行為 | behave as if
+theft | n. | the act of stealing something | 偷竊 | a theft in the night
+@end
+@quiz
+? Why did the experiment need wax worms as well as peanuts?
+- Peanuts are too heavy for jays.
+- Worms are easier to see.
++ Worms go bad, so the time since hiding matters.
+- Jays do not like worms.
+= 蟲會壞、花生不會，鳥要知道「過了多久」才會選對。
+? What did the jays do after five days?
++ They went to the peanuts.
+- They ate the bad worms.
+- They forgot both places.
+- They asked other birds.
+= 五天後蟲已經壞了，所以牠們先找花生。
+? Why did the scientists change the sand?
+- To make the birds angry
+- To hide more food
+- To keep the worms fresh
++ To make sure that smell could not give the answer
+= 排除「用聞的」這個可能，才能確定是靠記憶。
+? What is the most useful thing in Elena's calendar?
+- The things were expensive.
++ The thefts happened in spring.
+- The thief came at night.
+- The thief preferred the kitchen.
+= 三年的紀錄都集中在三、四月，所以跟「春天會發生的事」有關。
+@end
+@write Describe one memory from last month. Include what, where and when. Then say how somebody could test whether you really remember it. Write five sentences.
+Last month I had noodles with my cousin in a small shop near the station. It was a Friday evening, and it was raining. I remember that the owner gave us an extra egg. Somebody could ask my cousin the same questions without telling me his answers. If our stories agree about the small things, my memory is probably real.
+@end
+
+# The Face in the Park
+> Describe the mask experiment with crows.
+> Explain how knowledge can move from one animal to another.
+> Compare learning by yourself with learning from others.
+
+## Never make a crow angry
+People who work with crows tell the same story in many countries. If you catch one, even for a moment, even kindly, it will remember you. It will shout at you next week and next year. But is it true, and what exactly does the bird remember? Your coat, your walk or your face?
+In Seattle, in the north-west of the United States, John Marzluff and his team bought some rubber masks. Before they caught wild crows, they put on a special one. They held the birds for a short time, put small coloured rings on their legs so that they could be recognised, and let them go. After that, people walked through the area wearing different masks. Some wore the "dangerous" face. Others wore a neutral face that had never hurt anybody.
+The crows were not confused. When the dangerous mask came round the corner, they flew down, shouted and followed it. It did not matter who was behind the mask, whether it was a man or a woman, or what else the person was wearing. The neutral mask was usually left in peace.
+
+## The story spreads
+Now comes the most interesting part. The team had caught only a small number of birds at each place. Yet as the years passed, more and more crows shouted at the dangerous face, and they did it farther and farther away. After five years, the number of angry birds at one place had doubled, and crows more than a kilometre away knew the face [6].
+How did birds that had never been caught know about it? There were three ways. Some had been there on the first day and had seen everything. Some joined a group of shouting crows later and learned whom the shouting was about. And young crows learned it from their parents. Some of these young birds had not even been born on the day of the crime.
+@table Three ways to learn about a dangerous face
+Way | Who learns | Price
+Your own experience | The bird that was caught | High, but the lesson is exact
+Watching others | Birds in the crowd | Low, but mistakes are possible
+From parents | Young birds | Very low, and it reaches the next generation
+@end
+The team noticed a small but important difference. Birds that had been caught themselves were better at telling one mask from another. Birds that had only heard the story sometimes shouted at the wrong face. Anybody who has listened to gossip in a small town will understand this.
+
+## Why share?
+Learning alone is expensive. If the lesson is "this animal kills crows", you may only get one chance to learn it. Learning from others is cheap, but it is only as good as the others are. So the best plan is a mixture. Listen to the crowd, and check when you can.
+Animals that live in groups for many years have the most to win from this. A crow can live for more than ten years in the wild. It has a partner, children from last year who help with the new ones, neighbours and enemies. It has to know who is who. Many scientists think that this kind of social life is one of the reasons why some animals became so clever.
+@key
+Knowledge that spreads through a group can live longer than the animal that first learned it.
+@end
+@case Who looks down?
+Elena stood in the yard, looked up and turned slowly in a circle. Who can see the table from above? She wrote a list of birds that lived near the station in spring: magpies, storks, black kites, starlings and gulls.
+Then she remembered the crows and thought about rumours. All the workers "knew" about the magpies, because someone had told them, and someone had told that person. "How many of you have seen a magpie take something?" she asked at dinner. There were nine people at the table. Nobody raised a hand.
+"But everybody knows it," said Paco. "Yes," said Elena. "That is how you can recognise a story that nobody has checked."
+@end
+
+@words
+mask | n. | something that covers the face | 面具 | wear a mask
+recognise | v. | to know who somebody is because you have seen them before | 認出 | recognise a face
+neutral | adj. | not good or bad; not on any side | 中性的 | a neutral face
+spread | v. | to move to more people or places | 擴散、傳播 | the story spreads; spread, spread
+generation | n. | all the people or animals born at about the same time | 世代 | the next generation
+gossip | n. | talk about other people that may not be true | 八卦、閒話 | listen to gossip
+social | adj. | living together or connected with others | 社會的、群居的 | a social animal
+rumour | n. | a story that many people repeat but nobody has proved | 謠言 | hear a rumour
+@end
+@quiz
+? What did the crows react to?
+- The colour of the coat
+- The voice of the scientist
+- The way of walking
++ The face on the mask
+= 換誰戴、男女、穿什麼都沒差，牠們認的是那張臉。
+? How could a young crow know a face that it had never met?
++ It learned from its parents.
+- It read the rings on their legs.
+- It was born with the picture in its head.
+- It could smell the rubber.
+= 父母對那張臉大叫，小烏鴉跟著學，這就是代代相傳。
+? What was the weakness of learning from others?
+- It took five years for each bird.
++ These birds more often shouted at the wrong mask.
+- The birds forgot at once.
+- It was more dangerous than being caught.
+= 只聽說過的鳥比較容易認錯，親身經歷的鳥分得最清楚。
+? What did Elena learn at dinner?
+- Two workers had taken the key.
+- Magpies had been seen every day.
++ The story about magpies was repeated, but nobody had seen it happen.
+- Paco was the thief.
+= 九個人都「知道」，卻沒有一個人親眼看過。
+@end
+@write Is it better to learn from your own mistakes or from other people's? Give one example. Write five sentences.
+I think that a mixture is best. If the mistake is dangerous, I want to learn it from other people. For example, my uncle told me never to walk on a frozen lake, and I believed him. But with small things, such as cooking, I learn more when I burn the food myself. My own mistakes are more expensive, but I remember them better.
+@end
+
+# Dancing in the Dark
+> Explain how a honeybee tells others where food is.
+> Describe what the dog Rico could do with words.
+> Compare animal communication with human language.
+
+## The code
+Imagine that you have found a wonderful restaurant, two kilometres away, and that you want to tell your friends. But you cannot speak or write, you cannot point, and you are all standing in a completely dark room. This is the situation of a honeybee.
+When a bee comes home from a good place with flowers, she sometimes dances on the wall of honey inside the hive. She walks in a straight line and moves her body quickly from side to side. Then she turns back to the start and does it again. Other bees come close and follow her with their feelers.
+The Austrian scientist Karl von Frisch spent many years learning to read this dance, and he won a Nobel Prize for it in 1973. The straight part is the message. Its direction tells the bees where to fly. "Up" on the wall means "towards the sun". If the dancer moves 40 degrees to the right of "up", the flowers are 40 degrees to the right of the sun. The length tells them how far it is. The longer she shakes, the longer the flight.
+@fig waggle | Straight up on the wall means "towards the sun". The angle of the dance is the angle of the flight.
+Stop for a moment and think about how strange this is. The bee is in the dark, so she cannot see the sun. She is talking about a place that is not here and about a flight that happened some time ago. Few animals can do that.
+
+## Do they really listen?
+For many years some scientists had doubts. Perhaps the other bees only noticed the smell of the flowers on the dancer and then searched for it. The dance could be real, but useless.
+In 2005 a team answered with a very small piece of technology. They put tiny radar parts on the backs of bees that had just followed a dance, and then they watched the flights on a screen. The bees flew in the direction that the dance had described and for about the right distance. When they were carried to a different starting place, they flew the same way from there, and so they arrived at the wrong point [7]. That was the proof. They were not following a smell. They were following instructions.
+At the end of the trip, when they were near the place, they began to search, and then smell did help. The message was good, but not perfect. It was like "go north for two kilometres and then look for a red door".
+
+## Two hundred toys
+A dog cannot dance the way to the park, but some dogs understand surprisingly many words. In 2004 researchers in Germany studied a border collie named Rico. His owner said that he knew the names of over two hundred toys. To avoid the problem of Clever Hans, the toys were put in another room, where nobody could look at the right one or move their eyes. Rico went in alone and usually came back with the correct toy.
+Then came a harder test. Among toys that he knew, there was one new thing. The owner used a word that Rico had never heard. He often brought the new thing, as if he had thought, "I know the names of all the others, so this strange word must belong to this strange object" [8]. Small children do the same.
+Is this language? It is certainly learning, and it is certainly communication. But human language does something more. We put words together in new ways, and the order changes the meaning. "The dog bites the man" is not "the man bites the dog". With a few thousand words we can say things that nobody has ever said before. The dance of the bee is exact, but it has only one subject.
+@table Three ways to share information
+Question | Bee dance | Rico | Human language
+Can it describe things that are not here? | Yes, places with food | He finds things in another room | Yes, anything
+Can it make new messages? | New places, one subject | No | Without limit
+Who speaks? | Bees | Only the owner | Everybody
+@end
+@key
+Communication is common in nature. What seems rare is a system that can say new things about any subject.
+@end
+@case A better camera
+Elena asked for a new camera, and this time she used what she had learned. If a bird sends messages with a dance, perhaps it can also send messages with things. "Why would an animal want a glove that it cannot wear, a spoon that it cannot use and a key for a boat that it cannot drive?" she asked her professor on the phone. "Perhaps it is not for doing something. Perhaps it is for showing something."
+There was a short silence. "That is a very good sentence," said the professor. "Write it down, and then try to prove that it is wrong."
+@end
+
+@words
+hive | n. | a home for bees | 蜂巢、蜂箱 | inside the hive
+direction | n. | the way that something moves or points | 方向 | fly in the right direction
+distance | n. | how far one place is from another | 距離 | a short distance
+code | n. | a system of signs that carries a message | 密碼、編碼 | read the code
+radar | n. | a system that uses radio waves to find moving things | 雷達 | follow by radar
+instruction | n. | information about how to do something | 指示 | follow instructions
+object | n. | a thing that you can see and touch | 物體 | a strange object
+communication | n. | the act of sharing information | 溝通 | animal communication
+@end
+@quiz
+? What does "straight up on the wall" mean in the dance?
+- Fly high into the air.
+- The food is very near.
++ Fly towards the sun.
+- Go back to sleep.
+= 牆上的「上」代表太陽的方向，角度偏多少就往旁邊偏多少飛。
+? Why was it important to move some bees to a new starting place?
++ They flew the direction in the message, so they were not simply following a smell.
+- They were tired and needed help.
+- The radar only worked in one place.
+- The flowers had been moved too.
+= 換了起點還照同樣方向飛、飛錯地方，證明牠們跟的是「指示」，不是氣味。
+? Why were Rico's toys in another room?
+- He was afraid of his owner.
+- There were too many toys.
+- The new toy was dangerous.
++ Nobody could give him a signal with their eyes or body.
+= 這是為了避免 Clever Hans 效應。
+? What can human language do that the bee dance cannot?
+- Describe something far away
++ Talk about any subject in new combinations
+- Give a direction
+- Use the body to send a message
+= 蜜蜂也能講遠方的事，但主題只有一個；人可以組出沒人說過的新句子。
+@end
+@write Give a friend directions from your home to a shop in the style of a bee: only direction and distance. Then add one thing that a bee could not say. Write four sentences.
+Walk towards the morning sun for about three hundred metres. Then turn a little to the right and go on for two minutes. You are now very near, so look for a yellow sign. The owner is kind, but do not ask him about football.
+@end
+
+# Who Is in the Mirror?
+> Explain the mirror test and its four stages.
+> Discuss why failing a test may not mean failing to understand.
+> Describe the problem that a small fish has caused.
+
+## A spot of red
+Put a mirror in front of a dog, and the dog may bark, look behind the glass and then lose interest. Put a mirror in front of a child of two, and the child may pull a face, laugh and touch its own nose. At some point between one and two years of age, most children discover something great: that is me.
+In 1970 Gordon Gallup asked whether other animals could discover it. He gave young chimpanzees a mirror for ten days. At first they behaved as if they had met a stranger. They shouted and showed their teeth. After some days this stopped. They began to use the mirror to look at parts of their bodies that they could not normally see, such as the inside of their mouths.
+Then Gallup did something clever. While the animals were asleep under a drug, he put red colour above one eye and on one ear, where they could not see it or feel it. When they woke up, there was no change until the mirror came back. Then they looked, and they touched the red spot. They did not touch the one in the glass. They touched the one on their own head [9]. Chimpanzees that had never seen a mirror before did not do this.
+This is called the mark test, and for many years it was seen as an entrance exam for a very small club.
+
+## Happy at the zoo
+Who else is in the club? In 2006, researchers put a mirror into the home of three elephants at the Bronx Zoo in New York. It had to be very large, and very strong. The elephants went through the same stages as the chimpanzees.
+@table Four stages in front of a mirror
+Stage | What the animal does | What it may be thinking
+1 | It behaves as if it had met another animal | Who are you?
+2 | It looks behind the mirror | Where are you?
+3 | It moves in strange ways and watches | Why do you do what I do?
+4 | It looks at its own body with the mirror's help | Oh.
+@end
+One of them, an elephant named Happy, passed the mark test. She touched a white cross on her own head again and again with her trunk, although she had never seen it without the mirror. The other two did not [10]. Does that mean that Happy knew who she was and her friends did not? Probably not. Elephants throw dust and mud on themselves for pleasure. Perhaps a mark is simply not very important to an elephant.
+That is the first problem of the test. An animal can fail because it does not understand, or because it does not care. Dogs often fail. But dogs do not live in a world of pictures. They live in a world of smells. If dogs designed the test, we would all have to recognise ourselves on a lamp post, and we would do very badly.
+
+## The fish that spoiled the party
+The second problem arrived in 2019, and it was about ten centimetres long. The cleaner wrasse is a small fish that eats tiny animals from the skin of bigger fish. Spots on skin are its job. When researchers put a brown mark on its throat, where it could only see it in a mirror, the fish looked at the mirror, swam down and rubbed its throat on the ground, as if it wanted to clean itself. It did not do this without a mirror, or when the mark had no colour [11].
+Some scientists were delighted. Others said that it could not be true, or that it meant something else. In a new study, all fourteen fish did it again when the mark was brown, like a real parasite. With blue or green marks, they did not [12].
+The authors wrote that we now have a choice. Either this small fish has some idea of itself, or the famous test does not measure what we thought. Both answers are uncomfortable, and that is why it is good science.
+@key
+When an animal fails a test, ask two questions. Did it not understand, or was it the wrong test?
+@end
+@case Elena changes the test
+The new camera worked, but nothing came to the table for a week. "So there is no thief," said Paco. "Or it is the wrong test," said Elena. She thought about what she had put out: small spoons, short pieces of string. What if the thief wanted something bigger?
+She cut an old white plastic bag into long strips and put them on the grass. Next to them she put green, yellow and red strips of the same size, and also some clear ones with no colour. The next morning, all the white ones had gone. The green, yellow, red and clear ones were still there. And on the film, for two seconds, there was a wide shadow on the grass. It was much too big for a magpie.
+@end
+
+@words
+mirror | n. | a piece of glass in which you can see yourself | 鏡子 | look in the mirror
+stranger | n. | a person or animal that you do not know | 陌生人 | meet a stranger
+mark | n. | a spot or line on something | 記號、斑點 | put a mark on
+stage | n. | one part of a longer process | 階段 | the first stage
+trunk | n. | the long nose of an elephant | 象鼻 | touch with its trunk
+design | v. | to plan how something will be | 設計 | design a test
+parasite | n. | a small animal that lives on another and harms it | 寄生蟲 | remove a parasite
+measure | v. | to find the size or amount of something | 測量 | measure intelligence
+@end
+@quiz
+? Why did Gallup put the red colour where the chimpanzees could not see it?
+- He wanted to hide his mistake.
++ They could then only discover it with the help of the mirror.
+- Red is a dangerous colour for them.
+- He wanted them to feel pain.
+= 看不到也感覺不到，牠們只能靠鏡子發現，才能證明牠知道鏡中是自己。
+? Why might the other two elephants have failed?
+- They were blind.
+- They were afraid of Happy.
+- The mirror was too small.
++ A mark on the skin may not matter to them.
+= 沒通過可能是「不在乎」，不一定是「不懂」。
+? Why is a brown mark a good test for the cleaner wrasse?
++ It looks like something the fish naturally wants to remove.
+- It is the only colour that the fish can see.
+- It cannot be seen in the mirror.
+- It is the colour of the fish.
+= 牠的工作就是清掉棕色的小寄生蟲，所以棕色記號對牠有意義。
+? What did Elena learn from the strips?
+- The thief likes every colour.
+- The thief is a magpie.
++ The thief is large and chooses white.
+- The thief takes only clear plastic.
+= 只有白色的被拿走，而且影子比喜鵲大很多。
+@end
+@write Design a "mirror test" for a dog that uses smell. Describe it in five sentences.
+I would put several small boxes in a room. One box has the dog's own smell, and the others have the smells of strange dogs. In another box I would mix the dog's own smell with something new. If the dog spends more time with this changed smell, perhaps it knows that something about "me" is different. I would ask a person who does not know which box is which to watch the dog.
+@end
+
+# Potatoes, Nuts and Songs
+> Explain what scientists mean by culture in animals.
+> Describe differences between groups of chimpanzees.
+> Say why losing old animals can mean losing knowledge.
+
+## The monkey who washed her food
+In 1953, on the small Japanese island of Koshima, scientists were giving sweet potatoes to wild monkeys, so that they could watch them more easily. The potatoes were covered with sand. One day a young female, whom they called Imo, carried hers to a stream and washed it.
+Soon other young monkeys did it too, and then some of the mothers. The older males hardly ever learned. Later the monkeys moved to the sea, and perhaps they liked the salt. Imo died long ago, but the habit stayed. Monkeys who had never met her washed their potatoes.
+The word that many scientists use for this is culture. It may sound too grand for a wet potato. But think about what human culture is. You did not invent the way you greet people, hold your chopsticks or cook rice. You were not born with it either. You learned it from others, and in another place people do it differently. If this is culture, then the monkeys of Koshima have a little of it.
+
+## Thirty-nine habits
+How much culture can animals have? In 1999 a group of researchers, among them Jane Goodall, put their notes together. They had watched seven groups of wild chimpanzees in different parts of Africa, and all their years of observation together came to 151.
+They asked a strict question. Which habits are normal in one place and missing in another, although nothing in the environment explains it? If there are no nuts, nobody can open nuts, and that is not culture. But if there are nuts and stones in both places, and only one group opens the nuts, then something else is going on.
+They found thirty-nine such habits [13]. In some groups in West Africa, chimpanzees put a hard nut on a flat stone and hit it with another one. It takes a young animal several years to learn this well. In other groups the nuts lie on the ground, and nobody uses them. Even the way of holding hands while they clean each other's hair is different from group to group.
+@table How to recognise culture in animals
+Question | If yes | If no
+Is it missing in some groups of the same kind? | It may be culture | It is probably something they are all born with
+Can the environment explain the difference? | Then it is probably not culture | It may be culture
+Do young animals learn it from others? | It may be culture | Perhaps each one finds it alone
+@end
+
+## What disappears with the old ones
+This changes the way we think about protecting nature. We usually count animals. There are so many elephants, so many whales. But if part of what an animal knows is in the memory of the group, then numbers are not enough.
+In dry years, a family of elephants may live or die because an old female remembers a water hole that she visited thirty years ago. When people kill the oldest animals for their long teeth, they also take away the map. Humpback whales sing songs that change over the years, and a song can travel from one group to another across the Pacific. Some small songbirds that are now very rare sing the wrong songs, because there are too few adult males left to teach the young ones.
+A zoo can keep the body of an animal safe. It is much harder to keep what its grandmother knew.
+@key
+Some animal knowledge is not in the genes. It lives in the group, and it can be lost.
+@end
+@case The nest in the old pine
+At the edge of the wetland stood a tall pine. Elena had seen a large, dark nest in it, built of sticks. She borrowed a strong telescope and set it up at a good distance, because birds with eggs must not be disturbed.
+The nest was not only sticks. All around the edge there was something white, moving a little in the wind. It looked like paper flags after a party. She turned the telescope slowly. A strip of plastic bag. A ribbon. Something with four fingers and a thumb. And there, hanging from a branch, was a flat white label with a small piece of metal under it.
+A large brown bird landed next to it, looked at the strips for a moment and moved one of them a little to the left. "Paco," said Elena into her phone, "I have found the key of the boat. I am afraid that it has a new owner."
+@end
+
+@words
+culture | n. | the habits and ideas that a group learns and shares | 文化 | animal culture
+habit | n. | something that is done regularly | 習慣 | learn a habit
+observation | n. | the act of watching carefully | 觀察 | years of observation
+environment | n. | the land, water, plants and weather around a living thing | 環境 | in the same environment
+strict | adj. | with clear rules that must be followed | 嚴格的 | a strict question
+protect | v. | to keep something safe | 保護 | protect nature
+gene | n. | a part of a cell that is passed from parents to children | 基因 | in the genes
+disturb | v. | to stop somebody from working or resting | 打擾 | do not disturb the birds
+@end
+@quiz
+? Why is Imo's habit called culture?
++ Other monkeys learned it, and it continued after her death.
+- All monkeys in the world wash potatoes.
+- The scientists taught it to her.
+- She was born with it.
+= 別的猴子從她那裡學會，她死後仍然延續，這就是「學來並共享」的習慣。
+? Two groups live near nuts and stones, but only one opens nuts. What does this suggest?
+- One group has no hands.
+- The nuts are different.
++ The habit may be learned within a group.
+- The other group is ill.
+= 環境一樣、行為不同，環境不能解釋，所以可能是群體裡學來的。
+? Why is the death of an old elephant such a loss for the family?
+- She eats more than the others.
++ She may remember places that the others have never seen.
+- Young elephants cannot walk alone.
+- Only old elephants can drink.
+= 老母象記得多年前的水源，她死了，這張「地圖」也沒了。
+? What did Elena see around the edge of the nest?
+- Silver coins
+- Green leaves
+- Young magpies
++ White things that had disappeared from the station
+= 塑膠條、緞帶、手套和鑰匙的白標籤，全在鳥巢邊緣。
+@end
+@write Describe one habit in your family that a visitor would find strange. Where did it come from? Write four or five sentences.
+In my family we always eat fruit before dinner, not after it. Visitors think that this is strange, because they expect fruit at the end. My grandfather started it, because he said that a hungry person enjoys an apple more. He died before I was born, but we still do it. I suppose I am a little like the monkeys of Koshima.
+@end
+
+# The White Things
+> Solve the mystery and explain the evidence.
+> Say what an honest signal is.
+> Use the lessons of the book to judge a claim about an animal.
+
+## What the magpie did not do
+Let us begin with the accused. All over Europe people say that magpies steal shining things. There is even an opera about it, "The Thieving Magpie", in which a girl is nearly killed for a theft that a bird has done.
+In 2014 a team in England tested the story. They put small piles of nuts on the ground for wild magpies, and next to the nuts they placed screws, rings and foil. Some of the objects were shining, and some were painted a dull blue. The magpies did not fall in love with the silver. They were nervous of all the objects, shining or not, and ate less when these were near [14]. The authors thought that people notice when a magpie picks up something bright, and do not notice when it picks up something dull. One such story is remembered for a hundred years. A thousand ordinary days are forgotten.
+
+## What the kite did
+The bird in the pine tree was a black kite, a large hunting bird that comes to southern Spain from Africa every spring. In 2011 a team led by Fabrizio Sergio published a study of kites in Doñana, in the south of Spain. They looked at 127 nests. In the weeks before the eggs came, most of the pairs decorated their nests, mostly with white plastic. When the scientists offered them strips of different colours, the birds chose white [15].
+Why white? It is easy to see from the air. And why at all? Here the scientists noticed a pattern. Very young kites and very old ones had little or no plastic. Birds in the best years of their lives had the most. These strong birds also had the best places and raised the most young.
+Then they tried an experiment. They added extra plastic to some nests. You might expect the owners to be pleased. Many of them took it away again. It seems that a nest full of white says to other kites, "This place belongs to a strong pair. Do not try." If you are strong, that saves you a lot of fighting. If you are weak and you say it, stronger birds will come and test you.
+Scientists call this an honest signal. It is honest not because the bird is good, but because lying is expensive.
+@table The evidence against the kite
+Clue | Magpie | Black kite
+Everything stolen was white | No special reason | Kites prefer white decoration
+Light plastic, string, cloth | Not useful | Good for the edge of a nest
+Only in March and April | Magpies are here all year | Kites arrive and nest in spring
+A very wide shadow | Too small | Fits
+The things were found | Not in a magpie's nest | In the kite's nest
+@end
+
+## Four questions to keep
+You can use the method of this book for every video of a "genius" cat or dog that somebody sends you.
+First, could somebody be giving a signal, as with Hans? Second, is this normal for the species, as with Betty's bending? Third, if the animal failed, was it the right test, as with the elephants? And fourth, do I believe this because of evidence, or because it is a good story?
+None of these questions makes animals smaller. In my experience the opposite happens. A horse that counts would be a strange little human. A horse that reads your face better than your friends do is something much more interesting: another mind, with its own way of being clever.
+@key
+Do not ask whether animals are like us. Ask what they are like.
+@end
+@case The key of the boat
+Nobody climbed the tree. There were eggs in the nest, and the law protects them, and the law is right. For three months the team borrowed a boat from a neighbour. Elena watched the kites from far away and wrote down how many times other kites came near. It was almost never.
+In July, when the young birds had flown, a climber went up and came down with a bag. One glove, one ribbon, one spoon and one key. The label said "BOAT", and under the word there were small marks from a beak.
+Paco hung the glove on the wall of his kitchen. Visitors often ask about it. "Everybody knows," he tells them, "that magpies steal things that shine." Then he waits, and he watches their faces, and when they nod, he puts down his knife and tells them the whole story from the beginning. He starts with the horse.
+@end
+
+@words
+accuse | v. | to say that somebody has done something wrong | 指控 | accuse somebody of theft
+decorate | v. | to make something look better by adding things to it | 裝飾 | decorate a nest
+pair | n. | two animals that live and have young together | 一對 | a strong pair
+pattern | n. | a regular way in which something happens | 規律、模式 | notice a pattern
+honest | adj. | that tells the truth | 誠實的 | an honest signal
+expensive | adj. | costing a lot, in money or in other ways | 代價高的 | lying is expensive
+species | n. | a group of animals or plants of the same kind | 物種 | the same species
+nervous | adj. | a little afraid | 緊張的 | nervous of new objects
+@end
+@quiz
+? What did the study of magpies show?
+- They steal only silver.
++ They were nervous of the objects, whether these shone or not.
+- They prefer blue rings.
+- They hide nuts under foil.
+= 閃亮和不閃亮的東西牠們都怕，並沒有特別愛亮晶晶的。
+? Why did some kites remove the extra plastic?
+- It was too heavy for the tree.
+- They did not like white.
+- They needed it for another nest.
++ Showing more than they could defend could bring trouble.
+= 裝飾等於說「我很強」，說大話會引來更強的鳥挑戰。
+? What makes the signal honest?
++ A weak bird that uses it pays a high price.
+- Kites are kind birds.
+- All kites use the same amount.
+- Scientists check the nests.
+= 不是因為鳥有道德，而是說謊的代價太高。
+? Why did the team wait until July to get the key?
+- They had lost interest in the boat.
+- The climber was on holiday.
++ The nest had eggs and then young birds, and it was protected.
+- The key was not real.
+= 有蛋和幼鳥的鳥巢受法律保護，不能打擾，等小鳥飛走才上去。
+@end
+@write Somebody sends you a video of a parrot that "understands" sad music and cries. Use two of the four questions to write a careful answer in five sentences.
+It is a lovely video, but I have some questions. First, is the owner doing something behind the camera, such as moving a hand or a piece of food? The bird may be answering a signal, like Clever Hans. Second, do parrots of this kind often make this sound when there is no music? If we film the bird on ten days, with sad music, happy music and silence, we will know more.
+@end
+
+@refs
+[1] Samhita, L., & Gross, H. J. (2013). The "Clever Hans phenomenon" revisited. Communicative & Integrative Biology, 6(6), e27122. | https://pubmed.ncbi.nlm.nih.gov/24563716/
+[2] Weir, A. A. S., Chappell, J., & Kacelnik, A. (2002). Shaping of hooks in New Caledonian crows. Science, 297(5583), 981. | https://pubmed.ncbi.nlm.nih.gov/12169726/
+[3] Rutz, C., Sugasawa, S., van der Wal, J. E. M., Klump, B. C., & St Clair, J. J. H. (2016). Tool bending in New Caledonian crows. Royal Society Open Science, 3(8), 160439. | https://pubmed.ncbi.nlm.nih.gov/27853622/
+[4] Finn, J. K., Tregenza, T., & Norman, M. D. (2009). Defensive tool use in a coconut-carrying octopus. Current Biology, 19(23), R1069–R1070. | https://pubmed.ncbi.nlm.nih.gov/20064403/
+[5] Clayton, N. S., & Dickinson, A. (1998). Episodic-like memory during cache recovery by scrub jays. Nature, 395(6699), 272–274. | https://pubmed.ncbi.nlm.nih.gov/9751053/
+[6] Cornell, H. N., Marzluff, J. M., & Pecoraro, S. (2012). Social learning spreads knowledge about dangerous humans among American crows. Proceedings of the Royal Society B, 279(1728), 499–508. | https://pubmed.ncbi.nlm.nih.gov/21715408/
+[7] Riley, J. R., Greggers, U., Smith, A. D., Reynolds, D. R., & Menzel, R. (2005). The flight paths of honeybees recruited by the waggle dance. Nature, 435(7039), 205–207. | https://pubmed.ncbi.nlm.nih.gov/15889092/
+[8] Kaminski, J., Call, J., & Fischer, J. (2004). Word learning in a domestic dog: Evidence for "fast mapping". Science, 304(5677), 1682–1683. | https://pubmed.ncbi.nlm.nih.gov/15192233/
+[9] Gallup, G. G. (1970). Chimpanzees: Self-recognition. Science, 167(3914), 86–87. | https://pubmed.ncbi.nlm.nih.gov/4982211/
+[10] Plotnik, J. M., de Waal, F. B. M., & Reiss, D. (2006). Self-recognition in an Asian elephant. Proceedings of the National Academy of Sciences, 103(45), 17053–17057. | https://pubmed.ncbi.nlm.nih.gov/17075063/
+[11] Kohda, M., Hotta, T., Takeyama, T., Awata, S., Tanaka, H., Asai, J., & Jordan, A. L. (2019). If a fish can pass the mark test, what are the implications for consciousness and self-awareness testing in animals? PLoS Biology, 17(2), e3000021. | https://pubmed.ncbi.nlm.nih.gov/30730878/
+[12] Kohda, M., Sogawa, S., Jordan, A. L., et al. (2022). Further evidence for the capacity of mirror self-recognition in cleaner fish and the significance of ecologically relevant marks. PLoS Biology, 20(2), e3001529. | https://pubmed.ncbi.nlm.nih.gov/35176032/
+[13] Whiten, A., Goodall, J., McGrew, W. C., et al. (1999). Cultures in chimpanzees. Nature, 399(6737), 682–685. | https://pubmed.ncbi.nlm.nih.gov/10385119/
+[14] Shephard, T. V., Lea, S. E. G., & Hempel de Ibarra, N. (2015). "The thieving magpie"? No evidence for attraction to shiny objects. Animal Cognition, 18(1), 393–397. | https://pubmed.ncbi.nlm.nih.gov/25123853/
+[15] Sergio, F., Blas, J., Blanco, G., Tanferna, A., López, L., Lemus, J. A., & Hiraldo, F. (2011). Raptor nest decorations are a reliable threat against conspecifics. Science, 331(6015), 327–330. | https://pubmed.ncbi.nlm.nih.gov/21252345/
+@end

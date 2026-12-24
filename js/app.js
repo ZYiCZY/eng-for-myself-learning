@@ -375,10 +375,10 @@ function hydratePhonePhotos(){
 // must never mount into a later page or duplicate an interactive panel.
 const deferredModules=new Map();
 const deferredFiles={
- bookExport:'./book-export.js?v=20261225-press10',
+ bookExport:'./book-export.js?v=20261225-press11',
  knowledge:'./knowledge.js?v=20261224-read2',
- floors:'./astral-floors.js?v=20261225-press10',
- university:'./university-press.js?v=20261225-press10',
+ floors:'./astral-floors.js?v=20261225-press11',
+ university:'./university-press.js?v=20261225-press11',
  openLibrary:'./open-library.js?v=20261224-read2',
  mysteryShelf:'./mystery-shelf.js?v=20261224-read2',
  libraryFloors:'./library-floors.js?v=20261224-dict1',

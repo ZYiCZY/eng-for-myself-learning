@@ -1,0 +1,616 @@
+title: The Quiet Army
+subtitle: How Your Body Fights Back
+level: B1
+subject: 健康醫學
+colour: #7a3340
+intro: 合唱團週末有二十三個人同時病倒，廚房、冰塊和水果沙拉都有嫌疑。跟著護理師 Ida 一邊查案，一邊讀懂發燒、疫苗、抗生素和過敏。這是閱讀教材，不能取代醫師的建議。
+
+# The Wall
+> Name the body's first defences.
+> Explain why most germs never make you ill.
+> Describe the facts of the Marlow House case.
+
+## A bad Sunday
+On a Saturday in November, forty singers came to Marlow House, a large old building by a lake, for a choir weekend. They sang all day, ate together in the evening and went to bed happy. By Sunday night, twenty-three of them were ill. They had stomach pain, they were sick again and again, and one man was too weak to stand up.
+On Monday morning a nurse named Ida Brandt drove up the long road to the house. Ida did not work in a hospital. Her job was to find out why groups of people became ill at the same time. "People think I look for germs," she told the manager. "Mostly I look for stories. Who ate what? Who touched what? Who was fine, and why?"
+That last question surprised the manager. Everybody was talking about the twenty-three. But seventeen people had slept in the same rooms, sung in the same hall and eaten at the same tables, and nothing had happened to them. Were they lucky, or was there a reason?
+
+## The first line
+To answer that, we have to begin with something that never makes the news: the enormous number of times when you do not become ill.
+There are bacteria on this page if you are reading it on paper, and on the screen if you are reading it on a phone. There are more on your hands. You breathe in tiny living things all day long. Most of them cannot hurt you, and some of them help you. A few could be dangerous, and nearly all of those are stopped before they get in.
+The first defence is the skin. It is not only a cover. Its outer part is made of dead, dry cells, packed closely together, and they fall off all the time and take germs with them. Skin is also slightly acid, and many bacteria do not like that. This is why a small cut matters. It is an open door in a very good wall.
+But the body cannot be closed completely. We need to breathe, eat and see, so there are soft, wet places in the wall: the nose, the mouth, the eyes, the lungs and the long tube from the mouth to the stomach and beyond. These places have their own guards.
+@table Guards at the soft places
+Place | Guard | What it does
+Eyes | Tears | Wash the eye and carry a substance that breaks some bacteria
+Nose and lungs | Mucus and tiny hairs | Catch dust and germs and move them out
+Stomach | Strong acid | Kills a large part of what we swallow
+Gut | Friendly bacteria | Take the space and food that harmful bacteria need
+@end
+Mucus has a bad name, but it is a clever trap. It is sticky, so germs cannot move easily. In the lungs, millions of tiny hairs push it slowly upwards, like a moving floor, until you swallow it. Then it falls into the acid of the stomach. You do this all day without noticing.
+@fig bodywall | Most germs meet three problems, one after another. Only a few get past all of them.
+
+## A question of numbers
+Doctors often use the word "dose". It means how much of something enters the body. A small number of germs may be stopped by the guards. A large number may be too many. And some germs are so good at their work that a very small dose is enough.
+@case Ida's first page
+Ida wrote three facts in her notebook. One: all the sick people became ill between Sunday morning and Sunday night, almost together. Two: nobody had a cough. Three: the problem was in the stomach and the gut.
+"So it probably did not arrive through the nose," she said. "It came in through the mouth. Something passed the acid. And because everybody became ill within one day, they probably met it at about the same time." She underlined two words: Saturday dinner.
+@end
+@key
+Illness is the exception. The skin, mucus, acid and friendly bacteria stop most germs before the rest of the immune system has any work to do.
+@end
+
+@words
+germ | n. | a very small living thing that can cause illness | 病菌 | spread germs; kill germs
+bacteria | n. | very small living things, some useful and some harmful (plural) | 細菌（複數） | harmful bacteria; friendly bacteria
+defence | n. | protection against an attack | 防禦 | the first line of defence
+mucus | n. | the thick wet substance inside the nose and lungs | 黏液 | produce mucus
+acid | n. | a strong chemical substance that can break things down | 酸 | stomach acid
+swallow | v. | to make food or drink go down your throat | 吞下 | swallow food; hard to swallow
+dose | n. | the amount of something that enters the body | 劑量 | a small dose; a high dose
+gut | n. | the long tube where food goes after the stomach | 腸道 | gut bacteria
+@end
+@quiz
+? Why does Ida want to know about the seventeen people who were fine?
+- They probably lied about dinner.
++ The difference between them and the sick people may show the cause.
+- They need medicine first.
+- They did not sleep at the house.
+= 找原因要比較「生病的人」和「沒事的人」有什麼不同，只看病人是看不出來的。
+? What does mucus mainly do in the lungs?
+- It gives the body energy.
+- It kills every virus at once.
+- It makes breathing faster.
++ It catches dust and germs so that they can be moved out.
+= 黏液是陷阱：先黏住，再由細小的毛往上推出去。
+? Why is a small cut in the skin important?
++ It opens a way through the wall.
+- It makes the skin more acid.
+- It stops dead cells from falling off.
+- It always becomes a serious illness.
+= 皮膚是一道牆，傷口就像門打開了，但不是每個傷口都會變嚴重。
+? Why does Ida underline "Saturday dinner"?
+- Because the soup tasted strange
+- Because everybody coughed at dinner
++ Because the sick people probably met the germ through the mouth at about the same time
+- Because dinner was the only time people sang
+= 沒有人咳嗽、都是腸胃症狀，而且幾乎同時發病，所以先懷疑大家一起吃的那一餐。
+@end
+@write Your friend says, "Germs are everywhere, so I will certainly get ill." Answer in three or four sentences.
+It is true that germs are everywhere, but most of them cannot hurt you. Your skin, the mucus in your nose and the acid in your stomach stop many of the others. You should still wash your hands, because a smaller dose is easier for your body to stop. Being careful is useful, but being afraid all day is not.
+@end
+
+# The Alarm
+> Explain what inflammation is and why it hurts.
+> Describe what a fever is for.
+> Tell the difference between a symptom and a cause.
+
+## When the wall is broken
+Imagine that you are cutting an apple and the knife slips. It is a small cut, and you forget it. Next morning your finger is red, warm, a little fat and painful. It feels as if something has gone wrong. In fact, something has gone right.
+When cells are damaged, or when they find something that does not belong to the body, they send out chemical signals. The small blood vessels near the cut become wider, so more blood arrives. That is why the skin is red and warm. The walls of the vessels also become a little open, so water and white blood cells can move out into the skin. That is why the finger is fat. The pressure and the chemicals make the nerves more sensitive. That is why it hurts, and the pain has a use: it makes you leave the finger alone.
+Doctors call this inflammation. The word comes from an old word for fire. It is the alarm, the open road and the first soldiers, all at once.
+
+## The first soldiers
+White blood cells is a family name. The first members of the family to arrive are not clever, but they are quick. Some of them, called phagocytes, simply eat. They close around a bacterium, take it inside and break it into pieces. The yellow-white liquid that sometimes comes out of a bad cut is called pus, and it contains many of these cells, dead after their work.
+These first soldiers do not need to know exactly who the enemy is. They look for general signs that something is strange, such as a type of cell wall that bacteria have and human cells do not have. This part of the system is called innate immunity. "Innate" means that you were born with it. It answers in minutes or hours, and it answers in the same way every time.
+
+## What a fever is for
+Sometimes the signals do not stay in one place. They travel in the blood to the brain, to the part that controls temperature. Normally this part works like the control on a heater, and it is set at about 37 degrees. The signals tell it to choose a higher number.
+Now something strange happens. Your temperature is 37 degrees, but your brain wants 39. So you feel cold, although you are not cold. You shake, because moving muscles make heat. You ask for another blanket. Later, when the control goes back to normal, your body is suddenly too hot, and you begin to sweat.
+Why would the body do this? Many bacteria and viruses grow less well when it is hotter, and some of our own defence cells work faster. A fever is therefore not the illness. It is part of the answer to the illness.
+This does not mean that a fever is always safe. It uses a lot of energy and water, and a very high fever, a fever that lasts for days, or a fever in a small baby needs a doctor. The point is only that the number on the thermometer is a message. It tells you that the alarm is ringing. It does not tell you who is at the door.
+@key
+Redness, heat, pain and fever are symptoms. They usually come from the body's own answer, not directly from the germ.
+@end
+@table The same finger, two ways to read it
+What you see or feel | It seems to mean | What is really happening
+Red and warm | Something is burning | More blood is arriving
+Fat | The damage is growing | Water and white cells are moving in
+Painful | The finger is getting worse | You are being told to protect it
+@end
+@case The man who was too weak to stand
+The man in Room 6 was named Mr Oakes. He was sixty-eight, and he looked terrible. "Which medicine will stop this?" asked his wife. "He has lost everything he drank since yesterday."
+"His body is trying to throw the germ out," said Ida. "It is unpleasant, but it is a kind of defence. What worries me is not the sickness. It is the water." She gave him a special drink with salt and sugar in it, one small spoon at a time, and she called a doctor, because older people become dry quickly.
+Then she asked her question. "Mrs Oakes, you feel well. Did you eat the same dinner as your husband?" Mrs Oakes thought about it. "Nearly," she said. "I never eat dessert."
+@end
+
+@words
+inflammation | n. | redness, heat and pain in a part of the body that is hurt or infected | 發炎 | cause inflammation; reduce inflammation
+symptom | n. | a change in the body that shows you are ill | 症狀 | common symptoms; show symptoms
+blood vessel | n. | a tube that carries blood through the body | 血管 | a small blood vessel
+white blood cell | n. | a cell in the blood that fights infection | 白血球 | white blood cells arrive
+innate | adj. | that you are born with | 先天的 | innate immunity
+fever | n. | a body temperature that is higher than normal | 發燒 | have a fever; a high fever
+sweat | v. | to lose water through the skin when you are hot | 流汗 | begin to sweat
+sensitive | adj. | easily hurt or quick to feel something | 敏感的 | sensitive skin; sensitive nerves
+@end
+@quiz
+? Why does a cut finger become red and warm?
+- The bacteria are producing fire.
++ More blood is arriving in wider vessels.
+- The skin is losing blood to the air.
+- The nerves have stopped working.
+= 血管變寬、更多血流過來，所以又紅又熱。
+? Why do you feel cold at the start of a fever?
+- Your body has become colder than normal.
+- You have lost too much water.
+- White cells have eaten your heat.
++ The brain has chosen a higher temperature than you have now.
+= 大腦把目標溫度調高了，體溫還沒追上，所以覺得冷、會發抖。
+? What is true of innate immunity?
++ It is fast and answers in the same general way every time.
+- It remembers each germ by name.
+- It starts only after a vaccine.
+- It needs two weeks to begin.
+= 先天免疫快但不挑對象；會記住對手的是下一章的另一套系統。
+? What new clue does Mrs Oakes give?
+- She was also ill, but only a little.
+- She ate dinner in another house.
++ She ate almost the same meal, but not the dessert.
+- She cooked the meal herself.
+= 她沒事，而她和丈夫唯一的差別是「不吃甜點」，這就是線索。
+@end
+@write Explain to a younger student why a fever makes us shake. Use three or four sentences.
+When you are ill, your brain can choose a higher temperature than normal. Your body is still at 37 degrees, so the brain thinks it is too cold. It makes your muscles move quickly, and that movement makes heat. This is why you shake, although your skin feels hot to other people.
+@end
+
+# The Ones Who Remember
+> Explain how the slow part of the immune system works.
+> Say what an antibody does.
+> Understand why the second meeting is different.
+
+## A library of keys
+The quick soldiers in Chapter 2 are useful, but they have a weakness. They do not learn. If they were the whole army, each cold and each cut would be like the first one, for your whole life.
+There is a second part of the system, and it is one of the strangest things in nature. Your blood contains white cells called lymphocytes. Each one carries a tool on its surface that fits one particular shape, as a key fits one lock. The important point is that the body does not wait to see a germ and then design a key. It makes an enormous number of different keys in advance, almost by chance. Most of them will never be used. But if a new germ arrives, there is a good possibility that somewhere, one cell already has a key that fits.
+When that cell meets its shape, it begins to divide. One becomes two, two become four, and after some days there are many thousands of copies, all with the right key. This is the reason why a new illness lasts for a week or more. You are not waiting for medicine. You are waiting for one cell to become an army.
+
+## Two kinds of help
+There are two main families of lymphocytes. B cells make antibodies. An antibody is a small piece of protein, shaped like the letter Y, that holds on to one particular shape. When many antibodies cover a virus, it cannot enter your cells easily, and the eating cells find it more quickly. The antibody does not usually kill. It marks and blocks.
+T cells work differently. Some of them give orders and help the B cells. Others look for your own cells that already have a virus inside. A virus cannot copy itself alone. It enters a cell and uses it as a factory. The T cell finds the factory and closes it, together with everything inside.
+This part of the system is called adaptive immunity, because it adapts, or changes, to fit the enemy.
+@table Two parts of one army
+Question | Innate | Adaptive
+How fast is it? | Minutes to hours | Days, the first time
+How exact is it? | It knows general signs | It knows one particular shape
+Does it remember? | Hardly at all | Yes, often for years
+@end
+
+## The second time
+When the germ has gone, most of the new cells die, because the body cannot feed such a large army for ever. But a few stay. They are called memory cells, and they wait quietly, sometimes for the rest of your life.
+If the same germ comes back, there is no search for the right key. The memory cells divide at once, and the antibodies arrive sooner and in much larger numbers. You may have a very small illness, or you may notice nothing. This is what we mean when we say that somebody is immune.
+@fig immunememory | The first meeting is slow. The second is faster and stronger, because some cells stayed behind.
+Then why do we catch colds again and again? There are two reasons. First, "a cold" is not one illness. Many different viruses can cause it, and a key for one of them does not open the others. Second, some viruses change their shape. Influenza is famous for this. Your memory cells are waiting for a face, and the enemy comes back with a new one.
+@key
+Fast soldiers fight every enemy in the same way. Slow soldiers learn one enemy, and then remember it.
+@end
+@case Two sisters
+Ida spoke to two sisters, Greta and Lou, who had shared a room. Greta had been very ill. Lou felt fine. "It is not fair," said Greta. "She ate my dessert as well as her own!"
+Ida stopped writing. "Lou, have you had something like this before?" Lou nodded. "In September. Half of my school had it. I was sick for two days."
+"Then I must be careful with you," said Ida. "You may be fine because you did not meet the germ. Or you may be fine because you met it in September, and your body remembered. If I only count who is well, I cannot see the difference." It was a good lesson. One person's story can point in a direction, but it cannot prove anything. She needed all forty.
+@end
+
+@words
+lymphocyte | n. | a type of white blood cell that learns to know one enemy | 淋巴球 | B and T lymphocytes
+antibody | n. | a protein that holds on to one particular germ | 抗體 | produce antibodies
+protein | n. | a substance that the body uses to build and do many things | 蛋白質 | a piece of protein
+divide | v. | to separate into two or more parts | 分裂 | cells divide
+adaptive | adj. | able to change to fit a new situation | 適應性的 | adaptive immunity
+immune | adj. | protected against a particular illness | 免疫的 | immune to a disease
+virus | n. | a very small thing that can only copy itself inside living cells | 病毒 | catch a virus
+factory | n. | a place where things are made | 工廠 | use a cell as a factory
+@end
+@quiz
+? Why does a new illness often last a week or more?
+- The innate system sleeps for a week.
++ The few cells with the right key need time to divide.
+- Antibodies can only be made at night.
+- Memory cells must die first.
+= 剛開始只有極少數細胞有對的「鑰匙」，要花好幾天複製成大軍。
+? What does an antibody usually do?
+- It eats bacteria.
+- It divides into two viruses.
++ It holds on to a germ, so the germ is marked and blocked.
+- It raises the body temperature.
+= 抗體多半是「標記和擋住」，真正吃掉病菌的是別的細胞。
+? Why can you catch many colds in your life?
++ Many viruses cause colds, and some of them change.
+- Memory cells never stay in the body.
+- Colds destroy all your antibodies.
+- Cold weather creates new viruses.
+= 感冒不是一種病毒造成的，而且有些病毒會改變外形。
+? Why is Lou a difficult witness for Ida?
+- She refuses to answer.
+- She did not eat dessert.
+- She was ill on Sunday.
++ She may be well because she was already immune.
+= 她沒事可能是因為九月得過、已經有免疫力，不能證明甜點沒問題。
+@end
+@write Use the picture of keys and locks to explain why the second meeting with a germ is easier. Write four sentences.
+The first time, my body has only a few cells with the right key. They need several days to make enough copies, so I feel ill. After the illness, some of these cells stay in my body. The next time, the key is already there in large numbers, so the door opens quickly for my defence.
+@end
+
+# The Milkmaid and the Boy
+> Tell the story of the first vaccine.
+> Explain what a vaccine shows to the body.
+> Discuss how one person's immunity can protect others.
+
+## A disease that left marks
+For many centuries people lived in fear of smallpox. It killed a large part of the people who caught it, and it left deep marks on the faces of many who lived. But everybody knew one thing about it: if you had it once and survived, you did not have it again.
+In several parts of the world, including China, India and the Ottoman Empire, people used this knowledge long before anybody understood it. They took a little material from a person with a mild case and gave it to a healthy person, through the nose or through a small cut. It often worked. It was also dangerous, because it was real smallpox, and some people died of it or passed it to others.
+In the English countryside there was another piece of common knowledge. Women who milked cows sometimes caught cowpox, a mild disease that gave them spots on the hands. People said that these women did not get smallpox.
+
+## May 1796
+Edward Jenner was a country doctor who took this story seriously. On 14 May 1796 he took material from a cowpox spot on the hand of a young milkmaid named Sarah Nelmes. He put it into small cuts on the arm of James Phipps, the eight-year-old son of his gardener. The boy had a light fever and soon felt better. In July, Jenner gave him material from a real smallpox spot. Nothing happened [1].
+Today no doctor would be allowed to do this. A child cannot agree to such a risk, and one boy is not a proper test. But the idea was right. The word "vaccine" comes from the Latin word for cow, vacca.
+In 1980 the World Health Organization announced that smallpox had gone from the world. It is still the only human disease that people have removed completely.
+
+## A photograph of the enemy
+What does a vaccine do? Remember the two problems of adaptive immunity. It is slow the first time, and the first time may kill you. A vaccine gives you the first time without the danger.
+There are different ways to do it. Some vaccines contain a weak form of the germ. Some contain a dead one. Some contain only a small piece, and some give your cells instructions to make that piece for a short time. In each case the message is the same: "This is the face. Remember it." The cells with the right key divide, some of them become memory cells, and when the real enemy arrives, the search is already over.
+Your arm may hurt and you may feel tired for a day. This is the alarm from Chapter 2. It does not mean that you have the disease.
+@key
+A vaccine does not fight the germ for you. It lets your own cells practise before the real meeting.
+@end
+
+## Protecting people you will never meet
+A vaccine does not protect everybody perfectly. Some people are too young or too ill to have it. But a germ needs a chain. It has to jump from one person to the next. If most people around you are immune, the chain breaks quickly, and the germ may never reach the baby on the bus or the old man next door. This is called herd immunity.
+How many people must be immune? It depends on how easily the disease moves. Measles is one of the fastest, so about 95 people in 100 need protection. For slower diseases the number is lower.
+@case Can we vaccinate the choir?
+"My brother works with computers," said the manager. "He says that you should give all of us a vaccine now."
+"There are two problems," said Ida. "First, a vaccine needs time. Your cells must divide, so it is hard to help people who are already ill. Second, I do not think there is an approved vaccine for the thing I suspect." She did not say what she suspected. She only asked for the kitchen plan, the list of helpers and the rubbish bag from Saturday night.
+"The rubbish?" said the manager. "People forget," said Ida. "Rubbish remembers."
+@end
+
+@words
+vaccine | n. | something that teaches the body to know a disease before it arrives | 疫苗 | have a vaccine; a vaccine against measles
+smallpox | n. | a serious disease that has now gone from the world | 天花 | die of smallpox
+survive | v. | to continue to live after something dangerous | 存活 | survive an illness
+mild | adj. | not strong or serious | 輕微的 | a mild case; a mild fever
+material | n. | a substance that something is made of or taken from | 物質、材料 | take material from
+risk | n. | the possibility that something bad will happen | 風險 | take a risk; reduce the risk
+chain | n. | a line of connected things | 鏈 | break the chain
+approve | v. | to say officially that something is allowed | 核准 | an approved vaccine
+@end
+@quiz
+? What did country people say about milkmaids?
+- They often died of cowpox.
+- They invented the vaccine.
++ They had cowpox and did not get smallpox.
+- They could not catch any disease.
+= 牛痘很輕微，但得過的人似乎就不會得天花，Jenner 就是從這句話開始的。
+? Why would Jenner's test not be allowed today?
++ A child could not agree to the risk, and one person is not a proper test.
+- Cows are no longer used for milk.
+- Smallpox was not dangerous.
+- He did not write down the date.
+= 倫理上小孩不能同意這種風險；科學上只試一個人也不夠。
+? Why might you feel tired after a vaccine?
+- You have the real disease.
+- Your memory cells have died.
+- The vaccine has removed your antibodies.
++ Your immune system is answering the thing it was shown.
+= 那是免疫系統在「練習」，不是真的得病。
+? Why does Ida not simply vaccinate the choir?
+- Vaccines are only for children.
++ Vaccines need time, and the choir is already ill.
+- Everyone at the house is immune.
+- The manager said no.
+= 疫苗要先讓細胞練習，已經生病的時候來不及。
+@end
+@write "I am young and healthy, so a vaccine does nothing for me." Answer this opinion politely in four sentences.
+I understand why you feel that way, because you are strong and do not get ill often. But healthy people can also become very ill, and nobody knows before it happens. You can also carry a germ to someone who is older or weaker than you. If more of us are immune, the chain breaks sooner and those people are safer.
+@end
+
+# Clean Hands
+> Tell the story of Ignaz Semmelweis.
+> Read a simple table of numbers from an outbreak.
+> Explain how comparing groups can find a cause.
+
+## Two rooms in Vienna
+In the 1840s there were two clinics for mothers in the same hospital in Vienna. Women knew which one was which, and some of them cried and asked not to be sent to the first. In 1846, more than 11 out of every 100 mothers died there. In the second clinic the number was less than 3.
+A young doctor named Ignaz Semmelweis could not stop thinking about it. The two clinics had the same food, the same air and the same kind of patients. What was different? One by one, he crossed out the possible answers. In the end, one difference was left. In the first clinic, medical students and doctors helped the mothers. In the second, it was midwives. And the students came directly from another room, where they cut open the bodies of people who had died.
+Then a friend of his was cut by a knife during this work. He became ill and died, and his illness looked just like the illness of the mothers. Semmelweis understood. The students were carrying something on their hands.
+In May 1847 he ordered everybody to wash their hands in a strong chemical liquid before touching a patient. In the next year the number of deaths in the first clinic fell to about 1 in 100, the same as in the second [2].
+
+## Why nobody listened
+It is a wonderful story, and it does not have a happy end. Many doctors were not grateful. They were angry. He was telling them that they had killed their own patients. He could not explain what the "something" was, because nobody yet knew that germs caused disease. He also waited many years before he wrote a full book, and he attacked people who did not agree with him. He lost his position, and he died in 1865, before the world decided that he had been right.
+There are two lessons here. The first is to wash your hands. The second is that being right is not enough. You also have to show it clearly and bring people with you.
+
+## Forty dinners
+Ida used the same method as Semmelweis: compare. She asked all forty guests what they had eaten on Saturday, and she made a table. For each food she counted two groups, the people who ate it and the people who did not. Then she asked how many in each group became ill.
+@table What happened to the people who did and did not eat each food
+Food | Ate it | Became ill | Did not eat it | Became ill
+Soup | 28 | 16 (57%) | 12 | 7 (58%)
+Chicken | 30 | 17 (57%) | 10 | 6 (60%)
+Fruit salad | 25 | 20 (80%) | 15 | 3 (20%)
+@end
+Look at the soup first. Sixteen people ate it and became ill, and that sounds bad. But among the people who did not touch the soup, the share was the same. The soup made no difference. The fruit salad is another matter. If you ate it, your chance of becoming ill was four times as high.
+@fig attackrate | How many in each hundred became ill. Only the fruit salad makes a clear difference.
+@key
+Do not ask only "How many sick people ate it?" Ask also "How many sick people did not?"
+@end
+@case The bottle by the sink
+Fruit does not usually make people ill, so Ida went to the kitchen. The helper who had cut the fruit was a quiet student named Tom. There was a large bottle of hand gel by the sink, almost empty. "I used it all the time," said Tom. "I wanted to be safe."
+"When were you last ill, Tom?" The boy went red. "On Friday. My stomach. But it was only one day, and I felt fine on Saturday. We were short of people."
+Ida was not angry. "That gel is good against many things," she said. "But alcohol gel does not work well against norovirus. For that one you need soap, water and some time. And even when you feel better, you can still pass it on. That is why people who have had it are told to stay out of the kitchen for at least two days." [3]
+@end
+
+@words
+clinic | n. | a place where people get medical help | 診所、門診部 | visit a clinic
+midwife | n. | a person who is trained to help when a baby is born | 助產士 | a trained midwife
+patient | n. | a person who is getting medical care | 病人 | treat a patient
+compare | v. | to look at how things are the same or different | 比較 | compare two groups
+outbreak | n. | a time when many people suddenly get the same illness | 爆發、群聚感染 | an outbreak of illness
+share | n. | a part of a total amount | 比例、份額 | a large share of the guests
+grateful | adj. | feeling that you want to thank somebody | 感激的 | be grateful for help
+norovirus | n. | a virus that causes sudden sickness and moves easily between people | 諾羅病毒 | an outbreak of norovirus
+@end
+@quiz
+? What was the important difference between the two clinics?
+- The food in the first clinic was old.
+- The first clinic had younger mothers.
++ The students in the first clinic had touched dead bodies.
+- The second clinic had better medicine.
+= 食物、空氣、病人都一樣，只有學生的手不同。
+? Why was the soup probably not the cause?
+- Nobody ate it.
++ People who ate it and people who did not became ill equally often.
+- It was too hot for germs.
+- The cook tasted it first.
+= 喝湯 57%、沒喝 58%，幾乎沒有差別，所以湯不是關鍵。
+? Three people became ill without eating fruit salad. What is the best explanation?
++ They may have caught it from another person or a surface.
+- The table must be completely wrong.
+- Fruit salad is therefore safe.
+- They were immune.
+= 諾羅病毒也會經由人或物品表面傳播；80% 對 20% 的差別仍然很大。
+? What was Tom's real mistake?
+- He used too much soap.
+- He cut the fruit too small.
+- He told Ida the truth.
++ He prepared food the day after he was ill, and trusted gel alone.
+= 症狀停了還是會傳染，而且酒精乾洗手對諾羅病毒效果不好。
+@end
+@write Tom has to write a short message to the choir. Write it for him in four or five sentences.
+I am very sorry that so many of you became ill. I had a stomach illness on Friday, but I came to work on Saturday because we were short of people. I thought that hand gel was enough, and I was wrong. Next time I will stay out of the kitchen for at least two days and tell the manager at once. Thank you for being kind to me.
+@end
+
+# The Wrong Weapon
+> Explain why antibiotics do not help against viruses.
+> Describe how bacteria become resistant.
+> Give good reasons for using antibiotics with care.
+
+## A dirty dish
+In September 1928 Alexander Fleming came back to his laboratory in London after a holiday. He had left some dishes of bacteria on a table. In one of them a green mould had grown, the kind that you find on old bread. Around the mould there was an empty ring. The bacteria there had disappeared.
+Many people would have thrown the dish away. Fleming looked again. The mould was making something that killed bacteria, and he called it penicillin [4]. He could not produce enough of it to treat patients, and for ten years little happened. Then a team in Oxford, led by Howard Florey and Ernst Chain, found a way to make and test it. By the end of the Second World War it was saving thousands of lives. Before that time, people could die from a cut on the hand.
+
+## Why the cold does not care
+Penicillin is an antibiotic. It breaks the wall that many bacteria build around themselves. Human cells do not have this wall, so the drug can kill the bacterium and leave you alone. That is a beautiful trick.
+But a virus has no such wall. It has no kitchen and no engine. It is only a set of instructions in a small box, and it uses your cells to do its work. There is nothing for the antibiotic to break. Giving penicillin to a virus is like cutting the telephone line of somebody who has no telephone.
+Colds and influenza are caused by viruses. Researchers have put together the results of several careful studies in which some people with colds received antibiotics and others received pills with nothing in them. The people with antibiotics did not get better any sooner. The adults among them had more unpleasant effects, such as stomach trouble [5].
+"But I took antibiotics and the next day I felt better!" Perhaps you did. Most colds get better after a week. If you take a pill on day six, the pill will look wonderful.
+@table Which weapon?
+Problem | Caused by | Do antibiotics help?
+Common cold | Viruses | No
+Influenza | Viruses | No
+Norovirus | A virus | No
+Many infections of the bladder | Bacteria | Usually yes
+Some infections of the lungs | Bacteria | Yes, if a doctor finds bacteria
+@end
+
+## Teaching the enemy
+There is another reason to be careful. Imagine a million bacteria. By chance, two of them are a little different, and an antibiotic cannot kill them easily. In a normal situation these two have no advantage. Now the drug arrives. The others die, and suddenly the two have all the space and all the food. They divide. Some days later there are again a million bacteria, but this time every one of them is a child of the two.
+@fig resistance | The drug does not make bacteria strong. It removes the weak ones and leaves the field to the others.
+We call these bacteria resistant. Please notice who has become resistant. It is not you, and it is not your body. It is the bacteria. They can move to other people, who may never have taken the drug in their lives.
+One large study tried to count the cost for the year 2019. It estimated that about 1.27 million people in the world died because their infection was resistant to the drugs. In nearly 5 million deaths, resistance was at least part of the picture [6].
+What can one person do? Take antibiotics only when a doctor says that you need them. Take them in the way the doctor explains. Do not keep some for later, and never share them with a friend. The best antibiotic is often the one that you did not need, because you washed your hands or had your vaccine.
+@key
+Antibiotics work against bacteria, not viruses. Each time we use them, we give an advantage to the bacteria that can survive them.
+@end
+@case A box in a handbag
+On Tuesday Greta was still weak. Her aunt opened her handbag and took out a small box. "I have six antibiotics from last winter," she said. "Take two now and two tomorrow."
+Ida asked three questions. "Do we know that this is a bacterium? If it is norovirus, those pills can do nothing. Do we know that this is the right drug? There are many kinds. And why do you still have six?"
+The aunt closed the box. "I felt better, so I stopped," she said quietly. "Many people do," said Ida. "Take them back to the pharmacy. Greta needs water, salt, sugar and sleep. She has the best army in the house already."
+@end
+
+@words
+antibiotic | n. | a drug that kills bacteria or stops them growing | 抗生素 | take antibiotics
+mould | n. | a soft green or grey growth on old food or wet walls | 黴菌 | green mould on bread
+drug | n. | a medicine, or a substance used in a medicine | 藥物 | the right drug
+infection | n. | an illness caused by germs inside the body | 感染 | a lung infection
+resistant | adj. | not harmed by something | 有抗藥性的、抵抗的 | resistant bacteria
+advantage | n. | something that helps you do better than others | 優勢 | have an advantage over
+estimate | v. | to guess a number from the information you have | 估計 | estimate the cost
+effect | n. | a change that is caused by something | 作用、影響 | unpleasant effects
+@end
+@quiz
+? Why can penicillin kill a bacterium without killing you?
+- It is too weak to hurt anything large.
++ It breaks a kind of wall that human cells do not have.
+- Human cells eat it first.
+- It only works outside the body.
+= 青黴素破壞的是細菌的細胞壁，人的細胞沒有這種牆。
+? Someone takes antibiotics on day six of a cold and feels better on day seven. What is most likely?
+- The antibiotics killed the cold virus.
+- The person never had a cold.
+- The bacteria became resistant.
++ The cold was already ending without help.
+= 感冒大約一週本來就會好，時間剛好讓藥看起來很神。
+? Who or what becomes resistant?
+- The patient's body
+- The doctor's drug
++ The bacteria
+- The white blood cells
+= 有抗藥性的是細菌，不是人，所以會傳給從沒吃過那種藥的人。
+? Which is the best use of antibiotics?
++ Taking them as a doctor explains, when bacteria are the cause
+- Keeping some for the next cold
+- Sharing them with a friend who has the same symptoms
+- Taking them early to prevent influenza
+= 只在需要時、照醫師說的方式吃，不留、不分享、不自己亂用。
+@end
+@write A friend asks you for your old antibiotics because he has a cold. What do you say? Write four sentences.
+I am sorry that you feel bad, but these pills will not help you. A cold is caused by a virus, and antibiotics only work against bacteria. They could also upset your stomach and help resistant bacteria to grow. Please rest and drink enough, and see a doctor if you have a high fever or feel worse after a few days.
+@end
+
+# Friendly Fire
+> Explain what an allergy is.
+> Describe a study that changed the advice for parents.
+> Understand why "a stronger immune system" is not always better.
+
+## The wrong alarm
+So far our army has looked wise and brave. But every alarm can ring at the wrong time. Pollen is a fine yellow powder that comes from flowers and trees. It cannot make you ill. It does not grow inside you, and it has no plan. Yet every spring millions of people have red eyes and run through boxes of paper tissues, because their immune system thinks that pollen is an enemy.
+This is an allergy. The first time, usually nothing happens. The body only makes a special kind of antibody, called IgE, and places it on certain cells in the skin, the nose and the gut. These cells are full of chemicals, such as histamine. The next time the pollen arrives, it touches the antibodies, and the cells open like small bombs. The vessels become wide, the nose runs, and the skin itches. It is the inflammation of Chapter 2, but there is no fire.
+Most allergies are only annoying. Some are dangerous. With certain foods, medicines or insect stings, the reaction can happen in the whole body at once. The person cannot breathe well, and the blood pressure falls. This is called anaphylaxis, and it is an emergency. People who know that they have this risk often carry an adrenaline pen. If you see it happen, use the pen if there is one, and call for help at once.
+
+## Advice that turned around
+What should parents do about peanuts? For years, many of them were told to keep peanuts away from babies who had a high risk of allergy. It sounded sensible. If something is dangerous, wait.
+A team in London was not sure. They had noticed that in Israel, where many babies eat a soft peanut snack, peanut allergy was less common than among Jewish children in Britain. That was a clue, but not a proof, because the two countries are different in many ways. So they did an experiment. They took 640 babies with a high risk and divided them by chance into two groups. One group ate peanut food regularly from their first year. The other group avoided it completely. Then they waited until the children were five.
+Among the children who had shown no sign of the allergy at the start, 13.7 per cent of the group that avoided peanuts became allergic. In the group that ate them, it was 1.9 per cent [7]. The careful advice had been wrong.
+The probable reason is that the immune system has to learn two lessons. One is "attack this". The other is "this is a friend, leave it alone". Food that arrives early, through the mouth, seems to teach the second lesson. Parents of babies with bad skin problems or other allergies should still speak to a doctor first and not try it alone.
+
+## When the body attacks itself
+The most serious mistake is to attack your own cells. In type 1 diabetes, T cells destroy the cells that make insulin. In rheumatoid arthritis, the target is the soft material inside the joints. In multiple sclerosis, it is the cover around the nerves. We call these autoimmune diseases. "Auto" means "self". Doctors do not fully know why they begin. Genes play a part, and so do things that happen during life.
+Now think about advertisements that promise to "boost your immune system". It sounds good, but a person with hay fever does not need a stronger answer, and neither does a person with arthritis. What we want is balance: an army that is ready, and that also knows when to stay at home.
+@table Three mistakes
+Mistake | What is attacked | Example
+Allergy | Something harmless from outside | Pollen, peanuts
+Autoimmune disease | The body's own cells | Type 1 diabetes
+A weak answer | Real enemies are missed | After some illnesses or strong medicines
+@end
+@key
+The immune system must learn two things: what to attack, and what to leave alone.
+@end
+@case The third sick singer
+Three people had become ill without eating fruit salad. Two of them had shared a bathroom with sick friends, and that was easy to understand. The third was a tall man named Felix. He had eaten only soup and bread, and he had red spots on his neck.
+"When did it start?" asked Ida. "About ten minutes after the soup," he said. "My mouth felt strange. Then came the spots, then my stomach." Ida looked at the list from the kitchen and found small letters at the bottom: "Soup: with ground nuts."
+"Felix, you do not have what the others have. I think this is an allergy, and you must see a doctor this week, because the next time could be worse." She changed the number on her page. It was not twenty-three. It was twenty-two, and one.
+@end
+
+@words
+allergy | n. | a condition in which the body fights something harmless | 過敏 | have an allergy to nuts
+pollen | n. | fine powder from flowers and trees | 花粉 | pollen in the air
+itch | v. | to feel that you want to rub or scratch your skin | 發癢 | my eyes itch
+reaction | n. | something that happens because of something else | 反應 | a serious reaction
+emergency | n. | a dangerous situation that needs help at once | 緊急狀況 | in an emergency
+avoid | v. | to stay away from something | 避免 | avoid certain foods
+target | n. | the person or thing that is attacked | 目標 | the target of the attack
+balance | n. | a state in which different things are in the right amounts | 平衡 | keep a balance
+@end
+@quiz
+? Why does pollen make some people ill?
+- It grows inside the nose like a germ.
+- It carries dangerous bacteria.
++ Their immune system answers as if it were an enemy.
+- It removes the water from their eyes.
+= 花粉本身無害，是免疫系統認錯了敵人。
+? Why was the difference between Israel and Britain not a proof?
++ The countries are different in many other ways too.
+- Nobody counted the children.
+- Peanuts do not grow in Britain.
+- The children were too old.
+= 兩國飲食、環境都不同，所以研究團隊才隨機分組做實驗。
+? What did the study of 640 babies suggest?
+- Peanuts should be kept from all babies.
++ Eating peanut food early lowered the chance of allergy in these babies.
+- Allergy is caused by bad luck only.
+- Babies with allergies need no doctor.
+= 早吃組 1.9%、避開組 13.7%；但高風險寶寶仍要先問醫師。
+? Why does Ida remove Felix from her list?
+- He is not a member of the choir.
+- He ate too much fruit.
+- He was ill on Friday.
++ His symptoms began within minutes and point to an allergy.
+= 十分鐘內起疹子、嘴巴怪怪的，加上湯裡有堅果，是過敏，不是同一種病。
+@end
+@write An advertisement says, "Our tea makes your immune system twice as strong!" Write four or five sentences about what is wrong with this.
+First, the advertisement does not say how anybody measured "twice as strong". Second, a stronger answer is not always better. People with allergies already have an answer that is too strong. A healthy immune system needs balance, not more power. I would like to see a study before I buy the tea.
+@end
+
+# The Next Winter
+> Describe what research says about sleep, stress and colds.
+> Judge a health claim with a few simple questions.
+> Follow Ida's report to its conclusion.
+
+## Drops in the nose
+Does being tired really make you ill, or do we only say so? It is difficult to test, because tired people are different from others in many ways. They may work at night, have small children or already be ill.
+Some researchers found a direct way. They asked healthy adults to wear a small instrument on the wrist for a week, so that nobody could make a mistake about how long they had slept. Then they put a cold virus into every nose, kept everybody in a hotel and waited. All of them had met the same virus. But people who had slept less than five hours a night, or between five and six, were about four times as likely to develop a cold as people who had slept more than seven [8].
+An older study used the same method for stress. Nearly four hundred people answered questions about pressure and worry in their lives, and then they received the drops. The more stress they reported, the more often they caught a cold: from about 27 per cent at the bottom to 47 per cent at the top [9].
+Look at those numbers from both sides. Sleep and calm help. But some people who slept well still caught a cold, and more than half of the most worried people did not. Health habits change the chance. They do not give you a promise, and when someone becomes ill, it is not a punishment.
+
+## Five questions for any health claim
+You will hear about the immune system for the rest of your life, often from people who want to sell you something. These questions help.
+@table Five questions
+Question | Why it matters
+Who was studied? | A result in mice or in ten people may not be true for you
+What were they compared with? | Without a second group, we cannot see a difference
+How big is the difference? | "Twice the risk" of something very rare is still rare
+Who paid for it, and who is selling? | It does not prove a lie, but it is a reason to look again
+Has anybody repeated it? | One study is a clue; several are an argument
+@end
+Notice that these are Ida's questions too. She did not have a magic machine. She compared groups, she looked at the size of the difference, and she checked the people who did not fit.
+@key
+Sleep, clean hands, vaccines and careful use of medicine are not exciting. They are simply the things for which we have good evidence.
+@end
+
+## What the army does for you
+Let us go back to the beginning. While you read this book, germs landed on your skin and dried there. Others were caught in your nose and carried away. Somewhere a white cell ate something and died, and somewhere a memory cell from an illness when you were six years old was still waiting, just in case. You felt nothing. That is how it looks when it works.
+We call it a war because the picture is easy to remember. But it is not a perfect picture. Many of the bacteria in your body are not enemies at all. They live there, they help you to use your food, and they are part of the household. Perhaps a better picture is a good doorkeeper in an old hotel. Most of the job is not fighting. It is knowing who belongs.
+@case Ida's report
+The laboratory answered on Thursday. It was norovirus, in the samples from the guests and on the handle of the big spoon in the fruit bowl. Ida wrote one page.
+"On Friday a kitchen helper had a short stomach illness. On Saturday he prepared fruit salad, which is not cooked, so nothing killed the virus. Twenty of the twenty-five people who ate it became ill. Two others probably caught it from sick friends. One guest had an allergy to nuts, and this was a different event on the same evening. I recommend three things. Helpers who have been ill stay out of the kitchen for at least two days, with pay, so that they are not afraid to tell us. There is soap at every sink. Every dish has a card that names the nuts in it."
+The manager read it twice. "You did not write whose fault it was." "I wrote what to change," said Ida. "Semmelweis was right about the hands, and he shouted at everybody. I would like people to wash them."
+In the spring the choir came back. There was soap at every sink. Tom made the fruit salad, and Mrs Oakes, for the first time in her life, had dessert.
+@end
+
+@words
+evidence | n. | facts that show whether something is true | 證據 | good evidence; evidence for a claim
+claim | n. | a statement that something is true | 主張、說法 | a health claim
+stress | n. | pressure and worry in your life | 壓力 | under stress; reduce stress
+habit | n. | something that you do regularly | 習慣 | a healthy habit
+rare | adj. | not happening often | 罕見的 | a rare disease
+sample | n. | a small amount that is taken to be tested | 樣本 | take a sample
+recommend | v. | to say that something would be good to do | 建議 | recommend three changes
+fault | n. | responsibility for something bad | 過錯 | whose fault is it?
+@end
+@quiz
+? Why did the researchers put a virus in everybody's nose?
++ So that everybody met the same germ, and sleep could be compared fairly
+- So that everybody would become ill
+- Because they wanted to sell a nose spray
+- Because the hotel was already full of viruses
+= 每個人都碰到同一種病毒，才能公平比較睡眠多寡的差別。
+? What do the stress results really show?
+- Every worried person catches a cold.
+- Calm people never become ill.
++ More stress went together with a higher chance of a cold.
+- Stress is a kind of virus.
+= 27% 到 47% 是「機率」變高，不是保證；最有壓力的人也有一半以上沒感冒。
+? Why was fruit salad a good way for the virus to travel?
+- Fruit contains many antibodies.
++ It is not cooked, so nothing killed the virus.
+- Everybody ate it with their hands.
+- It was the only food on the table.
+= 水果沙拉沒有加熱，病毒不會被殺死。
+? Why does Ida recommend paying helpers who stay at home?
+- The law requires it in every country.
+- They worked harder than the others.
+- It makes the food cheaper.
++ People who fear losing money may hide an illness.
+= 如果請假就沒薪水，大家會隱瞞生病；她在改制度，不是找人罵。
+@end
+@write Write your own plan for next winter. Include sleep, hands and one more thing. Use five sentences.
+Next winter I want to sleep at least seven hours on weekdays, so I will put my phone in another room at night. I will wash my hands with soap when I come home and before I eat. I will ask my doctor which vaccines I need. If I become ill, I will stay at home and not try to be a hero. These things cannot promise anything, but they give me a better chance.
+@end
+
+@refs
+[1] Riedel, S. (2005). Edward Jenner and the history of smallpox and vaccination. Proceedings (Baylor University Medical Center), 18(1), 21–25. | https://pubmed.ncbi.nlm.nih.gov/16200144/
+[2] Best, M., & Neuhauser, D. (2004). Ignaz Semmelweis and the birth of infection control. Quality & Safety in Health Care, 13(3), 233–234. | https://pubmed.ncbi.nlm.nih.gov/15175497/
+[3] Centers for Disease Control and Prevention. How to prevent norovirus. | https://www.cdc.gov/norovirus/prevention/index.html
+[4] Fleming, A. (1929). On the antibacterial action of cultures of a penicillium, with special reference to their use in the isolation of B. influenzae. British Journal of Experimental Pathology, 10(3), 226–236.
+[5] Kenealy, T., & Arroll, B. (2025). Antibiotics for the common cold and acute purulent rhinitis. Cochrane Database of Systematic Reviews, 11, CD000247. | https://pubmed.ncbi.nlm.nih.gov/41277585/
+[6] Antimicrobial Resistance Collaborators. (2022). Global burden of bacterial antimicrobial resistance in 2019: A systematic analysis. The Lancet, 399(10325), 629–655. | https://pubmed.ncbi.nlm.nih.gov/35065702/
+[7] Du Toit, G., Roberts, G., Sayre, P. H., et al. (2015). Randomized trial of peanut consumption in infants at risk for peanut allergy. New England Journal of Medicine, 372(9), 803–813. | https://pubmed.ncbi.nlm.nih.gov/25705822/
+[8] Prather, A. A., Janicki-Deverts, D., Hall, M. H., & Cohen, S. (2015). Behaviorally assessed sleep and susceptibility to the common cold. Sleep, 38(9), 1353–1359. | https://pubmed.ncbi.nlm.nih.gov/26118561/
+[9] Cohen, S., Tyrrell, D. A., & Smith, A. P. (1991). Psychological stress and susceptibility to the common cold. New England Journal of Medicine, 325(9), 606–612. | https://pubmed.ncbi.nlm.nih.gov/1713648/
+@end

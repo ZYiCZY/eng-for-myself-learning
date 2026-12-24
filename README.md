@@ -337,6 +337,14 @@ python -m http.server 8765
 - 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`ecu-radio-test.mjs`、`films-test.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 
+## ECU University Press · 第十批：六本完整教材（2026-12-25）
+
+- 新增 6 本各 8 章的完整自編教材，共 39 本：The Quiet Army（健康，B1）、How Clever Is a Crow?（自然，B1）、Learning to Look（藝術，B2）、The Long Way Round（旅遊，B2）、Who Keeps the Keys?（政治，B2）、What the Feed Wants（時事，C1）。
+- 每本有一個貫穿八章的虛構故事，附圖解、表格、詞彙、每章 4 題測驗、寫作練習與參考資料。新增 11 張圖解（`js/press-figures.js`）。
+- `scripts/press-books-test.mjs`：完整教材一律要有圖解與案例；只有主分類是資訊、科學的教材才必須附可執行的程式。
+- 引用的研究主要核對摘要與書目，沒有逐篇讀完全文；沒有標註引用的一般說明，未逐句查證。內容由 AI 協助編寫，尚未經學科專家審訂；健康內容不是醫療建議。
+- 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
+
 ## ECU University Press · 第九批：A1 到 C2 的分類書架（2026-12-25）
 
 - 新增 18 本自編書（`books/press/`），共 33 本：A1 五本、A2 六本、B1 兩本、B2 兩本、C1 一本、C2 兩本。
