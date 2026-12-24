@@ -499,10 +499,12 @@ function others(dt){
   else if(f.goal){f.where=f.goal;f.goal=null;}else if((f.rest-=dt)<0){f.rest=2+Math.random()*5;const far=Math.hypot(f.x-f.hx,f.y-f.hy)>190;for(let i=0;i<6;i++){const x=f.hx+(Math.random()*2-1)*(far?10:130),y=f.hy+(Math.random()*2-1)*(far?10:46);let ok=true;const n=Math.ceil(Math.hypot(x-f.x,y-f.y)/14);for(let k=1;k<=n&&ok;k++){const a=f.x+(x-f.x)*k/n,b=f.y+(y-f.y)*k/n;if(blocked(a,b)||(onRoad(a,b)&&!far))ok=false;}if(ok){f.path=[[x,y]];break;}}}}
  moveCars(dt,[me,...outside()]);}
 let slow=0,saveT=0;
+// Safari takes a few milliseconds to show one window what another has saved. An island left open beside the one being played must not save by itself in that moment, over a payment just made.
+const inHand=()=>{try{return top.document.hasFocus();}catch{return document.hasFocus();}};
 function tick(dt){t+=dt;if(lock>0)lock-=dt;if(flash>0)flash-=dt*1.6;if(fly){fly.u+=dt/(fly.rail?8:6);if(fly.u>=1){if(S.time.mode==='story')S.time.min+=fly.rail?40:60;const d=fly.done;fly=null;cover();hud();d();}return;}
  hero(dt);others(dt);chatting(dt);dayTick(dt);errandTick(dt);if(film){film.u+=dt/4.2;if(film.u>=film.f.shots.length)endFilm();}
  if((slow+=dt)>6){slow=0;if(!busy()){need('food',-1);need('energy',-.6);need('fun',-.8);need('social',-.6);}}
- if((saveT+=dt)>5){saveT=0;if(!room){S.x=me.x;S.y=me.y;}save();}
+ if((saveT+=dt)>5){saveT=0;if(inHand()){if(!room){S.x=me.x;S.y=me.y;}save();}}
  const r=S.mission&&MISSIONS[S.mission.id].kind==='race';$('#clock').hidden=!r;if(r)$('#clock').textContent=Math.ceil(S.mission.left)+'s';actions();}
 /* ---- the cottage ---- */
 let edit=null; // {sel, x}: decorating; sel is the piece in hand, x is where the view is

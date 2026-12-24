@@ -15,7 +15,8 @@ const select=(page,root,word)=>page.evaluate(([root,word])=>{
   n.parentElement.scrollIntoView({block:'center'});const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+word.length);const s=getSelection();s.removeAllRanges();s.addRange(r);
   return {text:s.toString(),selectable:getComputedStyle(n.parentElement).webkitUserSelect!=='none'&&!n.parentElement.closest('button')};}}
  return null;},[root,word]);
-const plain=(page,root)=>page.evaluate(root=>{for(const box of document.querySelectorAll(root)){const walk=document.createTreeWalker(box,4);let n;while(n=walk.nextNode()){if(n.parentElement.closest('.word-hit,button,a'))continue;const m=n.data.match(/\b(people|world|government|because|between|before|through|should|their|which|with|from)\b/);if(m)return m[0];}}},root);
+// The news changes every day, and a short summary may hold none of the longer words: then a small one, which every summary has.
+const plain=(page,root)=>page.evaluate(root=>{for(const words of [/\b(people|world|government|because|between|before|through|should|their|which|with|from)\b/,/\b(the|and|of|in|to|is)\b/])for(const box of document.querySelectorAll(root)){const walk=document.createTreeWalker(box,4);let n;while(n=walk.nextNode()){if(n.parentElement.closest('.word-hit,button,a'))continue;const m=n.data.match(words);if(m)return m[0];}}},root);
 const picture=async(page,name)=>{if(shots){await mkdir(shots,{recursive:true});await page.screenshot({path:shots+'/'+name+'.png'});}};
 const inView=async(page,selector)=>assert(await page.locator(selector).evaluate(n=>{const r=n.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+8);return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&n.contains(hit);}),selector+' is on screen and uncovered');
 const wordShows=async(page,bar)=>page.waitForFunction(b=>getSelection().getRangeAt(0).getBoundingClientRect().bottom<=document.querySelector(b).getBoundingClientRect().top,bar);
