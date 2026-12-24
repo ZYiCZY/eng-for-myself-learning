@@ -12,7 +12,7 @@ import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261224-exam4';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261224-press9';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261224-dict1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -30,7 +30,8 @@ import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, ap
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
-import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261215-audio1';
+import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261224-dict1';
+import { mountSelectLookup } from './select-lookup.js?v=20261224-dict1';
 import { createStore, CURRICULUM_KEY, PROGRESS_KEY } from './store.js?v=20261224-safe1';
 import {
   EXAMPLE_NEW_EPISODE,
@@ -52,13 +53,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261224-safe1';
+} from './renderers.js?v=20261224-dict2';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261224-exam4';
+} from './extra-views.js?v=20261224-dict1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-book1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
@@ -72,7 +73,7 @@ import {
   lookupNovelWord,
   parseNovelFile,
   saveBook
-} from './novels.js?v=20261223-book1';
+} from './novels.js?v=20261224-dict1';
 import {
   advanceBattleTurn,
   createBattleSession,
@@ -373,17 +374,17 @@ function hydratePhonePhotos(){
 const deferredModules=new Map();
 const deferredFiles={
  bookExport:'./book-export.js?v=20261224-safe1',
- knowledge:'./knowledge.js?v=20261223-book1',
+ knowledge:'./knowledge.js?v=20261224-dict1',
  floors:'./astral-floors.js?v=20261224-safe1',
  university:'./university-press.js?v=20261224-safe1',
  openLibrary:'./open-library.js?v=20261223-mystery1',
  mysteryShelf:'./mystery-shelf.js?v=20261223-mystery1',
- libraryFloors:'./library-floors.js?v=20261223-book1',
+ libraryFloors:'./library-floors.js?v=20261224-dict1',
  art:'./astral-art.js?v=20261217-astral5',
  mystery:'./mystery-hub.js?v=20261217-mystery1',
  cases:'./original-cases.js?v=20261218-rc5.5c',
  cloud:'./cloud-backup.js?v=20261217-safe2',
- vault:'./astral-vault.js?v=20261223-book1',
+ vault:'./astral-vault.js?v=20261224-dict1',
  listeningPack:'./listening-pack.js?v=20261217-rc5.4b'
 };
 // One dropped download should not leave a feature missing. Some browsers remember a failed module address, so the second try uses a new one.
@@ -637,7 +638,9 @@ document.addEventListener('click', async e => {
   if(token&&uiState.view==='novels'&&uiState.activeBookId&&token.closest('[data-tap="true"]')){if(!String(window.getSelection?.()?.toString()||'').trim())await readerLookup(token.dataset.readerWord,token.closest('p')?.textContent||'');return;}
   const pressWord=e.target.closest?.('[data-press-word]');
   if(pressWord&&uiState.view==='university'){if(!String(window.getSelection?.()?.toString()||'').trim())await readerLookup(pressWord.dataset.pressWord,(pressWord.closest('p,td')?.textContent||'').replace(/\s*\[\d+\]|\s*▶$/g,''),document.querySelector('#universityRoot [data-press-title]')?.dataset.pressTitle||'');return;}
-  const btn = e.target.closest('button');
+  const hit=e.target.closest?.('.word-hit');
+  if(hit&&String(window.getSelection?.()?.toString()||'').trim())return; // words being selected are looked up by the selection bar
+  const btn = hit||e.target.closest('button');
   if (!btn) {
     const stage = uiState.view === 'home' && uiState.islandDecor ? e.target.closest('.room-stage.decor-editing') : null;
     if (stage) {
@@ -1001,15 +1004,15 @@ document.addEventListener('click', async e => {
   if (d.missionSave) {const output=$('missionOutput')?.value||'';showToast(saveMissionLog(d.missionSave,{output})?'已儲存英文輸出筆記':'儲存失敗');return;}
   if(d.act==='installBilingual'){await startDictionaryInstall();return;}
   if(d.act==='openGlobalDictionary'){
-    closeDrawer();const m=$('novelModal');m.innerHTML='<div class="row between"><h2>The Lexicon · 全站字典</h2><button class="modal-close" data-act="closeNovelModal" aria-label="關閉">×</button></div><p class="small muted">不用離開目前課程。輸入單字或片語即可查詢。</p><div class="row"><input id="globalDictQuery" class="field" type="search" placeholder="英文單字 / 片語" style="flex:1;min-width:120px"><button class="btn primary" data-act="globalDictSearch">查詢</button></div><div id="globalDictResult" class="mt-md" aria-live="polite"></div>';if(!m.open)m.showModal();const input=$('globalDictQuery');if(input){const selected=String(window.getSelection?.()?.toString()||'').trim();if(selected&&selected.length<=120)input.value=selected;input.focus();}return;
+    closeDrawer();const m=$('novelModal');m.innerHTML='<div class="row between"><h2>The Lexicon · 全站字典</h2><button class="modal-close" data-act="closeNovelModal" aria-label="關閉">×</button></div><p class="small muted">不用離開目前課程。輸入單字或片語即可查詢。</p><div class="row"><input id="globalDictQuery" class="field" type="search" placeholder="英文單字 / 片語" style="flex:1;min-width:120px"><button class="btn primary" data-act="globalDictSearch">查詢</button></div><div id="globalDictResult" class="mt-md" aria-live="polite"></div><section class="callout mt-md"><strong>離線字典</strong><p class="small" id="globalDictCount">正在確認這台裝置的字典…</p><button type="button" class="btn sm" data-act="installFullOffline" '+(uiState.dictInstalling?'disabled':'')+'>下載離線字典</button><p class="small muted" data-dict-status role="status">'+(uiState.dictInstalling?uiState.dictInstallStatus:'')+'</p></section>';if(!m.open)m.showModal();const input=$('globalDictQuery');if(input){const selected=String(window.getSelection?.()?.toString()||'').trim();if(selected&&selected.length<=120)input.value=selected;input.focus();}void showDictCount();return;
   }
   if(d.act==='globalDictSearch'){
     const word=($('globalDictQuery')?.value||'').trim(),out=$('globalDictResult');if(!word||word.length>120||!/[a-z]/i.test(word)||!out){showToast('請輸入英文單字或片語');return;}out.textContent='查詢中…';const request=String(Date.now())+Math.random();out.dataset.request=request;try{const result=await lookupNovelWord(word,store);if(out.dataset.request!==request||!out.isConnected)return;out.innerHTML=result?renderNovelLookupModal(result,'','',true):'<p>未找到詞條</p>';}catch{if(out.dataset.request===request)out.textContent='查詢失敗，請重試。';}return;
   }
   if(d.act==='installFullOffline'){
-    if(uiState.dictInstalling)return;if(!window.confirm('完整字典會下載大量資料並佔用裝置空間。建議接上 Wi-Fi，確定下載？'))return;
-    uiState.dictInstalling=true;uiState.dictInstallStatus='準備下載完整繁體字典…';render();const update=message=>{uiState.dictInstallStatus=message;if($('dictInstallStatus'))$('dictInstallStatus').textContent=message;};
-    try{const n=await installFullOffline(update);uiState.bilingualCount=await bilingualCount();update('完整繁體字典下載完成：'+n.toLocaleString()+' 筆；本機 '+uiState.bilingualCount.toLocaleString()+' 詞。');showToast('離線字典已下載');}catch(err){update('下載未完成：'+err.message);}finally{uiState.dictInstalling=false;if(uiState.view==='novels'&&!uiState.activeBookId)render();}return;
+    if(uiState.dictInstalling)return;if(!window.confirm('完整離線字典約 60 MB，會佔用裝置空間，下載時請留在這個網站。建議接上 Wi-Fi，確定下載？'))return;
+    uiState.dictInstalling=true;setDictStatus('準備下載離線字典…');renderDictShelf();if(btn.isConnected)btn.disabled=true;
+    try{const n=await installFullOffline(setDictStatus);uiState.bilingualCount=await bilingualCount();setDictStatus('離線字典下載完成：'+n.toLocaleString()+' 筆；本機 '+uiState.bilingualCount.toLocaleString()+' 詞。');showToast('離線字典已下載');}catch(err){setDictStatus('下載未完成：'+err.message);}finally{uiState.dictInstalling=false;renderDictShelf();document.querySelectorAll('#novelModal [data-act="installFullOffline"]').forEach(b=>{b.disabled=false;});void showDictCount();}return;
   }
   if(d.act==='deviceHealth'){
     const el=$('deviceHealthResult');if(!el)return;el.textContent='檢查中…';const lines=[];
@@ -1774,6 +1777,13 @@ document.addEventListener('change', async e => {
   }
 });
 
+// The download can be started from the shelf or from the dictionary window; both show the same progress.
+function setDictStatus(message){uiState.dictInstallStatus=message;document.querySelectorAll('[data-dict-status]').forEach(n=>{n.textContent=message;});}
+function renderDictShelf(){if(uiState.view==='novels'&&!uiState.activeBookId)render();}
+async function showDictCount(){
+ const [n,m]=await Promise.all([bilingualCount(),bundledDictionary()]),out=$('globalDictCount');if(!out)return;
+ out.textContent=m&&n>=m.wordCount?'已下載完整字典（'+n.toLocaleString()+' 詞），沒有網路也能查。':'有網路時不用下載就能查'+(m?' '+m.wordCount.toLocaleString()+' 個單字與片語':'')+'。想在沒有網路時也能查，再下載到這台裝置'+(m?'':'（現在連不上字典資料）')+'。目前本機有 '+n.toLocaleString()+' 詞。';
+}
 let autoDictionaryStarted=false;
 async function prepareBuiltInDictionary(){
  const manifest=await bundledDictionary();
@@ -1804,6 +1814,8 @@ function restoreReaderPara(i){const el=$('novel-p-'+Math.max(0,Number(i)||0));if
 function showReaderSelection(){const sel=uiState.readerSelection,bar=$('readerSelection');if(!sel||!bar)return;const text=$('readerSelectedText');if(text)text.textContent=sel.text;bar.hidden=false;}
 function clearReaderSelection(){uiState.readerSelection=null;const bar=$('readerSelection');if(bar)bar.hidden=true;}
 document.addEventListener('selectionchange',()=>{if(document.querySelector('.paper-leisure'))return;if(uiState.view!=='novels'||!uiState.activeBookId)return;const sel=window.getSelection?.(),text=String(sel?.toString()||'').trim();if(!text)return;const anchor=sel?.anchorNode?.parentElement,focus=sel?.focusNode?.parentElement;const para=anchor?.closest('#novelReaderText .reader-paragraph');if(!para||!focus?.closest('#novelReaderText'))return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!b)return;uiState.readerSelection={bookId:b.id,ch:b.currentChapter||0,i:Number(para.dataset.readerIndex),text:text.slice(0,2000),context:para.querySelector('p')?.textContent||text};showReaderSelection();});
+mountSelectLookup({lookup:word=>lookupNovelWord(word,store),onMore:(word,context)=>void readerLookup(word,context,document.querySelector('#universityRoot [data-press-title]')?.dataset.pressTitle||store.getCurriculum().lessons.find(l=>l.id===uiState.readingId&&['cinema','press','mystery'].includes(uiState.view))?.title||''),onSettings:()=>document.querySelector('[data-act="openGlobalDictionary"]')?.click()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.word-hit')){e.preventDefault();e.target.click();}});
 let lookupRequest=0;async function readerLookup(word,context,title=''){const m=$('novelModal');if(!m)return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId),id=++lookupRequest;m.innerHTML='<p>查詢中…</p><button class="btn" data-act="closeNovelModal">關閉</button>';if(!m.open)m.showModal();try{const result=await lookupNovelWord(word,store);if(!m.open||id!==lookupRequest)return;m.innerHTML=result?renderNovelLookupModal(result,context.slice(0,600),title||b?.title||''):'<p>未找到詞條</p><button class="btn" data-act="closeNovelModal">關閉</button>';}catch{if(m.open&&id===lookupRequest)m.innerHTML='<p>查詢失敗</p><button class="btn" data-act="closeNovelModal">關閉</button>';}}
 let novelScrollTimer=null;
 window.addEventListener('scroll', () => {

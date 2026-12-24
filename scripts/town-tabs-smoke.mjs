@@ -27,8 +27,8 @@ try{
  await step('two walking islands: one payment, one item, nothing counted twice',async()=>{
   const x=await context.newPage(),y=await context.newPage();for(const p of [x,y]){p.setDefaultTimeout(30000);p.on('pageerror',e=>errors.push(e.message));await p.bringToFront();await p.goto(base+'town/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ready===true);}
   const wish=async p=>{await p.bringToFront();await p.evaluate(()=>window.dispatchEvent(new Event('focus'))).catch(()=>{});
-   // A tab left behind loads the newer save by itself, so wait for the page that has it.
-   await p.waitForFunction(()=>window.__ready===true&&__town.S().ledger.length===JSON.parse(localStorage.getItem('ecu_town_v1')).ledger.length);await p.evaluate(()=>{__town.S().hold=null;__town.G.wish();});};
+   // A tab left behind loads the newer save by itself, so wait for the page that has it. A brand-new island may not have saved yet.
+   await p.waitForFunction(()=>window.__ready===true&&__town.S().ledger.length===(JSON.parse(localStorage.getItem('ecu_town_v1')||'null')||__town.S()).ledger.length);await p.evaluate(()=>{__town.S().hold=null;__town.G.wish();});};
   await wish(x);const first=await read(x,'ecu_town_v1');await wish(y);await wish(x);const t=await read(x,'ecu_town_v1');assert.equal(t.money,first.money-2);t.ledger.forEach((l,i)=>i&&assert.equal(l.b,t.ledger[i-1].b+l.n));assert.equal(t.ledger.at(-1).b,t.money);
   await x.close();await y.close();});
  await step('a backup is made, and more is learned after it',async()=>{
