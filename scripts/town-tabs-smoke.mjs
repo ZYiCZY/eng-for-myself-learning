@@ -26,10 +26,14 @@ try{
  let backup;
  await step('two walking islands: one payment, one item, nothing counted twice',async()=>{
   const x=await context.newPage(),y=await context.newPage();for(const p of [x,y]){p.setDefaultTimeout(30000);p.on('pageerror',e=>errors.push(e.message));await p.bringToFront();await p.goto(base+'town/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ready===true);}
-  const wish=async p=>{await p.bringToFront();await p.evaluate(()=>window.dispatchEvent(new Event('focus'))).catch(()=>{});
-   // A tab left behind loads the newer save by itself, so wait for the page that has it.
-   await p.waitForFunction(()=>window.__ready===true&&__town.S().ledger.length===JSON.parse(localStorage.getItem('ecu_town_v1')).ledger.length);await p.evaluate(()=>{__town.S().hold=null;__town.G.wish();});};
-  await wish(x);const first=await read(x,'ecu_town_v1');await wish(y);await wish(x);const t=await read(x,'ecu_town_v1');assert.equal(t.money,first.money-2);t.ledger.forEach((l,i)=>i&&assert.equal(l.b,t.ledger[i-1].b+l.n));assert.equal(t.ledger.at(-1).b,t.money);
+  // Safari shows one tab what another saved a few milliseconds later. Nobody can tap in two tabs faster than that, but it has to arrive: a second is the limit here.
+  let n=0;const wish=async(p,other)=>{n=await p.evaluate(()=>{__town.S().hold=null;__town.G.wish();return __town.S().ledger.length;});await other.waitForFunction(n=>(JSON.parse(localStorage.getItem('ecu_town_v1')||'null')?.ledger?.length||0)>=n,n,{timeout:1000,polling:20});},
+   // A tab left behind loads the newer save by itself at the first touch.
+   turn=async p=>{await p.bringToFront();await p.evaluate(()=>window.dispatchEvent(new Event('focus'))).catch(()=>{});await p.waitForFunction(n=>window.__ready===true&&__town.S().ledger.length>=n,n);};
+  await turn(x);await wish(x,y);const first=await read(x,'ecu_town_v1');await turn(y);await wish(y,x);await turn(x);await wish(x,y);const t=await read(x,'ecu_town_v1');assert.equal(t.money,first.money-2);t.ledger.forEach((l,i)=>i&&assert.equal(l.b,t.ledger[i-1].b+l.n));assert.equal(t.ledger.at(-1).b,t.money);
+  // An island open beside this one, which nobody is touching, writes nothing on its own; the one in hand still saves as time passes.
+  const writes=p=>p.evaluate(()=>{const was=localStorage.getItem('ecu_town_v1');for(let i=0;i<130;i++)__town.tick(.05);return localStorage.getItem('ecu_town_v1')!==was;});
+  await turn(y);await y.evaluate(()=>{document.hasFocus=()=>false;});assert.equal(await writes(y),false,'an untouched window saved by itself');await y.evaluate(()=>{document.hasFocus=()=>true;});assert.equal(await writes(y),true,'the island in hand did not save');
   await x.close();await y.close();});
  await step('a backup is made, and more is learned after it',async()=>{
   await a.bringToFront();await a.goto(base+'#/data',{waitUntil:'domcontentloaded'});await a.reload();await a.waitForFunction(()=>window.ecuAppReady===true);
@@ -38,7 +42,7 @@ try{
  await step('the old backup twice: nothing doubled, nothing newer lost',async()=>{
   const island=await read(b,'ecu_town_v1'),kept=async()=>{const p=await read(b,'ecu_progress_v2'),s=await read(b,'ecu_studio_v1');return [p.novelWords.length,p.attempts.length,Object.keys(p.wordStates).length,Object.keys(s).filter(k=>k.startsWith('press-exam:')).length];},was=await kept();
   for(let i=0;i<2;i++){await a.bringToFront();await a.reload();await a.waitForFunction(()=>window.ecuAppReady===true);await a.locator('#restoreFileInput').setInputFiles(backup);await a.locator('[data-act="restoreBackup"]').click();await a.locator('.backup-preview').filter({hasText:'單字紀錄 0 筆'}).waitFor();
-   await Promise.all([a.waitForEvent('load'),a.locator('[data-act="confirmDeviceBackup"]').click()]);await a.waitForFunction(()=>window.ecuAppReady===true);assert.deepEqual(await kept(),was);}
+   const loaded=a.waitForEvent('load').catch(async()=>{throw Error('no reload after merging; the page says: '+await a.evaluate(()=>document.querySelector('#toast')?.textContent+' | preview '+!!document.querySelector('.backup-preview')));});await a.locator('[data-act="confirmDeviceBackup"]').click();await loaded;await a.waitForFunction(()=>window.ecuAppReady===true);assert.deepEqual(await kept(),was);}
   assert.deepEqual((await read(b,'ecu_town_v1')).ledger,island.ledger);});
  assert.deepEqual(errors,[]);console.log('Two tabs passed on '+engine);
 }finally{await browser.close();}
