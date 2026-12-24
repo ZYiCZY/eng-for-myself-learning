@@ -238,11 +238,10 @@ try{
  await page.getByRole('button',{name:'原有閱讀模式',exact:true}).click();await page.locator('#novelReaderText').waitFor();
  assert(await page.evaluate(()=>document.querySelector('#novelReaderText').getBoundingClientRect().top+scrollY)<800,'Reader text starts on the first phone screen');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Reader fits the phone width');
- await page.locator('[data-novel-focus]').click();await page.getByRole('button',{name:'逐頁模式（試用）'}).click();
- await page.getByRole('button',{name:'隱藏工具列'}).click();
- await page.waitForFunction(()=>document.querySelector('#novelReaderText').clientHeight>=400&&!document.querySelector('.reader-top').offsetParent);
+ await page.locator('[data-novel-focus]').click();await page.locator('.ereader .er-body').waitFor();
+ await page.waitForFunction(()=>document.querySelector('#novelReaderText').clientHeight>=400&&!document.querySelector('.er-menu').offsetParent);
  assert(await page.locator('#novelReaderText').evaluate(n=>getComputedStyle(n).touchAction.includes('pan-y')),'A sideways swipe turns one page without native scrolling');
- await page.getByRole('button',{name:'顯示工具列'}).click();await page.getByRole('button',{name:'返回連續捲動'}).click();await page.locator('[data-novel-focus]').click();await page.setViewportSize(size);
+ await page.locator('.er-key[data-paper-chrome]').click();await page.locator('.er-menu [data-novel-focus]').click();await page.locator('.reader-top').waitFor();await page.setViewportSize(size);
  await page.goto(base+'open-knowledge.html#daily-news',{waitUntil:'domcontentloaded'});
  await page.locator('.ok-item').first().waitFor();
  await page.locator('#frontPage .np-lead [data-open-article]').first().waitFor();assert(await page.locator('#frontPage .np-sec').count()>=5,'Front page has topic sections');
@@ -300,8 +299,8 @@ try{
  };
  assert.match(await exported('.news-page','#novelReaderText .reader-paragraph>p'),/授權/);
  await page.locator('[data-reader-jump-panel="settings"]').click();assert(await page.locator('[data-reader-panel="settings"]').evaluate(n=>n.open));
- await page.locator('[data-novel-focus]').click();await page.getByRole('button',{name:/逐頁模式/}).waitFor();assert.equal(await page.locator('.news-page').count(),0);
- await page.locator('[data-novel-focus]').click();await page.locator('.news-page').waitFor();
+ await page.locator('[data-novel-focus]').click();await page.locator('.ereader .er-body').waitFor();assert.equal(await page.locator('.news-page').count(),0);
+ await page.locator('.er-key[data-paper-chrome]').click();await page.locator('.er-menu [data-novel-focus]').click();await page.locator('.news-page').waitFor();
  // ECU's own articles say what they are, list their sources and use a matching engraving; a shared link opens the article.
  await page.goto('about:blank');await page.goto(base+'open-knowledge.html?feature=who-invented-bubble-tea');await page.locator('.news-page #readerChapterTitle').filter({hasText:'Who Invented Bubble Tea?'}).waitFor();
  assert.match(await page.locator('.news-rail .reader-source').textContent(),/ECU 自編文章，AI 協助編寫，不是新聞報導/);

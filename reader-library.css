@@ -40,77 +40,12 @@
 .nav-dictionary{width:100%;margin:0 0 10px}
 @media(max-width:1100px){.lookup-bar{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
 .reader-selection[hidden]{display:none!important}.reader-selection strong{overflow:hidden;max-height:3em;overflow-wrap:anywhere;font-size:13px}.reader-selection .row{flex-wrap:wrap}
-.reader-immersive .reader-panel{display:none}.reader-immersive .reader-panel[data-reader-visible="true"]{display:block}
-.reader-immersive .reader-page{margin-top:10px}
 body.reader-active .main-content{padding-top:10px}
 @media(max-width:1100px){.reader-library .reader-top{top:56px}.reader-bottom{bottom:calc(65px + env(safe-area-inset-bottom,0px))}.reader-selection{bottom:calc(130px + env(safe-area-inset-bottom,0px))}.reader-page .reader-paragraph{scroll-margin-top:220px}}
 @media(max-width:520px){.reader-library{padding-bottom:52px}.reader-top-row{gap:5px}.reader-top-row .btn{padding:7px;font-size:11px;min-height:38px}.reader-top-row .reader-book-name{min-width:80px}.reader-page{padding:25px 17px}.reader-panel{padding:0 10px}.reader-toc-item{gap:7px}.reader-bottom .btn{font-size:11px}.reader-page .reader-paragraph{scroll-margin-top:245px}}
 
 .reader-page .lesson-reader-text,.reader-page .studio-article{line-height:1.85;font-size:18px}.reader-page .reading-paragraph{margin:0 0 1.05em}.reader-page .reading-paragraph p{margin:0;color:inherit}.reader-page .studio-article p{margin:0 0 1.05em;color:inherit}
 
-
-/* RC5.6 reader: optional 7-inch-inspired focus surface; existing scrolling and anchors retained. */
-.reader-library.reader-immersive{max-width:760px;padding-inline:clamp(8px,2vw,24px);box-sizing:border-box}
-.reader-immersive .reader-page{--reader-sheet:#f5f3ed;--reader-text:#242424;--reader-edge:#d5d3cd;border-radius:5px;box-shadow:none;min-height:min(72vh,760px);padding:clamp(22px,5vw,54px) clamp(18px,6vw,58px)}
-.reader-immersive .reader-page[data-paper="white"]{--reader-sheet:#fff;--reader-text:#222;--reader-edge:#ddd}
-.reader-immersive .reader-page[data-paper="paper"]{--reader-sheet:#faf5e9;--reader-text:#302d25;--reader-edge:#ded4bc}
-.reader-immersive .reader-page[data-paper="night"]{--reader-sheet:#1c2525;--reader-text:#e7e4d7;--reader-edge:#3d4745}
-.reader-immersive .reader-page .novel-body{max-width:48ch;font-family:Georgia,'Times New Roman',serif}
-.reader-immersive .reader-top,.reader-immersive .reader-bottom{box-shadow:none;border-radius:5px}
-.reader-immersive .reader-top-row:nth-child(3){display:none}
-.reader-immersive .reader-page h2{font-size:clamp(22px,4vw,30px)}
-.reader-immersive .reader-bottom .btn{min-height:44px}
-@media(min-width:768px){.reader-immersive .reader-page{min-height: min(820px, 85vh);}}
-@media(max-width:520px){.reader-library.reader-immersive{padding-inline:0}.reader-immersive .reader-page{padding:24px 18px}.reader-immersive .reader-top{padding:8px}.reader-immersive .reader-page .reader-paragraph{scroll-margin-top:190px}}
-
-.reader-immersive .reader-bottom{grid-template-columns:repeat(3,minmax(0,1fr))}
-.reader-immersive .reader-bottom [data-reader-step]{background:#e8e5dc;color:#292929;border-color:#bcb9b0;font-weight:650}
-.reader-immersive .reader-top-row:nth-child(3){display:flex}
-.reader-immersive .reader-top-row:nth-child(3) .small{display:none}
-
-/* Paper 7: retain native vertical scrolling and pinch zoom during horizontal gestures. */
-.reader-immersive .reader-page{touch-action:pan-y pinch-zoom}
-.reader-immersive .reader-page .reader-paragraph{orphans:2;widows:2}
-@media(prefers-reduced-motion:reduce){.reader-immersive,.reader-immersive *{scroll-behavior:auto!important}}
-
-/* Paper 7: hide sticky chrome without removing its layout or keyboard access to the restore button. */
-.reader-immersive .paper-chrome-toggle{position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:26;min-height:44px;max-width:calc(100vw - 24px);background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.reader-immersive.paper-chrome-hidden .reader-top,.reader-immersive.paper-chrome-hidden .reader-bottom{visibility:hidden;pointer-events:none}
-.reader-immersive.paper-chrome-hidden .paper-chrome-toggle{opacity:.85}
-@media(min-width:1101px){.reader-immersive .paper-chrome-toggle{bottom:24px}}
-
-/* Optional Paper 7 pagination: native line fragmentation, no duplicated text. */
-.reader-immersive #novelReaderText.paper-paginated{height:clamp(220px,48vh,640px);height:clamp(220px,48dvh,640px);column-width:100vw;column-count:1;column-gap:0;column-fill:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;overscroll-behavior-x:contain;scrollbar-width:thin;box-sizing:border-box}
-.reader-immersive #novelReaderText.paper-paginated .reader-paragraph{break-inside:auto}
-
-/* Paper 7 preferences: scoped to focused novels only. */
-.reader-immersive .paper-options{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
-.reader-immersive .paper-options label{display:inline-flex;align-items:center;gap:4px;min-width:0}
-.reader-immersive .paper-options .field{max-width:145px;min-width:0;font-size:12px}
-.reader-immersive[data-paper-layout="wide"],.reader-immersive[data-paper-layout="spread"]{max-width:1100px}
-.reader-immersive[data-paper-layout="wide"] .novel-body{max-width:72ch}
-.reader-immersive[data-paper-font="sans"] .novel-body{font-family:system-ui,sans-serif}
-.reader-immersive[data-paper-font="mono"] .novel-body{font-family:ui-monospace,monospace}
-.reader-immersive[data-paper-margin="narrow"] .reader-page{padding-inline:clamp(12px,2vw,24px)}
-.reader-immersive[data-paper-margin="wide"] .reader-page{padding-inline:clamp(26px,8vw,90px)}
-@media(min-width:900px) and (orientation:landscape){
-.reader-immersive[data-paper-layout="spread"] #novelReaderText.paper-paginated{max-width:none;column-width:auto;column-count:2;column-gap:36px;column-rule:1px solid var(--reader-edge)}
-}
-@media(max-width:520px){.reader-immersive .paper-options{gap:4px}.reader-immersive .paper-options .field{max-width:100px}}
-
-.reader-immersive .paper-seek{width:100%;min-height:28px;accent-color:var(--ink)}
-.reader-immersive .paper-seek[hidden]{display:none}
-.reader-immersive.paper-leisure [data-reader-panel="study"],.reader-immersive.paper-leisure [data-reader-panel="tools"],.reader-immersive.paper-leisure [data-act="markNovelRead"]{display:none!important}
-.reader-immersive.paper-full-view{max-width:none;padding-inline:max(8px,env(safe-area-inset-left,0px))}
-.reader-immersive.paper-full-view .reader-page{min-height:80vh}
-.reader-immersive.paper-full-view #novelReaderText.paper-paginated{height:clamp(200px,60vh,900px);height:clamp(200px,60dvh,900px)}
-
-/* Native fullscreen, with the existing in-page fallback on unsupported devices. */
-.reader-library.reader-immersive:fullscreen{width:100%;max-width:none;height:100%;overflow:auto;background:var(--surface);padding: max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
-.reader-immersive:fullscreen .reader-top{top:0}
-.reader-immersive:fullscreen .reader-bottom{bottom:0}
-.reader-immersive:fullscreen .paper-chrome-toggle{bottom:16px}
-@media(min-width:900px) and (orientation:landscape){.reader-immersive[data-paper-layout="spread"] #novelReaderText.paper-paginated{column-gap:0;column-rule:none}.reader-immersive[data-paper-layout="spread"] .reader-paragraph{padding-inline:14px!important}}
 
 /* Shared library categories: shelf filters and per-floor shelves */
 .shelf-categories{flex-wrap:wrap}

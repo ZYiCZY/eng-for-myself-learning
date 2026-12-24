@@ -1,4 +1,4 @@
-/* Phone layout for the reader and Threads Library. Loaded after reader-library.css, whose Paper 7 rules stay as they are. */
+/* Phone layout for the reader and Threads Library. Loaded after reader-library.css, and the e-reader has its own file, ereader.css. */
 #app .kn-starter{justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);padding-top:10px}
 .kn-starter small{display:block;color:var(--muted)}.kn-starter .btn{flex:none}
 @media(max-width:700px){
@@ -9,18 +9,4 @@
 #app .reader-library .reader-top-row .reader-book-name,#app .reader-library .reader-current{flex:1 1 0;min-width:0}
 #app .reader-library .reader-book-name strong,#app .reader-library .reader-book-name small,#app .reader-library .reader-current,#app .reader-library .reader-top-row .small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #app .reader-library .reader-top-row>span:not(.reader-current){flex:none}#app .reader-library .reader-top-row>span.small{flex:1 1 0;min-width:0}
-#app .reader-immersive .paper-options{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-#app .reader-immersive .paper-options>*{flex:none}
-#app .reader-immersive .paper-seek{width:150px}
-/* Page-by-page: the page fills the screen between the bars; hiding the bars gives that room to the text. */
-#app .reader-immersive:has(.paper-paginated) .reader-page{margin:0;padding-block:14px;min-height:0}
-#app .reader-immersive:has(.paper-paginated) .reader-page h2{margin:2px auto 10px;font-size:20px}
-#app .reader-immersive:has(.paper-paginated) .reader-source{display:none}
-#app .reader-immersive #novelReaderText.paper-paginated{height:max(220px,calc(100dvh - 545px))}
-#app .reader-immersive.paper-chrome-hidden:has(.paper-paginated) :is(.reader-top,.reader-bottom){display:none}
-#app .reader-immersive.paper-chrome-hidden:has(.paper-paginated) #novelReaderText.paper-paginated{height:max(260px,calc(100dvh - 300px))}
-/* Below the page of text, so the button never covers the last line. */
-#app .reader-immersive.paper-chrome-hidden:has(.paper-paginated):not(:fullscreen) .paper-chrome-toggle{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 }
-/* Sideways swipes turn exactly one page (app.js); the browser must not also scroll the columns. */
-#app .reader-immersive #novelReaderText.paper-paginated{touch-action:pan-y pinch-zoom}
