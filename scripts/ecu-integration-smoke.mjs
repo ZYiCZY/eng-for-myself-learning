@@ -274,7 +274,8 @@ try{
  await page.locator('#q').fill('');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
  await page.locator('.ok-tabs a[href="#articles"]').click();
- const piece=page.locator('#article-results [data-open-article]').nth(1),pieceTitle=await piece.textContent();
+ // The list changes daily; this part checks a licensed article, ECU's own ones are checked further down.
+ const piece=page.locator('#article-results .ok-item').filter({hasNotText:'ECU 自編'}).nth(1).locator('[data-open-article]'),pieceTitle=await piece.textContent();
  await piece.click();await page.locator('.reader-source').waitFor();
  assert.equal((await page.locator('#readerChapterTitle').textContent()).trim(),pieceTitle.trim());
  // The page behind the headline is a newspaper page too: story first, folded tools after it, book layout only in focus mode.
