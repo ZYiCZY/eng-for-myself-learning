@@ -27,6 +27,9 @@ on:
       - 'js/book-pictures.js'
       - 'town/js/photos.js'
       - 'scripts/book-export-smoke.mjs'
+      - 'js/dictionary.js'
+      - 'js/select-lookup.js'
+      - 'scripts/select-lookup-smoke.mjs'
       - 'assets/engravings/**'
       - 'js/renderers.js'
       - 'books/press/**'
@@ -98,6 +101,7 @@ jobs:
           node scripts/university-press-smoke.mjs
           node scripts/mystery-shelf-smoke.mjs
           node scripts/book-export-smoke.mjs
+          node scripts/select-lookup-smoke.mjs
           node scripts/island-residents-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()

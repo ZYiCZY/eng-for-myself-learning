@@ -4,6 +4,9 @@ import {mountOpenTextbooks} from './open-library.js?v=20261223-mystery1';
 import {ENGRAVING_NOTE,engravingFor} from './newspaper.js?v=20261223-book1';
 import {getPressCover} from './press-covers.js?v=20261223-paper1';
 import {KEYS,el,load,chips,newsRow,mix,loadNews,loadArticles,articleRow} from './knowledge-ui.js?v=20261223-mystery1';
+import {lookupBilingual,dictionaryReachable} from './dictionary.js?v=20261224-dict1';
+import {mountSelectLookup} from './select-lookup.js?v=20261224-dict1';
+mountSelectLookup({lookup:async w=>await lookupBilingual(w)||{word:w,unreachable:!(await dictionaryReachable(w))}});
 const $=id=>document.getElementById(id),PAGE=15,row=i=>newsRow(i,()=>{if(!$('saved-news').hidden)drawSaved();});
 
 const TABS=['daily-news','articles','books','saved-news'];

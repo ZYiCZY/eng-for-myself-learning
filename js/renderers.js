@@ -76,7 +76,8 @@ export function highlightArticleParagraph(lesson, paragraph, highlightEnabled) {
   for (const m of paragraph.matchAll(re)) {
     out += esc(paragraph.slice(last, m.index));
     const canonical = formMap.get(m[0].toLowerCase());
-    out += `<button type="button" class="word-hit ${highlightEnabled ? '' : 'off'}" data-open-word="${esc(canonical)}" data-lesson-id="${esc(lesson.id)}">${esc(m[0])}</button>`;
+    // A span, because iPhone Safari does not let a reader select text inside a button.
+    out += `<span role="button" tabindex="0" class="word-hit ${highlightEnabled ? '' : 'off'}" data-open-word="${esc(canonical)}" data-lesson-id="${esc(lesson.id)}">${esc(m[0])}</span>`;
     last = m.index + m[0].length;
   }
   return out + esc(paragraph.slice(last));
