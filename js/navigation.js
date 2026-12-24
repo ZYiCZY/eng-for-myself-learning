@@ -38,9 +38,9 @@ export function searchFeatures(input){
 export const PRIMARY=[
  ['home','🏝','英語島','每天從島上的建築開始學'],
  ['review','↻','複習','到期單字、錯題與學習分析'],
- ['reading','▤','星際圖書館','閱讀與研究'],
+ ['reading','▤','星際圖書館','小說、外刊、教材與研究'],
  ['exams','▣','考試','TOEIC · IELTS · TOEFL'],
- ['data','⚙','設定','教材匯入、設定與備份']
+ ['data','⚙','設定','備份、還原與教材匯入']
 ];
 const PRIMARY_OF={analytics:'review',overview:'review',acting:'home'};
 export function primaryOf(view){
@@ -51,7 +51,12 @@ export function primaryOf(view){
 export function groupedNav(view,due=0){
  const current=primaryOf(view);
  const main=PRIMARY.map(([id,icon,label,desc])=>'<button type="button" class="nav-btn nav-primary '+(id===current?'active':'')+'" data-entry="'+id+'" '+(id===current?'aria-current="page"':'')+'><span class="nav-primary-icon" aria-hidden="true">'+e(icon)+'</span><span class="nav-primary-text"><strong>'+e(label)+'</strong><small>'+e(desc)+'</small></span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('');
- return featureSearch()+'<button type="button" class="btn nav-dictionary" data-act="openGlobalDictionary">查字典・下載離線字典</button><div class="nav-primary-list">'+main+'</div><details class="nav-group nav-all"><summary class="nav-group-label">更多功能</summary>'+allPagesNav(view,due)+'</details>';
+ const quick='<div class="ecu-shortcuts" role="group" aria-label="常用功能">'+
+   '<button class="nav-btn" type="button" data-entry="ereader">電子閱讀器</button>'+
+   '<a class="nav-btn" href="./open-knowledge.html#daily-news">島嶼日報</a>'+
+   '<button class="nav-btn" type="button" data-entry="toeic">TOEIC</button>'+
+   '<button class="nav-btn" type="button" data-entry="ielts">IELTS</button></div>';
+ return featureSearch()+'<button type="button" class="btn nav-dictionary" data-act="openGlobalDictionary">查字典・下載離線字典</button><div class="nav-primary-list">'+main+'</div>'+quick+'<details class="nav-group nav-all"><summary class="nav-group-label">更多功能</summary>'+allPagesNav(view,due)+'</details>';
 }
 function allPagesNav(view,due=0){
  return GROUPS.filter(g=>g.items.some(([id])=>!PRIMARY.some(([p])=>p===id))).map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.filter(([id])=>!PRIMARY.some(([p])=>p===id)).map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');

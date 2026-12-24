@@ -1,6 +1,8 @@
 // Device backups contain private data, never uploaded. Existing records win conflicts.
 const TYPE='ecu-device-backup', VERSION=1;
-const KEYS={curriculum:'ecu_curriculum_v2',progress:'ecu_progress_v2',game:'ecu_game_v1',missions:'ecu_story_missions_v1',journey:'ecu_daily_journey_v1',skills:'ecu_skill_practice_v1',studio:'ecu_studio_v1'};
+import {safeSource} from './library-pack.js?v=20261223-mystery1';
+const NEWS={newsRead:'ecu-news-read-v1',newsSaved:'ecu-news-saved-v1',newsNotes:'ecu-news-notes-v1'};
+const KEYS={...NEWS,curriculum:'ecu_curriculum_v2',progress:'ecu_progress_v2',game:'ecu_game_v1',missions:'ecu_story_missions_v1',journey:'ecu_daily_journey_v1',skills:'ecu_skill_practice_v1',studio:'ecu_studio_v1'};
 import {FILM_KEY as FILMS,mergeFilms} from './film-log.js';
 import {normalizeLesson} from './schema.js?v=20261215-audio1';
 const TOWN='ecu_town_v1'; // the walking island: a game save, kept apart from the study keys that guard a restore
@@ -28,15 +30,40 @@ function validProgress(p){return obj(p)&&obj(p.wordStates)&&obj(p.reading)&&Arra
 function validBook(b){return obj(b)&&safeKey(b.id)&&typeof b.title==='string'&&['txt','epub','pdf'].includes(b.format)&&Array.isArray(b.chapters)&&b.chapters.length>0&&b.chapters.every(c=>obj(c)&&typeof c.title==='string'&&typeof c.text==='string')&&Number.isInteger(b.currentChapter)&&b.currentChapter>=0&&b.currentChapter<b.chapters.length&&(!b.bookmarks||obj(b.bookmarks)&&Object.entries(b.bookmarks).every(([k,v])=>/^\d+$/.test(k)&&Number(k)<b.chapters.length&&Number.isInteger(v)&&v>=0));}
 function validGame(g){return g===null||obj(g)&&['xp','gold','defeatedCount','bestCombo'].every(k=>Number.isFinite(g[k])&&g[k]>=0)&&Array.isArray(g.recentBattles)&&(!g.relics||Array.isArray(g.relics));}
 function validRecordMap(x){return x===null||obj(x)&&Object.values(x).every(obj);}
+// Optional fields keep version 1 exports readable. Never prune local items on restore.
+function validateNews(b){
+ const url=v=>typeof v==='string'&&!!safeSource(v);
+ const {newsRead:r,newsSaved:s,newsNotes:n}=b;
+ if(r!=null&&(!Array.isArray(r)||!r.every(url)) ||
+    s!=null&&(!Array.isArray(s)||!s.every(x=>obj(x)&&url(x.url)&&typeof x.title==='string'&&
+       [x.source,x.date].every(v=>v==null||typeof v==='string'))) ||
+    n!=null&&(!obj(n)||!Object.entries(n).every(([k,v])=>url(k)&&typeof v==='string'&&v.length<=4000)))
+   throw Error('新聞已讀、收藏或筆記格式不正確，請檢查備份。');
+}
+function mergeNews(local,b){
+ validateNews(local);
+ const newsRead=union(local.newsRead??[],b.newsRead??[],x=>x);
+ const newsSaved=union(local.newsSaved??[],b.newsSaved??[],x=>x.url);
+ const newsNotes=recordMerge(local.newsNotes??{},b.newsNotes??{});
+ const values={},summary={};
+ for(const [k,v] of Object.entries({newsRead,newsSaved,newsNotes})){
+   summary[k]=Object.keys(v).length-Object.keys(local[k]??{}).length;
+   if(summary[k])values[k]=v;
+ }
+ summary.newsConflicts=Object.entries(b.newsNotes??{}).filter(([url,note])=>
+   Object.hasOwn(local.newsNotes??{},url)&&local.newsNotes[url]!==note).length;
+ return {values,summary};
+}
 export async function makeDeviceBackup(store,storage,listBooks){
  if(!store.isStorageOK)throw Error('主要資料儲存異常，請勿還原；可先個別匯出資料。');
- return copy({exportType:TYPE,backupVersion:VERSION,exportedAt:new Date().toISOString(),curriculum:store.getCurriculum(),progress:store.getProgress(),game:read(storage,KEYS.game),missions:read(storage,KEYS.missions),journey:read(storage,KEYS.journey),skills:read(storage,KEYS.skills),studio:read(storage,KEYS.studio),town:read(storage,TOWN),films:read(storage,FILMS),books:await listBooks()});
+ return copy({exportType:TYPE,backupVersion:VERSION,exportedAt:new Date().toISOString(),curriculum:store.getCurriculum(),progress:store.getProgress(),game:read(storage,KEYS.game),missions:read(storage,KEYS.missions),journey:read(storage,KEYS.journey),skills:read(storage,KEYS.skills),studio:read(storage,KEYS.studio),town:read(storage,TOWN),films:read(storage,FILMS),...Object.fromEntries(Object.entries(NEWS).map(([k,key])=>[k,read(storage,key)])),books:await listBooks()});
 }
 export function parseDeviceBackup(raw){
  const b=typeof raw==='string'?JSON.parse(raw):raw;
  if(!obj(b)||b.exportType!==TYPE||b.backupVersion!==VERSION)throw Error('不支援此裝置備份版本。');
  if(!obj(b.curriculum)||!Array.isArray(b.curriculum.lessons)||!b.curriculum.lessons.length||!b.curriculum.lessons.every(validLesson)||new Set(b.curriculum.lessons.map(l=>l.id)).size!==b.curriculum.lessons.length||!validProgress(b.progress))throw Error('教材或學習紀錄格式不完整。');
  if(!Array.isArray(b.books)||!b.books.every(validBook)||new Set(b.books.map(x=>x.id)).size!==b.books.length||!validGame(b.game)||!validRecordMap(b.missions)||!validRecordMap(b.journey)||!validRecordMap(b.skills??null)||!validRecordMap(b.studio??null)||b.town!=null&&(!obj(b.town)||!obj(b.town.need)||!Number.isFinite(b.town.money)))throw Error('書庫、RPG 或附加紀錄格式不完整。');
+ validateNews(b);
  return b;
 }
 // The older exports held only the lessons, only the study record, or both. In the shape of a device backup they can be merged like one, instead of replacing what is here.
@@ -87,7 +114,8 @@ export function planDeviceMerge(local,incoming){
  }
  const gameConflict=local.game!==null&&b.game!==null&&JSON.stringify(local.game)!==JSON.stringify(b.game);
  const townKept=townStarted(local.town),islandSave=!b.town?'none':!townKept?'imported':same(local.town,b.town)?'same':'kept';
- return {islandBefore:{[TOWN]:local.town??null,[FILMS]:local.films??null},values:{curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{}),skills:recordMerge(local.skills||{},b.skills||{}),studio:recordMerge(local.studio||{},b.studio||{}),town:townKept?local.town:b.town??local.town??null,films:local.films||b.films?mergeFilms(local.films,b.films):null},books:newBooks,summary:{town:islandSave,studioEntries:Object.keys(recordMerge(local.studio||{},b.studio||{})).length-Object.keys(local.studio||{}).length,skillAttempts:Object.keys(recordMerge(local.skills||{},b.skills||{})).length-Object.keys(local.skills||{}).length,lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,addedMaterial,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
+ const news=mergeNews(local,b);
+ return {islandBefore:{...Object.fromEntries(Object.entries(NEWS).map(([k,key])=>[key,local[k]??null])),[TOWN]:local.town??null,[FILMS]:local.films??null},values:{...news.values,curriculum:{...local.curriculum,lessons},progress,game:local.game??b.game,missions:recordMerge(local.missions||{},b.missions||{}),journey:recordMerge(local.journey||{},b.journey||{}),skills:recordMerge(local.skills||{},b.skills||{}),studio:recordMerge(local.studio||{},b.studio||{}),town:townKept?local.town:b.town??local.town??null,films:local.films||b.films?mergeFilms(local.films,b.films):null},books:newBooks,summary:{...news.summary,town:islandSave,studioEntries:Object.keys(recordMerge(local.studio||{},b.studio||{})).length-Object.keys(local.studio||{}).length,skillAttempts:Object.keys(recordMerge(local.skills||{},b.skills||{})).length-Object.keys(local.skills||{}).length,lessons:lessons.length-local.curriculum.lessons.length,lessonConflicts,addedMaterial,words:Object.keys(wordStates).length-Object.keys(p.wordStates).length,attempts:attempts.length-p.attempts.length,reading:Object.keys(reading).length-Object.keys(p.reading).length,books:newBooks.length,skippedBooks,gameConflict,gameImported:local.game===null&&b.game!==null,missionDays:Object.keys(recordMerge(local.missions||{},b.missions||{})).length-Object.keys(local.missions||{}).length,journeyDays:Object.keys(recordMerge(local.journey||{},b.journey||{})).length-Object.keys(local.journey||{}).length}};
 }
 export async function applyDeviceMerge(storage,plan,addBooks){
  const jobs=[],written=[];
@@ -97,7 +125,7 @@ export async function applyDeviceMerge(storage,plan,addBooks){
   // The island and the films save from their own pages and are not part of the preview's check: leave them alone when nothing is added, and stop if they moved on.
   if(plan.islandBefore&&Object.hasOwn(plan.islandBefore,key)){
    if(same(v,plan.islandBefore[key]))continue;
-   if(!same(read(storage,key),plan.islandBefore[key]))throw Error('小島或電影紀錄剛剛有變動，請重新預覽再合併。');
+   if(!same(read(storage,key),plan.islandBefore[key]))throw Error(Object.values(NEWS).includes(key)?'新聞紀錄已變動，請重新預覽。':'小島或電影紀錄剛剛有變動，請重新預覽再合併。');
   }
   jobs.push({key,raw,next:JSON.stringify(v)});
  }

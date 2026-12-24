@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parseDeviceBackup,planDeviceMerge,applyDeviceMerge,backupRevision,deviceStorageStamp,isDeviceBackupKey} from '../js/device-backup.js';
+import {makeDeviceBackup,parseDeviceBackup,planDeviceMerge,applyDeviceMerge,backupRevision,deviceStorageStamp,isDeviceBackupKey} from '../js/device-backup.js';
 const lesson={id:'fixture',title:'Test',article:'Original text',words:[],quiz:[],grammar:[],phrases:[],summary:[],tracks:[]};
 const book={id:'fixture-book',title:'Fixture book',format:'txt',chapters:[{title:'Chapter',text:'Original chapter'}],currentChapter:0,bookmarks:{0:0}};
 const local={exportType:'ecu-device-backup',backupVersion:1,exportedAt:'2026-12-17T00:00:00Z',curriculum:{lessons:[lesson]},progress:{wordStates:{known:{level:2}},reading:{},attempts:[]},game:null,missions:null,journey:null,skills:{},studio:{'note:1':{text:'Keep local'}},books:[]};
@@ -30,3 +30,24 @@ await applyDeviceMerge(storage,planDeviceMerge(local,{...incoming,town}),async()
 // Opening the home page starts an empty island; that one gives way to a backup, a played one does not.
 const untouched={money:60,need:{},outfits:['cardigan','pyjamas'],bond:{},done:{},album:[],inbox:{Percy:[{en:'hi'}]}};assert.equal(planDeviceMerge({...local,town:untouched},{...incoming,town}).values.town.money,88);assert.equal(planDeviceMerge({...local,town:{...untouched,bond:{Percy:1}}},{...incoming,town}).values.town.money,60);
 console.log('Device backup: format validation, conflict preservation, same-count content change, storage stamp, rollback and success passed.');
+const url='https://example.org/a',other='https://example.org/b';
+const news={...local,newsRead:[url],newsSaved:[{url,title:'A'}],newsNotes:{[url]:'local'}};
+memory.clear();
+const first=planDeviceMerge(local,news);
+assert.equal(first.summary.newsSaved,1);
+await assert.rejects(applyDeviceMerge(storage,first,async()=>{throw Error('disk');}));
+assert.equal(memory.size,0);
+await applyDeviceMerge(storage,first,async()=>{});
+const snapshot=await makeDeviceBackup({isStorageOK:true,getCurriculum:()=>local.curriculum,getProgress:()=>local.progress},storage,async()=>[]);
+assert.deepEqual(parseDeviceBackup(JSON.stringify(snapshot)).newsNotes,news.newsNotes);
+assert.equal(planDeviceMerge(snapshot,news).summary.newsRead,0);
+assert.equal(planDeviceMerge(snapshot,local).summary.newsSaved,0);
+const next=planDeviceMerge(snapshot,{...news,newsNotes:{[url]:'remote',[other]:'new'}});
+assert.equal(next.summary.newsConflicts,1);
+assert.equal(next.values.newsNotes[url],'local');
+assert.equal(next.summary.newsNotes,1);
+assert.throws(()=>parseDeviceBackup({...news,newsRead:['javascript:void(0)']}));
+assert(isDeviceBackupKey('ecu-news-notes-v1'));
+storage.setItem('ecu-news-notes-v1','{}');
+await assert.rejects(applyDeviceMerge(storage,next,async()=>{}),/新聞/);
+console.log('News round trip, rollback, deduplication, old backups, conflicts and concurrent edits passed.');
