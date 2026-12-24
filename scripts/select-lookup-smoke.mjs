@@ -5,7 +5,9 @@ import {mkdir} from 'node:fs/promises';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/',target=process.env.ECU_ENGINE||'chromium',shots=process.env.SHOTS;
 const {defaultBrowserType,...device}=devices['iPhone 15'];
 const browser=await (target==='webkit'?webkit:chromium).launch({headless:true}),errors=[];
-const open=async()=>{const context=await browser.newContext(device),page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));return {context,page};};
+// WebKit reports a download of our own that a reload cut short as an access control error.
+const cutShort=m=>target==='webkit'&&m.includes(new URL(base).host+'/')&&m.endsWith('due to access control checks.');
+const open=async()=>{const context=await browser.newContext(device),page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>{if(!cutShort(e.message))errors.push(e.message);});return {context,page};};
 const go=async(page,path)=>{await page.goto(base+path,{waitUntil:'domcontentloaded'});if(path.startsWith('#'))await page.waitForFunction(()=>window.ecuAppReady===true);};
 // Automated browsers have no long-press menu, so the selection a long press makes is set directly.
 const select=(page,root,word)=>page.evaluate(([root,word])=>{
