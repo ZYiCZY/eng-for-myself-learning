@@ -40,7 +40,7 @@ let groups=[],groupOf={};try{const g=JSON.parse(localStorage.getItem(GROUPS)||'n
 function saveGroups(){let ok=true;try{localStorage.setItem(GROUPS,JSON.stringify({groups,of:groupOf}));}catch{ok=false;}changed();return ok;}
 const watchers=new Set();
 function changed(){for(const w of [...watchers])try{if(w.el.isConnected)w.fn();else watchers.delete(w);}catch{watchers.delete(w);/* its page is gone */}}
-// What plays after this song: '' for everything, or 'local', 'fav', 'list:<id>', 'group:<id>'.
+// What plays after this song: '' for everything, or 'local', 'site', 'ours', 'classic', 'fav', 'list:<id>', 'group:<id>'.
 let queue='';
 let audio=null,current=null,shuffle=false,volume=0.45,ducked=false,repeat=false,lastError='',favorites=new Set(),query='',onlyFavorites=false;
 try{const p=JSON.parse(localStorage.getItem(PREF)||'{}');current=MUSIC_TRACKS.find(t=>t.id===p.id)||null;shuffle=!!p.shuffle;repeat=!!p.repeat;if(Array.isArray(p.favorites))favorites=new Set(p.favorites.filter(x=>typeof x==='string'));if(Number.isFinite(p.volume))volume=Math.max(0,Math.min(1,p.volume));}catch{}
@@ -170,6 +170,9 @@ export const library={
  watch(el,fn){watchers.add({el,fn});},
  songs(view=''){const all=allTracks(),[kind,id]=view.split(':');
   if(kind==='local')return [...localTracks];
+  if(kind==='site')return [...MUSIC_TRACKS];
+  if(kind==='ours')return all.filter(t=>t.original);
+  if(kind==='classic')return MUSIC_TRACKS.filter(t=>!t.original);
   if(kind==='fav')return all.filter(t=>favorites.has(t.id));
   if(kind==='group')return all.filter(t=>groupOf[t.id]===id);
   if(kind==='list')return (listOf(id)?.ids||[]).map(x=>all.find(t=>t.id===x)).filter(Boolean);

@@ -4,16 +4,18 @@ const el=(tag,cls='',text='')=>{const n=document.createElement(tag);if(cls)n.cla
 const btn=(text,fn,cls='')=>{const b=el('button','btn sm ml-btn'+(cls?' '+cls:''),text);b.type='button';b.onclick=fn;return b;};
 const mb=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 const NEW='new';
-let view='',find=''; // stays where she left it while the page is open
-export function mountMusicLibrary(root,{player,play=(id,v)=>player.library.play(id,v)}){
+const kept={}; // the view and the search of each part; stays where she left it while the page is open
+export function mountMusicLibrary(root,{player,play=(id,v)=>player.library.play(id,v),part=''}){
+ // part: 'songs' for the site's own songs, 'mine' for what she brought in, her categories and playlists; without it, everything in one place.
+ const home={songs:'site',mine:'local'}[part]||'',at0=kept[part]||(kept[part]={view:home,find:''});let {view,find}=at0;
  const lib=player.library;root.classList.add('ml');
  if(!lib){root.append(el('p','ml-note','音樂功能剛更新，請重新整理這一頁再試。'));return {update(){}};}
  let more='',form=null,sure='';
  const file=el('input');file.type='file';file.multiple=true;file.accept='audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac';file.hidden=true;file.setAttribute('aria-label','選擇要匯入的音樂檔');
  const status=el('p','ml-note'),bar=el('div','ml-row'),chips=el('div','ml-chips'),lists=el('div','ml-chips'),tools=el('div','ml-row'),box=el('div','ml-form'),list=el('ul','ml-list'),q=el('input','ml-field');
  status.setAttribute('role','status');chips.setAttribute('aria-label','分類');lists.setAttribute('aria-label','播放清單');for(const g of [chips,lists])g.setAttribute('role','group');
- q.type='search';q.placeholder='找歌名、歌手或專輯';q.setAttribute('aria-label','搜尋我的音樂');q.value=find;q.oninput=()=>{find=q.value;rows();};
- const add=btn('＋ 匯入音樂',()=>file.click(),'primary');bar.append(add,q);
+ q.type='search';q.placeholder='找歌名、歌手或專輯';q.setAttribute('aria-label','搜尋我的音樂');q.value=find;q.oninput=()=>{find=at0.find=q.value;rows();};
+ const add=btn('＋ 匯入音樂',()=>file.click(),'primary');if(part!=='songs')bar.append(add);bar.append(q);
  const say=t=>{status.textContent=t;};
  file.onchange=async()=>{const files=[...file.files];file.value='';if(!files.length)return;add.disabled=true;say('正在匯入 '+files.length+' 個檔案……');
   // Being asked to keep the files makes the browser less likely to clear them when space runs low.
@@ -21,9 +23,9 @@ export function mountMusicLibrary(root,{player,play=(id,v)=>player.library.play(
   const n=await lib.importFiles(files),out=[];add.disabled=false;
   if(n.ok)out.push('匯入了 '+n.ok+' 首');if(n.temp)out.push(n.temp+' 首存不進瀏覽器，關掉網頁就會不見');if(n.same)out.push(n.same+' 首已經有了');if(n.big)out.push(n.big+' 首超過 100 MB');if(n.kind)out.push(n.kind+' 個不是能播的音樂檔');if(n.full)out.push(n.full+' 首放不下，最多 '+lib.limit+' 首');
   const [kind,id]=view.split(':'); // songs brought in while a category or playlist is open go into it
-  if(kind==='group')n.ids.forEach(x=>lib.setGroup(x,id));else if(kind==='list')n.ids.forEach(x=>lib.toggleInList(id,x));else if(n.ids.length)view='local';
-  find=q.value='';draw();say(out.join('；')+'。');};
- const go=v=>{view=v;more='';form=null;sure='';say('');draw();};
+  if(kind==='group')n.ids.forEach(x=>lib.setGroup(x,id));else if(kind==='list')n.ids.forEach(x=>lib.toggleInList(id,x));else if(n.ids.length)view=at0.view='local';
+  find=at0.find=q.value='';draw();say(out.join('；')+'。');};
+ const go=v=>{view=at0.view=v;more='';form=null;sure='';say('');draw();};
  /* A one-line form in place of a browser prompt. */
  const ask=(label,value,ok)=>{form={label,value,ok};draw();box.querySelector('input').focus();};
  const drawForm=()=>{box.hidden=!form;box.textContent='';if(!form)return;const f=el('form','ml-row'),i=el('input','ml-field'),yes=btn('好',null,'primary');i.maxLength=40;i.value=form.value;i.placeholder=form.label;i.setAttribute('aria-label',form.label);yes.type='submit';
@@ -34,18 +36,18 @@ export function mountMusicLibrary(root,{player,play=(id,v)=>player.library.play(
  // Deleting asks once more on the same button.
  const twice=(key,text,again,fn)=>btn(sure===key?again:text,()=>{if(sure!==key){sure=key;draw();return;}sure='';fn();},sure===key?'ml-sure':'');
  function draw(){
-  const [kind,id]=view.split(':'),groups=lib.groups(),all=lib.lists();if(kind==='group'&&!groups.some(g=>g.id===id)||kind==='list'&&!all.some(l=>l.id===id)){view='';return draw();}
-  const at=chips.scrollLeft;chips.replaceChildren(el('span','ml-cap','分類'));chip(chips,'全部','');chip(chips,'我匯入的','local');chip(chips,'♥ 收藏','fav');for(const g of groups)chip(chips,g.name,'group:'+g.id);chips.append(btn('＋ 新分類',()=>newGroup(x=>go('group:'+x))));chips.scrollLeft=at;
+  const [kind,id]=view.split(':'),groups=lib.groups(),all=lib.lists();if(kind==='group'&&!groups.some(g=>g.id===id)||kind==='list'&&!all.some(l=>l.id===id)){view=at0.view=home;return draw();}
+  const at=chips.scrollLeft;chips.replaceChildren(el('span','ml-cap','分類'));for(const [t,v] of part==='songs'?[['全部','site'],['ECU 原創','ours'],['古典名曲','classic'],['♥ 收藏','fav']]:part==='mine'?[['我匯入的','local']]:[['全部',''],['我匯入的','local'],['♥ 收藏','fav']])chip(chips,t,v);if(part!=='songs'){for(const g of groups)chip(chips,g.name,'group:'+g.id);chips.append(btn('＋ 新分類',()=>newGroup(x=>go('group:'+x))));}chips.scrollLeft=at;
   lists.replaceChildren(el('span','ml-cap','播放清單'));for(const l of all)chip(lists,l.name+'（'+lib.songs('list:'+l.id).length+'）','list:'+l.id);lists.append(btn('＋ 新清單',()=>newList(x=>go('list:'+x))));
-  drawForm();tools.textContent='';const songs=lib.songs(view);
+  lists.hidden=part==='songs';drawForm();tools.textContent='';const songs=lib.songs(view);
   if(view&&songs.length)tools.append(btn('▶ 播放這 '+songs.length+' 首',()=>{play(songs[0].id,view);marks();},'primary'));
-  if(kind==='group'){const g=groups.find(x=>x.id===id);tools.append(btn('改名',()=>ask('分類名稱',g.name,v=>lib.renameGroup(id,v))),twice('g'+id,'刪除分類','再按一次刪除（歌會留著）',()=>{lib.removeGroup(id);go('');}));}
-  if(kind==='list'){const l=all.find(x=>x.id===id);tools.append(btn('改名',()=>ask('播放清單名稱',l.name,v=>lib.renameList(id,v))));if(all.length>1)tools.append(twice('l'+id,'刪除清單','再按一次刪除（歌會留著）',()=>{lib.removeList(id);go('');}));}
+  if(kind==='group'){const g=groups.find(x=>x.id===id);tools.append(btn('改名',()=>ask('分類名稱',g.name,v=>lib.renameGroup(id,v))),twice('g'+id,'刪除分類','再按一次刪除（歌會留著）',()=>{lib.removeGroup(id);go(home);}));}
+  if(kind==='list'){const l=all.find(x=>x.id===id);tools.append(btn('改名',()=>ask('播放清單名稱',l.name,v=>lib.renameList(id,v))));if(all.length>1)tools.append(twice('l'+id,'刪除清單','再按一次刪除（歌會留著）',()=>{lib.removeList(id);go(home);}));}
   tools.hidden=!tools.childElementCount;rows();}
  function rows(){
   const [kind,id]=view.split(':'),words=find.trim().toLowerCase().split(/\s+/).filter(Boolean),songs=lib.songs(view),hit=songs.filter(t=>{const s=[t.title,t.composer,t.performer,t.album,t.mood].filter(Boolean).join(' ').toLowerCase();return words.every(w=>s.includes(w));});
   list.replaceChildren(...hit.map(t=>row(t,kind,id,songs)));
-  if(!hit.length)list.append(el('li','ml-note',words.length?'找不到，換個字試試。':kind==='local'?'還沒有自己的音樂。按「＋ 匯入音樂」選檔案，可以一次選很多首。':kind==='fav'?'按歌旁邊的 ♡ 就會收在這裡。':'這裡還沒有歌。到「全部」按歌旁邊的 ⋯，就能放進來。'));
+  if(!hit.length)list.append(el('li','ml-note',words.length?'找不到，換個字試試。':kind==='local'?'還沒有自己的音樂。按「＋ 匯入音樂」選檔案，可以一次選很多首。':kind==='fav'?'按歌旁邊的 ♡ 就會收在這裡。':'這裡還沒有歌。到「'+(part?'歌曲':'全部')+'」或「我匯入的」按歌旁邊的 ⋯，就能放進來。'));
   marks();}
  function row(t,kind,id,songs){
   const li=el('li','ml-song'),b=el('button','ml-play'),name=el('b','',t.title),sub=el('span','',[t.file&&t.composer==='私人音樂'?'':t.composer,t.album,t.file?'我匯入的':t.mood].filter(Boolean).join('・')),fav=lib.isFavorite(t.id),h=btn(fav?'♥':'♡',()=>lib.favorite(t.id),'ml-icon'),m=btn('⋯',()=>{more=more===t.id?'':t.id;sure='';rows();list.querySelector('.ml-more')?.parentNode.scrollIntoView({block:'start'});},'ml-icon');
@@ -62,7 +64,7 @@ export function mountMusicLibrary(root,{player,play=(id,v)=>player.library.play(
    r.append(ok,twice('s'+t.id,'刪除這首','再按一次刪除（'+mb(t.file.size)+'）',async()=>{say(await lib.remove(t.id)?'刪除了《'+t.title+'》。':'刪除失敗，請再試一次。');}));f.append(r);box.append(f);}
   return box;}
  function marks(){const s=player.musicState();list.querySelectorAll('.ml-song').forEach(li=>{const on=li.dataset.id===s.track.id;li.classList.toggle('on',on);li.classList.toggle('playing',on&&s.playing);li.firstChild.setAttribute('aria-current',on);});}
- root.append(bar,file,status,box,chips,lists,tools,list,el('p','ml-note','匯入的檔案只存在這台裝置的瀏覽器，不會上傳。最多 '+lib.limit+' 首，每首 100 MB 以內。清除網站資料會一起刪掉，請留著原檔。'));
+ root.append(bar,file,status,box,chips,lists,tools,list);if(part!=='songs')root.append(el('p','ml-note','匯入的檔案只存在這台裝置的瀏覽器，不會上傳。最多 '+lib.limit+' 首，每首 100 MB 以內。清除網站資料會一起刪掉，請留著原檔。'));
  lib.watch(root,draw);draw();lib.ready().then(ok=>{if(!ok)say('讀不到之前匯入的音樂。現在匯入的歌只能播到關掉網頁為止。');if(root.isConnected)draw();});
  return {update:marks};
 }
