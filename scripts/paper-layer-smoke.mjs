@@ -9,7 +9,8 @@ try{await Promise.all(VIEWS.map(async([name,options])=>{
  const shot=async n=>{if(shots)await page.screenshot({path:shots+'/'+name+'-'+n+'.png'});};
  const paper=page.frameLocator('#paperLayer iframe'),open=()=>page.waitForFunction(()=>/^#\/paper(\/|$)/.test(location.hash)&&!document.getElementById('paperLayer').hidden),shut=h=>page.waitForFunction(h=>location.hash===h&&document.getElementById('paperLayer').hidden,h);
  // The page is the same one as long as this mark is on it: a new page would have stopped the song.
- const start=async()=>{await page.evaluate(()=>{window.__same=true;window.ecuMusic.toggleMusic?.();});if(!await page.evaluate(()=>window.ecuMusic.musicState().playing))await page.locator('[data-mini-open]:visible').first().click().then(()=>page.locator('.mini-player [data-music=toggle]').click());await page.waitForFunction(()=>window.ecuMusic.musicState().playing);await page.keyboard.press('Escape');};
+ // WebKit starts a song only from a real tap. One started by the script looks as if it plays, until WebKit turns it down a moment later.
+ const start=async()=>{await page.evaluate(()=>{window.__same=true;});if(engine==='chromium')await page.evaluate(()=>{window.ecuMusic.toggleMusic?.();});else await page.locator('[data-mini-open]:visible').first().click().then(()=>page.locator('.mini-player [data-music=toggle]').click());await page.waitForFunction(()=>window.ecuMusic.musicState().playing);await page.keyboard.press('Escape');};
  const going=async()=>{assert(await page.evaluate(()=>window.__same),'still the same page');if(engine==='chromium')assert(await page.evaluate(()=>window.ecuMusic.musicState().playing),'the song goes on');};
  await page.goto(base+'#/reading');await page.waitForFunction(()=>window.ecuAppReady);
  const link=page.locator('#app a[href*="open-knowledge.html"]:visible').first();await link.waitFor();
