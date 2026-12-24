@@ -16,7 +16,7 @@ import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDa
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
-import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261217-rc5.4.1';
+import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261224-toeic1';
 import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261215-audio1';
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261215-audio1';
 import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261215-audio1';
@@ -25,7 +25,7 @@ import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finish
 import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advanceFocus} from './focus-lab.js?v=20261218-rc5.5a';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
-import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261218-rc5.4.2-listening';
+import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261224-toeic1';
 import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261224-safe1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
@@ -316,7 +316,7 @@ function examPanel(view){
  const [title,desc]=titles[view];
  const btn=(a,t,d)=>'<button class="hub-tile" '+a+'><span class="hub-icon">✦</span><span><strong>'+t+'</strong><small>'+d+'</small></span><span class="hub-chevron">›</span></button>';
  let options='';
- if(view==='toeic')options=btn('data-exam-panel="timed"','限時閱讀','30 題 Part 5 或 Part 5–7')+btn('data-exam-panel="skills"','Part 5–7 專項','快速練習與逐題解析')+btn('data-exam-panel="scenarios" data-scenario-filter="all"','情境任務','商業文件、公告、短篇聽力')+btn('data-entry="listening"','聽力與聽寫','盲聽、聽寫與逐字稿');
+ if(view==='toeic')options=btn('data-exam-panel="timed"','限時閱讀','Part 5、短版 30 題、半份 50 題，每次換題')+btn('data-exam-panel="skills"','Part 5–7 專項','快速練習與逐題解析')+btn('data-exam-panel="scenarios" data-scenario-filter="all"','情境任務','商業文件、公告、短篇聽力')+btn('data-entry="listening"','聽力與聽寫','盲聽、聽寫與逐字稿');
  if(view==='ielts')options=[['reading','Reading 閱讀','證據定位、段落主旨'],['audio','Listening 聽力','筆記填空、日期與拼寫'],['speaking','Speaking 口說','Part 1–3 與追問、錄音'],['writing','Writing 寫作','Task 1 / 2、範文與草稿']].map(([f,t,d])=>btn('data-exam-panel="scenarios" data-scenario-filter="'+f+'"',t,d)).join('')+btn('data-exam-panel="skills"','短篇題庫','舊版閱讀、聽力快速練習')+btn('data-exam-panel="output"','其他輸出教材','原有口說與寫作工具');
  if(view==='toefl')options=btn('data-exam-panel="skills"','閱讀、聽力與句子重組','原有 2026 題型練習')+btn('data-exam-panel="output"','口說與寫作','原有輸出任務');
  if(view==='british')options=btn('data-entry="acting"','短篇劇場 · 情緒口說','角色對話、情緒與真人故事')+btn('data-exam-panel="scenarios" data-scenario-filter="all"','情境對話','茶會、邀約、室友談判')+btn('data-exam-panel="skills"','短題挑戰','反諷、語域與俚語')+btn('data-exam-panel="output"','口語輸出','自然回應與跟讀')+btn('data-open-lesson="british-001" data-target-view="cinema"','茶會故事','原有英式閱讀教材');
@@ -740,7 +740,7 @@ document.addEventListener('click', async e => {
   if(d.timedResume!==undefined){uiState.timedOpen=true;checkTimedDeadline();render();window.scrollTo(0,0);return;}
   if(d.timedExit!==undefined){uiState.timedOpen=false;uiState.examPanels.toeic='timed';render();window.scrollTo(0,0);return;}
   if(d.timedPick!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!timedPick(Number(d.timedIndex),Number(d.timedPick)))checkTimedDeadline();render();return;}
-  if(d.timedMove!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!timedMove(Number(d.timedMove)))checkTimedDeadline();render();return;}
+  if(d.timedMove!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;const to=Number(d.timedMove);if(!timedMove(to))checkTimedDeadline();render();const q=$('timedQ-'+to),first=!q?.previousElementSibling?.classList.contains('timed-q');(first?$('timedTop'):q)?.scrollIntoView({block:'start'});return;}
   if(d.timedFinish!==undefined){if(!uiState.timedOpen||uiState.view!=='toeic')return;if(!window.confirm('確定交卷？交卷後不能更改答案。'))return;const result=finishTimed();if(result!==true)showToast('部分作答或結果保存失敗，請檢查');render();window.scrollTo(0,0);return;}
   if(d.readingReturn!==undefined){if(['cinema','press','studio','novels'].includes(uiState.readingReturn)){if(uiState.focusSession?.selection==='source')uiState.focusSession=null;navigate(uiState.readingReturn);requestAnimationFrame(()=>window.scrollTo(0,uiState.returnScroll||0));}return;}
   if(d.readingFocus!==undefined){
