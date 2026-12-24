@@ -1,0 +1,15 @@
+// Plays every station of js/world-radio.js for real, in a browser, from its own stream. Needs the open internet. A station that does not play here should not be offered.
+// Also asks the Radio Browser directory once, the way the site does.
+import {createRequire} from 'node:module';import {createServer} from 'node:http';
+import {WORLD,findStations} from '../js/world-radio.js';
+const pw=createRequire(import.meta.url)('playwright'),engine=process.env.ECU_ENGINE||'chrome';
+const browser=await (engine==='webkit'?pw.webkit.launch():pw.chromium.launch({channel:engine==='chrome'?'chrome':undefined,args:['--autoplay-policy=no-user-gesture-required']})),page=await browser.newPage();
+const server=createServer((q,r)=>{r.setHeader('content-type','text/html');r.end('<!doctype html><title>radio</title>');}).listen(0);await page.goto('http://127.0.0.1:'+server.address().port+'/');page.on('requestfailed',r=>console.log('     not loaded: '+r.url()+' '+r.failure()?.errorText));
+const hear=url=>page.evaluate(url=>new Promise(done=>{const a=new Audio(),log=[],t0=performance.now(),at=()=>((performance.now()-t0)/1000).toFixed(1);for(const e of ['loadstart','loadedmetadata','canplay','playing','stalled','waiting','suspend'])a.addEventListener(e,()=>log.push(e+' '+at()));const end=r=>{clearInterval(i);clearTimeout(t);a.onerror=null;a.pause();a.removeAttribute('src');a.load();done(r);},i=setInterval(()=>{if(a.currentTime>2)end('plays after '+at()+' s');},200),t=setTimeout(()=>end('FAILED no sound in 20 s: '+log.join(', ')),20000);a.onerror=()=>end('FAILED '+(a.error?.message||a.error?.code));a.src=url;a.play().catch(e=>log.push(e.name));}),url);
+const type=async url=>{try{const r=await fetch(url,{signal:AbortSignal.timeout(10000)}),t=r.status+' '+r.headers.get('content-type')+' '+new URL(r.url).host;await r.body?.cancel();return t;}catch(e){return String(e.cause?.code||e.name);}};
+// Three at a time: a dozen live streams at once is more than a small machine takes in.
+const wanted=[...WORLD,...(process.env.TRY||'').split(/\s+/).filter(Boolean).map(url=>({id:'try '+url,url,extra:true}))],lines=[];
+await Promise.all([0,1,2].map(async k=>{for(let i=k;i<wanted.length;i+=3){const s=wanted[i];let r=await hear(s.url);if(r.startsWith('FAILED'))r=await hear(s.url);lines.push([s,r,await type(s.url)]);}}));
+for(const [s,r,t] of lines)console.log((r.startsWith('FAILED')?'BAD  ':'ok   ')+s.id+' | '+r+' | '+t);
+try{for(const [n,c] of [['BBC World Service',''],['ICRT','TW'],['',  'GB'],['','AU'],['ABC News','AU'],['CBC Radio One','CA'],['RTE Radio 1','IE'],['RNZ National','NZ']]){const l=await findStations(n,c,n?'':'english');console.log('found',JSON.stringify([n,c]),l.length,l.slice(0,4).map(x=>x.name+' '+x.url).join(' | '));}}catch(e){console.log('BAD  the directory did not answer: '+e.message);process.exitCode=1;}
+await browser.close();server.close();const bad=lines.filter(l=>!l[0].extra&&l[1].startsWith('FAILED'));console.log(bad.length?bad.length+' station(s) do not play':'all '+WORLD.length+' stations play');if(bad.length)process.exitCode=1;

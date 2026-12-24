@@ -39,6 +39,8 @@ on:
       - 'scripts/voice-bar-smoke.mjs'
       - 'js/music-player.js'
       - 'js/music-library.js'
+      - 'js/world-radio.js'
+      - 'scripts/world-radio-smoke.mjs'
       - 'music-library.css'
       - 'scripts/music-library-smoke.mjs'
       - 'js/book-export.js'
@@ -133,6 +135,7 @@ jobs:
           node scripts/paper-layer-smoke.mjs
           node scripts/voice-bar-smoke.mjs
           node scripts/music-library-smoke.mjs
+          node scripts/world-radio-smoke.mjs
           node scripts/island-residents-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()

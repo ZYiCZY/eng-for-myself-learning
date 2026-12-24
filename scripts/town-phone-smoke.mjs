@@ -1,4 +1,5 @@
 // Chloe's phone in a real browser: the handset, its home screen, every app on it, messages, and putting it away.
+import {watchMedia,mediaNotes} from './media-notes.mjs';
 import {chromium,webkit,devices} from 'playwright';
 import assert from 'node:assert/strict';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/',engine=process.env.ECU_ENGINE||'chromium',shots=process.env.TOWN_SHOTS;
@@ -7,9 +8,9 @@ const browser=await (engine==='webkit'?webkit:chromium).launch();
 const pairs=(list,run)=>engine==='webkit'?Promise.all([0,1].map(async k=>{for(let i=k;i<list.length;i+=2)await run(list[i]);})):Promise.all(list.map(run));
 const APPS={friends:'Friends',calendar:'Calendar',clock:'2026|2027',radio:'Radio & TV',bank:'Harbour Bank',wallet:'Money book',diary:'My diary',words:'English',speaking:'Say it aloud',school:'On the board',settings:'Display',messages:'Messages',music:'Records',photos:'Postcards',map:'Island map'};
 try{await pairs([['phone',phone],['small',small],['tablet',tablet],['landscape',{viewport:{width:844,height:390},hasTouch:true}],['desktop',{viewport:{width:1280,height:850}}]].filter(x=>!process.env.TOWN_VIEW||process.env.TOWN_VIEW===x[0]),async([name,options])=>{
- const context=await browser.newContext(options),p=await context.newPage(),errors=[];p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));
+ const context=await browser.newContext(options),p=(await watchMedia(context),await context.newPage()),errors=[];p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.message));
  const shot=async n=>{if(shots)await p.screenshot({path:`${shots}/phone_${n}_${name}.png`});};
- const step=async(label,fn)=>{try{await fn();console.log('ok   '+name+' '+label);}catch(e){await shot('fail').catch(()=>{});throw Error(name+': '+label+': '+e.message);}};
+ const step=async(label,fn)=>{try{await fn();console.log('ok   '+name+' '+label);}catch(e){await shot('fail').catch(()=>{});throw Error(name+': '+label+': '+e.message+await mediaNotes(p));}};
  await p.goto(base+'town/',{waitUntil:'domcontentloaded'});await p.waitForFunction('window.__ready===true');
  const T=(f,a)=>p.evaluate(f,a),app=k=>p.locator(`.app[data-k=${k}]`),title=()=>p.textContent('#sheet h2'),home=()=>p.locator('.card.home').waitFor(),open=()=>p.click('#phone');
  await T(()=>{const S=__town.S();S.need.energy=20;S.inbox={Percy:[{en:'Fancy a swim before lunch?',zh:'午餐前要不要去游泳？',at:'Mon 2 Nov 08:10',ask:'chat',c:0}]};S.queue=[];});

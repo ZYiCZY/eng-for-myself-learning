@@ -1,6 +1,7 @@
 // Works through every app on the island phone: taps the real buttons, then checks the result the player sees.
 // Usage: serve the repository on :8765, then `node scripts/phone-apps-smoke.mjs` (optional: PHONE_APP=ig, ECU_ENGINE=webkit).
 import {chromium,webkit,devices} from 'playwright';
+import {watchMedia,mediaNotes} from './media-notes.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
@@ -19,10 +20,17 @@ function wav(seconds=1){
  b.write('RIFF',0);b.writeUInt32LE(36+n,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);
  b.writeUInt32LE(8000,24);b.writeUInt32LE(8000,28);b.writeUInt16LE(1,32);b.writeUInt16LE(8,34);b.write('data',36);b.writeUInt32LE(n,40);return b;
 }
+// In parts when asked, as the real site does: WebKit now and then gives up on a song it can only have whole.
+const sendSong=async(route,file)=>{
+ const asked=/^bytes=(\d+)-(\d*)$/.exec((await route.request().allHeaders()).range||''),head={'accept-ranges':'bytes'};
+ if(!asked||+asked[1]>=file.length)return route.fulfill({headers:head,contentType:'audio/wav',body:file});
+ const from=+asked[1],to=Math.min(asked[2]?+asked[2]:file.length-1,file.length-1);
+ return route.fulfill({status:206,headers:{...head,'content-range':`bytes ${from}-${to}/${file.length}`},contentType:'audio/wav',body:file.subarray(from,to+1)});
+};
 // A new query each time: going to a new #hash alone keeps the old page, whose late hashchange would close the phone again.
 let visits=0;
 async function session(time){
- const context=await browser.newContext({...device,acceptDownloads:true}),page=await context.newPage(),errors=[];
+ const context=await browser.newContext({...device,acceptDownloads:true}),page=(await watchMedia(context),await context.newPage()),errors=[];
  page.setDefaultTimeout(target==='webkit'?15000:6000);
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))errors.push(r.status()+' '+r.url());});
@@ -259,7 +267,7 @@ app('music',MORNING,[
  }],
  ['單曲循環會重播同一首；關掉後接下一首',async t=>{
   // Every song is replaced by a one-second file so that it really reaches its end.
-  await t.page.route('**/assets/music/*.mp3',r=>r.fulfill({contentType:'audio/wav',body:wav()}));
+  await t.page.route('**/assets/music/*.mp3',r=>sendSong(r,wav()));
   await t.page.evaluate(()=>{window.songEnds=0;const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!this.watched){this.watched=true;this.addEventListener('ended',()=>window.songEnds++);}return play.call(this);};});
   const title=()=>t.view.locator('.ip-music-meta h3').innerText();await t.view.locator('.ip-track-row').nth(5).click();const name=await t.view.locator('.ip-track-row').nth(5).locator('strong').innerText();
   await t.page.waitForFunction(()=>window.songEnds>=2);assert.equal(await title(),name);
@@ -269,7 +277,7 @@ app('music',MORNING,[
   const row=t.view.locator('.ip-track-row').nth(9),src=await t.page.evaluate(async()=>(await import('./js/music-tracks.js?v=20261217-voice2')).MUSIC_TRACKS[9].src.replace('./','')),url=base+src;
   await t.page.route(url,r=>r.fulfill({contentType:'audio/mpeg',body:'not a song'}));await row.click();
   const note=t.view.locator('.ip-music-now [data-music-error]');await note.waitFor();assert.match(await note.innerText(),/播放失敗/);
-  await t.page.unroute(url);await t.page.route(url,r=>r.fulfill({contentType:'audio/wav',body:wav(5)}));await t.btn('播放音樂').click();await t.view.locator('.vinyl.playing').waitFor();await note.waitFor({state:'hidden'});await t.btn('暫停音樂').click();await t.page.unroute(url);
+  await t.page.unroute(url);await t.page.route(url,r=>sendSong(r,wav(5)));await t.btn('播放音樂').click();await t.view.locator('.vinyl.playing').waitFor();await note.waitFor({state:'hidden'});await t.btn('暫停音樂').click();await t.page.unroute(url);
  }],
  ['市集唱片角落：內建曲目可選來播放',async t=>{
   await t.open('地圖');await t.view.locator('[data-island-action="go"][data-island-value="market"]').first().click();await t.page.locator('summary',{hasText:'開啟唱片與電臺'}).click();
@@ -335,7 +343,7 @@ app('calendar',MORNING,[
 async function run(suite){
  const {context,t}=await session(suite.time);
  for(const [name,fn] of suite.steps){
-  let error='';try{await fn(t);}catch(e){error=String(e.message||e).split('\n').slice(0,12).join(' | ');await t.page.screenshot({path:dir+'/'+suite.id+'-'+suite.steps.findIndex(x=>x[0]===name)+'.png'}).catch(()=>{});}
+  let error='';try{await fn(t);}catch(e){error=String(e.message||e).split('\n').slice(0,12).join(' | ')+(suite.id==='music'?await mediaNotes(t.page):'');await t.page.screenshot({path:dir+'/'+suite.id+'-'+suite.steps.findIndex(x=>x[0]===name)+'.png'}).catch(()=>{});}
   if(!error&&t.errors.length)error='page error: '+t.errors.join('; ');t.errors.length=0;
   results.push({app:suite.id,name,ok:!error,error});console.log((error?'FAIL ':'ok   ')+suite.id+' · '+name+(error?'\n     '+error:''));
  }

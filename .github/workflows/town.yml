@@ -18,6 +18,8 @@ on:
     paths:
       - 'town/**'
       - 'scripts/town-*.mjs'
+      - 'scripts/media-notes.mjs'
+      - 'scripts/serve.py'
       - 'js/town-home.js'
       - 'js/town-review.js'
       - 'js/pocket-media.js'
@@ -28,6 +30,7 @@ on:
       - 'js/mini-player.js'
       - 'js/music-player.js'
       - 'js/music-library.js'
+      - 'js/world-radio.js'
       - 'music-library.css'
       - 'js/media-words.js'
       - 'js/film-*.js'
@@ -52,6 +55,8 @@ on:
     paths:
       - 'town/**'
       - 'scripts/town-*.mjs'
+      - 'scripts/media-notes.mjs'
+      - 'scripts/serve.py'
       - 'js/town-home.js'
       - 'js/town-review.js'
       - 'js/pocket-media.js'
@@ -62,6 +67,7 @@ on:
       - 'js/mini-player.js'
       - 'js/music-player.js'
       - 'js/music-library.js'
+      - 'js/world-radio.js'
       - 'music-library.css'
       - 'js/media-words.js'
       - 'js/film-*.js'
@@ -132,7 +138,7 @@ jobs:
         run: for n in 1 2 3; do timeout 150 npx playwright install ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
       - name: Walk through the island
         run: |
-          python -m http.server 8765 --bind 127.0.0.1 >/tmp/town-server.log 2>&1 &
+          python scripts/serve.py 8765 >/tmp/town-server.log 2>&1 &
           for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/town/ >/dev/null && break; sleep 1; done
           mkdir -p town-diagnostics
           if [ "${{ inputs.repeat || 1 }}" != 1 ]; then # hunting a crash: keep the browser's memory use and a stack trace

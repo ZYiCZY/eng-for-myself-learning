@@ -12,7 +12,11 @@
 .mini-row,.mini-tabs{display:flex;flex-wrap:wrap;gap:6px}
 .mini-player .btn{min-height:44px;min-width:44px}
 .mini-player .mini-page{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;gap:8px;align-content:start}
+/* A phone on its side is too low for a list of its own height: the whole panel scrolls. */
+@media(max-height:560px){.mini-player{overflow:auto;overscroll-behavior:contain;max-height:calc(100dvh - 72px)}.mini-player .mini-page{flex:none;overflow:visible}}
 .mini-player .music-list{max-height:none;margin:4px 0}
+.mini-player .mini-tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+.mini-player .mini-tabs .btn{padding:4px 2px;min-width:0;font-size:13px;white-space:nowrap;justify-content:center;text-align:center}
 .mini-tabs [aria-pressed=true],.mini-station.on,.mini-player .music-row.active{outline:2px solid var(--brand);outline-offset:-2px;background:var(--accent-soft)}
 .mini-station{text-align:left;justify-content:flex-start;white-space:normal}
 .mini-station.on::before{content:'♫ '}

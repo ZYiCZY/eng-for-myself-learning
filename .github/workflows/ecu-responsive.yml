@@ -44,9 +44,9 @@ jobs:
         run: for n in 1 2 3; do timeout 150 npx playwright install ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
       - name: Responsive layout audit
         run: |
-          python -m http.server 8765 --bind 127.0.0.1 >/tmp/ecu-responsive-server.log 2>&1 &
+          python scripts/serve.py 8765 >/tmp/ecu-responsive-server.log 2>&1 &
           for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          node scripts/ecu-responsive-smoke.mjs || { echo 'What the test server said about scripts it did not send whole:'; grep -vE '" (200|304) ' /tmp/ecu-responsive-server.log | tail -40; grep 'astral-assets' /tmp/ecu-responsive-server.log | tail -20; exit 1; }
+          node scripts/ecu-responsive-smoke.mjs || { echo 'What the test server said about scripts it did not send whole:'; grep -vE '" (200|206|304) ' /tmp/ecu-responsive-server.log | tail -40; grep 'astral-assets' /tmp/ecu-responsive-server.log | tail -20; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

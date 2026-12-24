@@ -427,6 +427,7 @@ python -m http.server 8765
 - 從站內打開報紙時，報紙蓋在原頁上面（`js/paper-layer.js`，網址 `#/paper`），歌和電臺不會停；報紙上也有 ♫。直接開 `open-knowledge.html` 或分享連結照舊是獨立頁面。小島的全螢幕 ⛶ 也改成留在同一頁。檢查：`scripts/paper-layer-smoke.mjs`。
 - 聽力題播放時不再跳出播放器蓋住題目，改在下方出現一條小播放列（暫停、從頭聽、打開播放器、停止）；關掉語音播放器後聲音會留在這條播放列繼續播。檢查：`scripts/voice-bar-smoke.mjs`。
 - 匯入音樂不用再到手機的音樂 App：每一頁的 ♫ 和小島唱片行的「My music」都能直接匯入、自己分類、建立播放清單、排順序、改歌名（`js/music-library.js`）。三個地方用同一份曲庫，舊的歌和清單照舊；檔案只存在這台裝置的瀏覽器。檢查：`scripts/music-library-smoke.mjs`。
+- 每一頁的 ♫ 面板分成四頁：真實電臺、ECU 電臺、歌曲、我的音樂。真實電臺（`js/world-radio.js`）有一份實際試播過的推薦清單，也能用 Radio Browser 公開目錄搜尋；收藏和小島、站內手機是同一份。聲音直接來自電臺自己的直播，能不能播由電臺和所在地區決定。檢查：`scripts/world-radio-smoke.mjs`（用模擬回應）、`scripts/radio-live.mjs`（真的播放每一臺，需要網路，在 `radio-live.yml` 執行）。
 - 文章依版面分區（國際、生活、文化、科學、科技、商業、健康教育、運動、歷史）。來源與授權連結在每篇文章內頁。
 - 新增 ECU 自編專題第一批 10 篇（`books/features/*.md`，AI 協助編寫，頁面註明「不是新聞報導」並附查證資料）。改稿後執行 `python3 scripts/build-ecu-features.py` 產生 `data/ecu-features.json`。
 - 新增全文來源 EFF（數位權利與科技，CC BY 4.0，https://www.eff.org/copyright ）。

@@ -3,6 +3,7 @@
 import {mediaLink,mediaSearch} from '../../js/media-links.js';
 import {makeAir,https} from '../../js/air-player.js';
 import {mountFilms} from '../../js/film-player.js';
+import {WORLD,findStations} from '../../js/world-radio.js';
 import {mountStations,mountShows,makeShow} from '../../js/ecu-radio-view.js';
 const RADIO='ecu-radio-fav-v1',PODS='ecu-pod-sub-v1',MEDIA='ecu-pocket-media-v1',POS='ecu-pod-pos-';
 const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];}catch{return [];}};
@@ -36,9 +37,6 @@ export function makeAirwaves({el,button,sheet,toast,hush,external,hour,lines}){
   bar.append(a,big,button('Turn it off','關掉',closeTelly));telly.append(bar,f);document.body.append(telly);clearOfButtons();sheet.close();toast('Press play on the telly.','在電視上按播放鍵。看不了的話，按 YouTube 到官方網站看。');}
  /* ---- looking things up ---- */
  async function get(url,as='json',ms=8000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r[as]();}finally{clearTimeout(t);}}
- async function stations(name,country){const q=new URLSearchParams({limit:'40',hidebroken:'true',order:'clickcount',reverse:'true',language:'english'});if(name)q.set('name',name);if(country)q.set('countrycode',country);
-  for(const h of ['de1','nl1','at1'])try{const l=await get(`https://${h}.api.radio-browser.info/json/stations/search?${q}`,'json',6000);if(Array.isArray(l)){const seen=new Set();return l.filter(x=>https(x.url_resolved)&&!/\.m3u8(\?|$)/i.test(x.url_resolved)&&['MP3','AAC','AAC+','OGG'].includes((x.codec||'').toUpperCase())&&!seen.has(x.name.trim())&&seen.add(x.name.trim())).slice(0,20);}}catch{/* the next mirror */}
-  throw Error('radio');}
  async function episodes(feed){const x=new DOMParser().parseFromString(await get(feed,'text',12000),'text/xml'),l=[...x.querySelectorAll('item')].slice(0,20).map(i=>({title:i.querySelector('title')?.textContent.trim()||'Untitled',url:https(i.querySelector('enclosure')?.getAttribute('url')||''),date:new Date(i.querySelector('pubDate')?.textContent||NaN)})).filter(e=>e.url);if(!l.length)throw Error('empty');return l;}
  /* ---- the sheet ---- */
  function open(which){if(which)tab=which;sheet('Radio & TV','電臺、電視、電影、Podcast、歌曲試聽和 YouTube',b=>{b.classList.add('menu','deck','air');
@@ -57,8 +55,9 @@ export function makeAirwaves({el,button,sheet,toast,hush,external,hour,lines}){
    films(){const box=el('div','fm');page.append(box);screen(box);},
    ecu(){const box=el('div','er');page.append(box);mountStations(box,{player,hour:hour(),before:()=>{hush();closeTelly();}});},
    radio(){const list=el('ul','kept found'),mine=el('ul','kept'),fav=x=>heart(read(RADIO).some(y=>y.url===x.url),'收藏 '+x.name,()=>{const v=toggle(RADIO,'url',x);own();return v;}),own=()=>{const l=read(RADIO).filter(x=>https(x.url));mine.replaceChildren(...l.map(x=>sound(x.url,line(x.name||'Radio','收藏的電臺',()=>play(x.url,x.name||'Radio','radio'),heart(true,'移除 '+x.name,()=>{const v=toggle(RADIO,'url',x);own();return v;})))));},
-     find=async(q,c='')=>{const live=looking('找電臺中……');try{const l=await stations(q,c);if(live())list.replaceChildren(...(l.length?l.map(s=>sound(s.url_resolved,line(s.name.trim(),[s.country,s.tags?.split(',').slice(0,2).join('、')].filter(Boolean).join('・'),()=>play(s.url_resolved,s.name.trim(),'radio'),fav({name:s.name.trim(),url:s.url_resolved})))):[el('li','zhalways','找不到，換個字試試。')]));}catch{if(live())list.replaceChildren(el('li','zhalways','電臺目錄現在連不上，等一下再試。'));}};
-    own();const quick=el('div','three');for(const [k,en,zh] of [['GB','Britain','英國'],['US','America','美國'],['AU','Australia','澳洲']]){const c=button(en,zh+'電臺',()=>{pressed(quick,c);find('',k);});quick.append(c);}
+     station=x=>sound(x.url,line(x.name,x.about,()=>play(x.url,x.name,'radio'),fav({name:x.name,url:x.url}))),
+     find=async(q,c='')=>{const live=looking('找電臺中……');try{const l=await findStations(q,c);if(live())list.replaceChildren(...(l.length?l.map(s=>station({...s,about:[s.country,s.tags].filter(Boolean).join('・')})):[el('li','zhalways','找不到，換個字試試。')]));}catch{if(live())list.replaceChildren(el('li','zhalways','電臺目錄現在連不上，等一下再試。'));}};
+    own();list.replaceChildren(...WORLD.map(station));const quick=el('div','three');for(const [k,en,zh] of [['GB','Britain','英國'],['US','America','美國'],['AU','Australia','澳洲']]){const c=button(en,zh+'電臺',()=>{pressed(quick,c);find('',k);});quick.append(c);}
     page.append(mine,search('Station name 電臺名稱',q=>{pressed(quick);find(q);}),quick,list,el('p','zhalways','來源：Radio Browser 公開目錄。播的是電臺自己的直播，會不會通由電臺決定。'));},
    pods(){const list=el('ul','kept found'),mine=el('ul','kept'),shows=async(feed,title)=>{const live=looking('載入《'+title+'》……');try{const l=await episodes(feed);if(live())list.replaceChildren(el('li','zhalways',title+'　最新 '+l.length+' 集'),...l.map(e=>{const key=encodeURIComponent(e.url).slice(0,120);let at=0;try{at=Number(localStorage.getItem(POS+key))||0;}catch{/* from the top */}return sound(e.url,line(e.title,[isNaN(e.date)?'':e.date.toLocaleDateString('zh-TW'),at>5?'上次聽到 '+mins(at):''].filter(Boolean).join('・'),()=>play(e.url,e.title,'pod',key)));}));}catch{if(live())list.replaceChildren(el('li','zhalways','這個節目不讓別的網站讀取集數，或來源失效了。換一個節目試試。'));}},
      own=()=>mine.replaceChildren(...read(PODS).filter(x=>https(x.feed)).map(x=>line(x.name||'Podcast','訂閱中',()=>shows(x.feed,x.name||'Podcast'),heart(true,'取消訂閱 '+x.name,()=>{const v=toggle(PODS,'feed',x);own();return v;})))),
