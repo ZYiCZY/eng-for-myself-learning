@@ -12,7 +12,7 @@ let panel=null,opener=null,onAir=false,update=()=>{};
 const now=()=>{const s=musicState(),a=air.state();if(a.playing)onAir=true;else if(s.playing)onAir=false;
  return onAir&&a.now?{air:true,title:a.now.title,sub:a.note,playing:a.playing}:{air:false,title:s.track.title,sub:s.error||[s.track.composer,s.track.performer].filter(Boolean).join('・'),playing:s.playing,cover:s.track.cover};};
 /* The island is the home page; its own Radio & TV has the search. It may still be loading. */
-function islandRadio(){close();document.querySelector('[data-entry="home"]')?.click();let n=0;const t=setInterval(()=>{const w=document.querySelector('#townHost iframe')?.contentWindow;if(++n>60||!document.body.classList.contains('town-home'))return clearInterval(t);if(w?.__ready){clearInterval(t);w.__town.G.air('radio');}},300);}
+function islandRadio(){close();window.ecuPaper?.close();document.querySelector('[data-entry="home"]')?.click();let n=0;const t=setInterval(()=>{const w=document.querySelector('#townHost iframe')?.contentWindow;if(++n>60||!document.body.classList.contains('town-home'))return clearInterval(t);if(w?.__ready){clearInterval(t);w.__town.G.air('radio');}},300);}
 function close(){if(!panel)return;const inside=panel.contains(document.activeElement);panel.remove();panel=null;update=()=>{};opener?.setAttribute('aria-expanded','false');if(inside)opener?.focus();}
 function open(from){close();opener=from;from.setAttribute('aria-expanded','true');panel=el('section','mini-player');panel.setAttribute('aria-label','音樂與電臺');
  const top=el('div','mini-now'),art=el('span','mini-vinyl'),img=el('img'),text=el('div','mini-text'),title=el('strong'),sub=el('small','muted'),row=el('div','mini-row'),tabs=el('div','mini-tabs'),page=el('div','mini-page');
@@ -30,8 +30,10 @@ function open(from){close();opener=from;from.setAttribute('aria-expanded','true'
  panel.append(top,row,tabs,page);document.body.append(panel);
  const r=from.getBoundingClientRect(),side=from.closest('#sidebar');panel.style.top=side?'auto':Math.max(8,r.bottom+8)+'px';if(side){panel.style.bottom='16px';panel.style.left=Math.round(side.getBoundingClientRect().right+12)+'px';panel.style.right='auto';}
  show(now().air?'radio':'songs');}
-function tick(){const n=now();document.querySelectorAll('[data-mini-open]').forEach(b=>{b.classList.toggle('turning',n.playing);const t=n.playing?'音樂與電臺，正在播放 '+n.title:'音樂與電臺';if(b.getAttribute('aria-label')!==t)b.setAttribute('aria-label',t);});update();}
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-mini-open]');if(b){if(panel)close();else open(b);}});
+function tick(){const n=now();[...document.querySelectorAll('[data-mini-open]'),...window.ecuPaper?.buttons()||[]].forEach(b=>{b.classList.toggle('turning',n.playing);const t=n.playing?'音樂與電臺，正在播放 '+n.title:'音樂與電臺';if(b.getAttribute('aria-label')!==t)b.setAttribute('aria-label',t);});update();}
+const toggle=window.ecuMini=b=>{if(panel)close();else open(b);}; // the newspaper's own ♫ button calls this too
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-mini-open]');if(b)toggle(b);});
+addEventListener('ecu:paper-open',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel)close();});
-new MutationObserver(()=>{if(panel&&document.body.classList.contains('town-home'))close();}).observe(document.body,{attributes:true,attributeFilter:['class']}); // the island has its own
+new MutationObserver(()=>{if(panel&&document.body.classList.contains('town-home')&&!document.body.classList.contains('paper-open'))close();}).observe(document.body,{attributes:true,attributeFilter:['class']}); // the island has its own
 air.watch(tick);setInterval(tick,700);tick();

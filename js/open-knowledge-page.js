@@ -8,6 +8,10 @@ import {KEYS,el,load,chips,newsRow,mix,loadNews,loadArticles,articleRow,sections
 import {lookupBilingual,dictionaryReachable} from './dictionary.js?v=20261224-dict1';
 import {mountSelectLookup} from './select-lookup.js?v=20261224-dict1';
 mountSelectLookup({lookup:async w=>await lookupBilingual(w)||{word:w,unreachable:!(await dictionaryReachable(w))}});
+// Opened from the site, this page lies over it so that the music goes on (paper-layer.js); its links then steer the site underneath.
+const site=(()=>{try{return window.parent!==window&&window.parent.ecuPaper||null;}catch{return null;}})(),leave=hash=>{if(site)site.leave(hash);else location.href='./'+hash;};
+if(site){document.addEventListener('click',e=>{const a=e.target.closest('a[href^="./#"]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();leave(a.getAttribute('href').slice(2));});
+ const b=el('button','','btn sm');b.type='button';b.dataset.miniOpen='';b.setAttribute('aria-label','音樂與電臺');b.append(el('i','♫'));b.onclick=()=>site.music(b);document.getElementById('okTheme').before(b);}
 const $=id=>document.getElementById(id),PAGE=15,row=i=>newsRow(i,()=>{if(!$('saved-news').hidden)drawSaved();});
 
 const TABS=['daily-news','articles','books','saved-news'];
@@ -93,7 +97,7 @@ function drawSaved(){
 }
 // Books and articles open in the main app's reader.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open-pack],[data-open-article],[data-open-novel],[data-library-textbook]');if(!b)return;const {openPack,openArticle,openNovel,libraryTextbook,libraryTitle}=b.dataset;
- try{sessionStorage.setItem('ecu_open_request',JSON.stringify({openPack,openArticle,openNovel,libraryTextbook,libraryTitle}));}catch{}location.href='./#/novels';});
+ try{sessionStorage.setItem('ecu_open_request',JSON.stringify({openPack,openArticle,openNovel,libraryTextbook,libraryTitle}));}catch{}leave('#/novels');});
 $('okTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ecu_theme_hint',t);}catch{}};
 // A shared link to one of ECU's own articles opens it straight away.
 const shared=new URLSearchParams(location.search).get('feature');
