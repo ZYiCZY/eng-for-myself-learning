@@ -10,7 +10,8 @@ import {mountSelectLookup} from './select-lookup.js?v=20261224-dict1';
 mountSelectLookup({lookup:async w=>await lookupBilingual(w)||{word:w,unreachable:!(await dictionaryReachable(w))}});
 // Opened from the site, this page lies over it so that the music goes on (paper-layer.js); its links then steer the site underneath.
 const site=(()=>{try{return window.parent!==window&&window.parent.ecuPaper||null;}catch{return null;}})(),leave=hash=>{if(site)site.leave(hash);else location.href='./'+hash;};
-if(site){document.addEventListener('click',e=>{const a=e.target.closest('a[href^="./#"]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();leave(a.getAttribute('href').slice(2));});
+const turn=tab=>{if(site)site.open(tab);else location.hash=tab;};
+if(site){document.addEventListener('click',e=>{const a=e.target.closest('a[href^="./#"],.ok-tabs a');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const to=a.getAttribute('href');if(to[0]==='#')turn(to);else leave(to.slice(2));});
  const b=el('button','','btn sm');b.type='button';b.dataset.miniOpen='';b.setAttribute('aria-label','音樂與電臺');b.append(el('i','♫'));b.onclick=()=>site.music(b);document.getElementById('okTheme').before(b);}
 const $=id=>document.getElementById(id),PAGE=15,row=i=>newsRow(i,()=>{if(!$('saved-news').hidden)drawSaved();});
 
@@ -49,7 +50,7 @@ function drawFront(){
   const list=newestFirst(articles.filter(i=>i.section===t&&!used.has(i.url))).slice(0,n);for(const i of list)used.add(i.url);s.append(h,...list.map(articleRow));return s;};
  // ECU's own articles from the fuller sections; those in the thin sections stay there.
  const own=articles.filter(i=>i.source==='ECU 自編'&&articles.filter(x=>x.section===i.section&&x.source!==i.source).length>3).slice(0,4),middle=el('div'),main=feature();middle.append(main);
- if(own.length){const s=el('section',null,'np-sec np-own'),h=el('header'),more=el('button','更多 →','np-go');more.type='button';more.setAttribute('aria-label','更多 ECU 自編文章');more.onclick=()=>{location.hash='#articles';[...$('articleTopics').children].find(c=>c.textContent==='ECU 自編')?.click();};h.append(el('h2','ECU 自編專題'),more);s.append(h,...own.map(articleRow));for(const i of own)used.add(i.url);middle.append(s);}
+ if(own.length){const s=el('section',null,'np-sec np-own'),h=el('header'),more=el('button','更多 →','np-go');more.type='button';more.setAttribute('aria-label','更多 ECU 自編文章');more.onclick=()=>{turn('#articles');[...$('articleTopics').children].find(c=>c.textContent==='ECU 自編')?.click();};h.append(el('h2','ECU 自編專題'),more);s.append(h,...own.map(articleRow));for(const i of own)used.add(i.url);middle.append(s);}
  parts.push(columns('np-top',[...(lead?[leadStory(lead)]:[]),middle,section(names[0],7)]));
  parts.push(columns('',names.slice(1).map(t=>section(t,3)).filter(s=>s.querySelector('.ok-item'))));
  $('frontPage').replaceChildren(...parts);
