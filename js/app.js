@@ -14,7 +14,7 @@ import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-suppo
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
 import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261224-ereader1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261224-hub3';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261224-zip4';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -55,7 +55,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261224-hub3';
+} from './renderers.js?v=20261224-zip4';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -386,7 +386,7 @@ const deferredFiles={
  mystery:'./mystery-hub.js?v=20261217-mystery1',
  cases:'./original-cases.js?v=20261218-rc5.5c',
  cloud:'./cloud-backup.js?v=20261217-safe2',
- vault:'./astral-vault.js?v=20261224-dict1',
+ vault:'./astral-vault.js?v=20261224-zip4',
  listeningPack:'./listening-pack.js?v=20261217-rc5.4b'
 };
 // One dropped download should not leave a feature missing. Some browsers remember a failed module address, so the second try uses a new one.
@@ -437,6 +437,16 @@ function mountDeferredFeatures(){
  const view=uiState.view;
  const listeningPack=$('listeningPackRoot');
  deferredMount(listeningPack,'ListeningPack',()=>deferredModule('listeningPack'),(mod,root)=>mod.mountListeningPack(root,{savePractice,exam:root.dataset.exam||undefined}));
+ const mediaVault=$('mediaVault');
+ if(mediaVault&&!mediaVault.dataset.bound){
+  mediaVault.dataset.bound='1';
+  mediaVault.ontoggle=()=>{
+   if(!mediaVault.open||mediaVault.dataset.loaded)return;
+   mountListeningBackup($('linksBackup'));
+   mountLocalMusic($('localMusicBackup'));musicDownloads($('musicDownloads'),privateMusic);
+   mediaVault.dataset.loaded='1';
+  };
+ }
  const cloud=$('cloudBackupRoot');
  deferredMount(cloud,'Cloud',()=>deferredModule('cloud'),(mod,root)=>mod.mountCloudBackup(root,{makeBackup:async includeBooks=>makeDeviceBackup(store,localStorage,includeBooks?listBooksStrict:async()=>[]),validateBackup:parseDeviceBackup,downloadFile:downloadJson,previewMerge:prepareDevicePreview}));
  deferredMount($('privateBackupRoot'),'Vault',()=>deferredModule('vault'),(mod,root)=>mod.mountAssetVault(root));
@@ -493,9 +503,9 @@ function render() {
     british: () => examPanel('british'),
     ielts: () => examPanel('ielts'),
     toefl: () => examPanel('toefl'),
-    review: () => '<section class="card review-links"><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderTownMisses()+renderReview(store, uiState),
+    review: () => '<section class="card review-links"><h2>今天想練什麼？</h2><div class="ecu-backup-actions"><button type="button" class="btn" data-entry="toeic">TOEIC 多益</button><button type="button" class="btn" data-entry="ielts">IELTS 雅思</button><button type="button" class="btn" data-entry="acting">跟讀與錄音</button><button type="button" class="btn" data-entry="ereader">電子閱讀器</button></div><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderTownMisses()+renderReview(store, uiState),
     analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
-    data: () => '<section class="card"><div class="eyebrow">ACCOUNT & BACKUP</div><h1>備份與資料管理</h1><p>換裝置前，先下載學習紀錄，再另存私人原檔。</p><div class="ecu-backup-actions"><button type="button" class="btn primary" data-act="exportFull">下載裝置 JSON</button><button type="button" class="btn" data-backup-jump="restoreFileInput">還原與合併</button><button type="button" class="btn" data-backup-jump="importFileInput">匯入教材</button><button type="button" class="btn" data-backup-jump="deviceHealthResultBtn">儲存檢查</button></div><p class="small"><strong>裝置 JSON</strong>　學習進度、書庫文字、小島存檔、電影紀錄及新聞收藏、已讀和筆記。</p><p class="small"><strong>私人 ZIP</strong>　支援的 PDF 與錄影。請另存 EPUB、音樂和錄音原檔，另行匯出播放清單。</p><p class="small muted">雲端快照需另外設定及手動執行。清除瀏覽器資料前，請確認檔案已下載。</p></section><section class="card" id="cloudBackupRoot"></section><div id="privateBackupRoot"></div><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" id="deviceHealthResultBtn" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
+    data: () => '<section class="card"><div class="eyebrow">ACCOUNT & BACKUP</div><h1>備份與資料管理</h1><p>換裝置前，先下載學習紀錄，再另存私人原檔。</p><div class="ecu-backup-actions"><button type="button" class="btn primary" data-act="exportFull">下載裝置 JSON</button><button type="button" class="btn" data-backup-jump="restoreFileInput">還原與合併</button><button type="button" class="btn" data-backup-jump="importFileInput">匯入教材</button><button type="button" class="btn" data-backup-jump="deviceHealthResultBtn">儲存檢查</button></div><p class="small"><strong>裝置 JSON</strong>　學習進度、書庫文字、小島存檔、電影紀錄及新聞收藏、已讀和筆記。</p><p class="small"><strong>私人 ZIP</strong>　支援的 PDF 與錄影。請另存 EPUB、音樂和錄音原檔，另行匯出播放清單。</p><p class="small muted">雲端快照需另外設定及手動執行。清除瀏覽器資料前，請確認檔案已下載。</p></section><div id="privateBackupRoot"></div><details class="card" id="mediaVault"><summary>影音收藏與私人音樂 · JSON／ZIP</summary><div id="linksBackup"></div><h3>匯入音樂 ZIP</h3><p>先匯入音檔，再還原音樂資料 JSON。每包最多 100 首，解壓後共 150 MB，單首上限 100 MB。音檔只留在本機。</p><input class="field" id="zipMusic" aria-label="匯入音樂 ZIP" type="file" accept=".zip,application/zip"><p role="status" id="zipMusicResult"></p><div id="musicDownloads"></div><div id="localMusicBackup" style="overflow-wrap:anywhere;overflow-x:auto"></div></details><section class="card" id="cloudBackupRoot"></section><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" id="deviceHealthResultBtn" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
   };
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}
@@ -1775,18 +1785,34 @@ document.addEventListener('change', async e => {
     } catch (err) {
       showToast(err.message || '離線字典匯入失敗');
     }
+  } else if(t.id==='zipMusic'){
+    const file=t.files?.[0],out=$('zipMusicResult');
+    if(!file)return;
+    t.disabled=true;out.textContent='正在本機檢查 ZIP…';
+    try{
+      const {files,ignored}=await readZip(file,true);
+      if(!t.isConnected)return;
+      if(!confirm('找到 '+files.length+' 個音檔，略過 '+ignored+' 個其他檔案。匯入私人音樂庫？')){out.textContent='已取消。';return;}
+      out.textContent='正在比對音樂庫…';
+      const n=await privateMusic.importFiles(files);
+      out.textContent='已保存 '+n.ok+' 首，暫存 '+n.temp+' 首，重複 '+n.same+' 首，格式或容量限制 '+(n.big+n.kind+n.full)+' 首。';
+    }catch(e){out.textContent='音樂 ZIP 讀取失敗，請檢查檔案及網路。'+e.message;}
+    finally{t.value='';t.disabled=false;}
   } else if (t.id === 'importFileInput') {
     const file = t.files?.[0];
     if (!file) return;
     try {
-      const text = await file.text();
+      t.disabled=true;
+      const archive=/\.zip$/i.test(file.name)?await readZip(file):null;
+      const text=archive?archive.text:await file.text();
+      if(!t.isConnected)return;
       uiState.importText = text;
       uiState.importPreview = store.previewImport(text);
       render();
-      showToast(`已讀取 ${file.name} 並產生匯入預覽`);
+      showToast(`已讀取 ${file.name} 並產生匯入預覽`+(archive?`，略過 ${archive.ignored} 個非 JSON 檔`:""));
     } catch (err) {
       showToast(`檔案讀取失敗：${err.message}`);
-    }
+    } finally {t.disabled=false;t.value="";}
   }
 });
 
@@ -1905,7 +1931,9 @@ document.addEventListener('input',event=>{
   if(event.target.matches('.feature-search input'))searchFeatures(event.target);
 });
 
-import {mountPocketMedia} from './pocket-media.js?v=20261224-mini1';
+import {readZip,musicDownloads} from './zip-tools.js';
+import {mountLocalMusic,library as privateMusic} from './music-player.js?v=20261217-voice2';
+import {mountListeningBackup,mountPocketMedia} from './pocket-media.js?v=20261224-zip4';
 import {syncMusicCard} from './iphone-os.js?v=20261223-music1';
 const mountMedia=()=>document.querySelectorAll('[data-pocket-media]:not([data-ready])').forEach(n=>mountPocketMedia(n,n.dataset.pocketMedia));
 new MutationObserver(()=>{mountMedia();syncMusicCard();}).observe(document.body,{childList:true,subtree:true});mountMedia();

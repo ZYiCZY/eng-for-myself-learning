@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {splitAssets,unpack} from '../js/zip-tools.js';
+const mb=1048576;
+const {parts,large}=splitAssets([100,50,20,160].map(size=>({size:size*mb})));
+assert.deepEqual(parts.map(p=>p.length),[2,1]);
+assert.equal(large.length,1);
+assert.equal(splitAssets(Array(1001).fill({size:1})).parts.length,2);
+const entry=(name,text)=>{const bytes=new TextEncoder().encode(text);return {name,_data:{uncompressedSize:bytes.length},internalStream(){const handlers={};return {on(k,f){handlers[k]=f;return this},resume(){handlers.data(bytes);handlers.end()},pause(){}}}}};
+const a=entry('one/a.json','{"id":"a"}'),b=entry('b.JSON','{"lessons":[{"id":"b"}]}');
+assert.deepEqual(JSON.parse((await unpack([a,b],false,1024)).text).lessons.map(x=>x.id),['a','b']);
+await assert.rejects(unpack([a,b],false,3));
+await assert.rejects(unpack([entry('bad.json','{')],false,100));
+await assert.rejects(unpack([entry('settings.json','{}')],false,100));
+await assert.rejects(unpack([{...a,_data:{uncompressedSize:2}}],false,100));
+await assert.rejects(unpack(Array(101).fill(a),false,99999));
+console.log('ZIP grouping, bundles, size checks and invalid JSON passed');
