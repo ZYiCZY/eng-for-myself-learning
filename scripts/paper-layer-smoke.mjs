@@ -1,13 +1,11 @@
 // Music goes on when the newspaper is opened from the site, and Back, a reload, books, articles and shared links still work.
-import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {chromium,webkit} from 'playwright';
+import assert from 'node:assert/strict';import {chromium,webkit} from 'playwright';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/',engine=process.env.ECU_ENGINE||'chromium',shots=process.env.PAPER_SHOTS,browser=await({chromium,webkit})[engine].launch(engine==='chromium'?{args:['--autoplay-policy=no-user-gesture-required']}:{});
 const VIEWS=[['phone',{viewport:{width:390,height:844},hasTouch:true}],['desktop',{viewport:{width:1280,height:850}}]];
 // WebKit reports a download of our own that a reload cut short as an access control error.
 const cutShort=m=>engine==='webkit'&&m.includes(new URL(base).host+'/')&&m.endsWith('due to access control checks.');
 try{await Promise.all(VIEWS.map(async([name,options])=>{
  const context=await browser.newContext(options),page=await context.newPage(),errors=[];page.setDefaultTimeout(20000);page.on('pageerror',e=>{if(!cutShort(e.message))errors.push(e.message);});
- // The plain test server cannot send part of a file, as GitHub Pages can, and WebKit then turns down some songs. They are handed out here.
- if(engine==='webkit')await page.route('**/assets/music/*.mp3',async route=>{const all=await readFile(new URL('..'+new URL(route.request().url()).pathname,import.meta.url)),m=/bytes=(\d+)-(\d*)/.exec(route.request().headers().range||'');if(!m)return route.fulfill({contentType:'audio/mpeg',headers:{'accept-ranges':'bytes'},body:all});const from=+m[1],to=Math.min(m[2]?+m[2]:all.length-1,all.length-1);return route.fulfill({status:206,contentType:'audio/mpeg',headers:{'accept-ranges':'bytes','content-range':`bytes ${from}-${to}/${all.length}`},body:all.subarray(from,to+1)});});
  let loads=0;page.on('load',()=>loads++);
  const step=async(label,fn)=>{try{await fn();console.log('ok   '+name+' '+label);}catch(e){if(shots)await page.screenshot({path:shots+'/'+name+'-fail.png'}).catch(()=>{});throw Error(name+': '+label+': '+e.message);}};
  const shot=async n=>{if(shots)await page.screenshot({path:shots+'/'+name+'-'+n+'.png'});};
