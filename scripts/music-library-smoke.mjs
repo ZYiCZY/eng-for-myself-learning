@@ -13,10 +13,11 @@ const run=async(name,viewport)=>{
  const open=async()=>{await page.goto(base+'#/learn',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await ear();};
  const tab=t=>page.locator('.mini-tabs button',{hasText:t}).click();
  const ear=async()=>{await page.locator('[data-mini-open]:visible').first().click();await tab('我的音樂');};
- const box=page.locator('.mini-player'),row=(t,b=box)=>b.locator('.ml-song',{hasText:t}),said=t=>box.locator('.ml-note[role=status]',{hasText:t}).waitFor();
+ const box=page.locator('.mini-player'),row=(t,b=box)=>b.locator('.ml-song',{hasText:t}),said=async t=>{const n=box.locator('.ml-note[role=status]');await n.filter({hasText:t}).waitFor().catch(async()=>{throw Error('wanted “'+t+'”, the panel says “'+await n.textContent()+'”');});};
  const fits=async()=>{const r=await page.evaluate(()=>{const p=document.querySelector('.mini-player').getBoundingClientRect(),g=document.querySelector('.mini-page');return [p.left>=0,p.right<=innerWidth,p.bottom<=innerHeight+1,g.scrollWidth<=g.clientWidth+1,document.documentElement.scrollWidth<=innerWidth+1];});assert(r.every(Boolean),'the panel fits: '+r);};
  // A list made in the phone's Music app before this change must still be there.
  await ctx.addInitScript(()=>{if(!localStorage.getItem('ecu-local-playlists-v2'))localStorage.setItem('ecu-local-playlists-v2',JSON.stringify({lists:[{id:'default',name:'舊清單',ids:[]}],active:'default'}));});
+ if(name==='desktop')await ctx.addInitScript(()=>{const put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(v,...a){if(v?.file instanceof Blob)throw new DOMException('no files here','DataCloneError');return put.call(this,v,...a);};}); // as in a private window of Safari
  await open();await box.getByRole('button',{name:/^舊清單/}).waitFor();
  await box.locator('input[type=file]').setInputFiles([song('Rain Walk.wav',1),song('Bus Home.wav',2),song('Rain Again.wav',1),{name:'notes.txt',mimeType:'text/plain',buffer:Buffer.from('no')}]);
  await said('匯入了 2 首；1 首已經有了；1 個不是能播的音樂檔');assert.equal(await box.locator('.ml-song').count(),2);await fits();await shot('music-imported');ok('songs come in from the ♫ panel, copies and other files are refused');

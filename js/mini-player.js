@@ -27,7 +27,7 @@ function open(from){close();opener=from;from.setAttribute('aria-expanded','true'
   ecu(){const own=el('div','er');fresh().append(own);mountStations(own,{player:air});},
   world(){mine=mountWorldRadio(fresh(),{player:air});page.append(btn('到英語島聽 Podcast、看電視 →',islandRadio));}};
  const show=k=>{mine=null;for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.k===k);PAGES[k]();paint();update();};
- for(const [k,t] of [['world','📻 真實電臺'],['ecu','🎙 ECU 電臺'],['songs','♫ 歌曲'],['mine','📁 我的音樂']]){const b=btn(t,()=>show(k));b.dataset.k=k;tabs.append(b);}
+ for(const [k,t] of [['world','真實電臺'],['ecu','ECU 電臺'],['songs','歌曲'],['mine','我的音樂']]){const b=btn(t,()=>show(k));b.dataset.k=k;tabs.append(b);}
  update=()=>{const n=now();write(title,n.title);write(sub,n.sub||'');songs.hidden=n.air;radio.hidden=!n.air;write(radio,n.playing?'⏸ 暫停':'▶ 播放');art.classList.toggle('turning',n.playing);img.hidden=n.air;if(!n.air&&img.getAttribute('src')!==n.cover)img.src=n.cover;mine?.update();};
  panel.append(top,row,tabs,page);document.body.append(panel);
  const r=from.getBoundingClientRect(),side=from.closest('#sidebar');panel.style.top=side?'auto':Math.max(8,r.bottom+8)+'px';if(side){panel.style.bottom='16px';panel.style.left=Math.round(side.getBoundingClientRect().right+12)+'px';panel.style.right='auto';}
