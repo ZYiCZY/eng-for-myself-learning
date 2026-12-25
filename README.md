@@ -337,6 +337,14 @@ python -m http.server 8765
 - 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`ecu-radio-test.mjs`、`films-test.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 
+## ECU University Press · 第十一批：三本完整教材（2026-12-25）
+
+- 新增 3 本各 8 章的完整自編教材，共 42 本：The Kitchen Detective（生活，B1）、The Light on the Panel（心理學，C1）、A Perfectly Reasonable Mistake（商管，C1）。
+- 每本有一個貫穿八章的虛構故事，附圖解、表格、詞彙、每章 4 題測驗、寫作練習與參考資料。新增 14 張圖解（`js/press-figures.js`）。
+- 心理學這本會說明哪些經典研究重做後還站得住、哪些已被質疑。
+- 引用的研究主要核對摘要、書目或官方頁面，沒有逐篇讀完全文；沒有標註引用的一般說明，未逐句查證。內容由 AI 協助編寫，尚未經學科專家審訂；食品安全內容不是醫療建議。
+- 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone 實機尚未驗收。
+
 ## 選單：偵探事務所與冒險者公會移到上方（2026-12-25）
 
 - 手機的 ☰ 選單與 iPad／電腦側欄一打開就看得到「偵探事務所」（互動推理）和「冒險者公會」（打怪）；「更多功能」裡原本的入口保留。

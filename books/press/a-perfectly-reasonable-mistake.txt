@@ -1,0 +1,624 @@
+title: A Perfectly Reasonable Mistake
+subtitle: Why Sensible Companies Make Foolish Decisions
+level: C1
+subject: 管理決策
+colour: #6b3a2e
+intro: Rosa 接手一家快撐不下去的煮水壺公司，前任老闆留給她一本筆記，裡面沒有一個決定是笨蛋做的，但每一個都錯了。跟著這家虛構的公司，看懂策略、獎勵制度、沉沒成本、時程、庫存和談判，學會在大家都點頭的時候多問一句。
+
+# The Kettle That Could Talk
+> Explain why strategy involves giving things up.
+> Distinguish between doing things well and doing something different.
+> Identify the hidden price of saying yes.
+
+## A notebook with a red cover
+On her first morning as managing director Rosa Lindqvist found three things on her desk: a dying plant, a set of accounts and a notebook with a red cover. The company, Lindqvist Kettles, had been founded by her grandfather. For fifty-eight years it had made one thing, a heavy steel kettle that did not break. It now had ninety employees, debts of four million and enough money for about seven months.
+The notebook belonged to Henrik Vos, who had run the company for the previous nine years. Rosa had been prepared to dislike him. She opened it expecting excuses, and instead she found this on the first page: "I have made eleven decisions that nearly ruined this company. I have gone through all of them again, and I still cannot find the stupid one. Every time I had a reason, every time the figures supported me, and every time somebody congratulated me. Please find out what I did."
+She read the notebook in one evening. Then she telephoned the only person in the building who had been there longer than the machines, a bookkeeper called Marguerite Osei. "Was he a fool?" asked Rosa. "Henrik?" said Marguerite. "He was the cleverest man that we ever had. That was what made it so expensive."
+
+## Good is not the same as different
+The first entry concerned the product range. In nine years it had grown from one kettle to thirty-four. There was a cheap kettle for supermarkets, a glass kettle, a travel kettle, a kettle in five colours, and finally a kettle that could talk. Each of them had been a response to something real. A competitor had one; a customer had asked; a machine was standing idle.
+In a famous article of 1996, Michael Porter drew a distinction that makes sense of this. Operational effectiveness means performing similar activities better than one's rivals: fewer faults, quicker deliveries, lower costs. It is necessary, but it is seldom enough, because good practices can be copied. Strategy means performing different activities, or performing similar ones in a different way. And since a company cannot be excellent at everything at once, it has to accept trade-offs. The essence of strategy, he argued, is choosing what not to do [1].
+A trade-off is more than a shortage of money. The steel kettle was sold by people who could explain why it cost three times as much as others. The supermarket kettle needed the opposite: no explanation, a low price and enormous numbers. Whatever made Lindqvist better at one of these made it worse at the other. Above all, customers had begun to ask an uncomfortable question. If the same name stood on a kettle for fifteen euros, what exactly were they paying for in the expensive one?
+@fig tradeoff | Two ways of competing. Moving towards one moves a company away from the other, and the middle can be the most dangerous place.
+
+## The price of yes
+Why does nobody notice while it is happening? Because the benefits of a yes are visible and belong to somebody, whereas its costs are spread thinly over everybody. The supermarket kettle brought in 600,000 euros in its first year, and that figure appeared on a slide with an arrow pointing upwards. What did not appear was that the engineers now spent a third of their time on complaints, that the machine had to be reset twice a day, and that the salespeople, asked to sell thirty-four things, had stopped being able to explain one.
+There is a simple defence, although it is not a comfortable one. Whenever something new is proposed, ask the person proposing it to name what will be stopped in order to make room. If the answer is "nothing", the cost has not disappeared. It has merely not been written down.
+@table Questions to ask before saying yes
+Question | What it uncovers
+Who will do this, and what will they stop doing? | The hidden cost in time
+Does it make our main product stronger or vaguer? | The effect on the reputation
+Would we start it today if a rival had not? | Imitation disguised as strategy
+What would have to be true for this to be a mistake? | Assumptions that nobody has stated
+@end
+@key
+A list of everything that you hope to do is not a strategy. A strategy also has a column for what you will leave to others.
+@end
+@case Decision number one
+Rosa asked for one of each to be placed on the long table in the canteen. Thirty-four kettles take up a surprising amount of space. Then she invited everyone to walk round and put a coin next to the one that they would be proud to give to their mother.
+At the end of the day there were seventy-nine coins on the table. Sixty-six lay beside the old steel kettle. The talking kettle had received one. It turned out to have come from its designer, a thoughtful young engineer named Pavel, who said that he had felt sorry for it.
+"Good morning," said the talking kettle suddenly, because somebody had leant on the button. "Your water is almost ready." It had said this, Marguerite pointed out, for three years, and it had never once been true.
+@end
+
+@words
+trade-off | n. | giving up one thing in order to gain another | 取捨 | accept a trade-off
+rival | n. | a person or company that competes with you | 對手 | outperform a rival
+essence | n. | the most important part of something | 本質 | the essence of strategy
+idle | adj. | not being used | 閒置的 | an idle machine
+imitation | n. | copying what someone else does | 模仿 | mere imitation
+assumption | n. | something believed without proof | 假設 | question an assumption
+reputation | n. | the opinion that people have of someone | 名聲 | damage a reputation
+range | n. | a set of products of the same kind | 產品系列 | extend the range
+@end
+@quiz
+? Why does Henrik's notebook surprise Rosa?
+- It blames her grandfather.
+- It is full of excuses.
++ It admits failure but finds no decision that looked foolish.
+- It contains secret bank accounts.
+= 他承認公司快垮了，卻找不到哪一個決定「笨」，每個當時都有理由。
+? According to Porter, what is the core of strategy?
+- Producing as many products as possible
+- Copying the best competitor quickly
+- Reducing every cost to a minimum
++ Choosing what not to do
+= 把事情做得更好容易被模仿；策略是選擇與眾不同，也就是決定不做什麼。
+? Why was the supermarket kettle more costly than it seemed?
++ Its costs were spread over many people and did not appear on the slide.
+- It was made of expensive steel.
+- The supermarkets refused to pay.
+- Nobody bought it.
+= 收入看得見，但工程師、機器和業務被佔掉的時間沒人寫出來。
+? What should you ask of a person who proposes something new?
+- How quickly it can be announced
++ What will be stopped to make room for it
+- Whether a rival has already done it
+- Whether everybody likes it
+= 「要停掉什麼」能逼出隱藏成本；答「什麼都不用停」就要小心。
+@end
+@write Think of a shop, app or school that tries to do too much. What should it stop doing, and what would it gain?
+The café on my corner began with four kinds of cake and excellent coffee. It now also sells sandwiches, candles, second-hand books and, on Thursdays, yoga. I understand every single step, since each of them must have seemed like a small and sensible extra. The result, however, is that the queue moves slowly, the coffee is no longer remarkable, and nobody can tell me what the place is. If I were the owner, I would give up everything that does not make the coffee or the cake better. I would lose the income from the candles, and I might regain the customers who used to cross the town for the cake.
+@end
+
+# What Gets Counted
+> Explain how a reward can produce the opposite of what was intended.
+> Describe what happened at a large bank.
+> Improve a measure without simply adding more measures.
+
+## The best month in history
+Decision number four was called "the bonus that worked". In the third year Henrik had wanted fewer faulty kettles to reach the customers. He promised the inspection team a bonus for every month in which the number of recorded faults fell below fifty. The number fell in the first month. By the sixth it had reached eleven, and there was champagne.
+Returns from customers, meanwhile, had doubled.
+Nobody had lied, exactly. The inspectors had simply become less certain. Was that a scratch, or was it merely a mark? Was a loose handle a fault, or only a handle that would become loose later? The bonus had been paid for a low number, and a low number was what it had bought.
+
+## A folly with a long history
+In 1975 Steven Kerr published an article whose title has become a proverb among managers: "On the Folly of Rewarding A, While Hoping for B" [2]. Organisations, he observed, constantly pay for one kind of behaviour while hoping for another. Universities hope for good teaching and reward research. Companies hope for teamwork and reward the best individual. They then conclude that something is wrong with the people.
+The mechanism is always the same. What we care about, such as quality, trust or learning, is difficult to measure. So we choose something nearby that is easy to measure, a so-called proxy. As long as nobody is paid for it, the proxy may be a fairly honest witness. Once money, promotion or shame depends on it, people begin to work on the witness.
+
+## Two million accounts
+The most expensive modern example comes from the American bank Wells Fargo. Employees in its branches were under heavy pressure to meet sales goals, which meant that customers should hold as many of the bank's products as possible. In 2016 the authorities announced fines of 185 million dollars. By the bank's own analysis, more than two million accounts might have been opened without the customers' permission [3]. In 2020 the bank agreed to pay three billion dollars to settle further investigations. It admitted that, between 2002 and 2016, pressure to meet unrealistic sales goals had led thousands of employees to provide millions of accounts or products under false pretences or without consent [4].
+It would be comforting to believe that the bank had been unlucky in its staff. But when thousands of people in many different places do the same wrong thing, it is worth looking for something that they had in common, and what they had in common was the target.
+
+## Medicine with side effects
+Should companies then have no goals at all? The evidence that clear goals can improve performance is considerable, and few researchers would deny it. In 2009, however, four scholars argued that the side effects had been neglected. Goals can narrow attention until everything outside them becomes invisible; they can encourage excessive risks and dishonest behaviour; and they can reduce the pleasure of the work itself. Goals, they suggested, should be treated less like vitamins and more like a prescription medicine, to be given in the right dose and under supervision [5]. Other experts on goal setting objected strongly, and the debate has never been completely settled. For our purposes it is enough to remember that a target is a tool with an edge.
+@table When a number becomes a target
+What was hoped for | What was rewarded | What it bought
+Kettles without faults | Few recorded faults | Inspectors who recorded less
+Satisfied customers | Short telephone calls | Customers who had to call again
+Loyal clients | Many accounts for each client | Accounts that nobody had asked for
+Punctual projects | Finishing by a date | Work that was called finished
+@end
+@key
+Before you attach money to a number, imagine a clever and tired person who needs that money. Then ask what they will do.
+@end
+@case The inspectors' own idea
+Rosa abolished the bonus. Then she did something that made the finance department nervous: she asked the inspectors how they would measure good inspection if their own names stood on the kettles.
+They argued for a week. In the end they proposed two numbers that pulled in opposite directions, the faults that they found and the faults that customers found afterwards. A team that looked away would improve the first number and spoil the second. They also asked that neither number should be linked with money. "If you pay us for it," said the oldest inspector, "we shall start to be clever, and we are quite good at it."
+In the first month the recorded faults rose from eleven to ninety-three. Rosa hung the figure up in the entrance hall. A visitor from the bank turned pale when he saw it. "It is the best news that we have had all year," she told him, and she meant it.
+@end
+
+@words
+folly | n. | foolishness | 愚蠢 | an act of folly
+proxy | n. | something used in place of what you really want to measure | 替代指標 | a poor proxy for quality
+consent | n. | permission | 同意 | without the customer's consent
+pretence | n. | a false claim or reason | 藉口、假象 | under false pretences
+excessive | adj. | more than is reasonable | 過度的 | excessive risk
+neglect | v. | to give too little attention to | 忽視 | neglect the side effects
+abolish | v. | to put an end to something officially | 廢除 | abolish a bonus
+supervision | n. | the act of watching over something | 監督 | under close supervision
+@end
+@quiz
+? What did the inspectors' bonus actually buy?
+- Better kettles
++ A lower number of recorded faults
+- Faster production
+- Fewer inspectors
+= 獎金買到的是「紀錄上的低數字」，不是真正的品質，退貨反而加倍。
+? What is a proxy in this chapter?
++ An easily measured substitute for something difficult to measure
+- A person who votes for someone else
+- A secret target
+- A mistake in the accounts
+= 我們在乎的東西難量，就挑附近好量的代替；一旦跟錢掛鉤就會被「經營」。
+? Why does the author doubt that Wells Fargo was "unlucky in its staff"?
+- The staff had been carefully tested.
+- Only one branch was involved.
++ The same behaviour appeared among thousands of people under the same pressure.
+- The customers had agreed.
+= 成千上萬人在不同地方做同樣的事，要找的是他們共同面對的目標。
+? What is clever about the inspectors' own proposal?
+- It pays them more.
+- It removes all measurement.
+- It hides the results from customers.
++ The two numbers check each other.
+= 偷懶會讓第一個數字好看，但第二個（客人發現的瑕疵）就會變差。
+@end
+@write A language school wants to reward its teachers for the number of students who pass the final test. What may go wrong, and what would you suggest?
+The intention is good, but I can think of at least three clever responses. Teachers may discourage weaker students from taking the test at all; they may practise the test instead of the language; and, if they mark it themselves, they may become generous in June. None of this requires bad teachers, only ordinary ones with rent to pay. I would have the tests marked by somebody else, and I would look at how much each student had improved instead of how many had passed. I would also ask the students, six months later, whether they were actually using the language. And I would talk about these figures with the teachers without attaching a single euro to them.
+@end
+
+# The Money That Is Already Gone
+> Define a sunk cost and recognise it in arguments.
+> Calculate whether a project should be continued.
+> Explain why stopping is so difficult.
+
+## One last investment
+The talking kettle had its own chapter in the notebook. The development had been approved for 500,000 euros. After two years 1.8 million had been spent, and the kettle still did not understand anyone with a cold. "To stop now," Henrik had written, "would mean throwing away 1.8 million. The board agreed unanimously that this would be irresponsible."
+Read the sentence again, because it contains one of the most persuasive errors in business. The 1.8 million had already been thrown away, or invested, or whatever one prefers to call it. It could not be recovered by going on, and it could not be lost a second time by stopping. Economists call such money a sunk cost. A decision can influence only the future, and so only future costs and future benefits belong in it.
+
+## The theatre tickets
+Knowing this and feeling it are quite different matters. In 1985 Hal Arkes and Catherine Blumer reported a field experiment with a university theatre. People who came to buy a season ticket were charged different prices, by chance: some paid the full amount, while others were given a discount. The plays were the same, the seats were the same, and in every case the money was gone. Yet during the following six months those who had paid the full price attended more of the performances [6].
+There is something touching about this. We do not go to the theatre in order to enjoy ourselves. We go in order not to have been wrong when we bought the ticket.
+In companies the feeling is reinforced by an audience. The person who stops a project has to stand up and say that the money is lost. The person who continues it may say that success is near. The first sentence is certain and unpleasant. The second is uncertain and hopeful, and it can be repeated every six months.
+
+## Doing the sum properly
+Here is how the decision about the talking kettle should have been presented. Suppose that another 600,000 euros is needed in order to finish it. Suppose, too, that a cautious estimate of what it will earn after all its other costs is 400,000. Then finishing it makes the company 200,000 poorer than stopping, and the 1.8 million does not appear in the calculation at all.
+Now change one number. Suppose that it is expected to earn 900,000. In that case the company ought to finish it, since it will be 300,000 better off than if it stops, even though the project as a whole will have lost 1.5 million. People who have just learnt about sunk costs often miss this second half. The lesson is not "stop projects that have cost too much". It is "ignore what they have cost, and look ahead".
+@table The same project, two different futures
+Item | If it earns 400,000 | If it earns 900,000
+Already spent | 1,800,000 (ignore it) | 1,800,000 (ignore it)
+Still to be spent | 600,000 | 600,000
+Difference compared with stopping today | 200,000 worse | 300,000 better
+Right decision | Stop | Finish
+@end
+@fig sunkcost | Only what lies to the right of today can still be changed. The money on the left is gone in either case.
+@key
+Ask: "If someone gave us this project today, free of charge, would we spend the next sum on it?" If not, the past is speaking.
+@end
+@case A funeral for a kettle
+Pavel knew the figures better than anyone. When Rosa asked him what he would do, he answered at once, as though he had been waiting for years to be asked. "I would have stopped it after the first winter," he said. "Why did you not say so?" "Because everybody had been so patient with me."
+They held a small funeral in the canteen. Pavel gave a speech about what they had learnt, most of it about sensors, and one of the sensors, it turned out, could be used to test the seals of the steel kettle. There was cake. Nobody was dismissed, and Rosa made sure that everybody saw this, since the next person with a failing project would be watching what happened to Pavel.
+"Good morning," said the kettle, when Marguerite pulled out its plug for the last time. "Your water is almost—" "Yes, dear," said Marguerite. "I know."
+@end
+
+@words
+sunk cost | n. | money already spent that cannot be recovered | 沉沒成本 | ignore a sunk cost
+recover | v. | to get something back | 收回 | recover the investment
+unanimously | adv. | with everyone agreeing | 一致地 | vote unanimously
+irresponsible | adj. | not thinking of the results of one's actions | 不負責任的 | an irresponsible decision
+reinforce | v. | to make stronger | 強化 | reinforce a feeling
+cautious | adj. | careful to avoid risk | 謹慎的 | a cautious estimate
+persuasive | adj. | able to make people believe something | 有說服力的 | a persuasive argument
+dismiss | v. | to remove someone from a job | 解僱 | dismiss an employee
+@end
+@quiz
+? What is wrong with Henrik's argument for going on?
+- The sum was larger than he wrote.
+- The board had not been asked.
++ The money was lost whether the project continued or not.
+- Kettles cannot be stopped.
+= 180 萬不管停不停都拿不回來，所以不能當成「繼續」的理由。
+? What did the theatre experiment show?
++ Those who had paid more came more often, although the money was gone in any case.
+- Cheap tickets make plays better.
+- Nobody uses season tickets.
+- Discounts attract larger audiences.
+= 票價是隨機給的，付全價的人看得比較多，像是在證明錢沒白花。
+? 600,000 is still needed, and the product will earn 900,000. What should the company do?
+- Stop, because the project as a whole loses money
+- Stop, because 1.8 million has been spent
+- Ask for a discount
++ Finish it, because it will be 300,000 better off than by stopping
+= 只看未來：90 萬減 60 萬是多 30 萬，即使整個專案加起來仍是虧的。
+? Why does Rosa make sure that nobody is dismissed?
+- Pavel is a relative.
++ Others must see that it is safe to stop a failing project.
+- The law forbids it.
+- The kettle was a success.
+= 如果承認失敗就會丟工作，下一個人只會繼續拖下去。
+@end
+@write Describe a decision, your own or someone else's, in which past costs played too large a part. How could it have been made better?
+My cousin studied law for four years and disliked it from the second month. Whenever she thought of leaving, she counted the semesters that she had already completed, and each year the number became more convincing. What she did not count was the forty years of work that lay in front of her. A better question would have been whether she would begin a law degree today if she already had her present knowledge of it. She finally left after a teacher asked her exactly that. She is a carpenter now, and she says that the four years were not wasted, but that the fifth would have been.
+@end
+
+# Always Nearly Finished
+> Explain the planning fallacy with evidence.
+> Contrast the inside view with the outside view.
+> Produce a more realistic estimate from past cases.
+
+## Ready by spring
+Decision number six was a new production line. It was to be ready by spring, and Henrik's notebook recorded faithfully what followed. In March it was nearly finished. In June it was nearly finished. In the following January somebody had drawn a small picture of a snowman beside the words "nearly finished". It began to work after twenty-six months instead of ten.
+The striking thing is that each new estimate had been made by experienced people, that each was honest, and that all of them were wrong in the same direction.
+
+## Thirty-four days
+In 1994 Roger Buehler, Dale Griffin and Michael Ross asked students who were writing a final thesis when they would hand it in. On average the 37 students predicted that they would need about 34 days. They needed about 56. Only some 30 per cent finished by the date that they had named [7]. The students had a great deal of experience with written work, and most of it consisted of finishing later than they had hoped. When they made their prediction, they hardly used it.
+Why not? Because of the way in which we make plans. We picture the steps that lie ahead of us, one after another: collect the material, write the first part, write the second, correct it. In this little film nobody becomes ill, no computer breaks down and no aunt gets married. We do know that such things happen. But we do not know which of them will happen, so there is no place for them in the film, and what has no place in the film is counted as zero.
+
+## From inside and from outside
+Psychologists call this the inside view: one looks at the particular project, with all its particular details, and tells its story. The outside view is quite different, and it can seem almost insulting. It ignores the details and asks a single question. How long did things of this kind take the last ten times?
+Large public projects show how much is at stake. Bent Flyvbjerg, who has collected data on such projects for many years, reports that rail projects have on average cost about 45 per cent more than was planned [8]. The psychology of optimism is only one of the causes. There is also a less innocent one, for a project with an honest price might never have been approved. When you see an estimate, it is worth asking not only whether the author is optimistic but also whether the author needs it to be low.
+@table Two ways of making an estimate
+Step | Inside view | Outside view
+Starting point | The plan for this project | A list of similar projects in the past
+Typical question | What do we have to do? | How long did it really take?
+What is forgotten | Everything unexpected | What is truly special about this case
+Feeling | Confidence | Discomfort
+@end
+@fig outsideview | Seven earlier projects at Lindqvist. The estimates were alike, and so were the delays.
+The two views are not enemies. A good method is to begin outside and then move carefully inwards. Take the results of similar cases, start from the middle one, and change it only if you can name a solid reason why this case is different. "We are very motivated" is not a solid reason. So were the others.
+@key
+Do not ask how long it will take. Ask how long it took last time, and why it should be otherwise now.
+@end
+@case Marguerite's list
+The old line had to be rebuilt before the summer. The technical manager needed ten weeks for it, and he had a beautiful plan with coloured bars. Rosa sent him to Marguerite.
+Marguerite did not look at the bars. She took a grey folder from the shelf and dictated seven earlier projects to him, with the planned time and the real time for each. Divided by one another, they gave seven numbers: 1.3, 1.5, 1.6, 1.8, 2.0, 2.4 and 2.6. "Take the one in the middle," she said.
+Ten weeks times 1.8 made eighteen. The manager protested. This time they had better people, a better supplier and a better plan. "What did you have last time?" asked Marguerite. He opened his mouth and closed it again.
+They planned for eighteen weeks and told the customers eighteen. It took seventeen. At the little party, a young technician remarked that it was the first project in the history of the company that had been early. "It was not early," said Marguerite. "It was the first that had been asked politely."
+@end
+
+@words
+estimate | n. | a careful guess about size, cost or time | 估計 | a realistic estimate
+fallacy | n. | a mistaken belief or way of reasoning | 謬誤 | the planning fallacy
+faithfully | adv. | accurately and honestly | 忠實地 | record faithfully
+at stake | phr. | able to be won or lost | 攸關、有風險 | a great deal is at stake
+approve | v. | to agree to officially | 批准 | approve a budget
+optimism | n. | the belief that good things will happen | 樂觀 | excessive optimism
+solid | adj. | strong and reliable | 紮實的 | a solid reason
+protest | v. | to say strongly that you disagree | 抗議 | protest against a decision
+@end
+@quiz
+? What did the students in the study fail to use?
+- A computer
+- The help of a teacher
++ Their own past experience of being late
+- A detailed plan
+= 他們都有遲交的經驗，預測時卻沒拿出來參考。
+? Why does the inside view leave out delays?
+- Because people want to deceive others
++ Because we cannot say which particular problem will occur, and so we imagine none
+- Because delays are rare
+- Because plans are written too quickly
+= 我們知道會出事，但不知道是哪一件，所以想像的劇情裡就沒有它的位置。
+? What less innocent cause of low estimates is mentioned?
+- Computers calculate wrongly.
+- Workers are lazy.
+- Trains have become heavier.
++ An honest price might have prevented the project from being approved.
+= 有些低估不是樂觀，而是老實報價就不會過關。
+? How does Marguerite arrive at eighteen weeks?
++ She multiplies the plan by the middle value of seven earlier projects.
+- She adds one week for each colour.
+- She asks the supplier.
+- She takes the worst case.
+= 七個比值的中間值是 1.8，10 週乘 1.8 等於 18 週。
+@end
+@write Take a task that you often do and estimate it from the inside and from the outside. What is the difference?
+From the inside, writing a five-page essay takes me two evenings. On the first I read and make notes, on the second I write, and I can see myself closing the laptop at ten o'clock with a cup of tea. From the outside, I looked up my last six essays. The quickest took four evenings and the slowest nine, and the middle value lay between five and six. The film in my head contains no evening on which I rewrite the introduction four times, although that has happened every single time. I have therefore written "six evenings" in my calendar, and I have to admit that it feels like an insult.
+@end
+
+# The Whip
+> Explain why small changes in demand can become large ones.
+> Follow a simple calculation through a supply chain.
+> Suggest ways of reducing the effect.
+
+## The great kettle famine
+Decision number seven had been praised in a trade magazine. One spring the shops sold a few more steel kettles than usual, and the wholesalers ordered many more. Henrik reacted boldly. He hired twenty people and bought steel for a whole year. By autumn the orders had stopped almost completely, and nine thousand kettles were sleeping in a rented hall beside the motorway.
+What had the public done in the meantime? Marguerite had obtained the figures from a large chain of shops. People had bought about ten per cent more kettles in spring than before, and afterwards they went on buying exactly that number. There had never been a boom, and there had never been a crash. There had only been a small, permanent step.
+
+## How a step becomes a wave
+Follow the arithmetic, because no one in it behaves foolishly. A shop sells 100 kettles a week and likes to keep two weeks' sales in stock, that is to say 200. One week it sells 110. It must replace those 110, and it would now like to have 220 in stock, so it needs another 20. It orders 130.
+The wholesaler knows nothing about the 110. All that arrives is an order for 130 instead of 100. The wholesaler follows the same sensible rule. It replaces 130, and it raises its own stock from 200 to 260. That makes an order of 190.
+The factory sees 190. It has to deliver 190, and by the same rule it raises its stock of parts from 200 to 380. It therefore orders 370 from its suppliers. The customers wanted ten per cent more. Three steps up the chain, it looks as though they wanted 270 per cent more.
+And in the following week? The shops sell 110 again and order 110. For the wholesaler that is a sharp fall, from 130 to 110. It reduces its stock and orders only 70. The factory, which had 190 a week ago and has now received 70, orders nothing at all. This is where the nine thousand kettles came from.
+@table The same rule at every step: replace what was sold, keep two weeks in stock
+Week | Customers buy | Shop orders | Wholesaler orders | Factory orders
+Before | 100 | 100 | 100 | 100
+Week 1 | 110 | 130 | 190 | 370
+Week 2 | 110 | 110 | 70 | 0
+@end
+@fig bullwhip | Orders in the first week after a small step in demand. The customers changed by ten; the factory's order changed by 270.
+
+## Why it is called a bullwhip
+The effect is known as the bullwhip effect, because a small movement of the hand becomes a violent one at the end of the whip. Procter & Gamble noticed it with nappies. Babies use them at a remarkably steady rate, and yet the orders that reached the company varied much more than that. In 1997 Hau Lee and his colleagues described four causes: companies treat orders as if they were demand; they collect their orders into large batches; prices go up and down, so that customers buy ahead; and, when goods are scarce, everybody orders more than they need [9].
+Notice that none of the four is stupidity. Each is a reasonable reaction of someone who sees only one step of the chain. The remedies follow from this. Share the real sales figures with everybody. Order smaller quantities more often. Avoid wild special offers. And when goods are scarce, distribute them according to past sales and not according to who shouts the loudest.
+@key
+An order is not demand. It is demand plus somebody's fear.
+@end
+@case One telephone call
+Rosa expected that sharing data would require a large computer system. She had even received an offer for one. The price had six figures, and the brochure had a picture of a globe.
+Marguerite suggested the telephone. Every Monday at nine a trainee, Ines, rang the four biggest shops and asked only one question: "How many did you sell last week?" Not how many they would like to order; how many had gone out of the door. The four figures were written on a board next to the production line.
+In October a wholesaler suddenly doubled an order. In earlier times there would have been a meeting, and probably champagne. Ines looked at the board. The shops had sold the same number as always. She rang the wholesaler. "Oh, that," said the man. "We heard that you might be closing down, so we wanted to have a few in reserve."
+It was the only occasion, Rosa said later, on which a rumour of her ruin had very nearly ruined her.
+@end
+
+@words
+wholesaler | n. | a company that sells goods to shops | 批發商 | order from a wholesaler
+stock | n. | goods kept ready for sale | 庫存 | keep goods in stock
+demand | n. | the wish of customers to buy | 需求 | a rise in demand
+scarce | adj. | not available in sufficient amounts | 稀缺的 | when goods are scarce
+batch | n. | a quantity dealt with at one time | 一批 | produce in large batches
+supply chain | n. | all the steps from raw material to customer | 供應鏈 | manage a supply chain
+steady | adj. | not changing much | 穩定的 | a steady rate
+rumour | n. | a story that may not be true | 謠言 | spread a rumour
+@end
+@quiz
+? How had customers really behaved?
+- They had bought nothing after spring.
++ They had bought about ten per cent more and then stayed at that level.
+- They had bought twice as many kettles every month.
+- They had returned nine thousand kettles.
+= 消費者只多買一成而且一直維持，沒有暴增也沒有暴跌。
+? A shop keeps two weeks in stock. Sales rise from 100 to 110. Why does it order 130?
+- It expects 130 customers.
+- The wholesaler demands a minimum.
++ It replaces the 110 sold and adds 20 to its stock.
+- It has made a mistake.
+= 補 110，庫存目標從 200 變 220 再加 20，合計 130。
+? What does Ines ask the shops?
++ What they actually sold
+- What they would like to order
+- What their rivals charge
+- What the weather is like
+= 問的是真正賣掉多少，不是想訂多少，這才是真實需求。
+? Which statement fits the chapter best?
+- The whip is caused by stupid managers.
+- Only computers can solve the problem.
+- Special offers make demand steadier.
++ Reasonable reactions to incomplete information add up to a wild result.
+= 每一站都很合理，只是各自只看到上一站的訂單，疊起來就失控。
+@end
+@write Explain the bullwhip effect to somebody who has never worked in a company, using an example from daily life.
+Imagine a family of four in which someone hears that there may be no rice next week. The father buys two bags instead of one, just to be safe. The shopkeeper sees that rice is selling at twice the usual speed and orders three times as much, because he does not want to disappoint anybody. The mill sees that and starts to work at night. But the family still eats exactly one bag a week. For the next month nobody buys any rice at all, the shopkeeper cancels his order, and the mill sends its night workers home. Nobody has eaten a single extra bowl.
+@end
+
+# The First Number
+> Describe how a first offer influences a negotiation.
+> Prepare a negotiation before the first number is named.
+> Resist an anchor without being rude.
+
+## The price of a motorway hall
+The hall in which the nine thousand kettles were sleeping belonged to a Mr Aldous Finch. The notebook reported the negotiation with a certain pride. Mr Finch had asked for 30,000 a month. Henrik had fought like a lion and had got it down to 22,000. "Saved 8,000 a month," he had written, and underlined it.
+Marguerite had later asked about the halls on either side. Their tenants were paying between 12,000 and 14,000.
+
+## Anchors
+The first figure that is mentioned in a negotiation has a peculiar power. It works like an anchor: we may move away from it, but we tend not to move far enough. In a series of experiments published in 2001, Adam Galinsky and Thomas Mussweiler showed that whichever side made the first offer, buyer or seller, tended to obtain the better result, and that first offers were a strong predictor of final prices. They also found what helped. The advantage disappeared when the other side concentrated on information that spoke against the anchor, for instance on the opponent's alternatives or on their own target [10].
+Why does it work, even on intelligent people? One explanation is that the number directs our thoughts. When we hear 30,000, we begin to look for reasons why a hall might be worth 30,000. It is near the motorway, it is dry, it has a new roof. All of these are true. Nobody has told us to look for reasons why it might be worth 12,000, and so we do not.
+Henrik had felt that he was winning, because he measured the distance from Mr Finch's number. He should have measured it from his own. Unfortunately, he did not have one.
+
+## Three numbers to bring along
+The best protection is therefore built before the conversation begins. Write down three things. The first is what you will do if there is no agreement. This is your alternative, and it determines how much you need the deal. The second is the point at which you will get up and leave. The third is your target, ambitious but supported by reasons.
+Then think about the other side in the same way. What will Mr Finch do if you leave? If the hall has been empty for eight months, 30,000 is not a price. It is a wish.
+@table Preparing for Mr Finch
+What to find out | For ourselves | For the other side
+Best alternative | A smaller hall for 13,000, ten kilometres away | The hall has been empty since January
+Limit | 15,000 | Unknown, perhaps 11,000
+Target | 12,000, because the neighbours pay that | 30,000, because he would like it
+@end
+Should you make the first offer yourself? If you are well informed, there is much to be said for it, since you then place the anchor. If you know very little, it is dangerous, because you may ask for less than the other person was ready to give. In that case ask questions first. And if an absurd number has already been placed on the table, do not begin to bargain with it. Say in a friendly way that you were thinking of something quite different, explain what your own figure is based on, and continue from there.
+@fig anchor | The same agreement, seen from two starting points. Measured from 30,000 it looks like a victory.
+@key
+Never measure your success from the other side's first number. Bring your own ruler.
+@end
+@case Tea with Mr Finch
+Rosa visited Mr Finch with a cake, a folder and an old steel kettle. He was a cheerful man with an enormous moustache, and he was fond of negotiating in the way that others are fond of tennis.
+"I could go down to 20,000," he said generously, "because it is you." Rosa thanked him. She did not say that this was too much, and she did not mention his number at all. "We need the hall until March," she said. "Your neighbours pay between 12,000 and 14,000, and I have looked at a hall in Berg for 13,000. I would prefer to stay here, because moving nine thousand kettles is a nuisance. I was thinking of 12,000."
+Mr Finch looked at her with new respect. He looked at the kettle. "My mother had one of those," he said. "It is still going." There was a pause of the kind that good negotiators learn not to fill.
+"13,000," said Mr Finch, "and I keep the kettle."
+@end
+
+@words
+negotiation | n. | discussion in order to reach an agreement | 談判 | enter into a negotiation
+anchor | n. | a first figure that influences later judgements | 錨點 | set an anchor
+tenant | n. | a person who pays rent | 承租人 | the previous tenant
+alternative | n. | another possibility | 替代方案 | the best alternative
+ambitious | adj. | aiming high | 有企圖心的 | an ambitious target
+absurd | adj. | completely unreasonable | 荒謬的 | an absurd price
+bargain | v. | to discuss a price | 討價還價 | bargain over the rent
+nuisance | n. | something annoying | 麻煩事 | cause a nuisance
+@end
+@quiz
+? Why was Henrik's "saving" an illusion?
+- He had calculated wrongly.
+- Mr Finch had cheated him.
++ He compared the result with the other side's demand and not with the market.
+- The hall was too small.
+= 從 3 萬砍到 2.2 萬看似省 8 千，但隔壁只付 1.2 到 1.4 萬。
+? What reduced the advantage of the first offer in the experiments?
+- Speaking more loudly
+- Waiting for a week
+- Accepting quickly
++ Thinking about the opponent's alternatives or one's own target
+= 專心想「對方有什麼退路」或「我的目標」，就能抵消錨點。
+? When is it risky to make the first offer?
++ When you know very little about the value
+- When you are well prepared
+- When you have a good alternative
+- When you have brought a cake
+= 不了解行情時先開口，可能開得比對方願意給的還差。
+? What does Rosa do with the figure of 20,000?
+- She calls it an insult.
++ She leaves it aside and explains her own figure.
+- She offers 19,000.
+- She writes it down.
+= 她不拿對方的數字來討價還價，而是說明自己數字的依據。
+@end
+@write You want to buy a used bicycle. The seller asks for 400, but similar ones cost about 200. Write what you say.
+Thank you for letting me try it; it rides beautifully, and I can see that you have looked after it. I had something rather different in mind, though. I have been following the advertisements for this model for about three weeks, and those of the same age have been sold for between 180 and 220. There is one in the next street that I could look at tonight for 190. I would honestly prefer yours, because the brakes are new, and that is worth something to me. If you agree to 210, I will pay in cash and take it with me now.
+@end
+
+# Try It and See
+> Explain why a comparison group is needed.
+> Summarise two field experiments in real companies.
+> Plan a small test instead of a long argument.
+
+## The argument about home
+The longest entry in the notebook covered fourteen pages, and it concerned a question that had occupied the management for a year. Should the office staff be allowed to work from home? One party was certain that they would do nothing but laundry. The other was certain that they would bloom. There had been presentations. There had been, on one occasion, tears. In the end the matter was decided by the person with the most senior title, who happened to have a long garden and a short temper.
+"It never occurred to any of us," Henrik had written in the margin, evidently much later, "that this was something one could find out."
+
+## Finding out
+At about the same time a large Chinese travel agency, Ctrip, had been asking itself the same question, and it behaved quite differently. Together with a group of economists it invited employees of its call centre to volunteer. Among those who did, chance decided who would work at home for four days a week for nine months and who would remain in the office. The home workers' performance rose by 13 per cent, mostly because they took fewer breaks and fewer sick days, and also because they handled more calls per minute. Their rate of leaving the company was cut by half. But there was a shadow as well: relative to their performance, they were promoted less often [11].
+When the company later allowed everybody to choose, over half of the staff changed their minds, and the gain rose to 22 per cent. It appears that people had learnt something about themselves that no presentation could have told them.
+What does this prove for Lindqvist Kettles? Less than one might wish. The experiment was carried out among call-centre employees who had volunteered and whose work could be counted, minute by minute. It says little about engineers who need to look at the same drawing. The result is not a rule to be copied. The method is.
+
+## Why you need the others
+Suppose that Lindqvist had simply sent everyone home in March and that productivity had risen by May. Would that have been evidence? Perhaps spring was always better. Perhaps a new machine had arrived. Without a similar group that did not change, one cannot tell the effect of the measure from everything else that was going on at the time. And unless chance decides who belongs to which group, the two groups may have been different from the start. If the most motivated people volunteer for something, it will always look like a success.
+A second study illustrates how much may be hidden in ordinary habits. A team of economists offered free advice from professional consultants to Indian textile factories, again chosen by chance. The advice was hardly glamorous: record the faults, repair machines before they break, know what is in the store. In the first year the productivity of these plants rose by 17 per cent in comparison with the others [12]. Why had they not done it earlier? Largely, the researchers concluded, because the owners had not heard of these practices or did not believe that they would make a difference.
+@table From an argument to a test
+An argument | A test
+"People will be lazy at home." | Twenty volunteers, ten of them chosen by chance, for three months
+"Customers love the new handle." | Two handles in similar shops, and the sales of each
+"The training was a great success." | Compare those who had it now with those who will have it next year
+"Our website is too complicated." | Watch five strangers trying to buy a kettle
+@end
+@key
+If two intelligent people have been arguing for a month, they are probably lacking not a better argument but a small experiment.
+@end
+@case The handle
+The designers wanted a handle of light wood. The sales team wanted the old black one. Both sides had brought photographs. Rosa allowed them precisely twenty minutes and then asked what it would cost to be wrong for six weeks.
+It would cost about three thousand euros. They made two hundred kettles with wood and two hundred without and drew lots to decide which of eight similar shops would receive which kind. Before the test began, Rosa asked both parties to write down what result would change their minds. This proved to be the most difficult part of the entire exercise.
+Wood sold rather better, by about eight per cent. "With eight shops that may be luck," said Ines, who was no longer making telephone calls only. Three of the wooden handles, moreover, came back with cracks. So they repeated the test with a harder wood and more shops, and the difference remained. The sales manager looked at the paper on which he had written what would convince him. He sighed. "I was rather hoping," he said, "that I had written something else."
+@end
+
+@words
+volunteer | v. | to offer to do something without being forced | 自願 | volunteer for a trial
+productivity | n. | how much is produced with a given effort | 生產力 | raise productivity
+comparison group | n. | a similar group that is not given the change | 對照組 | use a comparison group
+glamorous | adj. | attractive and exciting | 光鮮亮麗的 | a glamorous job
+promote | v. | to give someone a higher position | 升職 | promote an employee
+evidently | adv. | as can be clearly seen | 顯然 | evidently tired
+draw lots | phr. | to decide something by chance | 抽籤 | draw lots for the seats
+convince | v. | to make someone believe something | 說服 | convince a sceptic
+@end
+@quiz
+? Why was it important that chance decided who worked at home?
+- It saved time.
+- The company did not know the names.
++ Otherwise the two groups might have differed from the start.
+- The law required it.
+= 若由主管或員工自己選，差異可能來自人本身，而不是在家工作。
+? What was the "shadow" in the Ctrip experiment?
+- The home workers left the company more often.
++ Relative to their performance, the home workers were promoted less.
+- Performance fell after nine months.
+- Nobody wanted to volunteer.
+= 表現好了、離職少了，但以同樣表現來看，升遷反而較少。
+? Why should Lindqvist not simply copy the result?
+- The experiment had no comparison group.
+- It was carried out too long ago.
+- The figures were invented.
++ The work and the people studied were quite different from its own.
+= 客服電話好計量、而且參加者是自願的，工程師的工作不一樣；該學的是方法。
+? Why did Rosa ask both sides to write something down before the test?
++ So that they could not explain the result away afterwards
+- So that they would learn to write
+- So that the test would take longer
+- So that the wood would be cheaper
+= 先寫好「什麼結果會讓我改變想法」，事後就不能硬拗。
+@end
+@write Choose something that people around you argue about and design a small, fair test. Include what would change your mind.
+At our office half of us believe that the open window helps concentration, while the other half is cold. I propose that for four weeks a coin should decide every morning whether the window is open until noon. At twelve each of us writes down, without discussion, how many of our planned tasks we have finished and how well we could concentrate. I am a friend of the window. If there is no difference on the two kinds of day, or if the closed days are better, I promise to give up the seat beside it. The test is not perfect, since everybody can see whether the window is open, but it is a good deal better than sighing at each other.
+@end
+
+# The Reasonable Room
+> Explain what a premortem is and why it helps.
+> Combine the tools of the book in one decision.
+> Judge a decision by its process as well as its result.
+
+## What Henrik did
+It was November when Rosa reached the last page of the notebook. She now understood what Henrik had asked her to find out, and she wrote the answer underneath his question. There was no stupid decision. There were eleven sensible ones, each with a slide, an arrow and a round of applause, and each of them had been taken in a room where everything that spoke against it was known to somebody and was not said.
+Marguerite had known about the rents. Pavel had known about the talking kettle. The inspectors had known about the scratches. Oddly enough, no one had concealed anything. They had only waited to be asked.
+
+## Imagining the failure
+How does one ask, in such a way that people answer? "Does anyone have doubts?" is almost useless, because it demands courage. The psychologist Gary Klein has suggested a small trick, which he calls a premortem. Before a plan is finally approved, the leader says: "Imagine that it is a year from now. We went ahead, and it was a disaster. Take five minutes and write down why." Then everybody in turn reads out one reason [13].
+The difference is subtle but effective. In an ordinary meeting the person who mentions a problem is disloyal to the plan. In a premortem the failure has already been decided on, and the person who finds the best explanation is the clever one. The same knowledge that would have been a risk to one's reputation becomes a contribution. The method has been tested much less thoroughly than its popularity suggests, but it is cheap, it takes half an hour, and I know of few meetings that have been improved by doing without it.
+
+## Good decisions, bad results
+One more distinction is needed before we close the notebook. A good decision may turn out badly, and a bad one may turn out well. Somebody who drives home drunk and arrives safely has not made a good decision. If we judge only by results, we punish the unlucky and promote the reckless.
+It is therefore useful to write down, at the moment of deciding, what you expect, how sure you are and why. This takes ten minutes. A year later it will tell you something that your memory never will, because your memory will insist that you had known it all along.
+@table The questions of this book on one page
+Chapter | Trap | Question
+Strategy | Yes costs nothing | What will we stop?
+Targets | Paying for the number | What would a clever, tired person do?
+Sunk costs | Defending the past | Would we start this today?
+Planning | The film without accidents | How long did it take last time?
+Supply | Orders look like demand | What was really sold?
+Negotiation | Someone else's ruler | What is our own number, and why?
+Evidence | Winning the argument | What small test would settle it?
+@end
+@fig decisionloop | Decide, write down the reasons, compare them with what happened, and change the rule.
+@key
+Do not ask whether a decision was reasonable. Almost all of them are. Ask who in the room knew better, and what stopped them.
+@end
+@case Decision number twelve
+In December an offer arrived. A large company wanted to buy the name Lindqvist and to put it on kettles, toasters and lamps all over the world. The sum would have paid off every debt. The bank was enchanted. So, to be honest, was Rosa.
+She called together eleven people, among them Pavel, Ines, the oldest inspector and a man from the bank. "It is December next year," she said. "We accepted, and it was a disaster. You have five minutes." For a while there was only the scratching of pens. The toasters had caught fire, read the inspector. The ninety employees had become nineteen, read Ines. The man from the bank hesitated and then read: "We were paid in shares."
+"Now the other way round," said Rosa. "We refused, and it was a disaster." This time it took longer. The steel price had risen. The debts had not waited. "We were too proud," read Pavel quietly, and nobody looked at anybody.
+In the end they made a different proposal. The large company was allowed to sell the steel kettle, and only the steel kettle, in forty countries, for ten years. The sum was much smaller. It paid for a little more than half of the debts. Rosa wrote down in the red notebook what they expected, how sure they were, which was about sixty per cent, and why.
+She telephoned Henrik that evening. He listened to everything without interrupting. "And?" he asked at last. "Was it the right decision?" "I have no idea," said Rosa. "Ask me in two years. But I can tell you exactly who in the room was against it, and what they said." There was a long silence at the other end of the line. "Do you know," said Henrik, "in nine years, I could not have told you that once."
+On the shelf behind her the old steel kettle began to whistle. It did not wish her good morning. The water was simply ready.
+@end
+
+@words
+premortem | n. | imagining a failure in advance in order to explain it | 事前驗屍法 | hold a premortem
+conceal | v. | to hide | 隱瞞 | conceal a problem
+subtle | adj. | small and not easy to notice | 細微的 | a subtle difference
+contribution | n. | something given to help | 貢獻 | make a contribution
+reckless | adj. | not caring about danger | 魯莽的 | a reckless driver
+insist | v. | to say firmly that something is true | 堅持說 | insist on one's innocence
+hesitate | v. | to pause because of doubt | 猶豫 | hesitate before answering
+settle | v. | to end an argument or decide a question | 解決 | settle a dispute
+@end
+@quiz
+? What does Rosa conclude about the eleven decisions?
+- One of them had been criminal.
++ Each was reasonable, but doubts that somebody had were not expressed.
+- Henrik had made them alone and in secret.
+- They had all been based on false figures.
+= 每個決定都合理，只是反對的資訊有人知道，卻沒人問、也沒人說。
+? Why does a premortem make it easier to speak?
+- It is held without the boss.
+- It is always anonymous.
+- It lasts all day.
++ Finding a reason for the failure becomes a clever contribution, not disloyalty.
+= 失敗已經「發生」了，找出原因的人是聰明，不是唱反調。
+? Why should one write down one's expectations when deciding?
++ Memory later claims that we had known the outcome all along.
+- The law demands it.
+- It makes the result better.
+- It saves the time of a meeting.
+= 事後大家都會覺得「我早就知道」，寫下來才能真的學到東西。
+? What is the point of the example of the drunk driver?
+- Driving is more dangerous than business.
+- Results are all that matters.
++ A good result does not prove that the decision was good.
+- Luck does not exist.
+= 平安到家只是運氣好，不代表決定是對的；要看過程，不能只看結果。
+@end
+@write Hold a premortem for a plan of your own. Write what went wrong, and then one change that you will make today.
+It is next December, and my plan to learn Portuguese has failed. I bought three books in January, which felt like progress. I studied for an hour every day until the middle of February, when I had a cold, missed four days and was too ashamed to begin again. I never spoke to a single person, because I was waiting until I was good enough. Nobody noticed that I had stopped, since I had not told anybody that I had begun. Today, therefore, I am changing one thing: I have written to Lucia, who grew up in Porto, and asked her to have coffee with me every other Thursday. I expect that I shall still be learning in June, and I am about seventy per cent sure, because it is much harder to disappoint Lucia than a book.
+@end
+
+@refs
+[1] Porter, M. E. (1996). What is strategy? Harvard Business Review, 74(6), 61–78. | https://hbr.org/1996/11/what-is-strategy
+[2] Kerr, S. (1975). On the folly of rewarding A, while hoping for B. Academy of Management Journal, 18(4), 769–783.
+[3] Consumer Financial Protection Bureau. (2016). Wells Fargo Bank, N.A.: Enforcement action. | https://www.consumerfinance.gov/enforcement/actions/wells-fargo-bank-2016/
+[4] U.S. Department of Justice. (2020). Wells Fargo agrees to pay $3 billion to resolve criminal and civil investigations into sales practices. | https://www.justice.gov/archives/opa/pr/wells-fargo-agrees-pay-3-billion-resolve-criminal-and-civil-investigations-sales-practices
+[5] Ordóñez, L. D., Schweitzer, M. E., Galinsky, A. D., & Bazerman, M. H. (2009). Goals gone wild: The systematic side effects of overprescribing goal setting. Academy of Management Perspectives, 23(1), 6–16. | https://experts.arizona.edu/en/publications/goals-gone-wild-the-systematic-side-effects-of-overprescribing-go/
+[6] Arkes, H. R., & Blumer, C. (1985). The psychology of sunk cost. Organizational Behavior and Human Decision Processes, 35(1), 124–140. | https://doi.org/10.1016/0749-5978(85)90049-4
+[7] Buehler, R., Griffin, D., & Ross, M. (1994). Exploring the "planning fallacy": Why people underestimate their task completion times. Journal of Personality and Social Psychology, 67(3), 366–381.
+[8] Flyvbjerg, B. (2005). Policy and planning for large infrastructure projects: Problems, causes, cures. World Bank Policy Research Working Paper 3781. | https://arxiv.org/abs/1303.7400
+[9] Lee, H. L., Padmanabhan, V., & Whang, S. (1997). Information distortion in a supply chain: The bullwhip effect. Management Science, 43(4), 546–558. | https://econpapers.repec.org/RePEc:inm:ormnsc:v:43:y:1997:i:4:p:546-558
+[10] Galinsky, A. D., & Mussweiler, T. (2001). First offers as anchors: The role of perspective-taking and negotiator focus. Journal of Personality and Social Psychology, 81(4), 657–669. | https://pubmed.ncbi.nlm.nih.gov/11642352/
+[11] Bloom, N., Liang, J., Roberts, J., & Ying, Z. J. (2015). Does working from home work? Evidence from a Chinese experiment. Quarterly Journal of Economics, 130(1), 165–218. | https://econpapers.repec.org/RePEc:oup:qjecon:v:130:y:2015:i:1:p:165-218
+[12] Bloom, N., Eifert, B., Mahajan, A., McKenzie, D., & Roberts, J. (2013). Does management matter? Evidence from India. Quarterly Journal of Economics, 128(1), 1–51. | https://econpapers.repec.org/RePEc:oup:qjecon:v:128:y:2013:i:1:p:1-51
+[13] Klein, G. (2007). Performing a project premortem. Harvard Business Review, 85(9), 18–19. | https://hbr.org/2007/09/performing-a-project-premortem
+@end

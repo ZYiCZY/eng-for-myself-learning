@@ -2,7 +2,7 @@
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages,volumeWords} from './press-format.js?v=20261225-press10';
 import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-safe1';
-import {figureSvg} from './press-figures.js?v=20261225-press11';
+import {figureSvg} from './press-figures.js?v=20261225-press12';
 export const VOLUMES=[
  {slug:'how-memory-works',topics:['心理學'],level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',topics:['資訊','商管'],level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -42,13 +42,16 @@ export const VOLUMES=[
  {slug:'learning-to-look',topics:['藝術'],level:'B2',subject:'藝術',colour:'#8a5a1c',title:'Learning to Look',subtitle:'How Paintings Work on You',zh:'一張明信片上的影子，教你看懂構圖、光線和顏色'},
  {slug:'the-long-way-round',topics:['旅遊'],level:'B2',subject:'旅遊與文化',colour:'#1d5f8a',title:'The Long Way Round',subtitle:'Why We Travel and What It Does to Us',zh:'一本 1962 年的旅行日記，用時鐘和地圖找出它去過哪'},
  {slug:'who-keeps-the-keys',topics:['政治','時事'],level:'B2',subject:'政治學',colour:'#5a2a2a',title:'Who Keeps the Keys?',subtitle:'Power, Rules and How Democracies Hold Together',zh:'新憲法印出來少了三個字，是誰刪的？'},
- {slug:'what-the-feed-wants',topics:['時事','資訊','心理學'],level:'C1',subject:'時事與媒體',colour:'#2b3a4a',title:'What the Feed Wants',subtitle:'Attention, Outrage and the News in Your Pocket',zh:'一則「別喝自來水」一夜瘋傳，往回追是誰寫的'}
+ {slug:'what-the-feed-wants',topics:['時事','資訊','心理學'],level:'C1',subject:'時事與媒體',colour:'#2b3a4a',title:'What the Feed Wants',subtitle:'Attention, Outrage and the News in Your Pocket',zh:'一則「別喝自來水」一夜瘋傳，往回追是誰寫的'},
+ {slug:'the-kitchen-detective',topics:['生活','科學','健康'],level:'B1',subject:'食物科學',colour:'#9a4a1f',title:'The Kitchen Detective',subtitle:'Why Food Does What It Does',zh:'食譜沒改，外婆的番茄湯卻變了味道，查出是誰動了手腳'},
+ {slug:'the-light-on-the-panel',topics:['心理學'],level:'C1',subject:'社會心理學',colour:'#2f4a6d',title:'The Light on the Panel',subtitle:'How Situations Shape What We Do',zh:'警示燈亮了十九分鐘，十一個人都看見了，為什麼沒人開口'},
+ {slug:'a-perfectly-reasonable-mistake',topics:['商管','心理學'],level:'C1',subject:'管理決策',colour:'#6b3a2e',title:'A Perfectly Reasonable Mistake',subtitle:'Why Sensible Companies Make Foolish Decisions',zh:'一本紅色筆記：十一個都很合理、卻差點害公司倒閉的決定'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();
 async function load(slug){
  if(!books.has(slug)){
-  const pending=fetch('./books/press/'+slug+'.txt?v=20261225-press11').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
+  const pending=fetch('./books/press/'+slug+'.txt?v=20261225-press12').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
   books.set(slug,pending);pending.then(b=>books.set(slug,b),()=>books.delete(slug));
  }
  return books.get(slug);
