@@ -1,11 +1,11 @@
-import {allAudio} from './human-audio.js?v=20261225-voice15';
+import {allAudio} from './human-audio.js?v=20261225-voice16';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NORTH_WIND_TRANSCRIPT='The North Wind and the Sun were disputing which was the stronger, when a traveller came along wrapped in a warm cloak. They agreed that the one who first succeeded in making the traveller take his cloak off should be considered stronger than the other. Then the North Wind blew as hard as he could, but the more he blew the more closely did the traveller fold his cloak around him; and at last the North Wind gave up the attempt. Then the Sun shone out warmly, and immediately the traveller took off his cloak. And so the North Wind was obliged to confess that the Sun was the stronger of the two.';
 const scenes=[
-{id:'beloved',title:'My Beloved',mood:'悲傷 · 久別重逢',level:'B2',setup:'失蹤九天的人終於回來。你曾經以為再也見不到他。',lines:[
+{id:'beloved',title:'My Beloved',mood:'悲傷 · 久別重逢',level:'B2',setup:'失蹤七天的人終於回來。你曾經以為再也見不到他。',lines:[
 ['Cleo','克制怒意','You can’t treat me like that.','你不能這樣對我。'],
 ['Luke','自責','I thought I was keeping you safe.','我以為我是在保護你。'],
-['Cleo','害怕漸露','Safe? Do you have any idea what those nine days were like?','安全？你知道那九天我怎麼過的嗎？'],
+['Cleo','害怕漸露','Safe? Do you have any idea what those seven days were like?','安全？你知道那七天我怎麼過的嗎？'],
 ['Luke','低聲','I’m sorry. I didn’t know how to come back.','對不起。我不知道怎麼回來。'],
 ['Cleo','放下防備','You’re my beloved… and I can’t bear to be without you.','你是我深愛的人，而我無法忍受沒有你。'],
 ['Cleo','溫柔堅定','Next time, let me stand beside you. Please.','下一次，讓我站在你身邊。拜託。']]},

@@ -817,16 +817,16 @@ export const CHARACTER_AUDIO = [
     "status": "neural-tts"
   },
   {
-    "id": "cast-chloe-v5-1ywa8laqiks1l",
+    "id": "cast-chloe-v5-0s467dfdmvp1m",
     "character": "Chloe",
     "voice": "bf_emma",
     "speed": 0.98,
-    "text": "Safe? Do you have any idea what those nine days were like?",
+    "text": "Safe? Do you have any idea what those seven days were like?",
     "accent": "en-GB",
     "speaker": "Kokoro-82M · Chloe (bf_emma)",
     "credit": "Kokoro-82M Open-Source Neural TTS（AI 神經語音 · 非真人）",
     "license": "Apache 2.0",
-    "url": "./assets/neural-audio/characters/chloe-v5-1ywa8laqiks1l.mp3",
+    "url": "./assets/neural-audio/characters/chloe-v5-0s467dfdmvp1m.mp3",
     "kind": "sentence",
     "human": false,
     "neural": true,
@@ -18265,16 +18265,16 @@ export const CHARACTER_AUDIO = [
     "duration": 3.0
   },
   {
-    "id": "cast-chloe-expr-hesitant-1ywa8laqiks1l",
+    "id": "cast-chloe-expr-hesitant-0s467dfdmvp1m",
     "character": "Chloe",
     "voice": "bf_emma",
     "speed": 0.98,
-    "text": "Safe? Do you have any idea what those nine days were like?",
+    "text": "Safe? Do you have any idea what those seven days were like?",
     "accent": "en-GB",
     "speaker": "Kokoro-82M · Chloe (bf_emma)",
     "credit": "Kokoro-82M Open-Source Neural TTS（AI 神經語音 · 非真人）",
     "license": "Apache 2.0",
-    "url": "./assets/neural-audio/characters/chloe-expr-hesitant-1ywa8laqiks1l.mp3",
+    "url": "./assets/neural-audio/characters/chloe-expr-hesitant-0s467dfdmvp1m.mp3",
     "kind": "sentence",
     "human": false,
     "neural": true,
@@ -18282,7 +18282,7 @@ export const CHARACTER_AUDIO = [
     "expression": "hesitant",
     "synthSpeed": 0.853,
     "pauseMs": 480,
-    "duration": 5.455
+    "duration": 5.544
   },
   {
     "id": "cast-luke-expr-quiet-1aza4a1zjm315",
