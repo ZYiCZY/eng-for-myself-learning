@@ -20,6 +20,7 @@ export async function open(){if(deck)return deck;
  const m=await import(OWN);for(const t of m.musicTracks())for(const k of ['src','cover'])if(t[k]?.startsWith('./assets/'))t[k]='.'+t[k]; // this page sits one folder deeper
  m.bindMusic();deck=m;home=window;return m;}
 export const library=()=>deck;
+export const duck=on=>deck?.duckMusic?.(on);
 export const state=()=>deck?deck.musicState():null;
 export const playing=()=>!!state()?.playing;
 export const tracks=()=>deck?deck.musicTracks():[];

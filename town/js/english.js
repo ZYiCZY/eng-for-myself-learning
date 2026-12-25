@@ -1,5 +1,6 @@
 // The English side of the island: three levels of talk, words worth keeping, and a reader for what you type yourself.
 // Nothing here is a machine that understands everything. Typed answers are compared with the written ones, and a short list of common slips is checked.
+import {REPLIES,TELL} from './replies.js';
 export const LEVELS={easy:['Easy','簡單','短句子，常用的字'],normal:['Natural','自然','朋友平常說話的樣子'],stretch:['Challenge','挑戰','更道地的說法，先自己打字，中文先藏起來']};
 export const levelOf=S=>LEVELS[S.level]?S.level:'normal';
 /* ---- the same conversations, shorter or richer. Lined up with VOICE[n].talks followed by TALKS for that friend. e: line, then each choice with its reply. h: the richer line ---- */
@@ -93,7 +94,7 @@ const SLIPS=[
 [/\bdiscuss about\b/gi,'discuss','“Discuss” needs no “about”.','discuss 後面不加 about。'],
 [/\b(more) (better|worse|bigger|smaller|easier|cheaper|faster|nicer)\b/gi,'$2','“Better” already means “more good”, so leave out “more”.','better 已經是比較級，不用再加 more。'],
 [/\b(a) (hour|umbrella|apple|egg|idea|exam|ice cream|orange|onion)\b/gi,'an $2','Use “an” before a vowel sound.','母音開頭的字前面用 an。'],
-[/\b(two|three|four|five|many|some) (book|friend|cat|dog|ticket|scone|cake|question|day|minute)\b/gi,'$1 $2s','More than one needs an “s”.','兩個以上要加 s。'],
+[/\b(two|three|four|five|many|some(?! (?:cake|day)\b)) (book|friend|cat|dog|ticket|scone|cake|question|day|minute)\b/gi,'$1 $2s','More than one needs an “s”.','兩個以上要加 s。'],
 [/\b(informations|advices|homeworks|furnitures)\b/gi,m=>m.slice(0,-1),'This word has no plural form.','這個字不可數，不加 s。'],
 [/\bI very (like|love|want)\b/gi,'I really $1','“Very” cannot go before a verb. Use “really”.','very 不能放在動詞前，用 really。'],
 [/\bhow to say\b/gi,'how do you say','A question needs “do you”: how do you say…?','問句要說 how do you say…?'],
@@ -113,7 +114,24 @@ export function closest(text,options){ // options: for each answer, every wordin
  return score>=.34?best:-1;
 }
 /* ---- when nothing written fits, the friend still answers what kind of thing it was ---- */
-export const KIND=t=>{const q=' '+t.toLowerCase().replace(/[’‘]/g,"'")+' ';return /\b(hate|stupid|shut up|idiot|ugly)\b/.test(q)?'rude':/\b(sad|tired|worried|upset|lonely|stressed|sick|hurt|cry)\b/.test(q)?'low':/\b(thank|thanks|cheers)\b/.test(q)?'thanks':/\?\s*$|^ *(what|why|how|when|where|who|do|does|did|are|is|can|could|would|will|have)\b/.test(q)?'ask':/\b(yes|yeah|sure|ok|okay|love to|good idea|let's|deal)\b/.test(q)?'yes':/\b(no|not|can't|cannot|won't|don't|later|sorry)\b/.test(q)?'no':'tell';};
+const KINDS=[ // the first that fits, so the clearest come first
+ ['rude',/\b(hate you|stupid|shut up|idiot|ugly)\b/],
+ ['askme',/\b(want|wanted|like|need) to ask\b[^?]*$|\b(have|got) (a|one|another|some) (quick |little |small )?questions?\b|\b(can|could|may) i ask (you )?(something|a question|one thing)\b|^ just asking\b/],
+ ['nothing',/^ (oh,? |um,? |er,? |no,? |it's )?(nothing( much| really)?|never ?mind|nvm|forget it|no reason|just (checking|wondering|curious|bored|saying))\b/],
+ ['low',/\b(sad|tired|worried|upset|lonely|stressed|sick|hurt|cry|crying|scared|afraid|awful|terrible|miserable|depressed|headache|exhausted|failed|bad day|want to die|kill myself)\b|\b(not|n't) (feel(ing)? )?(very |so |really )?(ok|okay|fine|well|happy|good)\b/],
+ ['thanks',/\b(thank|thanks|cheers)\b/],
+ ['how',/\bhow (are|r) (you|u)\b|\bhow's (it going|life|everything|your day)\b|\bhow (is|was) your day\b|^ (are )?you (ok|okay|all right|alright)\b|\bwhat's up\b/],
+ ['doing',/\bwhat (are|r) (you|u) (doing|up to)\b|^ (what )?(you|u) doing\b|\bare you busy\b/],
+ ['bye',/\b(bye|goodbye|good ?night|see (you|ya)( (later|soon|tomorrow|then))?|talk (to you )?later|gotta go|(have|need) to go( now)?)[ !.]*$/],
+ ['no',/\bsorry\b.*\b(can't|cannot|busy|won't)\b/],['sorry',/\b(sorry|apologi[sz]e|my fault)\b/],
+ ['love',/\b(miss|love) (you|u)\b/],['good',/\b(passed|i won|good news|got the job|happy|excited|i did it|full marks)\b[^?]*$/],
+ ['laugh',/\b(ha(ha)+h?|lol|lmao|hehe|that's (so )?funny)\b/],['unsure',/\b(don't know|not sure|no idea|dunno)\b|^ (maybe|perhaps)\b/],
+ ['ask',/\?\s*$|^ *(what|why|how|when|where|who|do|does|did|are|is|can|could|would|will|have)\b/],
+ ['hi',/^ (hi|hello|hey|hiya|yo|good (morning|afternoon|evening))\b[^?]{0,16}$/],
+ ['ok',/^ (oh )?(ok|okay|yes|yeah|yep|yup|sure|alright|all right|fine|i see|got it|right|cool)( then| thanks)?[ !.,]*$/],
+ ['yes',/^ (oh |ok |okay )?(yes|yeah|yep|sure|ok|okay|deal|of course|sounds (good|great|fun))\b|\b(i'd love to|love to|good idea|let's)\b/],
+ ['no',/^ (no|nope|not)\b|\b(can't|cannot|won't|another time|not today|later)\b/]];
+export const KIND=t=>{const q=' '+t.trim().toLowerCase().replace(/[’‘]/g,"'")+' ';return KINDS.find(([,re])=>re.test(q))?.[0]||'tell';};
 const r=(low,thanks,ask,yes,no,tell,rude)=>({low,thanks,ask,yes,no,tell,rude});
 export const ANSWER={
 Draco:r(['Come here, Lottie. Sit down and tell me properly.','過來，Lottie。坐下，好好告訴我。'],['Don’t mention it. Really. People might hear.','別提了。真的，會被別人聽到。'],['An excellent question. I shall pretend I know.','問得好。我會假裝我知道。'],['Good. I’d already assumed as much.','很好，我早就料到了。'],['As you wish, Windsor. The offer stands.','隨妳，溫莎。隨時有效。'],['Is that so? Go on, I’m listening.','是嗎？繼續說，我在聽。'],['Charming. Try again when you’ve had tea.','真有魅力。喝過茶再說一次吧。']),
@@ -126,3 +144,4 @@ Annabeth:r(['Okay. One step at a time. What’s the first part?','好，一步�
 Eddie:r(['I’m sorry to hear that. Is there anything I can do?','聽到這個我很遺憾。我能幫什麼忙嗎？'],['Not at all. It’s my pleasure.','別客氣，是我的榮幸。'],['Let me check before I answer. I dislike guessing.','我查過再回答，我不喜歡用猜的。'],['Excellent. I’ll put it in the diary.','太好了，我記到行事曆裡。'],['Understood. No pressure at all.','了解，完全沒有壓力。'],['I see. Please, go on.','我明白了，請繼續。'],['I’ll assume it’s been a long day.','我就當妳今天很累了。']),
 Freddy:r(['Oh dear. Shall I do something silly? I’m good at that.','噢天啊。要我做點蠢事嗎？我很擅長。'],['Would you mind saying that again in front of Eddie?','妳可以在 Eddie 面前再說一次嗎？'],['I have an answer. It may even be the right one.','我有答案，說不定還是對的。'],['Marvellous! What could possibly go wrong?','太妙了！能出什麼錯呢？'],['A blow. But I shall recover by teatime.','真是打擊。不過下午茶前我就會好。'],['Good heavens. And then?','我的天，然後呢？'],['I’ve had worse from my own brother.','我親弟弟對我說過更難聽的。']),
 Susie:r(['Right. Phone off, kettle on. Tell me.','好。手機關掉，水燒上。跟我說。'],['You’re welcome. No invoice this time.','不客氣，這次不收費。'],['It depends. It always depends.','看情況。永遠都要看情況。'],['Good. I’ll hold you to that.','很好，我會記得妳答應過。'],['A clear no. I respect that.','拒絕得很清楚，我欣賞。'],['Noted. Go on.','記下了，繼續。'],['Careful. I write everything down.','小心，我什麼都會記下來。'])};
+for(const n in ANSWER){Object.assign(ANSWER[n],REPLIES[n]);if(TELL[n])ANSWER[n].tell=TELL[n];}
