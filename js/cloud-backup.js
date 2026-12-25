@@ -1,4 +1,4 @@
-import {controls} from './live-sync.js';
+import {controls} from './live-sync.js?v=2';
 import {FIREBASE_CONFIG} from './firebase-config.js?v=ecu1';
 import {encodeSnapshot,decodeSnapshot,validateConfig,MAX_CHUNKS,cloudScope,assertCloudScope} from './cloud-codec.js?v=2';
 const KEY='ecu_firebase_web_config_v1';
@@ -48,7 +48,7 @@ export function mountCloudBackup(root,{makeBackup,validateBackup,downloadFile,pr
  const account=c?scope(c):null;if(verifiedScope!==account)resetRemote();
  if(!cfg){const details=el('details'),summary=el('summary','設定自己的 Firebase 專案'),field=el('textarea',null,'field');field.rows=6;field.placeholder='{"apiKey":"…","projectId":"…","appId":"…","authDomain":"…"}';details.append(summary,el('p','使用 Firebase Console 的 Web App 公開設定 JSON，不可貼上管理員私鑰。需先啟用 Google 或 Email/Password、Firestore 及專屬安全規則。'),field,b('儲存專案設定',()=>{localStorage.setItem(KEY,JSON.stringify(validateConfig(field.value)));say('專案設定已保存，本次尚未連線。');render();}));body.append(details);return;}
  body.append(el('p','專案：'+cfg.projectId));
- if(!c){body.append(b('連接 Firebase',async()=>{await connect();say('已連接 Firebase；尚未上傳學習資料。');render();},true),b('清除本機專案設定',()=>{localStorage.removeItem(KEY);render();}));return;}
+ if(!c){body.append(b('連接 Firebase',async()=>{await connect();say('已連接 Firebase；尚未上傳學習資料。');render();},true),...(localStorage.getItem(KEY)?[b('清除本機專案設定',()=>{localStorage.removeItem(KEY);render();})]:[]));return;}
  if(!user){
  const email=el('input',null,'field'),password=el('input',null,'field');email.type='email';email.placeholder='Email';email.autocomplete='username';email.setAttribute('aria-label','電子郵件');password.type='password';password.placeholder='密碼';password.autocomplete='current-password';password.setAttribute('aria-label','密碼');
  const run=async create=>{if(!email.value.trim()||!password.value)throw Error('請輸入電子郵件及密碼。');await (create?c.auth.createUserWithEmailAndPassword:c.auth.signInWithEmailAndPassword)(c.a,email.value.trim(),password.value);password.value='';say('已登入；請先核對雲端與本機版本。');render();};
@@ -66,4 +66,7 @@ export function mountCloudBackup(root,{makeBackup,validateBackup,downloadFile,pr
  },true),b('下載雲端 JSON 備份',async()=>{const d=await download(c,account);guard(c,account);downloadFile(validateBackup(d.snapshot),'ecu-cloud-backup-v'+d.revision+'.json');downloaded=d.revision;say('已發起下載。請確認檔案已保存；下載不修改本機資料。');}),b('預覽合併到此裝置',async()=>{const d=await download(c,account);guard(c,account);await previewMerge(validateBackup(d.snapshot),()=>guard(c,account));}));
  }
  render();
+ if(!connection&&loadConfig()&&localStorage.getItem('ecu-auto-v1')){
+  connect().then(()=>{if(root.isConnected&&body.isConnected&&!busy)render()}).catch(()=>say('目前無法連線，請稍後再試。'))
+ }
 }

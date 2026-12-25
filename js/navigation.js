@@ -53,6 +53,7 @@ export function groupedNav(view,due=0){
  const main=PRIMARY.map(([id,icon,label,desc])=>'<button type="button" class="nav-btn nav-primary '+(id===current?'active':'')+'" data-entry="'+id+'" '+(id===current?'aria-current="page"':'')+'><span class="nav-primary-icon" aria-hidden="true">'+e(icon)+'</span><span class="nav-primary-text"><strong>'+e(label)+'</strong><small>'+e(desc)+'</small></span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('');
  const play='<div class="ecu-shortcuts nav-play" role="group" aria-label="推理與打怪">'+[['mystery','🔍','偵探事務所'],['game','⚔','冒險者公會']].map(([id,icon,label])=>'<button class="nav-btn '+(id===view?'active':'')+'" type="button" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span aria-hidden="true">'+icon+'</span><span>'+label+'</span></button>').join('')+'</div>';
  const quick='<p class="nav-quick-title">常用功能</p><div class="ecu-shortcuts" role="group" aria-label="常用功能">'+
+   '<button class="nav-btn" type="button" data-continue-shelf>繼續讀書</button><button class="nav-btn" type="button" data-entry="data">同步與備份</button>'+
    '<button class="nav-btn" type="button" data-entry="ereader">電子閱讀器</button>'+
    '<a class="nav-btn" href="./open-knowledge.html#daily-news">島嶼日報</a>'+
    '<button class="nav-btn" type="button" data-entry="toeic">TOEIC</button>'+
