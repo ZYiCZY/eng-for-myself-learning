@@ -1,4 +1,4 @@
-import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261223-mystery1';
+import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261225-desk1';
 import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261217-voice14';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
@@ -55,7 +55,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261224-zip4';
+} from './renderers.js?v=20261225-desk1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -383,8 +383,9 @@ const deferredFiles={
  mysteryShelf:'./mystery-shelf.js?v=20261224-read2',
  libraryFloors:'./library-floors.js?v=20261224-dict1',
  art:'./astral-art.js?v=20261217-astral5',
+ desk:'./detective-play.js?v=20261225-desk1',
  mystery:'./mystery-hub.js?v=20261217-mystery1',
- cases:'./original-cases.js?v=20261218-rc5.5c',
+ cases:'./original-cases.js?v=20261225-desk1',
  cloud:'./cloud-backup.js?v=20261217-safe2',
  vault:'./astral-vault.js?v=20261224-zip4',
  listeningPack:'./listening-pack.js?v=20261217-rc5.4b'
@@ -398,6 +399,7 @@ function deferredModule(key){
  }
  return deferredModules.get(key);
 }
+const detectiveTools=()=>({addWord:w=>store.addNovelWord(w),notify:showToast,speak:speakText,stop:stopSpeaking});
 function deferredMount(root,key,load,mount){
  if(!root||root.dataset['ecuDeferred'+key])return;
  const flag='ecuDeferred'+key;root.dataset[flag]='loading';
@@ -459,7 +461,8 @@ function mountDeferredFeatures(){
  for(const id of ['mysteryNovels','mysteryNovels2F','mysteryNovelsBureau'])deferredMount($(id),'MysteryShelf',()=>deferredModule('mysteryShelf'),(mod,root)=>mod.mountMysteryShelf(root));
  deferredMount($('universityRoot'),'University',()=>deferredModule('university'),(mod,root)=>mod.mountUniversity(root,{log:()=>studioLog(),save:saveStudio,addWord:w=>store.addNovelWord(w),notify:showToast,stopAudio:stopSpeaking}));
  deferredMount($('mysteryRegions'),'Mystery',()=>deferredModule('mystery'),mod=>mod.mountMysteryHub());
- for(const region of ['uk','us'])deferredMount($('originalCases-'+region),'Cases',()=>deferredModule('cases'),(mod,root)=>mod.mountOriginalCases(root,region));
+ for(const region of ['uk','us'])deferredMount($('originalCases-'+region),'Cases',()=>deferredModule('cases'),(mod,root)=>mod.mountOriginalCases(root,region,detectiveTools()));
+ deferredMount($('detectiveDesk'),'Desk',()=>deferredModule('desk'),(mod,root)=>mod.mountDetectiveDesk(root,detectiveTools()));
  deferredMount($('astralSeats'),'Seats',()=>Promise.all([deferredModule('knowledge'),deferredModule('floors')]),([mod,floors],root)=>mod.mountAstralSeats(root,{getClock:()=>islandState(),mountArt:floors.mountFloorArtwork}));
  deferredMount($('universeRoot'),'Universe',()=>deferredModule('knowledge'),(mod,root)=>mod.mountUniverse(root));
  const memory=view==='home'&&document.querySelector('[data-npc-memory-person]');
