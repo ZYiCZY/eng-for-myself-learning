@@ -113,7 +113,7 @@ export function mountGuidedCase(root,c,{key,exit,next,addWord,notify=()=>{},spea
   },
   listen(st,l){
    const p=c.people[st.who],q=st.qs[l.q];
-   return '<div class="dt-who">'+face(p[2])+'<div><strong lang="en">'+esc(p[0])+'</strong><small>'+esc(p[1])+'的留言（電腦語音）</small></div></div><div class="dt-play">'+act('play','▶ 播放','btn primary')+act('slow','🐢 慢一點')+act('text',l.text||l.done?'收起文字':'聽不到？看文字','btn','aria-pressed="'+!!(l.text||l.done)+'"')+'</div>'+
+   return '<div class="dt-who">'+face(p[2])+'<div><strong lang="en">'+esc(p[0])+'</strong><small>'+esc(p[1])+'的留言（AI 語音）</small></div></div><div class="dt-play">'+act('play','▶ 播放','btn primary')+act('slow','🐢 慢一點')+act('text',l.text||l.done?'收起文字':'聽不到？看文字','btn','aria-pressed="'+!!(l.text||l.done)+'"')+'</div>'+
     (l.text||l.done?'<article class="dt-card">'+t([st.text,st.zh])+'</article>':'')+'<div class="dt-ask"><p class="small muted">第 '+(l.q+1)+' 題，共 '+st.qs.length+' 題</p>'+t(q.q,'p','dt-q')+option(q.options,q.answer,l,'heard')+'</div>';
   },
   match(st,l){
