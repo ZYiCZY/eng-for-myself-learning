@@ -10,7 +10,7 @@ const island=name=>{try{document.querySelector('#townHost iframe')?.contentWindo
 const page=()=>{try{return frame?.contentDocument||null;}catch{return null;}};
 function show(tab){
  if(!layer){layer=document.createElement('div');layer.id='paperLayer';layer.hidden=true;frame=document.createElement('iframe');frame.title='The Island Courier 島嶼日報';frame.allow='autoplay; web-share; clipboard-write';frame.src='./'+PAGE+(tab===FIRST?'':tab);layer.append(frame);document.body.append(layer);}
- else{try{const at=frame.contentWindow.location;if((at.hash||FIRST)!==tab)at.replace(at.pathname+tab);page().documentElement.dataset.theme=localStorage.getItem('ecu_theme_hint')||'light';}catch{/* still loading */}}
+ else{try{const at=frame.contentWindow.location;if(at.pathname.endsWith('/'+PAGE)&&(at.hash||FIRST)!==tab)at.replace(at.pathname+tab);page().documentElement.dataset.theme=localStorage.getItem('ecu_theme_hint')||'light';}catch{/* still loading */}}
  if(shown())return;
  window.dispatchEvent(new Event('ecu:paper-open'));document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  opener=document.activeElement;title=document.title;document.title='The Island Courier · ECU 島嶼日報';
