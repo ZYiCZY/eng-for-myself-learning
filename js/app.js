@@ -1,5 +1,5 @@
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261225-desk1';
-import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261217-voice14';
+import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261225-voice15';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
@@ -11,7 +11,7 @@ import './paper-layer.js'; // before this file's own router
 import './mini-player.js?v=20261225-own1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261225-shelf1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261225-voice15';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
 import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261225-shelf1';
 import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261225-shelf1';
@@ -26,7 +26,7 @@ import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, 
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261215-audio1';
 import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advanceFocus} from './focus-lab.js?v=20261218-rc5.5a';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
-import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261218-speaking2';
+import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261225-voice1';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261224-toeic1';
 import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261224-hub3';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
@@ -41,7 +41,7 @@ import {
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
 } from './schema.js?v=20261215-audio1';
-import { speakText, stopSpeaking } from './speech.js?v=20261217-voice14';
+import { speakText, stopSpeaking } from './speech.js?v=20261225-voice15';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -55,7 +55,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261225-desk1';
+} from './renderers.js?v=20261225-voice1';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -399,9 +399,9 @@ const deferredFiles={
  mysteryShelf:'./mystery-shelf.js?v=20261224-read2',
  libraryFloors:'./library-floors.js?v=20261224-dict1',
  art:'./astral-art.js?v=20261217-astral5',
- desk:'./detective-play.js?v=20261225-desk1',
+ desk:'./detective-play.js?v=20261225-voice1',
  mystery:'./mystery-hub.js?v=20261217-mystery1',
- cases:'./original-cases.js?v=20261225-desk1',
+ cases:'./original-cases.js?v=20261225-voice1',
  cloud:'./cloud-backup.js?v=20261217-safe2',
  vault:'./astral-vault.js?v=20261224-zip4',
  listeningPack:'./listening-pack.js?v=20261217-rc5.4b'
