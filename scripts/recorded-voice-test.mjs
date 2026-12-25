@@ -27,7 +27,7 @@ cases.forEach((row,i)=>{const c=fromOriginal(row,ORIGINAL_EXTRA[i],i,caseMeta[i]
 line(IELTS_LISTEN.find(q=>q.id==='il-05').transcript,'en-GB','IELTS listening');
 const speaking=OUTPUTS.filter(p=>p.view==='ielts'&&p.kind==='speaking'&&matchRecordedAudio(p.prompt).items.length);
 assert.equal(speaking.length,6);speaking.forEach(p=>line(p.prompt,'en-GB',p.title));
-const files=(await readdir(new URL('../'+RECORDED_LINE_BASE+'/',import.meta.url))).filter(f=>f!=='characters').map(f=>f.replace('.mp3','')).sort();
+const files=(await readdir(new URL('../'+RECORDED_LINE_BASE+'/',import.meta.url))).filter(f=>f.endsWith('.mp3')).map(f=>f.replace('.mp3','')).sort();
 assert.deepEqual(files,Object.keys(RECORDED_LINES).sort(),'Files and catalogue match');
 assert.deepEqual([...used].sort(),files,'Nothing is left unused');
 for(const f of files)assert((await stat(new URL('../'+RECORDED_LINE_BASE+'/'+f+'.mp3',import.meta.url))).size>4000,f);
