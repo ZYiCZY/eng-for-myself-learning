@@ -14,7 +14,8 @@ try{for(const [name,options] of [['phone',phone],['desktop',{viewport:{width:128
  const talk=n=>p.evaluate(n=>{const T=__town,o=T.folk.find(x=>x.name===n);o.rest=99;T.me.path=[];T.me.x=o.x+34;T.me.y=o.y;void T.talk(o);},n),choose=t=>p.locator('#talk .choices button',{hasText:t}).first().click();
  await step('a friend speaks when she talks to them',async()=>{await talk('Harry');await p.locator('#talk .hear').waitFor();assert.match(await last(),/town\/harry\/\w+\.mp3/);await shot('talk');
   await p.waitForFunction(()=>true);if(engine==='chromium')await p.waitForFunction(()=>document.querySelector('#talk .hear.live'));});
- await step('🔊 stops it and says it again',async()=>{const b=p.locator('#talk .hear');if(await b.evaluate(e=>e.classList.contains('live')))await b.click();const n=await said();await b.click();assert.equal(await said(),n+1);});
+ await step('🔊 stops it and says it again',async()=>{const b=p.locator('#talk .hear');await b.evaluate(e=>{if(e.classList.contains('live'))e.click();}); // in one go: the line may end, or Safari may refuse it, between a look and a tap
+  assert.equal(await p.locator('#talk .hear.live').count(),0);const n=await said();await b.click();assert.equal(await said(),n+1);});
  await step('the next line has its own voice',async()=>{const was=await last();await choose('What’s new?');await p.waitForFunction(w=>window.__said.at(-1)!==w,was);assert.match(await last(),/harry/);
   for(let i=0;i<4&&await p.locator('#talk').isVisible();i++)await p.locator('#talk .choices button').first().click();assert(await p.locator('#talk').isHidden());});
  await step('an answer in her own words fits what she wrote',async()=>{await p.evaluate(()=>{const S=__town.S();S.inbox={Harry:[{en:'By the fountain. Why, what’s happened?',zh:'我在噴水池邊。怎麼了，出什麼事？',at:'Mon 2 Nov 08:10',read:true}]};S.queue=[];});await p.click('#phone');await p.locator('.app[data-k=messages]').click();await p.locator('.contact',{hasText:'Harry'}).click();
