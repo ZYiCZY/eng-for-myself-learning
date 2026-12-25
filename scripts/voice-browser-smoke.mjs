@@ -1,4 +1,5 @@
 import {chromium,webkit,devices} from 'playwright';
+import {asRecorded} from '../js/human-audio.js';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
@@ -48,7 +49,7 @@ try{
  const audio=page.locator('#humanAudioElement');
  await page.locator('#humanAudioDialog[open]').waitFor();
  await page.waitForFunction(()=>{const a=document.querySelector('#humanAudioElement');return a&&!a.paused&&a.currentTime>0&&a.readyState>=2;},{},{timeout:30000});
- assert((await audio.evaluate(a=>a.currentSrc)).endsWith(catalog.find(x=>x.id===id).url.slice(1)),'wrong MP3 source');
+ assert((await audio.evaluate(a=>a.currentSrc)).endsWith(asRecorded(catalog.find(x=>x.id===id)).url.slice(1)),'wrong MP3 source');
  assert.equal(await audio.evaluate(a=>a.playbackRate),1);
  await page.locator('[data-human-close]').click();
  await page.locator('#humanAudioDialog[open]').waitFor({state:'hidden'});
@@ -59,7 +60,7 @@ try{
  await page.locator('#pronModelBtn').click();
  await page.locator('#humanAudioDialog[open]').waitFor();
  await page.waitForFunction(()=>{const a=document.querySelector('#humanAudioElement');return a&&!a.paused&&a.currentTime>0;},{},{timeout:30000});
- assert((await audio.evaluate(a=>a.currentSrc)).endsWith(catalog.find(x=>x.id===id).url.slice(1)),'shadowing did not preserve exact clip');
+ assert((await audio.evaluate(a=>a.currentSrc)).endsWith(asRecorded(catalog.find(x=>x.id===id)).url.slice(1)),'shadowing did not preserve exact clip');
  await page.locator('[data-human-close]').click();
  await page.locator('[data-act="pronClose"]').click();
  await page.locator('[data-human-library-reset]').click();
