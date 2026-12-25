@@ -1,5 +1,5 @@
 // The page for ECU's own stations and television, used by the island's Radio & TV and by the small player on every page.
-import {PROGRAMMES,SHOWS,VIEWS,PARTS,runOf,onNow,lineAt,levelOf,artOf,videoOf,programme} from './ecu-radio.js';
+import {PROGRAMMES,SHOWS,VIEWS,PARTS,runOf,onNow,lineAt,levelOf,minutesOf,artOf,videoOf,programme} from './ecu-radio.js?v=20261225-own1';
 import {keepMediaWord,hasMediaWord} from './media-words.js';
 const make=doc=>(tag,cls='',text='')=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const write=(n,t)=>{if(n.textContent!==t)n.textContent=t;};
@@ -23,22 +23,24 @@ const tag=(el,p)=>p.date?el('i','er-tag',p.date.replaceAll('-','/')+' 的節目'
 /* player: the shared one from air-player.js. hour: the time of day she is in. before: called when something is about to play. */
 export function mountStations(root,{player,hour=new Date().getHours(),before=()=>{}}){
  const el=make(root.ownerDocument);let level='',open=null,shown='',update=()=>{};
+ const heard=p=>{const n=player.heard?.(p.id)||0;return n<runOf(p).length?n:0;}; // where she got to last time
  const start=(p,at=0,from)=>{before();player.playRun(p.id,runOf(p),at,from);};
  function list(){open=null;shown='';const grid=el('div','er-grid'),best=onNow(hour);
-  for(const p of [best,...PROGRAMMES.filter(x=>x!==best)]){const text=el('span','er-name');text.append(el('b','',p.station),el('span','',p.title),el('small','',p.zh),el('i','er-tag',levelOf(p).join('、')));if(p===best)text.append(el('i','er-tag','這個時段推薦'));else if(p.date)text.append(tag(el,p));
-   const img=el('img');img.src=artOf(p);img.alt='';img.loading='lazy';const c=press(el,'er-card',()=>{const r=player.state().run;if(r?.programme!==p.id)start(p);page(p);},img,text);c.dataset.programme=p.id;c.dataset.level=levelOf(p).join(' ');grid.append(c);}
+  for(const p of [best,...PROGRAMMES.filter(x=>x!==best)]){const text=el('span','er-name');text.append(el('b','',p.station),el('span','',p.title),el('small','',p.zh),el('i','er-tag',(p.episodes.length>1?p.episodes.length+' 集．':'')+'約 '+minutesOf(p)+' 分鐘．'+levelOf(p).join('、')));if(heard(p))text.append(el('i','er-tag','接著上次聽'));if(p===best)text.append(el('i','er-tag','這個時段推薦'));
+   const img=el('img');img.src=artOf(p);img.alt='';img.loading='lazy';const c=press(el,'er-card',()=>{const r=player.state().run;if(r?.programme!==p.id)start(p,heard(p));page(p);},img,text);c.dataset.programme=p.id;c.dataset.level=levelOf(p).join(' ');grid.append(c);}
   const pick=el('div','er-levels');pick.setAttribute('role','group');pick.setAttribute('aria-label','依難度篩選');
   for(const l of ['',...new Set(PROGRAMMES.flatMap(levelOf))].sort()){const b=press(el,'er-small',()=>{level=l;sift();},l||'全部難度');b.dataset.level=l;pick.append(b);}
   const sift=()=>{for(const b of pick.children)b.setAttribute('aria-pressed',b.dataset.level===level);for(const c of grid.children)c.hidden=!!level&&!c.dataset.level.split(' ').includes(level);};sift();
-  root.replaceChildren(pick,grid,el('p','er-from','ECU 自己的電臺，主持人是 AI 聲音，電臺和人物都是虛構的。隨時從頭播，不會錯過。歌和唱片行是同一份。'));
+  root.replaceChildren(pick,grid,el('p','er-from','ECU 自己的電臺，主持人是 AI 聲音，電臺和人物都是虛構的。每臺的節目和歌都不一樣，播完最後一集就停；下次打開會接著上次聽。「從頭聽到尾」是把各臺的錄音接成一整段。歌和唱片行是同一份。'));
   update=()=>{const r=player.state().run;grid.querySelectorAll('.er-card').forEach(c=>{const on=c.dataset.programme===r?.programme;c.classList.toggle('on',on);c.setAttribute('aria-current',on);});};update();}
- function page(p){open=p;shown='';const run=runOf(p),head=el('div','er-head'),img=el('img'),name=el('div','er-name'),steps=el('ol','er-steps'),talk=el('div','er-talk');
-  img.src=artOf(p);img.alt='';name.append(el('b','',p.station),el('span','',p.title),el('small','',p.zh));if(p.date)name.append(tag(el,p));head.append(img,name);
-  run.forEach((x,i)=>{const b=press(el,'er-step',()=>{const s=player.state();if(s.run?.programme===p.id&&s.run.step===i)player.toggle();else start(p,i);},el('b','',(x.part?'🎙 ':'♫ ')+x.title),el('small','',x.part?(x.part.fiction?'虛構的小島新聞':x.sub):x.sub));const li=el('li');li.append(b);steps.append(li);});
-  root.replaceChildren(press(el,'er-small er-back',list,'← 所有電臺'),head,steps,talk);
+ function page(p){open=p;shown='';const run=runOf(p),head=el('div','er-head'),img=el('img'),name=el('div','er-name'),steps=el('div','er-eps'),keys=[],talk=el('div','er-talk');
+  img.src=artOf(p);img.alt='';name.append(el('b','',p.station),el('span','',p.title),el('small','',p.zh));head.append(img,name);
+  const lists=p.episodes.map((e,i)=>{const box=el('section','er-ep'),ol=el('ol','er-steps'),h=el('div','er-name');h.append(el('b','',(p.episodes.length>1?(i+1)+'. ':'')+e.title),el('small','',e.zh));if(e.date)h.append(tag(el,e));box.append(h,ol);steps.append(box);return ol;});
+  run.forEach((x,i)=>{const b=press(el,'er-step',()=>{const s=player.state();if(s.run?.programme===p.id&&s.run.step===i)player.toggle();else start(p,i);},el('b','',(x.part?'🎙 ':'♫ ')+x.title),el('small','',x.part?(x.part.fiction?'虛構的小島新聞':x.sub):x.sub));const li=el('li');li.append(b);keys.push(b);lists[x.ep].append(li);});
+  root.replaceChildren(press(el,'er-small er-back',list,'← 所有電臺'),head,steps);
   update=()=>{const s=player.state(),mine=s.run?.programme===p.id,at=mine?s.run.step:-1,x=run[at];
-   [...steps.children].forEach((li,i)=>{const b=li.firstChild,on=i===at;b.classList.toggle('on',on);b.classList.toggle('playing',on&&s.playing);b.setAttribute('aria-current',on);});
-   const key=x?.part?x.id:'';if(key!==shown){shown=key;talk.replaceChildren();if(key){const lines=el('div','er-lines');x.part.lines.forEach(([a,t])=>{const b=press(el,'er-line',()=>start(p,at,a),t);b.setAttribute('aria-label','從這句開始聽：'+t);lines.append(b);});talk.append(lines,words(el,key,p.station));}}
+   keys.forEach((b,i)=>{const on=i===at;b.classList.toggle('on',on);b.classList.toggle('playing',on&&s.playing);b.setAttribute('aria-current',on);});
+   const key=x?.part?x.id:'';if(key!==shown){shown=key;talk.replaceChildren();if(key){keys[at].parentElement.append(talk);const lines=el('div','er-lines');x.part.lines.forEach(([a,t])=>{const b=press(el,'er-line',()=>start(p,at,a),t);b.setAttribute('aria-label','從這句開始聽：'+t);lines.append(b);});talk.append(lines,words(el,key,p.station));}}
    if(key){const n=lineAt(x.part,s.at);talk.querySelectorAll('.er-line').forEach((b,i)=>b.classList.toggle('on',i===n));}};update();}
  const unwatch=player.watch(()=>{if(!root.isConnected){stop();return;}update();}),timer=setInterval(()=>{if(!root.isConnected){stop();return;}if(open)update();},300);
  function stop(){unwatch();clearInterval(timer);}

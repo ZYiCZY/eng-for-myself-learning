@@ -3,7 +3,7 @@ import * as player from './music-player.js?v=20261217-voice2';
 import {mountMusicLibrary} from './music-library.js';
 import {mountWorldRadio,showStation} from './world-radio.js';
 import {makeAir} from './air-player.js';
-import {mountStations} from './ecu-radio-view.js';
+import {mountStations} from './ecu-radio-view.js?v=20261225-own1';
 const {musicState,paint}=player;
 export const air=window.ecuAir=makeAir();
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;return n;};

@@ -1,9 +1,13 @@
 // ECU's own radio stations and television. The presenters, stations and island news are made up; the voices, pictures and videos are AI-made material the site's owner supplied.
-// A programme is a list of spoken parts (files in assets/radio/) and songs. Songs are named by their id in music-tracks.js, so there is only ever one copy of each.
+// A station's episodes are lists of spoken parts (files in assets/radio/) and songs. Songs are named by their id in music-tracks.js, so there is only ever one copy of each.
 // `lines` are [second it starts, sentence]; the starts were moved to the nearest pause in the recording. `from` leaves out an opening sentence that announces a piece we do not have.
 // Real news keeps its date and sources, and has its own programme, so it is never heard as today's news later on. scripts/ecu-radio-test.mjs checks all of this.
 import {MUSIC_TRACKS} from './music-tracks.js?v=20261217-voice2';
 export const PARTS={
+ "ecu-real-news-20261225":{"host":"Maya Lin","level":"B1–B2","seconds":48.5,"lines":[[0,"Good morning, and Happy Christmas Day."],[2.85,"This is your verified Real World News summary for Friday, the twenty-fifth of December, twenty twenty-six."],[9.29,"First, from The Guardian: skywatchers across the UK enjoyed a glowing Cold Moon supermoon on Christmas Eve, with the Met Office confirming it was likely the largest supermoon since twenty eighteen."],[22.0,"Second, NASA's Astronomy Picture of the Day for Christmas features Star Forming Region S one zero six, nicknamed the Celestial Snow Angel."],[31.45,"And finally, Space dot com highlights an International Space Station photograph by astronaut Luke Delaney, capturing glowing fishing boats and city lights across Southeast Asia looking just like strings of Christmas lights from orbit."],[46.08,"That concludes our verified Christmas Day brief."]],"zh":"早安，聖誕節快樂！以下為您播報 2026 年 12 月 25 日星期五經查證的真實世界新聞摘要（Real World News）。第一則來自《衛報》：英國各地觀星民眾在平安夜欣賞到明亮的冷月超級月亮，英國氣象局證實它可能是自 2018 年以來最大的一次超級月亮。第二則，NASA 聖誕節當天的「每日一天文圖」精選了恆星形成區 S106，被暱稱為「天體雪天使」。最後，Space.com 介紹了太空人 Luke Delaney 從國際太空站拍攝的照片，捕捉東南亞漁船與城市燈火在軌道上看來宛如串串聖誕燈飾。以上是聖誕節新聞簡報。","words":[["skywatchers","noun","觀星愛好者"],["star forming region","noun phrase","恆星形成區"],["from orbit","phrase","從太空軌道上（俯瞰）"]],"ask":["What nickname is given to Star Forming Region S106 in NASA's Christmas Day APOD?","The Celestial Snow Angel."],"date":"2026-12-25","sources":[["The Guardian — Stunning supermoon lights up Christmas Eve sky","https://www.theguardian.com/science/2026/dec/24/supermoon-cold-moon-christmas-eve-sky-largest-since-2018"],["NASA APOD — Star Forming Region S106: The Celestial Snow Angel","https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/"],["Space.com — Earth glows like Christmas lights","https://www.space.com/astronomy/earth/earth-glows-like-christmas-lights-space-photo-of-the-day-for-dec-24-2026"]]},
+ "midnight-stories-ep1":{"host":"Clara Evans","level":"B1–B2","seconds":40.5,"lines":[[0,"Welcome to Midnight Stories on Midnight Library Radio."],[4.64,"I am Clara Evans."],[9.25,"In the quietest hour after Christmas Day, one amber lamp stayed lit in the corner window of the old bookshop above the harbour."],[20.62,"No footsteps crossed the cobblestones below, only the gentle rustle of pages turning in the back room and the distant bell of a moored boat resting on the winter tide."],[36.16,"Close your eyes for a moment, and let the night stay soft."]],"zh":"歡迎收聽午夜圖書館電台的《午夜故事》，我是 Clara Evans。在聖誕節過後最寧靜的時刻，港灣上方老書店的轉角窗裡依然亮著一盞琥珀色小燈。樓下鵝卵石街道沒有腳步聲，只有後室裡輕柔的翻書聲，以及停泊船隻在冬潮上輕輕晃動的遠方鐘響。閉上眼一會兒，讓夜色保持柔軟。","words":[["cobblestones","noun","鵝卵石鋪面街道"],["rustle of pages","noun phrase","翻動書頁的沙沙聲"],["moored boat","noun phrase","繫泊停靠的船隻"]],"ask":["Where did the amber lamp stay lit in the quietest hour?","In the corner window of the old bookshop above the harbour."]},
+ "harbour-christmas-day":{"host":"Callum Reid","level":"B1","seconds":32.3,"lines":[[0,"Merry Christmas from Harbour FM, the voice of the island!"],[4.75,"This is Callum Reid with your fictional ECU Christmas Day note."],[10.07,"Down along the pier, the volunteer lifeboat crew opened the boathouse kettle for early walkers this morning, serving mugs of hot tea and mince pies before the wind picks up."],[20.97,"Seas across the bay remain gentle, with patchy winter sunshine and a high of nine degrees."],[27.7,"Wishing every household on the island a warm, peaceful Christmas Day."]],"zh":"小島之聲 Harbour FM 祝大家聖誕快樂！我是 Callum Reid，為您帶來虛構 ECU 聖誕日小島訊息（Fictional ECU News）。今天早上在碼頭邊，志工救生艇團隊在船屋燒起熱水，趁著起風前為早起散步的居民奉上熱茶與英式百果餡餅。海灣海象維持平緩，間歇透出冬日陽光，最高氣溫攝氏九度。祝島上每一戶人家都度過溫暖平和的聖誕節。","words":[["mince pies","noun (UK)","英式聖誕百果餡餅"],["patchy winter sunshine","phrase","時晴時陰的冬日陽光"]],"ask":["What did the volunteer lifeboat crew serve to early walkers on Christmas morning?","Mugs of hot tea and mince pies."],"fiction":true},
+ "windsor-christmas-recital":{"host":"Eleanor Hughes","level":"B2","seconds":30.9,"lines":[[0,"This is Windsor Classical on Christmas morning."],[3.83,"I am Eleanor Hughes."],[6.41,"Today we turn toward small, intimate ensembles rather than grand fanfare: an acoustic guitar, a muted cello, and a single felt piano recorded close to the wood."],[21.85,"Music written for quiet rooms suits the stillness of a December morning best."],[28.72,"Do enjoy the peace of the hour."]],"zh":"這裡是聖誕早晨的 Windsor Classical，我是 Eleanor Hughes。今天我們不選氣勢磅礴的號角齊鳴，而是回歸小巧親密的室內樂編制：一把木吉他、一把弱音大提琴，以及一架近距離貼近木質共鳴錄製的毛氈鋼琴。為安靜房間所寫的音樂，最適合十二月早晨的寧靜。祝您享受這段平和時光。","words":[["fanfare","noun","宏亮慶典樂曲 / 號角齊鳴"],["felt piano","noun phrase","毛氈鋼琴（音色柔和溫暖）"]],"ask":["Which three instruments make up the small ensemble featured on Christmas morning?","An acoustic guitar, a muted cello, and a felt piano."]},
  "ecu-nye-2027-special-intro":{"host":"Oliver Bennett","level":"B1","seconds":33.1,"lines":[[0,"Hello everyone, and welcome to the ECU Broadcasting Corporation New Year's Eve twenty twenty-seven special!"],[8.21,"I am Oliver Bennett, joined in spirit tonight by Callum, Eleanor, Sophie, Ethan, Maya, and Clara across all six stations."],[19.1,"Whether you are counting down by the harbour, with friends at home, or with a quiet cup of tea by the window, thank you for sharing this year with us."],[28.3,"Here is to brighter mornings and great stories ahead in twenty twenty-seven."]],"zh":"大家好，歡迎收聽 ECU 廣播電視集團《2027 跨年特別節目》！我是 Oliver Bennett，今晚與六大電台的 Callum、Eleanor、Sophie、Ethan、Maya 和 Clara 在空中與大家相聚。無論您是在港邊倒數、與朋友在家慶祝，還是在窗邊安靜喝杯熱茶，感謝您這一年來的陪伴。敬 2027 年更明亮的早晨與精彩故事！","words":[["joined in spirit","phrase","心靈同在、雖未同處一室卻一同參與"],["here is to...","toast phrase","敬…、為…乾杯祝福"]],"ask":["Which year is being welcomed in this special broadcast?","2027."]},
  "ecu-r1-ep2-morning":{"host":"Oliver Bennett","level":"B1","seconds":26.6,"lines":[[0,"Morning, morning!"],[1.04,"Episode two of the Morning Show on ECU Radio One, Oliver Bennett with you right here."],[7.4,"With the new year just around the corner, everyone is suddenly making giant lists of resolutions."],[13.85,"Honestly, my rule is keep it simple: drink more water, walk outside when the sun appears, and listen to at least one album straight through without checking your phone."],[24.42,"Let us kick things off with a bright tune."]],"zh":"早安、早安！ECU Radio One《早安節目》第二集，我是 Oliver Bennett。新年近在眼前，每個人突然都開始寫超長的新年新希望清單。老實說，我的原則很簡單：多喝水、太陽出來時去外面走走，還有至少完整聽完一張專輯且不滑手機。讓我們用一首明亮的曲子開場吧！","words":[["just around the corner","idiom","近在眼前、即將到來"],["resolution","noun","新年新希望 / 決心"]],"ask":["What phone-free goal does Oliver mention?","Listening to at least one album straight through without checking your phone."]},
  "harbour-ep2-island-news":{"host":"Callum Reid","level":"B1","seconds":28.0,"lines":[[0,"Here is your episode two fictional ECU news update from Harbour FM."],[6.05,"Volunteers down at the old stone pier have finished stringing warm paper lanterns along the railing ahead of the New Year's Eve gathering."],[14.5,"The evening ferry is operating on its full winter timetable with calm seas across the bay, and tonight's forecast calls for clear skies, light winds, and a chilly six degrees."],[25.39,"Wrap up warm if you are strolling down to the water."]],"zh":"以下為您播報 Harbour FM 第二集虛構 ECU 新聞快訊（Fictional ECU News）。舊石頭碼頭的志工已在跨年聚會前，將溫暖的紙燈籠掛滿欄杆。傍晚渡輪維持冬季正常班表、海灣風平浪靜；今晚預報晴朗微風、氣溫偏冷僅攝氏六度。如果您打算散步到水邊，記得穿暖和點。","words":[["stringing paper lanterns","verb phrase","串掛紙燈籠"],["wrap up warm","phrase (UK)","多穿點、穿暖和一點"]],"ask":["What temperature is forecast for tonight by the water?","A chilly six degrees."],"fiction":true},
@@ -33,28 +37,51 @@ export const PARTS={
  "ecu-documentary-lighthouse":{"host":"Callum Reid","level":"B1–B2","seconds":23.5,"lines":[[0,"ECU Documentary presents Voices of the Old Pier."],[5.47,"For more than a century, small coastal lighthouses guided fishing crews through winter fog using nothing more than brass lenses, careful timing, and steady watchkeeping."],[18.4,"Tonight we revisit the stories that shaped island life along the water."]],"zh":"ECU Documentary 呈獻《舊碼頭之聲》。一個多世紀以來，海岸邊的小型燈塔僅憑黃銅透鏡、精準計時與不懈的守望，引導漁民穿過冬日濃霧。今晚，我們將重溫那些塑造水岸島嶼生活的故事。","words":[["watchkeeping","noun","值更、守望（航海／燈塔執勤）"],["brass lenses","noun phrase","黃銅透鏡"]],"ask":["What three things did coastal lighthouses rely on to guide fishing crews?","Brass lenses, careful timing, and steady watchkeeping."],"note":"小提醒：真正的燈塔透鏡是玻璃做的，外框常用黃銅。brass lenses 是節目裡的說法。"}
 };
 const talk=id=>({talk:id}),song=id=>({song:id});
-/* `hours` is when a station is suggested. Every programme can be played from the start at any time. */
-export const PROGRAMMES=[
- {id:'radio-one',station:'ECU Radio One',title:'Morning Show',zh:'英式流行晨間節目',art:'ecu-radio-one-logo',hours:[6,11],parts:[talk('ecu-r1-id-intro'),talk('ecu-r1-listener-mail'),song('ecu-early-train-to-camden'),song('ecu-coffee-before-nine'),talk('ecu-r1-outro')]},
- {id:'harbour-fm',station:'Harbour FM',title:'Local Island News',zh:'小島地方電臺（新聞是虛構的）',art:'harbour-fm-logo',hours:[11,14],parts:[talk('harbour-id-intro'),talk('harbour-local-news'),talk('harbour-ecu-campus-chart'),talk('harbour-song-outro'),song('ecu-sunlight-on-the-hull')]},
- {id:'windsor',station:'Windsor Classical',title:'Afternoon Tea',zh:'古典與室內樂',art:'windsor-classical-logo',hours:[14,18],parts:[talk('windsor-id-intro'),talk('windsor-piece-intro'),song('gymnopedie-1'),song('haydn-1-1-iii'),talk('windsor-outro')]},
- {id:'atlantic',station:'Atlantic Radio',title:'Weekend Travel',zh:'美式公路旅行節目',art:'atlantic-radio-logo',parts:[talk('atlantic-travel-intro'),song('ecu-above-the-clouds'),song('joplin-entertainer')]},
- {id:'global-culture',station:'Global Culture Radio',title:'English Around the World',zh:'世界英語與文化',art:'global-culture-logo',hours:[20,22],parts:[talk('global-culture-english'),talk('global-culture-korea-france'),song('ecu-a-rainy-afternoon-in-london')]},
- {id:'midnight-library',station:'Midnight Library Radio',title:'Midnight Stories',zh:'深夜陪讀，話很少',art:'midnight-library-logo',hours:[22,6],parts:[talk('midnight-library-intro'),song('ecu-december-window'),song('ecu-the-midnight-library'),song('ecu-letters-by-the-fireplace'),song('clair-de-lune')]},
- {id:'harbour-interview',station:'Harbour FM',title:'The Interview Room',zh:'訪問小島烘焙師 Hannah（虛構，兩人對話）',art:'harbour-fm-logo',parts:[talk('harbour-interview-room'),song('ecu-windsor-morning')]},
- {id:'windsor-album',station:'Windsor Classical',title:'Album of the Week',zh:'本週專輯（專輯是虛構的）',art:'windsor-classical-logo',parts:[talk('windsor-album-of-the-week'),song('ecu-december-window')]},
- {id:'atlantic-evening',station:'Atlantic Radio',title:'The Evening Drive',zh:'傍晚下班路上',art:'atlantic-radio-logo',hours:[18,20],parts:[talk('atlantic-evening-drive'),song('joplin-entertainer'),song('ecu-above-the-clouds')]},
- {id:'global-book',station:'Global Culture Radio',title:'Book of the Week',zh:'本週選書（書是虛構的）',art:'global-culture-logo',parts:[talk('gcr-book-of-the-week'),song('ecu-a-rainy-afternoon-in-london')]},
- {id:'radio-one-2',station:'ECU Radio One',title:'Morning Show, episode 2',zh:'晨間節目第二集：新年新希望',art:'ecu-radio-one-logo',parts:[talk('ecu-r1-ep2-morning'),song('ecu-coffee-before-nine'),song('ecu-early-train-to-camden'),talk('ecu-r1-outro')]},
- {id:'harbour-fm-2',station:'Harbour FM',title:'Local Island News, episode 2',zh:'小島新聞第二集：碼頭的紙燈籠（新聞是虛構的）',art:'harbour-fm-logo',parts:[talk('harbour-ep2-island-news'),song('ecu-sunlight-on-the-hull')]},
- {id:'global-phrases',station:'Global Culture Radio',title:'Year-end Phrasebook',zh:'英、法、日、韓的歲末祝福怎麼說',art:'global-culture-logo',parts:[talk('global-culture-year-end-phrases'),song('ecu-a-rainy-afternoon-in-london')]},
- {id:'christmas-2026',station:'ECU Christmas Special',title:'Christmas Eve 2026',zh:'2026 年聖誕特別節目',art:'ecu-christmas-special-cover',date:'2026-12-24',parts:[talk('ecu-christmas-special-intro'),song('ecu-letters-by-the-fireplace'),song('chopin-nocturne'),song('ecu-windsor-morning')]},
- {id:'new-year-2027',station:'ECU New Year Special',title:'New Year’s Eve 2027',zh:'迎接 2027 年的跨年特別節目',art:'ecu-nye-2027-cover',date:'2026-12-31',parts:[talk('ecu-nye-2027-special-intro'),song('ecu-campfire-stories'),song('ecu-december-window'),song('ecu-windsor-morning')]},
- {id:'news-2026-12-24',station:'ECU News',title:'Real news, 24 December 2026',zh:'真實新聞摘要，附來源（這一天的，不是最新消息）',art:'ecu-news-tv-poster',date:'2026-12-24',parts:[talk('ecu-real-news-20261224')]}
+/* One card for each station, and nothing is heard on two of them: every recording and every song belongs to one station only. A station plays its episodes one after another and then stops.
+   `hours` is when a station is suggested. `parts` is all its episodes in a row. */
+const station=(id,name,zh,art,hours,...episodes)=>({id,station:name,title:episodes.map(e=>e.title.replace(/, episode \d+$/,'')).filter((t,i,a)=>a.indexOf(t)===i).join('、'),zh,art,hours,episodes,parts:episodes.flatMap(e=>e.parts)}),
+ episode=(title,zh,parts,date)=>({title,zh,parts,date});
+export const STATIONS=[
+ station('radio-one','ECU Radio One','英式流行晨間節目','ecu-radio-one-logo',[6,11],
+  episode('Morning Show','第一集：聽眾來信',[talk('ecu-r1-id-intro'),talk('ecu-r1-listener-mail'),song('ecu-early-train-to-camden')]),
+  episode('Morning Show, episode 2','第二集：新年新希望',[talk('ecu-r1-ep2-morning'),song('ecu-coffee-before-nine'),talk('ecu-r1-outro')])),
+ station('harbour-fm','Harbour FM','小島地方電臺（新聞是虛構的）','harbour-fm-logo',[11,14],
+  episode('Local Island News','小島新聞第一集',[talk('harbour-id-intro'),talk('harbour-local-news'),talk('harbour-ecu-campus-chart'),talk('harbour-song-outro'),song('ecu-sunlight-on-the-hull')]),
+  episode('Local Island News, episode 2','第二集：碼頭的紙燈籠',[talk('harbour-ep2-island-news'),song('mozart-haffner-andante')]),
+  episode('Christmas Day Note','聖誕節早上的碼頭',[talk('harbour-christmas-day'),song('grieg-morning-mood')],'2026-12-25'),
+  episode('The Interview Room','訪問小島烘焙師 Hannah（虛構，兩人對話）',[talk('harbour-interview-room'),song('debussy-beau-soir')])),
+ station('windsor','Windsor Classical','古典與室內樂','windsor-classical-logo',[14,18],
+  episode('Afternoon Tea','午後茶時光',[talk('windsor-id-intro'),talk('windsor-piece-intro'),song('gymnopedie-1'),song('haydn-1-1-iii'),talk('windsor-outro')]),
+  episode('Christmas Morning Recital','聖誕早晨的小型合奏',[talk('windsor-christmas-recital'),song('ecu-slow-morning-by-the-hearth')],'2026-12-25'),
+  episode('Album of the Week','本週專輯（專輯是虛構的）',[talk('windsor-album-of-the-week'),song('chopin-cello-largo'),song('ecu-windsor-morning')])),
+ station('atlantic','Atlantic Radio','美式公路旅行節目','atlantic-radio-logo',[18,20],
+  episode('Weekend Travel','週末旅行：冬天的海岸公路',[talk('atlantic-travel-intro'),song('ecu-above-the-clouds'),song('joplin-original-rags')]),
+  episode('The Evening Drive','傍晚下班路上',[talk('atlantic-evening-drive'),song('joplin-entertainer'),song('ecu-campfire-stories')])),
+ station('global-culture','Global Culture Radio','世界英語與文化','global-culture-logo',[20,22],
+  episode('English Around the World','世界英語：冬日小習慣',[talk('global-culture-english'),talk('global-culture-korea-france'),song('ecu-a-rainy-afternoon-in-london')]),
+  episode('Year-end Phrasebook','英、法、日、韓的歲末祝福怎麼說',[talk('global-culture-year-end-phrases'),song('chopin-waltz-64-2')]),
+  episode('Book of the Week','本週選書（書是虛構的）',[talk('gcr-book-of-the-week'),song('schubert-lindenbaum')])),
+ station('midnight-library','Midnight Library Radio','深夜陪讀，話很少','midnight-library-logo',[22,6],
+  episode('Night Owls','夜貓子的開場',[talk('midnight-library-intro'),song('ecu-the-midnight-library'),song('ecu-december-window')]),
+  episode('Midnight Stories','午夜故事第一集：書店的燈',[talk('midnight-stories-ep1'),song('clair-de-lune')])),
+ station('specials','ECU Specials','聖誕和跨年特別節目','ecu-christmas-special-cover',null,
+  episode('Christmas Eve 2026','2026 年平安夜',[talk('ecu-christmas-special-intro'),song('ecu-letters-by-the-fireplace'),song('chopin-nocturne')],'2026-12-24'),
+  episode('New Year’s Eve 2027','迎接 2027 年',[talk('ecu-nye-2027-special-intro'),song('joplin-maple-leaf')],'2026-12-31')),
+ station('news','ECU News','真實新聞摘要，附來源（當天的，不是最新消息）','ecu-news-tv-poster',null,
+  episode('Real news, 25 December 2026','聖誕節：超級月亮、雪天使星雲、太空看地球',[talk('ecu-real-news-20261225')],'2026-12-25'),
+  episode('Real news, 24 December 2026','平安夜：冷月、太空漫步',[talk('ecu-real-news-20261224')],'2026-12-24'))
 ];
+/* The makers' long mix from start to end, played from the same recordings. It is made of pieces of the stations, so it stands apart from them. Left out: announcements of songs we do not have, and a silence. */
+export const FULL_MIX={...station('full-mix','從頭聽到尾','各臺精選連播，一次聽完','ecu-music-tv-poster',null,
+ episode('ECU Continuous Mix','每一段在各電臺也聽得到，想分開聽就選電臺',[...['ecu-r1-id-intro','ecu-r1-ep2-morning','ecu-r1-listener-mail'].map(talk),song('ecu-early-train-to-camden'),
+  ...['ecu-real-news-20261224','harbour-id-intro','harbour-local-news','harbour-ep2-island-news','harbour-interview-room'].map(talk),song('ecu-sunlight-on-the-hull'),
+  ...['global-culture-english','global-culture-korea-france','global-culture-year-end-phrases','gcr-book-of-the-week','atlantic-travel-intro','atlantic-evening-drive','windsor-id-intro','windsor-piece-intro'].map(talk),song('ecu-december-window'),
+  ...['windsor-album-of-the-week','midnight-library-intro','ecu-nye-2027-special-intro','ecu-r1-outro'].map(talk)])),mix:true};
+export const PROGRAMMES=[...STATIONS,FULL_MIX];
 /* Television: a still picture that moves slowly, with the same voices. `part` gives the words on the screen. */
 export const SHOWS=[
  {id:'tv-christmas',channel:'ECU Lifestyle',seconds:26,title:'Christmas Special 2026',zh:'聖誕特別節目開場',file:'ecu-christmas-special-2026',art:'ecu-christmas-special-cover',part:'ecu-christmas-special-intro',date:'2026-12-24'},
+ {id:'tv-christmas-day',channel:'ECU Lifestyle',seconds:32,title:'Harbour Christmas Morning',zh:'聖誕節早上的港口（水彩）',file:'ecu-christmas-day-2026-harbour',art:'ecu-christmas-day-harbour',part:'harbour-christmas-day',date:'2026-12-25'},
  {id:'tv-new-year',channel:'ECU Lifestyle',seconds:33,title:'New Year’s Eve Special 2027',zh:'跨年特別節目開場：港邊的煙火',file:'ecu-nye-2027-special',art:'ecu-nye-2027-cover',part:'ecu-nye-2027-special-intro',date:'2026-12-31'},
  {id:'tv-learning',channel:'ECU English Learning',seconds:36,title:'Cozy Winter Rituals',zh:'世界英語：冬日小習慣',file:'ecu-english-learning-winter-rituals',art:'ecu-english-learning-poster',part:'global-culture-english'},
  {id:'tv-travel',channel:'ECU Travel',seconds:24,title:'Misty Winter Shorelines',zh:'週末旅行：冬天的海岸',file:'ecu-travel-weekend-coastal-drive',art:'ecu-travel-tv-poster',part:'atlantic-travel-intro'},
@@ -81,14 +108,16 @@ export const VIEWS=[
 ].map(v=>({...v,file:v.id,art:v.id,loop:true}));
 const HERE=new URL('../assets/radio/',import.meta.url).href,SITE=new URL('../',import.meta.url).href;
 export const artOf=x=>HERE+x.art+'.webp',videoOf=s=>HERE+s.file+'.mp4';
-/* What the player plays, in order. A song that has left the library is passed over. */
+/* What the player plays, in order; `ep` is which episode it belongs to. A song that has left the library is passed over. */
 export function runOf(p){
- return p.parts.flatMap(x=>{
-  if(x.talk){const t=PARTS[x.talk];return [{id:x.talk,url:HERE+x.talk+'.mp3',from:t.from||0,title:t.host,sub:p.title,part:t}];}
+ return p.episodes.flatMap((e,ep)=>e.parts.flatMap(x=>{
+  if(x.talk){const t=PARTS[x.talk];return [{id:x.talk,url:HERE+x.talk+'.mp3',from:t.from||0,title:t.host,sub:e.title,part:t,ep}];}
   // On its own page the island has already made the library's addresses relative to itself, so only the end of each is used.
-  const t=MUSIC_TRACKS.find(y=>y.id===x.song);return t?[{id:t.id,url:SITE+t.src.replace(/^[./]+/,''),from:0,title:t.title,sub:t.composer}]:[];
- });
+  const t=MUSIC_TRACKS.find(y=>y.id===x.song);return t?[{id:t.id,url:SITE+t.src.replace(/^[./]+/,''),from:0,title:t.title,sub:t.composer,ep}]:[];
+ }));
 }
+/* About how long it takes to hear it all, in minutes. */
+export const minutesOf=p=>Math.round(p.parts.reduce((n,x)=>{if(x.talk)return n+PARTS[x.talk].seconds-(PARTS[x.talk].from||0);const [m,s]=(MUSIC_TRACKS.find(y=>y.id===x.song)?.duration||'0:00').split(':');return n+m*60+ +s;},0)/60);
 /* How hard the talking is, as the makers marked it: a guide, never a score for the listener. */
 export const levelOf=p=>[...new Set(p.parts.flatMap(x=>x.talk?[PARTS[x.talk].level]:[]))].sort();
 export const programme=id=>PROGRAMMES.find(p=>p.id===id)||null;
