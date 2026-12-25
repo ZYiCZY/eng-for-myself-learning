@@ -53,3 +53,4 @@
 .up-topic{margin:26px 0 0;font-family:var(--font-serif);font-size:1.3rem}.up-topic+.up-shelf{margin-top:10px}
 .up-zh{font-family:var(--font-sans)}.up-contents span i.up-zh{display:block;color:var(--muted);font-size:.9rem;font-style:normal}.up-chapter h1 .up-zh{display:block;margin-top:4px;color:var(--muted);font-size:1.05rem;font-weight:400}.up-chapter :is(li,legend) .up-zh{display:block;color:var(--muted);font-size:.95rem;font-weight:400}.up-chapter h2 small{color:var(--muted);font:400 .95rem var(--font-sans)}
 .up-chapter.is-easy>p:not(.up-zh){margin:22px 0 2px;font-size:1.32rem;line-height:1.6}.up-chapter p.up-zh{margin:0 0 .6em;color:var(--muted);font-family:var(--font-sans);font-size:1.02rem;line-height:1.7}.up-chapter.no-zh .up-zh{display:none}.up-zh-toggle{margin:0 0 16px}
+.up-onshelf{display:contents}.up-onshelf b{align-self:center;color:var(--ok);font-weight:600}

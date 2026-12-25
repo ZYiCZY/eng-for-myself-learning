@@ -71,9 +71,21 @@ try{
  for(let i=0;i<2;i++){
   await page.goto(base+'#/university/designing-research',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
   assert((await page.locator('.up-title .btn.primary').textContent()).includes('繼續第 8 章'));
-  await page.locator('[data-open-press]:enabled').click();await page.locator('#novelReaderText').waitFor();
+  // Adding a book stays on this page and says so; opening it is a separate step, and 上一頁 leads back here.
+  if(!i){await page.locator('[data-open-press]:enabled').click();}
+  const kept=page.locator('[data-press-onshelf]');await kept.getByText('已加入書架').waitFor();assert.equal(await page.evaluate(()=>location.hash),'#/university/designing-research');assert.equal(await page.locator('[data-open-press]').count(),0);
+  const down=await page.evaluate(()=>{window.scrollTo(0,120);return scrollY;});
+  await kept.locator('[data-open-book]').click();await page.locator('#novelReaderText').waitFor();
+  await page.setViewportSize({width:320,height:640});await fits('reader with 上一頁');await page.setViewportSize(device.viewport);
+  assert.equal(await page.locator('.reader-top [data-act="closeBook"]').count(),1);
   assert((await page.locator('.reader-book-name').textContent()).includes('Designing Research'));
+  await page.locator('[data-act="readerBack"]').click();await kept.getByText('已加入書架').waitFor();assert.equal(await page.evaluate(()=>location.hash),'#/university/designing-research');
+  await page.waitForFunction(y=>Math.abs(scrollY-y)<3,down);
+  // 書庫 is the other way out: the shelf itself, where there is no 上一頁.
+  await kept.locator('[data-open-book]').click();await page.locator('.reader-top [data-act="closeBook"]').click();await page.locator('.book-shelf-card').first().waitFor();
+  await page.locator('.book-shelf-card [data-open-book]').first().click();await page.locator('#novelReaderText').waitFor();assert.equal(await page.locator('[data-act="readerBack"]').count(),0);
  }
+ await page.goto(base+'#/university',{waitUntil:'domcontentloaded'});await page.locator('[data-press-volume="designing-research"]').getByText('已在書架').waitFor();
  await page.goto(base+'#/novels');await page.locator('[data-act="closeBook"]').click().catch(()=>{});
  assert.equal(await page.locator('.book-shelf-card').filter({hasText:'Designing Research'}).count(),1);
  // Exam line: notes, a round with a miss, and the date it comes back.

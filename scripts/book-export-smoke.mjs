@@ -58,7 +58,7 @@ try{
  story.chapters.forEach((c,i)=>assert(squash(novel.plain[i]).endsWith(squash(c.text))||squash(novel.plain[i])===squash(c.text),'Chapter '+(i+1)+' keeps every word'));
  assert.equal(novel.printed.pictures,1);
  // A textbook brings its figures and tables.
- await page.goto(base+'#/university/how-memory-works');await page.locator('[data-open-press]').click();await page.locator('#novelReaderText').waitFor();await shelf();
+ await page.goto(base+'#/university/how-memory-works');await page.locator('[data-open-press]').click();await page.locator('[data-press-onshelf] [data-open-book]').click();await page.locator('#novelReaderText').waitFor();await shelf();
  const source=await readFile(new URL('books/press/how-memory-works.txt',root),'utf8'),drawn=source.match(/^@fig /gm).length,volume=await epub('How Memory Works');
  const all=[...volume.files.keys()].filter(n=>/^chapter-/.test(n)).map(volume.text).join('');
  assert.equal(all.split('<svg ').length-1,drawn);assert.equal(volume.printed.figures,drawn);assert.equal(all.split('<table>').length-1,source.match(/^@table /gm).length);

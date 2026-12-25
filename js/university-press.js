@@ -2,7 +2,7 @@
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages,volumeWords} from './press-format.js?v=20261225-press10';
 import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-safe1';
-import {figureSvg} from './press-figures.js?v=20261225-press12';
+import {figureSvg} from './press-figures.js?v=20261225-shelf1';
 export const VOLUMES=[
  {slug:'how-memory-works',topics:['心理學'],level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',topics:['資訊','商管'],level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -51,7 +51,7 @@ const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const books=new Map();
 async function load(slug){
  if(!books.has(slug)){
-  const pending=fetch('./books/press/'+slug+'.txt?v=20261225-press12').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
+  const pending=fetch('./books/press/'+slug+'.txt?v=20261225-shelf1').then(r=>{if(!r.ok)throw Error('下載失敗（'+r.status+'）');return r.text();}).then(parseVolume);
   books.set(slug,pending);pending.then(b=>books.set(slug,b),()=>books.delete(slug));
  }
  return books.get(slug);
@@ -80,10 +80,11 @@ export const TOPICS=['生活','旅遊','健康','心理學','推理','藝術','�
 export const LEVELS=[['A1','剛開始'],['A2','基礎'],['B1','中級'],['B2','中高級'],['C1','高級'],['C2','精通']];
 const chaptersOf=v=>v.chapters||8;
 const chosen={level:'',topic:''};
+let shelved=new Set();
 export const pickVolumes=({level='',topic=''})=>VOLUMES.filter(v=>(!level||v.level===level)&&(!topic||v.topics.includes(topic))).sort((a,b)=>a.level.localeCompare(b.level));
 function card(v,log){
  const p=volumeProgress(log,v.slug),n=chaptersOf(v);
- return '<a class="card up-volume" href="'+link(v.slug)+'" data-press-volume="'+v.slug+'" style="--press:'+v.colour+'">'+cover(v)+'<span class="up-about"><small>'+v.level+' · '+v.subject+' · '+n+' 章'+(easy(v)?' · 附中文':'')+'</small><strong>'+e(v.title)+'</strong><span>'+e(v.zh)+'</span>'+(p.last?'<small class="up-count">已完成 '+p.done+'／'+n+' 章</small>':'')+'</span></a>';
+ return '<a class="card up-volume" href="'+link(v.slug)+'" data-press-volume="'+v.slug+'" style="--press:'+v.colour+'">'+cover(v)+'<span class="up-about"><small>'+v.level+' · '+v.subject+' · '+n+' 章'+(easy(v)?' · 附中文':'')+'</small><strong>'+e(v.title)+'</strong><span>'+e(v.zh)+'</span>'+(p.last?'<small class="up-count">已完成 '+p.done+'／'+n+' 章</small>':'')+(shelved.has(shelfId(v.slug))?'<small class="up-count">✓ 已在書架</small>':'')+'</span></a>';
 }
 function shelfHtml(log){
  const chip=(kind,value,label)=>{const on=chosen[kind]===value,n=pickVolumes({...chosen,[kind]:value}).length;return '<button type="button" data-press-'+kind+'="'+value+'" aria-pressed="'+on+'"'+(n||on?'':' disabled')+'>'+label+'</button>';};
@@ -105,9 +106,11 @@ export function mountShelf(host,log=()=>({})){
 function catalogue(log){
  return '<section class="card up-head"><div class="eyebrow">ECU UNIVERSITY PRESS</div><h1>自編教材</h1><p>從 A1 到 C2。A1、A2 每一段都附中文，可以打開或藏起來；B1 以上是全英文。點任何英文字可以查，段落後的 ▶ 可以聽。</p></section>'+examCard(log)+'<div data-press-shelf></div><section class="card"><h2>計算機科學精簡版</h2><p>網路、作業系統與資料結構的完整版在上面的「資訊」；原本的三篇短文仍可在圖書館 3F 閱讀。</p><button type="button" class="btn" data-entry="reading">前往圖書館</button></section>';
 }
+const shelfId=slug=>'ecu-press-'+slug;
+const shelfState=(slug,ids)=>ids.has(shelfId(slug))?'<b>✓ 已加入書架</b><button type="button" class="btn" data-open-book="'+shelfId(slug)+'">打開書架上的這本</button>':'<button type="button" class="btn" data-open-press="'+slug+'">加入書架</button>';
 function contents(v,book,log){
  const exam=subjectFor(v.slug),p=volumeProgress(log,v.slug),next=p.last&&!chapterState(log,v.slug,p.last).done?p.last:Array.from({length:book.chapters.length},(_,i)=>i+1).find(i=>!chapterState(log,v.slug,i).done)||1;
- return '<a class="btn" href="'+link()+'">← 全部教材</a><section class="card up-title" style="--press:'+v.colour+'">'+cover(v)+'<div><div class="eyebrow">'+v.level+' · '+v.subject+'</div><h1>'+e(book.title)+'</h1><p class="up-sub">'+e(book.subtitle)+'</p><p>'+e(book.intro)+'</p><p class="small muted">'+book.chapters.length+' 章，約 '+(easy(v)?Math.round(volumeWords(book)/100)*100+' 個英文字':volumePages(book)+' 頁（以每頁 300 個英文字估算）')+'</p><div class="row"><a class="btn primary" href="'+link(v.slug,next)+'">'+(p.last?'繼續第 '+next+' 章':'開始閱讀')+'</a><button type="button" class="btn" data-open-press="'+v.slug+'">加入書架</button>'+(exam?'<a class="btn" href="#/university/exam/'+exam.id+'">中文重點與練習</a>':'')+'</div></div></section><section class="card"><h2>Contents</h2><ol class="up-contents">'+book.chapters.map((c,i)=>'<li><a href="'+link(v.slug,i+1)+'"><b>'+(i+1)+'</b><span>'+e(c.title)+zhLine(c.zh,'i')+'</span>'+(chapterState(log,v.slug,i+1).done?'<small>已完成</small>':'')+'</a></li>').join('')+'</ol></section>'+references(book.refs)+'<p class="small muted">本書由 ECU 以 AI 協助編寫，尚未經專家審訂。書中人物、公司與案例'+(book.refs.length?'除有註明來源者外為虛構，事實與研究結果請以所列來源原文為準。':'為虛構。')+(v.topics.includes('健康')?'本書不是醫療建議，身體不舒服請看醫生。':'')+'</p>';
+ return '<a class="btn" href="'+link()+'">← 全部教材</a><section class="card up-title" style="--press:'+v.colour+'">'+cover(v)+'<div><div class="eyebrow">'+v.level+' · '+v.subject+'</div><h1>'+e(book.title)+'</h1><p class="up-sub">'+e(book.subtitle)+'</p><p>'+e(book.intro)+'</p><p class="small muted">'+book.chapters.length+' 章，約 '+(easy(v)?Math.round(volumeWords(book)/100)*100+' 個英文字':volumePages(book)+' 頁（以每頁 300 個英文字估算）')+'</p><div class="row"><a class="btn primary" href="'+link(v.slug,next)+'">'+(p.last?'繼續第 '+next+' 章':'開始閱讀')+'</a><span class="up-onshelf" data-press-onshelf role="status"></span>'+(exam?'<a class="btn" href="#/university/exam/'+exam.id+'">中文重點與練習</a>':'')+'</div></div></section><section class="card"><h2>Contents</h2><ol class="up-contents">'+book.chapters.map((c,i)=>'<li><a href="'+link(v.slug,i+1)+'"><b>'+(i+1)+'</b><span>'+e(c.title)+zhLine(c.zh,'i')+'</span>'+(chapterState(log,v.slug,i+1).done?'<small>已完成</small>':'')+'</a></li>').join('')+'</ol></section>'+references(book.refs)+'<p class="small muted">本書由 ECU 以 AI 協助編寫，尚未經專家審訂。書中人物、公司與案例'+(book.refs.length?'除有註明來源者外為虛構，事實與研究結果請以所列來源原文為準。':'為虛構。')+(v.topics.includes('健康')?'本書不是醫療建議，身體不舒服請看醫生。':'')+'</p>';
 }
 const references=refs=>!refs.length?'':'<details class="card up-refs"><summary>References · 參考文獻（'+refs.length+'）</summary><ol>'+refs.map(r=>'<li id="up-ref-'+r.n+'" value="'+r.n+'" tabindex="-1">'+e(r.text)+(r.url?' <a href="'+e(r.url)+'" target="_blank" rel="noopener noreferrer">開啟來源 ↗</a>':'')+'</li>').join('')+'</ol></details>';
 function quizItem(q,i,pick){
@@ -139,16 +142,19 @@ export function exampleFor(chapter,word){
  for(const b of chapter.blocks)for(const t of b.type==='p'?[b.text]:b.lines||[])for(const s of spoken(t).match(find)||[])if(s.toLowerCase().split(/[^a-z-]+/).some(w=>w.startsWith(stem)))return s.trim();
  return '';
 }
-export function mountUniversity(root,{log,save,addWord,notify,stopAudio}){
+export function mountUniversity(root,{log,save,addWord,notify,stopAudio,shelf=async()=>new Set()}){
  let parts;try{parts=decodeURIComponent(location.hash).slice(2).split('/');}catch{parts=[];}
  if(parts[1]==='exam'){mountExam(root,parts.slice(2),{log,save,notify,volumes:VOLUMES});return;}
  const v=VOLUMES.find(x=>x.slug===parts[1]),wanted=Number(parts[2])||0;
- if(!v){root.innerHTML=catalogue(log());mountShelf(root.querySelector('[data-press-shelf]'),log);return;}
+ if(!v){root.innerHTML=catalogue(log());mountShelf(root.querySelector('[data-press-shelf]'),log);
+  shelf().then(ids=>{const host=root.querySelector('[data-press-shelf]');if(host&&VOLUMES.some(x=>ids.has(shelfId(x.slug)))){shelved=ids;host.innerHTML=shelfHtml(log());}});return;}
  const show=book=>{
   if(!root.isConnected)return;
   const ch=Number.isInteger(wanted)&&wanted>=1&&wanted<=book.chapters.length?wanted:0;
   root.innerHTML=ch?chapterHtml(v,book,ch,log()):contents(v,book,log());
   bind(root,v,book,ch,{log,save,addWord,notify,stopAudio});
+  const paint=()=>shelf().then(ids=>{shelved=ids;const spot=root.querySelector('[data-press-onshelf]');if(spot)spot.innerHTML=shelfState(v.slug,ids);});
+  if(!ch){void paint();root.addEventListener('ecu:shelf',paint);}
  };
  const ready=books.get(v.slug);
  if(ready&&!(ready instanceof Promise)){show(ready);return;}
@@ -156,7 +162,7 @@ export function mountUniversity(root,{log,save,addWord,notify,stopAudio}){
  load(v.slug).then(show).catch(err=>{
   console.warn('Textbook unavailable',err);if(!root.isConnected)return;
   root.innerHTML='<section class="card"><p role="status">教材沒有載入成功，學習紀錄沒有變動。</p><div class="row"><button type="button" class="btn primary">再試一次</button><a class="btn" href="'+link()+'">全部教材</a></div></section>';
-  root.querySelector('button').onclick=()=>mountUniversity(root,{log,save,addWord,notify,stopAudio});
+  root.querySelector('button').onclick=()=>mountUniversity(root,{log,save,addWord,notify,stopAudio,shelf});
  });
 }
 function bind(root,v,book,ch,{log,save,addWord,notify,stopAudio}){

@@ -1,6 +1,6 @@
 // V6.2 information architecture: existing page IDs stay valid; only entry hierarchy changes.
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-import {ereaderDoor} from './ereader.js?v=20261225-nav1';
+import {ereaderDoor} from './ereader.js?v=20261225-shelf1';
 export const GROUPS=[
 {id:'home',label:'英語島',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
 {id:'learn',label:'學院',icon:'✦',items:[['learn','今日任務 · 專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','語音中心 · 真人原聲與角色配音'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},

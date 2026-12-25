@@ -98,7 +98,7 @@ function drawSaved(){
 }
 // Books and articles open in the main app's reader.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open-pack],[data-open-article],[data-open-novel],[data-library-textbook]');if(!b)return;const {openPack,openArticle,openNovel,libraryTextbook,libraryTitle}=b.dataset;
- try{sessionStorage.setItem('ecu_open_request',JSON.stringify({openPack,openArticle,openNovel,libraryTextbook,libraryTitle}));}catch{}leave('#/novels');});
+ try{sessionStorage.setItem('ecu_open_request',JSON.stringify({openPack,openArticle,openNovel,libraryTextbook,libraryTitle,from:'#/paper'+(TABS.includes(location.hash.slice(1))&&location.hash.slice(1)!==TABS[0]?'/'+location.hash.slice(1):'')}));}catch{}leave('#/novels');});
 $('okTheme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('ecu_theme_hint',t);}catch{}};
 // A shared link to one of ECU's own articles opens it straight away.
 const shared=new URLSearchParams(location.search).get('feature');

@@ -3,18 +3,18 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261225-nav1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261225-shelf1';
 import {renderTownHome,mountTownHome} from './town-home.js?v=20261224-paper1';
 import {takeTown,renderTownMisses} from './town-review.js?v=20261224-ebc1';
-import {mountMapHome} from './island-map-home.js?v=20261225-nav1';
+import {mountMapHome} from './island-map-home.js?v=20261225-shelf1';
 import './paper-layer.js'; // before this file's own router
 import './mini-player.js?v=20261224-air1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
-import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261225-nav1';
+import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261225-shelf1';
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261217-voice14';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
-import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261225-nav1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261225-nav1';
+import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261225-shelf1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261225-shelf1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -61,7 +61,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261225-nav1';
+} from './extra-views.js?v=20261225-shelf1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-book1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
@@ -116,6 +116,7 @@ const uiState = {
   modalWordKey: null,
   novelBooks: [],novelLibraryLoading:true,novelLibraryError:false,
   activeBookId: null,
+  readerFrom: null,
   novelLoading: false,novelImportSummary:'',shelfOptions:{query:'',format:'all',status:'all',sort:'recent',category:'all'},shelfBatch:false,shelfPicked:[],shelfBatchCategory:'fiction',
   novelError: '',
   dictCacheCount: 0,
@@ -173,10 +174,25 @@ let lastTopBtnHidden = null;
 function readReaderPanels(){try{const v2=JSON.parse(localStorage.getItem('ecu_reader_panels_v2')||'null');if(v2)return v2;return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem('ecu_reader_panels_v1')||'{}')||{}).filter(([,open])=>open===false));}catch{return {};}}
 function closeDrawer() {window.ecuSetDrawer?.(false);}
 
+// Where a book was opened from, so that 上一頁 can lead back there. From the shelf itself there is nowhere else to go.
+function openReader(id,from=''){
+  uiState.readerFrom=from?{hash:from,y:0}:['novels','ereader'].includes(uiState.view)?null:{hash:location.hash,y:window.scrollY};
+  uiState.activeBookId=id;navigate('novels');
+}
+function leaveReader(){
+  const from=uiState.readerFrom;if(!from)return;
+  clearReaderSelection();stopSpeaking();uiState.activeBookId=null;uiState.novelFocus=false;uiState.novelSearch='';uiState.readerFrom=null;
+  if(from.hash.startsWith('#/paper')){render();location.hash=from.hash;return;}
+  history.pushState(null,'',from.hash||'#/home');routeFromHash();
+  // The page fills in after its data arrives, so the old place is looked for until it exists or the reader scrolls.
+  const until=Date.now()+2000,stop=()=>{clearInterval(timer);for(const n of ['wheel','touchstart','keydown'])removeEventListener(n,stop);};
+  const timer=setInterval(()=>{if(Date.now()>until||location.hash!==(from.hash||'#/home'))return stop();window.scrollTo(0,from.y);if(Math.abs(window.scrollY-from.y)<2)stop();},60);
+  for(const n of ['wheel','touchstart','keydown'])addEventListener(n,stop,{passive:true});
+}
 function navigate(view) {
   if(uiState.view!==view){clearTimeout(toastTimer);$('toast')?.classList.remove('show');clearReaderSelection();stopSpeaking();if(uiState.view==='studio')uiState.studioTimer=null;if(['british','ielts','toefl'].includes(uiState.view))uiState.outputId=null;}
   ['wordModal','humanAudioDialog','novelModal'].forEach(id=>{const d=$(id);if(d?.open)d.close();});
-  uiState.view = view;
+  uiState.view = view;if(!['novels','ereader'].includes(view))uiState.readerFrom=null;
   if(view==='novels')void prepareBuiltInDictionary();
   const suffix=['cinema','press','mystery'].includes(view)&&uiState.readingId?'/'+encodeURIComponent(uiState.readingId):'';
   const target='#/'+view+suffix;if(location.hash!==target)history.pushState(null,'',target);
@@ -375,10 +391,10 @@ function hydratePhonePhotos(){
 // must never mount into a later page or duplicate an interactive panel.
 const deferredModules=new Map();
 const deferredFiles={
- bookExport:'./book-export.js?v=20261225-press12',
+ bookExport:'./book-export.js?v=20261225-shelf1',
  knowledge:'./knowledge.js?v=20261224-read2',
- floors:'./astral-floors.js?v=20261225-press12',
- university:'./university-press.js?v=20261225-press12',
+ floors:'./astral-floors.js?v=20261225-shelf1',
+ university:'./university-press.js?v=20261225-shelf1',
  openLibrary:'./open-library.js?v=20261224-read2',
  mysteryShelf:'./mystery-shelf.js?v=20261224-read2',
  libraryFloors:'./library-floors.js?v=20261224-dict1',
@@ -459,7 +475,7 @@ function mountDeferredFeatures(){
  deferredMount($('ereaderNovels'),'EreaderNovels',()=>Promise.resolve(),(mod,root)=>mountEreaderNovels(root));
  deferredMount($('openTextbooks'),'OpenTextbooks',()=>deferredModule('openLibrary'),(mod,root)=>mod.mountOpenTextbooks(root));
  for(const id of ['mysteryNovels','mysteryNovels2F','mysteryNovelsBureau'])deferredMount($(id),'MysteryShelf',()=>deferredModule('mysteryShelf'),(mod,root)=>mod.mountMysteryShelf(root));
- deferredMount($('universityRoot'),'University',()=>deferredModule('university'),(mod,root)=>mod.mountUniversity(root,{log:()=>studioLog(),save:saveStudio,addWord:w=>store.addNovelWord(w),notify:showToast,stopAudio:stopSpeaking}));
+ deferredMount($('universityRoot'),'University',()=>deferredModule('university'),(mod,root)=>mod.mountUniversity(root,{log:()=>studioLog(),save:saveStudio,addWord:w=>store.addNovelWord(w),notify:showToast,stopAudio:stopSpeaking,shelf:async()=>{await libraryReady;return new Set(uiState.novelBooks.map(b=>b.id));}}));
  deferredMount($('mysteryRegions'),'Mystery',()=>deferredModule('mystery'),mod=>mod.mountMysteryHub());
  for(const region of ['uk','us'])deferredMount($('originalCases-'+region),'Cases',()=>deferredModule('cases'),(mod,root)=>mod.mountOriginalCases(root,region,detectiveTools()));
  deferredMount($('detectiveDesk'),'Desk',()=>deferredModule('desk'),(mod,root)=>mod.mountDetectiveDesk(root,detectiveTools()));
@@ -943,7 +959,9 @@ document.addEventListener('click', async e => {
       const {added,duplicates}=planPack(await listBooksStrict(),packBooks(pack),identicalBook),entry=added[0];
       if(entry){await saveBook(entry.book);if(isCategory(entry.category))saveCategories({[entry.book.id]:entry.category});}
       uiState.novelLoading=false;await refreshNovelLibrary();
-      clearReaderSelection();uiState.novelSearch='';uiState.novelFocus=d.readerDevice!==undefined;uiState.readerMenu=false;uiState.readerPanel='';uiState.readerAt='';uiState.activeBookId=(entry?.book||duplicates[0]).id;navigate('novels');
+      // 加入書架 only adds: the page stays, and says that the book is there.
+      if(d.openPress){$('universityRoot')?.dispatchEvent(new Event('ecu:shelf'));showToast(entry?'已加入書架':'書架上已經有這本了');return;}
+      clearReaderSelection();uiState.novelSearch='';uiState.novelFocus=d.readerDevice!==undefined;uiState.readerMenu=false;uiState.readerPanel='';uiState.readerAt='';openReader((entry?.book||duplicates[0]).id,d.readerFrom);
       showToast(entry?'已加入書架 · '+categoryLabel(entry.category):'書架上已有，接續閱讀');
     }catch(err){showToast('未能加入書架：'+err.message);}finally{uiState.novelLoading=false;btn.disabled=false;}return;
   }
@@ -956,7 +974,7 @@ document.addEventListener('click', async e => {
       const book={...parsed,title,author:'ECU University Press',sourceTitle:title,sourceAuthor:'ECU University Press'},existing=identicalBook(await listBooksStrict(),book);
       if(!existing){await saveBook(book);saveCategories({[book.id]:'study'});}
       uiState.novelLoading=false;await refreshNovelLibrary();
-      clearReaderSelection();uiState.novelSearch='';uiState.novelFocus=false;uiState.activeBookId=(existing||book).id;navigate('novels');
+      clearReaderSelection();uiState.novelSearch='';uiState.novelFocus=false;openReader((existing||book).id,d.readerFrom);
       showToast(existing?'書架上已有這本，接續閱讀':'已加入書架 · 專業教材');
     }catch(err){showToast('未能加入書架：'+err.message);}finally{uiState.novelLoading=false;}return;
   }
@@ -1157,8 +1175,8 @@ document.addEventListener('click', async e => {
 
   if (d.openBook) {
     if(d.openBook===SAMPLE_BOOK.id&&!uiState.novelBooks.some(x=>x.id===SAMPLE_BOOK.id)){try{await saveBook({...SAMPLE_BOOK,addedAt:new Date().toISOString()});await refreshNovelLibrary();}catch(err){showToast('原創試讀保存失敗');return;}}
-    clearReaderSelection();uiState.activeBookId = d.openBook;uiState.novelSearch='';uiState.novelFocus=d.readerDevice!==undefined;uiState.readerMenu=false;uiState.readerPanel='';uiState.readerAt='';
-    navigate('novels');
+    clearReaderSelection();uiState.novelSearch='';uiState.novelFocus=d.readerDevice!==undefined;uiState.readerMenu=false;uiState.readerPanel='';uiState.readerAt='';
+    openReader(d.openBook);
     let book=uiState.novelBooks.find(b=>b.id===d.openBook);
     if(book&&!uiState.novelLoading){try{book={...book,lastOpenedAt:new Date().toISOString()};await saveBook(book);uiState.novelBooks=uiState.novelBooks.map(b=>b.id===book.id?book:b);}catch(err){showToast('最近閱讀時間未能保存');}}
     const i=book?(novelResume(book.id,book.currentChapter||0)??book.bookmarks?.[book.currentChapter||0]):undefined;
@@ -1403,7 +1421,9 @@ document.addEventListener('click', async e => {
       render();
       break;
     }
+    case 'readerBack': leaveReader();break;
     case 'closeBook':
+      uiState.readerFrom=null;
       if(uiState.novelFocus){uiState.activeBookId=null;uiState.novelFocus=false;uiState.novelSearch='';navigate('ereader');break;}
       clearReaderSelection();uiState.activeBookId = null;uiState.novelFocus=false;uiState.novelSearch='';
       render();
@@ -1889,7 +1909,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 const HOME_MODES=['map','phone','diary','calendar','homes','career','scene'];
-function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','ereader','exams','overview','acting','threads','research','unknown','universe','university',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='home'){uiState.islandMode=HOME_MODES.includes(id)?id:'town';uiState.islandChat='';uiState.islandClock=null;}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
+function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','ereader','exams','overview','acting','threads','research','unknown','universe','university',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='home'){uiState.islandMode=HOME_MODES.includes(id)?id:'town';uiState.islandChat='';uiState.islandClock=null;}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!['novels','ereader'].includes(view))uiState.readerFrom=null;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
 routeFromHash(true);
 render();
 bindMusic();
@@ -1902,7 +1922,7 @@ let routedTo='';window.addEventListener('popstate',()=>{routedTo=location.href;r
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));const writing=$('ieltsWritingTools'),start=Number(writing?.dataset.writingStart);if(writing&&start>0){const elapsed=Math.max(0,Math.floor((Date.now()-start)/1000)),e=$('writingElapsed'),remaining=$('writingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(writing.dataset.writingTarget)-elapsed);}const speaking=$('ieltsSpeakingTools'),ss=Number(speaking?.dataset.speakingStart);if(speaking&&ss>0){const elapsed=Math.max(0,Math.floor((Date.now()-ss)/1000)),e=$('speakingElapsed'),remaining=$('speakingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(speaking.dataset.speakingTarget)-elapsed);}},1000);
 window.ecuAppReady=true;window.addEventListener('ecu:paper-open',()=>{clearReaderSelection();stopSpeaking();});window.dispatchEvent(new Event('ecu:ready'));
 // open-knowledge.html hands over one book or article to open; it goes through the normal shelf buttons.
-function openRequestedReading(){let r=null;try{r=JSON.parse(sessionStorage.getItem('ecu_open_request')||'null');sessionStorage.removeItem('ecu_open_request');}catch{}if(!r||typeof r!=='object')return;const b=document.createElement('button');b.hidden=true;for(const k of ['openPack','openArticle','openNovel','libraryTextbook','libraryTitle'])if(typeof r[k]==='string')b.dataset[k]=r[k];document.body.append(b);b.click();b.remove();}
+function openRequestedReading(){let r=null;try{r=JSON.parse(sessionStorage.getItem('ecu_open_request')||'null');sessionStorage.removeItem('ecu_open_request');}catch{}if(!r||typeof r!=='object')return;const b=document.createElement('button');b.hidden=true;for(const k of ['openPack','openArticle','openNovel','libraryTextbook','libraryTitle'])if(typeof r[k]==='string')b.dataset[k]=r[k];if(/^#\/paper(?:\/[a-z-]+)?$/.test(r.from||''))b.dataset.readerFrom=r.from;document.body.append(b);b.click();b.remove();}
 window.addEventListener('ecu:open-request',()=>void libraryReady.then(openRequestedReading));
 const libraryReady=refreshNovelLibrary().then(openRequestedReading).catch(err=>{uiState.novelLibraryLoading=false;uiState.novelLibraryError=true;console.warn('本機書庫載入失敗',err);});
 

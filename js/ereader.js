@@ -2,7 +2,7 @@
 // positions stay in app.js (Paper 7); this file is the body, the menu and the home screen.
 import {esc} from './ui-shared.js?v=20261215-audio1';
 import {shelfRows} from './library-shelf.js?v=20261223-book1';
-import {SAMPLE_BOOK} from './reading-support.js?v=20261225-nav1';
+import {SAMPLE_BOOK} from './reading-support.js?v=20261225-shelf1';
 import {studioLog} from './studios.js?v=20261215-audio1';
 
 const clock=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
@@ -55,7 +55,7 @@ export function renderEreaderBook(ui,p){
       <div class="er-foot"><span id="novelLocalProgress">本章 ${p.local}%</span><span class="er-count" aria-live="off"></span><span id="novelGlobalProgress">全書 ${p.position}%</span></div>
     </section>
     <button type="button" class="er-scrim" data-paper-chrome tabindex="-1" aria-label="關閉選單"></button>
-    <div class="er-menu"><div class="er-menu-top">${btn('data-act="closeBook"','‹ 書架')}<div class="reader-book-name"><strong>${esc(p.title)}</strong><small>${esc(p.author)}</small></div>${btn('data-novel-focus','離開閱讀器')}</div>
+    <div class="er-menu"><div class="er-menu-top">${ui.readerFrom?btn('data-act="readerBack"','‹ 返回'):''}${btn('data-act="closeBook"',ui.readerFrom?'書架':'‹ 書架')}<div class="reader-book-name"><strong>${esc(p.title)}</strong><small>${esc(p.author)}</small></div>${btn('data-novel-focus','離開閱讀器')}</div>
       <div class="er-tabs" role="group" aria-label="閱讀器選單">${PANELS.filter(([id])=>p.panels[id]).map(([id,name])=>btn(`data-er-panel="${id}" aria-expanded="${id===open}"`,name)).join('')}${btn('data-act="saveNovelPosition"','記住位置')}${btn('data-act="resumeManualNovel"','回到記住的位置')}${btn('data-mini-open aria-expanded="false"','音樂')}</div>
       ${PANELS.filter(([id])=>p.panels[id]).map(([id])=>`<div class="er-panel" data-er-body="${id}" ${id===open?'':'hidden'}>${p.panels[id]}</div>`).join('')}
       <div class="er-seek"></div></div>`,

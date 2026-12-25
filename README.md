@@ -337,6 +337,12 @@ python -m http.server 8765
 - 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`ecu-radio-test.mjs`、`films-test.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 
+## 自編教材加入書架與「上一頁」（2026-12-25）
+
+- 教材頁按「加入書架」會留在原本那頁，顯示「✓ 已加入書架」；想讀再按「打開書架上的這本」。教材清單也會標「✓ 已在書架」。
+- 從教材、圖書館或島嶼日報打開書時，閱讀畫面有「上一頁」（回到原本那頁和位置）和「書庫」兩個按鈕。從書庫打開的書只有「書庫」。
+- 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone、iPad 實機尚未驗收。
+
 ## ECU University Press · 第十一批：三本完整教材（2026-12-25）
 
 - 新增 3 本各 8 章的完整自編教材，共 42 本：The Kitchen Detective（生活，B1）、The Light on the Panel（心理學，C1）、A Perfectly Reasonable Mistake（商管，C1）。
