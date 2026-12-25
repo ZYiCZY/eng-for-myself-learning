@@ -9,9 +9,10 @@
 .er .er-tag{justify-self:start;font-style:normal;font-size:12px;line-height:1.3;padding:2px 8px;border-radius:8px;background:var(--er-soft);color:var(--ink)}
 .er .er-card.on,.er .er-step.on{outline:3px solid var(--er-on);outline-offset:-2px;background:var(--er-soft)}
 .er .er-head{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}.er .er-head img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.er .er-eps{display:grid;gap:14px}.er .er-ep{display:grid;gap:6px;min-width:0}
 .er .er-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}.er .er-step{display:grid;width:100%;min-height:48px;padding:6px 12px;text-align:left;background:var(--surface,#fffdf6);border:1.5px solid var(--er-line);border-radius:12px}.er .er-step small{font-size:13px}
 .er .er-lines{display:grid;gap:2px}.er .er-line{padding:8px 10px;min-height:44px;text-align:left;background:none;border:0;border-left:4px solid transparent;border-radius:6px;font-size:17px;line-height:1.45;width:100%}.er .er-line.on{border-left-color:var(--er-on);background:var(--er-soft)}
-.er .er-talk,.er .er-words{display:grid;gap:8px;justify-items:start}.er .er-words>*{max-width:100%}
+.er .er-step+.er-talk{margin:8px 0 6px}.er .er-talk:empty{display:none}.er .er-talk,.er .er-words{display:grid;gap:8px;justify-items:start}.er .er-words>*{max-width:100%}
 .er .er-small{min-height:44px;width:auto;padding:6px 14px;background:var(--surface,#fffdf6);border:1.5px solid var(--er-line);border-radius:12px;font-size:14px}.er .er-small:disabled{opacity:.65;cursor:default}.er .er-back{justify-self:start}
 .er .er-vocab{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%}.er .er-vocab li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--er-line);padding-bottom:6px}.er .er-vocab span{font-size:15px;flex:1 1 150px}
 .er .er-ask{display:grid;gap:6px;justify-items:start}.er .er-from{font-size:13px;line-height:1.5;overflow-wrap:anywhere}.er .er-from a{color:inherit;display:inline-block;padding:4px 0}
