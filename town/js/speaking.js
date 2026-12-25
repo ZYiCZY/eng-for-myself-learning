@@ -1,6 +1,7 @@
 // Saying things aloud: repeat a friend's line, or answer a question for up to a minute.
 // Recordings stay in this page's memory and are gone when the sheet closes. Turning speech into words is the browser's own service, asked for separately.
 import {VOICES,LINES} from './lines.js';
+import {practice} from './voice.js';
 export {LINES};
 const STEP={easy:'e',normal:'n',stretch:'h'};
 export const QUESTIONS={
@@ -45,7 +46,7 @@ export function makeSpeaking({el,button,sheet,level,levelRow,portrait,S,save,cla
   const release=()=>{clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;};
   const end=()=>{hush();player.pause();if(rec?.state==='recording')rec.stop();release();};
   b.finish=()=>{alive=false;end();drop();player.removeAttribute('src');};
-  const play=(url,rate=1)=>{quiet();claim('voice');player.src=url;player.playbackRate=rate;return player.play();};
+  const play=(url,rate=1,spare='')=>{quiet();claim('voice');player.src=url;player.playbackRate=rate;return player.play().catch(e=>{if(spare&&spare!==url&&e?.name==='NotSupportedError')return play(spare,rate);throw e;});};
   // One recorder, used by both pages.
   function recorder(limit,onready){const box=el('div','rec'),state=el('p','zhalways'),row=el('div','three'),back=button('Hear mine','聽我的',()=>play(mine).catch(()=>{state.textContent='播不出來，再錄一次。';}));state.setAttribute('role','status');back.disabled=true;
    const go=button('Record','錄音',async()=>{if(rec?.state==='recording'){rec.stop();return;}hush();player.pause();
@@ -58,15 +59,15 @@ export function makeSpeaking({el,button,sheet,level,levelRow,portrait,S,save,cla
     }catch(e){release();state.textContent=e?.name==='NotAllowedError'?'沒有麥克風權限。請到瀏覽器設定允許麥克風。':e?.name==='NotFoundError'?'找不到麥克風。':'麥克風打不開，再試一次。';}finally{go.disabled=false;}},'main');
    const label=on=>{go.firstChild.textContent=on?'Stop':'Record';go.lastChild.textContent=on?'停止':'錄音';go.classList.toggle('live',on);};
    row.append(go,back);box.append(row,state);return {box,row,state};}
-  function lines(){drop();end();page.textContent='';const all=LINES[who].filter(l=>l[0]===STEP[level()]),l=all[nth%all.length],[,en,zh,tip,file]=l,url=VOICES+file;
+  function lines(){drop();end();page.textContent='';const all=LINES[who].filter(l=>l[0]===STEP[level()]),l=all[nth%all.length],[,en,zh,tip,file]=l,url=practice(VOICES,file),plain=VOICES+file;
    const pick=el('div','faces');for(const n of Object.keys(LINES)){const f=el('button');f.type='button';f.setAttribute('aria-label',n);f.setAttribute('aria-pressed',n===who);f.append(portrait(n,52),el('span','',n));f.onclick=()=>{who=n;nth=0;lines();};pick.append(f);}
    const p=el('p','en big',en),z=el('p','zh',zh),note=el('p','zhalways tip','小提醒：'+tip),bad=()=>{r.state.textContent='示範音載入失敗，檢查網路後再按一次。';};
-   const r=recorder(30,()=>{both.disabled=false;S().said[who]=(S().said[who]||0)+1;save();cheer(who);}),hear=el('div','three'),both=button('One after the other','示範接我的',()=>{const own=mine;play(url).then(()=>{player.onended=()=>{player.onended=null;if(mine===own)play(own).catch(()=>{});};}).catch(bad);});both.disabled=true;
-   hear.append(button('Listen','聽示範',()=>{player.onended=null;play(url).catch(bad);},'main'),button('Slowly','慢一點',()=>{player.onended=null;play(url,.75).catch(bad);}),both);
+   const r=recorder(30,()=>{both.disabled=false;S().said[who]=(S().said[who]||0)+1;save();cheer(who);}),hear=el('div','three'),both=button('One after the other','示範接我的',()=>{const own=mine;play(url,1,plain).then(()=>{player.onended=()=>{player.onended=null;if(mine===own)play(own).catch(()=>{});};}).catch(bad);});both.disabled=true;
+   hear.append(button('Listen','聽示範',()=>{player.onended=null;play(url,1,plain).catch(bad);},'main'),button('Slowly','慢一點',()=>{player.onended=null;play(url,.75,plain).catch(bad);}),both);
    page.append(pick,p,z,note,hear,r.box);
    if(Listener()&&!S().life){const said=el('p','words2'),k=button('Check my words','看看聽得出哪些字',async()=>{if(!S().mic){S().mic=true;save();r.state.textContent=ASK_MIC;return;}player.pause();if(rec?.state==='recording')rec.stop();quiet();claim('voice');k.disabled=true;r.state.textContent='請說這一句……';const x=await listen(['Luke','Percy','Annabeth'].includes(who)?'en-US':'en-GB');k.disabled=false;if(!alive||!page.contains(k))return;if(x.why){r.state.textContent=x.why;return;}
      const w=heardWords(en,x.text),n=w.filter(y=>y[1]).length;said.textContent='';for(const [t,ok] of w)said.append(el('span',ok?'ok':'miss',t),' ');r.state.textContent=`瀏覽器聽出 ${n} / ${w.length} 個字，聽到的是：「${x.text}」。這是聽寫，不是發音評分，口音和環境都會影響。`;});page.append(k,said);}
-   page.append(button('Another line','換一句',()=>{nth++;lines();}),el('p','zhalways','示範是網站原本的角色聲線（AI 語音，不是真人）。'));}
+   page.append(button('Another line','換一句',()=>{nth++;lines();}),el('p','zhalways',url===plain?'示範是網站原本的角色聲線（AI 語音，不是真人）。':'示範是 Gemini AI 生成的語音，不是真人。'));}
   function talk(){drop();end();page.textContent='';const all=QUESTIONS[level()],[q,qz,sec,a,az,use]=all[nth%all.length];const r=recorder(sec,()=>{S().said.ask=(S().said.ask||0)+1;save();cheer();model.hidden=false;}),model=el('details');model.hidden=true;model.append(el('summary','','One way to say it 參考說法'),el('p','en',a),el('p','zh',az),el('p','zhalways','聽聽自己的錄音：有直接回答嗎？有理由嗎？有一個小例子嗎？'));
    page.append(el('p','en big',q),el('p','zh',qz),el('p','zhalways','可以用上：'+use.join('　')),r.box,model,button('Another question','換一題',()=>{nth++;talk();}),el('p','zhalways','這裡不打分數。參考說法是寫好的例子，不是唯一答案。'));}
   const show=k=>{tab=k;nth=0;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));k==='line'?lines():talk();};

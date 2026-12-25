@@ -13,6 +13,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def send_head(self):
         self.left = None
+        # Always the whole file, never "304 not changed": now and then Firefox drops a script answered that way (NS_ERROR_CORRUPTED_CONTENT), and a page goes missing.
+        del self.headers['If-Modified-Since'], self.headers['If-None-Match']
         asked = re.fullmatch(r'bytes=(\d*)-(\d*)', self.headers.get('Range', '').strip())
         path = self.translate_path(self.path)
         if not asked or not any(asked.groups()) or not os.path.isfile(path):
