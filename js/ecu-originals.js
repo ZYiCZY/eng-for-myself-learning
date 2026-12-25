@@ -19,6 +19,7 @@ export const ORIGINALS=[
   {id:"early-train-to-camden",title:"Early Train to Camden",artist:"ECU Radio One",album:"Morning Show",label:"meridian_soundworks",mood:"🚆 早班火車 · 電台晨間主題曲",duration:"2:58",sample:30,made:"Google Lyria"},
   {id:"december-window",title:"December Window",artist:"Windsor Classical",album:"Midnight Stories",label:"thameside_classical",mood:"❄️ 冬夜窗邊 · 鋼琴夜曲",duration:"0:36",sample:15,made:"Google Lyria"},
   {id:"sunlight-on-the-hull",title:"Sunlight on the Hull",artist:"Harbour FM",album:"Local Island News",label:"meridian_soundworks",mood:"⛵ 海邊 · 爵士民謠",duration:"2:57",sample:30,made:"Google Lyria"},
+  {id:"slow-morning-by-the-hearth",title:"Slow Morning by the Hearth",artist:"Windsor Classical",album:"Winter Solstice Sessions",label:"thameside_classical",mood:"🎄 聖誕早晨 · 小型合奏",duration:"2:55",sample:30,made:"素材包沒有註明工具"},
   {id:"beyond-the-hidden-platform",title:"Beyond the Hidden Platform",artist:"The Astral Conservatoire Orchestra",album:"The Hidden Academy",label:"meridian_soundworks",mood:"🏛 神祕學院 · 管弦樂"},
   {id:"campfire-stories",title:"Campfire Stories",artist:"Cedar Creek Collective",album:"Camp Beneath the Stars",label:"meridian_soundworks",mood:"⛺ 營火 · 獨立民謠",duration:"2:36",sample:30,made:"Google Lyria 3.5"},
   {id:"somewhere-between-us",title:"Somewhere Between Us",artist:"Claire Lin",album:"Somewhere Between Us",label:"laneway_pop",mood:"💌 英文流行 · 抒情"},

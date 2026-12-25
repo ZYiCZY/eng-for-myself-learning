@@ -4,7 +4,7 @@ import {mediaLink,mediaSearch} from '../../js/media-links.js';
 import {makeAir,https} from '../../js/air-player.js';
 import {mountFilms} from '../../js/film-player.js';
 import {WORLD,findStations} from '../../js/world-radio.js';
-import {mountStations,mountShows,makeShow} from '../../js/ecu-radio-view.js';
+import {mountStations,mountShows,makeShow} from '../../js/ecu-radio-view.js?v=20261225-own1';
 const RADIO='ecu-radio-fav-v1',PODS='ecu-pod-sub-v1',MEDIA='ecu-pocket-media-v1',POS='ecu-pod-pos-';
 const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];}catch{return [];}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}};
