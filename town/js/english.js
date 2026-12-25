@@ -1,6 +1,7 @@
 // The English side of the island: three levels of talk, words worth keeping, and a reader for what you type yourself.
 // Nothing here is a machine that understands everything. Typed answers are compared with the written ones, and a short list of common slips is checked.
 import {REPLIES,TELL} from './replies.js';
+import {MORE} from './replies-more.js';
 export const LEVELS={easy:['Easy','簡單','短句子，常用的字'],normal:['Natural','自然','朋友平常說話的樣子'],stretch:['Challenge','挑戰','更道地的說法，先自己打字，中文先藏起來']};
 export const levelOf=S=>LEVELS[S.level]?S.level:'normal';
 /* ---- the same conversations, shorter or richer. Lined up with VOICE[n].talks followed by TALKS for that friend. e: line, then each choice with its reply. h: the richer line ---- */
@@ -107,25 +108,64 @@ export function check(text){let fix=text.trim();const why=[];for(const [re,to,en
 const STOP=new Set('a an the to of and or is are am be it its i you me my your we us do does did that this in on at for with so just really very please can could would will shall'.split(' '));
 const SAME=[['yes','yeah','yep','sure','ok','okay','deal','course','absolutely','love','sounds','good','great'],['no','not','nope','never','cannot','sorry'],['later','tomorrow','another','sometime'],['movie','film','screening'],['cookies','biscuits','biscuit','cookie','snacks'],['see','look','check'],['maybe','perhaps'],['give','return'],['ask','tell','told'],['everyone','everybody','friends'],['tea','coffee'],['evidence','facts','proof'],['receipt','bill'],['quiet','rest','tired'],['airport','station'],['bright','light','dark']];
 const root=w=>{const g=SAME.findIndex(l=>l.includes(w));return g>=0?'#'+g:w.replace(/(ing|ed|es|s)$/,'');};
-export const words=t=>[...new Set(t.toLowerCase().replace(/[’‘]/g,"'").replace(/n't\b/g,' not').replace(/'(s|m|re|ll|ve|d)\b/g,' ').split(/[^a-z]+/).filter(w=>w&&!STOP.has(w)).map(root))];
-export function closest(text,options){ // options: for each answer, every wording of it
- const mine=words(text);if(!mine.length)return -1;let best=-1,score=0;
- options.forEach((list,i)=>{for(const o of list){const w=words(o),hit=mine.filter(x=>w.includes(x)).length,s=w.length?hit/Math.sqrt(w.length*mine.length):0;if(s>score+1e-9){score=s;best=i;}}});
- return score>=.34?best:-1;
+export const words=t=>[...new Set(t.toLowerCase().replace(/[’‘]/g,"'").replace(/\bcan't\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/n't\b/g,' not').replace(/'(s|m|re|ll|ve|d)\b/g,' ').split(/[^a-z]+/).filter(w=>w&&!STOP.has(w)).map(root))];
+const NO='#1',YES='#0',asks=t=>/\?\s*$|^\s*(what|why|how|when|where|who|which)\b/i.test(t);
+/* The buttons on the phone that people word in many ways. */
+const WAYS=[[/^where are you\b/i,/\bwhere (are|r) (you|u)( now| right now| at)?[ ?!.]*$|\bwhere (you|u) at\b/],[/^can you come and find me\b/i,/\b(come|meet)( and| to| over and)? (find|get|see|meet|pick up|join) me\b|\b(can|could|will) (you|u) (come over|come here|meet me)\b|^ (please )?come (over|here)\b/]];
+const YES_START=/^ *(oh|ok|okay|well)?[ ,]*(yes|yeah|yep|yup|sure|ok|okay|of course|deal|absolutely|sounds (good|great|fun|lovely)|i'd love|great|good idea)\b/,NO_START=/^ *(oh|well|um)?[ ,]*(no|nope|not|never|sorry|i can't|can't)\b/;
+/* Words too common to show what a line is about, and kinds so clear that only the very words on a button come before them. */
+const COMMON=new Set([YES,NO,...'want like go get have has know think need one thing some any how what who why when where which'.split(' ')]),CLEAR=new Set('crisis rude askme nothing low how doing bye love praise hi sorry who really joke help'.split(' '));
+const plain=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/ +/g,' ').trim();
+export function closest(text,options){ // options: for each answer, every wording of it. Sharing a word is not enough: the line has to mean the same, and a yes never finds a no.
+ const said=plain(text),same=options.findIndex(l=>l.some(o=>plain(o)===said));if(same>=0)return same;
+ const way=WAYS.find(([,re])=>re.test(' '+said));if(way){const i=options.findIndex(l=>l.some(o=>way[0].test(o)));if(i>=0)return i;}
+ const mine=words(text);if(!mine.length||CLEAR.has(KIND(text)))return -1;
+ const start=YES_START.test(said)?YES_START:NO_START.test(said)?NO_START:null,bare=mine.every(w=>w===YES||w===NO),no=mine.includes(NO),question=asks(text);let best=-1,score=0,tie=false;
+ const fit=o=>{const w=words(o),hits=mine.filter(x=>w.includes(x)),s=w.length?hits.length/Math.sqrt(w.length*mine.length):0;
+  if(bare)return !asks(o)&&start&&start.test(plain(o))&&hits.length?s+.35:0;
+  if(question!==asks(o)||start&&(start===YES_START?NO_START:YES_START).test(plain(o))||no&&!w.includes(NO))return 0;
+  if(mine.length===1)return w.length<3&&hits.length?s:0;
+  return hits.length>1&&hits.some(x=>!COMMON.has(x))||s>=.8?s:0;};
+ options.forEach((list,i)=>{const top=Math.max(...list.map(fit));if(top>score+1e-9){score=top;best=i;tie=false;}else if(top&&Math.abs(top-score)<1e-9)tie=true;});
+ return score>=.34&&!tie?best:-1;
 }
 /* ---- when nothing written fits, the friend still answers what kind of thing it was ---- */
 const KINDS=[ // the first that fits, so the clearest come first
+ ['crisis',/\b(want to die|wanna die|wish i (was|were) dead|kill(ing)? myself(?! laughing)|end my life|end it all|suicid(e|al)|(hurt|hurting|harm|harming|cut|cutting) myself( on purpose)?|self[- ]harm|(don't|do not) want to (live|be alive|be here any ?more|exist))\b/],
  ['rude',/\b(hate you|stupid|shut up|idiot|ugly)\b/],
  ['askme',/\b(want|wanted|like|need) to ask\b[^?]*$|\b(have|got) (a|one|another|some) (quick |little |small )?questions?\b|\b(can|could|may) i ask (you )?(something|a question|one thing)\b|^ just asking\b/],
- ['nothing',/^ (oh,? |um,? |er,? |no,? |it's )?(nothing( much| really)?|never ?mind|nvm|forget it|no reason|just (checking|wondering|curious|bored|saying))\b/],
- ['low',/\b(sad|tired|worried|upset|lonely|stressed|sick|hurt|cry|crying|scared|afraid|awful|terrible|miserable|depressed|headache|exhausted|failed|bad day|want to die|kill myself)\b|\b(not|n't) (feel(ing)? )?(very |so |really )?(ok|okay|fine|well|happy|good)\b/],
+ ['help',/\bhelp me\b|\b(need|want) (some |your |a little )?help\b|\bcan (you|u) help\b/],
+ ['bored',/\bbored\b|\bnothing to do\b/],
+ ['nothing',/^ (oh,? |um,? |er,? |no,? |it's )?(nothing( much| really)?|never ?mind|nvm|forget it|no reason|just (checking|wondering|curious|saying))\b/],
+ ['low',/\b(sad|tired|worried|upset|lonely|stressed|sick|hurt|cry|crying|scared|afraid|awful|terrible|miserable|depressed|headache|exhausted|failed|bad day|have a cold|got a cold|a fever)\b|\b(not|n't) (feel(ing)? )?(very |so |really )?(ok|okay|fine|well|happy|good)\b/],
+ ['no',/^ (oh,? |um,? )?no[ ,]+(thanks|thank you)\b/],
  ['thanks',/\b(thank|thanks|cheers)\b/],
- ['how',/\bhow (are|r) (you|u)\b|\bhow's (it going|life|everything|your day)\b|\bhow (is|was) your day\b|^ (are )?you (ok|okay|all right|alright)\b|\bwhat's up\b/],
+ ['how',/\bhow (are|r) (you|u)\b|\bhow's (it going|life|everything|your day)\b|\bhow (is|was) your (day|weekend|week|morning|evening)\b|^ (are )?you (ok|okay|all right|alright)\b|\bwhat's up\b/],
  ['doing',/\bwhat (are|r) (you|u) (doing|up to)\b|^ (what )?(you|u) doing\b|\bare you busy\b/],
  ['bye',/\b(bye|goodbye|good ?night|see (you|ya)( (later|soon|tomorrow|then))?|talk (to you )?later|gotta go|(have|need) to go( now)?)[ !.]*$/],
  ['no',/\bsorry\b.*\b(can't|cannot|busy|won't)\b/],['sorry',/\b(sorry|apologi[sz]e|my fault)\b/],
- ['love',/\b(miss|love) (you|u)\b/],['good',/\b(passed|i won|good news|got the job|happy|excited|i did it|full marks)\b[^?]*$/],
+ ['love',/\b(miss|love) (you|u)\b/],['good',/\b(passed|i won|good news|got the job|happy|excited|i did it|full marks)\b(?! (birthday|new year|christmas|holidays|halloween|easter|valentine))[^?]*$/],
  ['laugh',/\b(ha(ha)+h?|lol|lmao|hehe|that's (so )?funny)\b/],['unsure',/\b(don't know|not sure|no idea|dunno)\b|^ (maybe|perhaps)\b/],
+ // What it is about, once it is clear that nothing above fits. These replies suit a question as well as a remark.
+ ['festive',/\b(merry christmas|christmas|xmas|new year('s)?|birthday|halloween|easter|happy holidays|valentine('s)?|anniversary)\b/],
+ ['joke',/\bjokes?\b|\bmake me laugh\b|\bsomething funny\b/],
+ ['really',/^ (oh )?(really|seriously|for real|are you (sure|serious|kidding)|you sure|no way)\b[^?]{0,8}[ ?!.]*$|\bwhat do you mean\b|\bdo you mean (it|that)\b/],
+ ['who',/^ (so )?who are you\b|\byour (full |real )?name\b|\bhow old are you\b|\bwhere (are you|do you come) from\b|\b(tell me )?about yourself\b/],
+ ['praise',/\byou(('re| are) (so |very |really |such |just |quite |pretty )*(a )?(nice|kind|funny|cute|handsome|pretty|smart|clever|amazing|sweet|cool|great|good|awesome|brave|lovely|beautiful|wonderful|brilliant|adorable|the best|my favou?rite|my best)| look (so |very |really )*(good|great|nice|cute|lovely|handsome|pretty|beautiful|amazing))\b|\bi (really )?like (you|u)[ !.]*$|\bi like your\b/],
+ ['cross',/\b(angry|furious|annoyed|annoying|mad at|so mad|pissed|frustrated)\b/],
+ ['yes',/^ (oh |ok |okay )?(yes|yeah|yep|sure|ok|okay)\b[ ,.!]+(let's|sounds|i'd|i would|please|of course)\b/],
+ ['invite',/\b(do (you|u)|(you|u)|would you( like)?|d'you) (want to|wanna|like to|fancy|feel like)\b|\b(shall|can|could|should) we\b|^ (hey[ ,]+|so[ ,]+)?(let's|wanna|want to|fancy)\b|\bare (you|u) free\b|\bjoin me\b|\bhang out\b|\b(come|go) with me\b/],
+ ['study',/\b(exams?|tests?|homework|study|studying|studied|revis(e|ing|ion)|school|class|classes|essays?|teachers?|university|college|grades?|quiz|quizzes|professors?|vocabulary|toeic|toefl|ielts|english)\b/],
+ ['sleep',/\b(sleep|sleeping|slept|sleepy|asleep|naps?|insomnia|dreams?|dreamt|dreamed|nightmares?|wake up|woke up|woken|stay(ed|ing)? up|(go|going|went|in|to) (to )?bed)\b/],
+ ['music',/\b(music|songs?|sing|singing|sang|singer|concerts?|bands?|albums?|guitar|piano|violin|playlists?|jazz|k-?pop|vinyl)\b/],
+ ['film',/\b(movies?|films?|cinema|netflix|tv|dramas?|anime|cartoons?|documentar(y|ies))\b/],
+ ['book',/\b(books?(?! (a|an|the|my|us|tickets?|flights?)\b)|novels?|reading|chapters?|authors?|poems?|poetry|sherlock|library)\b/],
+ ['trip',/\b(travel|travell?ing|trips?|vacation|holidays?|airport|(by|on a|the) plane|flights?|abroad|passport|suitcase|japan|tokyo|kyoto|paris|france|london|new york|korea|seoul|italy|beach)\b/],
+ ['food',/\b(eat|eats|eating|ate|eaten|hungry|starving|food|foods|lunch|dinner|breakfast|brunch|supper|snacks?|pizza|noodles?|ramen|rice|sushi|bread|cakes?|coffee|tea|milk|juice|cook|cooks|cooked|cooking|baked?|baking|restaurants?|cafe|chocolate|cookies?|biscuits?|ice cream|burgers?|chips|fries|dumplings?|hot ?pot|soup|sandwich(es)?|delicious|yummy|thirsty|steak|chicken|fruit|apples?|dessert|pudding)\b/],
+ ['animal',/\b(cats?|dogs?|pupp(y|ies)|kittens?|kitty|pets?|rabbits?|hamsters?|birds?|animals?|owls?|horses?)\b/],
+ ['weather',/\b(weather|rain|rains|rained|raining|rainy|sunny|snow|snowed|snowing|cloudy|windy|storms?|typhoon|umbrella|humid|degrees|freezing|(it's|it is|so|too|very|really) (cold|hot|warm)( (today|outside|here|now))?[ ?!.]*$|(cold|hot|warm) (today|outside|day|weather))\b/],
+ ['work',/\b(my (new )?(job|boss)|at work|after work|(go|going|went) to work|off work|work(ed|ing)? (late|today|tomorrow|all day)|overtime|colleagues?|coworkers?|part-?time|my shift|job interview|the office|internship|salary)\b/],
+ ['taste',/\b(what|which|who)('s| is| are) your favou?rite\b|\b(do|did|don't) (you|u) (really )?(like|love|hate|prefer|enjoy)\b|\bwhat (do|kind of|sort of) [^?]*(you|u) (like|love|enjoy)\b|\byour (hobby|hobbies)\b/],
  ['ask',/\?\s*$|^ *(what|why|how|when|where|who|do|does|did|are|is|can|could|would|will|have)\b/],
  ['hi',/^ (hi|hello|hey|hiya|yo|good (morning|afternoon|evening))\b[^?]{0,16}$/],
  ['ok',/^ (oh )?(ok|okay|yes|yeah|yep|yup|sure|alright|all right|fine|i see|got it|right|cool)( then| thanks)?[ !.,]*$/],
@@ -144,4 +184,9 @@ Annabeth:r(['Okay. One step at a time. What’s the first part?','好，一步�
 Eddie:r(['I’m sorry to hear that. Is there anything I can do?','聽到這個我很遺憾。我能幫什麼忙嗎？'],['Not at all. It’s my pleasure.','別客氣，是我的榮幸。'],['Let me check before I answer. I dislike guessing.','我查過再回答，我不喜歡用猜的。'],['Excellent. I’ll put it in the diary.','太好了，我記到行事曆裡。'],['Understood. No pressure at all.','了解，完全沒有壓力。'],['I see. Please, go on.','我明白了，請繼續。'],['I’ll assume it’s been a long day.','我就當妳今天很累了。']),
 Freddy:r(['Oh dear. Shall I do something silly? I’m good at that.','噢天啊。要我做點蠢事嗎？我很擅長。'],['Would you mind saying that again in front of Eddie?','妳可以在 Eddie 面前再說一次嗎？'],['I have an answer. It may even be the right one.','我有答案，說不定還是對的。'],['Marvellous! What could possibly go wrong?','太妙了！能出什麼錯呢？'],['A blow. But I shall recover by teatime.','真是打擊。不過下午茶前我就會好。'],['Good heavens. And then?','我的天，然後呢？'],['I’ve had worse from my own brother.','我親弟弟對我說過更難聽的。']),
 Susie:r(['Right. Phone off, kettle on. Tell me.','好。手機關掉，水燒上。跟我說。'],['You’re welcome. No invoice this time.','不客氣，這次不收費。'],['It depends. It always depends.','看情況。永遠都要看情況。'],['Good. I’ll hold you to that.','很好，我會記得妳答應過。'],['A clear no. I respect that.','拒絕得很清楚，我欣賞。'],['Noted. Go on.','記下了，繼續。'],['Careful. I write everything down.','小心，我什麼都會記下來。'])};
-for(const n in ANSWER){Object.assign(ANSWER[n],REPLIES[n]);if(TELL[n])ANSWER[n].tell=TELL[n];}
+/* Every kind has a list. The first lines are the oldest ones, and MORE follows them. */
+for(const n in ANSWER){const a=ANSWER[n];Object.assign(a,REPLIES[n]);if(TELL[n])a.tell=TELL[n];for(const k in a)a[k]=[a[k]];for(const k in MORE[n])a[k]=[...(a[k]||[]),...MORE[n][k]];}
+/* Real help, for a line that sounds as if she is in danger. 1925 is Taiwan’s free helpline, open all day. */
+const HELPLINE='（小島的朋友是寫好的角色，幫不上真的忙。如果妳真的很難受，現在就可以打 1925 安心專線，免費，24 小時都有人接；有立即危險請打 119 或 110。）';
+/* What this friend says now to that kind of line. They take turns, so nothing comes back until the rest have been heard; said remembers whose turn it is. */
+export function answer(n,kind,said,random=Math.random){const list=ANSWER[n][kind],key=n+':'+kind,i=Number.isInteger(said[key])?(said[key]+1)%list.length:Math.floor(random()*list.length);said[key]=i;return kind==='crisis'?[list[i][0],list[i][1]+HELPLINE]:list[i];}

@@ -8,7 +8,8 @@ const OLD='../assets/neural-audio/town/',NEW='../assets/neural-audio/recorded/',
 const newer=()=>{try{return localStorage.getItem('ecu_recorded_voice_v1')!=='no';}catch{return true;}};
 const find=(table,base,who,text)=>{const v=table[who];if(!v)return '';const k=lineKey(text);if(!sets.has(v))sets.set(v,new Set(v.keys.split(' ')));return sets.get(v).has(k)?`${base}${who.toLowerCase()}/${k}.mp3?v=${v.rev}`:'';};
 export const older=(who,text)=>find(VOICED,OLD,who,text);
-export const clip=(who,text)=>(newer()&&find(RECORDED,NEW+'town/',who,text))||older(who,text);
+// Someone with newer recordings keeps to that one voice: a line still waiting to be recorded is silent rather than spoken by the old one.
+export const clip=(who,text)=>newer()&&RECORDED[who]?find(RECORDED,NEW+'town/',who,text):older(who,text);
 /* The lines to say aloud keep their file names in both layers. */
 export const practice=(base,file)=>newer()&&PRACTICE.includes(file)?NEW+'characters/'+file:base+file;
 /* What to read out for a line that is written the way friends text: small letters, shouting in capitals, hours in figures. */
