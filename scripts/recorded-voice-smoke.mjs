@@ -1,4 +1,4 @@
-// The Gemini recordings really sound in the detective bureau and the IELTS pages, can be switched off, and never leave a button silent.
+// The Gemini recordings really sound in the detective bureau, the IELTS pages and the characters' lines, can be switched off, and never leave a button silent.
 // Usage: serve the repository on :8765, then `node scripts/recorded-voice-smoke.mjs` (optional: ECU_ENGINE=webkit).
 import {chromium,webkit,devices} from 'playwright';
 import assert from 'node:assert/strict';
@@ -31,5 +31,22 @@ try{
  await openCase();await page.locator('#detectiveDesk [data-dt="say"]').first().click();await page.waitForFunction(()=>window.device.length===1);assert.equal(asked.length,before,'No recording is fetched');
  await go('?r=on#/listening');assert.equal(await page.locator('#recordedVoice').isChecked(),false);await page.locator('#recordedVoice').check();
  await openCase();await page.locator('#detectiveDesk [data-dt="say"]').first().click();await sounds(1);console.log('ok   the voice centre switches between new and old voices');
+ // Characters: the chosen recordings in the voice centre and in a two-person scene, the approved voices as they were.
+ const last=re=>page.waitForFunction(r=>new RegExp(r).test(window.heard.at(-1)||''),re),room=n=>page.locator('#voiceCharacterStudio article').filter({has:page.locator('strong',{hasText:new RegExp('^'+n+'$')})});
+ const scene=()=>page.evaluate(async u=>{const {playCharacterScene}=await import(document.querySelector('script[src*="app.js"]')?u+'js/human-audio.js?v='+(await (await fetch(u+'js/app.js')).text()).match(/human-audio\.js\?v=([\w-]+)/)[1]:'');return playCharacterScene([['Cleo','害怕漸露','Safe? Do you have any idea what those seven days were like?'],['Harry','日常','Yeah, that works. See you then.']]);},base);
+ const label=()=>page.locator('#humanAudioMetadata').textContent();
+ await go('?r=cast#/listening');assert.match(await room('Chloe').textContent(),/Gemini Leda/);await page.locator('[data-human-cast="Chloe"]').click();await last('recorded/characters/chloe-v5-');
+ assert.match(await room('Harry').textContent(),/bm_fable/);await page.locator('[data-human-cast="Harry"]').click();await last('neural-audio/characters/harry-v5-');
+ assert.match(await room('George').textContent(),/Gemini Achird/);await room('George').locator('button').first().click();await last('recorded/characters/george-v5-');
+ if(shots){await room('George').scrollIntoViewIfNeeded();await page.screenshot({path:shots+'/cast.png'});}
+ for(const n of ['Draco','Ron']){await page.locator('#voicePerformanceLab article').filter({hasText:n}).locator('button').nth(2).click();await last('recorded/characters/'+n.toLowerCase()+'-(expr|tone)-dry');}
+ if(shots){await page.locator('#voicePerformanceLab').scrollIntoViewIfNeeded();await page.screenshot({path:shots+'/tones.png'});}
+ assert((await scene()).ok);await last('recorded/characters/chloe-[a-z0-9-]+0s467dfdmvp1m');assert.match(await label(),/Gemini · Leda/);if(shots)await page.screenshot({path:shots+'/scene.png'});await last('neural-audio/characters/harry-v5-');assert.match(await label(),/Kokoro/);
+ await page.evaluate(()=>document.getElementById('humanAudioDialog').close());console.log('ok   characters speak with the chosen recordings, approved voices are untouched');
+ await context.route('**/neural-audio/recorded/**',r=>r.abort());assert((await scene()).ok);await last('neural-audio/characters/chloe-expr-hesitant-');assert.match(await label(),/Kokoro/);await page.evaluate(()=>document.getElementById('humanAudioDialog').close());
+ await page.locator('[data-human-cast="Susie"]').click();await last('neural-audio/characters/susie-v5-');await context.unroute('**/neural-audio/recorded/**');console.log('ok   without the file, the older character voice plays and is named');
+ await page.locator('#recordedVoice').uncheck();const asked2=asked.length;assert.match(await room('Chloe').textContent(),/bf_emma/);assert.equal(await page.locator('#voicePerformanceLab article').filter({hasText:'Ron'}).count(),0);
+ await page.locator('[data-human-cast="Chloe"]').click();await last('neural-audio/characters/chloe-v5-');assert.equal(asked.length,asked2);await page.locator('#recordedVoice').check();assert.match(await room('Chloe').textContent(),/Gemini Leda/);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));console.log('ok   the switch brings back the older character voices');
  assert.deepEqual(errors,[]);console.log('Recorded voices, '+target+': PASS');
 }finally{await browser.close();}

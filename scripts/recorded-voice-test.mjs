@@ -6,7 +6,10 @@ import {fromOriginal} from '../js/detective-play.js';
 import {cases,caseMeta} from '../js/original-cases.js';
 import {IELTS_LISTEN} from '../js/exam-packs.js';
 import {OUTPUTS} from '../js/studios.js';
-import {matchRecordedAudio,matchAudio} from '../js/human-audio.js';
+import {matchRecordedAudio,matchAudio,asRecorded} from '../js/human-audio.js';
+import {CHARACTER_AUDIO} from '../js/character-voice-catalog.js';
+import {CHARACTER_RECORDINGS,CHARACTER_RECORDING_BASE,TONE_ONLY_RECORDINGS} from '../js/character-recordings.js';
+import {EXPRESSION_STYLES} from '../js/voice-expression.js';
 import {RECORDED_LINES,RECORDED_LINE_BASE} from '../js/recorded-lines-catalog.js';
 const used=new Set(),line=(text,accent,at)=>{
  const [item]=matchRecordedAudio(text,{accent}).items;assert(item,at+': no recording for "'+text.slice(0,60)+'"');
@@ -24,8 +27,25 @@ cases.forEach((row,i)=>{const c=fromOriginal(row,ORIGINAL_EXTRA[i],i,caseMeta[i]
 line(IELTS_LISTEN.find(q=>q.id==='il-05').transcript,'en-GB','IELTS listening');
 const speaking=OUTPUTS.filter(p=>p.view==='ielts'&&p.kind==='speaking'&&matchRecordedAudio(p.prompt).items.length);
 assert.equal(speaking.length,6);speaking.forEach(p=>line(p.prompt,'en-GB',p.title));
-const files=(await readdir(new URL('../'+RECORDED_LINE_BASE+'/',import.meta.url))).map(f=>f.replace('.mp3','')).sort();
+const files=(await readdir(new URL('../'+RECORDED_LINE_BASE+'/',import.meta.url))).filter(f=>f!=='characters').map(f=>f.replace('.mp3','')).sort();
 assert.deepEqual(files,Object.keys(RECORDED_LINES).sort(),'Files and catalogue match');
 assert.deepEqual([...used].sort(),files,'Nothing is left unused');
 for(const f of files)assert((await stat(new URL('../'+RECORDED_LINE_BASE+'/'+f+'.mp3',import.meta.url))).size>4000,f);
 console.log('Recorded voices: '+files.length+' lines, right accent, labelled as AI: PASS');
+
+// Characters with a chosen recording use it for every clip, and keep the older voice to go back to.
+const clips=new Set(),older=[];let own=0;
+for(const x of CHARACTER_AUDIO){
+ const y=asRecorded(x);if(!Object.hasOwn(CHARACTER_RECORDINGS,x.character)){assert.equal(y,x,x.character+' keeps the approved voice');continue;}
+ if(!y.older){older.push(x.id);continue;}
+ assert(/^Gemini /.test(y.voice)&&/非真人/.test(y.credit)&&y.neural&&!y.human,x.id);
+ for(const k of ['id','text','accent','character','expression'])assert.equal(y[k],x[k],x.id+' '+k);
+ assert.equal(asRecorded(y),y);clips.add(y.url.split('/').pop());own++;
+}
+assert.deepEqual(older.sort(),['clarisse','george','jason','theodore'].map(n=>'cast-'+n+'-v5-11u1w93y6ml37'),'Only the shared sample sentence of these four is still the older voice');
+for(const n of TONE_ONLY_RECORDINGS)for(const k of Object.keys(EXPRESSION_STYLES))clips.add(n.toLowerCase()+'-tone-'+k+'.mp3');
+const kept=(await readdir(new URL('../'+CHARACTER_RECORDING_BASE,import.meta.url))).sort();
+assert.deepEqual([...clips].sort(),kept,'Character files and catalogue match');
+for(const f of kept)assert((await stat(new URL('../'+CHARACTER_RECORDING_BASE+f,import.meta.url))).size>2000,f);
+assert.deepEqual(Object.keys(CHARACTER_RECORDINGS).filter(n=>['Harry','Adrian','Hermione','Percy','Annabeth','Cassian','Fred','Rowan','Vale','Moss'].includes(n)),[],'Approved voices are not replaced');
+console.log('Character recordings: '+own+' clips from '+kept.length+' files, older voices kept: PASS');
