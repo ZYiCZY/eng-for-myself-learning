@@ -2,7 +2,7 @@
 // positions stay in app.js (Paper 7); this file is the body, the menu and the home screen.
 import {esc} from './ui-shared.js?v=20261215-audio1';
 import {shelfRows} from './library-shelf.js?v=20261223-book1';
-import {SAMPLE_BOOK} from './reading-support.js?v=20261224-exam4';
+import {SAMPLE_BOOK} from './reading-support.js?v=20261225-nav1';
 import {studioLog} from './studios.js?v=20261215-audio1';
 
 const clock=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};

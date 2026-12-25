@@ -2,7 +2,7 @@ import {sceneImageURL} from './scene-image-url.js?v=1';
 import {zones,localTime} from './island-time.js';
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
 import {miniature} from './island-miniatures.js?v=20261215-audio1';
-import {renderMapHome} from './island-map-home.js?v=20261224-press9';
+import {renderMapHome} from './island-map-home.js?v=20261225-nav1';
 import {academyStatus} from './academy.js?v=20261215-audio1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {portraitArt as portrait} from './portrait-art.js?v=20261217-thumb1';
