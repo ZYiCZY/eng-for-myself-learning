@@ -32,7 +32,7 @@
 .iphone16-screen .ip-ig-post-head .ip-ig-author strong{overflow-wrap:anywhere}
 .mystery-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px 0}
 .mystery-tabs .btn{min-width:0;padding:10px 4px;white-space:normal;font-size:13px}
-.mystery-tabs .selected{border-color:var(--brand);background:var(--accent-soft);font-weight:700}
+.mystery-tabs .btn.selected{border-color:var(--brand);font-weight:700}
 .mystery-workspace .btn{white-space:normal;line-height:1.5;text-align:left}
 .mystery-workspace>.btn{margin-top:14px}
 .mystery-order{border-left:2px solid var(--line);margin:14px 0 14px 10px;padding-left:12px;display:grid;gap:8px}

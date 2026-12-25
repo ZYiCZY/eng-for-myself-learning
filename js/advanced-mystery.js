@@ -129,6 +129,19 @@ export function assessDeduction(s,claim){
 const clue=id=>evidence.find(x=>x[0]===id)||questions.find(x=>x[0]===id);
 const textOf=id=>{const x=clue(id);return x?(id.startsWith('T')?x[5]:x[4]):'';};
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
+// What to do next, in one sentence. It names a record only when that record is needed for this episode.
+export function nextMove(s){
+ if(s.ending==='supported')return null;
+ const id=chapters[s.chapter].required.find(x=>!s.read.includes(x));
+ if(id){
+  const c=clue(id);
+  if(id.startsWith('T')){const need=c[4].find(x=>!s.read.includes(x));if(!need)return {text:'去問 '+c[2]+'，按「出示證據並追問」。',tab:'people',person:c[2]};const n=clue(need);return {text:'到 '+n[2]+' 打開 '+need+' 這份紀錄。',tab:'scene',place:n[2]};}
+  return {text:'到 '+c[2]+' 打開 '+id+' 這份紀錄。',tab:'scene',place:c[2]};
+ }
+ if(s.chapter<3)return {text:'這一集必看的紀錄都看完了，拉到最下面就能進入下一集。'};
+ const pins=['E3','E8','E10','E11'].filter(x=>!s.pins.includes(x)).length;
+ return pins?{text:'找出能說明「文件被誰、依什麼許可、送去哪裡」的四份紀錄，按「釘選證據」。還差 '+pins+' 份。',tab:'scene'}:{text:'證據齊了，到「推論」選出結論。',tab:'deduction'};
+}
 export function mountAdvancedCase(root){
  let s=cleanState(studioLog()[KEY]),open=false,tab='scene',place='',person='',notice='';
  const button=(label,fn,cls='btn')=>{const b=node('button',label,cls);b.type='button';b.onclick=fn;return b;};
@@ -144,6 +157,7 @@ export function mountAdvancedCase(root){
  root.append(button('← 返回案件入口',()=>{open=false;render()}),node('h3','Episode '+(s.chapter+1)+' · '+chapters[s.chapter].title),node('p',chapters[s.chapter].zh+' · '+chapters[s.chapter].intro));
  const bar=row();for(const [id,label] of [['scene','現場與手機證據'],['people','人物與審問'],['board','證據牆'],['timeline','時間線'],['compare','矛盾分析'],['deduction','推論'],['journal','調查筆記']]){const b=button(label,()=>{tab=id;notice='';render()},'btn '+(tab===id?'primary':''));b.setAttribute('aria-pressed',String(tab===id));bar.append(b)}root.append(bar);
  const status=node('p',notice||('已調查 '+s.read.length+' · 釘選 '+s.pins.length+' · 關聯 '+s.links.length));status.setAttribute('role','status');root.append(status);
+ const move=nextMove(s);if(move){const box=node('p',null,'case-next');const words=node('span');words.append(node('b','下一步'),' '+move.text);box.append(words);if(move.tab&&!(tab===move.tab&&(!move.place||place===move.place)&&(!move.person||person===move.person)))box.append(button('帶我去',()=>{tab=move.tab;if(move.place)place=move.place;if(move.person)person=move.person;notice='';render()},'btn primary'));root.append(box);}
  const card=(id,title,text)=>{const n=node('article',null,'card');n.append(node('strong',id+' · '+title));if(s.read.includes(id))n.append(node('p',text),button(s.pins.includes(id)?'取消釘選':'釘選證據',()=>pin(id)));else n.append(button('開啟紀錄',()=>read(id)));return n;};
  if(tab==='scene'){
  const locations=[...new Set(chapters.slice(0,s.chapter+1).flatMap(x=>x.locations))];if(!locations.includes(place))place=chapters[s.chapter].locations[0];
