@@ -2,6 +2,15 @@ rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
   function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+  match /users/{uid}/ecuLive/{key} {
+   allow get: if owner(uid);
+   allow create, update: if owner(uid)
+     && key in ['ecu_town_v1','ecu_progress_v2','ecu_game_v1','ecu_story_missions_v1','ecu_daily_journey_v1','ecu_skill_practice_v1']
+     && request.resource.data.keys().hasOnly(['value','updatedAt'])
+     && request.resource.data.value is string
+     && request.resource.data.value.size() <= 900000
+     && request.resource.data.updatedAt == request.time;
+  }
   match /users/{uid}/ecuCloud/latest {
    allow read: if owner(uid);
    allow create, update: if owner(uid)
@@ -22,3 +31,4 @@ service cloud.firestore {
   }
  }
 }
+

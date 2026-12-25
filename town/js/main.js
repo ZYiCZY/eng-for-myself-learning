@@ -1,3 +1,4 @@
+import {extraReply} from './island-reply.mjs';
 // The town engine: walking, entering, sitting, eating, working, dressing, reading, flying and running errands.
 import {INK,oval,poly,line,path,shadow,text,sky,cloud} from './kit.js';
 import {img,load,frame,icon,food,bust,person as paintPerson,size as frameSize,bit,FACES,FOODS,CREW,warm,held} from './sprites.js';
@@ -444,7 +445,7 @@ function chat(n){thread=null;const T=TEXTS[n];sheet(n,'',b=>{hand.backTo(inbox);
     else if(S.meet?.n!==n)say('Sorry, I only just saw this!','抱歉，我現在才看到！',my=>{q.done=true;send(n,my,T.no);});}
    say('Where are you?','你在哪裡？',my=>{const w=plan(n,now()).place;send(n,my,follower?.name===n?['Er… right next to you?','呃……就在妳旁邊？']:fill(T.here,n,now()));if(w!=='bed')need('social',1);});
    if(follower?.name!==n&&!room?.abroad&&room?.id!=='hall')say('Can you come and find me?','可以來找我嗎？',my=>{const p=plan(n,now()).place,yes=!['school','bed'].includes(p)&&!kept.has(n)&&(hearts(n)>1||rel(n).trust>=6||dice('come',n,Math.floor(now()/60))>.3);if(send(n,my,yes?T.come:fill(T.busy,n,now()))&&yes)coming=n;});}
-  if(!waiting)(hand.out?reply:row).append(typeRow(text=>{const found=check(text),i=closest(found.fix,lines.map(l=>[l[0]])),my=[text,'',S.life?{}:{fix:found.fix,why:found.why}];if(i>=0)lines[i][1](my);else{const kind=KIND(found.fix);send(n,my,inTurn(n,kind,S.said??={}),kind==='crisis');if(kind!=='rude')need('social',2);}},'Write your own message'));
+  if(!waiting)(hand.out?reply:row).append(typeRow(text=>{const found=check(text),i=closest(found.fix,lines.map(l=>[l[0]])),my=[text,'',S.life?{}:{fix:found.fix,why:found.why}];if(i>=0)lines[i][1](my);else{const kind=KIND(found.fix);const bonus=kind==='crisis'||kind==='rude'?null:extraReply(n,text,box(n));send(n,my,bonus??inTurn(n,kind,S.said??={}),kind==='crisis');if(kind!=='rude')need('social',2);}},'Write your own message'));
   if(!hand.out)row.append(button('← All messages','回訊息列表',()=>inbox(),'back'));
   const last=list.lastElementChild;setTimeout(()=>last&&last.scrollIntoView({block:'nearest'}),0);},hangUp);thread=n;badge();save();}
 let coming=null;const hangUp=()=>{thread=null;if(!coming)return;const c=coming;coming=null;const g=guests.find(o=>o.name===c)||null;setTimeout(()=>join(c,g).then(()=>bubble(friend(c),VOICE[c].wave)),1000);};
