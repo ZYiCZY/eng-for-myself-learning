@@ -323,7 +323,7 @@ python -m http.server 8765
 - 英文（`town/js/english.js`）：和十位朋友的對話有簡單、自然、挑戰三種難度；對話、短推理和朋友的訊息裡有底線的字可以點開看意思並收下。可以自己打字回答，程式會和寫好的回答比對並檢查幾種常見錯誤，不是 AI，也不保證整句完全正確。收下的字和改過的句子由 `js/town-review.js` 加進網站的詞庫複習與文法筆記（每筆只加一次），學院錯題可在「複習」頁直接重做，不算正式成績。「純生活模式」會關掉查字標記、點餐問答、改錯提示和首頁的今日任務。
 - 音樂（`town/js/records.js`）：唱片行和選單的「Music」用網站原本的播放器與 37 首授權錄音，收藏和手機音樂 App 是同一份，自己匯入的檔案也會出現。載入失敗、外部音樂模式、iPhone 不能由網頁調音量時都會說明。
 - Chloe 的手機（`town/js/handset.js`、`town/handset.css`，右上角「Phone」）：有外框、狀態列和主畫面，16 個 App 都是小島原本的功能，在手機螢幕裡打開。時間是小島時間，電量就是精力。圖示和桌布在 Figma 節點 142:20、142:21。測試是 `scripts/town-phone-smoke.mjs`。
-- 朋友的聲音（`town/js/voice.js`）：十位朋友的每一句台詞都有錄音（AI 語音，不是真人），用的是全站同一組角色聲線。面對面說話會自動播，名字旁的 🔊 可以重聽；手機訊息按 🔊 才播。「Menu → Display」可改成按了才播，或和手機上別的音樂一起播。店員、老師等路人沒有指定聲線，所以沒有聲音。台詞清單由 `scripts/town-voice-lines.mjs` 產生，錄音用 `scripts/generate-town-voices.py`（Kokoro-82M，免費、在本機跑）；改了台詞沒補錄音，`scripts/town-voice-test.mjs` 會擋下來。換聲線時同檔名覆蓋並調高 `REV`。
+- 朋友的聲音（`town/js/voice.js`）：十位朋友寫好的台詞都有錄音（會變動的句子，例如轉述昨天和誰見面，沒有聲音）（AI 語音，不是真人），用的是全站同一組角色聲線。面對面說話會自動播，名字旁的 🔊 可以重聽；手機訊息按 🔊 才播。「Menu → Display」可改成按了才播，或和手機上別的音樂一起播。店員、老師等路人沒有指定聲線，所以沒有聲音。台詞清單由 `scripts/town-voice-lines.mjs` 產生，錄音用 `scripts/generate-town-voices.py`（Kokoro-82M，免費、在本機跑）；改了台詞沒補錄音，`scripts/town-voice-test.mjs` 會擋下來。換聲線時同檔名覆蓋並調高 `REV`。
 - 自己打字時（`town/js/replies.js`）：會先分辨是打招呼、想問事情、沒事、道歉、道別、難過還是好消息，再用那位朋友的口吻回答。這是比對字句，不是 AI 聊天。
 - 電臺、Podcast、歌曲試聽和 YouTube（`town/js/airwaves.js`，選單「Radio & TV」、唱片行、家裡的留聲機）：電臺來自 Radio Browser 公開目錄，Podcast 用 Apple 公開目錄找節目、聲音來自節目自己的網站，會記住聽到哪裡；歌曲只有 Apple 提供的約 30 秒官方試聽，不是整首；YouTube 用官方嵌入播放器，走路時留在畫面上。收藏和原站手機共用。能不能播由來源決定，CI 只用模擬回應測過。
 - 口說（`town/js/speaking.js`，學院黑板和選單「Say it aloud」）：十位朋友各 6 句跟讀，示範用網站原本的角色聲線（AI 語音，不是真人）；12 題口說題有參考說法。錄音只留在開著的視窗，不打分數。「看看聽得出哪些字」和回答時的「Say it」使用瀏覽器的語音服務（會送到 Apple 或 Google 等），第一次使用前會先說明。

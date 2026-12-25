@@ -58,7 +58,8 @@ if __name__ == "__main__":
         for i, x in enumerate(pool.map(record, jobs, chunksize=4)):
             made += x
             if i % 100 == 0: print(i, "of", len(jobs), flush=True)
-    have = {n: sorted({k for m, _, _, k in lines if m == n and (OUT / n.lower() / (k + ".mp3")).exists()}) for n in CAST}
+    lines += json.loads(subprocess.check_output(["node", str(ROOT / "scripts/town-voice-lines.mjs"), "--chloe"]))  # hers are recorded elsewhere, and listed when the files are here
+    have = {n: sorted({k for m, _, _, k in lines if m == n and (OUT / n.lower() / (k + ".mp3")).exists()}) for n in [*CAST, "Chloe"]}
     body = ",\n".join(f"{n}:{{rev:{REV.get(n, 1)},keys:'{' '.join(k)}'}}" for n, k in have.items() if k)
     (ROOT / "town/js/voiced.js").write_text("// Made by scripts/generate-town-voices.py: which lines of each friend have a recording, by lineKey (js/voice-key.js).\nexport const VOICED={\n" + body + "};\n", encoding="utf-8")
     print("made", made, "of", len(jobs))

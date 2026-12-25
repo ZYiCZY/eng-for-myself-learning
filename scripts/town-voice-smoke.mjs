@@ -1,6 +1,10 @@
 // The friends speak: every written line has a recording that loads, a talk speaks by itself, 🔊 says it again, and the settings are kept.
 import {chromium,webkit,devices} from 'playwright';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {VOICED} from '../town/js/voiced.js';
+import {lineKey} from '../js/voice-key.js';
+const root=new URL('../',import.meta.url),ASK=lineKey('What’s new?'),short=readFileSync(new URL(`assets/neural-audio/town/percy/${lineKey('Yo!')}.mp3`,root));
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/',engine=process.env.ECU_ENGINE||'chromium',shots=process.env.TOWN_SHOTS;
 const {defaultBrowserType,...phone}=devices[engine==='webkit'?'iPhone 15':'Pixel 7'];
 const browser=await (engine==='webkit'?webkit:chromium).launch(engine==='chromium'?{args:['--autoplay-policy=no-user-gesture-required']}:{});
@@ -24,6 +28,11 @@ try{for(const [name,options] of [['phone',phone],['desktop',{viewport:{width:128
  await step('she can have it only when she taps',async()=>{const set=async t=>{await p.click('#menu');await p.locator('#sheet button',{hasText:'Display'}).click();await p.locator('#sheet button',{hasText:t}).click();assert.equal(await p.locator('#sheet button',{hasText:t}).getAttribute('aria-pressed'),'true');};
   await set('When I tap');await shot('settings');await p.click('#sheet .x');const n=await said();await talk('Draco');await p.locator('#talk .hear').waitFor();assert.equal(await said(),n);await p.locator('#talk .hear').click();assert.equal(await said(),n+1);assert.match(await last(),/draco/);
   await choose('Just saying hi');await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction('window.__ready===true');assert.equal(await p.evaluate(()=>__town.S().voice),1);});
+ // Chloe's recordings come later, so one is lent to her here: her question is heard first, and the friend answers when she has finished.
+ await step('Chloe’s own answer is heard before her friend’s',async()=>{await p.route('**/town/js/voiced.js*',r=>r.fulfill({contentType:'text/javascript',body:'export const VOICED='+JSON.stringify({...VOICED,Chloe:{rev:1,keys:ASK}})}));await p.route('**/town/chloe/*.mp3*',r=>r.fulfill({contentType:'audio/mpeg',body:short}));
+  await p.evaluate(()=>{__town.S().voice=0;});await p.evaluate(()=>{const k='ecu_town_v1',s=JSON.parse(localStorage.getItem(k));s.voice=0;localStorage.setItem(k,JSON.stringify(s));});await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction('window.__ready===true');
+  await talk('Harry');await p.locator('#talk .hear').waitFor();await choose('What’s new?');await p.waitForFunction(()=>window.__said.some(u=>/town\/chloe\//.test(u)));
+  await p.waitForFunction(()=>/town\/harry\//.test(window.__said.at(-1)));const l=await p.evaluate(()=>window.__said.map(u=>u.match(/town\/(\w+)\//)[1]));assert.deepEqual(l,['harry','chloe','harry']);});
  assert.deepEqual(asked.filter(x=>x[0]>=400),[]);assert(asked.length);assert.deepEqual(errors,[]);await context.close();}
  console.log(`town voices ${engine}: passed`);
 }finally{await browser.close();}
