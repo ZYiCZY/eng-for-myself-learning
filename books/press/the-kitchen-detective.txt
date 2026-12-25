@@ -1,0 +1,612 @@
+title: The Kitchen Detective
+subtitle: Why Food Does What It Does
+level: B1
+subject: 食物科學
+colour: #9a4a1f
+intro: 外婆的番茄湯突然變了味道，食譜沒改、鍋子沒換，客人卻一個個不來了。Teo 從舌頭、鼻子、火候查到冰箱，才發現有人一直偷偷守著這碗湯。一邊破案，一邊懂料理的科學。
+
+# The Soup That Changed
+> Explain the difference between taste and flavour.
+> Name the five basic tastes.
+> Describe the problem at the Blue Spoon.
+
+## Table six
+The Blue Spoon is a small restaurant with nine tables, and for forty-one years people have come there for one thing: Livia's tomato soup. They came after weddings and after funerals. One man came every Friday, sat at table six, ate his soup and went home without a word.
+In March, Livia turned seventy-eight and stopped cooking. She gave the kitchen to her grandson Teo, who was twenty-six and had worked in good restaurants. She also gave him a sheet of paper with the recipe. Teo followed it exactly. He used the same tomatoes from the same farmer, the same onions and the same salt.
+In April, the man at table six put down his spoon after three mouthfuls. "It is very nice," he said politely. He did not come back the next Friday. By June, half of the old customers had gone. Nobody complained. They all said the same sad word: nice.
+Teo was not angry. He was curious, and a little afraid. "The recipe is the same," he told his friend Priti, who taught science at the school across the street. "How can the soup be different?" Priti took out a notebook. "Then something is different that is not in the recipe," she said. "Let us find it."
+
+## Five, not a thousand
+We say that food has a thousand tastes. In fact the tongue can do only a few things. Scientists speak of five basic tastes: sweet, sour, salty, bitter and umami, which is the deep taste of meat, mushrooms and old cheese. For each of them there are special cells with special receptors, a kind of lock that opens only for the right key [1].
+You may remember a picture from school: a tongue with sweet at the front, sour at the sides and bitter at the back. It is in many old books, and it is wrong. All five tastes can be felt on all the parts of the tongue that have taste buds. You can test it yourself. Put a little salt on the tip of your tongue, where the picture says that you should taste only sugar.
+Why do we have these five? They are probably messages from long ago. Sweet means energy. Salty means minerals that we need. Umami often means protein. Sour can be a warning that fruit is not ready or that milk is too old. Bitter can mean poison, and so small children hate it. Many adults learn to love it. Think of coffee.
+
+## Taste and flavour
+But where are strawberry, cinnamon and smoke? They are not on the tongue at all. They come from the nose. What we call flavour is a picture that the brain paints with several colours: taste from the tongue, smell from the nose, and also heat, sound, colour and memory.
+@table Taste and flavour
+Word | What it means | Example
+Taste | What the tongue notices | Sweet, salty, sour, bitter, umami
+Smell | What the nose notices | Vanilla, smoke, basil
+Flavour | Everything together in the brain | "It tastes like my grandmother's soup"
+@end
+@fig flavour | The brain builds flavour from several senses. If one of them changes, the whole picture changes.
+@key
+The tongue gives you five notes. The nose gives you the song.
+@end
+@case The first list
+Priti wrote four words in her notebook: people, tools, ingredients, time. "Something in one of these has changed," she said. "What is new since March?"
+Teo thought about it. There was a new pan, because the old one was ugly. There was a big new fridge. Livia was no longer there. "And Sam left," he added. "Sam washed the dishes for eleven years. He moved to his sister's town in the same week." "Does a dishwasher change a soup?" asked Priti. "Of course not," said Teo. She wrote it down all the same.
+@end
+
+@words
+flavour | n. | what you notice in food through taste and smell together | 風味 | a strong flavour
+receptor | n. | a part of a cell that reacts to one kind of thing | 受器 | a taste receptor
+bitter | adj. | with a strong taste like black coffee | 苦的 | a bitter taste
+sour | adj. | with a taste like lemon | 酸的 | sour milk
+ingredient | n. | one of the foods used to make a dish | 食材 | fresh ingredients
+recipe | n. | instructions for cooking something | 食譜 | follow a recipe
+mouthful | n. | the amount of food that you put in your mouth at one time | 一口 | three mouthfuls of soup
+protein | n. | a substance in meat, eggs and beans that the body needs | 蛋白質 | rich in protein
+@end
+@quiz
+? What is strange about the soup?
+- The recipe was lost.
++ The recipe is the same, but the soup is not.
+- The farmer sold bad tomatoes.
+- The customers complained loudly.
+= 食譜和食材都一樣，客人卻覺得不對，所以要找「食譜沒寫的東西」。
+? What is wrong with the old picture of the tongue?
+- It shows too many tastes.
+- It forgets the teeth.
++ All five tastes can be felt on all the parts with taste buds.
+- Sweet is only at the back.
+= 舌頭地圖是錯的，有味蕾的地方都能嚐到五種基本味。
+? Where does the flavour of strawberry mostly come from?
++ The nose
+- The tip of the tongue
+- The teeth
+- The stomach
+= 舌頭只管五種基本味，草莓、肉桂這類香氣靠鼻子。
+? Why does Priti write down Sam's name?
+- She thinks that he took the recipe.
+- She wants to offer him a job.
+- He cooked the soup.
++ She lists every change, even one that seems unimportant.
+= 好的調查先把所有改變都記下來，不急著刪掉看似無關的。
+@end
+@write Describe a dish from your childhood. What did it taste of, and what did it smell of? Write five sentences.
+My aunt made rice with egg and a little soy sauce. It was salty and soft, and it was always a bit too hot. The kitchen smelled of sesame oil and of her hand cream. I have tried to make it many times, and the salt is right. But I cannot buy the hand cream any more.
+@end
+
+# The Nose Knows
+> Explain how smell reaches the nose from inside the mouth.
+> Describe an experiment about the sound of food.
+> Say why the same food can seem different.
+
+## Two doors to the nose
+Try this at home. Hold your nose closed and put a piece of apple in your mouth. Chew it. Then do the same with a piece of raw potato. Many people cannot easily tell them apart. Now open your nose, and suddenly the apple is an apple.
+Smell has two doors. The first is the front door: you breathe in through the nose, and the smell of bread arrives from the street. The second is a back door. When you chew and swallow, warm air carries smells from your mouth up into the nose from behind. You do not feel this. The brain tells you that everything is happening on your tongue.
+That is why food is boring when you have a cold. Your tongue is working perfectly. It can still tell you that the soup is salty. But the back door is shut.
+
+## Your ears eat too
+Is it only the nose? In 2004 two scientists asked people to bite potato chips in front of a microphone. The people heard their own bites through headphones. They did not know that the scientists were changing the sound. When the sound was louder, or when only the high part of the sound was made louder, the chips seemed crisper and fresher. The chips themselves were all the same [2].
+So we eat with our ears as well. We also eat with our eyes. A red drink seems sweeter to many people than a clear one. Soup in a heavy bowl can seem richer than soup in a paper cup. This is not stupid. For the brain, all of this is information about the food, and it uses everything that it can get.
+@table How to test your senses
+What you do | What you may notice
+Close your nose and eat a sweet | Only "sweet", and no fruit
+Open your nose again | The fruit appears at once
+Eat a chip with earplugs | It seems a little old
+Eat in the dark | It is harder to say what it is
+@end
+
+## When the nose goes quiet
+Many people lose some of their sense of smell as they become older, and others lose it after an illness. It often happens so slowly that they do not notice it. They say that food is not as good as it used to be. They add more salt and more sugar, because the tongue still answers. Some feel ashamed and tell nobody.
+If you or someone in your family suddenly cannot smell, it is a good idea to talk to a doctor. It can have many causes, and there is also a danger in the kitchen: a person who cannot smell does not notice smoke, gas or bad milk.
+@key
+When food seems boring, ask first about the nose and only then about the salt.
+@end
+@case A visit to Livia
+On Sunday Teo took a bowl of his soup to Livia. She now lived in a small flat above the bakery. "How is it?" he asked. She ate slowly. "It is good, my dear," she said. "It is just as it should be."
+Teo was happy for about ten seconds. Then he saw that something was burning. A piece of toast was turning black, and grey smoke was coming out of the kitchen. He ran and pulled out the plug. Livia was still sitting at the table with her spoon. "What are you doing?" she asked. "Is something wrong?"
+On the way home he told Priti about it. "She was one metre away from it," he said. Priti stopped walking. "How long has your grandmother been unable to smell?" she asked.
+@end
+
+@words
+chew | v. | to break food with your teeth | 咀嚼 | chew slowly
+swallow | v. | to make food go down from the mouth | 吞嚥 | swallow a pill
+crisp | adj. | hard, dry and easy to break, in a pleasant way | 酥脆的 | a crisp apple
+sense | n. | one of the ways in which we notice the world | 感官 | the sense of smell
+notice | v. | to see, hear or feel something | 注意到 | notice a change
+ashamed | adj. | feeling bad about yourself | 羞愧的 | feel ashamed
+raw | adj. | not cooked | 生的 | a raw potato
+plug | n. | the part that connects a machine to electricity | 插頭 | pull out the plug
+@end
+@quiz
+? Why is food boring when you have a cold?
+- The tongue stops working.
++ Smells from the mouth cannot reach the nose.
+- The food becomes less salty.
+- You chew too slowly.
+= 舌頭沒壞，是口腔後面通往鼻子的「後門」塞住了。
+? What did the scientists change in the experiment with chips?
+- The salt
+- The age of the chips
++ The sound that people heard
+- The colour of the room
+= 洋芋片都一樣，只改耳機裡的聲音，大家就覺得比較脆、比較新鮮。
+? Why do people who smell less often add salt?
++ Their tongue can still taste it.
+- Salt repairs the nose.
+- Doctors tell them to.
+- Salt has a strong smell.
+= 鼻子不靈但舌頭還行，所以用鹹、甜補回「有味道」的感覺。
+? Why does Priti think that Livia cannot smell?
+- Livia did not like the soup.
+- Livia lives above a bakery.
+- Livia burns toast every day.
++ Livia sat close to the smoke and noticed nothing.
+= 煙就在一公尺外，她卻問「怎麼了？」
+@end
+@write A friend says that food has no taste since they had a cold. What would you tell them? Write five sentences.
+Your tongue is probably fine, but your nose is still asleep. Try to eat things that you can feel, such as crisp vegetables or something cold. Do not put too much salt on everything. Be careful with the gas and with old milk, because you may not smell them. If it does not get better, please ask a doctor about it.
+@end
+
+# The Brown Secret
+> Explain why boiled and roasted food taste different.
+> Describe what happens when food turns brown.
+> Give two rules for browning food well.
+
+## A hundred degrees
+Put an onion in boiling water for half an hour. It becomes soft, white and mild. Now put another onion in a hot pan with a little oil. It becomes golden, then brown, and people come into the kitchen and ask what is for dinner. It was the same onion. What happened?
+The answer is a number. Water boils at 100 degrees, and it cannot get hotter than that in an open pot. More fire only makes more steam. So as long as food is wet, its surface stays at about 100 degrees. Oil and dry air can become much hotter, and above about 140 degrees something new begins.
+
+## Hundreds of new smells
+At high heat, some sugars in the food meet some building blocks of protein, and they begin to react. The first products react again with each other, and so on. After a few minutes there are hundreds of new substances. Many of them have a colour, and many of them have a smell. This is called the Maillard reaction, after the French scientist Louis-Camille Maillard, who described it in 1912.
+You know its work very well. It is the crust of bread, the outside of a steak, roasted coffee, toast, and the brown bits at the bottom of the pan. None of these smells existed before. The cook did not add them. The heat made them.
+@fig browning | Wet food stays at about 100 degrees. The brown smells begin only when the surface is dry and much hotter.
+If you go too far, the brown becomes black. Then the food is bitter, and it is not good for you. A good cook looks for the place between golden and black, and often it is only one minute wide.
+
+## Two rules
+The first rule is: dry it. Water on the surface must boil away before the browning can start. If you put wet mushrooms into a pan, they sit in their own soup.
+The second rule is: give it space. If you put too much into the pan at once, the food cools it down, and the steam cannot escape. You wanted to roast, but now you are boiling.
+There is also a famous mistake. Many people say that a hot pan "closes" the meat and keeps the juice inside. It does not. Listen: the meat goes on making noise in the pan, and that noise is water that is leaving. We brown meat because it smells wonderful, and not to lock the door.
+@table Wet heat and dry heat
+Method | Surface temperature | Result
+Boiling, steaming | About 100 degrees | Soft, pale, mild
+Frying in a little oil | Often 150 degrees or more | Brown, crisp, strong smell
+Baking bread | The inside stays under 100, the crust gets much hotter | Soft inside, brown outside
+@end
+@key
+Brown is a flavour. You cannot get it from water.
+@end
+@case The ugly pan
+Teo took the old pan out of the box under the stairs. It was heavy, black iron, and it had a crack in the handle. The new one was light and smooth, and nothing stuck to it.
+He cooked onions in both. In the new pan they became soft and yellow, and the pan stayed clean. In the old one they turned dark gold, and they left a brown layer at the bottom. He poured the tomatoes on top and scraped with a wooden spoon. The brown layer came off and disappeared into the soup.
+"That is clue number one," he said, and he tasted it. It was better. It was really better. But when he gave a cup to the baker, who had known the soup for thirty years, the baker shook her head. "You are getting closer," she said. "You are in the right street. But it is not the right house."
+@end
+
+@words
+surface | n. | the outside or top part of something | 表面 | a dry surface
+steam | n. | the gas from hot water | 蒸氣 | hot steam
+react | v. | to change when meeting another substance | 起反應 | react with sugar
+crust | n. | the hard outside of bread | 麵包皮 | a brown crust
+roast | v. | to cook with dry heat | 烘烤 | roast vegetables
+mild | adj. | not strong | 溫和的 | a mild taste
+escape | v. | to get out | 逃出、散出 | let the steam escape
+scrape | v. | to remove something from a surface with an edge | 刮 | scrape the pan
+@end
+@quiz
+? Why does boiled food not turn brown?
+- There is no salt in the water.
++ Its surface stays at about 100 degrees.
+- Water removes all the sugar.
+- It is cooked too quickly.
+= 水最高約 100 度，而褐變要表面乾燥、溫度高很多才會開始。
+? What is the Maillard reaction?
+- A way of keeping food cold
+- The noise of water in a pan
++ A chain of changes between sugars and parts of protein at high heat
+- A French recipe for onions
+= 糖和蛋白質的組成單位在高溫下連續反應，生出上百種新香氣。
+? What happens if you put too many mushrooms into a pan?
++ The pan cools and they boil in their own water.
+- They burn at once.
+- They become sweeter.
+- They stay dry.
+= 食材太多會降溫、蒸氣散不掉，想煎卻變成煮。
+? What does the sound of meat in the pan tell us?
+- The meat is closed.
+- The pan is too cold.
+- The oil is old.
++ Water is still leaving the meat.
+= 滋滋聲就是水分在跑，所以「煎封鎖住肉汁」不是真的。
+@end
+@write Explain to a beginner how to make good fried mushrooms. Use "because" twice. Write five sentences.
+First dry the mushrooms with a cloth, because water stops them from turning brown. Heat the pan well before you put in the oil. Do not use all the mushrooms at once, because they need space. Leave them alone for two minutes and do not move them. Put in the salt at the end, when they are already golden.
+@end
+
+# Salt, Sour and Something Deep
+> Describe what salt and acid do to other flavours.
+> Tell the story of umami.
+> Use a simple method to correct a boring dish.
+
+## More than salty
+If you put a tiny amount of salt into chocolate cake, nobody says that the cake is salty. They say that it is more chocolatey. Salt does two jobs. It gives its own taste, and it also makes bitter things less bitter, so other flavours can come forward.
+Our bodies need some salt, but many people eat more than doctors recommend, and most of it is already hidden in bread, sauces and ready meals. The best time to be careful is therefore in the shop, and not only at the table. If you have high blood pressure, follow your doctor's advice and not a cookbook.
+
+## A little lemon
+Acid is the forgotten helper. Lemon juice, vinegar, yoghurt and tomatoes are all sour. A few drops of lemon can wake up a heavy soup or a fat piece of fish. If a dish is boring and more salt does not help, it often needs acid. If it is too sour, a little fat or sugar can make it softer.
+
+## The professor's soup
+In 1908 a Japanese chemist, Kikunae Ikeda, was thinking about his dinner. The soup was made with a seaweed called kombu, and it had a taste that was not sweet, sour, salty or bitter. It was something else. He worked with many kilos of seaweed, and in the end he found the substance: glutamate. He called the taste "umami", from the Japanese word for delicious [3].
+For a long time many scientists outside Japan did not believe him. Today umami is accepted as the fifth taste. Glutamate is in tomatoes, mushrooms, soy sauce, fish sauce, ham and old cheese. When a cheese gets old, its protein slowly breaks into small pieces, and glutamate becomes free. That is why old cheese tastes deeper than young cheese.
+Different kitchens found this out without any chemistry. Italian cooks put cheese on tomatoes. Japanese cooks put dried fish together with seaweed. Many cooks in Asia use a spoon of fermented beans. They were all looking for the same key.
+@table What is missing?
+The dish seems... | Try first | Then ask
+Flat, with no taste | A little salt | Did you use enough at the beginning?
+Heavy or boring | Lemon or vinegar | Is there too much fat?
+Thin and empty | Something with umami | Was anything browned?
+Too sharp | A little fat or sugar | Did you put in too much acid?
+Too salty | More water or more vegetables | Did you taste it early enough?
+@end
+@key
+Taste, change one small thing, and taste again. Do not add three things at once.
+@end
+@case The bill from the cheese shop
+Priti did not look at the food. She looked at the paper. Restaurants keep their bills, and in a drawer there were eleven years of them. "Tell me," she said, "is there any cheese in the recipe?" "No cheese," said Teo. "Only tomatoes, onions, oil, bread, salt and basil."
+"Then why did the Blue Spoon buy two kilos of old cheese every month?" Teo laughed. "That was for the pasta." He looked at the bills again, and he stopped laughing. In January there had been no pasta on the menu, and still there were two kilos.
+He ran up to the shelf above the stove. Behind the flour stood a glass jar that he had never opened. It was full of something hard and yellow. They were pieces of cheese rind, the hard outside that people throw away. On the jar there was a label, and it was not in Livia's handwriting. It said: "One in the pot. Take it out before Mrs L. sees it."
+@end
+
+@words
+acid | n. | a sour substance such as lemon juice | 酸 | add a little acid
+vinegar | n. | a sour liquid used in cooking | 醋 | a spoon of vinegar
+seaweed | n. | a plant that grows in the sea | 海藻 | dried seaweed
+substance | n. | a particular kind of material | 物質 | an unknown substance
+flat | adj. | (of food) without an interesting taste | 平淡的 | a flat soup
+rind | n. | the hard outside of cheese or fruit | 硬皮 | cheese rind
+drawer | n. | a box in a desk that slides out | 抽屜 | open a drawer
+label | n. | a small piece of paper with information | 標籤 | read the label
+@end
+@quiz
+? Why is there a little salt in many cakes?
+- It keeps them warm.
+- It makes them salty.
++ It makes bitterness weaker and helps other flavours.
+- It is cheaper than sugar.
+= 少量的鹽會壓低苦味，讓巧克力等其他風味更明顯。
+? What did Ikeda find?
++ The substance behind the taste of kombu soup
+- A new kind of fish
+- A way to make salt from seaweed
+- The first recipe for soy sauce
+= 他從昆布找到麩胺酸，並把這種味道叫做 umami。
+? Your soup is heavy, and more salt does not help. What should you try first?
+- More butter
+- More salt
+- A bigger pot
++ A few drops of lemon juice
+= 加鹽沒用又覺得膩，通常是缺酸。
+? What is important about the label on the jar?
+- It shows the price of the cheese.
++ Somebody else added cheese rind and hid it from Livia.
+- It proves that Teo opened the jar.
+- It is part of the written recipe.
+= 不是 Livia 的字，還寫著「別讓 L 太太看到」，表示有人偷偷加料。
+@end
+@write Think of a dish that was boring. What was missing, and how could you correct it? Write five sentences.
+Last week I made potato soup, and it tasted like warm water. I put in more salt, and then it tasted like the sea. Now I think that two things were missing. I should have browned the onions first, and I should have added some lemon at the end. Next time I will change only one thing at a time.
+@end
+
+# Cold and Time
+> Explain what a fridge does and does not do.
+> Describe how to keep cooked food safe.
+> Read the result of a safety study carefully.
+
+## The tomato in the fridge
+A fridge is a wonderful machine. It does not kill bacteria, but it makes them slow. For milk, meat and cooked food it is the best friend that we have. For some foods, however, it is too cold.
+Tomatoes are the famous example. Scientists kept ripe tomatoes in the cold and then measured the small substances that give them their smell. After a week in the cold, many of these had become much weaker, and people liked the tomatoes less. Some of the genes that make the smell had been turned down, and not all of them came back when the tomatoes were warm again [4]. The sugar and the acid had hardly changed. The tomato was still red, sweet and sour. It had only lost its voice.
+So keep tomatoes in the kitchen and eat them soon. If they are very ripe and you cannot eat them today, the fridge is still better than the bin.
+
+## The warm middle
+Bacteria like what we like: warm, wet food. In a cold fridge they grow slowly. In very hot food they die, or at least they cannot grow. The danger lies between the two. Food safety offices in the United States call the area from about 4 to 60 degrees the "danger zone", and they say that food should not stay there for longer than two hours [5].
+@fig dangerzone | Keep cold food cold and hot food hot. The middle is where bacteria grow quickly.
+Rice is a good example, because it looks so harmless. Some bacteria that live on dry rice make spores, and a spore is like a seed with a very hard coat. Boiling does not always kill it. If the cooked rice then stands in a warm kitchen for hours, the spores wake up and grow, and some of them make a poison that later heating may not destroy. In the 1970s, British scientists studied such cases. Their advice is still good: keep the rice really hot, or cool it quickly and put it in the fridge within two hours [6].
+
+## Should you wash the chicken?
+Many careful people wash raw chicken before they cook it. It feels clean. But water carries bacteria from the meat into the sink. When American researchers watched people in a test kitchen, 60 per cent of those who washed the chicken had bacteria in the sink afterwards. In about a quarter of these cases, bacteria from the chicken reached the salad [7].
+Now look at the other group. Among the people who did not wash the chicken, bacteria reached the salad in 31 per cent of the cases. So "do not wash it" is not enough. The real problem was often hands that had not been washed well. The lesson has two parts. Heat kills the bacteria in the chicken, and water does not. And after you touch raw meat, wash your hands with soap before you touch anything else.
+@table Four simple habits
+Habit | Why
+Wash your hands after touching raw meat | Hands carry bacteria to the salad
+Prepare the salad first and the meat second | Clean things stay clean
+Cook chicken until the middle is at least 74 degrees | Colour alone can deceive you
+Put leftovers in the fridge within two hours | Bacteria have less time
+@end
+@key
+Cold makes bacteria slow. Heat kills most of them. Time in the middle is what makes people ill.
+@end
+@case The new fridge
+"Where did Livia keep the tomatoes?" asked Priti. Teo pointed at the window. There was a long wooden shelf with nothing on it. "And you?" He pointed at the big new fridge.
+They did not want to guess, so they did it properly. For one week they kept half of the tomatoes on the shelf and the other half in the cold. Then Teo cooked two small pots, and in each of them he used the old pan and one piece of rind.
+The soup from the shelf smelled of summer. The other one smelled of soup. "Clue number three," said Teo. "I have been killing them with kindness."
+"So there were three things," said Priti. "The pan, the cheese and the fridge. None of them is in the recipe." "Livia knew about the pan and the shelf," said Teo slowly. "She just forgot to write them down, because for her they were normal. But she did not know about the cheese."
+@end
+
+@words
+ripe | adj. | ready to eat | 成熟的 | a ripe tomato
+bacteria | n. | very small living things, some of which cause illness | 細菌 | kill bacteria
+spore | n. | a tough form of some bacteria that can survive heat | 孢子 | heat-resistant spores
+harmless | adj. | not dangerous | 無害的 | look harmless
+leftovers | n. | food that is not eaten at a meal | 剩菜 | keep the leftovers
+poison | n. | a substance that makes people ill or kills them | 毒素 | produce a poison
+destroy | v. | to break something completely | 破壞、消滅 | destroy bacteria
+deceive | v. | to make somebody believe something wrong | 欺騙 | colour can deceive you
+@end
+@quiz
+? What did the cold do to the tomatoes?
+- It made them sour.
++ It weakened their smell.
+- It turned them green.
+- It took away their sugar.
+= 甜和酸差不多，但香氣物質變少，有些基因回溫也沒恢復。
+? Why can cooked rice be dangerous after hours in a warm kitchen?
+- Rice has too much sugar.
+- The water goes bad.
+- It becomes too dry.
++ Spores can survive boiling and then grow.
+= 孢子耐煮，飯放在溫熱環境久了就醒來繁殖，有些還會產生毒素。
+? What do the numbers in the chicken study teach us?
++ Not washing the chicken is not enough; clean hands matter too.
+- Washing chicken makes it safe.
+- Salad is more dangerous than meat.
+- Nobody should eat chicken.
+= 沒洗雞肉的人也有 31% 把細菌帶到沙拉，關鍵常是手沒洗乾淨。
+? Why were the pan and the shelf not in the recipe?
+- Livia wanted to keep them secret.
+- Teo had lost the second page.
++ For Livia they were so normal that she did not think of them.
+- They were not important.
+= 對老手來說太理所當然，所以忘了寫，這正是食譜常漏掉的東西。
+@end
+@write Write a short note for a flatmate who leaves cooked rice on the table all night. Be friendly and give a reason. Write five sentences.
+Hi Leo, thanks for cooking yesterday; the curry was great. The rice was still on the table this morning, so I threw it away. I know that it looked fine, but some bacteria survive boiling and grow in warm rice. Could you put it in the fridge within two hours next time? I will buy a box for it, and you can choose the colour.
+@end
+
+# Small Workers
+> Describe what yeast does in bread.
+> Explain how fermentation changes food.
+> Be careful with claims about health.
+
+## A room full of balloons
+Mix flour, water, salt and a little yeast, and wait. After two hours the dough is twice as big. Who did that?
+Yeast is a living thing, so small that a spoon holds billions. It eats sugar, and it gives off gas, the same gas that is in a fizzy drink. Flour has proteins that form a stretchy net when you mix them with water. The gas is caught in this net like air in thousands of small balloons. In the oven the gas grows, the net becomes hard, the yeast dies, and you have bread. Those holes in your sandwich are the rooms where the yeast used to live.
+Slow bread often tastes better than quick bread. In a cool place the yeast works slowly, and there is time for many small substances to form. Time is an ingredient too, although nobody can put it on a list.
+
+## Friendly spoiling
+When bacteria or yeast change our food in a way that we like, we call it fermentation. When they change it in a way that we do not like, we say that it has gone bad. The work is similar. The difference is which small workers have the job.
+Salt is one way to choose them. If you put cabbage in salt, many harmful bacteria cannot live there, but some useful ones can. They turn sugar into acid, and the acid keeps the others away. The result is kimchi in Korea and sauerkraut in Germany. Milk becomes yoghurt in much the same way. People did this for thousands of years before anybody had seen a bacterium.
+@table Who did the work?
+Food | Made from | Small workers
+Bread | Flour | Yeast
+Yoghurt | Milk | Bacteria
+Kimchi | Cabbage | Bacteria
+Soy sauce | Beans and wheat | Moulds, yeast and bacteria
+@end
+
+## Milk and people
+Here is a strange fact. Most adults in the world cannot digest milk sugar well. Babies can, but the body usually stops making the tool for it as the child grows. In some groups, however, adults keep it. Scientists found that this happened separately in Europe and in parts of Africa, among people who had kept cows for a long time. In the African groups the change spread within about the last seven thousand years, which is very quick for evolution [8]. First people changed the animals, and then the milk changed the people.
+
+## Is it good for you?
+You may read that fermented food is a medicine. Be careful. In one good study, healthy adults ate a lot of fermented food every day for ten weeks. The variety of bacteria in their gut increased, and some signs of inflammation in the blood went down [9]. That is interesting. But there were only eighteen people in each group, and nobody was cured of any illness. The honest sentence is: "It looks promising, and it tastes good."
+@key
+Fermentation is spoiling with good manners. We choose the small workers and give them time.
+@end
+@case Sam's bread
+There was one more thing on Priti's list: people. Teo found Sam's address on an old envelope and took the bus to the next town. Sam was fifty, large and shy, and he was baking bread. He turned red when he saw the jar in Teo's hand.
+"I was hoping that you would throw it away," he said. He cut two pieces of bread and did not say anything for a while. "It began about two years ago. She made the soup, and it was too salty. The next day it had no salt at all. She tasted it and said that it was perfect. I wash dishes. Who am I to tell her?"
+"So you tasted it," said Teo. "Every day at eleven, when she went to the market," said Sam. "I put in a little water or a little salt, and some lemon. The rind was my mother's trick." He looked at his hands. "I did not want them to laugh at her."
+@end
+
+@words
+yeast | n. | a tiny living thing that makes bread rise | 酵母 | add some yeast
+dough | n. | a soft mix of flour and water | 麵團 | soft dough
+fermentation | n. | the change of food by yeast or bacteria | 發酵 | slow fermentation
+spoil | v. | (of food) to go bad | 腐壞 | the milk has spoiled
+digest | v. | to change food in the body so that it can be used | 消化 | digest milk
+evolution | n. | slow change in living things over many generations | 演化 | human evolution
+inflammation | n. | a reaction of the body that can cause heat and pain | 發炎 | signs of inflammation
+promising | adj. | likely to be good or successful | 有希望的 | a promising result
+@end
+@quiz
+? What makes the holes in bread?
+- Water that turns into ice
++ Gas from the yeast
+- Air from the oven
+- Pieces of sugar
+= 酵母吃糖產生氣體，被麵筋的網子包住，就成了孔洞。
+? What does the salt do in kimchi?
+- It gives the bacteria sugar.
+- It cooks the cabbage.
++ It stops many harmful bacteria and lets useful ones work.
+- It makes the cabbage sweet.
+= 鹽先篩選微生物，好菌產酸後又把其他菌擋掉。
+? What is surprising about adults who can digest milk?
+- They live only in Europe.
+- They never drank milk as babies.
+- They all lost this ability.
++ The change appeared separately in different parts of the world.
+= 歐洲和非洲部分族群各自演化出來，都和養牛有關。
+? Why did Sam say nothing to Livia?
++ He wanted to protect her pride.
+- He wanted to take her job.
+- He did not notice the problem.
+- She had told him to be quiet.
+= 他說「我不想讓別人笑她」，所以默默幫忙。
+@end
+@write An advertisement says, "Our yoghurt cures everything!" Write a calm answer. Use five sentences.
+I like your yoghurt, and I eat it almost every morning. There are some interesting studies about fermented food and the bacteria in our body. But the studies are small, and "everything" is a very big word. Which illness did you test, and with how many people? Until I know that, I will buy it because of the taste.
+@end
+
+# Tears and Fire
+> Explain why onions make us cry.
+> Describe why chillies feel hot.
+> Discuss how people learn to like a food.
+
+## The onion defends itself
+An onion has no legs. It cannot run away from an animal that wants to eat it, so it has a chemical weapon, and it keeps the two parts of it in separate rooms. When you cut the onion, you break the walls, and the parts meet. A few seconds later a gas rises, reaches your eyes and makes them burn. Your eyes answer with tears in order to wash it away.
+For a long time people thought that the gas formed by itself. In 2002 Japanese scientists discovered that a special enzyme makes it, which had not been known before [10]. An enzyme is a small tool that makes a chemical change go faster. This was good news for cooks, because it means that an onion without tears is possible, at least in theory.
+What can you do today? Use a sharp knife, because it breaks fewer walls. Put the onion in the fridge for half an hour before, because cold makes the gas slower. Or open a window. Holding a piece of bread in your mouth mainly makes you look interesting.
+
+## Hot without heat
+Now to the chilli. You eat it, and your mouth is on fire. But if you put a thermometer on your tongue, it shows nothing special. The fire is a mistake, or rather a trick.
+In our nerves there are receptors that warn us of dangerous heat. In 1997 scientists found out how one of them works. The active substance of the chilli, capsaicin, opens exactly the same receptor [11]. The nerve reports "Hot!", and the brain believes it. That is also why you sweat. Your body is trying to cool down from a fire that does not exist.
+Water does not help much, because capsaicin does not mix well with water. You only move it around. Milk or yoghurt works better. Birds do not feel the burning at all. They eat the fruit, fly away and drop the seeds somewhere else, and that suits the plant very well.
+@table False alarms in the mouth
+Food | What we feel | What is really happening
+Chilli | Heat | A heat receptor is opened by capsaicin
+Mint | Cold | A cold receptor is opened by menthol
+Raw onion | Burning eyes | A gas irritates the eye
+@end
+
+## Learning to like pain
+No baby likes chilli. Yet hundreds of millions of people eat it often, and some are unhappy without it. How do we learn this? Children see that their parents eat it and are still alive. They try a little, and nothing terrible happens. Slowly the alarm becomes a game, like a ride in an amusement park: the body shouts, and the head knows that it is safe.
+Most of our food is learned in this way. Researchers find again and again that children often need to try a new food many times before they accept it. So if your little brother hates mushrooms on Monday, it means only that it is Monday.
+@key
+Chilli is not hot and mint is not cold. They ring the bell, and the brain comes to the door.
+@end
+@case The man from table six
+Teo wanted to know what the old customers had missed. He found the man from table six on a bench in the park. His name was Mr Brandt.
+"I will be honest," said Mr Brandt. "In the last two years it was not the same soup that I had known for thirty years. It was a little different. There was lemon in it, and something deep. It was better. I never told Livia." He smiled. "My wife and I had our first dinner at table six. After she died, I could not cry, and then one Friday I ate that soup, and I could."
+Teo did not know what to say. "It was probably the onions," said Mr Brandt kindly. "Yes," said Teo. "It is an enzyme."
+@end
+
+@words
+weapon | n. | a thing used to hurt or defend | 武器 | a chemical weapon
+enzyme | n. | a substance in living things that makes changes faster | 酵素 | a special enzyme
+tear | n. | a drop of water from the eye | 眼淚 | wash away with tears
+nerve | n. | a thread in the body that carries messages | 神經 | a nerve in the tongue
+sweat | v. | to lose water through the skin when hot | 流汗 | sweat a lot
+alarm | n. | a warning signal | 警報 | a false alarm
+irritate | v. | to make part of the body hurt a little | 刺激 | irritate the eyes
+accept | v. | to agree to take or like something | 接受 | accept a new food
+@end
+@quiz
+? When does the onion make its gas?
+- When it is washed
+- When it is a week old
++ When cutting breaks its walls and two parts meet
+- When it is put in the fridge
+= 平常兩種成分分開放，切開才混在一起，酵素就產生刺激氣體。
+? Why does chilli feel hot?
++ It opens a receptor that normally warns of heat.
+- It makes the tongue warmer.
+- It contains hot oil.
+- It burns the skin.
+= 辣椒素打開的是「高溫」受器，溫度其實沒變。
+? Why is milk better than water after a chilli?
+- Milk is colder.
++ Capsaicin does not mix well with water.
+- Water makes the tongue hotter.
+- Milk contains chilli.
+= 辣椒素不太溶於水，喝水只是把它推來推去。
+? What do we learn from Mr Brandt?
+- He never liked the soup.
+- He had cooked it himself.
+- He wants his money back.
++ The soup with Sam's changes had been better than the old one.
+= 他說近兩年加了檸檬和深味的湯更好喝，只是沒告訴 Livia。
+@end
+@write Which food did you hate as a child and like now? How did it change? Write five sentences.
+I hated coffee, and I could not understand why adults drank it. It smelled wonderful and tasted like burnt wood. At university I drank it with a lot of milk, because everybody met in the coffee shop. Each year there was less milk in it. Now I drink it black, and I cannot say on which day it became good.
+@end
+
+# A Fair Test
+> Plan a fair test in the kitchen.
+> Explain what a blind test is for.
+> Follow the case to its end.
+
+## One change at a time
+By now you have seen the method of this book. Something is different. You make a list of everything that has changed. You change one thing, you keep the rest the same, and you look. It is exactly what scientists do, and it can be done with onions.
+Why only one thing? Imagine that Teo had changed the pan, the cheese and the tomatoes on the same day. The soup would have been better, but he would not have known why. If you add garlic, turn up the heat and use a new pot all at once, you can be lucky, but you cannot learn.
+
+## The trick with three cups
+There is a second problem: we taste what we expect. If you know which cup is yours, it will taste better. So people who test food professionally hide the names. This is called a blind test.
+One simple form is the triangle test. A person gets three cups. Two are the same, and one is different. The person has to find the different one. Somebody who is only guessing will be right about one time in three. So if twelve people take the test, about four will be right by luck. If ten are right, there is probably a real difference.
+@fig triangletest | Two cups are the same. Can you find the third? By pure guessing, one person in three is right.
+Notice what the test does not tell you. It says that there is a difference. It does not say which soup is better. For that you need another question, and an honest friend.
+@table A fair test in the kitchen
+Step | Example
+Ask one clear question | Does the rind make a difference?
+Change only one thing | The same soup, with and without the rind
+Hide which is which | Cups with numbers and no names
+Use enough people | Twelve and not two
+Write the result down | Even if you do not like it
+@end
+
+## What a recipe is
+A recipe looks like an order: do this, then that. In reality it is a letter from somebody who was standing in another kitchen, with other tomatoes, on another day. It cannot tell you everything. The most important word is often missing, because the writer did not know that it was important. That word is usually "taste".
+@key
+A recipe tells you what somebody did. Only tasting tells you what to do now.
+@end
+@case Eleven o'clock
+Teo and Priti invited twelve of the old customers and gave each of them three cups with numbers. Eleven of them found the different one. "That is not luck," said Priti happily.
+Then came the difficult part. Teo went up to the flat above the bakery and sat down next to his grandmother. He had prepared a speech, but he forgot it. "Nonna," he said. "How long have you not been able to smell?"
+Livia looked out of the window for a long time. "Since the winter before last," she said. "I woke up one morning, and the coffee was only hot water. I thought that if I told you, you would close the restaurant." Then he told her about Sam, about eleven o'clock, the lemon and the cheese. He was afraid that she would be hurt. She put her hand over her mouth, and it took him a moment to understand that she was laughing. "Two years!" she said. "And I thought that I was a genius."
+In September there was a new card on the tables of the Blue Spoon. "Tomato soup," it said. "Livia, Sam and Teo." Sam comes back on Fridays now. He does not wash dishes any more. At eleven o'clock he takes a clean spoon, and the kitchen becomes quiet.
+Livia sits at table six with Mr Brandt. She cannot smell the soup, so he tells her about it. "Today there is more basil," he says. "It smells like a garden after rain." She closes her eyes, takes a mouthful, and nods. "Yes," she says. "It is just as it should be."
+@end
+
+@words
+expect | v. | to think that something will happen | 預期 | expect a good result
+guess | v. | to answer without being sure | 猜 | guess the answer
+blind test | n. | a test in which people do not know what they get | 盲測 | do a blind test
+triangle | n. | a shape with three sides | 三角形 | a triangle test
+professional | adj. | doing something as a job | 專業的 | a professional taster
+difference | n. | the way in which two things are not the same | 差別 | find the difference
+genius | n. | an extremely clever person | 天才 | feel like a genius
+nod | v. | to move your head down and up to say yes | 點頭 | nod slowly
+@end
+@quiz
+? Why should you change only one thing at a time?
+- It is cheaper.
+- It takes less time.
+- The food gets cold otherwise.
++ Otherwise you cannot know which change made the difference.
+= 一次改三樣，就算變好吃也不知道是哪一樣的功勞。
+? In a triangle test, how many of twelve people would be right by guessing?
+- About one
++ About four
+- About six
+- All of them
+= 三杯選一杯，猜對的機率是三分之一，12 人約 4 人。
+? What does a triangle test not tell you?
++ Which soup is better
+- Whether people can find a difference
+- How many people were right
+- Whether guessing explains the result
+= 它只告訴你「有沒有差別」，不告訴你「哪個比較好」。
+? Why did Livia keep her secret?
+- She wanted Sam to be paid more.
+- She did not trust doctors.
++ She was afraid that the restaurant would be closed.
+- She had not noticed anything.
+= 她怕說出來餐廳就會被關掉，和 Sam 一樣，都是因為在乎才沒說。
+@end
+@write Plan a fair test for a question in your own kitchen, such as "Is expensive tea better?" Write six sentences.
+My question is whether my family can taste the difference between cheap and expensive green tea. I will use the same water, the same temperature and the same time for both. My brother will pour the tea into cups with numbers, and I will not look. Each person gets three cups and has to find the different one. After that, I will ask which one they like better. If nobody can tell, I will save a lot of money, and I will not tell my aunt, who gave us the expensive one.
+@end
+
+@refs
+[1] Chandrashekar, J., Hoon, M. A., Ryba, N. J. P., & Zuker, C. S. (2006). The receptors and cells for mammalian taste. Nature, 444, 288–294. | https://pubmed.ncbi.nlm.nih.gov/17108952/
+[2] Zampini, M., & Spence, C. (2004). The role of auditory cues in modulating the perceived crispness and staleness of potato chips. Journal of Sensory Studies, 19(5), 347–363. | https://ora.ox.ac.uk/objects/uuid:853d9b0d-0249-4761-b329-936a791ecedd
+[3] Ikeda, K. (2002). New seasonings (translation of the 1909 paper). Chemical Senses, 27(9), 847–849. | https://pubmed.ncbi.nlm.nih.gov/12438213/
+[4] Zhang, B., Tieman, D. M., Jiao, C., et al. (2016). Chilling-induced tomato flavor loss is associated with altered volatile synthesis and transient changes in DNA methylation. Proceedings of the National Academy of Sciences, 113(44), 12580–12585. | https://pubmed.ncbi.nlm.nih.gov/27791156/
+[5] Food Safety and Inspection Service, U.S. Department of Agriculture. Danger Zone (40 °F – 140 °F). | https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/danger-zone-40f-140f
+[6] Gilbert, R. J., Stringer, M. F., & Peace, T. C. (1974). The survival and growth of Bacillus cereus in boiled and fried rice in relation to outbreaks of food poisoning. Journal of Hygiene, 73(3), 433–444. | https://pubmed.ncbi.nlm.nih.gov/4216605/
+[7] U.S. Department of Agriculture. (2019). Washing raw poultry: Our science, your choice. | https://www.usda.gov/article/washing-raw-poultry-our-science-your-choice
+[8] Tishkoff, S. A., Reed, F. A., Ranciaro, A., et al. (2007). Convergent adaptation of human lactase persistence in Africa and Europe. Nature Genetics, 39(1), 31–40. | https://pubmed.ncbi.nlm.nih.gov/17159977/
+[9] Wastyk, H. C., Fragiadakis, G. K., Perelman, D., et al. (2021). Gut-microbiota-targeted diets modulate human immune status. Cell, 184(16), 4137–4153. | https://pubmed.ncbi.nlm.nih.gov/34256014/
+[10] Imai, S., Tsuge, N., Tomotake, M., et al. (2002). Plant biochemistry: An onion enzyme that makes the eyes water. Nature, 419, 685. | https://pubmed.ncbi.nlm.nih.gov/12384686/
+[11] Caterina, M. J., Schumacher, M. A., Tominaga, M., et al. (1997). The capsaicin receptor: A heat-activated ion channel in the pain pathway. Nature, 389, 816–824. | https://pubmed.ncbi.nlm.nih.gov/9349813/
+@end

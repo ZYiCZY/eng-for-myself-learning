@@ -1,0 +1,628 @@
+title: The Light on the Panel
+subtitle: How Situations Shape What We Do
+level: C1
+subject: 社會心理學
+colour: #2f4a6d
+intro: 一艘渡輪帶著沒關好的艙門出港，警示燈亮了十九分鐘，十一個人都看見了，卻沒有人開口。調查員 Nadia 不接受「人為疏失」四個字。跟著這個虛構的案子，重讀從眾、服從、旁觀者和監獄實驗，也看看哪些經典研究其實站不住腳。
+
+# Eleven Witnesses
+> Distinguish between explanations based on character and explanations based on situations.
+> Describe what the study of assigned essays found.
+> Recognise the limits of both kinds of explanation.
+
+## Nineteen minutes
+At 6.10 on a grey November morning the ferry Halcyon left its berth with a hundred and forty passengers on board and its bow door not fully closed. On the bridge a small amber light came on to say so. It stayed on for nineteen minutes. Then a wave came over the car deck, a cook noticed water in a corridor where there should have been none, and the ship turned round. Nobody was hurt. Forty cars were ruined, and one passenger lost a cello.
+The company's first report was a page and a half long. It concluded that the cause was human error, and it recommended that the officer of the watch, a quiet man called Tomas Reuter, should be retrained. The report contained a single sentence that nobody at head office seemed to find remarkable. During those nineteen minutes, it said, the light had been visible to eleven members of the crew.
+Nadia Farrow was asked to write the second report. She had been an engineer before she became an investigator, and she had an engineer's dislike of explanations that stopped too early. "One person missing a light is an error," she said to her assistant, Joel. "Eleven people seeing it and saying nothing is a system. I want to know what it was made of."
+
+## The explanation that comes first
+When somebody behaves badly, a particular kind of explanation arrives before we have asked for it. He is careless. She is a coward. They are not team players. Such explanations place the cause inside the person, and they are satisfying because they seem to finish the matter. If the cause was Tomas, then once Tomas has been retrained, the ship is safe.
+Social psychologists have spent more than half a century collecting evidence that we reach for this kind of explanation too readily. In a well-known series of experiments published in 1967, people read essays for or against Fidel Castro and were then asked what the writers really believed. In some versions they were told that the writer had had no choice, because the position had been assigned. Logically, an essay written to order says almost nothing about the opinions of its author. The readers did take this into account, but not nearly enough. They still judged that the authors of the favourable essays were more favourable [1].
+The authors of the study were careful in their wording, and it is worth being equally careful. They did not find that people ignore the situation. They found that people see it, make some allowance for it, and stop too soon.
+
+## A tendency, not a law
+Textbooks often add a second claim: that we explain other people's behaviour by their character, but our own by our circumstances. You are late because you are disorganised; I am late because of the traffic. It sounds so true that for decades few people checked it thoroughly. In 2006 one researcher gathered the results of 173 published studies and calculated the average difference. It was close to zero [2]. The pattern appeared under certain conditions, for instance when the event was a negative one, while for positive events it was reversed. As a general law it was not there.
+This will be the rhythm of this book. There is a famous finding, there is what people say about the finding, and there is what remains after someone has looked again. Quite often something important remains. It is seldom exactly what you were told.
+@table Two ways of explaining the same event
+What happened | An explanation in the person | An explanation in the situation
+An officer did not mention a warning light | He is careless | The light had come on falsely forty times that year
+A student cheated in an examination | She is dishonest | Her scholarship depended on two marks
+A nurse did not question a dose | He lacks confidence | The last person who asked was shouted at
+A driver did not stop to help | She is selfish | Six other cars were already standing there
+@end
+Notice that the third column does not excuse anyone. To say that a situation made something more likely is not to say that nobody was responsible. It is to say where you would have to push if you wanted the next person to act differently.
+@key
+"Who did it?" is a question about blame. "What would have made most people do it?" is a question about prevention.
+@end
+@case The first interview
+Nadia began with Tomas Reuter, who had clearly prepared himself to be accused. He had brought his certificates in a plastic folder. "I saw it," he said before she had sat down. "I will not pretend that I did not see it."
+"What did you think when you saw it?" He considered the question for so long that Joel looked up from his notes. "I thought that somebody would say something if it mattered," he said. "And then I thought that, if I was the only one who was worried, perhaps there was a reason why the others were not."
+"Did you look at the others?" "Of course." "And what were they doing?" Tomas gave a small, unhappy smile. "They were looking at me."
+@end
+
+@words
+allowance | n. | something taken into account when judging | 考量、斟酌 | make allowance for the circumstances
+assign | v. | to give someone a task or position | 指派 | assign a topic at random
+disposition | n. | a person's usual character | 性格傾向 | a cheerful disposition
+circumstances | n. | the conditions that surround an event | 情況、處境 | under difficult circumstances
+readily | adv. | quickly and without hesitation | 輕易地 | readily accept an explanation
+remarkable | adj. | unusual enough to be noticed | 值得注意的 | a remarkable omission
+prevention | n. | the act of stopping something before it happens | 預防 | accident prevention
+excuse | v. | to make a fault seem less serious | 為……開脫 | excuse bad behaviour
+@end
+@quiz
+? Why is Nadia dissatisfied with the first report?
+- It contains errors about the weather.
+- It blames the passengers.
++ It stops at one person although eleven people saw the light.
+- It is too long.
+= 一個人漏看是疏失，十一個人都看見卻沒說，就要問是什麼環境造成的。
+? What did the readers in the essay study do?
++ They allowed for the assignment, but not enough.
+- They ignored the essays completely.
+- They assumed that every writer was lying.
+- They refused to guess what the writers believed.
+= 作者的結論是「有考慮，但考慮得不夠」，不是完全忽略情境。
+? What did the review of 173 studies show?
+- People never explain behaviour by character.
+- We always judge ourselves more kindly than others.
+- The original essays had been invented.
++ The supposed difference between judging ourselves and others was close to zero on average.
+= 「怪別人性格、怪自己處境」平均下來幾乎不成立，只在某些條件下（例如負面事件）出現。
+? According to the chapter, what does an explanation in the situation do?
+- It proves that nobody was responsible.
++ It shows where a change would affect the next person.
+- It replaces every other explanation.
+- It is always kinder than the truth.
+= 情境解釋不是免責，而是告訴你該改哪裡才能預防。
+@end
+@write Describe something that annoyed you recently, first with an explanation in the person and then with one in the situation. Which would help more to prevent it?
+A colleague of mine sent an important file at eleven at night, and my first thought was that he had no respect for other people's time. When I had calmed down, I remembered that he does not receive the figures until six and that nobody has ever told him when we need them. The first explanation was more enjoyable, since it allowed me to feel superior. The second one was more useful, because it suggested something that I could actually change. I asked for the figures to be sent to him at noon, and there have been no night-time messages since.
+@end
+
+# The Line That Everyone Saw
+> Explain what conformity experiments have and have not shown.
+> Distinguish between two reasons for agreeing with a group.
+> Evaluate a claim about conformity in ordinary life.
+
+## An easy question
+In the early 1950s Solomon Asch invited students to take part in what he described as a test of eyesight. A group of young men looked at a line on a card and then said aloud which of three other lines was the same length. The task was so easy that people working alone almost never made a mistake. Only one member of the group, however, was a genuine participant. The others were working for Asch, and on certain rounds they all calmly gave the same wrong answer.
+What would you do? You can see the right answer. Six pleasant, sensible people have just said something else, and now it is your turn. In the best-known version of the study, participants went along with the wrong majority in roughly a third of those rounds.
+It is worth pausing over that fraction, because it can be told in two ways. One is that intelligent people denied the evidence of their own eyes a third of the time. The other is that, under quite extraordinary pressure, people gave the correct answer two times out of three. Both are accurate. Textbooks have generally preferred the first.
+@fig conformline | An easy judgement. Alone, almost everybody chooses B. After several confident voices have said C, some people begin to hesitate.
+
+## Does it still happen?
+It would be reasonable to object that these were American students in the 1950s. In 2023 two researchers in Switzerland published a careful repetition with 210 participants. The average error was 33 per cent, astonishingly close to the original. When people were paid for correct answers, the figure fell to 25 per cent, but it did not disappear. The researchers then went a step further and asked about political opinions instead of lines. Here, too, the group had an influence: people adopted the opinion of the group in 38 per cent of cases [3].
+So this is one of the classic results that has survived. That does not mean that every story told about it has survived with it. The study shows that some people, some of the time, will say something in public that differs from what they would have said alone. It does not show that people are sheep, and it certainly does not show that you are the exception.
+
+## Two reasons for saying yes
+When people agree with a group, they may be doing one of two rather different things. Sometimes they treat the others as a source of information. If everyone on the platform suddenly walks to the other side, it is wise to follow, since they probably heard an announcement that you missed. Psychologists call this informational influence. At other times people know perfectly well what they think, but they do not wish to look foolish, difficult or disloyal. This is called normative influence.
+The difference matters, because the two respond to different remedies. If people are silent because they lack information, tell them more. If they are silent because speaking is embarrassing, more information will merely make them more uncomfortable. They need a way of speaking that costs less, such as writing down an answer before the discussion begins.
+Asch himself found that a single ally changed a great deal. When just one other person gave the right answer, participants went along with the majority far less often. The ally did not have to be brilliant or brave. It was enough that the wall had a door in it.
+@table Two kinds of influence
+Question | Informational | Normative
+What are the others for? | Evidence about the world | An audience that may judge me
+What do I believe in private? | I may really change my mind | I keep my own opinion
+When is it strongest? | When the situation is unclear | When my answer is public
+What helps? | Better information | Private answers, or one ally
+@end
+@key
+Silence in a meeting is not agreement. It is only silence, and you have to ask what it is made of.
+@end
+@case What the others were doing
+Nadia interviewed the remaining ten separately, and she asked everyone the same three questions. Did you see the light? What did you think it meant? What did you think that the others thought it meant?
+All ten had seen it. Seven had been uneasy. But on the third question the answers were almost identical. The others, everyone said, had seemed perfectly calm.
+Joel laid the ten statements side by side on the table. "Most of them were worried," he said slowly, "and each of those concluded from the faces of the others that there was nothing to worry about." "Yes," said Nadia. "Eight frightened people, if you count Tomas, were reassuring one another by keeping still. It must have looked wonderfully professional."
+@end
+
+@words
+conformity | n. | behaving or thinking like the rest of a group | 從眾 | pressure towards conformity
+genuine | adj. | real, not pretended | 真正的 | a genuine participant
+majority | n. | more than half of a group | 多數 | disagree with the majority
+fraction | n. | a part of a whole | 比例 | a small fraction of the crew
+normative | adj. | relating to what a group expects | 規範性的 | normative influence
+remedy | n. | a way of solving a problem | 補救辦法 | propose a remedy
+disloyal | adj. | not faithful to one's own group | 不忠的 | seem disloyal
+ally | n. | a person who supports you | 盟友 | find a single ally
+@end
+@quiz
+? What are the "two ways" of telling Asch's result?
+- As a success or as a fraud
++ As surprising conformity or as considerable independence
+- As a study of eyesight or of memory
+- As American or as European
+= 三分之一跟著錯，也等於三分之二撐住了；兩種說法都對，課本常只講第一種。
+? What did the 2023 study add?
+- It proved that the original was invented.
+- It showed that money removes the effect completely.
++ It found a similar rate and extended the question to political opinions.
+- It tested only children.
+= 錯誤率 33%，給獎金降到 25% 但沒消失；換成政治意見則有 38% 跟隨。
+? Which of these is an example of normative influence?
+- You follow the crowd because they may know where the exit is.
+- You change your mind after reading a good argument.
+- You ask an expert about a strange noise.
++ You praise a film that you disliked because all your friends loved it.
+= 心裡其實不同意，只是不想顯得掃興，這是規範性影響。
+? Why did the crew of the Halcyon remain calm?
++ They read each other's silence as a sign that all was well.
+- They had been told that the light was broken that morning.
+- None of them had seen the light.
+- They wanted Tomas to be punished.
+= 每個人都在擔心，卻把別人的沉默當成「沒事」的證據。
+@end
+@write Think of a meeting or class in which nobody spoke. What kind of influence was at work, and what would have helped?
+In a seminar last year the lecturer asked whether everything was clear, and twenty-five people nodded. Afterwards it emerged that hardly anyone had followed the second half. I think that the influence was mainly normative, because each of us knew privately that we were lost and was simply ashamed to be the first to say so. More explanation would not have helped, since we would have nodded at that as well. What did help, a week later, was that she asked us to write down one question each without our names. She received twenty-five questions, and eleven of them were the same.
+@end
+
+# Yes, Captain
+> Summarise what Milgram did and what he found.
+> Compare competing explanations of obedience.
+> Discuss how authority can be made safer.
+
+## The voice in the grey coat
+In 1961 a psychologist at Yale, Stanley Milgram, began a study that has never stopped troubling people. A volunteer arrived in a laboratory and was asked to play the part of a "teacher". Whenever a "learner" in the next room made a mistake, the teacher had to press a switch and give him an electric shock, and with each mistake the shock became stronger. The learner complained, demanded to be released, and finally fell silent. If the teacher hesitated, a man in a grey coat said politely that the experiment required that he continue.
+The shocks were not real, and the learner was an actor. The volunteers did not know this. In the first published version, 26 of the 40 men went on to the last switch, which was marked 450 volts [4].
+The study could not be repeated in this form today, since it caused severe distress and participants were deceived. In 2009 Jerry Burger found a cautious way round the problem. He noticed that in the original study most of those who passed 150 volts, the point at which the learner first demands to be let out, had continued to the end. He therefore stopped everybody there. Among his seventy adults, the willingness to go on was only slightly lower than it had been in Milgram's time [5].
+
+## Obedience, or something else?
+Milgram's own explanation was that people hand over responsibility. They enter a state in which they see themselves as the instrument of another person's will. This idea became extremely popular, partly because it seemed to explain some of the worst events of the twentieth century.
+Later researchers have questioned it. Stephen Reicher and Alexander Haslam argue that the participants were not empty tools at all. They were listening to two voices, that of the scientist and that of the learner, and what they did depended on which of the two they identified with. People are capable of doing harm, on this view, not because they have stopped thinking but because they have come to believe that what they are doing is right, or serves something worthy [6].
+The practical difference is considerable. If the danger is blind obedience, we need people who are willing to say no. If the danger is a sincere belief in the cause, we also need to ask which causes are being used to make harm feel like duty.
+@table Three explanations of the same behaviour
+Explanation | What goes on in the person | What it would suggest
+Obedience | "I am only carrying out instructions" | Teach people that they may refuse
+Identification | "This is important, and I am part of it" | Examine the cause, not only the order
+Small steps | "I have already gone this far" | Build in points at which everyone must stop and decide
+@end
+
+## Authority that can be contradicted
+None of this means that authority is bad. A ship on which every order is debated will not reach the harbour. The question is what happens when the person in charge is mistaken, as every person in charge sooner or later is.
+Aviation learnt this lesson painfully, and the training that followed is now well known. Junior officers practise how to challenge a captain in a sequence of steps, from a question to a clear statement of concern and finally to a demand. Just as important, captains practise how to be challenged. A warning is of little use if the person who gives it has to choose between the ship and their career.
+@key
+An organisation in which nobody ever says no has not achieved discipline. It has lost a source of information.
+@end
+@case The captain's sentence
+Captain Ilse Brandvold had been at sea for thirty-one years, and she had not been on the bridge that morning. She was in her cabin with a fever, having told the crew that they should wake her if anything was wrong.
+"Then why did nobody wake you?" asked Nadia. "I have asked myself that every night," said the captain. "I am not a tyrant. You can ask anybody." Nadia had asked everybody, and it was true. The crew liked her.
+But two of them, independently, had mentioned the same small scene. In August a young deckhand had woken her at four in the morning about a warning light that turned out to be a loose wire. The captain had not shouted. She had looked at the panel, sighed, and said, "Well. I suppose I was going to get up in two hours anyway." Everybody had laughed.
+Nadia repeated the sentence to her. Captain Brandvold went very pale. "But that was a joke," she said. "Yes," said Nadia. "And it was the last time that anybody woke you."
+@end
+
+@words
+distress | n. | great worry or suffering | 痛苦、苦惱 | cause severe distress
+deceive | v. | to make someone believe something false | 欺騙 | deceive a participant
+obedience | n. | doing what one is told | 服從 | blind obedience
+instrument | n. | a means by which something is done | 工具 | an instrument of another's will
+identify with | v. | to feel that you belong with someone | 認同 | identify with a cause
+sincere | adj. | honest and really meant | 真誠的 | a sincere belief
+contradict | v. | to say that someone is wrong | 反駁 | contradict a superior
+tyrant | n. | a cruel and unjust ruler | 暴君 | behave like a tyrant
+@end
+@quiz
+? Why did Burger stop his participants at 150 volts?
+- The machine could not go higher.
++ Those who passed that point had usually gone on to the end in the original study.
+- The learner was really in danger.
+- He wanted to prove that Milgram had lied.
+= 原研究中，過了 150 伏特的人多半會做到底，所以停在這裡既能推估又比較不傷人。
+? How do Reicher and Haslam differ from Milgram?
+- They deny that the study took place.
+- They think that the volunteers were paid too much.
++ They stress identification with a cause rather than blind obedience.
+- They believe that only men obey.
+= 他們認為參與者不是空的工具，而是認同了科學家那一邊的目標。
+? What does the example from aviation illustrate?
+- Captains should never give orders.
+- Junior officers should replace captains.
+- Accidents happen only in the air.
++ Both giving and receiving a challenge have to be practised.
+= 下屬要練習提出質疑，機長也要練習被質疑。
+? Why did nobody wake the captain?
++ A harmless joke had taught the crew that waking her was a mistake.
+- She had forbidden it in writing.
+- They disliked her.
+- They could not find her cabin.
+= 她沒罵人，只是開了個玩笑，但大家從此學到「別為小事吵醒她」。
+@end
+@write You are in charge of a small team. Write a short message that makes it easier for others to tell you that you are wrong.
+Before we start this project I would like to agree on one thing. I shall make mistakes, and I would much rather hear about them from you on Tuesday than from a customer on Friday. If something worries you, you do not need proof, and you do not need to be polite about it; the words "I am not comfortable with this" are quite enough. If I look irritated, please assume that I am irritated with the problem. And if I ever answer with a joke, ask me again, because it probably means that I was not listening.
+@end
+
+# Somebody Else
+> Correct the popular version of a famous crime story.
+> Explain how the number of witnesses can affect helping.
+> Reconcile laboratory findings with evidence from real streets.
+
+## The story of the thirty-eight
+In March 1964 a young woman, Kitty Genovese, was murdered near her home in New York. Two weeks later a newspaper reported that thirty-eight respectable citizens had watched the attack for more than half an hour and that none of them had called the police. The story went round the world. It seemed to say something terrible about modern cities, and for decades it was printed in almost every introduction to psychology.
+In 2007 three researchers compared the textbook story with the court records and other documents. They found no evidence that there had been thirty-eight witnesses, or that people had watched the murder, or that they had remained inactive in the way that was described [7]. The crime was real, and so was the grief. The parable was largely the work of a newspaper.
+
+## What came of a story that was wrong
+Curiously, the inaccurate story led to good research. Two psychologists, John Darley and Bibb Latané, refused to accept that the explanation was the coldness of city people. They suspected that the number of witnesses was itself the cause.
+In their best-known experiment, students talked to one another over an intercom from separate rooms. After a while one of them appeared to have a seizure. Those who believed that they were the only listener were more likely to help, and quicker, than those who believed that others were listening as well [8]. Darley and Latané called this diffusion of responsibility. If I am alone, the whole responsibility is mine. If there are five of us, each may feel only a fifth of it, and everyone may reasonably suppose that someone else has already acted.
+There is a second process, which you have already met on the bridge of the Halcyon. In an unclear situation people look at one another in order to find out whether it is an emergency. Since everybody is looking, nobody appears alarmed, and the calm on their faces is taken as evidence.
+@fig bystander | The same emergency, seen by one person and by five. The total responsibility is the same, but nobody feels the whole of it.
+
+## What the cameras saw
+So should you hope to be attacked in front of a single witness? For a long time that seemed to be the lesson. Then a team of researchers did something obvious that had hardly been done before. They looked at what happens in real streets. They collected recordings from security cameras in Britain, the Netherlands and South Africa and analysed 219 conflicts in public places. In nine cases out of ten at least one bystander did something to help, and the more bystanders there were, the more likely it was that someone would step in [9].
+At first sight this contradicts the laboratory. It does not, or not entirely, because the two kinds of study answer different questions. The experiments ask how likely it is that a particular person will act, and that chance may well fall as the crowd grows. The recordings ask how likely it is that anyone will act. If each of ten people has only a small chance of helping, the chance that at least one of them does may still be high. For the victim, it is the second question that counts.
+@table Two questions that sound the same
+Question | Kind of evidence | Typical answer
+Will this particular person help? | Experiments in which the number of witnesses is varied | Less likely when others are present
+Will the victim receive help? | Recordings of real conflicts | Usually yes, and more likely with more people
+@end
+
+## If you ever need help
+The research suggests some practical advice, although it should be treated as sensible and not as magic. Remove the uncertainty: say that this is an emergency and what is wrong. Remove the diffusion: choose one person, look at them, and give them one task. "You, in the green jacket, please call an ambulance and tell me when you have done it." Responsibility that is shared by everyone is easily mislaid. Responsibility that has been handed to someone in a green jacket usually is not.
+@key
+"Can somebody call?" is addressed to nobody. Give the task to one person, and ask them to report back.
+@end
+@case The procedure on page 44
+The safety manual of the Halcyon had 212 pages. Joel found the relevant sentence on page 44: "Any abnormal indication on the panel shall be reported without delay by the personnel present."
+"It is perfectly clear," said the company's lawyer, who had joined them for the afternoon. "Everybody had the duty to report it." "Exactly," said Nadia. "Everybody had."
+She read the sentence aloud once more, putting a slight weight on each word, and wrote in the margin of her own copy: Who? To whom? By when? How would the others know that it had been done? The lawyer watched the four questions appear one after another. "I see," he said eventually. "It is a sentence with nobody in it."
+@end
+
+@words
+bystander | n. | a person who sees an event but is not involved | 旁觀者 | an innocent bystander
+parable | n. | a simple story that teaches a lesson | 寓言 | a modern parable
+diffusion | n. | the spreading of something so that it becomes thinner | 擴散、分散 | diffusion of responsibility
+seizure | n. | a sudden attack of illness with loss of control | 癲癇發作 | have a seizure
+intervene | v. | to act in order to change a situation | 介入 | intervene in a conflict
+inactive | adj. | doing nothing | 無作為的 | remain inactive
+abnormal | adj. | not usual, possibly dangerous | 異常的 | an abnormal reading
+mislay | v. | to lose something for a time | 遺失、弄丟 | mislay a document
+@end
+@quiz
+? What did the study of 2007 conclude about the famous story?
+- The murder had never happened.
+- There were more than thirty-eight witnesses.
++ The documents do not support the story of thirty-eight passive watchers.
+- The police had destroyed the records.
+= 命案是真的，但「38 個目擊者冷眼旁觀」查無證據。
+? What is diffusion of responsibility?
++ Each person feels less obliged to act because others are present.
+- A leader passes a task to an expert.
+- A group shares the costs of an accident.
+- People forget what they have seen.
+= 在場的人越多，每個人覺得自己該負的責任就越少。
+? How can the experiments and the recordings both be right?
+- The experiments were badly recorded.
+- People have become kinder since the 1960s.
+- Cameras make people brave.
++ One asks about a given person, the other about whether anyone at all helps.
+= 個別的人比較不會動，但人多時「至少有一個人出手」的機率仍然可能更高。
+? What is wrong with the sentence on page 44?
+- It is grammatically incorrect.
++ It gives a duty to everybody without naming anyone.
+- It applies only to passengers.
+- It was written after the accident.
+= 「在場人員應回報」等於沒有人負責，也沒說向誰報、何時報。
+@end
+@write Rewrite this rule so that it works: "Lights and heaters should be switched off by staff at the end of the day." Explain your changes.
+"The person who locks the front door switches off all lights and the two heaters, and signs the sheet beside the door." The original rule was addressed to everybody and could therefore be ignored by everybody, with a perfectly clear conscience. I have linked the task to something that exactly one person does each evening, so that there can be no doubt about who is meant. The signature is not intended as a punishment. It allows the first person who arrives in the morning to see that the job has been done, and it reminds the last person at the moment when they can still do it.
+@end
+
+# The Costume and the Script
+> Explain why a famous prison study is no longer trusted.
+> Distinguish between a role and an instruction.
+> Judge a study by asking what the participants had been told.
+
+## The most famous basement in psychology
+In August 1971 Philip Zimbardo turned a basement at Stanford University into a prison. Young men who had answered an advertisement were divided at random into guards and prisoners. Within days, according to the usual account, the guards had become cruel and the prisoners had broken down, and the study, which was planned for two weeks, was stopped after six days. The lesson seemed to be overwhelming. Give an ordinary person a uniform, and the uniform will do the rest.
+It is a wonderful story. It has been told in films, in court and in hundreds of textbooks. It is also, as a piece of scientific evidence, in very poor condition.
+
+## Opening the archive
+In 2019 the French researcher Thibault Le Texier published the result of long work in the archives of the experiment, together with fifteen interviews with people who had taken part. He found that the guards had been given precise instructions about how the prisoners were to be treated, that they had not always realised that they were being studied themselves, and that the conclusions had to a large extent been written in advance. The way in which data were collected was incomplete and biased [10].
+Consider what this does to the argument. The claim was that the cruelty grew naturally out of the role. If the guards had been told what was expected of them and encouraged to be harsh, then the study does not show what a uniform does to a person. At most it shows something that we had already learnt from Milgram: that people will often do what a respected scientist appears to want.
+This does not make the suffering unreal. Some of the prisoners were truly distressed. But real distress is not the same thing as good evidence.
+@table Four questions for any famous experiment
+Question | The prison study
+What had the participants been told? | The guards had received instructions about how to behave
+Was there a comparison group? | No
+Who decided when it was successful? | The man who led it also acted as prison superintendent
+Has it been repeated with the same result? | Not in any convincing way
+@end
+
+## Do roles matter, then?
+Of course they do. A role is a set of expectations, and expectations are among the strongest forces in social life. You speak differently as a daughter, as a customer and as a chairperson, and you would feel strange if you did not. The mistake is to imagine that a role is a costume which takes possession of the person inside it. People interpret their roles. They ask what a good guard, or a good officer, does, and they look for the answer in instructions, in examples and in what is rewarded.
+That is why it matters so much what an organisation says about its roles, and even more what it silently demonstrates. When a new officer sees that the most admired person on board is the one who never makes a fuss, a script has been handed over, although not a word has been spoken.
+@key
+Before you ask what the role did to the person, ask who wrote the script.
+@end
+@case The good officer
+"What does a good officer of the watch do?" Nadia asked, and she asked it of all eleven. The answers were cheerful and consistent. A good officer is calm. A good officer solves problems without bothering other people. A good officer does not lose time.
+"And what does a good officer do about a warning light?" Here there was a pause. "It depends which one," said Tomas at last, and he took her up to the bridge to show her.
+The panel had sixty-two lights. Next to nine of them somebody had stuck small pieces of white tape. "Those come on by themselves," he explained. "When you are new, somebody shows you which ones you can forget." The light for the bow door had tape beside it. The tape was yellow with age. Joel photographed it in silence.
+"Who shows them?" asked Nadia. "The best officers," said Tomas.
+@end
+
+@words
+random | adj. | decided by chance | 隨機的 | divide people at random
+archive | n. | a collection of historical records | 檔案 | search the archives
+biased | adj. | favouring one side unfairly | 有偏差的 | a biased sample
+superintendent | n. | a person in charge of a place | 監管者 | the prison superintendent
+expectation | n. | a belief about how someone should behave | 期待 | meet an expectation
+consistent | adj. | not contradicting itself | 一致的 | a consistent account
+fuss | n. | unnecessary worry or excitement | 大驚小怪 | make a fuss
+harsh | adj. | severe and unkind | 嚴厲的 | harsh treatment
+@end
+@quiz
+? What did Le Texier find in the archives?
+- The prison had never been built.
++ The guards had been given instructions about how to treat the prisoners.
+- The prisoners had been professional actors.
+- The study had lasted for two years.
+= 檔案顯示警衛事先被告知該怎麼對待囚犯，所以不能說殘酷是「自然長出來」的。
+? Why does this weaken the famous conclusion?
+- Because nobody suffered
+- Because the uniforms were the wrong colour
+- Because the students were too young
++ Because the behaviour may have followed the instructions rather than the role
+= 原本主張是「角色本身讓人變壞」，若有人下指示，就無法這樣推論。
+? What does the author mean by "real distress is not the same thing as good evidence"?
++ Something may have been painful and still prove nothing about its cause.
+- The prisoners were pretending.
+- Science should ignore feelings.
+- Evidence must always be cheerful.
+= 痛苦是真的，但研究設計有問題，仍然不能支持那個結論。
+? What does the white tape reveal?
+- The panel had been repaired.
+- The passengers had touched it.
++ Experienced officers taught newcomers to ignore certain warnings.
+- Tomas had tried to hide the accident.
+= 老手把「這盞燈可以不管」當成經驗傳下去，這就是沒寫出來的腳本。
+@end
+@write Describe an unwritten rule at a school or workplace that you know. How do newcomers learn it, and is it a good one?
+At the shop where I worked as a student nobody ever sat down, even when there were no customers for an hour. There was no rule about it, and there were two perfectly good chairs. On my first day I sat on one of them, and a colleague who had been there for nine years looked at the chair, not at me, for a second too long. I never sat down again. I do not think that it was a good rule, because it made us tired without making anyone happier. What strikes me now is that I taught it to the next person in exactly the same way.
+@end
+
+# Us on the Upper Deck
+> Describe how little is needed to create an in-group.
+> Discuss a famous study of rival groups critically.
+> Explain what the evidence says about contact between groups.
+
+## Divided by almost nothing
+In a series of experiments reported in 1970, Henri Tajfel divided schoolboys into groups on the basis of almost nothing. They were told, for example, that they belonged together because they had guessed too high, or too low, when estimating the number of dots on a screen. The boys did not meet their fellow members and knew nothing about them. Then each was asked to give out small amounts of money to other boys, who were identified only by group and number. They favoured members of their own group [11].
+Tajfel had expected that such a trivial division would produce no effect. His plan was to begin at zero and add one ingredient after another until discrimination appeared. It was already there.
+
+## The camp at Robbers Cave
+A better-known story comes from a summer camp in Oklahoma in 1954. Muzafer Sherif and his colleagues brought two groups of eleven-year-old boys to a park called Robbers Cave and let each of them become a team. When the two teams discovered each other and began to compete for prizes, there were insults, raids and burnt flags. Meals together did not help. What did help, according to Sherif, were problems that neither side could solve alone, such as a failure of the camp's water supply. He called these superordinate goals.
+The psychologist and writer Gina Perry has shown that this was not Sherif's first attempt. In 1953 a similar camp in the state of New York had been abandoned. There the boys had made friends with each other before they were divided, the expected hatred failed to appear, and they became suspicious of the adults instead [12]. The later study was therefore not a picture of what boys naturally do. It was the version in which the researchers had learnt how to arrange things.
+For our purposes the unsuccessful camp is almost the more valuable of the two. It suggests that hostility between groups is possible and even easy to produce, but not inevitable, and that a friendship made earlier can be a kind of protection.
+@fig ingroups | Two groups with separate goals, and the same two groups with one goal that neither can reach alone.
+
+## Does contact help?
+If groups distrust each other, does it help to bring them together? In 2006 Thomas Pettigrew and Linda Tropp combined 515 studies of this question. On the whole, contact between groups was linked with less prejudice, and not only towards the individuals who had been met [13]. The effect was a moderate one. It tended to be larger where conditions were favourable, for instance where the groups had equal status, common goals and support from those in charge, but it was often present even where they were not.
+One experiment shows what a very short contact may do. In Miami, volunteers went from door to door and talked for about ten minutes with voters. They did not present arguments. They invited people to remember an occasion on which they themselves had been judged for being different. Among 501 voters, those who had had this conversation were less prejudiced against transgender people than those who had talked about something else, and the difference could still be measured three months later [14]. It was a careful study, and it is still one study, in one city, on one topic.
+@table What makes contact more likely to work?
+Condition | On a ship, for example
+Equal status in the situation | Both departments sit on the same committee, with the same right to speak
+A common goal | One safety record for the whole vessel instead of one for each deck
+Cooperation, not competition | Repairs planned together
+Support from those in charge | The captain eats with both crews
+@end
+@key
+It takes almost nothing to make an "us". It takes rather more, but not a miracle, to make it bigger.
+@end
+@case The upper deck and the lower deck
+The bow door was operated from below, by the deck crew. The light was on the bridge, above. Between them were four flights of stairs and, as Nadia gradually discovered, about nine years.
+"They think that we are drivers," said a woman from the deck crew, whose name was Oona. "They think that they are pilots." On the bridge the same thing was put more politely. The deck crew, one officer said, was "not always very precise about reporting".
+"Did you know that the door had not closed?" Nadia asked. Oona did not look away. "I knew that it had made the wrong sound," she said. "I told Piet, and Piet said that if it was serious, the bridge would see it on their panel." She folded her arms. "And I suppose that they were saying the same thing up there. If it was serious, the deck would call."
+Joel wrote it down word for word. It was, he said afterwards, the saddest symmetrical sentence that he had ever heard.
+@end
+
+@words
+trivial | adj. | of very little importance | 微不足道的 | a trivial difference
+discrimination | n. | unfair treatment of a group | 差別待遇 | discrimination against outsiders
+superordinate | adj. | above others in rank or scope | 上位的 | a superordinate goal
+hostility | n. | unfriendly or aggressive feeling | 敵意 | hostility between groups
+inevitable | adj. | impossible to avoid | 不可避免的 | an inevitable conflict
+prejudice | n. | an opinion formed without knowledge | 偏見 | reduce prejudice
+moderate | adj. | neither large nor small | 中等的 | a moderate effect
+vessel | n. | a ship or large boat | 船隻 | a passenger vessel
+@end
+@quiz
+? What surprised Tajfel?
++ Boys favoured their own group although the division was almost meaningless.
+- The boys refused to give out any money.
+- The boys had known one another for years.
+- Nobody could estimate the number of dots.
+= 他本來打算從「零」開始加條件，結果最瑣碎的分組就已經出現偏袒。
+? Why is the abandoned camp of 1953 important?
+- It proved that boys never quarrel.
+- It was better financed.
+- It was led by Tajfel.
++ It shows that hostility between groups is not inevitable.
+= 先交了朋友再分組，預期的仇恨就沒出現，可見敵意並非必然。
+? What did the review of 515 studies find?
+- Contact works only when all conditions are perfect.
++ Contact is generally linked with somewhat less prejudice.
+- Contact usually makes things worse.
+- Contact affects only the people who are met.
+= 整體上接觸與偏見較低有關，效果中等，條件好時更明顯。
+? What is "symmetrical" about the statements of the two crews?
+- Both had seen the light.
+- Both blamed the captain.
++ Each assumed that the other would call if it was serious.
+- Each had written a report.
+= 甲板的人等駕駛臺看到，駕駛臺的人等甲板打電話，兩邊互相等。
+@end
+@write Two departments in your organisation distrust each other. Suggest one practical measure, and justify it with evidence from this chapter.
+I would not begin with a party, because at a party people stand next to those whom they already know. Instead I would give the two departments one shared task that neither can finish alone, such as reducing the number of returned orders, and report a single figure for both of them. Research on contact suggests that common goals and equal status are helpful, so the group should have two leaders, one from each side. I would not promise too much, since the average effect in the studies was moderate. But even a moderate improvement would be welcome in a building where people currently send emails to colleagues whom they can see through a window.
+@end
+
+# In a Hurry
+> Describe how time pressure affected helping in one study.
+> Explain why many psychological findings had to be checked again.
+> Use a scale of confidence when you report a result.
+
+## The sermon and the man in the doorway
+In the early 1970s two psychologists asked students who were training to become ministers of religion to give a short talk in another building. Some of them were to speak about the parable of the Good Samaritan, the man who stops to help a stranger. On the way each of them passed a man who was slumped in a doorway, coughing. The researchers wanted to know who would stop.
+The topic of the talk made no significant difference. What did make a difference was a remark at the beginning. Some of the students had been told that they were late. Of those in a great hurry, about one in ten stopped. Of those who had plenty of time, more than six in ten did [15].
+It is a delicious finding, and it is repeated everywhere: men on their way to preach about kindness stepped past a man in need. Now look at the size of the study. About forty students took part, divided into several groups, so each percentage rests on a small number of people. The result may well be right. It fits what most of us know about ourselves on a bad Monday. But a small study can be right by luck, too, and from the inside the two look exactly alike.
+
+## The year of the hundred studies
+How often does that happen? In 2015 a large group of researchers published the most ambitious answer so far. They had repeated one hundred studies from three respected journals of psychology, as faithfully as they could. Of the original studies, 97 per cent had reported a statistically significant result. Of the repetitions, 36 per cent did. On average the effects were about half as large as in the originals [16].
+There was a good deal of alarm, and some of it was exaggerated. A repetition that fails does not prove that the original was false; the second study may have been unlucky, or different in some way that mattered. Nor were most of the original authors dishonest. The problem was more ordinary. Journals preferred surprising results, small samples produce surprises, and studies that found nothing stayed in the drawer. A whole field had been reading the winners.
+@fig replication | One hundred studies, repeated. Ninety-seven of the originals reported a significant effect, and about thirty-six of the repetitions did.
+
+## How to speak about evidence
+The right response is neither to believe everything nor to believe nothing. It is to use more than two words. Between "proved" and "nonsense" lies a whole scale, and a careful reader places each finding somewhere on it.
+@table How sure should we be?
+Finding in this book | What supports it | A fair way to put it
+People sometimes go along with a wrong majority | The original and a recent repetition with 210 people | "Well supported"
+Contact is linked with less prejudice | More than five hundred studies combined | "Well supported, moderate effect"
+Ordinary people may obey harmful instructions | Several versions, and a partial repetition | "Supported, but the explanation is disputed"
+Hurry reduces helping | One small, famous study | "Plausible, and in need of larger studies"
+A uniform makes people cruel | A study in which the guards were given instructions | "Not shown"
+@end
+You can do the same with claims in the news. How many people took part? Has anybody repeated it? Were they told what was expected? Who would have been disappointed by a different result?
+@key
+A finding is not a fact that someone has discovered. It is a claim that has survived so far.
+@end
+@case The timetable
+In the second week Nadia asked for something that seemed to have nothing to do with the accident: the ferry's departure times for the past two years. Joel made a diagram of them. Until the previous spring the Halcyon had left on average four minutes late. Since then it had left on time, nearly every day.
+"What happened in the spring?" The operations manager was proud to explain. There was now a screen in the staff canteen on which every ship had a colour. Ships that departed punctually were green. "It has been an enormous success," he said. "No ship wants to be red."
+"How long does it take to check the bow door by eye?" asked Nadia. He did not know. Oona did. It took about four minutes.
+Joel was ready to write the last chapter that evening. Nadia held him back. "It is one ship," she said. "Ask for the other five. And ask somebody who hopes that we are wrong." It took another nine days. Four of the five other ships showed the same pattern, and one did not. All six results went into the report.
+@end
+
+@words
+sermon | n. | a religious talk | 講道 | preach a sermon
+significant | adj. | (of a result) unlikely to be due to chance alone | 顯著的 | a statistically significant result
+replicate | v. | to repeat a study to see if the result holds | 重複驗證 | replicate an experiment
+sample | n. | the people or things chosen for a study | 樣本 | a small sample
+exaggerate | v. | to make something seem greater than it is | 誇大 | exaggerate the danger
+plausible | adj. | seeming likely to be true | 似乎合理的 | a plausible explanation
+disputed | adj. | about which people disagree | 有爭議的 | a disputed explanation
+punctual | adj. | arriving or leaving at the right time | 準時的 | a punctual departure
+@end
+@quiz
+? What mattered most in the study of the students on their way to a talk?
+- The topic of the talk
+- The age of the man in the doorway
+- Their religious beliefs
++ Whether they had been told that they were late
+= 講題沒有顯著影響，趕不趕時間才有。
+? Why should this result be treated with caution?
+- The students were not religious.
++ The sample was small, so the percentages rest on few people.
+- It was published recently.
+- The man was really ill.
+= 大約只有四十人又分成幾組，數字很容易受運氣影響。
+? What happened when one hundred studies were repeated?
++ Far fewer reached significance, and the effects were about half as large.
+- All of them failed.
+- Nearly all of them gave the same result.
+- The original authors admitted fraud.
+= 原本 97% 顯著，重做只有 36%，效果平均約剩一半。
+? Why does Nadia include the ship that did not fit the pattern?
+- It was the oldest ship.
+- The manager insisted on it.
++ Leaving it out would hide evidence against her own explanation.
+- It had caused an accident as well.
+= 只挑符合的資料就是「只讀贏家」，不合的也要寫進報告。
+@end
+@write Find a claim that begins with "Studies show that..." and respond to it with three questions and a fair reformulation.
+The claim is that "studies show that people who make their beds are happier". My first question is how many people were asked, and by whom, since I suspect a company that sells mattresses. My second is whether anybody was told to make their bed, or whether tidy people were merely compared with untidy ones. My third is whether happiness might be the cause, given that nobody makes a bed carefully on the worst morning of their life. A fair version would be: "In one survey, people who said that they made their beds also tended to say that they were satisfied." It is less inspiring, and I notice that nobody would print it on a mug.
+@end
+
+# Changing the Room
+> Explain what psychological safety means and what it does not mean.
+> Design changes to a situation rather than to people.
+> Weigh the limits of situational explanations.
+
+## Better teams, more mistakes
+In the 1990s Amy Edmondson studied how often errors were reported in eight hospital units. She expected that better teams would have fewer. At first the numbers seemed to say the opposite: some of the units that appeared to be well led had more errors on record. The explanation she came to was that these units did not necessarily make more mistakes. They talked about them more openly [17].
+In a later study of 51 work teams in a manufacturing company, she examined what she called psychological safety, the shared belief that one can take a risk among one's colleagues, such as asking, admitting or objecting, without being humiliated for it. Teams with more of it showed more learning behaviour, and that in turn was linked with better performance [18].
+The term has since become fashionable, and it is often misunderstood. Psychological safety does not mean that everybody is nice, that no one is criticised or that standards are low. It means that bad news travels fast. A team can be friendly and perfectly unsafe. You have been reading about one.
+
+## Move the furniture
+If situations shape behaviour, we can stop appealing to character and start moving furniture. Most of the devices that work are humble. Ask for opinions in writing before the boss speaks. Give each warning an owner. Let the most junior person begin. Put a pause where people tend to rush, and make it part of the timetable so that nobody has to be brave in order to take it.
+Defaults deserve a special mention, because they influence us without any argument at all. In 2003 two researchers compared European countries in which people had to sign up as organ donors with countries in which they were counted as donors unless they objected. The proportion of people registered as willing was dramatically higher in the second group [19]. One should not conclude that the number of transplants rises to the same extent, since that depends on hospitals and families as well. But it demonstrates how much is decided by what happens when we do nothing.
+@table From appeal to design
+Instead of saying | Change this
+"Speak up if you are worried!" | Every member of the watch says one concern, or "none", before departure
+"Pay attention to the panel!" | Repair false alarms within a week, so that a light means something
+"Do not rush!" | Add the time for the check to the timetable
+"Take responsibility!" | Write one name beside each warning
+"Trust each other!" | Let the two crews exchange places for one day each month
+@end
+
+## What this book has not said
+It would be a poor ending if you now believed that character is an illusion. In each of the experiments that you have met, some people behaved differently from the rest. A third of Milgram's volunteers refused to go to the end. Most answers in Asch's study were correct. Situations change the odds; they do not write the result. And we choose some of our situations, avoid others, and now and then rearrange them for the person who comes after us.
+Nor should you use this knowledge as a club. "It was the situation" is a fair thing to say about others and a dangerous one to say about oneself. The most honest use of social psychology is modest. It is to look at an act that you are sure you would never commit, and to ask how many small steps lead there from where you are standing.
+@key
+Do not ask for heroes. Build a room in which an ordinary person, on an ordinary morning, finds it easy to say, "Wait."
+@end
+@case The second report
+The second report was thirty-one pages long and contained no recommendation about Tomas Reuter. It recommended that the nine pieces of tape be removed and the nine faults be repaired, that the check of the bow door be given four minutes in the timetable and a name on the sheet, that the coloured screen in the canteen be switched off, and that the ship should not leave until the bridge had asked the deck a question and the deck had answered it.
+The board discussed it for two hours. At the end the chairman, who was a decent man in a hurry, said, "So nobody was to blame." "I did not write that," said Nadia. "I wrote that, if you replace all eleven of them and change nothing else, you will have eleven new people looking at one another."
+She went on board once more in February. It was 6.02, dark and very cold. In a corner of the bridge the panel was dark, and not a single light had tape beside it. Tomas picked up the telephone. "Deck, this is the bridge. Is there anything that worries you?"
+There was a pause. In November it would have been filled by somebody's silence. "The door sounds fine," said Oona's voice, "but there's a lashing on lane three that I don't like. Give me five minutes." Tomas looked at the clock, and then at the captain, who was standing at the back with a mug in her hand.
+"You heard her," said Captain Brandvold. Nobody laughed. The Halcyon left seven minutes late, on a flat grey sea, and on the panel nothing was lit.
+@end
+
+@words
+humiliate | v. | to make someone feel ashamed in front of others | 羞辱 | humiliate a colleague
+object | v. | to say that you disagree | 反對 | object to a plan
+default | n. | what happens if nobody makes a choice | 預設值 | change the default
+donor | n. | a person who gives something, such as an organ | 捐贈者 | an organ donor
+humble | adj. | simple and not impressive | 樸素的 | a humble device
+odds | n. | the chance that something will happen | 機率 | change the odds
+illusion | n. | a false idea or appearance | 錯覺 | nothing but an illusion
+rearrange | v. | to put things in a different order | 重新安排 | rearrange the room
+@end
+@quiz
+? Why did some well-led hospital units have more errors on record?
+- They had more difficult patients.
++ They reported mistakes more openly.
+- They worked longer hours.
+- They were larger than the other units.
+= 紀錄多不等於犯錯多，可能是比較敢說出來。
+? Which statement about psychological safety is correct?
+- It means that nobody is criticised.
+- It is the same as friendliness.
+- It requires low standards.
++ It means that people can raise problems without being humiliated.
+= 重點是壞消息傳得快，不是大家都客客氣氣。
+? What caution does the chapter add to the research on defaults?
+- The countries had the same rule.
+- Nobody understood the forms.
++ More registered donors does not mean equally more transplants.
+- The study was about pensions.
+= 登記願意的比例差很多，但實際移植數還取決於醫院和家屬。
+? What has changed at the end of the story?
++ The situation now makes it easy to mention a concern.
+- Tomas has been replaced by a braver officer.
+- The ship always leaves on time.
+- The captain no longer comes to the bridge.
+= 人還是同一批，改的是流程：先問一句「有什麼讓你擔心的嗎？」
+@end
+@write Choose a small problem in your home, class or office. Propose a change to the situation, not to the people, and say how you would know whether it had worked.
+In our flat the rubbish is always full, and each of the four of us is convinced that he or she is the only one who ever empties it. We have tried appeals, sarcasm and a poem on the fridge. I now propose to change the room instead. The bin will stand directly beside the front door, so that the person who leaves first in the morning practically falls over it, and a small card will show whose week it is. I shall count the number of evenings on which the lid does not close, for a month before and a month after. If nothing changes, I will admit that my theory was wrong, and I will write a better poem.
+@end
+
+@refs
+[1] Jones, E. E., & Harris, V. A. (1967). The attribution of attitudes. Journal of Experimental Social Psychology, 3(1), 1–24.
+[2] Malle, B. F. (2006). The actor–observer asymmetry in attribution: A (surprising) meta-analysis. Psychological Bulletin, 132(6), 895–919. | https://pubmed.ncbi.nlm.nih.gov/17073526/
+[3] Franzen, A., & Mader, S. (2023). The power of social influence: A replication and extension of the Asch experiment. PLoS One, 18(11), e0294325. | https://pubmed.ncbi.nlm.nih.gov/38019779/
+[4] Milgram, S. (1963). Behavioral study of obedience. Journal of Abnormal and Social Psychology, 67(4), 371–378. | https://pubmed.ncbi.nlm.nih.gov/14049516/
+[5] Burger, J. M. (2009). Replicating Milgram: Would people still obey today? American Psychologist, 64(1), 1–11. | https://pubmed.ncbi.nlm.nih.gov/19209958/
+[6] Haslam, S. A., & Reicher, S. D. (2012). Contesting the "nature" of conformity: What Milgram and Zimbardo's studies really show. PLoS Biology, 10(11), e1001426. | https://pubmed.ncbi.nlm.nih.gov/23185132/
+[7] Manning, R., Levine, M., & Collins, A. (2007). The Kitty Genovese murder and the social psychology of helping: The parable of the 38 witnesses. American Psychologist, 62(6), 555–562. | https://pubmed.ncbi.nlm.nih.gov/17874896/
+[8] Darley, J. M., & Latané, B. (1968). Bystander intervention in emergencies: Diffusion of responsibility. Journal of Personality and Social Psychology, 8(4), 377–383. | https://pubmed.ncbi.nlm.nih.gov/5645600/
+[9] Philpot, R., Liebst, L. S., Levine, M., Bernasco, W., & Lindegaard, M. R. (2020). Would I be helped? Cross-national CCTV footage shows that intervention is the norm in public conflicts. American Psychologist, 75(1), 66–75. | https://pubmed.ncbi.nlm.nih.gov/31157529/
+[10] Le Texier, T. (2019). Debunking the Stanford Prison Experiment. American Psychologist, 74(7), 823–839. | https://pubmed.ncbi.nlm.nih.gov/31380664/
+[11] Tajfel, H. (1970). Experiments in intergroup discrimination. Scientific American, 223(5), 96–102. | https://pubmed.ncbi.nlm.nih.gov/5482577/
+[12] Perry, G. (2018). The Lost Boys: Inside Muzafer Sherif's Robbers Cave Experiment. Scribe. | https://www.apa.org/ed/precollege/psychology-teacher-network/activities-books/lost-boys
+[13] Pettigrew, T. F., & Tropp, L. R. (2006). A meta-analytic test of intergroup contact theory. Journal of Personality and Social Psychology, 90(5), 751–783. | https://pubmed.ncbi.nlm.nih.gov/16737372/
+[14] Broockman, D., & Kalla, J. (2016). Durably reducing transphobia: A field experiment on door-to-door canvassing. Science, 352(6282), 220–224. | https://pubmed.ncbi.nlm.nih.gov/27124458/
+[15] Darley, J. M., & Batson, C. D. (1973). "From Jerusalem to Jericho": A study of situational and dispositional variables in helping behavior. Journal of Personality and Social Psychology, 27(1), 100–108. | https://sparq.stanford.edu/solutions/take-time-be-good-samaritan
+[16] Open Science Collaboration. (2015). Estimating the reproducibility of psychological science. Science, 349(6251), aac4716. | https://pubmed.ncbi.nlm.nih.gov/26315443/
+[17] Edmondson, A. C. (1996). Learning from mistakes is easier said than done: Group and organizational influences on the detection and correction of human error. Journal of Applied Behavioral Science, 32(1), 5–28. | https://psnet.ahrq.gov/issue/learning-mistakes-easier-said-done-group-and-organizational-influences-detection-and
+[18] Edmondson, A. (1999). Psychological safety and learning behavior in work teams. Administrative Science Quarterly, 44(2), 350–383. | https://journals.sagepub.com/doi/10.2307/2666999
+[19] Johnson, E. J., & Goldstein, D. (2003). Do defaults save lives? Science, 302(5649), 1338–1339. | https://pubmed.ncbi.nlm.nih.gov/14631022/
+@end
