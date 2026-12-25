@@ -337,6 +337,12 @@ python -m http.server 8765
 - 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-air-smoke.mjs`、`ecu-radio-test.mjs`、`films-test.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 
+## 選單：偵探事務所與冒險者公會移到上方（2026-12-25）
+
+- 手機的 ☰ 選單與 iPad／電腦側欄一打開就看得到「偵探事務所」（互動推理）和「冒險者公會」（打怪）；「更多功能」裡原本的入口保留。
+- 四個捷徑（電子閱讀器、島嶼日報、TOEIC、IELTS）加上「常用功能」標題。功能搜尋打「打怪」「Boss」「破案」也找得到。
+- 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone、iPad 實機尚未驗收。
+
 ## ECU University Press · 第十批：六本完整教材（2026-12-25）
 
 - 新增 6 本各 8 章的完整自編教材，共 39 本：The Quiet Army（健康，B1）、How Clever Is a Crow?（自然，B1）、Learning to Look（藝術，B2）、The Long Way Round（旅遊，B2）、Who Keeps the Keys?（政治，B2）、What the Feed Wants（時事，C1）。

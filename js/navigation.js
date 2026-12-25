@@ -1,6 +1,6 @@
 // V6.2 information architecture: existing page IDs stay valid; only entry hierarchy changes.
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-import {ereaderDoor} from './ereader.js?v=20261224-ereader1';
+import {ereaderDoor} from './ereader.js?v=20261225-nav1';
 export const GROUPS=[
 {id:'home',label:'英語島',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
 {id:'learn',label:'學院',icon:'✦',items:[['learn','今日任務 · 專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','語音中心 · 真人原聲與角色配音'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
@@ -21,7 +21,7 @@ const destinations=[
  ...GROUPS.flatMap(group=>group.items.map(([id,label])=>({id,label,group:group.label}))),
  ...[['map','原本的英語島地圖'],['homes','拜訪朋友家'],['scene','目前地點'],['calendar','行事曆'],['phone','手機訊息'],['diary','日記'],['career','職業與薪資']].map(([id,label])=>({id,label,group:'英語島',mode:true}))
 ];
-const keywords={ereader:'電子書 閱讀機 專注閱讀 逐頁 翻頁 kindle ebook reader EPUB PDF TXT 小說',learn:'今天 每日 任務 今日 新詞 複習 雙考 TOEIC IELTS',listening:'聲音 語音 配音 角色 聲線 音檔 收藏 聽力 聽寫 voice audio Kokoro',threads:'脆 社群閱讀 EPUB PDF TXT',research:'paper 論文 學術 文獻',unknown:'演講 即興 臨場反應 抽題 口試',mystery:'推理解謎 案件 證據牆',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',university:'資管所 研究所 考試線 考古題 計算機概論 計概 資料庫 統計 MIS database SQL 教科書 教材 商學 會計 舞弊 行銷 行為經濟 accounting marketing textbook university press 心理學 資管 研究方法 鑑識科學 犯罪心理 密碼學 推理 懸疑 forensic cipher detective 計算機科學 網路 作業系統 資料結構 演算法 network operating system data structure B1 B2 C1',acting:'跟讀',career:'打工'};
+const keywords={game:'打怪 怪物 戰鬥 Boss 裝備 遠征 技能 世界地圖 RPG monster battle',ereader:'電子書 閱讀機 專注閱讀 逐頁 翻頁 kindle ebook reader EPUB PDF TXT 小說',learn:'今天 每日 任務 今日 新詞 複習 雙考 TOEIC IELTS',listening:'聲音 語音 配音 角色 聲線 音檔 收藏 聽力 聽寫 voice audio Kokoro',threads:'脆 社群閱讀 EPUB PDF TXT',research:'paper 論文 學術 文獻',unknown:'演講 即興 臨場反應 抽題 口試',mystery:'推理解謎 互動推理 懸疑 破案 案件 證據牆 detective',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',university:'資管所 研究所 考試線 考古題 計算機概論 計概 資料庫 統計 MIS database SQL 教科書 教材 商學 會計 舞弊 行銷 行為經濟 accounting marketing textbook university press 心理學 資管 研究方法 鑑識科學 犯罪心理 密碼學 推理 懸疑 forensic cipher detective 計算機科學 網路 作業系統 資料結構 演算法 network operating system data structure B1 B2 C1',acting:'跟讀',career:'打工'};
 export function searchFeatures(input){
  const target=input.nextElementSibling;
  const query=input.value.trim().toLowerCase();
@@ -51,12 +51,13 @@ export function primaryOf(view){
 export function groupedNav(view,due=0){
  const current=primaryOf(view);
  const main=PRIMARY.map(([id,icon,label,desc])=>'<button type="button" class="nav-btn nav-primary '+(id===current?'active':'')+'" data-entry="'+id+'" '+(id===current?'aria-current="page"':'')+'><span class="nav-primary-icon" aria-hidden="true">'+e(icon)+'</span><span class="nav-primary-text"><strong>'+e(label)+'</strong><small>'+e(desc)+'</small></span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('');
- const quick='<div class="ecu-shortcuts" role="group" aria-label="常用功能">'+
+ const play='<div class="ecu-shortcuts nav-play" role="group" aria-label="推理與打怪">'+[['mystery','🔍','偵探事務所'],['game','⚔','冒險者公會']].map(([id,icon,label])=>'<button class="nav-btn '+(id===view?'active':'')+'" type="button" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span aria-hidden="true">'+icon+'</span><span>'+label+'</span></button>').join('')+'</div>';
+ const quick='<p class="nav-quick-title">常用功能</p><div class="ecu-shortcuts" role="group" aria-label="常用功能">'+
    '<button class="nav-btn" type="button" data-entry="ereader">電子閱讀器</button>'+
    '<a class="nav-btn" href="./open-knowledge.html#daily-news">島嶼日報</a>'+
    '<button class="nav-btn" type="button" data-entry="toeic">TOEIC</button>'+
    '<button class="nav-btn" type="button" data-entry="ielts">IELTS</button></div>';
- return featureSearch()+'<button type="button" class="btn nav-dictionary" data-act="openGlobalDictionary">查字典・下載離線字典</button><div class="nav-primary-list">'+main+'</div>'+quick+'<details class="nav-group nav-all"><summary class="nav-group-label">更多功能</summary>'+allPagesNav(view,due)+'</details>';
+ return featureSearch()+'<button type="button" class="btn nav-dictionary" data-act="openGlobalDictionary">查字典・下載離線字典</button>'+play+'<div class="nav-primary-list">'+main+'</div>'+quick+'<details class="nav-group nav-all"><summary class="nav-group-label">更多功能</summary>'+allPagesNav(view,due)+'</details>';
 }
 function allPagesNav(view,due=0){
  return GROUPS.filter(g=>g.items.some(([id])=>!PRIMARY.some(([p])=>p===id))).map(g=>'<details class="nav-group" '+(g.id===groupOfView(view)?.id?'open':'')+'><summary class="nav-group-label">'+e(g.icon+' '+g.label)+'</summary>'+g.items.filter(([id])=>!PRIMARY.some(([p])=>p===id)).map(([id,label])=>'<button type="button" class="nav-btn '+(id===view?'active':'')+'" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span>'+e(label)+'</span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('')+'</details>').join('');
