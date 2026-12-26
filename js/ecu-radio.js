@@ -111,9 +111,9 @@ export const artOf=x=>HERE+x.art+'.webp',videoOf=s=>HERE+s.file+'.mp4';
 /* What the player plays, in order; `ep` is which episode it belongs to. A song that has left the library is passed over. */
 export function runOf(p){
  return p.episodes.flatMap((e,ep)=>e.parts.flatMap(x=>{
-  if(x.talk){const t=PARTS[x.talk];return [{id:x.talk,url:HERE+x.talk+'.mp3',from:t.from||0,title:t.host,sub:e.title,part:t,ep}];}
+  if(x.talk){const t=PARTS[x.talk];return [{id:x.talk,url:HERE+x.talk+'.mp3',from:t.from||0,title:t.host,sub:e.title,part:t,ep,album:p.station,cover:artOf(p)}];}
   // On its own page the island has already made the library's addresses relative to itself, so only the end of each is used.
-  const t=MUSIC_TRACKS.find(y=>y.id===x.song);return t?[{id:t.id,url:SITE+t.src.replace(/^[./]+/,''),from:0,title:t.title,sub:t.composer,ep}]:[];
+  const t=MUSIC_TRACKS.find(y=>y.id===x.song);return t?[{id:t.id,url:SITE+t.src.replace(/^[./]+/,''),from:0,title:t.title,sub:t.composer,ep,album:p.station,cover:SITE+t.cover.replace(/^[./]+/,'')}]:[];
  }));
 }
 /* About how long it takes to hear it all, in minutes. */
