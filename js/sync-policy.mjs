@@ -27,3 +27,10 @@ export async function hash(value){
  if(value===null)return null
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))),n=>n.toString(16).padStart(2,'0')).join('')
 }
+// Stops waiting, without stopping the work itself: `late` marks the difference from a refusal.
+export function within(promise,ms){
+ let timer
+ return Promise.race([promise,new Promise((_,no)=>{
+  timer=setTimeout(()=>no(Object.assign(Error('連線沒有回應，稍後會自動重試'),{late:true})),ms)
+ })]).finally(()=>clearTimeout(timer))
+}

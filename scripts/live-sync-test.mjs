@@ -22,11 +22,13 @@ console.log('Sync policy OK')
 import {readFile} from 'node:fs/promises'
 const url=new URL('../js/live-sync.js',import.meta.url)
 const src=(await readFile(url,'utf8')).replace('./sync-policy.mjs',new URL('./sync-policy.mjs',url).href)
- .replace("await import('./cloud-backup.js?v=auto2')","globalThis.fakeConnection")
+ .replace("import('./cloud-backup.js?v=auto3')","Promise.resolve(globalThis.fakeConnection)").replace('WAIT=12000','WAIT=80')
 const {tick}=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport {tick}').toString('base64'))
 const db=new Map(),local=new Map(),k='ecu_game_v1'
 globalThis.localStorage={getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,v)}
-globalThis.document={getElementById:()=>null,createElement:()=>({style:{}}),body:{append(){}}}
+globalThis.innerHeight=800
+const node=()=>({style:{},dataset:{},children:[],get firstChild(){return this.children[0]},append(...n){this.children.push(...n)},setAttribute(){},remove(){}})
+globalThis.document={getElementById:()=>null,querySelector:()=>null,createElement:node,body:{append(){}}}
 const get=async ref=>({exists:()=>db.has(ref),data:()=>db.get(ref)})
 let before=()=>{}
 const c={a:{currentUser:{uid:'A'}},cfg:{projectId:'ecu'},epoch:0,db,fs:{
@@ -63,23 +65,63 @@ console.log('Oversized island save did not interrupt practice sync')
 local.delete('ecu_town_v1')
 local.set(k,'{"xp":10}')
 db.set(k,{value:'{"xp":11}'})
-const dialogs=[]
-document.createElement=tag=>({
- style:{},children:[],append(child){this.children.push(child)},remove(){},
- setAttribute(){},showModal(){
-  dialogs.push(this)
-  this.children.find(b=>b.textContent==='稍後決定').onclick()
+// Dialogs are answered by the label to press; `asked` keeps what each one offered.
+const asked=[];let answers=[]
+document.createElement=tag=>Object.assign(node(),tag!=='dialog'?{}:{
+ showModal(){
+  const buttons=this.children.filter(b=>b.onclick);asked.push(buttons.map(b=>b.textContent))
+  const label=answers.shift(),b=buttons.find(b=>b.textContent===label)
+  assert(b&&!b.disabled,'can press '+label+' in '+asked.at(-1));b.onclick()
  },
  close(value){this.returnValue=value;this.onclose()}
 })
+answers=['稍後決定']
 await tick(true)
-assert.equal(dialogs.length,1)
+assert.equal(asked.length,1)
 assert.equal(db.get(k).value,'{"xp":11}')
 assert.equal(local.get(k),'{"xp":10}')
+// The old copy cannot be replaced before it has been downloaded, and cancelling leaves both.
+answers=['保留雲端，更新本機','取消，兩份都不動']
+await tick(true)
+assert.equal(db.get(k).value,'{"xp":11}')
+assert.equal(local.get(k),'{"xp":10}')
+answers=['保留雲端，更新本機','已存好，繼續替換'] // refused by the disabled button: the dialog throws
+await tick(true)
+assert.equal(local.get(k),'{"xp":10}')
 local.set(k,'{"xp":11}')
+answers=[]
 await tick(true)
+console.log('Skip, cancel and backup before replacing OK')
+
+// A newer cloud save is never applied by the background check.
 db.set(k,{value:'{"xp":12}'})
-globalThis.confirm=()=>{db.set(k,{value:'{"xp":13}'});return true}
-await tick(true)
+asked.length=0
+await tick()
+assert.equal(asked.length,0)
 assert.equal(local.get(k),'{"xp":11}')
-console.log('Skip and cloud change during restore OK')
+assert.equal(db.get(k).value,'{"xp":12}')
+console.log('Background check only reports OK')
+
+// A connection that never answers is given up, reopened, and asked again. (Firestore itself waits for ever.)
+let dead=true,opened=0
+c.fs.disableNetwork=async()=>{};c.fs.enableNetwork=async()=>{dead=false;opened++}
+c.fs.getDocFromServer=ref=>dead?new Promise(()=>{}):get(ref)
+local.set('ecu_daily_journey_v1','{"day":1}')
+await tick()
+assert.equal(opened,1)
+assert.equal(db.get('ecu_daily_journey_v1').value,'{"day":1}')
+// A tap while a background check is stuck waits for it, and then asks.
+dead=true;answers=['稍後決定'];asked.length=0
+const background=tick();await Promise.all([tick(true),tick(true),background])
+assert.equal(asked.length,1)
+console.log('Dead connection and tap during a check OK')
+
+// A write that is answered after we stopped waiting does not go through.
+local.set('ecu_daily_journey_v1','{"day":2}')
+const quick=c.fs.runTransaction;let late
+c.fs.runTransaction=(_,fn)=>new Promise((yes,no)=>setTimeout(()=>{late=fn({get,set:(k,v)=>db.set(k,v)}).then(yes,no)},200))
+answers=['稍後決定']
+await tick(true);await new Promise(r=>setTimeout(r,250));await late
+assert.equal(db.get('ecu_daily_journey_v1').value,'{"day":1}')
+c.fs.runTransaction=quick
+console.log('Late write is dropped OK')
