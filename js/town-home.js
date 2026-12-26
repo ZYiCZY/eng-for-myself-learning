@@ -13,7 +13,7 @@ export function renderTownHome(store){
  const s=dailyWordStatus(store);
  return '<section class="town-strip" id="dailyStudyShortcut"><button type="button" class="btn sm" data-town-menu aria-label="開啟全站選單">☰</button>'
   +'<p><strong>今日任務</strong> <span>新詞 '+s.learned+'/'+s.goal+' · 到期 '+s.due+'</span></p>'
-  +'<button type="button" class="btn sm town-wide" data-daily-deck>混合詞卡</button><button type="button" class="btn sm town-wide" data-skill-start="part5">Part 5</button><button type="button" class="btn sm town-wide" data-skill-start="part7">Part 7</button>'
+  +'<button type="button" class="btn sm town-wide" data-entry="slang">💬 口語實戰</button><button type="button" class="btn sm town-wide" data-daily-deck>混合詞卡</button><button type="button" class="btn sm town-wide" data-skill-start="part5">Part 5</button><button type="button" class="btn sm town-wide" data-skill-start="part7">Part 7</button>'
   +'<button type="button" class="btn sm primary" data-entry="learn">今日學習 →</button><button type="button" class="btn sm" data-town-full aria-label="小島全螢幕">⛶</button></section>';
 }
 // The backup page reads and writes the island's save, so the island is put away completely first.

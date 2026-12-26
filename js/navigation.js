@@ -3,7 +3,7 @@ const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 import {ereaderDoor} from './ereader.js?v=20261225-shelf1';
 export const GROUPS=[
 {id:'home',label:'英語島',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
-{id:'learn',label:'學院',icon:'✦',items:[['learn','今日任務 · 專注學習'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','語音中心 · 真人原聲與角色配音'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
+{id:'learn',label:'學院',icon:'✦',items:[['learn','今日任務 · 專注學習'],['slang','英美口語與聊天實戰'],['vocab','詞彙探索'],['grammar','文法學院'],['recall','拼字與搭配'],['listening','語音中心 · 真人原聲與角色配音'],['acting','短篇劇場 · 情緒口說'],['british','英式英文']]},
 {id:'reading',label:'圖書館',icon:'▤',items:[['reading','星際圖書館'],['ereader','電子閱讀器'],['universe','知識宇宙與學習回顧'],['cinema','劇集故事'],['press','外刊研究室'],['university','ECU 自編教材'],['novels','小說書架'],['studio','閱讀工作室'],['threads','Threads Library'],['research','Research Lab 論文研究'],['unknown','The Unknown 每日挑戰']]},
 {id:'exams',label:'考試',icon:'▣',items:[['exams','考試中心'],['toeic','TOEIC 多益'],['ielts','IELTS 雅思'],['toefl','TOEFL 托福'],['exam','教材綜合題庫']]},
 {id:'game',label:'冒險',icon:'⚔',items:[['game','冒險者公會'],['mystery','偵探事務所'],['missions','情境任務']]},
@@ -14,14 +14,14 @@ export const viewLabel=view=>groupOfView(view)?.items.find(([id])=>id===view)?.[
 const button=(attrs,title,cls='')=>'<button type="button" class="btn '+cls+'" '+attrs+'>'+e(title)+'</button>';
 const tile=(attrs,t,desc,icon)=>'<button type="button" class="hub-tile" '+attrs+'><span class="hub-icon" aria-hidden="true">'+e(icon)+'</span><span><strong>'+e(t)+'</strong><small>'+e(desc)+'</small></span><span aria-hidden="true" class="hub-chevron">›</span></button>';
 export function featureSearch(){
- return '<div class="feature-search"><input type="search" aria-label="搜尋全站功能" placeholder="搜尋功能，例如「推理」" autocomplete="off"><div class="feature-matches" hidden></div></div>';
+ return '<div class="feature-search"><input type="search" aria-label="搜尋全站功能" placeholder="搜尋功能，例如「推理」或「口語」" autocomplete="off"><div class="feature-matches" hidden></div></div>';
 }
 
 const destinations=[
  ...GROUPS.flatMap(group=>group.items.map(([id,label])=>({id,label,group:group.label}))),
  ...[['map','原本的英語島地圖'],['homes','拜訪朋友家'],['scene','目前地點'],['calendar','行事曆'],['phone','手機訊息'],['diary','日記'],['career','職業與薪資']].map(([id,label])=>({id,label,group:'英語島',mode:true}))
 ];
-const keywords={game:'打怪 怪物 戰鬥 Boss 裝備 遠征 技能 世界地圖 RPG monster battle',ereader:'電子書 閱讀機 專注閱讀 逐頁 翻頁 kindle ebook reader EPUB PDF TXT 小說',learn:'今天 每日 任務 今日 新詞 複習 雙考 TOEIC IELTS',listening:'聲音 語音 配音 角色 聲線 音檔 收藏 聽力 聽寫 voice audio Kokoro',threads:'脆 社群閱讀 EPUB PDF TXT',research:'paper 論文 學術 文獻',unknown:'演講 即興 臨場反應 抽題 口試',mystery:'推理解謎 互動推理 懸疑 破案 案件 證據牆 detective',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',university:'資管所 研究所 考試線 考古題 計算機概論 計概 資料庫 統計 MIS database SQL 教科書 教材 商學 會計 舞弊 行銷 行為經濟 accounting marketing textbook university press 心理學 資管 研究方法 鑑識科學 犯罪心理 密碼學 推理 懸疑 forensic cipher detective 計算機科學 網路 作業系統 資料結構 演算法 network operating system data structure B1 B2 C1',acting:'跟讀',career:'打工'};
+const keywords={slang:'口語 縮寫 聊天 網路用語 簡寫 slang ngl tbh fr rn knackered 陷阱卡 鬥嘴 情境演練 回答 英式口語 美式口語 everyday english',game:'打怪 怪物 戰鬥 Boss 裝備 遠征 技能 世界地圖 RPG monster battle',ereader:'電子書 閱讀機 專注閱讀 逐頁 翻頁 kindle ebook reader EPUB PDF TXT 小說',learn:'今天 每日 任務 今日 新詞 複習 雙考 TOEIC IELTS',listening:'聲音 語音 配音 角色 聲線 音檔 收藏 聽力 聽寫 voice audio Kokoro',threads:'脆 社群閱讀 EPUB PDF TXT',research:'paper 論文 學術 文獻',unknown:'演講 即興 臨場反應 抽題 口試',mystery:'推理解謎 互動推理 懸疑 破案 案件 證據牆 detective',homes:'住宅 送禮',data:'存檔 匯出 匯入',review:'單字',university:'資管所 研究所 考試線 考古題 計算機概論 計概 資料庫 統計 MIS database SQL 教科書 教材 商學 會計 舞弊 行銷 行為經濟 accounting marketing textbook university press 心理學 資管 研究方法 鑑識科學 犯罪心理 密碼學 推理 懸疑 forensic cipher detective 計算機科學 網路 作業系統 資料結構 演算法 network operating system data structure B1 B2 C1',acting:'跟讀',career:'打工'};
 export function searchFeatures(input){
  const target=input.nextElementSibling;
  const query=input.value.trim().toLowerCase();
@@ -43,7 +43,7 @@ export const PRIMARY=[
  ['exams','▣','考試','TOEIC · IELTS · TOEFL'],
  ['data','⚙','設定','備份、還原與教材匯入']
 ];
-const PRIMARY_OF={analytics:'review',overview:'review',acting:'home'};
+const PRIMARY_OF={analytics:'review',overview:'review',acting:'home',slang:'home'};
 export function primaryOf(view){
  if(PRIMARY.some(([id])=>id===view))return view;
  if(PRIMARY_OF[view])return PRIMARY_OF[view];
@@ -54,6 +54,7 @@ export function groupedNav(view,due=0){
  const main=PRIMARY.map(([id,icon,label,desc])=>'<button type="button" class="nav-btn nav-primary '+(id===current?'active':'')+'" data-entry="'+id+'" '+(id===current?'aria-current="page"':'')+'><span class="nav-primary-icon" aria-hidden="true">'+e(icon)+'</span><span class="nav-primary-text"><strong>'+e(label)+'</strong><small>'+e(desc)+'</small></span>'+(id==='review'&&due?'<span class="nav-badge">'+due+'</span>':'')+'</button>').join('');
  const play='<div class="ecu-shortcuts nav-play" role="group" aria-label="推理與打怪">'+[['mystery','🔍','偵探事務所'],['game','⚔','冒險者公會']].map(([id,icon,label])=>'<button class="nav-btn '+(id===view?'active':'')+'" type="button" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span aria-hidden="true">'+icon+'</span><span>'+label+'</span></button>').join('')+'</div>';
  const quick='<p class="nav-quick-title">常用功能</p><div class="ecu-shortcuts" role="group" aria-label="常用功能">'+
+   '<button class="nav-btn '+(view==='slang'?'active':'')+'" type="button" data-entry="slang">💬 口語實戰</button>'+
    '<button class="nav-btn" type="button" data-continue-shelf>繼續讀書</button><button class="nav-btn" type="button" data-entry="data">同步與備份</button>'+
    '<button class="nav-btn" type="button" data-offline-open>離線下載</button>'+
    '<button class="nav-btn" type="button" data-entry="ereader">電子閱讀器</button>'+
@@ -74,7 +75,7 @@ export function renderHub(view,store){
  const due=store.getDueWords().length;
  const content={
  learn:['SKILL WORKSHOP','學習中心','先選想練的能力，再進入教材或遊戲。',[
- ['vocab','詞彙','新詞與到期詞卡、收藏、故事單字','Aa'],['grammar','文法學院','課程、診斷、推理與句型遊戲','✦'],['recall','詞彙小遊戲','拼字、配對、聽音與搭配','◇'],['listening','聽力與聽寫','盲聽、句子聽寫與真人原聲','♫'],['acting','短篇劇場 · 情緒口說','角色對話、情緒朗讀、真人故事原聲','✦'],['british','英式英文','反諷、幽默、語氣與自然對話','☕']]],
+ ['slang','英美口語＆聊天實戰','340 筆縮寫口語＋36 題英語島情境回覆演練','💬'],['vocab','詞彙','新詞與到期詞卡、收藏、故事單字','Aa'],['grammar','文法學院','課程、診斷、推理與句型遊戲','✦'],['recall','詞彙小遊戲','拼字、配對、聽音與搭配','◇'],['listening','聽力與聽寫','盲聽、句子聽寫與真人原聲','♫'],['acting','短篇劇場 · 情緒口說','角色對話、情緒朗讀、真人故事原聲','✦'],['british','英式英文','反諷、幽默、語氣與自然對話','☕']]],
 
  exams:['EXAM CENTRE','考試中心','多益、雅思、托福分開，不用先找練習工具。',[
  ['toeic','TOEIC 多益','目標 870 · Part 5–7、聽力、限時閱讀','870'],['ielts','IELTS 雅思','目標各科 6.5 · 閱讀、聽力、口說、寫作','6.5'],['toefl','TOEFL 托福','學術閱讀、聽力、口說與寫作','T'],['exam','教材綜合題庫','按教材、題型、考試標籤篩選','▣']]]

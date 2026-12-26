@@ -3,8 +3,8 @@ import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
-import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261225-shelf1';
-import {renderTownHome,mountTownHome} from './town-home.js?v=20261224-paper1';
+import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261226-ee1';
+import {renderTownHome,mountTownHome} from './town-home.js?v=20261226-ee1';
 import {takeTown,renderTownMisses} from './town-review.js?v=20261224-ebc1';
 import {mountMapHome} from './island-map-home.js?v=20261225-shelf1';
 import './paper-layer.js'; // before this file's own router
@@ -14,7 +14,8 @@ import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-suppo
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261225-voice16';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
 import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261225-shelf1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261226-app1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261226-ee1';
+import {renderEverydayEnglish,bindEverydayEnglish} from './everyday-english.js?v=20261226-ee1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261215-audio1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
 import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261215-audio1';
@@ -309,7 +310,7 @@ function checkTimedDeadline(){
 
 
 function enterPage(view){
- if(!['home','learn','reading','ereader','exams','overview','acting','threads','research','unknown','universe','university',...NAV_ITEMS.map(x=>x.id)].includes(view))return;
+ if(!['home','learn','slang','reading','ereader','exams','overview','acting','threads','research','unknown','universe','university',...NAV_ITEMS.map(x=>x.id)].includes(view))return;
  // Explicit menu selection returns to that area's lobby, not a stale exercise.
  // In-memory sessions and persistent attempts remain available from resume controls.
  if(['cinema','press','mystery'].includes(view)){uiState.readingId=null;uiState.readingSearch='';uiState.mysteryReading=false;}
@@ -500,6 +501,7 @@ function render() {
     university: () => '<div id="universityRoot"></div>',
     universe: () => '<div id="universeRoot"></div>',
     acting: () => renderActing(uiState),
+    slang: () => renderEverydayEnglish(),
     home: () => uiState.islandMode==='town'&&!uiState.islandClock?renderTownHome(store):(uiState.islandMode==='map'?renderDailyShortcut(store,practiceHistory()):'')+renderIsland(store,uiState),
     overview: () => renderHome(store,uiState),
     learn: () => renderJourney(store,practiceHistory(),studioLog())+renderHub('learn',store)+'<details class="card"><summary>接續上次與其他快捷操作</summary>'+renderDashboard(store,'',dashboardResumes())+'</details>',
@@ -522,7 +524,7 @@ function render() {
     british: () => examPanel('british'),
     ielts: () => examPanel('ielts'),
     toefl: () => examPanel('toefl'),
-    review: () => '<section class="card review-links"><h2>今天想練什麼？</h2><div class="ecu-backup-actions"><button type="button" class="btn" data-entry="toeic">TOEIC 多益</button><button type="button" class="btn" data-entry="ielts">IELTS 雅思</button><button type="button" class="btn" data-entry="acting">跟讀與錄音</button><button type="button" class="btn" data-entry="ereader">電子閱讀器</button></div><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderTownMisses()+renderReview(store, uiState),
+    review: () => '<section class="card review-links"><h2>今天想練什麼？</h2><div class="ecu-backup-actions"><button type="button" class="btn" data-entry="slang">💬 口語與縮寫實戰</button><button type="button" class="btn" data-entry="toeic">TOEIC 多益</button><button type="button" class="btn" data-entry="ielts">IELTS 雅思</button><button type="button" class="btn" data-entry="acting">跟讀與錄音</button><button type="button" class="btn" data-entry="ereader">電子閱讀器</button></div><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderTownMisses()+renderReview(store, uiState),
     analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
     data: () => '<section class="card"><div class="eyebrow">ACCOUNT & BACKUP</div><h1>備份與資料管理</h1><p>換裝置前，先在原裝置完成同步，再到新裝置用同一帳號登入。</p><div class="ecu-backup-actions"><button type="button" class="btn primary" data-backup-jump="cloudBackupRoot">登入與同步</button><button type="button" class="btn" data-act="exportFull">下載裝置 JSON</button><button type="button" class="btn" data-backup-jump="restoreFileInput">還原與合併</button><button type="button" class="btn" data-offline-open>離線下載與搬家檔</button><button type="button" class="btn" data-backup-jump="importFileInput">匯入教材</button><button type="button" class="btn" data-backup-jump="deviceHealthResultBtn">儲存檢查</button></div><p class="small"><strong>裝置 JSON</strong>　學習進度、書庫文字、小島存檔、電影紀錄及新聞收藏、已讀和筆記。</p><p class="small"><strong>私人 ZIP</strong>　支援的 PDF 與錄影。請另存 EPUB、音樂和錄音原檔，另行匯出播放清單。</p><p class="small muted">自動同步只涵蓋下列六項，每項上限 900 KB。書籍、閱讀器書籤、影音收藏與播放清單請另行備份。手動雲端快照獨立保存。</p></section><section class="card" id="cloudBackupRoot" tabindex="-1" style="scroll-margin:90px 0;overflow-wrap:anywhere"></section><div id="privateBackupRoot"></div><details class="card" id="mediaVault"><summary>影音收藏與私人音樂 · JSON／ZIP</summary><div id="linksBackup"></div><h3>匯入音樂 ZIP</h3><p>先匯入音檔，再還原音樂資料 JSON。每包最多 100 首，解壓後共 150 MB，單首上限 100 MB。音檔只留在本機。</p><input class="field" id="zipMusic" aria-label="匯入音樂 ZIP" type="file" accept=".zip,application/zip"><p role="status" id="zipMusicResult"></p><div id="musicDownloads"></div><div id="localMusicBackup" style="overflow-wrap:anywhere;overflow-x:auto"></div></details><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" id="deviceHealthResultBtn" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
   };
@@ -1916,7 +1918,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 const HOME_MODES=['map','phone','diary','calendar','homes','career','scene'];
-function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','reading','ereader','exams','overview','acting','threads','research','unknown','universe','university',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='home'){uiState.islandMode=HOME_MODES.includes(id)?id:'town';uiState.islandChat='';uiState.islandClock=null;}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!['novels','ereader'].includes(view))uiState.readerFrom=null;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
+function routeFromHash(initial=false){const hash=location.hash;let view='home',id=null;if(hash==='#world-map'){view='game';uiState.guildTab='map';uiState.expeditionOpen=false;}else if(hash==='#human-audio')view='listening';else if(hash.startsWith('#/')){const parts=hash.slice(2).split('/');try{view=decodeURIComponent(parts[0]);id=parts[1]?decodeURIComponent(parts[1]):null;}catch{return;}if(!['home','learn','slang','reading','ereader','exams','overview','acting','threads','research','unknown','universe','university',...NAV_ITEMS.map(x=>x.id)].includes(view))view='home';}if(view==='home'){uiState.islandMode=HOME_MODES.includes(id)?id:'town';uiState.islandChat='';uiState.islandClock=null;}if(view==='game'&&initial){uiState.guildTab='map';}if(view==='cinema'&&id&&mysteryLesson(store.getLesson(id)))view='mystery';if(['cinema','press','mystery'].includes(view)){const l=store.getCurriculum().lessons.find(x=>x.id===id&&(mysteryLesson(x)?'mystery':isPressReading(x)?'press':'cinema')===view);uiState.mysteryReading=false;uiState.readingId=l?.id||null;if(l)store.setActiveLesson(l.id);}if(!initial&&uiState.view!==view)stopSpeaking();uiState.view=view;if(!['novels','ereader'].includes(view))uiState.readerFrom=null;if(!initial){closeDrawer();render();window.scrollTo(0,0);}}
 routeFromHash(true);
 render();
 bindMusic();
@@ -1924,6 +1926,7 @@ document.addEventListener('click',event=>{
  if(externalMusicMode()&&event.target.closest?.('[data-music-track],[data-music-switch],[data-music]:not([data-music="shuffle"])'))showToast('外部音樂模式已開啟，站內音樂暫停。請先關閉外部音樂模式。');
 });
 bindHumanAudio({onChange:()=>{if(uiState.view==='listening'&&!uiState.skillSessions.listening)render();else if($('accentSelect'))$('accentSelect').value=getAccent();},onNotify:showToast,onShadow:opts=>openActingStudio(opts),onLessonAnswer:r=>{if(!savePractice({id:'human:'+Date.now()+':'+Math.random().toString(36).slice(2,8),...r,hint:false,plays:1,at:new Date().toISOString()}))showToast('聽力作答紀錄未保存');}});
+bindEverydayEnglish(render);
 // A new #hash fires popstate and then hashchange. Going there twice would undo whatever was opened in between.
 let routedTo='';window.addEventListener('popstate',()=>{routedTo=location.href;routeFromHash();});window.addEventListener('hashchange',()=>{const done=routedTo===location.href;routedTo='';if(!done)routeFromHash();});
 setInterval(()=>{const el=$('skillElapsed'),s=uiState.skillSessions[uiState.view];if(el&&s&&!s.finishedAt)el.textContent=Math.max(0,Math.floor((Date.now()-s.started)/1000));const read=$('studioElapsed');if(read&&uiState.studioTimer)read.textContent=Math.max(0,Math.floor((Date.now()-uiState.studioTimer.started)/1000));const writing=$('ieltsWritingTools'),start=Number(writing?.dataset.writingStart);if(writing&&start>0){const elapsed=Math.max(0,Math.floor((Date.now()-start)/1000)),e=$('writingElapsed'),remaining=$('writingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(writing.dataset.writingTarget)-elapsed);}const speaking=$('ieltsSpeakingTools'),ss=Number(speaking?.dataset.speakingStart);if(speaking&&ss>0){const elapsed=Math.max(0,Math.floor((Date.now()-ss)/1000)),e=$('speakingElapsed'),remaining=$('speakingRemaining');if(e)e.textContent=elapsed;if(remaining)remaining.textContent=Math.max(0,Number(speaking.dataset.speakingTarget)-elapsed);}},1000);
