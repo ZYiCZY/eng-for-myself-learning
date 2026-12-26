@@ -1,7 +1,7 @@
 // One shared background-music player for the island map and the phone's Music app.
 // It lives outside the page render, so the song keeps playing while you move between screens.
 // Buttons anywhere on the page talk to it through data attributes:
-//   data-music-track="<id>"  play that song      data-music="toggle|next|prev|shuffle"
+//   data-music-track="<id>"  play that song      data-music="toggle|next|prev|shuffle|loop|repeat"
 // and these elements are kept up to date: [data-music-label], [data-music="toggle"], [data-music-track].
 import {MUSIC_TRACKS} from './music-tracks.js?v=20261217-voice2';
 import {claimAudio,onAudioClaim} from './audio-arbiter.js';
@@ -46,12 +46,14 @@ const watchers=new Set();
 function changed(){for(const w of [...watchers])try{if(w.el.isConnected)w.fn();else watchers.delete(w);}catch{watchers.delete(w);/* its page is gone */}}
 // What plays after this song: '' for everything, or 'local', 'site', 'ours', 'classic', 'fav', 'list:<id>', 'group:<id>'.
 let queue='';
-let audio=null,current=null,shuffle=false,volume=0.45,ducked=false,repeat=false,lastError='',favorites=new Set(),query='',onlyFavorites=false;
-try{const p=JSON.parse(localStorage.getItem(PREF)||'{}');current=MUSIC_TRACKS.find(t=>t.id===p.id)||null;shuffle=!!p.shuffle;repeat=!!p.repeat;if(Array.isArray(p.favorites))favorites=new Set(p.favorites.filter(x=>typeof x==='string'));if(Number.isFinite(p.volume))volume=Math.max(0,Math.min(1,p.volume));}catch{}
+let audio=null,current=null,shuffle=false,volume=0.45,ducked=false,repeat=false,loop=true,lastError='',favorites=new Set(),query='',onlyFavorites=false;
+try{const p=JSON.parse(localStorage.getItem(PREF)||'{}');current=MUSIC_TRACKS.find(t=>t.id===p.id)||null;shuffle=!!p.shuffle;repeat=!!p.repeat;loop=p.loop!==false;if(Array.isArray(p.favorites))favorites=new Set(p.favorites.filter(x=>typeof x==='string'));if(Number.isFinite(p.volume))volume=Math.max(0,Math.min(1,p.volume));}catch{}
 
-const save=()=>{try{localStorage.setItem(PREF,JSON.stringify({id:current?.id||null,shuffle,volume,repeat,favorites:[...favorites]}));}catch{}};
+const save=()=>{try{localStorage.setItem(PREF,JSON.stringify({id:current?.id||null,shuffle,volume,repeat,loop,favorites:[...favorites]}));}catch{}};
 export const musicTracks=()=>allTracks();
-export function musicState(){return {track:current||MUSIC_TRACKS[0],playing:!!audio&&!audio.paused&&!audio.ended&&!audio.error,shuffle,volume,repeat,error:lastError};}
+export function musicState(){return {track:current||MUSIC_TRACKS[0],playing:!!audio&&!audio.paused&&!audio.ended&&!audio.error,shuffle,volume,repeat,loop,mode:modeText(),error:lastError};}
+// 🔀 the order, 🔁 whether the list starts again, 🔂 the same song again. 🔂 wins over 🔁 until it is switched off.
+const modeText=()=>(shuffle?'隨機播放':'照順序播放')+'，'+(repeat?'這首一直重播':loop?'播完整份再從頭循環':'播完整份就停');
 function applyVol(){if(audio)audio.volume=ducked?Math.min(volume,0.12):volume;}
 export function duckMusic(on){ducked=!!on;applyVol();}
 
@@ -59,7 +61,7 @@ function ensure(){
  if(audio)return audio;
  audio=new Audio();audio.preload='none';audio.playsInline=true;try{audio.setAttribute('playsinline','');}catch{}
  applyVol();
- audio.addEventListener('ended',()=>repeat&&current?playTrack(current.id):nextTrack(1,true));
+ audio.addEventListener('ended',()=>repeat&&current?start(current.id):nextTrack(1,true));
  audio.addEventListener('playing',()=>{lastError='';paint();});
  audio.addEventListener('error',()=>{if(audio.getAttribute('src'))fail();});
  for(const ev of ['play','pause','ended','error'])audio.addEventListener(ev,paint);
@@ -76,7 +78,9 @@ function fail(err){
   :name+'播放失敗，請再按一次 ▶，或換一首。';
  paint();
 }
-export function playTrack(id){
+// A song she picks herself starts a new shuffle from there.
+export function playTrack(id){if(id&&id!==current?.id)order=[];return start(id);}
+function start(id){
  if(externalMode){paint();return Promise.resolve(false);}
  claimAudio('music');
  try{if(typeof navigator!=='undefined'&&navigator.audioSession)navigator.audioSession.type='playback';}catch{}
@@ -91,14 +95,21 @@ export function playTrack(id){
 export function pauseMusic(){if(audio)audio.pause();paint();}
 export function toggleMusic(){const s=musicState();return s.playing?pauseMusic():playTrack(s.track.id);}
 const upNext=()=>{const chosen=queue?library.songs(queue):[];return chosen.length?chosen:allTracks();};
+// Shuffled, every song comes once before any comes again, and ⏮ goes back to the one just heard.
+let order=[];
+function deal(ids){const first=ids.includes(current?.id)?[current.id]:[],rest=ids.filter(id=>id!==first[0]);for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}order=[...first,...rest];}
 export function nextTrack(step=1,auto=false){
- const list=upNext(),i=Math.max(0,list.findIndex(t=>t.id===(current||list[0]).id));
- let n=(i+step+list.length)%list.length;
- if(shuffle&&list.length>2){do{n=Math.floor(Math.random()*list.length);}while(n===i);}
- if(auto||musicState().playing||step)return playTrack(list[n].id);
+ let ids=upNext().map(t=>t.id);
+ if(shuffle){if(order.length!==ids.length||ids.some(id=>!order.includes(id)))deal(ids);ids=order;}
+ const at=ids.indexOf((current||MUSIC_TRACKS[0]).id),last=at===ids.length-1;
+ if(auto&&last&&!loop){paint();return;}
+ if(shuffle&&last&&step>0){deal(ids);ids=order;return start(ids[1%ids.length]);}
+ return start(ids[at<0?0:(at+step+ids.length)%ids.length]);
 }
-export function setShuffle(v){shuffle=!!v;save();paint();}
+export function setShuffle(v){shuffle=!!v;order=[];save();paint();}
 export function setRepeat(v){repeat=!!v;save();paint();}
+export function setLoop(v){loop=!!v;repeat=false;save();paint();}
+const tapLoop=()=>setLoop(repeat||!loop);
 function toggleFavorite(id){if(!favorites.delete(id))favorites.add(id);save();paint();changed();}
 export function setVolume(v){volume=Math.max(0,Math.min(1,Number(v)||0));applyVol();save();}
 
@@ -110,6 +121,8 @@ export function paint(){
  document.querySelectorAll('[data-external-music]').forEach(el=>{setText(el,externalMode?'關閉外部音樂模式':'開啟外部音樂模式');setAttr(el,'aria-pressed',String(externalMode));});
  document.querySelectorAll('[data-music="toggle"]').forEach(el=>{setText(el,s.playing?'⏸':'▶');setAttr(el,'aria-label',s.playing?'暫停音樂':'播放音樂');});
  document.querySelectorAll('[data-music="shuffle"]').forEach(el=>{setAttr(el,'aria-pressed',String(s.shuffle));el.classList.toggle('active',s.shuffle);});
+ document.querySelectorAll('[data-music="loop"]').forEach(el=>{const on=loop&&!repeat;setAttr(el,'aria-pressed',String(on));el.classList.toggle('active',on);});
+ document.querySelectorAll('[data-music-mode]').forEach(el=>setText(el,modeText()));
  document.querySelectorAll('[data-music="repeat"]').forEach(el=>{setAttr(el,'aria-pressed',String(repeat));el.classList.toggle('active',repeat);});
  document.querySelectorAll('[data-music-error]').forEach(el=>{setText(el,lastError);if(el.hidden!==!lastError)el.hidden=!lastError;});
  document.querySelectorAll('[data-music-fav]').forEach(el=>{const on=favorites.has(el.dataset.musicFav);setText(el,on?'♥':'♡');setAttr(el,'aria-pressed',String(on));});
@@ -130,6 +143,7 @@ export function bindMusic(){
   else if(b.dataset.music==='next')nextTrack(1);
   else if(b.dataset.music==='prev')nextTrack(-1);
   else if(b.dataset.music==='shuffle')setShuffle(!shuffle);
+  else if(b.dataset.music==='loop')tapLoop();
   else if(b.dataset.music==='repeat')setRepeat(!repeat);
   else if(b.dataset.music==='favorites'){onlyFavorites=!onlyFavorites;paint();}
  });
@@ -163,7 +177,7 @@ export function trackListHTML(esc=esc0,phone=false){
 }
 export function controlsHTML(){
  const s=musicState();
- return '<div class="music-controls"><button type="button" data-music="prev" aria-label="上一首">⏮</button><button type="button" data-music="toggle" aria-label="'+(s.playing?'暫停音樂':'播放音樂')+'">'+(s.playing?'⏸':'▶')+'</button><button type="button" data-music="next" aria-label="下一首">⏭</button><button type="button" data-music="shuffle" aria-pressed="'+s.shuffle+'" class="'+(s.shuffle?'active':'')+'" aria-label="隨機播放">🔀</button><button type="button" data-music="repeat" aria-pressed="'+repeat+'" class="'+(repeat?'active':'')+'" aria-label="單曲循環">🔂</button><label class="music-volume">音量<input type="range" min="0" max="1" step="0.05" value="'+s.volume+'" data-music-volume></label></div><p class="music-now" data-music-label>'+(s.playing?'♫ ':'')+esc0(s.track.title)+'</p><p class="music-error" role="alert" data-music-error'+(lastError?'':' hidden')+'>'+esc0(lastError)+'</p>';
+ return '<div class="music-controls"><button type="button" data-music="prev" aria-label="上一首">⏮</button><button type="button" data-music="toggle" aria-label="'+(s.playing?'暫停音樂':'播放音樂')+'">'+(s.playing?'⏸':'▶')+'</button><button type="button" data-music="next" aria-label="下一首">⏭</button><button type="button" data-music="shuffle" aria-pressed="'+s.shuffle+'" class="'+(s.shuffle?'active':'')+'" aria-label="隨機播放">🔀</button><button type="button" data-music="loop" aria-pressed="'+(loop&&!repeat)+'" class="'+(loop&&!repeat?'active':'')+'" aria-label="循環播放">🔁</button><button type="button" data-music="repeat" aria-pressed="'+repeat+'" class="'+(repeat?'active':'')+'" aria-label="單曲重播">🔂</button><label class="music-volume">音量<input type="range" min="0" max="1" step="0.05" value="'+s.volume+'" data-music-volume></label></div><p class="small muted" role="status" data-music-mode>'+modeText()+'</p><p class="music-now" data-music-label>'+(s.playing?'♫ ':'')+esc0(s.track.title)+'</p><p class="music-error" role="alert" data-music-error'+(lastError?'':' hidden')+'>'+esc0(lastError)+'</p>';
 }
 
 const nameOf=(v,n)=>String(v||'').trim().slice(0,n),newId=k=>k+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);

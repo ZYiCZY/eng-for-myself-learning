@@ -14,6 +14,7 @@
 - **不會卡在舊版**：有網路時，頁面和程式一律先向網站要最新版，連不上才用下載的包。沒下載過任何包、也沒安裝的訪客不會啟用 Service Worker。
 - **一定要有網路**：YouTube、Apple Music、真實電臺、Podcast、最新新聞、電影院影片、Google 登入與雲端同步。
 - **測試**：`node scripts/offline-smoke.mjs`（會真的切斷網路、改檔案再更新）。
+- **播放順序**：🔀 隨機（整份播過一輪才會重複）、🔁 播完從頭循環、🔂 單曲重播，主站、模擬手機和小島共用同一個設定，測試是 `scripts/music-modes-smoke.mjs`。
 - **鎖定畫面播放器**：`js/now-playing.js` 把歌名、封面和上一首／下一首交給手機，測試是 `scripts/now-playing-smoke.mjs`。iPhone 主畫面有好幾個網頁 App 時，點播放器可能開到別的 App，這是 iOS 的問題，網站改不了。
 
 ## 正式網站
