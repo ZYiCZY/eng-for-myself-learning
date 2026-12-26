@@ -1,5 +1,5 @@
 // What a friend said on the phone carries on face to face: why she came, and the last thing they were talking about.
-import {TEXTS,INDOOR} from './life.js?v=20261226-town30';
+import {TEXTS,INDOOR} from './life.js?v=20261226-town31';
 import {VOICE} from './voices.js';
 /* yes: she said she was on her way. drop: he told her where he was and she simply turned up. no: she said she couldn't, and came after all.
    q: what they talk about next, then her two answers, each with a reply. only: the places q belongs to, where that matters. */
