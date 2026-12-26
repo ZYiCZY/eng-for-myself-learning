@@ -358,10 +358,18 @@ function map(){if(room?.abroad){toast('The island map works on the island.','回
   const less=button('−','縮小',()=>zoomTo(z/1.5)),more=button('+','放大',()=>zoomTo(z*1.5));less.disabled=true;less.setAttribute('aria-label','縮小地圖');more.setAttribute('aria-label','放大地圖');tools.append(less,more);
   const two2=new Map();let from=null;const gap=()=>{const [a,c]=[...two2.values()];return Math.hypot(a.clientX-c.clientX,a.clientY-c.clientY);};
   hold.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;two2.set(e.pointerId,e);if(two2.size===2)from={d:gap(),z};});hold.addEventListener('pointermove',e=>{if(!two2.has(e.pointerId))return;two2.set(e.pointerId,e);if(from&&two2.size===2){const r=hold.getBoundingClientRect(),[a,c]=[...two2.values()];zoomTo(from.z*gap()/Math.max(20,from.d),(a.clientX+c.clientX)/2-r.left,(a.clientY+c.clientY)/2-r.top);}});for(const n of ['pointerup','pointercancel','pointerleave'])hold.addEventListener(n,e=>{two2.delete(e.pointerId);if(two2.size<2)from=null;});
-  hold.append(w);const side=el('div','side');side.append(hold,tools);b.append(side);setTimeout(()=>{hold.scrollLeft=me.x/W*w.offsetWidth-hold.clientWidth/2;});const list=document.createElement('div');list.className='go';b.append(list);
+  hold.append(w);const side=el('div','side');side.append(hold,tools);b.append(side);setTimeout(()=>{hold.scrollLeft=me.x/W*w.offsetWidth-hold.clientWidth/2;});const list=document.createElement('div');list.className='go';list.style.gridTemplateColumns='minmax(0,1fr)';b.append(list);
   const pin=(x,y,cls,label)=>{const e=document.createElement(cls==='pin'?'button':'i');e.className=cls;e.style.left=x/W*100+'%';e.style.top=y/H*100+'%';if(label)e.textContent=label;w.append(e);return e;};
-  const choose=p=>{list.innerHTML='';const h=document.createElement('h3');h.textContent=p.en;const s=document.createElement('span');s.className='zh';s.textContent=p.zh;h.append(s);list.append(h,button('Walk there','走過去',()=>{sheet.close();goTo(doorX(p),p.y+34);},'main'),button('Take a taxi  £3','搭計程車',()=>{if(!pay(3,'Taxi','計程車')){sheet.close();return;}sheet.close();ride=null;me.x=doorX(p);me.y=p.y+34;cam.x=me.x;cam.y=me.y;if(follower){follower.x=me.x-40;follower.y=me.y;}cover();hud();}));};
-  for(const p of [...BUILDINGS.filter(b=>!b.house),{en:'Fountain Park',zh:'噴水公園',x:1600,y:1420},{en:'South Beach',zh:'南邊沙灘',x:1000,y:1910},{en:'The Pier',zh:'碼頭',x:1600,y:2180}]){const e=pin(p.x,p.y+(['records','food','airport','cafe','library'].includes(p.id)?90:p.h?-p.h*(p.id==='station'?1.15:.6):0),'pin',p.en);e.type='button';if(p.color)e.style.setProperty('--c',p.color);e.onclick=()=>choose(p);}
+  const destinations=[...BUILDINGS.filter(b=>!b.house),{en:'Fountain Park',zh:'噴水公園',x:1600,y:1420},{en:'South Beach',zh:'南邊沙灘',x:1000,y:1910},{en:'The Pier',zh:'碼頭',x:1600,y:2180}];
+  const picker=el('select');
+  picker.style.cssText='width:100%;min-width:0;min-height:44px;font:inherit;font-size:16px;color:inherit;background:#f8efd9;border:1px solid var(--line);border-radius:12px;padding:6px';
+  picker.setAttribute('aria-label','Island destinations · 島上地點');
+  picker.append(el('option','',S.zh?`全部地點（${destinations.length}）`:`Destinations (${destinations.length})`));
+  for(const p of destinations)picker.append(el('option','',S.zh?p.zh+' · '+p.en:p.en));
+  const directions=el('div','go');list.append(picker,directions);
+  picker.onchange=()=>choose(destinations[picker.selectedIndex-1]);
+  const choose=p=>{directions.replaceChildren();if(!p)return;picker.selectedIndex=destinations.indexOf(p)+1;const h=document.createElement('h3');h.textContent=p.en;const s=document.createElement('span');s.className='zh';s.textContent=p.zh;h.append(s);directions.append(h,button('Walk there','走過去',()=>{sheet.close();goTo(doorX(p),p.y+34);},'main'),button('Take a taxi  £3','搭計程車',()=>{if(!pay(3,'Taxi','計程車')){sheet.close();return;}sheet.close();ride=null;me.x=doorX(p);me.y=p.y+34;cam.x=me.x;cam.y=me.y;if(follower){follower.x=me.x-40;follower.y=me.y;}cover();hud();}));};
+  for(const p of destinations){const e=pin(p.x,p.y+(['records','food','airport','cafe','library'].includes(p.id)?90:p.h?-p.h*(p.id==='station'?1.15:.6):0),'pin',p.en);e.type='button';if(p.color)e.style.setProperty('--c',p.color);e.onclick=()=>choose(p);}
   for(const f of folk)if(mark(f)){const q=at(f.name);pin(q.x,q.y,'bang',mark(f));}pin(me.x,me.y,'me');const p=document.createElement('p');p.className='zhalways';p.textContent='「!」是有事找妳的朋友，「?」是可以交任務的人。';list.append(p);const ul=document.createElement('p');ul.className='zhalways who';ul.innerHTML='<b>現在大家在哪裡</b>';for(const f of folk){const l=document.createElement('span');l.textContent=`${f.name}：${f===follower?'跟妳在一起':(WHERE[f.where||(f.goal?'street':f.place)]||WHERE.street)[1]}`;ul.append(l);}list.append(ul);});}
 function emote(){const e=$('#emote');e.hidden=!e.hidden;if(e.hidden||e.childElementCount)return;const moods=document.createElement('div'),poses=document.createElement('div');for(const m of FACES){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',m);const c=document.createElement('canvas');c.width=c.height=128;face(c,'Chloe',m);b.append(c);b.onclick=()=>{feel(m,8);react(m);};moods.append(b);}
  for(const [p,en,zh] of [['wave','Wave','揮手'],['dance','Dance','跳舞'],['cheer','Cheer','歡呼'],['gasp','Gasp','倒抽一口氣']])poses.append(button(en,zh,()=>{if(me.seat)stand();stop();pose(p,p==='dance'?6:2.5);if(p==='dance')need('fun',3);react(p);}));e.append(moods,poses);}
@@ -574,12 +582,35 @@ G.till=async()=>{if(!basketful()){await ask('grocer','Nothing in your basket yet
  if(q){const g=GOODS2[q],half=q==='eggs',noun=g[0].split(' ').slice(3).join(' '),opt=shuffle([half?g[3]+' eggs':`a ${g[3]} of ${noun}`,...g[4].map(w=>half?`${w} eggs`:`a ${w} of ${noun}`)].map((x,i)=>[cap(x)+'.',i?'':g[1],i===0])).map(([a,z,ok])=>[a,'',ok]);
   const i=await ask('grocer',`${first} My glasses are steamed up. What’s this one, love?`,`${fz}我的眼鏡起霧了，這個是什麼？（${g[1]}）`,opt);if(opt[i][2]){off=1;await ask('grocer','Spot on. That’s a pound off for being my eyes.','完全正確。妳當我的眼睛，便宜 £1。',undefined,'happy');}else await ask('grocer',`Ha! I’d say “${g[0]}”. But I like yours.`,`哈！我會說 ${g[0]}。不過妳的說法我喜歡。`,undefined,'laugh');}
  const cost=Math.max(1,total()-off),j=await ask('grocer',`That comes to £${cost}. Do you need a bag?`,`一共 £${cost}。需要袋子嗎？`,[['No, thanks. I’ve brought my own.','不用，謝謝，我自己有帶。'],['Yes, please.','好，謝謝。'],['Hang on, I’ve forgotten something.','等一下，我忘了拿東西。']]);if(j===2)return;if(!pay(cost,'Groceries','買菜'))return;
+ S.lastGroceries={items:{...S.basket},cost};
  for(const k of ks)S.larder[k]=(S.larder[k]||0)+S.basket[k];S.basket={};save();hud();need('social',3);feel('happy');await ask('grocer','Here’s your receipt. Mind how you go!','這是收據，路上小心！');const can=Object.keys(RECIPES).filter(r=>canCook(r,S.larder));toast(...(can.length?[`You can cook ${RECIPES[can[0]].en.toLowerCase()} at home now.`,`食材已送回家。現在可以做「${RECIPES[can[0]].zh}」了。`]:['Your shopping is in the larder at home.','買的東西都放進家裡的食材櫃了。']));};
 G.grocer=async()=>{const i=await ask('grocer','What can I do for you?','需要什麼嗎？',[['What’s good today?','今天有什麼推薦的？'],['What do I need for a soup?','煮湯需要什麼？'],['Do you ever close?','您有打烊的時候嗎？']]);await ask('grocer',['Apples. Crisp as a winter morning. They’d make a proper crumble.','Leeks, potatoes, a bit of butter. Three things and a saucepan. My mother swore by it.','I closed once, in 1987. Didn’t care for it.'][i],['蘋果，脆得像冬天的早晨，做奶酥正好。','韭蔥、馬鈴薯、一點奶油。三樣東西加一個鍋子，我媽超信這一味。','1987 年關過一次，不喜歡。'][i],undefined,'laugh');need('social',4);};
 /* ---- cooking ---- */
 const shelfList=(b,ks,act)=>{const d=document.createElement('div');d.className='grid';for(const k of ks)d.append(act(k));b.append(d);};
-G.larder=()=>sheet('The larder','家裡的食材，點能直接吃的就會拿出來',b=>{b.classList.add('goods');const ks=things(S.larder);if(!ks.length){const p=document.createElement('p');p.className='empty';p.textContent='現在是空的，到 Appleby’s 雜貨店買菜吧。';b.append(p);return;}
- shelfList(b,ks,k=>{const g=GOODS2[k],e=button(cap(g[0]),`${g[1]}　×${S.larder[k]}`,()=>{sheet.close();if(!S.hold)S.larder[k]--;G.give(k);});e.prepend(snap(k));if(!g[5])e.disabled=true;return e;});});
+G.larder=()=>sheet('Fridge & pantry','冰箱與食材櫃 · 點可直接吃的食物就能拿一份',b=>{
+ b.classList.add('goods');
+ const known=o=>things(o).filter(k=>Object.hasOwn(GOODS2,k));
+ const ks=known(S.larder),receipt=S.lastGroceries;
+ const count=ks.reduce((sum,k)=>sum+S.larder[k],0);
+ const title=el('h3','',`In stock · ${count}`);
+ title.append(el('span','zh',`現有 ${ks.length} 種，共 ${count} 份`));b.append(title);
+ if(receipt?.items){
+  const last=el('details');last.open=true;
+  last.style.cssText='padding:10px 12px;background:#f8efd9;border-radius:12px;margin-bottom:12px';
+  const summary=el('summary','',`Last shop · £${receipt.cost}`);
+  summary.append(el('span','zh','　最近一次結帳'));last.append(summary);
+  for(const k of known(receipt.items)){
+   const [en,zh]=GOODS2[k],row=el('div','',`×${receipt.items[k]}　${cap(en)}`);
+   row.append(el('span','zh','　'+zh));last.append(row);
+  }
+  b.append(last);
+ }
+ if(!ks.length){b.append(el('p','empty','Nothing left. 到 Appleby’s 雜貨店補貨吧。'));return;}
+ shelfList(b,ks,k=>{
+  const g=GOODS2[k],e=button(cap(g[0]),g[1],()=>{sheet.close();if(!S.hold)S.larder[k]--;G.give(k);});
+  e.prepend(snap(k));e.append(el('span','count','×'+S.larder[k]));e.disabled=!g[5];return e;
+ });
+});
 G.cook=()=>{if(S.hold)return G.give(S.hold);sheet('The recipe book','挑一道菜，食材齊了就能做',b=>{b.classList.add('goods');shelfList(b,Object.keys(RECIPES).sort((a,c)=>canCook(c,S.larder)-canCook(a,S.larder)),k=>{const r=RECIPES[k],miss=r.need.filter(n=>!S.larder[n]),e=button(r.en,miss.length?`${r.zh}　還缺：${miss.map(n=>GOODS2[n][1]).join('、')}`:`${r.zh}　可以做了${S.cooked[k]?`・做過 ${S.cooked[k]} 次`:''}`,()=>{if(miss.length){sheet.close();toast(`You still need ${miss.map(n=>GOODS2[n][0]).join(', ')}.`,`還缺${miss.map(n=>GOODS2[n][1]).join('、')}，到雜貨店買。`);return;}recipe(k);});e.prepend(snap(k));if(miss.length)e.classList.add('dear');return e;});});};
 function recipe(k){const r=RECIPES[k];let n=0,slip=0;const odd=shuffle(SILLY);
  const step=()=>sheet(r.en,`第 ${n+1} 步，共 ${r.steps.length} 步：接下來該做什麼？`,b=>{b.classList.add('case');for(const [en,zh] of r.steps.slice(0,n)){const p=document.createElement('p'),z=document.createElement('p');p.className='en';p.textContent='✓ '+en;z.className='zh';z.textContent=zh;b.append(p,z);}const h=document.createElement('h3');h.textContent=n?'What comes next?':'Where do you start?';const row=document.createElement('div');row.className='choices';b.append(h,row);
