@@ -268,7 +268,7 @@ app('music',MORNING,[
  ['單曲重播會重播同一首；關掉後接下一首',async t=>{
   // Every song is replaced by a one-second file so that it really reaches its end.
   await t.page.route('**/assets/music/*.mp3',r=>sendSong(r,wav()));
-  await t.page.evaluate(()=>{window.songEnds=0;const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!this.watched){this.watched=true;this.addEventListener('ended',()=>window.songEnds++);}return play.call(this);};});
+  await t.page.evaluate(()=>{window.songEnds=0;const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!this.watched){this.watched=true;let at=0;this.addEventListener('timeupdate',()=>{if(this.currentTime<at-.3)window.songEnds++;at=this.currentTime;});}return play.call(this);};});
   const title=()=>t.view.locator('.ip-music-meta h3').innerText();await t.view.locator('.ip-track-row').nth(5).click();const name=await t.view.locator('.ip-track-row').nth(5).locator('strong').innerText();
   await t.page.waitForFunction(()=>window.songEnds>=2);assert.equal(await title(),name);
   await t.btn('單曲重播').click();await t.page.waitForFunction(o=>document.querySelector('.ip-music-meta h3').textContent!==o,name);await t.btn('暫停音樂').click();await t.page.unroute('**/assets/music/*.mp3');
