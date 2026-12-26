@@ -11,20 +11,29 @@ export const load=names=>Promise.all(names.map(n=>img(n).ready));
 export const size=(sheet,i)=>ATLAS[sheet][i];
 // First eight poses share the old outfit indices. Keep the original sheet as
 // a fallback while the optional watercolour artwork loads or is offline.
-function chloe(g,i,x,y,s,flip,name='chloe-watercolour'){
+function chloe(g,i,x,y,s,flip,name='chloe-watercolour',columns=6){
  const art=img(name);
  if(!art.ok)return false;
  const h=466*s,w=h*254/344;
  g.save();g.translate(x,y);g.scale(flip?-1:1,1);
- g.drawImage(art,i%6*256+1,Math.floor(i/6)*352+4,254,344,-w/2,-h,w,h);
+ g.drawImage(art,i%columns*256+1,Math.floor(i/columns)*352+4,254,344,-w/2,-h,w,h);
  g.restore();return true;
 }
 const leisure='chloe-leisure';
+const boutique=new Set(['hoodie','dress','trench','coat','gown']);
+export function outfitImage(sheet){
+ if(boutique.has(sheet))return img('chloe-'+sheet);
+ if(sheet==='pyjamas')return img(leisure);
+ if(sheet==='cardigan')return img('chloe-watercolour');
+ return img(sheet);
+}
 const hotDrinks=new Set(['tea','coffee','espresso','cocoa']);
 function paintLeisure(g,o){
- const pj=o.sheet==='pyjamas';
+ const casual=boutique.has(o.sheet);
+ const pj=o.sheet==='pyjamas'||casual;
+ const source=casual?'chloe-'+o.sheet:leisure;
  const {x,y,s,t,step=0,remaining=0}=o;
- if(!img(leisure).ok)return false;
+ if(!img(source).ok)return false;
  let i,flip=false,lift=0;
  if(o.seat&&o.eat&&hotDrinks.has(o.item)){
   const sip=remaining%3>.7&&remaining%3<2;
@@ -42,12 +51,13 @@ function paintLeisure(g,o){
   i=11;
   if(o.pose!=='wave')lift=Math.abs(Math.sin(t*7))*27;
  }else i=o.back||o.vert<0?7:4;
- chloe(g,i,x,y-lift*s,s,flip,leisure);
+ chloe(g,casual?i-4:i,x,y-lift*s,s,flip,source,casual?4:6);
  if(o.eat&&o.item&&!(o.seat&&hotDrinks.has(o.item))&&bit(o.item)[1]>=0)
   food(g,o.item,x+15*s,y-192*s,80*s);
  return true;
 }
 function outfitFrame(g,sheet,i,x,y,s,flip){
+ if(boutique.has(sheet))return chloe(g,[0,1,2,3,4,4,7,0][i]??0,x,y,s,flip,'chloe-'+sheet,4);
  if(sheet==='pyjamas')return chloe(g,[4,5,6,7,8,8,11,4][i]??4,x,y,s,flip,leisure);
  return sheet==='cardigan'&&chloe(g,i,x,y,s,flip);
 }
@@ -103,7 +113,7 @@ export function bust(cv,who,mood='smile'){const g=cv.getContext('2d'),W=cv.width
 /* A person. o: sheet, x,y feet, s scale, step, dir, vert, moving, seat, back, eat, pose, t */
 export function person(g,o){
  if(o.sheet==='apron'&&chloe(g,o.shiftPose??0,o.x,o.y,o.s,false,'chloe-shift'))return;
- if((o.sheet==='pyjamas'||o.sheet==='cardigan')&&paintLeisure(g,o))return;
+ if((boutique.has(o.sheet)||o.sheet==='pyjamas'||o.sheet==='cardigan')&&paintLeisure(g,o))return;
  if(o.sheet==='cardigan'&&paintCardigan(g,o))return;
  const {sheet,x,y,s,t}=o;let f=0,flip=o.dir<0,dy=0;const beat=Math.floor((o.step||0)*2.6)%2,b2=Math.floor((o.step||0)*3)%2;
  if(o.seat){f=o.eat?5:4;flip=false;}

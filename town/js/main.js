@@ -1,7 +1,7 @@
 import {extraReply} from './island-reply.mjs';
 // The town engine: walking, entering, sitting, eating, working, dressing, reading, flying and running errands.
 import {INK,oval,poly,line,path,shadow,text,sky,cloud} from './kit.js';
-import {img,load,frame,icon,food,bust,person as paintPerson,size as frameSize,bit,FACES,FOODS,CREW,warm,held} from './sprites.js';
+import {outfitImage,img,load,frame,icon,food,bust,person as paintPerson,size as frameSize,bit,FACES,FOODS,CREW,warm,held} from './sprites.js';
 import {places,FILMS} from './places.js';
 import {filmOf} from '../../js/film-library.js';
 import {changeFilms} from '../../js/film-log.js';
@@ -183,13 +183,20 @@ function showFilm(f){let seen=false,off=()=>{};guests.forEach(o=>o.mood='smile')
 function startFilm(){if(typeof S.ticket==='string'){const f=filmOf(S.ticket);if(f){showFilm(f);return;}S.ticket=0;}film={f:FILMS[S.ticket||0],u:0};guests.forEach(o=>o.mood='smile');toast('Shh. The film is starting.','噓，電影開始了。');if(S.hold)setTimeout(eat,900);}
 async function endFilm(f=film){film=null;S.ticket=null;need('fun',35);feel('laugh');save();const who=follower?.name||'Chloe',i=await ask(who,follower?'So, what did you think?':'What did I think of it?',follower?'妳覺得怎麼樣？':'我覺得這部怎麼樣？',[['It had me on the edge of my seat.','我看得好緊張、好投入。'],['It was sweet, if a little short.','很溫馨，只是有點短。'],['I may have cried. Don’t tell anyone.','我可能哭了，別說出去。']]);feel(['wow','happy','sad'][i]);if(follower){need('social',10);remember(follower.name,'film',`watching “${f.f.title}” with you`,`跟妳一起看《${f.f.zh}》`,0,2);}}
 /* ---- clothes ---- */
+function previewFit(q,k,x,y,scale,active=()=>true){
+ const art=outfitImage(k),legacy=img(k);
+ const draw=()=>{if(!active())return;q.clearRect(0,0,x*2,y+12);frame(q,k,0,x,y,scale);};
+ if(art.ok||legacy.ok)draw();
+ if(!art.ok)art.ready.then(draw);
+ if(!legacy.ok)legacy.ready.then(draw);
+}
 function dressing(shop){let fit=S.fit;const T=shop?['Willow & Thread','試穿看看，喜歡再買']:['My wardrobe','點一下就換上'];
  sheet(...T,b=>{b.classList.add('dress');const mirror=pic(230,380,()=>{}),list=document.createElement('div'),foot=document.createElement('div');list.className='grid';foot.className='foot';const left=document.createElement('div');left.className='mirror';left.append(mirror,foot);b.append(left,list);
-  const draw=()=>{const q=mirror.getContext('2d'),im=img(fit);q.clearRect(0,0,230,380);const go=()=>{q.clearRect(0,0,230,380);frame(q,fit,0,115,368,.74);};im.ok?go():im.ready.then(go);
+  const draw=()=>{const selected=fit;previewFit(mirror.getContext('2d'),selected,115,368,.74,()=>fit===selected);
    foot.innerHTML='';const owned=S.outfits.includes(fit),cost=OUTFITS[fit][2];
    foot.append(owned?button('Wear it','穿上',()=>{S.fit=fit;save();feel('happy');pose('dance',2);sheet.close();},'main'):button(`Buy it  £${cost}`,'買下並穿上',()=>{if(!pay(cost,'New outfit','買新衣服')){sheet.close();return;}S.outfits.push(fit);S.fit=fit;save();need('fun',12);feel('love');pose('dance',2.4);sheet.close();toast('It really suits you!','真的很適合妳！');},'main'));
    list.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k.dataset.k===fit));};
-  for(const k in OUTFITS){const o=OUTFITS[k],has=S.outfits.includes(k);if(!shop&&!has)continue;const e=button(o[0],o[1]+(has?'':` £${o[2]}`),()=>{fit=k;draw();});e.dataset.k=k;e.prepend(pic(92,150,q=>{const go=()=>frame(q,k,0,46,146,.3);const im=img(k);im.ok?go():im.ready.then(go);}));list.append(e);}
+  for(const k in OUTFITS){const o=OUTFITS[k],has=S.outfits.includes(k);if(!shop&&!has)continue;const e=button(o[0],o[1]+(has?'':` £${o[2]}`),()=>{fit=k;draw();});e.dataset.k=k;e.prepend(pic(92,150,q=>{previewFit(q,k,46,146,.3);}));list.append(e);}
   draw();});}
 G.wardrobe=()=>dressing(false);
 G.clothes=async talk=>{if(talk){const i=await ask('tailor','Hi! Are you after anything in particular?','嗨！想找什麼特別的嗎？',[['Could I try some things on?','我可以試穿嗎？'],['I’m just browsing, thanks.','我只是逛逛，謝謝。']]);if(i){await ask('tailor','No rush at all. Shout if you need me.','不急，需要再叫我。');return;}await ask('tailor','Of course. The fitting room’s free.','當然，試衣間是空的。');}dressing(true);};
@@ -802,7 +809,7 @@ $('#talk .peek').onclick=()=>{$('#talk').classList.remove('hidezh');$('#talk .pe
 $('#phone').onclick=()=>{if(!busy())hand.home();};$('#money').onclick=()=>{if(!busy())moneyBook();};$('#time').onclick=()=>{if(!busy())timeSheet();};$('#menu').onclick=()=>{if(!busy())menu();};
 let last=0;function loop(now){if(S.calm&&now-last<30){requestAnimationFrame(loop);return;}const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!document.hidden&&!asleep){tick(dt);paint();}requestAnimationFrame(loop);}
 /* ---- start: the things in view first, everything else quietly afterwards ---- */
-if(wearing()==='cardigan')img('chloe-watercolour');
+outfitImage(wearing());
 img('chloe-leisure');
 img('chloe-shift');
 const first=['grass','sand','cobble','water','buildings','academy','props','vehicles','shops','bankhouse',wearing(),'faces',...Object.keys(HOMES),'snacks'];let got=0;first.forEach(n=>img(n).ready.then(()=>{$('#load i').style.width=++got/first.length*100+'%';}));
