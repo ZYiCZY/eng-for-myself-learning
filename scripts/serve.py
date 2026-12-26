@@ -59,4 +59,6 @@ class Handler(SimpleHTTPRequestHandler):
             self.close_connection = True  # the browser had enough
 
 
+# The usual queue holds five callers. Several pages opening together ask for hundreds of files; those turned away try again after 1, 2, 4 seconds and a page can time out.
+ThreadingHTTPServer.request_queue_size = 128
 ThreadingHTTPServer(('127.0.0.1', int(sys.argv[1]) if len(sys.argv) > 1 else 8765), Handler).serve_forever()
