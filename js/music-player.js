@@ -5,6 +5,7 @@
 // and these elements are kept up to date: [data-music-label], [data-music="toggle"], [data-music-track].
 import {MUSIC_TRACKS} from './music-tracks.js?v=20261217-voice2';
 import {claimAudio,onAudioClaim} from './audio-arbiter.js';
+import {showPlaying} from './now-playing.js';
 onAudioClaim(kind=>{if(kind==='embed'||kind==='radio'||kind==='external')pauseMusic();});
 
 const PREF='ecu_music_v1';
@@ -62,6 +63,7 @@ function ensure(){
  audio.addEventListener('playing',()=>{lastError='';paint();});
  audio.addEventListener('error',()=>{if(audio.getAttribute('src'))fail();});
  for(const ev of ['play','pause','ended','error'])audio.addEventListener(ev,paint);
+ audio.addEventListener('play',()=>{if(!current)return;const more=upNext().length>1;showPlaying(audio,{title:current.title,artist:[current.composer,current.performer].filter(Boolean).join('・'),album:current.album||undefined,cover:current.cover},more?{prev:()=>nextTrack(-1),next:()=>nextTrack(1)}:{});});
  return audio;
 }
 const PLAY_BLOCKED='瀏覽器擋下了這次播放，請再按一次 ▶。';
@@ -88,8 +90,9 @@ export function playTrack(id){
 }
 export function pauseMusic(){if(audio)audio.pause();paint();}
 export function toggleMusic(){const s=musicState();return s.playing?pauseMusic():playTrack(s.track.id);}
+const upNext=()=>{const chosen=queue?library.songs(queue):[];return chosen.length?chosen:allTracks();};
 export function nextTrack(step=1,auto=false){
- const chosen=queue?library.songs(queue):[],list=chosen.length?chosen:allTracks(),i=Math.max(0,list.findIndex(t=>t.id===(current||list[0]).id));
+ const list=upNext(),i=Math.max(0,list.findIndex(t=>t.id===(current||list[0]).id));
  let n=(i+step+list.length)%list.length;
  if(shuffle&&list.length>2){do{n=Math.floor(Math.random()*list.length);}while(n===i);}
  if(auto||musicState().playing||step)return playTrack(list[n].id);

@@ -1,6 +1,7 @@
 import {pauseMusic,mountLocalMusic,setExternalMusicMode,externalMusicMode,musicTracks,playTrack,musicState,controlsHTML} from './music-player.js?v=20261217-voice2';
 import {claimAudio,onAudioClaim} from './audio-arbiter.js';
 import {mediaLink,mediaSearch} from './media-links.js';
+import {showPlaying} from './now-playing.js';
 export {mediaLink,mediaSearch};
 const key='ecu-pocket-media-v1';
 export function mergeMedia(local,incoming){
@@ -84,15 +85,15 @@ export function mountRadio(root){
   if(externalMusicMode()){status.textContent='請先關閉外部音樂模式。';return;}
   let u;try{u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)throw 0}catch{status.textContent='這個網址不能播（需要公開 HTTPS）。';return}
   savePosition(true);currentKey='';audio.pause();takeRadio();document.querySelectorAll('[data-pocket-media] iframe').forEach(x=>x.remove());
-  chosen=url;mark();const generation=++playGeneration;lastSaved=0;currentKey=key||'';audio.src=u.href;audio.playbackRate=Number(speed.value);
+  chosen=url;heading=label;mark();const generation=++playGeneration;lastSaved=0;currentKey=key||'';audio.src=u.href;audio.playbackRate=Number(speed.value);
   let saved=0;try{if(currentKey)saved=Number(localStorage.getItem('ecu-pod-pos-'+currentKey)||0);}catch{}
   audio.onloadedmetadata=()=>{if(saved>5&&audio.duration&&saved<audio.duration-5){audio.currentTime=saved;status.textContent='從上次 '+Math.floor(saved/60)+' 分 '+Math.floor(saved%60)+' 秒繼續播：'+label;} };
   status.textContent='載入中：'+label+' …';
   audio.play().then(()=>{if(generation===playGeneration)status.textContent='播放中：'+label;}).catch(()=>{if(generation===playGeneration)status.textContent='還沒開始播：請按播放器上的播放鍵，或串流可能失效/被阻擋，換一台試試。';});
  }
  // The station or episode she chose stands out from the rest of the list.
- let chosen='';const mark=()=>root.querySelectorAll('[data-audio-url]').forEach(r=>{const on=r.dataset.audioUrl===chosen;r.classList.toggle('audio-on',on);if(on)r.setAttribute('aria-current','true');else r.removeAttribute('aria-current');});
- audio.addEventListener('play',takeRadio);
+ let chosen='',heading='';const mark=()=>root.querySelectorAll('[data-audio-url]').forEach(r=>{const on=r.dataset.audioUrl===chosen;r.classList.toggle('audio-on',on);if(on)r.setAttribute('aria-current','true');else r.removeAttribute('aria-current');});
+ audio.addEventListener('play',()=>{takeRadio();showPlaying(audio,{title:heading,artist:'電臺與 Podcast'});});
  const unsubscribe=onAudioClaim((k,from)=>{if((k!=='radio'||from==='air')&&!audio.paused)audio.pause();});
  const flush=()=>savePosition(true);window.addEventListener('pagehide',flush);
  const observer=new MutationObserver(()=>{if(!root.isConnected){flush();audio.pause();audio.removeAttribute('src');audio.load();if(activeRadio===audio)activeRadio=null;unsubscribe();window.removeEventListener('pagehide',flush);observer.disconnect();}});observer.observe(document.body,{childList:true,subtree:true});
