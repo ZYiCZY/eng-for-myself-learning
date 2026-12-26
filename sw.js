@@ -13,7 +13,8 @@ async function load(){
    const c=await caches.open(STATE);
    for(const req of await c.keys()){
     const m=new URL(req.url).pathname.match(/\/__ecu\/active\/([a-z-]+)$/);if(!m)continue;
-    const id=m[1],on=await (await c.match(req)).json(),later=await c.match(BASE+'__ecu/next/'+id),newer=later?(await later.json()).files:null;
+    const held=await c.match(req);if(!held)continue; // deleted while this reads
+    const id=m[1],on=await held.json(),later=await c.match(BASE+'__ecu/next/'+id),newer=later?(await later.json()).files:null;
     for(const [p,[hash]] of Object.entries(on.files))next.set(p,{id,hash,stale:!!newer&&newer[p]?.[0]!==hash});
    }
   }

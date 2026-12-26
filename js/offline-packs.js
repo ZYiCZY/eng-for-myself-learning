@@ -30,7 +30,7 @@ export async function room(){try{const e=await navigator.storage.estimate();retu
 /* What the panel shows: the site's list next to what is on this device. */
 export async function overview(){
  const here=new Map(),c=supported()&&await caches.has(STATE)?await caches.open(STATE):null; // looking must not leave anything behind
- if(c)for(const q of await c.keys()){const m=new URL(q.url).pathname.match(/\/__ecu\/info\/([a-z-]+)$/);if(m)here.set(m[1],await (await c.match(q)).json());}
+ if(c)for(const q of await c.keys()){const m=new URL(q.url).pathname.match(/\/__ecu\/info\/([a-z-]+)$/);const kept=m&&await c.match(q);if(kept)here.set(m[1],await kept.json());} // a pack may be deleted while this reads
  const list=(index?.packs||[...here.values()].map(i=>i.pack)).map(p=>{const i=here.get(p.id)||null,job=jobs.get(p.id)||null;
   return {...p,info:i,job,state:job?'working':!i?'none':!i.complete?'part':index&&i.version!==p.version?'old':'ready'};});
  return {packs:list,online:!!index,note:failedIndex};
