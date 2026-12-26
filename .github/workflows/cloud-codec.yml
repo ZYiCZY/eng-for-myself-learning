@@ -1,8 +1,10 @@
-name: Cloud snapshot codec checks
+name: Cloud backup and sync checks
 on:
+  pull_request:
+    paths: ['js/cloud-codec.js','js/cloud-backup.js','js/live-sync.js','js/sync-policy.mjs','js/start-sync.js','firebase/**','scripts/cloud-codec-test.mjs','scripts/live-sync-test.mjs','scripts/live-sync-smoke.mjs','.github/workflows/cloud-codec.yml']
   push:
     branches: [main]
-    paths: ['js/cloud-codec.js','js/cloud-backup.js','firebase/**','scripts/cloud-codec-test.mjs','.github/workflows/cloud-codec.yml']
+    paths: ['js/cloud-codec.js','js/cloud-backup.js','js/live-sync.js','js/sync-policy.mjs','js/start-sync.js','firebase/**','scripts/cloud-codec-test.mjs','scripts/live-sync-test.mjs','scripts/live-sync-smoke.mjs','.github/workflows/cloud-codec.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,3 +17,37 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/cloud-codec-test.mjs
+      - run: node scripts/live-sync-test.mjs
+  phone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    env:
+      ECU_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # The same WebKit as town.yml. The one in 1.51.1 (18.4) now and then dies inside its own library while a page opens.
+      - run: npm install --no-save --no-package-lock playwright@1.66.1
+      # The nearest package mirror sometimes crawls: after four minutes another mirror carries on. A stalled browser download is started again.
+      - name: Install what the browser needs
+        run: |
+          ok=
+          for n in 1 2 3; do
+            if timeout 240 npx playwright install-deps ${{ matrix.engine }}; then ok=1; break; fi
+            sudo pkill -x apt-get || true; sleep 5; sudo dpkg --configure -a
+            sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt
+          done
+          [ -n "$ok" ]
+      - name: Install the browser
+        run: for n in 1 2 3; do timeout 150 npx playwright install ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
+      - name: Sync on a phone
+        run: |
+          python scripts/serve.py 8765 >/tmp/sync-server.log 2>&1 &
+          for n in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node scripts/live-sync-smoke.mjs

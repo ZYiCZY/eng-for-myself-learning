@@ -1,4 +1,5 @@
-import {controls} from './live-sync.js?v=3';
+import {controls} from './live-sync.js?v=4';
+import {within} from './sync-policy.mjs?v=4';
 import {FIREBASE_CONFIG} from './firebase-config.js?v=ecu1';
 import {encodeSnapshot,decodeSnapshot,validateConfig,MAX_CHUNKS,cloudScope,assertCloudScope} from './cloud-codec.js?v=2';
 const KEY='ecu_firebase_web_config_v1';
@@ -15,7 +16,8 @@ const scope=c=>cloudScope(c.cfg.projectId,c.a.currentUser?.uid,c.epoch);
 const guard=(c,expected)=>assertCloudScope(expected,scope(c));
 function refs(c,expected){guard(c,expected);const uid=c.a.currentUser?.uid;const base=['users',uid,'ecuCloud','latest'];return {uid,meta:c.fs.doc(c.db,...base),part:i=>c.fs.doc(c.db,...base,'chunks',String(i))};}
 function metadata(s){if(!s.exists())return null;const m=s.data();if(!Number.isInteger(m.revision)||m.revision<1||!Number.isInteger(m.count)||m.count<1||m.count>MAX_CHUNKS||!Number.isInteger(m.bytes))throw Error('雲端版本資料不完整。');return m;}
-async function inspect(c,expected){const result=metadata(await c.fs.getDocFromServer(refs(c,expected).meta));guard(c,expected);return result;}
+const fetchDoc=(c,ref)=>within(c.fs.getDocFromServer(ref),20000); // these buttons share one busy flag, so none may wait for ever
+async function inspect(c,expected){const result=metadata(await fetchDoc(c,refs(c,expected).meta));guard(c,expected);return result;}
 async function upload(c,snapshot,expected,account){
  const {chunks,bytes}=encodeSnapshot(snapshot),r=refs(c,account),revision=(expected?.revision||0)+1;
  await c.fs.runTransaction(c.db,async tx=>{
@@ -27,9 +29,9 @@ async function upload(c,snapshot,expected,account){
  guard(c,account);return revision;
 }
 async function download(c,account){
- const r=refs(c,account),before=metadata(await c.fs.getDocFromServer(r.meta));if(!before)throw Error('雲端沒有備份。');
- const parts=await Promise.all(Array.from({length:before.count},(_,i)=>c.fs.getDocFromServer(r.part(i))));
- const after=metadata(await c.fs.getDocFromServer(r.meta));guard(c,account);
+ const r=refs(c,account),before=metadata(await fetchDoc(c,r.meta));if(!before)throw Error('雲端沒有備份。');
+ const parts=await Promise.all(Array.from({length:before.count},(_,i)=>fetchDoc(c,r.part(i))));
+ const after=metadata(await fetchDoc(c,r.meta));guard(c,account);
  if(after?.revision!==before.revision||parts.some(s=>!s.exists()||s.data().revision!==before.revision))throw Error('下載期間雲端版本改變，請重新下載。');
  return {snapshot:decodeSnapshot(parts.map(s=>s.data().data),before.bytes),revision:before.revision};
 }

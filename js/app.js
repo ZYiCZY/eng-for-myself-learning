@@ -402,7 +402,7 @@ const deferredFiles={
  desk:'./detective-play.js?v=20261225-voice1',
  mystery:'./mystery-hub.js?v=20261217-mystery1',
  cases:'./original-cases.js?v=20261225-voice1',
- cloud:'./cloud-backup.js?v=auto2',
+ cloud:'./cloud-backup.js?v=auto3',
  vault:'./astral-vault.js?v=20261224-zip4',
  listeningPack:'./listening-pack.js?v=20261217-rc5.4b'
 };
