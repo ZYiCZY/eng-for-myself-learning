@@ -1427,7 +1427,7 @@
     }
    ],
    "updated": "2026-12-25T06:28:56.170671+00:00",
-   "error": false
+   "error": true
   },
   "360info": {
    "topic": "社會・環境・健康",
@@ -2426,13 +2426,218 @@
     }
    ],
    "updated": "2026-12-25T06:28:56.170671+00:00",
-   "error": false
+   "error": true
   },
   "Mongabay": {
    "topic": "自然・環境",
    "licence": "CC BY-ND 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-nd/4.0/",
    "items": [
+    {
+     "title": "In 2026, tigers grab headlines among big cats in Nepal",
+     "url": "https://news.mongabay.com/2026/12/in-2026-tigers-grab-headlines-among-big-cats-in-nepal/",
+     "date": "2026-12-25T11:25:47Z",
+     "author": "Abhaya Raj Joshi",
+     "words": 666,
+     "text": "This story was originally published by Mongabay.\n\nKATHMANDU – In 2026, Mongabay continued its coverage related to the three big cats found in Nepal: tigers, leopards and snow leopards.\n\nThe main story of 2026 was the announcement of fresh estimates for the country’s tiger population. In July, officials announced that Nepal is now home to an estimated 429 wild tigers (Panthera tigris), up from 355 four years ago and nearly four-fold from 16 years ago.\n\nThe report highlights that Nepal’s newer national parks have driven nearly all the growth, while the older ones have fewer tigers. This could translate into more conflict with communities that are not habituated to living with the big cats, the report said.\n\nIn April, Mongabay reported on government efforts to establish a “tiger park” to house “problem tigers”. Details of the park were confirmed by Chiranjibi Pokheral, member-secretary at the National Trust for Nature Conservation (NTNC), in an interview published in December.\n\nThe tiger census could have a direct bearing on the leopard (Panthera pardus) population, especially in and around national parks in the country’s southern plains. The report, citing research from Shuklaphanta National Park in the country’s west and Parsa National park in central Nepal, states that the growing tiger population could push leopards to the fringes of their habitat and bring them closer to human settlements.\n\nTalking about snow leopards (Panthera uncia), in June, Mongabay interviewed pioneering researcher Rodney Jackson about his work on the species and the role of the community in conservation. The same month, Mongabay reported on an innovative project helping farmers produce a highly prized herb and helping them earn money while addressing human-snow leopard conflict.\n\nSimilarly, Mongabay reported the findings of a study that suggests common leopards, snow leopards and Himalayan wolves (Canis lupus chanco) in remote Nepal now avoid conflict by eating different prey.\n\nIn August, a Mongabay investigation found that the government was issuing hydropower licenses for projects in protected areas also home to snow leopards. The investigation found that officials were using a legally grey area to issue the permits, despite a Supreme Court order not to do so.\n\nIn March, Mongabay reported a crucial story from the field on how Nepal’s rural women are at increasing risk of human-wildlife conflict. The story reported that rural women in forest-edge communities such Bardiya in western Nepal are increasingly exposed to human-wildlife conflict. Men are moving away from home in search of work and women are taking on daily subsistence work that takes them to the same forests where tigers and leopards roam.\n\nHowever, Mongabay couldn’t cover all the important research and stories related to big cats in Nepal in 2026. Here are two studies we would have liked to write about:\n\nKey study on human-tiger conflict\n\nIn August, researchers led by Department of National Parks and Wildlife Conservation (DNPWC)’s Bed Kumar Dhakal analyzed different aspects of tiger attacks by interviewing 245 victims or family members attacked by tigers between 2010 and 2024. They found that although men were attacked more frequently, fatality was higher among women.\n\nStudy on leopards and their diet\n\nIn December, researchers led by Shashank Poudel published a study looking into the diet of common leopards in central Nepal’s Chitwan-Annapurna landscape.\n\nThey found that while a significant portion of the diet comes from wild animals, the leopards also prey on domestic livestock, especially pigs. As pigs are usually reared by marginalized communities due to cultural taboos, they could bear the brunt of human-leopard conflict, the study suggests.\n\nBanner image: A Bengal tiger in its natural habitat. Image by Kevin Shuck via Creative Commons (CC BY-NC 4.0).\n\nCitations:\n\nDhakal, B. K., B. R. Lamichhane, S. Kandel, N. Subedi, M. Low, and T. Silwal. 2026. Tigers in the Neighborhood: Factors Associated With Fatal Tiger Attacks in a Human-Dominated Landscape, Nepal. Ecology and Evolution 16(8). doi:10.1002/ece3.74206\n\nPoudel, S., Gilbert, M., Stedman, R. C., Fuller, A. K. (2026) Wild prey dominance and livestock vulnerability shape leopard (Panthera pardus fusca) diets in the Chitwan–Annapurna Landscape, Nepal. PLoS One 21(12): e0361975. doi:10.1371/journal.pone.0361975",
+     "links": [
+      [
+       0,
+       47,
+       "https://news.mongabay.com/2026/12/in-2026-tigers-grab-headlines-among-big-cats-in-nepal/"
+      ],
+      [
+       12,
+       120,
+       "https://onlinelibrary.wiley.com/doi/full/10.1002/ece3.74206"
+      ],
+      [
+       14,
+       65,
+       "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0361975"
+      ],
+      [
+       18,
+       246,
+       "https://doi.org/10.1002/ece3.74206"
+      ],
+      [
+       19,
+       256,
+       "https://doi.org/10.1371/journal.pone.0361975"
+      ]
+     ]
+    },
+    {
+     "title": "‘Strange laughter’: Zanzibar’s small, furry elephant cousin could fall silent",
+     "url": "https://news.mongabay.com/2026/12/strange-laughter-zanzibars-small-furry-elephant-cousin-could-fall-silent/",
+     "date": "2026-12-25T07:04:29Z",
+     "author": "Ryan Truscott",
+     "words": 1270,
+     "text": "This story was originally published by Mongabay.\n\nZoologist Hanna Rosti spends a lot of evenings listening to eastern tree hyrax calls. What she’s heard recently on Unguja, the main island in the Zanzibar archipelago, Tanzania, is worrying. Rosti is one of a number of scientists convinced that Zanzibar’s tree hyraxes, furry marmot-sized mammals related to elephants, are a distinct species from similar hyraxes on the slopes of Mount Kilimanjaro. If true, this would raise the stakes for protection of the animals’ threatened forest habitat in Zanzibar.\n\nHyraxes need to retreat into the coolness of caves or cavities in large trees to regulate their body temperature, but in Zanzibar such refuges are scarce. The team of researchers Rosti leads found tree hyraxes sheltering in small caves and cavities in ancient fossilized coral bedrock beneath the remnant regenerated forest in the 5,000-hectare (12,355-acre) Jozani-Chwaka Bay National Park.\n\nIf Zanzibar’s hyraxes are a distinct species, as the newly published results of Rosti’s research on the islands suggest, the local situation is critical. “The number, size and distribution of caves appear to strongly limit both the distribution and total population size of the animals,” Rosti and her colleagues write in a recent study published in the Finnish zoological journal, Annales Zoologici Fennici.\n\nCompared to the 60,000 hectares (more than 148,000 acres) of suitable habitat that eastern tree hyraxes (Dendrohyrax validus) have on Kilimanjaro, the Zanzibar tree hyraxes are found in an area of less than 100 hectares (247 acres) in Jozani forest, the research notes. Rosti said she believes the estimate of 200 mature individuals surviving on Unguja is an optimistic one. The team has also recorded tree hyraxes in Ngezi Forest Reserve, on Zanzibar’s second-biggest island, Pemba, but this population is thought to be very small.\n\nHer interest in Zanzibar tree hyraxes began in 2023, when she visited Unguja and sat one evening in Jozani watching a troop of Zanzibar red colobus monkeys (Piliocolobus kirkii) settle down for the night, she tells Mongabay in a Zoom interview. A single female tree hyrax emerged from her subterranean hole and climbed up into a tree to feed on its leaves.\n\nRosti had already spent years studying hyrax populations in Kenya’s Taita Hills and along Kenya’s coastline, as well as in Tanzania’s Eastern Arc Mountains and on Kilimanjaro.\n\nThe calls she heard the Zanzibar tree hyraxes making that night and on subsequent nights were unlike any she’d heard before. In her study, she and her coauthors describe it as a “chackle”, comparing it to the sound of “strange laughter”, strikingly different to the shorter calls – likened to “hacs”, “wheezes” and a “strangled thwack” – made by the Kilimanjaro population.\n\nThe infrequency of the Zanzibari calls was also intriguing: While Rosti and her team had recorded more than 5,500 hyrax calls in a single night on Kilimanjaro, the most they recorded in a night on Zanzibar was 120.\n\nThis could be down to far fewer individuals surviving in Jozani, but also because of the amount of energy the island hyraxes require to produce their longer calls, Rosti said.\n\nThe differences didn’t end there. The team has also studied dozens of preserved hyrax skulls held in museums in Berlin, London and Stockholm. The skulls of Zanzibari hyraxes are bigger and narrower than the eastern tree hyraxes, they found.\n\nDNA analysis of old hyrax skins held at the Swedish Museum of Natural History, as well as some from the Berlin Natural History Museum could confirm what Rosti already suspects: The long separation between the Zanzibar tree hyraxes and the mainland eastern tree hyraxes has created a separate species – a species now in peril.\n\nPrimatologist John F. Oates, an emeritus professor of anthropology at Hunter College in the U.S., who was not involved in Rosti’s study, told Mongabay via email that Zanzibar’s hyraxes were initially described and named as a distinct species by German zoologist Paul Matschie as far back as 1893 — although it later came to be regarded as a subspecies of the eastern tree hyrax on the mainland.\n\nOates said that if it is confirmed to be a distinct species, this could lead to Zanzibar’s threatened hyrax population being given much greater conservation priority than at present.\n\n“If that was the case, that would surely be a very good thing,” he said.\n\nThe primatologist recalls how a new species of tree hyrax was described after he and hyrax expert Simon Bearder heard them calling in western Nigeria’s Okomu National Park in 2009. The animals were making entirely different calls to the ones the two scientists had heard in eastern Nigeria only a few days previously.\n\nDNA analysis and anatomical studies later confirmed the hyraxes in Okomu were new species — named by Oates, Bearder and colleagues in 2022 as the Benin tree hyrax (Dendrohyrax interfluvialis).\n\nRosti said every tree hyrax she and her team saw and heard in Jozani forest probably totaled just 50 individuals, “It’s already critically-endangered; it could go extinct, even in the next 10 years.”.\n\nShe said one effective conservation measure could be to encourage ecotourism and night walks in Jozani to support those protecting the park and its wildlife. Zanzibar tree hyraxes, as with hyraxes in other parts of Africa, often occur alongside fascinating nocturnal primates known as galagos, or bushbabies. With their furry pelts and outsized ears and eyes, bushbabies resemble the adorable mogwais from the 1980s film Gremlins. Jozani has two species of bushbaby: the Zanzibar dwarf galago (Paragalago zanzibaricus) and the Garnett’s greater galago (Otolemur garnettii). Rosti has seen both while studying tree hyraxes there, she said.\n\nAnother helpful intervention could involve the supply of artificial boulders or the excavation of smallon underground refuges in spots in between sites where Jozani’s last three surviving groups of hyraxes persist to provide additional shelter and prevent their isolation from one another.\n\nAbdalla Ali, a Zanzibari biologist and one of Rosti’s coauthors, told Mongabay that the government is using drones to help curb illegal timber extraction in Jozani. “The rate of destruction has been reduced,” he said, although he added that some illegal logging still occurs in Jozani’s mangrove forests under the cover of darkness. In other parts of Zanzibar, he added, hyraxes, known by their Swahili name pelele, have historically been hunted for food.\n\nZanzibar has more than 50 smaller islands within its archipelago and intensive mapping is needed to determine if any other populations of the critically-endangered animals are clinging on to life, Ali said.\n\n“I want to visit all the islands to see if there is a tree hyrax [population there] and also to set the camera [traps],” he said.\n\nBanner image: A Zanzibar tree hyrax, showing its long incisors, shelters in Pete Cave, a large limestone cavern near the southern edge of Zanzibar’s Jozani forest. Image courtesy of Hanna Rosti.\n\nCitations:\n\nRosti, H., Pihlström, H., Abdalla, A., Kalthoff, D. C., Schneiderová, I., Grégerová, T., … & Hemp, C. (2026). The conservation consequences of taxonomic uncertainty: Integrative evidence supports species status for the Zanzibar tree hyrax (Dendrohyrax neumanni). Annales Zoologici Fennici, 63(1), 165-185. doi:10.5735/086.063.0114\n\nOates, J. F., Woodman, N., Gaubert, P., Sargis, E. J., Wiafe, E. D., Lecompte, E., … & Bearder, S. K. (2022). A new species of tree hyrax (Procaviidae: Dendrohyrax) from West Africa and the significance of the Niger–Volta interfluvium in mammalian biogeography. Zoological Journal of the Linnean Society, 194(2), 527-552. doi:10.1093/zoolinnean/zlab029\n\nRed colobus conservation in Zanzibar: A cautiously optimistic tale\n\nGrowing conservation and community: Interview with Ngezi reserve chief\n\nFEEDBACK: Use this form to send a message to the author of this post. If you want to post a public comment, you can do that at the bottom of the page.",
+     "links": [
+      [
+       0,
+       47,
+       "https://news.mongabay.com/2026/12/strange-laughter-zanzibars-small-furry-elephant-cousin-could-fall-silent/"
+      ],
+      [
+       3,
+       346,
+       "https://bioone.org/journals/annales-zoologici-fennici/volume-63/issue-1/086.063.0114/The-Conservation-Consequences-of-Taxonomic-Uncertainty--Integrative-Evidence-Supports/10.5735/086.063.0114.full"
+      ],
+      [
+       6,
+       56,
+       "https://news.mongabay.com/short-article/2025/12/tanzanias-tree-climbing-hyraxes-have-adapted-to-life-without-trees/"
+      ],
+      [
+       16,
+       97,
+       "https://academic.oup.com/zoolinnean/article-abstract/194/2/527/6299316?redirectedFrom=fulltext"
+      ],
+      [
+       25,
+       330,
+       "https://bioone.org/journals/annales-zoologici-fennici/volume-63/issue-1/086.063.0114/The-Conservation-Consequences-of-Taxonomic-Uncertainty--Integrative-Evidence-Supports/10.5735/086.063.0114.full"
+      ],
+      [
+       26,
+       352,
+       "https://academic.oup.com/zoolinnean/article-abstract/194/2/527/6299316?redirectedFrom=fulltext"
+      ],
+      [
+       29,
+       23,
+       "https://form.jotform.com/91615167932158"
+      ]
+     ]
+    },
+    {
+     "title": "As manatees reappear across the Caribbean, conservationists push for regional cooperation",
+     "url": "https://news.mongabay.com/2026/12/as-manatees-reappear-across-the-caribbean-conservationists-push-for-regional-cooperation/",
+     "date": "2026-12-25T07:00:39Z",
+     "author": "Kelsey Nowakowski",
+     "words": 1873,
+     "text": "This story was originally published by Mongabay.\n\nSAN JUAN and BAYAMÓN, Puerto Rico — On July 3, 2025, a manatee surfaced in the fishing harbor of Le Moule, on the eastern coast of France’s Caribbean department of Guadeloupe. She was the first free-ranging manatee confirmed in Guadeloupe’s waters in about 100 years.\n\nShe came with a history. She still wore a tracking belt, and the number “15” was marked on her back. The Caribbean Manatee Conservation Center (CMCC) in Puerto Rico soon confirmed who she was: Taicaraya, a female rescued as a stranded calf who’d spent more than four years in rehabilitation before her release on Jan. 28, 2025. Her satellite tag came off while she was still in Puerto Rican waters, so the route she took across some 500 kilometers (310 miles) of open sea remains a mystery.\n\nIn Guadeloupe, fishers slowed their boats when they saw her, and children gathered along the shore to watch. Because she appeared healthy, local rules barred anyone from approaching her without special permits, which took months for conservationists to obtain. The plan was to capture her for a health check and, if needed, send her back to Puerto Rico for care. Before that could happen, Taicaraya was found dead on Jan. 2, 2026.\n\nTaicaraya was one of a growing number of manatees turning up in the Caribbean Sea’s Lesser Antilles island chain, where few or none had been seen in generations. Sightings in the Virgin Islands have increased markedly since 2018, and since July 2025 there have been first confirmed sightings not only in Guadeloupe but also in Anguilla, Antigua, and Saint Barthélemy. Scientists don’t yet know whether the animals are returning to old haunts, expanding their range, or being pushed off course by changing conditions.\n\nBecause the animals cross into territories with different laws and capacities, it’s “essential to establish connections and develop a coordinated approach from the very beginning of the species’ reappearance in the region,” Natalia Rożniewska, a wildlife veterinarian whose Guadeloupe nonprofit, Capture and Release, monitored Taicaraya, told Mongabay in an email.\n\nHelping countries work through situations like this, together, is part of what the Wider Caribbean Manatee Alliance (WCMA) was set up to do. Founded in 2024 by two U.S.-based institutions — Columbus Zoo and Aquarium. and the Clearwater Marine Aquarium Research Institute (CMARI) — the alliance held its first workshop in the Dominican Republic in February 2025, drawing participants from 17 countries.\n\nManatee conservation in the region has long been concentrated in a few countries, often working independently with limited resources, Anmari Álvarez-Alemán, senior vice president of research and conservation at CMARI, told Mongabay in an in-person interview. The alliance aims to connect those efforts and start new ones where capacity is thin.\n\nA hard-to-count population\n\nThe Greater Caribbean manatee, also known as the Antillean manatee (Trichechus manatus manatus), is one of two subspecies of West Indian manatee. It lives along coasts and rivers in more than 20 countries and territories, from Mexico and Central America through the Greater Antilles to Brazil.\n\nThe IUCN, the global wildlife conservation authority, lists the subspecies as endangered, and its best population estimate is 7,315 manatees. But it cautions that the figure is highly uncertain. Many parts of the range have produced no new population data in more than 15 years, and in some, it’s unknown whether manatees are still present.\n\nReliable aerial surveys exist only for Puerto Rico and a few other places, Antonio “Tony” Mignucci-Giannoni, CMCC’s founder and director, told Mongabay in an in-person interview. Elsewhere, numbers often come from asking local experts for their best guess. “Trying to piece all of that together becomes a terrible exercise in uncertainty,” he said.\n\nAerial surveys are expensive and nearly useless over murky rivers, so researchers are turning to drones, sonar, environmental DNA, and public reports, Álvarez-Alemán said.\n\nPuerto Rico’s surveys suggest 400 to 500 manatees, figures Mignucci-Giannoni said he thinks are low. A 2022-2023 national census in the Dominican Republic estimated about 110. “I have the feeling the population has been sustained, but they are in a critical status,” Rita Sellares, executive director of the Dominican Foundation for Marine Studies (Fundemar), told Mongabay in a video call.\n\nMexico’s Caribbean coast shelters an estimated 150 to 200, but the last survey was in 2020, said Nataly Castelblanco-Martínez, a researcher at El Colegio de la Frontera Sur (ECOSUR), in voice recordings she sent Mongabay. Colombia and Cuba lack reliable estimates altogether.\n\nBelize is considered home to the largest population and highest known density of Greater Caribbean manatees, an estimated 555 animals as of 2022, said Jamal Galves, Belize manatee conservation program coordinator at CMARI, in an email. Even there, watercraft deaths have climbed as boat traffic has grown.\n\nIn Trinidad, the last count, from 2002, was 20 to 30 manatees. In murky Nariva Swamp, Aimee Boisselle, a graduate student researcher at the University of Trinidad and Tobago, is using underwater recorders to listen for them, she said in a video call.\n\nThe Florida manatee, the other subspecies (T. manatus latirostris), is easier to count: They gather at warm-water sites in Florida each winter, and decades of funded monitoring and protection have produced a statewide estimate of about 9,790 manatees for 2021-2022.\n\nProtected on paper, not always in practice\n\nManatees have legal protection in every Caribbean country and territory where they occur except Haiti, Álvarez-Alemán said, but they only have conservation action plans in a handful of jurisdictions. The Dominican Republic published one in 2025, and Cuba is developing its own. The regional management plan under the U.N. Environment Programme’s Cartagena Convention dates to 2010 and needs updating, she said.\n\n“The laws protect manatees, but implementation … that’s what the problem is,” Mignucci-Giannoni said. “It becomes a dead law if nobody’s there watching.”\n\nHunting occurs on a small scale in Haiti and Cuba, where entanglement in fishing nets is also a main threat. In Puerto Rico, documented causes of death include watercraft strikes, the parasitic disease toxoplasmosis, pneumonia, malnutrition, and gastrointestinal inflammation. Castelblanco-Martínez points to tourist boat traffic in Mexico, and to contaminants, low river levels, and sedimentation in Colombia.\n\nAcross the region, many stranded manatees never get a necropsy, so threats remain understudied, and several islands have no one working on manatees at all. Closing those gaps, by connecting researchers, setting up monitoring, and training local scientists, is central to the WCMA’s work, Álvarez-Alemán said.\n\nManatees in Puerto Rico and the U.S. Virgin Islands are protected as threatened under a single U.S. listing for the West Indian manatee, which covers both subspecies. The U.S. Fish and Wildlife Service proposed in January 2025 to list the Caribbean subspecies separately as endangered, but the rule hasn’t been finalized, and the subspecies has no designated critical habitat. On Nov. 9, 2026, two conservation groups announced they intend to sue over the delay.\n\nA range expanding, or lone animals adrift?\n\nManatees were hunted out of Guadeloupe, but they never left the local culture. The town of Lamentin’s name derives from the French word for manatee, and Manman-Dlo, a legendary siren-like figure, is associated with the animal. No established populations remain in the Lesser Antilles, and the historical record in some places is debated. Manatee bones may have arrived in certain places through trade by Indigenous people, Mignucci-Giannoni said.\n\nMany of the newcomers may be coming from Puerto Rico, the closest established population, where numbers appear to be rising. As a population grows, some animals may head out in search of new habitat. Still, Rożniewska said it’s too early to know what’s driving the movements, and climate change can’t be ruled out. Apart from Taicaraya, the animals appear to be wild.\n\nRecolonization could be good news. The Lesser Antilles likely once linked manatees in the Greater Antilles to the northwest with those in South America. Restoring that bridge could bring new genes into island populations like Puerto Rico’s, whose low genetic diversity leaves them less able to adapt or fight off disease.\n\nGenetic data remain thin for much of the Greater Antilles, making regular monitoring across the region essential. “What I’m conserving here may affect the conservation in another island in the Caribbean,” Sellares said.\n\nBut a lone manatee can’t breed, and a rehabilitated one may not know where to find food or fresh water. Released animals fare worse the longer they spend in rehab, Álvarez-Alemán said.\n\nMignucci-Giannoni wants to fit some of these traveling manatees with satellite tracking belts to see whether they’re scouting, moving seasonally, or settling in.\n\nWhat Taicaraya taught the region\n\nBeyond the sluggish permits, rocky reefs, a hyperbloom of sargassum seaweed, a tropical storm, and slow equipment deliveries delayed efforts to assess Taicaraya’s health, Rożniewska said, and a lack of direct flights hindered help from the Puerto Rico team.\n\nHer case raised a question alliance members are now asking: What should happen when a rehabilitated manatee turns up somewhere unfamiliar? Guadeloupe has drafted a framework, awaiting French government approval, that would let any rehabilitated manatee be captured, examined, and, if needed, returned to captivity for care. Rożniewska and the WCMA plan the first manatee workshop for the Lesser Antilles in 2027.\n\nThe alliance hopes to build that kind of groundwork across the region: Stronger national networks, local expertise, shared monitoring, and better rescue and release. Sightings still aren’t tracked systematically, Álvarez-Alemán said, so the alliance is focused on training local researchers and sharing tools.\n\nNo one knows whether the manatees turning up in the Lesser Antilles are scouts, wanderers, or the start of something lasting. But researchers across the region want to be ready when the next one appears. “Each animal counts,” Sellares said.\n\nBanner image: Three Greater Caribbean manatees swim at a depth of about 20 meters (66 feet) at a dive site in Cuba’s Punta Francés National Park. Image courtesy of the Center for Marine Research, University of Havana.\n\nCitations:\n\nGuy Galves, C., Auil Gomez, N., Galves, J., Zilliacus, K. M., Croll, D. A., & Kilpatrick, A. M. (2023). Increasing mortality of Endangered Antillean manatees Trichechus manatus manatus due to watercraft collisions in Belize. Endangered Species Research, 51, 103-113. doi:10.3354/esr01247\n\nHunter, M. E., Mignucci-Giannoni, A. A., Tucker, K. P., King, T. L., Bonde, R. K., Gray, B. A., & McGuire, P. M. (2012). Puerto Rico and Florida manatees represent genetically distinct groups. Conservation Genetics, 13(6), 1623-1635. doi:10.1007/s10592-012-0414-2\n\nMignucci-Giannoni, A. A., González-Socoloske, D., Álvarez-Alemán, A., Aquino, J., Caicedo-Herrera, D., Castelblanco-Martínez, D. N., … Silva, C. J. (2024). What’s in a name? Standardization of vernacular names for Trichechus manatus. Caribbean Naturalist, 98, 1-17. Retrieved from https://manatipr.org/wp-content/uploads/2024/06/Mig2024b2CaribbeanNaturalist.pdf\n\nMignucci-Giannoni, A. A., Gore, S., Hillis-Starr, Z., Juredin, C., & Pollock, C. G. (2025). Extant emergence of Greater Caribbean manatees (Trichechus manatus manatus) in the Virgin Islands: Hopes for the beginning of a natural recolonization process. Latin American Journal of Aquatic Mammals, 20(2), 144-151. doi:10.5597/lajam00355\n\nMignucci-Giannoni, A. A., Cortés-Rodríguez, M. N., Rivera-Pérez, C. I., Jiménez-Marrero, N. M., Rodríguez-Ferrer, G., Álvarez-Alemán, A., & Caballero, S. (2026). Evidence of spatial redistribution without detectable genetic change in the Greater Caribbean manatee (Trichechus manatus manatus) population of Puerto Rico. Aquatic Conservation: Marine and Freshwater Ecosystems, 36(11). doi:10.1002/aqc.70496\n\nFEEDBACK: Use this form to send a message to the editor of this post. If you want to post a public comment, you can do that at the bottom of the page.",
+     "links": [
+      [
+       0,
+       47,
+       "https://news.mongabay.com/2026/12/as-manatees-reappear-across-the-caribbean-conservationists-push-for-regional-cooperation/"
+      ],
+      [
+       2,
+       142,
+       "https://manatipr.org/"
+      ],
+      [
+       2,
+       239,
+       "https://globalpressjournal.com/americas/puerto-rico/conservation-center-rescues-rehabilitates-stranded-manatee/"
+      ],
+      [
+       4,
+       228,
+       "https://lajamjournal.org/index.php/lajam/article/view/1743"
+      ],
+      [
+       6,
+       115,
+       "https://mission.cmaquarium.org/news/newly-founded-wider-caribbean-manatee-alliance-seeks-to-secure-healthy-future-for-international-manatees/"
+      ],
+      [
+       6,
+       317,
+       "https://www.columbuszoo.org/news/inaugural-workshop-advances-conservation-efforts-through-wider-caribbean-manatee-alliance"
+      ],
+      [
+       10,
+       122,
+       "https://www.iucnredlist.org/species/22103/43792740"
+      ],
+      [
+       13,
+       128,
+       "https://www.diariolibre.com/planeta/medioambiente/2023/11/14/ya-sabemos-cuantos-manaties-hay-en-republica-dominicana/2522963"
+      ],
+      [
+       13,
+       347,
+       "https://fundemardr.org"
+      ],
+      [
+       15,
+       278,
+       "https://www.int-res.com/articles/esr2023/51/n051p103.pdf"
+      ],
+      [
+       16,
+       101,
+       "https://www.guardian.co.tt/article/aimee-boisselle--the-woman-listening-to-manatees-6.2.2651510.517deb740b"
+      ],
+      [
+       17,
+       250,
+       "https://pubs.usgs.gov/publication/70252806"
+      ],
+      [
+       19,
+       244,
+       "https://www.fundemardr.org/recursos/publicaciones"
+      ],
+      [
+       19,
+       306,
+       "https://wedocs.unep.org/20.500.11822/39756"
+      ],
+      [
+       23,
+       226,
+       "https://www.federalregister.gov/documents/2025/01/14/2025-00467/endangered-and-threatened-wildlife-and-plants-threatened-status-for-the-florida-manatee-and"
+      ],
+      [
+       23,
+       446,
+       "https://biologicaldiversity.org/w/news/press-releases/lawsuit-launched-to-compel-critical-habitat-for-florida-antillean-manatees-2026-11-09/"
+      ],
+      [
+       28,
+       24,
+       "https://onlinelibrary.wiley.com/doi/10.1002/aqc.70496"
+      ],
+      [
+       38,
+       287,
+       "https://doi.org/10.3354/esr01247"
+      ],
+      [
+       39,
+       263,
+       "https://doi.org/10.1007/s10592-012-0414-2"
+      ],
+      [
+       40,
+       361,
+       "https://manatipr.org/wp-content/uploads/2024/06/Mig2024b2CaribbeanNaturalist.pdf"
+      ],
+      [
+       41,
+       333,
+       "https://doi.org/10.5597/lajam00355"
+      ],
+      [
+       42,
+       405,
+       "https://doi.org/10.1002/aqc.70496"
+      ],
+      [
+       43,
+       23,
+       "https://form.jotform.com/70284992648167"
+      ]
+     ]
+    },
     {
      "title": "Indigenous hunters in Canada help scientists detect caribou disease, likely worsened by climate change",
      "url": "https://news.mongabay.com/2026/12/indigenous-hunters-in-canada-help-scientists-detect-caribou-disease-likely-worsened-by-climate-change/",
@@ -2887,244 +3092,9 @@
        "https://form.jotform.com/251316305104341"
       ]
      ]
-    },
-    {
-     "title": "Human-made noise changes 80% of species studied, analysis finds",
-     "url": "https://news.mongabay.com/2026/12/human-made-noise-changes-80-of-species-studied-analysis-finds/",
-     "date": "2026-12-24T11:41:40Z",
-     "author": "Kelsey Nowakowski",
-     "words": 965,
-     "text": "This story was originally published by Mongabay.\n\nTraffic, jets, ship propellers and construction now reach almost every corner of the planet. A new global analysis shows this noise is changing how wild animals grow, behave and survive, with effects that spread from individual animals through entire populations and food webs.\n\nIn a study published in November in Science, researchers at Queen’s University Belfast in the United Kingdom reviewed the results of 214 noise experiments on 177 species, from songbirds, crickets, frogs, bats and prairie dogs to whales, fish, lobsters and corals. Together, these species’ ranges span six continents and the global ocean.\n\nNoise changed at least one aspect of behavior, physiology or development in 80% of the species studied, whether they lived on land, in freshwater or in the ocean, the researchers found. All the studies were experiments that compared animals exposed to noise with animals kept in quiet conditions.\n\nWhat surprised the team most was how far-reaching the effects were, lead author Hansjoerg Kunc told Mongabay in a video interview. “Does noise affect animals? Yes,” he said, adding that he is “quite confident that these effects are really widespread.”\n\nA multitude of impacts\n\nA meta-analysis pools the results of many studies and calculates an average effect, revealing patterns that no single experiment can show. Earlier meta-analyses either combined every type of response to noise without grouping them or focused only on animal calls and songs. The new study sorted the effects into 30 categories, including hormones, foraging, survival, abundance and predator-prey interactions. Kunc said the team was the first to show that the effects of noise start in individual animals and extend to ecosystem processes, such as interactions between predators and prey.\n\nOn average, exposure to noise raised stress hormones and weakened immune function. Across the studies, mortality rose 138% and survival fell 19%, though Kunc noted most of the mortality experiments included in the analysis were done in the lab, many on fish larvae.\n\nAnimals were also about 37% less abundant in noisy areas than in quiet ones. That figure rests on just six studies, so the true decline could be considerably smaller or larger. But Kunc said the exact number matters less than the direction.\n\nPicture watching lions on the savanna, he said. Whether 20% or 37% of them disappear, “it has an impact.”\n\nWinners and losers\n\nNot every species responded the same way. For some traits, such as changes in animals’ body weight or in how much care parents gave their young, the average effect across species looked close to zero. That’s because noise pushed some species one way and others the opposite way, Kunc explained. If noise makes one species gain weight and another lose the same amount, averaging the two cancels out the change.\n\n“There is a biological change in both of them,” Kunc said. “But what you see in the overall analysis is a zero, and that is not what the biology actually tells you.”\n\nPredators often lost out. On average, they put in 2.5 times as much hunting effort in noisy conditions while catching 25% less prey.\n\nBut sometimes predators come out ahead. The authors describe an “acoustic trap”: Enclosed shelters can amplify noise and drive prey such as lobsters out into the open, Kunc said, handing predators an easier meal.\n\nA growing body of evidence\n\nClinton Francis, a biology professor at California Polytechnic State University San Luis Obispo in the U.S. who has researched how human noise affects birds and plants for more than two decades and was not involved in the study, called the analysis “very strong evidence that noise should be taken seriously.”\n\n“Fifteen to 20 years ago most scientists were quite dismissive of noise impacts,” he told Mongabay by email. “It is impossible to take that position now.”\n\nOther research points the same way. On land, a 2017 study in Science found that human-made “noise doubled background sound levels” in 63% of U.S. protected areas. When researchers played traffic sounds along a “phantom road” in an Idaho forest, many migrating birds avoided the area.\n\nAt sea, a 2021 review found that shipping, resource exploration and construction have made the ocean substantially noisier since the Industrial Revolution.\n\nFrancis said he wasn’t surprised the responses were so widespread. Some winners may be missing from the research, he noted, such as species that move into noisy areas because fewer predators and competitors live there.\n\nHe also pointed out that, like most noise research, the studies compared only noisy and quiet conditions. Measuring responses across a range of noise levels would show where harm begins, he said. “Without doing so we cannot identify at what sound intensities responses become problematic.”\n\nTurning down the volume\n\nProtecting habitat alone isn’t enough, the authors argue. Conservation plans should also safeguard soundscapes, for example through low-noise zones that serve as acoustic refuges.\n\nFrancis said the tools to reduce noise already exist, including city bans on gas-powered leaf blowers and rules requiring large developments to use quieter equipment, silencers, berms and sound-absorbing walls.\n\n“We have the ability to reduce noise virtually everywhere that it currently exists,” he said. The problem, he added, may be that humans are visual animals who tune out noise, even though it harms our health too.\n\nKunc also pointed to cutting noise as the most important step. Electric cars may help on land, though tire noise remains. At sea, more efficient ship propellers are also quieter, he said, so cutting noise can save shipping companies money.\n\n“If we discuss the design of conservation areas,” Kunc said, “I think it is important to also include soundscapes.”\n\nBanner image: A humpback whale (Megaptera novaeangliae) dives with a container ship in the background in the New York Bight. Noise from ships can drown out the calls whales use to communicate. Image by Chris St Lawrence / Gotham Whale.",
-     "links": [
-      [
-       0,
-       47,
-       "https://news.mongabay.com/2026/12/human-made-noise-changes-80-of-species-studied-analysis-finds/"
-      ],
-      [
-       2,
-       43,
-       "https://www.science.org/doi/10.1126/science.adu9593"
-      ],
-      [
-       18,
-       57,
-       "https://doi.org/10.1126/science.aah4783"
-      ],
-      [
-       19,
-       21,
-       "https://doi.org/10.1126/science.aba4658"
-      ],
-      [
-       28,
-       234,
-       "https://www.chrisstlawrence.com/"
-      ]
-     ]
-    },
-    {
-     "title": "These two traits spark demand for Australian reptiles in global pet trade, researchers find",
-     "url": "https://news.mongabay.com/2026/12/these-two-traits-spark-demand-for-australian-reptiles-in-global-pet-trade-researchers-find/",
-     "date": "2026-12-24T05:44:08Z",
-     "author": "Marlowe Starling",
-     "words": 1834,
-     "text": "This story was originally published by Mongabay.\n\nReptiles are the second-most popular animals in the global pet trade, and Australia’s native species are in demand. In 2022, more than 100 of the country’s illegally exported reptiles were listed by CITES, the international treaty that regulates commercial trade in plants and animals to safeguard their survival.\n\nDespite the country’s near-total ban on commercial exports of native wildlife, these reptiles — some of which are threatened or endangered — have continued to circulate in the global pet trade.\n\nTo better understand which species are most vulnerable to poaching, a team of researchers sifted through a database of more than 900 squamates — scaled snakes and lizards. They found that 59 species exhibit traits that make them prime targets for the pet trade and obscured the names of highest-risk species to protect them from reptile enthusiasts and pet traders, according to findings published in Conservation Science and Practice.\n\nThe study leader, Sebastian Chekunov, a herpetologist and conservation biologist at the Wildlife Crime Research Hub at Australia’s Adelaide University, outlined the process. “The first step of my research was just seeing [which] species had already made it out of the country, what was already being traded overseas,” he said.\n\nThe Wildlife Crime Research Hub partners with Australian practitioners, policymakers and law enforcement agencies to provide research on wildlife crime. It largely focuses on the risk of smuggling nonnative species that could become invasive, animals that proliferate without predators to keep them in check, decimating or extinguishing native species, skewing food webs and spreading disease.\n\nThe Burmese python’s (Python molurus bivittatus) invasion of South Florida’s Everglades offers a sobering example. This U.S. state has been a world leader in the reptile trade, and the python, which can grow to more than 5.5 meters (18 feet), has been successfully breeding there since the 2000s. With clutches of about 40 eggs, they have spread widely, and as apex predators, they’ve wiped out rabbits, racoons, birds and other native wildlife. The invasion has been so damaging that Florida now employs bounty hunters to remove them.\n\nAs a doctoral student at Adelaide University, Chekunov explored the characteristics that made the country’s squamates attractive to overseas buyers.\n\n“[This research is] a nice look at what is driving consumers towards picking snakes and lizards that are native to Australia for the exotic pet trade,” said Julie Lockwood, an ecologist at Rutgers University in the U.S. who was not involved in the study. “Having that very specific view by country is important because not all species are the same across all these different locations.”\n\nSlithering through the data\n\nWhen Chekunov started digging into the data, he noticed that roughly 15% of Australia’s more than 1,100 native lizards and snakes have been traded internationally, and he wanted to figure out why. He combined this data with modeling, he said, “to see what these species have in common, what traits they all might share, and then I was interested in seeing what species might be targeted next.”\n\nChekunov and his team examined data on the squamates’ physical traits, using the Global Assessment of Reptile Distributions initiative, which yielded some clear patterns. For example, most of the highly traded species were large or mid-sized reptiles. They found that snakes measuring less than 1 meter (about 3 feet) were less desired, while those longer than 2 m (6.5 ft) were most desirable.\n\nIt seems that pet owners also have a clear taxonomic bias: Australian geckos were more popular than skinks, for instance, which are less unique. Non-venomous species like pythons are also highly sought-after as pets.\n\nThe team also analyzed color preferences, collecting more than 5,000 photographs of nearly 800 species. After removing the background, they quantified the most common colors, even for patterned species.\n\nThey found that bright colors and kooky patterns were less important factors in determining their appeal — and whether a species will end up in the global trade.\n\nThat was surprising. In places like Florida, many of the invasive reptiles that have been released were once people’s pets, and these are often brightly colored, such as the panther chameleon (Furcifer pardalis) and Madagascar giant day gecko (Phelsuma grandis), said Madison Harman, a herpetologist with the Florida Invasion Ecology Lab at the University of Florida. “It’s something that I feel like a lot of hobbyists look for, so it was interesting that that didn’t show up [in the Australian reptile trade].”\n\nHarman speculates that this could be because bright colors sometimes come from captive breeding within the pet trade, not the native species themselves. Some species are bred to exhibit a range of colors and patterns, called “morphs.” Ball pythons (Python regius), for instance, have hundreds of morphs ranging from bright yellow to jaguar-like patterns. These colorful variants are highly sought after by hobbyist reptile keepers.\n\nThe researchers also found that endemic species — those that are only found in Australia — were at a disproportionately higher risk of being pulled from the wild for international trade. This wasn’t all that surprising, Lockwood said. For specialist reptile keepers, rare, location-specific animals are more attractive. “Australia has been separated for so long from a lot of the other large land masses, and in particular Southeast Asia, that they have their own set of lizards and snakes that you can’t find anywhere else,” Lockwood said.\n\nMonitor lizards (genus Varanus), for example, can grow up to 2 meters long (6.5 feet), imposing species that collectors prize as a status symbol. Meanwhile, a parent looking for a reptile pet for their child is likely to opt for something smaller, more docile and easier to keep in captivity, like a bearded dragon (genus Pogona) — a common pet species. “What my kids might want to buy is very different from what a 20-year-old would want to buy who’s trying to impress their friends,” Lockwood said.\n\nThe Wildlife Crime Research Hub could consider including temperament and intelligence as variables in future studies, Harman said, because specialist reptile-keepers often prize species that are smart and more challenging to care for.\n\nPredicting the future for Australia’s scaly squamates\n\n“The thing about the pet trade is [that] beauty is in the eye of the beholder,” said Lee Fitzgerald, a herpetologist and conservation biologist at Texas A&M University in the U.S. who was not involved in the study. “[This research] does what good science should do: It raises a lot of questions.”\n\nTo predict conservation impacts, he said, it would be valuable to examine life history traits — things like lifespan, reproductive rates, how many offspring are produced, geographic range and ecological niche. “Those factors go a long way towards telling if a species can withstand extraction in the wild,” Fitzgerald said.\n\nSome species and reptile families are more vulnerable to extraction pressure than others, he added. Turtles, for example, can’t withstand poaching pressure because of their short lives and long maturity process — and they produce relatively few eggs. That’s in stark contrast to skinks, which reproduce quicker. It’s not “just one-size-fits-all,” he said.\n\nThe research team didn’t have enough data to consider these variables, Chekunov said, noting that they have been conducting fieldwork to assess the vulnerability of Australian reptiles. Data analysis is ongoing, so their findings are not yet published.\n\nIn November 2026, another study published in Conservation Biology purported that most of the Australian species in the pet trade are categorized as “least concern” by the IUCN, making the case that the pet trade is not endangering most of these species.\n\nThey highlighted tegus, as an example. These Latin American lizards are some of the most exploited species in the trade, but their take from the wild is generally sustainable, Fitzgerald said. However, critics say the study lacks rigor, and population estimates are often infrequent, so declines may be occurring unnoticed.\n\nThere are additional threats posed by growing international commerce in exotic pets. “The pet trade is risky for conservation because these species can become invasive, and they also carry parasites and diseases that become invasive,” Fitzgerald said.\n\nThe invasion risk is difficult to predict from Chekunov’s study, Lockwood said. But it’s true that invasive species often enter a country via the pet trade, especially larger species that can become difficult to care for, such as pythons, tegus and monitor lizards. “All it takes is just a small fraction of households to either on accident or on purpose release those individuals, and then you have the potential for a nonnative, invasive population,” she said.\n\nInternational laws that prohibit the trade of plants and animals, such as Australia’s ban on commercial wildlife exports, can counterintuitively make those species more desirable, Chekunov said. But without such laws, “you can take something from the wild and just claim that it was captive-bred,” he added. As written, the law prohibits export even if someone has paperwork proving that an animal came from a breeding facility.\n\nCritics note that legal or illegal, the pet trade puts more pressure on wildlife already under threat from shrinking and fragmented habitat, climate change and other factors.\n\nThe team’s results have held up so far. “Less than a year after the study was finished, we did get some new seizure data from the Australian government, and a couple of those predicted species were found being smuggled out of the country,” Chekunov said. Australian reptiles are mainly traded to North America and Europe, according to the research.\n\nHe hopes this and other future research will inform the public about the vast number of species that are illegally traded. “Most people involved in the trade probably wouldn’t be aware that the animals might have illegal origins if they’re Australian species. Even if those specific individuals weren’t smuggled out of the country, they’re probably from a lineage that was.”\n\nBanner image: Sand goannas, like this photographed in Australia’s Northern Territory, aren’t great pets: They grow large, move fast, dig constantly, require serious space, and can live 20 years. Image by Sebastian Chekunov.\n\nReptiles, gold and money: How Australia is cracking down on wildlife trafficking\n\nCitations:\n\nChekunov, S., Stringham, O., Toomes, A., Prowse, T., & Cassey, P. (2024). Scale of unregulated international trade in Australian reptiles and amphibians. Conservation Biology, 38(5), e14355. doi:10.1111/cobi.14355\n\nChekunov, S., Anderson, R. O., Prowse, T. A., Measey, J., Toomes, A., & Cassey, P. (2026). Cold‐blooded commerce: Characterizing and predicting trade in Australian squamates. Conservation Science and Practice, 8(4), e70233. doi:10.1111/csp2.70233\n\nShine, R., Elphick, M. J., O’Shea, M., & Vine, N. P. (2026). The commercial trade in exotic pets has had little impact on wild populations of reptiles and amphibians. Conservation Biology, e70390. doi:10.1111/cobi.70390\n\nDaniel, W. M., Sofaer, H. R., Jarnevich, C. S., Erickson, R. A., DeGregorio, B. A., Engelstad, P. S., … & Lieurance, D. (2025). Vertebrates in trade that pose high invasion risk to the United States. Biological Conservation, 302, 110887. doi:10.1016/j.biocon.2024.110887\n\nFEEDBACK: Use this form to send a message to the author or editor of this post. If you’d like to post a public comment, you can do so at the bottom of the page.",
-     "links": [
-      [
-       0,
-       47,
-       "https://news.mongabay.com/2026/12/these-two-traits-spark-demand-for-australian-reptiles-in-global-pet-trade-researchers-find/"
-      ],
-      [
-       1,
-       68,
-       "https://theconversation.com/global-wildlife-trade-is-an-enormous-market-the-us-imports-billions-of-animals-from-nearly-30-000-species-247197"
-      ],
-      [
-       1,
-       204,
-       "https://cites.org/eng"
-      ],
-      [
-       2,
-       192,
-       "https://conbio.onlinelibrary.wiley.com/doi/10.1111/cobi.14355"
-      ],
-      [
-       3,
-       434,
-       "https://conbio.onlinelibrary.wiley.com/doi/10.1111/csp2.70233"
-      ],
-      [
-       4,
-       36,
-       "https://researchers.adelaide.edu.au/profile/sebastian.chekunov"
-      ],
-      [
-       4,
-       115,
-       "https://www.wildlifecrimeresearchhub.org/"
-      ],
-      [
-       6,
-       175,
-       "https://www.nature.org/en-us/about-us/where-we-work/united-states/florida/stories-in-florida/combating-invasive-species-in-florida/"
-      ],
-      [
-       6,
-       327,
-       "https://flpythoninvasion.org/python-problem/python-information/"
-      ],
-      [
-       6,
-       534,
-       "https://www.bbc.com/future/article/20240318-florida-pays-people-to-hunt-invasive-burmese-pythons"
-      ],
-      [
-       8,
-       171,
-       "https://www.lockwoodlab.com/"
-      ],
-      [
-       10,
-       129,
-       "https://www.australiansocietyofherpetologists.org/official-list-of-australian-species"
-      ],
-      [
-       11,
-       123,
-       "https://www.gardinitiative.org/"
-      ],
-      [
-       15,
-       282,
-       "https://sites.google.com/site/christinamromagosa/people/graduate-students/madison-harman"
-      ],
-      [
-       16,
-       302,
-       "https://www.morphmarket.com/morphpedia/ball-pythons/"
-      ],
-      [
-       21,
-       99,
-       "https://herpetology.tamu.edu/"
-      ],
-      [
-       25,
-       65,
-       "https://conbio.onlinelibrary.wiley.com/doi/10.1111/cobi.70390"
-      ],
-      [
-       28,
-       155,
-       "https://www.sciencedirect.com/science/article/pii/S000632072400449X#bbb0240"
-      ],
-      [
-       36,
-       213,
-       "http://doi.org/10.1111/cobi.14355"
-      ],
-      [
-       37,
-       246,
-       "https://doi.org/10.1111\\csp2.70233"
-      ],
-      [
-       38,
-       219,
-       "http://doi.org/10.1111/cobi.70390"
-      ],
-      [
-       39,
-       270,
-       "https://doi.org/10.1016/j.biocon.2024.110887"
-      ],
-      [
-       40,
-       23,
-       "https://form.jotform.com/251316305104341"
-      ]
-     ]
-    },
-    {
-     "title": "Getting up close and personal with Tasmania’s tallest trees",
-     "url": "https://news.mongabay.com/2026/12/getting-up-close-and-personal-with-tasmanias-tallest-trees/",
-     "date": "2026-12-24T01:10:14Z",
-     "author": "Nick Rodway",
-     "words": 1542,
-     "text": "This story was originally published by Mongabay.\n\nHOBART, Australia — Tasmania, an island roughly the size of Sri Lanka and Australia’s southernmost state, is home to a diverse range of forest systems.\n\nIn the northwest is the Tarkine, the largest tract of temperate rainforest in Australia. In the east, the eucalypt-dominated forests of the Eastern Tiers are essential habitat for many iconic species, including the Tasmanian devil (Sarcophilus harrisii).\n\nNone are more imposing, however, than those found in the valleys south of the state capital, Hobart, which house some of the tallest trees on Earth.\n\nIn October, Mongabay travelled to this region and met with Steve Pearce and Jen Sanger, the co-founders of nonprofit The Tree Projects (TTP). For the last decade, TTP has worked to photograph and document many of the world’s largest trees. In doing so, it has drawn attention to and helped conserve the forest systems in which these trees grow, including a patch of forest called the Grove of Giants, home to more than 150 blue gums (Eucalyptus globulus), each with a diameter of more than 4 meters (13 feet), and standing more than 80 m (262 ft) tall.\n\nFor Pearce, the need to promote the values of the forest was evident as soon as he saw it.\n\n“I bring North Americans, here, even those who have spent time among coast redwoods or the giant sequoias, and they cannot believe their eyes,” he said. “The ferns, the undergrowth, the trees are unique. I’ve been to most of the world’s greatest forests, and Tasmania’s are among the very best.”\n\nThe big tree state\n\nCombining their interests in photography and environmental sciences, Pearce and Sanger began to travel to old-growth forests in 2013 with the hope of documenting them.\n\nWhat they quickly found was that the scale of some of the taller trees in these forests was difficult to convey with a standard photograph. To tackle this problem, Pearce adapted a method where he would take multiple shots at different heights of the tree and then combine them in post-production.\n\n“Most regular photos don’t reflect just how enormous these trees can be,” he said. “We travel out to forests and spend days climbing and documenting them. Then we stitch together shots which reflect how they really are within the environment.”\n\nThis process involves spending considerable periods of time in the canopy, with Sanger and Pearce climbing the trees in order to set up cameras and other equipment. Sanger, who has a doctorate in forest ecology, said these opportunities are also ideal for documenting scientific phenomena.\n\n“A lot of the science of these tree canopies hasn’t been recorded, because the places we go are largely inaccessible,” she said.\n\nAfter TTP had successfully mapped several trees in Tasmania, its focus pivoted to trees abroad. This took it from California and Oregon to New Zealand and Taiwan.\n\nThen, as the COVID-19 pandemic broke out in 2020, Pearce and Sanger found themselves locked down in Tasmania. Exploring closer to home, they were introduced to the Grove of Giants.\n\nOn their first visit, Sanger and Pearce realized that this tract of forest was exceptional: it was full of trees taller than 70 m (230 ft), and was largely intact. The concentration of tall trees in the grove was particularly significant; a paper published in the Australian Journal of Botany last year reported that wildfires have burnt and killed 60% of Tasmania’s largest eucalypts since 2004.\n\nThe threat of logging\n\nSanger and Pearce said it became quickly apparent to them that the ecological value of the Grove of Giants had not been scientifically established. Moreover, the forest was located in an area earmarked for logging by the native forestry industry.\n\nLogging is a heritage industry in Australia, having operated since the arrival of Europeans in the 18th century. While there do still exist some significant patches of forest left on the mainland, much has been harvested. Tasmania, by contrast, due to its isolation, limited population, and difficult, mountainous terrain, has considerable patches of old-growth forest still standing across the island.\n\nThese forests gave rise to the world’s first Greens movement, which was established in the 1970s in part to conserve old-growth forests. Since then, forestry and conservation have clashed repeatedly, with the conflict even being dubbed the “Forest Wars” by the Australian media.\n\nDespite its proximity to Hobart, the Grove of Giants had remained largely hidden from public view, according to Sanger.\n\n“It’s pretty unbelievable, but this forest hadn’t been mapped ecologically until this decade,” Sanger said. “We’re only an hour or so out of the city. These trees weren’t even on the radar.”\n\nOne of the trees was a particularly enormous blue gum that was formally identified in 2021 as the largest in the forest at 80 m tall and 325 cubic meters (11,477 cubic feet) in volume. Pearce and Sanger named it Lathamus Keep, after the scientific name of the critically endangered swift parrot (Lathamus discolor) that only nests in Tasmania and that had been observed feeding in the canopy. (Mongabay recently reported on swift parrots here.)\n\nRaising the profile of Lathamus Keep\n\nConcerned about the possibility of the forest being logged, Pearce and Sanger embarked on a series of initiatives to promote awareness of its importance. They began by documenting the ecological value of Lathamus Keep, climbing to the very top of the canopy to confirm its girth and size.\n\nThen, in mid-2022, they photographed the tree. This photograph, which took months to plan and shoot, quickly became a symbol of the Grove of the Giants: it was broadcast across Australia and became a talking point in the Tasmanian state parliament.\n\n“We decided to try different methods to approaching the government directly,” Sanger said. “Along with the photo, we thought we would raise the profile of this place so that everyone could see its magic.”\n\nTTP marked out a walking trail through the Grove of Giants so anyone interested would be able to visit. They also began holding open days at the grove, which involved rigging up tree-climbing equipment to take visitors into the canopy.\n\nPearce said this effort resulted in more than 500 people visiting the trees, including the U.S. ambassador to Australia.\n\n“We had people from all walks of life come and experience the grove,” he said. “People from the First Nations community, people who had moved here from overseas, people with disabilities. Some loggers even came one day and were blown away. We had people in tears after they had gone up into the canopy.”\n\nIn addition to the publicity campaign, Sanger contributed to several scientific reports that highlighted the grove’s ecological values.\n\nOne research paper, published in Austral Ecology, mapped the carbon content of the forest and found that the Grove of Giants was the most carbon-dense forest in Tasmania.\n\nDavid Lindenmayer, distinguished professor at Australian National University’s Fenner School of Environment and Society, told Mongabay that he was part of the review team for Sanger’s paper but not otherwise involved in its production.\n\n“The findings in that paper are true,” he said in an email. “Only the tall, wet forests [of the Australian state] of Victoria are more carbon dense. [The forests of the Grove of Giants] are highly significant and extensive areas of forest types that occur nowhere else in the world.”\n\nSustainable Timber Tasmania (STT), the state-owned logging agency, defines giant trees as those taller than 85 m (279 ft) in height, wider than 4 m in diameter, or greater than 280 m3 (about 9,900 ft3) in volume, and says it maintains a policy of protecting these trees. In 2023, following the publicity generated around the Grove of Giants, STT reportedly removed the forest from its logging plans.\n\nSTT and Guy Barnett, the Tasmanian environment minister, did not respond to questions on whether the Grove of Giants will be included in logging plans in the future or whether the area will be formally conserved.\n\nAfter mapping the Grove of Giants, Pearce expanded operations to both Ghana and Rwanda to support local ecologists in their own tree-climbing research. Following one such training workshop in Ghana in 2024, TTP staff and representatives of several Ghanian institutions conducted a conservation expedition to Ghana’s Atewa Forest Reserve, where they identified and measured a 59.6-m (195.7-ft) kapok (Ceiba pentandra) — the tallest known tree in Atewa.\n\nAlthough Sanger left TTP this year, she still lives in Tasmania and works on other ecological initiatives, including with another Tasmanian-based nonprofit in land restoration. She said she plans to return to forest campaigning in 2027.\n\n“As our world heats, we need to move to conserve these forests more than ever,” Sanger said. “These places are truly unique.”\n\nCitations: Mifsud, B., Prior, L. D., Williamson, G. J., Corigliano, J., Hansen, C., Van Pelt, R., … Bowman, D. M. (2025). Tasmania’s giant eucalypts: Discovery, documentation, macroecology and conservation status of the world’s largest angiosperms. Australian Journal of Botany, 73(1). doi:10.1071/bt23088\n\nSanger, J. C., & Ferrari, A. (2023). The grove of giants: Tasmania’s most carbon‐dense forest. Austral Ecology, 48(7), 1245-1251. doi:10.1111/aec.13407\n\nOfosu-Bamfo, B., Pearce, S., Tough, V., Hardingham, S., Aboah, A., Agyemang, K., … Yawson, D. (2025). Tree climbing for research and conservation: A report on the 2nd tree climbing workshop held at the University of Energy and Natural Resources, Sunyani, Ghana. EcoEvoRxiv. doi:10.32942/X2635D",
-     "links": [
-      [
-       0,
-       47,
-       "https://news.mongabay.com/2026/12/getting-up-close-and-personal-with-tasmanias-tallest-trees/"
-      ],
-      [
-       2,
-       31,
-       "https://mail.google.com/mail/u/1/#inbox/QgrcJHsHmZfWTDTZzjXKFwQtsNhpMlLJcNV"
-      ],
-      [
-       4,
-       498,
-       "https://www.thetreeprojects.com/groveofgiants"
-      ],
-      [
-       15,
-       246,
-       "https://www.utas.edu.au/about/news-and-stories/articles/2025/tasmanias-towering-eucalypts-face-extinction-threat-from-fires-and-climate-change?__cf_chl_tk=CjKxDMiviSzs_eZtwWdUf6s0auesQHdGKEhHKpedI__M9zxnwjbPrODXTvm5r-mI216V2JgcnsWp6pPRVYRAGLS3HrvJPe1LieTPRFHul1XVQBbp9lg2c7fT-Id6Bs7p1tp6GOcMCMrRZTis3ebFr3DGjdBAgDzhinHV"
-      ],
-      [
-       19,
-       252,
-       "https://press-files.anu.edu.au/downloads/press/n4203/pdf/article03.pdf"
-      ],
-      [
-       25,
-       248,
-       "https://tasgreensmps.org/parliament/sustainable-timber-tasmania-giant-trees/"
-      ],
-      [
-       31,
-       18,
-       "https://onlinelibrary.wiley.com/doi/abs/10.1111/aec.13407"
-      ],
-      [
-       34,
-       74,
-       "https://assets.sttas.com.au/uploads/2025/07/Giant_Tree_Policy_updated_e85ec4d2d1.pdf"
-      ],
-      [
-       34,
-       356,
-       "https://tasgreensmps.org/parliament/sustainable-timber-tasmania-giant-trees/"
-      ],
-      [
-       36,
-       359,
-       "https://ecoevorxiv.org/repository/view/9539/"
-      ],
-      [
-       39,
-       305,
-       "https://doi.org/10.1071/BT23088"
-      ],
-      [
-       40,
-       151,
-       "https://doi.org/10.1111/aec.13407"
-      ],
-      [
-       41,
-       293,
-       "https://doi.org/10.32942/X2635D"
-      ]
-     ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "KFF Health News": {
@@ -4673,7 +4643,7 @@
      ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "The Hechinger Report": {
@@ -5317,7 +5287,7 @@
      ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "Eurasianet": {
@@ -5946,7 +5916,7 @@
      ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "African Arguments": {
@@ -6465,7 +6435,7 @@
      ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "The Public Domain Review": {
@@ -6473,6 +6443,31 @@
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
    "items": [
+    {
+     "title": "The Blinkered Flâneur: Walking with Franz Hessel in 1920s Berlin",
+     "url": "https://publicdomainreview.org/essay/the-blinkered-flaneur",
+     "date": "Wed, 25 Feb 2026 14:05:00 GMT",
+     "author": "Paul Sullivan",
+     "words": 2884,
+     "text": "The Blinkered Flâneur: Walking with Franz Hessel in 1920s Berlin was originally published on The Public Domain Review under a Creative Commons Attribution-ShareAlike 4.0. If you wish to reuse it please see: https://publicdomainreview.org/reusing-material/\n\n1929 was a consequential year for Germany. For one, it was the year of the Wall Street Crash; as the US recalled its loans, Germany became one of the worst-hit victims, plunging head-first into the Great Depression. Thousands of businesses declared bankruptcy and millions found themselves joining the unemployment lines.\n\nPolitical trouble had also been brewing in the capital for much of that year. In May, illegal demonstrations held by the German Communist Party resulted in what became known as Blutmai (Bloody May) with over thirty civilians killed following a police crackdown, and more than two hundred injured. A few weeks later, the Young Plan for settling Germany’s World War I reparations was agreed; this became yet another source of public resentment against the wavering Weimar Republic, playing — like much of the era’s political turbulence — into the hands of the National Socialists.\n\nBarely a trace of these events are to be found in Franz Hessel’s cult book Spazieren in Berlin (Walking in Berlin), which was also released in 1929 — a great year for German publishing, incidentally, what with Döblin’s Berlin Alexanderplatz, Remarque’s All Quiet On the Western Front, Tucholsky’s Deutschland, Deutschland über alles and Piscator’s Das politische Theater joining the usual (for the time) stream of articles, feuilletons, and reviews emerging from Berlin by critics and intellectuals such as Joseph Roth, Siegfried Kracauer, and Walter Benjamin.\n\nIndeed, Hessel’s book was preceded by a glowing review from Benjamin entitled “The Return of the Flâneur”. Benjamin was by then already good friends with Hessel, who at that point was working as an editor at Rowohlt Verlag, publisher of Benjamin’s One-Way Street and Origin of the German Trauerspiel (both 1928). It was Hessel who introduced Benjamin to Paris and the pair worked together on a translation of some of Proust’s À la recherche du temps perdu. Benjamin, in turn, connected Hessel with the likes of Ernst Bloch, Ernst Schoen, and Kracauer. In his review, Benjamin claimed Hessel’s book had done more than any other to re-introduce Baudelaire’s concept of the flâneur into Weimar society; he would later draw on Hessel’s approach for his own (posthumously published) works, Berlin Childhood around 1900 and The Arcades Project.\n\nHessel was born, like Benjamin, into a wealthy Jewish family, in Stettin (now Polish Szczecin). The Hessel family were well-assimilated — young Franz was baptised a Protestant — and they moved to Berlin in 1888 when Hessel was still a young child. He graduated from high school in 1899 and wound up studying law and then Oriental Studies in Munich, finishing neither. When his father died in 1900, he inherited a considerable amount of money, which afforded him the financial freedom to write poetry, novellas, and novels; his Der Kramladen des Glücks (The Junk Shop of Happiness, 1913) fictionalised the bohemian lifestyle he had established (and partly paid for) with friends such as Karl Wolfskehl and Stefan George (both poets) and cultural powerhouse Franziska zu Reventlow. A photo from around 1910 shows Hessel looking very much the bourgeois bohème: well-dressed and handsome, a cigarette dangling with Camus-esque casualness from sensuous lips.\n\nIn 1906, he embarked on a debut trip to Paris where he hung out at the Café du Dôme and met artistic celebrities such as Gertrude Stein and Pablo Picasso as well as the art dealer Henri-Pierre Roché. It was with Roché that he would later enter into a ménage a trois with a young painter named Helen Grund — a love triangle that formed the basis of Roché’s novel Jules et Jim (1953) and was later turned into an eponymous film by François Truffaut in which Jules, based on Hessel, was played by Oskar Werner. When Hessel met Grund, a Berliner who had studied under Käthe Kollwitz, he allegedly told her: “You have eyes like middle-aged Goethe.” They married in 1913.\n\nTheir first son, Ulrich, was born in 1914; their second, Stéphane, three years later. By this time, they had moved back to Berlin but were also spending time in Switzerland and eventually moved to Munich. In the early 1920s, the relationship was breaking down and the hyperinflation at the start of that decade meant that Hessel’s funds were quickly becoming worthless. Hessel returned to Berlin in 1927 and took on work with Rowohlt as a reader, editor, and translator.\n\nAlongside overseeing the publication (and part of the translation) of Balzac’s La Comédie humaine, Hessel translated the Memoirs of Casanova as well as works by Stendhal, Baudelaire, Julien Green, and others. He found time to edit a literary journal (Vers und Prosa), write reviews of books by Antoine de Saint-Exupéry, André Gide, and John Dos Passos, and churn out portraits of celebrities such as Marlene Dietrich and Elisabeth Bergner.\n\nBut the two works he is known for now, at least in Germany, are a short novel titled Heimliches Berlin (Secret Berlin), which was published in 1927 and remains untranslated in English; and the more well-known, yet still fairly niche, Spazieren in Berlin. The latter’s popularity is thanks, in part, to Benjamin’s review, which frothed: “A thoroughly epic book . . . a memorization while strolling, a book for which memory was not the source but the muse. . . . His steps create an astonishing resonance in the asphalt he walks over. . . . The city as a mnemonic device for the lonely walker, it evokes more than his childhood and youth, more than his own history.”\n\nIt’s difficult to argue with the thrust of this analysis: Spazieren in Berlin is not merely an enjoyable and erudite romp through the capital but an astute and ambitious journey through layers of personal and local history. Glancing over the chapter headings — “The North”, “The Southwest”, “Kreuzberg”, “Friedrichstadt”, “Hasenheide” — you’d be forgiven for thinking you’re about to read a conventional guidebook. But other sections offer intriguing titles such as “I Learn a Thing or Two”, “Lust For Life”, “A Bit of Work”, and “The Animal Palaces”, while the opening chapter (“The Suspect”) sets a decidedly unusual tone. The author declares his love of strolling and then complains about the suspicious nature of the locals as he walks around gazing at “firm, big-city girls”, staring intently into the windows of general stores, and loitering in tenement courtyards.\n\nAnd then we’re away, hanging onto Herr Hessel’s coat-tails as he rushes breathlessly around, visiting factories, offices, and theatres, ducking into restaurants and bookshops, and detouring into markets and fashion boutiques all over the city. We get sketches of locals from time to time — “the hunched gent there at the circular saw, who grimaces imperiously each time the blade tears into the wood under his hand”; a woman “with an enormous hairstyle from the previous century”; a man on the street hawking photos of nude women. We also get oodles of fascinating detail, often lyrically composed, that would never make it into a conventional guidebook: construction sites where “cement sacks shimmer springtime green on the autumn street”, lingering depictions of mannequins in shop windows, an esoteric exhibition about whales located inside a barge on the Spree.\n\nPart of the thrill for contemporary readers is recognising places that still exist today. These include the Landwehr Canal, Tempelhof airport, Viktoriapark, the Invalidenstrasse war cemetery, Ullstein House. . . But we also experience that peculiar sense of nostalgia known as anemoia for all the long-gone places that we have never known: the beer and coffee gardens in Hasenheide, Cafe Vaterland, Tiergarten’s Siegesallee, Monbijou Palace, Luna Park, The Scala and The Eldorado, Schinkel’s Bauakademie, the Hallesches Tor gasworks, the Bolle dairy, Kreuzberg’s Tivoli. . . For Hessel, Berlin serves as a juicy Proustian madeleine and allows him to excavate his own childhood as he leads us through the city, remembering “palatial staircases where one climbed steeply to a mezzanine level with imitation marble and ostentatious stained glass” as well as “sweet dawns and dusks over the [Landwehr] canal’s spring and autumn foliage.”\n\nNot content using Berlin as a personal aide-mémoire, Hessel dives in deeper still. In “I Learn a Thing or Two”, after being driven around by a local architect to explore future building plans for Potsdamer Platz, Alexanderplatz, and parts of West Berlin, we are suddenly — with no explanation or notice — inside the home of a well-heeled elderly lady, examining and admiring her keepsakes and curiosities (dolls, plates, agate tobacco tins, grand pianos, candlesticks) that transport us to a time beyond Hessel’s existence. He then browses one of his host’s books, Felix Eberty’s Jugenderinnerungen Eines Alten Berliners (Childhood Memories of an Old Berliner, 1878), creating yet another time portal within the past-within-a-past that we’re already in.\n\nHe also draws on folktales and historical anecdotes to carry us back farther than his memory can take him — back to the city’s fourteenth-century public baths, for example, to the white and black monks, and to stories like one featuring a man who nailed a winning lottery ticket to his front door and was then forced to carry the entire door through the city to claim his prize. He recounts how King Friedrich Wilhelm I, while showing off his new execution gallows to a visiting Peter the Great, indignantly refused the latter’s excitable suggestion to try them out on a random Prussian soldier — or on one of his own men.\n\nIt’s curious, for a book purportedly about walking, how much Hessel enjoys whizzing around the city in fast cars and on public transport. During the book’s centrepiece, a longer section called “The Tour”, he hops on a tourist bus to take in some main sights (Potsdamer Platz, Gendarmenmarkt, Schlossplatz, Museum Island), supplementing the journey with his own insider insights. His apparently limitless enthusiasm for bridges, sculptures, and architectural ornamentation — arabesques, catyrids, cherubs, and atlantids — can become cloying, but his disdain for stuffy Wilhelminian-era buildings offers some amusing moments: after huffily refusing to enter the Berliner Dom on the basis that it “offends every religious and humanistic sentiment with its sheer quantity, materiality and poorly applied erudition”, he expresses distracted, child-like delight at the appearance of an ice cream vendor.\n\nHessel’s love of all things Parisian and glamorous — he enjoyed fast cars and lobster lunches, which could also be found in Berlin — becomes quickly obvious in the book, though he does exhibit a wide-eyed curiosity for the city’s edgier side too. Hessel takes us briefly inside The Eldorado, famed for its risqué cabaret, ballrooms with table telephones set-up for flirting, and 24-hour restaurants where the drinking can continue through the night; he also doesn’t shy away from describing outdoor sex workers purchasing linen undergarments to keep warm. In one disturbing scene, a woman is punched to the ground by a man in public and nobody (including the author) dares or bothers to intervene. And in another, an unemployed youth leads Hessel to an underground dancing area beneath Alexanderplatz and we get a sense of the murky Berlin underworld so brilliantly depicted by Döblin and Ernst Hafner.\n\nBut there are some curious omissions. For someone supposedly in thrall to modernity, it’s striking how Hessel gives repeated space to painters like Adolph von Menzel, Max Liebermann, and Lesser Ury, but, despite mentioning artist hangout Cafe Josty, ignores the subversive artistic revolutions that turned the city’s cultural life upside down throughout the early twentieth century: readers will search in vain for Grosz, Dix, Brecht, Höch, Lang, Berber, and Boldt, or mentions of Dada, New Objectivity, Epic Theatre, or even Expressionism.\n\nHessel’s distaste for real poverty is also keenly evident. For all his attempts to be open-minded and visually “democratic”, he cannot help but bring some of his aristocratic baggage along with him. While he praises Neukölln’s new “horseshoe estate” — part of the social housing movement led by urban planning chief Martin Wagner — as “the most important thing happening to Berlin now”, he shows snobby disdain for the shadowy tenements and crowded courtyards in the same district, as well as other working-class areas such as Wedding and Tegel. “There’s really no reason to visit Neukölln for its own sake”, he sniffs. “I’ve always just ridden the tram through [it] to get elsewhere”. In Köpenick, he complains about how “you have to walk through the typical tedium of dismal housing blocks”. Schöneberg makes him “extraordinarily sad”.\n\nThe political issues permeating, if not dominating, the city are barely present, though there are some light traces. National Socialists make a brief appearance during a visit to Schöneberg’s Sportpalast before being shrugged off. The brutal murder of Rosa Luxemburg is treated sympathetically — “They threw the dying body of a noble fighter into the water a few paces from here, a woman who had to atone for her goodness and bravery with her life” — and he recalls a Communist march where “grenades were flying through the air” during the Spartacus uprising. Hessel also notes how Mitte’s Jewish Quarter (the Scheunenviertel) is “about to be wiped from the face of the earth” — by Weimar urban planners rather than Nazis at that point, but he was doubtless aware that the latter were not far behind.\n\nLess forgivable is how Hessel describes, but fails to comment on, the blatantly racist phenomenon of “wild peoples” (Somalis and Tripolitanians) living among the animals at Berlin Zoo as tourist attractions — an oversight that translator Amanda DeMarco is compelled to address in a footnote, later explaining in an interview how the author “just doesn’t draw certain political or social conclusions.” This raises an obvious question about whether the figure of the flâneur could or should be political. Baudelaire, who coined the term in his long poem Les Fleurs du Mal, was a peripatetic dandy who blew hot and cold politically but was writing during a relatively sedate time (Second Empire Paris). Benjamin’s version mixes in the Marxist concept of alienation but also remains passive — his disinterested browser is attracted to the strange and unknown but informed more by the cultural than the moral.\n\nSome have argued that the concept of the flâneur actually predates Baudelaire, appearing in the works of Honoré de Balzac, Edgar Allan Poe, and Anäis Bazin, and perhaps even harks back to the heady political milieu of the French Revolution. Subsequent activists such as Guy Debord in 1960s Paris certainly demonstrated how the idea can be utilised to create political engagement. By all accounts, Hessel was generally oblivious to politics. In his own words: “To correctly play the flâneur, you can’t have anything too particular in mind”, which certainly suggests a deliberate attempt to remove politics from his worldview, or at least minimise them in an attempt at neutrality.\n\nThere’s clearly something paradoxical about an author writing a book about seeing the city yet failing to report on what was happening right under his nose, but Hessel wasn’t alone. Despite many of the era’s finest walker-writers — those already mentioned, as well as Christopher Isherwood, who moved to “sad” Schöneberg in 1929 — expressing their (usually left-leaning) political views as they tried to capture the fast-changing climate, others stayed silently disappointed with the failed promises of socialism and the Weimar Republic, even if they detested the racist bombast of the Nazis. Döblin was one such — his Biberkopf was a “man between classes”, and even briefly wore a Swastika on his arm — while Billy Wilder’s Menschen Am Sonntag (People On Sunday) follows a group of youth through the summer of 1929 as they flirt, swim, and enjoy their young lives in the sunshine with nary a care for what’s happening around them. Not for them the Luxemburg mantra that “the most revolutionary thing one can do is always to proclaim loudly what is happening”.\n\nWhen the Nazis did come to power in 1933, Hessel was banned from working as an author due to his Jewish background. He continued to work as a translator for Rowohlt, however, right up until 1938, refusing to leave despite exhortations from his friends and family that he was in danger. He finally left for France in 1940, moving with his family to the Côte d’Azur. Shortly afterward, he was arrested and placed in Les Milles camp near Avignon with his son Ulrich. The pair were eventually released, perhaps because Franz was in ill health and fighting an infectious intestinal disease; he died shortly after from a stroke, on January 6, 1941 — just a few months after Benjamin committed suicide at the French-Spanish border.\n\nFranz’s older son, Stéphane, joined the French resistance shortly after his father died. He was captured by the Gestapo in 1944 and deported to various camps, including Buchenwald and Mittelbau-Dora, where he was tortured by waterboarding and worked as a forced labourer. Having managed to evade execution by swapping identities with a dying prisoner, he then escaped from a rail transport en route to the Bergen-Belsen concentration camp.\n\nFollowing the escape, Hessel was found by United States Army troops and returned to France. He went on to have a distinguished career, helping draft the Universal Declaration of Human Rights in 1948 and becoming an influential voice for social justice and human rights — most notably in his 2010 book Time for Outrage! (Indignez-vous!) in which he railed loudly against the dangers of indifference. He did not, as far as we know, describe himself as a flâneur.",
+     "links": [
+      [
+       0,
+       117,
+       "https://publicdomainreview.org/essay/the-blinkered-flaneur"
+      ],
+      [
+       0,
+       255,
+       "https://publicdomainreview.org/reusing-material/"
+      ],
+      [
+       20,
+       534,
+       "https://publicdomainreview.org/essay/charles-baudelaire-and-the-convalescent-flaneur/"
+      ]
+     ]
+    },
     {
      "title": "Fear and Fragility: The Glass Delusion and Its History",
      "url": "https://publicdomainreview.org/essay/fear-and-fragility-the-glass-delusion-and-its-history",
@@ -6787,34 +6782,9 @@
        "https://www.metmuseum.org/art/collection/search/336223"
       ]
      ]
-    },
-    {
-     "title": "Wonderful Weather: Floods and Foreboding in 17th-Century Britain",
-     "url": "https://publicdomainreview.org/essay/wonderful-weather",
-     "date": "Wed, 28 Oct 2026 15:47:00 GMT",
-     "author": "Erik Crnkovich",
-     "words": 1716,
-     "text": "Wonderful Weather: Floods and Foreboding in 17th-Century Britain was originally published on The Public Domain Review under a Creative Commons Attribution-ShareAlike 4.0. If you wish to reuse it please see: https://publicdomainreview.org/reusing-material/\n\nWhen the Bristol Channel flooded on January 30, 1607, pamphlets describing it as God’s warning to a wayward people likewise flooded out of London’s booming presses. Rare weather events of all sorts are ironically commonplace in seventeenth-century news — a century otherwise tempestuous in its frequent, often literal, chopping and changing in church and state. In fact, the two are reflections of each other. True, British weather was consistently inconsistent during the Little Ice Age, a period of prolonged cold and wet that would not end for another two centuries. But the headlines reporting “prodigious” thunderstorms, “miraculous” apparitions, and “terrible” earthquakes were often followed by interpretations of them as moral weathervanes — divine providence, a sign to repent and return to the proverbial straight and narrow.\n\nIt is perhaps little surprise, then, that the pamphleteer William Jones rushed to the presses when a storm surge inundated 518 square kilometres surrounding the Bristol Channel. Present scholarship counts 2,000 recorded deaths, making it one of Britain’s worst natural disasters and, according to Jones, a judgement from God.\n\nMany are the dumb warnings of Destruction, which the Almighty God hath lately scourged this our Kingdom with; And many more are the threatening Tokens, of his heavy wrath extended toward us: All which in bleeding hearts, may enforce us to put on the true garment of Repentance.\n\nLike many disaster narratives, Jones starts his account with the truism that the morning of the flood was just like any other: the skies were clear and sunny, ploughmen cut their furrows, shepherds led their flocks to pasture, farmers set about their morning rounds in the yards when, suddenly, “mighty Hills of water” appeared on the horizon, “tumbling one over another”. The waters swept away buildings and bridges, inundated granaries and warehouses, and flooded the streets of Bristol; across the countryside, the carcasses of wild animals, drowned cattle, sheep, chickens, and (oddly) ducks dotted the flood waters. Some people managed to flee, some drowned; others sought refuge in trees and church steeples where they endured hunger and cold for days before rescue.\n\nA Protestant, Jones lays some of the blame on the “late Papistical Conspiracy of Traitors”, but the sinfulness is generally all-encompassing. This is less than surprising. The weight of morality in England was more immediate after the Reformation: clerical and saintly intermediaries between Creator and creation had been removed, innate sinfulness emphasised, and God positioned as a strict schoolmaster meting out punishment and reward. While prodigious events were acknowledged as natural, therefore, they were still thought of as induced by human immorality. Pamphleteers routinely draw on cardinal transgressions, such as adultery and blasphemy, but also charge specific places with specific penchants (Cork, usury; Tiverton, miserliness; Banbury, breaking the Sabbath). This waywardness required God to intervene, to exercise “special” providence to steer humankind along the path of “general” providence, the predetermined course set in stone at creation. Natural phenomena were often interpreted as signs of divine intervention in seventeenth-century print, particularly when preternatural in effect and prodigious in scale.\n\nJones emphasises the flood’s apocalyptically topsy-turvy nature: the land is turned to water, the rich are made poor, the fertile is laden with salt, and scholars are left dumbfounded. Yet the “merciless” waters also provide a stage for miraculous, divine acts of mercy. In Monmouthshire, a milkmaid stranded on a high bank is eventually saved, “through God’s good help”, when some large troughs are lashed together and two muscly men punt to the rescue. Moreover, Jones asks us to “mark what befell, at this time, of the strangeness of other creatures”: because, as the tide rose around the bank, the milkmaid found her haven “also covered over, with wild beasts” — dogs, cats, foxes, and rodents — “that thither to seek for succour” and yet, predator and prey mingled, “in this danger of life, they not once offered to express their natural envy: But in a gentle sort, they freely enjoyed the liberty of life.”\n\nIn a different account of the flood, A True Report of Certain Wonderful Overflowings of Water (1607), an anonymous author illustrates the miraculous with “tragi-comical” stories that are more eyebrow-raising than hair-raising. The author reports, for instance, that a man planning to travel to a local town to “be merry” had his horse saddled and at the ready when “the wind came about, the point of his compass was changed, his voyage by land was to be made by water, or else not at all.” Instead of fleeing on horseback (as some do in Jones’ account), the man abandons his steed and retreats up his roof, sitting “astride” its ridge. The anonymous author then gleefully describes how the roof is lifted off the house by the flood and begins to float — so “Neptune” could see “how well he could ride” — eventually, lo and behold, taking him to “the very town, where in the morning he meant to take up his inn.”\n\nIt is difficult to know how much credence a contemporary reader placed in these reports. But that there was wariness of spurious news is evidenced, if anything, by the lengths to which their writers went to assert their credibility. Some are, granted, no more than lip service: the author of the “tragi-comical” accounts above simply says they include “none but those that are true”. While a third account of the Bristol flood, entitled Lamentable Newes Out of Monmouthshire (1607), makes a more concerted effort, the author saying they initially refused to write on the disaster because “of the usual unfaithfulness of men ordinarily in reporting of such accidents”. More strident authors list the names and addresses of eyewitnesses. To prove his account of a miraculous rain shower of wheat, the author William Averell lists, among others, a clothier “Master William Geffreyes dwelling in Ipswich” and “John Bull, servant to Justice Germaye”. A True Relation of the Wonderful Apparition of a Cross in the Moon name-drops none other than the Lord Chancellor of Ireland. Generally, the higher up the social ladder a witness was, the more credible they were thought to be.\n\nThe pamphlets were immensely popular, questions about their veracity notwithstanding. Overall, the sixteenth and seventeenth centuries witnessed an “early modern vogue for the preternatural”, to quote historian of science Lorraine Daston, a passion for anything whiffing of oddities, the occult, witchcraft, or exotic news from beyond the horizon. The skies above Britain were no different. This fascination was partly academic: unusual natural phenomena of all sorts stood out in the prevailing scientific paradigm of Francis Bacon as providing a better window into the natural world than simply observing its smooth, quotidian ticking over. But there was also a millenarian culture of moral crisis — tensions between Catholics and Protestants, Roundheads and Cavaliers, Puritans and everyone — that left the public searching for omens. The apogee of the pamphlet and broadside, “true” and “certain” reports of marvels, wonders, and prodigies of all sorts flooded the market, sold from shops around St Paul’s Cathedral, London, huckstered outside of theatres and alehouses, or carried by peddlers into the countryside.\n\nNot all prodigies, however, were immediately accepted as true signs from on high. Jones argues for the providential nature of the flood in Gods Warning by underscoring its preternatural quality — how animals that would usually fight like cats and dogs did not “express their natural envy”. But other pamphleteers employ historical analogy or theological argumentation to assert that the lightning, hail, or winds they report are more than just bad weather. The author of A True Report, for example, pairs his description with an account of a flood that happened in 1570, “that comparing the one with the other, God’s justice and mercy may both be seen”. A similar approach is taken by Averell in his report of the rain shower of wheat, prefacing a laundry list of sundry omens, ranging from “the noise and sound of trumpets from the skies” to “showers of blood.” In Lamentable Newes, readers eager to learn about the “great many” who were “utterly undone” advertised on the title page may have been disappointed to first wade through eleven pages of theological exegesis on God’s power, tracking from Adam and Eve through to Noah and the flood.\n\nSeparating the showers of wheat from the showers of chaff had real importance at a time when there was widespread acceptance of omens as a true sign of divine judgement. The church and state, as those primarily responsible for upholding a moral society, faced roundabout critique in claims that God was signalling displeasure. A typical response to poor weather, throughout the period, was to order penitent self-humiliation, prayer, and fasting in church and at home as a plea for divine mercy. But the politics of weather could be particularly pointed when they correlated with specific events, as when a violent thunderstorm shook London immediately after the coronation of Charles II. Breaking an extended period of consistently pleasant weather, the storm’s timing was striking enough for the diarist Samuel Pepys, otherwise a sceptic of omens, to admit that it was “strange”. In a case of seventeenth-century spin, Charles’ supporters tried to frame the storm as celebratory. Prodigious storms seem to have been more likely to confirm existing biases than lead to groundswells in public sentiment or piety.\n\nAs it stands, Jones’ account is comparatively light on theological argumentation or political point-scoring; his is an argument for moral reform that relies more on rhetoric, drama, and, unsurprisingly, fearmongering. In concluding his account, he turns to a description of the area around Barnstaple, Devon, and heightens the drama by bringing the reader into the present tense:\n\nThere is little now remaining there, to be seen, but huge Waters like to the main Ocean: The tops of Churches and Steeples like to the tops of Rocks in the Sea, Great Reeks of fodder for cattle, are floating like Ships upon the Waters, and dead Beasts swimming thereon.\n\nThis “merciless Water breaking into the bosom of the firm Land”, he continues, “hath proved a fearful punishment” to all creatures great and small. A punishment so great, Jones writes, that it could have easily been mistaken for end times had God not promised Noah to never destroy the Earth again with water, conveying this promise with the sign of the rainbow.",
-     "links": [
-      [
-       0,
-       117,
-       "https://publicdomainreview.org/essay/wonderful-weather"
-      ],
-      [
-       0,
-       255,
-       "https://publicdomainreview.org/reusing-material/"
-      ],
-      [
-       11,
-       818,
-       "https://publicdomainreview.org/tags/samuel-pepys/"
-      ]
-     ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "EFF": {
@@ -6822,6 +6792,186 @@
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
    "items": [
+    {
+     "title": "Meeting the Moment: A Global Fight for a Free Internet",
+     "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-global-fight-free-internet",
+     "date": "Fri, 25 Dec 2026 17:01:59 +0000",
+     "author": "Paige Collings",
+     "words": 1102,
+     "text": "The internet is global, and so is EFF’s work defending people’s rights in the digital age. Free speech and digital privacy aren’t regional perks. They are fundamental rights. Whether you’re a teenager in Sydney, a blogger in Riyadh, or a queer artist in Accra, whoever controls what you can say, see, and share shapes how freely you can live online.\n\nFew issues have dominated this year’s digital rights agenda quite like age verification. In Australia, we supported legal action challenging last year’s social media ban for users under 16. In the UK, we’ve continued to fight proposals seeking to regulate access to online services, from social media bans to digital ID requirements for access. In Brazil, we pushed the Data Protection Agency in charge of age assurance regulation to reject a blanket approach to age-gating obligations and to establish strong privacy protections to mitigate harms. And in the EU, we’re fighting the recently announced Kids Act alongside partners like European Digital Rights (EDRi). Everywhere these laws pass, the result is the same: young people cut off from their communities and information they rely on, and everyone forced to hand over sensitive data just to get online. The same proposals are spreading across the U.S., too.\n\nWe also hosted a global virtual meeting to learn more about pending legislation in the Middle East, Latin America and beyond, and recently spoke to a coalition in Bosnia and Herzegovina about age verification methods and legislation. The scramble to find an effective age verification method shows us that there isn't one, and we’ll continue to urge policymakers to tackle the issues of online safety with holistic and targeted measures rather than the harmful catch-all approach they seem committed to be implementing.\n\nFree speech and digital privacy aren’t regional perks.\n\nAge verification grabbed the headlines, but it wasn’t the only way platforms gatekept what people could say. When platforms remove posts about LGBTQ+ lives or abortion care, people lose access to information they need and communities they depend on. We convened advocates and academics every month to document that censorship, we pressed platforms’ content moderation teams directly, and we weighed in once again on the use of automation and AI in content moderation.\n\nTo make sure the people most affected aren’t an afterthought, we brought a rights-first, evidence-based perspective into the rooms where global standards for online safety, speech, and surveillance are set. That included responses to the UN Special Rapporteur’s call for submissions on media censorship in Palestine, the European Commission consultation on the DSA Trusted Flagger Guidelines, and the OHCHR consultation on the protection of human rights defenders in the digital age.\n\nCentering—and standing in solidarity with—individuals whose voices are impacted by censorship is a core component of our international work. After beginning the year celebrating the long-awaited release of Alaa Abd El Fattah, we turned our focus to Osama Khalid, a Saudi doctor, Arabic Wikipedia administrator, and blogger who contributed to EFF’s HTTPS Everywhere. If you used HTTPS Everywhere to protect your browsing, you benefited from Osama’s work. Detained in July 2020, Osama has seen his sentence shift from five years to 32, then 25, and most recently 14, a discrepancy that underscores the arbitrary nature of the process. Working with ALQST and students from the University of York’s Centre for Applied Human Rights, we launched our Offline campaign and continue to call for his immediate release.\n\nOur Speaking Freely series is another way we help make sure a diverse set of voices from around the world are heard. This year’s conversations included legal scholar and author Jacob Mchangama, as well as Lina Attalah, whose independent news outlet in Egypt is now the focus of a global media freedom campaign.\n\nThe people closest to a fight know best what’s at stake, so we ground our international work in local partnerships. This year EFF’s Director of Public Interest Technology, Babette Ngene, joined the IFEX Council, further deepening our collaboration with the network; Paige Collings continued on the Board of EDRi, Europe’s largest digital rights network; Jillian York serves on the Open Tech Fund’s advisory council; and colleagues across EFF advised projects and events around the world.\n\nThe cancellation of this year's RightsCon, the largest annual gathering of the global digital rights community, was a loss for a movement that depends on spaces to meet freely, and a reminder of how fragile those spaces are. But the cancellation didn’t stop the community from coming together. Our team attended events like MozFest, Privacy Camp, and FIFAfrica, to discuss and organize in response to the increasing centralization of technology and discriminatory use of AI tools in policing. At the Global Gathering, we organized a meeting of activists from around the world who, like us, are working to defend those who are in prison for their speech, use, or development of technology. One major unifying thread through all these events is the idea that it's people, not tech, at the forefront of our future.\n\nOur international work also ensures that internet users and those subject to the harms of technology are empowered and aware of the potential harms they face. After all, privacy isn't just an individual concern—it's a collective one. This led to the creation of our Take Back Ctrl zine, which pulls together tips for four common situations where people can reclaim their rights and was launched at the LUmkA gallery exhibition, Privacy Index. We launched a magazine with the queer arts collective, “Desire Lines: Encoding Queer Digital Futures,” which pulled together the visions of seven authors who explore a digital world that dreams wilder and exists louder. Our social media initiative, LGBT Q&A, also launched a second season for people to ask EFF and other experts questions about their digital rights concerns.\n\nMoving into 2027, we know the fight for a better digital age will be complex, and there remains a perennial threat from those in power to curtail the spaces where people gather, speak, and organize, online and offline. We also know that the narratives and discourses that allow for these harms to proliferate are being replicated between countries, including the United States, which is why the fight against them must travel too.\n\nBut if there’s anything that 36 years of EFF has taught us, it's that people working together across borders can win. Everywhere we work, the goal is the same: a world where your rights don’t depend on where you live, and where you can speak, learn, and find community without a government or gatekeeper deciding for you. Join us as we work to build a more just, inclusive, and free digital world.",
+     "links": [
+      [
+       1,
+       169,
+       "https://www.eff.org/deeplinks/2024/12/australia-banning-kids-social-media-does-more-harm-good"
+      ],
+      [
+       1,
+       216,
+       "https://www.eff.org/pages/uk-online-safety-bill-massive-threat-online-privacy-security-and-speech"
+      ],
+      [
+       1,
+       305,
+       "https://www.eff.org/deeplinks/2026/06/uks-new-under-16-social-media-ban-will-cause-more-harm-it-prevents"
+      ],
+      [
+       1,
+       332,
+       "https://www.eff.org/deeplinks/2026/05/eff-submission-uk-consultation-digital-id"
+      ],
+      [
+       1,
+       365,
+       "https://www.eff.org/deeplinks/2026/10/eff-brazils-anpd-data-privacy-and-free-expression-must-underpin-platform"
+      ],
+      [
+       1,
+       578,
+       "https://www.eff.org/deeplinks/2026/09/eu-kids-act-wont-keep-internet-accountable-and-trustworthy"
+      ],
+      [
+       1,
+       665,
+       "https://edri.org/"
+      ],
+      [
+       4,
+       466,
+       "https://www.eff.org/deeplinks/2026/07/part-1-automated-moderation-here-stay"
+      ],
+      [
+       5,
+       315,
+       "https://www.eff.org/deeplinks/2026/04/eff-submission-un-report-role-media-context-israels-policies-toward-palestinians"
+      ],
+      [
+       5,
+       391,
+       "https://www.eff.org/deeplinks/2026/07/eff-and-article-19-submission-european-commission-dsa-trusted-flagger-guidelines"
+      ],
+      [
+       5,
+       463,
+       "https://www.eff.org/deeplinks/2026/04/effs-submission-un-ohchr-protection-human-rights-defenders-digital-age"
+      ],
+      [
+       6,
+       224,
+       "https://www.eff.org/offline/alaa-abd-el-fattah#main-content"
+      ],
+      [
+       6,
+       261,
+       "https://www.eff.org/deeplinks/2026/05/eff-launches-new-offline-campaign-saudi-wikipedian-osama-khalid"
+      ],
+      [
+       6,
+       364,
+       "https://www.eff.org/https-everywhere"
+      ],
+      [
+       6,
+       651,
+       "https://www.alqst.org/en"
+      ],
+      [
+       6,
+       751,
+       "https://eff.org/offline"
+      ],
+      [
+       7,
+       19,
+       "https://www.eff.org/speaking-freely"
+      ],
+      [
+       7,
+       192,
+       "https://www.eff.org/pages/speaking-freely-jacob-mchangama"
+      ],
+      [
+       7,
+       217,
+       "https://www.eff.org/pages/speaking-freely-lina-attalah"
+      ],
+      [
+       7,
+       309,
+       "https://www.eff.org/deeplinks/2026/11/independent-digital-media-not-privilege-governments-can-revoke-fight-save-egypts"
+      ],
+      [
+       8,
+       202,
+       "https://edri.org/"
+      ],
+      [
+       8,
+       311,
+       "https://edri.org/"
+      ],
+      [
+       8,
+       414,
+       "https://www.opentech.fund/about/people-type/advisory-council/"
+      ],
+      [
+       9,
+       137,
+       "https://www.eff.org/deeplinks/2026/05/eff-stands-solidarity-rightscon-and-global-digital-rights-community"
+      ],
+      [
+       9,
+       331,
+       "https://www.eff.org/deeplinks/2026/12/effs-reflections-mozfest-2026"
+      ],
+      [
+       9,
+       345,
+       "https://privacycamp.eu/"
+      ],
+      [
+       9,
+       360,
+       "https://internetfreedom.africa/"
+      ],
+      [
+       9,
+       516,
+       "https://www.globalgathering.community/"
+      ],
+      [
+       10,
+       232,
+       "https://www.eff.org/deeplinks/2025/02/privacy-loves-company"
+      ],
+      [
+       10,
+       285,
+       "https://www.eff.org/deeplinks/2026/12/reclaiming-control-weve-launched-zine"
+      ],
+      [
+       10,
+       415,
+       "https://lumka.com/"
+      ],
+      [
+       10,
+       441,
+       "https://fadmagazine.com/2026/03/09/new-yorks-lumka-gallery-relocates-to-london-with-group-show-privacy-index/"
+      ],
+      [
+       10,
+       543,
+       "https://www.eff.org/deeplinks/2026/11/presenting-desire-lines-encoding-queer-digital-futures"
+      ],
+      [
+       10,
+       700,
+       "https://www.eff.org/deeplinks/2026/06/lgbt-qa-were-back-season-2"
+      ]
+     ]
+    },
     {
      "title": "Meeting the Moment: Standing Up to Online Intimidation",
      "url": "https://www.eff.org/deeplinks/2026/12/meeting-moment-standing-online-intimidation",
@@ -7476,44 +7626,9 @@
        "https://www.eff.org/press/releases/californias-incarcerated-youth-need-access-technology-law-requires"
       ]
      ]
-    },
-    {
-     "title": "Cryptography Research Ban from OpenAI and Anthropic Doesn’t Make Us Safer",
-     "url": "https://www.eff.org/deeplinks/2026/12/cryptography-research-ban-openai-and-anthropic-doesnt-make-us-safer",
-     "date": "Wed, 16 Dec 2026 20:20:49 +0000",
-     "author": "Jacob Hoffman-Andrews",
-     "words": 218,
-     "text": "Recently news broke about cryptographic weaknesses, discovered independently by OpenAI and Anthropic. The details of the weaknesses are still a secret, but those who secure the internet (including EFF and Let’s Encrypt) have been hastening to upgrade to newer, stronger algorithms.\n\nMeanwhile, the two AI companies involved have issued a joint statement that they are “increasing safeguards around our commercial and internal models to prevent them from helping to develop new attacks on widely used cryptography.”\n\nIn computer security, finding weaknesses isn’t just a means to attack systems, it’s also a means to make them stronger. A cryptographer who develops a new attack on a cryptosystem and publishes it makes the world safer, both because the attack may inspire future, better systems, and because users and deployers will upgrade to those new systems faster. At the same time, it’s true that when a widespread weakness is found, it is often helpful to give defenders time to upgrade before the details become public. OpenAI and Anthropic are likely trying to protect the public by slowing public discovery of cryptographic results, but the result will be to slow down the folks best equipped to keep us safe.\n\nWe’re with the cryptographers: Restricting cryptographic research is a mistake. We call on OpenAI and Anthropic to change course on cryptographic research limitations.",
-     "links": [
-      [
-       0,
-       50,
-       "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you"
-      ],
-      [
-       0,
-       218,
-       "https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites"
-      ],
-      [
-       1,
-       60,
-       "https://www.anthropic.com/news/joint-statement-cryptography"
-      ],
-      [
-       1,
-       70,
-       "https://openai.com/index/joint-statement-recent-advances-cryptography/"
-      ],
-      [
-       3,
-       29,
-       "https://cryptography-letter.ai/"
-      ]
-     ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "Wikipedia featured article": {
@@ -7521,6 +7636,14 @@
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
    "items": [
+    {
+     "title": "Downtown Line",
+     "url": "https://en.wikipedia.org/wiki/Downtown_Line",
+     "date": "2026-12-26T00:00:00Z",
+     "author": "Wikipedia contributors",
+     "words": 4068,
+     "text": "The Downtown Line (DTL) is a rail line on the Singapore Mass Rapid Transit (MRT) system. Operated by SBS Transit, the line runs from Bukit Panjang station in the north-west of the country towards Sungei Bedok station in the east, while also making a loop around the city centre (Central Area). Coloured blue on the rail map, the DTL is the fifth MRT line on the network.\n\nThe DTL was initially conceived as three separate projects – the Bukit Timah Line, the northern half of the Eastern Region Line, and the Downtown Extension of the Circle Line. These projects were merged into the DTL in 2007, and construction began in three stages. Stage 1, which spans from Bugis to Chinatown, opened in 2013. Stage 2, which spans from Bugis to Bukit Panjang, commenced operations in 2015. This was despite the bankruptcy of Alpine Bau, which was the main contractor for three stations on the segment. Stage 3, which spans from Fort Canning to Expo, opened in 2017.\n\nHume, an infill station between Hillview and Beauty World, began operations in February 2025. A two-station extension to Sungei Bedok began operations on 26 December 2026. Another two-station extension to connect with the North–South Line at Sungei Kadut is being planned and set to open in 2035.\n\nThe DTL is Singapore's longest automated MRT line at 44 kilometres (27 mi) and serves 37 underground stations. It uses the Siemens Trainguard Sirius communications-based train control (CBTC) moving block system. The Bombardier Movia C951 runs on the medium-capacity line in a three-car formation. Thirty-five artworks are displayed on the line as part of the Art in Transit programme.\n\nHistory\n\nPlanning\n\nAt the opening ceremony for Dover station in October 2001,  Singapore's Transport Minister Yeo Cheow Tong announced that the Singaporean government would proceed with three new rail projects: the Bukit Timah Line (BTL), the Eastern Region Line (ERL), and the Jurong Region Line. The BTL and the northern half of the ERL were subsequently incorporated into the Downtown Line (DTL). The BTL was planned to be a fully underground line serving Bukit Panjang, Upper Bukit Timah, and Bukit Timah to alleviate traffic congestion along the Bukit Timah and Dunearn Road corridor. The ERL was planned as a loop line to complement the East–West Line (EWL), serving residents of eastern Singapore, particularly Tampines, Bedok, Marine Parade, MacPherson and Kaki Bukit.\n\nOn 14 June 2005, the Land Transport Authority (LTA) announced plans for the Downtown Extension (DTE), which was intended to be a branch of the Circle Line (CCL). Comprising five stations from Millenia (now Promenade) to Chinatown, it would serve the development of the Downtown at Marina Bay, a planned business and financial hub. Yam Ah Mee, the then-chief executive of the LTA, also stated that the agency was studying further extensions to the DTE, including an eastward extension to Kim Chuan Depot and a westward link to the BTL.\n\nThe LTA's rail director Lim Bok Ngam told The Straits Times in March 2006 that LTA planners and engineers were assessing ground conditions and possible station locations for the BTL and ERL. The upper portion of the 40 km (25 mi) ERL – which would serve Jalan Besar, Bedok, and Tampines – was planned to be constructed first. During the Committee of Supply debate in 2007, Transport Minister Raymond Lim announced that the LTA was finalising feasibility studies for a new 33-station DTL, which would connect the eastern and north-western corridors to Marina Bay. Lim also announced that the DTE would be incorporated into the DTL.\n\nLim announced in April 2007 that the government would invest S$12 billion (US$8 billion) into the DTL. The line was planned to span 40 km (25 mi) and would be built in three stages with 33 stations. The project was expected to be completed by 2018. The DTE would be constructed as part of DTL Stage 1 (DTL1), a 4.3 km (2.7 mi) section from Chinatown to Bugis. Stage 2 (DTL2), which comprised the former BTL, would run 16.6 kilometres (10.3 mi) from Bukit Panjang to Bugis. Stage 3 (DTL3), which was the northern portion of the ERL, would span 19.1 kilometres (11.9 mi) from Chinatown to Expo station. The DTL was finalised as a medium-rail line with three-car trains, as LTA studies found that accommodating higher-capacity trains would increase project costs by 30%. The line was projected to serve about 500,000 commuters daily.\n\nConstruction\n\nConstruction of the DTL began with a groundbreaking ceremony at Chinatown station on 12 February 2008. The 12 stations of DTL2 were announced in July that year. A two-storey building at Halifax Road and two strips of land at Upper Bukit Timah Road were gazetted for acquisition. In November 2008, the LTA awarded the contracts for the line's signalling, communications systems, and rolling stock. In June 2009, the LTA announced that the station names of DTL1 and DTL2 had been finalised through a public poll. Construction of DTL2 officially began with a groundbreaking ceremony at Beauty World station on 3 July 2009. DTL2 tunnelling works began in June 2011.\n\nIn August 2010, the LTA announced the 16 stations for DTL3, including an additional station in Jalan Besar. Due to the increased construction costs, the LTA announced that the project would exceed the S$12 billion budget. The properties acquired included 15 landed properties, two empty plots, a petrol station along Upper Changi Road East, and a food court. Following a public poll with 3000 respondents, the names of the DTL3 stations were finalised in August 2011. SBS Transit was appointed by the LTA in the same month to operate the line for 15 years. Construction of DTL3 officially began with a groundbreaking ceremony at Expo station on 28 November 2011. Tunnelling works for the DTL3 officially began at Mattar station on 11 July 2012.\n\nConstruction of DTL1 involved tunnelling under shophouses and high-rise buildings in Singapore's central business district. To construct Telok Ayer station, a temporary viaduct was built along Cross Street to bypass closed traffic lanes. DTL2 was mainly constructed in varying soil conditions of marine clay and shallow rock formation, at Woodlands Road and Upper Bukit Timah Road. At Rochor station, the Rochor Canal was temporarily diverted to a 150-metre (490 ft) canal box. The arterial roads of Sungei Road and Rochor Canal Road were rerouted several times. Steel decks for traffic were installed above the canal due to limited room to divert the roads sideways. Cement was pumped into the soft marine clay that extended 30 metres (98 ft) deep.\n\nAt Fort Canning station, the Central Expressway was closely monitored for any structural movement. The Singapore River was diverted to accommodate the construction of tunnels between Chinatown and Fort Canning, as direct tunnelling beneath the river would risk ground subsidence or tunnel flooding. Between Fort Canning and Bencoolen, the tunnels were built close to the operational tunnels of the North East (NEL), North–South (NSL), and Circle lines. Various instruments were used to monitor the live tunnels to ensure the construction of the DTL tunnels did not impact train operations. The construction of Expo DTL station involved underpinning two existing MRT viaduct pier foundations. A transfer beam, with hydraulic jacks installed, was constructed before the excavation to support the two pillars.\n\nAlpine Bau, the main contractor for three DTL stations – King Albert Park, Sixth Avenue, and Tan Kah Kee – went bankrupt on 19 June 2013. While seeking a new contractor, the LTA appointed McConnell Dowell South East Asia, the contractor for Beauty World station, as the caretaker contractor to carry on tunnelling works. Through engagement with the Ministry of Manpower, the 400 workers affected were reassigned or repatriated. New contractors – McConnell Dowell South East Asia and SK E&C (Singapore) – were appointed in August 2013 to continue construction work on the three affected stations. Due to the bankruptcy, the DTL2's projected completion date was delayed to mid-2016.\n\nOpening\n\nAn open house for the DTL1 stations was held on 7 December 2013, before DTL1 commenced operations on 22 December. An opening ceremony was held on the day before, presided over by Prime Minister Lee Hsien Loong.  Businesses along the line interviewed by Today expressed hopes of increased footfall, but anticipated that the bulk of their patronage would continue to come from weekday office workers and regular weekend customers.\n\nTransport Minister Lui Tuck Yew announced on 28 June 2015 that the DTL2 would be opened earlier, with works 95% complete. The DTL Operation Control Centre (OCC), which was operating at Kim Chuan, would be relocated to Gali Batu Depot. Tunnelling works for DTL3 were completed in June 2015. A public preview for DTL2 was held on 5 December. DTL2 began operations on 27 December 2015, and Prime Minister Lee officiated the DTL2 opening ceremony at Botanic Gardens. In July 2016, the LTA reported that daily weekday ridership on the DTL had tripled from 83,000 in October 2015 to 250,000. More passengers from the NSL and NEL began transferring to the DTL for their journeys into the city.\n\nOn 31 May 2017, the LTA announced that DTL3 would open on 21 October that year.  The DTL3 open house was held on 15 October. The opening ceremony of DTL3 was held at Expo station and presided over by Transport Minister Khaw Boon Wan. On its opening day, DTL services were disrupted by a defective train and the activation of an emergency communication button by a passenger. Commuters interviewed by CNA praised the added convenience brought by DTL3. Daily weekday ridership on the DTL increased to 470,000 in February 2018. In August 2020, Transport Minister Ong Ye Kung disclosed that the DTL's construction costs had amounted to S$21 billion (US$15.2 billion).\n\nExtensions and new stations\n\nAn extension of the DTL3 to connect with the ERL was first announced by Transport Minister Lui in January 2013 as part of the 2013 Land Transport Master Plan. Details of the DTL3 extension (DTL3e) were finalised on 15 August 2014 alongside the merger of the ERL and the Thomson Line into the Thomson–East Coast Line (TEL). The 2.2 km (1.4 mi) extension would include Xilin and Sungei Bedok, the latter serving as an interchange station with the TEL. The contract for Xilin station was awarded in March 2016, and the contract for Sungei Bedok was awarded in June.\n\nWhile initially planned to be completed by 2024, Transport Minister Chee Hong Tat announced on 6 December 2024 that DTL3e would commence operations in the second half of 2026. From July to September 2026, train service hours on the DTL were shortened to allow systems integration testing. On 4 November 2026, Transport Minister Jeffrey Siow announced the DTL3e will open on 26 December.\n\nDuring the construction of the DTL, only the structural provisions for Hume station were built. These shell structural provisions were completed in 2014. Following published calls from nearby residents advocating for the station's opening, Senior Minister of State for Transport Janil Puthucheary announced in March 2019 that Hume station would be built in tandem with the redevelopment of the Rail Corridor. A groundbreaking ceremony for the station's construction was held on 28 February 2021. Hume station opened on 28 February 2025, ahead of the original prediction of the second quarter of 2025. It is the first underground infill station to open in Singapore.\n\nIn 2019, the LTA announced that the DTL would be extended from Bukit Panjang to interchange with the NSL at Sungei Kadut station, which would also be an infill station on the NSL. Details of the 4 km (2.5 mi) extension were finalised in January 2025. Slated to begin operations in 2035, the DTL2 extension (DTL2e) is to include an additional unnamed station along Sungei Kadut Avenue. The contracts for the stations' construction were awarded in February 2026.\n\nNetwork and operations\n\nService\n\nThe DTL is a medium-capacity rail line, and is the longest fully underground and automated MRT line in Singapore. In June 2025, the DTL recorded 463,000 daily passenger trips. The line operates between 5:30 am and 12:46 am. On weekdays and Saturdays, the first train leaves Bukit Panjang at 5:30 am; the last train leaves Expo at 11:40 pm. Trains run every 2.5 to 5 minutes, and the line's total travel time from Bukit Panjang to Expo is 69 minutes. The DTL initially shared the same fare structure with the NEL and the CCL, charging higher fares than the North–South and East–West lines due to greater operating costs. On 30 December 2016, the Public Transport Council (PTC) lowered the DTL fares to match the other lines, which use distance-based fares. The PTC said it was intended to minimise commuter confusion.\n\nThe DTL is operated by SBS Transit, and it is the first MRT line to be operated under the New Rail Financing Framework (NRFF). Under the NRFF, the LTA and SBS Transit share the profits and financial risks in operating the DTL, while SBS Transit pays a licence charge to the government. In 2022, the DTL was brought under a revised version of the NRFF, which enhanced the profit- and risk-sharing mechanisms for the operator and the government. The new NRFF is intended to mitigate commercial volatility for the operator while adjusting the level of revenue risk assumed by the government. As such, SBS Transit operates the DTL, alongside the NEL and the Sengkang and Punggol LRT lines, under a consolidated rail licence until 31 December 2032.\n\nFrom 2021 to 2024, the DTL was the most reliable MRT line by mean kilometres between failures (MKBF). Based on the 12-month moving average by LTA, its MKBF reached 8.15 million train-km in the first quarter of 2024. However, this fell to 4.12 million train-km in June 2025. The DTL recorded 2.787 million train-km by the end of 2025. Nevertheless, the DTL remained the most reliable in the network in January 2026.\n\nRoute\n\nThe fully underground 44-kilometre (27-mile) DTL runs from Bukit Panjang in northwestern Singapore to Singapore Expo in the east via the Central Area. Beginning at Bukit Panjang station, the line runs south along Upper Bukit Timah Road, then parallels Dunearn Road and Bukit Timah Road between King Albert Park and Newton. It continues along Bukit Timah Road, Sungei Road, Rochor Canal Road and Rochor Road between Newton and Bugis station. Turning south to Promenade, the DTL runs parallel with the CCL and crosses Marina Bay to Bayfront before turning west to Downtown station. The line parallels Cross Street between Telok Ayer and Chinatown.\n\nTurning north-east, the DTL crosses the Singapore River to Fort Canning station and passes underneath Fort Canning Hill. The line crosses itself between Bencoolen and Jalan Besar. There is no physical interchange between the two portions of the line at that point. After Geylang Bahru, the DTL continues in an eastwards direction, briefly paralleling Ubi Avenue 2 and Kaki Bukit Avenue 1. Reception tracks from Ubi and Bedok North connect the DTL to the Tai Seng Facility Building. After Bedok Reservoir station, the line briefly turns northwards to Tampines West, then eastwards to Tampines, and southwards to Upper Changi station before interchanging with the East–West Line at Expo station. The line continues along Changi South Avenue 3, before paralleling Sungei Ketapang between Xilin and Sungei Bedok. Reception tracks along this section connect the DTL to East Coast Integrated Depot. The DTL interchanges with the Thomson–East Coast Line at Sungei Bedok station. The line is coloured blue on official maps.\n\nStations\n\nThe line has 35 operational stations from Bukit Panjang to Expo. Twelve stations (eventually thirteen upon completion of the Cross Island Line) connect to other MRT/LRT lines. Three of the interchange stations – Bukit Panjang, Newton, and Tampines – operate as out-of-station interchanges, requiring passengers to tap out and re-enter the system to transfer between the lines.\n\nInfrastructure\n\nRolling stock\n\nThe DTL's rolling stock consists of 92 three-car trains with four doors on each side of the carriage. An initial order for 73 Bombardier Movia C951 trains was placed for S$570.7 million (US$392.4 million). In March 2013, the LTA ordered an additional 15 trainsets from Bombardier for S$119.2 million (US$95.3 million). Additional contract options brought the overall order to 92. During the morning peak, 58 trains run on the DTL, and 56 are deployed during the evening peak. The trains were assembled in a Changchun Bombardier Railway Vehicles Company facility in Changchun, China, with design work done in a Bombardier engineering centre in Hennigsdorf, Germany. The first trains arrived in Singapore on 12 October 2012. As the DTL is operated under the NRFF, the trains feature the LTA's logo and blue branding.\n\nThe trains are fully automatic and powered by a 750V DC third-rail power system. Each trainset has a length of 70.1 m (230 ft) and a width of 3.2 m (10 ft), with a maximum operational speed of 80 km/h (50 mph). The trains have a service life of 30 years with a design travel distance of 130,000 km (81,000 mi) per year. The train design is intended to improve commuters' comfort and convenience, with features such as an ergonomic curved seat design and perch seats in the gangway for wider standing space. The trains can accommodate up to 1,050 passengers. The train car bodies are constructed from high-capacity aluminium, allowing 90% of the material to be recycled at the end of their service life. The trains are also equipped with regenerative braking and lightweight converters, reducing overall weight and electricity consumption by about 2,000 MWh per year.\n\nThe trains are fitted with load sensors that detect passenger weight. This data is used for the Passenger Load Information System, which displays crowding levels in each car on LCD screens at station platforms. Dynamic Route Map Displays (DRMDs) were initially installed in the trains but were later replaced with LCD screens displaying station arrival information, the route map, and the side on which the train doors will open. Four trains of the fleet are equipped with Automatic Track Inspection (ATI) – a system of cameras, lasers, and sensors that can detect defects such as rail cracks or missing fasteners.\n\nThe DTL also has a fleet of maintenance vehicles, including battery-electric locomotives from CSR Zhuzhou Electric Locomotive Co. Ltd, general maintenance vehicles from Gemac Engineering Machinery, rail grinding vehicles from Harsco Rail, and multifunction vehicles from MERMEC. SBS Transit also deploys a rail rover that not only checks for internal cracks or other track flaws, but also tunnel cracks, water leaks, or other structural anomalies. The rover is equipped with 3D cameras and laser sensors.\n\nDepot\n\nGali Batu Depot, located at the northwestern end of the DTL beyond Bukit Panjang station, houses the line's fleet. Built by a joint venture between GS Engineering and Construction and Hock Lian Seng Infrastructure for S$410 million (US$281.9 million), the 27 ha (67-acre) depot includes the line's Operation Control Centre (OCC), which oversees and controls the line's operations. Before the completion of Gali Batu Depot, a temporary OCC was established at the CCL Kim Chuan Depot. The DTL trains were also temporarily stabled at Kim Chuan.\n\nThe at-grade depot was initially built for 42 three-car trains before being expanded to accommodate 81 trains. It comprises 18 ancillary buildings and a seven-storey administrative and workshop block, providing stabling, maintenance, operational, and support facilities for DTL operations. Other facilities include an automated storage and retrieval system for maintenance materials, equipment, and spare parts, as well as an automated train wash plant. A Siemens signalling simulation centre has been established at the depot, enabling software patch testing by LTA and the rail operator prior to deployment on the main line.\n\nThe Tai Seng Facility Building is a two-level underground structure measuring 52 metres (171 ft) wide and 295 metres (968 ft) long. It houses maintenance, operations, and staff facilities for DTL3. The East Coast Integrated Depot (ECID), which accommodates trains for the East–West and Thomson–East Coast lines, includes an underground section for 75 DTL trains. The ECID opened on 26 December 2026.\n\nSignalling\n\nThe DTL uses GoA4 automation and is therefore fully driverless. It is run by Siemens's Trainguard Sirius communications-based train control (CBTC) moving block system, which includes a fallback signalling system. Operating on a 2.4 GHz radio frequency, the CBTC system is configured for driverless unattended train operation (UTO). The CBTC system's subsystems consist of automatic train protection (ATP), Controlguide Rail 9000 automatic train supervision (ATS), and a Westrace computer-based interlocking (CBI) system. The signalling contract was originally awarded to Westinghouse Brake and Signal Holdings for S$287.5 million (US$197.7 million) in November 2008.\n\nEach train is equipped with a fully redundant speed and location system incorporating Doppler radars, axle-mounted tachogenerators and absolute position reference beacon readers. The Sirius hardware platform can be configured for manual operation, driverless attended operation (DTO) or UTO. The UTO builds upon the manual system but imposes significantly more stringent requirements. Any failure of the automatic functions in a manual system can be mitigated by the train operator taking control. The UTO system incorporates redundancy to ensure that trains can continue operating automatically without onboard intervention. In the event of total failure of automatic train operation, the control centre operator is able to move the train to the next station under CBTC protection.\n\nThe Westrace CBI is custom-configured to meet LTA's signalling principles. It is designed to function with primary train detection via track circuits, which also provide speed codes to allow trains to revert to conventional operation if the CBTC system fails. The SystematICS platform hosts the ATS functions, which comprise a suite of software modules selected to meet LTA's requirements. For the DTL, additional modules were developed to support UTO. The Integrated Supervisory Control System (ISCS) provides the ATS displays at the operations control centre and passenger service centre multifunctional terminals.\n\nStation facilities\n\nAll DTL stations are wheelchair-accessible. A tactile system, consisting of tiles with rounded or elongated raised studs, guides visually impaired commuters through the station, with dedicated routes that connect the station entrances to the platforms or between the lines. Wide fare gates allow easier access for wheelchair users into the station. Platform screen doors (PSDs) along the line were installed by Westinghouse Signal (Invensys Rail Group), supplied by Faiveley. The PSDs provide safety for passengers, offering protection from arriving and departing trains.\n\nFifteen DTL stations are designated Civil Defence (CD) shelters. These stations, which are to be activated in times of national emergency, feature reinforced steel blast doors and decontamination chambers to protect against chemical attacks.\n\nCulture\n\nArchitecture\n\nThe DTL features two of the deepest stations on the MRT network – Promenade and Bencoolen – at 43 m (141 ft) deep. Stevens station, which has a depth of 34.22 metres (112.3 ft), has a stacked platform arrangement due to limited space constraints by the nearby flyover and canal. Bencoolen station has six underground levels and was designed by Aedas. The deep depth was to avoid the existing surface infrastructure and the other rail tunnels that intersect the alignment. The curving interior walls of Bencoolen station are meant to resemble canyon walls, while earth-tone colours were used to represent the many layers of the soil.\n\nAccording to Paul Fok, the LTA's Group Director of Infrastructure and Design Engineering, the station designs reflect the heritage and culture of their surrounding areas where possible. The interior of Botanic Gardens station incorporates touches of nature with green palettes that reflect the design concept of flora and fauna. Little India station was designed by architects61, which adopted a theme of flowing fabric, based on the Indian sari, to reflect the vicinity's heritage. Due to its location near Fort Canning Park, Fort Canning station has a natural green theme with an arched ceiling in its interior. As a tribute to the former National Theatre that once stood near the station site, abstract patterns of the theatre are featured on the concourse stone walls and railings.\n\nArtworks\n\nThirty-five artworks are installed along the DTL as part of the Art-in-Transit programme. Each artwork is integrated into the station's architecture and intended to capture commuters' attention and sustain the engagement of regular passengers as they pass through the station. For this collection, the LTA appointed four curators – Bridget Tracy Tan, June Yap, Patrick Chia, and Hanson Ho. Each artist worked with a curator during the commissioning of the artwork. A panel, chaired by Singaporean artist and educator Milenko Prvački, oversaw each artist's proposal and also ensured the final work met the programme's objective."
+    },
     {
      "title": "Unser Mund sei voll Lachens, BWV 110",
      "url": "https://en.wikipedia.org/wiki/Unser_Mund_sei_voll_Lachens%2C_BWV_110",
@@ -7554,7 +7677,7 @@
      "text": "\"Title\" is a song by American singer-songwriter Meghan Trainor from her 2014 debut extended play recording of the same name.  She wrote the track with its producer, Kevin Kadish. Epic Records considered it for release as Trainor's second single but eventually decided on \"Lips Are Movin\" (2014). The song is in a doo-wop style with Caribbean influences. Lyrically, Trainor demands that her partner define their relationship more clearly and call herself his girlfriend.\n\n\"Title\" received mixed reviews from music critics for its production and rap verse, but some were positive about the lyrics. The song reached number nine in New Zealand and entered the charts in several other countries. It received Platinum certifications in Australia, Canada, and New Zealand, and Gold in the United States. The song became a trend on the video-sharing service TikTok in 2021.\n\nAnthony Phan directed the music video for \"Title\", which depicts Trainor performing at a Mr. America-style beauty pageant. Initially released exclusively on the special edition of Trainor's 2015 album Title, the video was uploaded online in December 2021. Trainor performed the song at the 2014 iHeartRadio Music Festival and in sessions for MTV and the National Post, and included it on the set lists of her 2015 concert tours That Bass Tour, the MTrain Tour, and the Timeless Tour (2024).\n\nBackground\n\nAmerican songwriter Kevin Kadish met Meghan Trainor in June 2013 at the request of Carla Wallace, the co-owner of Trainor's publishing firm Big Yellow Dog Music. Kadish liked Trainor's voice and felt a strong songwriting affinity with her due to their mutual love of pop music from the 1950s and 1960s. They wrote the song \"All About That Bass\", which led to Trainor signing with Epic Records after she performed it for the label's chairman, L.A. Reid. Kadish and Trainor began working on more songs immediately as the label wanted her to record an entire album. \"All About That Bass\" was released as Trainor's debut single in June 2014, and it reached number one in 58 countries, selling 11 million units worldwide.\n\nKadish and Trainor wrote \"Title\" as the second track for Trainor's 1950s-influenced debut EP, Title (2014), which they created \"just for fun\". Trainor considered its Caribbean drum and rap bridge new territory for her, that showcased \"what [her] sound really is\". In a 2014 Billboard interview, she recounted being ill-treated by her romantic partners in high school and was inspired to write the song about issues with contemporary dating and hookup culture, like women basing their self-worth on social media likes and whether their partner replied to their texts. Trainor described it in an interview: \"Call me your girlfriend, I'm sick of being your boo thing, so call me your girlfriend and give me that title\".\n\nMTV News premiered \"Title\" on September 5, 2014, and it was released along with the EP four days later. That month, MTV News reported that the song would serve as Trainor's second single. She revealed in October that it was nearly scrapped in favor of \"Dear Future Husband\", which is more sonically similar to \"All About That Bass\". Kadish went to New York to meet with Reid after writing the song \"Lips Are Movin\" (2014) with Trainor, and he voiced his regret about not having it ready in time for the EP and its potential release as the follow-up single. Reid announced at the meeting that it would replace \"Title\", and was quoted by Kadish as saying, \"I think this song will do better.\" \"Lips Are Movin\" reached number four on the US Billboard Hot 100. \"Title\" was included as the ninth track on her 2015 debut major-label studio album, Title.\n\nComposition and lyrical interpretation\n\n\"Title\" is two minutes and 54 seconds long. Kadish produced, recorded, engineered, and mixed the song at the Carriage House studio in Nolensville, Tennessee. He handled drum programming, and plays the acoustic guitar, electric guitar, bass, and synthesizer, Trainor plays the ukulele, and David Baron plays the piano and Hammond organ. Dave Kutch mastered it at The Mastering Palace in New York City.\n\n\"Title\" is a doo-wop song with Caribbean music influences and a ska-tinged bridge. The song fuses horns and backing vocals \"with ukulele folk-pop and island percussion\", transitioning into a programmed beat, according to Stereogum's Chris DeVille. It also makes use of handclaps and contemporary sound effects. Trainor assumes a patois during the rap verse of \"Title\". According to Knoxville News Sentinel, she projects a confident and retro aural tone on the song. MTV News's Christina Garibaldi thought it elicits a \"throwback vibe\" from its \"infectious\" beat, and DeVille defined it as \"modern-retro pastiche\".\n\nIn the lyrics of \"Title\", Trainor pushes her partner to define their relationship more clearly and refer to her as his girlfriend. She refuses to be a friend with benefits and threatens to leave him if he treats her like a temporary liaison. Trainor asks him to \"treat [her] like a trophy [and] put [her] on a shelf\" and \"get up on that bike\" without using his hands. L. V. Anderson of Slate described the song as \"the cri de coeur of a woman who's tired of being seen as a casual hookup by the man in her life\". Its lyrical theme is the same as \"Dear Future Husband\", which led Knoxville News Sentinel and DeVille to compare the songs.\n\nCritical reception\n\nMusic critics were divided on the lyrics of \"Title\". Entertainment Weekly's Melissa Maerz remarked that they are perfectly balanced between racy and cute. Garibaldi thought the song sends a powerful message. DeVille did not find its lyrics problematic, and he opined that Trainor's insistence for commitment was not disparate from renowned feminist Beyoncé's on her 2008 single \"Single Ladies (Put a Ring on It)\". Anderson found her intentions understandable and was in awe of her confidence, but he thought that \"every line of 'Title' perpetuates a retrograde belief about relationships\" and sets a horrible precedent for young women.\n\nWriting for Vulture, Lindsey Weber found the production \"very catchy\" and deemed it enjoyable for people who like \"All About That Bass\". DeVille wrote that though he does not find \"DJ scratching and rewind sounds\" progressive and extravagant, the song turned out to be cutting and sprightly. Toronto Star's Ben Rayner wrote that it is \"whitewashed into a fairly anodyne mush\", and he declared its \"hip-hop bump and plush bassline\" an attempt to make Trainor's \"old-timey aesthetic\" feel contemporary. Garibaldi was positive about her rap verse, but Alexa Camp of Slant Magazine thought it lacked authenticity and that Trainor deserved the same sort of criticism from hip-hop reviewers as that received by Iggy Azalea.\n\nPromotion\n\nTrainor performed \"Title\" as a mashup with \"All About That Bass\" live for the first time at the iHeartRadio Music Festival in September 2014. She reprised the song for MTV on October 6, 2014, and in a session for the National Post eight days later. Trainor included it in her set list for the Jingle Ball Tour 2014 and her 2015 concert tours That Bass Tour and MTrain Tour.\n\nAnthony Phan directed the music video for \"Title\", which was shot at a downtown movie palace in Los Angeles on October 7, 2014. Trainor was accompanied by several filmmakers and male models who wore sashes at its shoot. In it, Trainor performs \"Title\" at a Miss America–style pageant, where all of the contestants are muscular men instead of women, while her brother Ryan films them. The contestants get ready in their dressing rooms and walk down a runway in the subsequent stages of the competition. She sings the song on staircases and a flower couch, and concludes the video by crowning a winner. The video was released exclusively on the album's special edition on November 20, 2015.\n\n2021 resurgence and impact\n\nTrainor's popularity waned in the lead-up to the release of her third major-label studio album, Treat Myself (2020). Traditional methods of promotion proved ineffective, and the COVID-19 lockdowns prevented her from giving live performances. In 2021, \"Title\" became the first of three older Trainor songs to trend on the video-sharing service TikTok, when users including mothers, teenagers, influencers, and celebrities like Genelia D'Souza, Stephen Mulhern, and Zach Wilson, posted a cumulative 4,659 videos dancing to it. Trainor responded favorably: \"I felt like it was my birthday every day, I thought it was the coolest thing ever.\" She hinted at the music video's release on TikTok on December 14, 2021, and uploaded it to YouTube the following day. The resurgence inspired Trainor to return to making doo-wop music for her 2022 album Takin' It Back. \"Made You Look\", that album's second single, was also promoted with a viral TikTok dance challenge and became her highest-charting single since 2016 in the United States. Trainor included \"Title\" on the set list of her 2024 concert tour, the Timeless Tour.\n\nCommercial performance\n\n\"Title\" charted at number 100 on the US Billboard Hot 100 issued for January 10, 2015, and received a Gold certification from the Recording Industry Association of America. Music Canada certified the song Platinum. It received a Platinum certification from the Australian Recording Industry Association in 2023. In New Zealand, \"Title\" peaked at number nine and became Trainor's second song to reach the top 10. Recorded Music NZ certified it Platinum. \"Title\" reached number 31 in Hungary. The song charted on national record charts, at number 16 in Japan (Hot Overseas), number 31 in Belgium (Ultratip), number 41 in Poland, and number 55 in Vietnam. It became Trainor's second song to enter the Billboard Global Excl. U.S. chart, peaking at number 172.\n\nCredits and personnel\n\nCredits are adapted from the liner notes of Title.\n\nRecording\n\nRecorded, engineered, and mixed at The Carriage House, Nolensville, Tennessee\n\nMastered at The Mastering Palace, New York City\n\nPublished by Year of the Dog Music (ASCAP), a division of Big Yellow Dog LLC.\n\nPersonnel\n\nKevin Kadish – producer, songwriter, recording, engineering, mixing, drum programming, acoustic guitar, electric guitar, bass, synthesizer\n\nMeghan Trainor – songwriter, ukulele\n\nDave Kutch – mastering\n\nDavid Baron – piano, Hammond organ\n\nCharts\n\nCertifications"
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "Library of Congress": {
@@ -7663,7 +7786,7 @@
      ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "Library of Congress Folklife": {
@@ -8172,7 +8295,7 @@
      ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "Library of Congress Film & Sound": {
@@ -8368,7 +8491,7 @@
      ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "Library of Congress Newspapers & Comics": {
@@ -8762,7 +8885,7 @@
      ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "US National Archives": {
@@ -9016,7 +9139,7 @@
      ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   },
   "NASA": {
@@ -9314,7 +9437,7 @@
      ]
     }
    ],
-   "updated": "2026-12-25T06:28:56.170671+00:00",
+   "updated": "2026-12-26T06:15:21.520956+00:00",
    "error": false
   }
  }
