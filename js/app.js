@@ -11,7 +11,7 @@ import './paper-layer.js'; // before this file's own router
 import './mini-player.js?v=20261225-own1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261225-shelf1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261225-voice16';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261226-ee2';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261215-audio1';
 import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261225-shelf1';
 import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261226-ee1';
