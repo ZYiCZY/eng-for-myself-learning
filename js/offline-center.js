@@ -22,7 +22,9 @@ addEventListener('online',()=>{mark();notice('已恢復連線。');check();draw(
 
 /* ---- new versions: pages are always read from the site when there is a network, so only a page left open can be old ---- */
 let code='',looked=0;
-async function check(){
+// The connection can go at any point of this; the next look carries on.
+const check=()=>look().catch(e=>console.warn('ECU offline check',e));
+async function look(){
  if(offline())return;looked=Date.now();const i=await refreshIndex();if(!i)return;
  if(!code)code=i.code;else if(code!==i.code)notice('ECU 有新版本。',true,['重新整理',()=>location.reload()]);
  if(!await inUse())return;
