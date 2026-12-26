@@ -67,11 +67,23 @@ Susie:{inv:['I’m {p} till {t}. Come and keep me company, darling.','我{p}，�
   [['Somebody just told me “trust me” three times in one minute.','剛剛有人一分鐘內跟我說了三次「相信我」。'],[['Was it Freddy?','是 Freddy 嗎？'],['I couldn’t possibly comment.','我不便評論。']],[['So you didn’t.','所以妳沒信。'],['Now you’re learning, darling.','妳開始學到東西了，親愛的。']]]]}
 };
 export const fill=([en,zh],n,m)=>{const p=plan(n,m),w=WHERE[p.place],t=`${p.until%24}:00`,first=en.startsWith('{p}');let a=en.replaceAll('{p}',w[0]).replaceAll('{t}',t);if(first)a=a[0].toUpperCase()+a.slice(1);return [n==='Percy'&&first?a.toLowerCase():a,zh.replaceAll('{p}',w[1]).replaceAll('{t}',t)];};
+/* The same invitation and thanks, worded for the places where the usual words would be untrue. Each is [places, line]. */
+export const ELSEWHERE={
+ Ron:{inv:[['market'],['CLEO. I’m {p} and I’ve lost Mum’s list. Help.','CLEO，我{p}，而且我把媽的清單弄丟了。救命。']]},
+ Eddie:{inv:[['market','food','airport'],['Good day, Chloe. I’m {p}, and it’s anything but quiet. Do come and rescue me.','日安，Chloe。我{p}，這裡一點都不安靜。請來救我。']],
+  yes:[['market','airport','library','records','cinema'],['Splendid. I shall look forward to it.','好極了，我很期待。']]}};
+const worded=(n,k,place)=>ELSEWHERE[n]?.[k]?.[0].includes(place)?ELSEWHERE[n][k][1]:TEXTS[n][k];
+export const yesAt=(n,place)=>worded(n,'yes',place);
+export const invite=(n,m)=>fill(worded(n,'inv',plan(n,m).place),n,m);
+/* Small conversations that belong to a part of the day: [from, until]. */
+const HOURS={Luke:{1:[15,19]}};
+const fits=(n,c,at)=>{const h=HOURS[n]?.[c],t=hour(at);return !h||t>=h[0]&&t<h[1];};
+export const otherChat=(n,c,at)=>{const l=TEXTS[n].chat.length;for(let k=1;k<l;k++){const o=(c+k)%l;if(fits(n,o,at))return o;}return c;};
 /* A steady little dice, so the same hour always brings the same message. */
 export const dice=(...k)=>{let h=2166136261;for(const c of k.join('|')){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}h^=h>>>13;h=Math.imul(h,0x5bd1e995);return ((h^h>>>15)>>>0)/4294967296;};
 /* The message, if any, that arrives during one hour (counted from minute 0). */
 export function arriving(h){const m=h*60,hr=h%24;if(hr<8||hr>21||dice('mail',h)>.46)return null;
  const awake=NAMES10.filter(n=>!['bed','home'].includes(plan(n,m).place)),n=awake[Math.floor(dice('who',h)*awake.length)],p=plan(n,m);if(!n)return null;
  const at=m+Math.floor(dice('min',h)*24)+2;
- if(INDOOR.includes(p.place)&&p.place!=='school'&&p.until-hr>=2&&dice('kind',h)<.6){const [en,zh]=fill(TEXTS[n].inv,n,m);return {id:'inv'+h,n,at,en,zh,ask:'inv',place:p.place,until:h-hr+p.until};}
- const c=Math.floor(dice('chat',h)*TEXTS[n].chat.length),[[en,zh]]=TEXTS[n].chat[c];return {id:'chat'+h,n,at,en,zh,ask:'chat',c};}
+ if(INDOOR.includes(p.place)&&p.place!=='school'&&p.until-hr>=2&&dice('kind',h)<.6){const [en,zh]=invite(n,m);return {id:'inv'+h,n,at,en,zh,ask:'inv',place:p.place,until:h-hr+p.until};}
+ let c=Math.floor(dice('chat',h)*TEXTS[n].chat.length);if(!fits(n,c,at))c=otherChat(n,c,at);const [[en,zh]]=TEXTS[n].chat[c];return {id:'chat'+h,n,at,en,zh,ask:'chat',c};}

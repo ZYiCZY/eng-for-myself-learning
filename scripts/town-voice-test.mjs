@@ -9,6 +9,8 @@ import {LINES as SAY} from '../town/js/lines.js';
 import {clip,older,herWords} from '../town/js/voice.js';
 import {MORE} from '../town/js/replies-more.js';
 import {REACT,FOLLOW} from '../town/js/replies-reactions.js';
+import {NEW_LINES,HER_LINES} from '../town/js/carry.js';
+import {ELSEWHERE,WHERE} from '../town/js/life.js';
 import {KIND,ANSWER} from '../town/js/english.js';
 const root=new URL('../',import.meta.url),names=Object.keys(ANSWER);
 const missing=LINES.filter(([n,t])=>!older(n,t)).map(l=>l[0]+': '+l[1]);assert.deepEqual(missing,[],'run scripts/generate-town-voices.py');
@@ -17,8 +19,8 @@ for(const n of names)for(const f of readdirSync(new URL(`assets/neural-audio/tow
 assert.equal(clip('Harry','No one wrote this line.'),'');assert.equal(clip('barista','Hello'),'');assert.deepEqual(Object.keys(VOICED).sort(),[...names].sort());
 // The newer recordings lie on top. Each one listed exists and belongs to a line, and nobody is left half old and half new.
 assert.equal(herWords('I’m on it.  (+£12)'),'I’m on it.');assert.equal(herWords('A return, please.  £4.5'),'A return, please.');assert.equal(new Set(HERS.map(l=>l[3])).size,HERS.length);
-// A line written after the recordings were made may wait for the next session, and is silent until then. Only the later replies may.
-const waiting=new Set([MORE,REACT].flatMap(t=>Object.entries(t)).flatMap(([n,m])=>Object.values(m).flat().map(l=>n+lineKey(l[0]))).concat(Object.entries(FOLLOW).flatMap(([n,l])=>l.flatMap(c=>Object.values(c)).map(x=>n+lineKey(x[0])))));let asked=0;
+// A line written after the recordings were made may wait for the next session, and is silent until then. Only the later replies and the talk that carries on from the phone may.
+const waiting=new Set([MORE,REACT].flatMap(t=>Object.entries(t)).flatMap(([n,m])=>Object.values(m).flat().map(l=>n+lineKey(l[0]))).concat(Object.entries(FOLLOW).flatMap(([n,l])=>l.flatMap(c=>Object.values(c)).map(x=>n+lineKey(x[0])))).concat(Object.entries(NEW_LINES).flatMap(([n,l])=>l.map(x=>n+lineKey(x[0]))),HER_LINES.map(t=>'Chloe'+lineKey(t)),Object.entries(ELSEWHERE).flatMap(([n,w])=>Object.values(w).flatMap(([places,l])=>places.map(p=>n+lineKey(l[0].replace('{p}',WHERE[p][0])))))));let asked=0;
 for(const n in RECORDED){const all=new Set((n==='Chloe'?HERS:LINES.filter(l=>l[0]===n)).map(l=>l[3])),keys=RECORDED[n].keys.split(' ');for(const k of keys){assert(all.has(k),n+' '+k);assert(statSync(new URL(`assets/neural-audio/recorded/town/${n.toLowerCase()}/${k}.mp3`,root)).size>1500,n+' '+k);}for(const k of all)if(!keys.includes(k)){assert(waiting.has(n+k),n+' is half old and half new: '+k);asked++;}}
 const say=new Set(Object.values(SAY).flat().map(l=>l[4]));for(const f of PRACTICE){assert(say.has(f),f);assert(statSync(new URL('assets/neural-audio/recorded/characters/'+f,root)).size>1500,f);}
 const site=readFileSync(new URL('js/human-audio.js',root),'utf8'),gen=readFileSync(new URL('scripts/generate-town-voices.py',root),'utf8');
