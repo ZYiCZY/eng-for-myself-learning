@@ -3,7 +3,7 @@
 import {REPLIES,TELL} from './replies.js';
 import {MORE} from './replies-more.js';
 import {REACT,FOLLOW} from './replies-reactions.js';
-import {TEXTS} from './life.js';
+import {TEXTS} from './life.js?v=20261226-town30';
 export const LEVELS={easy:['Easy','簡單','短句子，常用的字'],normal:['Natural','自然','朋友平常說話的樣子'],stretch:['Challenge','挑戰','更道地的說法，先自己打字，中文先藏起來']};
 export const levelOf=S=>LEVELS[S.level]?S.level:'normal';
 /* ---- the same conversations, shorter or richer. Lined up with VOICE[n].talks followed by TALKS for that friend. e: line, then each choice with its reply. h: the richer line ---- */

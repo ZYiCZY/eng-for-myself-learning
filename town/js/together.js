@@ -1,5 +1,5 @@
 // Friends with each other: who meets whom in the evening, what they say when they do, and what each of them remembers about Chloe. All written for this island.
-import {dice,day} from './life.js';
+import {dice,day} from './life.js?v=20261226-town30';
 const s=(a,b,about,aboutZh,at,lines,sides)=>({a,b,about,aboutZh,at,lines,sides});
 /* lines: [who, English, 中文]. sides: what Chloe can say: [English, 中文, who likes it, who answers, English, 中文]. */
 export const SCENES=[
