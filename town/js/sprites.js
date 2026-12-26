@@ -73,7 +73,13 @@ function paintCardigan(g,o){
  return true;
 }
 /* One frame with its foot point at (x,y). */
-export function frame(g,sheet,i,x,y,s=1,flip=false){if(outfitFrame(g,sheet,i,x,y,s,flip))return;const im=img(sheet);if(!im.ok)return;const [a,b,w,h,ax]=ATLAS[sheet][i];g.save();g.translate(x,y);g.scale(flip?-s:s,s);g.drawImage(im,a,b,w,h,-ax,-h,w,h);g.restore();}
+export function frame(g,sheet,i,x,y,s=1,flip=false){
+ if(sheet==='bedsleep'&&img('chloe-shift').ok){
+  const [,,w,h,ax]=ATLAS[sheet][i];
+  g.drawImage(img('chloe-shift'),i*400,356,w,h,x-ax*s,y-h*s,w*s,h*s);
+  return;
+ }
+ if(outfitFrame(g,sheet,i,x,y,s,flip))return;const im=img(sheet);if(!im.ok)return;const [a,b,w,h,ax]=ATLAS[sheet][i];g.save();g.translate(x,y);g.scale(flip?-s:s,s);g.drawImage(im,a,b,w,h,-ax,-h,w,h);g.restore();}
 /* One frame centred in a box, for buttons and icons. */
 export function icon(g,sheet,i,x,y,w,h){
  if(outfitFrame(g,sheet,i,x+w/2,y+h,Math.min(w/190,h/466),false))return;
@@ -96,6 +102,7 @@ export function bust(cv,who,mood='smile'){const g=cv.getContext('2d'),W=cv.width
  const im=who==='Chloe'?img('faces'):CREW[who]?img(CREW[who][0]):img('p-'+who.toLowerCase());cv.dataset.w=who+mood;if(im.ok)draw();else im.ready.then(()=>{if(cv.dataset.w===who+mood&&im.ok)draw();});}
 /* A person. o: sheet, x,y feet, s scale, step, dir, vert, moving, seat, back, eat, pose, t */
 export function person(g,o){
+ if(o.sheet==='apron'&&chloe(g,o.shiftPose??0,o.x,o.y,o.s,false,'chloe-shift'))return;
  if((o.sheet==='pyjamas'||o.sheet==='cardigan')&&paintLeisure(g,o))return;
  if(o.sheet==='cardigan'&&paintCardigan(g,o))return;
  const {sheet,x,y,s,t}=o;let f=0,flip=o.dir<0,dy=0;const beat=Math.floor((o.step||0)*2.6)%2,b2=Math.floor((o.step||0)*3)%2;

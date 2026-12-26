@@ -85,7 +85,7 @@ function earn(n,en,zh){book(S,n,en,zh);hud();save();const e=$('#money');e.classL
 /* go: where a tap on the notice leads. Such a notice also stays a little longer. */
 let toastT;function toast(en,zh='',go=null,duration=3600){const e=$('#toast');e.innerHTML='';e.classList.toggle('go',!!go);e.onclick=go?()=>{e.classList.remove('on');go();}:null;if(go){e.tabIndex=0;e.setAttribute('role','button');}else{e.removeAttribute('tabindex');e.setAttribute('role','status');}e.onkeydown=go?k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();k.stopPropagation();e.onclick();}}:null;const b=document.createElement('b');b.textContent=en;e.append(b);if(zh&&S.zh){const s=document.createElement('span');s.textContent=zh;e.append(s);}e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{e.classList.remove('on');e.removeAttribute('tabindex');},go?7000:duration);}
 const face=(canvas,who,mood='smile')=>bust(canvas,who,mood);
-const wearing=()=>me.apron?'apron':S.fit;
+const wearing=()=>me.apron?'apron':me.bed?'pyjamas':S.fit;
 const bond=n=>S.bond[n]||0,hearts=n=>Math.min(5,Math.floor(bond(n)/3));
 const closer=(n,v)=>{const b=hearts(n);S.bond[n]=Math.max(0,bond(n)+v);if(hearts(n)>b)toast(`You and ${n} are closer now.`,`和 ${n} 更熟了。`);};
 /* ---- English: words to tap, answers to type ---- */
@@ -161,7 +161,7 @@ function eat(){if(!S.hold||me.busy)return;if(PRESENTS.includes(S.hold)){toast('I
 const FULL=()=>PRESENTS.includes(S.hold)?['Your hands are full. Give that present to someone first.','手上還有禮物，先送給朋友吧。']:['Your hands are full. Eat that first.','手上還有東西，先吃掉吧。'];
 G.give=k=>{if(S.hold)toast(...FULL());else{S.hold=k;toast(...(PRESENTS.includes(k)?['All wrapped up. Now, who’s it for?','包好了。要送給誰呢？']:['Find a seat and enjoy it.','找個位子坐下來吃吧。']));hud();save();}};
 G.make=(k,en,zh)=>{if(S.hold)return G.give(k);lock=2.6;me.pose='work';me.poseT=2.6;toast(en,zh);setTimeout(()=>G.give(k),2600);};
-G.sleep=it=>{me.bed=it;me.x=it.x;me.y=it.y;me.path=[];me.napT=5;me.skip=S.time.mode==='story';toast('Sweet dreams…',follower?`做個好夢……${follower.name} 在樓下等妳。`:'做個好夢……');hud();};
+G.sleep=it=>{img('chloe-shift');me.bed=it;me.x=it.x;me.y=it.y;me.path=[];me.napT=5;me.skip=S.time.mode==='story';toast('Sweet dreams…',follower?`做個好夢……${follower.name} 在樓下等妳。`:'做個好夢……');hud();};
 /* A typed order: named the thing and was polite, forgot the manners or the name, or claimed to be the food. */
 const ordered=(t,w)=>/\b(i am|i’m|i'm|im) (a |an |the )?\w+/i.test(t)&&!/\b(like|having|after|looking)\b/i.test(t)?-1:/\b(please|could|may|can i|i’d like|i'd like|i would like|would you|i’ll have|i'll have|might i|wondering if i)\b/i.test(t)?1:0;
 G.shop=async id=>{const s=SHOPS[id];if(S.hold){toast(...FULL());return;}
@@ -196,15 +196,37 @@ G.clothes=async talk=>{if(talk){const i=await ask('tailor','Hi! Are you after an
 /* ---- the café shift ---- */
 G.work=async()=>{if(S.need.energy<15){toast('You’re too tired. Have a rest first.','太累了，先休息一下吧。');feel('sleepy');return;}
  const go=await ask('barista','Five customers, one apron. Listen to each order and pick the right tray. Ready?','五位客人，一條圍裙。看懂點單、選對托盤。準備好了嗎？',[['Ready!','準備好了！'],['Maybe later.','晚點再說。']]);if(go)return;
+ const art=img('chloe-shift');
+ let finished=false,timer;
+ const leaveShift=()=>{
+  clearTimeout(timer);me.apron=false;me.shiftPose=null;
+  if(!finished&&won){earn(won,'A shift at the Copper Kettle','咖啡廳打工');toast(`You left early with £${won}.`,`提早下班，領到 £${won}。`);}
+  finished=true;
+ };
  me.apron=true;me.x=900;me.y=560;let won=0,right=0;const list=shuffle(shiftAt(level())).slice(0,5),who=shuffle(folk.map(f=>f.name)),all=TRAYS;
  const round=n=>{const [en,items,zh]=list[n],start=performance.now(),swap=()=>{const a=[...items];if(a.length>1&&Math.random()<.4)a[Math.floor(Math.random()*a.length)]=pick(all.filter(k=>!items.includes(k)));else if(a.length===1&&Math.random()<.5)a.push(pick(all.filter(k=>!items.includes(k))));else a[0]=pick(all.filter(k=>!items.includes(k)));return a;},key=a=>[...a].sort().join();
   const trays=[items];while(trays.length<3){const a=swap();if(!trays.some(b=>key(b)===key(a)))trays.push(a);}
-  sheet('Your shift',`第 ${n+1} 位客人，共 5 位`,b=>{b.classList.add('job');const top=document.createElement('div');top.className='order';const c=document.createElement('canvas');c.width=c.height=200;face(c,who[n]);const p=document.createElement('p');p.textContent=en;const z=document.createElement('p');z.className='zh';z.textContent=zh;const w=document.createElement('div');w.append(p,z);top.append(c,w);const row=document.createElement('div');row.className='trays';b.append(top,row);
-   for(const a of shuffle(trays)){const k=document.createElement('button');k.type='button';k.setAttribute('aria-label',a.join(' and '));k.append(pic(168,104,q=>{q.fillStyle='rgba(70,45,30,.16)';q.beginPath();q.ellipse(84,92,78,9,0,0,7);q.fill();a.forEach((f,i)=>food(q,f,a.length>1?46+i*76:84,96,a.length>1?76:88));}));k.onclick=()=>{const ok=key(a)===key(items),fast=performance.now()-start<9000;row.querySelectorAll('button').forEach(x=>x.disabled=true);k.classList.add(ok?'yes':'no');if(ok){right++;closer(who[n],1);const v=fast?6:4;won+=v;p.textContent=fast?`Wow, that was quick! Keep the change.  +£${v}`:`Perfect, thank you.  +£${v}`;z.textContent=fast?'哇，好快！不用找了。':'太好了，謝謝。';}else{p.textContent='Oh. That’s not quite what I ordered.';z.textContent='呃，這不太像我點的。';}setTimeout(()=>{if($('#sheet').hidden)return;n<4?round(n+1):done();},1500);};row.append(k);}
-  },()=>{if(!round.next)me.apron=false;});};
- const done=()=>{sheet.close();me.apron=false;earn(won,'A shift at the Copper Kettle','咖啡廳打工');need('energy',-14);need('social',6);feel(right>3?'laugh':'smile');ask('barista',right===5?`Five out of five! Here’s £${won}.`:right?`${right} out of 5. Here’s £${won} for today.`:'Tough shift. Come back tomorrow?',right===5?`五位全對！這是 £${won}。`:right?`答對 ${right} 位，今天的薪水 £${won}。`:'今天不太順，再來一次吧？');};
+  sheet('Your shift',`第 ${n+1} 位客人，共 5 位`,b=>{b.classList.add('job');const top=document.createElement('div');top.className='order';const c=document.createElement('canvas');c.width=c.height=200;face(c,who[n]);const p=document.createElement('p');p.textContent=en;const z=document.createElement('p');z.className='zh';z.textContent=zh;const w=document.createElement('div');w.append(p,z);top.append(c,w);
+   const server=document.createElement('canvas');
+   server.width=128;server.height=192;
+   server.style.cssText='width:clamp(38px,10vw,62px);height:auto;align-self:flex-end;border:none;box-shadow:none;background:none';
+   server.hidden=true;top.append(server);
+   const show=i=>{
+    me.shiftPose=i;
+    if(!art.ok)return;
+    server.hidden=false;
+    const q=server.getContext('2d');q.clearRect(0,0,128,192);
+    q.drawImage(art,i*256+54,4,148,220,0,0,128,192);
+   };
+   show(1);
+   art.ready.then(()=>{if(server.isConnected&&!finished)show(me.shiftPose);});
+   const row=document.createElement('div');row.className='trays';b.append(top,row);
+   for(const a of shuffle(trays)){const k=document.createElement('button');k.type='button';k.setAttribute('aria-label',a.join(' and '));k.append(pic(168,104,q=>{q.fillStyle='rgba(70,45,30,.16)';q.beginPath();q.ellipse(84,92,78,9,0,0,7);q.fill();a.forEach((f,i)=>food(q,f,a.length>1?46+i*76:84,96,a.length>1?76:88));}));k.onclick=()=>{const ok=key(a)===key(items),fast=performance.now()-start<9000;row.querySelectorAll('button').forEach(x=>x.disabled=true);k.classList.add(ok?'yes':'no');if(ok){right++;closer(who[n],1);const v=fast?6:4;won+=v;p.textContent=fast?`Wow, that was quick! Keep the change.  +£${v}`:`Perfect, thank you.  +£${v}`;z.textContent=fast?'哇，好快！不用找了。':'太好了，謝謝。';}else{p.textContent='Oh. That’s not quite what I ordered.';z.textContent='呃，這不太像我點的。';}show(ok?(n===4?3:items.includes('coffee')?2:0):1);
+   timer=setTimeout(()=>{if(finished||!row.isConnected)return;n<4?round(n+1):done();},1500);};row.append(k);}
+  },leaveShift);};
+ const done=()=>{finished=true;sheet.close();earn(won,'A shift at the Copper Kettle','咖啡廳打工');need('energy',-14);need('social',6);feel(right>3?'laugh':'smile');ask('barista',right===5?`Five out of five! Here’s £${won}.`:right?`${right} out of 5. Here’s £${won} for today.`:'Tough shift. Come back tomorrow?',right===5?`五位全對！這是 £${won}。`:right?`答對 ${right} 位，今天的薪水 £${won}。`:'今天不太順，再來一次吧？');};
  // quitting halfway still pays for what was done
- const oldRound=round;let finished=false;const run=n=>oldRound(n);run(0);$('#sheet .x').onclick=()=>{sheet.close();me.apron=false;if(won&&!finished){finished=true;earn(won,'A shift at the Copper Kettle','咖啡廳打工');toast(`You left early with £${won}.`,`提早下班，領到 £${won}。`);}$('#sheet .x').onclick=()=>sheet.close();};};
+ round(0);};
 /* ---- flying ---- */
 G.checkin=async()=>{if(S.pass){await ask('agent',`You’re all set for ${CITIES[S.pass.to].en}. Security is next.`,`前往${CITIES[S.pass.to].zh}已經辦好了，接下來過安檢。`);return;}
  const ks=Object.keys(CITIES),i=await ask('agent','Good morning! Where are you flying today?','您好！今天要飛去哪裡？',[...ks.map(k=>[`${CITIES[k].en}, please.  £${CITIES[k].fare}`,`${CITIES[k].zh}來回機票`]),['Nowhere yet.','還沒決定。']]);if(i===ks.length)return;const c=CITIES[ks[i]];
@@ -709,7 +731,7 @@ const depth=y=>.45+.09*clamp((y-470)/230,-.2,1.1);
 function person(q,f,s){const isMe=f===me;
  if(f.seat?.back){q.save();q.beginPath();q.rect(f.x-90,f.y-444,180,366);q.clip();frame(q,isMe?wearing():f.name,3,f.x,f.y+20,.47);q.restore();return;}
  if(f.seat?.hall){q.save();q.beginPath();q.rect(f.x-90,200,180,247);q.clip();frame(q,isMe?wearing():f.name,3,f.x,592,.52);q.restore();return;}
- paintPerson(q,{sheet:isMe?wearing():f.name,x:f.x,y:f.y,s,t:t+(isMe?0:f.x*.01),step:f.step,dir:f.dir,vert:f.vert||0,moving:f.moving,seat:!!f.seat,eat:f.busy==='eat',item:f.eating,remaining:f.busyT,pose:f.pose,mood:isMe&&me.moodT>0?f.mood:''});
+ paintPerson(q,{sheet:isMe?wearing():f.name,x:f.x,y:f.y,s,t:t+(isMe?0:f.x*.01),step:f.step,dir:f.dir,vert:f.vert||0,moving:f.moving,seat:!!f.seat,eat:f.busy==='eat',shiftPose:f.shiftPose,item:f.eating,remaining:f.busyT,pose:f.pose,mood:isMe&&me.moodT>0?f.mood:''});
  const h=isMe&&S.hold;if(h&&!f.busy&&!(f.moving&&f.vert<0))food(q,h,f.x+(f.seat?0:f.dir*30*s/.5),f.y-(f.seat?92:98)*s/.5,58*s/.5);}
 /* a painted thought bubble: Chloe's face when her mood changes, or what she is eating */
 function thought(q,x,y,k,what){q.save();q.translate(x,y);q.scale(k,k);q.fillStyle='rgba(255,252,242,.96)';q.strokeStyle='rgba(110,85,60,.55)';q.lineWidth=2;q.beginPath();q.arc(0,-36,34,0,7);q.fill();q.stroke();for(const [a,b,r] of [[-14,6,6],[-20,18,3.5]]){q.beginPath();q.arc(a,b,r,0,7);q.fill();q.stroke();}
@@ -782,6 +804,7 @@ let last=0;function loop(now){if(S.calm&&now-last<30){requestAnimationFrame(loop
 /* ---- start: the things in view first, everything else quietly afterwards ---- */
 if(wearing()==='cardigan')img('chloe-watercolour');
 img('chloe-leisure');
+img('chloe-shift');
 const first=['grass','sand','cobble','water','buildings','academy','props','vehicles','shops','bankhouse',wearing(),'faces',...Object.keys(HOMES),'snacks'];let got=0;first.forEach(n=>img(n).ready.then(()=>{$('#load i').style.width=++got/first.length*100+'%';}));
 /* Back to the room, the seat in the cinema and the friend she was with. */
 function carryOn(){const a=S.at;settled=true;if(!a)return;const f=a.with&&HOMES[a.with]&&friend(a.with);
