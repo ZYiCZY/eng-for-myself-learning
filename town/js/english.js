@@ -2,6 +2,8 @@
 // Nothing here is a machine that understands everything. Typed answers are compared with the written ones, and a short list of common slips is checked.
 import {REPLIES,TELL} from './replies.js';
 import {MORE} from './replies-more.js';
+import {REACT,FOLLOW} from './replies-reactions.js';
+import {TEXTS} from './life.js';
 export const LEVELS={easy:['Easy','簡單','短句子，常用的字'],normal:['Natural','自然','朋友平常說話的樣子'],stretch:['Challenge','挑戰','更道地的說法，先自己打字，中文先藏起來']};
 export const levelOf=S=>LEVELS[S.level]?S.level:'normal';
 /* ---- the same conversations, shorter or richer. Lined up with VOICE[n].talks followed by TALKS for that friend. e: line, then each choice with its reply. h: the richer line ---- */
@@ -145,7 +147,9 @@ const KINDS=[ // the first that fits, so the clearest come first
  ['bye',/\b(bye|goodbye|good ?night|see (you|ya)( (later|soon|tomorrow|then))?|talk (to you )?later|gotta go|(have|need) to go( now)?)[ !.]*$/],
  ['no',/\bsorry\b.*\b(can't|cannot|busy|won't)\b/],['sorry',/\b(sorry|apologi[sz]e|my fault)\b/],
  ['love',/\b(miss|love) (you|u)\b/],['good',/\b(passed|i won|good news|got the job|happy|excited|i did it|full marks)\b(?! (birthday|new year|christmas|holidays|halloween|easter|valentine))[^?]*$/],
- ['laugh',/\b(ha(ha)+h?|lol|lmao|hehe|that's (so )?funny)\b/],['unsure',/\b(don't know|not sure|no idea|dunno)\b|^ (maybe|perhaps)\b/],
+ ['oops',/^ (oh,? )?(oops(ie|y)?|o+ps|whoops|my bad|uh[- ]?oh|yikes)\b/],
+ ['ohno',/^ (oh,? )?(no{2,}|oh no+|omg|oh my( god| gosh| goodness)?|a+w+|poor (you|him|her|thing|\w+)|(that|this|it) (sucks|stinks)|what a (shame|pity)|too bad)\b/],
+ ['laugh',/😂|🤣|😆|😄|哈哈|\b(ha(ha)+h?|(ha){2,}|lmfao|rofl|lol|lmao|hehe|that's (so )?funny|hilarious)\b|^ (so|how|very) funny\b/],['unsure',/\b(don't know|not sure|no idea|dunno)\b|^ (maybe|perhaps)\b/],
  // What it is about, once it is clear that nothing above fits. These replies suit a question as well as a remark.
  ['festive',/\b(merry christmas|christmas|xmas|new year('s)?|birthday|halloween|easter|happy holidays|valentine('s)?|anniversary)\b/],
  ['joke',/\bjokes?\b|\bmake me laugh\b|\bsomething funny\b/],
@@ -166,12 +170,20 @@ const KINDS=[ // the first that fits, so the clearest come first
  ['weather',/\b(weather|rain|rains|rained|raining|rainy|sunny|snow|snowed|snowing|cloudy|windy|storms?|typhoon|umbrella|humid|degrees|freezing|(it's|it is|so|too|very|really) (cold|hot|warm)( (today|outside|here|now))?[ ?!.]*$|(cold|hot|warm) (today|outside|day|weather))\b/],
  ['work',/\b(my (new )?(job|boss)|at work|after work|(go|going|went) to work|off work|work(ed|ing)? (late|today|tomorrow|all day)|overtime|colleagues?|coworkers?|part-?time|my shift|job interview|the office|internship|salary)\b/],
  ['taste',/\b(what|which|who)('s| is| are) your favou?rite\b|\b(do|did|don't) (you|u) (really )?(like|love|hate|prefer|enjoy)\b|\bwhat (do|kind of|sort of) [^?]*(you|u) (like|love|enjoy)\b|\byour (hobby|hobbies)\b/],
+ ['how',/^ (and |what about |how about )(you|u|yourself)[ ?!.]*$/],['really',/^ (what|huh|eh|pardon)[ ?!.]*$/],
+ ['fine',/^ (oh |yes,? |yeah,? )?(i'm |im |i am |i feel |feeling )(very |pretty |so |really |quite |just |doing )*(good|fine|great|not bad|not too bad|all right|alright|ok|okay|well)( thanks| too| today)?[ !.,]*$|^ not (too )?bad[ !.,]*$/],
+ ['wow',/^ (oh |so |that's |that is |how |very )*(wow+|woah|whoa|cool|nice|great|good|amazing|awesome|lovely|perfect|wonderful|fantastic|brilliant|impressive|interesting|cute|well done|good job|good for you)( one| job)?[ !.,]*$|^ (👏|😍|🤩|🎉)/],
+ ['love',/^ (❤|💕|🥰|😘)/],['ok',/^ 👍/],['ohno',/^ (😢|😭|😱|🥺)/],
+ ['hm',/^ (h+m+|m+h+m*|u+m+|u+h+|e+r+m*|oh|ah+|well|so)[ .…,!]*$|^[^a-z0-9㐀-鿿]*$/],
  ['ask',/\?\s*$|^ *(what|why|how|when|where|who|do|does|did|are|is|can|could|would|will|have)\b/],
  ['hi',/^ (hi|hello|hey|hiya|yo|good (morning|afternoon|evening))\b[^?]{0,16}$/],
  ['ok',/^ (oh )?(ok|okay|yes|yeah|yep|yup|sure|alright|all right|fine|i see|got it|right|cool)( then| thanks)?[ !.,]*$/],
  ['yes',/^ (oh |ok |okay )?(yes|yeah|yep|sure|ok|okay|deal|of course|sounds (good|great|fun))\b|\b(i'd love to|love to|good idea|let's)\b/],
  ['no',/^ (no|nope|not)\b|\b(can't|cannot|won't|another time|not today|later)\b/]];
 export const KIND=t=>{const q=' '+t.trim().toLowerCase().replace(/[’‘]/g,"'")+' ';return KINDS.find(([,re])=>re.test(q))?.[0]||'tell';};
+/* “Good” on its own answers “How are you?” if that was asked, and otherwise admires something. */
+const ASKED=/\b(how (are|do) you|how about you|and you|what about you|you\?|how are you holding up)\b[^?]*\?\s*$|\b(you|yourself)\?\s*$/i;
+export const kindAfter=(text,last='')=>{const k=KIND(text);return ASKED.test(last)&&(k==='wow'||k==='ok'||k==='thanks')&&/^\s*(oh |i'm |i’m )?(very |pretty |so )*(good|fine|great|ok|okay|alright|all right|perfect|wonderful|lovely)\b/i.test(text)?'fine':k;};
 const r=(low,thanks,ask,yes,no,tell,rude)=>({low,thanks,ask,yes,no,tell,rude});
 export const ANSWER={
 Draco:r(['Come here, Lottie. Sit down and tell me properly.','過來，Lottie。坐下，好好告訴我。'],['Don’t mention it. Really. People might hear.','別提了。真的，會被別人聽到。'],['An excellent question. I shall pretend I know.','問得好。我會假裝我知道。'],['Good. I’d already assumed as much.','很好，我早就料到了。'],['As you wish, Windsor. The offer stands.','隨妳，溫莎。隨時有效。'],['Is that so? Go on, I’m listening.','是嗎？繼續說，我在聽。'],['Charming. Try again when you’ve had tea.','真有魅力。喝過茶再說一次吧。']),
@@ -185,8 +197,19 @@ Eddie:r(['I’m sorry to hear that. Is there anything I can do?','聽到這個�
 Freddy:r(['Oh dear. Shall I do something silly? I’m good at that.','噢天啊。要我做點蠢事嗎？我很擅長。'],['Would you mind saying that again in front of Eddie?','妳可以在 Eddie 面前再說一次嗎？'],['I have an answer. It may even be the right one.','我有答案，說不定還是對的。'],['Marvellous! What could possibly go wrong?','太妙了！能出什麼錯呢？'],['A blow. But I shall recover by teatime.','真是打擊。不過下午茶前我就會好。'],['Good heavens. And then?','我的天，然後呢？'],['I’ve had worse from my own brother.','我親弟弟對我說過更難聽的。']),
 Susie:r(['Right. Phone off, kettle on. Tell me.','好。手機關掉，水燒上。跟我說。'],['You’re welcome. No invoice this time.','不客氣，這次不收費。'],['It depends. It always depends.','看情況。永遠都要看情況。'],['Good. I’ll hold you to that.','很好，我會記得妳答應過。'],['A clear no. I respect that.','拒絕得很清楚，我欣賞。'],['Noted. Go on.','記下了，繼續。'],['Careful. I write everything down.','小心，我什麼都會記下來。'])};
 /* Every kind has a list. The first lines are the oldest ones, and MORE follows them. */
-for(const n in ANSWER){const a=ANSWER[n];Object.assign(a,REPLIES[n]);if(TELL[n])a.tell=TELL[n];for(const k in a)a[k]=[a[k]];for(const k in MORE[n])a[k]=[...(a[k]||[]),...MORE[n][k]];}
+for(const n in ANSWER){const a=ANSWER[n];Object.assign(a,REPLIES[n]);if(TELL[n])a.tell=TELL[n];for(const k in a)a[k]=[a[k]];for(const k in MORE[n])a[k]=[...(a[k]||[]),...MORE[n][k]];Object.assign(a,REACT[n]);}
 /* Real help, for a line that sounds as if she is in danger. 1925 is Taiwan’s free helpline, open all day. */
 const HELPLINE='（小島的朋友是寫好的角色，幫不上真的忙。如果妳真的很難受，現在就可以打 1925 安心專線，免費，24 小時都有人接；有立即危險請打 119 或 110。）';
 /* What this friend says now to that kind of line. They take turns, so nothing comes back until the rest have been heard; said remembers whose turn it is. */
 export function answer(n,kind,said,random=Math.random){const list=ANSWER[n][kind],key=n+':'+kind,i=Number.isInteger(said[key])?(said[key]+1)%list.length:Math.floor(random()*list.length);said[key]=i;return kind==='crisis'?[list[i][0],list[i][1]+HELPLINE]:list[i];}
+
+/* ---- the last thing said ---- */
+const GROUP={oops:'oops',sorry:'oops',laugh:'fun',wow:'fun',good:'fun',ohno:'aww',really:'ask',hm:'more'},enders=(n,c)=>[TEXTS[n].chat[c][0],...TEXTS[n].chat[c].slice(1).map(x=>x[1]),...Object.values(FOLLOW[n][c])].map(l=>l[0]);
+/* If the friend was in the middle of one of their small conversations and what she typed is a reaction to it, the answer stays on that subject. Each of these is said once in a conversation; after that, and for anything that starts another subject, it returns null. */
+export function follow(n,text,box){const theirs=box.filter(m=>!m.me),last=theirs.at(-1)?.en,c=TEXTS[n]?.chat.findIndex((_,i)=>enders(n,i).includes(last))??-1;if(c<0)return null;
+ const kind=kindAfter(text,last),q=plain(text),mine=words(text),about=new Set(words(TEXTS[n].chat[c].flat(2).filter(t=>/[a-z]/i.test(t)).join(' ')).filter(w=>!COMMON.has(w)));
+ let g=GROUP[kind];
+ if(kind==='ask'&&(/^(why|how|what|when|where|who)( (so|come|not|now|then|happened|else|is that|was that|did you|did it|did (he|she|they)|do you mean))*$/.test(q)||/^(why|how) (did|does|do|is|was|would) (it|she|he|they|that|this|you)\b/.test(q)))g='ask';
+ if(!g&&!CLEAR.has(kind)&&!asks(text)&&mine.some(w=>about.has(w)))g='more';
+ if(!g)return null;
+ const start=box.findLastIndex(m=>!m.me&&m.en===TEXTS[n].chat[c][0][0]),said=new Set(box.slice(Math.max(0,start)).map(m=>m.en)),line=FOLLOW[n][c][g];return said.has(line[0])?null:line;}

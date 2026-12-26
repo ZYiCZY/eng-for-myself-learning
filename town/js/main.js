@@ -24,7 +24,7 @@ import {book,join as joinPurse,firstPlayed,readFirst,firstMessages} from './shar
 import {SCENES,together,meetups,pair,RECALL,LET_DOWN,TRUST,FUN,step} from './together.js';
 import {makeAlbum} from './album.js';
 import {makeHandset} from './handset.js';
-import {LEVELS,levelOf,levelled,pieces,check,closest,KIND,answer as inTurn} from './english.js?v=20261225-town27';
+import {LEVELS,levelOf,levelled,pieces,check,closest,kindAfter,follow,answer as inTurn} from './english.js?v=20261226-town29';
 import {setOff,setDates,WEEK,day,hour as hourOf,weekday,weekend,two,clock,WHERE,INDOOR,plan,TEXTS,fill,arriving,dice} from './life.js';
 import {LESSONS,lessonOf,lessonAt} from './lessons.js';
 import {waysAt,HELLO,MORE,shiftAt,TRAYS} from './service.js';
@@ -302,7 +302,7 @@ function friendsSheet(){sheet('Friends','朋友和你們一起做過的事',b=>{
 async function chatter(f){const n=f.name,list=[...VOICE[n].talks,...TALKS.filter(e=>e.n===n)],i=(S.talked[n]||0)%list.length,e=levelled(n,i,list[i],level());S.talked[n]=i+1;
  const c=await ask(n,e.t,e.z,e.choices.map(c=>[c.t,c.z]),'smile',{type:true,first:level()==='stretch'});
  if(typeof c==='number'){const r=e.choices[c];await ask(n,r.r,r.rz,undefined,'happy');closer(n,r.delta);need('social',6+r.delta*3);feel(r.delta>1?'laugh':'happy');}
- else{const found=check(c.text),easy=levelled(n,i,list[i],'easy'),k=closest(found.fix,list[i].choices.map((x,j)=>[x.t,easy.choices[j].t])),r=e.choices[k],kind=r?'':KIND(found.fix),l=r?[r.r,r.rz]:inTurn(n,kind,S.said??={});
+ else{const found=check(c.text),easy=levelled(n,i,list[i],'easy'),k=closest(found.fix,list[i].choices.map((x,j)=>[x.t,easy.choices[j].t])),r=e.choices[k],kind=r?'':kindAfter(found.fix,e.t),l=r?[r.r,r.rz]:inTurn(n,kind,S.said??={});
   await ask(n,...l,undefined,['rude','low','crisis'].includes(kind)?'sad':'happy',S.life?{}:{note:slipNote(c.text,found)});if(kind!=='rude'){closer(n,r?Math.max(1,r.delta):1);need('social',8);}if(!['low','crisis'].includes(kind))feel(kind==='rude'?'wow':'happy');}
  save();}
 async function talk(f){stop();if(f.x!==me.x){me.dir=f.x>me.x?1:-1;f.dir=-me.dir;}f.path=[];f.rest=4;const m=S.mission,k=errandOf(f.name);
@@ -445,7 +445,7 @@ function chat(n){thread=null;const T=TEXTS[n];sheet(n,'',b=>{hand.backTo(inbox);
     else if(S.meet?.n!==n)say('Sorry, I only just saw this!','抱歉，我現在才看到！',my=>{q.done=true;send(n,my,T.no);});}
    say('Where are you?','你在哪裡？',my=>{const w=plan(n,now()).place;send(n,my,follower?.name===n?['Er… right next to you?','呃……就在妳旁邊？']:fill(T.here,n,now()));if(w!=='bed')need('social',1);});
    if(follower?.name!==n&&!room?.abroad&&room?.id!=='hall')say('Can you come and find me?','可以來找我嗎？',my=>{const p=plan(n,now()).place,yes=!['school','bed'].includes(p)&&!kept.has(n)&&(hearts(n)>1||rel(n).trust>=6||dice('come',n,Math.floor(now()/60))>.3);if(send(n,my,yes?T.come:fill(T.busy,n,now()))&&yes)coming=n;});}
-  if(!waiting)(hand.out?reply:row).append(typeRow(text=>{const found=check(text),i=closest(found.fix,lines.map(l=>[l[0]])),my=[text,'',S.life?{}:{fix:found.fix,why:found.why}];if(i>=0)lines[i][1](my);else{const kind=KIND(found.fix);const bonus=['crisis','rude','askme'].includes(kind)?null:extraReply(n,text,box(n));send(n,my,bonus??inTurn(n,kind,S.said??={}),kind==='crisis');if(kind!=='rude')need('social',2);}},'Write your own message'));
+  if(!waiting)(hand.out?reply:row).append(typeRow(text=>{const found=check(text),i=closest(found.fix,lines.map(l=>[l[0]])),my=[text,'',S.life?{}:{fix:found.fix,why:found.why}];if(i>=0)lines[i][1](my);else{const kind=kindAfter(found.fix,box(n).findLast(m=>!m.me)?.en),bonus=['crisis','rude','askme'].includes(kind)?null:follow(n,found.fix,box(n))??extraReply(n,text,box(n));send(n,my,bonus??inTurn(n,kind,S.said??={}),kind==='crisis');if(kind!=='rude')need('social',2);}},'Write your own message'));
   if(!hand.out)row.append(button('← All messages','回訊息列表',()=>inbox(),'back'));
   const last=list.lastElementChild;setTimeout(()=>last&&last.scrollIntoView({block:'nearest'}),0);},hangUp);thread=n;badge();save();}
 let coming=null;const hangUp=()=>{thread=null;if(!coming)return;const c=coming;coming=null;const g=guests.find(o=>o.name===c)||null;setTimeout(()=>join(c,g).then(()=>bubble(friend(c),VOICE[c].wave)),1000);};
