@@ -28,7 +28,9 @@ export const siteIndex=()=>index;
 export async function room(){try{const e=await navigator.storage.estimate();return Number.isFinite(e.quota)?{used:e.usage||0,free:Math.max(0,e.quota-(e.usage||0))}:null;}catch{return null;}}
 
 /* What the panel shows: the site's list next to what is on this device. */
-export async function overview(){
+let clearing=Promise.resolve(); // while a pack is being deleted nobody looks: it would seem gone too early, and looking could bring the emptied store back
+export async function overview(){await clearing;return survey();}
+async function survey(){
  const here=new Map(),c=supported()&&await caches.has(STATE)?await caches.open(STATE):null; // looking must not leave anything behind
  if(c)for(const q of await c.keys()){const m=new URL(q.url).pathname.match(/\/__ecu\/info\/([a-z-]+)$/);const kept=m&&await c.match(q);if(kept)here.set(m[1],await kept.json());} // a pack may be deleted while this reads
  const list=(index?.packs||[...here.values()].map(i=>i.pack)).map(p=>{const i=here.get(p.id)||null,job=jobs.get(p.id)||null;
@@ -97,10 +99,13 @@ async function fetchPack(id,job){
 }
 export async function remove(id){
  if(jobs.has(id)){const p=jobs.get(id).promise;stop(id);await p.catch(()=>{});}
+ const work=clearing.then(()=>clear(id));clearing=work.catch(()=>{});
+ await work;changed();
+}
+async function clear(id){
  for(const k of ['active','next','info'])await drop(k,id);
  await tellWorker();await caches.delete(cacheName(id));
- if(!installed()&&!(await overview()).packs.some(p=>p.info)){await caches.delete(STATE);await caches.delete('ecu-offline-cdn');await (await navigator.serviceWorker.getRegistration(BASE))?.unregister();}
- changed();
+ if(!installed()&&!(await survey()).packs.some(p=>p.info)){await caches.delete(STATE);await caches.delete('ecu-offline-cdn');await (await navigator.serviceWorker.getRegistration(BASE))?.unregister();}
 }
 /* What an update would cost, so a big one can wait for the person's word. */
 export async function updateSize(id){const {files}=await json('offline/'+id+'.json'),have=await keptHashes(id);return Object.values(files).reduce((n,[h,s])=>n+(have.has(h)?0:s),0);}

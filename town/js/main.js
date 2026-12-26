@@ -21,12 +21,12 @@ import {makeBank,change} from './bankroom.js';
 import * as K from './calendar.js';
 import * as photos from './photos.js';
 import {book,join as joinPurse,firstPlayed,readFirst,firstMessages} from './shared.js';
-import {SCENES,together,meetups,pair,RECALL,LET_DOWN,TRUST,FUN,step} from './together.js?v=20261226-town30';
+import {SCENES,together,meetups,pair,RECALL,LET_DOWN,TRUST,FUN,step} from './together.js?v=20261226-town31';
 import {makeAlbum} from './album.js';
-import {makeHandset} from './handset.js?v=20261226-town30';
-import {LEVELS,levelOf,levelled,pieces,check,closest,kindAfter,follow,answer as inTurn} from './english.js?v=20261226-town30';
-import {setOff,setDates,WEEK,day,hour as hourOf,weekday,weekend,two,clock,WHERE,INDOOR,plan,TEXTS,fill,arriving,dice,yesAt,otherChat} from './life.js?v=20261226-town30';
-import {MEET,atLine,greetings,reason,upNext,newestFirst} from './carry.js?v=20261226-town30';
+import {makeHandset} from './handset.js?v=20261226-town31';
+import {LEVELS,levelOf,levelled,pieces,check,closest,kindAfter,follow,answer as inTurn} from './english.js?v=20261226-town31';
+import {setOff,setDates,WEEK,day,hour as hourOf,weekday,weekend,two,clock,WHERE,INDOOR,plan,TEXTS,fill,arriving,dice,yesAt,otherChat} from './life.js?v=20261226-town31';
+import {MEET,atLine,greetings,reason,upNext,newestFirst} from './carry.js?v=20261226-town31';
 import {LESSONS,lessonOf,lessonAt} from './lessons.js';
 import {waysAt,HELLO,MORE,shiftAt,TRAYS} from './service.js';
 import {GOODS2,AISLES,RECIPES,SILLY,canCook,AILMENTS,FARE,BAY,ONBOARD,CATCH,BOTTLES,AT2,FAV2} from './outings.js';
@@ -239,8 +239,11 @@ G.listen=()=>{let tick2=0;sheet('Records',room?.id==='records'?'戴上耳機，�
 let picked=''; // the record she chose keeps its green frame, playing or paused
 function deck(b){b.textContent='';const top=el('div','now'),name=el('b'),by=el('span','zhalways'),err=el('p','zhalways bad'),src=document.createElement('a'),row=el('div','row'),play=button('Play','播放',()=>{if(R.playing())R.pause();else R.play(R.state().track.id);b.now();}),nxt=button('Next','下一首',()=>{R.next();b.now();});
  src.target='_blank';src.rel='noopener';err.setAttribute('role','status');row.append(play,nxt);if(R.volumeFixed())row.append(el('span','zhalways','音量請用裝置旁邊的按鍵'));else{const v=document.createElement('input');v.type='range';v.min=0;v.max=1;v.step=.05;v.value=R.state().volume;v.setAttribute('aria-label','音量');v.oninput=()=>R.volume(v.value);row.append(v);}
- const sleeve=document.createElement('img'),made=el('small','zhalways');const art=el('div','art'),vinyl=el('span','vinyl'),spot=document.createElement('img');spot.alt='';vinyl.append(spot);art.append(vinyl,sleeve);sleeve.className='sleeve';sleeve.alt='';top.append(art,name,by,row,err,src,made);const tabs=el('div','tabs'),q=document.createElement('input'),list=el('ul','kept');q.type='text';q.placeholder='Search 找歌名或作曲家';q.setAttribute('aria-label','搜尋唱片');q.value=find;q.oninput=()=>{find=q.value;fillList();};
- b.now=()=>{const t=R.state().track,on=R.state().playing;write(name,t.title);write(by,`${t.composer}${t.performer?'　'+t.performer:''}`);write(play.firstChild,on?'Pause':'Play');write(play.lastChild,on?'暫停':'播放');write(err,R.external()?'外部音樂模式開著，站內音樂先暫停。到網站手機的音樂 App 可以關閉。':R.state().error||'');err.hidden=!err.textContent;src.hidden=!t.sourceUrl;if(t.sourceUrl){src.href=t.sourceUrl;write(src,'Source 來源：'+t.license);}
+ // The same three switches as on the site: the order, the whole list again, this song again.
+ const M=R.library(),ways=el('div','tabs ways'),how=el('small','zhalways'),way=(en,zh,on,tap)=>{const e=button(en,zh,()=>{tap(R.state());b.now();});e.on=on;ways.append(e);};how.setAttribute('role','status');
+ way('🔀 Shuffle','隨機播放',s=>s.shuffle,s=>M.setShuffle(!s.shuffle));if(M.setLoop)way('🔁 Loop','循環播放',s=>s.loop&&!s.repeat,s=>M.setLoop(s.repeat||!s.loop));way('🔂 Repeat one','單曲重播',s=>s.repeat,s=>M.setRepeat(!s.repeat));
+ const sleeve=document.createElement('img'),made=el('small','zhalways');const art=el('div','art'),vinyl=el('span','vinyl'),spot=document.createElement('img');spot.alt='';vinyl.append(spot);art.append(vinyl,sleeve);sleeve.className='sleeve';sleeve.alt='';top.append(art,name,by,row,ways,how,err,src,made);const tabs=el('div','tabs'),q=document.createElement('input'),list=el('ul','kept');q.type='text';q.placeholder='Search 找歌名或作曲家';q.setAttribute('aria-label','搜尋唱片');q.value=find;q.oninput=()=>{find=q.value;fillList();};
+ b.now=()=>{const t=R.state().track,on=R.state().playing;write(name,t.title);write(by,`${t.composer}${t.performer?'　'+t.performer:''}`);write(play.firstChild,on?'Pause':'Play');write(play.lastChild,on?'暫停':'播放');for(const e of ways.children)e.setAttribute('aria-pressed',!!e.on(R.state()));write(how,R.state().mode||'');write(err,R.external()?'外部音樂模式開著，站內音樂先暫停。到網站手機的音樂 App 可以關閉。':R.state().error||'');err.hidden=!err.textContent;src.hidden=!t.sourceUrl;if(t.sourceUrl){src.href=t.sourceUrl;write(src,'Source 來源：'+t.license);}
   made.hidden=!t.original;if(t.original)write(made,R.label(t)+'　'+t.license);art.classList.toggle('turning',on);const u=R.cover(t);for(const i of [sleeve,spot])if(i.src!==u)i.src=u;
   if(on)picked=t.id;list.querySelectorAll('[data-id]').forEach(e=>{const me=e.dataset.id===picked;e.classList.toggle('on',me);e.firstChild.setAttribute('aria-current',me);});b.own?.update();};
  /* At the counter: hear a little of it, then decide. */

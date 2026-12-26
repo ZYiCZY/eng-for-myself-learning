@@ -10,9 +10,9 @@ import {fileURLToPath} from 'node:url';
 import {build} from './build-offline-packs.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),engine=process.env.ECU_ENGINE||'chromium',shots=process.env.SHOTS,SUB='/eng/';
 const TYPE={html:'text/html; charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',webmanifest:'application/manifest+json',webp:'image/webp',png:'image/png',jpg:'image/jpeg',svg:'image/svg+xml',mp3:'audio/mpeg',mp4:'video/mp4',txt:'text/plain; charset=utf-8'};
-const site=new Map(Object.entries(build()).map(([p,t])=>[p,Buffer.from(t)])),log=[],open=new Set();let up=true,slow=0;
+const site=new Map(Object.entries(build()).map(([p,t])=>[p,Buffer.from(t)])),log=[],open=new Set();let up=true,slow=0,broken='',hits=0;
 const server=createServer(async(q,s)=>{
- if(!up){q.socket.destroy();return;}
+ if(!up||broken&&q.url.includes(broken)){if(up)hits++;q.socket.destroy();return;}
  const u=new URL(q.url,'http://x'),p=decodeURIComponent(u.pathname);if(!p.startsWith(SUB)){s.writeHead(404).end();return;}
  let f=p.slice(SUB.length);if(!f||f.endsWith('/'))f+='index.html';log.push({f,pack:u.searchParams.has('ecu-offline')});
  let b=site.get(f);if(b===undefined)b=await readFile(root+f).catch(()=>null);if(slow)await new Promise(r=>setTimeout(r,slow));if(!up){q.socket.destroy();return;}
@@ -69,6 +69,8 @@ try{
  await page.waitForFunction(async()=>{const c=await caches.open('ecu-offline-state'),r=await c.match(new URL('__ecu/info/core',location.href).pathname);return (await r.json()).version.startsWith('test-');},null,{timeout:60000});
  const fetched=log.slice(mark).filter(l=>l.pack&&!l.f.startsWith('offline/')).map(l=>l.f);assert.deepEqual(fetched,['js/offline-center.js'],'only the changed file is fetched again');
  cut();await page.goto(base);await ready(page);await page.waitForFunction(()=>window.newVersion===1,null,{timeout:8000});back();ok('an update shows at once, and only the changed file is downloaded');
+ // The connection goes while it looks for updates
+ await page.waitForTimeout(500);change(clip,'a newer recording');broken='offline/detective.json';await page.goto(base);await ready(page);for(let n=0;!hits&&n<80;n++)await page.waitForTimeout(250);assert(hits,'it looked for the update');await page.waitForTimeout(1500);broken='';assert.deepEqual(errors,[]);ok('a connection lost while looking for updates is no error');
  // A list and a site that do not agree yet
  await page.goto(base);await ready(page);const real=site.get('assets/mystery/covers/part-0.bin');site.set('assets/mystery/covers/part-0.bin',Buffer.from('half way through a deploy'));
  await panel(page);await pack(page,'detective').getByRole('button',{name:'刪除'}).click();await is(page,'detective','none');await pack(page,'detective').getByRole('button',{name:'下載'}).click();await is(page,'detective','part');assert.match(await page.locator('.offline-says').textContent(),/網站剛更新/);
@@ -89,7 +91,9 @@ try{
  await p2.evaluate(()=>{const s=JSON.parse(localStorage.getItem('ecu_town_v1'));s.money=700;localStorage.setItem('ecu_town_v1',JSON.stringify(s));document.getElementById('townHost').replaceChildren();});await p2.reload();await ready(p2);await island(p2);await panel(p2);await put(p2,bytes);const kept=await read(p2);assert.equal(kept.money,700,'a browser with its own records keeps them');assert.deepEqual(kept.books,['My book']);
  await p2.evaluate(()=>document.querySelector('.offline-center')||document.querySelector('#sidebar [data-offline-open]').click());await p2.locator('[data-move="in"]').setInputFiles({name:'a.ecumove',mimeType:'application/octet-stream',buffer:bytes.subarray(0,bytes.length-9)});await p2.getByText('沒有下載完整').waitFor();ok('never writes over records, and turns down a broken file');await ctx2.close();
  // Everything off again
+ await page.evaluate(async()=>{const {overview}=await import('./js/offline-packs.js');window.early=0;window.watching=true;(async()=>{while(window.watching){if(!(await overview()).packs.some(p=>p.info)&&await caches.has('ecu-offline-state'))window.early++;await new Promise(r=>setTimeout(r));}})();});
  for(const id of ['exam','detective','core']){await pack(page,id).getByRole('button',{name:'刪除'}).click();await is(page,id,'none');}
+ assert.equal(await page.evaluate(()=>{window.watching=false;return window.early;}),0,'a pack counts as deleted only when everything of it is gone');
  assert.deepEqual(await page.evaluate(async()=>[(await caches.keys()).filter(k=>/^ecu-(pack|offline-state)/.test(k)),(await navigator.serviceWorker.getRegistrations()).length]),[[],0]);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_town_v1')).money),555);ok('deleting the packs frees the space and leaves the records');
  assert.deepEqual(errors,[]);await ctx.close();
 }finally{for(const c of contexts)await c.close().catch(()=>{});for(const d of profiles)await rm(d,{recursive:true,force:true}).catch(()=>{});server.closeAllConnections?.();server.close();}

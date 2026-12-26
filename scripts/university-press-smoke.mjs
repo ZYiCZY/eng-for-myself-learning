@@ -61,7 +61,9 @@ try{
  await page.goBack();await page.waitForFunction(()=>document.querySelector('.up-chapter header small')?.textContent.includes('Chapter 1'));
  // Every chapter renders inside a narrow phone.
  await page.setViewportSize({width:320,height:640});
+ // At a reader's pace, still far faster than a person: WebKit ignores moves beyond 200 in ten seconds, and there are more chapters than that.
  for(const {slug,chapters=8} of VOLUMES)for(let n=1;n<=chapters;n++){
+  await page.waitForTimeout(60);
   await page.evaluate(h=>{location.hash=h;},'#/university/'+slug+'/'+n);
   await page.waitForFunction(([s,n])=>location.hash.endsWith(s+'/'+n)&&document.querySelector('.up-chapter header small')?.textContent.endsWith('Chapter '+n)&&document.querySelectorAll('.up-question').length>=3,[slug,n]);
   await fits(slug+' '+n);

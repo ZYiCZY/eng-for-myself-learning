@@ -38,3 +38,7 @@
 dialog:has(>#voiceBar){padding-bottom:84px}
 body:has(>#voiceBar) .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media(max-width:1100px){body:has(>#voiceBar) .toast{bottom:calc(152px + env(safe-area-inset-bottom,0px))}}
+/* Shuffle, loop and repeat one: grey when off, coloured and framed when on; a line of words says the same. */
+[data-music="shuffle"]:not(.active),[data-music="loop"]:not(.active),[data-music="repeat"]:not(.active){filter:grayscale(1);opacity:.6}
+.mini-row .btn.active,.music-controls button.active{outline:2px solid var(--brand);outline-offset:-2px;background:var(--accent-soft)}
+.mini-row [data-music-mode]{flex:1 0 100%}
