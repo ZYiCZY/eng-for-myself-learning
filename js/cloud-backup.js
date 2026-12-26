@@ -1,4 +1,4 @@
-import {controls} from './live-sync.js?v=2';
+import {controls} from './live-sync.js?v=3';
 import {FIREBASE_CONFIG} from './firebase-config.js?v=ecu1';
 import {encodeSnapshot,decodeSnapshot,validateConfig,MAX_CHUNKS,cloudScope,assertCloudScope} from './cloud-codec.js?v=2';
 const KEY='ecu_firebase_web_config_v1';

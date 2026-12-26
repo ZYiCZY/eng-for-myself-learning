@@ -1,0 +1,126 @@
+{
+ "format": 1,
+ "code": "81bc3c72d9dea679",
+ "packs": [
+  {
+   "id": "core",
+   "icon": "🏝️",
+   "name": "英語島核心包",
+   "note": "整個網站和小島：地圖、建築、人物、家具、動作、朋友的對話、題庫、案件和文章。其他包都要先有它。",
+   "version": "dfbabfaf5ab56ebe",
+   "count": 455,
+   "bytes": 29989884,
+   "updated": "2026-12-26T04:48:30.257Z"
+  },
+  {
+   "id": "town-voice",
+   "icon": "🎙️",
+   "name": "島上朋友配音包",
+   "note": "小島上朋友說話的預錄語音，新舊聲線都有。",
+   "version": "22367c376d061a01",
+   "count": 2944,
+   "bytes": 63325620,
+   "updated": "2026-12-26T04:39:55.004Z"
+  },
+  {
+   "id": "detective",
+   "icon": "🔍",
+   "name": "偵探事務所包",
+   "note": "案件插圖和案件朗讀配音。劇情和證據的文字已在核心包。",
+   "version": "790148dc83a78428",
+   "count": 125,
+   "bytes": 6978625,
+   "updated": "2026-12-26T04:39:55.004Z"
+  },
+  {
+   "id": "exam",
+   "icon": "📝",
+   "name": "考試聽力包",
+   "note": "TOEIC、IELTS、TOEFL 聽力和聽寫的音檔。題目文字已在核心包。",
+   "version": "0f4df72b559068f0",
+   "count": 236,
+   "bytes": 8415548,
+   "updated": "2026-12-26T04:39:55.004Z"
+  },
+  {
+   "id": "books",
+   "icon": "📚",
+   "name": "書籍教材包",
+   "note": "ECU 自編教材、開放授權教科書、公版小說和 ECU 專題。",
+   "version": "9d085af1d633e7d1",
+   "count": 90,
+   "bytes": 21111949,
+   "updated": "2026-12-26T04:39:55.004Z"
+  },
+  {
+   "id": "dict",
+   "icon": "📖",
+   "name": "離線字典包",
+   "note": "英漢字典全部詞條。",
+   "version": "a3cd70dd49592d7b",
+   "count": 703,
+   "bytes": 63904270,
+   "updated": "2026-12-26T04:39:55.004Z"
+  },
+  {
+   "id": "words",
+   "icon": "🔤",
+   "name": "單字發音包",
+   "note": "單字的英式和美式發音。",
+   "version": "84735fe96ef9222b",
+   "count": 1934,
+   "bytes": 21754080,
+   "updated": "2026-12-26T04:39:55.004Z"
+  },
+  {
+   "id": "lines",
+   "icon": "💬",
+   "name": "課文句子配音包",
+   "note": "課文、例句和文法句子的配音。",
+   "version": "487bce1bc5bab745",
+   "count": 3128,
+   "bytes": 81661631,
+   "updated": "2026-12-26T04:39:55.004Z"
+  },
+  {
+   "id": "cast",
+   "icon": "🎭",
+   "name": "角色聲線包",
+   "note": "短篇劇場、語音中心和角色練習句的配音。",
+   "version": "d79e697b3a4dd474",
+   "count": 1904,
+   "bytes": 67867101,
+   "updated": "2026-12-26T04:39:55.004Z"
+  },
+  {
+   "id": "art",
+   "icon": "🖼️",
+   "name": "大圖美術包",
+   "note": "原本的英語島地圖、房間、角色立繪、怪物和版畫。",
+   "version": "98853b5bdf89348c",
+   "count": 168,
+   "bytes": 48869340,
+   "updated": "2026-12-26T04:39:55.004Z"
+  },
+  {
+   "id": "radio",
+   "icon": "🎧",
+   "name": "ECU 原創廣播包",
+   "note": "ECU 自家電臺節目、循環畫面和原創歌曲。",
+   "version": "527dc3be4e2f530a",
+   "count": 110,
+   "bytes": 81436307,
+   "updated": "2026-12-26T04:39:55.004Z"
+  },
+  {
+   "id": "classics",
+   "icon": "🎻",
+   "name": "古典音樂包",
+   "note": "播放器裡的公版古典樂。",
+   "version": "d5a985e86c36c768",
+   "count": 37,
+   "bytes": 92391587,
+   "updated": "2026-12-26T04:39:55.004Z"
+  }
+ ]
+}

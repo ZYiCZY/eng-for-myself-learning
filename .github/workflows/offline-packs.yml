@@ -1,0 +1,89 @@
+name: Offline packs
+# Keeps offline/*.json true to what is on main, and checks the offline mode in real browsers.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'sw.js'
+      - 'app.webmanifest'
+      - 'index.html'
+      - 'offline.css'
+      - 'js/offline-*.js'
+      - 'js/move-file.js'
+      - 'js/device-backup.js'
+      - 'js/novels.js'
+      - 'js/music-player.js'
+      - 'scripts/build-offline-packs.mjs'
+      - 'scripts/offline-smoke.mjs'
+      - '.github/workflows/offline-packs.yml'
+  push:
+    branches: [main]
+    paths-ignore: ['offline/**']
+  # Commits made by the other workflows do not start this one by themselves.
+  workflow_run:
+    workflows: ['ECU daily open news']
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: offline-packs-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  lists:
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: List the files again and publish what changed
+        run: |
+          git config user.name "ECU offline bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4; do
+            node scripts/build-offline-packs.mjs
+            git add offline
+            git diff --cached --quiet && exit 0
+            git commit -m "Refresh offline pack lists"
+            git push origin HEAD:main && exit 0
+            git fetch origin main && git reset --hard origin/main
+          done
+          exit 1
+  browser:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.66.1
+      - name: Install what the browser needs
+        run: |
+          ok=
+          for n in 1 2 3; do
+            if timeout 240 npx playwright install-deps ${{ matrix.engine }}; then ok=1; break; fi
+            sudo pkill -x apt-get || true; sleep 5; sudo dpkg --configure -a
+            sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt
+          done
+          [ -n "$ok" ]
+      - name: Install the browser
+        run: for n in 1 2 3; do timeout 150 npx playwright install ${{ matrix.engine }} && exit 0; sleep 5; done; exit 1
+      - run: mkdir -p offline-shots && node scripts/offline-smoke.mjs
+        env:
+          ECU_ENGINE: ${{ matrix.engine }}
+          SHOTS: offline-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-${{ matrix.engine }}
+          path: offline-shots/
+          if-no-files-found: ignore

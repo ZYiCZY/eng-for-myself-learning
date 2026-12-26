@@ -4,6 +4,17 @@
 
 把英文學習融入原創劇集、小說、懸疑案件、學術研究及英語島生活。以原文理解、情境練習、主動回想、間隔複習和自主探索為核心；日常生活與學習可各自使用，不強迫打卡。
 
+
+## 離線使用與安裝成 App
+
+選單的「離線下載」可以選要留在裝置上的內容，下載後沒有網路也能開主站和小島。
+
+- **安裝**：iPhone 用 Safari 按「分享」再選「加入主畫面」；Chrome、Edge 用瀏覽器的「安裝」。iPhone 的 App 和 Safari 各存各的資料，進度、書和音樂要用面板裡的「搬家檔」帶過去。
+- **資源包**：清單在 `offline/*.json`，由 `scripts/build-offline-packs.mjs` 產生，`offline-packs.yml` 會在 main 有變動時自動更新。新檔案會自動歸包，規則在該腳本的 `packOf`。每個檔案下載後都核對雜湊，更新只抓有變動的檔案。
+- **不會卡在舊版**：有網路時，頁面和程式一律先向網站要最新版，連不上才用下載的包。沒下載過任何包、也沒安裝的訪客不會啟用 Service Worker。
+- **一定要有網路**：YouTube、Apple Music、真實電臺、Podcast、最新新聞、電影院影片、Google 登入與雲端同步。
+- **測試**：`node scripts/offline-smoke.mjs`（會真的切斷網路、改檔案再更新）。
+
 ## 正式網站
 
 **[進入 English Cinematic Universe 英文學習中心](https://zyiczy.github.io/eng-for-myself-learning/)**
