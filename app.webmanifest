@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "ECU 英語島",
+  "short_name": "ECU",
+  "description": "在水彩小島上生活、讀書和練英文。下載後沒有網路也能用。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ed",
+  "theme_color": "#f5f3ed",
+  "categories": ["education", "games"],
+  "icons": [
+    {"src": "./assets/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./assets/app/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "./assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

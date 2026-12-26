@@ -68,6 +68,7 @@ function backup(k,value){
 }
 async function tick(interactive=false){
  if(running||!read()||(!interactive&&(document.hidden||Date.now()<retryAt)))return
+ if(navigator.onLine===false){if(JSON.parse(read()).enabled)status('目前離線，連線後會再核對');return}
  running=true
  try{
   const token=read(), profile=JSON.parse(token)

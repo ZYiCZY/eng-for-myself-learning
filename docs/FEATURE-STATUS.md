@@ -38,6 +38,7 @@
 | RADIO | ECU 電臺、電視循環畫面 | 手機電臺、小島 | `js/ecu-radio.js`、`town/js/airwaves.js` | `ecu_media_words_v1` | ecu-radio-test、town-air-smoke | `f8c6bad` |
 | FILM | 七部公版／CC 電影 | 小島電影院、家中 | `js/film-library.js`、`js/film-player.js` | `ecu_films_v1` | films-test；來源另用 films-live | `f8c6bad` |
 | BACKUP | 裝置備份、預覽合併、私人 ZIP | `#/data` | `js/device-backup.js`、`js/astral-vault.js` | 下載檔 | device-backup-test、study-store-test | 見下方「這次改動」 |
+| OFFLINE | 離線下載（12 個包）、安裝成 App、搬家檔 | 選單「離線下載」 | `sw.js`、`js/offline-packs.js`、`js/offline-center.js`、`js/move-file.js` | Cache Storage `ecu-pack-*`；進度仍在原本的位置 | offline-smoke | 隨 PR 的 CI；未實機 |
 | CLOUD | Firebase 手動快照 | `#/data` | `js/cloud-backup.js` | 使用者自己的 Firebase | cloud-codec-test（只測編碼） | 未啟用，未用真帳號測過 |
 
 ## 這次改動（依 2026-12-24 稽核）

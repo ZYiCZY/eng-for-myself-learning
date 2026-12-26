@@ -29,9 +29,10 @@ export function searchFeatures(input){
  const matches=destinations.filter(({id,label,group})=>
   [id,label,group,keywords[id]].join(' ').toLowerCase().includes(query));
  const dict='字典 查字 單字 離線 下載 翻譯 dictionary lexicon offline'.includes(query)?'<button type="button" class="btn sm" data-act="openGlobalDictionary">查字典・下載離線字典</button>':'';
+ const away='離線 下載 安裝 主畫面 飛機 沒網路 搬家 app offline install download pwa'.includes(query)?'<button type="button" class="btn sm" data-offline-open>離線下載・安裝 App</button>':'';
  const town='小島 散步 生活 走路 打工 機場 學校 朋友 town island life'.includes(query)?'<a class="btn sm" href="./town/">走進小島 · 散步生活</a>':'';
  target.innerHTML=query?matches.map(({id,label,mode})=>
-  button((mode?'data-island-mode':'data-entry')+'="'+id+'"',label,'sm')).join('')+dict+town||'<small>找不到相符功能</small>':'';
+  button((mode?'data-island-mode':'data-entry')+'="'+id+'"',label,'sm')).join('')+dict+away+town||'<small>找不到相符功能</small>':'';
 }
 // Five primary entries. Learning pages are reached from the island buildings (café, market, beach…)
 // or from the 書庫 / 考試 hubs. Nothing is removed: the folded "所有頁面" list keeps every page one tap away.
@@ -54,6 +55,7 @@ export function groupedNav(view,due=0){
  const play='<div class="ecu-shortcuts nav-play" role="group" aria-label="推理與打怪">'+[['mystery','🔍','偵探事務所'],['game','⚔','冒險者公會']].map(([id,icon,label])=>'<button class="nav-btn '+(id===view?'active':'')+'" type="button" data-entry="'+id+'" '+(id===view?'aria-current="page"':'')+'><span aria-hidden="true">'+icon+'</span><span>'+label+'</span></button>').join('')+'</div>';
  const quick='<p class="nav-quick-title">常用功能</p><div class="ecu-shortcuts" role="group" aria-label="常用功能">'+
    '<button class="nav-btn" type="button" data-continue-shelf>繼續讀書</button><button class="nav-btn" type="button" data-entry="data">同步與備份</button>'+
+   '<button class="nav-btn" type="button" data-offline-open>離線下載</button>'+
    '<button class="nav-btn" type="button" data-entry="ereader">電子閱讀器</button>'+
    '<a class="nav-btn" href="./open-knowledge.html#daily-news">島嶼日報</a>'+
    '<button class="nav-btn" type="button" data-entry="toeic">TOEIC</button>'+
