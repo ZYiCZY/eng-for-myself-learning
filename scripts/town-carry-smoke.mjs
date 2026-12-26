@@ -13,8 +13,8 @@ try{await pairs([['phone',phone],['tablet',tablet],['landscape',{viewport:{width
  const step=async(label,fn)=>{try{await fn();console.log('ok   '+name+' '+label);}catch(e){await shot('fail').catch(()=>{});throw Error(name+': '+label+': '+e.message);}};
  const T=(f,a)=>p.evaluate(f,a),title=()=>p.textContent('#sheet h2'),line=t=>p.locator('#talk .choices button',{hasText:t}).first().click(),says=t=>p.waitForFunction(t=>!document.querySelector('#talk').hidden&&document.querySelector('#talk .en').textContent===t,t),notice=p.locator('#toast.on.go');
  await p.goto(base+'town/',{waitUntil:'domcontentloaded'});await p.waitForFunction('window.__ready===true');
- /* The next invitation the game itself sends (from one friend, if named), a minute before it arrives. */
- const before=n=>T(async n=>{const l=await import(performance.getEntriesByType('resource').find(x=>/\/js\/life\.js/.test(x.name)).name),T=__town,S=T.S();T.G.leave&&T.room()&&T.G.leave();S.inbox={};S.queue=[];S.meet=null;S.count=0;for(let h=0;h<24*400;h++){const a=l.arriving(h);if(a?.ask==='inv'&&(!n||a.n===n)&&a.until*60-a.at>50){T.setTime(a.at-1);return a;}}},n);
+ /* The next invitation the game itself sends (from one friend, if named), a minute before it arrives. The clock ticks once there: it looks for messages only when the minute has changed. */
+ const before=n=>T(async n=>{const l=await import(performance.getEntriesByType('resource').find(x=>/\/js\/life\.js/.test(x.name)).name),T=__town,S=T.S();T.G.leave&&T.room()&&T.G.leave();S.inbox={};S.queue=[];S.meet=null;S.count=0;for(let h=0;h<24*400;h++){const a=l.arriving(h);if(a?.ask==='inv'&&(!n||a.n===n)&&a.until*60-a.at>50){T.setTime(a.at-1);T.tick(1/30);return a;}}},n);
  const arrive=a=>T(a=>{const T=__town;T.S().time.min=a.at+.5;T.tick(1/30);},a);
  await step('a new message can be tapped, and the phone opens on that conversation',async()=>{let a,seen;
   // The notice is up for seven seconds. WebKit draws an iPad so slowly here that they can pass between finding it and tapping it, so it may ring again, twice at most.
