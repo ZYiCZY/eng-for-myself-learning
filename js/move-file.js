@@ -22,7 +22,8 @@ const KINDS={Uint8Array,Uint8ClampedArray,Int16Array,Uint16Array,Float32Array};
 async function unpack(v,part){
  if(Array.isArray(v))return Promise.all(v.map(x=>unpack(x,part)));
  if(!v||typeof v!=='object')return v;
- if(v.$==='blob'){const b=part(v.i,v.type);return v.name===undefined?b:new File([b],v.name,{type:v.type,lastModified:v.time});}
+ // Copied out first: Safari stores the whole moving file when it is handed a piece of one.
+ if(v.$==='blob'){const b=new Blob([await part(v.i,'').arrayBuffer()],{type:v.type});return v.name===undefined?b:new File([b],v.name,{type:v.type,lastModified:v.time});}
  if(v.$==='date')return new Date(v.v);
  if(v.$==='bytes'){const b=await part(v.i,'').arrayBuffer();if(!v.kind)return b;if(!KINDS[v.kind])throw Error('不認得的資料格式');return new KINDS[v.kind](b);}
  const o={};for(const [k,x] of Object.entries(v.$==='object'?v.v:v))Object.defineProperty(o,k,{value:await unpack(x,part),enumerable:true,writable:true,configurable:true});return o;
