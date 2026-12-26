@@ -43,10 +43,12 @@ function paintLeisure(g,o){
  }else if(!pj)return false;
  else if(o.seat)i=8;
  else if(o.moving){
-  const beat=Math.floor(step*2.6)%2;
+  const beat=Math.floor(step*2)%2;
   i=o.vert?(o.vert<0?7:4):5+beat;
   flip=o.vert?!!beat:o.dir<0;
-  lift=beat?0:6;
+  // The side drawings already have a planted shoe. Only the single-view
+  // front and back poses need a small continuous rise between steps.
+  if(o.vert)lift=4*Math.sin(step*Math.PI)**2;
  }else if(['wave','cheer','dance'].includes(o.pose)){
   i=11;
   if(o.pose!=='wave')lift=Math.abs(Math.sin(t*7))*27;

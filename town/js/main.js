@@ -573,8 +573,16 @@ function hero(dt){
  const hand=dx||dy;if(hand){if(me.seat||me.bed){if(film)return;stand();hud();}me.path=[];me.then=null;if(me.pose!=='stand'&&!lock){me.pose='stand';me.poseT=0;}}
  else if(me.path.length&&!busy()){const [x,y]=me.path[0];dx=x-me.x;dy=y-me.y;if(Math.hypot(dx,dy)<(ride?14:7)){me.path.shift();if(!me.path.length){const f=me.then;me.then=null;if(f)f();}dx=dy=0;}}
  const L=Math.hypot(dx,dy),mag=hand?Math.min(1,L):1;me.moving=L>.05;
- if(me.moving){dx/=L;dy/=L;const sp=(room?290:ride?390:185)*mag*(S.need.energy<12?.7:1)*dt;if(room){me.x=clamp(me.x+dx*sp,40,room.w-40);me.y=clamp(me.y+dy*sp*.6,room.lo,room.hi);}else{let ok=false;if(!blocked(me.x+dx*sp,me.y)){me.x+=dx*sp;ok=true;}if(!blocked(me.x,me.y+dy*sp*.92)){me.y+=dy*sp*.92;ok=true;}if(!ok&&me.path.length)me.path=[];}
-  me.step+=dt*(room?1.7:2.1)*(.5+mag/2);if(Math.abs(dx)>.12)me.dir=Math.sign(dx);me.vert=Math.abs(dy)>Math.abs(dx)*1.3?Math.sign(dy):0;}
+ if(me.moving){const px=me.x,py=me.y;dx/=L;dy/=L;const sp=(room?290:ride?390:185)*mag*(S.need.energy<12?.7:1)*dt;if(room){me.x=clamp(me.x+dx*sp,40,room.w-40);me.y=clamp(me.y+dy*sp*.6,room.lo,room.hi);}else{let ok=false;if(!blocked(me.x+dx*sp,me.y)){me.x+=dx*sp;ok=true;}if(!blocked(me.x,me.y+dy*sp*.92)){me.y+=dy*sp*.92;ok=true;}if(!ok&&me.path.length)me.path=[];}
+  // Use the distance actually travelled, including wall slides and slow analogue input.
+  const ax=me.x-px,ay=(me.y-py)/(room?.6:.92),travel=Math.hypot(ax,ay);
+  me.moving=travel>0;
+  if(me.moving){
+   const height=466*(room?depth(me.y):.205);
+   me.step+=travel/(height*.63);
+   if(Math.abs(ax)>travel*.12)me.dir=Math.sign(ax);
+   me.vert=Math.abs(ay)>Math.abs(ax)*1.3?Math.sign(ay):0;
+  }}
  else if(!ride)me.vert=0;if(ride){ride.x=me.x;ride.y=me.y;}}
 function others(dt){
  for(const f of [...folk,...guests]){if(f.sayT>0)f.sayT-=dt;if(f.poseT>0&&(f.poseT-=dt)<=0)f.pose='stand';if(f.moodT>0&&(f.moodT-=dt)<=0)f.mood='smile';}
@@ -735,9 +743,24 @@ G.fish=()=>{if(S.need.energy<8){toast('Too tired to fish. Have a sit-down first.
 function bottle(){const x=BOTTLES[S.bottles%BOTTLES.length];sheet('A message in a bottle','瓶中信：猜猜看',b=>{b.classList.add('case');const p=document.createElement('p'),z=document.createElement('p'),row=document.createElement('div');p.className='en';z.className='zh';row.className='choices';p.textContent=x.t[0];z.textContent=x.t[1];b.append(p,z,row);for(const [a,ok] of shuffle(x.a.map((a,i)=>[a,!i])))row.append(button(...a,e=>{if(!ok){e.currentTarget.classList.add('no');e.currentTarget.disabled=true;feel('wow',2);return;}S.bottles++;need('fun',10);save();sheet.close();feel('laugh');pose('cheer',2);toast('Solved! You drop a reply back into the sea.','猜對了！妳寫了回信丟回海裡。');}));});}
 /* ---- painting ---- */
 const depth=y=>.45+.09*clamp((y-470)/230,-.2,1.1);
+// Keep the contact points in the sprite's local coordinates as perspective changes.
+function contact(q,f,s,sheet){
+ const seated=!!f.seat;
+ const toe=seated?({hoodie:33,dress:25,trench:25,coat:27,gown:22,pyjamas:32}[sheet]||0):0;
+ function wash(x,y,w,h,alpha){
+  q.save();q.translate(f.x+x*s,f.y+y*s);q.scale(w*s,h*s);
+  const glow=q.createRadialGradient(0,0,0,0,0,1);
+  glow.addColorStop(0,'rgba(54,32,25,'+alpha+')');glow.addColorStop(1,'rgba(54,32,25,0)');
+  q.fillStyle=glow;q.fillRect(-1,-1,2,2);q.restore();
+ }
+ if(seated)wash(0,-166,98,21,.36);
+ else wash(12,-6,130,27,.22);
+ wash(toe,-3,!seated&&f.moving&&!f.vert?112:65,13,.38);
+}
 function person(q,f,s){const isMe=f===me;
  if(f.seat?.back){q.save();q.beginPath();q.rect(f.x-90,f.y-444,180,366);q.clip();frame(q,isMe?wearing():f.name,3,f.x,f.y+20,.47);q.restore();return;}
  if(f.seat?.hall){q.save();q.beginPath();q.rect(f.x-90,200,180,247);q.clip();frame(q,isMe?wearing():f.name,3,f.x,592,.52);q.restore();return;}
+ if(isMe)contact(q,f,s,wearing());
  paintPerson(q,{sheet:isMe?wearing():f.name,x:f.x,y:f.y,s,t:t+(isMe?0:f.x*.01),step:f.step,dir:f.dir,vert:f.vert||0,moving:f.moving,seat:!!f.seat,eat:f.busy==='eat',shiftPose:f.shiftPose,item:f.eating,remaining:f.busyT,pose:f.pose,mood:isMe&&me.moodT>0?f.mood:''});
  const h=isMe&&S.hold;if(h&&!f.busy&&!(f.moving&&f.vert<0))food(q,h,f.x+(f.seat?0:f.dir*30*s/.5),f.y-(f.seat?92:98)*s/.5,58*s/.5);}
 /* a painted thought bubble: Chloe's face when her mood changes, or what she is eating */
@@ -748,13 +771,15 @@ function tag(q,f,h,k){q.save();q.translate(f.x,f.y-h);q.scale(k,k);let y=0;q.lin
 /* a table with its chairs: the chair behind you, the table in front. At a school desk you face the board, so it is the other way round. */
 function seating(q,i,list){const {chair:[c,cs],table:[k,ks],front,back}=SETS[i.set];for(const s of i.seats)list.push({y:s.y+(back?.3:-1),d:()=>frame(q,'seating',c,s.x,s.y-(back?0:12),cs)});const y=i.seats[0].y+(back?-34:front);list.push({y,d:()=>{shadow(q,i.x,y,frameSize('seating',k)[2]*ks*.5,10);frame(q,'seating',k,i.x,y,ks);}});}
 function paintRoom(q,s){const p=room,ph=phase(),im=img(p.img);if(im.ok){const h=im.naturalHeight*p.w/im.naturalWidth,c=(p.crop||0)*im.naturalWidth/p.w;q.drawImage(im,0,c,im.naturalWidth,im.naturalHeight-c,0,0,p.w,h-(p.crop||0));const e=im.naturalWidth/p.w;q.save();q.translate(0,720);q.scale(1,-1);q.drawImage(im,0,c+600*e,im.naturalWidth,120*e,0,-120,p.w,120.5);q.restore();q.save();q.scale(1,-1);q.drawImage(im,0,c,im.naturalWidth,60*e,0,0,p.w,60);q.restore();}
- if(p.paint)p.paint(q,t);if(!p.dark&&ph!=='day'){q.fillStyle=ph==='night'?'rgba(24,26,70,.24)':'rgba(214,110,60,.09)';q.fillRect(0,-60,p.w,900);}
+ if(p.paint)p.paint(q,t);
  if(p.house)paintWall(q,p);
  const list=[];if(p.house)furniture(q,p,list);for(const i of p.items){if(i.set)seating(q,i,list);if(i.mark)list.push({y:-1,d:()=>{q.strokeStyle='rgba(255,240,190,.95)';q.lineWidth=4;q.setLineDash([12,9]);q.beginPath();q.ellipse(i.x,668,58,14,0,0,7);q.stroke();q.setLineDash([]);text(q,'PHOTO',i.x,669,15,'#fffaf0');}});}
  for(const [who,x,y] of p.stand)list.push({y,d:()=>{shadow(q,x,y,46,9);const [a,i]=CREW[who];q.save();q.translate(x,y);q.scale(1,1+Math.sin(t*1.8+x)*.004);frame(q,a,i,0,0,depth(y),me.x<x&&who!=='tailor');q.restore();}});
  const all=[...guests,me.bed?null:follower].filter(Boolean);for(const f of all)list.push({y:f.y,d:()=>{if(!f.seat)shadow(q,f.x,f.y,40,8);person(q,f,depth(f.y));}});
- if(!me.bed) list.push({y:me.y+.1,d:()=>{if(edit)q.globalAlpha=.3;if(!me.seat)shadow(q,me.x,me.y,40,8);person(q,me,depth(me.y));q.globalAlpha=1;}});
- list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());for(const f of all)tag(q,f,f.seat?.hall?300:f.seat?.back?214:f.seat?232:248+(f.y-600)*.08,1.15);
+ if(!me.bed) list.push({y:me.y+.1,d:()=>{if(edit)q.globalAlpha=.3;person(q,me,depth(me.y));q.globalAlpha=1;}});
+ list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
+ if(!p.dark&&ph!=='day'){q.fillStyle=ph==='night'?'rgba(24,26,70,.24)':'rgba(214,110,60,.09)';q.fillRect(0,-60,p.w,900);}
+ for(const f of all)tag(q,f,f.seat?.hall?300:f.seat?.back?214:f.seat?232:248+(f.y-600)*.08,1.15);
  if(!me.bed&&!edit&&(me.moodT>0||me.busy)&&!me.seat?.hall)thought(q,me.x+(me.seat?64:58)*(me.x>p.w-120||me.seat&&all.some(f=>f.seat&&f.x>me.x&&f.x<me.x+170)?-1:1),me.y-(me.seat?206:226),1.15,me.busy?me.eating:me.mood);if(p.house)glows(q,p);if(p.dark&&film){q.fillStyle='rgba(8,4,14,.4)';q.fillRect(0,425,p.w,400);}}
 function paintIsland(z){const ph=phase(),n=ph==='night',hw=vw/z/2,hh=vh/z/2;const v=[cam.x-hw,cam.y-hh,cam.x+hw,cam.y+hh],see=(x,y,m=230)=>x>v[0]-m&&x<v[2]+m&&y>v[1]-80&&y<v[3]+(m>200?470:m);
  g.imageSmoothingQuality='high';ground(g,v,t,n);const list=[];
@@ -763,7 +788,7 @@ function paintIsland(z){const ph=phase(),n=ph==='night',hw=vw/z/2,hh=vh/z/2;cons
  for(const c of cars)if(see(c.x,c.y))list.push({y:c.y+18,d:()=>drawCar(g,c,n)});
  for(const s of scooters)if(s!==ride&&see(s.x,s.y))list.push({y:s.y,d:()=>drawScooter(g,s.x,s.y,1,false)});
  const K=.205,seen=outside();for(const f of seen)if(see(f.x,f.y))list.push({y:f.y,d:()=>{if(!f.seat)shadow(g,f.x,f.y,17,5);person(g,f,K);}});
- list.push({y:me.y+.1,d:()=>{if(ride)drawScooter(g,me.x,me.y+(me.moving?Math.sin(t*26)*.7:0),me.dir,true,me.vert);else{if(!me.seat)shadow(g,me.x,me.y,17,5);person(g,me,K);}}});
+ list.push({y:me.y+.1,d:()=>{if(ride)drawScooter(g,me.x,me.y+(me.moving?Math.sin(t*26)*.7:0),me.dir,true,me.vert);else{person(g,me,K);}}});
  const m=S.mission,d=m&&MISSIONS[m.id];if(d?.spots)d.spots.forEach(([x,y],i)=>{if(m.got.includes(i)||!see(x,y,60))return;list.push({y,d:()=>{const b=Math.sin(t*3+i)*4;oval(g,x,y,24,9,'rgba(255,207,94,.6)',0);if(d.mark==='shell')food(g,'shell',x,y+b-2,40);else{oval(g,x-3,y-32+b,13,13,'rgba(225,243,248,.9)',3,'#7a5a3c');line(g,[[x+6,y-22+b],[x+16,y-10+b]],5);}}});});
  if(d?.kind==='chase'){const u=owl.u,x=u<1?owl.fx+(owl.x-owl.fx)*u:owl.x,y=(u<1?owl.fy+(owl.y-owl.fy)*u:owl.y),lift=u<1?Math.sin(u*3.14)*160+20:0,X=m.n>=3?me.x+24:x,Y=m.n>=3?me.y-44:y-lift;list.push({y:Y+(m.n>=3?90:lift+200*(u<1)),d:()=>{shadow(g,X,m.n>=3?me.y:y,14,5);const w=u<1?Math.sin(t*22)*20:0;for(const q of [-1,1])path(g,'#e8e2d6',c=>c.ellipse(X+q*15,Y-20-w*.4,u<1?18:7,14,q*.5,0,7),3);oval(g,X,Y-20,15,20,'#fffaf0',3);for(const q of [-6,6]){oval(g,X+q,Y-26,6,6,'#ffe39a',2);oval(g,X+q,Y-26,2.4,2.4,INK,0);}poly(g,[[X-3,Y-22],[X+3,Y-22],[X,Y-16]],'#e0a33c',2);}});}
  list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
