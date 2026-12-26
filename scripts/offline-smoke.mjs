@@ -4,7 +4,8 @@ import {chromium,webkit,devices} from 'playwright';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {createHash} from 'node:crypto';
-import {readFile} from 'node:fs/promises';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {build} from './build-offline-packs.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),engine=process.env.ECU_ENGINE||'chromium',shots=process.env.SHOTS,SUB='/eng/';
@@ -28,9 +29,10 @@ const change=(p,text)=>{ // publish a new version of one file, with its lists
  i.code='test-'+createHash('sha256').update(b).digest('hex').slice(0,8);site.set('offline/index.json',Buffer.from(JSON.stringify(i)));
 };
 const {defaultBrowserType,...phone}=devices[engine==='webkit'?'iPhone 15':'Pixel 7'];
-const browser=await (engine==='webkit'?webkit:chromium).launch(),ok=t=>console.log('ok   '+engine+' '+t);
+// A real profile on disk: WebKit does not keep files (songs, photos) in IndexedDB in a private window, which is what an ordinary test context is.
+const profiles=[],contexts=[],ok=t=>console.log('ok   '+engine+' '+t);
 const errors=[];
-async function start(){const c=await browser.newContext(phone),p=await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());return [c,p];}
+async function start(){const dir=await mkdtemp(tmpdir()+'/ecu-offline-');profiles.push(dir);const c=await (engine==='webkit'?webkit:chromium).launchPersistentContext(dir,phone);contexts.push(c);const p=c.pages()[0]||await c.newPage();p.setDefaultTimeout(40000);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());return [c,p];}
 const ready=p=>p.waitForFunction(()=>window.ecuAppReady===true),island=async p=>{const f=await (await p.waitForSelector('#townHost iframe')).contentFrame();await f.waitForFunction('window.__ready===true');return f;};
 const panel=async p=>{await p.evaluate(()=>document.querySelector('#sidebar [data-offline-open]').click());await p.locator('.offline-center[open] [data-pack="core"]').waitFor();};
 const pack=(p,id)=>p.locator('.offline-center [data-pack="'+id+'"]'),is=(p,id,state)=>p.locator('.offline-center [data-pack="'+id+'"].is-'+state).waitFor({timeout:120000});
@@ -90,4 +92,4 @@ try{
  for(const id of ['exam','detective','core']){await pack(page,id).getByRole('button',{name:'刪除'}).click();await is(page,id,'none');}
  assert.deepEqual(await page.evaluate(async()=>[(await caches.keys()).filter(k=>/^ecu-(pack|offline-state)/.test(k)),(await navigator.serviceWorker.getRegistrations()).length]),[[],0]);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_town_v1')).money),555);ok('deleting the packs frees the space and leaves the records');
  assert.deepEqual(errors,[]);await ctx.close();
-}finally{await browser.close();server.closeAllConnections?.();server.close();}
+}finally{for(const c of contexts)await c.close().catch(()=>{});for(const d of profiles)await rm(d,{recursive:true,force:true}).catch(()=>{});server.closeAllConnections?.();server.close();}
