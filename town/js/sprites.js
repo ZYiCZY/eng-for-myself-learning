@@ -11,13 +11,45 @@ export const load=names=>Promise.all(names.map(n=>img(n).ready));
 export const size=(sheet,i)=>ATLAS[sheet][i];
 // First eight poses share the old outfit indices. Keep the original sheet as
 // a fallback while the optional watercolour artwork loads or is offline.
-function chloe(g,i,x,y,s,flip){
- const art=img('chloe-watercolour');
+function chloe(g,i,x,y,s,flip,name='chloe-watercolour'){
+ const art=img(name);
  if(!art.ok)return false;
  const h=466*s,w=h*254/344;
  g.save();g.translate(x,y);g.scale(flip?-1:1,1);
  g.drawImage(art,i%6*256+1,Math.floor(i/6)*352+4,254,344,-w/2,-h,w,h);
  g.restore();return true;
+}
+const leisure='chloe-leisure';
+const hotDrinks=new Set(['tea','coffee','espresso','cocoa']);
+function paintLeisure(g,o){
+ const pj=o.sheet==='pyjamas';
+ const {x,y,s,t,step=0,remaining=0}=o;
+ if(!img(leisure).ok)return false;
+ let i,flip=false,lift=0;
+ if(o.seat&&o.eat&&hotDrinks.has(o.item)){
+  const sip=remaining%3>.7&&remaining%3<2;
+  i=pj?(sip?9:8):(sip?3:2);
+ }else if(o.seat&&o.pose==='reading'&&!o.eat){
+  i=pj?10:(t%3.6<.55?1:0);
+ }else if(!pj)return false;
+ else if(o.seat)i=8;
+ else if(o.moving){
+  const beat=Math.floor(step*2.6)%2;
+  i=o.vert?(o.vert<0?7:4):5+beat;
+  flip=o.vert?!!beat:o.dir<0;
+  lift=beat?0:6;
+ }else if(['wave','cheer','dance'].includes(o.pose)){
+  i=11;
+  if(o.pose!=='wave')lift=Math.abs(Math.sin(t*7))*27;
+ }else i=o.back||o.vert<0?7:4;
+ chloe(g,i,x,y-lift*s,s,flip,leisure);
+ if(o.eat&&o.item&&!(o.seat&&hotDrinks.has(o.item))&&bit(o.item)[1]>=0)
+  food(g,o.item,x+15*s,y-192*s,80*s);
+ return true;
+}
+function outfitFrame(g,sheet,i,x,y,s,flip){
+ if(sheet==='pyjamas')return chloe(g,[4,5,6,7,8,8,11,4][i]??4,x,y,s,flip,leisure);
+ return sheet==='cardigan'&&chloe(g,i,x,y,s,flip);
 }
 function paintCardigan(g,o){
  if(!img('chloe-watercolour').ok)return false;
@@ -41,10 +73,10 @@ function paintCardigan(g,o){
  return true;
 }
 /* One frame with its foot point at (x,y). */
-export function frame(g,sheet,i,x,y,s=1,flip=false){if(sheet==='cardigan'&&chloe(g,i,x,y,s,flip))return;const im=img(sheet);if(!im.ok)return;const [a,b,w,h,ax]=ATLAS[sheet][i];g.save();g.translate(x,y);g.scale(flip?-s:s,s);g.drawImage(im,a,b,w,h,-ax,-h,w,h);g.restore();}
+export function frame(g,sheet,i,x,y,s=1,flip=false){if(outfitFrame(g,sheet,i,x,y,s,flip))return;const im=img(sheet);if(!im.ok)return;const [a,b,w,h,ax]=ATLAS[sheet][i];g.save();g.translate(x,y);g.scale(flip?-s:s,s);g.drawImage(im,a,b,w,h,-ax,-h,w,h);g.restore();}
 /* One frame centred in a box, for buttons and icons. */
 export function icon(g,sheet,i,x,y,w,h){
- if(sheet==='cardigan'&&chloe(g,i,x+w/2,y+h,Math.min(w/190,h/466),false))return;
+ if(outfitFrame(g,sheet,i,x+w/2,y+h,Math.min(w/190,h/466),false))return;
  const im=img(sheet);if(!im.ok)return;const [a,b,fw,fh]=ATLAS[sheet][i],k=Math.min(w/fw,h/fh);g.drawImage(im,a,b,fw,fh,x+(w-fw*k)/2,y+(h-fh*k)/2,fw*k,fh*k);}
 export const FOODS=['fish','sandwich','noodles','onigiri','crepe','cocoa','bubble','icedlatte','coffee','tea','scone','icecream','popcorn','pretzel','croissant','muffin','cake','toast','cookies','espresso','strawberries','toffees','book','shell'];
 export const LARDER=['apples','bananas','carrots','potatoes','onions','leeks','garlic','bread','milk','butter','cheese','eggs','flour','sugar','pasta','tomatoes','soup','spaghetti','omelette','crumble','macaroni','pancakes','carrotcake','bananabread'];
@@ -64,6 +96,7 @@ export function bust(cv,who,mood='smile'){const g=cv.getContext('2d'),W=cv.width
  const im=who==='Chloe'?img('faces'):CREW[who]?img(CREW[who][0]):img('p-'+who.toLowerCase());cv.dataset.w=who+mood;if(im.ok)draw();else im.ready.then(()=>{if(cv.dataset.w===who+mood&&im.ok)draw();});}
 /* A person. o: sheet, x,y feet, s scale, step, dir, vert, moving, seat, back, eat, pose, t */
 export function person(g,o){
+ if((o.sheet==='pyjamas'||o.sheet==='cardigan')&&paintLeisure(g,o))return;
  if(o.sheet==='cardigan'&&paintCardigan(g,o))return;
  const {sheet,x,y,s,t}=o;let f=0,flip=o.dir<0,dy=0;const beat=Math.floor((o.step||0)*2.6)%2,b2=Math.floor((o.step||0)*3)%2;
  if(o.seat){f=o.eat?5:4;flip=false;}

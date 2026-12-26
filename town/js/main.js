@@ -83,7 +83,7 @@ function pay(n,en,zh){if(S.bank.card?.use){if(B.charge(S.bank,n,en,zh)){toast(`P
  if(S.money<n){toast(`You need £${n}. A shift at the café would help.`,`還差 £${n-S.money}，去咖啡廳打工就有了。`);feel('sad');return false;}book(S,-n,en,zh);hud();save();return true;}
 function earn(n,en,zh){book(S,n,en,zh);hud();save();const e=$('#money');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');}
 /* go: where a tap on the notice leads. Such a notice also stays a little longer. */
-let toastT;function toast(en,zh='',go=null){const e=$('#toast');e.innerHTML='';e.classList.toggle('go',!!go);e.onclick=go?()=>{e.classList.remove('on');go();}:null;if(go){e.tabIndex=0;e.setAttribute('role','button');}else{e.removeAttribute('tabindex');e.setAttribute('role','status');}e.onkeydown=go?k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();k.stopPropagation();e.onclick();}}:null;const b=document.createElement('b');b.textContent=en;e.append(b);if(zh&&S.zh){const s=document.createElement('span');s.textContent=zh;e.append(s);}e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{e.classList.remove('on');e.removeAttribute('tabindex');},go?7000:3600);}
+let toastT;function toast(en,zh='',go=null,duration=3600){const e=$('#toast');e.innerHTML='';e.classList.toggle('go',!!go);e.onclick=go?()=>{e.classList.remove('on');go();}:null;if(go){e.tabIndex=0;e.setAttribute('role','button');}else{e.removeAttribute('tabindex');e.setAttribute('role','status');}e.onkeydown=go?k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();k.stopPropagation();e.onclick();}}:null;const b=document.createElement('b');b.textContent=en;e.append(b);if(zh&&S.zh){const s=document.createElement('span');s.textContent=zh;e.append(s);}e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{e.classList.remove('on');e.removeAttribute('tabindex');},go?7000:duration);}
 const face=(canvas,who,mood='smile')=>bust(canvas,who,mood);
 const wearing=()=>me.apron?'apron':S.fit;
 const bond=n=>S.bond[n]||0,hearts=n=>Math.min(5,Math.floor(bond(n)/3));
@@ -130,7 +130,7 @@ const button=(en,zh,fn,cls='')=>{const b=document.createElement('button');b.type
 const pic=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.style.width=w+'px';c.style.height=h+'px';const q=c.getContext('2d');q.scale(2,2);draw(q);return c;};
 /* ---- moving ---- */
 function stop(){me.path=[];me.then=null;stick&&(stick.dx=stick.dy=0);}
-function stand(){if(film)film=null;if(me.seat||me.bed){const s=me.seat;me.seat=null;me.bed=null;me.busy='';if(room){me.y=clamp((s?s.y:me.y)+34,room.lo,room.hi);}else me.y+=26;if(follower)follower.seat=null;}}
+function stand(){if(me.pose==='reading')pose('stand',0);if(film)film=null;if(me.seat||me.bed){const s=me.seat;me.seat=null;me.bed=null;me.busy='';if(room){me.y=clamp((s?s.y:me.y)+34,room.lo,room.hi);}else me.y+=26;if(follower)follower.seat=null;}}
 function goTo(x,y,then){stand();if(room){me.path=[[clamp(x,40,room.w-40),clamp(y,room.lo,room.hi)]];}else me.path=route(me.x,me.y,x,y);me.then=then||null;if(!me.path.length&&then)then();}
 /* ---- room life ---- */
 const G={};const P=places(G);for(const k in P)P[k].id=k;
@@ -343,7 +343,22 @@ const at=n=>{const f=friend(n);return INDOOR.includes(f.where)?gate(f.where):f.w
 function target(){const m=S.mission;if(!m)return S.meet?gate(S.meet.place):null;const d=MISSIONS[m.id];if(d.kind==='race')return at(d.to);if(ready())return at(d.who);if(d.cook)return place(canCook(d.cook,S.larder)?'home':'market');if(d.kind==='bring')return place(d.from);if(d.spots){let b=null,q=1e9;d.spots.forEach(([x,y],i)=>{const h=Math.hypot(x-me.x,y-me.y);if(!m.got.includes(i)&&h<q){q=h;b={x,y};}});return b;}if(d.kind==='chase')return owl;if(d.kind==='wear')return place(S.outfits.some(o=>d.wear.includes(o))?'home':'boutique');if(d.kind==='photo')return place(d.from||'airport');return null;}
 /* ---- what is close enough to use ---- */
 function around(){const out=[];if(busy())return out;if(edit)return editing();const add=(d,en,zh,fn,k)=>out.push({d,en,zh,fn,k:k||en});
- if(me.seat&&room?.id==='school'&&!me.busy)add(-1,'Start the lesson','開始上課',()=>G.lessons());if(me.seat||me.bed){add(0,'Get up','站起來',()=>{stand();hud();});if(S.hold&&!me.busy)add(1,'Eat','吃掉',eat);return out.sort((a,b)=>a.d-b.d);}
+ if(me.seat&&room?.id==='school'&&!me.busy)add(-1,'Start the lesson','開始上課',()=>G.lessons());if(me.seat||me.bed){add(0,'Get up','站起來',()=>{stand();hud();});if(S.hold&&!me.busy){
+ const drink=['tea','coffee','espresso','cocoa','icedlatte','bubble','lassi','lemonade'].includes(S.hold);
+ add(1,drink?'Drink':'Eat',drink?'喝掉':'吃掉',eat);
+ }else if(me.seat&&!me.busy&&!me.seat.back&&!me.seat.hall&&!film){
+ const reading=me.pose==='reading';
+ add(1,reading?'Close the book':'Read a little',reading?'闔上書':'讀一小段',()=>{
+   if(reading){pose('stand',0);return;}
+   pose('reading',14);
+   toast(...pick([
+    ['The last train had gone, but a light still shone in the ticket office.','末班車已經離站，售票處卻還亮著燈。'],
+    ['A folded note fell out as I turned the page.','我翻頁時，一張摺好的紙條掉了出來。'],
+    ['Someone had underlined my name in a book I had never seen.','一本我從沒見過的書裡，有人在我的名字底下畫了線。'],
+    ['By the time I reached the pier, the fog had lifted.','等我走到碼頭，霧已經散了。']
+   ]),null,9000);
+ });
+ }return out.sort((a,b)=>a.d-b.d);}
  if(room){for(const it of room.items){if(!it.acts&&!it.go)continue;const d=Math.abs(it.x-me.x);if(d<it.w/2+(it.id==='row'?0:34)){if(it.go)add(d,it.label,it.name,()=>it.go());else for(const a of it.acts)add(d,a[0],a[1],()=>a[2](it),it.id+a[0]);}}
   for(const f of [...guests,follower].filter(Boolean)){const d=Math.hypot(f.x-me.x,(f.y-me.y)*.5);if(d<90)add(d,`Talk to ${f.name}`,`和 ${f.name} 說話`,()=>talk(f));}}
  else{if(ride){add(0,'Park the scooter','停車',()=>{ride.x=me.x+30;ride.y=me.y;if(blocked(ride.x,ride.y))ride.x=me.x;ride=null;hud();});}
@@ -694,7 +709,7 @@ const depth=y=>.45+.09*clamp((y-470)/230,-.2,1.1);
 function person(q,f,s){const isMe=f===me;
  if(f.seat?.back){q.save();q.beginPath();q.rect(f.x-90,f.y-444,180,366);q.clip();frame(q,isMe?wearing():f.name,3,f.x,f.y+20,.47);q.restore();return;}
  if(f.seat?.hall){q.save();q.beginPath();q.rect(f.x-90,200,180,247);q.clip();frame(q,isMe?wearing():f.name,3,f.x,592,.52);q.restore();return;}
- paintPerson(q,{sheet:isMe?wearing():f.name,x:f.x,y:f.y,s,t:t+(isMe?0:f.x*.01),step:f.step,dir:f.dir,vert:f.vert||0,moving:f.moving,seat:!!f.seat,eat:f.busy==='eat',item:f.eating,pose:f.pose,mood:isMe&&me.moodT>0?f.mood:''});
+ paintPerson(q,{sheet:isMe?wearing():f.name,x:f.x,y:f.y,s,t:t+(isMe?0:f.x*.01),step:f.step,dir:f.dir,vert:f.vert||0,moving:f.moving,seat:!!f.seat,eat:f.busy==='eat',item:f.eating,remaining:f.busyT,pose:f.pose,mood:isMe&&me.moodT>0?f.mood:''});
  const h=isMe&&S.hold;if(h&&!f.busy&&!(f.moving&&f.vert<0))food(q,h,f.x+(f.seat?0:f.dir*30*s/.5),f.y-(f.seat?92:98)*s/.5,58*s/.5);}
 /* a painted thought bubble: Chloe's face when her mood changes, or what she is eating */
 function thought(q,x,y,k,what){q.save();q.translate(x,y);q.scale(k,k);q.fillStyle='rgba(255,252,242,.96)';q.strokeStyle='rgba(110,85,60,.55)';q.lineWidth=2;q.beginPath();q.arc(0,-36,34,0,7);q.fill();q.stroke();for(const [a,b,r] of [[-14,6,6],[-20,18,3.5]]){q.beginPath();q.arc(a,b,r,0,7);q.fill();q.stroke();}
@@ -766,6 +781,7 @@ $('#phone').onclick=()=>{if(!busy())hand.home();};$('#money').onclick=()=>{if(!b
 let last=0;function loop(now){if(S.calm&&now-last<30){requestAnimationFrame(loop);return;}const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!document.hidden&&!asleep){tick(dt);paint();}requestAnimationFrame(loop);}
 /* ---- start: the things in view first, everything else quietly afterwards ---- */
 if(wearing()==='cardigan')img('chloe-watercolour');
+img('chloe-leisure');
 const first=['grass','sand','cobble','water','buildings','academy','props','vehicles','shops','bankhouse',wearing(),'faces',...Object.keys(HOMES),'snacks'];let got=0;first.forEach(n=>img(n).ready.then(()=>{$('#load i').style.width=++got/first.length*100+'%';}));
 /* Back to the room, the seat in the cinema and the friend she was with. */
 function carryOn(){const a=S.at;settled=true;if(!a)return;const f=a.with&&HOMES[a.with]&&friend(a.with);
