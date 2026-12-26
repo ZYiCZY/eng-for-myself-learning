@@ -43,7 +43,7 @@ const GROUPS='ecu-music-groups-v1';
 let groups=[],groupOf={};try{const g=JSON.parse(localStorage.getItem(GROUPS)||'null');if(Array.isArray(g?.groups))groups=g.groups.filter(x=>typeof x?.id==='string'&&typeof x.name==='string').slice(0,30);if(g?.of&&typeof g.of==='object')for(const [k,v] of Object.entries(g.of))if(groups.some(x=>x.id===v))groupOf[k]=v;}catch{}
 function saveGroups(){let ok=true;try{localStorage.setItem(GROUPS,JSON.stringify({groups,of:groupOf}));}catch{ok=false;}changed();return ok;}
 const watchers=new Set();
-function changed(){applyLoop();for(const w of [...watchers])try{if(w.el.isConnected)w.fn();else watchers.delete(w);}catch{watchers.delete(w);/* its page is gone */}}
+function changed(){for(const w of [...watchers])try{if(w.el.isConnected)w.fn();else watchers.delete(w);}catch{watchers.delete(w);/* its page is gone */}}
 // What plays after this song: '' for everything, or 'local', 'site', 'ours', 'classic', 'fav', 'list:<id>', 'group:<id>'.
 let queue='';
 let audio=null,current=null,shuffle=false,volume=0.45,ducked=false,repeat=false,loop=true,lastError='',favorites=new Set(),query='',onlyFavorites=false;
@@ -55,8 +55,6 @@ export function musicState(){return {track:current||MUSIC_TRACKS[0],playing:!!au
 // 🔀 the order, 🔁 whether the list starts again, 🔂 the same song again. 🔂 wins over 🔁 until it is switched off.
 const modeText=()=>(shuffle?'隨機播放':'照順序播放')+'，'+(repeat?'這首一直重播':loop?'播完整份再從頭循環':'播完整份就停');
 function applyVol(){if(audio)audio.volume=ducked?Math.min(volume,0.12):volume;}
-// The browser itself plays one song again: Safari can stick at 0:00 when a finished song is started by the page, and a locked phone may not wake the page at all.
-function applyLoop(){if(audio)audio.loop=repeat||loop&&upNext().length<2;}
 export function duckMusic(on){ducked=!!on;applyVol();}
 
 function ensure(){
@@ -90,8 +88,8 @@ function start(id){
  const t=allTracks().find(x=>x.id===id)||current||MUSIC_TRACKS[0];const a=ensure();
  // Other song players on the page (e.g. an older <audio> element) stop so two songs never overlap.
  document.querySelectorAll('audio').forEach(el=>{if(el!==a&&!el.paused&&!el.closest('#humanAudioDialog'))el.pause();});
- if(current?.id!==t.id||!a.src){a.src=t.src;current=t;save();}else if(a.error)a.load();
- lastError='';applyVol();applyLoop();const p=a.play();paint();
+ if(current?.id!==t.id||!a.src){a.src=t.src;current=t;save();}else if(a.error||a.ended)a.load(); // a finished song is loaded again: going back to its start can leave Safari stuck at 0:00
+ lastError='';applyVol();const p=a.play();paint();
  return p&&typeof p.catch==='function'?p.catch(err=>{if(current?.id===t.id)fail(err);}):Promise.resolve();
 }
 export function pauseMusic(){if(audio)audio.pause();paint();}
@@ -109,8 +107,8 @@ export function nextTrack(step=1,auto=false){
  return start(ids[at<0?0:(at+step+ids.length)%ids.length]);
 }
 export function setShuffle(v){shuffle=!!v;order=[];save();paint();}
-export function setRepeat(v){repeat=!!v;applyLoop();save();paint();}
-export function setLoop(v){loop=!!v;repeat=false;applyLoop();save();paint();}
+export function setRepeat(v){repeat=!!v;save();paint();}
+export function setLoop(v){loop=!!v;repeat=false;save();paint();}
 const tapLoop=()=>setLoop(repeat||!loop);
 function toggleFavorite(id){if(!favorites.delete(id))favorites.add(id);save();paint();changed();}
 export function setVolume(v){volume=Math.max(0,Math.min(1,Number(v)||0));applyVol();save();}
