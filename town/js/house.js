@@ -54,7 +54,7 @@ export function rooms(add,it,G,out,eatHere){
  add('home',{...base,en:'Home',zh:'我的家：客廳',img:'sitting',wall:'sitting-wall',start:[190,570],fixed:[out(24,110,185,446),
   it('fire',875,255,1140,450,'壁爐',{acts:[]}),go('tokitchen',1363,105,1525,450,'廚房','Go into the kitchen','kitchen',[150,560]),go('upstairs',1560,150,1680,470,'上樓','Go upstairs','attic',[190,560])]});
  add('kitchen',{...base,en:'The kitchen',zh:'廚房',img:'kitchen',start:[150,560],fixed:[go('tohome',20,80,220,460,'客廳','Go back to the sitting room','home',[1440,560]),
-  it('fridge',240,150,372,470,'冰箱',{acts:[['Look in the larder','看看家裡有什麼食材',()=>G.larder()],['Take some strawberries','拿草莓',()=>G.give('strawberries')],['Take a slice of cake','拿一塊蛋糕',()=>G.give('cake')]]}),
+  it('fridge',240,150,372,470,'冰箱',{acts:[['Check groceries & receipt','看冰箱庫存與最近購物明細',()=>G.larder()],['Take some strawberries','拿草莓',()=>G.give('strawberries')],['Take a slice of cake','拿一塊蛋糕',()=>G.give('cake')]]}),
   it('sink',478,115,740,470,'水槽',{acts:[['Do the washing-up','洗碗',()=>G.wash()]]}),
   it('range',761,60,970,475,'爐台',{acts:[['Cook a proper meal','照食譜做菜',()=>G.cook()],['Make a pot of Earl Grey','泡一壺伯爵茶',()=>G.make('tea','Chloe is making Earl Grey. No sugar.','Chloe 正在泡伯爵茶，不加糖。')],['Bake some scones','烤司康',()=>G.make('scone','Chloe is baking scones.','Chloe 正在烤司康。')]]}),
   it('settle',1078,290,1425,475,'長椅',{seats:[seat(1165,492),seat(1330,492)],acts:[eatHere]}),
