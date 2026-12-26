@@ -694,7 +694,7 @@ const depth=y=>.45+.09*clamp((y-470)/230,-.2,1.1);
 function person(q,f,s){const isMe=f===me;
  if(f.seat?.back){q.save();q.beginPath();q.rect(f.x-90,f.y-444,180,366);q.clip();frame(q,isMe?wearing():f.name,3,f.x,f.y+20,.47);q.restore();return;}
  if(f.seat?.hall){q.save();q.beginPath();q.rect(f.x-90,200,180,247);q.clip();frame(q,isMe?wearing():f.name,3,f.x,592,.52);q.restore();return;}
- paintPerson(q,{sheet:isMe?wearing():f.name,x:f.x,y:f.y,s,t:t+(isMe?0:f.x*.01),step:f.step,dir:f.dir,vert:f.vert||0,moving:f.moving,seat:!!f.seat,eat:f.busy==='eat',pose:f.pose,mood:isMe&&me.moodT>0?f.mood:''});
+ paintPerson(q,{sheet:isMe?wearing():f.name,x:f.x,y:f.y,s,t:t+(isMe?0:f.x*.01),step:f.step,dir:f.dir,vert:f.vert||0,moving:f.moving,seat:!!f.seat,eat:f.busy==='eat',item:f.eating,pose:f.pose,mood:isMe&&me.moodT>0?f.mood:''});
  const h=isMe&&S.hold;if(h&&!f.busy&&!(f.moving&&f.vert<0))food(q,h,f.x+(f.seat?0:f.dir*30*s/.5),f.y-(f.seat?92:98)*s/.5,58*s/.5);}
 /* a painted thought bubble: Chloe's face when her mood changes, or what she is eating */
 function thought(q,x,y,k,what){q.save();q.translate(x,y);q.scale(k,k);q.fillStyle='rgba(255,252,242,.96)';q.strokeStyle='rgba(110,85,60,.55)';q.lineWidth=2;q.beginPath();q.arc(0,-36,34,0,7);q.fill();q.stroke();for(const [a,b,r] of [[-14,6,6],[-20,18,3.5]]){q.beginPath();q.arc(a,b,r,0,7);q.fill();q.stroke();}
@@ -765,6 +765,7 @@ $('#talk .peek').onclick=()=>{$('#talk').classList.remove('hidezh');$('#talk .pe
 $('#phone').onclick=()=>{if(!busy())hand.home();};$('#money').onclick=()=>{if(!busy())moneyBook();};$('#time').onclick=()=>{if(!busy())timeSheet();};$('#menu').onclick=()=>{if(!busy())menu();};
 let last=0;function loop(now){if(S.calm&&now-last<30){requestAnimationFrame(loop);return;}const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!document.hidden&&!asleep){tick(dt);paint();}requestAnimationFrame(loop);}
 /* ---- start: the things in view first, everything else quietly afterwards ---- */
+if(wearing()==='cardigan')img('chloe-watercolour');
 const first=['grass','sand','cobble','water','buildings','academy','props','vehicles','shops','bankhouse',wearing(),'faces',...Object.keys(HOMES),'snacks'];let got=0;first.forEach(n=>img(n).ready.then(()=>{$('#load i').style.width=++got/first.length*100+'%';}));
 /* Back to the room, the seat in the cinema and the friend she was with. */
 function carryOn(){const a=S.at;settled=true;if(!a)return;const f=a.with&&HOMES[a.with]&&friend(a.with);

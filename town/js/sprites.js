@@ -9,10 +9,43 @@ export function img(name){let i=IM.get(name);if(WIDE.has(name)&&i){IM.delete(nam
  i.ready=new Promise(r=>{let again=false;i.onload=()=>{i.ok=true;r();};i.onerror=()=>{if(again)return r();again=true;i.removeAttribute('crossorigin');i.src=`art/${name}.webp?again`;};});i.src=`art/${name}.webp`;return i;}
 export const load=names=>Promise.all(names.map(n=>img(n).ready));
 export const size=(sheet,i)=>ATLAS[sheet][i];
+// First eight poses share the old outfit indices. Keep the original sheet as
+// a fallback while the optional watercolour artwork loads or is offline.
+function chloe(g,i,x,y,s,flip){
+ const art=img('chloe-watercolour');
+ if(!art.ok)return false;
+ const h=466*s,w=h*254/344;
+ g.save();g.translate(x,y);g.scale(flip?-1:1,1);
+ g.drawImage(art,i%6*256+1,Math.floor(i/6)*352+4,254,344,-w/2,-h,w,h);
+ g.restore();return true;
+}
+function paintCardigan(g,o){
+ if(!img('chloe-watercolour').ok)return false;
+ const {x,y,s,t,vert,step=0}=o;
+ let i=0,flip=o.dir<0,lift=0;
+ if(o.seat){i=o.eat&&o.item==='sandwich'?5:4;flip=false;}
+ else if(o.moving){
+  i=vert?(vert<0?20:16)+Math.floor(step*2)%4:8+Math.floor(step*4)%8;
+  if(vert)flip=false;
+ }else if(o.pose==='wave')i=6;
+ else if(o.pose==='gasp'||o.mood==='wow')i=7;
+ else if(o.pose==='dance'){const n=Math.floor(t*3.2);i=[6,0,6,7][n%4];flip=n%2===1;lift=Math.abs(Math.sin(t*3.2*Math.PI))*26;}
+ else if(o.pose==='cheer'){i=6;lift=Math.abs(Math.sin(t*7))*46;}
+ else if(o.back||vert<0){i=3;flip=false;}
+ else if(vert>0){i=2;flip=false;}
+ chloe(g,i,x,y-lift*s,s,flip);
+ if(o.eat&&o.item&&i!==5&&bit(o.item)[1]>=0){
+  const reach=o.seat?0:(flip?-46:46);
+  food(g,o.item,x+reach*s,y-(o.seat?188:182)*s,80*s);
+ }
+ return true;
+}
 /* One frame with its foot point at (x,y). */
-export function frame(g,sheet,i,x,y,s=1,flip=false){const im=img(sheet);if(!im.ok)return;const [a,b,w,h,ax]=ATLAS[sheet][i];g.save();g.translate(x,y);g.scale(flip?-s:s,s);g.drawImage(im,a,b,w,h,-ax,-h,w,h);g.restore();}
+export function frame(g,sheet,i,x,y,s=1,flip=false){if(sheet==='cardigan'&&chloe(g,i,x,y,s,flip))return;const im=img(sheet);if(!im.ok)return;const [a,b,w,h,ax]=ATLAS[sheet][i];g.save();g.translate(x,y);g.scale(flip?-s:s,s);g.drawImage(im,a,b,w,h,-ax,-h,w,h);g.restore();}
 /* One frame centred in a box, for buttons and icons. */
-export function icon(g,sheet,i,x,y,w,h){const im=img(sheet);if(!im.ok)return;const [a,b,fw,fh]=ATLAS[sheet][i],k=Math.min(w/fw,h/fh);g.drawImage(im,a,b,fw,fh,x+(w-fw*k)/2,y+(h-fh*k)/2,fw*k,fh*k);}
+export function icon(g,sheet,i,x,y,w,h){
+ if(sheet==='cardigan'&&chloe(g,i,x+w/2,y+h,Math.min(w/190,h/466),false))return;
+ const im=img(sheet);if(!im.ok)return;const [a,b,fw,fh]=ATLAS[sheet][i],k=Math.min(w/fw,h/fh);g.drawImage(im,a,b,fw,fh,x+(w-fw*k)/2,y+(h-fh*k)/2,fw*k,fh*k);}
 export const FOODS=['fish','sandwich','noodles','onigiri','crepe','cocoa','bubble','icedlatte','coffee','tea','scone','icecream','popcorn','pretzel','croissant','muffin','cake','toast','cookies','espresso','strawberries','toffees','book','shell'];
 export const LARDER=['apples','bananas','carrots','potatoes','onions','leeks','garlic','bread','milk','butter','cheese','eggs','flour','sugar','pasta','tomatoes','soup','spaghetti','omelette','crumble','macaroni','pancakes','carrotcake','bananabread'];
 export const CAUGHT=['mackerel','crab','starfish','boot','lobster','bottle','seaweed','tin'];
@@ -30,7 +63,9 @@ export function bust(cv,who,mood='smile'){const g=cv.getContext('2d'),W=cv.width
  else{const im=img('p-'+who.toLowerCase()),k=Math.max(W/im.naturalWidth,H/im.naturalHeight);g.drawImage(im,(W-im.naturalWidth*k)/2,0,im.naturalWidth*k,im.naturalHeight*k);}};
  const im=who==='Chloe'?img('faces'):CREW[who]?img(CREW[who][0]):img('p-'+who.toLowerCase());cv.dataset.w=who+mood;if(im.ok)draw();else im.ready.then(()=>{if(cv.dataset.w===who+mood&&im.ok)draw();});}
 /* A person. o: sheet, x,y feet, s scale, step, dir, vert, moving, seat, back, eat, pose, t */
-export function person(g,o){const {sheet,x,y,s,t}=o;let f=0,flip=o.dir<0,dy=0;const beat=Math.floor((o.step||0)*2.6)%2,b2=Math.floor((o.step||0)*3)%2;
+export function person(g,o){
+ if(o.sheet==='cardigan'&&paintCardigan(g,o))return;
+ const {sheet,x,y,s,t}=o;let f=0,flip=o.dir<0,dy=0;const beat=Math.floor((o.step||0)*2.6)%2,b2=Math.floor((o.step||0)*3)%2;
  if(o.seat){f=o.eat?5:4;flip=false;}
  else if(o.moving){if(o.vert<0){f=3;flip=!!b2;}else if(o.vert>0){f=0;flip=!!b2;}else f=beat?1:2;dy=(o.vert?b2:beat)?0:-7*s;}
  else if(o.pose==='wave')f=6;
