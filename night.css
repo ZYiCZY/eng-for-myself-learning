@@ -1,5 +1,5 @@
 /* The Night Bureau: always night in here, in the light and the dark theme alike. */
-.nb{--n-ink:#f1ead8;--n-mute:#aeb8c4;--n-gold:#e6bf6b;--n-line:#3a4a63;--n-deep:#0d1626;--n-card:#16233a;color:var(--n-ink);scroll-margin-top:70px}
+.nb{overflow:clip;--n-ink:#f1ead8;--n-mute:#aeb8c4;--n-gold:#e6bf6b;--n-line:#3a4a63;--n-deep:#0d1626;--n-card:#16233a;color:var(--n-ink);scroll-margin-top:70px}
 .nb :is(h1,h2,h3,p,small,strong,b,em,span){color:inherit}
 .nb h1,.nb h2,.nb h3{font-family:var(--font-serif);margin:0}
 .nb .nb-back{margin-bottom:10px}.nb .nb-zh{color:#b9c9d8;font-size:14px;line-height:1.6;margin:4px 0 0;display:block}
