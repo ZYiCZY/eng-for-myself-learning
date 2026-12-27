@@ -1,3 +1,4 @@
+import {battleScene} from './battle-scene.js?v=20261227-night1';
 import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {ENGRAVING_NOTE,engravingFor,exportMenu,paperDate,storyBands} from './newspaper.js?v=20261224-read2';
 import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261215-audio1';
@@ -310,6 +311,7 @@ const monsterLore = {
   gargoyle: {rank:'II · ADEPT', detail:'穿越石門守衛的考驗，進行中等長度的試煉。',place:'誓約石殿'},
   dragon: {rank:'III · LEGEND', detail:'面對最長的戰鬥，在連續挑戰中維持專注。',place:'星穹龍塔'}
 };
+function classicBeat(battle){if(!battle.graded||battle.shownBeat===battle.index)return null;battle.shownBeat=battle.index;const n=Number(/造成 (\d+) 點/.exec(battle.lastEvent)?.[1])||0,ok=battle.lastHitType!=='hurt';return {ok,dealt:ok?n:0,taken:ok?0:n};}
 export function renderGameArena(store, uiState) {
   const profile = loadGameProfile();
   const lvl = getLevelInfo(profile.xp);
@@ -336,7 +338,6 @@ export function renderGameArena(store, uiState) {
     }
 
     const q = battle.questions[battle.index];
-    const monsterHpPct = Math.round((battle.monsterHp / battle.monster.maxHp) * 100);
     const hearts = '❤️'.repeat(battle.playerHp) + '🖤'.repeat(Math.max(0, battle.playerMaxHp - battle.playerHp));
     const isCorrect = battle.graded && battle.selected === q.answer;
 
@@ -351,14 +352,13 @@ export function renderGameArena(store, uiState) {
             </div>
           </div>
 
+          ${battleScene({art:({hogwarts:'forest',camp:'coast',frontier:'labyrinth'})[battle.monster.region]||'forest',foe:battle.monster.id,name:battle.monster.name,hp:battle.monsterHp,max:battle.monster.maxHp,party:castConfig(),beat:classicBeat(battle),fallen:battle.monsterHp<=0,combo:battle.combo})}
           <div class="monster-hud mt-md">
-            <div class="monster-avatar illustrated-monster"><img src="${monsterArt(battle.monster)}" alt="${esc(battle.monster.name)}" width="640" height="420"></div>
             <div style="flex:1;min-width:180px">
               <div class="row between">
                 <strong style="font-size:18px;color:#fff">${esc(battle.monster.name)} <span style="font-weight:400;opacity:.8;font-size:13px">${esc(battle.monster.enName)}</span></strong>
                 <span style="color:#f5d89a;font-weight:700">HP ${battle.monsterHp} / ${battle.monster.maxHp}</span>
               </div>
-              <div class="hp-track mt-sm"><div class="hp-fill" style="width:${monsterHpPct}%"></div></div>
               <div class="battle-log mt-sm">${esc(battle.lastEvent)}</div>${battle.monster.detail?`<small class="muted">${esc(battle.monster.detail)}</small>`:''}
             </div>
           </div>

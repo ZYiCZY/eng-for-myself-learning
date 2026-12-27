@@ -1,11 +1,11 @@
 // Plays all five nights the way a person does, on a phone, then the sixth one.
-import {chromium,devices} from 'playwright';
+import {chromium,webkit,devices} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 import {NIGHT_CASES as C} from '../js/night-cases.js';
-const base=process.env.ECU_BASE_URL||'http://127.0.0.1:8080',shots=process.env.NIGHT_SHOTS,width=Number(process.env.NIGHT_WIDTH)||0;
+const base=(process.env.SITE_URL||'http://127.0.0.1:8765/').replace(/\/$/,''),shots=process.env.NIGHT_SHOTS,width=Number(process.env.NIGHT_WIDTH)||0;
 if(shots)mkdirSync(shots,{recursive:true});
-const {defaultBrowserType,...phone}=devices['Pixel 7'],browser=await chromium.launch();
+const {defaultBrowserType,...phone}=devices[process.env.ECU_ENGINE==='webkit'?'iPhone 15':'Pixel 7'],browser=await (process.env.ECU_ENGINE==='webkit'?webkit:chromium).launch();
 const context=await browser.newContext({...phone,...(width?{viewport:{width,height:800}}:{}),serviceWorkers:'block'}),page=await context.newPage(),errors=[];
 page.setDefaultTimeout(8000);page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))errors.push(r.status()+' '+r.url());});
 const B=(k,more='')=>page.locator('#nightBureau [data-nb="'+k+'"]'+more).first(),tap=async(k,more)=>B(k,more).click();

@@ -1,9 +1,9 @@
 // V6.1 world atlas. Every destination links to an existing real activity; no geographic claims.
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {castConfig,portrait} from './academy-cast.js?v=20261215-audio1';
-import {PLACES} from './two-worlds.js?v=20261215-audio1';
+import {PLACES} from './two-worlds.js?v=20261227-night1';
 import {MONSTERS,loadGameProfile} from './game.js?v=20261215-audio1';
-import {BOSSES,expeditionProfile,expeditionState} from './expedition.js?v=20261215-audio1';
+import {BOSSES,expeditionProfile,expeditionState} from './expedition.js?v=20261227-night1';
 import {creatureArt} from './creature-art.js?v=20261215-audio1';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</button>';

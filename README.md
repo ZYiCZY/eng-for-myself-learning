@@ -128,6 +128,16 @@ RC5.4.3-B：新增 address、issue、conduct、assess 四個多義／詞族／�
 
 RC5.4.3-C：修正固定題數驗收及入口統計；劇集、外刊、閱讀工作室與私人小說可從既有來源詞條進入對應的原創變形題，作答共用研究室錯題及 1／3／7 日重測，並可返回原閱讀來源。小說僅比對本書已收藏單字，不掃描未讀內容；無相符單元時保留詞卡。新增來源範圍、重測共用及手機返回路徑測試。本批 CI 與正式部署待確認。
 
+## 夜間調查局與冒險者公會 · 重做（2026-12-27）
+
+- **夜間調查局**（`js/night-bureau.js`、劇本 `js/night-cases.js`）：五個案子每件八關：序幕、提燈搜查、兩回合質問、夜間謎題、證據法庭、教授口試、尾聲。每夜的謎題都不同：調時鐘、拼紙條、照規則熬藥、轉密碼輪、把人放回正確地點。五件都破會打開第六夜。答錯加提示的次數決定 S／A／B／C，破案後有挑戰模式。舊的案件紀錄保留，結案時會一併標示完成。
+- **公會大廳**（`js/guild-hall.js`）：可以點的大廳場景、等級稱號，每天三張委託（`js/guild-deeds.js`，次數來自真的作答）。
+- **無盡階梯**（`js/dungeon.js`、`js/dungeon-data.js`）：三章、路線隨機的地城。六種招式就是六種英文題，有寶物、奇遇、商人、營火和魔王，中途自動存檔。題目在 `js/challenge-bank.js`，加題後跑 `scripts/guild-test.mjs`，它也會模擬上千趟檢查難度。
+- **地點任務**（`js/place-quests.js`）：六個地點各一段小劇情；原本的快問快答還在。
+- Boss 遠征和自由打怪的規則、紀錄沒變，多了會動的戰鬥畫面（`js/battle-scene.js`）。
+- 場景圖是 Figma 做的，在 `assets/night/`、`assets/guild/`。旁白是免費的 Edge AI 語音（`scripts/generate-guild-voices.py`），不是角色聲線。
+- 測試：`night-bureau-test.mjs`、`guild-test.mjs`、`night-bureau-smoke.mjs`、`guild-smoke.mjs`。
+
 ## 世界生活整合路線（後續規劃）
 
 - RC5.4.2：IELTS Reading、Listening、Writing、Speaking 深化；固定規則與自評不冒充正式 Band 評分。
