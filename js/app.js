@@ -392,6 +392,7 @@ function hydratePhonePhotos(){
 // must never mount into a later page or duplicate an interactive panel.
 const deferredModules=new Map();
 const deferredFiles={
+ night:'./night-bureau.js?v=20261227-night1',
  bookExport:'./book-export.js?v=20261225-shelf1',
  knowledge:'./knowledge.js?v=20261224-read2',
  floors:'./astral-floors.js?v=20261225-shelf1',
@@ -480,6 +481,7 @@ function mountDeferredFeatures(){
  deferredMount($('mysteryRegions'),'Mystery',()=>deferredModule('mystery'),mod=>mod.mountMysteryHub());
  for(const region of ['uk','us'])deferredMount($('originalCases-'+region),'Cases',()=>deferredModule('cases'),(mod,root)=>mod.mountOriginalCases(root,region,detectiveTools()));
  deferredMount($('detectiveDesk'),'Desk',()=>deferredModule('desk'),(mod,root)=>mod.mountDetectiveDesk(root,detectiveTools()));
+ deferredMount($('nightBureau'),'Night',()=>deferredModule('night'),(mod,root)=>mod.mountNightBureau(root,detectiveTools()));
  deferredMount($('astralSeats'),'Seats',()=>Promise.all([deferredModule('knowledge'),deferredModule('floors')]),([mod,floors],root)=>mod.mountAstralSeats(root,{getClock:()=>islandState(),mountArt:floors.mountFloorArtwork}));
  deferredMount($('universeRoot'),'Universe',()=>deferredModule('knowledge'),(mod,root)=>mod.mountUniverse(root));
  const memory=view==='home'&&document.querySelector('[data-npc-memory-person]');
@@ -515,7 +517,7 @@ function render() {
     game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.guildTab==='world'?renderWorld():uiState.guildTab==='map'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderAtlas():uiState.guildTab==='classic'?'<button class="btn" data-guild-tab="'+(uiState.atlasReturn?'map':'home')+'">← '+(uiState.atlasReturn?'返回地圖':'返回公會')+'</button>'+renderGameArena(store,uiState):uiState.guildTab==='raid'||uiState.guildTab==='forge'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderExpedition(store,false,undefined,uiState.guildTab):renderGuildHub(loadGameProfile(),expeditionState(),expeditionProfile(),!!uiState.battleSession),
     missions: () => renderMissions(uiState,getEpisodeCover),
     vocab: () => uiState.lexMode==='focus'?renderFocus('vocab',uiState.focusSession,practiceHistory()):uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
-    grammar: () => uiState.academyMode==='focus'?renderFocus('grammar',uiState.focusSession,practiceHistory()):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-guild-tab="map">← 返回世界地圖</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-party-back>← 返回'+(uiState.partyReturn?'原頁':'學院')+'</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'?renderStoryHub('academy'):uiState.academyMode==='story'?renderStory(uiState.storyIds.academy,'academy'):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
+    grammar: () => uiState.academyMode==='focus'?renderFocus('grammar',uiState.focusSession,practiceHistory()):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-guild-tab="map">← 返回世界地圖</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-party-back>← 返回'+(uiState.partyReturn?'原頁':'學院')+'</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'||uiState.academyMode==='story'?'<div id="nightBureau"></div>':uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
     toeic: () => examPanel('toeic'),
     listening: () => uiState.skillSessions.listening?renderSkillLab('listening',uiState.skillSessions.listening,store):'<section class="card" id="listeningPackRoot"></section>'+renderSkillLab('listening',null,store)+renderHumanLibrary(store.getMasterVocabulary()),
