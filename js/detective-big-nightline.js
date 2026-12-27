@@ -1,0 +1,98 @@
+// Big case 2. Original and fictional. Every line is [English, 中文]. js/detective-big.js explains the fields.
+export const NIGHTLINE={id:'nightline',region:'us',level:'B2',minutes:45,img:'big-studio',title:'The Last Broadcast',zh:'最後一次廣播',
+ hook:'她正在直播，下一秒人就不見了。雪地上沒有離開的腳印。',
+ intro:[
+  ['Cedar Falls, Montana. Every night at twelve, the whole town listens to Lena Hart and her show, Night Line.','蒙大拿州的 Cedar Falls。每天半夜十二點，全鎮都在聽 Lena Hart 的節目《Night Line》。'],
+  ['On Friday the show ended with a long silence. When Deputy Ray Cobb reached the station, the studio was empty. The snow around the building was smooth. Nobody had walked out.','星期五的節目在一段長長的安靜中結束。警員 Ray Cobb 趕到電臺時，錄音室裡沒有人。建築四周的雪很平整，沒有人走出去過。'],
+  ['It is Sunday now. Lena has been missing for almost two days, and it is ten degrees below zero outside. If she is alive, she does not have much time.','現在是星期天，Lena 已經失蹤快兩天，外面零下十度。如果她還活著，時間不多了。']],
+ people:{
+  walt:['Walt Brennan','電臺老闆',5,'en-US-RogerNeural','-6%','-12Hz'],
+  gus:['Gus Ortega','夜班工程師',6,'en-US-BrianNeural','+4%','+4Hz'],
+  dana:['Dana Whitlock','Lena 的姊姊',7,'en-US-JennyNeural','+0%','-2Hz'],
+  evelyn:['Evelyn Price','造紙廠公關主管',8,'en-US-AriaNeural','-2%','-4Hz'],
+  ray:['Deputy Ray Cobb','警員',9,'en-US-GuyNeural','+0%','-4Hz']},
+ start:['snow','transcript'],
+ places:{
+  studio:['The Studio','錄音室','big-studio',[],[['reel',1,27,23,40],['requests',66,74,25,20],['calendar',80,6,14,31]]],
+  owner:['Walt’s Office','老闆辦公室','big-owner',[],[['keys',0,4,22,52],['phone',18,59,26,25],['contract',52,61,32,22],['truck',54,33,22,16]]],
+  diner:['Rosie’s Diner','Rosie 餐館','big-diner',[],[['train',0,3,19,43],['slips',24,35,10,20],['map',71,61,28,38]]],
+  bridge:['The Iron Bridge','鐵橋','big-bridge',['d:bridge'],[['car',0,31,26,30],['tracks',30,47,42,50],['mitten',77,77,21,18]]],
+  hut:['The Hut on Miller’s Hill','山上的發射站小屋','big-hut',['d:hill'],[['heater',33,55,13,21],['cups',83,43,17,22],['message',55,10,10,20]]]},
+ ev:{
+  snow:['the deputy’s snow report','警員的雪地紀錄','“The snow stopped at 10:30 p.m. on Friday. I found no footprints going out of the building. R. Cobb.”','「星期五晚上 10:30 雪停。建築物外沒有任何離開的腳印。R. Cobb」'],
+  transcript:['Friday’s show, on paper','星期五節目的逐字稿','12:05 — “It is still snowing outside my window, my friends.” 12:20 — “Listen. Not a sound tonight.” 12:47 — “I’ll be right back.” After that, silence.','12:05「朋友們，我窗外還在下雪。」12:20「聽，今晚一點聲音都沒有。」12:47「我馬上回來。」之後就是一片安靜。'],
+  reel:['a reel of tape','一捲錄音帶','A tape is still on the machine. The label says: “FRI 12–1. DO NOT TOUCH. G.O.” The tape has run to the end.','機器上還裝著一捲錄音帶，標籤寫著：「星期五 12 點到 1 點，不要碰。G.O.」帶子已經播到底了。'],
+  requests:['Lena’s notebook','Lena 的筆記本','“Mr. Blue called again. His songs for Friday: Blue Mountain Road, Rain on the Roof, I Walk Alone, Don’t Look Back, Golden River, Eleven O’Clock. He never wants to hear them. First things first!”','「Mr. Blue 又打來了。他星期五點的歌：Blue Mountain Road、Rain on the Roof、I Walk Alone、Don’t Look Back、Golden River、Eleven O’Clock。他從來不是真的想聽。先看最前面的！」'],
+  calendar:['the wall calendar','牆上的月曆','Monday is circled in red. “Walt signs, 9 a.m. The mill gets the station. After that, nobody will let me talk about the river.”','星期一用紅筆圈起來。「Walt 早上九點簽約，電臺就歸造紙廠了。之後就沒有人會讓我談那條河的事。」'],
+  keys:['the key board','鑰匙板','Every hook has a key except one. The label under the empty hook says HILL.','每個鉤子上都有鑰匙，只有一個是空的。空鉤子下面的標籤寫著 HILL。'],
+  phone:['the owner’s telephone','老闆的電話','Line 2 is the studio line. A small switch lets you listen without a click. The other switches are dusty. This one is clean.','二號線是錄音室的線路。有個小開關能讓你偷聽而不發出聲音。其他開關都積了灰塵，只有這個是乾淨的。'],
+  contract:['the sale contract','賣電臺的合約','“Cedar Paper will pay Walter Brennan $2,400,000. If KLRN puts out any bad news about the company before the signing, there is no sale.”','「Cedar 造紙公司將付給 Walter Brennan 兩百四十萬美元。簽約前如果 KLRN 播出任何對公司不利的消息，交易取消。」'],
+  truck:['the yellow truck','黃色卡車','Walt’s pickup has a snow plow and chains on the tires. There is a fresh dent in the plow, with a little rust-red paint in it.','Walt 的小卡車裝著除雪鏟，輪胎有雪鏈。鏟子上有個新的凹痕，裡面卡著一點鐵鏽紅的漆。'],
+  train:['a note from the railroad','鐵路公司的公告','“Thanks for the pie, Rosie! The 12:20 freight train was on time every night this week. Sorry about the whistle. — The night crew”','「謝謝你的派，Rosie！這星期每晚 12:20 的貨運列車都準時。汽笛聲抱歉啦。夜班組員」'],
+  slips:['order slips','點單','“SAT 5:10 a.m., to go: 2 coffees, 2 turkey sandwiches.” “SUN 5:15 a.m., same again.” Both were paid with KLRN coupons. Another slip: “SAT, booth 4, Ray: pie and coffee, 1:25 to 2:40 a.m.”','「星期六 5:10，外帶：兩杯咖啡、兩份火雞三明治。」「星期天 5:15，一樣。」兩張都用 KLRN 的折價券付。另一張：「星期六，四號桌，Ray：派和咖啡，凌晨 1:25 到 2:40。」'],
+  map:['an old town map','舊的鎮上地圖','Somebody left it under a coffee cup. “Miller’s Hill — KLRN transmitter hut. Closed in 1994.” One small road goes up there, and it is never plowed.','有人把它壓在咖啡杯下。「Miller 山，KLRN 發射站小屋，1994 年關閉。」只有一條小路上去，從來沒有人去除雪。'],
+  car:['Lena’s blue car','Lena 的藍色車子','The key is still in it. Under the seat there is an envelope with secret water tests from the mill. The paper is thick and blue-white: “Cedar Paper, Executive Office.” Next to it is a letter: “Stop this, Lena, or you are not my sister. D.”','鑰匙還插在車上。座位下有個信封，裡面是造紙廠祕密的水質檢測。信紙又厚又帶點藍白色：「Cedar 造紙，主管辦公室」。旁邊還有一封信：「Lena，別再查了，不然你就不是我妹妹。D.」'],
+  tracks:['wide tracks in the snow','雪地上的寬輪胎痕','A truck with chains and a plow turned around here. It hit the bridge, and there is a mark in the rust-red paint. The county says that its plows did not come out on Friday.','有一輛裝了雪鏈和除雪鏟的卡車在這裡迴轉。它撞到了橋，鐵鏽紅的漆上有一道痕跡。郡政府說他們的除雪車星期五沒有出動。'],
+  mitten:['a red mitten and a flashlight','紅手套和手電筒','Lena’s mitten. The flashlight next to it has a KLRN sticker. It is not hers. Hers is still in the car.','Lena 的手套。旁邊的手電筒貼著 KLRN 的貼紙，但不是她的，她的還在車上。'],
+  heater:['a heater that is still warm','還有餘溫的暖爐','This hut has been closed since 1994, but the power is on and the bed is warm. Somebody left an hour ago.','這間小屋 1994 年就關了，現在卻有電，床也是溫的。有人一小時前才離開。'],
+  cups:['two coffee cups','兩個咖啡杯','Two cups from Rosie’s and an empty sandwich bag. There is lipstick on one cup. On the other there is a brown spot of engine oil.','兩個 Rosie 餐館的杯子和一個空的三明治袋。一個杯子上有口紅，另一個有一小塊褐色的機油。'],
+  message:['a page behind the pipe','水管後面的紙','“He heard everything on my own telephone. It is too cold up here, so he is moving me tonight. I heard him say where. BRAVO ALPHA SIERRA ECHO MIKE ECHO NOVEMBER TANGO. — Lena”','「他用我自己的電話聽到了一切。這裡太冷，他今晚要把我換到別的地方。我聽到他說了地點。BRAVO ALPHA SIERRA ECHO MIKE ECHO NOVEMBER TANGO。Lena」'],
+  engineer:['Gus’s second story','Gus 改口後的證詞','“The show was a tape. We made it at six o’clock. Lena left at 10:15, while it was still snowing. I stayed here and signed the transmitter log every fifteen minutes until one.”','「那集節目是錄音。我們六點就錄好了。Lena 10:15 離開，那時還在下雪。我留在這裡，每十五分鐘簽一次發射機紀錄，一直到一點。」'],
+  shift:['Dana’s time card','Dana 的打卡單','“Cedar Paper, night shift. D. Whitlock. In 10:00 p.m. Friday, out 6:00 a.m. Saturday.” Twenty people worked beside her.','「Cedar 造紙，夜班。D. Whitlock。星期五晚上 10:00 上班，星期六早上 6:00 下班。」有二十個人和她一起工作。'],
+  witness:['Evelyn’s second story','Evelyn 改口後的證詞','“I am Mr. Blue. I waited in my car near the bridge at eleven. I saw Lena’s lights. Then a truck with a plow came fast, and I drove away. I thought that it was the county.”','「我就是 Mr. Blue。十一點我在橋附近的車上等。我看到 Lena 的車燈，接著一輛裝了除雪鏟的卡車開得很快過來，我就走了。我以為是郡政府的車。」'],
+  lot:['the mill parking lot','造紙廠的停車場','Evelyn: “I got back to the mill at midnight and fell on the ice. Nobody plowed that parking lot until six in the morning.”','Evelyn：「我半夜回到造紙廠，在冰上滑倒了。那個停車場到早上六點才有人除雪。」'],
+  light:['Ray’s second story','Ray 改口後的證詞','“I was on patrol until one, and I answered the radio every ten minutes. Then I stopped for pie. At about half past one I saw a yellow light going up Miller’s Hill.”','「我巡邏到一點，每十分鐘都有回無線電。之後我停下來吃派。大約一點半，我看到一盞黃燈往 Miller 山上去。」']},
+ talk:{
+  walt:[
+   {id:'night',q:['Where were you on Friday night?','星期五晚上你在哪裡？'],a:['Home in bed by ten. My truck was in the garage all night.','十點就在家上床睡了。我的卡車整晚都在車庫。'],
+    lie:{ev:['truck','tracks'],hint:'那輛卡車真的整晚沒動？看看鏟子，也看看橋邊的雪。',say:['Okay, okay. I do a little plowing for cash, and I don’t tell the tax people. I was at the mill, plowing the parking lot from ten until midnight. Ask anybody.','好啦好啦。我會兼差除雪賺現金，沒跟國稅局說。我在造紙廠，十點到半夜都在鏟停車場。你去問誰都行。'],gives:[]}},
+   {id:'lot',need:['b:walt.night'],q:['Tell me again. Where did you plow?','再說一次，你去哪裡除雪？'],a:['The parking lot at the mill. Ten until midnight. It was as clean as a kitchen floor when I left.','造紙廠的停車場，十點到半夜。我走的時候，乾淨得跟廚房地板一樣。'],
+    lie:{ev:['lot'],hint:'半夜有人在那個停車場滑倒。',say:['I have nothing more to say to you. I want my lawyer.','我沒什麼好說的了。我要找律師。'],gives:[]}},
+   {id:'sale',need:['contract'],q:['Why are you selling the station?','你為什麼要賣掉電臺？'],a:['I’m sixty-one and I’m tired. Lena doesn’t like it, but she’ll get over it. She’s like a daughter to me.','我六十一歲，累了。Lena 不喜歡，不過她會想通的。她就像我女兒一樣。']},
+   {id:'key',need:['keys'],q:['What is the empty hook for?','那個空鉤子是掛什麼的？'],a:['The old hut on the hill. That key has been lost for years. Nobody goes up there.','山上那間舊小屋。那把鑰匙丟了好幾年了，沒有人會上去。']}],
+  gus:[
+   {id:'glass',q:['When did you last see Lena?','你最後一次看到 Lena 是什麼時候？'],a:['On Friday at 12:47. I saw her through the glass. I looked down for a second, and when I looked up, she was gone.','星期五 12:47。我隔著玻璃看著她，低頭一秒鐘，再抬頭她就不見了。'],
+    lie:{ev:['reel','transcript','train','snow'],need:['d:tape'],hint:'先在推理板想通：她那時真的在錄音室嗎？再拿機器上的東西給他看。',say:['She made me promise! It was a tape, okay? She left at a quarter after ten to meet somebody. She said, “If anyone asks, I’m on the air.” She was supposed to be back by one.','是她要我保證的！那是錄音，好嗎？她十點十五分出去見人。她說：「有人問，就說我在直播。」她本來一點前就該回來的。'],gives:['engineer']}},
+   {id:'blue',q:['Who is Mr. Blue?','Mr. Blue 是誰？'],a:['Some guy who calls the show. He asks for six songs every time, and half of them don’t even exist. Lena writes them all down.','一個會打來節目的人。每次都點六首歌，有一半根本不存在。Lena 會全部記下來。']},
+   {id:'coupon',need:['slips'],q:['Who gets the KLRN coupons for the diner?','誰會有餐館的 KLRN 折價券？'],a:['Everybody who works here. Me, Lena, Walt. I use mine on Fridays for pancakes. Never at five in the morning.','在這裡工作的人都有。我、Lena、Walt。我都是星期五拿去吃鬆餅，從來沒有在清晨五點用過。']}],
+  dana:[
+   {id:'close',q:['Were you and Lena close?','你和 Lena 感情好嗎？'],a:['We’re best friends. We have never had a fight about anything.','我們是最好的朋友，從來沒有為任何事吵過架。'],
+    lie:{ev:['car'],hint:'Lena 車上有一封信，看看是誰寫的。',say:['I wrote that letter, and I’m sick about it. My husband and I both work at the mill. If it closes, we lose the house. But I was on the night shift on Friday. Here’s my time card.','那封信是我寫的，我後悔死了。我和我先生都在造紙廠上班，工廠關了，我們的房子就沒了。但星期五我上夜班，這是我的打卡單。'],gives:['shift']}},
+   {id:'story',q:['What was Lena working on?','Lena 在查什麼？'],a:['The river. The fish are dying, and she thinks that the mill is hiding something. She said that a person inside the company was helping her.','那條河。魚一直死，她覺得造紙廠在隱瞞什麼。她說公司裡面有人在幫她。']},
+   {id:'code',need:['message'],q:['How does Lena spell things on the radio?','Lena 在廣播裡怎麼拼字？'],a:['The way pilots do. A is Alpha, B is Bravo. She did that even when we were kids.','跟飛行員一樣。A 是 Alpha，B 是 Bravo。她從小就這樣。']}],
+  evelyn:[
+   {id:'met',q:['Do you know Lena Hart?','你認識 Lena Hart 嗎？'],a:['Only from the radio. I have never met her, and I have never written to her.','只在廣播上聽過。我沒見過她，也從來沒寫過東西給她。'],
+    lie:{ev:['car'],hint:'Lena 車上的信封，用的是哪裡的紙？',say:['Please close the door. I gave her those tests. I am Mr. Blue. I could not sleep any more, with that river outside my window.','請把門關上。那些檢測報告是我給她的。我就是 Mr. Blue。那條河就在我窗外，我再也睡不著了。'],gives:['witness']}},
+   {id:'mill',q:['What happens to the mill if Lena talks?','如果 Lena 說出來，造紙廠會怎樣？'],a:['We would pay a large fine and clean the river. We are a big company. We would survive. A small town radio station is different.','我們會被罰一大筆錢，然後把河清乾淨。我們是大公司，撐得過去。小鎮電臺就不一樣了。']},
+   {id:'plow',need:['witness','b:walt.night'],q:['Did anybody plow your parking lot on Friday night?','星期五晚上有人去鏟你們的停車場嗎？'],a:['On Friday? No. I got back at midnight and I fell on the ice. Look at my wrist. It was not plowed until six in the morning.','星期五？沒有。我半夜回去的時候在冰上滑倒，你看我的手腕。到早上六點才有人來鏟。'],gives:['lot']}],
+  ray:[
+   {id:'call',q:['How fast did you get here on Friday?','星期五你多快就趕到這裡？'],a:['Gus called at 1:20, and I came right away. I was here in five minutes.','Gus 1:20 打來，我馬上就來了，五分鐘就到。'],
+    lie:{ev:['slips'],hint:'看看餐館的點單，四號桌坐的是誰。',say:['Don’t tell the sheriff. I finished my pie first. I thought that Lena was just playing a trick. But I did see something from that booth. A yellow light, going up Miller’s Hill.','別告訴警長。我先把派吃完了，我以為 Lena 只是在惡作劇。但我坐在那裡的時候真的有看到東西：一盞黃燈，往 Miller 山上去。'],gives:['light']}},
+   {id:'prints',q:['Are you sure about the footprints?','你確定腳印的事嗎？'],a:['One hundred percent. The snow stopped at half past ten. After that nobody walked out of this building.','百分之百。雪在十點半停了，之後沒有人走出這棟建築。']},
+   {id:'help',need:['d:where'],q:['Can you break that door down?','你能把那扇門撞開嗎？'],a:['It’s steel, and only one person has the key. If we ask the wrong person, the right one will run. You have to be sure.','那是鋼門，只有一個人有鑰匙。要是問錯人，真正的那個就會跑掉。你一定要確定。']}]},
+ events:[
+  {id:'afraid',need:['d:listen'],title:['A call for you','有你的電話'],text:[
+   ['The studio telephone rings. A man’s voice, very low: “She is warm and she is eating. On Monday at ten she can go home. Stop looking.” Then there is a click.','錄音室的電話響了。一個壓得很低的男人聲音：「她很暖和，也有吃東西。星期一十點她就能回家。別再找了。」然後喀的一聲掛斷。'],
+   ['She is alive. And whoever has her only needs her to be quiet until Monday morning.','她還活著。而帶走她的人，只需要她安靜到星期一早上。']],gives:[]},
+  {id:'knock',need:['d:where'],title:['Three knocks','三下敲門聲'],text:[
+   ['You run back to the station and down the stairs. The basement door is new, and it is made of steel. You knock three times. Something knocks back.','你跑回電臺，衝下樓梯。地下室的門是新的，而且是鋼做的。你敲了三下，裡面也敲了三下。'],
+   ['She was under your feet the whole time. One person in this town has the key. Now you have to say the name.','她一直就在你腳下。這個鎮上有一個人有鑰匙。現在，你必須說出那個名字。']],gives:[]}],
+ board:[
+  {id:'tape',need:['transcript','train','snow'],q:['How did Lena disappear from a locked studio at 12:47?','Lena 怎麼在 12:47 從錄音室憑空消失？'],options:[['She walked out backward in the snow.','她倒著走出雪地。'],['She hid inside the building.','她躲在建築物裡。'],['She was not there. The show was a recording.','她根本不在那裡。節目是錄音。']],answer:2,proof:[['transcript'],['train','snow']],hint:'她在 12:05 和 12:20 說了什麼？那兩個時間外面其實是什麼情況？',why:['At 12:20 a train goes past that window every night, but she heard nothing. The show was made earlier.','每晚 12:20 都有火車從窗外經過，她卻什麼都沒聽到。節目是提早錄好的。']},
+  {id:'bridge',type:'word',need:['requests'],q:['Mr. Blue sends a place in his song list. Where?','Mr. Blue 把地點藏在歌單裡。是哪裡？'],show:'requests',answers:['bridge','thebridge'],hint:'「先看最前面的」：把六首歌名的第一個字母連起來。',why:['Bridge. And the last song gives the time: eleven o’clock.','橋。最後一首歌還說了時間：十一點。']},
+  {id:'listen',need:['phone','witness','engineer'],q:['How did somebody know about the secret meeting?','怎麼會有人知道這次祕密見面？'],options:[['Gus told the whole town.','Gus 告訴了全鎮。'],['Somebody listened to the studio line.','有人偷聽錄音室的電話線。'],['Evelyn wrote it in the newspaper.','Evelyn 登在報紙上。']],answer:1,proof:[['phone'],['requests','witness','engineer']],hint:'哪一樣東西能偷聽？Mr. Blue 又是用什麼方式和 Lena 聯絡的？',why:['Mr. Blue only talked to Lena by telephone, and one switch in this building has no dust on it.','Mr. Blue 只用電話和 Lena 聯絡，而這棟樓裡有一個開關沒有灰塵。']},
+  {id:'hill',need:['light','keys','map'],q:['Where was Lena taken on Friday night?','星期五晚上 Lena 被帶去哪裡？'],options:[['To the paper mill','造紙廠'],['To the old hut on Miller’s Hill','Miller 山上的舊小屋'],['Across the state line','州界另一邊'],['To Dana’s house','Dana 家']],answer:1,proof:[['light'],['keys','map']],hint:'半夜有光往哪裡去？哪一把鑰匙不見了？',why:['A yellow light at half past one, and an empty hook with the word HILL.','一點半的黃燈，還有一個寫著 HILL 的空鉤子。']},
+  {id:'where',type:'word',need:['message'],q:['Where is Lena now?','Lena 現在在哪裡？'],show:'message',answers:['basement','thebasement'],hint:'廣播和飛行員用的拼字法：每個字只看第一個字母。',why:['Basement. The station has only one, and it is under the studio.','地下室。電臺只有一間地下室，就在錄音室下面。']},
+  {id:'alibi',type:'grid',need:['engineer','shift','witness','light','b:walt.lot'],q:['Where was each person at eleven on Friday night?','星期五晚上十一點，每個人在哪裡？'],cols:[['At the station','在電臺'],['Working at the mill','在造紙廠上班'],['Near the bridge, in a car','橋附近的車上'],['On patrol','在巡邏'],['The story is false','說法是假的']],rows:[['Walt',4],['Gus',0],['Dana',1],['Evelyn',2],['Ray',3]],hint:'翻翻每個人改口後的證詞。有一個人換了兩次說法，兩次都被拆穿。',why:['Four people can prove it. One of them has told you two stories, and both are false.','四個人的說法都有根據。有一個人給過你兩個版本，兩個都是假的。']}],
+ final:{need:['d:where','d:alibi','d:listen'],qs:[
+  {id:'who',q:['Who took Lena Hart?','是誰帶走了 Lena Hart？'],people:true,answer:'walt'},
+  {id:'why',q:['Why?','為什麼？'],options:[['To hide a love story','為了隱瞞一段感情'],['To protect the mill workers’ jobs','為了保住造紙廠員工的工作'],['To keep her quiet until the station was sold','讓她安靜到電臺賣掉為止'],['To take her place on the show','為了取代她主持節目']],answer:2},
+  {id:'how',q:['Where did the kidnapper learn about the bridge?','綁走她的人從哪裡知道鐵橋的事？'],options:[['From the notebook in the studio','錄音室裡的筆記本'],['From Line 2 on an office telephone','辦公室電話的二號線'],['From Deputy Cobb','警員 Cobb']],answer:1},
+  {id:'p1',q:['Which evidence proves that the plowing story is false?','哪一樣證據證明「去除雪」的說法是假的？'],ev:['lot']},
+  {id:'p2',q:['Which evidence proves the reason?','哪一樣證據證明動機？'],ev:['contract']}],
+  wrong:{gus:'Gus 嚇得臉色發白，交出他簽名的發射機紀錄：每十五分鐘一次，一次都沒漏。地下室的燈光這時熄了。',dana:'Dana 的二十個同事都能證明她整晚在上班。你浪費了寶貴的一小時。',evelyn:'Evelyn 把水質報告全部交給你。她是 Lena 的消息來源，不是敵人。',ray:'Ray 把警徽放在桌上，無線電紀錄替他說話：十一點他正在回報位置。'}},
+ end:[
+  ['Walt Brennan looked at the floor for a long time. Then he took a key from his orange jacket and put it on the desk.','Walt Brennan 看著地板很久，然後從橘色外套裡拿出一把鑰匙，放在桌上。'],
+  ['He had listened on Line 2 for a month. If Lena read those tests on the air, he would lose two million dollars. So he followed her to the bridge in his truck. “I brought her coffee,” he said. “I was never going to hurt her.”','他用二號線偷聽了一個月。如果 Lena 在節目上念出那些檢測報告，他就會失去兩百多萬美元，所以他開卡車跟著她到鐵橋。「我有帶咖啡給她，」他說，「我從來沒打算傷害她。」'],
+  ['On Monday at midnight the red light went on. A train passed the window. “Did you hear that?” said Lena Hart. “That’s how you know I’m really here. Now, my friends, let’s talk about the river.”','星期一半夜，紅燈亮起，一列火車從窗外經過。「聽到了嗎？」Lena Hart 說，「這樣你們就知道我真的在這裡。好了，朋友們，我們來談談那條河。」']],
+ words:[['on the air','phr.','being broadcast on radio or TV','正在播出','If anyone asks, I’m on the air.'],['plow','v.','to push snow off a road','除雪、鏟雪','Nobody plowed that parking lot.'],['dent','n.','a hollow mark made by a hit','凹痕','There is a fresh dent in the plow.'],['shift','n.','a period of work','一班（工作時段）','I was on the night shift.'],['whistle','n.','a loud high sound','汽笛聲、哨音','Sorry about the whistle.'],['fine','n.','money you pay as a punishment','罰款','We would pay a large fine.'],['on patrol','phr.','going around an area to keep it safe','巡邏中','I was on patrol until one.'],['get over','phr. v.','to stop being upset about something','走出來、想開','She’ll get over it.']]};

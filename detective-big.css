@@ -1,0 +1,46 @@
+/* Big cases in the detective bureau. The shared look comes from the dt- rules in case.css. */
+.bg .dt-pop,.bg .dt-them{scroll-margin-block:calc(var(--bg-top,0px) + 76px) 90px}
+.bg-title.dt-zh,h2.bg-title+.dt-zh,.bg-news h2.dt-zh{font:400 16px/1.5 inherit;font-size:16px;font-family:inherit;margin:2px 0 8px}
+.bg-face{background-image:url(./assets/mystery/scenes/big-people.webp)}
+.bg-tabs{position:sticky;top:var(--bg-top,0);z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px 0;background:var(--bg,var(--surface))}
+.bg-tab{position:relative;display:grid;justify-items:center;gap:1px;min-height:54px;padding:6px 2px;border:1px solid var(--line);border-radius:12px;background:var(--surface-alt);color:var(--ink);font:inherit;cursor:pointer}
+.bg-tab span{font-size:21px;line-height:1.2}.bg-tab small{font-size:13px}
+.bg-tab.is-on{background:#173f31;color:#fff;border-color:#173f31}
+.bg-tab i{position:absolute;top:3px;right:6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c58a3c;color:#1b1407;font:700 12px/20px sans-serif;text-align:center}
+.bg-lead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px;padding:8px 14px;border-radius:12px;background:var(--accent-soft);color:var(--ink)}
+.bg-lead p{margin:0;font-size:15px;line-height:1.55}.bg-lead .btn{flex:none;min-height:44px}
+.bg .dt-main h3{margin:18px 0 0;font-size:17px}.bg .dt-main h2 small{font-size:15px;color:var(--muted);font-weight:400}
+.bg-title{margin-top:12px!important;font:600 21px/1.4 Lora,serif!important}
+.bg-places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:12px;margin-top:12px}
+.bg-place{display:flex;flex-direction:column;padding:0 0 10px;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:var(--surface-alt);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.bg-place img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.bg-place strong{padding:8px 12px 0;font:600 17px/1.3 var(--font-serif)}.bg-place small{padding:2px 12px 0;color:var(--muted);line-height:1.5}
+.bg-place.is-shut{align-items:center;justify-content:center;min-height:150px;border-style:dashed;cursor:default;opacity:.75}.bg-place.is-shut span{font-size:26px}
+button.bg-place:is(:hover,:focus-visible),.bg-person:is(:hover,:focus-visible),.bg-mode:is(:hover,:focus-visible){border-color:var(--brand);outline:2px solid var(--brand)}
+.bg-people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px;margin-top:12px}
+.bg-person{display:flex;align-items:center;gap:14px;padding:10px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface-alt);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.bg-person strong{display:block;font:600 18px/1.3 var(--font-serif)}.bg-person small{color:var(--muted)}
+.bg .dt-chat{margin-top:12px}.bg .dt-them.is-on{outline:3px solid #c58a3c}.bg .dt-them.is-broken>.dt-en{text-decoration:line-through;opacity:.65}
+.bg .dt-them .btn{color:#322915;background:#fffaf0;border-color:#c9b382}
+.bg-tools{display:flex;align-items:center;gap:8px;margin-top:6px}.bg-tools .dt-say{margin:0}.bg-tools .btn{min-height:42px}.bg-tools b{color:#a33528;font-size:14px}
+.bg-clash{padding:10px 14px;border:2px solid #c58a3c;border-radius:14px;scroll-margin-block:80px 90px}.bg-clash p{margin:4px 0}
+.bg-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:7px;margin:10px 0}
+.bg-pick{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface-alt);overflow:hidden}
+.bg-pick.is-on{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 4px 0 var(--brand)}
+.bg-pick-main,.bg-peek{border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;min-height:46px;padding:7px 13px;cursor:pointer}.bg-pick-main .dt-en{font-size:16px;line-height:1.4}
+.bg-peek{min-width:48px;border-left:1px solid var(--line);text-align:center;color:var(--brand)}
+.bg-peeked{grid-column:1/3;padding:8px 13px;background:#f7efdb;color:#322915}.bg-peeked .dt-en{font-size:15px}.bg-peeked .dt-zh{color:#6b5a36}
+.bg-file{columns:2 300px;column-gap:14px;margin-top:8px}.bg-file .dt-card{break-inside:avoid;margin:0 0 12px}
+.bg-q{border-left:5px solid #c58a3c}.bg-done{opacity:.9}
+.bg-word{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:14px 0}.bg-word label{display:grid;gap:4px;flex:1 1 180px}.bg-word input{font-size:20px;min-height:50px;letter-spacing:.06em}.bg-word .btn{min-height:50px}
+.bg-grid>div{padding:12px 0;border-bottom:1px solid var(--line)}.bg-grid .dt-choices{margin:8px 0 0}.bg-grid .dt-chip{text-align:left;border-radius:14px}.bg-grid .dt-chip.is-on .dt-zh{color:#dfeee6}.bg-grid .dt-en{font-size:15px;line-height:1.4}
+.bg-last{padding:14px 0;border-bottom:1px solid var(--line)}.bg-last .dt-q{margin:0}.bg-last .dt-q .dt-en{display:inline;font:inherit}
+.bg-suspects{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin:12px 0}.bg-suspects .is-on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 2px var(--brand)}.bg-suspects strong{font-size:14px;line-height:1.3}
+.bg-chosen{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:8px 14px;border-radius:10px;background:var(--brand-soft);border:1px solid var(--brand)}
+.bg-news{max-width:720px;margin:0 auto;padding:22px;border:1px solid #c58a3c;border-radius:14px;background:var(--surface)}.bg-news>small{color:#a8691c;font-weight:700}.bg-news h2{font:600 26px/1.3 Lora,serif}
+.bg-news>p.dt-en{margin-top:14px}
+.bg-how{margin-top:14px;padding:12px 18px;border-radius:14px;background:var(--surface-alt)}.bg-how h3{margin:0 0 6px}.bg-how ol{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.6}
+.bg-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.bg-mode{display:grid;gap:4px;padding:16px;border:2px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;text-align:center;cursor:pointer}.bg-mode strong{font-size:18px}.bg-mode small{color:var(--muted);line-height:1.5}
+.bg-mode:first-child{background:#173f31;border-color:#173f31;color:#fff}.bg-mode:first-child small{color:#dfeee6}
+.bg-tile p{margin:0;font-size:14px;line-height:1.55}
+@media(max-width:680px){.bg-lead{padding:6px 10px}.bg-news{padding:14px}.bg-modes{grid-template-columns:1fr}.bg-place strong{font-size:15px;padding:7px 9px 0}.bg-place small{padding:2px 9px 0}}
