@@ -1,6 +1,7 @@
 // The guided detective game: one small task per screen, always with a hint and a way forward.
 // Progress lives beside the older records in ecu_studio_v1; nothing written by earlier versions is removed.
 import {DETECTIVE_CASES} from './detective-cases.js?v=20261225-desk1';
+import {BIG_CASES,bigKey,bigImage,bigProgress,bigPercent,mountBigCase} from './detective-big.js?v=20261227-big1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const STEP={
@@ -285,14 +286,21 @@ export function mountDetectiveDesk(root,opts={}){
   const rest=[...list.slice(list.indexOf(c)+1),...list.slice(0,list.indexOf(c))].find(x=>!progress(x).solved);
   mountGuidedCase(root,c,{...opts,key:deskKey(c.id),exit:()=>{setOpenCase('');lobby();root.scrollIntoView({block:'start'});},next:rest?()=>{play(rest);root.scrollIntoView({block:'start'});}:null});
  }
+ function playBig(c){
+  setOpenCase(bigKey(c.id));
+  const rest=BIG_CASES.find(x=>x!==c&&!bigProgress(x).solved);
+  mountBigCase(root,c,{...opts,exit:()=>{setOpenCase('');lobby();root.scrollIntoView({block:'start'});},next:rest?()=>{playBig(rest);root.scrollIntoView({block:'start'});}:null});
+ }
  function lobby(){
   const solved=list.filter(c=>progress(c).solved).length,active=list.find(c=>{const p=progress(c);return !p.solved&&p.gStep>=0;}),first=active||list.find(c=>!progress(c).solved);
-  const lead=!first?'新案件都破了！可以重玩拿三顆星，或往下看更多案件。':active?'上次的案子還沒破，接著查吧。':solved?'下一件案子在等你。':'第一次來？先玩這件 3 分鐘的新手案，邊玩邊學，不用先讀說明。';
-  root.innerHTML='<section class="card dt-desk">'+(first?'<div class="dt-lead"><img src="'+scene(first)+'" alt=""><div><small>'+esc(lead)+'</small><h2 lang="en">'+esc(first.title)+'</h2><p>'+esc(first.zh)+'</p><button type="button" class="btn primary dt-next" data-desk="'+first.id+'">'+(active?'繼續辦案 →':'開始辦案 →')+'</button></div></div>':'<p>'+lead+'</p>')+
+  const big=BIG_CASES.map(x=>({c:x,p:bigProgress(x)})),bigNow=big.find(x=>x.p.got.length&&!x.p.done)||(first?null:big.find(x=>!x.p.solved));
+  const lead=!first?'案件都破了！可以重玩拿三顆星，或試試神探模式。':active?'上次的案子還沒破，接著查吧。':solved?'下一件案子在等你。':'第一次來？先玩這件 3 分鐘的新手案，邊玩邊學，不用先讀說明。';
+  root.innerHTML='<section class="card dt-desk">'+(bigNow?'<div class="dt-lead"><img src="'+bigImage(bigNow.c)+'" alt=""><div><small>'+(bigNow.p.got.length?'大案還沒破，接著查吧。':'小案件難不倒你了，來辦大案。')+'</small><h2 lang="en">'+esc(bigNow.c.title)+'</h2><p>'+esc(bigNow.c.zh)+'</p><button type="button" class="btn primary dt-next" data-big="'+bigNow.c.id+'">'+(bigNow.p.got.length?'繼續辦案 →':'接下這件大案 →')+'</button></div></div>':first?'<div class="dt-lead"><img src="'+scene(first)+'" alt=""><div><small>'+esc(lead)+'</small><h2 lang="en">'+esc(first.title)+'</h2><p>'+esc(first.zh)+'</p><button type="button" class="btn primary dt-next" data-desk="'+first.id+'">'+(active?'繼續辦案 →':'開始辦案 →')+'</button></div></div>':'<p>'+lead+'</p>')+
    '<ol class="dt-how" aria-label="怎麼玩"><li><span aria-hidden="true">🔍</span><strong>找線索</strong><small>點圖、聽留言、問證人</small></li><li><span aria-hidden="true">🤥</span><strong>抓謊話</strong><small>誰說的話和線索對不上？</small></li><li><span aria-hidden="true">👉</span><strong>指認</strong><small>選出那個人，拿出證據</small></li></ol></section>'+
-   '<section class="card"><h2>新案件</h2><p class="small muted">每一關只做一件事。看不懂可以開中文，卡住有提示。已破 '+solved+'／'+list.length+' 件。</p><div class="dt-grid">'+list.map(c=>{const p=progress(c);return '<button type="button" class="dt-tile" data-desk="'+c.id+'"><img src="'+scene(c)+'" alt="" loading="lazy"><span><small>'+(c.region==='us'?'美式':'英式')+' · '+c.level+' · '+c.minutes+' 分鐘'+(c.starter?' · 新手案':'')+'</small><strong lang="en">'+esc(c.title)+'</strong><span>'+esc(c.zh)+'</span><small>'+(p.solved?'<b class="dt-star">'+'★'.repeat(p.gStars)+'</b> 已破案':p.gStep>=0?'進行中 · 第 '+(p.gStep+1)+'／'+c.steps.length+' 關':[...new Set(c.steps.map(x=>STEP[x.type][0]))].join(' '))+'</small></span></button>';}).join('')+'</div></section>';
-  root.onclick=ev=>{const b=ev.target.closest('[data-desk]');if(b){play(list.find(c=>c.id===b.dataset.desk));root.scrollIntoView({block:'start'});}};
+   '<section class="card"><h2>大案</h2><p class="small muted">一件約四十分鐘，可以分幾次玩。沒有固定路線：自己選地方搜查、拿證物拆穿謊話，最後交出完整的推理。</p><div class="dt-grid">'+big.map(({c,p})=>'<button type="button" class="dt-tile bg-tile" data-big="'+c.id+'"><img src="'+bigImage(c)+'" alt="" loading="lazy"><span><small>'+(c.region==='us'?'美式':'英式')+' · '+c.level+' · 約 '+c.minutes+' 分鐘</small><strong lang="en">'+esc(c.title)+'</strong><span>'+esc(c.zh)+'</span><p>'+esc(c.hook)+'</p><small>'+(p.got.length&&!p.done?'進行中 · 查了 '+bigPercent(c,p.got)+'%':p.solved?'<b class="dt-star">'+'★'.repeat(p.stars)+'</b> 已破案'+(p.ace?' · 神探':''):Object.keys(c.people).length+' 個人 · '+Object.keys(c.places).length+' 個地點')+'</small></span></button>').join('')+'</div></section>'+
+   '<section class="card"><h2>小案件</h2><p class="small muted">每一關只做一件事。看不懂可以開中文，卡住有提示。已破 '+solved+'／'+list.length+' 件。</p><div class="dt-grid">'+list.map(c=>{const p=progress(c);return '<button type="button" class="dt-tile" data-desk="'+c.id+'"><img src="'+scene(c)+'" alt="" loading="lazy"><span><small>'+(c.region==='us'?'美式':'英式')+' · '+c.level+' · '+c.minutes+' 分鐘'+(c.starter?' · 新手案':'')+'</small><strong lang="en">'+esc(c.title)+'</strong><span>'+esc(c.zh)+'</span><small>'+(p.solved?'<b class="dt-star">'+'★'.repeat(p.gStars)+'</b> 已破案':p.gStep>=0?'進行中 · 第 '+(p.gStep+1)+'／'+c.steps.length+' 關':[...new Set(c.steps.map(x=>STEP[x.type][0]))].join(' '))+'</small></span></button>';}).join('')+'</div></section>';
+  root.onclick=ev=>{const g=ev.target.closest('[data-big]');if(g){playBig(BIG_CASES.find(c=>c.id===g.dataset.big));root.scrollIntoView({block:'start'});return;}const b=ev.target.closest('[data-desk]');if(b){play(list.find(c=>c.id===b.dataset.desk));root.scrollIntoView({block:'start'});}};
  }
- const open=list.find(c=>deskKey(c.id)===openCase());
- if(open)play(open);else lobby();
+ const open=list.find(c=>deskKey(c.id)===openCase()),openBig=BIG_CASES.find(c=>bigKey(c.id)===openCase());
+ if(openBig)playBig(openBig);else if(open)play(open);else lobby();
 }

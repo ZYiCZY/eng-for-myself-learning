@@ -72,9 +72,13 @@ on:
       - 'js/original-cases.js'
       - 'js/detective-cases.js'
       - 'js/detective-play.js'
+      - 'js/detective-big*.js'
+      - 'detective-big.css'
       - 'case.css'
       - 'scripts/detective-cases-test.mjs'
       - 'scripts/detective-smoke.mjs'
+      - 'scripts/detective-big-test.mjs'
+      - 'scripts/detective-big-smoke.mjs'
       - 'js/recorded-lines-catalog.js'
       - 'assets/neural-audio/recorded/**'
       - 'scripts/recorded-voice-test.mjs'
@@ -115,10 +119,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/toeic-variant-test.mjs && node scripts/toeic-reading-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/detective-cases-test.mjs && node scripts/device-backup-test.mjs && node scripts/study-store-test.mjs && node scripts/press-books-test.mjs && node scripts/exam-line-test.mjs && node scripts/recorded-voice-test.mjs && node scripts/night-bureau-test.mjs && node scripts/guild-test.mjs
+      - run: node scripts/toeic-variant-test.mjs && node scripts/toeic-reading-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/detective-cases-test.mjs && node scripts/detective-big-test.mjs && node scripts/device-backup-test.mjs && node scripts/study-store-test.mjs && node scripts/press-books-test.mjs && node scripts/exam-line-test.mjs && node scripts/recorded-voice-test.mjs && node scripts/night-bureau-test.mjs && node scripts/guild-test.mjs
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -154,6 +158,7 @@ jobs:
           node scripts/detective-smoke.mjs
           node scripts/night-bureau-smoke.mjs
           node scripts/guild-smoke.mjs
+          node scripts/detective-big-smoke.mjs
           node scripts/book-export-smoke.mjs
           node scripts/select-lookup-smoke.mjs
           node scripts/ereader-smoke.mjs
