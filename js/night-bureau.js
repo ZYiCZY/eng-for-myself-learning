@@ -1,11 +1,11 @@
 // The Night Bureau: search by lantern, question a witness, solve the puzzle of the night, then close the case.
 // Progress lives in ecu_studio_v1 under night:<case>. The older record (interactive-case:<case>) is only ever added to.
-import {NIGHT_CASES,EPILOGUE} from './night-cases.js?v=20261227-night1';
+import {NIGHT_CASES,EPILOGUE} from './night-cases.js?v=20261228-stars1';
 import {CASES} from './interactive-stories.js?v=20261215-audio1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {savePractice} from './skill-lab.js?v=20261215-audio1';
 import {aliasAcademy,portrait,castConfig} from './academy-cast.js?v=20261215-audio1';
-import {bumpDeed} from './guild-deeds.js?v=20261227-night1';
+import {bumpDeed} from './guild-deeds.js?v=20261228-stars1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const STEPS=[['open','序幕'],['find','提燈搜查'],['talk0','質問證詞'],['talk1','再次質問'],['puzzle','夜間謎題'],['sort','證據法庭'],['exam','教授口試'],['close','尾聲']];
 export const nightKey=id=>'night:'+id;

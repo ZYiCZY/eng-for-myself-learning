@@ -1,5 +1,5 @@
 // One small question, five ways to answer it: choose, put in order, find the mistake, spell it, or listen.
-import {BANK} from './challenge-bank.js?v=20261227-night1';
+import {BANK} from './challenge-bank.js?v=20261228-stars1';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 export const shuffle=a=>{const v=[...a];for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]];}return v;};

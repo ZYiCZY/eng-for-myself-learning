@@ -1,6 +1,6 @@
 // V6.2 information architecture: existing page IDs stay valid; only entry hierarchy changes.
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-import {renderGuildHall} from './guild-hall.js?v=20261227-night1';
+import {renderGuildHall} from './guild-hall.js?v=20261228-stars1';
 import {ereaderDoor} from './ereader.js?v=20261225-shelf1';
 export const GROUPS=[
 {id:'home',label:'英語島',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},

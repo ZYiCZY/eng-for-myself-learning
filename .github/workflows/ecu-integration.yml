@@ -14,6 +14,7 @@ on:
       - 'guild.css'
       - 'scripts/night-bureau-*.mjs'
       - 'scripts/guild-*.mjs'
+      - 'scripts/star-map-*.mjs'
       - 'js/journey.js'
       - 'js/skill-lab.js'
       - 'js/toeic-variants.js'
@@ -119,7 +120,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/toeic-variant-test.mjs && node scripts/toeic-reading-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/detective-cases-test.mjs && node scripts/detective-big-test.mjs && node scripts/device-backup-test.mjs && node scripts/study-store-test.mjs && node scripts/press-books-test.mjs && node scripts/exam-line-test.mjs && node scripts/recorded-voice-test.mjs && node scripts/night-bureau-test.mjs && node scripts/guild-test.mjs
+      - run: node scripts/toeic-variant-test.mjs && node scripts/toeic-reading-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/detective-cases-test.mjs && node scripts/detective-big-test.mjs && node scripts/device-backup-test.mjs && node scripts/study-store-test.mjs && node scripts/press-books-test.mjs && node scripts/exam-line-test.mjs && node scripts/recorded-voice-test.mjs && node scripts/night-bureau-test.mjs && node scripts/guild-test.mjs && node scripts/star-map-test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -158,6 +159,7 @@ jobs:
           node scripts/detective-smoke.mjs
           node scripts/night-bureau-smoke.mjs
           node scripts/guild-smoke.mjs
+          node scripts/star-map-smoke.mjs
           node scripts/detective-big-smoke.mjs
           node scripts/book-export-smoke.mjs
           node scripts/select-lookup-smoke.mjs

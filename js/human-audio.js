@@ -3,12 +3,12 @@ import {EXPRESSION_STYLES,EXPRESSION_SAMPLE,EXPRESSION_CAST,expressionForCue} fr
 import {HUMAN_AUDIO,HUMAN_LESSONS,ACTING_SCRIPTS} from './human-audio-catalog.js?v=20261215-audio1';
 import {NEURAL_SCENES,NEURAL_WORD_SLUGS,NEURAL_WORD_BASE} from './neural-audio-catalog.js?v=20261217-voice2';
 import {RECORDED_LINES,RECORDED_LINE_BASE} from './recorded-lines-catalog.js?v=20261225-gemini1';
-import {NEURAL_LINES,NEURAL_LINE_BASE} from './neural-lines-catalog.js?v=20261227-night2';
+import {NEURAL_LINES,NEURAL_LINE_BASE} from './neural-lines-catalog.js?v=20261228-stars1';
 import {lineKey} from './voice-key.js?v=20261215-audio1';
 import {duckMusic} from './music-player.js?v=20261217-voice2';
 import {claimAudio,onAudioClaim} from './audio-arbiter.js';
 onAudioClaim(kind=>{if(kind==='embed'||kind==='radio')stopSpeaking();});
-import {CHARACTER_AUDIO} from './character-voice-catalog.js?v=20261225-voice16';
+import {CHARACTER_AUDIO} from './character-voice-catalog.js?v=20261228-stars1';
 import {CHARACTER_RECORDINGS,CHARACTER_RECORDING_BASE,TONE_ONLY_RECORDINGS} from './character-recordings.js?v=20261225-voice16';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=x=>String(x??'').normalize('NFC').trim().replace(/[‘’]/g,"'").replace(/\s+/g,' ').replace(/[.?!]+$/,'').toLowerCase();

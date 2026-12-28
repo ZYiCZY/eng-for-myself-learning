@@ -11,15 +11,16 @@ import './paper-layer.js'; // before this file's own router
 import './mini-player.js?v=20261225-own1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261225-shelf1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261227-night2';
-import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261227-night1';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261228-stars1';
+import {chapterOpen} from './star-progress.js?v=20261228-stars1';
+import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261228-stars1';
 import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261225-shelf1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261227-night1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261228-stars1';
 import {renderEverydayEnglish,bindEverydayEnglish} from './everyday-english.js?v=20261226-ee1';
-import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261227-night1';
+import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261228-stars1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
-import {bumpDeed,claimBounty} from './guild-deeds.js?v=20261227-night1';
-import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261227-night1';
+import {bumpDeed,claimBounty} from './guild-deeds.js?v=20261228-stars1';
+import {renderExpedition,expeditionState,expeditionProfile,startExpedition,expeditionAnswer,castSpell,settleExpedition,useCompanion,craftGear,equipGear,selectTactic} from './expedition.js?v=20261228-stars1';
 import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261224-toeic1';
 import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261215-audio1';
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261215-audio1';
@@ -43,7 +44,7 @@ import {
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
 } from './schema.js?v=20261215-audio1';
-import { speakText, stopSpeaking } from './speech.js?v=20261227-night2';
+import { speakText, stopSpeaking } from './speech.js?v=20261228-stars1';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -63,7 +64,7 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261227-night1';
+} from './extra-views.js?v=20261228-stars1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-book1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
@@ -393,9 +394,10 @@ function hydratePhonePhotos(){
 // must never mount into a later page or duplicate an interactive panel.
 const deferredModules=new Map();
 const deferredFiles={
- night:'./night-bureau.js?v=20261227-night1',
- dungeon:'./dungeon.js?v=20261227-night1',
- placeQuest:'./place-quests.js?v=20261227-night1',
+ night:'./night-bureau.js?v=20261228-stars1',
+ dungeon:'./dungeon.js?v=20261228-stars1',
+ placeQuest:'./place-quests.js?v=20261228-stars1',
+ mapChapter:'./map-chapter.js?v=20261228-stars1',
  bookExport:'./book-export.js?v=20261225-shelf1',
  knowledge:'./knowledge.js?v=20261224-read2',
  floors:'./astral-floors.js?v=20261225-shelf1',
@@ -488,6 +490,7 @@ function mountDeferredFeatures(){
  deferredMount($('detectiveDesk'),'Desk',()=>deferredModule('desk'),(mod,root)=>mod.mountDetectiveDesk(root,detectiveTools()));
  deferredMount($('guildDungeon'),'Dungeon',()=>deferredModule('dungeon'),(mod,root)=>mod.mountDungeon(root,{store,...detectiveTools()}));
  deferredMount($('placeQuest'),'PlaceQuest',()=>deferredModule('placeQuest'),(mod,root)=>mod.mountPlaceQuest(root,root.dataset.place,detectiveTools()));
+ deferredMount($('mapChapter'),'MapChapter',()=>deferredModule('mapChapter'),(mod,root)=>mod.mountMapChapter(root,root.dataset.chapter,{...detectiveTools(),speechRate:()=>store.getProgress().settings.speechRate}));
  deferredMount($('nightBureau'),'Night',()=>deferredModule('night'),(mod,root)=>mod.mountNightBureau(root,detectiveTools()));
  deferredMount($('astralSeats'),'Seats',()=>Promise.all([deferredModule('knowledge'),deferredModule('floors')]),([mod,floors],root)=>mod.mountAstralSeats(root,{getClock:()=>islandState(),mountArt:floors.mountFloorArtwork}));
  deferredMount($('universeRoot'),'Universe',()=>deferredModule('knowledge'),(mod,root)=>mod.mountUniverse(root));
@@ -521,7 +524,7 @@ function render() {
     press: () => renderPress(store, uiState),
     ereader: () => renderEreaderHome(uiState),
     novels: () => renderNovels(store, uiState),
-    game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.guildTab==='dungeon'?'<button class="btn" data-guild-tab="home">← 返回公會</button><div id="guildDungeon"></div>':uiState.guildTab==='world'?renderWorld():uiState.guildTab==='map'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderAtlas():uiState.guildTab==='classic'?'<button class="btn" data-guild-tab="'+(uiState.atlasReturn?'map':'home')+'">← '+(uiState.atlasReturn?'返回地圖':'返回公會')+'</button>'+renderGameArena(store,uiState):uiState.guildTab==='raid'||uiState.guildTab==='forge'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderExpedition(store,false,undefined,uiState.guildTab):renderGuildHub(loadGameProfile(),expeditionState(),expeditionProfile(),!!uiState.battleSession),
+    game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.guildTab==='dungeon'?'<button class="btn" data-guild-tab="home">← 返回公會</button><div id="guildDungeon"></div>':uiState.guildTab==='world'?renderWorld():uiState.guildTab==='chapter'?'<button class="btn" data-guild-tab="map">← 返回地圖</button><div id="mapChapter" data-chapter="'+atlasState().node+'"></div>':uiState.guildTab==='map'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderAtlas():uiState.guildTab==='classic'?'<button class="btn" data-guild-tab="'+(uiState.atlasReturn?'map':'home')+'">← '+(uiState.atlasReturn?'返回地圖':'返回公會')+'</button>'+renderGameArena(store,uiState):uiState.guildTab==='raid'||uiState.guildTab==='forge'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderExpedition(store,false,undefined,uiState.guildTab):renderGuildHub(loadGameProfile(),expeditionState(),expeditionProfile(),!!uiState.battleSession),
     missions: () => renderMissions(uiState,getEpisodeCover),
     vocab: () => uiState.lexMode==='focus'?renderFocus('vocab',uiState.focusSession,practiceHistory()):uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
     grammar: () => uiState.academyMode==='focus'?renderFocus('grammar',uiState.focusSession,practiceHistory()):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-guild-tab="map">← 返回世界地圖</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-party-back>← 返回'+(uiState.partyReturn?'原頁':'學院')+'</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'||uiState.academyMode==='story'?'<div id="nightBureau"></div>':uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
@@ -774,6 +777,7 @@ document.addEventListener('click', async e => {
   if(d.resumeRaid!==undefined){uiState.expeditionOpen=true;uiState.guildTab='raid';navigate('game');return;}
   if(d.resumeReading!==undefined){const l=store.getActiveLesson();if(l){uiState.readingId=l.id;uiState.mysteryReading=false;navigate(mysteryLesson(l)?'mystery':isPressReading(l)?'press':'cinema');requestAnimationFrame(()=>document.querySelector('.reading-container')?.scrollIntoView({block:'start'}));}return;}
   if(d.guildClaim){const got=claimBounty(d.guildClaim);showToast(got?'領到 '+got.gold+' 金幣和 '+got.xp+' XP':'獎勵沒有領成功');render();return;}
+  if(d.starChapter){if(!chapterOpen(d.starChapter)||!selectAtlasNode(d.starChapter)){showToast('這一章還沒開放，或地圖位置沒存成功');return;}stopSpeaking();uiState.guildTab='chapter';uiState.expeditionOpen=false;uiState.atlasReturn=false;navigate('game');return;}
   if(d.guildTab){if(!['home','classic','raid','forge','map','world','dungeon'].includes(d.guildTab))return;uiState.guildTab=d.guildTab;uiState.atlasReturn=false;uiState.expeditionOpen=false;navigate('game');return;}
   if(d.examPanel){if(!['home','skills','timed','scenarios','output'].includes(d.examPanel))return;uiState.examPanels[uiState.view]=d.examPanel;uiState.scenarioFilter=d.scenarioFilter||'all';delete uiState.scenarioIds[uiState.view];uiState.timedOpen=false;uiState.outputId=null;render();window.scrollTo(0,0);return;}
   if(d.dailyDeck!==undefined){const existing=uiState.lexDeck;if(existing?.id==='daily'&&existing.index<existing.words.length){uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}const next=mixedDailyDeck();if(!next.words.length){showToast('目前沒有新詞或到期詞彙');return;}uiState.lexDeck=next;uiState.lexMode='deck';uiState.learningGame=null;navigate('vocab');return;}

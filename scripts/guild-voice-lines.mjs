@@ -2,7 +2,7 @@
 globalThis.localStorage={getItem:()=>null,setItem(){},removeItem(){}};
 const {NIGHT_CASES,EPILOGUE}=await import('../js/night-cases.js'),{BANK}=await import('../js/challenge-bank.js'),{QUESTS}=await import('../js/place-quests.js');
 const {aliasAcademy}=await import('../js/academy-cast.js'),{lineKey}=await import('../js/voice-key.js'),{NEURAL_LINES}=await import('../js/neural-lines-catalog.js');
-const out=new Set(BANK.listen.map(q=>q.text));
+const {PLACES}=await import('../js/two-worlds.js'),out=new Set([...BANK.listen.map(q=>q.text),...PLACES.map(p=>p.line)]);
 for(const q of Object.values(QUESTS))for(const b of q.beats)if(b.q?.kind==='listen')out.add(b.q.text);
 for(const c of NIGHT_CASES){
  for(const x of [...c.open,...c.close])out.add(x[1]);
