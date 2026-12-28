@@ -27,7 +27,7 @@ try{await pairs([['phone',phone],['tablet',tablet],['landscape',{viewport:{width
   window.SpeechRecognition=window.webkitSpeechRecognition=class{start(){window.__heardLang=this.lang;setTimeout(()=>{this.onresult({results:[[{transcript:window.__say||'yeah that works see you'}]]});this.onend();},50);}abort(){this.onend?.();}};});
  const step=async(label,fn)=>{try{await fn();console.log('ok   '+name+' '+label);}catch(e){await shot('fail').catch(()=>{});throw Error(name+': '+label+': '+e.message);}};
  const shot=async n=>{if(shots)await page.screenshot({path:`${shots}/air_${n}_${name}.png`});};
- await page.goto(base+'town/town.css');await page.evaluate(()=>localStorage.setItem('ecu_town_v1',JSON.stringify({money:75,need:{food:70,energy:85,fun:55,social:50},joined:{d:1,cash:0}})));
+ await page.goto(base+'town/town.css');await page.evaluate(()=>localStorage.setItem('ecu_town_v1',JSON.stringify({gift:1,money:75,need:{food:70,energy:85,fun:55,social:50},joined:{d:1,cash:0}})));
  await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);
  const el=await page.waitForSelector('#townHost iframe');assert.match(await el.getAttribute('allow'),/microphone/);const f=await el.contentFrame();await f.waitForFunction('window.__ready===true');
  const menu=async t=>{await f.click('#menu');await f.locator('#sheet button',{hasText:t}).click();},tab=t=>f.locator('.tabs button',{hasText:t}).click(),close=()=>f.click('#sheet .x');

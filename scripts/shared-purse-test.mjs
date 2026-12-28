@@ -1,7 +1,7 @@
 // One purse for both islands: nothing is lost or counted twice when the first map's save joins, and every change is in the book.
 import assert from 'node:assert/strict';
 const mem=new Map();globalThis.localStorage={getItem:k=>mem.has(k)?mem.get(k):null,setItem:(k,v)=>{if(full===k)throw Error('full');mem.set(k,String(v));},removeItem:k=>mem.delete(k)};let full='';
-const {seen,handBack,join,book,readTown,firstPlayed,KEEP}=await import('../town/js/shared.js');
+const {seen,handBack,join,book,readTown,firstPlayed,KEEP,topUp,asGiven,PURSE,STOCK}=await import('../town/js/shared.js');
 const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),town=()=>JSON.parse(localStorage.getItem('ecu_town_v1')),first=s=>put('ecu_studio_v1',{'island:life:v1':s,'other':{kept:1}}),fresh=()=>({money:60,need:{},bond:{Draco:4},inbox:{}});
 // No walking island yet: the first map keeps its own.
 first({cash:90});assert.equal(seen({cash:90}),null);assert.equal(typeof handBack({cash:80}),'function');
@@ -24,6 +24,9 @@ const undo=handBack({...structuredClone(s4),cash:50,relations:{Draco:4}});assert
 // The purse never goes below nothing, and the book stays short with every balance right.
 const b={money:5};book(b,-9,'a','a');assert.equal(b.money,0);for(let i=0;i<KEEP+50;i++)book(b,i%2?-1:3,'x','x');assert.equal(b.ledger.length,KEEP);b.ledger.forEach((x,i)=>i&&assert.equal(x.b,b.ledger[i-1].b+x.n));assert.equal(b.ledger.at(-1).b,b.money);
 assert.equal(readTown({getItem:()=>'{broken'}),null);
+// The start went up from £60 to £15,000: an older save gets the difference once, and keeps its money, its book and its food.
+{const o={money:137,need:{food:3},ledger:[{d:1,n:60,b:60,open:true},{d:2,n:77,b:137}],larder:{leeks:2}};assert.equal(topUp(o),14940);assert.equal(o.money,15077);assert.equal(o.ledger.length,3);assert.equal(o.ledger[1].b,137);assert.equal(o.ledger[2].b,15077);assert(o.ledger[2].moved,'not counted as earnings');assert.deepEqual(o.larder,{leeks:2});assert(Object.values(o.need).every(v=>v===100));assert.equal(topUp(o),0);assert.equal(o.money,15077);
+ const e={money:60,need:{}};topUp(e);assert.equal(e.money,PURSE);assert.deepEqual(e.larder,STOCK);assert(asGiven(e));}
 // The real first map, through its own actions.
 const {islandAction,islandState}=await import('../js/island.js');
 put('ecu_town_v1',fresh());first({cash:400,relations:{Draco:1},journal:[{text:'a'}],place:'market',zone:'manual',day:1,minute:600});assert.equal(islandState().cash,460);

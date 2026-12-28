@@ -1,6 +1,6 @@
 // The island outside: painted ground, roads, buildings, traffic, animals and what blocks the way.
 import {path,flat,shadow,text,line} from './kit.js';
-import {frame,img,size} from './sprites.js';
+import {frame,img,size} from './sprites.js?v=20261228-town32';
 export const W=3200,H=2400;
 const RX=[1120,2080],RY=[900,1650],HALF=66;
 const inRR=(x,y,l,t,w,h,r)=>{const dx=Math.max(l+r-x,0,x-(l+w-r)),dy=Math.max(t+r-y,0,y-(t+h-r));return x>=l&&x<=l+w&&y>=t&&y<=t+h&&dx*dx+dy*dy<=r*r;};

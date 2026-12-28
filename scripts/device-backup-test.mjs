@@ -29,6 +29,7 @@ const town={money:88,need:{food:50}};assert.equal(planDeviceMerge(local,{...inco
 await applyDeviceMerge(storage,planDeviceMerge(local,{...incoming,town}),async()=>{});assert.equal(JSON.parse(memory.get('ecu_town_v1')).money,88);
 // Opening the home page starts an empty island; that one gives way to a backup, a played one does not.
 const untouched={money:60,need:{},outfits:['cardigan','pyjamas'],bond:{},done:{},album:[],inbox:{Percy:[{en:'hi'}]}};assert.equal(planDeviceMerge({...local,town:untouched},{...incoming,town}).values.town.money,88);assert.equal(planDeviceMerge({...local,town:{...untouched,bond:{Percy:1}}},{...incoming,town}).values.town.money,60);
+{const {PURSE,STOCK}=await import('../town/js/shared.js'),fresh={...untouched,money:PURSE,larder:{...STOCK}},pick=t=>planDeviceMerge({...local,town:t},{...incoming,town}).values.town.money;assert.equal(pick(fresh),88,'£15,000 and a full fridge is still an unplayed island');assert.equal(pick({...fresh,larder:{...STOCK,milk:1}}),PURSE);assert.equal(pick({...fresh,money:PURSE-4}),PURSE-4);}
 console.log('Device backup: format validation, conflict preservation, same-count content change, storage stamp, rollback and success passed.');
 const url='https://example.org/a',other='https://example.org/b';
 const news={...local,newsRead:[url],newsSaved:[{url,title:'A'}],newsNotes:{[url]:'local'}};

@@ -34,7 +34,7 @@ export function abroad(add,it,G,out,eatHere,CREW,frame,text){
  const behind=(g,who,x,feet,s,[l,t,r,b],front=[])=>{g.save();g.beginPath();g.rect(l,t,r-l,b-t);g.clip();for(const [a,c,d,e] of front){g.beginPath();g.rect(l-5,t-5,r-l+10,b-t+10);g.rect(a,c,d-a,e-c);g.clip('evenodd');}const [k,i]=CREW[who];frame(g,k,i,x,feet,s);g.restore();};
  const base={w:1680,lo:500,hi:704},tb=(...a)=>table(it,eatHere,...a);
  add('library',{...base,en:'The Ivy Library',zh:'常春藤圖書館',img:'library',start:[170,580],items:[out(10,60,150,432),
-  it('shelves',200,30,396,436,'推理小說書架',{acts:[['Solve a short mystery','讀一篇短推理，找出真相',()=>G.mystery()]]}),
+  it('shelves',200,30,396,436,'推理小說書架',{acts:[['Look along the shelves','看看書架上有什麼書',()=>G.books()]]}),
   it('sofa',439,315,785,440,'皮沙發',{seats:[528,609,692].map(x=>seat(x,460)),acts:[eatHere]}),
   it('fire',792,220,1068,446,'壁爐',{acts:[['Warm up by the fire','烤火取暖',()=>G.warm()]]}),
   it('cabinet',1086,65,1247,440,'珍奇櫃',{acts:[['Open the cabinet of riddles','打開謎語櫃',()=>G.riddles()]]}),

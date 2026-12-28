@@ -52,7 +52,7 @@ export function tidy(x){if(!obj(x)||!whole(x.n)||!whole(x.pot)||!obj(x.px)||Obje
  const b={...fresh(),...x};b.open=!!x.open;b.news=(Array.isArray(x.news)?x.news:[]).filter(q=>NEWS[q?.i]);b.log=(Array.isArray(x.log)?x.log:[]).filter(obj).slice(0,60);
  b.own={};b.cost={};for(const k in FIRMS)if(whole(x.own?.[k])&&x.own[k]){b.own[k]=x.own[k];b.cost[k]=whole(x.cost?.[k])?x.cost[k]:0;}
  if(obj(x.card)){const c=b.card={...newCard(),...x.card};for(const k of ['limit','owed','t','next','bill','min','due','paid','stop','good'])if(!whole(c[k]))c[k]=newCard()[k];for(const k of ['lines','last'])if(!Array.isArray(c[k]))c[k]=[];}else b.card=null;return b;}
-export const pounds=p=>`£${(p/100).toFixed(2)}`;
+export const pounds=p=>`£${(p/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}`,gbp=n=>`£${n.toLocaleString('en-GB')}`;
 export const note=(b,en,zh,p=0)=>{b.log.unshift({n:b.n,en,zh,p});b.log.length=Math.min(b.log.length,60);};
 /* ---- savings: `purse` has take(n) and give(n) for whole pounds, and answers false when there is not enough ---- */
 export function payIn(b,n,purse){if(!whole(n)||!n||!purse.take(n))return false;b.pot+=n*100;note(b,'Paid in','存入',n*100);return true;}

@@ -37,9 +37,11 @@ export const GOODS={
 export const SHELVES=[['Seats','椅子和沙發',['rosesofa','navysofa','wingchair','greenchair','bench']],['Beds and wardrobes','床和衣櫃',['oakbed','berrybed','posterbed','wardrobe','dresser']],['Tables and shelves','桌子和櫃子',['coffeetable','sidetable','teatable','desk','bookcase']],['Cosy things','生活小物',['lamp','fig','clock','piano','gramophone','telescope','cat','tree']],['Walls and floors','牆面和地毯',['curtains','painting','mirror','prints','shelf','ovalrug','persianrug']]];
 export const PAINTS={cream:['Plain cream','原本的米白',0,''],sage:['Sage green','鼠尾草綠',12,'#c3d3b4'],sky:['Powder blue','粉藍',12,'#bcd6e6'],blush:['Blush pink','腮紅粉',12,'#f3cbc6'],butter:['Butter yellow','奶油黃',12,'#f8e0a0'],lilac:['Lilac','丁香紫',12,'#d8c8e8'],navy:['Midnight blue','午夜藍',18,'#7c93bd']};
 /* what comes with the cottage */
-export const firstHouse=()=>({n:7,paint:{},paints:['cream'],fire:false,items:[
+export const firstHouse=()=>({n:8,paint:{},paints:['cream'],fire:false,items:[
  {id:1,k:'curtains',r:'home',x:343,y:394},{id:2,k:'rosesofa',r:'home',x:640,y:470},{id:3,k:'coffeetable',r:'home',x:655,y:600},
- {id:4,k:'ovalrug',r:'attic',x:760,y:610},{id:5,k:'oakbed',r:'attic',x:500,y:478},{id:6,k:'wardrobe',r:'attic',x:1120,y:462}]});
+ {id:4,k:'ovalrug',r:'attic',x:760,y:610},{id:5,k:'oakbed',r:'attic',x:500,y:478},{id:6,k:'wardrobe',r:'attic',x:1120,y:462},{id:7,k:'bookcase',r:'home',x:1238,y:470}]});
+/* a place by the kitchen door for a bookcase, if she has none and nothing stands there */
+export function bookcaseFor(h){if(h.items.some(i=>i.k==='bookcase'||i.r==='home'&&GOODS[i.k][6]==='floor'&&i.x>1080&&i.x<1400&&i.y<540))return false;h.items.push({id:h.n++,k:'bookcase',r:'home',x:1238,y:470});return true;}
 export const allowed=(k,r)=>{const g=GOODS[k];return r!=='garden'||!!g[7]?.out;};
 /* keep a loaded house usable whatever the file says */
 export function tidy(h){const f=firstHouse();if(!h||!Array.isArray(h.items))return f;const items=h.items.filter(i=>i&&GOODS[i.k]&&(i.r===''||HOUSE.includes(i.r)&&allowed(i.k,i.r))&&Number.isFinite(i.x)&&Number.isFinite(i.y));
@@ -54,8 +56,10 @@ export function rooms(add,it,G,out,eatHere){
  add('home',{...base,en:'Home',zh:'我的家：客廳',img:'sitting',wall:'sitting-wall',start:[190,570],fixed:[out(24,110,185,446),
   it('fire',875,255,1140,450,'壁爐',{acts:[]}),go('tokitchen',1363,105,1525,450,'廚房','Go into the kitchen','kitchen',[150,560]),go('upstairs',1560,150,1680,470,'上樓','Go upstairs','attic',[190,560])]});
  add('kitchen',{...base,en:'The kitchen',zh:'廚房',img:'kitchen',start:[150,560],fixed:[go('tohome',20,80,220,460,'客廳','Go back to the sitting room','home',[1440,560]),
-  it('fridge',240,150,372,470,'冰箱',{acts:[['Look in the larder','看看家裡有什麼食材',()=>G.larder()],['Take some strawberries','拿草莓',()=>G.give('strawberries')],['Take a slice of cake','拿一塊蛋糕',()=>G.give('cake')]]}),
-  it('sink',478,115,740,470,'水槽',{acts:[['Do the washing-up','洗碗',()=>G.wash()]]}),
+  it('fridge',240,150,372,470,'冰箱',{door:[0,305,470,.615,.557],acts:[['Open the fridge','打開冰箱',i=>G.fridge(i)]]}),
+  it('pantry',376,300,476,470,'食材櫃',{door:[2,420,471,.44,.49],acts:[['Open the pantry cupboard','打開食材櫃',i=>G.pantry(i)]]}),
+  it('treats',616,300,744,470,'點心櫃',{door:[2,682,471,.5,.49],acts:[['Open the biscuit cupboard','打開點心櫃',i=>G.treats(i)]]}),
+  it('sink',478,115,615,470,'水槽',{acts:[['Do the washing-up','洗碗',()=>G.wash()]]}),
   it('range',761,60,970,475,'爐台',{acts:[['Cook a proper meal','照食譜做菜',()=>G.cook()],['Make a pot of Earl Grey','泡一壺伯爵茶',()=>G.make('tea','Chloe is making Earl Grey. No sugar.','Chloe 正在泡伯爵茶，不加糖。')],['Bake some scones','烤司康',()=>G.make('scone','Chloe is baking scones.','Chloe 正在烤司康。')]]}),
   it('settle',1078,290,1425,475,'長椅',{seats:[seat(1165,492),seat(1330,492)],acts:[eatHere]}),
   go('togarden',1448,95,1600,470,'花園','Go out to the garden','garden',[236,560])]});

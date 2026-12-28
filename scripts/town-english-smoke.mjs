@@ -12,7 +12,7 @@ try{await pairs([['phone',phone],['tablet',tablet],['landscape',{viewport:{width
  const shot=async n=>{if(shots)await page.screenshot({path:`${shots}/english_${n}_${name}.png`});};
  const ready=async()=>{const el=await page.waitForSelector('#townHost iframe'),f=await el.contentFrame();await f.waitForFunction('window.__ready===true');return f;};
  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ecu_town_v1'))),fits=l=>l.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1;});
- await page.goto(base+'town/town.css');await page.evaluate(()=>localStorage.setItem('ecu_town_v1',JSON.stringify({money:75,need:{food:70,energy:85,fun:55,social:50},joined:{d:1,cash:0},miss:['polite:0','polite:2']})));
+ await page.goto(base+'town/town.css');await page.evaluate(()=>localStorage.setItem('ecu_town_v1',JSON.stringify({gift:1,money:75,need:{food:70,energy:85,fun:55,social:50},joined:{d:1,cash:0},miss:['polite:0','polite:2']})));
  await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);let f=await ready();
  const chat=n=>f.evaluate(n=>{const T=__town,o=T.folk.find(x=>x.name===n);o.rest=99;T.me.path=[];T.me.x=o.x+34;T.me.y=o.y;void T.talk(o);},n),pickLine=t=>f.locator('#talk .choices button',{hasText:t}).first().click();
  const levels=async t=>{await f.click('#menu');await f.locator('#sheet button',{hasText:'難度'}).click();await f.locator('.levels button',{hasText:t}).click();assert.equal(await f.locator('.levels button',{hasText:t}).getAttribute('aria-pressed'),'true');await shot('level');await f.click('#sheet .x');};
