@@ -1,7 +1,7 @@
 import {extraReply} from './island-reply.mjs';
 // The town engine: walking, entering, sitting, eating, working, dressing, reading, flying and running errands.
 import {INK,oval,poly,line,path,shadow,text,sky,cloud} from './kit.js';
-import {img,load,frame,icon,food,bust,person as paintPerson,size as frameSize,bit,FACES,FOODS,CREW,warm,held} from './sprites.js';
+import {outfitImage,img,load,frame,icon,food,bust,person as paintPerson,size as frameSize,bit,FACES,FOODS,CREW,warm,held} from './sprites.js';
 import {places,FILMS} from './places.js';
 import {filmOf} from '../../js/film-library.js';
 import {changeFilms} from '../../js/film-log.js';
@@ -83,9 +83,9 @@ function pay(n,en,zh){if(S.bank.card?.use){if(B.charge(S.bank,n,en,zh)){toast(`P
  if(S.money<n){toast(`You need £${n}. A shift at the café would help.`,`還差 £${n-S.money}，去咖啡廳打工就有了。`);feel('sad');return false;}book(S,-n,en,zh);hud();save();return true;}
 function earn(n,en,zh){book(S,n,en,zh);hud();save();const e=$('#money');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');}
 /* go: where a tap on the notice leads. Such a notice also stays a little longer. */
-let toastT;function toast(en,zh='',go=null){const e=$('#toast');e.innerHTML='';e.classList.toggle('go',!!go);e.onclick=go?()=>{e.classList.remove('on');go();}:null;if(go){e.tabIndex=0;e.setAttribute('role','button');}else{e.removeAttribute('tabindex');e.setAttribute('role','status');}e.onkeydown=go?k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();k.stopPropagation();e.onclick();}}:null;const b=document.createElement('b');b.textContent=en;e.append(b);if(zh&&S.zh){const s=document.createElement('span');s.textContent=zh;e.append(s);}e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{e.classList.remove('on');e.removeAttribute('tabindex');},go?7000:3600);}
+let toastT;function toast(en,zh='',go=null,duration=3600){const e=$('#toast');e.innerHTML='';e.classList.toggle('go',!!go);e.onclick=go?()=>{e.classList.remove('on');go();}:null;if(go){e.tabIndex=0;e.setAttribute('role','button');}else{e.removeAttribute('tabindex');e.setAttribute('role','status');}e.onkeydown=go?k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();k.stopPropagation();e.onclick();}}:null;const b=document.createElement('b');b.textContent=en;e.append(b);if(zh&&S.zh){const s=document.createElement('span');s.textContent=zh;e.append(s);}e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{e.classList.remove('on');e.removeAttribute('tabindex');},go?7000:duration);}
 const face=(canvas,who,mood='smile')=>bust(canvas,who,mood);
-const wearing=()=>me.apron?'apron':S.fit;
+const wearing=()=>me.apron?'apron':me.bed?'pyjamas':S.fit;
 const bond=n=>S.bond[n]||0,hearts=n=>Math.min(5,Math.floor(bond(n)/3));
 const closer=(n,v)=>{const b=hearts(n);S.bond[n]=Math.max(0,bond(n)+v);if(hearts(n)>b)toast(`You and ${n} are closer now.`,`和 ${n} 更熟了。`);};
 /* ---- English: words to tap, answers to type ---- */
@@ -130,7 +130,7 @@ const button=(en,zh,fn,cls='')=>{const b=document.createElement('button');b.type
 const pic=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.style.width=w+'px';c.style.height=h+'px';const q=c.getContext('2d');q.scale(2,2);draw(q);return c;};
 /* ---- moving ---- */
 function stop(){me.path=[];me.then=null;stick&&(stick.dx=stick.dy=0);}
-function stand(){if(film)film=null;if(me.seat||me.bed){const s=me.seat;me.seat=null;me.bed=null;me.busy='';if(room){me.y=clamp((s?s.y:me.y)+34,room.lo,room.hi);}else me.y+=26;if(follower)follower.seat=null;}}
+function stand(){if(me.pose==='reading')pose('stand',0);if(film)film=null;if(me.seat||me.bed){const s=me.seat;me.seat=null;me.bed=null;me.busy='';if(room){me.y=clamp((s?s.y:me.y)+34,room.lo,room.hi);}else me.y+=26;if(follower)follower.seat=null;}}
 function goTo(x,y,then){stand();if(room){me.path=[[clamp(x,40,room.w-40),clamp(y,room.lo,room.hi)]];}else me.path=route(me.x,me.y,x,y);me.then=then||null;if(!me.path.length&&then)then();}
 /* ---- room life ---- */
 const G={};const P=places(G);for(const k in P)P[k].id=k;
@@ -161,7 +161,7 @@ function eat(){if(!S.hold||me.busy)return;if(PRESENTS.includes(S.hold)){toast('I
 const FULL=()=>PRESENTS.includes(S.hold)?['Your hands are full. Give that present to someone first.','手上還有禮物，先送給朋友吧。']:['Your hands are full. Eat that first.','手上還有東西，先吃掉吧。'];
 G.give=k=>{if(S.hold)toast(...FULL());else{S.hold=k;toast(...(PRESENTS.includes(k)?['All wrapped up. Now, who’s it for?','包好了。要送給誰呢？']:['Find a seat and enjoy it.','找個位子坐下來吃吧。']));hud();save();}};
 G.make=(k,en,zh)=>{if(S.hold)return G.give(k);lock=2.6;me.pose='work';me.poseT=2.6;toast(en,zh);setTimeout(()=>G.give(k),2600);};
-G.sleep=it=>{me.bed=it;me.x=it.x;me.y=it.y;me.path=[];me.napT=5;me.skip=S.time.mode==='story';toast('Sweet dreams…',follower?`做個好夢……${follower.name} 在樓下等妳。`:'做個好夢……');hud();};
+G.sleep=it=>{img('chloe-shift');me.bed=it;me.x=it.x;me.y=it.y;me.path=[];me.napT=5;me.skip=S.time.mode==='story';toast('Sweet dreams…',follower?`做個好夢……${follower.name} 在樓下等妳。`:'做個好夢……');hud();};
 /* A typed order: named the thing and was polite, forgot the manners or the name, or claimed to be the food. */
 const ordered=(t,w)=>/\b(i am|i’m|i'm|im) (a |an |the )?\w+/i.test(t)&&!/\b(like|having|after|looking)\b/i.test(t)?-1:/\b(please|could|may|can i|i’d like|i'd like|i would like|would you|i’ll have|i'll have|might i|wondering if i)\b/i.test(t)?1:0;
 G.shop=async id=>{const s=SHOPS[id];if(S.hold){toast(...FULL());return;}
@@ -183,28 +183,57 @@ function showFilm(f){let seen=false,off=()=>{};guests.forEach(o=>o.mood='smile')
 function startFilm(){if(typeof S.ticket==='string'){const f=filmOf(S.ticket);if(f){showFilm(f);return;}S.ticket=0;}film={f:FILMS[S.ticket||0],u:0};guests.forEach(o=>o.mood='smile');toast('Shh. The film is starting.','噓，電影開始了。');if(S.hold)setTimeout(eat,900);}
 async function endFilm(f=film){film=null;S.ticket=null;need('fun',35);feel('laugh');save();const who=follower?.name||'Chloe',i=await ask(who,follower?'So, what did you think?':'What did I think of it?',follower?'妳覺得怎麼樣？':'我覺得這部怎麼樣？',[['It had me on the edge of my seat.','我看得好緊張、好投入。'],['It was sweet, if a little short.','很溫馨，只是有點短。'],['I may have cried. Don’t tell anyone.','我可能哭了，別說出去。']]);feel(['wow','happy','sad'][i]);if(follower){need('social',10);remember(follower.name,'film',`watching “${f.f.title}” with you`,`跟妳一起看《${f.f.zh}》`,0,2);}}
 /* ---- clothes ---- */
+function previewFit(q,k,x,y,scale,active=()=>true){
+ const art=outfitImage(k),legacy=img(k);
+ const draw=()=>{if(!active())return;q.clearRect(0,0,x*2,y+12);frame(q,k,0,x,y,scale);};
+ if(art.ok||legacy.ok)draw();
+ if(!art.ok)art.ready.then(draw);
+ if(!legacy.ok)legacy.ready.then(draw);
+}
 function dressing(shop){let fit=S.fit;const T=shop?['Willow & Thread','試穿看看，喜歡再買']:['My wardrobe','點一下就換上'];
  sheet(...T,b=>{b.classList.add('dress');const mirror=pic(230,380,()=>{}),list=document.createElement('div'),foot=document.createElement('div');list.className='grid';foot.className='foot';const left=document.createElement('div');left.className='mirror';left.append(mirror,foot);b.append(left,list);
-  const draw=()=>{const q=mirror.getContext('2d'),im=img(fit);q.clearRect(0,0,230,380);const go=()=>{q.clearRect(0,0,230,380);frame(q,fit,0,115,368,.74);};im.ok?go():im.ready.then(go);
+  const draw=()=>{const selected=fit;previewFit(mirror.getContext('2d'),selected,115,368,.74,()=>fit===selected);
    foot.innerHTML='';const owned=S.outfits.includes(fit),cost=OUTFITS[fit][2];
    foot.append(owned?button('Wear it','穿上',()=>{S.fit=fit;save();feel('happy');pose('dance',2);sheet.close();},'main'):button(`Buy it  £${cost}`,'買下並穿上',()=>{if(!pay(cost,'New outfit','買新衣服')){sheet.close();return;}S.outfits.push(fit);S.fit=fit;save();need('fun',12);feel('love');pose('dance',2.4);sheet.close();toast('It really suits you!','真的很適合妳！');},'main'));
    list.querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k.dataset.k===fit));};
-  for(const k in OUTFITS){const o=OUTFITS[k],has=S.outfits.includes(k);if(!shop&&!has)continue;const e=button(o[0],o[1]+(has?'':` £${o[2]}`),()=>{fit=k;draw();});e.dataset.k=k;e.prepend(pic(92,150,q=>{const go=()=>frame(q,k,0,46,146,.3);const im=img(k);im.ok?go():im.ready.then(go);}));list.append(e);}
+  for(const k in OUTFITS){const o=OUTFITS[k],has=S.outfits.includes(k);if(!shop&&!has)continue;const e=button(o[0],o[1]+(has?'':` £${o[2]}`),()=>{fit=k;draw();});e.dataset.k=k;e.prepend(pic(92,150,q=>{previewFit(q,k,46,146,.3);}));list.append(e);}
   draw();});}
 G.wardrobe=()=>dressing(false);
 G.clothes=async talk=>{if(talk){const i=await ask('tailor','Hi! Are you after anything in particular?','嗨！想找什麼特別的嗎？',[['Could I try some things on?','我可以試穿嗎？'],['I’m just browsing, thanks.','我只是逛逛，謝謝。']]);if(i){await ask('tailor','No rush at all. Shout if you need me.','不急，需要再叫我。');return;}await ask('tailor','Of course. The fitting room’s free.','當然，試衣間是空的。');}dressing(true);};
 /* ---- the café shift ---- */
 G.work=async()=>{if(S.need.energy<15){toast('You’re too tired. Have a rest first.','太累了，先休息一下吧。');feel('sleepy');return;}
  const go=await ask('barista','Five customers, one apron. Listen to each order and pick the right tray. Ready?','五位客人，一條圍裙。看懂點單、選對托盤。準備好了嗎？',[['Ready!','準備好了！'],['Maybe later.','晚點再說。']]);if(go)return;
+ const art=img('chloe-shift');
+ let finished=false,timer;
+ const leaveShift=()=>{
+  clearTimeout(timer);me.apron=false;me.shiftPose=null;
+  if(!finished&&won){earn(won,'A shift at the Copper Kettle','咖啡廳打工');toast(`You left early with £${won}.`,`提早下班，領到 £${won}。`);}
+  finished=true;
+ };
  me.apron=true;me.x=900;me.y=560;let won=0,right=0;const list=shuffle(shiftAt(level())).slice(0,5),who=shuffle(folk.map(f=>f.name)),all=TRAYS;
  const round=n=>{const [en,items,zh]=list[n],start=performance.now(),swap=()=>{const a=[...items];if(a.length>1&&Math.random()<.4)a[Math.floor(Math.random()*a.length)]=pick(all.filter(k=>!items.includes(k)));else if(a.length===1&&Math.random()<.5)a.push(pick(all.filter(k=>!items.includes(k))));else a[0]=pick(all.filter(k=>!items.includes(k)));return a;},key=a=>[...a].sort().join();
   const trays=[items];while(trays.length<3){const a=swap();if(!trays.some(b=>key(b)===key(a)))trays.push(a);}
-  sheet('Your shift',`第 ${n+1} 位客人，共 5 位`,b=>{b.classList.add('job');const top=document.createElement('div');top.className='order';const c=document.createElement('canvas');c.width=c.height=200;face(c,who[n]);const p=document.createElement('p');p.textContent=en;const z=document.createElement('p');z.className='zh';z.textContent=zh;const w=document.createElement('div');w.append(p,z);top.append(c,w);const row=document.createElement('div');row.className='trays';b.append(top,row);
-   for(const a of shuffle(trays)){const k=document.createElement('button');k.type='button';k.setAttribute('aria-label',a.join(' and '));k.append(pic(168,104,q=>{q.fillStyle='rgba(70,45,30,.16)';q.beginPath();q.ellipse(84,92,78,9,0,0,7);q.fill();a.forEach((f,i)=>food(q,f,a.length>1?46+i*76:84,96,a.length>1?76:88));}));k.onclick=()=>{const ok=key(a)===key(items),fast=performance.now()-start<9000;row.querySelectorAll('button').forEach(x=>x.disabled=true);k.classList.add(ok?'yes':'no');if(ok){right++;closer(who[n],1);const v=fast?6:4;won+=v;p.textContent=fast?`Wow, that was quick! Keep the change.  +£${v}`:`Perfect, thank you.  +£${v}`;z.textContent=fast?'哇，好快！不用找了。':'太好了，謝謝。';}else{p.textContent='Oh. That’s not quite what I ordered.';z.textContent='呃，這不太像我點的。';}setTimeout(()=>{if($('#sheet').hidden)return;n<4?round(n+1):done();},1500);};row.append(k);}
-  },()=>{if(!round.next)me.apron=false;});};
- const done=()=>{sheet.close();me.apron=false;earn(won,'A shift at the Copper Kettle','咖啡廳打工');need('energy',-14);need('social',6);feel(right>3?'laugh':'smile');ask('barista',right===5?`Five out of five! Here’s £${won}.`:right?`${right} out of 5. Here’s £${won} for today.`:'Tough shift. Come back tomorrow?',right===5?`五位全對！這是 £${won}。`:right?`答對 ${right} 位，今天的薪水 £${won}。`:'今天不太順，再來一次吧？');};
+  sheet('Your shift',`第 ${n+1} 位客人，共 5 位`,b=>{b.classList.add('job');const top=document.createElement('div');top.className='order';const c=document.createElement('canvas');c.width=c.height=200;face(c,who[n]);const p=document.createElement('p');p.textContent=en;const z=document.createElement('p');z.className='zh';z.textContent=zh;const w=document.createElement('div');w.append(p,z);top.append(c,w);
+   const server=document.createElement('canvas');
+   server.width=128;server.height=192;
+   server.style.cssText='width:clamp(38px,10vw,62px);height:auto;align-self:flex-end;border:none;box-shadow:none;background:none';
+   server.hidden=true;top.append(server);
+   const show=i=>{
+    me.shiftPose=i;
+    if(!art.ok)return;
+    server.hidden=false;
+    const q=server.getContext('2d');q.clearRect(0,0,128,192);
+    q.drawImage(art,i*256+54,4,148,220,0,0,128,192);
+   };
+   show(1);
+   art.ready.then(()=>{if(server.isConnected&&!finished)show(me.shiftPose);});
+   const row=document.createElement('div');row.className='trays';b.append(top,row);
+   for(const a of shuffle(trays)){const k=document.createElement('button');k.type='button';k.setAttribute('aria-label',a.join(' and '));k.append(pic(168,104,q=>{q.fillStyle='rgba(70,45,30,.16)';q.beginPath();q.ellipse(84,92,78,9,0,0,7);q.fill();a.forEach((f,i)=>food(q,f,a.length>1?46+i*76:84,96,a.length>1?76:88));}));k.onclick=()=>{const ok=key(a)===key(items),fast=performance.now()-start<9000;row.querySelectorAll('button').forEach(x=>x.disabled=true);k.classList.add(ok?'yes':'no');if(ok){right++;closer(who[n],1);const v=fast?6:4;won+=v;p.textContent=fast?`Wow, that was quick! Keep the change.  +£${v}`:`Perfect, thank you.  +£${v}`;z.textContent=fast?'哇，好快！不用找了。':'太好了，謝謝。';}else{p.textContent='Oh. That’s not quite what I ordered.';z.textContent='呃，這不太像我點的。';}show(ok?(n===4?3:items.includes('coffee')?2:0):1);
+   timer=setTimeout(()=>{if(finished||!row.isConnected)return;n<4?round(n+1):done();},1500);};row.append(k);}
+  },leaveShift);};
+ const done=()=>{finished=true;sheet.close();earn(won,'A shift at the Copper Kettle','咖啡廳打工');need('energy',-14);need('social',6);feel(right>3?'laugh':'smile');ask('barista',right===5?`Five out of five! Here’s £${won}.`:right?`${right} out of 5. Here’s £${won} for today.`:'Tough shift. Come back tomorrow?',right===5?`五位全對！這是 £${won}。`:right?`答對 ${right} 位，今天的薪水 £${won}。`:'今天不太順，再來一次吧？');};
  // quitting halfway still pays for what was done
- const oldRound=round;let finished=false;const run=n=>oldRound(n);run(0);$('#sheet .x').onclick=()=>{sheet.close();me.apron=false;if(won&&!finished){finished=true;earn(won,'A shift at the Copper Kettle','咖啡廳打工');toast(`You left early with £${won}.`,`提早下班，領到 £${won}。`);}$('#sheet .x').onclick=()=>sheet.close();};};
+ round(0);};
 /* ---- flying ---- */
 G.checkin=async()=>{if(S.pass){await ask('agent',`You’re all set for ${CITIES[S.pass.to].en}. Security is next.`,`前往${CITIES[S.pass.to].zh}已經辦好了，接下來過安檢。`);return;}
  const ks=Object.keys(CITIES),i=await ask('agent','Good morning! Where are you flying today?','您好！今天要飛去哪裡？',[...ks.map(k=>[`${CITIES[k].en}, please.  £${CITIES[k].fare}`,`${CITIES[k].zh}來回機票`]),['Nowhere yet.','還沒決定。']]);if(i===ks.length)return;const c=CITIES[ks[i]];
@@ -343,7 +372,22 @@ const at=n=>{const f=friend(n);return INDOOR.includes(f.where)?gate(f.where):f.w
 function target(){const m=S.mission;if(!m)return S.meet?gate(S.meet.place):null;const d=MISSIONS[m.id];if(d.kind==='race')return at(d.to);if(ready())return at(d.who);if(d.cook)return place(canCook(d.cook,S.larder)?'home':'market');if(d.kind==='bring')return place(d.from);if(d.spots){let b=null,q=1e9;d.spots.forEach(([x,y],i)=>{const h=Math.hypot(x-me.x,y-me.y);if(!m.got.includes(i)&&h<q){q=h;b={x,y};}});return b;}if(d.kind==='chase')return owl;if(d.kind==='wear')return place(S.outfits.some(o=>d.wear.includes(o))?'home':'boutique');if(d.kind==='photo')return place(d.from||'airport');return null;}
 /* ---- what is close enough to use ---- */
 function around(){const out=[];if(busy())return out;if(edit)return editing();const add=(d,en,zh,fn,k)=>out.push({d,en,zh,fn,k:k||en});
- if(me.seat&&room?.id==='school'&&!me.busy)add(-1,'Start the lesson','開始上課',()=>G.lessons());if(me.seat||me.bed){add(0,'Get up','站起來',()=>{stand();hud();});if(S.hold&&!me.busy)add(1,'Eat','吃掉',eat);return out.sort((a,b)=>a.d-b.d);}
+ if(me.seat&&room?.id==='school'&&!me.busy)add(-1,'Start the lesson','開始上課',()=>G.lessons());if(me.seat||me.bed){add(0,'Get up','站起來',()=>{stand();hud();});if(S.hold&&!me.busy){
+ const drink=['tea','coffee','espresso','cocoa','icedlatte','bubble','lassi','lemonade'].includes(S.hold);
+ add(1,drink?'Drink':'Eat',drink?'喝掉':'吃掉',eat);
+ }else if(me.seat&&!me.busy&&!me.seat.back&&!me.seat.hall&&!film){
+ const reading=me.pose==='reading';
+ add(1,reading?'Close the book':'Read a little',reading?'闔上書':'讀一小段',()=>{
+   if(reading){pose('stand',0);return;}
+   pose('reading',14);
+   toast(...pick([
+    ['The last train had gone, but a light still shone in the ticket office.','末班車已經離站，售票處卻還亮著燈。'],
+    ['A folded note fell out as I turned the page.','我翻頁時，一張摺好的紙條掉了出來。'],
+    ['Someone had underlined my name in a book I had never seen.','一本我從沒見過的書裡，有人在我的名字底下畫了線。'],
+    ['By the time I reached the pier, the fog had lifted.','等我走到碼頭，霧已經散了。']
+   ]),null,9000);
+ });
+ }return out.sort((a,b)=>a.d-b.d);}
  if(room){for(const it of room.items){if(!it.acts&&!it.go)continue;const d=Math.abs(it.x-me.x);if(d<it.w/2+(it.id==='row'?0:34)){if(it.go)add(d,it.label,it.name,()=>it.go());else for(const a of it.acts)add(d,a[0],a[1],()=>a[2](it),it.id+a[0]);}}
   for(const f of [...guests,follower].filter(Boolean)){const d=Math.hypot(f.x-me.x,(f.y-me.y)*.5);if(d<90)add(d,`Talk to ${f.name}`,`和 ${f.name} 說話`,()=>talk(f));}}
  else{if(ride){add(0,'Park the scooter','停車',()=>{ride.x=me.x+30;ride.y=me.y;if(blocked(ride.x,ride.y))ride.x=me.x;ride=null;hud();});}
@@ -529,8 +573,16 @@ function hero(dt){
  const hand=dx||dy;if(hand){if(me.seat||me.bed){if(film)return;stand();hud();}me.path=[];me.then=null;if(me.pose!=='stand'&&!lock){me.pose='stand';me.poseT=0;}}
  else if(me.path.length&&!busy()){const [x,y]=me.path[0];dx=x-me.x;dy=y-me.y;if(Math.hypot(dx,dy)<(ride?14:7)){me.path.shift();if(!me.path.length){const f=me.then;me.then=null;if(f)f();}dx=dy=0;}}
  const L=Math.hypot(dx,dy),mag=hand?Math.min(1,L):1;me.moving=L>.05;
- if(me.moving){dx/=L;dy/=L;const sp=(room?290:ride?390:185)*mag*(S.need.energy<12?.7:1)*dt;if(room){me.x=clamp(me.x+dx*sp,40,room.w-40);me.y=clamp(me.y+dy*sp*.6,room.lo,room.hi);}else{let ok=false;if(!blocked(me.x+dx*sp,me.y)){me.x+=dx*sp;ok=true;}if(!blocked(me.x,me.y+dy*sp*.92)){me.y+=dy*sp*.92;ok=true;}if(!ok&&me.path.length)me.path=[];}
-  me.step+=dt*(room?1.7:2.1)*(.5+mag/2);if(Math.abs(dx)>.12)me.dir=Math.sign(dx);me.vert=Math.abs(dy)>Math.abs(dx)*1.3?Math.sign(dy):0;}
+ if(me.moving){const px=me.x,py=me.y;dx/=L;dy/=L;const sp=(room?290:ride?390:185)*mag*(S.need.energy<12?.7:1)*dt;if(room){me.x=clamp(me.x+dx*sp,40,room.w-40);me.y=clamp(me.y+dy*sp*.6,room.lo,room.hi);}else{let ok=false;if(!blocked(me.x+dx*sp,me.y)){me.x+=dx*sp;ok=true;}if(!blocked(me.x,me.y+dy*sp*.92)){me.y+=dy*sp*.92;ok=true;}if(!ok&&me.path.length)me.path=[];}
+  // Use the distance actually travelled, including wall slides and slow analogue input.
+  const ax=me.x-px,ay=(me.y-py)/(room?.6:.92),travel=Math.hypot(ax,ay);
+  me.moving=travel>0;
+  if(me.moving){
+   const height=466*(room?depth(me.y):.205);
+   me.step+=travel/(height*.63);
+   if(Math.abs(ax)>travel*.12)me.dir=Math.sign(ax);
+   me.vert=Math.abs(ay)>Math.abs(ax)*1.3?Math.sign(ay):0;
+  }}
  else if(!ride)me.vert=0;if(ride){ride.x=me.x;ride.y=me.y;}}
 function others(dt){
  for(const f of [...folk,...guests]){if(f.sayT>0)f.sayT-=dt;if(f.poseT>0&&(f.poseT-=dt)<=0)f.pose='stand';if(f.moodT>0&&(f.moodT-=dt)<=0)f.mood='smile';}
@@ -691,10 +743,25 @@ G.fish=()=>{if(S.need.energy<8){toast('Too tired to fish. Have a sit-down first.
 function bottle(){const x=BOTTLES[S.bottles%BOTTLES.length];sheet('A message in a bottle','瓶中信：猜猜看',b=>{b.classList.add('case');const p=document.createElement('p'),z=document.createElement('p'),row=document.createElement('div');p.className='en';z.className='zh';row.className='choices';p.textContent=x.t[0];z.textContent=x.t[1];b.append(p,z,row);for(const [a,ok] of shuffle(x.a.map((a,i)=>[a,!i])))row.append(button(...a,e=>{if(!ok){e.currentTarget.classList.add('no');e.currentTarget.disabled=true;feel('wow',2);return;}S.bottles++;need('fun',10);save();sheet.close();feel('laugh');pose('cheer',2);toast('Solved! You drop a reply back into the sea.','猜對了！妳寫了回信丟回海裡。');}));});}
 /* ---- painting ---- */
 const depth=y=>.45+.09*clamp((y-470)/230,-.2,1.1);
+// Keep the contact points in the sprite's local coordinates as perspective changes.
+function contact(q,f,s,sheet){
+ const seated=!!f.seat;
+ const toe=seated?({hoodie:33,dress:25,trench:25,coat:27,gown:22,pyjamas:32}[sheet]||0):0;
+ function wash(x,y,w,h,alpha){
+  q.save();q.translate(f.x+x*s,f.y+y*s);q.scale(w*s,h*s);
+  const glow=q.createRadialGradient(0,0,0,0,0,1);
+  glow.addColorStop(0,'rgba(54,32,25,'+alpha+')');glow.addColorStop(1,'rgba(54,32,25,0)');
+  q.fillStyle=glow;q.fillRect(-1,-1,2,2);q.restore();
+ }
+ if(seated)wash(0,-166,98,21,.36);
+ else wash(12,-6,130,27,.22);
+ wash(toe,-3,!seated&&f.moving&&!f.vert?112:65,13,.38);
+}
 function person(q,f,s){const isMe=f===me;
  if(f.seat?.back){q.save();q.beginPath();q.rect(f.x-90,f.y-444,180,366);q.clip();frame(q,isMe?wearing():f.name,3,f.x,f.y+20,.47);q.restore();return;}
  if(f.seat?.hall){q.save();q.beginPath();q.rect(f.x-90,200,180,247);q.clip();frame(q,isMe?wearing():f.name,3,f.x,592,.52);q.restore();return;}
- paintPerson(q,{sheet:isMe?wearing():f.name,x:f.x,y:f.y,s,t:t+(isMe?0:f.x*.01),step:f.step,dir:f.dir,vert:f.vert||0,moving:f.moving,seat:!!f.seat,eat:f.busy==='eat',pose:f.pose,mood:isMe&&me.moodT>0?f.mood:''});
+ if(isMe)contact(q,f,s,wearing());
+ paintPerson(q,{sheet:isMe?wearing():f.name,x:f.x,y:f.y,s,t:t+(isMe?0:f.x*.01),step:f.step,dir:f.dir,vert:f.vert||0,moving:f.moving,seat:!!f.seat,eat:f.busy==='eat',shiftPose:f.shiftPose,item:f.eating,remaining:f.busyT,pose:f.pose,mood:isMe&&me.moodT>0?f.mood:''});
  const h=isMe&&S.hold;if(h&&!f.busy&&!(f.moving&&f.vert<0))food(q,h,f.x+(f.seat?0:f.dir*30*s/.5),f.y-(f.seat?92:98)*s/.5,58*s/.5);}
 /* a painted thought bubble: Chloe's face when her mood changes, or what she is eating */
 function thought(q,x,y,k,what){q.save();q.translate(x,y);q.scale(k,k);q.fillStyle='rgba(255,252,242,.96)';q.strokeStyle='rgba(110,85,60,.55)';q.lineWidth=2;q.beginPath();q.arc(0,-36,34,0,7);q.fill();q.stroke();for(const [a,b,r] of [[-14,6,6],[-20,18,3.5]]){q.beginPath();q.arc(a,b,r,0,7);q.fill();q.stroke();}
@@ -704,13 +771,15 @@ function tag(q,f,h,k){q.save();q.translate(f.x,f.y-h);q.scale(k,k);let y=0;q.lin
 /* a table with its chairs: the chair behind you, the table in front. At a school desk you face the board, so it is the other way round. */
 function seating(q,i,list){const {chair:[c,cs],table:[k,ks],front,back}=SETS[i.set];for(const s of i.seats)list.push({y:s.y+(back?.3:-1),d:()=>frame(q,'seating',c,s.x,s.y-(back?0:12),cs)});const y=i.seats[0].y+(back?-34:front);list.push({y,d:()=>{shadow(q,i.x,y,frameSize('seating',k)[2]*ks*.5,10);frame(q,'seating',k,i.x,y,ks);}});}
 function paintRoom(q,s){const p=room,ph=phase(),im=img(p.img);if(im.ok){const h=im.naturalHeight*p.w/im.naturalWidth,c=(p.crop||0)*im.naturalWidth/p.w;q.drawImage(im,0,c,im.naturalWidth,im.naturalHeight-c,0,0,p.w,h-(p.crop||0));const e=im.naturalWidth/p.w;q.save();q.translate(0,720);q.scale(1,-1);q.drawImage(im,0,c+600*e,im.naturalWidth,120*e,0,-120,p.w,120.5);q.restore();q.save();q.scale(1,-1);q.drawImage(im,0,c,im.naturalWidth,60*e,0,0,p.w,60);q.restore();}
- if(p.paint)p.paint(q,t);if(!p.dark&&ph!=='day'){q.fillStyle=ph==='night'?'rgba(24,26,70,.24)':'rgba(214,110,60,.09)';q.fillRect(0,-60,p.w,900);}
+ if(p.paint)p.paint(q,t);
  if(p.house)paintWall(q,p);
  const list=[];if(p.house)furniture(q,p,list);for(const i of p.items){if(i.set)seating(q,i,list);if(i.mark)list.push({y:-1,d:()=>{q.strokeStyle='rgba(255,240,190,.95)';q.lineWidth=4;q.setLineDash([12,9]);q.beginPath();q.ellipse(i.x,668,58,14,0,0,7);q.stroke();q.setLineDash([]);text(q,'PHOTO',i.x,669,15,'#fffaf0');}});}
  for(const [who,x,y] of p.stand)list.push({y,d:()=>{shadow(q,x,y,46,9);const [a,i]=CREW[who];q.save();q.translate(x,y);q.scale(1,1+Math.sin(t*1.8+x)*.004);frame(q,a,i,0,0,depth(y),me.x<x&&who!=='tailor');q.restore();}});
  const all=[...guests,me.bed?null:follower].filter(Boolean);for(const f of all)list.push({y:f.y,d:()=>{if(!f.seat)shadow(q,f.x,f.y,40,8);person(q,f,depth(f.y));}});
- if(!me.bed) list.push({y:me.y+.1,d:()=>{if(edit)q.globalAlpha=.3;if(!me.seat)shadow(q,me.x,me.y,40,8);person(q,me,depth(me.y));q.globalAlpha=1;}});
- list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());for(const f of all)tag(q,f,f.seat?.hall?300:f.seat?.back?214:f.seat?232:248+(f.y-600)*.08,1.15);
+ if(!me.bed) list.push({y:me.y+.1,d:()=>{if(edit)q.globalAlpha=.3;person(q,me,depth(me.y));q.globalAlpha=1;}});
+ list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
+ if(!p.dark&&ph!=='day'){q.fillStyle=ph==='night'?'rgba(24,26,70,.24)':'rgba(214,110,60,.09)';q.fillRect(0,-60,p.w,900);}
+ for(const f of all)tag(q,f,f.seat?.hall?300:f.seat?.back?214:f.seat?232:248+(f.y-600)*.08,1.15);
  if(!me.bed&&!edit&&(me.moodT>0||me.busy)&&!me.seat?.hall)thought(q,me.x+(me.seat?64:58)*(me.x>p.w-120||me.seat&&all.some(f=>f.seat&&f.x>me.x&&f.x<me.x+170)?-1:1),me.y-(me.seat?206:226),1.15,me.busy?me.eating:me.mood);if(p.house)glows(q,p);if(p.dark&&film){q.fillStyle='rgba(8,4,14,.4)';q.fillRect(0,425,p.w,400);}}
 function paintIsland(z){const ph=phase(),n=ph==='night',hw=vw/z/2,hh=vh/z/2;const v=[cam.x-hw,cam.y-hh,cam.x+hw,cam.y+hh],see=(x,y,m=230)=>x>v[0]-m&&x<v[2]+m&&y>v[1]-80&&y<v[3]+(m>200?470:m);
  g.imageSmoothingQuality='high';ground(g,v,t,n);const list=[];
@@ -719,7 +788,7 @@ function paintIsland(z){const ph=phase(),n=ph==='night',hw=vw/z/2,hh=vh/z/2;cons
  for(const c of cars)if(see(c.x,c.y))list.push({y:c.y+18,d:()=>drawCar(g,c,n)});
  for(const s of scooters)if(s!==ride&&see(s.x,s.y))list.push({y:s.y,d:()=>drawScooter(g,s.x,s.y,1,false)});
  const K=.205,seen=outside();for(const f of seen)if(see(f.x,f.y))list.push({y:f.y,d:()=>{if(!f.seat)shadow(g,f.x,f.y,17,5);person(g,f,K);}});
- list.push({y:me.y+.1,d:()=>{if(ride)drawScooter(g,me.x,me.y+(me.moving?Math.sin(t*26)*.7:0),me.dir,true,me.vert);else{if(!me.seat)shadow(g,me.x,me.y,17,5);person(g,me,K);}}});
+ list.push({y:me.y+.1,d:()=>{if(ride)drawScooter(g,me.x,me.y+(me.moving?Math.sin(t*26)*.7:0),me.dir,true,me.vert);else{person(g,me,K);}}});
  const m=S.mission,d=m&&MISSIONS[m.id];if(d?.spots)d.spots.forEach(([x,y],i)=>{if(m.got.includes(i)||!see(x,y,60))return;list.push({y,d:()=>{const b=Math.sin(t*3+i)*4;oval(g,x,y,24,9,'rgba(255,207,94,.6)',0);if(d.mark==='shell')food(g,'shell',x,y+b-2,40);else{oval(g,x-3,y-32+b,13,13,'rgba(225,243,248,.9)',3,'#7a5a3c');line(g,[[x+6,y-22+b],[x+16,y-10+b]],5);}}});});
  if(d?.kind==='chase'){const u=owl.u,x=u<1?owl.fx+(owl.x-owl.fx)*u:owl.x,y=(u<1?owl.fy+(owl.y-owl.fy)*u:owl.y),lift=u<1?Math.sin(u*3.14)*160+20:0,X=m.n>=3?me.x+24:x,Y=m.n>=3?me.y-44:y-lift;list.push({y:Y+(m.n>=3?90:lift+200*(u<1)),d:()=>{shadow(g,X,m.n>=3?me.y:y,14,5);const w=u<1?Math.sin(t*22)*20:0;for(const q of [-1,1])path(g,'#e8e2d6',c=>c.ellipse(X+q*15,Y-20-w*.4,u<1?18:7,14,q*.5,0,7),3);oval(g,X,Y-20,15,20,'#fffaf0',3);for(const q of [-6,6]){oval(g,X+q,Y-26,6,6,'#ffe39a',2);oval(g,X+q,Y-26,2.4,2.4,INK,0);}poly(g,[[X-3,Y-22],[X+3,Y-22],[X,Y-16]],'#e0a33c',2);}});}
  list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
@@ -765,6 +834,9 @@ $('#talk .peek').onclick=()=>{$('#talk').classList.remove('hidezh');$('#talk .pe
 $('#phone').onclick=()=>{if(!busy())hand.home();};$('#money').onclick=()=>{if(!busy())moneyBook();};$('#time').onclick=()=>{if(!busy())timeSheet();};$('#menu').onclick=()=>{if(!busy())menu();};
 let last=0;function loop(now){if(S.calm&&now-last<30){requestAnimationFrame(loop);return;}const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!document.hidden&&!asleep){tick(dt);paint();}requestAnimationFrame(loop);}
 /* ---- start: the things in view first, everything else quietly afterwards ---- */
+outfitImage(wearing());
+img('chloe-leisure');
+img('chloe-shift');
 const first=['grass','sand','cobble','water','buildings','academy','props','vehicles','shops','bankhouse',wearing(),'faces',...Object.keys(HOMES),'snacks'];let got=0;first.forEach(n=>img(n).ready.then(()=>{$('#load i').style.width=++got/first.length*100+'%';}));
 /* Back to the room, the seat in the cinema and the friend she was with. */
 function carryOn(){const a=S.at;settled=true;if(!a)return;const f=a.with&&HOMES[a.with]&&friend(a.with);
