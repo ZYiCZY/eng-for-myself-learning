@@ -1,10 +1,10 @@
 name: Cloud backup and sync checks
 on:
   pull_request:
-    paths: ['js/cloud-codec.js','js/cloud-backup.js','js/live-sync.js','js/sync-policy.mjs','js/start-sync.js','firebase/**','scripts/cloud-codec-test.mjs','scripts/live-sync-test.mjs','scripts/live-sync-smoke.mjs','.github/workflows/cloud-codec.yml']
+    paths: ['js/cloud-codec.js','js/cloud-backup.js','js/live-sync.js','js/sync-policy.mjs','js/sync-merge.mjs','js/sync-kept.mjs','js/start-sync.js','firebase/**','scripts/cloud-codec-test.mjs','scripts/sync-merge-test.mjs','scripts/live-sync-test.mjs','scripts/live-sync-smoke.mjs','.github/workflows/cloud-codec.yml']
   push:
     branches: [main]
-    paths: ['js/cloud-codec.js','js/cloud-backup.js','js/live-sync.js','js/sync-policy.mjs','js/start-sync.js','firebase/**','scripts/cloud-codec-test.mjs','scripts/live-sync-test.mjs','scripts/live-sync-smoke.mjs','.github/workflows/cloud-codec.yml']
+    paths: ['js/cloud-codec.js','js/cloud-backup.js','js/live-sync.js','js/sync-policy.mjs','js/sync-merge.mjs','js/sync-kept.mjs','js/start-sync.js','firebase/**','scripts/cloud-codec-test.mjs','scripts/sync-merge-test.mjs','scripts/live-sync-test.mjs','scripts/live-sync-smoke.mjs','.github/workflows/cloud-codec.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/cloud-codec-test.mjs
+      - run: node scripts/sync-merge-test.mjs
       - run: node scripts/live-sync-test.mjs
   phone:
     runs-on: ubuntu-24.04
