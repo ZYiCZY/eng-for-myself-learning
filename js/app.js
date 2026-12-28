@@ -33,8 +33,6 @@ import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, n
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261224-toeic1';
 import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261224-hub3';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
-import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
-import { MISSIONS, renderMissions, saveMissionLog } from './missions.js?v=20261215-audio1';
 import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261224-dict1';
 import { mountSelectLookup } from './select-lookup.js?v=20261224-dict1';
 import { createStore, CURRICULUM_KEY, PROGRESS_KEY } from './store.js?v=20261224-safe1';
@@ -126,7 +124,6 @@ const uiState = {
   bilingualCount: 0, bundleCount:0,
   dictInstalling:false,
   dictInstallStatus:'',
-  missionId:null, missionStep:0, missionCorrect:0, missionAnswer:null,
   gameDungeon: 'weak',
   gameBookTitle: '',
   gameMonster: 'slime',
@@ -398,6 +395,7 @@ const deferredFiles={
  dungeon:'./dungeon.js?v=20261228-stars1',
  placeQuest:'./place-quests.js?v=20261228-stars1',
  mapChapter:'./map-chapter.js?v=20261228-stars1',
+ missions:'./mission-play.js?v=20261228-quest1',
  bookExport:'./book-export.js?v=20261225-shelf1',
  knowledge:'./knowledge.js?v=20261224-read2',
  floors:'./astral-floors.js?v=20261225-shelf1',
@@ -491,6 +489,7 @@ function mountDeferredFeatures(){
  deferredMount($('guildDungeon'),'Dungeon',()=>deferredModule('dungeon'),(mod,root)=>mod.mountDungeon(root,{store,...detectiveTools()}));
  deferredMount($('placeQuest'),'PlaceQuest',()=>deferredModule('placeQuest'),(mod,root)=>mod.mountPlaceQuest(root,root.dataset.place,detectiveTools()));
  deferredMount($('mapChapter'),'MapChapter',()=>deferredModule('mapChapter'),(mod,root)=>mod.mountMapChapter(root,root.dataset.chapter,{...detectiveTools(),speechRate:()=>store.getProgress().settings.speechRate}));
+ deferredMount($('missionRoot'),'Missions',()=>deferredModule('missions'),(mod,root)=>mod.mountMissions(root,{...detectiveTools(),speechRate:()=>store.getProgress().settings.speechRate}));
  deferredMount($('nightBureau'),'Night',()=>deferredModule('night'),(mod,root)=>mod.mountNightBureau(root,detectiveTools()));
  deferredMount($('astralSeats'),'Seats',()=>Promise.all([deferredModule('knowledge'),deferredModule('floors')]),([mod,floors],root)=>mod.mountAstralSeats(root,{getClock:()=>islandState(),mountArt:floors.mountFloorArtwork}));
  deferredMount($('universeRoot'),'Universe',()=>deferredModule('knowledge'),(mod,root)=>mod.mountUniverse(root));
@@ -525,7 +524,7 @@ function render() {
     ereader: () => renderEreaderHome(uiState),
     novels: () => renderNovels(store, uiState),
     game: () => uiState.expeditionOpen?renderExpedition(store,true):uiState.guildTab==='dungeon'?'<button class="btn" data-guild-tab="home">← 返回公會</button><div id="guildDungeon"></div>':uiState.guildTab==='world'?renderWorld():uiState.guildTab==='chapter'?'<button class="btn" data-guild-tab="map">← 返回地圖</button><div id="mapChapter" data-chapter="'+atlasState().node+'"></div>':uiState.guildTab==='map'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderAtlas():uiState.guildTab==='classic'?'<button class="btn" data-guild-tab="'+(uiState.atlasReturn?'map':'home')+'">← '+(uiState.atlasReturn?'返回地圖':'返回公會')+'</button>'+renderGameArena(store,uiState):uiState.guildTab==='raid'||uiState.guildTab==='forge'?'<button class="btn" data-guild-tab="home">← 返回公會</button>'+renderExpedition(store,false,undefined,uiState.guildTab):renderGuildHub(loadGameProfile(),expeditionState(),expeditionProfile(),!!uiState.battleSession),
-    missions: () => renderMissions(uiState,getEpisodeCover),
+    missions: () => '<div id="missionRoot"></div>',
     vocab: () => uiState.lexMode==='focus'?renderFocus('vocab',uiState.focusSession,practiceHistory()):uiState.lexMode==='vn-hub'?renderVNHub('lex'):uiState.lexMode==='vn'?renderVN(uiState.vnIds.lex,'lex'):uiState.lexMode==='stories'?renderStoryHub('lex'):uiState.lexMode==='story'?renderStory(uiState.storyIds.lex,'lex'):uiState.learningGame?.origin==='vocab'?renderLearningGame(uiState.learningGame):renderLexicon(store,uiState,()=>renderVocab(store,uiState)),
     grammar: () => uiState.academyMode==='focus'?renderFocus('grammar',uiState.focusSession,practiceHistory()):uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):uiState.academyMode==='home'?renderAcademyHub(academyStatus()):uiState.academyMode==='world'?'<button class="btn" data-guild-tab="map">← 返回世界地圖</button>'+renderWorld():uiState.academyMode==='cast'?'<button class="btn" data-party-back>← 返回'+(uiState.partyReturn?'原頁':'學院')+'</button>'+renderCast():uiState.academyMode==='vn-hub'?renderVNHub('academy'):uiState.academyMode==='vn'?renderVN(uiState.vnIds.academy,'academy'):uiState.academyMode==='map'?renderCampusMap(undefined,academyStatus()):uiState.academyMode==='stories'||uiState.academyMode==='story'?'<div id="nightBureau"></div>':uiState.learningGame?.origin==='grammar'?renderLearningGame(uiState.learningGame):renderAcademy(store,uiState,()=>renderGrammar(store,uiState)),
     exam: () => renderExam(store, uiState),
@@ -1061,13 +1060,6 @@ document.addEventListener('click', async e => {
     return;
   }
 
-  if (d.missionStart) {
-    uiState.missionId=d.missionStart;uiState.missionStep=0;uiState.missionCorrect=0;uiState.missionAnswer=null;render();window.scrollTo({top:0});return;
-  }
-  if (d.missionBack!==undefined) {uiState.missionId=null;render();return;}
-  if (d.missionOption!==undefined) {const m=MISSIONS.find(q=>q.id===uiState.missionId),step=m?.steps[uiState.missionStep];if(step&&uiState.missionAnswer===null){uiState.missionAnswer=Number(d.missionOption);if(uiState.missionAnswer===step.answer)uiState.missionCorrect++;render();}return;}
-  if (d.missionNext!==undefined) {const m=MISSIONS.find(q=>q.id===uiState.missionId);if(m&&uiState.missionAnswer!==null){uiState.missionStep++;uiState.missionAnswer=null;if(uiState.missionStep===m.steps.length&&!saveMissionLog(m.id,{completed:true,score:uiState.missionCorrect,total:m.steps.length}))showToast('任務結果未能儲存');render();}return;}
-  if (d.missionSave) {const output=$('missionOutput')?.value||'';showToast(saveMissionLog(d.missionSave,{output})?'已儲存英文輸出筆記':'儲存失敗');return;}
   if(d.act==='installBilingual'){await startDictionaryInstall();return;}
   if(d.act==='openGlobalDictionary'){
     closeDrawer();const m=$('novelModal');m.innerHTML='<div class="row between"><h2>The Lexicon · 全站字典</h2><button class="modal-close" data-act="closeNovelModal" aria-label="關閉">×</button></div><p class="small muted">不用離開目前課程。輸入單字或片語即可查詢。</p><div class="row"><input id="globalDictQuery" class="field" type="search" placeholder="英文單字 / 片語" style="flex:1;min-width:120px"><button class="btn primary" data-act="globalDictSearch">查詢</button></div><div id="globalDictResult" class="mt-md" aria-live="polite"></div><section class="callout mt-md"><strong>離線字典</strong><p class="small" id="globalDictCount">正在確認這台裝置的字典…</p><button type="button" class="btn sm" data-act="installFullOffline" '+(uiState.dictInstalling?'disabled':'')+'>下載離線字典</button><p class="small muted" data-dict-status role="status">'+(uiState.dictInstalling?uiState.dictInstallStatus:'')+'</p></section>';if(!m.open)m.showModal();const input=$('globalDictQuery');if(input){const selected=String(window.getSelection?.()?.toString()||'').trim();if(selected&&selected.length<=120)input.value=selected;input.focus();}void showDictCount();return;

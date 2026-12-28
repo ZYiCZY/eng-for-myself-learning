@@ -1,39 +1,38 @@
-// Interactive standalone practice, independent of existing curriculum and progress.
-export const MISSIONS=[
-{id:'investigation',title:'The Missing Record',label:'THE EXPERIMENT · 懸疑調查',track:'IELTS · A2–B1',cover:'EXP-EP02',intro:"Daniel checked the security log. It said he entered the laboratory at midnight, but he was at home. Evelyn found a second log from the same night.",steps:[
-{scene:"Evelyn: Before we accuse anyone, we need to check whether the first record is accurate.",q:"Which action makes sense?",options:["Delete the first record.","Compare the two records.","Ignore the second record."],answer:1,explain:"compare = look at two things to find similarities or differences。先核對紀錄。",next:"The second log shows a different time. Daniel notices that the two clocks were not synchronised."},
-{scene:"The clocks disagree by one hour. The team must determine whether the difference is due to a clock error.",q:"What does ‘determine’ mean here?",options:["Find out.","Hide.","Forget."],answer:0,explain:"determine = find out / establish。",next:"The team corrects the time difference and finds that Daniel's name was attached to an old access card."},
-{scene:"An old access card was used. It does not prove who was holding it.",q:"Which conclusion is supported?",options:["Daniel definitely entered the lab.","The lab never had a security problem.","Someone used the card; the person is not confirmed."],answer:2,explain:"不能把使用卡片直接推論為本人進入。",next:"Case closed for now. The card will be checked without accusing Daniel."}],output:"Retell the case in three English sentences. Use first, however and finally.",model:"First, Daniel found his name in the security log. However, the two records did not agree. Finally, the team discovered that someone had used an old access card."},
-{id:'cafe',title:'The Coffee That Wasn’t Yours',label:'EVERYDAY · 英式情境',track:'日常英文 · A2–B1',cover:'STORY-001',intro:"Maya orders a latte at a busy café. The barista gives her a black coffee by mistake.",steps:[
-{scene:"Barista: Here you go! One black coffee.",q:"How can Maya politely explain the mistake?",options:["Excuse me, I think I ordered a latte.","Sorry, could you make this one sweeter?","Excuse me, I forgot to pay for my drink."],answer:0,explain:"I think I ordered ... 是禮貌指出送錯餐點的自然說法。",next:"The barista apologises and checks the receipt."},
-{scene:"Barista: Sorry about that. Would you mind waiting a minute?",q:"You are happy to wait. What do you say?",options:["Yes, I don’t mind waiting.","No, not at all.","Yes, please go ahead."],answer:1,explain:"Would you mind ...? 問的是「你介意嗎？」，回答 No, not at all 才表示不介意。",next:"The barista brings the correct drink and offers a free biscuit."},
-{scene:"Barista: The biscuit is complimentary.",q:"What does complimentary mean?",options:["Included in the service charge.","Available only on weekends.","Free of charge."],answer:2,explain:"complimentary = free of charge（免費招待）。",next:"Maya gets her latte and a free biscuit. A surprisingly successful mission."}],output:"Practise asking for the correct order politely. Say two sentences aloud.",model:"Excuse me, I think I ordered a latte. Would you mind checking the receipt?"},
-{id:'office',title:'The Meeting That Moved Twice',label:'TOEIC · 商務信件',track:'多益閱讀 · B1',cover:'TG-EP01',intro:"Email 1 — 9:00 a.m. From: Alex. The client meeting will take place in Room 4 at 2 p.m. Please bring the budget report. Email 2 — 10:00 a.m. From: Sam. Room 4 is unavailable. The meeting has been moved to Room 7. The time and agenda remain unchanged.",steps:[
-{scene:"Read both emails above.",q:"Where should employees go at 2 p.m.?",options:["Room 4.","The reception desk.","Room 7."],answer:2,explain:"第二封更新地點，時間不變；跨篇定位。",next:"You arrive in Room 7 at the correct time."},
-{scene:"Sam: Please make sure the report is ready before the meeting begins.",q:"Which item must still be brought?",options:["A budget report.","A travel itinerary.","A new room reservation."],answer:0,explain:"第一封提到報告，第二封沒有取消該要求。",next:"The report is ready. A colleague asks when the meeting starts."},
-{scene:"The meeting has been moved to Room 7. The time remains unchanged.",q:"Which word is closest to unchanged?",options:["Delayed.","The same.","Uncertain."],answer:1,explain:"unchanged = the same as before。",next:"You explain the updated meeting details accurately."}],output:"Write a short email confirming the new room, time and required document.",model:"Hi Alex, just confirming that the meeting will be held in Room 7 at 2 p.m. I will bring the budget report. Best regards."},
-{id:'bridge',title:'One Event, Four Levels',label:'READING BRIDGE · 難度銜接',track:'A2 → C1 · 同義改寫',cover:'EXP-EP04',intro:"A2: Someone entered the lab last night. The door was locked.\nB1: Someone had entered the laboratory, even though the door was supposed to be locked.\nB2: Despite the laboratory's restricted access, an unidentified individual had entered the premises overnight.\nC1: Preliminary evidence suggested that an unauthorised individual had gained access to the facility despite its established security protocols.",steps:[
-{scene:"Read the four descriptions. They describe a similar event, but the C1 version is more cautious about the evidence.",q:"What does ‘premises’ refer to?",options:["A formal promise.","A building or site.","A person's identity."],answer:1,explain:"premises = building and associated property。",next:"You have linked a formal word to a familiar concept."},
-{scene:"Despite restricted access, someone entered the facility.",q:"Which paraphrase is correct?",options:["Someone entered although access was limited.","Nobody entered because access was limited.","Everyone had permission to enter."],answer:0,explain:"despite + 名詞；although + 子句。",next:"You have recognised two ways to express contrast."},
-{scene:"Preliminary evidence suggested that someone had gained access.",q:"What does ‘preliminary’ imply?",options:["The investigation is finished.","The evidence is guaranteed.","The evidence is initial, not final."],answer:2,explain:"preliminary = initial / before the final stage。",next:"You have moved from basic meaning to cautious academic language."}],output:"Rewrite the A2 sentence using although or despite.",model:"Although the door was supposed to be locked, someone entered the laboratory."}
-];
-const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='ecu_story_missions_v1';
-export function readMissionLog(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return {}}}
-export function saveMissionLog(id,data){try{const log=readMissionLog();log[id]={...log[id],...data};localStorage.setItem(KEY,JSON.stringify(log));return true}catch{return false}}
-export function renderMissions(ui,getCover){
- const log=readMissionLog(),m=MISSIONS.find(x=>x.id===ui.missionId);
- const questImg=id=>`./assets/covers/quest-${id}.webp`;
- const tiles=MISSIONS.map(x=>{const src=questImg(x.id)||getCover?.(x.cover)?.src||'';return '<button type="button" class="press-tile" data-mission-start="'+x.id+'"><span class="press-art"><img src="'+escape(src)+'" alt="" width="640" height="380" loading="lazy" decoding="async"></span><span class="press-tile-body"><span class="press-kicker">'+escape(x.label)+'</span><strong class="press-title">'+escape(x.title)+'</strong><span class="press-teaser">'+escape(x.track)+'</span><span class="press-tile-cta">'+(log[x.id]?.completed?'已完成 · 再挑戰':'接受任務 →')+'</span></span></button>'}).join('');
- if(!m)return '<section class="hero-card hero-poster" style="--hero-img:url(./assets/posters/the-experiment.webp)"><div class="eyebrow">STORY QUESTS · LANGUAGE IN ACTION</div><h1>劇情任務與英文輸出</h1><p>獨立任務，不影響正式劇集。讀英文、選擇下一步，再用自己的英文重述。分級為自編練習估計。</p></section><div class="press-gallery">'+tiles+'</div>';
- const i=ui.missionStep||0,step=m.steps[i],ans=ui.missionAnswer,finished=i>=m.steps.length;
- const header='<section class="card"><div class="row between"><span class="eyebrow">'+escape(m.label)+'</span><button class="btn sm" data-mission-back>返回任務大廳</button></div><h1>'+escape(m.title)+'</h1><p class="small muted">'+escape(m.track)+'</p><div class="mission-passage">'+escape(m.intro)+'</div><div class="mt-sm"><button type="button" class="btn sm" data-speak="'+escape(m.intro)+'">🔊 朗讀背景</button></div></section>';
- if(finished)return header+'<section class="card"><h2>任務完成 · '+ui.missionCorrect+'/'+m.steps.length+'</h2><p>'+escape(m.output)+'</p><textarea id="missionOutput" class="field" rows="5" style="width:100%" placeholder="Write in English...">'+escape(log[m.id]?.output||'')+'</textarea><div class="row mt-sm"><button class="btn primary" data-mission-save="'+m.id+'">儲存我的英文</button><button class="btn" data-speak="'+escape(m.model)+'">🔊 聽示範</button></div><details class="mt-md"><summary>看參考答案（非唯一答案）</summary><p>'+escape(m.model)+'</p></details><p class="small muted">輸出筆記儲存在本機，可隨時修改或對照參考示範。</p></section>';
- const graded=ans!==null&&ans!==undefined;
- const options=step.options.map((o,k)=>{
-  const cls=graded?(k===step.answer?'skill-option skill-correct':k===ans?'skill-option skill-wrong':'skill-option'):'skill-option';
-  const mark=graded?(k===step.answer?'✓ ':k===ans?'✕ ':''):'';
-  return '<button type="button" class="btn mission-option '+cls+'" data-mission-option="'+k+'" '+(graded?'disabled':'')+'>'+mark+escape(o)+'</button>';
- }).join('');
- return header+'<section class="card"><div class="row between"><span class="eyebrow">SCENE '+(i+1)+' / '+m.steps.length+'</span><span class="tag">'+ui.missionCorrect+' 答對</span></div><div class="mission-passage">'+escape(step.scene)+'<div class="mt-sm"><button type="button" class="btn sm" data-speak="'+escape(step.scene)+'">🔊 朗讀對話</button></div></div><h3>'+escape(step.q)+'</h3><div class="stack">'+options+'</div>'+(!graded?'':'<div class="callout '+(ans===step.answer?'ok':'bad')+' mt-md"><strong>'+(ans===step.answer?'✓ 正確':'✕ 先看線索')+'</strong> · '+escape(step.explain)+'<p class="mt-sm mb-0">'+escape(step.next)+'</p></div><button class="btn primary mt-sm" data-mission-next>繼續任務 →</button>')+'</section>';
+// Story Quests: which missions there are, who speaks in them, and what has been finished on this device.
+import {UK} from './mission-stories-uk.js?v=20261228-quest1';
+import {MORE} from './mission-stories-more.js?v=20261228-quest1';
+const all=[...UK,...MORE];
+export const MISSIONS=['cafe','flight','office','flat','investigation','bridge'].map(id=>all.find(m=>m.id===id));
+// Free Microsoft Edge neural voices, one for each person in a mission: [voice, rate, pitch]. None of the site's own characters are here.
+export const VOICES={
+ Priya:['en-GB-HollieNeural','+4%','+0Hz'],Tom:['en-GB-RyanNeural','+0%','+0Hz'],'Mrs Whitlock':['en-GB-SoniaNeural','-10%','-14Hz'],
+ Sam:['en-GB-LibbyNeural','+0%','+0Hz'],Alex:['en-GB-ThomasNeural','+8%','+0Hz'],Hartley:['en-GB-SoniaNeural','-4%','-4Hz'],
+ Pickering:['en-GB-RyanNeural','+10%','+6Hz'],Noor:['en-GB-HollieNeural','+2%','-6Hz'],
+ Daniel:['en-GB-OliverNeural','+4%','+0Hz'],Evelyn:['en-GB-SoniaNeural','-2%','-8Hz'],Marta:['en-GB-LibbyNeural','-10%','-8Hz'],
+ Ruiz:['en-US-EricNeural','-4%','-4Hz'],Walt:['en-US-RogerNeural','-8%','-4Hz'],Denise:['en-US-MichelleNeural','+0%','-2Hz'],Announcement:['en-US-JennyNeural','-4%','+0Hz'],
+ Judith:['en-US-AriaNeural','-4%','-12Hz'],Kit:['en-US-AndrewNeural','+12%','+10Hz'],Spokesperson:['en-US-JennyNeural','-2%','-4Hz']
+};
+// The voice that reads the player's best answers aloud, as a model to copy.
+export const MODEL_VOICE={gb:['en-GB-LibbyNeural','-6%','+4Hz'],us:['en-US-JennyNeural','-6%','+4Hz']};
+// Reads the scene setting and the endings.
+export const NARRATOR={gb:['en-GB-SoniaNeural','+0%','+0Hz'],us:['en-US-JennyNeural','+0%','+0Hz']};
+const FACES=['priya','tom','whitlock','sam','alex','hartley','pickering','noor','daniel','evelyn','marta','ruiz','walt','denise','judith','kit'];
+export const face=who=>{const slug=String(who||'').replace('Mrs ','').toLowerCase();return FACES.includes(slug)?'./assets/missions/'+slug+'.webp':'';};
+// Every line that can be heard: [text, voice, region]
+export function missionLines(m){
+ const out=[],add=x=>{if(x&&VOICES[x[0]])out.push([x[1],VOICES[x[0]],m.region]);},model=t=>out.push([t,MODEL_VOICE[m.region],m.region]),tell=t=>out.push([t,NARRATOR[m.region],m.region]);
+ for(const b of m.beats){
+  if(b.who&&b.en)add([b.who,b.en]);
+  if(b.note)tell(b.en);
+  if(b.kind==='hear')add([b.who,b.text]);
+  if(b.kind==='say')for(const x of b.options){add(x.re);if(x.good===2)model(x.en);}
+  if(b.kind==='look')for(const x of b.spots)add(x[3]);
+  if(b.kind==='ask')for(const x of b.list){add(x[1]);model(x[0]);}
+  if(b.kind==='press')add(b.re);
+ }
+ for(const e of m.endings)tell(e.en);
+ model(m.output.model);return out;
 }
+export const KEY='ecu_story_missions_v1';
+export function readMissionLog(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch{return {};}}
+export function saveMissionLog(id,data){try{const log=readMissionLog();log[id]={...log[id],...data,updatedAt:new Date().toISOString()};localStorage.setItem(KEY,JSON.stringify(log));return true;}catch{return false;}}
