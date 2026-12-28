@@ -1,4 +1,4 @@
-import {battleScene} from './battle-scene.js?v=20261227-night1';
+import {battleScene} from './battle-scene.js?v=20261228-stars1';
 import {chapterLabels,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {ENGRAVING_NOTE,engravingFor,exportMenu,paperDate,storyBands} from './newspaper.js?v=20261224-read2';
 import {renderChapterStudy,readStats,chapterRecord} from './novel-study.js?v=20261215-audio1';

@@ -1,14 +1,14 @@
 // The Endless Stair: a run through three chapters. Every blow is an English question.
 // The rules (top half) know nothing about the page, so scripts/guild-test.mjs can play whole runs without a browser.
-import {CHAPTERS,NAMES,MOVES,RELICS,DIFFICULTY,EVENTS} from './dungeon-data.js?v=20261227-night1';
-import {makeQuestion,questionHtml,freshAnswer,answerWith,answerText,nudge,reveal,shuffle,esc} from './challenge.js?v=20261227-night1';
+import {CHAPTERS,NAMES,MOVES,RELICS,DIFFICULTY,EVENTS} from './dungeon-data.js?v=20261228-stars1';
+import {makeQuestion,questionHtml,freshAnswer,answerWith,answerText,nudge,reveal,shuffle,esc} from './challenge.js?v=20261228-stars1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {savePractice} from './skill-lab.js?v=20261215-audio1';
 import {castConfig,portrait} from './academy-cast.js?v=20261215-audio1';
-import {SUPPORT} from './two-worlds.js?v=20261227-night1';
+import {SUPPORT} from './two-worlds.js?v=20261228-stars1';
 import {loadGameProfile,saveGameProfile} from './game.js?v=20261215-audio1';
-import {bumpDeed} from './guild-deeds.js?v=20261227-night1';
-import {battleScene} from './battle-scene.js?v=20261227-night1';
+import {bumpDeed} from './guild-deeds.js?v=20261228-stars1';
+import {battleScene} from './battle-scene.js?v=20261228-stars1';
 export const RUN='guild:dungeon',RECORD='guild:dungeon-record';
 const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
 const FOES={mob:[34,46,58],elite:[52,70,86],boss:[74,96,124]},HIT=[7,9,11];

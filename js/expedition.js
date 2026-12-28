@@ -1,7 +1,7 @@
-import {battleScene} from './battle-scene.js?v=20261227-night1';
+import {battleScene} from './battle-scene.js?v=20261228-stars1';
 import {creatureArt} from './creature-art.js?v=20261215-audio1';
 import {castConfig,portrait} from './academy-cast.js?v=20261215-audio1';
-import {SUPPORT} from './two-worlds.js?v=20261227-night1';
+import {SUPPORT} from './two-worlds.js?v=20261228-stars1';
 // V5.2 expedition: independent battle engine using genuine learning evidence.
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {practiceHistory,savePractice} from './skill-lab.js?v=20261215-audio1';

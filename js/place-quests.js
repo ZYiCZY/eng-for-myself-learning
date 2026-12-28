@@ -1,10 +1,11 @@
 // A longer errand for each place on the map: a small story told in turns, with something to work out in between.
-import {questionHtml,freshAnswer,answerWith,answerText,nudge,esc} from './challenge.js?v=20261227-night1';
+import {questionHtml,freshAnswer,answerWith,answerText,nudge,esc} from './challenge.js?v=20261228-stars1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {savePractice} from './skill-lab.js?v=20261215-audio1';
 import {portrait} from './academy-cast.js?v=20261215-audio1';
 import {loadGameProfile,saveGameProfile} from './game.js?v=20261215-audio1';
-import {bumpDeed} from './guild-deeds.js?v=20261227-night1';
+import {CHARACTER_RECORDINGS} from './character-recordings.js?v=20261225-voice16';
+import {bumpDeed} from './guild-deeds.js?v=20261228-stars1';
 const S=(who,en,zh)=>({who,en,zh});
 const pick=(kind,skill,stem,options,answer,why)=>({q:{kind,skill,stem,options,answer,why}});
 const hear=(text,options,answer,why)=>({q:{kind:'listen',skill:'listening',text,options,answer,why:text+' '+why}});
@@ -74,12 +75,14 @@ hermes:{title:'對不起來的清單',en:'The List That Didn’t Add Up',beats:[
 };
 const KEY=id=>'place-quest:'+id;
 export function placeState(id,log=studioLog()){const v=log[KEY(id)]||{},n=QUESTS[id]?.beats.length||0;return {at:Math.max(0,Math.min(n,Number(v.at)||0)),slips:Number(v.slips)||0,stars:Number(v.stars)||0,done:!!v.done};}
+// These lines are only read by a character whose own voice has recorded them. No stand-ins.
+const voiced=who=>who!=='Chloe'&&!Object.hasOwn(CHARACTER_RECORDINGS,who);
 export function mountPlaceQuest(root,id,{speak,stop=()=>{},notify=()=>{}}={}){
  const c=QUESTS[id];if(!c)return;let u=freshAnswer(),graded=null,hinted=false,zh=true;
  const act=(k,t,cls='btn')=>'<button type="button" class="'+cls+'" data-pq="'+k+'">'+t+'</button>';
  const save=patch=>{if(!saveStudio(KEY(id),{kind:'place-quest',...patch}))notify('進度存不進這台裝置');};
  function render(){
-  const s=placeState(id),b=c.beats[s.at],talk=c.beats.slice(0,s.at+1).filter(x=>x.who).slice(-2),say=x=>'<div class="pq-say'+(x.who==='Chloe'?' is-me':'')+'"><span class="gd-face">'+portrait(x.who)+'</span><div><b>'+x.who+'</b><p lang="en">'+esc(x.en)+'</p>'+(zh?'<p class="gd-zh">'+esc(x.zh)+'</p>':'')+'</div></div>';
+  const s=placeState(id),b=c.beats[s.at],talk=c.beats.slice(0,s.at+1).filter(x=>x.who).slice(-2),say=x=>'<div class="pq-say'+(x.who==='Chloe'?' is-me':'')+'"><span class="gd-face">'+portrait(x.who)+'</span><div><b>'+x.who+'</b>'+(voiced(x.who)?' <button type="button" class="mc-ear" data-pq="say" data-who="'+x.who+'" data-text="'+esc(x.en)+'">🔊 聽</button>':'')+'<p lang="en">'+esc(x.en)+'</p>'+(zh?'<p class="gd-zh">'+esc(x.zh)+'</p>':'')+'</div></div>';
   let body;
   if(s.at>=c.beats.length)body='<div class="gd-big" aria-label="'+s.stars+' 顆星">'+'★'.repeat(s.stars)+'☆'.repeat(3-s.stars)+'</div><p>任務完成。答錯 '+s.slips+' 次。</p>'+act('again','再玩一次');
   else body='<div class="gd-bar is-hp pq-bar"><i style="width:'+100*s.at/c.beats.length+'%"></i></div>'+talk.map(say).join('')+(b.q?questionHtml(b.q,u,{graded:graded!==null})+(graded===null?'<div class="gd-foot">'+(hinted?'':act('hint','💡 給我提示'))+'</div>':'<div class="gd-result '+(graded?'is-good':'is-bad')+'" role="status"><strong>'+(graded?'沒錯！':'還不對。')+'</strong>'+(graded?'<p>'+esc(b.q.why)+'</p>':'<p>再看一次句子，想想哪裡不對。</p>')+'</div>'+act(graded?'next':'retry',graded?'繼續 →':'再試一次','btn primary gd-go')):act('next','繼續 →','btn primary gd-go'));
@@ -102,6 +105,7 @@ export function mountPlaceQuest(root,id,{speak,stop=()=>{},notify=()=>{}}={}){
   const ch=e.target.closest('[data-ch]'),s=placeState(id),q=c.beats[s.at]?.q;
   if(ch&&!ch.disabled&&q){if(ch.dataset.ch==='hear'){Promise.resolve(speak?.(ch.dataset.text,{accent:'en-GB'})).then(r=>{if(r?.ok===false)notify(r.error||'這台裝置現在無法朗讀，可以改看文字');}).catch(()=>notify('這台裝置現在無法朗讀，可以改看文字'));return;}const r=answerWith(q,u,ch);if(r===undefined)return;if(r===null)render();else grade(r);return;}
   const b=e.target.closest('[data-pq]');if(!b)return;const k=b.dataset.pq;
+  if(k==='say'){Promise.resolve(speak?.(b.dataset.text,{character:b.dataset.who})).then(r=>{if(r?.ok===false)notify(r.error||'這句現在放不出來，可以先看文字');}).catch(()=>notify('這句現在放不出來，可以先看文字'));return;}
   if(k==='zh')zh=!zh;if(k==='next')next();if(k==='hint'&&q){hinted=true;nudge(q,u);}if(k==='again'){save({at:0,slips:0});u=freshAnswer();graded=null;hinted=false;}
   if(k==='retry'){const gone=graded===false&&u.pick>=0?[...u.gone,u.pick]:u.gone,letters=u.letters;u=freshAnswer();u.gone=gone;u.letters=letters;graded=null;}
   render();
