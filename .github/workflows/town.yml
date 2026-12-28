@@ -107,7 +107,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: ${{ fromJSON((inputs.repeat || '1') != '1' && '["webkit"]' || '["chromium","webkit"]') }}
-        part: ${{ fromJSON(inputs.parts || '["life,trip", "out,house", "night,land", "days", "away", "wide", "more", "album", "home", "shared", "english", "living", "friends", "carry", "air", "bank", "tabs", "phone", "voice"]') }}
+        part: ${{ fromJSON(inputs.parts || '["life,trip", "out,house", "night,land", "days", "away", "wide", "more", "purse,album", "home", "shared", "english", "living", "friends", "carry", "air", "bank", "tabs", "phone", "voice"]') }}
     env:
       ECU_ENGINE: ${{ matrix.engine }}
       TOWN_PART: ${{ matrix.part }}

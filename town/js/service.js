@@ -1,5 +1,5 @@
 // Ordering in shops and the café shift, at the three levels of talk. The natural level uses the lines in data.js.
-import {ORDER,ORDERS} from './data.js';
+import {ORDER,ORDERS} from './data.js?v=20261228-town32';
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 // 1: clear and polite. 0: understood, but blunt. -1: says something else by mistake.
 const WAYS={

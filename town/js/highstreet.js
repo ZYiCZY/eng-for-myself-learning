@@ -1,5 +1,5 @@
 // The old shops made wide: The Copper Kettle, Food Street, The Picture House and Willow & Thread, and what is new in them.
-import {table} from './abroad.js';
+import {table} from './abroad.js?v=20261228-town32';
 const seat=(x,y)=>({x,y}),SERIF='"Alegreya","Noto Serif TC",serif';
 export const SHOPS2={
  curryshop:{who:'asha',en:'Hello, my dear! How hot do you like it?',zh:'哈囉，親愛的！妳能吃多辣？',menu:[['curry','Vegetable curry','蔬菜咖哩飯',9,40],['samosas','Two samosas','兩個咖哩餃',5,20],['lassi','Mango lassi','芒果優格飲',4,12]]},
@@ -50,7 +50,7 @@ export function highstreet(add,it,G,out,eatHere,CREW,frame,text){
   it('fire',645,190,862,430,'壁爐',{acts:[['Warm up by the fire','烤火取暖',()=>G.warm()]]}),
   it('bench',890,300,1130,424,'座位',{seats:[seat(960,444),seat(1065,444)],acts:[eatHere]}),
   it('board',1034,120,1168,258,'公布欄',{y:424,acts:[['Read the noticeboard','看公布欄',()=>G.notices()]]}),
-  it('counter',1175,40,1680,439,'櫃台',{acts:[['Order something','點餐',()=>G.shop('cafeshop')],['Start a shift','開始打工（賺錢）',()=>G.work()]]}),
+  it('counter',1175,40,1680,439,'櫃台',{acts:[['Order something','點餐',()=>G.shop('cafeshop')],['Start a shift','開始打工（一班最多 £400）',()=>G.work()]]}),
   ...[330,760,1190].map((x,i)=>table(it,eatHere,'cafe','t'+(i+1),x,664))],
   paint(g,t){behind(g,'barista',1449,424,.5,[1380,60,1540,292],[[1335,225,1417,295],[1482,230,1550,295]]);const a=.1+Math.sin(t*9)*.025+Math.sin(t*5.3)*.03,r=g.createRadialGradient(754,375,8,754,390,190);r.addColorStop(0,`rgba(255,170,70,${a*2.2})`);r.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=r;g.fillRect(560,200,390,390);}});
  add('cinema',{...base,en:'The Picture House',zh:'電影院',img:'cinema',start:[170,570],items:[out(45,60,280,424),

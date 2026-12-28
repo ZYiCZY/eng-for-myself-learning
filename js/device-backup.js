@@ -1,5 +1,6 @@
 // Device backups contain private data, never uploaded. Existing records win conflicts.
 const TYPE='ecu-device-backup', VERSION=1;
+import {asGiven} from '../town/js/shared.js?v=20261228-town32';
 import {safeSource} from './library-pack.js?v=20261223-mystery1';
 const NEWS={newsRead:'ecu-news-read-v1',newsSaved:'ecu-news-saved-v1',newsNotes:'ecu-news-notes-v1'};
 const KEYS={...NEWS,curriculum:'ecu_curriculum_v2',progress:'ecu_progress_v2',game:'ecu_game_v1',missions:'ecu_story_missions_v1',journey:'ecu_daily_journey_v1',skills:'ecu_skill_practice_v1',studio:'ecu_studio_v1'};
@@ -9,7 +10,7 @@ const TOWN='ecu_town_v1'; // the walking island: a game save, kept apart from th
 // Opening the home page starts an island by itself. One that nobody has played yet gives way to the one in a backup.
 export function townStarted(t){
  if(!t||typeof t!=='object')return false;const any=x=>!!x&&typeof x==='object'&&Object.keys(x).length>0;
- return t.money!==60||!!t.mission||(t.outfits||[]).length>2||['bond','done','album','talked','school','cooked','caught','larder','diary','bucket'].some(k=>any(t[k]))||Object.values(t.inbox||{}).some(l=>Array.isArray(l)&&l.some(m=>m.me));
+ return !asGiven(t)||!!t.mission||(t.outfits||[]).length>2||['bond','done','album','talked','school','cooked','caught','diary','bucket'].some(k=>any(t[k]))||Object.values(t.inbox||{}).some(l=>Array.isArray(l)&&l.some(m=>m.me));
 }
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const safeKey=k=>typeof k==='string'&&k.length>0&&!['__proto__','constructor','prototype'].includes(k);

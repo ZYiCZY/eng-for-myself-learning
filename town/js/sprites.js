@@ -1,5 +1,5 @@
 // Painted sprites: loading, cutting frames out of the sheets and placing people so their feet stay on the floor.
-import {ATLAS} from './atlas.js';
+import {ATLAS} from './atlas.js?v=20261228-town32';
 const IM=new Map();
 /* Room paintings are about 5 MB each once decoded. Only the last few stay in memory, or an iPad runs out; `warm` keeps the rest in the browser's cache. */
 const WIDE=new Set(['sitting','kitchen','attic','garden','food','cafe','cinema','library','school','records','boutique','airport','hall','film1','film2','london','newyork','paris','tokyo','market','station','clinic','bay','ride','bank']),KEEP=5;
@@ -38,5 +38,6 @@ export function person(g,o){const {sheet,x,y,s,t}=o;let f=0,flip=o.dir<0,dy=0;co
  else if(o.pose==='dance'){const n=Math.floor(t*3.2);f=[6,0,6,7][n%4];flip=n%2===1;dy=-Math.abs(Math.sin(t*3.2*Math.PI))*26*s;}
  else if(o.pose==='cheer'){f=6;dy=-Math.abs(Math.sin(t*7))*46*s;}
  else if(o.pose==='work')f=5;
+ else if(o.pose==='reach'){f=3;flip=false;}
  else{f=o.back?3:0;flip=false;}
  const br=o.moving?1:1+Math.sin(t*2+x)*.004;g.save();g.translate(x,y+dy);g.scale(1,br);frame(g,sheet,f,0,0,s,flip);g.restore();}

@@ -5,6 +5,8 @@ export const FRIENDS=['Eddie','Ron','Percy','Hermione','Annabeth','Harry','Susie
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),num=x=>Number.isFinite(x)?x:0;
 const store=()=>{try{return globalThis.localStorage||null;}catch{return null;}};
 const parse=raw=>{try{const v=JSON.parse(raw);return obj(v)?v:null;}catch{return null;}};
+// What a new walking island begins with. `gift` in a save says the start has already been topped up to this.
+export const PURSE=15000,OLD_PURSE=60,STOCK={milk:2,eggs:2,butter:1,cheese:1,apples:2,carrots:1,flour:2,sugar:1,pasta:1,bread:1};
 const START=180; // what the first map gives a new player
 /* ---- the book ---- */
 const open=t=>{if(!Array.isArray(t.ledger))t.ledger=[{d:Date.now(),n:t.money,b:t.money,en:'In your purse when the book was opened',zh:'開始記帳時的餘額',at:'town',open:true}];};
@@ -12,6 +14,13 @@ export function book(t,n,en,zh,at='town'){
  open(t);n=Math.max(n,-t.money);if(!n)return 0;t.money+=n;
  t.ledger.push({d:Date.now(),n,b:t.money,en,zh,at});if(t.ledger.length>KEEP)t.ledger.splice(0,t.ledger.length-KEEP);return n;
 }
+// Saves from before the start was raised get the difference once, on top of whatever they have. Nothing is taken away.
+export function topUp(t){
+ if(t.gift)return 0;t.gift=1;open(t);const n=PURSE-OLD_PURSE;book(t,n,'The island now starts you with £15,000','起始金額改成 £15,000，補上差額');t.ledger.at(-1).moved=true;
+ t.need={food:100,energy:100,fun:100,social:100};if(!Object.values(t.larder||{}).some(v=>v>0))t.larder={...STOCK};return n;
+}
+// Money and food that came with the island are not a sign that anybody has played.
+export const asGiven=t=>[PURSE,OLD_PURSE].includes(t.money)&&(!t.larder||!Object.keys(t.larder).length||Object.keys({...STOCK,...t.larder}).every(k=>(t.larder[k]||0)===(STOCK[k]||0)));
 /* ---- bringing the first map's money and friendships over, once ---- */
 export const firstPlayed=s=>obj(s)&&((Number.isFinite(s.cash)&&s.cash!==START)||(Array.isArray(s.journal)&&s.journal.length>0)||Object.values(s.relations||{}).some(v=>num(v)>0));
 // `ownWallet` is what the first map had before it joined, so an older backup of the island can never count the money twice.

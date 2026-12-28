@@ -1,11 +1,11 @@
 // Rooms and cities. Each one is a painting; this file says what in the painting can be used, and where people sit.
 import {text} from './kit.js';
-import {frame,CREW,size,img} from './sprites.js';
-import {rooms} from './house.js';
+import {frame,CREW,size,img} from './sprites.js?v=20261228-town32';
+import {rooms} from './house.js?v=20261228-town32';
 import {outings} from './away.js';
-import {highstreet} from './highstreet.js';
-import {abroad} from './abroad.js';
-import {bankRoom} from './bankroom.js';
+import {highstreet} from './highstreet.js?v=20261228-town32';
+import {abroad} from './abroad.js?v=20261228-town32';
+import {bankRoom} from './bankroom.js?v=20261228-town32';
 export const FILMS=[
  {id:'film1',title:'Who Ate the Last Scone?',zh:'誰吃掉了最後一顆司康？',shots:[['Midnight. One scone was left on the plate.','午夜。盤子裡只剩一顆司康。'],['Then the lights went out…','然後，燈熄了……'],['In the morning, only crumbs remained.','早上只剩下碎屑。'],['The detective noticed tiny footprints.','偵探注意到小小的腳印。'],['It was the owl all along!','原來一直都是貓頭鷹！'],['Case closed. “Next time,” she said, “just ask.”','結案。「下次，」她說，「直接開口就好。」']]},
  {id:'film2',title:'One Small Step',zh:'一小步',shots:[['She had always dreamed of the moon.','她一直夢想著登上月球。'],['Three. Two. One. Lift-off!','三、二、一，升空！'],['Up here, everything was silent.','在這裡，一切都好安靜。'],['One small step…','一小步……'],['…and one very long-distance call.','……還有一通非常遠的長途電話。'],['“Mum? You won’t believe where I am.”','「媽？妳一定不會相信我在哪裡。」']]}

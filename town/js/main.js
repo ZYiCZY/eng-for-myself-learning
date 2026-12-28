@@ -1,12 +1,12 @@
 import {extraReply} from './island-reply.mjs';
 // The town engine: walking, entering, sitting, eating, working, dressing, reading, flying and running errands.
 import {INK,oval,poly,line,path,shadow,text,sky,cloud} from './kit.js';
-import {img,load,frame,icon,food,bust,person as paintPerson,size as frameSize,bit,FACES,FOODS,CREW,warm,held} from './sprites.js';
-import {places,FILMS} from './places.js';
+import {img,load,frame,icon,food,bust,person as paintPerson,size as frameSize,bit,FACES,FOODS,CREW,warm,held} from './sprites.js?v=20261228-town32';
+import {places,FILMS} from './places.js?v=20261228-town32';
 import {filmOf} from '../../js/film-library.js';
 import {changeFilms} from '../../js/film-log.js';
-import {W,H,BUILDINGS,THINGS,place,doorX,blocked,onRoad,route,ground,drawThing,drawBuilding,cars,moveCars,drawCar,drawScooter,minimap} from './island.js';
-import {NAMES,SHOPS,REPLY,CITIES,BORDER,MISSIONS} from './data.js';
+import {W,H,BUILDINGS,THINGS,place,doorX,blocked,onRoad,route,ground,drawThing,drawBuilding,cars,moveCars,drawCar,drawScooter,minimap} from './island.js?v=20261228-town32';
+import {NAMES,SHOPS,REPLY,CITIES,BORDER,MISSIONS} from './data.js?v=20261228-town32';
 import {TALKS} from './friends.js';
 import {VOICE,CASES} from './voices.js';
 import * as music from './music.js';
@@ -16,11 +16,12 @@ import {mountFilms} from '../../js/film-player.js';
 import {makeAirwaves,claim} from './airwaves.js';
 import {makeVoices} from './voice.js';
 import {makeSpeaking,Listener,listen,ASK_MIC} from './speaking.js';
-import * as B from './bank.js';
-import {makeBank,change} from './bankroom.js';
+import * as B from './bank.js?v=20261228-town32';
+import {makeBank,change,trend} from './bankroom.js?v=20261228-town32';
 import * as K from './calendar.js';
 import * as photos from './photos.js';
-import {book,join as joinPurse,firstPlayed,readFirst,firstMessages} from './shared.js';
+import {book,join as joinPurse,firstPlayed,readFirst,firstMessages,topUp,PURSE,STOCK} from './shared.js?v=20261228-town32';
+import {FRIDGE,PANTRY,TREATS,fillShelves,fillBooks} from './cupboards.js?v=20261228-town32';
 import {SCENES,together,meetups,pair,RECALL,LET_DOWN,TRUST,FUN,step} from './together.js?v=20261226-town31';
 import {makeAlbum} from './album.js';
 import {makeHandset} from './handset.js?v=20261226-town31';
@@ -28,18 +29,18 @@ import {LEVELS,levelOf,levelled,pieces,check,closest,kindAfter,follow,answer as 
 import {setOff,setDates,WEEK,day,hour as hourOf,weekday,weekend,two,clock,WHERE,INDOOR,plan,TEXTS,fill,arriving,dice,yesAt,otherChat} from './life.js?v=20261226-town31';
 import {MEET,atLine,greetings,reason,upNext,newestFirst} from './carry.js?v=20261226-town31';
 import {LESSONS,lessonOf,lessonAt} from './lessons.js';
-import {waysAt,HELLO,MORE,shiftAt,TRAYS} from './service.js';
-import {GOODS2,AISLES,RECIPES,SILLY,canCook,AILMENTS,FARE,BAY,ONBOARD,CATCH,BOTTLES,AT2,FAV2} from './outings.js';
-import {SHOPS2,PRESENTS,THANKS,FAV3,NOTICES,BOOTH,WORDS} from './highstreet.js';
-import {SHOPS3,RIDDLES,LINES,SIGHTS,TURNS,SIDES,ENDS,SETS} from './abroad.js';
-import {GOODS,SHELVES,PAINTS,firstHouse,tidy,allowed,bounds,VISIT} from './house.js';
+import {waysAt,HELLO,MORE,shiftAt,TRAYS} from './service.js?v=20261228-town32';
+import {GOODS2,AISLES,RECIPES,SILLY,canCook,AILMENTS,FARE,BAY,ONBOARD,CATCH,BOTTLES,AT2,FAV2} from './outings.js?v=20261228-town32';
+import {SHOPS2,PRESENTS,THANKS,FAV3,NOTICES,BOOTH,WORDS} from './highstreet.js?v=20261228-town32';
+import {SHOPS3,RIDDLES,LINES,SIGHTS,TURNS,SIDES,ENDS,SETS} from './abroad.js?v=20261228-town32';
+import {GOODS,SHELVES,PAINTS,firstHouse,bookcaseFor,tidy,allowed,bounds,VISIT} from './house.js?v=20261228-town32';
 const $=s=>document.querySelector(s),cv=$('#stage'),g=cv.getContext('2d'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.floor(Math.random()*a.length)],wait=ms=>new Promise(r=>setTimeout(r,ms));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 /* ---- save ---- */
 const KEY='ecu_town_v1',FRAMED=window.parent!==window,SITE=location.pathname.includes('/town/'); // inside the study site the island can link back to the real courses
 const START=8*60+30; // the story opens on a Monday morning at half past eight
-const fresh=()=>({money:60,fit:'cardigan',outfits:['cardigan','pyjamas'],bond:{},read:{},need:{food:70,energy:85,fun:55,social:50},done:{},mission:null,album:[],zh:true,talked:{},ticket:null,pass:null,hold:null,x:560,y:870,time:{mode:'story',min:START},mail:{},inbox:{},queue:[],meet:null,school:{},miss:[],house:firstHouse(),diary:[],picked:-1,larder:{},basket:{},rail:null,seen:0,cooked:{},caught:{},bucket:[],bottles:0,appt:null,visits:0,notice:0,arcade:0,riddle:0,song:0,level:'normal',life:false,words:[],slips:[],zone:'device',birthdays:{},greeted:'',discs:[],rel:{},memo:[],pals:{},heard:{},text:1,zoom:1,calm:false,at:null,said:{},mic:false,bank:null});
-let S=fresh(),seen=null;try{seen=localStorage.getItem(KEY);const v=JSON.parse(seen||localStorage.getItem('town-trial:v3'));if(v&&v.need)S={...S,...v};}catch{} // the trial's save carries over where the trial was played
+const fresh=()=>({gift:1,money:PURSE,fit:'cardigan',outfits:['cardigan','pyjamas'],bond:{},read:{},need:{food:100,energy:100,fun:100,social:100},done:{},mission:null,album:[],zh:true,talked:{},ticket:null,pass:null,hold:null,x:560,y:870,time:{mode:'story',min:START},mail:{},inbox:{},queue:[],meet:null,school:{},miss:[],house:firstHouse(),diary:[],picked:-1,larder:{...STOCK},basket:{},rail:null,seen:0,cooked:{},caught:{},bucket:[],bottles:0,appt:null,visits:0,notice:0,arcade:0,riddle:0,song:0,level:'normal',life:false,words:[],slips:[],zone:'device',birthdays:{},greeted:'',discs:[],rel:{},memo:[],pals:{},heard:{},text:1,zoom:1,calm:false,at:null,said:{},mic:false,bank:null});
+let S=fresh(),seen=null,late=false;try{seen=localStorage.getItem(KEY);const v=JSON.parse(seen||localStorage.getItem('town-trial:v3'));if(v&&v.need){S={...S,larder:{},...v,gift:v.gift};late=!v.gift;}}catch{} // the trial's save carries over where the trial was played
 for(const k of ['words','slips'])if(!Array.isArray(S[k]))S[k]=[];
 if(!S.time||!['story','real'].includes(S.time.mode)||!Number.isFinite(S.time.min))S.time={mode:'story',min:START};
 if(!S.birthdays||typeof S.birthdays!=='object')S.birthdays={};if(!Array.isArray(S.discs))S.discs=[];
@@ -54,10 +55,11 @@ let settled=false;function where(){if(!settled)return;S.at=room?{room:room.id,x:
 let full=false,stale=false;const save=()=>{if(stale)return;where();try{if(localStorage.getItem(KEY)!==seen){stale=true;return;}const v=JSON.stringify(S);localStorage.setItem(KEY,v);seen=v;full=false;} // another tab saved since: its save wins, and the next touch loads it
  catch{if(!full){full=true;toast('This browser is out of space, so the island can’t save.','這個瀏覽器的空間滿了，小島暫時存不了檔。');}}};
 const older=readFirst(),moved=firstPlayed(older)?joinPurse(S,older):null;if(!S.ledger)book(S,0);if(moved){save();if(moved.cash)setTimeout(()=>toast(`Your £${moved.cash} from the first island is in your purse now.`,`原本英語島的 £${moved.cash} 和朋友好感度已經搬過來了。`),6500);}
+const raised=late?topUp(S):0;if(raised)setTimeout(()=>toast(`The island starts at £15,000 now, so £${raised.toLocaleString('en-GB')} has gone into your purse.`,`小島的起始金額改成 £15,000，差額 £${raised.toLocaleString('en-GB')} 已經加進妳的錢包，原本的錢都還在。`),moved?.cash?13500:6500);
 for(const a of S.album)if(a.url){a.id=a.id||'p'+Math.random().toString(36).slice(2);photos.put(a.id,a.url);delete a.url;}
 Object.assign(SHOPS,SHOPS2,SHOPS3);for(const n in FAV3)VOICE[n].fav=[...VOICE[n].fav,...FAV3[n]];
 for(const n in AT2){Object.assign(VOICE[n].at,AT2[n]);VOICE[n].fav=[...VOICE[n].fav,...FAV2[n]];}
-S.basket={};S.bank=B.tidy(S.bank);S.house=tidy(S.house);if(!Array.isArray(S.diary))S.diary=[];
+S.basket={};S.bank=B.tidy(S.bank);S.house=tidy(S.house);if(raised)bookcaseFor(S.house);if(!Array.isArray(S.diary))S.diary=[];
 const now=()=>S.time.mode==='real'?K.toLocal(zone(),Date.now()):S.time.min;
 const cityTime=k=>K.convert(zone(),K.CITY[k],cal(now()));
 /* ---- state ---- */
@@ -75,7 +77,8 @@ const hour=()=>hourOf(now());
 const outside=()=>folk.filter(f=>!f.where);
 const phase=()=>{const h=K.CITY[room?.id]?hourOf(cityTime(room.id)):hour();return h<5.5||h>=19?'night':h<7||h>=17?'dusk':'day';};
 /* ---- small helpers ---- */
-const need=(k,v)=>{S.need[k]=clamp(S.need[k]+v,0,100);hud();};
+const need=(k,v)=>{S.need[k]=clamp(S.need[k]+(v>0?v*1.5:v),0,100);hud();}; // what fills a bar fills it half as much again; the bars go down as slowly as before
+const gbp=B.gbp;
 const feel=(m,s=4)=>{me.mood=m;me.moodT=s;};
 const pose=(p,s=3)=>{me.pose=p;me.poseT=s;};
 const bubble=(f,s,d=3.2)=>{f.say=s;f.sayT=d;f.sayZh='';};
@@ -136,7 +139,7 @@ function goTo(x,y,then){stand();if(room){me.path=[[clamp(x,40,room.w-40),clamp(y
 const G={};const P=places(G);for(const k in P)P[k].id=k;
 G.zh=()=>S.zh;G.film=()=>film&&{id:film.f.id,en:film.f.shots[shot()][0],zh:film.f.shots[shot()][1],shot:shot(),u:film.u%1};const shot=()=>Math.min(film.f.shots.length-1,Math.floor(film.u));
 const gate=id=>place(id==='bay'?'station':id),basketful=()=>Object.values(S.basket).reduce((a,n)=>a+n,0); // Gull Bay is reached from the station
-G.enter=(id,at)=>{const p=P[id];if(p.house)['garden','attic','kitchen','sitting'].forEach(img);img(p.img);if(!(room?.house&&p.house))music.stop();if(p.house)G.furnish(id);edit=null;room=p;ride=null;stop();stand();[me.x,me.y]=at||p.start;me.dir=1;cam.x=me.x;guests=[];film=null;
+G.enter=(id,at)=>{const p=P[id];if(guide&&(guide===place(id)||guide.id===id))guide=null;ajar=null;if(p.house)['garden','attic','kitchen','sitting','opened'].forEach(img);img(p.img);if(!(room?.house&&p.house))music.stop();if(p.house)G.furnish(id);edit=null;room=p;ride=null;stop();stand();[me.x,me.y]=at||p.start;me.dir=1;cam.x=me.x;guests=[];film=null;
  syncGuests(true);
  if(follower){follower.sayT=0;follower.x=me.x-60;follower.y=me.y-14;follower.seat=null;}
  cover();title(p.en,p.zh);hud();meeting();if(follower){const l=atLine(follower.name,id)||(id==='home'?VISIT[follower.name]:null);if(l&&S.meet?.place!==id)setTimeout(()=>{if(room===p&&follower){remark(follower,l);if(!busy())voice.say(follower.name,l[0]);}},1500);}};
@@ -149,7 +152,7 @@ function syncGuests(first){if(!room||room.abroad&&room.id!=='bay'||room.house)re
   const o={name,seat:s,x:s?s.x:free,y:s?s.y:Math.min(room.hi,room.lo+22+n%2*26),dir:1,mood:'smile',pose:'stand',rest:0,path:[],guest:true,busy:s&&(['cafe','food'].includes(room.id)&&(n===0||r)||r&&room.id==='cinema')?'eat':''};guests.push(o);if(r)o.waits=true;if(!first&&VOICE[name].wave)bubble(o,VOICE[name].wave);}}
 const hall=new Set(); // who has already gone in to see the film
 const remark=(f,[en,zh])=>{bubble(f,en,5.5);if(S.zh)f.sayZh=zh;};
-G.leave=()=>{music.stop();const id=room.id;const b=gate(room.house?'home':id);if(basketful()){S.basket={};toast('You put everything back on the shelves.','還沒結帳，東西都放回架上了。');}edit=null;room=null;guests=[];film=null;me.x=doorX(b);me.y=b.y+34;me.seat=me.bed=null;cam.x=me.x;cam.y=me.y;if(follower){follower.x=me.x-40;follower.y=me.y;follower.seat=null;}S.x=me.x;S.y=me.y;save();cover();hud();};
+G.leave=()=>{ajar=null;music.stop();const id=room.id;const b=gate(room.house?'home':id);if(basketful()){S.basket={};toast('You put everything back on the shelves.','還沒結帳，東西都放回架上了。');}edit=null;room=null;guests=[];film=null;me.x=doorX(b);me.y=b.y+34;me.seat=me.bed=null;cam.x=me.x;cam.y=me.y;if(follower){follower.x=me.x-40;follower.y=me.y;follower.seat=null;}S.x=me.x;S.y=me.y;save();cover();hud();};
 G.enterHall=async()=>{if(!S.ticket){const i=await ask('usher','Sorry, I need to see your ticket first.','不好意思，要先看妳的票。',[['Oh! I’ll go and buy one.','喔！我去買票。']],'wow');return;}hall.clear();folk.filter(f=>f.where==='cinema').slice(0,3).forEach((f,i)=>i%2&&hall.add(f.name));G.enter('hall');};
 const taken=s=>guests.some(o=>o.seat===s)||follower?.seat===s||me.seat===s;
 G.sit=it=>{let list=it.seats.filter(s=>!taken(s));if(!list.length&&room&&it.name)list=room.items.filter(i=>i.name===it.name&&i.seats).flatMap(i=>i.seats).filter(s=>!taken(s));if(!list.length){toast('Those seats are taken.','這裡有人坐了。');return;}list.sort((a,b)=>Math.abs(a.x-me.x)-Math.abs(b.x-me.x));const s=list[0];me.pose='stand';me.poseT=0;me.seat=s;me.x=s.x;me.y=s.y;me.path=[];
@@ -194,15 +197,16 @@ function dressing(shop){let fit=S.fit;const T=shop?['Willow & Thread','試穿看
 G.wardrobe=()=>dressing(false);
 G.clothes=async talk=>{if(talk){const i=await ask('tailor','Hi! Are you after anything in particular?','嗨！想找什麼特別的嗎？',[['Could I try some things on?','我可以試穿嗎？'],['I’m just browsing, thanks.','我只是逛逛，謝謝。']]);if(i){await ask('tailor','No rush at all. Shout if you need me.','不急，需要再叫我。');return;}await ask('tailor','Of course. The fitting room’s free.','當然，試衣間是空的。');}dressing(true);};
 /* ---- the café shift ---- */
+const WAGE={each:40,quick:60,bonus:100},SHIFT=WAGE.quick*5+WAGE.bonus;
 G.work=async()=>{if(S.need.energy<15){toast('You’re too tired. Have a rest first.','太累了，先休息一下吧。');feel('sleepy');return;}
- const go=await ask('barista','Five customers, one apron. Listen to each order and pick the right tray. Ready?','五位客人，一條圍裙。看懂點單、選對托盤。準備好了嗎？',[['Ready!','準備好了！'],['Maybe later.','晚點再說。']]);if(go)return;
+ const go=await ask('barista','Five customers, one apron. Pick the right tray: £40 each, £60 if you’re quick, and £100 extra for all five. Ready?','五位客人，一條圍裙。看懂點單、選對托盤，每位 £40，答得快 £60，五位全對再加獎金 £100。準備好了嗎？',[['Ready!','準備好了！'],['Maybe later.','晚點再說。']]);if(go)return;
  me.apron=true;me.x=900;me.y=560;let won=0,right=0;const list=shuffle(shiftAt(level())).slice(0,5),who=shuffle(folk.map(f=>f.name)),all=TRAYS;
  const round=n=>{const [en,items,zh]=list[n],start=performance.now(),swap=()=>{const a=[...items];if(a.length>1&&Math.random()<.4)a[Math.floor(Math.random()*a.length)]=pick(all.filter(k=>!items.includes(k)));else if(a.length===1&&Math.random()<.5)a.push(pick(all.filter(k=>!items.includes(k))));else a[0]=pick(all.filter(k=>!items.includes(k)));return a;},key=a=>[...a].sort().join();
   const trays=[items];while(trays.length<3){const a=swap();if(!trays.some(b=>key(b)===key(a)))trays.push(a);}
   sheet('Your shift',`第 ${n+1} 位客人，共 5 位`,b=>{b.classList.add('job');const top=document.createElement('div');top.className='order';const c=document.createElement('canvas');c.width=c.height=200;face(c,who[n]);const p=document.createElement('p');p.textContent=en;const z=document.createElement('p');z.className='zh';z.textContent=zh;const w=document.createElement('div');w.append(p,z);top.append(c,w);const row=document.createElement('div');row.className='trays';b.append(top,row);
-   for(const a of shuffle(trays)){const k=document.createElement('button');k.type='button';k.setAttribute('aria-label',a.join(' and '));k.append(pic(168,104,q=>{q.fillStyle='rgba(70,45,30,.16)';q.beginPath();q.ellipse(84,92,78,9,0,0,7);q.fill();a.forEach((f,i)=>food(q,f,a.length>1?46+i*76:84,96,a.length>1?76:88));}));k.onclick=()=>{const ok=key(a)===key(items),fast=performance.now()-start<9000;row.querySelectorAll('button').forEach(x=>x.disabled=true);k.classList.add(ok?'yes':'no');if(ok){right++;closer(who[n],1);const v=fast?6:4;won+=v;p.textContent=fast?`Wow, that was quick! Keep the change.  +£${v}`:`Perfect, thank you.  +£${v}`;z.textContent=fast?'哇，好快！不用找了。':'太好了，謝謝。';}else{p.textContent='Oh. That’s not quite what I ordered.';z.textContent='呃，這不太像我點的。';}setTimeout(()=>{if($('#sheet').hidden)return;n<4?round(n+1):done();},1500);};row.append(k);}
+   for(const a of shuffle(trays)){const k=document.createElement('button');k.type='button';k.setAttribute('aria-label',a.join(' and '));k.append(pic(168,104,q=>{q.fillStyle='rgba(70,45,30,.16)';q.beginPath();q.ellipse(84,92,78,9,0,0,7);q.fill();a.forEach((f,i)=>food(q,f,a.length>1?46+i*76:84,96,a.length>1?76:88));}));k.onclick=()=>{const ok=key(a)===key(items),fast=performance.now()-start<9000;row.querySelectorAll('button').forEach(x=>x.disabled=true);k.classList.add(ok?'yes':'no');if(ok){right++;closer(who[n],1);const v=fast?WAGE.quick:WAGE.each;won+=v;p.textContent=fast?`Wow, that was quick! Keep the change.  +£${v}`:`Perfect, thank you.  +£${v}`;z.textContent=fast?'哇，好快！不用找了。':'太好了，謝謝。';}else{p.textContent='Oh. That’s not quite what I ordered.';z.textContent='呃，這不太像我點的。';}setTimeout(()=>{if($('#sheet').hidden)return;n<4?round(n+1):done();},1500);};row.append(k);}
   },()=>{if(!round.next)me.apron=false;});};
- const done=()=>{sheet.close();me.apron=false;earn(won,'A shift at the Copper Kettle','咖啡廳打工');need('energy',-14);need('social',6);feel(right>3?'laugh':'smile');ask('barista',right===5?`Five out of five! Here’s £${won}.`:right?`${right} out of 5. Here’s £${won} for today.`:'Tough shift. Come back tomorrow?',right===5?`五位全對！這是 £${won}。`:right?`答對 ${right} 位，今天的薪水 £${won}。`:'今天不太順，再來一次吧？');};
+ const done=()=>{sheet.close();me.apron=false;if(right===5)won+=WAGE.bonus;earn(won,'A shift at the Copper Kettle','咖啡廳打工');need('energy',-14);need('social',6);feel(right>3?'laugh':'smile');ask('barista',right===5?`Five out of five! Here’s £${won}, with a £${WAGE.bonus} bonus.`:right?`${right} out of 5. Here’s £${won} for today.`:'Tough shift. Come back tomorrow?',right===5?`五位全對！這是 £${won}，含全對獎金 £${WAGE.bonus}。`:right?`答對 ${right} 位，今天的薪水 £${won}。`:'今天不太順，再來一次吧？');};
  // quitting halfway still pays for what was done
  const oldRound=round;let finished=false;const run=n=>oldRound(n);run(0);$('#sheet .x').onclick=()=>{sheet.close();me.apron=false;if(won&&!finished){finished=true;earn(won,'A shift at the Copper Kettle','咖啡廳打工');toast(`You left early with £${won}.`,`提早下班，領到 £${won}。`);}$('#sheet .x').onclick=()=>sheet.close();};};
 /* ---- flying ---- */
@@ -269,7 +273,7 @@ const purse={take:n=>{if(S.money<n)return false;book(S,-n,'To Harbour Bank','存
 const bank=makeBank({el,button,sheet,ask,toast,S:()=>S,save,hud,purse,level,hasWord,keepWord:w=>{S.words.push({...w,d:Date.now()});if(S.words.length>300)S.words.shift();save();},cheer:()=>{feel('happy');need('fun',3);}});
 G.teller=()=>bank.teller();G.adviser=()=>bank.adviser();G.bank=tab=>bank.open(tab);
 G.vault=()=>{feel('wow');toast('Forty centimetres of steel. Don’t even ask.','四十公分厚的鋼門。想都別想。');};
-G.shareBoard=()=>Object.keys(B.FIRMS).filter(k=>k!=='index').map(k=>{const d=change(S.bank,k);return [B.FIRMS[k][0],B.pounds(B.price(S.bank,k)),Math.abs(d)<.05?'–':(d>0?'▲ ':'▼ ')+Math.abs(d).toFixed(1)+'%'];});
+G.shareBoard=()=>Object.keys(B.FIRMS).filter(k=>k!=='index').map(k=>{const d=change(S.bank,k);return [B.FIRMS[k][0],B.pounds(B.price(S.bank,k)),Math.abs(d)<.05?'–':(d>0?'▲ ':'▼ ')+Math.abs(d).toFixed(1)+'%',trend(d)];});
 function bankDay(){B.advance(S.bank,day(cal(now())),purse,(en,zh)=>{B.note(S.bank,en,zh);if(!busy())toast(en,zh);},S.time.mode==='real');}
 G.piano=()=>{hushAll();sheet('The old piano','點琴鍵彈彈看',b=>{b.classList.add('piano');const k=document.createElement('div');k.className='keys';for(const [n,l] of [[60,'C'],[62,'D'],[64,'E'],[65,'F'],[67,'G'],[69,'A'],[71,'B'],[72,'C']]){const e=document.createElement('button');e.type='button';e.textContent=l;e.setAttribute('aria-label','note '+l);e.onpointerdown=()=>music.key(n);e.onclick=ev=>{if(!ev.detail)music.key(n);};k.append(e);}const p=document.createElement('p');p.textContent='Try this: E D C D E E E';b.append(k,p);need('fun',5);});};
 // What the shopkeeper puts on for each mood: the user's own songs.
@@ -340,7 +344,7 @@ function errandTick(dt){const m=S.mission;if(!m)return;const d=MISSIONS[m.id];
  if(d.spots)d.spots.forEach(([x,y],i)=>{if(!m.got.includes(i)&&Math.hypot(me.x-x,me.y-y)<44&&!busy()){m.got.push(i);save();if(d.kind==='clues')ask('Chloe',...d.clues[i],undefined,'wow').then(()=>{if(ready())toast('Three clues! Go and tell Susie.','三個線索都有了，去告訴 Susie。');});else{toast(`Shell ${m.got.length} of ${d.spots.length}`,`第 ${m.got.length} 個貝殼`);feel('happy',2);if(ready())toast('That’s all six. Back to Percy!','六個都齊了，回去找 Percy！');}hud();}});
  if(d.kind==='chase'){if(owl.u<1)owl.u=Math.min(1,owl.u+dt/1.6);else if(m.n<3){[owl.x,owl.y]=OWL[m.n];if(Math.hypot(me.x-owl.x,me.y-owl.y)<120){m.n++;save();owl.fx=owl.x;owl.fy=owl.y;if(m.n<3){[owl.x,owl.y]=OWL[m.n];owl.u=0;toast('She flew off! Follow the arrow.','牠飛走了！跟著箭頭走。');}else toast('Got her! Take her back to Harry.','抓到了！帶回去給 Harry。');feel('wow');hud();}}}}
 const at=n=>{const f=friend(n);return INDOOR.includes(f.where)?gate(f.where):f.where?{x:HOMES[n][0],y:HOMES[n][1]}:f;}; // where to point for a friend
-function target(){const m=S.mission;if(!m)return S.meet?gate(S.meet.place):null;const d=MISSIONS[m.id];if(d.kind==='race')return at(d.to);if(ready())return at(d.who);if(d.cook)return place(canCook(d.cook,S.larder)?'home':'market');if(d.kind==='bring')return place(d.from);if(d.spots){let b=null,q=1e9;d.spots.forEach(([x,y],i)=>{const h=Math.hypot(x-me.x,y-me.y);if(!m.got.includes(i)&&h<q){q=h;b={x,y};}});return b;}if(d.kind==='chase')return owl;if(d.kind==='wear')return place(S.outfits.some(o=>d.wear.includes(o))?'home':'boutique');if(d.kind==='photo')return place(d.from||'airport');return null;}
+function target(){if(guide)return guide;const m=S.mission;if(!m)return S.meet?gate(S.meet.place):null;const d=MISSIONS[m.id];if(d.kind==='race')return at(d.to);if(ready())return at(d.who);if(d.cook)return place(canCook(d.cook,S.larder)?'home':'market');if(d.kind==='bring')return place(d.from);if(d.spots){let b=null,q=1e9;d.spots.forEach(([x,y],i)=>{const h=Math.hypot(x-me.x,y-me.y);if(!m.got.includes(i)&&h<q){q=h;b={x,y};}});return b;}if(d.kind==='chase')return owl;if(d.kind==='wear')return place(S.outfits.some(o=>d.wear.includes(o))?'home':'boutique');if(d.kind==='photo')return place(d.from||'airport');return null;}
 /* ---- what is close enough to use ---- */
 function around(){const out=[];if(busy())return out;if(edit)return editing();const add=(d,en,zh,fn,k)=>out.push({d,en,zh,fn,k:k||en});
  if(me.seat&&room?.id==='school'&&!me.busy)add(-1,'Start the lesson','開始上課',()=>G.lessons());if(me.seat||me.bed){add(0,'Get up','站起來',()=>{stand();hud();});if(S.hold&&!me.busy)add(1,'Eat','吃掉',eat);return out.sort((a,b)=>a.d-b.d);}
@@ -364,7 +368,7 @@ function inReach(all,n){all.sort((a,b)=>a.d-b.d);const must=all.filter(o=>KEEP.i
 let nearKey='',pressing=false;$('#acts').addEventListener('pointerdown',()=>{pressing=true;});for(const e of ['pointerup','pointercancel','blur'])addEventListener(e,()=>setTimeout(()=>{pressing=false;}));
 function actions(){near=around();const k=near.map(n=>n.k+n.en).join('|')+S.zh;if(k===nearKey||pressing)return;nearKey=k;const e=$('#acts');e.innerHTML='';for(const n of near)e.append(button(n.en,n.zh,()=>{n.fn();nearKey='~';},'act'));}
 /* ---- HUD ---- */
-function hud(){write($('#money b'),`£${S.money}`);for(const k in S.need){const e=$(`#n-${k} i`);e.style.width=S.need[k]+'%';e.dataset.low=S.need[k]<25;}
+function hud(){write($('#money b'),gbp(S.money));$('#money').classList.toggle('long',S.money>9999);for(const k in S.need){const e=$(`#n-${k} i`);e.style.width=S.need[k]+'%';e.dataset.low=S.need[k]<25;}
  const h=$('#hold');h.hidden=!S.hold;if(S.hold&&h.dataset.k!==S.hold){h.dataset.k=S.hold;const q=h.querySelector('canvas').getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,96,96);const [sh,n]=bit(S.hold),k=S.hold,go=()=>{if(h.dataset.k===k)icon(q,sh,n,4,4,88,88);};img(sh).ok?go():img(sh).ready.then(go);}if(!S.hold)h.dataset.k='';
  const m=S.mission,e=$('#task');e.hidden=!m&&!S.meet;if(!m&&S.meet){const b=place(S.meet.place)||P[S.meet.place];e.querySelector('b').textContent=`Meet ${S.meet.n}`;e.querySelector('.en').textContent=`${b.en}, before ${two(S.meet.until%24)}:00`;e.querySelector('.zh').textContent=`${two(S.meet.until%24)}:00 前到${b.zh.replace(/（.*/,'')}找 ${S.meet.n}。`;}if(m){const d=MISSIONS[m.id];e.querySelector('b').textContent=d.title;let en=d.todo[0],zh=d.todo[1];if(ready()&&d.kind!=='race'){en=`Go back to ${d.who}.`;const w=WHERE[friend(d.who).where];zh=`回去找 ${d.who}。${w?`（現在${w[1]}）`:''}`;}else if(d.spots)en=`${d.todo[0]}  ${m.got.length}/${d.spots.length}`;e.querySelector('.en').textContent=en;e.querySelector('.zh').textContent=zh;}
  document.body.classList.toggle('zh',S.zh);$('#zh').setAttribute('aria-pressed',S.zh);write($('#zh span'),S.zh?'中文 開':'中文 關');document.body.classList.toggle('inside',!!room);document.body.classList.toggle('flying',!!fly);document.body.classList.toggle('decorating',!!edit);nearKey='~';badge();showClock();hand.refresh();}
@@ -498,9 +502,18 @@ G.teacher=async()=>{if(!classTime()){const i=await ask('teacher',K.holiday(cal(n
 G.courses=()=>sheet('Noticeboard',SITE?'網站裡的正式課程和練習':'學院公告',b=>{b.classList.add('menu');if(SITE)for(const k in COURSE)b.append(course(k));const p=document.createElement('p');p.className='zhalways';p.textContent=SITE?'這些頁面會用到妳原本的教材和學習紀錄。':'平日 9 點到 16 點有課。';b.append(p);});
 /* ---- menu ---- */
 /* ---- the book of payments: this island and the first map together ---- */
+/* ---- where the money comes from ---- */
+let guide=null; // a place she has asked the way to: the arrow points there until she goes in
+function lead(id){const b=gate(id);sheet.close();guide=b;if(room)toast('Step outside and follow the arrow.',`先走出門，再跟著黃色箭頭到${b.zh.replace(/（.*/,'')}。`);else{goTo(doorX(b),b.y+34);toast('Follow the arrow.',`跟著箭頭走，到${b.zh.replace(/（.*/,'')}。`);}hud();}
+function jobs(){sheet('Ways to earn','哪裡能打工、賺多少',b=>{b.classList.add('menu','jobs');const fish=Object.values(CATCH).map(x=>x[3]).filter(Boolean),pays=Object.values(MISSIONS).map(d=>d.pay),asking=folk.filter(f=>mark(f)==='!').map(f=>f.name);
+ const job=(en,zh,wage,how,go,goZh,fn)=>{const c=el('section','job-card'),h=el('h3','',en);h.append(el('span','zh',zh));c.append(h,el('b','wage',wage),el('p','zhalways',how),button(go,goZh,fn));b.append(c);};
+ job('A shift at the Copper Kettle','銅壺咖啡廳打工',`Up to £${SHIFT} a shift`,`薪水看妳答對幾位。到櫃台選「開始打工」，一班 5 位客人，看懂點單、選對托盤：每位 £${WAGE.each}，9 秒內答對 £${WAGE.quick}，五位全對再加獎金 £${WAGE.bonus}。答錯那位沒有錢，隨時可以再上一班，但會用掉一點精力。`,'Take me there','帶我去',()=>lead('cafe'));
+ job('Errands for friends','幫朋友跑腿',`£${Math.min(...pays)} to £${Math.max(...pays)} each`,`頭上有「!」的朋友有事要拜託妳，做完馬上付錢。${asking.length?`現在有事的是：${asking.join('、')}。`:'現在沒有人有事，晚點再看看。'}`,'Show me the map','看地圖找他們',()=>{if(room)toast('Step outside to use the map.','先走出門，才能用地圖。');else map();});
+ job('Fishing at Gull Bay','到海鷗灣釣魚來賣',`£${Math.min(...fish)} to £${Math.max(...fish)} a catch`,'從火車站搭車去海鷗灣，在港邊釣魚，再賣給海鮮小攤的 Maggie。','Take me to the station','帶我去火車站',()=>lead('station'));
+ job('Open mic at Off the Record','在唱片行上台唱歌','£25 a song','走到小舞台，把歌詞照順序唱完就有賞金。','Take me there','帶我去',()=>lead('records'));});}
 function moneyBook(){sheet('Money book','收支紀錄',b=>{b.classList.add('book');const l=S.ledger,when=d=>{const t=new Date(d);return `${t.getMonth()+1}/${t.getDate()} ${two(t.getHours())}:${two(t.getMinutes())}`;},line=(c,t)=>{const e=document.createElement(c);e.textContent=t;return e;},sum=f=>l.filter(x=>!x.open&&!x.moved&&f(x.n)).reduce((a,x)=>a+x.n,0);
- const top=document.createElement('p');top.className='total';top.append(line('b',`£${S.money}`),line('span',`收入 £${sum(n=>n>0)}　支出 £${-sum(n=>n<0)}`));b.append(top);if(S.bank.open)b.append(line('p',`銀行：存款 ${B.pounds(S.bank.pot)}，股票 ${B.pounds(B.worth(S.bank))}${S.bank.card?`，信用卡欠款 £${S.bank.card.owed}`:''}。刷卡的花費記在信用卡帳單。`)),b.lastChild.className='zhalways',b.append(button('Harbour Bank','打開銀行',()=>bank.open(),'main'));
- const ol=document.createElement('ol');for(const x of [...l].reverse()){const li=document.createElement('li'),w=document.createElement('div'),m=line('b',(x.open?'':x.n>0?'+':'−')+'£'+Math.abs(x.n));m.className=x.open?'':x.n>0?'in':'out';const z=line('span',x.zh);z.className='zhalways';w.append(line('strong',x.en),z,line('small',`${when(x.d)}　餘額 £${x.b}`));li.append(w,m);ol.append(li);}b.append(ol);});}
+ const top=document.createElement('p');top.className='total';top.append(line('b',gbp(S.money)),line('span',`收入 ${gbp(sum(n=>n>0))}　支出 ${gbp(-sum(n=>n<0))}`));b.append(top,button('Where can I earn money?','哪裡能打工、賺多少',()=>jobs(),'main'));if(S.bank.open)b.append(line('p',`銀行：存款 ${B.pounds(S.bank.pot)}，股票 ${B.pounds(B.worth(S.bank))}${S.bank.card?`，信用卡欠款 £${S.bank.card.owed}`:''}。刷卡的花費記在信用卡帳單。`)),b.lastChild.className='zhalways',b.append(button('Harbour Bank','打開銀行',()=>bank.open(),'main'));
+ const ol=document.createElement('ol');for(const x of [...l].reverse()){const li=document.createElement('li'),w=document.createElement('div'),m=line('b',(x.open?'':x.n>0?'+':'−')+gbp(Math.abs(x.n)));m.className=x.open?'':x.n>0?'in':'out';const z=line('span',x.zh);z.className='zhalways';w.append(line('strong',x.en),z,line('small',`${when(x.d)}　餘額 ${gbp(x.b)}`));li.append(w,m);ol.append(li);}b.append(ol);});}
 /* ---- how much English, and how ---- */
 function englishSheet(){sheet('English','英文難度和學習方式',b=>{b.classList.add('menu','english');const again=()=>{save();hud();englishSheet();};
  b.append(levelRow(again),el('p','zhalways','難度會改變和十位朋友聊天、在店裡點東西、咖啡廳打工、學院的課，還有口說練習。任務、簡訊和看診維持原本的寫法。'));
@@ -516,7 +529,7 @@ function viewSheet(){sheet('Display','文字大小、遠近、聲音和省電',b
  row('Friends’ voices',[['By themselves','自動說話',0],['When I tap 🔊','我按才說',1],['With my music','和別的音樂一起',2]],'voice');b.append(el('p','zhalways','朋友的聲音是 AI 語音，不是真人。「和別的音樂一起」是給手機正在放其他 App 音樂時用的：不會打斷音樂，但手機開靜音時會聽不到。'));
  const c=button(S.calm?'Save battery: on':'Save battery: off',S.calm?'省電開著，畫面比較不滑順。按一下關掉':'畫面更新少一半，手機比較不燙',()=>{S.calm=!S.calm;again();});c.setAttribute('aria-pressed',S.calm);b.append(el('h3','','Battery'),c);});}
 function menu(){sheet('Menu','選單',b=>{b.classList.add('menu');const link=(h,en,zh,to=b)=>{const a=document.createElement('a');a.className='main link';a.href=h;a.target='_top';a.innerHTML='<b></b><span></span>';a.firstChild.textContent=en;a.lastChild.textContent=zh;a.addEventListener('click',()=>sheet.close());to.append(a);};if(SITE){if(!FRAMED)link('../#/home','Back to the study site','回學習網站');link('../#/review','Review my words','複習到期單字和錯題');b.append(button('The first English Island','原本英語島的手機、日記和地圖',()=>sheet('The first English Island','存檔都還在，隨時可以回去看',b=>{b.classList.add('menu');for(const [k,en,zh] of [['phone','Phone apps','手機：社群、訊息、音樂'],['diary','Diary','日記'],['calendar','Calendar','行事曆和聚會'],['homes','Friends’ homes','拜訪朋友家'],['career','Careers','職業和薪資'],['map','The first map','原本的地圖和每日劇情']])link('../#/home/'+k,en,zh,b);})));}
- b.append(button('English','難度、收下的字、純生活模式',()=>englishSheet()),button('Display','文字大小、遠近、聲音、省電',()=>viewSheet()),button('Money book','收支紀錄',()=>moneyBook()),button('Harbour Bank','存款、信用卡、股票（遊戲的錢）',()=>bank.open()),button('Friends','朋友、信任和一起的回憶',()=>friendsSheet()),button('Music','唱片和收藏，邊走邊聽',()=>G.listen()),button('Radio & TV','電臺、Podcast、歌曲試聽、YouTube',()=>G.air()),button('Say it aloud','跟讀和口說練習',()=>G.speak()),button('Clock','時間、日期和各城市時間',()=>timeSheet()),button('Start the island again','小島重新開始',()=>restart()));{const p=document.createElement('p');p.className='zhalways';p.textContent='鍵盤：WASD 或方向鍵走路，E、空白鍵或 Enter 做最近的事，Esc 關掉視窗。';b.append(p);}});}
+ b.append(button('English','難度、收下的字、純生活模式',()=>englishSheet()),button('Display','文字大小、遠近、聲音、省電',()=>viewSheet()),button('Money book','收支紀錄',()=>moneyBook()),button('Ways to earn','哪裡能打工、賺多少',()=>jobs()),button('Harbour Bank','存款、信用卡、股票（遊戲的錢）',()=>bank.open()),button('Friends','朋友、信任和一起的回憶',()=>friendsSheet()),button('Music','唱片和收藏，邊走邊聽',()=>G.listen()),button('Radio & TV','電臺、Podcast、歌曲試聽、YouTube',()=>G.air()),button('Say it aloud','跟讀和口說練習',()=>G.speak()),button('Clock','時間、日期和各城市時間',()=>timeSheet()),button('Start the island again','小島重新開始',()=>restart()));{const p=document.createElement('p');p.className='zhalways';p.textContent='鍵盤：WASD 或方向鍵走路，E、空白鍵或 Enter 做最近的事，Esc 關掉視窗。';b.append(p);}});}
 function restart(){sheet('Start again?','會清掉錢、收支紀錄、好感度、衣服、訊息和明信片。收下的英文單字、生日和難度會留著。原本的地圖用同一份錢和好感度，也會重新開始。網站的學習紀錄不受影響。',b=>{b.classList.add('menu');b.append(button('Keep playing','繼續玩',()=>sheet.close(),'main'),...(S.album.length?[button('Back up my pictures first','先備份照片',()=>album())]:[]),button('Start again','重新開始',()=>{for(const a of S.album)photos.drop(a.id);kept.clear();{const {joined,zone:z,birthdays,level:lv,life,words,slips,text:ts,zoom:zm,calm}=S;S=fresh();S.bank=B.fresh();Object.assign(S,{zone:z,birthdays,level:lv,life,words,slips,text:ts,zoom:zm,calm});S.joined=joined||{d:Date.now(),cash:0};dated();book(S,0);}save();music.stop();air.off();follower=null;ride=null;room=null;film=null;guests=[];hall.clear();me.seat=me.bed=null;me.x=S.x;me.y=S.y;for(const f of folk)f.place='';settle(true);minute=-1;sheet.close();cover();hud();}));});}
 /* ---- time passing ---- */
 function hero(dt){
@@ -542,16 +555,16 @@ function others(dt){
 let slow=0,saveT=0;
 // Safari takes a few milliseconds to show one window what another has saved. An island left open beside the one being played must not save by itself in that moment, over a payment just made.
 const inHand=()=>{try{return top.document.hasFocus();}catch{return document.hasFocus();}};
-function tick(dt){t+=dt;if(lock>0)lock-=dt;if(flash>0)flash-=dt*1.6;if(fly){fly.u+=dt/(fly.rail?8:6);if(fly.u>=1){if(S.time.mode==='story')S.time.min+=fly.rail?40:60;const d=fly.done;fly=null;cover();hud();d();}return;}
+function tick(dt){t+=dt;if(ajar?.shown&&!busy()&&(ajar.left-=dt)<0)ajar=null;if(lock>0)lock-=dt;if(flash>0)flash-=dt*1.6;if(fly){fly.u+=dt/(fly.rail?8:6);if(fly.u>=1){if(S.time.mode==='story')S.time.min+=fly.rail?40:60;const d=fly.done;fly=null;cover();hud();d();}return;}
  hero(dt);others(dt);chatting(dt);dayTick(dt);errandTick(dt);if(film){film.u+=dt/4.2;if(film.u>=film.f.shots.length)endFilm();}
- if((slow+=dt)>6){slow=0;if(!busy()){need('food',-1);need('energy',-.6);need('fun',-.8);need('social',-.6);}}
+ if((slow+=dt)>6){slow=0;if(!busy()){need('food',-1);need('energy',me.seat?3:-.6);need('fun',-.8);need('social',-.6);}}
  if((saveT+=dt)>5){saveT=0;if(inHand()){if(!room){S.x=me.x;S.y=me.y;}save();}}
  const r=S.mission&&MISSIONS[S.mission.id].kind==='race';$('#clock').hidden=!r;if(r)$('#clock').textContent=Math.ceil(S.mission.left)+'s';actions();}
 /* ---- the cottage ---- */
 let edit=null; // {sel, x}: decorating; sel is the piece in hand, x is where the view is
 const own=r=>S.house.items.filter(i=>i.r===r),grow=i=>GOODS[i.k][5]*(GOODS[i.k][6]==='wall'?1:depth(i.y)/.47),span=i=>{const [,,w,h]=frameSize(GOODS[i.k][0],GOODS[i.k][1]),s=grow(i);return [i.x-w*s/2,i.y-h*s,i.x+w*s/2,i.y];};
-const USE={tea:i=>['Pour a cup of tea','倒杯茶',()=>G.give('tea')],smell:()=>['Smell the peonies','聞聞牡丹',()=>{feel('happy');need('fun',2);toast('They smell of June.','聞起來像六月。');}],read:()=>['Read a short mystery','讀一篇短推理',()=>G.mystery()],
- lamp:i=>[i.off?'Switch the lamp on':'Switch the lamp off',i.off?'開燈':'關燈',()=>{i.off=!i.off;save();G.furnish(room.id);hud();}],dress:()=>['Get changed','換衣服',()=>G.wardrobe()],piano:()=>['Play the piano','彈鋼琴',()=>G.piano()],water:()=>['Water the plant','澆水',()=>G.water()],time:()=>['Check the time','看時間',()=>timeSheet()],
+const USE={tea:i=>['Pour a cup of tea','倒杯茶',()=>G.give('tea')],smell:()=>['Smell the peonies','聞聞牡丹',()=>{feel('happy');need('fun',2);toast('They smell of June.','聞起來像六月。');}],read:()=>['Open the bookcase','打開書櫃',()=>G.books(true)],
+ lamp:i=>[i.off?'Switch the lamp on':'Switch the lamp off',i.off?'開燈':'關燈',()=>{i.off=!i.off;save();G.furnish(room.id);hud();}],dress:i=>i.k==='wardrobe'?['Open the wardrobe','打開衣櫃換衣服',it=>openDoor(it,()=>G.wardrobe())]:['Get changed','換衣服',()=>G.wardrobe()],piano:()=>['Play the piano','彈鋼琴',()=>G.piano()],water:()=>['Water the plant','澆水',()=>G.water()],time:()=>['Check the time','看時間',()=>timeSheet()],
  sleep:i=>['Go to bed','上床睡覺',it=>G.sleep(it)],diary:()=>['Write in my diary','寫英文日記',()=>G.diary()],music:()=>['Put a record on','放一張唱片',()=>G.listen()],stars:()=>['Look through the telescope','用望遠鏡看看',()=>G.look('telescope')],
  cat:()=>['Stroke Biscuit','摸摸 Biscuit',()=>{me.pose='work';me.poseT=1.6;feel('love');need('social',4);need('fun',5);toast(...pick([['Biscuit is purring like a tiny engine.','Biscuit 呼嚕呼嚕，像一台小引擎。'],['Biscuit opened one eye. That’s a yes.','Biscuit 睜開一隻眼睛，意思是可以。'],['Biscuit has sat on your homework.','Biscuit 坐在妳的作業上。']]));}],
  gift:()=>['Shake a present','搖搖看禮物',()=>{feel('wow');need('fun',4);toast(...pick([['It rattles. It’s definitely not socks.','會喀啦響，絕對不是襪子。'],['Not until Christmas morning!','聖誕節早上才能拆！']]));}]};
@@ -582,7 +595,7 @@ function nudge(dt){const i=edit.sel,dx=(keys.ArrowRight||keys.d?1:0)-(keys.Arrow
 const washes=new Map();
 function paintWall(q,p){const c=PAINTS[S.house.paint[p.id]]?.[3],im=p.wall&&img(p.wall);if(!c||!im?.ok)return;const k=p.wall+c;let w=washes.get(k);if(!w){if(washes.size>3)washes.clear();w=document.createElement('canvas');w.width=896;w.height=384;const x=w.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,896,384);washes.set(k,w);}
  q.save();q.globalCompositeOperation='multiply';q.drawImage(w,0,0,p.w,720);q.scale(1,-1);q.drawImage(w,0,0,896,32,0,0,p.w,60);q.restore();}
-function furniture(q,p,list){if(p.id==='home'&&S.house.fire)list.push({y:-4e3,d:()=>flames(q)});for(const i of own(p.id)){const g=GOODS[i.k],s=grow(i);list.push({y:order(i),d:()=>{const bed=me.bed?.own===i,[,,w]=frameSize(g[0],g[1]);if(g[6]==='floor')shadow(q,i.x,i.y-3,w*s*.46,7);q.save();if(i.k==='cat'){q.translate(i.x,i.y);q.scale(1,1+Math.sin(t*1.6)*.012);q.translate(-i.x,-i.y);}frame(q,bed?'bedsleep':g[0],g[1],i.x,i.y,s);q.restore();
+function furniture(q,p,list){if(p.id==='home'&&S.house.fire)list.push({y:-4e3,d:()=>flames(q)});const door=ajar&&p.items.find(i=>i.id===ajar.id)?.door;if(door)list.push({y:-5e3,d:()=>{const [n,x,y,a,b]=door;q.save();q.translate(x,y);q.scale(a,b);frame(q,'opened',n,0,0);q.restore();}});for(const i of own(p.id)){const g=GOODS[i.k],s=grow(i);list.push({y:order(i),d:()=>{const bed=me.bed?.own===i,[,,w]=frameSize(g[0],g[1]);if(g[6]==='floor')shadow(q,i.x,i.y-3,w*s*.46,7);q.save();if(i.k==='cat'){q.translate(i.x,i.y);q.scale(1,1+Math.sin(t*1.6)*.012);q.translate(-i.x,-i.y);}if(ajar?.id==='own'+i.id&&img('opened').ok)frame(q,'opened',1,i.x,i.y,s*frameSize(g[0],g[1])[3]/frameSize('opened',1)[3]);else frame(q,bed?'bedsleep':g[0],g[1],i.x,i.y,s);q.restore();
    if(bed)for(let z=0;z<3;z++){const u=(t*.4+z/3)%1;q.globalAlpha=1-u;text(q,'z',i.x-w*s*.25+u*40,i.y-190-u*80,30+u*18,'#fff8e6');q.globalAlpha=1;}}});}
  if(edit?.sel&&edit.sel.r===p.id)list.push({y:9e3,d:()=>{const [l,tp,r,b]=span(edit.sel);q.save();q.strokeStyle='#fff8e6';q.lineWidth=7;q.beginPath();q.roundRect(l-8,tp-8,r-l+16,b-tp+16,14);q.stroke();q.strokeStyle='#2f6b4f';q.lineWidth=3;q.setLineDash([12,8]);q.lineDashOffset=-t*20;q.stroke();q.restore();}});}
 function flames(q){q.save();q.beginPath();q.rect(938,300,140,134);q.clip();const r=q.createRadialGradient(1007,425,6,1007,420,105);r.addColorStop(0,'rgba(255,176,74,.85)');r.addColorStop(1,'rgba(190,70,20,0)');q.fillStyle=r;q.fillRect(930,300,155,140);for(const [x,w] of [[978,46],[1036,44],[1007,58]]){q.save();q.translate(x,430);q.rotate(x<1007?.12:x>1007?-.12:0);q.fillStyle='#6b4630';q.beginPath();q.roundRect(-w/2,-12,w,12,5);q.fill();q.restore();}
@@ -605,8 +618,16 @@ G.till=async()=>{if(!basketful()){await ask('grocer','Nothing in your basket yet
 G.grocer=async()=>{const i=await ask('grocer','What can I do for you?','需要什麼嗎？',[['What’s good today?','今天有什麼推薦的？'],['What do I need for a soup?','煮湯需要什麼？'],['Do you ever close?','您有打烊的時候嗎？']]);await ask('grocer',['Apples. Crisp as a winter morning. They’d make a proper crumble.','Leeks, potatoes, a bit of butter. Three things and a saucepan. My mother swore by it.','I closed once, in 1987. Didn’t care for it.'][i],['蘋果，脆得像冬天的早晨，做奶酥正好。','韭蔥、馬鈴薯、一點奶油。三樣東西加一個鍋子，我媽超信這一味。','1987 年關過一次，不喜歡。'][i],undefined,'laugh');need('social',4);};
 /* ---- cooking ---- */
 const shelfList=(b,ks,act)=>{const d=document.createElement('div');d.className='grid';for(const k of ks)d.append(act(k));b.append(d);};
-G.larder=()=>sheet('The larder','家裡的食材，點能直接吃的就會拿出來',b=>{b.classList.add('goods');const ks=things(S.larder);if(!ks.length){const p=document.createElement('p');p.className='empty';p.textContent='現在是空的，到 Appleby’s 雜貨店買菜吧。';b.append(p);return;}
- shelfList(b,ks,k=>{const g=GOODS2[k],e=button(cap(g[0]),`${g[1]}　×${S.larder[k]}`,()=>{sheet.close();if(!S.hold)S.larder[k]--;G.give(k);});e.prepend(snap(k));if(!g[5])e.disabled=true;return e;});});
+/* Doors that open: the painted door swings back first, then she looks inside; it shuts again after she has finished. */
+let ajar=null; // {id, shown, left}
+function openDoor(it,look){const here=room,me1=ajar={id:it.id,shown:false,left:.8};lock=.75;me.pose='reach';me.poseT=.75;setTimeout(()=>{if(ajar!==me1||room!==here||!$('#talk').hidden||!$('#sheet').hidden||fly)return;lock=0;look();me1.shown=true;},750);}
+const shelves=(en,zh,rows,cls)=>sheet(en,zh,b=>fillShelves(b,{el,snap,goods:GOODS2,larder:S.larder,rows,cls,take:(k,own)=>{sheet.close();if(own&&!S.hold)S.larder[k]--;G.give(k);}}));
+G.fridge=i=>openDoor(i,()=>shelves('The fridge','想吃什麼就點一下，拿出來',FRIDGE,'cold'));
+G.pantry=i=>openDoor(i,()=>shelves('The pantry cupboard','家裡的乾貨和根莖類',PANTRY,'wood'));
+G.treats=i=>openDoor(i,()=>shelves('The biscuit cupboard','點心和茶，點一下就拿出來',TREATS,'wood'));
+G.books=mine=>sheet(mine?'My bookcase':'The library shelves','點一本就會翻開',b=>fillBooks(b,{el,rows:[['Short mysteries','短篇推理',CASES.map(k=>[k.title,k.zh+(S.read[k.id]?'（已破案）':''),()=>openCase(k)])],
+ ...(mine?[['My own books','我自己的本子',[['My diary','日記',()=>G.diary()],['My word book','收下的單字',()=>englishSheet()],['My postcards','明信片和照片',()=>album()],['My recipe book','食譜',()=>{G.cook();}]]]]:[]),
+ ...(SITE?[['Longer reads','更多可以讀的',[['Papers, novels and more','今天的報紙、整本小說、星際圖書館',()=>G.mystery()]]]]:[])]}));
 G.cook=()=>{if(S.hold)return G.give(S.hold);sheet('The recipe book','挑一道菜，食材齊了就能做',b=>{b.classList.add('goods');shelfList(b,Object.keys(RECIPES).sort((a,c)=>canCook(c,S.larder)-canCook(a,S.larder)),k=>{const r=RECIPES[k],miss=r.need.filter(n=>!S.larder[n]),e=button(r.en,miss.length?`${r.zh}　還缺：${miss.map(n=>GOODS2[n][1]).join('、')}`:`${r.zh}　可以做了${S.cooked[k]?`・做過 ${S.cooked[k]} 次`:''}`,()=>{if(miss.length){sheet.close();toast(`You still need ${miss.map(n=>GOODS2[n][0]).join(', ')}.`,`還缺${miss.map(n=>GOODS2[n][1]).join('、')}，到雜貨店買。`);return;}recipe(k);});e.prepend(snap(k));if(miss.length)e.classList.add('dear');return e;});});};
 function recipe(k){const r=RECIPES[k];let n=0,slip=0;const odd=shuffle(SILLY);
  const step=()=>sheet(r.en,`第 ${n+1} 步，共 ${r.steps.length} 步：接下來該做什麼？`,b=>{b.classList.add('case');for(const [en,zh] of r.steps.slice(0,n)){const p=document.createElement('p'),z=document.createElement('p');p.className='en';p.textContent='✓ '+en;z.className='zh';z.textContent=zh;b.append(p,z);}const h=document.createElement('h3');h.textContent=n?'What comes next?':'Where do you start?';const row=document.createElement('div');row.className='choices';b.append(h,row);
@@ -629,7 +650,7 @@ G.riddles=()=>{const x=RIDDLES[S.riddle%RIDDLES.length];sheet('The cabinet of ri
   const y=document.createElement('p'),w=document.createElement('p');y.className='en why';y.textContent=x.why;w.className='zh';w.textContent=x.whyZh;b.append(y,w,button('Another riddle','再來一題',()=>G.riddles(),'main'));b.lastChild.scrollIntoView({block:'nearest'});}));});};
 G.sing=()=>{const [en,zh]=LINES[S.song%LINES.length],w=en.split(' ');let n=0;sheet('Open mic','照順序點單字，把這句歌詞唱完',b=>{b.classList.add('case');const p=document.createElement('p'),z=document.createElement('p'),r=document.createElement('div');p.className='en';p.textContent='♪ …';z.className='zh';z.textContent=zh;r.className='choices words';b.append(p,z,r);
  for(const x of shuffle(w))r.append(button(x,'',e=>{const k=e.currentTarget;if(x!==w[n]){k.classList.add('no');setTimeout(()=>k.classList.remove('no'),500);return;}k.disabled=true;k.classList.add('yes');n++;p.textContent='♪ '+w.slice(0,n).join(' ')+(n<w.length?' …':'.');
-  if(n===w.length){S.song++;sheet.close();earn(2,'Singing for tips','唱歌的賞金');need('fun',9);need('energy',-3);feel('laugh');pose('cheer',3);react('cheer');save();toast(`“${en}.” Somebody drops £2 in your hat.`,'唱完了！有人在妳帽子裡放了 £2。');}}));});};
+  if(n===w.length){S.song++;sheet.close();earn(25,'Singing for tips','唱歌的賞金');need('fun',9);need('energy',-3);feel('laugh');pose('cheer',3);react('cheer');save();toast(`“${en}.” People drop £25 in your hat.`,'唱完了！大家在妳帽子裡放了 £25。');}}));});};
 /* Follow the directions on a street map: one road straight ahead, three streets across it. */
 G.streetMap=k=>{let n=0,right=0;const N=(CITIES[k]||{en:k}).en,next=()=>{const [what,wz]=shuffle(SIGHTS[k])[0],all=[];for(let t=0;t<3;t++)for(let s=0;s<2;s++)for(let e=0;e<2;e++)all.push([t,s,e]);const pins=shuffle(all).slice(0,4),go=pick([0,1,2,3]),[t,s,e]=pins[go];let slip=false;
  sheet(`A map of ${N}`,`照指示找地方（第 ${n+1} 題，共 3 題）`,b=>{b.classList.add('case');const p=document.createElement('p'),z=document.createElement('p'),r=document.createElement('div');p.className='en';p.textContent=`“Go straight on and take the ${TURNS[t][0]} ${SIDES[s][0]}. ${what[0].toUpperCase()+what.slice(1)} is ${ENDS[e][0]}.”`;z.className='zh';z.textContent=`一直往前走，在${TURNS[t][1]}路口${SIDES[s][1]}轉。${wz}${ENDS[e][1]}。`;
@@ -683,7 +704,7 @@ G.fish=()=>{if(S.need.energy<8){toast('Too tired to fish. Have a sit-down first.
  sheet('Fishing','浮標沉下去的時候，馬上拉',b=>{b.classList.add('case');let state='wait',at=performance.now()+1800+Math.random()*3200,raf;const cw=Math.min(520,innerWidth-70),c=pic(cw,190,()=>{});c.style.cssText+='display:block;margin:0 auto 12px;border-radius:14px;max-width:100%';const q=c.getContext('2d'),p=document.createElement('p'),z=document.createElement('p');p.className='en';z.className='zh';const go=button('Pull!','拉！',()=>{if(state==='bite')land();else if(state==='wait')miss('Too soon! It got away.','太早了，跑掉了。');},'main'),row=document.createElement('div');row.className='choices';row.append(go);b.append(c,p,z,row);
   const say=(en,zh)=>{p.textContent=en;z.textContent=zh;};say('Wait for it…','等一下……');
   const again=()=>{row.innerHTML='';row.append(button('Cast again','再拋一次',()=>{sheet.close();G.fish();},'main'),button('That’s enough for now','先這樣',()=>sheet.close()));},miss=(en,zh)=>{state='done';say(en,zh);feel('wow',2);again();};
-  function land(){state='done';let r=Math.random()*Object.values(CATCH).reduce((a,x)=>a+x[2],0),k=CAUGHT_ALL.find(k=>(r-=CATCH[k][2])<0)||'mackerel';const x=CATCH[k];S.caught[k]=(S.caught[k]||0)+1;need('energy',-3);need('fun',6);if(x[3]&&S.bucket.length<20)S.bucket.push(k);say(x[0],x[1]+(x[3]?`（放進桶子，可以賣給 Maggie £${x[3]}）`:''));state=k;feel(k==='boot'||k==='seaweed'?'laugh':'wow',3);if(k==='tin')earn(6,'A tin from the sea','海裡釣到的錢罐');save();again();if(k==='bottle')row.prepend(button('Read the message','讀讀看',()=>bottle(),'main'));}
+  function land(){state='done';let r=Math.random()*Object.values(CATCH).reduce((a,x)=>a+x[2],0),k=CAUGHT_ALL.find(k=>(r-=CATCH[k][2])<0)||'mackerel';const x=CATCH[k];S.caught[k]=(S.caught[k]||0)+1;need('energy',-3);need('fun',6);if(x[3]&&S.bucket.length<20)S.bucket.push(k);say(x[0],x[1]+(x[3]?`（放進桶子，可以賣給 Maggie £${x[3]}）`:''));state=k;feel(k==='boot'||k==='seaweed'?'laugh':'wow',3);if(k==='tin')earn(60,'A tin from the sea','海裡釣到的錢罐');save();again();if(k==='bottle')row.prepend(button('Read the message','讀讀看',()=>bottle(),'main'));}
   const draw=now=>{if($('#sheet').hidden||!c.isConnected){cancelAnimationFrame(raf);return;}if(state==='wait'&&now>at){state='bite';at=now+1500;say('Now! It’s pulling!','就是現在！有東西在拉！');}else if(state==='bite'&&now>at)miss('Too slow. It got away.','太慢了，跑掉了。');
    const T=now/1000;q.fillStyle='#8fd0dc';q.fillRect(0,0,cw,190);for(let i=0;i<5;i++){q.strokeStyle='rgba(255,255,255,.55)';q.lineWidth=2.5;q.beginPath();for(let X=0;X<=cw;X+=12)q.lineTo(X,70+i*26+Math.sin(X*.03+T*1.6+i*1.7)*4);q.stroke();}
    if(CATCH[state])icon(q,...bit(state),cw/2-80,14,160,160);else if(state!=='done'){const d=state==='bite'?26+Math.sin(T*26)*6:Math.sin(T*2.4)*4,X=cw/2,Y=96+d;q.strokeStyle='rgba(60,50,40,.7)';q.lineWidth=1.6;q.beginPath();q.moveTo(cw,0);q.quadraticCurveTo(cw*.75,Y-20,X,Y-22);q.stroke();q.save();q.beginPath();q.rect(0,0,cw,112);q.clip();oval(q,X,Y,13,17,'#d6493f',2.5);oval(q,X,Y-9,10,8,'#fffaf0',0);q.restore();q.strokeStyle='rgba(255,255,255,.9)';q.lineWidth=2;q.beginPath();q.ellipse(X,112,24+(state==='bite'?Math.sin(T*20)*8:2),6,0,0,7);q.stroke();}
