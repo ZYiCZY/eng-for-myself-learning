@@ -1,0 +1,19 @@
+/* 帳號備份 on the backup page. */
+#cloudBackupRoot p{margin:8px 0;line-height:1.7}
+#cloudBackupRoot .btn{min-height:44px}
+#cloudBackupRoot .field{margin:8px 0}
+#cloudBackupRoot .sync-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#cloudBackupRoot #ecu-sync-state:not(:empty){padding:10px 14px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+#cloudBackupRoot details{margin-top:14px;border-top:1px solid var(--line)}
+#cloudBackupRoot details+details{margin-top:0}
+#cloudBackupRoot summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;color:var(--muted)}
+#cloudBackupRoot summary::-webkit-details-marker{display:none}
+#cloudBackupRoot summary::after{content:'＋'}
+#cloudBackupRoot details[open]>summary::after{content:'－'}
+#cloudBackupRoot .sync-list{margin:0;display:grid;gap:2px 14px}
+#cloudBackupRoot .sync-list dt{font-weight:600}
+#cloudBackupRoot .sync-list dd{margin:0 0 8px;color:var(--muted);font-size:14px}
+#cloudBackupRoot .sync-kept{padding:10px 0;border-bottom:1px solid var(--line)}
+#cloudBackupRoot .sync-kept p{margin:0}
+#cloudBackupRoot .sync-kept small{color:var(--muted)}
+#cloudBackupRoot .sync-kept .sync-row{margin:8px 0 0}

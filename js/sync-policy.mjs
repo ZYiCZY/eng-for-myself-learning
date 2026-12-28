@@ -4,24 +4,27 @@ export const domains={
  ecu_game_v1:'RPG',
  ecu_story_missions_v1:'故事任務',
  ecu_daily_journey_v1:'每日旅程',
- ecu_skill_practice_v1:'技能練習'
+ ecu_skill_practice_v1:'技能練習',
+ ecu_more:'筆記、收藏、課本作答與匯入教材'
 }
 export function validate(key,value){
- if(!Object.hasOwn(domains,key)||typeof value!=='string'||new TextEncoder().encode(value).length>900000)
-   throw Error('單項資料超過 900 KB 或無法讀取，請使用手動備份')
+ if(!Object.hasOwn(domains,key)||typeof value!=='string'||new TextEncoder().encode(value).length>(key==='ecu_more'?4000000:900000))
+   throw Error('這一項太大或讀不出來，這次沒有備份')
  const v=JSON.parse(value)
  if(!v||typeof v!=='object'||Array.isArray(v)||
     (key==='ecu_town_v1'&&(!v.need||!Number.isFinite(v.money)||!Array.isArray(v.outfits)))||
     (key==='ecu_progress_v2'&&(!v.wordStates||!v.reading||!Array.isArray(v.attempts))))
-   throw Error('存檔格式不符，已停止同步')
+   throw Error('存檔格式不對，這一項沒有動')
  return value
 }
+// What to do with one save, from the marks (hashes) of the copy last agreed on, this device's and the cloud's.
 export function decide(base,local,remote){
  if(local===remote)return 'same'
- if(!base)return remote===null?'push':local===null?'pull':'conflict'
- if(local===base.hash)return remote===null?'conflict':'pull'
- if(remote===base.hash&&local!==null)return 'push'
- return 'conflict'
+ if(remote===null)return 'push'
+ if(local===null)return 'pull'
+ if(remote===base)return 'push'
+ if(local===base)return 'pull'
+ return 'merge'
 }
 export async function hash(value){
  if(value===null)return null
