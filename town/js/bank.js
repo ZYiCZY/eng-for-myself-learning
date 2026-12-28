@@ -71,6 +71,10 @@ function cardDay(b,purse,tell){const c=b.card;c.t++;
    else tell(`You paid part of your card bill, so £${i} interest was added.`,`信用卡沒有全額繳清，加了 £${i} 利息。`);}
   c.bill=0;}
  if(c.t>=c.next){c.next=c.t+RULES.cycle;c.last=c.lines.slice(-40);c.lines=[];c.paid=0;c.bill=c.owed;c.due=c.t+RULES.grace;c.min=Math.min(c.owed,Math.max(RULES.floor,Math.ceil(c.owed*RULES.min)));if(c.bill)tell(`Your card statement is ready: £${c.bill}, due in ${RULES.grace} days.`,`信用卡帳單來了：£${c.bill}，${RULES.grace} 天內要繳。`);}}
+/* A candle for each of the last days: open, high, low, close. A day opens where the last one closed; how far it strayed in between comes from the same dice, so a day always looks the same. */
+export function candles(b,k,days=30){const l=b.px[k],at=Object.keys(FIRMS).indexOf(k),reach=(FIRMS[k][5]||.014)*.6,out=[];
+ for(let i=Math.max(1,l.length-days);i<l.length;i++){const n=b.n-(l.length-1-i),o=l[i-1],c=l[i];out.push({o,h:Math.round(Math.max(o,c)*(1+reach*dice(n,at*13+301))),l:Math.round(Math.min(o,c)*(1-reach*dice(n,at*13+302))),c});}
+ return out;}
 /* ---- shares are bought from savings and sold back into savings ---- */
 export const price=(b,k)=>b.px[k].at(-1),worth=b=>Object.keys(b.own).reduce((a,k)=>a+b.own[k]*price(b,k),0);
 export function buy(b,k,n){const p=FIRMS[k]&&whole(n)&&n?price(b,k)*n:0;if(!p||p>b.pot)return false;b.pot-=p;b.own[k]=(b.own[k]||0)+n;b.cost[k]=(b.cost[k]||0)+p;note(b,`Bought ${n} ${FIRMS[k][0]}`,`買進${FIRMS[k][1]} ${n} 股`,-p);return true;}

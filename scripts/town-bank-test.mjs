@@ -10,6 +10,8 @@ assert(B.payIn(b,300,purse));assert.equal(cash,200);assert.equal(b.pot,30000);fo
 assert.equal(B.advance(b,50,purse,tell),0);assert.equal(b.day,50);assert(B.advance(b,5000,purse,tell)<=31,'a jump in the calendar is not a fortune');
 // shares
 {const all=()=>b.pot+B.worth(b),before=all();assert(B.buy(b,'page',10));assert.equal(all(),before);assert(!B.buy(b,'page',99999));assert(!B.buy(b,'moon',1));assert(!B.sell(b,'page',11));const r=B.sell(b,'page',4);assert.equal(r.gain,0);assert.equal(b.own.page,6);assert.equal(all(),before);B.sell(b,'page',6);assert.equal(b.own.page,undefined);assert.equal(b.cost.page,undefined);assert.equal(all(),before);}
+// candles: every day opens at the last close, stays between its low and its high, and looks the same however late it is read
+{const m=B.fresh();m.day=0;for(const k in B.FIRMS){const l=B.candles(m,k);assert.equal(l.length,30);l.forEach((d,i)=>{assert(d.l<=Math.min(d.o,d.c)&&d.h>=Math.max(d.o,d.c)&&d.l>0,k);if(i)assert.equal(d.o,l[i-1].c);});assert.equal(l.at(-1).c,B.price(m,k));}const was=B.candles(m,'page').slice(1);B.advance(m,1,purse,tell);assert.deepEqual(B.candles(m,'page').slice(0,-1),was);}
 // the card
 const day=(n=1)=>B.advance(b,b.day+n,purse,tell);
 assert(!B.charge(b,5,'a','b'),'no card yet');B.openCard(b);const c=b.card;assert(B.charge(b,60,'Coat','外套'));assert(!B.charge(b,41,'x','x'));assert(!B.charge(b,-5,'x','x'));assert.equal(B.room(c),40);

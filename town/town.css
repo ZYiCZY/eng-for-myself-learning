@@ -138,7 +138,7 @@ button#money{border-width:0 1.5px 0 0;color:inherit;font-family:inherit;cursor:p
 .deck .tabs{flex-wrap:wrap;overflow:visible;min-height:auto}.deck .kept li:has(.buy){flex-wrap:wrap}.deck .buy{flex:1 1 100%;display:grid;grid-template-columns:72px 1fr;gap:4px 12px;align-items:center;background:#eef0dd;border-radius:14px;padding:12px}.deck .buy img{width:72px;height:72px;object-fit:cover;border-radius:8px;grid-row:1/3}.deck .buy p{margin:0}.deck .buy .row{grid-column:1/-1;margin-top:6px}.deck .buy .row button{flex:1 1 auto}.deck .buy button *{pointer-events:none}
 .hear{border:1.5px solid var(--line);background:#fffdf6;border-radius:999px;min-width:44px;min-height:36px;padding:2px 10px;font-size:17px;line-height:1;cursor:pointer}#talk .who .hear{margin-left:auto;align-self:center}.hear.live{background:#cfe6cd;border-color:var(--green)}.hear.bad{opacity:.55}.msg small .hear{margin-left:10px;vertical-align:middle}
 /* up is green and down is red; the arrow and the word say it too */
-.move{font-weight:700;opacity:1!important}.move.up{color:#1b6b3c}.move.down{color:#a92f24}.move.flat{color:#5d4d40}
+.move{font-weight:700;opacity:1!important}.move.is-up{color:#1b6b3c}.move.is-down{color:#a92f24}.move.is-flat{color:#5d4d40}
 /* where to earn */
 .jobs .job-card{display:grid;gap:6px;background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.jobs h3{margin:0}.jobs h3 .zh{font-size:13px;margin-left:8px;font-weight:500}.jobs p{margin:0}.jobs .wage{font-size:19px;color:#1b6b3c}
 /* the fridge, the cupboards and the bookcase, open */
@@ -150,3 +150,4 @@ button#money{border-width:0 1.5px 0 0;color:inherit;font-family:inherit;cursor:p
 .books .shelf{display:flex;gap:5px;overflow-x:auto;background:linear-gradient(#6d4a2c,#80583a);border-bottom:9px solid #4f3420;padding:12px 10px 0}.books .shelf button{flex:1 0 92px;max-width:150px;min-height:172px;border-radius:5px 5px 0 0;color:#fff8e6;padding:14px 8px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 9px 0 -4px rgba(255,226,160,.75),inset 0 -9px 0 -4px rgba(255,226,160,.75),inset 5px 0 8px rgba(0,0,0,.25)}.books .shelf b{font-family:"Alegreya","Noto Serif TC",serif;font-size:16px;margin-top:6px}.books .shelf span{margin-bottom:6px}
 .books [data-c="0"]{background:#7a2f35}.books [data-c="1"]{background:#28503f}.books [data-c="2"]{background:#2d4668}.books [data-c="3"]{background:#6b4a1f}.books [data-c="4"]{background:#54365f}.books [data-c="5"]{background:#1f5560}
 @media(max-width:620px){#money.long{font-size:16px;padding:0 6px}}
+.plot p{margin:4px 0 0;font-variant-numeric:tabular-nums}.plot .key{font-size:14px;opacity:.85}
