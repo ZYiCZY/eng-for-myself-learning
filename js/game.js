@@ -1,4 +1,4 @@
-import { CLASSES, academyStatus } from './academy.js?v=20261215-audio1';
+import { CLASSES, academyStatus } from './academy.js?v=20261229-words1';
 import { practiceHistory, savePractice } from './skill-lab.js?v=20261215-audio1';
 const GAME_KEY = 'ecu_game_v1';
 
@@ -249,6 +249,7 @@ export function resolveBattleTurn(session, store) {
   if(q.academySkill)savePractice({id:session.uid+'-'+session.index,questionId:q.id,mode:'academy-rpg',skill:q.academySkill,correct:isCorrect,hint:session.eliminated.length>0,plays:0,at:new Date().toISOString()});
   if(q.lessonId) store.recordQuizAttempt({lessonId:q.lessonId,questionId:q.id,type:q.type,word:q.word,selected:session.selected,correct:isCorrect,source:'game-arena'});
 
+  if(q.word&&(!isCorrect||!q.lessonId))store.gradeWord(q.word,isCorrect,{hinted:session.eliminated.length>0});
   if (isCorrect) {
     session.correctCount++;
     session.combo++;
@@ -270,7 +271,6 @@ export function resolveBattleTurn(session, store) {
     if(m.mechanic==='regen'&&!session.regenerated){const heal=Math.min(m.maxHp-session.monsterHp,Math.ceil(m.maxHp*.15));session.monsterHp+=heal;session.regenerated=true;if(heal)session.lastEvent+=` 回復 ${heal} HP！`;}
     if (q.word) {
       session.wrongWords.push(q.word);
-      store.rateWord(q.word, 0); // Mark weak so it flows straight into Review queue!
     }
   }
 

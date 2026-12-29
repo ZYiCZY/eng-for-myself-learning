@@ -1,4 +1,5 @@
 // Original Academy curriculum. All progress uses existing studio and practice logs.
+import {isStarted} from './store.js?v=20261229-words1';
 import { studioLog, saveStudio } from './studios.js?v=20261215-audio1';
 import { practiceHistory, savePractice } from './skill-lab.js?v=20261215-audio1';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -104,35 +105,14 @@ export function collectionWords(store,id){
  const c=COLLECTIONS.find(x=>x[0]===id),ids=new Set(c?store.getCurriculum().lessons.filter(c[4]).map(l=>l.id):[]);
  return store.getMasterVocabulary().filter(w=>id==='all'||id==='magic'&&w.isNovel||c&&w.sources.some(s=>ids.has(s.lessonId)));
 }
-export function startDeck(store,id){
- const words=collectionWords(store,id),now=Date.now(),rank=w=>w.state.seen&&w.state.dueAt<=now?3:w.state.seen&&w.state.level===0?2:!w.state.seen?1:0;
- return {id,rated:{},words:shuffle(words).sort((a,b)=>rank(b)-rank(a)).slice(0,40).map(w=>w.key),index:0,flip:false};
-}
 const hero=(img,k,t,p)=>'<section class="hero-card hero-poster learning-hero" style="--hero-img:url(./assets/posters/'+img+'.webp)"><div class="eyebrow">'+k+'</div><h1>'+t+'</h1><p>'+p+'</p></section>';
 const btn=(attr,label,cl='')=>'<button type="button" class="btn '+cl+'" '+attr+'>'+label+'</button>';
-function maskWordInExample(text,w){
- const forms=[w.word,...(w.forms||[])].filter(Boolean).sort((a,b)=>b.length-a.length);
- if(!forms.length)return text;
- const re=new RegExp('\\b('+forms.map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','gi');
- return String(text||'').replace(re,'______');
-}
-const RATE_LABELS=['不熟 · 本輪重測','認得 · 明天','熟悉 · 3天後','會使用 · 7天後'];
 export function renderLexicon(store,ui,library){
  const s=ui.lexDeck,mode=ui.lexMode||'home',top=hero('royal-delusion','THE LEXICON · FIELD GUIDE','詞彙探索世界','從故事發現詞彙，用主動回想和遊戲記住它。');
  const back=btn('data-lex-mode="home"','← 返回探索大廳');
- const undo=s?.undo?btn('data-lex-undo','↶ 復原上次評分','sm'):'';
  if(mode==='library')return back+library();
- if(mode==='deck'&&s){
- const w=store.getMasterVocabulary().find(w=>w.key===s.words[s.index]);
- if(!w)return top+'<section class="card"><h2>本輪探索完成</h2><p>本輪共 '+s.words.length+' 張詞卡，已評定 '+(s.id==='daily'?Object.keys(s.slotRatings).length:Object.keys(s.rated).length)+' 張；熟練度只依實際自評更新。</p>'+undo+back+'</section>';
- const rawScene=w.examples?.[0]?.text||w.example||'本詞尚無情境例句。';
- const displayScene=s.flip?rawScene:maskWordInExample(rawScene,w);
- const image=COLLECTIONS.find(c=>c[0]===s.id)?.[3]||'royal-delusion';
- const isRated=Object.hasOwn(s.id==='daily'?s.slotRatings:s.rated,s.id==='daily'?s.index:w.key);
- const chosenRate=s.id==='daily'?s.slotRatings[s.index]:s.rated[w.key];
- return back+undo+'<section class="card lex-card"><div class="lex-art" style="--lex-art:url(./assets/posters/'+image+'.webp)"><span>'+e(w.sources[0]?.label||'私人收藏')+'</span><span>'+ (s.index+1)+' / '+s.words.length+(s.id==='daily'&&s.retry?.includes(w.key)&&s.words.lastIndexOf(w.key)===s.index?' · 本輪重測':'')+'</span></div><div class="lex-content"><div class="eyebrow">DISCOVER · '+e(w.pos)+'</div><h1>'+e(w.word)+'</h1>'+(w.ipa?'<p class="small muted" style="margin:-4px 0 8px">'+e(w.ipa)+'</p>':'')+'<p class="lex-example">'+e(displayScene)+'</p><div class="row">'+btn('data-speak="'+e(w.word)+'" data-speak-accent="en-GB"','🇬🇧 英式')+btn('data-speak="'+e(w.word)+'" data-speak-accent="en-US"','🇺🇸 美式')+(s.flip&&rawScene&&rawScene!=='本詞尚無情境例句。'?btn('data-speak="'+e(rawScene)+'"','🔊 聽例句'):'')+'</div>'+(s.flip?'<div class="lex-definition"><h2>'+e(w.en||'尚無英英解釋')+'</h2><p>'+e(w.zh||'尚無中文釋義')+'</p><p>'+e(w.coll||'')+'</p><small>'+e((w.forms||[]).join(' · '))+'</small></div><p class="small muted" style="margin:8px 0 6px">評定熟練度（決定下次複習日）：</p><div class="row">'+RATE_LABELS.map((t,i)=>btn('data-lex-rate="'+i+'" '+(isRated?'disabled':''),t,chosenRate===i?'selected':'')).join('')+'</div>':'<div class="mt-md">'+btn('data-lex-flip','翻開詞卡查看釋義','primary')+'</div>')+'<div class="row mt-md">'+btn('data-lex-move="-1" '+(!s.index?'disabled':''),'上一張')+btn('data-lex-move="1" '+(!s.flip?'disabled':''),'下一張 →',s.flip?'primary':'')+(!s.flip?btn('data-lex-move="1"','略過此張','ghost sm'):'')+'</div></div></section>';
- }
- return top+'<section class="card"><div class="eyebrow">CHOOSE YOUR ADVENTURE</div><h2>詞彙學習 · 選擇方式</h2><div class="row">'+btn('data-daily-deck','新詞＋到期詞混合學習','primary')+btn('data-lex-deck="all"','探索收藏（最多 40 詞）','primary')+btn('data-nav="recall"','拼字、配對與聽音')+btn('data-learning-game="connections"','詞彙分類解謎')+btn('data-learning-game="family"','詞性家族')+btn('data-learning-game="collocation"','搭配詞拼圖')+btn('data-lex-mode="stories"','Freddy 財務案件劇場','primary')+btn('data-lex-mode="vn-hub"','學術與外刊詞彙連續劇','primary')+btn('data-lex-mode="library"','完整詞庫／搜尋')+'</div></section><div class="academy-grid">'+COLLECTIONS.map(([id,title,desc,img])=>{const words=collectionWords(store,id),due=words.filter(w=>w.state.seen&&w.state.dueAt<=Date.now()).length,known=words.filter(w=>w.state.seen&&w.state.level===3).length;return '<article class="academy-tile"><div class="academy-art" style="--lex-art:url(./assets/posters/'+img+'.webp)"></div><div class="academy-copy"><h3>'+e(title)+'</h3><p>'+e(desc)+'</p><small>'+words.length+' 詞 · '+due+' 待複習 · '+known+' 自評會使用</small>'+btn('data-lex-deck="'+id+'" '+(!words.length?'disabled':''),'開啟收藏 →','primary')+'</div></article>';}).join('')+'</div>';
+ if(mode==='deck'&&s)return back+'<div id="wordPractice"></div>';
+ return top+'<section class="card"><div class="eyebrow">CHOOSE YOUR ADVENTURE</div><h2>詞彙學習 · 選擇方式</h2><div class="row">'+btn('data-daily-deck','今天的單字','primary')+btn('data-lex-deck="all"','從全部詞庫練','primary')+btn('data-guild-tab="brawl"','⚔ 公會亂鬥','primary')+btn('data-nav="recall"','拼字、配對與聽音')+btn('data-learning-game="connections"','詞彙分類解謎')+btn('data-learning-game="family"','詞性家族')+btn('data-learning-game="collocation"','搭配詞拼圖')+btn('data-lex-mode="stories"','Freddy 財務案件劇場','primary')+btn('data-lex-mode="vn-hub"','學術與外刊詞彙連續劇','primary')+btn('data-lex-mode="library"','完整詞庫／搜尋')+'</div></section><div class="academy-grid">'+COLLECTIONS.map(([id,title,desc,img])=>{const words=collectionWords(store,id),due=words.filter(w=>isStarted(w.state)&&w.state.dueAt<=Date.now()).length,known=words.filter(w=>w.state.seen&&w.state.level===3).length;return '<article class="academy-tile"><div class="academy-art" style="--lex-art:url(./assets/posters/'+img+'.webp)"></div><div class="academy-copy"><h3>'+e(title)+'</h3><p>'+e(desc)+'</p><small>'+words.length+' 詞 · '+due+' 待複習 · '+known+' 已熟</small>'+btn('data-lex-deck="'+id+'" '+(!words.length?'disabled':''),'練這一區 →','primary')+'</div></article>';}).join('')+'</div>';
 }
 export function academyStatus(log=studioLog()){
  let open=true;return CLASSES.map(c=>{const record=log['academy:'+c.id],done=record?.passed===true,available=open;open=open&&done;return {...c,done,available};});

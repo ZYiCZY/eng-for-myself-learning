@@ -3,7 +3,7 @@ import {questionHtml,freshAnswer,answerWith,answerText,nudge,esc} from './challe
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {savePractice} from './skill-lab.js?v=20261215-audio1';
 import {portrait} from './academy-cast.js?v=20261215-audio1';
-import {loadGameProfile,saveGameProfile} from './game.js?v=20261215-audio1';
+import {loadGameProfile,saveGameProfile} from './game.js?v=20261229-words1';
 import {CHARACTER_RECORDINGS} from './character-recordings.js?v=20261225-voice16';
 import {bumpDeed} from './guild-deeds.js?v=20261228-stars1';
 const S=(who,en,zh)=>({who,en,zh});

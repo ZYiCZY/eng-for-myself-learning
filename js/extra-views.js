@@ -12,7 +12,7 @@ import {creatureArt} from './creature-art.js?v=20261215-audio1';
 import {castConfig,portrait} from './academy-cast.js?v=20261215-audio1';
 import { novelResume, novelNote, chapterSearch, studioLog } from './studios.js?v=20261215-audio1';
 import { esc, getPosterForSeries } from './ui-shared.js?v=20261215-audio1';
-import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261215-audio1';
+import { DUNGEONS, MONSTERS, WORLDS, RELICS, HERO_PATHS, HERO_PETS, campaignProgress, getLevelInfo, loadGameProfile } from './game.js?v=20261229-words1';
 import { NOVEL_EXTRA_CATEGORIES } from './novels.js?v=20261224-dict1';
 
 export { getPosterForSeries };

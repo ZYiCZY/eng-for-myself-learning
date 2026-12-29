@@ -1,7 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const code=await readFile(new URL('../js/journey.js',import.meta.url),'utf8');
-const {dailyStudyEvidence,scheduledSpeaking,dualTasks,dayKey}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const {dailyStudyEvidence,scheduledSpeaking,dualTasks,dayKey}=await import('../js/journey.js');
 const now=new Date('2026-12-17T10:00:00+08:00'),past='2026-12-15T02:00:00Z',at=now.toISOString();
 const store={getMasterVocabulary:()=>[{state:{seen:true,seenAt:at,lastReviewedAt:at}},{state:{seen:true,seenAt:past,lastReviewedAt:at}},{state:{seen:false}}],getProgress:()=>({settings:{dailyNewWordGoal:20}}),getDueWords:()=>[{}]};
 const history={a:{questionId:'p5-1',mode:'part5',correct:false,at:new Date(now-1000).toISOString()},b:{questionId:'p5-1',mode:'part5',correct:true,at},c:{questionId:'p7-1',mode:'part7',correct:false,at},d:{questionId:'p5-old',mode:'part5',correct:true,at:past}};

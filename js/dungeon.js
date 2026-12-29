@@ -6,7 +6,7 @@ import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {savePractice} from './skill-lab.js?v=20261215-audio1';
 import {castConfig,portrait} from './academy-cast.js?v=20261215-audio1';
 import {SUPPORT} from './two-worlds.js?v=20261228-stars1';
-import {loadGameProfile,saveGameProfile} from './game.js?v=20261215-audio1';
+import {loadGameProfile,saveGameProfile} from './game.js?v=20261229-words1';
 import {bumpDeed} from './guild-deeds.js?v=20261228-stars1';
 import {battleScene} from './battle-scene.js?v=20261228-stars1';
 export const RUN='guild:dungeon',RECORD='guild:dungeon-record';
@@ -171,7 +171,7 @@ export function mountDungeon(root,{store,notify=()=>{},speak,stop=()=>{}}={}){
   if(top)root.scrollIntoView({block:'start'});
   const f=root.querySelector('[data-ch-form]');if(f)f.onsubmit=e=>{e.preventDefault();const r=s.room,ok=answerText(r.q,r.u,f.elements.word.value);if(ok===null)return;graded(ok);};
  }
- function record(q,ok,hint){if(q.word&&!ok)store?.rateWord?.(q.word,0);if(!savePractice({id:'guild:'+s.run+':'+s.asked+':'+Math.random().toString(36).slice(2,6),questionId:'guild:'+q.id,mode:'adaptive',skill:q.skill,correct:ok,hint:!!hint,plays:0,at:new Date().toISOString()}))notify('練習紀錄沒有存成功');}
+ function record(q,ok,hint){if(q.word)store?.gradeWord?.(q.word,ok,{hinted:!!hint});if(!savePractice({id:'guild:'+s.run+':'+s.asked+':'+Math.random().toString(36).slice(2,6),questionId:'guild:'+q.id,mode:'adaptive',skill:q.skill,correct:ok,hint:!!hint,plays:0,at:new Date().toISOString()}))notify('練習紀錄沒有存成功');}
  function graded(ok){
   const r=s.room,q=r.q,hint=r.helped||r.hinted||!!r.u.shown;stop();
   if(r.type==='camp')study(s,ok);else{resolve(s,ok);flash='1';}

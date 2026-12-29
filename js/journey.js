@@ -1,3 +1,4 @@
+import {isStarted,DAILY_NEW_WORDS} from './store.js?v=20261229-words1';
 // Daily plan is optional and private. Completion is explicitly self-reported.
 const KEY='ecu_daily_journey_v1';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -11,9 +12,10 @@ export function scheduledSpeaking(now=new Date()){
  return {Mon:{part:1,id:'speak1',day:'週一'},Wed:{part:2,id:'speak2',day:'週三'},Sat:{part:3,id:'speak3',day:'週六'}}[day]||null;
 }
 export function dailyWordStatus(store,now=new Date()){
- const all=store.getMasterVocabulary(),goal=Math.max(1,Math.min(50,Number(store.getProgress().settings.dailyNewWordGoal)||40));
- const learned=all.filter(w=>w.state?.seenAt&&dayKey(new Date(w.state.seenAt))===dayKey(now)).length;
- return {goal,learned,remaining:Math.min(Math.max(0,goal-learned),all.filter(w=>!w.state?.seen).length),due:store.getDueWords(now.getTime()).length};
+ const all=store.getMasterVocabulary(),goal=Math.max(1,Math.min(50,Number(store.getProgress().settings.dailyNewWordGoal)||DAILY_NEW_WORDS));
+ // A word saved while reading is not learned yet; it counts on the day it is first practised.
+ const learned=all.filter(w=>isStarted(w.state)&&dayKey(new Date(w.state.firstAt||w.state.seenAt))===dayKey(now)).length;
+ return {goal,learned,remaining:Math.min(Math.max(0,goal-learned),all.filter(w=>!isStarted(w.state)).length),due:store.getDueWords(now.getTime()).length};
 }
 // Derive today's evidence from existing records, without copying or inventing attempts.
 export function dailyStudyEvidence(store,history={},now=new Date(),log={}){
@@ -76,7 +78,7 @@ function renderDailyEvidence(store,history,log){
 }
 export function dualTasks(store,mode){
  const w=dailyWordStatus(store),mins=mode===15?[5,5,5]:mode===60?[15,10,15]:[10,8,12];
- const tasks=[{id:'dual:vocab',name:'每日混合詞卡',desc:'新詞目標 '+w.learned+'/'+w.goal+' · 尚可學 '+w.remaining+' 詞 · 到期 '+w.due+' 詞；依個人節奏分批完成。',min:mins[0],deck:true},
+ const tasks=[{id:'dual:vocab',name:'今天的單字',desc:'新詞目標 '+w.learned+'/'+w.goal+' · 尚可學 '+w.remaining+' 詞 · 到期 '+w.due+' 詞；依個人節奏分批完成。',min:mins[0],deck:true},
  {id:'dual:p5',name:'TOEIC Part 5 文法',desc:'逐題作答後解析；優先複習錯題。',min:mins[1],skill:'part5'},
  {id:'dual:p7',name:'TOEIC Part 7 閱讀定位',desc:'跨篇比對、定位與同義改寫；逐題作答。',min:mins[2],skill:'part7'}];
  if(mode===60)tasks.push({id:'dual:reading',name:'Thread 式英文閱讀',desc:'使用原有 EPUB／PDF／TXT 閱讀器與筆記。',min:20,nav:'threads'});

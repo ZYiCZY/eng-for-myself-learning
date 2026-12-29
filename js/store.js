@@ -11,7 +11,21 @@ export const CURRICULUM_KEY = 'ecu_curriculum_v2';
 export const PROGRESS_KEY = 'ecu_progress_v2';
 export const DAMAGED = ':damaged';
 export const DAY_MS = 86400000;
-export const SRS_INTERVALS_DAYS = [0, 1, 3, 7]; // 0: 不熟, 1: 認得, 2: 熟悉, 3: 會使用
+// How many days until a word comes back. Each time it is remembered on its day it moves one step on; forgotten, it starts again.
+// The first four steps are also the four levels: 0 不熟, 1 認得, 2 熟悉, 3 會使用 (and everything after).
+export const SRS_INTERVALS_DAYS = [0, 1, 3, 7, 16, 30, 60, 120];
+export const DAILY_NEW_WORDS = 10;
+// Saves made before the steps existed only have a level, which stood for the same waits.
+export const stepOf = state => Number.isInteger(state?.step) ? Math.max(0, Math.min(SRS_INTERVALS_DAYS.length - 1, state.step)) : Math.max(0, Math.min(3, Number(state?.level) || 0));
+// A word that was only saved while reading has never been tested yet.
+export const isStarted = state => Boolean(state?.seen && (state.lastReviewedAt || state.reviewCount > 0));
+const isDue = (state, now) => isStarted(state) && state.dueAt <= now;
+// Where a self-rating would put the word, so that the buttons can say the real wait.
+export function stepForLevel(state, level, now = Date.now()) {
+  if (level < 3) return level;
+  const step = stepOf(state);
+  return isDue(state, now) ? Math.min(SRS_INTERVALS_DAYS.length - 1, Math.max(3, step + 1)) : Math.max(3, step);
+}
 export const LEVEL_LABELS = ['不熟', '認得', '熟悉', '會使用'];
 
 // A separate sync marker is required: old clients set seedVersion before syncing.
@@ -69,7 +83,8 @@ export function createInitialProgress() {
     updatedAt: new Date().toISOString(),
     activeLessonId: 'ep01',
     settings: {
-      dailyNewWordGoal: 40,
+      dailyNewWordGoal: DAILY_NEW_WORDS,
+      wordPlan: 2,
       accent: 'en-GB',
       speechRate: 0.92,
       theme: 'light',
@@ -104,7 +119,10 @@ export function createInitialProgress() {
 const usableProgress = p => Boolean(p) && typeof p === 'object' && Boolean(p.wordStates) && Array.isArray(p.attempts);
 function tidyProgress(p) {
   const initial = createInitialProgress();
-  p.settings = { ...initial.settings, ...(p.settings || {}) };
+  const old = p.settings || {};
+  p.settings = { ...initial.settings, ...old };
+  // 40 a day was the old default and more than anyone can keep up with. Another number was chosen by the learner and stays.
+  if (!old.wordPlan && Number(old.dailyNewWordGoal) === 40) p.settings.dailyNewWordGoal = DAILY_NEW_WORDS;
   p.reading = p.reading || {};
   p.novelWords = Array.isArray(p.novelWords) ? p.novelWords : [];
   p.novelGrammar = Array.isArray(p.novelGrammar) ? p.novelGrammar : [];
@@ -229,6 +247,23 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     writeKey(PROGRESS_KEY, progress);
   }
 
+  function schedule(key, prev, step, counts, passed, now) {
+    const at = new Date(now).toISOString();
+    progress.wordStates[key] = {
+      level: Math.min(3, step),
+      step,
+      seen: true,
+      seenAt: prev.seenAt || at,
+      firstAt: prev.firstAt || (isStarted(prev) ? prev.seenAt : at),
+      lastReviewedAt: at,
+      dueAt: now + SRS_INTERVALS_DAYS[step] * DAY_MS,
+      reviewCount: (prev.reviewCount || 0) + 1,
+      delayedRecallTotal: (prev.delayedRecallTotal || 0) + (counts ? 1 : 0),
+      delayedRecallPassed: (prev.delayedRecallPassed || 0) + (counts && passed ? 1 : 0)
+    };
+    saveProgress();
+  }
+
   const api = {
     get isStorageOK() {
       return storageOK;
@@ -302,20 +337,24 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       if (!key) return;
       const clamped = Math.max(0, Math.min(3, Number(level) || 0));
       const prev = this.getWordState(key);
-      const wasDue = prev.seen && prev.dueAt > 0 && prev.dueAt <= now && prev.reviewCount > 0;
-      const countDelayed = isDelayedReview || wasDue;
-
-      progress.wordStates[key] = {
-        level: clamped,
-        seen: true,
-        seenAt: prev.seenAt || new Date(now).toISOString(),
-        lastReviewedAt: new Date(now).toISOString(),
-        dueAt: now + SRS_INTERVALS_DAYS[clamped] * DAY_MS,
-        reviewCount: (prev.reviewCount || 0) + 1,
-        delayedRecallTotal: (prev.delayedRecallTotal || 0) + (countDelayed ? 1 : 0),
-        delayedRecallPassed: (prev.delayedRecallPassed || 0) + (countDelayed && clamped >= 2 ? 1 : 0)
-      };
-      saveProgress();
+      const countDelayed = isDelayedReview || isDue(prev, now);
+      schedule(key, prev, stepForLevel(prev, clamped, now), countDelayed, clamped >= 2, now);
+    },
+    // The result of a real question. Only an answer on the due day moves a word on, so extra practice never stretches the wait.
+    // introduce: this is the lesson where the word is taught. Without it, a word that has not been taught is never put on the calendar.
+    gradeWord(word, ok, { hinted = false, introduce = false, now = Date.now() } = {}) {
+      refresh();
+      const key = normalizeWordKey(word);
+      if (!key) return null;
+      const prev = this.getWordState(key), started = isStarted(prev), due = isDue(prev, now), step = stepOf(prev);
+      if (!started && !introduce) {
+        if (!ok) this.markWordSeen(key, now);
+        return { moved: false, step: 0, dueAt: this.getWordState(key).dueAt };
+      }
+      if (started && ok && !due) return { moved: false, step, dueAt: prev.dueAt };
+      const next = !ok ? 0 : hinted ? Math.max(1, step) : Math.min(SRS_INTERVALS_DAYS.length - 1, step + 1);
+      schedule(key, prev, next, due && step > 0, ok, now);
+      return { moved: true, step: next, dueAt: progress.wordStates[key].dueAt };
     },
     // Undo only the most recent rating if no later review changed this word.
     undoWordRating(word,before,after) {
@@ -633,7 +672,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
       saveProgress();
     },
     getDueWords(now = Date.now()) {
-      return this.getMasterVocabulary().filter(v => v.state.seen && v.state.dueAt <= now);
+      return this.getMasterVocabulary().filter(v => isDue(v.state, now));
     },
     getLatestMistakes() {
       const latestByQ = new Map();
@@ -644,7 +683,7 @@ export function createStore(storageAdapter = getDefaultStorage()) {
     },
     getPacingRecommendation(now = Date.now()) {
       const vocab = this.getMasterVocabulary();
-      const dueCount = vocab.filter(v => v.state.seen && v.state.dueAt <= now).length;
+      const dueCount = vocab.filter(v => isDue(v.state, now)).length;
       const totals = vocab.reduce(
         (acc, v) => {
           acc.total += v.state.delayedRecallTotal || 0;
@@ -653,43 +692,43 @@ export function createStore(storageAdapter = getDefaultStorage()) {
         },
         { total: 0, passed: 0 }
       );
-      const goal = progress.settings.dailyNewWordGoal || 40;
+      const goal = progress.settings.dailyNewWordGoal || DAILY_NEW_WORDS;
 
       if (totals.total < 5) {
         return {
-          recommended: Math.max(30, Math.min(50, goal)),
+          recommended: Math.min(DAILY_NEW_WORDS, goal),
           recallRate: null,
           dueCount,
           status: 'calibrating',
-          message: '延遲回想樣本尚不足（需累計至少 5 次到期複習），建議先維持每日 30–40 個新詞接觸，觀察 3 天後回想率再微調。'
+          message: '到期複習還不到 5 次，看不出記得多少。先一天 10 個新詞，過幾天再調整。'
         };
       }
 
       const recallRate = Math.round((totals.passed / totals.total) * 100);
       if (recallRate < 70 || dueCount > 35) {
         return {
-          recommended: 30,
+          recommended: 5,
           recallRate,
           dueCount,
           status: 'ease',
-          message: `延遲回想率 ${recallRate}%（待複習 ${dueCount} 詞）。建議先降至每日 30 詞，優先消化到期複習。`
+          message: `延遲回想率 ${recallRate}%（待複習 ${dueCount} 詞）。先把新詞降到一天 5 個，優先清掉到期的字。`
         };
       }
       if (recallRate >= 85 && dueCount <= 15) {
         return {
-          recommended: 50,
+          recommended: 15,
           recallRate,
           dueCount,
           status: 'boost',
-          message: `延遲回想率 ${recallRate}% 表現穩定！可將每日新詞接觸提高至 45–50 詞。`
+          message: `延遲回想率 ${recallRate}% 記得很穩，想多學可以加到一天 15 個。`
         };
       }
       return {
-        recommended: 40,
+        recommended: DAILY_NEW_WORDS,
         recallRate,
         dueCount,
         status: 'steady',
-        message: `延遲回想率 ${recallRate}% 位於理想區間，建議維持每日 35–40 詞節奏。`
+        message: `延遲回想率 ${recallRate}% 剛剛好，維持一天 10 個新詞左右。`
       };
     },
     exportCurriculum() {
