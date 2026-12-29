@@ -56,12 +56,14 @@ async function waitDeferred(page){
  const errors=await page.locator('#app').evaluate(el=>Array.from(el.querySelectorAll('*')).filter(n=>Object.entries(n.dataset||{}).some(([k,v])=>k.startsWith('ecuDeferred')&&v==='error')).length);
  assert.equal(errors,0,'Deferred feature failed to load');
 }
+// WebKit reports a download of our own that a reload cut short as an access control error.
+const cutShort=m=>process.env.ECU_ENGINE==='webkit'&&m.includes(new URL(base).host+'/')&&m.endsWith('due to access control checks.');
 async function goto(page,route){await page.goto(base+'#/'+route,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.ecuAppReady===true);await page.locator('#app .footer-note').waitFor({state:'attached'});await waitDeferred(page);if(route.startsWith('university'))await page.locator('#universityRoot '+(route==='university/exam'?'.up-exam-list':route.startsWith('university/exam/')?'.up-exam':route.includes('/')?'.up-chapter':'.up-volume')).first().waitFor();await page.waitForTimeout(150);}
 try{
  for(const [width,height] of sizes){
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<=1024});
   const page=await context.newPage(),errors=[];page.setDefaultTimeout(15000);
-  page.on('pageerror',e=>errors.push(e.message));
+  page.on('pageerror',e=>{if(!cutShort(e.message))errors.push(e.message);});
   // Name the module and reason when a deferred feature fails, so a failed run can be traced.
   page.on('console',m=>{if(/ECU feature unavailable/.test(m.text()))console.log('['+width+'x'+height+'] '+page.url()+' '+m.text());});page.on('requestfailed',r=>{if(/\.m?js(\?|$)/.test(r.url()))console.log('['+width+'x'+height+'] request failed '+r.url()+' '+r.failure()?.errorText);});page.on('response',r=>{if(/\.m?js(\?|$)/.test(r.url())&&!/javascript/.test(r.headers()['content-type']||''))console.log('['+width+'x'+height+'] '+r.status()+' '+r.url()+' came as '+JSON.stringify(r.headers()));});
   try{
