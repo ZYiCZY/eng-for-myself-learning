@@ -26,7 +26,7 @@
 | BANK | 銀行、信用卡、虛構股市、銀行內提款機 | 小島銀行 | `town/js/bank.js` | `ecu_town_v1` 的 `bank` | town-bank-test、town-bank-smoke | `f8c6bad` |
 | PURSE | 兩座島共用的錢、好感度、帳本 | 兩座島 | `town/js/shared.js` | `ecu_town_v1`、`ecu_studio_v1` | shared-purse-test、town-shared-smoke | `f8c6bad` |
 | MAP1 | 原本的英語島與手機模擬機 | `#/home/map`、`#/home/phone` | `js/island.js`、`js/iphone-os.js` | `ecu_studio_v1` 的 `island:life:v1` | phone-apps-smoke、island-residents-smoke | `f8c6bad` |
-| VOCAB | 詞庫、間隔複習、文法筆記 | `#/vocab`、`#/review` | `js/store.js` | `ecu_progress_v2`、`ecu_curriculum_v2` | study-store-test、study-workflow-test | 見下方「這次改動」 |
+| VOCAB | 詞庫、間隔複習、文法筆記 | `#/vocab`、`#/review` | `js/store.js`、`js/word-plan.js`、`js/word-practice.js`、`js/rumble.js` | `ecu_progress_v2`、`ecu_curriculum_v2` | word-review-test、rumble-test、words-smoke、study-store-test、study-workflow-test | 見下方「這次改動」 |
 | TOWNREV | 小島與電臺收的字接進複習 | 自動 | `js/town-review.js`、`js/media-words.js` | `ecu_studio_v1`、`ecu_media_words_v1` | town-english-smoke、town-air-smoke | `f8c6bad` |
 | EXAM-EN | TOEIC、IELTS、TOEFL 專項 | `#/exams` | `js/skill-lab.js`、`js/toeic-variants.js`、`js/timed-toeic.js`、`js/toeic-reading.js` | `ecu_skill_practice_v1`；限時卷在 `ecu_studio_v1` 的 `timed:toeic` | toeic-variant-test、toeic-reading-test、toeic-reading-smoke、study-workflow-test | `f8c6bad` |
 | EXAM-IM | 資管所考試線（195 題選擇、24 題手寫自評） | `#/university/exam` | `js/exam-line.js` | `ecu_studio_v1` 的 `press-exam:`、`press-written:` | exam-line-test、university-press-smoke | 見下方「這次改動」 |
