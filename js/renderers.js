@@ -2,12 +2,13 @@ import {mysteryLesson} from './mystery-files.js?v=20261225-desk1';
 import {getAccent} from './human-audio.js?v=20261229-books18';
 import { readingStats, studioLog } from './studios.js?v=20261215-audio1';
 import { practiceHistory } from './skill-lab.js?v=20261215-audio1';
-import { getGrammarMistakes } from './academy.js?v=20261215-audio1';
-import { renderJourney } from './journey.js?v=20261215-audio1';
+import { getGrammarMistakes } from './academy.js?v=20261229-words1';
+import { renderJourney } from './journey.js?v=20261229-words1';
 import { getEpisodeCover } from './episode-covers.js?v=20261215-audio1';
 import { exportMenu } from './newspaper.js?v=20261224-read2';
 import { getPressCover } from './press-covers.js?v=20261215-audio1';
-import { LEVEL_LABELS } from './store.js?v=20261224-safe1';
+import { LEVEL_LABELS, SRS_INTERVALS_DAYS, DAILY_NEW_WORDS, stepForLevel } from './store.js?v=20261229-words1';
+import {planWords} from './word-plan.js?v=20261229-words1';
 import { QUIZ_TYPES, SCHEMA_VERSION, normalizeWordKey } from './schema.js?v=20261215-audio1';
 import { getPosterForSeries } from './ui-shared.js?v=20261215-audio1';
 
@@ -48,12 +49,12 @@ export const isLabReading = l => /^LAB-/i.test(l.episode || '') || /^press-lab-/
 export const isPressReading = l => l.kind === 'press' || isLabReading(l);
 const byEpisode = (a,b) => String(a.episode || a.id).localeCompare(String(b.episode || b.id), undefined, { numeric: true });
 
-const LEVEL_NEXT = ['重測', '+1天', '+3天', '+7天'];
+const nextWait = (state, level) => level ? `+${SRS_INTERVALS_DAYS[stepForLevel(state, level)]}天` : '重測';
 export function renderLevelButtons(word, state, { isDelayedReview = false } = {}) {
   return `<div class="row" role="group" aria-label="熟練度評級">
     ${LEVEL_LABELS.map((label, idx) => {
       const selected = state.seen && state.level === idx;
-      return `<button type="button" class="btn sm ${selected ? 'selected' : ''}" data-rate-word="${esc(word)}" data-level="${idx}" data-delayed="${isDelayedReview ? '1' : '0'}">${label} · ${LEVEL_NEXT[idx]}</button>`;
+      return `<button type="button" class="btn sm ${selected ? 'selected' : ''}" data-rate-word="${esc(word)}" data-level="${idx}" data-delayed="${isDelayedReview ? '1' : '0'}">${label} · ${nextWait(state, idx)}</button>`;
     }).join('')}
   </div>`;
 }
@@ -191,8 +192,8 @@ export function renderHome(store, uiState = {}) {
       <section class="card">
         <h2>每日新詞節奏與學習基準</h2>
         <div class="row mt-sm">
-          <label for="dailyGoalInput" class="small"><strong>每日新詞接觸目標（建議 30–50）</strong></label>
-          <input id="dailyGoalInput" class="field" type="number" min="15" max="80" step="5" value="${progress.settings.dailyNewWordGoal}" style="width:86px">
+          <label for="dailyGoalInput" class="small"><strong>每天學幾個新詞（建議 ${DAILY_NEW_WORDS}）</strong></label>
+          <input id="dailyGoalInput" class="field" type="number" min="1" max="50" step="1" value="${progress.settings.dailyNewWordGoal}" style="width:86px">
           <span class="small muted">詞 / 日</span>
         </div>
         <div class="callout info mt-sm">
@@ -281,7 +282,7 @@ function renderReadingWorkspace(store, lesson, uiState) {
             <p class="small muted mt-sm mb-0">做完本篇 ${lesson.quiz.length} 題理解與詞彙檢核，確認剛才真的看懂而不是只看過。</p>
             <div class="row mt-sm">
               <button type="button" class="btn primary sm" data-start-lesson-quiz="${esc(lesson.id)}">開始本篇理解測驗（${lesson.quiz.length} 題）→</button>
-              <button type="button" class="btn sm" data-reading-deck>複習本篇詞卡 →</button>
+              <button type="button" class="btn sm" data-reading-deck>複習練這篇的單字 →</button>
             </div>
           </div>
         ` : ''}
@@ -297,8 +298,8 @@ function renderReadingAfter(lesson, uiState, rd, split) {
   return `
       <section class="card">
         <h2>本篇詞彙 · 混合學習</h2>
-        <p class="small muted">新詞與已收錄詞在同一個流程回想；也可以直接點字查看解釋。</p>
-        <div class="row"><button class="btn primary" data-reading-deck>本篇詞卡 →</button></div>
+        <p class="small muted">先作答再看答案；也可以直接點字查看解釋。</p>
+        <div class="row"><button class="btn primary" data-reading-deck>練這篇的單字 →</button></div>
         <details class="mt-md" data-reader-panel="lesson-vocab" ${uiState.readerPanels?.["lesson-vocab"]===false?"":"open"}><summary>完整本篇詞彙（${(split.fresh.length+split.review.length)} 詞）</summary><div class="row mt-sm" style="flex-wrap:wrap;gap:6px">${[...split.fresh,...split.review].map(w=>`<button type="button" class="btn sm" data-open-word="${esc(w.word)}" data-lesson-id="${esc(lesson.id)}">${esc(w.word)}</button>`).join('')||'<span class="small muted">無</span>'}</div></details>
       </section>
 
@@ -394,7 +395,7 @@ function renderPressFeature(lesson, uiState, {split, wordCount, hasStrongLanguag
             <p class="small muted mt-sm mb-0">做完本篇 ${lesson.quiz.length} 題理解與詞彙檢核，確認剛才真的看懂而不是只看過。</p>
             <div class="row mt-sm">
               <button type="button" class="btn primary sm" data-start-lesson-quiz="${esc(lesson.id)}">開始本篇理解測驗（${lesson.quiz.length} 題）→</button>
-              <button type="button" class="btn sm" data-reading-deck>複習本篇詞卡 →</button>
+              <button type="button" class="btn sm" data-reading-deck>複習練這篇的單字 →</button>
             </div>
           </div>
         ` : ''}
@@ -914,49 +915,25 @@ export function renderReview(store, uiState) {
   const grammarMistakes = getGrammarMistakes();
   const totalMistakes = mistakes.length + grammarMistakes.length;
   const pacing = store.getPacingRecommendation();
-  const currentDue = due[0] || null;
+  const plan = planWords(store.getMasterVocabulary(), { remaining: 0 });
 
   return `
-    <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/game-arena.webp')"><div class="eyebrow">MEMORY VAULT · REVIEW</div><h1>記憶寶庫</h1><p>你的到期詞彙與錯題都在這裡，逐一翻開回想，把陌生變成熟悉。</p><div class="row"><span class="tag neutral">待複習 ${due.length} 詞</span><span class="tag neutral">錯題 ${totalMistakes} 題</span></div></section>
+    <section class="hero-card hero-poster learning-hero" style="--hero-img:url('./assets/posters/game-arena.webp')"><div class="eyebrow">MEMORY VAULT · REVIEW</div><h1>記憶寶庫</h1><p>你的到期詞彙與錯題都在這裡，先想答案再對，把陌生變成熟悉。</p><div class="row"><span class="tag neutral">待複習 ${due.length} 詞</span><span class="tag neutral">錯題 ${totalMistakes} 題</span></div></section>
     <section class="card">
       <div class="eyebrow">SPACED REPETITION & MISTAKE NOTEBOOK</div>
       <h2>間隔複習與錯題本</h2>
       <div class="callout info mb-0">
-        <strong>排程規則：</strong>不熟（立即重測）· 認得（+1 天）· 熟悉（+3 天）· 會使用（+7 天）。<br>
+        <strong>怎麼排：</strong>到期那天答對，下次就隔更久：1、3、7、16、30、60、120 天。答錯就從頭開始。提早加練不會改日期。<br>
         <strong>延遲回想建議：</strong>${esc(pacing.message)}
       </div>
     </section>
 
     <div class="grid-2">
       <section class="card">
-        <div class="row between">
-          <h2>今日到期詞彙（${due.length}）</h2>
-          ${currentDue ? `<div class="row" style="gap:6px"><button type="button" class="btn sm" data-speak="${esc(currentDue.word)}" data-speak-accent="en-GB">🇬🇧 英</button><button type="button" class="btn sm" data-speak="${esc(currentDue.word)}" data-speak-accent="en-US">🇺🇸 美</button></div>` : ''}
-        </div>
-        ${currentDue ? `
-          <div style="padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface-alt);margin-top:10px">
-            <div class="row between">
-              <span class="tag neutral">${esc(currentDue.pos)}</span>
-              <span class="small muted">來源：${esc(currentDue.sources.map(s => s.label).join(', '))}</span>
-            </div>
-            <h3 style="font-family:var(--font-serif);font-size:30px;margin:10px 0 4px">${esc(currentDue.word)}</h3>
-            ${currentDue.ipa ? `<p class="small muted" style="margin:0 0 8px">${esc(currentDue.ipa)}</p>` : ''}
-            ${uiState.reviewRevealed ? `
-              <p class="word-en" style="margin-bottom:4px">${esc(currentDue.en)}</p>
-              <p class="word-zh" style="margin-bottom:8px">${esc(currentDue.zh)}</p>
-              ${currentDue.coll ? `<div style="margin-bottom:8px"><span class="word-coll">${esc(currentDue.coll)}</span></div>` : ''}
-              ${currentDue.examples[0] ? `<div class="word-example">${esc(currentDue.examples[0].text)}</div>` : ''}
-              <div class="mt-md">
-                <div class="small muted" style="margin-bottom:6px">回想結果評級（將更新延遲回想率）：</div>
-                ${renderLevelButtons(currentDue.word, currentDue.state, { isDelayedReview: true })}
-              </div>
-            ` : `
-              <p class="small muted">先在腦中回想英文解釋與搭配詞，再翻開核對。</p>
-              <button type="button" class="btn primary mt-sm" data-act="revealReviewCard">翻開解釋</button>
-            `}
-          </div>
-          ${due.length > 1 ? `<p class="small muted mt-sm mb-0">佇列中尚有 ${due.length - 1} 個到期詞彙。</p>` : ''}
-        ` : `<div class="empty-box">目前沒有到期的複習詞彙。可到劇集閱讀或詞庫標記單字熟練度。</div>`}
+        <h2>今天到期的字（${due.length}）</h2>
+        <p>${due.length ? '先作答，再看答案。答完會自動排下一次複習。' : '今天沒有到期的字。'}${plan.saved ? `你收下但還沒學的字有 ${plan.saved} 個，會優先當新字。` : ''}</p>
+        <div class="row"><button type="button" class="btn primary" data-daily-deck>開始練 →</button><button type="button" class="btn" data-guild-tab="brawl">⚔ 用亂鬥練</button></div>
+        ${due.length ? `<div class="row mt-md" style="flex-wrap:wrap;gap:6px">${due.slice(0, 24).map(w => `<button type="button" class="btn sm" data-open-word="${esc(w.key)}">${esc(w.word)}</button>`).join('')}${due.length > 24 ? `<span class="small muted">還有 ${due.length - 24} 個</span>` : ''}</div>` : ''}
       </section>
 
       <section class="card">

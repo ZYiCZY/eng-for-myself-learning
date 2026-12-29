@@ -4,7 +4,7 @@ import {MISSIONS,face,readMissionLog,saveMissionLog} from './missions.js?v=20261
 import {newRun,readRun,orderOf,beatOf,advance,finished,endingOf,ready,act,small,judge,settle} from './mission-run.js?v=20261228-quest1';
 import {portrait} from './academy-cast.js?v=20261215-audio1';
 import {savePractice} from './skill-lab.js?v=20261215-audio1';
-import {loadGameProfile,saveGameProfile} from './game.js?v=20261215-audio1';
+import {loadGameProfile,saveGameProfile} from './game.js?v=20261229-words1';
 import {bumpDeed} from './guild-deeds.js?v=20261228-stars1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 const SOUND='quest:sound',TONE=['會出問題','可以，但還能更好','說得漂亮'],QUEST_ART=['cafe','office','investigation','bridge'];

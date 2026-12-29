@@ -238,7 +238,7 @@ try{
    assert.equal(await defence.getByLabel('我的英文回答／口說後整理',{exact:true}).inputValue(),'Synthetic academic answer.');
    await page.evaluate(raw=>{if(raw===null)localStorage.removeItem('ecu_studio_v1');else localStorage.setItem('ecu_studio_v1',raw)},academicBefore);
    // Verify deduplication, Taipei-day boundaries, separate modes and hint tracking.
-   const weekly=await page.evaluate(async()=>{const {weeklyExamEvidence}=await import('./js/journey.js?v=20261217-rc5.4');const now=new Date('2026-12-17T12:00:00Z');return weeklyExamEvidence({
+   const weekly=await page.evaluate(async()=>{const {weeklyExamEvidence}=await import('./js/journey.js?v=20261229-words1');const now=new Date('2026-12-17T12:00:00Z');return weeklyExamEvidence({
      old:{id:'old',mode:'part5',questionId:'q1',skill:'詞性',correct:false,at:'2026-12-10T15:59:00Z'},
      first:{id:'first',mode:'part5',questionId:'q1',skill:'詞性',correct:false,at:'2026-12-10T16:00:00Z'},
      latest:{id:'latest',mode:'part5',questionId:'q1',skill:'詞性',correct:true,hint:true,at:'2026-12-17T10:00:00Z'},

@@ -1,6 +1,6 @@
 // V6.2 information architecture: existing page IDs stay valid; only entry hierarchy changes.
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-import {renderGuildHall} from './guild-hall.js?v=20261228-stars1';
+import {renderGuildHall} from './guild-hall.js?v=20261229-words1';
 import {ereaderDoor} from './ereader.js?v=20261225-shelf1';
 export const GROUPS=[
 {id:'home',label:'英語島',icon:'⌂',items:[['home','英語島 · 日常生活'],['review','記憶寶庫 · 複習與錯題'],['analytics','學習分析'],['overview','完整教材總覽']]},
@@ -81,14 +81,14 @@ export function renderHub(view,store){
  exams:['EXAM CENTRE','考試中心','多益、雅思、托福分開，不用先找練習工具。',[
  ['toeic','TOEIC 多益','目標 870 · Part 5–7、聽力、限時閱讀','870'],['ielts','IELTS 雅思','目標各科 6.5 · 閱讀、聽力、口說、寫作','6.5'],['toefl','TOEFL 托福','學術閱讀、聽力、口說與寫作','T'],['exam','教材綜合題庫','按教材、題型、考試標籤篩選','▣']]]
  }[view];if(!content)return '';
- return heading(...content.slice(0,3))+'<div class="hub-grid">'+content[3].map(([id,t,d,i])=>tile('data-entry="'+id+'"',t,d,i)).join('')+'</div>'+(view==='learn'?'<section class="card"><h2>記憶寶庫</h2><p>'+due+' 詞已到期。</p>'+button('data-entry="review"','回顧單字與錯題')+'</section>':'');
+ return heading(...content.slice(0,3))+'<div class="hub-grid">'+content[3].map(([id,t,d,i])=>tile('data-entry="'+id+'"',t,d,i)).join('')+'</div>'+(view==='learn'?'<section class="card"><h2>記憶寶庫</h2><p>'+due+' 詞已到期。</p>'+button('data-daily-deck','今天的單字','primary')+button('data-guild-tab="brawl"','⚔ 公會亂鬥')+button('data-entry="review"','回顧單字與錯題')+'</section>':'');
 }
 // Secondary shortcuts only: the Journey and Skill Hub own the main learning categories.
 export function renderDashboard(store,journey='',resumes=[]){
  const due=store.getDueWords().length,wrong=store.getLatestMistakes().length;
  return '<div class="study-resume-panel"><h3>接續上次</h3>'+
  (resumes.length?'<div class="hub-grid">'+resumes.map(x=>tile(x.attrs,x.title,x.desc,'↗')).join('')+'</div>':'<p class="small muted">目前沒有可接續的學習項目。</p>')+
- journey+'<h3>其他快捷操作</h3><div class="row">'+button('data-daily-deck','開始混合詞卡','primary')+button('data-entry="review"','到期 '+due+' 詞 · 原題錯題 '+wrong)+button('data-memory-map','弱點地圖')+button('data-guild-tab="map"','世界地圖')+button('data-entry="game"','冒險者公會')+button('data-entry="overview"','完整教材總覽')+button('data-entry="data"','資料與備份')+'</div></div>';
+ journey+'<h3>其他快捷操作</h3><div class="row">'+button('data-daily-deck','今天的單字','primary')+button('data-entry="review"','到期 '+due+' 詞 · 原題錯題 '+wrong)+button('data-memory-map','弱點地圖')+button('data-guild-tab="map"','世界地圖')+button('data-entry="game"','冒險者公會')+button('data-entry="overview"','完整教材總覽')+button('data-entry="data"','資料與備份')+'</div></div>';
 }
 export function renderAcademyHub(status,log={}){
  const next=status.find(x=>x.available&&!x.done),passed=status.filter(x=>x.done).length;
