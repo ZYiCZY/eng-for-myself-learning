@@ -1,16 +1,16 @@
 {
  "format": 1,
- "code": "3e577cf3b7de6738",
+ "code": "8ed464b34be2f3d7",
  "packs": [
   {
    "id": "core",
    "icon": "🏝️",
    "name": "英語島核心包",
    "note": "整個網站和小島：地圖、建築、人物、家具、動作、朋友的對話、題庫、案件和文章。其他包都要先有它。",
-   "version": "54ee826d2ed6ddfb",
+   "version": "df75de304bd02846",
    "count": 491,
-   "bytes": 31076127,
-   "updated": "2026-12-29T07:26:26.357Z"
+   "bytes": 31143028,
+   "updated": "2026-12-29T07:48:59.967Z"
   },
   {
    "id": "town-voice",
@@ -37,10 +37,10 @@
    "icon": "📝",
    "name": "考試聽力包",
    "note": "TOEIC、IELTS、TOEFL 聽力和聽寫的音檔。題目文字已在核心包。",
-   "version": "0f4df72b559068f0",
-   "count": 236,
-   "bytes": 8415548,
-   "updated": "2026-12-26T04:39:55.004Z"
+   "version": "e0c690dd24acdcbd",
+   "count": 267,
+   "bytes": 9922895,
+   "updated": "2026-12-29T07:48:59.967Z"
   },
   {
    "id": "books",
@@ -76,11 +76,11 @@
    "id": "lines",
    "icon": "💬",
    "name": "課文句子配音包",
-   "note": "課文、例句和文法句子的配音。",
-   "version": "e099c88970f8985b",
-   "count": 4532,
-   "bytes": 118691519,
-   "updated": "2026-12-28T09:01:37.893Z"
+   "note": "課文、例句、文法句子、多益文章，還有 A1 到 B1 教材的朗讀。",
+   "version": "8fd1defe9c334d30",
+   "count": 9171,
+   "bytes": 257022098,
+   "updated": "2026-12-29T07:48:59.967Z"
   },
   {
    "id": "cast",
