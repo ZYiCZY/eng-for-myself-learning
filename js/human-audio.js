@@ -4,6 +4,7 @@ import {HUMAN_AUDIO,HUMAN_LESSONS,ACTING_SCRIPTS} from './human-audio-catalog.js
 import {NEURAL_SCENES,NEURAL_WORD_SLUGS,NEURAL_WORD_BASE} from './neural-audio-catalog.js?v=20261217-voice2';
 import {RECORDED_LINES,RECORDED_LINE_BASE} from './recorded-lines-catalog.js?v=20261225-gemini1';
 import {NEURAL_LINES,NEURAL_LINE_BASE} from './neural-lines-catalog.js?v=20261229-voice17';
+import {BOOK_LINES,BOOK_LINE_BASE} from './book-lines-catalog.js?v=20261229-books18';
 import {lineKey} from './voice-key.js?v=20261215-audio1';
 import {duckMusic} from './music-player.js?v=20261217-voice2';
 import {claimAudio,onAudioClaim} from './audio-arbiter.js';
@@ -63,7 +64,7 @@ export function matchAudio(text,{accent='en-GB',sense='',pos='',kind=''}={},reco
 function makeNeuralLineItem(rawText,key,code){
  const isUS=code==='u',long=String(rawText||'').length>400;
  return {id:'neural-line-'+code+'-'+key,text:String(rawText||'').trim(),accent:isUS?'en-US':'en-GB',
-  speaker:isUS?'Edge Neural · Andrew (US)':'Edge Neural · Sonia (UK)',credit:'Microsoft Edge Neural TTS（AI 神經語音 · 非真人）',license:'免費神經語音示範',
+  speaker:isUS?'Edge Neural (US)':'Edge Neural (UK)',credit:'Microsoft Edge Neural TTS（AI 神經語音 · 非真人）',license:'免費神經語音示範',
   url:NEURAL_LINE_BASE+'/'+(isUS?'us':'gb')+'/'+key+'.mp3',kind:long?'article':'line',human:false,neural:true,status:'neural-tts'};
 }
 function makeNeuralWordItem(rawText,slug,acc){
@@ -117,6 +118,8 @@ export function matchNeuralAudio(text,{accent='en-GB',kind=''}={}){
    const codes=accent==='compare'&&have.length>1?['g','u']:[have.includes(want)?want:have[0]];
    return {items:codes.map(c=>makeNeuralLineItem(text,lk,c))};
  }
+ // The long textbooks (B2 to C2) are kept outside the published site, which has a size limit.
+ if(BOOK_LINES.has(lk))return {items:[{...makeNeuralLineItem(text,lk,'g'),url:BOOK_LINE_BASE+'/'+lk+'.mp3'}]};
  // 3) Match pre-synthesized Edge Neural Master Vocabulary UK & US word MP3s
  const slug=wordSlug(text);
  if(slug&&NEURAL_WORD_SLUGS.has(slug)){
@@ -567,6 +570,8 @@ export async function speakText(text,{accent=getAccent(),forceAccent=false,rate=
      const quick=await playQuickMP3(neuralRes.items[0],{rate,onStarted});
      if(quick)return quick;
    }
+   // Read in place: when the file cannot be reached, the device speaks instead of a player opening over the page.
+   if(inline){report('這一段的預錄音檔現在載入不了，改用裝置內建語音。');return speakBrowserFallback(text,{accent:preferred,rate,onStarted});}
    creditStart=onStarted;return setQueue(neuralRes.items,{rate,hidden});
  }
  // Tier 4: a single word may have a volunteer's recording online

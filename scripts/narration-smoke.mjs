@@ -13,6 +13,11 @@ try{await Promise.all([['phone',{viewport:{width:390,height:844},hasTouch:true}]
   if(slug!=='good-morning-rosa')assert.equal(await b.textContent(),'■','still marked as playing');await b.click();
  }
  assert.deepEqual(await page.evaluate(()=>window.robot),[]);
+ // A long book keeps its sound outside the site; without a connection to it the device reads in place.
+ const far=[];let reach=true;await context.route('https://raw.githubusercontent.com/**',r=>{far.push(r.request().url());return reach?r.fulfill({path:'assets/human-audio/northwind-gb.mp3',contentType:'audio/mpeg'}):r.abort();});
+ await page.goto(base+'#/university/designing-research/1');const long=page.locator('.up-chapter [data-press-listen="text"]').first();await long.waitFor();await long.click();await page.waitForTimeout(3200);
+ assert(far[0]?.includes('/voice-books/gb/'));assert.equal(await long.textContent(),'■');assert.deepEqual(await page.evaluate(()=>window.robot),[]);await long.click();
+ reach=false;await page.locator('.up-chapter [data-press-listen="text"]').nth(1).click();await page.waitForFunction(()=>window.robot.length===1);assert.equal(await page.locator('#humanAudioDialog[open]').count(),0);await page.evaluate(()=>{window.robot=[];});
  const say=word=>page.evaluate(async w=>{const src=document.querySelector('script[src*="app.js"]').src,text=await(await fetch(src)).text(),url=text.match(/'\.\/(speech\.js\?v=[^']+)'/)[1],m=await import(new URL(url,src));const r=await m.speakText(w,{accent:'en-GB'});m.stopSpeaking();return r;},word);
  assert.equal((await say('pendulum')).tier,'human');assert.equal((await say('zyzzyva')).tier,'browser-tts');online=false;assert.equal((await say('quokka')).tier,'browser-tts');
  assert.deepEqual(await page.evaluate(()=>window.robot),['zyzzyva','quokka']);assert.deepEqual(errors,[]);await context.close();console.log('ok   '+name);

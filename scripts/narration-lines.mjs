@@ -4,8 +4,8 @@ import {readFile,readdir} from 'node:fs/promises';
 globalThis.localStorage??={getItem:()=>null,setItem(){},removeItem(){}};
 const [{SEED_LESSONS},studios,scenario,skill,packs,tr,stories,novel,{matchAudio,matchNeuralAudio},{lineKey},{NEURAL_LINES},{parseVolume},{spoken}]=await Promise.all([
  '../js/seed.js','../js/studios.js','../js/scenario-missions.js','../js/skill-lab.js','../js/exam-packs.js','../js/toeic-reading.js','../js/interactive-stories.js','../js/visual-novel.js','../js/human-audio.js','../js/voice-key.js','../js/neural-lines-catalog.js','../js/press-format.js','../js/university-press.js'].map(f=>import(f)));
-// The levels whose books are recorded. The harder books are long: B2 to C2 together are about 13 hours of sound.
-export const BOOK_LEVELS=['A1','A2','B1'];
+// The published site has a size limit, so the long books (B2 to C2) keep their sound in the voice-books branch; see js/book-lines-catalog.js.
+export const BOOK_LEVELS=['A1','A2','B1'],OUTSIDE_LEVELS=['B2','C1','C2'];
 const usable=t=>typeof t==='string'&&/[A-Za-z]/.test(t)&&!/[\u4e00-\u9fff]/.test(t);
 export async function narration(levels=BOOK_LEVELS){
  const out=new Map(),add=(text,codes='gu')=>{if(!usable(text))return;const key=lineKey(text);if(key)for(const code of codes)out.set(code+key,{key,code,text:text.trim()});};
