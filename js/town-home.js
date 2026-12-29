@@ -31,6 +31,17 @@ export function mountTownHome(open,release=false,store=null){
 function full(on){document.body.classList.toggle('town-full',on);let b=document.querySelector('.town-small');if(on&&!b){b=document.createElement('button');b.type='button';b.className='btn sm town-small';b.textContent='✕';b.setAttribute('aria-label','離開小島全螢幕');b.onclick=()=>{full(false);document.querySelector('[data-town-full]')?.focus();};host().append(b);}if(!on)b?.remove();}
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-town-full]'))full(true);});
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-town-menu]'))document.getElementById('menuBtn')?.click();});
+// The island is a page inside this one, so until it is clicked the arrow keys come here instead. Hand them over, first press included.
+const WALK=/^(?:Arrow(?:Up|Down|Left|Right)|Key[WASDE])$/;
+document.addEventListener('keydown',e=>{
+ if(!WALK.test(e.code)||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(!document.body.classList.contains('town-home')||document.querySelector('dialog[open],.sidebar.open,.app-shell[inert]'))return;
+ if(e.target.closest?.('input,textarea,select,[contenteditable],[role=dialog],[role=slider]'))return;
+ const f=frame(),w=f?.contentWindow;let to;try{to=w.__ready&&(w.document.activeElement||w.document.body);}catch{/* still loading */}
+ if(!to)return;
+ e.preventDefault();f.focus({preventScroll:true});w.focus();
+ to.dispatchEvent(new w.KeyboardEvent('keydown',{key:e.key,code:e.code,repeat:e.repeat,bubbles:true,cancelable:true}));
+});
 // The island saves in its own frame; the strip above it follows what was kept and whether study is wanted at all.
 let last='';
 addEventListener('storage',e=>{
