@@ -1,5 +1,5 @@
 // The old shops made wide: The Copper Kettle, Food Street, The Picture House and Willow & Thread, and what is new in them.
-import {table} from './abroad.js?v=20261228-town32';
+import {table} from './abroad.js?v=20261229-town33';
 const seat=(x,y)=>({x,y}),SERIF='"Alegreya","Noto Serif TC",serif';
 export const SHOPS2={
  curryshop:{who:'asha',en:'Hello, my dear! How hot do you like it?',zh:'哈囉，親愛的！妳能吃多辣？',menu:[['curry','Vegetable curry','蔬菜咖哩飯',9,40],['samosas','Two samosas','兩個咖哩餃',5,20],['lassi','Mango lassi','芒果優格飲',4,12]]},

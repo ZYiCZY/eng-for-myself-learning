@@ -1,5 +1,5 @@
 // What a friend said on the phone carries on face to face: why she came, and the last thing they were talking about.
-import {TEXTS,INDOOR} from './life.js?v=20261226-town31';
+import {TEXTS,INDOOR} from './life.js?v=20261229-town33';
 import {VOICE} from './voices.js';
 /* yes: she said she was on her way. drop: he told her where he was and she simply turned up. no: she said she couldn't, and came after all.
    q: what they talk about next, then her two answers, each with a reply. only: the places q belongs to, where that matters. */
@@ -163,6 +163,8 @@ export function upNext(n,box,place,mode,now){const why=place&&reason(box,place,m
  if(!answered)return {t:chat[0][0],z:chat[0][1],c:m.c,choices:chat.slice(1).map(([a,b])=>({t:a[0],z:a[1],r:b[0],rz:b[1],delta:1})),close:()=>{m.done=true;m.said=now;}};
  if(Number.isFinite(m.said)&&now>=m.said&&now-m.said<REST)return null;
  return {...AFTER[n][m.c],c:m.c,close:()=>{m.done=m.told=true;}};}
+/* A small conversation from the phone, begun face to face instead. */
+export const topic=(n,c)=>{const chat=TEXTS[n].chat[c];return {t:chat[0][0],z:chat[0][1],c,choices:chat.slice(1).map(([a,b])=>({t:a[0],z:a[1],r:b[0],rz:b[1],delta:1})),close(){}};};
 export const indoors=p=>INDOOR.includes(p);
 /* ---- the order of the message list: the newest conversation first ----
    Every message has a running number. Messages saved before there was one are placed by the day and time written on them. */

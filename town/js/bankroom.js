@@ -1,5 +1,5 @@
 // The rooms and screens of Harbour Bank. The sums are in bank.js.
-import * as B from './bank.js?v=20261228-town32';
+import * as B from './bank.js?v=20261229-town33';
 const {RULES,FIRMS,NEWS,TERMS,SAY,pounds}=B;
 export const HOUSE='遊戲裡的假銀行：公司、股價和利率都是編的，不是投資建議。';
 /* Two questions before the card is hers: how it works, asked the way a bank would. */

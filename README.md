@@ -369,6 +369,9 @@ python -m http.server 8765
 - 圖書館、唱片行、機場、學院和四個出國城市也都改成寬版：謎語櫃、開放麥克風（排出整句歌詞）、免稅店、魚缸、電話亭、街角書店、花攤、鳥居、販賣機，以及四個城市的街道地圖（聽英文指路找地點）。咖啡廳、美食街、圖書館、唱片行、機場、學院和城市街上都有桌椅，坐下就能吃東西。
 - 鍵盤：WASD 或方向鍵走路，E、空白鍵或 Enter 做最近的事，Esc 關視窗；開著中文輸入法也能用。在首頁不用先點小島，按了就會走。
 - 朋友有自己的平日與週末作息，會主動傳訊息約見面；半夜傳訊息要等對方早上回。時鐘預設「故事時間」（離開網頁就停、可快轉），也能改成跟著現實時間。快轉與切換都不會漏掉訊息。
+- 朋友的任務：每位朋友 3 個（共 30 個，`town/js/data.js` 的 `MISSIONS`），沒做過的先出現，都做過後同一天不再問；`to` 是東西要交給另一位朋友。
+- 見面聊天：同一天不重複同一個話題。答應邀約後朋友會真的跟著走，箭頭帶路，Harry 約看電影會連票和爆米花一起帶來（`town/js/friends.js` 的 `NEXT`）。自己打的字對不上寫好的回答時，會留在原本的話題並列出可以接的回答。新任務裡七位有 Gemini 錄音的人（六位朋友和 Chloe）先只有文字，等補錄。
+- Esc：關視窗、結束佈置、站起來；對話裡只會按「先不要、再見」這類選項，不會替妳回答題目。
 - 學院有 8 堂短課，每堂三種難度共 96 題，答錯的題目可重做，並連到網站正式課程。小島的分數不計入正式學習紀錄。
 - 存檔在 `ecu_town_v1`，會隨裝置 JSON 備份匯出；還原時已有小島存檔的裝置保留自己的。明信片照片放在瀏覽器 IndexedDB `ecu_town`，不佔學習紀錄的空間，也不在這份 JSON 備份內，要從相簿另外備份。
 - 相簿最多 300 張（不再自動刪掉第 12 張以後的舊照片），記住同行的人、時間和任務，可在背面寫字。可以單張存檔、整本備份成 ZIP（JPEG＋`album.json`）並在別台裝置還原；還原只補缺的，不會重複也不會覆蓋。照片存不進裝置、相簿滿了、上次備份後又多了照片時會提醒。
@@ -394,7 +397,7 @@ python -m http.server 8765
 - 邊讀邊聽（`js/mini-player.js`、`js/air-player.js`）：每一頁上方（寬螢幕在側欄）都有 ♫，可換歌、播收藏的電臺。離開小島後歌曲、電臺和 Podcast 會繼續播；聽單字發音或看影片時電臺會先暫停。選中的電臺、節目和歌有綠框，唱片畫面是會轉的黑膠。小島三首合成曲已於 2026-12-24 下架。
 - ECU 電臺與電視（資料 `js/ecu-radio.js`、畫面 `js/ecu-radio-view.js`、素材 `assets/radio/`）：小島「Radio & TV」和 ♫ 小播放器共用。8 個電臺頻道，每臺一張卡、依序播自己的各集；同一段錄音或同一首歌只屬於一個電臺，播完最後一集就停，下次打開接著上次聽。另有一個約 15 分鐘的「從頭聽到尾」，用同一批錄音接成。11 支短片（6 到 36 秒，慢慢移動的海報配旁白）、11 段循環的安靜畫面（壁爐、雨窗、火車、雲海、海鷗灣、營火、學院長廊、首爾夜景；先靜音，可和電臺一起開）。聲音、畫面都是使用者提供的 AI 生成素材，生成工具的浮水印保留。主持人說的話有逐字稿、中文、單字和一題理解題，單字可收進複習；難度是素材包標的，不是使用者的程度。Harbour FM 的新聞標示虛構；真實新聞另外一個節目，標日期和來源，不會當成最新消息。歌曲只引用唱片行的同一份。加節目：放進檔案、在 `js/ecu-radio.js` 的電臺加一集，再跑 `node scripts/ecu-radio-test.mjs`。
 - 電影（`js/film-library.js`、`js/film-player.js`、`js/film-log.js`、字幕 `films/subs/`）：7 部可以合法免費看的整部電影，小島電影院（買票入座，沒看完票會留著）和「Radio & TV」的 Films 都能看。影片從維基共享資源串流，不放在這個存放庫；美國公共領域的老片在其他國家的著作權狀態可能不同。中英字幕、單句重聽、速度、省流量、接著看、星星、感想和收藏；真正播過九成才算看完。觀影紀錄在 `ecu_films_v1`，會進裝置備份。加電影：先確認來源頁的授權，加一行資料，再跑 `node scripts/films-test.mjs`。
-- 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-carry-test.mjs`、`town-carry-smoke.mjs`、`town-air-smoke.mjs`、`ecu-radio-test.mjs`、`films-test.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
+- 檢查：`node scripts/town-data-test.mjs`、`town-english-test.mjs`、`town-calendar-test.mjs`、`node scripts/town-smoke.mjs`、`town-errands-smoke.mjs`、`town-english-smoke.mjs`、`town-living-smoke.mjs`、`town-friends-smoke.mjs`、`town-carry-test.mjs`、`town-carry-smoke.mjs`、`town-air-smoke.mjs`、`ecu-radio-test.mjs`、`films-test.mjs`、`town-bank-test.mjs`、`town-bank-smoke.mjs`（`.github/workflows/town.yml`，Chromium＋WebKit）。
 - 狀態：已提交；CI 與部署結果以 GitHub Actions 為準；iPhone／iPad 實機尚未驗收。
 
 ## 自編教材加入書架與「上一頁」（2026-12-25）

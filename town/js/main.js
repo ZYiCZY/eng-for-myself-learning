@@ -1,13 +1,13 @@
 import {extraReply} from './island-reply.mjs';
 // The town engine: walking, entering, sitting, eating, working, dressing, reading, flying and running errands.
 import {INK,oval,poly,line,path,shadow,text,sky,cloud} from './kit.js';
-import {img,load,frame,icon,food,bust,person as paintPerson,size as frameSize,bit,FACES,FOODS,CREW,warm,held} from './sprites.js?v=20261228-town32';
-import {places,FILMS} from './places.js?v=20261228-town32';
+import {img,load,frame,icon,food,bust,person as paintPerson,size as frameSize,bit,FACES,FOODS,CREW,warm,held} from './sprites.js?v=20261229-town33';
+import {places,FILMS} from './places.js?v=20261229-town33';
 import {filmOf} from '../../js/film-library.js';
 import {changeFilms} from '../../js/film-log.js';
-import {W,H,BUILDINGS,THINGS,place,doorX,blocked,onRoad,route,ground,drawThing,drawBuilding,cars,moveCars,drawCar,drawScooter,minimap} from './island.js?v=20261228-town32';
-import {NAMES,SHOPS,REPLY,CITIES,BORDER,MISSIONS} from './data.js?v=20261228-town32';
-import {TALKS} from './friends.js';
+import {W,H,BUILDINGS,THINGS,place,doorX,blocked,onRoad,route,ground,drawThing,drawBuilding,cars,moveCars,drawCar,drawScooter,minimap} from './island.js?v=20261229-town33';
+import {NAMES,SHOPS,REPLY,CITIES,BORDER,MISSIONS} from './data.js?v=20261229-town33';
+import {TALKS,ALOUD,NEXT} from './friends.js?v=20261229-town33';
 import {VOICE,CASES} from './voices.js';
 import * as music from './music.js';
 import * as R from './records.js';
@@ -16,30 +16,30 @@ import {mountFilms} from '../../js/film-player.js';
 import {makeAirwaves,claim} from './airwaves.js';
 import {makeVoices} from './voice.js';
 import {makeSpeaking,Listener,listen,ASK_MIC} from './speaking.js';
-import * as B from './bank.js?v=20261228-town32';
-import {makeBank,change,trend} from './bankroom.js?v=20261228-town32';
+import * as B from './bank.js?v=20261229-town33';
+import {makeBank,change,trend} from './bankroom.js?v=20261229-town33';
 import * as K from './calendar.js';
 import * as photos from './photos.js';
 import {book,join as joinPurse,firstPlayed,readFirst,firstMessages,topUp,PURSE,STOCK} from './shared.js?v=20261228-town32';
-import {FRIDGE,PANTRY,TREATS,fillShelves,fillBooks} from './cupboards.js?v=20261228-town32';
-import {SCENES,together,meetups,pair,RECALL,LET_DOWN,TRUST,FUN,step} from './together.js?v=20261226-town31';
+import {FRIDGE,PANTRY,TREATS,fillShelves,fillBooks} from './cupboards.js?v=20261229-town33';
+import {SCENES,together,meetups,pair,RECALL,LET_DOWN,TRUST,FUN,step} from './together.js?v=20261229-town33';
 import {makeAlbum} from './album.js';
-import {makeHandset} from './handset.js?v=20261226-town31';
-import {LEVELS,levelOf,levelled,pieces,check,closest,kindAfter,follow,answer as inTurn} from './english.js?v=20261226-town31';
-import {setOff,setDates,WEEK,day,hour as hourOf,weekday,weekend,two,clock,WHERE,INDOOR,plan,TEXTS,fill,arriving,dice,yesAt,otherChat} from './life.js?v=20261226-town31';
-import {MEET,atLine,greetings,reason,upNext,newestFirst} from './carry.js?v=20261226-town31';
+import {makeHandset} from './handset.js?v=20261229-town33';
+import {LEVELS,levelOf,levelled,pieces,check,closest,kindAfter,follow,answer as inTurn} from './english.js?v=20261229-town33';
+import {setOff,setDates,WEEK,day,hour as hourOf,weekday,weekend,two,clock,WHERE,INDOOR,plan,TEXTS,fill,arriving,dice,yesAt,otherChat} from './life.js?v=20261229-town33';
+import {topic,MEET,atLine,greetings,reason,upNext,newestFirst} from './carry.js?v=20261229-town33';
 import {LESSONS,lessonOf,lessonAt} from './lessons.js';
-import {waysAt,HELLO,MORE,shiftAt,TRAYS} from './service.js?v=20261228-town32';
-import {GOODS2,AISLES,RECIPES,SILLY,canCook,AILMENTS,FARE,BAY,ONBOARD,CATCH,BOTTLES,AT2,FAV2} from './outings.js?v=20261228-town32';
-import {SHOPS2,PRESENTS,THANKS,FAV3,NOTICES,BOOTH,WORDS} from './highstreet.js?v=20261228-town32';
-import {SHOPS3,RIDDLES,LINES,SIGHTS,TURNS,SIDES,ENDS,SETS} from './abroad.js?v=20261228-town32';
-import {GOODS,SHELVES,PAINTS,firstHouse,bookcaseFor,tidy,allowed,bounds,VISIT} from './house.js?v=20261228-town32';
+import {waysAt,HELLO,MORE,shiftAt,TRAYS} from './service.js?v=20261229-town33';
+import {GOODS2,AISLES,RECIPES,SILLY,canCook,AILMENTS,FARE,BAY,ONBOARD,CATCH,BOTTLES,AT2,FAV2} from './outings.js?v=20261229-town33';
+import {SHOPS2,PRESENTS,THANKS,FAV3,NOTICES,BOOTH,WORDS} from './highstreet.js?v=20261229-town33';
+import {SHOPS3,RIDDLES,LINES,SIGHTS,TURNS,SIDES,ENDS,SETS} from './abroad.js?v=20261229-town33';
+import {GOODS,SHELVES,PAINTS,firstHouse,bookcaseFor,tidy,allowed,bounds,VISIT} from './house.js?v=20261229-town33';
 const $=s=>document.querySelector(s),cv=$('#stage'),g=cv.getContext('2d'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.floor(Math.random()*a.length)],wait=ms=>new Promise(r=>setTimeout(r,ms));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 /* ---- save ---- */
 const KEY='ecu_town_v1',FRAMED=window.parent!==window,SITE=location.pathname.includes('/town/'); // inside the study site the island can link back to the real courses
 const START=8*60+30; // the story opens on a Monday morning at half past eight
-const fresh=()=>({gift:1,money:PURSE,fit:'cardigan',outfits:['cardigan','pyjamas'],bond:{},read:{},need:{food:100,energy:100,fun:100,social:100},done:{},mission:null,album:[],zh:true,talked:{},ticket:null,pass:null,hold:null,x:560,y:870,time:{mode:'story',min:START},mail:{},inbox:{},queue:[],meet:null,school:{},miss:[],house:firstHouse(),diary:[],picked:-1,larder:{...STOCK},basket:{},rail:null,seen:0,cooked:{},caught:{},bucket:[],bottles:0,appt:null,visits:0,notice:0,arcade:0,riddle:0,song:0,level:'normal',life:false,words:[],slips:[],zone:'device',birthdays:{},greeted:'',discs:[],rel:{},memo:[],pals:{},heard:{},text:1,zoom:1,calm:false,at:null,said:{},mic:false,bank:null});
+const fresh=()=>({gift:1,money:PURSE,fit:'cardigan',outfits:['cardigan','pyjamas'],bond:{},read:{},need:{food:100,energy:100,fun:100,social:100},done:{},mission:null,album:[],zh:true,talked:{},told:{},ran:{},ticket:null,pass:null,hold:null,x:560,y:870,time:{mode:'story',min:START},mail:{},inbox:{},queue:[],meet:null,school:{},miss:[],house:firstHouse(),diary:[],picked:-1,larder:{...STOCK},basket:{},rail:null,seen:0,cooked:{},caught:{},bucket:[],bottles:0,appt:null,visits:0,notice:0,arcade:0,riddle:0,song:0,level:'normal',life:false,words:[],slips:[],zone:'device',birthdays:{},greeted:'',discs:[],rel:{},memo:[],pals:{},heard:{},text:1,zoom:1,calm:false,at:null,said:{},mic:false,bank:null});
 let S=fresh(),seen=null,late=false;try{seen=localStorage.getItem(KEY);const v=JSON.parse(seen||localStorage.getItem('town-trial:v3'));if(v&&v.need){S={...S,larder:{},...v,gift:v.gift};late=!v.gift;}}catch{} // the trial's save carries over where the trial was played
 for(const k of ['words','slips'])if(!Array.isArray(S[k]))S[k]=[];
 if(!S.time||!['story','real'].includes(S.time.mode)||!Number.isFinite(S.time.min))S.time={mode:'story',min:START};
@@ -153,7 +153,7 @@ function syncGuests(first){if(!room||room.abroad&&room.id!=='bay'||room.house)re
 const hall=new Set(); // who has already gone in to see the film
 const remark=(f,[en,zh])=>{bubble(f,en,5.5);if(S.zh)f.sayZh=zh;};
 G.leave=()=>{ajar=null;music.stop();const id=room.id;const b=gate(room.house?'home':id);if(basketful()){S.basket={};toast('You put everything back on the shelves.','還沒結帳，東西都放回架上了。');}edit=null;room=null;guests=[];film=null;me.x=doorX(b);me.y=b.y+34;me.seat=me.bed=null;cam.x=me.x;cam.y=me.y;if(follower){follower.x=me.x-40;follower.y=me.y;follower.seat=null;}S.x=me.x;S.y=me.y;save();cover();hud();};
-G.enterHall=async()=>{if(!S.ticket){const i=await ask('usher','Sorry, I need to see your ticket first.','不好意思，要先看妳的票。',[['Oh! I’ll go and buy one.','喔！我去買票。']],'wow');return;}hall.clear();folk.filter(f=>f.where==='cinema').slice(0,3).forEach((f,i)=>i%2&&hall.add(f.name));G.enter('hall');};
+G.enterHall=async()=>{if(S.ticket==null){const i=await ask('usher','Sorry, I need to see your ticket first.','不好意思，要先看妳的票。',[['Oh! I’ll go and buy one.','喔！我去買票。']],'wow');return;}if(outing?.popcorn&&follower?.name===outing.n&&!S.hold)S.hold='popcorn';hall.clear();folk.filter(f=>f.where==='cinema').slice(0,3).forEach((f,i)=>i%2&&hall.add(f.name));G.enter('hall');};
 const taken=s=>guests.some(o=>o.seat===s)||follower?.seat===s||me.seat===s;
 G.sit=it=>{let list=it.seats.filter(s=>!taken(s));if(!list.length&&room&&it.name)list=room.items.filter(i=>i.name===it.name&&i.seats).flatMap(i=>i.seats).filter(s=>!taken(s));if(!list.length){toast('Those seats are taken.','這裡有人坐了。');return;}list.sort((a,b)=>Math.abs(a.x-me.x)-Math.abs(b.x-me.x));const s=list[0];me.pose='stand';me.poseT=0;me.seat=s;me.x=s.x;me.y=s.y;me.path=[];
  if(follower){const o=list[1]||(room?room.items.filter(i=>i.seats).flatMap(i=>i.seats).find(q=>!taken(q)):null);if(o){follower.seat=o;follower.x=o.x;follower.y=o.y;}if(!film&&room?.id!=='hall')bubble(follower,VOICE[follower.name].sit,3.5);need('social',4);}
@@ -224,7 +224,7 @@ function flight(en,zh){return new Promise(r=>{fly={u:0,en,zh,done:r};hud();});}
 const WHERE2=k=>k==='booth'?{en:'The photo booth',zh:'快照亭'}:CITIES[k]||(k==='bay'?BAY:{en:'Somewhere',zh:'某個地方'});
 const pictures=makeAlbum({S:()=>S,save,sheet,button,toast,place:WHERE2,people:Object.keys(HOMES)}),album=()=>pictures.open();
 const keep=(k,url,ev)=>pictures.keep(k,url,{w:[...new Set([follower?.name,...(k==='booth'?[]:guests.filter(o=>Math.abs(o.x-clamp(me.x,480,(room?.w||960)-480))<470).map(o=>o.name))].filter(Boolean))],at:stamp(now()),ev});
-G.photo=async k=>{me.dir=1;feel('laugh',3);pose('peace',3);if(follower){follower.x=me.x+95;follower.y=me.y;follower.path=[];follower.pose='wave';follower.poseT=3;}await wait(450);const c=document.createElement('canvas');c.width=720;c.height=470;const q=c.getContext('2d'),s=.75;q.imageSmoothingQuality='high';q.scale(s,s);q.translate(-(clamp(me.x,480,room.w-480)-480),-86);paintRoom(q,s);let url;try{url=c.toDataURL('image/jpeg',.82);}catch{toast('The camera jammed. Please try again.','相機卡住了，再試一次。');return;}flash=1;if(follower){const w=WHERE2(k);remember(follower.name,'photo',`our photo ${k==='booth'?'in the photo booth':'in '+w.en}`,`我們在${w.zh}拍的照片`,0,2);}{const d=S.mission&&MISSIONS[S.mission.id];keep(k,url,d?.kind==='photo'?d.title:'');if(d?.kind==='photo'&&(d.at?d.at===k:k!=='bay'))S.mission.got=true;}need('fun',8);save();hud();await wait(700);album();};
+G.photo=async k=>{lock=1.4;me.dir=1;feel('laugh',3);pose('peace',3);if(follower){follower.x=me.x+95;follower.y=me.y;follower.path=[];follower.pose='wave';follower.poseT=3;}await wait(450);const c=document.createElement('canvas');c.width=720;c.height=470;const q=c.getContext('2d'),s=.75;q.imageSmoothingQuality='high';q.scale(s,s);q.translate(-(clamp(me.x,480,room.w-480)-480),-86);paintRoom(q,s);let url;try{url=c.toDataURL('image/jpeg',.82);}catch{toast('The camera jammed. Please try again.','相機卡住了，再試一次。');return;}flash=1;if(follower){const w=WHERE2(k);remember(follower.name,'photo',`our photo ${k==='booth'?'in the photo booth':'in '+w.en}`,`我們在${w.zh}拍的照片`,0,2);}{const d=S.mission&&MISSIONS[S.mission.id];keep(k,url,d?.kind==='photo'?d.title:'');if(d?.kind==='photo'&&(d.at?d.at===k:k!=='bay'))S.mission.got=true;}need('fun',8);save();hud();await wait(700);album();};
 G.local=async()=>{const who=room.stand[0][0],L=(CITIES[room.id]||BAY).local;const a=await ask(who,L[0][0],L[0][1],[...L.slice(1).map(x=>[x[0],x[1]]),['Bye for now!','先這樣，掰掰！']]);if(a<L.length-1){await ask(who,L[a+1][2],L[a+1][3],undefined,'laugh');need('social',6);}};
 /* ---- library and record shop ---- */
 G.mystery=()=>sheet('Short mysteries','讀完找出真相',b=>{b.classList.add('menu');for(const k of CASES)b.append(button(k.title,k.zh+(S.read[k.id]?'（已破案）':''),()=>openCase(k),'main'));if(SITE)for(const [h,en,zh] of [['../open-knowledge.html','Today’s paper','今天的報紙：點開就讀，也能點字查詞'],['../open-knowledge.html#books','Whole books','整本的小說和教科書'],['../#/reading','The big library','星際圖書館：各樓層和妳匯入的書']]){const a=document.createElement('a');a.className='main link';a.href=h;a.target='_top';a.append(el('b','',en),el('span','',zh));a.onclick=e=>{sheet.close();let site=null;try{site=FRAMED&&window.parent.ecuPaper;}catch{/* framed by another site */}if(site&&h.includes('open-knowledge')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();site.open(new URL(a.href).hash);}};b.append(a);}});
@@ -278,14 +278,16 @@ function bankDay(){B.advance(S.bank,day(cal(now())),purse,(en,zh)=>{B.note(S.ban
 G.piano=()=>{hushAll();sheet('The old piano','點琴鍵彈彈看',b=>{b.classList.add('piano');const k=document.createElement('div');k.className='keys';for(const [n,l] of [[60,'C'],[62,'D'],[64,'E'],[65,'F'],[67,'G'],[69,'A'],[71,'B'],[72,'C']]){const e=document.createElement('button');e.type='button';e.textContent=l;e.setAttribute('aria-label','note '+l);e.onpointerdown=()=>music.key(n);e.onclick=ev=>{if(!ev.detail)music.key(n);};k.append(e);}const p=document.createElement('p');p.textContent='Try this: E D C D E E E';b.append(k,p);need('fun',5);});};
 // What the shopkeeper puts on for each mood: the user's own songs.
 const MOODS=[['windsor-morning','calm and elegant','平靜優雅的','Then you want “Windsor Morning”. Strings and piano, like early light. Have a listen. No rush.','那妳要聽《Windsor Morning》。弦樂和鋼琴，像清晨的光。聽聽看，不急。'],['coffee-before-nine','upbeat and jazzy','輕快、爵士的','“Coffee Before Nine”, then. A jazz trio for the first cup of the day. Have a listen.','那就《Coffee Before Nine》。配今天第一杯咖啡的爵士三重奏。聽聽看。'],['the-midnight-library','quiet, for reading','安靜、適合讀書的','“The Midnight Library”. Soft and slow. Good company for a book.','《The Midnight Library》。輕輕的、慢慢的，很適合陪妳看書。']];
-G.vinyl=async()=>{const i=await ask('vinyl','Afternoon. What sort of mood are we in?','午安。今天是什麼心情？',[...MOODS.map(m=>[`Something ${m[1]}.`,m[2]]),['Has anything new come in?','有新到的唱片嗎？'],['Could I look through the shelves?','我可以自己翻翻看嗎？']]);if(i===MOODS.length){const j=await ask('vinyl','“A Rainy Afternoon in London”, fresh this week. Mellow café jazz. No real quartet, mind. A computer made it, and the sleeve says so.','《A Rainy Afternoon in London》，這週剛到，很放鬆的咖啡館爵士。不過沒有真的四重奏，是電腦做的，封套上也寫了。',[['Put it on, please.','請放來聽。'],['Maybe later.','下次吧。']]);if(j)return;try{await R.open();}catch{toast('It won’t play just now.','現在放不出來，請檢查網路。');return;}R.play('ecu-a-rainy-afternoon-in-london');need('social',4);feel('happy',6);shelf='ours';G.listen();return;}if(i===MOODS.length+1){G.listen();return;}const [id,,,line,zh]=MOODS[i];await ask('vinyl',line,zh);try{await R.open();}catch{toast('It won’t play just now.','現在放不出來，請檢查網路。');return;}R.play('ecu-'+id);need('social',4);feel('happy',5);hud();};
+G.vinyl=async()=>{const i=await ask('vinyl','Afternoon. What sort of mood are we in?','午安。今天是什麼心情？',[...MOODS.map(m=>[`Something ${m[1]}.`,m[2]]),['Has anything new come in?','有新到的唱片嗎？'],['Could I look through the shelves?','我可以自己翻翻看嗎？'],['Just looking, thanks.','看看就好，謝謝。']]);if(i===MOODS.length+2)return;if(i===MOODS.length){const j=await ask('vinyl','“A Rainy Afternoon in London”, fresh this week. Mellow café jazz. No real quartet, mind. A computer made it, and the sleeve says so.','《A Rainy Afternoon in London》，這週剛到，很放鬆的咖啡館爵士。不過沒有真的四重奏，是電腦做的，封套上也寫了。',[['Put it on, please.','請放來聽。'],['Maybe later.','下次吧。']]);if(j)return;try{await R.open();}catch{toast('It won’t play just now.','現在放不出來，請檢查網路。');return;}R.play('ecu-a-rainy-afternoon-in-london');need('social',4);feel('happy',6);shelf='ours';G.listen();return;}if(i===MOODS.length+1){G.listen();return;}const [id,,,line,zh]=MOODS[i];await ask('vinyl',line,zh);try{await R.open();}catch{toast('It won’t play just now.','現在放不出來，請檢查網路。');return;}R.play('ecu-'+id);need('social',4);feel('happy',5);hud();};
 /* ---- friends and errands ---- */
-const errandOf=n=>Object.keys(MISSIONS).find(k=>MISSIONS[k].who===n);
-const mark=f=>{const k=errandOf(f.name),m=S.mission;if(m){const d=MISSIONS[m.id];if(d.kind==='race')return f.name===d.to?'?':'';return d.who===f.name?(ready()?'?':''):'';}return k&&!S.done[k]?'!':'';};
+/* What this friend wants next: the ones she hasn't done come first, in order. After that the one done least, and not twice in a day. */
+const errandOf=n=>{const l=Object.keys(MISSIONS).filter(k=>MISSIONS[k].who===n),done=k=>S.done[k]||0,k=l.reduce((a,b)=>done(b)<done(a)?b:a);return done(k)&&S.ran[n]===day(now())?null:k;};
+const forWhom=d=>d.to||d.who; // who is waiting at the end of it
+const mark=f=>{const k=errandOf(f.name),m=S.mission;if(m){const d=MISSIONS[m.id];if(d.kind==='race')return f.name===d.to?'?':'';return forWhom(d)===f.name?(ready()?'?':''):'';}return k&&!S.done[k]?'!':'';};
 function ready(){const m=S.mission;if(!m)return false;const d=MISSIONS[m.id];return d.kind==='bring'?S.hold===d.item:d.kind==='collect'||d.kind==='clues'?m.got.length===d.spots.length:d.kind==='chase'?m.n>=3:d.kind==='wear'?d.wear.includes(S.fit):d.kind==='photo'?!!m.got:false;}
 function startErrand(k){const d=MISSIONS[k];S.mission={id:k};if(d.kind==='collect'||d.kind==='clues')S.mission.got=[];if(d.kind==='race')S.mission.left=d.time;if(d.kind==='chase'){S.mission.n=0;owl.i=0;[owl.x,owl.y]=OWL[0];}if(d.kind==='race')hold(d.to);save();hud();title(d.title,d.zh);toast(...d.todo);}
-async function finish(f){const d=MISSIONS[S.mission.id],k=S.mission.id;if(d.kind==='clues'){let i;const s=d.suspects;while(!s[i=await ask('Susie',...d.q,s)][2])await ask('Susie',...d.no,undefined,'sad');}
- if(d.kind==='bring')S.hold=null;S.mission=null;if(d.kind==='race')unhold(d.to);S.done[k]=(S.done[k]||0)+1;if(k==='dress')S.ticket=S.ticket??0;closer(d.who,5);remember(d.who,'errand',`the “${d.title}” errand`,`「${d.zh}」那次`,2);await ask(f.name,d.end[0],d.end[1],[[`Any time!  +£${d.pay}`,`不客氣！ +£${d.pay}`]],'happy');earn(d.pay,`Errand for ${f.name}`,`幫 ${f.name} 跑腿`);need('social',10);need('fun',10);feel('laugh');title('Errand done!','任務完成！');save();hud();}
+async function finish(f){const d=MISSIONS[S.mission.id],k=S.mission.id;if(d.kind==='clues'){let i;const s=d.suspects;while(!s[i=await ask(d.who,...d.q,s)][2])await ask(d.who,...d.no,undefined,'sad');}
+ if(d.kind==='bring')S.hold=null;S.mission=null;if(d.kind==='race')unhold(d.to);S.done[k]=(S.done[k]||0)+1;S.ran[d.who]=day(now());if(k==='dress')S.ticket=S.ticket??0;closer(d.who,5);if(d.to)closer(d.to,2);remember(d.who,'errand',`the “${d.title}” errand`,`「${d.zh}」那次`,2);await ask(f.name,d.end[0],d.end[1],[[`Any time!  +£${d.pay}`,`不客氣！ +£${d.pay}`]],'happy');earn(d.pay,`Errand for ${d.who}`,`幫 ${d.who} 跑腿`);need('social',10);need('fun',10);feel('laugh');title('Errand done!','任務完成！');save();hud();if(k==='dress')await goWith(f,{go:'cinema'});}
 /* A friend looks back at something the two of them really did. */
 async function recall(f){const n=f.name,x=memories(n),hurt=x.findLast(m=>m.k==='missed'),m=hurt&&x.at(-1)===hurt?hurt:pick(x.filter(m=>m.k!=='missed').slice(-8))||hurt,l=(m.k==='missed'?LET_DOWN:RECALL[n]).map((t,i)=>t.replaceAll('{x}',[m.en,m.zh][i])).map((t,i)=>i?t:t[0].toUpperCase()+t.slice(1));
  const i=await ask(n,...l,m.k==='missed'?[['I’m sorry. I should have told you.','對不起，我應該先跟你說的。'],['Can we try again soon?','我們再約一次好嗎？']]:[['Me too. Let’s do it again.','我也是，我們再來一次吧。'],['You remember everything!','你什麼都記得！'],['Thank you for being there.','謝謝你陪我。']],m.k==='missed'?'sad':'happy');
@@ -311,11 +313,24 @@ function friendsSheet(){sheet('Friends','朋友和你們一起做過的事',b=>{
   const ul=el('ul');for(const m of memories(n).filter(m=>m.k!=='missed').slice(-6).reverse()){const li=el('li','',m.en[0].toUpperCase()+m.en.slice(1));li.append(el('small','zhalways',`${K.short(m.d)}　${m.zh}`));ul.append(li);}d.append(ul.children.length?ul:el('p','zhalways','還沒有一起做過的事。約出來走走、送喜歡的東西，或一起拍照都算。'));b.append(d);}});}
 /* A chat with a friend, at the level she picked, answered from the list or in her own words. */
 async function chatter(f){const n=f.name,p=f===follower?null:here(),more=upNext(n,box(n),p,S.time.mode,now());if(more)return goOn(n,more);
- const list=[...VOICE[n].talks,...TALKS.filter(e=>e.n===n)],i=(S.talked[n]||0)%list.length,e=levelled(n,i,list[i],level());S.talked[n]=i+1;
- const c=await ask(n,e.t,e.z,e.choices.map(c=>[c.t,c.z]),'smile',{type:true,first:level()==='stretch'});
+ const list=[...VOICE[n].talks,...TALKS.filter(e=>e.n===n)],pool=[...list.keys(),...(ALOUD[n]||[]).filter(c=>!box(n).some(m=>m.ask==='chat'&&m.c===c)).map(c=>'c'+c)],d=day(now()),told=S.told[n]?.d===d?S.told[n].k:[];
+ let at=(S.talked[n]||0)%pool.length;for(let j=0;j<pool.length&&told.includes(pool[at]);j++)at=(at+1)%pool.length;const id=pool[at];
+ if(told.includes(id)){await ask(n,...inTurn(n,'doing',S.said),undefined,'smile');need('social',4);save();return;} // nothing new since this morning, so what they are up to instead of the same story
+ S.talked[n]=at+1;S.told[n]={d,k:[...told,id]};if(typeof id==='string')return goOn(n,topic(n,+id.slice(1)));
+ const i=id,e=levelled(n,i,list[i],level()),next=NEXT[n]?.[i]||{};
+ const c=await ask(n,e.t,e.z,e.choices.map(c=>[c.t,c.z]),'smile',{type:true,first:level()==='stretch'});let k=c;
  if(typeof c==='number'){const r=e.choices[c];await ask(n,r.r,r.rz,undefined,'happy');closer(n,r.delta);need('social',6+r.delta*3);feel(r.delta>1?'laugh':'happy');}
- else{const easy=levelled(n,i,list[i],'easy');await ownWords(n,c.text,e,list[i].choices.map((x,j)=>[x.t,easy.choices[j].t]));}
- save();}
+ else{const easy=levelled(n,i,list[i],'easy');k=await ownWords(n,c.text,e,list[i].choices.map((x,j)=>[x.t,easy.choices[j].t]),undefined,next);}
+ save();const go=next[k==='any'?0:k];if(go)await goWith(f,go);}
+/* She said yes to something: they really come along, with whatever they promised, and the arrow points the way. */
+let outing=null;
+const whereTo=x=>x.to?at(x.to):x.spot?{x:x.spot[0],y:x.spot[1]}:gate(x.go),named=x=>x.to?[x.to,x.to]:x.spot?x.spot.slice(2):x.go==='bay'?['Gull Bay','海鷗灣']:(b=>[b.en,b.zh.replace(/（.*/,'')])(gate(x.go));
+async function goWith(f,x){const n=f.name;if(x.give){if(S.hold)return;S.hold=x.give;hud();save();toast(`${n} gave you one to try. Find a seat and enjoy it.`,`${n} 給妳一個試吃，找個位子坐下來吃吧。`);return;}
+ if(follower!==f)await join(n,f.guest?f:null);const [en,zh]=named(x),there=!!x.go&&here()===x.go;let more=['',''];
+ if(x.ticket){const had=S.ticket!=null;S.ticket??=0;more=had?[' You still have your ticket.','妳的電影票還在。']:[` ${n} has a ticket for you, too.`,`${n} 也幫妳買好票了。`];}
+ outing=there&&!x.popcorn?null:{n,...x};guide=there?null:whereTo(x);save();hud();toast(there?`${n} is with you.${more[0]}`:`${n} is coming with you. ${room?'Step outside and follow':'Follow'} the arrow: ${en}.${more[0]}`,there?`${n} 跟妳一起。${more[1]}`:`${n} 跟妳一起去。${room?'先走出門，再':''}跟著箭頭到「${zh}」。${more[1]}`);}
+/* Outdoors: the arrow keeps up with a friend who moves, and the walk is over when she gets there. */
+function outTick(){if(!outing||room||!guide||outing.go)return;const g=whereTo(outing);guide=g;if(Math.hypot(g.x-me.x,g.y-me.y)>130||busy())return;const n=outing.n;outing=guide=null;closer(n,2);need('social',8);hud();if(follower?.name===n){const l=atLine(n,'pier');bubble(follower,l?l[0]:VOICE[n].sit,4);}}
 /* The place she is standing in, by the name the messages use. */
 const here=()=>room?(room.id==='hall'?'cinema':room.id):null;
 /* Something begun on the phone, carried on face to face. */
@@ -324,12 +339,18 @@ async function goOn(n,e){e.close();save();const c=await ask(n,e.t,e.z,e.choices.
  else await ownWords(n,c.text,e,e.choices.map(x=>[x.t]),fix=>Number.isInteger(e.c)?follow(n,fix,[{en:TEXTS[n].chat[e.c][0][0]}]):null);
  save();}
 /* An answer she typed: the closest written one, else something on the same subject, else a reply to the kind of thing she said. */
-async function ownWords(n,text,e,options,near=()=>null){const found=check(text),r=e.choices[closest(found.fix,options)],kind=r?'':kindAfter(found.fix,e.t),l=r?[r.r,r.rz]:(['crisis','rude','low'].includes(kind)?null:near(found.fix))??inTurn(n,kind,S.said??={});
-  await ask(n,...l,undefined,['rude','low','crisis'].includes(kind)?'sad':'happy',S.life?{}:{note:slipNote(text,found)});if(kind!=='rude'){closer(n,r?Math.max(1,r.delta):1);need('social',8);}if(!['low','crisis'].includes(kind))feel(kind==='rude'?'wow':'happy');}
+async function ownWords(n,text,e,options,near=()=>null,next={}){const found=check(text),k=answered(found.fix,e,options,next),r=e.choices[k],kind=r?'':k==='any'?'yes':kindAfter(found.fix,e.t),on=r||['crisis','rude','low'].includes(kind)?null:near(found.fix),l=r?[r.r,r.rz]:on??inTurn(n,kind,S.said??={});
+  // A reply that would fit anything: the subject stays open, with the written answers under it, so the talk doesn't end beside the point.
+  const back=!r&&!on&&!ENDS_IT.includes(kind),note=S.life?el('div','slip'):back&&!found.why.length?el('div','slip'):slipNote(text,found);if(back){note.append(el('p','still','Still talking about: '+e.t),el('p','zhalways','還在聊：'+e.z));}
+  const i=await ask(n,...l,back?e.choices.map(c=>[c.t,c.z]):undefined,['rude','low','crisis'].includes(kind)?'sad':'happy',S.life&&!back?{}:{note});if(kind!=='rude'){closer(n,r?Math.max(1,r.delta):1);need('social',8);}if(!['low','crisis'].includes(kind))feel(kind==='rude'?'wow':'happy');
+  if(!back)return k;const c=e.choices[i];await ask(n,c.r,c.rz,undefined,'happy');return i;}
+const ENDS_IT=['low','crisis','rude','bye','no','sorry','thanks','yes','ok','love','good','fine'];
+/* The written answer she meant. A plain yes or no to an invitation counts too; 'any' is a yes that none of them fits. */
+function answered(text,e,options,next){const k=closest(text,options);if(k>=0||next.yes==null)return k;const kind=kindAfter(text,e.t),busy=/\b(busy|too tired|another (time|day)|maybe later|not (now|today|tonight))\b/i.test(text);return busy||kind==='no'?next.no??-1:['yes','ok'].includes(kind)?next.yes:-1;}
 async function talk(f){stop();if(f.x!==me.x){me.dir=f.x>me.x?1:-1;f.dir=-me.dir;}f.path=[];f.rest=4;const m=S.mission,k=errandOf(f.name);
- if(m&&((MISSIONS[m.id].kind==='race'&&f.name===MISSIONS[m.id].to)||(MISSIONS[m.id].who===f.name&&ready())))return finish(f);
+ if(m&&((MISSIONS[m.id].kind==='race'&&f.name===MISSIONS[m.id].to)||(forWhom(MISSIONS[m.id])===f.name&&ready())))return finish(f);
  const V=VOICE[f.name],opts=[],add=(en,zh,fn)=>opts.push([en,zh,fn]),pj=S.fit==='pyjamas'&&!me.apron;
- if(!m&&k){add(S.done[k]?'Need any more help?':'You look like you need something.',S.done[k]?'還需要幫忙嗎？':'看起來有事要找人幫忙？',async()=>{const d=MISSIONS[k];if(!await ask(f.name,...d.ask,[[`I’m on it.  (+£${d.pay})`,'交給我。'],['Not right now, sorry.','抱歉，現在不行。']]))startErrand(k);});}
+ if(!m&&k){const again=Object.keys(MISSIONS).some(x=>MISSIONS[x].who===f.name&&S.done[x]);add(again?'Need any more help?':'You look like you need something.',again?'還需要幫忙嗎？':'看起來有事要找人幫忙？',async()=>{const d=MISSIONS[k];if(!await ask(f.name,...d.ask,[[`I’m on it.  (+£${d.pay})`,'交給我。'],['Not right now, sorry.','抱歉，現在不行。']]))startErrand(k);});}
  if(S.hold&&!me.busy&&!(m&&MISSIONS[m.id].item===S.hold)){const it=S.hold;add('This is for you.','這個給你。',async()=>{const love=V.fav.includes(it),big=birthday(f.name);S.hold=null;closer(f.name,(love?4:1)*(big?2:1));{const row=Object.values(SHOPS).flatMap(x=>x.menu).find(x=>x[0]===it);if(love&&row)remember(f.name,'gift',`the ${row[1].toLowerCase()} you gave me`,`妳送我的${row[2]}`,1);}need('social',love?14:7);f.mood='happy';if(!f.seat){f.pose='wave';f.poseT=2;}feel(love?'love':'happy');save();hud();await ask(f.name,...(PRESENTS.includes(it)?THANKS[f.name]:love?V.gift:V.meh),undefined,'happy');});}
  add('What’s new?','最近怎麼樣？',()=>chatter(f));
  if(memories(f.name).length)add('Do you remember…?','你還記得……嗎？',()=>recall(f));if(seenLately(f.name))add('Who have you seen lately?','你最近跟誰見面了？',()=>gossip(f));
@@ -338,13 +359,13 @@ async function talk(f){stop();if(f.x!==me.x){me.dir=f.x>me.x?1:-1;f.dir=-me.dir;
  const p=here(),came=hello?.f===f?hello.l:null,expected=f.guest&&p&&reason(box(f.name),p,S.time.mode,now());if(came)hello=null;
  const i=await ask(f.name,...(came||(pj?V.pj:expected&&!f.greeted&&atLine(f.name,p)||pick(greetings(hearts(f.name)>0&&Math.random()<.6?V.warm:V.hi,p||f.place)))),opts);if(expected&&!came)f.greeted=true;await opts[i][2]();}
 const OWL=[[830,1290],[2360,1220],[1500,560]],owl={x:0,y:0,i:0,fx:0,fy:0,u:1};
-function errandTick(dt){const m=S.mission;if(!m)return;const d=MISSIONS[m.id];
- if(d.kind==='race'&&!busy()){m.left-=dt;if(m.left<=0){S.mission=null;unhold(d.to);save();hud();feel('sad');toast('Too late! Ask Hermione for another try.','來不及了！可以再找 Hermione 試一次。');}}
+function errandTick(dt){outTick();const m=S.mission;if(!m)return;const d=MISSIONS[m.id];
+ if(d.kind==='race'&&!busy()){m.left-=dt;if(m.left<=0){S.mission=null;unhold(d.to);save();hud();feel('sad');toast('Too late! Ask '+d.who+' for another try.','來不及了！可以再找 '+d.who+' 試一次。');}}
  if(room)return;
- if(d.spots)d.spots.forEach(([x,y],i)=>{if(!m.got.includes(i)&&Math.hypot(me.x-x,me.y-y)<44&&!busy()){m.got.push(i);save();if(d.kind==='clues')ask('Chloe',...d.clues[i],undefined,'wow').then(()=>{if(ready())toast('Three clues! Go and tell Susie.','三個線索都有了，去告訴 Susie。');});else{toast(`Shell ${m.got.length} of ${d.spots.length}`,`第 ${m.got.length} 個貝殼`);feel('happy',2);if(ready())toast('That’s all six. Back to Percy!','六個都齊了，回去找 Percy！');}hud();}});
+ if(d.spots)d.spots.forEach(([x,y],i)=>{if(!m.got.includes(i)&&Math.hypot(me.x-x,me.y-y)<44&&!busy()){m.got.push(i);save();if(d.kind==='clues')ask('Chloe',...d.clues[i],undefined,'wow').then(()=>{if(ready())toast('Three clues! Go and tell '+d.who+'.','三個線索都有了，去告訴 '+d.who+'。');});else{toast(`Shell ${m.got.length} of ${d.spots.length}`,`第 ${m.got.length} 個貝殼`);feel('happy',2);if(ready())toast('That’s all six. Back to Percy!','六個都齊了，回去找 Percy！');}hud();}});
  if(d.kind==='chase'){if(owl.u<1)owl.u=Math.min(1,owl.u+dt/1.6);else if(m.n<3){[owl.x,owl.y]=OWL[m.n];if(Math.hypot(me.x-owl.x,me.y-owl.y)<120){m.n++;save();owl.fx=owl.x;owl.fy=owl.y;if(m.n<3){[owl.x,owl.y]=OWL[m.n];owl.u=0;toast('She flew off! Follow the arrow.','牠飛走了！跟著箭頭走。');}else toast('Got her! Take her back to Harry.','抓到了！帶回去給 Harry。');feel('wow');hud();}}}}
 const at=n=>{const f=friend(n);return INDOOR.includes(f.where)?gate(f.where):f.where?{x:HOMES[n][0],y:HOMES[n][1]}:f;}; // where to point for a friend
-function target(){if(guide)return guide;const m=S.mission;if(!m)return S.meet?gate(S.meet.place):null;const d=MISSIONS[m.id];if(d.kind==='race')return at(d.to);if(ready())return at(d.who);if(d.cook)return place(canCook(d.cook,S.larder)?'home':'market');if(d.kind==='bring')return place(d.from);if(d.spots){let b=null,q=1e9;d.spots.forEach(([x,y],i)=>{const h=Math.hypot(x-me.x,y-me.y);if(!m.got.includes(i)&&h<q){q=h;b={x,y};}});return b;}if(d.kind==='chase')return owl;if(d.kind==='wear')return place(S.outfits.some(o=>d.wear.includes(o))?'home':'boutique');if(d.kind==='photo')return place(d.from||'airport');return null;}
+function target(){if(guide)return guide;const m=S.mission;if(!m)return S.meet?gate(S.meet.place):null;const d=MISSIONS[m.id];if(d.kind==='race')return at(d.to);if(ready())return at(forWhom(d));if(d.cook)return place(canCook(d.cook,S.larder)?'home':'market');if(d.kind==='bring')return place(d.from);if(d.spots){let b=null,q=1e9;d.spots.forEach(([x,y],i)=>{const h=Math.hypot(x-me.x,y-me.y);if(!m.got.includes(i)&&h<q){q=h;b={x,y};}});return b;}if(d.kind==='chase')return owl;if(d.kind==='wear')return place(S.outfits.some(o=>d.wear.includes(o))?'home':'boutique');if(d.kind==='photo')return place(d.from||'airport');return null;}
 /* ---- what is close enough to use ---- */
 function around(){const out=[];if(busy())return out;if(edit)return editing();const add=(d,en,zh,fn,k)=>out.push({d,en,zh,fn,k:k||en});
  if(me.seat&&room?.id==='school'&&!me.busy)add(-1,'Start the lesson','開始上課',()=>G.lessons());if(me.seat||me.bed){add(0,'Get up','站起來',()=>{stand();hud();});if(S.hold&&!me.busy)add(1,'Eat','吃掉',eat);return out.sort((a,b)=>a.d-b.d);}
@@ -363,14 +384,14 @@ function around(){const out=[];if(busy())return out;if(edit)return editing();con
  return inReach(out,4);}
 // The nearest few. In a crowd, eating what she holds and stopping the music keep their places, or she could be stuck with them.
 const KEEP=['Eat it now','Stop the music','Turn off the radio'];
-function inReach(all,n){all.sort((a,b)=>a.d-b.d);const must=all.filter(o=>KEEP.includes(o.k)),near=all.filter(o=>!must.includes(o)).slice(0,n-must.length);return [...near,...must].sort((a,b)=>a.d-b.d);}
+function inReach(all,n){all.sort((a,b)=>a.d-b.d);all=all.filter((o,i)=>all.findIndex(x=>x.en===o.en)===i);const must=all.filter(o=>KEEP.includes(o.k)),near=all.filter(o=>!must.includes(o)).slice(0,n-must.length);return [...near,...must].sort((a,b)=>a.d-b.d);}
 /* The list waits while a finger is on it: a button that is rebuilt mid-tap never gets its click. */
 let nearKey='',pressing=false;$('#acts').addEventListener('pointerdown',()=>{pressing=true;});for(const e of ['pointerup','pointercancel','blur'])addEventListener(e,()=>setTimeout(()=>{pressing=false;}));
 function actions(){near=around();const k=near.map(n=>n.k+n.en).join('|')+S.zh;if(k===nearKey||pressing)return;nearKey=k;const e=$('#acts');e.innerHTML='';for(const n of near)e.append(button(n.en,n.zh,()=>{n.fn();nearKey='~';},'act'));}
 /* ---- HUD ---- */
 function hud(){write($('#money b'),gbp(S.money));$('#money').classList.toggle('long',S.money>9999);for(const k in S.need){const e=$(`#n-${k} i`);e.style.width=S.need[k]+'%';e.dataset.low=S.need[k]<25;}
  const h=$('#hold');h.hidden=!S.hold;if(S.hold&&h.dataset.k!==S.hold){h.dataset.k=S.hold;const q=h.querySelector('canvas').getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,96,96);const [sh,n]=bit(S.hold),k=S.hold,go=()=>{if(h.dataset.k===k)icon(q,sh,n,4,4,88,88);};img(sh).ok?go():img(sh).ready.then(go);}if(!S.hold)h.dataset.k='';
- const m=S.mission,e=$('#task');e.hidden=!m&&!S.meet;if(!m&&S.meet){const b=place(S.meet.place)||P[S.meet.place];e.querySelector('b').textContent=`Meet ${S.meet.n}`;e.querySelector('.en').textContent=`${b.en}, before ${two(S.meet.until%24)}:00`;e.querySelector('.zh').textContent=`${two(S.meet.until%24)}:00 前到${b.zh.replace(/（.*/,'')}找 ${S.meet.n}。`;}if(m){const d=MISSIONS[m.id];e.querySelector('b').textContent=d.title;let en=d.todo[0],zh=d.todo[1];if(ready()&&d.kind!=='race'){en=`Go back to ${d.who}.`;const w=WHERE[friend(d.who).where];zh=`回去找 ${d.who}。${w?`（現在${w[1]}）`:''}`;}else if(d.spots)en=`${d.todo[0]}  ${m.got.length}/${d.spots.length}`;e.querySelector('.en').textContent=en;e.querySelector('.zh').textContent=zh;}
+ const m=S.mission,e=$('#task'),out=!m&&!S.meet&&outing&&here()!==outing.go;e.hidden=!m&&!S.meet&&!out;if(out){const [en,zh]=named(outing),rail=outing.go==='bay'&&room?.id==='station';e.querySelector('b').textContent=`Out with ${outing.n}`;e.querySelector('.en').textContent=rail?'Take the train to Gull Bay.':`Follow the arrow: ${en}.`;e.querySelector('.zh').textContent=rail?'搭火車到海鷗灣。':`跟著箭頭到「${zh}」。`;}if(!m&&S.meet){const b=place(S.meet.place)||P[S.meet.place];e.querySelector('b').textContent=`Meet ${S.meet.n}`;e.querySelector('.en').textContent=`${b.en}, before ${two(S.meet.until%24)}:00`;e.querySelector('.zh').textContent=`${two(S.meet.until%24)}:00 前到${b.zh.replace(/（.*/,'')}找 ${S.meet.n}。`;}if(m){const d=MISSIONS[m.id];e.querySelector('b').textContent=d.title;let en=d.todo[0],zh=d.todo[1];if(ready()&&d.kind!=='race'){const x=forWhom(d),w=WHERE[friend(x).where];en=d.to?`Take it to ${x}.`:`Go back to ${x}.`;zh=`${d.to?'拿去給':'回去找'} ${x}。${w?`（現在${w[1]}）`:''}`;}else if(d.spots)en=`${d.todo[0]}  ${m.got.length}/${d.spots.length}`;e.querySelector('.en').textContent=en;e.querySelector('.zh').textContent=zh;}
  document.body.classList.toggle('zh',S.zh);$('#zh').setAttribute('aria-pressed',S.zh);write($('#zh span'),S.zh?'中文 開':'中文 關');document.body.classList.toggle('inside',!!room);document.body.classList.toggle('flying',!!fly);document.body.classList.toggle('decorating',!!edit);nearKey='~';badge();showClock();hand.refresh();}
 let titleT;function title(en,zh){const e=$('#title');e.querySelector('b').textContent=en;e.querySelector('span').textContent=zh;e.classList.add('on');clearTimeout(titleT);titleT=setTimeout(()=>e.classList.remove('on'),2100);}
 function cover(){const e=$('#cover');e.classList.remove('go');void e.offsetWidth;e.classList.add('go');}
@@ -403,7 +424,7 @@ function settle(snap){let moved=false;for(const f of folk){if(f===follower||kept
 function hold(n){kept.add(n);const f=friend(n);if(f===follower)follower=null;f.where=f.goal=null;f.place='';f.path=[];[f.x,f.y]=[f.hx,f.hy]=HOMES[n];}
 function unhold(n){kept.delete(n);friend(n).place='';}
 if(S.mission&&MISSIONS[S.mission.id]?.kind==='race')hold(MISSIONS[S.mission.id].to);
-function release(){const f=follower;if(!f)return;follower=null;f.seat=null;f.place='';f.path=[];f.rest=1;if(room){const id=room.abroad&&room.id!=='bay'?null:room.id==='hall'?'cinema':room.id;if(id&&!room.house){f.where=id;[f.x,f.y]=door(id);}else[f.x,f.y]=HOMES[f.name];}settle();}
+function release(){const f=follower;if(!f)return;follower=null;if(outing){outing=null;guide=null;}f.seat=null;f.place='';f.path=[];f.rest=1;if(room){const id=room.abroad&&room.id!=='bay'?null:room.id==='hall'?'cinema':room.id;if(id&&!room.house){f.where=id;[f.x,f.y]=door(id);}else[f.x,f.y]=HOMES[f.name];}settle();}
 async function join(n,g){release();const f=friend(n);if(g)guests=guests.filter(o=>o!==g);f.where=f.goal=null;f.path=[];f.seat=null;f.pose='stand';if(room){f.x=g?g.x:room.start[0];f.y=clamp(g?g.y:room.start[1],room.lo,room.hi);}else if(Math.hypot(f.x-me.x,f.y-me.y)>420||!g){if(Math.hypot(f.x-me.x,f.y-me.y)>420){f.x=me.x-260;f.y=me.y;for(const [a,b] of [[-260,0],[260,0],[0,90],[-60,0],[0,0]])if(!blocked(me.x+a,me.y+b)){f.x=me.x+a;f.y=me.y+b;break;}}}follower=f;hud();}
 /* ---- time ---- */
 const nextAt=h=>{const m=now(),d=day(m)*1440+h*60;return d>m?d:d+1440;};
@@ -480,6 +501,7 @@ function meeting(){if(!room||room.house)return;const id=room.id,said=[];
  for(const g of guests){const r=reason(box(g.name),id,S.time.mode,now());if(!r||r.m.met)continue;r.m.met=r.m.done=true;said.push([g,r.how]);if(r.how!=='yes'||S.meet?.n!==g.name){closer(g.name,2);need('social',8);}g.mood='happy';}
  const m=S.meet,g=m?.place===id&&(guests.find(o=>o.name===m.n)||(follower?.name===m.n?follower:null));
  if(g){S.meet=null;closer(m.n,3);remember(m.n,'meet','the day we met '+(WHERE[m.place]?.[0]||'up'),`我們${WHERE[m.place]?.[1]||''}見面的那天`,2,1);need('social',12);need('fun',6);if(!said.some(x=>x[0]===g))said.unshift([g,'yes']);}
+ if(outing?.go===id&&follower?.name===outing.n){const n=outing.n,w=WHERE[id];if(id==='cinema'&&S.ticket!=null)setTimeout(()=>{if(room?.id==='cinema'&&!busy())toast('Your ticket is ready. Screen 1 is on the right.','票已經有了，1 廳在右邊。');},7000);if(!outing.popcorn)outing=null;closer(n,2);if(w)remember(n,'meet','going out together '+w[0],`我們一起去${w[1].replace(/^在/,'')}`,1,1);need('social',8)}else if(outing?.to&&guests.some(g=>g.name===outing.to))outing=guide=null;
  if(!said.length)return;const [f,how]=said[0],l=f===follower?atLine(f.name,id)||VOICE[f.name].hi[0]:MEET[f.name][how],mine=hello={f,l};quiet=Math.max(quiet,25);save();hud();
  setTimeout(()=>{if(hello!==mine)return;hello=null;if(room?.id!==id||busy())return;if(!f.seat){f.pose='wave';f.poseT=2.5;f.dir=Math.sign(me.x-f.x)||f.dir;}remark(f,l);voice.say(f.name,l[0]);feel('happy');},1600);}
 /* ---- Asterwick Academy ---- */
@@ -615,7 +637,7 @@ G.till=async()=>{if(!basketful()){await ask('grocer','Nothing in your basket yet
   const i=await ask('grocer',`${first} My glasses are steamed up. What’s this one, love?`,`${fz}我的眼鏡起霧了，這個是什麼？（${g[1]}）`,opt);if(opt[i][2]){off=1;await ask('grocer','Spot on. That’s a pound off for being my eyes.','完全正確。妳當我的眼睛，便宜 £1。',undefined,'happy');}else await ask('grocer',`Ha! I’d say “${g[0]}”. But I like yours.`,`哈！我會說 ${g[0]}。不過妳的說法我喜歡。`,undefined,'laugh');}
  const cost=Math.max(1,total()-off),j=await ask('grocer',`That comes to £${cost}. Do you need a bag?`,`一共 £${cost}。需要袋子嗎？`,[['No, thanks. I’ve brought my own.','不用，謝謝，我自己有帶。'],['Yes, please.','好，謝謝。'],['Hang on, I’ve forgotten something.','等一下，我忘了拿東西。']]);if(j===2)return;if(!pay(cost,'Groceries','買菜'))return;
  for(const k of ks)S.larder[k]=(S.larder[k]||0)+S.basket[k];S.basket={};save();hud();need('social',3);feel('happy');await ask('grocer','Here’s your receipt. Mind how you go!','這是收據，路上小心！');const can=Object.keys(RECIPES).filter(r=>canCook(r,S.larder));toast(...(can.length?[`You can cook ${RECIPES[can[0]].en.toLowerCase()} at home now.`,`食材已送回家。現在可以做「${RECIPES[can[0]].zh}」了。`]:['Your shopping is in the larder at home.','買的東西都放進家裡的食材櫃了。']));};
-G.grocer=async()=>{const i=await ask('grocer','What can I do for you?','需要什麼嗎？',[['What’s good today?','今天有什麼推薦的？'],['What do I need for a soup?','煮湯需要什麼？'],['Do you ever close?','您有打烊的時候嗎？']]);await ask('grocer',['Apples. Crisp as a winter morning. They’d make a proper crumble.','Leeks, potatoes, a bit of butter. Three things and a saucepan. My mother swore by it.','I closed once, in 1987. Didn’t care for it.'][i],['蘋果，脆得像冬天的早晨，做奶酥正好。','韭蔥、馬鈴薯、一點奶油。三樣東西加一個鍋子，我媽超信這一味。','1987 年關過一次，不喜歡。'][i],undefined,'laugh');need('social',4);};
+G.grocer=async()=>{const i=await ask('grocer','What can I do for you?','需要什麼嗎？',[['What’s good today?','今天有什麼推薦的？'],['What do I need for a soup?','煮湯需要什麼？'],['Do you ever close?','您有打烊的時候嗎？'],['Just looking, thanks.','看看就好，謝謝。']]);if(i===3)return;await ask('grocer',['Apples. Crisp as a winter morning. They’d make a proper crumble.','Leeks, potatoes, a bit of butter. Three things and a saucepan. My mother swore by it.','I closed once, in 1987. Didn’t care for it.'][i],['蘋果，脆得像冬天的早晨，做奶酥正好。','韭蔥、馬鈴薯、一點奶油。三樣東西加一個鍋子，我媽超信這一味。','1987 年關過一次，不喜歡。'][i],undefined,'laugh');need('social',4);};
 /* ---- cooking ---- */
 const shelfList=(b,ks,act)=>{const d=document.createElement('div');d.className='grid';for(const k of ks)d.append(act(k));b.append(d);};
 /* Doors that open: the painted door swings back first, then she looks inside; it shuts again after she has finished. */
@@ -741,7 +763,7 @@ function paintIsland(z){const ph=phase(),n=ph==='night',hw=vw/z/2,hh=vh/z/2;cons
  for(const s of scooters)if(s!==ride&&see(s.x,s.y))list.push({y:s.y,d:()=>drawScooter(g,s.x,s.y,1,false)});
  const K=.205,seen=outside();for(const f of seen)if(see(f.x,f.y))list.push({y:f.y,d:()=>{if(!f.seat)shadow(g,f.x,f.y,17,5);person(g,f,K);}});
  list.push({y:me.y+.1,d:()=>{if(ride)drawScooter(g,me.x,me.y+(me.moving?Math.sin(t*26)*.7:0),me.dir,true,me.vert);else{if(!me.seat)shadow(g,me.x,me.y,17,5);person(g,me,K);}}});
- const m=S.mission,d=m&&MISSIONS[m.id];if(d?.spots)d.spots.forEach(([x,y],i)=>{if(m.got.includes(i)||!see(x,y,60))return;list.push({y,d:()=>{const b=Math.sin(t*3+i)*4;oval(g,x,y,24,9,'rgba(255,207,94,.6)',0);if(d.mark==='shell')food(g,'shell',x,y+b-2,40);else{oval(g,x-3,y-32+b,13,13,'rgba(225,243,248,.9)',3,'#7a5a3c');line(g,[[x+6,y-22+b],[x+16,y-10+b]],5);}}});});
+ const m=S.mission,d=m&&MISSIONS[m.id];if(d?.spots)d.spots.forEach(([x,y],i)=>{if(m.got.includes(i)||!see(x,y,60))return;list.push({y,d:()=>{const b=Math.sin(t*3+i)*4;oval(g,x,y,24,9,'rgba(255,207,94,.6)',0);if(d.mark==='shell')food(g,'shell',x,y+b-2,40);else if(d.mark==='toffees')food(g,'toffees',x,y+b-2,44);else{oval(g,x-3,y-32+b,13,13,'rgba(225,243,248,.9)',3,'#7a5a3c');line(g,[[x+6,y-22+b],[x+16,y-10+b]],5);}}});});
  if(d?.kind==='chase'){const u=owl.u,x=u<1?owl.fx+(owl.x-owl.fx)*u:owl.x,y=(u<1?owl.fy+(owl.y-owl.fy)*u:owl.y),lift=u<1?Math.sin(u*3.14)*160+20:0,X=m.n>=3?me.x+24:x,Y=m.n>=3?me.y-44:y-lift;list.push({y:Y+(m.n>=3?90:lift+200*(u<1)),d:()=>{shadow(g,X,m.n>=3?me.y:y,14,5);const w=u<1?Math.sin(t*22)*20:0;for(const q of [-1,1])path(g,'#e8e2d6',c=>c.ellipse(X+q*15,Y-20-w*.4,u<1?18:7,14,q*.5,0,7),3);oval(g,X,Y-20,15,20,'#fffaf0',3);for(const q of [-6,6]){oval(g,X+q,Y-26,6,6,'#ffe39a',2);oval(g,X+q,Y-26,2.4,2.4,INK,0);}poly(g,[[X-3,Y-22],[X+3,Y-22],[X,Y-16]],'#e0a33c',2);}});}
  list.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
  if(n||ph==='dusk'){g.fillStyle=n?'rgba(28,30,78,.36)':'rgba(214,110,60,.13)';g.fillRect(v[0],v[1],v[2]-v[0],v[3]-v[1]);if(n){g.globalCompositeOperation='lighter';for(const o of THINGS)if(o.kind==='lamp'&&see(o.x,o.y)){const r=g.createRadialGradient(o.x,o.y-120,4,o.x,o.y-60,150);r.addColorStop(0,'rgba(255,196,110,.42)');r.addColorStop(1,'rgba(255,190,100,0)');g.fillStyle=r;g.fillRect(o.x-160,o.y-230,320,330);}for(const b of BUILDINGS)if(!b.house&&see(b.x,b.y)){const r=g.createRadialGradient(b.x,b.y-40,10,b.x,b.y-30,190);r.addColorStop(0,'rgba(255,190,110,.34)');r.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=r;g.fillRect(b.x-200,b.y-230,400,400);}g.globalCompositeOperation='source-over';}}
@@ -758,7 +780,11 @@ function paint(){g.setTransform(1,0,0,1,0,0);if(fly){fly.rail?paintRide():paintF
  if(flash>0){g.setTransform(1,0,0,1,0,0);g.fillStyle=`rgba(255,255,255,${flash})`;g.fillRect(0,0,cv.width,cv.height);}}
 /* ---- input ---- */
 const keys={},keyOf=e=>/^Key[A-Z]$/.test(e.code)?e.code[3].toLowerCase():e.key.length===1?e.key.toLowerCase():e.key; // the key's place, so a Chinese input method can't swallow WASD
-addEventListener('keydown',e=>{if(e.target.closest?.('textarea,input[type=text],input:not([type])'))return;if(e.target.closest?.('button,input')&&(e.key==='Enter'||e.key===' '))return;const k=keyOf(e);keys[k]=true;if(k.startsWith('Arrow')||k===' ')e.preventDefault();if((k==='e'||k==='Enter'||k===' ')&&near[0]&&!busy()){near[0].fn();nearKey='~';}if(k==='Escape')$('#sheet .x').click();});addEventListener('keyup',e=>{keys[keyOf(e)]=false;});addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
+/* Escape says no, or goodbye, when that is one of the answers. It never picks an answer to a question. */
+const LEAVE=/^(Just (looking|saying|browsing)|Not (right now|today|for me|this time|now|yet)|Maybe (another|later|next)|Another (time|day)|No, thank|No thank|Nothing, thank|I’m staying|I’ll (stay|leave|think)|I’m (just|only|fine)|Nowhere|See you|Bye|Rain check|Never mind)/i;
+function backOut(){if(!$('#talk').hidden){const l=[...document.querySelectorAll('#talk .choices button:not(.own):not([type=submit])')],own=$('#talk .choices .type')&&$('#talk .choices .own');if(own)own.click();else if(l.length===1)l[0].click();else l.findLast(b=>LEAVE.test(b.textContent.trim()))?.click();}
+ else if(!$('#sheet').hidden)$('#sheet .x').click();else if(edit)near.find(x=>x.k==='done')?.fn();else if(me.seat||me.bed)near.find(x=>x.en==='Get up')?.fn();}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing){backOut();return;}if(e.target.closest?.('textarea,input[type=text],input:not([type])'))return;if(e.target.closest?.('button,input')&&(e.key==='Enter'||e.key===' '))return;const k=keyOf(e);keys[k]=true;if(k.startsWith('Arrow')||k===' ')e.preventDefault();if((k==='e'||k==='Enter'||k===' ')&&near[0]&&!busy()){near[0].fn();nearKey='~';}});addEventListener('keyup',e=>{keys[keyOf(e)]=false;});addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 const toWorld=(x,y)=>{const v=view();return room?[(x-vw/2)/v.k+v.x,(y-v.top)/v.k]:[(x-vw/2)/v.k+cam.x,(y-vh/2)/v.k+cam.y];};
 const knob=$('#stick');
 /* Two fingers bring the island closer or move it away; so does the wheel. */
