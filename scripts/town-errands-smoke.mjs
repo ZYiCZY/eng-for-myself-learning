@@ -30,6 +30,8 @@ for(const [name,width,height] of [['desktop',1536,730],['phone',390,844]]){
  if(name==='desktop')await step('Escape says goodbye, but never answers a question',async()=>{
   await meet('Percy');await says(await p.textContent('#talk .en'));await p.keyboard.press('Escape');await p.locator('#talk').waitFor({state:'hidden'});
   await T(()=>{__town.S().talked={};});await meet('Percy');await line('What’s new?');const q=await p.textContent('#talk .en');await p.keyboard.press('Escape');await p.waitForTimeout(150);assert.equal(await p.textContent('#talk .en'),q);await p.locator('#talk .choices button').first().click();await p.keyboard.press('Escape');await p.locator('#talk').waitFor({state:'hidden'});
-  await T(()=>__town.G.enter('home'));await p.locator('#acts button',{hasText:'Decorate'}).click();await p.waitForFunction(()=>!!__town.edit());await p.keyboard.press('Escape');await p.waitForFunction(()=>!__town.edit());});
+  await T(()=>__town.G.enter('home'));await p.locator('#acts button',{hasText:'Decorate'}).waitFor();
+  // in one go, before the next picture is drawn: the key must not depend on the buttons having caught up
+  await T(()=>{[...document.querySelectorAll('#acts button')].find(b=>/Decorate/.test(b.textContent)).click();if(!__town.edit())throw Error('not decorating');dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));});await p.waitForFunction(()=>!__town.edit());});
  if(errs.length){failed++;console.log(name,'page errors',errs.slice(0,3));}await c.close();}
 await browser.close();if(failed){console.log(failed,'failed');process.exit(1);}console.log('Errands and invitations passed');
