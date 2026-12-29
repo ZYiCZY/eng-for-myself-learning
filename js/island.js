@@ -3,7 +3,7 @@ import {zones,localTime} from './island-time.js';
 // English Island: local-only life simulation. Existing RPG and learning records remain independent.
 import {miniature} from './island-miniatures.js?v=20261215-audio1';
 import {renderMapHome} from './island-map-home.js?v=20261225-shelf1';
-import {academyStatus} from './academy.js?v=20261215-audio1';
+import {academyStatus} from './academy.js?v=20261229-words1';
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
 import {portraitArt as portrait} from './portrait-art.js?v=20261217-thumb1';
 import {RESIDENCES,FRIEND_GIFTS,visitSpots,giftRoom,renderFriendDirectory,renderFriendResidence,buildGatherDialogue} from './friend-residences.js?v=20261217-voice8';
@@ -1230,7 +1230,7 @@ function renderHomeRoom(s,store,due,ui={}){
    +'<div class="room-stat-box"><small>裝潢現金</small><strong>£'+s.cash+'</strong></div>'
   +'</div>'
   +'<div class="room-cabinet"><div class="room-cabinet-head"><div><h3>🪑 軟裝與家具型錄（20 件手繪透明家具）</h3><small class="muted">'+(theme.furnished?'本房為精裝水彩房：大件家具已內建於水彩場景，購買小貓、茶點、黑膠與檯燈會自動落在合適位置，點「擺出」也可自由加擺其他家具！':'本房為自由佈置空房：買好的家具會自動排好不重疊，點「擺放／調整」後可直接點擊房間移動、縮放與翻轉！')+'（目前：'+e(theme.name)+'）</small></div><div class="row" style="gap:6px">'+b('data-island-action="decor-undo" '+(s.roomDecorUndo[themeKey]?.length?'':'disabled'),'復原上次佈置','sm')+b('data-island-action="decor-reset-room"','✨ 還原整齊預設擺位','sm')+'<span class="tag ok">現金 £'+s.cash+'</span></div></div><div class="row mt-sm" style="gap:6px">'+cats.map(([k,t])=>b('data-island-action="decor-cat" data-island-value="'+k+'"',t,cat===k?'primary sm':'sm')).join('')+'</div><div class="room-decor-grid">'+decorCards+'</div></div>'
-  +'<div class="row">'+b('data-entry="review"','起床複習 · '+due+' 詞','primary')+b('data-daily-deck','今日混合詞卡')+b('data-island-mode="bookshelves"','私人藏書室')+b('data-entry="listening"','真人原聲電台')+b('data-island-mode="diary"','日記')+b('data-guild-tab="forge"','冒險收藏')+b('data-island-clock="sleep"','睡覺（預覽）')+'</div>'
+  +'<div class="row">'+b('data-entry="review"','起床複習 · '+due+' 詞','primary')+b('data-daily-deck','今天的單字')+b('data-island-mode="bookshelves"','私人藏書室')+b('data-entry="listening"','真人原聲電台')+b('data-island-mode="diary"','日記')+b('data-guild-tab="forge"','冒險收藏')+b('data-island-clock="sleep"','睡覺（預覽）')+'</div>'
   +'<details class="room-cabinet"><summary>衣櫃與換裝</summary>'+renderWardrobe(s)+'</details>'+renderHomeSocial(s)+'<details><summary>我的書架</summary>'+renderNovelShelves(ui)+'</details>'
   +'<div class="room-cabinet"><div class="room-cabinet-head"><div><h3>電影票根紀念牆</h3><small class="muted">收藏你讀完的 Cinema 劇集票根</small></div>'+b('data-island-action="go" data-island-value="cinema"','前往電影院 →','sm')+'</div><div class="ticket-wall">'+ticketCards+'</div></div>'
  +'</div>';

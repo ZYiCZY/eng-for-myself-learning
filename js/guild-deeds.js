@@ -1,6 +1,6 @@
 // What the player did today, for the guild's daily board. Each deed is counted where it really happens.
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
-import {loadGameProfile,saveGameProfile} from './game.js?v=20261215-audio1';
+import {loadGameProfile,saveGameProfile} from './game.js?v=20261229-words1';
 const KEY='guild:today';
 // [id, icon, title, what to do, deed, how many, gold, xp]
 export const BOUNTIES=[

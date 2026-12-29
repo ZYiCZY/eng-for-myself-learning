@@ -17,7 +17,7 @@ try{
   await a.waitForFunction(()=>JSON.parse(localStorage.getItem('ecu_progress_v2')).novelWords.length===5);const p=await read(a,'ecu_progress_v2');
   assert.deepEqual([3,2],['How Memory Works','Designing Research'].map(t=>p.novelWords.filter(w=>w.bookTitle.startsWith(t)).length));assert(p.novelWords.every(w=>p.wordStates[w.word.toLowerCase().trim()]?.seen));});
  await step('and each tab counts what the other one saved, without reloading',async()=>{
-  for(const p of [a,b]){await p.bringToFront();await p.evaluate(()=>{location.hash='#/home/map';});await p.locator('#dailyStudyShortcut').waitFor();assert.match(await p.locator('#dailyStudyShortcut').innerText(),/5\s*[\/／]\s*\d+/);}});
+  for(const p of [a,b]){await p.bringToFront();await p.evaluate(()=>{location.hash='#/home/map';});await p.locator('#dailyStudyShortcut').waitFor();assert.match(await p.locator('#dailyStudyShortcut').innerText(),/收藏待學 5/);}});
  await step('the exam line keeps answers from both tabs',async()=>{
   for(const [p,id] of [[a,'cs'],[b,'ds']]){await p.bringToFront();await p.evaluate(h=>{location.hash=h;},'#/university/exam/'+id);await p.locator('[data-exam-start]').click();await p.locator('[data-exam-pick]').first().waitFor();}
   for(let i=0;i<3;i++)for(const p of [a,b]){await p.bringToFront();await p.locator('[data-exam-pick]').first().click();await p.locator('[data-exam-next]').click();}
