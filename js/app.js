@@ -4,7 +4,7 @@ import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=2
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
 import {renderIsland,islandAction,islandState,islandWord} from './island.js?v=20261229-words1';
-import {renderTownHome,mountTownHome} from './town-home.js?v=20261229-words1';
+import {renderTownHome,mountTownHome} from './town-home.js?v=20261230-strip1';
 import {takeTown,renderTownMisses} from './town-review.js?v=20261224-ebc1';
 import {mountMapHome} from './island-map-home.js?v=20261225-shelf1';
 import './paper-layer.js'; // before this file's own router
