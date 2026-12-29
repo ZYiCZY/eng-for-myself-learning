@@ -76,8 +76,10 @@ try{
  await panel(page);await pack(page,'detective').getByRole('button',{name:'刪除'}).click();await is(page,'detective','none');await pack(page,'detective').getByRole('button',{name:'下載'}).click();await is(page,'detective','part');assert.match(await page.locator('.offline-says').textContent(),/網站剛更新/);
  real===undefined?site.delete('assets/mystery/covers/part-0.bin'):site.set('assets/mystery/covers/part-0.bin',real);await pack(page,'detective').getByRole('button',{name:'繼續'}).click();await is(page,'detective','ready');ok('a file that does not match the list is refused, then completed');
  await pack(page,'exam').getByRole('button',{name:'下載'}).click();await is(page,'exam','ready');
+ // The lock of the last download still held for a moment is not another tab
+ await page.evaluate(()=>{navigator.locks.request('ecu-offline-download',()=>new Promise(ok=>setTimeout(ok,700)));});
  // Too little room
- await page.evaluate(()=>{navigator.storage.estimate=async()=>({quota:1e7,usage:9e6});});await pack(page,'words').getByRole('button',{name:'下載'}).click();await page.waitForFunction(()=>/空間不夠/.test(document.querySelector('.offline-says')?.textContent||''));await is(page,'words','none');ok('says so when there is too little room');
+ await page.evaluate(()=>{navigator.storage.estimate=async()=>({quota:1e7,usage:9e6});});await pack(page,'words').getByRole('button',{name:'下載'}).click();await page.waitForFunction(()=>/空間不夠/.test(document.querySelector('.offline-says')?.textContent||'')).catch(async e=>{throw Error('the panel says: '+await page.locator('.offline-says').textContent({timeout:1000}).catch(()=>'nothing')+', '+e.message);});await is(page,'words','none');ok('says so when there is too little room');
  // Moving house
  await page.evaluate(async()=>{const s=JSON.parse(localStorage.getItem('ecu_town_v1'));s.money=555;localStorage.setItem('ecu_town_v1',JSON.stringify(s));const p=JSON.parse(localStorage.getItem('ecu_progress_v2'));p.attempts.push({attemptId:'t1',lessonId:'ep01',questionId:'q1',correct:true,timestamp:new Date().toISOString()});localStorage.setItem('ecu_progress_v2',JSON.stringify(p));localStorage.setItem('ecu-auto-v1','{"owner":"x","enabled":false}');
   const {saveBook}=await import('./js/novels.js?v=20261224-dict1');await saveBook({id:'b1',title:'My book',format:'txt',chapters:[{title:'1',text:'Hello.'}],currentChapter:0});

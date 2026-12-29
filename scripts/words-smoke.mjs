@@ -74,7 +74,7 @@ for(const mode of ['boss','star','last','duel']){
   }
   const sup=page.locator(R+' [data-r="super"]:enabled');if(await sup.count()){used++;await sup.click();continue;}
   if(mode==='duel'&&hit===1&&await page.locator(R+' [data-r="gadget"]:enabled').count()&&!used){used++;await click(R+' [data-r="gadget"]');}
-  if(mode==='star'&&/守住/.test(await page.locator(R+' .rb-state').textContent())){await page.waitForTimeout(3000);if(!await page.locator(R+' .rb').count())break;} // the lead has to be held while the clock runs
+  if(mode==='star'&&Number((await page.locator(R+' .rb-state').textContent()).match(/你 (\d+)/)?.[1])>=10){await page.waitForTimeout(3000);if(!await page.locator(R+' .rb').count())break;} // The lead has to be held while the clock runs. The clock moves every 0.1 s, so answers quicker than that would leave it standing for ever.
   const ok=slip||hit<2;if(!ok)slip=true;await reply(R,ok);if(ok)hit++;
   if(await page.locator(R+' .gd-result').count())await shot(ok?'hit-'+mode:'miss');
  }

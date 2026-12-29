@@ -49,7 +49,10 @@ let line=Promise.resolve();
 export function download(id){
  if(jobs.has(id))return jobs.get(id).promise;
  const job={done:0,total:0,files:0,left:0,queued:true,note:'',stop:new AbortController()};jobs.set(id,job);changed();
- const alone=f=>navigator.locks?navigator.locks.request('ecu-offline-download',{ifAvailable:true},l=>{if(!l)throw new Refused('另一個分頁正在下載，請在那一頁等它完成。');return f();}):f();
+ // The lock of the pack before this one can take a moment to come free, so one refusal does not yet mean another tab.
+ const alone=async f=>{if(!navigator.locks)return f();
+  for(let i=0;;i++){let held=false;const r=await navigator.locks.request('ecu-offline-download',{ifAvailable:true},l=>{if(l)return f();held=true;});if(!held)return r;
+   if(i===8)throw new Refused('另一個分頁正在下載，請在那一頁等它完成。');job.stop.signal.throwIfAborted();await sleep(250);}};
  job.promise=line.catch(()=>{}).then(()=>{job.stop.signal.throwIfAborted();return alone(()=>fetchPack(id,job));}).finally(()=>{jobs.delete(id);changed();});
  line=job.promise.catch(()=>{});return job.promise;
 }
