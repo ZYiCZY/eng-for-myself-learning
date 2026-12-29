@@ -15,7 +15,7 @@ export function dailyWordStatus(store,now=new Date()){
  const all=store.getMasterVocabulary(),goal=Math.max(1,Math.min(50,Number(store.getProgress().settings.dailyNewWordGoal)||DAILY_NEW_WORDS));
  // A word saved while reading is not learned yet; it counts on the day it is first practised.
  const learned=all.filter(w=>isStarted(w.state)&&dayKey(new Date(w.state.firstAt||w.state.seenAt))===dayKey(now)).length;
- return {goal,learned,remaining:Math.min(Math.max(0,goal-learned),all.filter(w=>!isStarted(w.state)).length),due:store.getDueWords(now.getTime()).length};
+ return {goal,learned,saved:all.filter(w=>w.state?.seen&&!isStarted(w.state)).length,remaining:Math.min(Math.max(0,goal-learned),all.filter(w=>!isStarted(w.state)).length),due:store.getDueWords(now.getTime()).length};
 }
 // Derive today's evidence from existing records, without copying or inventing attempts.
 export function dailyStudyEvidence(store,history={},now=new Date(),log={}){
@@ -86,7 +86,7 @@ export function dualTasks(store,mode){
 }
 export function renderDailyShortcut(store,history={}){
  const s=dailyWordStatus(store),r=dailyStudyEvidence(store,history),state=getJourney(),tasks=journeyTasks(store,state.mode,state.route),done=tasks.filter(t=>state.done[t.id]).length;
- return '<section class="card" id="dailyStudyShortcut"><div class="eyebrow">TODAY’S STUDY · '+e(dayKey())+'</div><div class="row between" style="flex-wrap:wrap"><div><h2>今日任務</h2><p class="small muted">新詞 '+s.learned+'/'+s.goal+' · 到期 '+s.due+' · P5 '+r.part5.distinct+' 題 · P7 '+r.part7.distinct+' 題 · 計畫自評 '+done+'/'+tasks.length+'</p></div><button type="button" class="btn primary" data-entry="learn">開啟今日學習 →</button></div><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-daily-deck>混合詞卡</button><button class="btn sm" data-skill-start="part5">Part 5</button><button class="btn sm" data-skill-start="part7">Part 7</button></div></section>';
+ return '<section class="card" id="dailyStudyShortcut"><div class="eyebrow">TODAY’S STUDY · '+e(dayKey())+'</div><div class="row between" style="flex-wrap:wrap"><div><h2>今日任務</h2><p class="small muted">新詞 '+s.learned+'/'+s.goal+(s.saved?' · 收藏待學 '+s.saved:'')+' · 到期 '+s.due+' · P5 '+r.part5.distinct+' 題 · P7 '+r.part7.distinct+' 題 · 計畫自評 '+done+'/'+tasks.length+'</p></div><button type="button" class="btn primary" data-entry="learn">開啟今日學習 →</button></div><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-daily-deck>混合詞卡</button><button class="btn sm" data-skill-start="part5">Part 5</button><button class="btn sm" data-skill-start="part7">Part 7</button></div></section>';
 }
 
 export function journeyTasks(store,mode,route='DUAL'){
