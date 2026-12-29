@@ -1,2 +1,2 @@
-// Unified audio entry point: Tier 1 Real Human -> Tier 2 Kokoro-82M / Edge Neural -> Tier 3 Web Speech fallback.
-export { isSpeechSupported, stopSpeaking, speakText } from './human-audio.js?v=20261228-stars1';
+// Unified audio entry point: Tier 1 Real Human -> Tier 2 prerecorded neural voices -> Tier 3 Wikimedia Commons (single words) -> Tier 4 the device's own voice.
+export { isSpeechSupported, isSpeaking, stopSpeaking, speakText } from './human-audio.js?v=20261229-voice17';

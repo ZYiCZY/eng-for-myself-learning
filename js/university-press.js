@@ -72,7 +72,7 @@ const chineseOn=()=>{try{return localStorage.getItem(CHINESE)!=='off';}catch{ret
 const zhLine=(text,tag='p')=>text?'<'+tag+' class="up-zh" lang="zh-Hant">'+e(text)+'</'+tag+'>':'';
 const cover=v=>'<span class="up-cover" style="--press:'+v.colour+'" aria-hidden="true"><b>'+v.level+'</b><strong>'+e(v.title)+'</strong><small>ECU University Press</small></span>';
 const words=text=>text.split(/([A-Za-z][A-Za-z'’-]*)/).map((part,i)=>i%2?'<span data-press-word="'+e(part.replace(/’/g,"'").replace(/['-]+$/,''))+'">'+e(part)+'</span>':e(part).replace(/\[(\d+)\]/g,'<a class="up-cite" href="#up-ref-$1" data-press-ref="$1" aria-label="參考文獻 $1">[$1]</a>')).join('');
-const spoken=text=>text.replace(/\s*\[\d+\]/g,'');
+export const spoken=text=>text.replace(/\s*\[\d+\]/g,'');
 const listen=(text,kind='text')=>'<button type="button" class="up-listen" data-press-listen="'+kind+'" data-speak="'+e(spoken(text))+'" aria-label="'+(kind==='text'?'朗讀這一段':'朗讀 '+e(text))+'">▶</button>';
 const paragraph=text=>'<p>'+words(text)+' '+listen(text)+'</p>';
 // The shelf: every subject has books in it, and a choice that would leave nothing is switched off.
@@ -142,7 +142,7 @@ export function exampleFor(chapter,word){
  for(const b of chapter.blocks)for(const t of b.type==='p'?[b.text]:b.lines||[])for(const s of spoken(t).match(find)||[])if(s.toLowerCase().split(/[^a-z-]+/).some(w=>w.startsWith(stem)))return s.trim();
  return '';
 }
-export function mountUniversity(root,{log,save,addWord,notify,stopAudio,shelf=async()=>new Set()}){
+export function mountUniversity(root,{log,save,addWord,notify,stopAudio,speaking=()=>false,shelf=async()=>new Set()}){
  let parts;try{parts=decodeURIComponent(location.hash).slice(2).split('/');}catch{parts=[];}
  if(parts[1]==='exam'){mountExam(root,parts.slice(2),{log,save,notify,volumes:VOLUMES});return;}
  const v=VOLUMES.find(x=>x.slug===parts[1]),wanted=Number(parts[2])||0;
@@ -152,7 +152,7 @@ export function mountUniversity(root,{log,save,addWord,notify,stopAudio,shelf=as
   if(!root.isConnected)return;
   const ch=Number.isInteger(wanted)&&wanted>=1&&wanted<=book.chapters.length?wanted:0;
   root.innerHTML=ch?chapterHtml(v,book,ch,log()):contents(v,book,log());
-  bind(root,v,book,ch,{log,save,addWord,notify,stopAudio});
+  bind(root,v,book,ch,{log,save,addWord,notify,stopAudio,speaking});
   const paint=()=>shelf().then(ids=>{shelved=ids;const spot=root.querySelector('[data-press-onshelf]');if(spot)spot.innerHTML=shelfState(v.slug,ids);});
   if(!ch){void paint();root.addEventListener('ecu:shelf',paint);}
  };
@@ -162,20 +162,19 @@ export function mountUniversity(root,{log,save,addWord,notify,stopAudio,shelf=as
  load(v.slug).then(show).catch(err=>{
   console.warn('Textbook unavailable',err);if(!root.isConnected)return;
   root.innerHTML='<section class="card"><p role="status">教材沒有載入成功，學習紀錄沒有變動。</p><div class="row"><button type="button" class="btn primary">再試一次</button><a class="btn" href="'+link()+'">全部教材</a></div></section>';
-  root.querySelector('button').onclick=()=>mountUniversity(root,{log,save,addWord,notify,stopAudio,shelf});
+  root.querySelector('button').onclick=()=>mountUniversity(root,{log,save,addWord,notify,stopAudio,speaking,shelf});
  });
 }
-function bind(root,v,book,ch,{log,save,addWord,notify,stopAudio}){
+function bind(root,v,book,ch,{log,save,addWord,notify,stopAudio,speaking}){
  const refs=root.querySelector('.up-refs');
  const chapter=book.chapters[ch-1],quiz=chapter?.blocks.find(b=>b.type==='quiz')?.items||[],vocabulary=chapter?.blocks.find(b=>b.type==='words')?.items||[];
  const store=data=>{const ok=save(key(v.slug,ch),{kind:'press',...data});if(!ok)notify('沒有存成功，請確認瀏覽器的儲存空間');return ok;};
  // Opening a chapter is what makes it the place to resume.
  if(ch)save(key(v.slug,ch),{kind:'press'});
  const paint=(i,pick)=>{const old=root.querySelector('[data-press-question="'+i+'"]');old.outerHTML=quizItem(quiz[i],i,pick);};
- // Only the browser voice reads whole paragraphs, so its own state says when one has ended.
  let timer=0;
  const quiet=()=>{clearInterval(timer);root.querySelectorAll('.up-listen.is-playing').forEach(b=>{b.classList.remove('is-playing');b.textContent='▶';});};
- const playing=b=>{quiet();b.classList.add('is-playing');b.textContent='■';const since=Date.now();timer=setInterval(()=>{if(!b.isConnected||Date.now()-since>2500&&!window.speechSynthesis?.speaking)quiet();},500);};
+ const playing=b=>{quiet();b.classList.add('is-playing');b.textContent='■';const since=Date.now();timer=setInterval(()=>{if(!b.isConnected||Date.now()-since>2500&&!speaking())quiet();},500);};
  root.onclick=async event=>{
   const t=event.target,b=t.closest('button,a'),d=b?.dataset||{};
   if(d.pressRef){event.preventDefault();refs.open=true;const item=root.querySelector('#up-ref-'+d.pressRef);item.scrollIntoView({block:'center'});item.focus({preventScroll:true});return;}

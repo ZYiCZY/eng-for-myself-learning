@@ -1,7 +1,7 @@
 // V5.3 original timed TOEIC-style practice; raw accuracy only, no score conversion.
 import {studioLog,saveStudio} from './studios.js?v=20261215-audio1';
-import {P5,savePractice,practiceHistory} from './skill-lab.js?v=20261224-toeic1';
-import {UNITS} from './scenario-missions.js?v=20261215-audio1';
+import {P5,savePractice,practiceHistory} from './skill-lab.js?v=20261229-voice17';
+import {UNITS} from './scenario-missions.js?v=20261229-voice17';
 import {TR5,TR6,TR7,lastSeen,setSeen,leastSeen,pickPart5,fill} from './toeic-reading.js?v=20261224-toeic1';
 const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(a,t,k='')=>'<button type="button" class="btn '+k+'" '+a+'>'+e(t)+'</button>';
