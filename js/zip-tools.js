@@ -22,7 +22,8 @@ export async function unpack(entries,music,cap){
  const items=entries.filter(x=>!x.dir&&!/(^|\/)(?:__MACOSX|\.)/.test(x.name));
  const selected=items.filter(x=>music?Object.hasOwn(types,x.name.split('.').pop().toLowerCase()):/\.json$/i.test(x.name));
  if(!selected.length)throw Error(music?'找不到支援的音檔。':'找不到教材 JSON。請先選擇正確的 ZIP 類型。');
- if(selected.length>100)throw Error('每包最多 100 個符合的檔案。');
+ const most=music?1000:100; // as many songs as splitAssets puts in one download
+ if(selected.length>most)throw Error('每包最多 '+most+' 個符合的檔案。');
  let total=0;
  for(const entry of selected){
   const n=entry._data?.uncompressedSize;
