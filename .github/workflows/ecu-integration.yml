@@ -87,6 +87,7 @@ on:
       - 'assets/neural-audio/recorded/**'
       - 'scripts/recorded-voice-test.mjs'
       - 'js/neural-lines-catalog.js'
+      - 'js/book-lines-catalog.js'
       - 'scripts/narration-*.mjs'
       - 'scripts/recorded-voice-smoke.mjs'
       - 'scripts/mystery-shelf-smoke.mjs'

@@ -1,5 +1,5 @@
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261225-desk1';
-import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261229-voice17';
+import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261229-books18';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
@@ -11,7 +11,7 @@ import './paper-layer.js'; // before this file's own router
 import './mini-player.js?v=20261225-own1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261225-shelf1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261229-voice17';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261229-books18';
 import {chapterOpen} from './star-progress.js?v=20261228-stars1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261228-stars1';
 import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261225-shelf1';
@@ -42,7 +42,7 @@ import {
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
 } from './schema.js?v=20261215-audio1';
-import { speakText, stopSpeaking, isSpeaking } from './speech.js?v=20261229-voice17';
+import { speakText, stopSpeaking, isSpeaking } from './speech.js?v=20261229-books18';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -56,7 +56,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261229-voice17';
+} from './renderers.js?v=20261229-books18';
 import {
   renderGameArena,
   renderNovelGrammarModal,
