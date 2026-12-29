@@ -24,7 +24,6 @@
 .ml-more{flex:1 1 100%;display:grid;gap:10px;padding:10px;border:1px dashed var(--line);border-radius:12px;box-sizing:border-box;min-width:0}
 .ml-edit{display:grid;gap:8px}
 .ml-label{display:grid;gap:3px;font-size:13px;font-weight:700;margin:0}
-.ml-song{content-visibility:auto;contain-intrinsic-size:auto 50px}
 .ml .pick .ml-play{padding-left:44px;position:relative}
 .ml .pick .ml-play::before{content:'';position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;box-sizing:border-box;border:2px solid currentColor;border-radius:6px;font-size:15px;line-height:16px;text-align:center}
 .ml .pick .ml-play:disabled{opacity:.45}.ml .pick .ml-play:disabled::before{display:none}
