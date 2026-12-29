@@ -24,7 +24,7 @@ try{
  // Listening questions play in the small bar, and fall back the same way.
  const listen=()=>page.evaluate(async u=>{const [{speakText},{IELTS_LISTEN}]=await Promise.all([import(u+'js/speech.js'),import(u+'js/exam-packs.js')]);return speakText(IELTS_LISTEN.find(q=>q.id==='il-05').transcript,{accent:'en-GB',forceAccent:true,hidden:true});},base);
  const played=await listen();assert(played.ok&&played.tier==='neural',JSON.stringify(played));await sounds(2);assert.equal(await page.locator('#humanAudioDialog[open]').count(),0);assert.doesNotMatch(await page.locator('#voiceBar').textContent(),/Riverside/);
- await context.route('**/neural-audio/recorded/**',r=>r.abort());assert((await listen()).ok);assert.equal(await device(),1);await context.unroute('**/neural-audio/recorded/**');console.log('ok   a listening question plays without giving the text away');
+ await context.route('**/neural-audio/recorded/**',r=>r.abort());assert((await listen()).ok);await page.waitForFunction(()=>window.heard.at(-1)?.includes('/neural-audio/lines/gb/'));assert.equal(await device(),0,'the narrator takes over, not the device voice');await context.unroute('**/neural-audio/recorded/**');console.log('ok   a listening question plays without giving the text away');
  // Switched off in the voice centre, and remembered.
  await go('?r=off#/listening');const box=page.locator('#recordedVoice');assert(await box.isChecked());await box.scrollIntoViewIfNeeded();if(shots)await page.screenshot({path:shots+'/switch.png'});
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));await box.uncheck();const before=asked.length;

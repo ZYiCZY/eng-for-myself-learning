@@ -86,6 +86,8 @@ on:
       - 'js/recorded-lines-catalog.js'
       - 'assets/neural-audio/recorded/**'
       - 'scripts/recorded-voice-test.mjs'
+      - 'js/neural-lines-catalog.js'
+      - 'scripts/narration-*.mjs'
       - 'scripts/recorded-voice-smoke.mjs'
       - 'scripts/mystery-shelf-smoke.mjs'
       - 'scripts/press-books-test.mjs'
@@ -123,7 +125,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/toeic-variant-test.mjs && node scripts/toeic-reading-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/detective-cases-test.mjs && node scripts/detective-big-test.mjs && node scripts/device-backup-test.mjs && node scripts/study-store-test.mjs && node scripts/press-books-test.mjs && node scripts/exam-line-test.mjs && node scripts/recorded-voice-test.mjs && node scripts/night-bureau-test.mjs && node scripts/guild-test.mjs && node scripts/star-map-test.mjs && node scripts/mission-test.mjs
+      - run: node scripts/toeic-variant-test.mjs && node scripts/toeic-reading-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/detective-cases-test.mjs && node scripts/detective-big-test.mjs && node scripts/device-backup-test.mjs && node scripts/study-store-test.mjs && node scripts/press-books-test.mjs && node scripts/exam-line-test.mjs && node scripts/recorded-voice-test.mjs && node scripts/narration-test.mjs && node scripts/night-bureau-test.mjs && node scripts/guild-test.mjs && node scripts/star-map-test.mjs && node scripts/mission-test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -172,6 +174,7 @@ jobs:
           node scripts/paper-layer-smoke.mjs
           node scripts/voice-bar-smoke.mjs
           node scripts/recorded-voice-smoke.mjs
+          node scripts/narration-smoke.mjs
           node scripts/music-library-smoke.mjs
           node scripts/world-radio-smoke.mjs
           node scripts/now-playing-smoke.mjs

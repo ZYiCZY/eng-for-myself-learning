@@ -1,5 +1,5 @@
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261225-desk1';
-import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261225-voice16';
+import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261229-voice17';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
@@ -11,7 +11,7 @@ import './paper-layer.js'; // before this file's own router
 import './mini-player.js?v=20261225-own1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261225-shelf1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261228-stars1';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261229-voice17';
 import {chapterOpen} from './star-progress.js?v=20261228-stars1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261228-stars1';
 import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261225-shelf1';
@@ -24,13 +24,13 @@ import {renderExpedition,expeditionState,expeditionProfile,startExpedition,exped
 import {renderTimed,timedState,startTimed,timedPick,timedMove,finishTimed} from './timed-toeic.js?v=20261224-toeic1';
 import { NOVELS, getNovelEpisode, vnAvailable, vnState, vnChoose, vnAnswer, vnRestart, vnWords, renderVN, renderVNHub, renderQuickHome } from './visual-novel.js?v=20261215-audio1';
 import { buildMemory, startAdaptive, gradeAdaptive, adaptiveState, renderAdaptive, renderMemory, renderStoryWords } from './adaptive-memory.js?v=20261215-audio1';
-import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261215-audio1';
+import { getUnit, unitState, scenarioHub, renderScenario, notePlay, submitScenario, restartScenario, saveScenarioOutput } from './scenario-missions.js?v=20261229-voice17';
 import { renderStoryHub, renderStory, renderCampusMap, investigate, answerCase, savePlayer, CASES, caseAvailable, citeCaseEvidence } from './interactive-stories.js?v=20261215-audio1';
 import { renderLexicon, renderAcademy, startDeck, startClass, gradeClass, finishClass, academyStatus } from './academy.js?v=20261215-audio1';
 import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advanceFocus} from './focus-lab.js?v=20261218-rc5.5a';
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261225-voice1';
-import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261224-toeic1';
+import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261229-voice17';
 import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261228-sync1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261217-rc5.4';
 import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261224-dict1';
@@ -42,7 +42,7 @@ import {
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
 } from './schema.js?v=20261215-audio1';
-import { speakText, stopSpeaking } from './speech.js?v=20261228-stars1';
+import { speakText, stopSpeaking, isSpeaking } from './speech.js?v=20261229-voice17';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -56,7 +56,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261225-voice1';
+} from './renderers.js?v=20261229-voice17';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -399,7 +399,7 @@ const deferredFiles={
  bookExport:'./book-export.js?v=20261225-shelf1',
  knowledge:'./knowledge.js?v=20261224-read2',
  floors:'./astral-floors.js?v=20261225-shelf1',
- university:'./university-press.js?v=20261225-shelf1',
+ university:'./university-press.js?v=20261229-voice17',
  openLibrary:'./open-library.js?v=20261224-read2',
  mysteryShelf:'./mystery-shelf.js?v=20261224-read2',
  libraryFloors:'./library-floors.js?v=20261224-dict1',
@@ -482,7 +482,7 @@ function mountDeferredFeatures(){
  deferredMount($('ereaderNovels'),'EreaderNovels',()=>Promise.resolve(),(mod,root)=>mountEreaderNovels(root));
  deferredMount($('openTextbooks'),'OpenTextbooks',()=>deferredModule('openLibrary'),(mod,root)=>mod.mountOpenTextbooks(root));
  for(const id of ['mysteryNovels','mysteryNovels2F','mysteryNovelsBureau'])deferredMount($(id),'MysteryShelf',()=>deferredModule('mysteryShelf'),(mod,root)=>mod.mountMysteryShelf(root));
- deferredMount($('universityRoot'),'University',()=>deferredModule('university'),(mod,root)=>mod.mountUniversity(root,{log:()=>studioLog(),save:saveStudio,addWord:w=>store.addNovelWord(w),notify:showToast,stopAudio:stopSpeaking,shelf:async()=>{await libraryReady;return new Set(uiState.novelBooks.map(b=>b.id));}}));
+ deferredMount($('universityRoot'),'University',()=>deferredModule('university'),(mod,root)=>mod.mountUniversity(root,{log:()=>studioLog(),save:saveStudio,addWord:w=>store.addNovelWord(w),notify:showToast,stopAudio:stopSpeaking,speaking:isSpeaking,shelf:async()=>{await libraryReady;return new Set(uiState.novelBooks.map(b=>b.id));}}));
  deferredMount($('mysteryRegions'),'Mystery',()=>deferredModule('mystery'),mod=>mod.mountMysteryHub());
  for(const region of ['uk','us'])deferredMount($('originalCases-'+region),'Cases',()=>deferredModule('cases'),(mod,root)=>mod.mountOriginalCases(root,region,detectiveTools()));
  deferredMount($('detectiveDesk'),'Desk',()=>deferredModule('desk'),(mod,root)=>mod.mountDetectiveDesk(root,detectiveTools()));
@@ -1029,7 +1029,7 @@ document.addEventListener('click', async e => {
             u.rate=Math.max(0.6,Math.min(1.4,Number(rate)||0.92));
             markPlayed();
             window.speechSynthesis.speak(u);
-            showToast('🔊 本題尚無真人錄音，已以瀏覽器合成語音播放（非真人）');
+            showToast('🔊 本題沒有預錄音檔，這次用裝置內建語音（非真人）');
           }catch{showToast(res.error);}
         } else showToast(res.error);
       }
@@ -1155,7 +1155,7 @@ document.addEventListener('click', async e => {
     const va = (d.speakAccent==='en-US'||d.speakAccent==='en-GB')
       ? {accent:d.speakAccent,forceAccent:true}
       : uiState.view==='toefl'?{accent:'en-US',forceAccent:true}:(uiState.view==='british'||uiState.view==='ielts')?{accent:'en-GB',forceAccent:true}:{accent:getAccent(),forceAccent:false};
-    const res = await speakText(d.speak, { ...va, rate: s.speechRate, sense:d.audioSense||'',pos:d.audioPos||'',character:d.speakCharacter||'',cue:d.speakCue||'' });
+    const res = await speakText(d.speak, { ...va, rate: s.speechRate, sense:d.audioSense||'',pos:d.audioPos||'',character:d.speakCharacter||'',cue:d.speakCue||'',inline:d.pressListen!==undefined });
     if (!res.ok) showToast(res.error);
     return;
   }
