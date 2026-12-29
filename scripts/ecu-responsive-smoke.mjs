@@ -4,6 +4,8 @@ import {mkdir,writeFile} from 'node:fs/promises';
 const engine=process.env.ECU_ENGINE||'chromium';
 const browser=await {chromium,webkit,firefox}[engine].launch({headless:true});
 const base=process.env.SITE_URL||'http://127.0.0.1:8765/';
+// WebKit reports a download of our own that a page change cut short as an access control error, even where the page catches it.
+const cutShort=m=>engine==='webkit'&&m.includes(new URL(base).host+'/')&&m.endsWith('due to access control checks.');
 const sizes=[[320,568],[390,844],[412,915],[768,1024],[1024,768],[844,390],[1440,900]];
 const routes=['university','university/exam','university/exam/db','university/information-systems-in-practice/4','university/designing-research/2','home','learn','reading','exams','overview','home/map','cinema','mystery','press','novels','threads','research','unknown','universe','studio','acting','game','missions','vocab','grammar','exam','toeic','listening','recall','british','ielts','toefl','review','analytics','data'];
 const dir='ecu-responsive-diagnostics/'+engine;
@@ -61,7 +63,7 @@ try{
  for(const [width,height] of sizes){
   const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<=1024});
   const page=await context.newPage(),errors=[];page.setDefaultTimeout(15000);
-  page.on('pageerror',e=>errors.push(e.message));
+  page.on('pageerror',e=>{if(!cutShort(e.message))errors.push(e.message);});
   // Name the module and reason when a deferred feature fails, so a failed run can be traced.
   page.on('console',m=>{if(/ECU feature unavailable/.test(m.text()))console.log('['+width+'x'+height+'] '+page.url()+' '+m.text());});page.on('requestfailed',r=>{if(/\.m?js(\?|$)/.test(r.url()))console.log('['+width+'x'+height+'] request failed '+r.url()+' '+r.failure()?.errorText);});page.on('response',r=>{if(/\.m?js(\?|$)/.test(r.url())&&!/javascript/.test(r.headers()['content-type']||''))console.log('['+width+'x'+height+'] '+r.status()+' '+r.url()+' came as '+JSON.stringify(r.headers()));});
   try{
