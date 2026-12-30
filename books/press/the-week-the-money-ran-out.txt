@@ -1,0 +1,667 @@
+title: The Week the Money Ran Out
+subtitle: Reading the Economy Like a Detective
+level: B2
+subject: 經濟學
+colour: #6a4b16
+intro: 一則只有兩句話的匿名訊息，讓整座島的人都跑去銀行領錢。二十三歲的菜鳥記者 Nadia 最討厭經濟版，卻得在八天內查出是誰放的消息、誰得到好處。每一章都從一則新聞標題開始：擠兌、通膨、利率、失業、匯率。跟著她把看不懂的新聞拆開，最後你會發現，數字也會說謊，但帳本不會。
+
+# The Queue on Harbour Street
+> Explain why no bank keeps all of its customers' money in the building.
+> Describe how a rumour can make itself true.
+> Note the exact words of the anonymous message.
+
+## Two sentences
+HEADLINE: CUSTOMERS QUEUE OUTSIDE CALDER SAVINGS
+Nadia Reyes had been a reporter at the Calder Post for eleven weeks, and she had read the business page exactly once. It had contained the words "liquidity", "yield" and "basis points", and she had closed it as you close the door of the wrong hotel room.
+On Friday morning she walked past Harbour Street on her way to a flower show. It was ten to eight. In front of the blue door of Calder Savings Bank there was a line of about sixty people. Nobody was shouting. They stood very close together, and they were all looking at their phones.
+"What are you waiting for?" she asked an old man in a fisherman's jacket. "My money," he said, and showed her his screen. The message had been going round the island since the evening before. It was only two sentences long. "Calder Savings has nine crowns left for every hundred you gave them. Harbour Street will run out first."
+At eight o'clock a security van came round the corner. People began to smile. The van drove past the blue door without stopping and went up the hill towards Church Square. "Then there is nothing for us," said somebody, and the line grew.
+
+## Where the other ninety-one are
+Calder is an island country of 300,000 people, with its own flag, its own currency and three banks. Calder Savings was the oldest. Its chairwoman, Ingrid Falk, came out at half past eight in a yellow raincoat and began to pour tea for the people in the queue. Everybody liked her. She had given the prizes at every school on the island. "Your money is safe," she said again and again. "There is no reason to be afraid."
+Nadia's editor told her to forget the flowers. "Find out if it is true," he said. "Nine crowns in a hundred." She had no idea how to do that, so she went to see the only person she knew who might. Oskar Lund had worked for thirty years at the Bank of Calder, the central bank. Now he was seventy-one and repaired clocks in a shop that smelled of oil.
+"Of course it is true," said Oskar, without looking up. "It is true of nearly every bank in the world." A bank does not put your money in a box with your name on it. It keeps a small part ready, in cash and at the central bank, and it lends most of the rest to people who want to buy houses or boats. That is its business. The depositors can ask for their money today. The borrowers will pay it back in twenty years. As long as the depositors do not all come on the same morning, everybody is happy.
+@fig bankbalance | Calder Savings on Thursday evening, in millions of crowns. What it owns stands on the left, and what it owes stands on the right.
+
+## A rumour with teeth
+"So the people in the queue are stupid?" asked Nadia. "Not at all," said Oskar. "That is the terrible thing about it."
+Imagine that you are a customer, and you are quite sure that the bank is healthy. But you see the queue. If all these people take their money out, the bank will have to sell its loans quickly and cheaply, and then it really will fail. The last person in the line will get nothing. So even if you do not believe the rumour, it makes sense to run before the others do. And everybody else is thinking the same.
+In 1983 two American economists, Douglas Diamond and Philip Dybvig, showed this in a famous model. A perfectly good bank has two possible futures. If people stay calm, it survives. If people expect a run, there is a run, and the fear creates the thing that it was afraid of. They shared a Nobel prize in 2022 for this work, together with Ben Bernanke [1].
+It is not only theory. In September 2007 the BBC reported that a British bank called Northern Rock had asked the Bank of England for emergency help. The next morning there were long queues in front of its branches. It was the first run on a British bank since Victorian times, and it ended only when the government promised to guarantee the savings [2].
+@table Two kinds of trouble
+Word | Meaning | Example
+Illiquid | It owns enough, but it cannot turn it into cash quickly | You own a house and have no money for the bus
+Insolvent | It owes more than it owns | You sold the house, and you still owe the bank money
+@end
+@key
+A rumour about a bank is unusual. If enough people believe it, it does not matter whether it was true.
+@end
+@case Nadia's first page
+Oskar gave her a clean notebook with a clock on the cover. "Write two things on the first page," he said. "The first one is this: is the bank illiquid, or is it insolvent? Everybody will use those words as if they were the same, and they are as different as hungry and dead."
+"And the second?" "The second is what a detective asks. Not 'Who is afraid?' Who is better off?"
+She copied the message onto the page, word for word. Nine crowns in a hundred. She had asked the bank's spokesman about that number, and he had gone pale. It was exact. It had not been published anywhere. Then she looked at the second sentence. Harbour Street will run out first. There were six branches on the island. How could anybody know which one would be first?
+@end
+
+@words
+queue | n. | a line of waiting people | 排隊的人龍 | a long queue
+deposit | n. | money that you put into a bank | 存款 | guarantee deposits
+currency | n. | the money that a country uses | 貨幣 | a strong currency
+rumour | n. | information that spreads and may not be true | 謠言 | spread a rumour
+illiquid | adj. | not able to turn things into cash quickly | 流動性不足的 | an illiquid bank
+insolvent | adj. | owing more than you own | 資不抵債的 | an insolvent company
+guarantee | v. | to promise that something will happen or be paid | 保證 | guarantee the savings
+branch | n. | one of the local offices of a bank | 分行 | the Harbour Street branch
+@end
+@quiz
+? Why does a bank keep only a small part of the deposits in cash?
+- The law does not allow it to keep more.
++ It lends most of the money to borrowers, which is how it earns its living.
+- Cash is too heavy to store.
+- Its customers prefer cards.
+= 銀行靠放款賺錢，只留一小部分現金應付日常提領。
+? Why can it be reasonable to join the queue, even if you trust the bank?
+- Queues are always right.
+- The bank gives the first customers a present.
++ If everybody else takes their money out, the last person may get nothing.
+- You will get a higher interest rate.
+= 就算你不信謠言，只要別人都去領，最後一個就可能領不到。
+? A family owns a large house but cannot pay for petrol this week. It is…
+- insolvent but liquid.
++ illiquid but not insolvent.
+- both insolvent and illiquid.
+- neither.
+= 有資產只是一時沒現金，叫流動性不足，不是破產。
+? What is strange about the message?
++ It contains an exact number that had never been published.
+- It is signed with a name.
+- It says that the bank is healthy.
+- It was printed in the newspaper.
+= 「一百塊只剩九塊」是內部數字，發訊息的人一定看過帳。
+@end
+@write A friend sends you a message: "My cousin says that the bank is in trouble. Take your money out now!" Write a calm answer.
+Thank you for telling me, but let us check it first. Every bank lends most of its money, so it is normal that there is not enough cash for everybody on one day. The important question is whether the bank owns more than it owes. I will look at the website of the central bank tonight and find out how much of my savings is guaranteed. Please do not send the message to anybody else yet, because a rumour like this can cause the problem that it describes.
+@end
+
+# Money Out of a Keyboard
+> Explain what happens when a bank gives a loan.
+> Read a very simple balance sheet.
+> Ask who can pay a debt with new debt.
+
+## Fourteen million by Friday night
+HEADLINE: SAVERS WITHDRAW 14 MILLION IN ONE DAY
+By six in the evening the shutters were down on Harbour Street, and a paper sign said "Open again on Monday". The branch had run out of cash at ten past two. The other five had not.
+Nadia wrote that down, because it was exactly what the message had promised. Then she went back to the clock shop with two cheese sandwiches and a question that she was ashamed to ask. "Where does money come from?"
+"Ah," said Oskar, and for the first time he put down his screwdriver. "Most journalists never ask. What do you think?" "The government prints it?" "The central bank prints the notes," he said. "But notes are the small part. Take out your phone. What does your account say?" "Four hundred and twelve crowns," said Nadia. "And what is that number? Is it a pile of paper?" She thought about it. "It is a promise," she said slowly. "The bank owes me 412 crowns."
+
+## The loan that makes a deposit
+Most people imagine that a bank is like a warehouse. First somebody brings in money, and then the bank carries it out again to a borrower. In 2014 the Bank of England published an article that was read all over the world, because it said in plain English that this picture is wrong. Most of the money in a modern economy is created by ordinary banks, at the moment when they make a loan [3].
+Oskar showed her with two teacups. "Say that Leo Marsh, who owns the cannery, borrows a million crowns to buy a boat. The bank does not go down to the cellar and count notes. It types two numbers. In one column, 'Marsh owes us one million.' In the other column, 'We owe Marsh one million', and that is his account. Both numbers appear together. A minute ago that money did not exist. Now he can spend it."
+"That sounds like magic. Or like fraud." "It is neither, as long as the first number is true," he said. When Marsh pays the loan back, both numbers disappear again. And there are limits. The bank must be careful, because it loses its own money if the borrower cannot pay. The rules demand that it has enough capital, which means the owners' own money, to survive some losses. And the central bank sets the interest rate, which decides how many people want to borrow in the first place.
+
+## The left side and the right side
+The bank's spokesman had finally sent her one sheet of paper: the balance sheet of Calder Savings. Oskar put on a second pair of glasses.
+On the left was what the bank owned: 36 million in cash and reserves, and 380 million in loans. Together that made 416 million. On the right was what it owed to its depositors: 400 million. The difference was 16 million. "That is the capital," said Oskar. "It is the cushion. If the loans lose a little value, the cushion becomes thinner, and nobody else notices. If they lose more than 16 million, the cushion is gone, and the depositors are sitting on the floor."
+Nadia divided 36 by 400 with her thumb. Nine per cent. Nine crowns in every hundred. There it was.
+"So the bank is fine," she said. "It is illiquid today, but it owns more than it owes." "It is fine," said Oskar, "if the number 380 is true. That is not cash, my dear. That is a list of promises. Do you know who made them?"
+@table One bank on one page, in millions of crowns
+What it owns | Amount | What it owes | Amount
+Cash and reserves | 36 | Customers' deposits | 400
+Loans | 380 | Owners' capital (the cushion) | 16
+Total | 416 | Total | 416
+@end
+
+## The careful man from the loan department
+On Saturday morning a man in a grey pullover was waiting outside the newspaper. His name was Tom Ellery, and he checked risks at Calder Savings. He did not want to be quoted, and he did not want coffee. "I did not write that message," he said at once. "But I know who saw the number. The cash report for Thursday went to five people."
+He counted them on his fingers. Mrs Falk, the chairwoman. Himself. The minister of finance, Ada Brandt. Viktor Hale, who ran the rival bank, Northway, and who wanted to buy Calder Savings. And Leo Marsh of the cannery, who sat on the bank's board because he was its largest customer.
+"How large?" asked Nadia. "I cannot tell you that." He looked at the harbour. "I can tell you that a loan is a strange animal. As long as somebody pays the interest, it looks healthy from the outside. Nobody asks where the interest comes from." Then he pulled up his collar and went away, like a man who had already said too much.
+@fig moneycircle | How an old debt can look healthy. The borrower pays the interest with a new loan from the same bank.
+@key
+A deposit is a promise by the bank. A loan is a promise to the bank. A bank is only as good as the promises on its left side.
+@end
+@case Five names
+Nadia wrote the five names on a page and tried Oskar's question on each of them. Who is better off?
+Viktor Hale wanted to buy the bank, and frightened banks are cheap. Ada Brandt, the minister, faced an election in May, and a run was the last thing that she needed. Leo Marsh would lose his lender. Tom Ellery would lose his job. And Ingrid Falk would lose the bank that her grandfather had founded.
+So there was one person with a reason, and four people with reasons against it. "That was easy," said Nadia. Oskar held a tiny wheel up to the light. "When I open a clock," he said, "the first broken part that I find is usually not the reason why it stopped."
+@end
+
+@words
+loan | n. | money that you borrow and must pay back | 貸款 | repay a loan
+balance sheet | n. | a list of what an organisation owns and owes | 資產負債表 | read a balance sheet
+capital | n. | the owners' own money in a business | 資本 | enough capital
+interest | n. | money that you pay for borrowing money | 利息 | pay the interest
+reserves | n. | money that a bank keeps ready | 準備金 | cash and reserves
+withdraw | v. | to take money out of an account | 提領 | withdraw your savings
+cushion | n. | something that protects you from a shock | 緩衝、墊子 | a cushion against losses
+fraud | n. | the crime of getting money by lying | 詐欺 | commit fraud
+@end
+@quiz
+? What happens when a bank makes a loan?
+- It takes the notes of another customer out of a box.
+- The government prints the same amount.
+- Nothing happens until the loan is paid back.
++ It writes down a debt and a deposit at the same time, and new money appears.
+= 放款時銀行同時記下「他欠我」和「我欠他」，新的存款就出現了。
+? What is the capital of a bank?
++ What is left when you take what it owes from what it owns
+- The largest city in which it has a branch
+- All the cash in its machines
+- The money that its customers have deposited
+= 資產減負債剩下的就是資本，是吸收損失的墊子。
+? The loans of Calder Savings turn out to be worth 20 million less. What does that mean?
+- Nothing, because loans are not cash.
+- The bank is illiquid but solvent.
++ The bank is insolvent, because its cushion is only 16 million.
+- The depositors must pay more interest.
+= 損失 2,000 萬大於資本 1,600 萬，墊子沒了，就是資不抵債。
+? What was Tom Ellery trying to say about loans?
+- They should never be given to factories.
++ A loan can look healthy although the interest is paid with borrowed money.
+- They are always safe while the sun shines.
+- They belong to the minister.
+= 只要利息有付，帳面就好看，但沒人問利息的錢從哪來。
+@end
+@write Explain to a younger brother or sister what the number in a bank account really is.
+When you look at your account and see 500, you may think that there are 500 coins in a box with your name on it. There is no such box. The number means that the bank owes you 500, and it promises to pay you whenever you ask. The bank has lent most of the money to other people, for example to a family that is buying a house. That works well, because not everybody wants their money on the same day. So the number is a promise, and it is important that somebody checks whether the bank can keep it.
+@end
+
+# The Price of a Tin
+> Explain what inflation measures and what it does not.
+> Work out a price per hundred grams.
+> Tell the difference between prices that are pushed and prices that are pulled.
+
+## Eight per cent
+HEADLINE: INFLATION REACHES 8 PER CENT
+On Saturday afternoon the news of the bank had to share the front page with a number. The statistics office had published the new rate of inflation, and Nadia was told to write 300 words about it. "Eight per cent of what?" she asked Oskar.
+Every month, people from the statistics office write down the prices of hundreds of ordinary things: bread, rent, shoes, bus tickets, haircuts. But a rise in the price of rent hurts more than a rise in the price of salt, because we spend far more on rent. So each group gets a weight that matches its share of what families really spend, and the weights are brought up to date regularly [4]. Then you ask one question. Last year this basket cost a thousand crowns. What does the same basket cost today?
+@fig basket | The same basket of goods, a year apart. Some prices rose a lot, some a little, and one fell, but the whole basket costs 8 per cent more.
+
+## Not every price, and not everybody
+"So everything is eight per cent more expensive," said Nadia, writing. "Read it again," said Oskar. She looked at the table. Fuel had gone up by thirty per cent and food by fourteen. Rent had risen by only five. Clothes and phones had even become cheaper.
+Eight per cent was an average for an average family, and nobody lives in an average family. An old woman who spent most of her pension on food and heating had lost much more than eight per cent. A young engineer who bought a new phone every spring had hardly noticed.
+There was a second trap. When inflation falls from eight per cent to four, prices do not go down. They go on rising, only more slowly. A car that slows down from eighty to forty is still moving forward. "Half of our readers think that lower inflation means cheaper bread," said Oskar. "So do some of the ministers."
+@table The Calder basket, in crowns
+Group | Last year | This year | Change
+Rent | 400 | 420 | up 5 per cent
+Food | 300 | 342 | up 14 per cent
+Fuel | 100 | 130 | up 30 per cent
+Clothes, phones and other things | 200 | 188 | down 6 per cent
+Whole basket | 1,000 | 1,080 | up 8 per cent
+@end
+
+## Pushed or pulled
+Why do prices rise? There are two old answers. Sometimes demand pulls them. People have more money to spend, everybody wants the same flats and the same restaurant tables, and sellers notice that they can ask for more. Sometimes costs push them. A war far away makes oil more expensive, so the bakery pays more for its ovens, and the bread has to pay for the oil.
+The difference matters, because the medicine is different. If too much money is chasing too few goods, you can cool people down. But if a ship full of grain has not arrived, no bank in the world can bake it.
+In Calder it was mostly the second kind. The island bought its fuel, its wheat and its metal from abroad. When those became more expensive, everything else followed, one after another, like people on an icy pavement.
+
+## A lighter tin
+Nadia went to the supermarket to look at real prices, and she stopped in front of a shelf of Marsh's Mackerel. She had eaten it all her life. A blue tin with a sailor on it, ten crowns, just as last year. "At least one thing has not changed," she said, and took two.
+In the kitchen she noticed that the tin had more room for her thumb. She found an old one at the back of the cupboard. Two hundred grams, said the old tin. A hundred and seventy, said the new one.
+There is a word for this: shrinkflation. The price stays the same, and the product becomes smaller. When British statisticians looked for it, they counted 2,529 products that had shrunk between 2012 and 2017, and usually the price had not fallen with the size [5]. Good statistics offices correct for it. They calculate the price per gram. Nadia did it on the back of the supermarket receipt. Five crowns for a hundred grams last year, and 5.88 now. The tin had become almost eighteen per cent more expensive without telling anybody.
+It was a small dishonesty, and a legal one. But it did not fit with something that she had read. In the bank's yearly report there was a photograph of Leo Marsh, smiling in front of his machines, under the words "A record year for our largest partner". Companies that are having a record year, thought Nadia, do not steal thirty grams of fish.
+@key
+Do not ask only what it costs. Ask how much of it you get.
+@end
+@case The van and the calendar
+On Sunday Nadia found the driver of the security van in a café, and she bought him a large breakfast. He was proud of his work and had nothing to hide. Four boxes, he said, sixteen million crowns, from the vault of the central bank to Calder Savings. "Only to the big office on Church Square. And from there to four branches. Not to Harbour Street. They told us that Harbour Street did not need any."
+"Lucky that you came on Friday," said Nadia. "The run had only just begun." The driver shook his head with his mouth full. "That is not luck. An order like that takes two days. It was signed on Wednesday."
+She wrote it down and looked at it until her coffee was cold. The message had been sent on Thursday, at twenty to five in the afternoon. The first person had joined the queue on Friday. And on Wednesday somebody at Calder Savings had already ordered the cash for it.
+@end
+
+@words
+inflation | n. | a general rise in prices | 通貨膨脹 | high inflation
+average | n. | a typical amount, between the high and the low ones | 平均 | above the average
+weight | n. | how much something counts in a calculation | 權重 | give it more weight
+demand | n. | how much people want to buy | 需求 | strong demand
+pension | n. | money that you receive after you stop working | 退休金 | live on a pension
+abroad | adv. | in or from a foreign country | 國外 | buy fuel from abroad
+shrink | v. | to become smaller | 縮小 | the tin has shrunk
+receipt | n. | a piece of paper that shows what you paid | 收據 | keep the receipt
+@end
+@quiz
+? Inflation falls from 8 per cent to 4 per cent. What happens to prices?
+- They fall by 4 per cent.
+- They stay the same.
++ They still rise, but more slowly.
+- They rise twice as fast.
+= 通膨下降是「漲得慢一點」，不是變便宜。
+? Why do statisticians give rent more weight than salt?
++ Families spend much more money on rent.
+- Rent is easier to measure.
+- Salt is imported.
+- The government sets the rent.
+= 權重看的是花費比例：房租占大部分支出，所以算得比較重。
+? A drink costs 20 crowns as before, but the bottle has gone from 500 to 400 millilitres. The price per millilitre has…
+- stayed the same.
+- fallen by 20 per cent.
+- risen by 20 per cent.
++ risen by 25 per cent.
+= 原本 0.04，現在 0.05，漲了四分之一。
+? What did the van driver's story show?
+- The guards had stolen four boxes.
++ Somebody at the bank expected a run before the message was sent.
+- The central bank had started the rumour.
+- Harbour Street had too much cash.
+= 現金週三就訂了，訊息週四才發出：有人事先知道會擠兌。
+@end
+@write Choose something that you buy often. Has it become more expensive or smaller? Describe the change and say how you found out.
+I have bought the same chocolate bar since I was at school. The price has gone up only a little, from 35 to 38 dollars, so I thought that it was almost the same. Then I compared the wrapping with a photograph from two years ago. The old bar weighed 50 grams, and the new one weighs only 42. That means that a gram of chocolate costs nearly 30 per cent more than before. I still buy it, but now I read the small numbers and not only the large ones.
+@end
+
+# The Most Boring Room in the Country
+> Explain how a central bank uses interest rates.
+> Say why the effect comes late and hurts some people more than others.
+> Describe the old rule for helping a bank in trouble.
+
+## Six per cent
+HEADLINE: BANK OF CALDER RAISES RATES TO 6 PER CENT
+The press room of the central bank had brown curtains and eleven chairs, and on Monday morning nine of them were empty. "It is always like this," whispered Oskar, who still had a pass. "The most important number in the country, and they send more reporters to the football."
+The governor, a small woman called Hanne Dahl, read one page aloud. The rate would go up from five per cent to six. Inflation was too high. The committee would do what was necessary. She thanked everybody, that is, Nadia.
+"Prices are too high," said Nadia on the stairs, "so she makes loans more expensive too? How does that help?"
+
+## The long pipe
+The central bank is the bank of the banks. When it changes its own rate, the rates of the other banks follow. For a saver, a higher rate is good news. For somebody with a large loan it is a letter that you open standing up. A family that had borrowed 200,000 crowns had paid 500 a month in interest at three per cent. At six per cent it was a thousand.
+That family now goes out to dinner less often. It keeps the old sofa. A company puts off its new factory. Less money is spent across the whole country, and shops find it harder to raise their prices. That is the mechanism, and the Bank of England explains it to the public in almost exactly those words [6]. There is nothing gentle about it. It works because people have less.
+And it works slowly. Many loans have a fixed rate for some years, and habits change even later. It can take a year and a half or two years before the full effect arrives. "It is like a shower in an old hotel," said Oskar. "You turn the tap, and nothing happens. So you turn it again. And then, all at once, you are boiled."
+@fig ratepipe | From one number to the price of bread. Each step takes time.
+
+## What it cannot do
+"But you said that our inflation comes from fuel and wheat," Nadia remembered. "She cannot make oil cheaper." "No," said Oskar. "And she knows it. If prices are pushed up from abroad, a higher rate does not remove the push. It can only stop the second round, when everybody expects more inflation, so everybody asks for more, and it feeds itself."
+Most central banks of rich countries aim for a rate of about two per cent a year. Why not zero? Because prices that fall can be dangerous too. If you think that a car will be cheaper next year, you wait, and so does everybody else, and the factory closes. Two per cent leaves some room above that hole. The number itself is not a law of nature. It began as a practical choice in the late 1980s in New Zealand, and other countries copied it because it seemed to work.
+@table Who feels a higher rate?
+Person | Effect
+A saver with money in the bank | Earns more interest
+A family with a new house loan | Pays much more each month
+A family that rents | Little at first, perhaps more later
+A company that is full of debt | May not survive
+@end
+
+## The dangerous friend
+Governor Dahl was waiting at the bottom of the stairs. She did not look at Nadia. She looked at Oskar. "Falk telephoned me at seven," she said. "She wants the state to guarantee every deposit, today, in one sentence, without conditions. She says that there is no time to look at papers." "And what did you say?" "I said that I would read Bagehot again."
+Walter Bagehot was an English journalist, and in 1873 he wrote down what a central bank should do in a panic. His advice is usually put into one line: lend freely, at a high rate, against good security [7]. Lend freely, because hesitation feeds the fear. At a high rate, so that only those who really need the money will come. And against good security: the bank in trouble must hand over something valuable as a promise, for example its best loans.
+"He was not being cruel," said Oskar on the way home. "He wanted to save banks that were good and unlucky. But to know whether a bank is good, you must open the drawer and look at what it has." Nadia stopped walking. "And Mrs Falk does not want anybody to look," she said.
+@key
+Help for an illiquid bank is a loan. Help for an insolvent bank is a gift. The only way to know which one you are giving is to look inside.
+@end
+@case The generous rival
+Viktor Hale of Northway Bank received Nadia in an office with a view of the whole harbour. He was tanned and cheerful, and he had a glass bowl full of white stones on his table. "You think that I did it," he said. "I would think so too."
+He did not deny that he had wanted Calder Savings. He had made an offer in January. "But I had one condition," he said. "I wanted to see the list of the loans before I paid. She refused. Three times. I went away. I would not buy a used car like that, so why would I buy a bank?"
+"And now it is cheaper," said Nadia. "And now it is a bank with a queue in front of it," said Hale. "If I wanted a bargain, Miss Reyes, I would not set fire to the shop first." On her way out she thought that he was arrogant, and that he had probably told her the truth. She drew a thin line through his name, thin enough to be rubbed out.
+@end
+
+@words
+governor | n. | the head of a central bank | （央行）總裁 | the governor's speech
+raise | v. | to make something higher | 提高 | raise interest rates
+mortgage | n. | a loan for buying a house | 房貸 | a monthly mortgage payment
+mechanism | n. | the way in which something works | 機制 | a simple mechanism
+expect | v. | to think that something will happen | 預期 | expect higher prices
+panic | n. | sudden fear that spreads quickly | 恐慌 | a banking panic
+security | n. | something valuable that you promise to a lender | 擔保品 | lend against good security
+condition | n. | something that must happen first | 條件 | without conditions
+@end
+@quiz
+? How does a higher interest rate slow down inflation?
+- It makes oil cheaper.
+- It prints new notes.
++ People and companies spend less, so sellers cannot raise prices so easily.
+- It forces shops to lower their prices.
+= 借錢變貴、大家少花錢，賣家就比較難漲價。
+? Why is Oskar's shower a good picture of monetary policy?
++ The effect comes late, so it is easy to turn the tap too far.
+- Hot water is expensive.
+- Central banks own many hotels.
+- Everybody uses it in the morning.
+= 升息要一年半到兩年才完全見效，等不及再轉一次就會過頭。
+? What did Bagehot advise in a panic?
+- To close all the banks for a year
+- To lend to nobody
+- To lend cheaply and without questions
++ To lend freely, at a high rate, against good security
+= 大方借、利率高、要有好擔保，三個條件缺一不可。
+? Why did Viktor Hale give up his plan to buy the bank?
+- He had no money.
++ The chairwoman would not let him see the list of loans.
+- The minister had forbidden it.
+- He had found a cheaper bank.
+= 她三次拒絕給他看放款名單，等於不讓人打開引擎蓋。
+@end
+@write The central bank has raised its rate again. Write a short paragraph for a school newspaper that explains why, and who will feel it.
+Yesterday the central bank raised its interest rate because prices have been rising too fast. When the rate is higher, it costs more to borrow money, so people buy fewer houses and companies build less. If everybody spends a little less, shops cannot raise their prices so quickly. Families with a large house loan will feel the change most, while people with savings will earn more interest. The bank cannot make food from abroad cheaper, so nobody should expect a quick result.
+@end
+
+# A Town Without Unemployment
+> Explain who counts as unemployed.
+> Find the people who are missing from a statistic.
+> Discuss why trade can help a country and hurt a town.
+
+## Good news from Marsh Point
+HEADLINE: UNEMPLOYMENT IN MARSH POINT FALLS TO 4 PER CENT
+"There," said Nadia's editor on Tuesday, "is the only good news of the week. Go and photograph some happy people."
+Marsh Point lay at the northern end of the island, two hours by bus. It had been built around the cannery, and the whole town had smelled of fish for a hundred years. Nadia got off at the last stop and took a deep breath. It smelled of rain.
+She counted while she walked. A bakery, closed. A shoe shop, closed. A bar, open, with nine men in it at eleven in the morning. At the bus stop there was a poster with a smiling worker on it. "Marsh Cannery: 1,000 jobs, one family." Somebody had crossed out a zero.
+
+## Who is unemployed?
+"I am not unemployed," said a woman called Rosa, who was selling eggs from her front window. "I used to pack tins. Then they gave me two days a week, and then no days. I looked for work for a year. There is nothing here. So I stopped looking." "Then you are unemployed," said Nadia. "Not according to the form," said Rosa.
+She was right. Statistics offices all over the world use nearly the same definition. To be counted as unemployed, you need three things at once: you have no work, you are available to start, and you have actively looked for a job in the last few weeks [8]. A person who has given up is not unemployed. She is "outside the labour force", together with students and pensioners. And a person who worked for only one hour in the week of the survey counts as employed.
+None of this is a trick. You need a clear line if you want to compare countries and years. But the famous rate is a fraction. On top are the people who are looking. Below are all those who are working or looking. If the people on top give up and go home, the rate becomes smaller, and the newspaper calls it good news.
+@table Marsh Point, adults of working age
+Group | Last year | This year
+Working | 1,700 | 1,440
+Looking for work | 150 | 60
+Labour force (both together) | 1,850 | 1,500
+Not working and not looking | 150 | 500
+Unemployment rate | 8.1 per cent | 4 per cent
+@end
+
+## Two hundred and sixty
+Nadia sat down on Rosa's wall and did the sum twice. The rate had been cut in half. But 260 people fewer had a job, and 350 more had stopped looking. The town had not recovered. It had given up.
+@fig labourcount | The same town in two years. The rate compares only the two groups on the left, so it cannot see the third one.
+"What happened to the cannery?" she asked. Rosa pointed at the harbour, where one small ship lay at a very long quay. "Tins from abroad," she said. "They cost half as much. My daughter buys them. I buy them."
+Trade makes most people a little richer. When cheap tins arrive, everybody on the island saves a crown on lunch, and the country can use its workers for something that it does better. Most economists have agreed on this for two hundred years. What they had not looked at carefully enough was the other side. The gains are spread thinly over everybody, and the losses all fall on one street. When three American economists studied places that competed with imports from China between 1990 and 2007, they found higher unemployment, lower wages and more people who had left the labour force altogether. They calculated that these imports explained about a quarter of the fall in American factory jobs in that period [9]. In theory, workers move on to new jobs. In practice they have a house, a mother and a daughter at school.
+
+## The ice man
+It was time for her bus, but Nadia walked to the harbour. A man was locking the door of a long white building. He made ice, he said, for the fish. "How much does the cannery buy from you?" "Ten tonnes a day, once," he said. "Since last spring, two. Sometimes one." He shrugged. "They still pay their bill on the first of the month. I will say that for Mr Marsh. I don't know what with."
+A fifth of the ice. A fifth of the fish, then, and a fifth of the tins, and each of the tins thirty grams lighter. Nadia opened the bank's yearly report on her phone and found the photograph again. A record year for our largest partner.
+"Do you know what a loan looks like when it is dead?" Tom Ellery had not said that. But she thought that it was what he had wanted to say.
+@key
+A percentage is a fraction. When it changes, find out whether the top moved or the bottom.
+@end
+@case A call from the bus
+The bus had one bar of signal at the top of the hill, and Nadia used it to call Tom Ellery. "You said that a loan looks healthy as long as somebody pays the interest," she said. "The cannery is nearly empty. So who pays the interest?"
+There was such a long silence that she thought she had lost him. "I wrote three letters about it," he said at last. "Every three months the interest is due. And every three months, one week before, there is a new loan to the same customer. A little larger each time. She signs it herself."
+"Who signs it?" But she had understood the word. In all her notes there was only one "she" with a pen. "How much is it by now?" asked Nadia. "Sixty-two million," said Tom Ellery, and then the bus went down the other side of the hill.
+@end
+
+@words
+unemployed | adj. | without a job and looking for one | 失業的 | become unemployed
+labour force | n. | all the people who are working or looking for work | 勞動力 | leave the labour force
+definition | n. | an exact explanation of what a word means | 定義 | an official definition
+fraction | n. | a number that shows a part of a whole | 分數、比例 | the bottom of a fraction
+recover | v. | to become healthy or strong again | 恢復 | the town has recovered
+import | n. | a product that is bought from another country | 進口品 | cheap imports
+quay | n. | a place where ships are loaded | 碼頭 | a ship at the quay
+due | adj. | needing to be paid at a certain time | 到期的 | the interest is due
+@end
+@quiz
+? Rosa has no job and has stopped looking. In the statistics she is…
+- unemployed.
+- employed.
++ outside the labour force.
+- a pensioner.
+= 沒在找工作就不算失業，而是「非勞動力」。
+? Why did the unemployment rate in Marsh Point fall?
+- The cannery hired 260 people.
+- Many young people moved to the town.
+- The definition had been changed.
++ Many people had given up looking, so they were no longer counted.
+= 放棄找工作的人從分子消失，比率變低，但有工作的人其實更少。
+? What did the study of imports from China find?
++ Areas that competed with the imports had higher unemployment and lower wages.
+- Trade had no effect on any town.
+- All workers quickly found better jobs.
+- Prices rose in the whole country.
+= 好處分散給所有人，壞處卻集中在特定地區。
+? What does the amount of ice tell Nadia?
+- The ice man is dishonest.
++ The cannery is handling only about a fifth of the fish that it used to.
+- The summer has been warm.
+- The cannery has bought its own ice machine.
+= 冰從十噸掉到兩噸，跟「創紀錄的一年」完全對不上。
+@end
+@write Read this headline: "Youth unemployment falls to its lowest level in ten years." Write three questions that you would ask before you believe that it is good news.
+First, I would like to know whether more young people have a job, or whether fewer of them are looking for one. If many have given up or gone back to school, the rate can fall without any new jobs. Second, I would ask what kind of jobs they have, because a person who works two hours a week also counts as employed. Third, I would ask whether young people have moved away to other countries. If the answers are good, I will be happy to believe the headline.
+@end
+
+# What a Crown Is Worth
+> Explain what an exchange rate is.
+> Say who wins and who loses when a currency falls.
+> Follow the money that left the island.
+
+## Down by a fifth
+HEADLINE: CROWN FALLS TO RECORD LOW
+On Wednesday Nadia's coffee cost more than it had on Tuesday. "The beans are from abroad," said the man in the café. "So is the machine. So am I," he added, and laughed.
+For years a dollar had cost ten crowns. Now it cost twelve and a half. All over the island people who had never thought about it before were looking at the same small graph on their phones. "Is a weak currency bad?" Nadia asked. Oskar was putting a new spring into a ship's clock. "For whom?" he said.
+
+## A price like any other
+An exchange rate is a price: the price of one kind of money in another kind. Like the price of fish, it moves when more people want to sell than to buy.
+Who buys crowns? Tourists who come to Calder, foreign shops that want Calder's cheese, and investors who like Calder's interest rates. Who sells them? Islanders who want foreign cars, foreign fuel and foreign holidays, and frightened people who want to put their savings somewhere else. This week there were very many frightened people. They took their crowns out of Calder Savings and bought dollars with them. The more they sold, the lower the crown fell, and the more frightened they became. It was the queue on Harbour Street again, only without a street.
+@fig exchange | One sheet of metal for tins costs two dollars, both before and after. In crowns it has become a quarter more expensive.
+
+## Winners and losers
+A weak crown makes everything from abroad more expensive. A sheet of metal for tins had cost two dollars and still cost two dollars, but that was now twenty-five crowns and not twenty. So the fall of the currency would come back in a few months as inflation, through the harbour.
+But the same fall is a present for others. A cheese that costs a hundred crowns used to cost a foreign shop ten dollars. Now it costs eight. Foreign customers buy more of it. Hotels fill up. "Every week somebody writes that the currency is 'strong', as if it had been to the gym," said Oskar. "It is not a medal. It is a price, and a price always has two ends."
+@table When the crown falls
+Who | Good or bad? | Why
+A family that heats with imported fuel | Bad | The same fuel costs more crowns
+A farmer who sells cheese abroad | Good | Foreigners pay fewer dollars for it
+A hotel | Good | Holidays in Calder become cheaper
+A company with debts in dollars | Very bad | The debt grows although nobody borrowed more
+A person who bought dollars last week | Very good | Each dollar now buys more crowns
+@end
+Nadia put her finger on the last line. "Somebody who knew on Wednesday that there would be a run on Friday," she said slowly, "could have bought dollars on Wednesday."
+
+## Following the dollars
+It is not easy to find out who has bought dollars. But large amounts must be reported to the central bank, and Governor Dahl had begun to answer Nadia's calls. She did not give names. She said: "Three large purchases in the week before the message. One by a flour mill, which buys every month. One by Northway Bank. And one on Wednesday, by a private person. Two million."
+Northway was Viktor Hale. Nadia took out her pencil, and she was ready to put his name back on the list. "Every bank with foreign customers does that every week," said Oskar. "Look at how much and how often, not only at who. A man who buys an umbrella every October does not know anything about Friday's weather."
+"And the private person?" "That," said Oskar, "is an umbrella in July."
+@key
+It is not suspicious to be lucky. It is suspicious to be lucky two days before the news.
+@end
+@case An honest thief?
+The private person telephoned her himself, on Wednesday evening. It was Leo Marsh. His voice was tired. "You will hear it from somebody else tomorrow," he said, "so hear it from me. I bought the dollars. I owe money for machines, in dollars, and I was told that the crown would soon be worth less."
+"Who told you?" "A friend." "And did your friend also tell you about the message?" He was silent for a moment. "I sold fish to this island for forty years," he said. "In the end I sold them a photograph of a factory. I did not write any message. I would not have known how to write it. Nine crowns in a hundred! I have never read one of those reports to the end."
+She believed the last sentence. It sounded like a man who had signed a great many papers because somebody kind had put them in front of him.
+@end
+
+@words
+exchange rate | n. | the price of one currency in another | 匯率 | a falling exchange rate
+investor | n. | a person who puts money into something to earn more | 投資人 | foreign investors
+export | v. | to sell products to another country | 出口 | export cheese
+purchase | n. | the act of buying, or the thing that you buy | 購買 | a large purchase
+suspicious | adj. | making you think that something is wrong | 可疑的 | a suspicious payment
+debt | n. | money that you owe | 債務 | debts in dollars
+record low | n. | the lowest level that has ever been reached | 歷史新低 | fall to a record low
+spring | n. | a piece of metal that pushes back when it is pressed | 發條、彈簧 | a clock spring
+@end
+@quiz
+? A dollar used to cost 10 crowns and now costs 12.5. What does an American tourist notice?
++ Calder has become cheaper.
+- Calder has become more expensive.
+- Nothing at all.
+- The dollar has lost its value.
+= 同樣一美元換到更多克朗，所以對外國遊客來說變便宜了。
+? Why does a weak currency cause inflation at home?
+- People spend less money.
++ Imported goods cost more in the local currency.
+- The central bank prints dollars.
+- Exports become more expensive.
+= 進口品的外幣價格沒變，但換成本國貨幣就變貴了。
+? Why does Northway's purchase of dollars not prove anything?
+- Viktor Hale is a friendly man.
+- The amount was a secret.
+- Banks are not allowed to buy dollars.
++ It buys dollars every week for its customers.
+= 要看頻率和金額：每週都買就不是「剛好」在擠兌前買。
+? What did Leo Marsh admit?
+- He had sent the message.
+- He had stolen two million crowns.
++ A friend had told him in advance that the crown would fall.
+- He was planning to buy the bank.
+= 他承認事先得到消息去買美元，但否認寫了那則訊息。
+@end
+@write Your country's currency has become weaker. Write about one person who is happy and one who is not, and explain why.
+My aunt runs a small hotel near the coast, and she is happy. Since our currency fell, foreign tourists get more for their money, and her rooms are full even in winter. My cousin is less happy, because she wants to study in Canada next year. The school fees in Canadian dollars have not changed, but she has to save much more in our own money. The same exchange rate is good news in one room of our family and bad news in the next.
+@end
+
+# The Lemon Problem
+> Explain what happens when the seller knows more than the buyer.
+> Say why silence can also be information.
+> Put together your own answer before the last chapter.
+
+## Nobody wants the car
+HEADLINE: MINISTER PROMISES "FULL SUPPORT" FOR BANK
+On Thursday the run entered its second week. The queue was shorter, because the cash was limited to 500 crowns a day for each person. Ada Brandt, the minister of finance, stood in front of the blue door and promised full support, and she did not say what it was.
+Nadia had bought a bicycle that morning. It had looked wonderful. After ten minutes the chain fell off. "I should have known," she told Oskar, with black hands. "It was too cheap." "Too cheap for a good bicycle," he agreed, "and too expensive for a bad one. Congratulations. You have met George Akerlof."
+
+## Lemons
+In 1970 the American economist George Akerlof wrote about used cars. Americans call a bad car a lemon. The seller knows whether his car is a lemon, but the buyer does not. So the buyer is careful, and he offers a price somewhere in the middle. For the owner of a good car, that price is too low, and he keeps it. For the owner of a lemon it is excellent. So the good cars leave the market, and mostly lemons remain. Buyers learn this and offer even less. In the end, honest business can disappear completely, although there are plenty of good cars and plenty of people who would like to buy them. In 2001 Akerlof shared a Nobel prize for the idea [10].
+Economists call it asymmetric information: one side knows more than the other. It explains why insurance companies ask about your health, why shops offer guarantees, and why you should be careful with anything that is sold in a hurry.
+@fig lemons | When buyers cannot see the difference, good sellers leave, and the average becomes worse and worse.
+
+## How to prove that you are not a lemon
+"But an honest seller can do something about it," said Nadia. "He can say: take the car to any mechanic you like." "Exactly," said Oskar. "It costs him nothing if the car is good. And if he refuses?" "Then I know something too."
+She stopped wiping her hands. Viktor Hale had asked to see the list of loans. Three times, and three times the answer was no. The governor had asked for the best loans as security, and Ingrid Falk had wanted one sentence without conditions. She had never said, "Look for yourself."
+"There is something that I do not understand," said Nadia. "If the bank has a hole in it, she should be terrified of a run. A run is the one thing that brings inspectors." "Does it?" asked Oskar. "In 2007 the British government guaranteed everybody's savings in one evening. When a house is on fire, you do not ask the owner whether she had paid her bills. You bring water. And afterwards, when there are only ashes, who can say what was in the drawer?"
+
+## A hole of forty-two
+They did the sum together on the back of the bicycle receipt. The bank said that it owned 416 million and owed 400. The cushion was sixteen. But 62 million of those loans were to the cannery, and the cannery was a photograph. Oskar thought that the land, the quay and the old machines might bring in twenty, on a sunny day. So there was a loss of 42 million. Sixteen minus forty-two. The bank was not illiquid. It was insolvent, by 26 million crowns, and it had been so for at least a year.
+In the 1990s this had happened on a much larger scale in Japan. After prices for land and shares had collapsed, many large banks did not admit that some of their borrowers would never pay. They gave them new credit, so that the old loans still looked alive. Three economists later called such companies zombies. They showed that the zombies did not only waste money. They also kept healthy companies out of the market, and whole industries stopped growing [11].
+"She did not do it for money," said Nadia. "I have looked. She lives in two rooms and drives a car that is older than I am." "Most people who hide a loss have not stolen anything," said Oskar. "They are waiting for next year to be better. Then it is not, and by that time they have signed."
+@key
+When somebody could easily prove that everything is fine and does not do it, the silence is a message.
+@end
+@case Before you turn the page
+Nadia laid her notes in a row on the floor of the clock shop. You have seen all of them. A message with an exact number that only five people knew. A second sentence that nobody could have guessed: which branch would run out first. A cash order that was signed on Wednesday. A friend who told Leo Marsh about the crown. A list that nobody was allowed to see. A loan that paid its own interest.
+Four of the five people would lose if the bank fell, or so it had seemed. But "the bank falls" is not one event. A bank can be found to be empty. Or it can be killed by a panic, in front of everybody, while its chairwoman pours tea. In the first story somebody is guilty. In the second one, nobody is.
+Write down your answer to Oskar's old question. Who is better off, not if the bank dies, but if it dies in this particular way?
+@end
+
+@words
+lemon | n. | (American, informal) a car or machine that does not work well | 瑕疵品、爛車 | buy a lemon
+asymmetric | adj. | not equal on both sides | 不對稱的 | asymmetric information
+insurance | n. | an agreement to pay you if something bad happens | 保險 | health insurance
+mechanic | n. | a person who repairs machines | 技師 | take it to a mechanic
+inspector | n. | an official who checks things | 檢查員 | a bank inspector
+collapse | v. | to fall down or fail suddenly | 崩潰 | prices collapsed
+credit | n. | money that a bank allows you to borrow | 信用貸款 | give new credit
+ashes | n. | the grey powder that is left after a fire | 灰燼 | nothing but ashes
+@end
+@quiz
+? Why do good cars leave the market in Akerlof's story?
+- They are too old.
+- Buyers prefer lemons.
++ Buyers offer only an average price, and that is too low for a good car.
+- The government forbids their sale.
+= 買家分不出好壞，只肯出中間價，好車車主就不賣了。
+? What can an honest seller do?
+- Lower the price every day
++ Let the buyer have the car checked by an independent person
+- Refuse to answer questions
+- Sell only to friends
+= 讓第三方檢查，對好車車主沒損失，對爛車車主卻不行，所以有說服力。
+? What is a "zombie" company?
++ One that lives only because its bank keeps lending it money
+- One that sells old cars
+- One that has no workers
+- One that has been bought by a rival
+= 靠銀行不斷借新還舊才「活著」的公司。
+? The bank's cushion is 16 million, and the cannery loan has lost 42 million. The bank is…
+- illiquid by 16 million.
+- healthy but slow.
+- insolvent by 58 million.
++ insolvent by 26 million.
+= 16 減 42 等於負 26：資不抵債兩千六百萬。
+@end
+@write Who sent the message, and why? Write your own solution before you read chapter eight. Use at least two numbers as evidence.
+I believe that the message was sent by somebody inside the bank. The sender knew that only nine per cent of the deposits were kept as cash, and the report with that number had gone to five people. The extra cash was ordered on Wednesday, but the message was sent on Thursday, so somebody was preparing for a run that had not begun. I also think that the reason is the loan of 62 million crowns to a cannery that hardly works any more. A bank that dies in a panic looks unlucky, and a bank that is empty looks guilty.
+@end
+
+# The Yellow Raincoat
+> Follow the solution and test it against the numbers.
+> Explain how the island saved its savers without hiding the truth.
+> Use one question to read any economic headline.
+
+## One sentence without conditions
+HEADLINE: CALDER SAVINGS: THE FULL STORY
+On Friday morning, one week after the first queue, Nadia went back to Harbour Street. Ingrid Falk was there in her yellow raincoat with the teapot. Her hands were cold and red, and she smiled when she saw the notebook. "You have been busy," she said.
+"May I ask you about Wednesday?" said Nadia. "You signed an order for sixteen million crowns in cash. The message was sent on Thursday." "I am careful," said Mrs Falk. "It was the end of the month." "The end of the month is next week." "Then I was early."
+"You sent the money to four branches," said Nadia. "And Church Square kept some. Only one branch was told that it did not need any. And the message says, 'Harbour Street will run out first.' How could anybody have known that on Thursday? Only the person who had decided it on Wednesday."
+The old man in the fisherman's jacket was next in the line. He was listening with his cup in his hand. Ingrid Falk looked at him, then at the blue door, on which her grandfather's name was painted. She put the teapot down very carefully on the step. "Not here," she said. "Please."
+
+## Why a banker would break her bank
+In her office she did not deny anything. It was almost as if she were glad to sit down.
+It had begun with a bad winter four years ago. Leo Marsh could not pay his interest, and he had eight hundred workers. If she had called in the loan, the town would have closed in a week. So she lent him a little more, to carry him to the summer. The summer was no better. After two years the loan was larger than the bank's own capital, and she could not stop, because stopping meant telling.
+"Then Tom Ellery wrote to me that he would go to the governor at the end of the month," she said. "And I thought: if they open the book, they will say that Ingrid Falk emptied her grandfather's bank. But if there is a run, the government will guarantee everything. It always does. The savers lose nothing. Northway takes over the branches. The cannery loan disappears in the confusion, and people will say that it was the panic." She looked at the rain. "I only gave them a push. I thought that I could decide how far they would fall."
+@fig weekline | Eight days on Calder. The order for the cash came before the message, and the message came before the queue.
+
+## What Governor Dahl did
+The governor did not give a guarantee without conditions, and she did not let the bank burn either. She did three things in one weekend, and Nadia, who was allowed to sit in a corner, wrote them down in three lines.
+First, the savers. Every deposit up to 100,000 crowns was protected by law, and the governor said so on television with a clear number and a clear date. On Monday the queue was gone. When people know that they will be paid tomorrow, they do not need to come today. That was the second half of what Diamond and Dybvig had shown: insurance does not only pay after a run, it can stop the run from starting [1].
+Second, the bank. The inspectors divided it into two parts. The good loans and the branches were sold to Northway, after Viktor Hale had been allowed to read every page. The bad loans were put into a separate company, which would sell what could be sold. The owners of Calder Savings, with Mrs Falk first among them, lost everything that they had put in. That is what owners' capital is for.
+Third, Marsh Point. This was the hardest one, and she was honest about it. "I can protect savings," she said. "I cannot bring back fish." The minister promised money for training and for a new ferry line. Nadia wrote down the promise and the date, so that she could ask about it in a year.
+@table The clues and what they meant
+Clue | What it seemed to mean | What it meant
+Nine crowns in a hundred | The bank is almost empty | Normal for a bank, but known to only five people
+Cash ordered on Wednesday | A lucky accident | Somebody expected Friday
+Harbour Street first | A guess | The sender had left it without cash
+Northway bought dollars | Hale knew | Hale buys every week
+A lighter tin, less ice | Hard times | The largest loan was dead
+Unemployment of 4 per cent | A town recovers | A town gives up
+"No time to look at papers" | She wants to help quickly | She does not want anybody to look
+@end
+
+## One question for every headline
+Tom Ellery got his three letters back with an apology. Leo Marsh paid back what his two million had earned, and he told the police who his friend had been. The court found that Ingrid Falk had not taken a single crown for herself. It sent her to prison all the same, because eleven thousand people had stood in the rain for a week with a fear that she had made for them.
+On her last visit before the holidays, Nadia found Oskar with all the clocks in the shop open around him. She put the newspaper on the table. Her article was on the front page, and at the bottom there was a small line: "Nadia Reyes, Business Editor".
+"I still do not like it," she said. "Percentages. Rates." "What do you like?" asked Oskar. She thought about the old man in the queue, and Rosa on her wall, and the ice that nobody bought. "I like finding out who pays," she said.
+"Well," said Oskar, and he closed the back of the last clock and listened. "That is all it ever was."
+@key
+Behind every number in the business pages there is somebody who pays and somebody who is paid. Find both, and you have understood the news.
+@end
+@case Nadia's last page
+On the inside of the back cover Nadia wrote a list for herself. You may copy it.
+Is it a level or a change? Prices can rise more slowly and still rise. What is on the bottom of the fraction? Who is not counted? Is it happening to everybody a little, or to one street a lot? Did somebody know before the news? Who could prove that all is well, and has not done it? And then, before anything else and after everything else: who pays?
+@end
+
+@words
+confusion | n. | a situation in which nobody knows what is happening | 混亂 | in the confusion
+protect | v. | to keep somebody or something safe | 保護 | protect savings
+separate | adj. | not joined to something else | 分開的 | a separate company
+owner | n. | a person who owns something | 所有人、股東 | the owners of the bank
+training | n. | the process of learning the skills for a job | 職業訓練 | pay for training
+apology | n. | words that say you are sorry | 道歉 | accept an apology
+article | n. | a piece of writing in a newspaper | 文章、報導 | write an article
+prove | v. | to show that something is certainly true | 證明 | prove that all is well
+@end
+@quiz
+? How did Nadia know that Mrs Falk had written the message?
+- The old man had seen her do it.
++ Only the person who had left Harbour Street without cash could know that it would run out first.
+- She had signed it with her name.
+- Viktor Hale had told the police.
+= 週三決定不送現金給港口分行的人，才可能在週四「預言」它會先空。
+? Why did she want a run on her own bank?
+- She wanted to buy dollars.
+- She was angry with her customers.
+- She hoped to become minister.
++ In a panic, nobody would look for the loss that she had hidden.
+= 被恐慌擊垮看起來只是倒楣；被查帳就會發現她藏了虧損。
+? Why did the queue disappear on Monday?
++ People knew that their savings were protected, so there was no need to hurry.
+- All the money had been paid out.
+- The police had closed the street.
+- The bank had raised its interest rate.
+= 存款保障讓大家不用搶先，擠兌的理由就消失了。
+? Who lost their money first?
+- The savers with less than 100,000 crowns
+- The workers in Marsh Point
++ The owners of the bank
+- Northway Bank
+= 股東的資本本來就是用來先承擔損失的。
+@end
+@write Choose a real headline about the economy from this week. Explain it in five or six sentences, and answer the question "Who pays?"
+The headline said that the central bank had kept its interest rate at the same level. That means that loans will not become more expensive this month, but they will not become cheaper either. Families who hoped for a lower house payment will have to wait, so they are the ones who pay. People with savings are happy, because they still earn some interest. The bank said that prices are rising more slowly than last year. I noticed that this does not mean that prices are falling, so my lunch will still cost more next spring.
+@end
+
+@refs
+[1] Diamond, D. W., & Dybvig, P. H. (1983). Bank runs, deposit insurance, and liquidity. Journal of Political Economy, 91(3), 401–419. Background on the 2022 prize. | https://cepr.org/voxeu/columns/simple-economics-panic-2022-nobel-prize-perspective
+[2] House of Commons Treasury Committee. (2008). The run on the Rock. Fifth Report of Session 2007–08. | https://publications.parliament.uk/pa/cm200708/cmselect/cmtreasy/56/5604.htm
+[3] McLeay, M., Radia, A., & Thomas, R. (2014). Money creation in the modern economy. Bank of England Quarterly Bulletin, 54(1), 14–27. | https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy
+[4] Office for National Statistics. (2020). Consumer price inflation, updating weights. | https://www.ons.gov.uk/economy/inflationandpriceindices/articles/consumerpriceinflationupdatingweights/2020
+[5] Office for National Statistics. (2017). Shrinkflation: How many of our products are getting smaller? | https://www.ons.gov.uk/economy/inflationandpriceindices/articles/theimpactofshrinkflationoncpihuk/howmanyofourproductsaregettingsmaller
+[6] Bank of England. How do higher interest rates help to lower inflation? | https://www.bankofengland.co.uk/explainers/how-do-higher-interest-rates-help-to-lower-inflation
+[7] Bagehot, W. (1873). Lombard Street: A description of the money market. Background. | https://en.wikipedia.org/wiki/Lombard_Street:_A_Description_of_the_Money_Market
+[8] National Institute of Statistics and Economic Studies (INSEE). Unemployed person, according to the International Labour Organization definition. | https://insee.fr/en/metadonnees/definition/c1129
+[9] Autor, D. H., Dorn, D., & Hanson, G. H. (2013). The China syndrome: Local labor market effects of import competition in the United States. American Economic Review, 103(6), 2121–2168. | https://dspace.mit.edu/handle/1721.1/95952
+[10] Akerlof, G. A. (1970). The market for "lemons": Quality uncertainty and the market mechanism. Quarterly Journal of Economics, 84(3), 488–500. Biography. | https://www.econlib.org/library/Enc/bios/Akerlof.html
+[11] Caballero, R. J., Hoshi, T., & Kashyap, A. K. (2008). Zombie lending and depressed restructuring in Japan. American Economic Review, 98(5), 1943–1977. | https://dspace.mit.edu/handle/1721.1/64412
+@end
