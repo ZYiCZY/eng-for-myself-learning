@@ -12,7 +12,8 @@ try{await Promise.all([['phone',{viewport:{width:360,height:740},hasTouch:true}]
  await go('#/novels');
  const text='It was a quiet morning. Nobody spoke for a long time. '.repeat(20);
  await page.locator('[data-reader-panel="import"]').evaluate(d=>{d.open=true;});
- await page.locator('#novelFileInput').setInputFiles(['Alpha Garden','Bravo Harbour','Charlie Lane'].map(t=>({name:t+'.txt',mimeType:'text/plain',buffer:Buffer.from('Chapter 1\n\n'+t+'. '+text)})));
+ // The field is off until the shelf has been read; files put in before that are left alone.
+ await page.locator('#novelFileInput:enabled').setInputFiles(['Alpha Garden','Bravo Harbour','Charlie Lane'].map(t=>({name:t+'.txt',mimeType:'text/plain',buffer:Buffer.from('Chapter 1\n\n'+t+'. '+text)})));
  await page.locator('.book-shelf-card').nth(2).waitFor();
  await step('a shelf is made by name',async()=>{await page.locator('#ownShelves [data-shelf-new]').click();assert.equal(await page.evaluate(()=>document.activeElement.id),'ownShelfName');await page.keyboard.type('我喜歡看的書');await page.keyboard.press('Enter');await chip('我喜歡看的書 0').waitFor();assert.equal(await chip('我喜歡看的書').getAttribute('aria-pressed'),'true');await page.getByText('還沒有書。按上面的').waitFor();});
  await step('books are picked for it',async()=>{await page.locator('[data-shelf-fill]').click();await card('Alpha Garden').locator('[data-shelf-pick]').check();await card('Bravo Harbour').locator('[data-shelf-pick]').check();if(shots)await page.screenshot({path:shots+'/'+name+'-pick.png'});const bar=page.locator('.shelf-pick-bar [data-shelf-batch-apply]');assert.equal(await bar.textContent(),'套用到 2 本');const at=await bar.boundingBox();assert(at.y>=0&&at.y+at.height<=options.viewport.height,'the button stays on the screen');await bar.click();await chip('我喜歡看的書 2').waitFor();assert.equal(await cards.count(),2);if(shots)await page.screenshot({path:shots+'/'+name+'-shelf.png'});});
