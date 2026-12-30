@@ -1,5 +1,5 @@
 // Painted sprites: loading, cutting frames out of the sheets and placing people so their feet stay on the floor.
-import {ATLAS} from './atlas.js?v=20261228-town32';
+import {ATLAS} from './atlas.js?v=20261229-town33';
 const IM=new Map();
 /* Room paintings are about 5 MB each once decoded. Only the last few stay in memory, or an iPad runs out; `warm` keeps the rest in the browser's cache. */
 const WIDE=new Set(['sitting','kitchen','attic','garden','food','cafe','cinema','library','school','records','boutique','airport','hall','film1','film2','london','newyork','paris','tokyo','market','station','clinic','bay','ride','bank']),KEEP=5;

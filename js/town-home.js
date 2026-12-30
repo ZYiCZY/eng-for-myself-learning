@@ -8,7 +8,9 @@ window.ecuMusic=player; // the island's record shop plays through the same playe
 const host=()=>document.getElementById('townHost');
 const frame=()=>host()?.querySelector('iframe')||null;
 const tell=name=>{try{frame()?.contentWindow?.dispatchEvent(new Event(name));}catch{/* still loading */}};
-export function renderTownHome(store){
+let strip=''; // the strip as it stands on the page
+export const renderTownHome=store=>strip=stripHtml(store);
+function stripHtml(store){
  if(kept().life)return '<section class="town-strip" id="dailyStudyShortcut"><button type="button" class="btn sm" data-town-menu aria-label="開啟全站選單">☰</button><p><strong>純生活模式</strong> <span>學習都在選單裡</span></p><button type="button" class="btn sm" data-town-full aria-label="小島全螢幕">⛶</button></section>';
  const s=dailyWordStatus(store);
  return '<section class="town-strip" id="dailyStudyShortcut"><button type="button" class="btn sm" data-town-menu aria-label="開啟全站選單">☰</button>'
@@ -48,5 +50,6 @@ addEventListener('storage',e=>{
  if(e.key===WORDS_KEY){if(study)takeTown(study);return;}
  if(e.key!=='ecu_town_v1'||!study||!document.body.classList.contains('town-home'))return;
  const k=kept(),now=[k.words.length,k.slips.length,k.life].join();if(now===last)return;last=now;takeTown(study);
- const strip=document.querySelector('.town-strip');if(strip)strip.outerHTML=renderTownHome(study);
+ // Only when it says something new: a button replaced under her finger would lose the press.
+ const was=strip,at=document.querySelector('.town-strip');if(at&&renderTownHome(study)!==was)at.outerHTML=strip;
 });

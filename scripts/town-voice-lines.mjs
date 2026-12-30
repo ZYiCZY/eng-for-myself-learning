@@ -22,7 +22,7 @@ for(const n in VOICE){const V=VOICE[n];
  for(let m=30;m<42*1440;m+=60)for(const k of ['here','busy','inv'])if(plan(n,m).place!=='bed'){add(n,fill(T[k],n,m)[0]);if(k==='inv')add(n,invite(n,m)[0]);} // both wordings of an invitation: an older message may still be on her phone
  for(const l of NEW_LINES[n])add(n,l[0]);add(n,ELSEWHERE[n]?.yes?.[1][0]);
  for(const t of ['I’d like that. Pick a day.','Thank you for saying so. It’s all right.','Er… right next to you?','Wise. Very wise.','So, what did you think?','Again. Let’s go again.'])add(n,t);}
-for(const k in MISSIONS){const d=MISSIONS[k];add(d.who,d.ask?.[0]);add(d.to||d.who,d.end?.[0]);add(d.who,d.end?.[0]);if(d.no)add('Susie',d.no[0]);if(d.q)add('Susie',d.q[0]);}
+for(const k in MISSIONS){const d=MISSIONS[k];add(d.who,d.ask?.[0]);add(d.to||d.who,d.end?.[0]);if(!d.to||k==='book')add(d.who,d.end?.[0]);if(d.no)add(d.who,d.no[0]);if(d.q)add(d.who,d.q[0]);}
 for(const s of SCENES){for(const l of s.lines)add(l[0],l[1]);for(const x of s.sides)add(x[3],x[4]);}
 export const LINES=[...out.values()].map(([n,t])=>[n,t,spoken(t),lineKey(t)]);
 // What Chloe answers. Her file is named by the words on the button, without the price in it. OFTEN is heard every day; the rest is said to people in shops and at the station.
