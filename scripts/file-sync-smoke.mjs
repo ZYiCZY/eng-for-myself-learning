@@ -10,7 +10,7 @@ async function google(r){
  if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:cors});
  assert.equal(q.headers().authorization,'Bearer drive-token');
  if(!driveOn)return r.fulfill({status:403,headers:cors,body:'{"error":{"errors":[{"reason":"accessNotConfigured"}]}}'});
- if(u.pathname.startsWith('/upload/')){const id=u.searchParams.get('to');if(id){disk.get(id).body=q.postDataBuffer();return give({id});}const n='f'+disk.size;disk.set(n,{name:q.postDataJSON().name});return give({},{Location:'https://www.googleapis.com/upload/drive/v3/files?to='+n});}
+ if(u.pathname.startsWith('/upload/')){const id=u.searchParams.get('to');if(id){return give({id});}const n='f'+disk.size;disk.set(n,{name:q.postDataJSON().name});return give({},{Location:'https://www.googleapis.com/upload/drive/v3/files?to='+n});}
  const id=u.pathname.split('/files/')[1];
  if(id&&q.method()==='DELETE'){disk.delete(id);return r.fulfill({status:204,headers:cors});}
  if(id)return r.fulfill({status:200,headers:cors,contentType:'application/octet-stream',body:disk.get(id).body});
@@ -20,6 +20,9 @@ async function google(r){
 async function phone(shots){
  const ctx=await pw[engine].launchPersistentContext('',{viewport:{width:393,height:852},hasTouch:true,isMobile:true,deviceScaleFactor:shots?2:1});open.push(ctx);
  await ctx.exposeFunction('__cloud',async(what,k,v)=>{if(what==='set'){if(/\/x-/.test(k)){sets++;if(cut&&sets>cut)throw Error('cut off');}cloud.set(k,v);}if(what==='delete')cloud.delete(k);return cloud.get(k)??null;});
+ // Safari's engine does not show a test the bytes of an upload, so the page hands them over itself.
+ await ctx.exposeFunction('__upload',(id,b64)=>{disk.get(id).body=Buffer.from(b64,'base64');});
+ await ctx.addInitScript(()=>{const real=window.fetch;window.fetch=async(u,o)=>{if(o?.method==='PUT'){const b=new Uint8Array(await o.body.arrayBuffer());let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode(...b.subarray(i,i+32768));await window.__upload(new URL(u).searchParams.get('to'),btoa(s));}return real(u,o);};});
  await ctx.route(u=>u.host!==own&&/^http/.test(u.protocol),r=>{const url=r.request().url(),m=/firebase-(\w+)\.js/.exec(url);if(m)return r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:sdk[m[1]]});return /www\.googleapis\.com/.test(url)?google(r):r.abort();});
  await ctx.route(/js\/file-sync\.js/,async r=>{const x=await r.fetch();await r.fulfill({response:x,body:(await x.text()).replace('LIMIT=600e6','LIMIT='+(limit||'600e6'))});});
  const page=await ctx.newPage();page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
