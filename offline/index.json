@@ -1,26 +1,26 @@
 {
  "format": 1,
- "code": "109d84350b0d0e74",
+ "code": "f25b58c3fd987dd1",
  "packs": [
   {
    "id": "core",
    "icon": "🏝️",
    "name": "英語島核心包",
    "note": "整個網站和小島：地圖、建築、人物、家具、動作、朋友的對話、題庫、案件和文章。其他包都要先有它。",
-   "version": "1fae3dce1d8f8a01",
+   "version": "f45afc1aad33078a",
    "count": 498,
-   "bytes": 31231502,
-   "updated": "2026-12-29T15:46:09.370Z"
+   "bytes": 31254107,
+   "updated": "2026-12-30T04:16:19.505Z"
   },
   {
    "id": "town-voice",
    "icon": "🎙️",
    "name": "島上朋友配音包",
    "note": "小島上朋友說話的預錄語音，新舊聲線都有。",
-   "version": "2fc4f01350e74018",
-   "count": 3288,
-   "bytes": 70602828,
-   "updated": "2026-12-26T13:37:51.588Z"
+   "version": "9cb9acfff0700e72",
+   "count": 3330,
+   "bytes": 71996766,
+   "updated": "2026-12-30T04:16:19.505Z"
   },
   {
    "id": "detective",
