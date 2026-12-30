@@ -1,17 +1,9 @@
 // Cloud backup on two phones: signing in is all it takes, what each phone has is put together, and nothing asks which copy to keep.
 // Google's SDK is replaced by a small stand-in with one shared "cloud", so no account is touched.
-import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {readFile} from 'node:fs/promises';import {sdk} from './fake-firebase.mjs';
 const pw=createRequire(import.meta.url)('playwright'),engine=process.env.ECU_ENGINE||'chromium',base=process.env.SITE_URL||'http://127.0.0.1:8765/',own=new URL(base).host;
 const P='ecu_progress_v2',G='ecu_game_v1',T='ecu_town_v1',S='ecu-news-saved-v1',cloud=new Map(),live=k=>JSON.parse(cloud.get('ecuLive/'+k).value);let silent=false,down=false,reopened=0;
 const browser=await pw[engine].launch(),errors=[],ok=t=>console.log('ok   '+t);
-const sdk={
- app:`export const getApps=()=>[],initializeApp=()=>({name:'ecu-cloud'})`,
- auth:`const a={currentUser:null,authStateReady:async()=>{}},told=[],set=on=>{a.currentUser=on?{uid:'A',email:'reader@example.com'}:null;on?localStorage.setItem('test-signed-in','1'):localStorage.removeItem('test-signed-in');told.forEach(f=>f(a.currentUser))};
-if(localStorage.getItem('test-signed-in'))set(true);
-export const getAuth=()=>a,onAuthStateChanged=(_,f)=>told.push(f),signInWithPopup=async()=>set(true),signOut=async()=>set(false);export class GoogleAuthProvider{}`,
- firestore:`const read=async k=>{const v=await window.__cloud('get',k);if(v==='silent')return new Promise(()=>{});return {exists:()=>v!==null,data:()=>v===null?undefined:v}};
-export const getFirestore=()=>({}),doc=(_,...a)=>a.slice(2).join('/'),getDocFromServer=read,serverTimestamp=()=>1,disableNetwork=async()=>{},enableNetwork=()=>window.__cloud('open');
-export const runTransaction=async(_,fn)=>{const w=[];await fn({get:read,set:(k,v)=>w.push(['set',k,v]),delete:k=>w.push(['delete',k])});for(const x of w)await window.__cloud(...x)}`};
 async function phone(shots){
  const ctx=await browser.newContext({viewport:{width:393,height:852},hasTouch:true,isMobile:true,deviceScaleFactor:shots?2:1,acceptDownloads:true});
  await ctx.exposeFunction('__cloud',async(what,k,v)=>{if(what==='open'){silent=false;reopened++;return;}if(silent)return 'silent';if(down)throw Error('down');if(what==='set')cloud.set(k,v);if(what==='delete')cloud.delete(k);return cloud.get(k)??null;});

@@ -5,10 +5,11 @@ export const domains={
  ecu_story_missions_v1:'故事任務',
  ecu_daily_journey_v1:'每日旅程',
  ecu_skill_practice_v1:'技能練習',
- ecu_more:'筆記、收藏、課本作答與匯入教材'
+ ecu_curriculum_v2:'匯入的教材',
+ ecu_more:'筆記、收藏、播放清單與課本作答'
 }
 export function validate(key,value){
- if(!Object.hasOwn(domains,key)||typeof value!=='string'||new TextEncoder().encode(value).length>(key==='ecu_more'?4000000:900000))
+ if(!Object.hasOwn(domains,key)||typeof value!=='string'||new TextEncoder().encode(value).length>(['ecu_more','ecu_curriculum_v2'].includes(key)?4000000:900000))
    throw Error('這一項太大或讀不出來，這次沒有備份')
  const v=JSON.parse(value)
  if(!v||typeof v!=='object'||Array.isArray(v)||

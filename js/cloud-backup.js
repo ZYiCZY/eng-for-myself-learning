@@ -1,5 +1,5 @@
-import {controls,enable,disable} from './live-sync.js?v=5';
-import {within} from './sync-policy.mjs?v=5';
+import {controls,enable,disable} from './live-sync.js?v=6';
+import {within} from './sync-policy.mjs?v=6';
 import {FIREBASE_CONFIG} from './firebase-config.js?v=ecu1';
 import {encodeSnapshot,decodeSnapshot,validateConfig,MAX_CHUNKS,cloudScope,assertCloudScope} from './cloud-codec.js?v=2';
 const KEY='ecu_firebase_web_config_v1';
@@ -36,7 +36,7 @@ async function download(c,account){
  return {snapshot:decodeSnapshot(parts.map(s=>s.data().data),before.bytes),revision:before.revision};
 }
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
-const PROMISE='登入後，進度會自動備份到你的帳號，換手機登入同一個帳號就會回來。這台裝置原有的進度會和雲端的合在一起。不登入也能照常用。';
+const PROMISE='登入後，進度、書和歌曲會自動備份到你的帳號，換手機登入同一個帳號就會回來。這台裝置原有的進度會和雲端的合在一起。不登入也能照常用。';
 export function mountCloudBackup(root,{makeBackup,validateBackup,downloadFile,previewMerge}){
  if(!root)return;
  let busy=false,manualOpen=false,remote=null,checked=false,downloaded=null,includeBooks=false,verifiedScope=null;

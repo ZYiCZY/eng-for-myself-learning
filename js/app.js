@@ -419,7 +419,7 @@ const deferredFiles={
  desk:'./detective-play.js?v=20261227-big1',
  mystery:'./mystery-hub.js?v=20261217-mystery1',
  cases:'./original-cases.js?v=20261227-big1',
- cloud:'./cloud-backup.js?v=auto4',
+ cloud:'./cloud-backup.js?v=auto5',
  vault:'./astral-vault.js?v=20261224-zip4',
  listeningPack:'./listening-pack.js?v=20261217-rc5.4b'
 };
@@ -456,6 +456,14 @@ window.addEventListener('storage',event=>{
  if(event.storageArea!==localStorage)return;
  if(isDeviceBackupKey(event.key))backupExternalChange=true;
  if(event.key===PROGRESS_KEY||event.key===CURRICULUM_KEY)store.refresh(); // the next page drawn here shows what the other tab saved
+});
+// Books that came in from another device.
+window.addEventListener('ecu-files',async({detail:{kinds,renamed}})=>{
+ if(!kinds.includes('book'))return;
+ const open=uiState.activeBookId;if(renamed[open])uiState.activeBookId=renamed[open];
+ // A page being read is not drawn again under her eyes.
+ if(open&&uiState.view==='novels'){try{uiState.novelBooks=await listBooksStrict();}catch{/* read again on the next visit */}return;}
+ await refreshNovelLibrary();
 });
 function clearDevicePreview(){
  uiState.deviceBackupIncoming=null;uiState.deviceBackupPreview=null;uiState.deviceBackupRevision=null;
@@ -551,7 +559,7 @@ function render() {
     toefl: () => examPanel('toefl'),
     review: () => '<section class="card review-links"><h2>今天想練什麼？</h2><div class="ecu-backup-actions"><button type="button" class="btn" data-entry="slang">💬 口語與縮寫實戰</button><button type="button" class="btn" data-entry="toeic">TOEIC 多益</button><button type="button" class="btn" data-entry="ielts">IELTS 雅思</button><button type="button" class="btn" data-entry="acting">跟讀與錄音</button><button type="button" class="btn" data-entry="ereader">電子閱讀器</button></div><div class="row"><button type="button" class="btn" data-entry="analytics">學習分析</button><button type="button" class="btn" data-entry="overview">完整教材總覽</button></div></section>'+renderMemory(store,{compact:true})+renderStoryWords(store)+renderTownMisses()+renderReview(store, uiState),
     analytics: () => uiState.adaptiveOpen?renderAdaptive():renderMemory(store)+renderAnalytics(store),
-    data: () => '<section class="card"><div class="eyebrow">ACCOUNT & BACKUP</div><h1>備份與資料管理</h1><p>登入後會自動備份，換裝置時登入同一個帳號就會回來。</p><div class="ecu-backup-actions"><button type="button" class="btn primary" data-backup-jump="cloudBackupRoot">帳號備份</button><button type="button" class="btn" data-act="exportFull">下載裝置 JSON</button><button type="button" class="btn" data-backup-jump="restoreFileInput">還原與合併</button><button type="button" class="btn" data-offline-open>離線下載與搬家檔</button><button type="button" class="btn" data-backup-jump="importFileInput">匯入教材</button><button type="button" class="btn" data-backup-jump="deviceHealthResultBtn">儲存檢查</button></div><p class="small"><strong>裝置 JSON</strong>　學習進度、書庫文字、小島存檔、電影紀錄及新聞收藏、已讀和筆記。</p><p class="small"><strong>私人 ZIP</strong>　支援的 PDF 與錄影。請另存 EPUB、音樂和錄音原檔，另行匯出播放清單。</p><p class="small muted">自動備份不含匯入的書、照片、播放清單，以及歌曲和錄音的原檔，要換裝置請用「搬家檔」。</p></section><section class="card" id="cloudBackupRoot" tabindex="-1" style="scroll-margin:90px 0;overflow-wrap:anywhere"></section><div id="privateBackupRoot"></div><details class="card" id="mediaVault"><summary>影音收藏與私人音樂 · JSON／ZIP</summary><div id="linksBackup"></div><h3>匯入音樂 ZIP</h3><p>先匯入音檔，再還原音樂資料 JSON。每包最多 100 首，解壓後共 150 MB，單首上限 100 MB。音檔只留在本機。</p><input class="field" id="zipMusic" aria-label="匯入音樂 ZIP" type="file" accept=".zip,application/zip"><p role="status" id="zipMusicResult"></p><div id="musicDownloads"></div><div id="localMusicBackup" style="overflow-wrap:anywhere;overflow-x:auto"></div></details><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" id="deviceHealthResultBtn" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
+    data: () => '<section class="card"><div class="eyebrow">ACCOUNT & BACKUP</div><h1>備份與資料管理</h1><p>登入後會自動備份，換裝置時登入同一個帳號就會回來。</p><div class="ecu-backup-actions"><button type="button" class="btn primary" data-backup-jump="cloudBackupRoot">帳號備份</button><button type="button" class="btn" data-act="exportFull">下載裝置 JSON</button><button type="button" class="btn" data-backup-jump="restoreFileInput">還原與合併</button><button type="button" class="btn" data-offline-open>離線下載與搬家檔</button><button type="button" class="btn" data-backup-jump="importFileInput">匯入教材</button><button type="button" class="btn" data-backup-jump="deviceHealthResultBtn">儲存檢查</button></div><p class="small"><strong>裝置 JSON</strong>　學習進度、書庫文字、小島存檔、電影紀錄及新聞收藏、已讀和筆記。</p><p class="small"><strong>私人 ZIP</strong>　支援的 PDF 與錄影。請另存 EPUB、音樂和錄音原檔，另行匯出播放清單。</p><p class="small muted">書、歌曲、播放清單、小島照片和錄音也會跟著帳號走，不用再搬。沒有帳號時才需要「搬家檔」。</p></section><section class="card" id="cloudBackupRoot" tabindex="-1" style="scroll-margin:90px 0;overflow-wrap:anywhere"></section><div id="privateBackupRoot"></div><details class="card" id="mediaVault"><summary>影音收藏與私人音樂 · JSON／ZIP</summary><div id="linksBackup"></div><h3>匯入音樂 ZIP</h3><p>先匯入音檔，再還原音樂資料 JSON。每包最多 100 首，解壓後共 150 MB，單首上限 100 MB。音檔只留在本機。</p><input class="field" id="zipMusic" aria-label="匯入音樂 ZIP" type="file" accept=".zip,application/zip"><p role="status" id="zipMusicResult"></p><div id="musicDownloads"></div><div id="localMusicBackup" style="overflow-wrap:anywhere;overflow-x:auto"></div></details><section class="card"><div class="eyebrow">DEVICE HEALTH · 唯讀</div><h2>裝置儲存與健康檢查</h2><p>檢查書庫、學習紀錄、備份與字典狀態；不會修改你的任何資料。</p><button class="btn primary" id="deviceHealthResultBtn" data-act="deviceHealth">執行檢查</button><pre id="deviceHealthResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>'+renderData(store, uiState)
   };
 
   let content;try{content=(viewMap[uiState.view]||viewMap.home)();}catch(err){console.error(err);content='<section class="card"><h2>這個頁面暫時無法載入</h2><p>學習資料未清除。請重新開啟首頁或重新整理。</p><button class="btn primary" data-nav="home">回首頁</button></section>';}

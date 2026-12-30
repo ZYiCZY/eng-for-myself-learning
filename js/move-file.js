@@ -9,7 +9,7 @@ const wait=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>n
 const ended=tx=>new Promise((ok,no)=>{tx.oncomplete=ok;tx.onerror=tx.onabort=()=>no(tx.error||Error('寫入中斷'));});
 function openOld(name){return new Promise((ok,no)=>{let fresh=false;const r=indexedDB.open(name);r.onupgradeneeded=()=>{fresh=true;r.transaction.abort();};r.onsuccess=()=>ok(r.result);r.onerror=()=>fresh?ok(null):no(r.error);r.onblocked=()=>no(Error('請先關閉其他 ECU 分頁'));});}
 const plain=x=>Object.prototype.toString.call(x)==='[object Object]';
-function pack(v,parts){
+export function pack(v,parts){
  if(v instanceof Blob){parts.push(v);return {$:'blob',i:parts.length-1,type:v.type,...(v instanceof File?{name:v.name,time:v.lastModified}:{})};}
  if(v instanceof Date)return {$:'date',v:v.getTime()};
  if(v instanceof ArrayBuffer||ArrayBuffer.isView(v)){parts.push(new Blob([v]));return {$:'bytes',i:parts.length-1,kind:v instanceof ArrayBuffer?'':v.constructor.name};}
@@ -19,7 +19,7 @@ function pack(v,parts){
  return v;
 }
 const KINDS={Uint8Array,Uint8ClampedArray,Int16Array,Uint16Array,Float32Array};
-async function unpack(v,part){
+export async function unpack(v,part){
  if(Array.isArray(v))return Promise.all(v.map(x=>unpack(x,part)));
  if(!v||typeof v!=='object')return v;
  // Copied out first: Safari stores the whole moving file when it is handed a piece of one.

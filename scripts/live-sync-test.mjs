@@ -14,15 +14,15 @@ assert.throws(()=>validate('ecu_town_v1','{}'))
 assert.throws(()=>validate('ecu_progress_v2','{}'))
 assert.throws(()=>validate('ecu_game_v1','好'.repeat(300001)))
 assert.throws(()=>validate('password','{}'))
-assert.equal(Object.keys(domains).length,7)
+assert.equal(Object.keys(domains).length,8)
 console.log('Sync policy OK')
 
 // The real loop on several devices, against one in-memory Firestore. Each device has its own storage, and its own kept copies.
 const file=new URL('../js/live-sync.js',import.meta.url),as=p=>new URL(p,file).href
 const source=(await readFile(file,'utf8'))
- .replace("'./sync-policy.mjs?v=5'","'"+as('./sync-policy.mjs')+"'").replace("'./sync-merge.mjs?v=1'","'"+as('./sync-merge.mjs')+"'")
- .replace("import {saveBase,readBase,dropBases,keep,kept} from './sync-kept.mjs?v=1'",'const {saveBase,readBase,dropBases,keep,kept}=globalThis.keptOf')
- .replace("import('./cloud-backup.js?v=auto4')",'Promise.resolve(globalThis.fakeConnection)').replace('WAIT=12000','WAIT=80')
+ .replace("'./sync-policy.mjs?v=6'","'"+as('./sync-policy.mjs')+"'").replace("'./sync-merge.mjs?v=2'","'"+as('./sync-merge.mjs')+"'")
+ .replace("import {saveBase,readBase,dropBases,keep,kept} from './sync-kept.mjs?v=2'",'const {saveBase,readBase,dropBases,keep,kept}=globalThis.keptOf')
+ .replace("import * as files from './file-sync.js?v=1'",'const files={start(){},signedOut(){}}').replace("import('./cloud-backup.js?v=auto5')",'Promise.resolve(globalThis.fakeConnection)').replace('WAIT=12000','WAIT=80')
 const db=new Map(),k='ecu_game_v1',j=JSON.stringify
 const get=async ref=>({exists:()=>db.has(ref),data:()=>db.get(ref)})
 const c={a:{currentUser:{uid:'A'}},cfg:{projectId:'ecu'},epoch:0,db,fs:{
@@ -42,7 +42,7 @@ let n=0
 async function device(saves={}){
  const local=new Map(Object.entries(saves)),bases=new Map(),copies=[]
  local.set('ecu-auto-v1',j({owner:'["ecu","A"]',enabled:true}))
- const use=()=>{globalThis.localStorage={getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,String(v)),removeItem:k=>local.delete(k)}}
+ const use=()=>{globalThis.localStorage=new Proxy({getItem:k=>local.get(k)??null,setItem:(k,v)=>local.set(k,String(v)),removeItem:k=>local.delete(k)},{ownKeys:()=>[...local.keys()],getOwnPropertyDescriptor:()=>({configurable:true,enumerable:true})})}
  use();globalThis.keptOf={saveBase:async(o,k,h,v)=>{bases.set(k+h,v)},readBase:async(o,k,h)=>bases.get(k+h)??null,dropBases:async(o,k,but)=>{for(const x of bases.keys())if(x.startsWith(k)&&!but.some(h=>x===k+h))bases.delete(x)},keep:async(k,value,why)=>{copies.push({k,value,why})},kept:async()=>copies}
  const {tick}=await import('data:text/javascript;base64,'+Buffer.from(source+'\nexport {tick}\n//'+ ++n).toString('base64'))
  return {local,copies,bases,tick:why=>{use();return tick(why)},get:k=>JSON.parse(local.get(k)),put:(k,v)=>local.set(k,j(v))}
@@ -53,7 +53,7 @@ const game=(xp,more)=>({xp,gold:0,...more})
 // First sign-in: what is only here goes up; what is also in the cloud is put together; nothing is replaced.
 const phone=await device({[k]:j(game(5,{relics:['a']})),'ecu-news-saved-v1':j([{url:'x'}]),ecu_curriculum_v2:j({lessons:[{id:'mine',text:'好'.repeat(250000)}]})})
 await phone.tick('hand')
-assert.deepEqual(cloud(k),phone.get(k));assert(db.get('ecuCloud/latest/chunks/live-head'));assert(db.has('ecuCloud/latest/chunks/live-1'),'cut into parts')
+assert.deepEqual(cloud(k),phone.get(k));assert(db.get('ecuCloud/latest/chunks/live-head'));assert(db.has('ecuCloud/latest/chunks/course-1'),'cut into parts')
 const pad=await device({[k]:j(game(9,{relics:['b']})),'ecu-news-saved-v1':j([{url:'y'}])})
 await pad.tick('hand')
 assert.equal(pad.get(k).xp,9);assert.deepEqual(pad.get(k).relics.sort(),['a','b']);assert.deepEqual(cloud(k),pad.get(k))
@@ -61,6 +61,8 @@ assert.deepEqual(pad.get('ecu-news-saved-v1').map(x=>x.url).sort(),['x','y']);as
 assert(pad.copies.some(x=>x.k===k&&x.value===j(game(9,{relics:['b']})))&&pad.copies.some(x=>x.k===k&&x.value===j(game(5,{relics:['a']}))),'both copies are kept')
 assert(heard.includes('ecu-news-saved-v1'),'the open page is told')
 await phone.tick();assert.deepEqual(phone.get(k),pad.get(k));assert.equal(phone.get('ecu-news-saved-v1').length,2)
+phone.put('ecu_music_v1',{id:'song-1',volume:.2,favorites:['a']});pad.put('ecu_music_v1',{id:'song-2',volume:.9,favorites:['b']});await phone.tick();await pad.tick();await phone.tick()
+assert.deepEqual([phone.get('ecu_music_v1').id,phone.get('ecu_music_v1').volume,phone.get('ecu_music_v1').favorites.sort()],['song-1',.2,['a','b']],'hearts travel, the song that is on does not')
 console.log('First sign-in OK')
 
 // Both go on, apart, and meet again.
@@ -69,9 +71,9 @@ await phone.tick();await pad.tick();await phone.tick()
 assert.equal(pad.get(k).xp,22);assert.equal(phone.get(k).xp,22);assert.equal(cloud(k).xp,22)
 const writes=db.get('ecuLive/'+k);await pad.tick();await phone.tick();assert.equal(db.get('ecuLive/'+k),writes,'nothing new, nothing written')
 let asked=[];const plain=c.fs.getDocFromServer;c.fs.getDocFromServer=ref=>{asked.push(ref);return plain(ref)}
-await pad.tick();assert.equal(asked.filter(r=>/live-\d/.test(r)).length,0,'the big bundle is not fetched again when it has not changed');c.fs.getDocFromServer=plain
+await pad.tick();assert.equal(asked.filter(r=>/(live|course)-\d/.test(r)).length,0,'the big bundle is not fetched again when it has not changed');c.fs.getDocFromServer=plain
 pad.put('ecu_curriculum_v2',{lessons:[{id:'mine',text:'😀'.repeat(150000)}]});await pad.tick();
-for(const [ref,v] of db)if(/live-\d/.test(ref))assert(!/[\uD800-\uDBFF]$/.test(v.data)&&!/^[\uDC00-\uDFFF]/.test(v.data),'no emoji is cut in half')
+for(const [ref,v] of db)if(/(live|course)-\d/.test(ref))assert(!/[\uD800-\uDBFF]$/.test(v.data)&&!/^[\uDC00-\uDFFF]/.test(v.data),'no emoji is cut in half')
 await phone.tick();assert.equal(phone.local.get('ecu_curriculum_v2'),pad.local.get('ecu_curriculum_v2'))
 console.log('Two devices OK')
 
