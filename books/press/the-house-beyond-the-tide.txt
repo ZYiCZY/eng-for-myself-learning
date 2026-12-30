@@ -1,0 +1,681 @@
+title: The House Beyond the Tide
+subtitle: A Murder Mystery in Eight Clues
+level: B2
+subject: 推理小說
+colour: #1f4a57
+intro: 潮水一天兩次把馬羅島和陸地切開。星期五清晨，莊園主人死在溫室裡，警察要等六個小時才過得來。二十四歲的檔案員 Anna 手上只有筆記本、紫外線燈和剛讀完的一本心理學小書。潮汐、體溫、月光、舊紙、知更鳥：每一章的知識都會推翻一個說法。所有線索都寫在書裡，你可以在第八章之前猜出兇手。
+
+# The Road That Disappears
+> Explain why high tides come about twelve and a half hours apart.
+> Use a tide table to test what a person says.
+> List the people on Marrow Island and what each of them claims.
+
+## A road with a timetable
+Marrow Island is an island for only half of the day. A narrow road runs to it across a mile of sand, and twice a day the sea covers that road completely. On the mainland side there is a white box on tall legs, where drivers who have been too brave can climb up and wait to be rescued. "People think that the sea will make an exception for them," the taxi driver told Anna Lin on Monday. "It never has."
+Anna was twenty-four and had been an archivist for exactly eight months. Dr Edmund Marrow, a retired naturalist of seventy-four, had hired her for two weeks to put his family's papers in order. He met her at the door with soil on his hands, showed her the library, and gave her a printed tide table before he gave her the key to her room. "Read this first," he said. "On this island, it is the only book that can kill you."
+She read it over dinner, because she was a person who read things. The numbers followed a pattern. If the sea was highest at one o'clock, it would be highest again at about twenty-five past one in the night, and then a little before two the next afternoon. The timetable slipped later every day, as if the sea had a watch that ran slow.
+
+## The moon's slow watch
+"Not slow," said Dr Marrow, delighted. "It simply keeps the moon's time and not ours." Then he took an orange and a teacup and explained it properly.
+The moon's gravity pulls on the ocean, and the result is two wide bulges of water: one on the side of the Earth that faces the moon and one on the opposite side. The Earth turns, and a coast is carried through both of them. That is why most coasts have two high tides a day. But while the Earth makes one turn, the moon moves on along its own path, so the Earth has to turn a little further to catch up. A day measured by the moon lasts about 24 hours and 50 minutes. Half of that is 12 hours and 25 minutes, and that is the usual gap between one high tide and the next [1].
+The sun pulls too, though its effect is smaller. When sun, moon and Earth stand in a line, at new moon and at full moon, the two effects add together. The high tides are then higher and the low tides are lower. They are called spring tides, although they have nothing to do with the season [2]. Real coasts are complicated, and the shape of the land changes the exact hour. So sensible people do not calculate. They look at the local table, and they leave extra time for wind [3].
+@fig tideroad | The road to Marrow Island on Thursday and Friday. The two high tides are 12 hours and 25 minutes apart.
+
+## Friday, seven o'clock
+On Friday morning Anna came down at five to seven, because she had been invited to count birds. A pencil and the tide table lay on the hall table, open at that week. Somebody had drawn a neat circle around one of the times: 00.05, the minute when the road had come back during the night.
+In the kitchen Dr Marrow's sister Ruth was making tea for a visitor. Dr Celia Harcourt, a retired doctor and the family's oldest friend, had driven over for the count. "I rang the bell at five past six," she said, warming her hands on a cup. "Another five minutes and I would have been swimming." Her red jacket hung on the hook behind the door, next to Anna's grey one.
+Then the garden door opened, and Tobias Reed, the gardener, stood there without his hat. "It's Mr Edmund," he said. "He's in the glasshouse, Miss Ruth. He's dead. There's blood." Nobody moved. "At seventy-four," said Dr Harcourt quietly, putting down her cup. "Up a ladder, at that hour." Then she took her bag and ran, and the others ran after her.
+The glasshouse was warm and smelled of wet earth. Dr Marrow lay on the tiles beside a wooden ladder, and there was a wound on the back of his head where it had met the iron edge of a step. A garden hose lay near him. On the bench stood a flask of coffee and two cups. High up under the glass, a robin was throwing itself against a closed window with something green in its beak.
+
+## Six hours
+Anna telephoned the police from the hall. Inspector Bell had a calm voice and bad news. The road had gone under at ten past six and would not be clear until half past twelve. "There is a helicopter, but it is for the living," she said. "Lock the glasshouse once the doctor has finished. Touch nothing, photograph everything, and write down what people tell you before they have time to improve it. Can you do that?" "I am an archivist," said Anna. "That is more or less my job."
+From the front step she photographed the yard. It had rained in the night, and the gravel was still dark. Four cars stood in a row. Under Dr Harcourt's car, on a pale patch of dry stones, the kitchen cat was asleep.
+Then she wrote down the names. Ruth Marrow, the sister, who ran the house. Conrad Marrow, the nephew, who had debts and did not hide it very well. Helena Voss, a dealer in old letters. Tobias Reed, the gardener, who had been told on Tuesday that his job would end in June. And Dr Harcourt, who had arrived after the night was over.
+@table What they said on Friday morning
+Person | Where I was on Thursday night | Witness
+Ruth | In bed from half past nine | Nobody
+Conrad | Drove to the pub in the village at nine, back by eleven | Nobody
+Helena | In my room from ten, asleep | Nobody
+Tobias | In the garden and by the gate, catching moths | Nobody
+Dr Harcourt | At home on the mainland, came at six | Nobody needed: the road
+@end
+@key
+A tide table is a witness with no friends, no fears and no memory problems.
+@end
+@case Notebook: the first lie
+Anna put the tide table next to the list and saw it almost at once. On Thursday the sea had covered the road from a quarter to six in the evening until five past midnight. Nobody could have driven to the village at nine and come back by eleven. Nobody could have driven anywhere.
+She found Conrad in the hall. "Which car did you take to the pub?" she asked politely. "Mine," he said. "Was it a boat?" He looked at the table in her hand and went red. In the end he admitted that he had spent the evening in the boathouse, on the telephone, begging a man for three more months to pay a debt. "It sounded worse than the pub," he said.
+So the first lie had fallen, and it had cost Anna nothing but arithmetic. But a man who lies about one thing has not necessarily done another. Under his name she wrote: Lied. Why? Because he was ashamed, or because he was afraid?
+@end
+
+@words
+mainland | n. | the main part of a country, not the islands around it | 本土、大陸 | return to the mainland
+archivist | n. | a person whose job is to look after old documents | 檔案管理員 | work as an archivist
+bulge | n. | a part that curves outwards | 隆起、鼓起 | a bulge of water
+gravity | n. | the force that pulls objects towards each other | 重力 | the moon's gravity
+naturalist | n. | a person who studies plants and animals | 博物學家 | a retired naturalist
+glasshouse | n. | a glass building for growing plants (British English) | 溫室 | a warm glasshouse
+claim | v. | to say that something is true, although it is not proved | 聲稱 | claim to be innocent
+ashamed | adj. | feeling bad because of something you have done | 羞愧的 | ashamed of a debt
+@end
+@quiz
+? Why does high tide come about fifty minutes later each day?
+- The Earth turns more slowly at night.
++ The moon moves along its path, so the Earth must turn a little further to face it again.
+- The wind pushes the water back.
+- The sun pulls more strongly than the moon.
+= 地球轉一圈時，月亮也往前走了一點，要多轉約 50 分鐘才追得上。
+? High tide is at 9.00 in the evening. When is the next one, roughly?
+- At 3.00 in the morning
+- At 9.00 in the morning
++ At 9.25 in the morning
+- At 9.50 in the evening
+= 兩次滿潮約隔 12 小時 25 分，晚上 9 點加上去是早上 9 點 25 分。
+? How did Anna know that Conrad was lying?
++ The road was under the sea during the whole time that he described.
+- Another guest had seen him in the boathouse.
+- His car was still warm.
+- The pub was closed on Thursdays.
+= 他說 9 點到 11 點開車來回，但路從 17:45 到 00:05 都在海裡。
+? What did the inspector ask Anna to do?
+- To question everyone until somebody confessed
+- To move the body somewhere cooler
+- To wait outside for the helicopter
++ To photograph things, touch nothing and write down what people said
+= 她只請 Anna 記錄現場，不是要她去抓人。
+@end
+@write You are Anna. Write a short message to a friend about your first morning as a witness. Say what happened, what the sea has to do with it, and whom you do not trust yet.
+You will not believe this, but the man who hired me was found dead this morning. The police cannot reach us, because the only road is under the sea until half past twelve. The inspector has asked me to take photographs and write everything down. The nephew has already lied to me about where he was, and a tide table proved it. I do not think that this makes him a murderer, but I have put a question mark next to his name. Please do not tell my mother.
+@end
+
+# A Thermometer Is Not a Clock
+> Describe how a body cools after death.
+> Explain why a time of death is a range and not a minute.
+> Say which conditions the doctor assumed.
+
+## Ten o'clock, more or less
+Dr Harcourt knelt beside her old friend for a long time before she opened her bag. When she spoke, her voice was steady, and Anna, who had never been in a room with a dead person, was grateful for it.
+"Twenty to eight," said the doctor, "and he is at twenty-nine and a half degrees. Write that down, please." Then she looked at the ceiling and did the sum aloud. A living body is at about thirty-seven degrees. An old rule says that after death it loses about one and a half degrees Fahrenheit an hour, which is a little more than eight tenths of a degree Celsius. He had lost between seven and eight degrees. "Nine hours, then. That takes us to half past ten last night. Give it an hour on each side. I would say about ten o'clock, and I would say that he slipped."
+Everybody did the second sum in silence. At ten o'clock the road had been under two metres of water. If this was not an accident, then it had been done by somebody who slept in the house.
+
+## The shape of cooling
+Anna wrote it all down, and then, because the doctor seemed glad to talk about something that was not Edmund, she asked how the rule worked.
+"Badly," said Dr Harcourt, with half a smile. "But it is what we have." A hot cup of tea cools fast at first and then more and more slowly, because the speed depends on the difference between the tea and the room. That idea is Newton's. A body is not a cup of tea, though. It is large, and the heat in the middle has to travel to the skin before it can escape. So for some time after death the temperature deep inside hardly changes. After that it falls steadily, and at the end it slows down as it gets close to the temperature of the air. The line on the graph is not straight. It has the shape of a child's slide.
+In the 1980s a German scientist, Claus Henssge, turned that curve into a chart that investigators can use at the scene. You need the temperature of the body, the temperature of the air and the weight of the person. Then you must correct the result for clothes, for wet cloth and for moving air, because each of them changes how fast the heat gets out [4].
+@fig coolingcurves | The same body in two places, drawn with Henssge's formula. At 29.5 degrees, one curve says about ten hours and the other says about six.
+
+## How sure is sure?
+"And how exact is it?" asked Anna. Dr Harcourt closed her bag. "On a good day, with good information, you might be wrong by nearly three hours in either direction," she said. "With bad information, you can be wrong by any number you like."
+That was honest, and it is still true. When scientists at Jena compared the method with 84 cases in which the time of death was known, they warned that its limits of error were less reliable than people believed. They advised courts to use it only with great care when somebody's alibi depends on it [5].
+Anna underlined the words "good information". What information had the doctor used? She looked at her own notes. The weight was a guess, but a reasonable one. The air was eighteen degrees, according to the thermometer on the wall that morning. "It is always about eighteen in here," Dr Harcourt had said. "He kept it like a bath for his orchids."
+@table What the estimate needs
+Information | What the doctor used | How we know it
+Body temperature | 29.5 degrees | Measured at 7.40
+Weight | About sixty kilos | A guess by a friend
+Air temperature | 18 degrees | Read at 7.40, not during the night
+Clothes | Dry, normal | Not mentioned
+Moving air | None | Not mentioned
+@end
+
+## Wet sleeves
+Before they locked the door, Anna took her photographs. She took the hose, which somebody had turned off at the wall. She took the flask and the two cups, one of them clean. She took the thermometer, a curious thing like a letter U, with a little blue marker in each arm. She took the ladder from four sides, and she noticed that a thin line of mud ran along the tiles and went on under the wood.
+She took Dr Marrow last, and she said "sorry" before she did it. His jacket was dark with water from the collar to the elbows. He must have lain where the hose had been running.
+"He was watering, poor man," said Dr Harcourt at the door. "He climbed up to reach the hanging baskets, he slipped, and the water ran all night." It was a clear and sensible story. Tobias, who was holding the key, opened his mouth and closed it again.
+@key
+An estimate is only as good as the numbers that nobody checked.
+@end
+@case Notebook: what Tobias did not say
+Anna waited until the doctor had gone in to Ruth. "You were going to say something," she said. Tobias turned the key over in his hand. "I water at five in the afternoon," he said. "Every day for nineteen years. Mr Edmund never touched a hose. He said that he drowned things." He looked back through the glass. "And you do not water orchids at night. The leaves stay wet, and they rot."
+"Where were his glasses?" asked Anna suddenly. She found the photograph on her camera. They were folded in the pocket of his jacket. A man of seventy-four had climbed a ladder in the dark, without his glasses, to do a job that he never did.
+She drew a line under the word "accident" and put a question mark after it. Then, more slowly, she wrote: If a person wanted it to look like an accident, that person was here with him. And afterwards that person stayed long enough to find a ladder.
+@end
+
+@words
+estimate | n. | a careful guess about a number | 估計 | a rough estimate
+steady | adj. | calm and not shaking or changing | 平穩的 | a steady voice
+assume | v. | to accept that something is true without checking | 假定 | assume the worst
+curve | n. | a line that bends smoothly | 曲線 | a cooling curve
+range | n. | all the values between two limits | 範圍 | a range of times
+alibi | n. | proof that a person was somewhere else at the time of a crime | 不在場證明 | a perfect alibi
+orchid | n. | a plant with unusual and beautiful flowers | 蘭花 | grow orchids
+rot | v. | to go bad and soft, often because of water | 腐爛 | the leaves rot
+@end
+@quiz
+? Why does the temperature deep in the body hardly change at first?
+- The heart goes on beating for an hour.
+- The air around it is warmer.
+- The clothes produce heat.
++ Heat from the middle needs time to reach the skin.
+= 身體很大，中間的熱要先傳到皮膚才散得掉，所以一開始幾乎不降。
+? What would make the doctor's estimate wrong?
++ If the glasshouse had been much colder during the night than at 7.40
+- If Dr Marrow had been eating dinner
+- If the thermometer showed Celsius and not Fahrenheit
+- If the body had been found by a different person
+= 她用早上 7:40 的室溫推算整夜；如果夜裡更冷，時間就全變了。
+? What did the scientists at Jena advise?
+- Never to measure the temperature of a body
+- To use the old rule because it is simpler
++ To be very careful when an alibi depends on the method
+- To ask the family about the time of death
+= 他們拿 84 個已知死亡時間的案例比對，提醒誤差比大家以為的大。
+? Why does Tobias doubt the story about watering?
+- The hose was broken.
++ Dr Marrow never watered, and orchids should not be watered at night.
+- He had taken the ladder away on Tuesday.
+- He saw somebody else with the hose.
+= 他每天下午五點就澆好了，而且夜裡澆水葉子會爛。
+@end
+@write Explain to a friend why the police cannot simply read the time of death from a thermometer. Use the words "assume" and "range".
+A dead body cools down, but it does not cool like a clock ticks. The speed depends on the weight of the person, the clothes, the wind and, above all, the temperature of the air. If you assume that the room was warm all night and it was really cold, your answer will be hours too early. Even with good information, the result is a range of several hours and not an exact minute. A careful expert will always tell you how large that range is.
+@end
+
+# The Figure on the Lawn
+> Explain how the eye changes from day vision to night vision.
+> Say why a red object looks almost black in moonlight.
+> Decide what Ruth really saw.
+
+## A black coat
+At a quarter past eight Ruth sat very straight in the library, with a cup of tea that she did not drink. The room had been searched. Every drawer of the big desk was open, and letters lay on the carpet like leaves. "It was tidy when I went to bed," she said. "Somebody was looking for something."
+She had taken her sleeping pill at half past nine. Later she had woken up, thirsty, and gone to the window for a moment. "There was a person on the lawn, walking from the glasshouse to the side door. I saw the shape against the grass. The moon was just over the chapel roof, and the garden was as clear as a photograph."
+"Man or woman?" "I could not say. A long step, a hood or a hat. And a black coat, blacker than the hedge." "What time was it?" Ruth put the cup down. "About ten," she said. "It must have been about ten."
+There was only one black coat on the hooks in the hall. It was long and expensive, and it belonged to Conrad. Helena Voss had a wool coat the colour of dark wine. Tobias wore navy blue. The two jackets behind the kitchen door were grey and red. At half past eight, everybody in the house had made the same calculation, and nobody would sit next to Conrad.
+
+## Two kinds of eyes
+Anna had cleaned old photographs for a living, and she knew that a picture could be sharp and still tell you the wrong colour. She asked Tobias for a geranium with red flowers, and she took it down to the cellar with one weak lamp.
+Your eye is really two instruments in one. At the back of it there are about six million cells called cones, which work in good light and give you colour and fine detail. There are also more than a hundred million rods. They are so sensitive that they can work by starlight, but they have a price: all rods are of the same type, so they cannot tell one colour from another. They only report more light or less light. That is why, on a dark night, the world is grey.
+The change from one instrument to the other is slow. When you leave a bright room, the first minutes are almost useless. The chemistry of the rods has to be rebuilt, and that takes tens of minutes to complete [6]. Ruth had been asleep in the dark for hours. Her eyes were ready.
+
+## Why red goes out
+Now comes the strange part. The rods are not equally sensitive to every colour of light. They respond best to blue-green, and to deep red they are almost blind [7]. In daylight a red flower and a green leaf can look equally bright. As the light fades and the rods take over, the leaf keeps some of its light, but the flower goes dark, then almost black.
+A Czech scientist, Jan Purkinje, described this change in the early nineteenth century, and it still carries his name: the Purkinje shift. The story is that he noticed it in his own garden, on flowers that he knew well. Sailors have a use for the same fact. They light the instruments on a ship with dim red lamps, because red light lets them read while their rods stay ready for the dark.
+In the cellar Anna turned the lamp down until she could only just see her own hand. She waited for twenty minutes with her back against a wine rack. When she looked at the plant again, the leaves were a soft grey. The flowers were gone. Where they had been, there were holes in the air.
+@fig moonred | The same four coats by day and by moonlight. This is a simple illustration, not a measurement.
+
+## What colour is black?
+She walked up the stairs with the flowerpot under her arm and found Conrad alone in the hall. He looked ill. "I did go out," he said, before she had asked anything. "At ten. I smoked a cigarette on the lawn, in that coat. But I came from the boathouse, not from the glasshouse. I never went near it."
+"Did you see anybody?" "I saw Uncle Edmund's lamp." He rubbed his eyes. "He was sitting at the bench, reading. He was alive, Anna. He waved to me."
+It could be true, or it could be the second lie of a frightened man. If it was true, then Ruth might simply have seen Conrad and mistaken the direction. But Anna could not forget four words: blacker than the hedge. A black wool coat in moonlight is dark, certainly. But the darkest thing in a moonlit garden does not have to be black at all.
+@key
+At night, "black" is not a colour. It is what your eye says when it has nothing to report.
+@end
+@case Notebook: four coats
+Anna made a small table of the coats and what a rod would think of them. A grey jacket would still look grey. A navy coat reflects a little blue light, so it would be dark, but perhaps not the darkest. A black coat would be black. And a red one, or a coat the colour of wine, would be as black as the black one.
+So Ruth's evidence did not point to Conrad. It pointed to Conrad, or Helena, or anyone in red. "That is worse," said Ruth, when Anna explained it. "Before, I had one person to be afraid of." "It is worse," Anna agreed, "but it is true."
+She asked one more question. Whom had Edmund telephoned on Thursday? Ruth thought about it. "He rang somebody at about half past five, from the hall. I only heard the end of it. He said, 'After the road, then.' I supposed that it was the man about the roof."
+@end
+
+@words
+cone | n. | a cell in the eye that sees colour in good light | 視錐細胞 | cones and rods
+rod | n. | a cell in the eye that works in very weak light | 視桿細胞 | rods in the retina
+sensitive | adj. | able to notice very small amounts of something | 敏感的 | sensitive to light
+hedge | n. | a row of bushes at the edge of a garden | 樹籬 | behind the hedge
+fade | v. | to become weaker or less bright slowly | 逐漸變暗 | the light fades
+dim | adj. | not bright | 昏暗的 | a dim lamp
+hood | n. | a part of a jacket that covers the head | 兜帽 | pull up your hood
+reflect | v. | to send back light from a surface | 反射 | reflect blue light
+@end
+@quiz
+? Why does the world look grey on a dark night?
+- The moon sends out only grey light.
++ Only the rods are working, and they cannot tell colours apart.
+- The cones become more sensitive to blue.
+- The eye closes in order to protect itself.
+= 暗處只剩視桿細胞工作，而它們只有一種，分不出顏色。
+? What happens to red objects when the light becomes weak?
+- They look brighter than green ones.
+- They turn blue.
++ They become very dark, almost black.
+- They do not change.
+= 視桿細胞幾乎看不到深紅光，所以紅色會先「熄滅」。
+? Why do sailors use dim red lamps?
++ They can read without spoiling their night vision.
+- Red light travels further over water.
+- Red lamps use less electricity.
+- Other ships cannot see red light.
+= 紅光不太影響視桿細胞，看完儀表抬頭仍看得見黑暗。
+? What did Ruth's evidence really show?
+- That Conrad killed his uncle
+- That the figure was a man
+- That nobody was on the lawn
++ That the person's coat was black or red, or another colour that goes dark at night
+= 「黑大衣」在月光下可能是黑的、紅的或酒紅色的。
+@end
+@write Somebody tells you, "I saw him last night. He was wearing black trousers." Write a polite reply that explains why you are not sure about the colour.
+I believe that you saw somebody, and your description is very helpful. However, I am not sure about the colour of the trousers. In weak light we see mainly with the rods in our eyes, and rods cannot recognise colours. Dark red looks almost black at night, and navy blue can look the same. Was there a street lamp near him, or only the moon? If there was no lamp, I would write "dark trousers" and not "black trousers" in the report.
+@end
+
+# The Letter That Glowed
+> Explain how paper can show its age.
+> Describe what ultraviolet light reveals.
+> Follow an object through the hands that held it.
+
+## What Anna knew
+There was one thing that Anna had not told anyone in the house, and she told it now to Inspector Bell, in a low voice, with the library door closed.
+The pride of the Marrow family was a single sheet of paper. In 1822 Josiah Marrow, a country doctor who loved insects, had written to a friend about moths that were difficult to see on trees. Collectors believed that it was one of the first careful descriptions of animal camouflage in English. Helena Voss had valued it three years ago at forty thousand pounds. Dr Marrow kept it in a flat grey box, and on Thursday afternoon he had asked Anna to add it to the catalogue.
+"I did what I always do," said Anna. "I closed the curtains and looked at it under my ultraviolet lamp. And it glowed." There was a silence on the line. "Is that bad?" asked the inspector. "It was as blue as a swimming pool," said Anna. "It was the most modern thing in the room."
+
+## Rags, wood and white
+For most of its history in Europe, paper was made from old clothes. Linen and cotton rags were beaten in water until they fell apart into fibres, and the fibres were lifted out on a fine net and dried. It was slow and expensive, but it made strong sheets that can still be read after three hundred years. Then the world began to want more newspapers than it had old shirts. In December 1843 a German weaver called Friedrich Keller managed to make paper pulp from wood, by pressing it against a wet grinding stone, and within a few decades the cheap new paper had won [8].
+So a letter from 1822 should be made of rags. That is a useful test, but it needs a microscope and a tiny piece of the paper. The lamp is quicker. In the 1950s factories began to add chemicals called optical brighteners to paper and to washing powder. They take in ultraviolet light, which we cannot see, and send it out again as blue light, which we can. That is why a white shirt shines in a nightclub. Under an ultraviolet lamp, modern paper with brighteners looks bright bluish white, while older paper usually looks dull white, yellow or grey [9].
+When two researchers tested about 1,800 photographic papers made between 1896 and 2004, they did not find brighteners in a single one from before 1950 [10]. A careful person must add that the test works in one direction only. No glow does not prove that a paper is old, because plenty of modern paper has no brightener. But a letter from 1822 that shines like a shirt was not written in 1822.
+@fig uvpaper | Under ultraviolet light, brighteners turn invisible light into blue light. Old rag paper stays dull, and old iron ink stays dark.
+
+## "I know who had it"
+"What did Dr Marrow say when you told him?" asked the inspector. Anna had been thinking about it since seven o'clock. He had not shouted. He had held the letter up to the window for a long time, and then he had asked her to do three things: to lock it in her own case, to tell nobody, and to come to the library at nine on Friday. "I know who had it," he had said. "I would like to be wrong. I am going to give that person the chance to tell me first."
+Twenty minutes later he had made a telephone call from the hall.
+"So somebody took the real letter and left a copy," said the inspector. "Who could have done that?" Anna already had the loan book open. Edmund Marrow had been a scientist, and he wrote everything down.
+@table The life of the letter
+When | Who had it | Why
+Three years ago, March | Helena Voss, for two days | To value it. She tested it under ultraviolet light: "dull, correct for the date"
+Last year, January | Conrad Marrow, for a month | To photograph it for a book about the family
+Last year, May to June | Dr Harcourt, for six weeks | For a small exhibition at the hospital
+Since July last year | Edmund Marrow | In the grey box, never opened
+@end
+
+## Three names
+Anna read the entries aloud. If Helena's test was honest, the letter had been real three years ago. If Helena had lied, she could have sold the family a copy from the start. Conrad had debts and a good camera. And Dr Harcourt had borrowed it for an exhibition that Anna could easily check.
+"You forget Miss Marrow and the gardener," said the inspector. "They could have opened the box on any day of the year." "Yes," said Anna, "but he said 'I know who had it.' He did not say 'I know who took it.' He was thinking of this page."
+It was a small thing, one verb, and she was a little embarrassed. The inspector did not laugh. "Put it in the notebook," she said. "What about the library? What was the person looking for?" "The copy," said Anna slowly. "It is the only proof that there was a theft. And it was not in the box, because it was under my bed."
+@key
+Paper cannot remember who touched it, but it can tell you when it could not have been born.
+@end
+@case Notebook: Helena's second story
+Helena Voss was putting on lipstick when Anna knocked. She was fifty, elegant and very angry with herself. "I did not sleep," she said. "I went down to the library at eleven. I had a feeling about that letter, and I wanted to see it again before I sold anything else to this family." She had her own small lamp with her. The grey box was on the desk, and it was empty.
+"Was the room tidy?" asked Anna. "Perfectly tidy. The drawers were closed. I went back to bed at a quarter past eleven and lay there feeling like a thief."
+Anna wrote it down twice, because it mattered. If Helena was telling the truth, the library was searched after a quarter past eleven. But according to the doctor, Edmund had died at about ten. So the murderer had killed him, and then had waited for more than an hour before looking for the letter. Why would anybody wait?
+@end
+
+@words
+camouflage | n. | colours or shapes that make an animal hard to see | 保護色、偽裝 | natural camouflage
+ultraviolet | adj. | of light that is beyond violet and cannot be seen | 紫外線的 | ultraviolet light
+fibre | n. | a very thin thread of a material | 纖維 | cotton fibres
+rag | n. | a piece of old cloth | 破布 | paper made from rags
+pulp | n. | a soft wet mass, for example of wood | 紙漿 | wood pulp
+glow | v. | to give out a soft light | 發光 | glow in the dark
+value | v. | to say how much money something is worth | 估價 | value an old letter
+elegant | adj. | attractive in a simple and expensive way | 優雅的 | an elegant woman
+@end
+@quiz
+? Why does modern paper often glow under ultraviolet light?
+- It contains more water than old paper.
+- It is made of old shirts.
++ Chemicals in it turn ultraviolet light into blue light.
+- The ink is made with iron.
+= 1950 年代起紙裡會加螢光增白劑，把看不見的紫外線變成藍光。
+? A sheet of paper does not glow. What can you conclude?
++ Not much, because some modern paper has no brightener.
+- It was made before 1950.
+- It is certainly made from rags.
+- It is a forgery.
+= 「會亮」能證明不是老紙；「不會亮」卻不能證明就是老紙。
+? What was the murderer probably looking for in the library?
+- The loan book
+- Money for Conrad's debt
+- The tide table
++ The copy of the letter, because it proved the theft
+= 假信是被調包的唯一證據，它卻鎖在 Anna 床底下的箱子裡。
+? Why is Helena's visit to the library important?
+- It proves that she stole the letter.
++ It shows that the room was searched after a quarter past eleven.
+- It shows that Edmund was in the library at eleven.
+- It proves that the letter was real.
+= 她 11 點多離開時抽屜都是關著的，所以翻箱倒櫃發生在那之後。
+@end
+@write Write a short note for a museum label that explains to visitors how experts found a false letter.
+This letter carries the date 1822, but it was made after 1950. Under ultraviolet light the paper glows bright blue, because it contains optical brighteners. Factories began to add these chemicals to paper in the 1950s, so no letter from 1822 could contain them. The handwriting is an excellent copy and deceived the family for a year. The real letter was made from linen rags, and under the same lamp it would look dull.
+@end
+
+# The Robin in the Roof
+> Describe the morning of a pair of robins.
+> Explain why some birds start earlier than others.
+> Use an animal's habits to put events in order.
+
+## Tobias explains his nights
+By half past nine the wind had dropped, and the sea lay over the road as if there had never been a road. Tobias was sitting on an upturned bucket outside the glasshouse. He had been watching the roof for some time.
+"You did not go to bed last night," said Anna. "I went at half past five this morning, home along the beach," he said. "I was by the gate from half past two, with the moth lamp. Before that I slept a bit in my chair." He counted moths for a national survey, on the same nights every month. He showed her his notebook: a white sheet, a lamp, three moths. "It was a bad night. When the moon is full, they do not come to the lamp. And it rained on me."
+"Did anybody go through the gate while you were there?" "Nobody," he said. "Not a car, not a soul, in or out. I would have had to move my sheet." He was so sure that Anna wrote it down in his own words. Then she sat down on the grass beside the bucket and looked where he was looking.
+
+## The hanging basket
+A robin came over the wall with a caterpillar in its beak. It landed on the roof of the glasshouse, hopped along the glass, and looked down. It hopped back. It did this again and again.
+"They are nesting inside," said Tobias. "In the third hanging basket, behind the fern. Every spring I tell them it is a stupid place." Robins like a hole or a shelf with some cover, and they are not proud. They have been found nesting in kettles, in old boots and in the pockets of coats. The female lays four or five eggs and sits on them for about two weeks. Then the parents feed the chicks for about two weeks more, until they can leave [11].
+"The door is locked and the windows are shut," said Anna. "How do they get in?" "By the roof windows. I open them at seven, when I come on. I shut them at eight in the evening, because of the orchids. When the chicks were small, she sat on them at night, and I shut her in with them. Now they are ten days old and as fat as butter. The old birds sleep in the hedge." He smiled for the first time that day. "I always count them out before I shut up. Two out. Good night."
+
+## First light
+Anna felt something move at the back of her mind, like a fish under ice. "Tell me about the mornings," she said.
+Robins are among the first birds that you hear before dawn. In towns they even sing in the middle of the night, under the street lamps. Nobody has a complete explanation of the dawn chorus, but part of the answer is in the eye. A bird that can see in weak light can start its day sooner. In 2002 a group of British biologists measured the eyes of many songbirds and noted when, and in how much light, each kind began to sing. The birds with larger eyes started earlier, in dimmer light [12]. Robins have large dark eyes for their size, and they often hunt in deep shade.
+"So at the end of April, when do yours begin to feed the chicks?" "First light," said Tobias. "Five o'clock, a bit before. You can see beetles then, if you are a robin. They queue on the roof until I come at seven, and they swear at me."
+"But you did not open the roof this morning," said Anna. "You opened the door and you found him." "That's right." "And there was a robin inside."
+@fig dawnvents | What the roof windows did on an ordinary night, and what they must have done on Thursday night.
+
+## Inside, with breakfast
+Tobias stopped smiling. He looked at the roof, and then at his own hands, as if they had done something without telling him.
+Anna turned the camera round and showed him her photograph. One robin, high under the glass, in a closed building, with a green caterpillar in its beak. There were no caterpillars like that among the orchids. It had caught its breakfast outside, and it had carried it in. A bird does not walk through glass.
+"Two out," said Tobias slowly. "I counted two out at eight, and I shut every window myself." "Then somebody opened the roof again during the night," said Anna. "And at first light it was still open, because the bird came in with food. And at seven it was closed, because the bird could not get out. So between about five o'clock and seven, somebody was in there, with him lying on the floor, and shut the windows. Quietly. One after another."
+Neither of them said anything for a while. On the roof the other robin called, a hard little sound like a stone against a stone. "Shall we let the mother out?" asked Tobias. "We may not touch anything," said Anna. She telephoned the inspector, who listened, was silent for a moment and said: "One window. With gloves on. Photograph it first."
+@key
+Animals make good witnesses. They do not know what is important, so they cannot decide to hide it.
+@end
+@case Notebook: two questions about a window
+Anna wrote the two questions on a new page. Why would anybody open the roof of a glasshouse on a cold April night? And why would that person come back, or stay until dawn, in order to close it?
+She tried the people one by one. Tobias had gone to bed at half past five, and he could have done it on the way. But then he would hardly have told her about the birds. Conrad, Helena and Ruth had all been in the house at five, or so they said. Dr Harcourt had rung the bell at five past six and had been with Ruth in the kitchen ever since.
+A person closes a window for a simple reason, Anna thought. It is cold. But if you want nobody to know that it was cold, then you must close it early, so that the sun has time to warm the glass. She sat very still. Then she took out the photograph of the thermometer that looked like a letter U.
+@end
+
+@words
+survey | n. | a study that collects information in the same way in many places | 調查 | a national survey
+caterpillar | n. | the young form of a butterfly or moth | 毛毛蟲 | a green caterpillar
+nest | v. | to build a home for eggs and young birds | 築巢 | nest in a basket
+fern | n. | a green plant with long divided leaves and no flowers | 蕨類 | a hanging fern
+chorus | n. | many voices singing at the same time | 合唱 | the dawn chorus
+dawn | n. | the time when light first appears in the morning | 黎明 | wake up at dawn
+beetle | n. | an insect with a hard back | 甲蟲 | a small black beetle
+queue | v. | to wait in a line | 排隊 | queue on the roof
+@end
+@quiz
+? What did the British biologists find in 2002?
+- Birds with small eyes sing louder.
+- Robins sing only under street lamps.
+- All songbirds begin at sunrise.
++ Birds with larger eyes start singing earlier, in weaker light.
+= 眼睛大的鳥在很暗的時候就看得見，所以開始得早。
+? How do we know that the robin came in after first light?
+- Tobias saw it fly in.
++ It was carrying food that it had caught outside.
+- Robins never sleep in a building.
+- The chicks were still hungry.
+= 牠嘴裡叼著外面才有的毛毛蟲，表示天亮開始覓食後才飛進來。
+? When were the roof windows closed?
+- At eight in the evening and never opened again
+- At about ten, when Edmund died
++ Between about five and seven in the morning
+- After Tobias found the body
+= 五點左右鳥還進得來，七點牠已經出不去了。
+? What did Tobias say about the gate?
++ Nobody went through it, in or out, from half past two to half past five.
+- Dr Harcourt's car came in at three.
+- It was locked all night.
+- He heard a car but did not look.
+= 他的捕蛾布就鋪在門口，有車進出一定得移開。
+@end
+@write Think of an animal that you often see. Describe its daily habits, and explain what a detective could learn from them.
+My neighbour's dog, Biscuit, sleeps in front of their door all day. He barks at every stranger, but he never barks at the people in our building. If something were stolen while the owners were out, I would ask the other neighbours one question: did Biscuit bark? If he was silent, the thief was probably somebody he knew. Of course, he could also have been asleep, so his silence would be a clue and not a proof.
+@end
+
+# The Coldest Hour
+> Explain why wind and wet clothes cool a body faster.
+> Correct the time of death with new information.
+> Use the order of layers to work out what happened first.
+
+## A thermometer with a memory
+The thermometer on the glasshouse wall was a kind that gardeners love. James Six, an Englishman from Canterbury, had invented it around 1780. It is a tube bent into the shape of a U. When the temperature changes, the liquid inside pushes a small marker along each arm. When the temperature goes back, the marker stays where it was. One arm therefore remembers the warmest moment and the other one remembers the coldest, until somebody sets them again [13].
+"I set it every evening at eight," said Tobias on the other side of the glass. "It is the last thing I do." Anna made the photograph larger on her screen. The liquid stood at eighteen, as the doctor had said. The marker for the warmest moment stood at nineteen. And the marker for the coldest moment stood at five.
+Five degrees. While Edmund Marrow lay on the tiles, his warm glasshouse had been as cold as a refrigerator. The little electric heater in the corner had done its best, but it could not heat the sky.
+
+## Heat likes to leave
+Anna went back to the page about the cup of tea. The speed of cooling depends on the difference between the body and the air. At eighteen degrees, the difference had been about nineteen. At five degrees, it was more than thirty. The heat had left much faster than the doctor's rule allowed.
+And that was not all. Still air is a poor carrier of heat, and that is the secret of a blanket: it holds the air in place. Moving air takes the warm layer away from the skin and brings a cold one, again and again. This is the wind chill that you hear about in winter weather reports. Wet clothes are even worse. Water carries heat away quickly, and when it dries it takes still more heat with it. Weather services warn people in winter to stay dry for exactly this reason [14].
+Open windows. Wind through the roof. A jacket full of water from a hose. Each of them was on the list of corrections for Henssge's chart, and the doctor had mentioned none of them.
+"Let us do the sum again," said Inspector Bell, who by now had a pathologist sitting next to her. The pathologist asked for the weight, the lowest temperature, the clothes and the wind. She was silent for a minute. "I would not promise you anything," she said. "But the middle of my range is no longer ten o'clock. It is about two in the morning. And I could be wrong by three hours."
+
+## The road was open
+Anna wrote "2.00, plus or minus 3" and looked at it. A range from eleven at night until five in the morning. It was much less exact than the doctor's answer, and much more useful.
+It explained why the library had been tidy at a quarter past eleven. It explained why Conrad could have seen his uncle alive at ten. And it did one more thing. At five past midnight the sea had gone back. For most of those hours there had been a road to Marrow Island, dry and empty in the moonlight.
+"So it could be anybody," said Conrad, when she told them all in the kitchen at half past ten. He sounded almost happy. "Anybody in the whole of England." "Anybody who could get past me at the gate," said Tobias. "Before half past two they could," said Anna. "After that, they could not get out again."
+Dr Harcourt was cutting bread. She did not look up. "I am afraid that I was careless," she said. "I should have asked about the windows. One gets old." It was a perfectly reasonable thing to say.
+
+## What lies on top
+There is a rule that is older than any thermometer. In 1669 Nicolas Steno, a Danish doctor who had become interested in rocks, explained how to read the side of a hill. Sand and mud settle in layers, one on top of another. If nothing has disturbed them, the layer at the bottom was there first [15]. Geologists still begin with that sentence, and so do detectives, although they do not always know his name.
+Anna put her photographs on the table in two rows. In the first one, a thin line of mud ran along the tiles and went on under the ladder. If the ladder had fallen with him, and the hose had run afterwards, the mud would have stopped at the wood and gone around it. But the mud was below, and the ladder was on top. First the water, then the ladder. Somebody had put it there.
+Then she looked at the photograph of the yard, and at Tobias's notebook, which lay open next to it. He wrote down the weather for the moths. "3.10, rain. 4.20, rain stops." She looked at the four cars in the row, and at the four pale shapes of dry gravel underneath them. She counted them again. She felt suddenly very cold, and it was not because of the window.
+@fig twolayers | Whatever lies underneath came first. The same rule works for rock, for mud under a ladder, and for rain.
+@key
+Put things in order before you ask why. "First" and "then" are the most honest words in a report.
+@end
+@case Notebook: a table with an empty space
+At ten to eleven Anna went back to the library and locked the door. She wrote a new timetable, and this time she used only the things that nobody had simply told her.
+@end
+@table What the objects say
+Time | What happened | How we know it
+17.45 to 00.05 | The road is covered | Tide table
+After 20.00 | Somebody opens the roof | Two robins outside, one inside at seven
+After 23.15 | The library is searched | Helena saw it tidy, if she is honest
+3.10 to 4.20 | Rain on the yard | Moth notebook
+Night | The glasshouse falls to five degrees | Marker on the thermometer
+Before the ladder | Water and mud on the tiles | Mud under the wood
+About 5.00 to 7.00 | Somebody closes the roof | The robin with the caterpillar
+@end
+
+@words
+marker | n. | a thing that shows a position | 標示物 | a small blue marker
+liquid | n. | something that flows, like water | 液體 | a tube of liquid
+wind chill | n. | the extra cold that you feel because of wind | 風寒效應 | a wind chill warning
+pathologist | n. | a doctor who finds out why a person died | 病理學家、法醫 | a police pathologist
+layer | n. | an amount of material that lies over or under another | 層 | a layer of mud
+settle | v. | to sink slowly and come to rest | 沉積 | mud settles in water
+disturb | v. | to move something from its place | 擾動 | disturb the evidence
+careless | adj. | not paying enough attention | 粗心的 | a careless mistake
+@end
+@quiz
+? What is special about James Six's thermometer?
+- It measures the temperature of the body and the air.
++ It keeps a record of the highest and the lowest temperature.
+- It rings when it gets too cold.
+- It can only be read in the dark.
+= 兩邊的標示會停在最高和最低溫，所以它「記得」夜裡只有五度。
+? Which list contains only things that make a body cool faster?
+- Warm air, a blanket, dry clothes
+- Still air, a heavy body, thick clothes
+- Dry clothes, closed windows, warm tiles
++ Cold air, wind, wet clothes
+= 溫差大、空氣流動、衣服濕，三樣都會讓熱跑得更快。
+? How does the new range change the case?
++ The road was open during most of it, so somebody could have come from outside.
+- It proves that Conrad is guilty.
+- It shows that Edmund died before dinner.
+- It makes the time of death more exact.
+= 範圍變寬（約 23 點到 5 點），而路在 00:05 就重新露出來了。
+? Why was the ladder put there after the water had run?
+- Tobias saw somebody carrying it.
+- The wood was completely dry.
++ The mud ran under it and not around it.
+- It was standing against the wall.
+= 在下面的先發生：泥水先流過，梯子才被放上去。
+@end
+@write Look at a messy desk or table. Use the rule of layers to describe what happened there first, next and last.
+At the bottom of the pile on my desk there is a letter from the bank, so it must have arrived first. On top of it lies my chemistry book, which I used on Tuesday. The book has a ring from a coffee cup on its cover, so I drank the coffee after I had finished reading. A pair of headphones lies on top of everything, and I remember using them last night. Unless my sister has moved something, the desk tells the story of my week from the bottom to the top.
+@end
+
+# The Moon Over the Chapel
+> Explain how one witness can change the memory of another.
+> Use the moon as a rough clock.
+> Name the murderer before you turn the page.
+
+## Rebuilding a night
+On the train to Marrow Island Anna had finished a small book called How Memory Works. One sentence in it had stayed with her: memory is not a video, it is something that we build again each time. She thought about that sentence now, because one stone in her wall did not fit.
+Edmund had died at about two, more or less. Somebody had searched the library after a quarter past eleven. But Ruth had seen the figure "at about ten". Either there had been two people on the lawn, or Ruth was wrong. And Ruth, who kept the accounts of the house down to the last egg, was not often wrong.
+It was eleven o'clock. Anna found her in the chapel, which stood on a low hill at the end of the garden. She did not ask, "Are you sure about the time?" People who are asked that question usually become more sure. She asked something else. "Miss Marrow, how do you know that it was ten?"
+
+## Two people, one memory
+Ruth opened her mouth to answer, and then a strange look came over her face. "I don't know," she said. "There is no clock in my bedroom. I told Celia about it while we waited for you, and she said, 'It must have been about ten, then, my dear.' It sounded right. And after that, it was ten."
+It was not a stupid mistake. It was a normal one. In one study, psychologists let pairs of people watch a film of the same event. The two films were slightly different, so that each person saw some details that the other one did not. Then some of the pairs talked about what they had seen. Afterwards, each person was questioned alone. Of those who had talked, 71 per cent reported at least one detail that they could only have heard from their partner [16].
+They were not lying. When we remember, we do not label every piece with its source. Something that we heard an hour later can slip into the picture and look as if it had always been there. Elizabeth Loftus and her colleagues had shown this with more than a thousand people in the 1970s: information that arrives after an event becomes part of the memory of the event [17]. That is why the police separate witnesses, and why Inspector Bell had wanted everything on paper before breakfast.
+"So I must forget it all?" said Ruth. "No," said Anna. "Only the part that somebody gave you. Tell me the part that you saw."
+
+## A clock in the sky
+Ruth closed her eyes. "The lawn. The hedge. The shape, walking. The moon over the chapel roof, a little to the left of the bell." "You said that this morning too," said Anna. "Before anybody could have helped you with it. Nobody else knew where the moon was."
+They walked back to the house and up to Ruth's bedroom, and stood at the window. The chapel was south of the house, and slightly to the west. Anna took out the tide table. Dr Marrow had bought the kind that also shows the moon, and beside Thursday there was a small white circle. Full moon.
+A full moon is a very simple thing. The moon is full when it stands opposite the sun, with the Earth between them. So it rises at about the time when the sun sets, it is highest in the middle of the night, and it goes down at about sunrise [18]. It moves across the sky like the sun, from the east through the south to the west, by nearly fifteen degrees an hour. If you know where the full moon is, you have a clock with one hand.
+There is one trap. In Britain the clocks are put forward by an hour in summer, so the true middle of the night comes at about one o'clock and not at twelve. At one on Friday morning, then, the moon had stood due south. At ten on Thursday evening it had been low in the south-east, over the sea, where no window on this side could have shown it above the chapel. To reach the place that Ruth described, it needed until a quarter past two, or half past.
+@fig moonclock | Where the full moon stood on Thursday night, seen from Ruth's window. Only one position is above the chapel.
+
+## The person in the dark coat
+So there had been only one figure on the lawn. It had walked from the glasshouse to the house at about twenty past two, in a coat that looked black, to search for a letter that was under Anna's bed.
+Anna still had one telephone call to make. She rang Conrad's publisher in London and asked for the photographs of the letter that he had taken last January. They arrived on her screen in four minutes. Conrad was careless with money, but he was careful with a camera. He had taken one picture with a strong light behind the paper. Near the bottom corner, where a worm had eaten through the sheet two hundred years ago, there was a small, bright hole.
+She took her case from under the bed, put on her gloves and held the false letter against the window. Near the bottom corner there was a neat brown dot. It had been painted. No light came through it at all.
+@table Real or false?
+Date | Who had the letter | What we know
+Three years ago | Helena | Dull under ultraviolet light
+Last January | Conrad | A real hole, with light shining through it
+Last May and June | Dr Harcourt | No test, no photograph
+Thursday | Anna | It glows, and the hole is painted
+@end
+@key
+A true detail often looks unimportant. That is why nobody has taken the trouble to change it.
+@end
+@case A challenge to the reader
+Stop here for a moment. It is five to twelve, the sea is going down, and in thirty-five minutes there will be a road. Anna closed her notebook, because she had everything that she needed, and so do you. Nothing will be added.
+You know who had the letter, and when it was still real. You know what a red coat looks like under the moon. You know when the roof was opened and closed, and what cold and water do to a doctor's estimate. You have seen a photograph of four cars on wet gravel. You know who told Ruth what time it was. And on Friday morning, in a warm kitchen, somebody spoke about an object that nobody had mentioned yet.
+Write down three things: who did it, why the glasshouse had to be cold, and why the murderer did not simply drive home. Then turn the page.
+@end
+
+@words
+accounts | n. | written records of money that is spent and received | 帳目 | keep the accounts
+publisher | n. | a company that prints and sells books | 出版社 | write to a publisher
+label | v. | to put information on something to show what it is | 標記 | label every box
+source | n. | the place that something comes from | 來源 | the source of a memory
+opposite | prep. | on the other side of something and facing it | 在…對面 | opposite the sun
+due south | phr. | exactly in the direction of the south | 正南方 | face due south
+trap | n. | something that can lead you into a mistake | 陷阱 | fall into a trap
+trouble | n. | extra work or effort | 麻煩、費心 | take the trouble to check
+@end
+@quiz
+? What did the study with the two films show?
+- People remember films better than real events.
+- Friends always give the same answers.
++ After talking to a partner, many people reported details that they had not seen themselves.
+- People who talk about an event lie more often.
+= 71% 的人把同伴說的細節當成自己看到的，而且不是故意說謊。
+? Why did Anna trust the detail about the moon?
++ Ruth mentioned it herself, and nobody had suggested it to her.
+- The moon is always over the chapel.
+- Dr Harcourt had confirmed it.
+- Ruth had written it down during the night.
+= 沒人提示過她，所以這是她真正看到的部分。
+? Where is a full moon in the middle of the night, seen from Britain?
+- Low in the east
+- Low in the west
+- Below the horizon
++ High in the south
+= 滿月和太陽相對，半夜升到最高、在正南方。
+? What does Conrad's photograph prove?
+- That Conrad painted the brown dot
++ That the letter was still real when he had it last January
+- That Helena's lamp was broken
+- That the worm hole is not old
+= 光從蟲洞透過來，表示那時還是真跡；假信的洞是畫上去的。
+@end
+@write Before you read the last chapter, write your own solution. Name the murderer and give three pieces of evidence.
+I think that the murderer is the person who borrowed the letter after Conrad had photographed it. My first piece of evidence is the painted hole, because the letter was still real in January. My second one is the time of death, which was calculated for a warm and dry glasshouse, although a good doctor must have noticed the wet jacket. My third one is the coat that looked black in the moonlight but was perhaps red. I am still not sure how the car got into the yard, so I would like to look at the photograph again.
+@end
+
+# When the Road Came Back
+> Follow the solution and check it against the clues.
+> Explain why several weak clues can make a strong case.
+> Say what the evidence still cannot prove.
+
+## Half past twelve
+The sea left the road as slowly as an actor who hopes to be called back. At twenty-five to one Inspector Bell's car came over the wet sand with a white van behind it. She was a short woman in walking boots, and she shook Anna's hand first.
+She spent an hour in the glasshouse, and half an hour with the notebook. Then she asked everybody to sit down in the kitchen. The rain had come back and was running down the window. "I have only one question for the moment," she said, "and it is an easy one. Dr Harcourt, when did it rain last night?"
+"Not at all, I think," said the doctor. "It was a lovely clear night." "On the mainland, perhaps. And here?" "I could not know that. I came at six." "And you parked in the yard at six," said the inspector. "Yes. Beside the others." The inspector put a photograph on the table: a dark, wet yard, four cars, and a cat asleep on dry stones. "Then can you tell me," she asked, "how you parked your car on top of the rain, and left the ground under it dry?"
+
+## One dry place
+It had rained from ten past three until twenty past four. A car that arrives at six stands on wet gravel. Only a car that was already there at ten past three can keep the ground dry. It was Steno's rule again: what lies underneath came first. And because Tobias had sat at the gate from half past two and seen nothing, the car must have come in even earlier, after the road opened at five past twelve.
+Everything else fell into its place behind that one fact, quietly, like people taking their seats. Edmund had telephoned her at half past five. "After the road, then," he had said, and he had drawn a circle around the time. He had made a flask of coffee and taken two cups. At about a quarter past midnight she had driven across in the moonlight, in her red jacket. She had walked straight to the lamp in the glasshouse, and nobody had seen her.
+"He wanted to give you a chance," said Anna. She had not planned to speak. "He told me that he would like to be wrong."
+Dr Harcourt looked at her hands. "The hospital had closed my department," she said at last. "I had signed for a loan, and there was a collector in Geneva who did not ask questions. I had a copy made. I thought that Edmund would never look at the thing again. He loved moths. He did not love paper." She said that they had talked for a long time. She said that he had wanted her to tell Ruth herself. She had taken his arm, and he had pulled away. "I pushed him," she said. "I have spent forty years helping people not to die, and it took one second."
+
+## The doctor's own clock
+What came next had not taken one second. It had taken the rest of the night, and it was the part that the inspector could not forgive.
+A doctor knows exactly what a thermometer will be asked. If Edmund seemed to have died at ten, when the road was deep under the sea, then a woman who lived on the mainland could not be guilty. So she opened the roof to the cold night. She let the hose run over his jacket, which also gave her a story about watering. The body lost its heat as if many more hours had passed. She laid the ladder beside him. At twenty past two she crossed the lawn to look for the false letter, and Ruth woke up thirsty.
+Then she went to her car to drive home, and there was a lamp at the gate. Tobias was sitting beside it with a white sheet and a notebook. She had to wait in the dark car, through the rain, until he went to bed at half past five. By then it was getting light, and the glasshouse was still as cold as a cellar. She went back and closed the roof, so that the heater and the morning sun could warm the air before anybody read the thermometer. She did not notice a small bird with a caterpillar. And she did not leave, because she had understood that arriving would be a better alibi than being absent. At five past six she rang the bell.
+@fig nightline | The night of the murder, from the call at half past five to the discovery at seven.
+
+## How weak clues become strong
+Conrad was looking at her as if she were a stranger. "But any one of those things could be a coincidence," he said. "A red coat. A bird." The inspector nodded, because it was a good objection.
+Forensic scientists in Europe have an agreed way of thinking about it. For each piece of evidence they do not ask, "Does this prove that she is guilty?" They ask a double question. How probable is this evidence if the first story is true? And how probable is it if the other story is true [19]? If the evidence fits both stories equally well, it is worth nothing, even if it sounds dramatic. If it fits one of them much better, it has weight.
+@table Two stories
+Evidence | If she came at six | If she came after midnight
+Dry gravel under her car | Almost impossible | Expected
+A coat that looked black | No connection with her | Expected of a red jacket
+The estimate of ten o'clock, with no word about cold or water | A strange mistake for a careful doctor | Useful to her
+"It must have been about ten, then" | Possible | Useful to her
+The letter was changed after January | Possible, if she was only the thief | A reason to be afraid
+"Up a ladder," before anybody had mentioned one | Very hard to explain | She had put it there
+@end
+None of the smaller clues would have been enough alone. The coat pointed to Helena too, and a kind friend might suggest a time to a frightened woman without any plan at all. But the clues did not depend on each other. The gravel knew nothing about the letter, and the robin knew nothing about the moon. When independent things all lean in the same direction, coincidence gets very tired.
+"Tobias said that there was blood," Anna added quietly. "He said 'the glasshouse' and he said 'dead'. You said 'ladder'. I wrote it down at ten past seven, and I did not see it until noon."
+
+## What is left
+The police found the real letter in Geneva three weeks later. A specialist confirmed that it was made of linen, that it was dull under the lamp, and that a worm had once enjoyed it. Celia Harcourt told the court that she had not meant to kill him. The judges believed her about the push. They did not believe that the open roof was an accident. The exact minute of Edmund Marrow's death was never established. In the report it says "between midnight and three", and Inspector Bell was rather proud of the honesty of that sentence.
+Ruth kept the house. She also kept Tobias, who had not in fact been told by Edmund that he must go. There had been a plan to give him the cottage by the gate, and Edmund had been explaining it badly, as usual.
+Anna stayed for her second week, and then for the summer. On her last evening Tobias came to fetch her from the library without saying why. He took her to the glasshouse, and they stood in the open door. On the edge of the third hanging basket sat a young robin, brown and spotted and very cross. It looked at the roof window. The window was open. It looked for a long time, as if it were reading a timetable, and then it was gone.
+@key
+You do not need a witness who saw everything. You need several who could not have agreed on a lie.
+@end
+@case Anna's last page
+On the last page of the notebook Anna made a list of her own mistakes. She had heard the word "ladder" and had not listened to it. She had photographed the cat because it was sweet. For three hours she had trusted a number, because the person who gave it to her was kind and spoke in a steady voice.
+Under the list she wrote what she wanted to remember. Ask what the number assumes. Ask who gave you the time. Look underneath. And always read the tide table first.
+@end
+
+@words
+coincidence | n. | two things that happen together by chance | 巧合 | a strange coincidence
+objection | n. | a reason why you do not agree | 異議 | raise an objection
+probable | adj. | likely to be true or to happen | 很可能的 | a probable explanation
+independent | adj. | not connected with or influenced by something else | 獨立的 | independent evidence
+guilty | adj. | having done something against the law | 有罪的 | find somebody guilty
+absent | adj. | not in a place where you are expected | 缺席的、不在場的 | absent from work
+establish | v. | to find out a fact with certainty | 確定、查明 | establish the time of death
+collector | n. | a person who buys and keeps interesting things | 收藏家 | a private collector
+@end
+@quiz
+? Why did the dry gravel prove that the doctor had lied?
+- Her tyres were wet.
+- The cat had been sleeping there since midnight.
++ The car must have been standing there before the rain began at ten past three.
+- It had not rained in the yard at all.
+= 車子六點才到的話，底下應該是濕的；乾的表示下雨前就停在那裡。
+? Why did she make the body cool faster?
++ So that he would seem to have died while the road was under the sea
+- So that he would seem to have died at dawn
+- So that nobody could measure his temperature
+- So that the orchids would die
+= 看起來死得更早（約十點），那時路在海裡，住在陸地的人就沒有嫌疑。
+? When does a piece of evidence have weight?
+- When it is dramatic
+- When an expert mentions it
+- When it fits every possible story
++ When it is much more probable in one story than in the other
+= 要問兩邊：如果是 A，這個證據有多可能？如果是 B 呢？差越多越有份量。
+? What did the investigation never establish?
+- Who had the real letter
++ The exact minute of the death
+- Why the car was still in the yard
+- Who closed the roof
+= 體溫推算只能給範圍，報告誠實寫「午夜到三點之間」。
+@end
+@write Which clue in this book was the most convincing for you, and which one was the weakest? Give reasons.
+For me the most convincing clue was the dry gravel under the car. It does not depend on anybody's memory, and it is very difficult to explain if she arrived at six. The weakest clue was the dark coat, because Helena also had a coat that would look black at night. However, I do not think that the weak clue was useless. Together with the letter, the word "ladder" and the wrong time, it made one story much more probable than the other. If I had been Anna, I would have looked under the cars first.
+@end
+
+@refs
+[1] National Oceanic and Atmospheric Administration. Tides and water levels: Frequency of tides, the lunar day. | https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html
+[2] National Oceanic and Atmospheric Administration, Ocean Exploration. Predicting the tides. | https://oceanexplorer.noaa.gov/edu/learning/10_tides/activities/predicting_tides.html
+[3] Northumberland County Council. Holy Island safe crossing times: Important safety notes. | https://holyislandcrossingtimes.northumberland.gov.uk
+[4] Henssge, C. (1988). Death time estimation in case work. I. The rectal temperature time of death nomogram. Forensic Science International, 38(3–4), 209–236. | https://pubmed.ncbi.nlm.nih.gov/3192144/
+[5] Hubig, M., Muggenthaler, H., Sinicina, I., & Mall, G. (2015). Temperature based forensic death time estimation: The standard model in experimental test. Legal Medicine, 17(5), 381–387. | https://pubmed.ncbi.nlm.nih.gov/26028161/
+[6] Lamb, T. D., & Pugh, E. N. (2004). Dark adaptation and the retinoid cycle of vision. Progress in Retinal and Eye Research, 23(3), 307–380. | https://pubmed.ncbi.nlm.nih.gov/15177205/
+[7] MIT OpenCourseWare. (2009). 9.35 Sensation and Perception, Lecture 3: The retina. | https://ocw.mit.edu/courses/9-35-sensation-and-perception-spring-2009/4296c1ad40c401365885bbf2c9f25dad_MIT9_35s09_lec03_retina.pdf
+[8] German National Library, German Museum of Books and Writing. Friedrich Gottlob Keller. | https://mediengeschichte.dnb.de/DBSMZBN/Content/EN/Industrialisation/08-keller-friedrich-gottlob-en.html
+[9] National Park Service (2000). Conserve O Gram 1/10: The use of ultraviolet induced visible-fluorescence in the examination of museum objects, Part II. | https://www.nps.gov/subjects/museums/upload/01-10_508.pdf
+[10] Messier, P., Baas, V., Tafilowski, D., & Varga, L. (2005). Optical brightening agents in photographic paper. Journal of the American Institute for Conservation, 44(1), 1–12. | https://cool.culturalheritage.org/jaic/articles/jaic44-01-001.html
+[11] British Trust for Ornithology. Robin nest box plan. | https://ociweb.bto.org/sites/default/files/bto-robin-nest-box-plan.pdf
+[12] Thomas, R. J., Székely, T., Cuthill, I. C., et al. (2002). Eye size in birds and the timing of song at dawn. Proceedings of the Royal Society B, 269(1493), 831–837. | https://pubmed.ncbi.nlm.nih.gov/11958715/
+[13] Science Museum Group. James Six's maximum and minimum thermometer. | https://collection.sciencemuseumgroup.org.uk/objects/co2274/james-sixs-maximum-and-minimum-thermometer
+[14] National Weather Service. Wind chill. | https://www.weather.gov/bou/windchill
+[15] University of California Museum of Paleontology. Fossils and the birth of paleontology: Nicholas Steno. | https://evolution.berkeley.edu/the-history-of-evolutionary-thought/pre-1800/fossils-and-the-birth-of-paleontology-nicholas-steno
+[16] Gabbert, F., Memon, A., & Allan, K. (2003). Memory conformity: Can eyewitnesses influence each other's memories for an event? Applied Cognitive Psychology, 17(5), 533–543. | https://research.gold.ac.uk/id/eprint/12148
+[17] Loftus, E. F., Miller, D. G., & Burns, H. J. (1978). Semantic integration of verbal information into a visual memory. Journal of Experimental Psychology: Human Learning and Memory, 4(1), 19–31. | https://pubmed.ncbi.nlm.nih.gov/621467/
+[18] U.S. Naval Observatory. Phases of the moon and percent of the moon illuminated. | https://webarchive.library.unt.edu/web/20130213210913/http:/aa.usno.navy.mil/faq/docs/moon_phases.php
+[19] European Network of Forensic Science Institutes. (2015). ENFSI guideline for evaluative reporting in forensic science. | https://www.forensicinstitute.nl/news/news/2015/05/19/european-guideline-for-evaluative-reporting-in-forensic-science
+@end
