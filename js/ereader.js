@@ -1,7 +1,8 @@
 // The e-reader: a device drawn around the shelf (its home screen) and around a book. Page turning, preferences and
 // positions stay in app.js (Paper 7); this file is the body, the menu and the home screen.
 import {esc} from './ui-shared.js?v=20261215-audio1';
-import {shelfRows} from './library-shelf.js?v=20261223-book1';
+import {shelfRows} from './library-shelf.js?v=20261230-shelves1';
+import {onShelf,ownShelves} from './library-shelves.js?v=20261230-shelves1';
 import {SAMPLE_BOOK} from './reading-support.js?v=20261225-shelf1';
 import {studioLog} from './studios.js?v=20261215-audio1';
 
@@ -20,15 +21,18 @@ const cover=(b,title,author)=>/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+
   :`<span class="er-jacket" aria-hidden="true"><b>${esc(title)}</b><small>${esc(author)}</small></span>`;
 
 export function renderEreaderHome(ui){
-  const all=ui.novelBooks||[],own=shelfRows(all.filter(b=>b.id!==SAMPLE_BOOK.id),studioLog(),{sort:'recent'}).rows;
-  const last=own.find(r=>r.state==='reading'),rest=own.filter(r=>r!==last);
+  const log=studioLog(),all=ui.novelBooks||[],own=shelfRows(all.filter(b=>b.id!==SAMPLE_BOOK.id),log,{sort:'recent'}).rows;
+  const last=own.find(r=>r.state==='reading'),shelves=ownShelves(log).map(s=>({name:s.name,rows:own.filter(r=>onShelf(s,r.book.id))})).filter(s=>s.rows.length);
+  // The person's own shelves first, then whatever is on none of them.
+  const rest=own.filter(r=>r!==last&&!shelves.some(s=>s.rows.includes(r)));
   const note={unread:'還沒讀',finished:'讀完了'};
   const status=r=>note[r.state]||'讀到 '+r.progress.position+'%';
   const item=r=>`<button type="button" class="er-book" data-open-book="${esc(r.book.id)}" data-reader-device>${cover(r.book,r.identity.title,r.identity.author)}<strong>${esc(r.identity.title)}</strong><small>${status(r)}</small></button>`;
   const books=ui.novelLibraryLoading?'<p role="status">正在讀取書庫…</p>'
     :ui.novelLibraryError?'<p role="alert">書庫沒有讀取成功，你的書沒有被刪除。</p>'+btn('data-shelf-retry','重新讀取')
     :(last?`<button type="button" class="er-now" data-open-book="${esc(last.book.id)}" data-reader-device>${cover(last.book,last.identity.title,last.identity.author)}<span><small>接著讀</small><strong>${esc(last.identity.title)}</strong><em>${esc(last.identity.author)}</em><small>${status(last)}</small></span></button>`:'')
-     +(rest.length?`<h2>我的書</h2><div class="er-grid">${rest.map(item).join('')}</div>`:'')
+     +shelves.map(s=>`<h2>${esc(s.name)}</h2><div class="er-grid">${s.rows.map(item).join('')}</div>`).join('')
+     +(rest.length?`<h2>${shelves.length?'其他的書':'我的書'}</h2><div class="er-grid">${rest.map(item).join('')}</div>`:'')
      +(own.length?'':`<p>你的書架還沒有書。可以先讀下面的小說，或把自己的 EPUB、PDF、TXT 放進來。</p>`);
   return device('er-home',`<div class="er-status"><span>${own.length?own.length+' 本書':'電子閱讀器'}</span><span class="er-clock">${clock()}</span></div>
     <div class="er-shelf" tabindex="0" aria-label="閱讀器書架"><h1 class="er-title">電子閱讀器</h1>${books}

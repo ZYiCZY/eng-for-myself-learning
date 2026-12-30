@@ -155,10 +155,10 @@ try{
  await page.locator('[data-shelf-category="fiction"]').click();
  assert.equal(await page.locator('.book-shelf-card').count(),1);
  await page.locator('[data-shelf-category="uncategorized"]').click();
- await page.locator('[data-shelf-batch]').click();
+ await page.locator('[data-shelf-batch]').first().click();
  await page.locator('[data-shelf-pick-all]').click();
  await page.locator('#shelfBatchCategory').selectOption('personal');
- await page.locator('[data-shelf-batch-apply]').click();
+ await page.locator('[data-shelf-batch-apply]').first().click();
  await page.locator('[data-shelf-category="personal"]').click();
  assert.equal(await page.locator('.book-shelf-card').filter({hasText:'Shelf Beta'}).count(),1);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
