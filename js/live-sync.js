@@ -1,12 +1,14 @@
 // Backs up by itself while signed in. Two devices that both moved on are put together (sync-merge.mjs); nobody is asked to choose.
 // Before a copy is replaced it is kept on this device (sync-kept.mjs), and can be brought back from the card.
-import {domains,validate,decide,hash,within} from './sync-policy.mjs?v=5'
-import {merge,started,savedAt,MORE} from './sync-merge.mjs?v=1'
-import {saveBase,readBase,dropBases,keep,kept} from './sync-kept.mjs?v=1'
+import {domains,validate,decide,hash,within} from './sync-policy.mjs?v=6'
+import {merge,started,savedAt,MORE,isMore} from './sync-merge.mjs?v=2'
+import {saveBase,readBase,dropBases,keep,kept} from './sync-kept.mjs?v=2'
+import * as files from './file-sync.js?v=1'
 const key='ecu-auto-v1', read=()=>localStorage.getItem(key)
 const identity=c=>JSON.stringify([c.cfg.projectId,c.a.currentUser?.uid])
 const WAIT=12000 // a phone that slept can leave a dead connection open, and Firestore then waits on it for ever
-const TOWN='ecu_town_v1', BUNDLE='ecu_more', PART=200000
+const TOWN='ecu_town_v1', BUNDLE='ecu_more', PART=200000, PLAYER='ecu_music_v1'
+const CUT={ecu_more:'live-',ecu_curriculum_v2:'course-',ecu_files:'files-'} // too big for one document each
 const lastKey=key+':checked'
 let current=null, queued=null, manual=false, timer, message='', retryAt=0, dismissed=false, misses=0
 const reports=new Map()
@@ -15,18 +17,24 @@ const reports=new Map()
 function readLocal(k){
  if(k!==BUNDLE)return localStorage.getItem(k)
  const out={}
- for(const m of Object.keys(MORE).sort()){
-  const raw=localStorage.getItem(m)
+ for(const m of Object.keys(localStorage).filter(isMore).sort()){
+  const raw=m===PLAYER?hearts():localStorage.getItem(m)
   if(raw!==null)try{JSON.parse(raw);out[m]=raw}catch{/* not readable: left alone */}
  }
  return Object.keys(out).length?JSON.stringify(out):null
 }
+// Of the player only the hearts travel. Which song is on, and how loud, belongs to each device.
+function hearts(){
+ try{const f=JSON.parse(localStorage.getItem(PLAYER)).favorites;return Array.isArray(f)&&f.length?JSON.stringify({favorites:f}):null}catch{return null}
+}
 function writeLocal(k,value){
  const next=k===BUNDLE?JSON.parse(value):{[k]:value},done=[]
  try{
-  for(const [m,raw] of Object.entries(next)){
+  for(let [m,raw] of Object.entries(next)){
+   if(k===BUNDLE&&!isMore(m))continue
    const old=localStorage.getItem(m)
-   if(old===raw||(k===BUNDLE&&!Object.hasOwn(MORE,m)))continue
+   if(m===PLAYER){if(raw===hearts())continue;raw=JSON.stringify({...JSON.parse(old||'{}'),...JSON.parse(raw)})}
+   if(old===raw)continue
    localStorage.setItem(m,raw);done.push([m,old])
   }
  }catch(e){
@@ -52,11 +60,12 @@ const playing=()=>location.pathname.includes('/town/')||document.body.classList.
 
 /* ---- what is in the cloud. The bundle is cut into parts, in the place the hand-made snapshot already uses. ---- */
 function cloud({fs,db,a},owner){
- const uid=a.currentUser.uid,one=k=>fs.doc(db,'users',uid,'ecuLive',k),part=i=>fs.doc(db,'users',uid,'ecuCloud','latest','chunks','live-'+i)
+ const uid=a.currentUser.uid,one=k=>fs.doc(db,'users',uid,'ecuLive',k),at=(k,i)=>fs.doc(db,'users',uid,'ecuCloud','latest','chunks',CUT[k]+i)
  const get=ref=>within(fs.getDocFromServer(ref),WAIT),head=s=>s.exists()?JSON.parse(s.data().data):null
  return {
   async read(k){
-   if(k!==BUNDLE){
+   const part=i=>at(k,i)
+   if(!CUT[k]){
     const s=await get(one(k))
     return s.exists()?{value:s.data().value,at:s.data().updatedAt?.toMillis?.()||0}:{value:null,at:0}
    }
@@ -71,9 +80,10 @@ function cloud({fs,db,a},owner){
   },
   // Only if the cloud still holds what was read.
   async write(k,value,was,check){
+   const part=i=>at(k,i)
    const mark=await hash(value)
    let late=false // once we stop waiting, a late answer must not write
-   const go=tx=>k===BUNDLE?bundle(tx):single(tx)
+   const go=tx=>CUT[k]?bundle(tx):single(tx)
    async function single(tx){
     const s=await tx.get(one(k))
     ok();if((s.exists()?s.data().value:null)!==was.value)throw refused()
@@ -170,7 +180,7 @@ async function run(why){
  if(navigator.onLine===false){status('目前離線，連上網路後會自動備份');return}
  try{
   if(byHand||!localStorage.getItem(lastKey))status('正在備份…')
-  const {connect}=await within(import('./cloud-backup.js?v=auto4'),WAIT)
+  const {connect}=await within(import('./cloud-backup.js?v=auto5'),WAIT)
   const c=await within(connect(),WAIT),epoch=c.epoch
   const check=()=>{
    if(read()!==token||c.epoch!==epoch||!c.a.currentUser||identity(c)!==profile.owner)throw Error('登入已變更，備份先停下來')
@@ -197,6 +207,7 @@ async function run(why){
   }
   check()
   retryAt=0
+  if(why!=='leave'&&failed.length<keys.length)files.start({c,store,check,owner:profile.owner},why)
   if(failed.length){miss(failed.length===keys.length?'備份沒成功，稍後會自動再試':'有 '+failed.length+' 項沒備份到：'+failed.join('、')+'。稍後會自動再試',byHand);return}
   misses=0
   localStorage.setItem(lastKey,Date.now())
@@ -284,6 +295,7 @@ export function enable(c){
 export function disable(){
  const p=JSON.parse(read()||'null')
  if(p)localStorage.setItem(key,JSON.stringify({...p,enabled:false}))
+ files.signedOut()
  status('已登出，沒有在備份')
 }
 export function controls(body,c,button,signOut){
@@ -303,10 +315,10 @@ export function controls(body,c,button,signOut){
   const desc=el('dd',reports.get(k)||'等待備份');desc.id='sync-'+k
   list.append(el('dt',label),desc)
  }
- more.append(el('summary','備份了哪些'),list,el('p','兩台裝置都有新進度時會自動合在一起。匯入的書、照片、歌曲和錄音的原檔還沒有備份，只在這台裝置。'))
+ more.append(el('summary','備份了哪些'),list,el('p','兩台裝置都有新進度時會自動合在一起。書、歌曲、照片和錄音看下面那一格。'))
  const old=el('details'),box=el('div');old.append(el('summary','之前的版本'),box)
  old.ontoggle=()=>{if(old.open)earlier(box,button)}
- body.append(more,old)
+ body.append(files.panel(button,c,p.owner),more,old)
 }
 async function earlier(box,button){
  box.replaceChildren(el('p','合併或換掉之前，舊的那份會留在這台裝置，每一項最多 12 份。'))

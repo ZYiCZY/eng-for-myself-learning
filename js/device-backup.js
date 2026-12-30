@@ -7,7 +7,7 @@ import {FILM_KEY as FILMS,mergeFilms} from './film-log.js';
 import {normalizeLesson} from './schema.js?v=20261215-audio1';
 const TOWN='ecu_town_v1'; // the walking island: a game save, kept apart from the study keys that guard a restore
 // Opening the home page starts an island by itself. One that nobody has played yet gives way to the one in a backup.
-import {townStarted} from './sync-merge.mjs?v=1';
+import {townStarted} from './sync-merge.mjs?v=2';
 export {townStarted};
 const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const safeKey=k=>typeof k==='string'&&k.length>0&&!['__proto__','constructor','prototype'].includes(k);

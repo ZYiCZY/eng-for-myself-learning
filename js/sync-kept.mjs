@@ -1,8 +1,11 @@
 // Earlier copies kept on this device, and the copy both sides last agreed on. They live in IndexedDB, away from the saves themselves.
 const NAME='ecu-sync',PER_KEY=12
 function open(){return new Promise((ok,no)=>{
- const r=indexedDB.open(NAME,1)
- r.onupgradeneeded=()=>{r.result.createObjectStore('base');r.result.createObjectStore('kept',{keyPath:'id',autoIncrement:true})}
+ const r=indexedDB.open(NAME,2)
+ r.onupgradeneeded=e=>{
+  if(e.oldVersion<1){r.result.createObjectStore('base');r.result.createObjectStore('kept',{keyPath:'id',autoIncrement:true})}
+  r.result.createObjectStore('files')
+ }
  r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('請先關閉其他 ECU 分頁'))
 })}
 async function use(store,mode,work){
@@ -27,3 +30,6 @@ export const keep=(k,value,why,daily=false)=>use('kept','readwrite',s=>all(s,row
  for(const r of mine.slice(0,Math.max(0,mine.length+1-PER_KEY)))s.delete(r.id)
 }))
 export const kept=()=>use('kept','readonly',(s,give)=>all(s,rows=>give(rows.reverse())))
+// What is known of each book, song and photo: its pieces (so they are not read through again), and what each account last agreed on.
+export const readNotes=()=>use('files','readonly',(s,give)=>{const out={};s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c){give(out);return}out[c.key]=c.value;c.continue()}})
+export const writeNote=(id,note)=>use('files','readwrite',s=>{note?s.put(note,id):s.delete(id)})

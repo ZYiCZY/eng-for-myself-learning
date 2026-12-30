@@ -22,11 +22,30 @@ async function keepSong(id,file,meta){try{await musicStore('readwrite',s=>s.put(
 const songFile=row=>row.file||new File([row.data],row.name,{type:row.type,lastModified:row.lastModified});
 async function fingerprint(file){try{return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');}catch{return '';}}
 let restorePromise;
+// Songs, playlists and hearts that came in from another device. The song that is on goes on.
+async function takeIn(renamed={}){
+ await restoreMusic();const rows=new Map((await musicStore('readonly',s=>s.getAll())).map(r=>[r.id,r]));
+ for(const t of [...localTracks]){
+  const id=renamed[t.id];if(id&&!localTracks.some(x=>x.id===id)){t.id=id;}
+  const r=rows.get(t.id);if(!r){if(t.kept)forget(t.id);continue;}
+  const m=r.meta||{};if(m.title)t.title=m.title;if(m.composer)t.composer=m.composer;if(m.album!==undefined)t.album=m.album;rows.delete(t.id);
+ }
+ for(const r of rows.values())addLocalMusic(songFile(r),r.id,r.meta);
+ paint();changed();
+}
+if(typeof window!=='undefined'){
+ window.addEventListener('ecu-files',e=>{if(e.detail.kinds.includes('song'))takeIn(e.detail.renamed).catch(err=>console.warn('Songs not refreshed',err));});
+ window.addEventListener('storage',e=>{if(e.storageArea!==localStorage||e.newValue===null)return;
+  if(e.key==='ecu-local-playlists-v2'){readLists();changed();}
+  else if(e.key===GROUPS){readGroups();changed();}
+  else if(e.key===PREF)try{const f=JSON.parse(e.newValue).favorites;if(Array.isArray(f)){favorites=new Set(f.filter(x=>typeof x==='string'));paint();changed();}}catch{/* left as it was */}
+ });
+}
 function restoreMusic(){return restorePromise||(restorePromise=musicStore('readonly',s=>s.getAll()).then(rows=>{for(const row of rows.slice(0,LOCAL_LIMIT)){if(!localTracks.some(t=>t.id===row.id))addLocalMusic(songFile(row),row.id,row.meta);}return true;}).catch(()=>false));}
 export function addLocalMusic(file,storedId,meta={}){
  if(!file||!(/\.(mp3|m4a|aac|wav|ogg|opus|flac|webm)$/i.test(file.name))||file.size>100*1024*1024||localTracks.length>=LOCAL_LIMIT)return null;
  if(!storedId&&localTracks.some(t=>t.file.name===file.name&&t.file.size===file.size&&t.file.lastModified===file.lastModified))return null;
- const track={file,album:String(meta.album||'').slice(0,120),id:storedId||'local-'+Date.now()+'-'+Math.random().toString(36).slice(2),title:String(meta.title||file.name.replace(/\.[^.]+$/,'')).slice(0,120),composer:String(meta.composer||'私人音樂').slice(0,120),mood:'本機',src:URL.createObjectURL(file),duration:'',license:'使用者自行匯入',cover:MUSIC_TRACKS[0].cover};
+ const track={file,kept:!!storedId,album:String(meta.album||'').slice(0,120),id:storedId||'local-'+Date.now()+'-'+Math.random().toString(36).slice(2),title:String(meta.title||file.name.replace(/\.[^.]+$/,'')).slice(0,120),composer:String(meta.composer||'私人音樂').slice(0,120),mood:'本機',src:URL.createObjectURL(file),duration:'',license:'使用者自行匯入',cover:MUSIC_TRACKS[0].cover};
  localTracks.push(track);return track;
 }
 export function removeLocalMusic(id){forget(id);paint();}
@@ -37,11 +56,15 @@ function forget(id){
 }
 const esc0=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let playlistIds=[];try{const p=JSON.parse(localStorage.getItem('ecu-local-playlist-v1')||'[]');if(Array.isArray(p))playlistIds=p.filter(x=>typeof x==='string').slice(0,LOCAL_LIMIT);}catch{}
-let playlists=[],activePlaylist='default';try{const p=JSON.parse(localStorage.getItem('ecu-local-playlists-v2')||'null');if(Array.isArray(p?.lists)&&p.lists.length){playlists=p.lists.filter(x=>typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.ids)).slice(0,20);activePlaylist=p.active;}}catch{}if(!playlists.length)playlists=[{id:'default',name:'我的播放清單',ids:playlistIds}];if(!playlists.some(x=>x.id===activePlaylist))activePlaylist=playlists[0].id;playlistIds=playlists.find(x=>x.id===activePlaylist).ids;
+let playlists=[],activePlaylist='default';
+function readLists(){try{const p=JSON.parse(localStorage.getItem('ecu-local-playlists-v2')||'null');if(Array.isArray(p?.lists)&&p.lists.length){playlists=p.lists.filter(x=>typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.ids)).slice(0,20);activePlaylist=p.active;}}catch{}if(!playlists.length)playlists=[{id:'default',name:'我的播放清單',ids:playlistIds}];if(!playlists.some(x=>x.id===activePlaylist))activePlaylist=playlists[0].id;playlistIds=playlists.find(x=>x.id===activePlaylist).ids;}
+readLists();
 function savePlaylist(){playlists.find(x=>x.id===activePlaylist).ids=playlistIds;let ok=true;try{localStorage.setItem('ecu-local-playlists-v2',JSON.stringify({lists:playlists,active:activePlaylist}));localStorage.setItem('ecu-local-playlist-v1',JSON.stringify(playlistIds));}catch{ok=false;}changed();return ok;}
 // Her own categories: any song can be in one of them, the built-in ones too.
 const GROUPS='ecu-music-groups-v1';
-let groups=[],groupOf={};try{const g=JSON.parse(localStorage.getItem(GROUPS)||'null');if(Array.isArray(g?.groups))groups=g.groups.filter(x=>typeof x?.id==='string'&&typeof x.name==='string').slice(0,30);if(g?.of&&typeof g.of==='object')for(const [k,v] of Object.entries(g.of))if(groups.some(x=>x.id===v))groupOf[k]=v;}catch{}
+let groups=[],groupOf={};
+function readGroups(){groupOf={};try{const g=JSON.parse(localStorage.getItem(GROUPS)||'null');if(Array.isArray(g?.groups))groups=g.groups.filter(x=>typeof x?.id==='string'&&typeof x.name==='string').slice(0,30);if(g?.of&&typeof g.of==='object')for(const [k,v] of Object.entries(g.of))if(groups.some(x=>x.id===v))groupOf[k]=v;}catch{}}
+readGroups();
 function saveGroups(){let ok=true;try{localStorage.setItem(GROUPS,JSON.stringify({groups,of:groupOf}));}catch{ok=false;}changed();return ok;}
 const watchers=new Set();
 function changed(){for(const w of [...watchers])try{if(w.el.isConnected)w.fn();else watchers.delete(w);}catch{watchers.delete(w);/* its page is gone */}}
@@ -222,14 +245,14 @@ export const library={
   for(const file of files){step(at++);if(file.size>100*1024*1024){n.big++;continue;}if(localTracks.length>=LOCAL_LIMIT){n.full++;continue;}
    const hash=await fingerprint(file);let twin=false;if(hash)for(const t of localTracks.filter(t=>t.file.size===file.size)){t.hash=t.hash||await fingerprint(t.file);if(t.hash===hash){twin=true;break;}}
    if(twin){n.same++;continue;}const t=addLocalMusic(file);if(!t){n.kind++;continue;}t.hash=hash;n.ids.push(t.id);
-   try{await keepSong(t.id,file);n.ok++;}catch{n.temp++;}}
+   try{await keepSong(t.id,file);t.kept=true;n.ok++;}catch{n.temp++;}}
   paint();changed();return n;}
 };
 
 export function mountLocalMusic(root){
  if(root.dataset.localReady)return;root.dataset.localReady='1';
  const input=document.createElement('input');input.type='file';input.multiple=true;input.accept='audio/*,.m4a,.flac,.opus';input.setAttribute('aria-label','匯入私人音樂');input.style.maxWidth='100%';
- const note=document.createElement('p');note.textContent='私人音樂儲存在此瀏覽器，不會上傳。最多 '+LOCAL_LIMIT+' 首，每首 100 MB；清除網站資料可能移除音樂。';
+ const note=document.createElement('p');note.textContent='私人音樂存在此瀏覽器。登入「帳號備份」後會放進你自己的帳號，不會公開。最多 '+LOCAL_LIMIT+' 首，每首 100 MB；清除網站資料可能移除音樂。';
  const status=document.createElement('p');status.setAttribute('role','status');const list=document.createElement('div');
  const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
  const btn=(label,fn)=>{const b=el('button',label);b.type='button';b.className='btn';b.onclick=fn;return b;};

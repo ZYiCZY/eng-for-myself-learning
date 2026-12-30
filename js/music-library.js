@@ -79,7 +79,7 @@ export function mountMusicLibrary(root,{player,play=(id,v)=>player.library.play(
    r.append(ok,twice('s'+t.id,'刪除這首','再按一次刪除（'+mb(t.file.size)+'）',async()=>{say(await lib.remove(t.id)?'刪除了《'+t.title+'》。':'刪除失敗，請再試一次。');}));f.append(r);box.append(f);}
   return box;}
  function marks(){const s=player.musicState();list.querySelectorAll('.ml-song').forEach(li=>{const on=li.dataset.id===s.track.id;li.classList.toggle('on',on);li.classList.toggle('playing',on&&s.playing);li.firstChild.setAttribute('aria-current',on);});}
- root.append(bar,file,status,box,chips,lists,tools,list);if(part!=='songs')root.append(el('p','ml-note','匯入的檔案只存在這台裝置的瀏覽器，不會上傳。最多 '+lib.limit+' 首，每首 100 MB 以內。清除網站資料會一起刪掉，請留著原檔。'));
+ root.append(bar,file,status,box,chips,lists,tools,list);if(part!=='songs')root.append(el('p','ml-note','匯入的檔案存在這台裝置。登入「帳號備份」後會放進你自己的帳號，不會公開。最多 '+lib.limit+' 首，每首 100 MB 以內。清除網站資料會一起刪掉，請留著原檔。'));
  lib.watch(root,draw);draw();lib.ready().then(ok=>{if(!ok)say('讀不到之前匯入的音樂。現在匯入的歌只能播到關掉網頁為止。');if(root.isConnected)draw();});
  return {update:marks};
 }

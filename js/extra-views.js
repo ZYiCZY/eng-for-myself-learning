@@ -113,7 +113,7 @@ export function renderNovels(store, uiState) {
     <details class="card" data-reader-panel="import" ${allBooks.length?panel("import"):"open"}><summary>匯入電子書</summary><div class="grid-2 mt-sm">
       <section>
         <h3>1. 匯入英文小說（EPUB / PDF / TXT）</h3>
-        <p class="small muted">檔案僅在你的瀏覽器本機解析並存入 IndexedDB；書籍內容不會上傳。EPUB/PDF 初次解析需網路下載解析套件；掃描 PDF、DRM 檔案不支援。線上查字時會傳送查詢單字。</p>
+        <p class="small muted">檔案僅在你的瀏覽器本機解析並存入 IndexedDB；登入「帳號備份」後會放進你自己的帳號，不會公開。EPUB/PDF 初次解析需網路下載解析套件；掃描 PDF、DRM 檔案不支援。線上查字時會傳送查詢單字。</p>
         <div class="stack mt-sm">
           <input type="file" id="novelFileInput" class="field" multiple accept=".epub,.pdf,.txt,.json,application/json,application/epub+zip,application/pdf,text/plain" ${uiState.novelLoading||uiState.novelLibraryLoading||uiState.novelLibraryError?'disabled':''}>
           <p class="small muted">可同時選取多本書；重複內容會保留原有進度，不建立第二本。單本失敗不影響其他書籍。也可選 ECU 書籍包（.json），一次匯入整批書並自動分類。</p>

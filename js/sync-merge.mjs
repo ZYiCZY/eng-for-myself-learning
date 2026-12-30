@@ -141,15 +141,22 @@ export const MORE={
  ecu_media_words_v1:'聽節目時收下的單字',
  ecu_everyday_v1:'日常英文',
  ecu_acting_v1:'短篇劇場',
- ecu_curriculum_v2:'匯入的教材',
  'ecu-radio-fav-v1':'收藏的電臺',
  'ecu-pod-sub-v1':'訂閱的 Podcast',
  'ecu-pocket-media-v1':'影音收藏',
  ecu_voice_favorites_v1:'收藏的聲音',
- ecu_voice_reviews_v1:'聲音試聽的評語'
+ ecu_voice_reviews_v1:'聲音試聽的評語',
+ ecu_music_v1:'收藏的歌',
+ 'ecu-local-playlists-v2':'播放清單',
+ 'ecu-music-groups-v1':'歌曲分類'
 }
+// Where she stopped in a book on the e-reader, and in a podcast.
+export const isMore=k=>Object.hasOwn(MORE,k)||/^(ecu_paper7_position:|ecu-pod-pos-)/.test(k)
 const joinBits=(a='',b='')=>{let out='';for(let i=0;i<Math.max(a.length,b.length);i++)out+=(parseInt(a[i]||'0',16)|parseInt(b[i]||'0',16)).toString(16);return out}
+const byId=(o,a,b,each)=>list(o,a||[],b||[],x=>text(x.id),each)
 const oneOfMore={
+ 'ecu-local-playlists-v2':(o,a,b)=>({...a,...b,lists:byId(o?.lists,a.lists,b.lists,(p,x,y)=>({...three(p,x,y),ids:list(p?.ids,x.ids||[],y.ids||[])}))}),
+ 'ecu-music-groups-v1':(o,a,b)=>({groups:byId(o?.groups,a.groups,b.groups),of:three(o?.of,a.of||{},b.of||{})}),
  ecu_studio_v1:(o,a,b)=>fields(o,a,b,(k,p,x,y)=>obj(x)&&obj(y)&&time(x.updatedAt)>time(y.updatedAt)?three(p,y,x):three(p,x,y)),
  'ecu-news-notes-v1':(o,a,b)=>fields(o,a,b,(k,p,x,y)=>typeof x==='string'&&typeof y==='string'?notes(p,x,y):three(p,x,y)),
  'ecu_media_words_v1':(o,a,b)=>list(o,a,b,w=>text(w.w)),
@@ -160,8 +167,8 @@ const oneOfMore={
   const now=latest(x,y,f=>num(f.d))
   return {...now,seen:joinBits(x.seen,y.seen),done:[...new Set([...(x.done||[]),...(y.done||[])])].sort((m,n)=>m-n),note:notes(p?.note,now===x?y.note:x.note,now.note).slice(0,2000)}
  })}),
- ecu_curriculum_v2:(o,a,b)=>({...three(o,a,b),lessons:list(o?.lessons,a.lessons||[],b.lessons||[],l=>text(l.id))})
 }
+const curriculum=(o,a,b)=>({...three(o,a,b),lessons:byId(o?.lessons,a.lessons,b.lessons)})
 function more(o,a,b){
  return fields(o,a,b,(k,p,x,y)=>{
   if(x===undefined||y===undefined||x===y||p!==undefined&&(x===p||y===p))return three(p,x,y)
@@ -171,7 +178,7 @@ function more(o,a,b){
  })
 }
 
-const RULES={ecu_town_v1:town,ecu_progress_v2:progress,ecu_game_v1:game,ecu_story_missions_v1:(o,a,b)=>fields(o,a,b,(k,p,x,y)=>mission(p,x,y)),ecu_daily_journey_v1:(o,a,b)=>three(o,a,b,yes),ecu_skill_practice_v1:(o,a,b)=>fields(o,a,b,(k,p,x,y)=>record(p,x,y)),ecu_more:more}
+const RULES={ecu_town_v1:town,ecu_progress_v2:progress,ecu_game_v1:game,ecu_story_missions_v1:(o,a,b)=>fields(o,a,b,(k,p,x,y)=>mission(p,x,y)),ecu_daily_journey_v1:(o,a,b)=>three(o,a,b,yes),ecu_skill_practice_v1:(o,a,b)=>fields(o,a,b,(k,p,x,y)=>record(p,x,y)),ecu_curriculum_v2:curriculum,ecu_more:more}
 // Text in, text out. `localNewer` says which side wins where one value has to be chosen.
 export function merge(key,base,local,remote,localNewer=false){
  const [o,l,r]=[base===null||base===undefined?undefined:JSON.parse(base),JSON.parse(local),JSON.parse(remote)]
