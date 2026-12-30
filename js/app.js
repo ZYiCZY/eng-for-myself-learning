@@ -1,5 +1,5 @@
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261225-desk1';
-import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261230-tide2';
+import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261230-tide3';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
@@ -11,10 +11,10 @@ import './paper-layer.js'; // before this file's own router
 import './mini-player.js?v=20261225-own1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261225-shelf1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261230-tide2';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261230-tide3';
 import {chapterOpen} from './star-progress.js?v=20261228-stars1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261228-stars1';
-import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261230-shelves1';
+import {isNews,mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261230-books1';
 import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261230-shelves1';
 import {renderEverydayEnglish,bindEverydayEnglish} from './everyday-english.js?v=20261226-ee1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261228-stars1';
@@ -43,7 +43,7 @@ import {
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
 } from './schema.js?v=20261215-audio1';
-import { speakText, stopSpeaking, isSpeaking } from './speech.js?v=20261230-tide2';
+import { speakText, stopSpeaking, isSpeaking } from './speech.js?v=20261230-tide3';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -57,13 +57,13 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261230-tide2';
+} from './renderers.js?v=20261230-tide3';
 import {
   renderGameArena,
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261230-shelves1';
+} from './extra-views.js?v=20261230-books1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
 import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261230-shelves1';
 import {addToShelf,createShelf,deleteShelf,ownShelf,removeFromShelf,renameShelf} from './library-shelves.js?v=20261230-shelves1';
@@ -408,10 +408,10 @@ const deferredFiles={
  placeQuest:'./place-quests.js?v=20261228-stars1',
  mapChapter:'./map-chapter.js?v=20261228-stars1',
  missions:'./mission-play.js?v=20261228-quest1',
- bookExport:'./book-export.js?v=20261230-tide2',
+ bookExport:'./book-export.js?v=20261230-tide3',
  knowledge:'./knowledge.js?v=20261224-read2',
- floors:'./astral-floors.js?v=20261230-tide2',
- university:'./university-press.js?v=20261230-tide2',
+ floors:'./astral-floors.js?v=20261230-tide3',
+ university:'./university-press.js?v=20261230-tide3',
  openLibrary:'./open-library.js?v=20261224-read2',
  mysteryShelf:'./mystery-shelf.js?v=20261224-read2',
  libraryFloors:'./library-floors.js?v=20261230-shelves1',
@@ -745,7 +745,7 @@ document.addEventListener('click', async e => {
   if(d.continueShelf!==undefined){
     closeDrawer();
     if(uiState.novelLibraryLoading)await libraryReady;
-    const recent=shelfRows((uiState.novelBooks||[]).filter(b=>b.id!==SAMPLE_BOOK.id),studioLog(),{sort:'recent'}).rows.find(r=>r.state==='reading');
+    const recent=shelfRows((uiState.novelBooks||[]).filter(b=>b.id!==SAMPLE_BOOK.id&&!isNews(b.id)),studioLog(),{sort:'recent'}).rows.find(r=>r.state==='reading');
     if(!recent){enterPage('ereader');return;}
     d={openBook:recent.book.id,readerDevice:''};
   }
@@ -1219,7 +1219,7 @@ document.addEventListener('click', async e => {
 
   if (d.openBook) {
     if(d.openBook===SAMPLE_BOOK.id&&!uiState.novelBooks.some(x=>x.id===SAMPLE_BOOK.id)){try{await saveBook({...SAMPLE_BOOK,addedAt:new Date().toISOString()});await refreshNovelLibrary();}catch(err){showToast('原創試讀保存失敗');return;}}
-    clearReaderSelection();uiState.novelSearch='';uiState.novelFocus=d.readerDevice!==undefined;uiState.readerMenu=false;uiState.readerPanel='';uiState.readerAt='';
+    clearReaderSelection();uiState.novelSearch='';uiState.novelFocus=d.readerDevice!==undefined&&!isNews(d.openBook);uiState.readerMenu=false;uiState.readerPanel='';uiState.readerAt='';
     openReader(d.openBook);
     let book=uiState.novelBooks.find(b=>b.id===d.openBook);
     if(book&&!uiState.novelLoading){try{book={...book,lastOpenedAt:new Date().toISOString()};await saveBook(book);uiState.novelBooks=uiState.novelBooks.map(b=>b.id===book.id?book:b);}catch(err){showToast('最近閱讀時間未能保存');}}

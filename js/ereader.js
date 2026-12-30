@@ -6,6 +6,8 @@ import {onShelf,ownShelves} from './library-shelves.js?v=20261230-shelves1';
 import {SAMPLE_BOOK} from './reading-support.js?v=20261225-shelf1';
 import {studioLog} from './studios.js?v=20261215-audio1';
 
+// The e-reader is for books. News and magazine articles (library-pack.js articlePack ids) are read as a newspaper page.
+export const isNews=id=>/^article-/.test(id||'');
 const clock=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
 const btn=(attrs,label,cls='')=>`<button type="button" class="er-btn ${cls}" ${attrs}>${label}</button>`;
 const key=(attrs,sign,label,cls='')=>`<button type="button" class="er-key ${cls}" ${attrs}><i aria-hidden="true">${sign}</i><span>${label}</span></button>`;
@@ -21,7 +23,7 @@ const cover=(b,title,author)=>/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+
   :`<span class="er-jacket" aria-hidden="true"><b>${esc(title)}</b><small>${esc(author)}</small></span>`;
 
 export function renderEreaderHome(ui){
-  const log=studioLog(),all=ui.novelBooks||[],own=shelfRows(all.filter(b=>b.id!==SAMPLE_BOOK.id),log,{sort:'recent'}).rows;
+  const log=studioLog(),all=ui.novelBooks||[],own=shelfRows(all.filter(b=>b.id!==SAMPLE_BOOK.id&&!isNews(b.id)),log,{sort:'recent'}).rows;
   const last=own.find(r=>r.state==='reading'),shelves=ownShelves(log).map(s=>({name:s.name,rows:own.filter(r=>onShelf(s,r.book.id))})).filter(s=>s.rows.length);
   // The person's own shelves first, then whatever is on none of them.
   const rest=own.filter(r=>r!==last&&!shelves.some(s=>s.rows.includes(r)));

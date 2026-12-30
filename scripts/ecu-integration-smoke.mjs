@@ -238,7 +238,9 @@ try{
  await page.getByRole('button',{name:'原有閱讀模式',exact:true}).click();await page.locator('#novelReaderText').waitFor();
  assert(await page.evaluate(()=>document.querySelector('#novelReaderText').getBoundingClientRect().top+scrollY)<800,'Reader text starts on the first phone screen');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Reader fits the phone width');
- await page.locator('[data-novel-focus]').click();await page.locator('.ereader .er-body').waitFor();
+ // News stays a newspaper page; a book opens in the e-reader.
+ assert.equal(await page.locator('[data-novel-focus]').count(),0,'No e-reader for an article');
+ await page.locator('[data-act="closeBook"]').click();await page.locator('.book-shelf-card').filter({hasText:'Pack Book 1'}).locator('[data-reader-device]').click();await page.locator('.ereader .er-body').waitFor();
  await page.waitForFunction(()=>document.querySelector('#novelReaderText').clientHeight>=400&&!document.querySelector('.er-menu').offsetParent);
  assert(await page.locator('#novelReaderText').evaluate(n=>getComputedStyle(n).touchAction.includes('pan-y')),'A sideways swipe turns one page without native scrolling');
  await page.locator('.er-key[data-paper-chrome]').click();await page.locator('.er-menu [data-novel-focus]').click();await page.locator('.reader-top').waitFor();await page.setViewportSize(size);
@@ -299,8 +301,7 @@ try{
  };
  assert.match(await exported('.news-page','#novelReaderText .reader-paragraph>p'),/授權/);
  await page.locator('[data-reader-jump-panel="settings"]').click();assert(await page.locator('[data-reader-panel="settings"]').evaluate(n=>n.open));
- await page.locator('[data-novel-focus]').click();await page.locator('.ereader .er-body').waitFor();assert.equal(await page.locator('.news-page').count(),0);
- await page.locator('.er-key[data-paper-chrome]').click();await page.locator('.er-menu [data-novel-focus]').click();await page.locator('.news-page').waitFor();
+ assert.equal(await page.locator('[data-novel-focus]').count(),0,'An article is not for the e-reader');
  // ECU's own articles say what they are, list their sources and use a matching engraving; a shared link opens the article.
  await page.goto('about:blank');await page.goto(base+'open-knowledge.html?feature=who-invented-bubble-tea');await page.locator('.news-page #readerChapterTitle').filter({hasText:'Who Invented Bubble Tea?'}).waitFor();
  assert.match(await page.locator('.news-rail .reader-source').textContent(),/ECU 自編文章，AI 協助編寫，不是新聞報導/);
