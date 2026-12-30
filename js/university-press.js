@@ -2,7 +2,7 @@
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages,volumeWords} from './press-format.js?v=20261225-press10';
 import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-safe1';
-import {figureSvg} from './press-figures.js?v=20261230-tide3';
+import {figureSvg} from './press-figures.js?v=20261230-story1';
 export const VOLUMES=[
  {slug:'how-memory-works',topics:['心理學'],level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',topics:['資訊','商管'],level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -46,7 +46,9 @@ export const VOLUMES=[
  {slug:'the-kitchen-detective',topics:['生活','科學','健康'],level:'B1',subject:'食物科學',colour:'#9a4a1f',title:'The Kitchen Detective',subtitle:'Why Food Does What It Does',zh:'食譜沒改，外婆的番茄湯卻變了味道，查出是誰動了手腳'},
  {slug:'the-light-on-the-panel',topics:['心理學'],level:'C1',subject:'社會心理學',colour:'#2f4a6d',title:'The Light on the Panel',subtitle:'How Situations Shape What We Do',zh:'警示燈亮了十九分鐘，十一個人都看見了，為什麼沒人開口'},
  {slug:'a-perfectly-reasonable-mistake',topics:['商管','心理學'],level:'C1',subject:'管理決策',colour:'#6b3a2e',title:'A Perfectly Reasonable Mistake',subtitle:'Why Sensible Companies Make Foolish Decisions',zh:'一本紅色筆記：十一個都很合理、卻差點害公司倒閉的決定'},
- {slug:'the-house-beyond-the-tide',topics:['推理','科學','心理學'],level:'B2',subject:'推理小說',colour:'#1f4a57',title:'The House Beyond the Tide',subtitle:'A Murder Mystery in Eight Clues',zh:'潮水圍住的莊園，主人死在溫室裡，用月亮、體溫和知更鳥自己破案'}
+ {slug:'the-house-beyond-the-tide',topics:['推理','科學','心理學'],level:'B2',subject:'推理小說',colour:'#1f4a57',title:'The House Beyond the Tide',subtitle:'A Murder Mystery in Eight Clues',zh:'潮水圍住的莊園，主人死在溫室裡，用月亮、體溫和知更鳥自己破案'},
+ {slug:'the-week-the-money-ran-out',topics:['時事','商管','推理'],level:'B2',subject:'經濟學',colour:'#6a4b16',title:'The Week the Money Ran Out',subtitle:'Reading the Economy Like a Detective',zh:'兩句匿名訊息讓全島擠兌，從新聞標題一路查到帳本裡的洞'},
+ {slug:'the-second-signature',topics:['法律','推理'],level:'B2',subject:'法律學',colour:'#5b2440',title:'The Second Signature',subtitle:'The Law, One Small Case at a Time',zh:'麵包師傅留下兩份遺囑，簽名是真的，哪裡不對？'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();
@@ -77,7 +79,7 @@ export const spoken=text=>text.replace(/\s*\[\d+\]/g,'');
 const listen=(text,kind='text')=>'<button type="button" class="up-listen" data-press-listen="'+kind+'" data-speak="'+e(spoken(text))+'" aria-label="'+(kind==='text'?'朗讀這一段':'朗讀 '+e(text))+'">▶</button>';
 const paragraph=text=>'<p>'+words(text)+' '+listen(text)+'</p>';
 // The shelf: every subject has books in it, and a choice that would leave nothing is switched off.
-export const TOPICS=['生活','旅遊','健康','心理學','推理','藝術','自然','科學','資訊','商管','政治','時事'];
+export const TOPICS=['生活','旅遊','健康','心理學','推理','藝術','自然','科學','資訊','商管','政治','法律','時事'];
 export const LEVELS=[['A1','剛開始'],['A2','基礎'],['B1','中級'],['B2','中高級'],['C1','高級'],['C2','精通']];
 const chaptersOf=v=>v.chapters||8;
 const chosen={level:'',topic:''};

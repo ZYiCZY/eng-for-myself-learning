@@ -1,0 +1,669 @@
+title: The Second Signature
+subtitle: The Law, One Small Case at a Time
+level: B2
+subject: 法律學
+colour: #5b2440
+intro: 八十二歲的麵包師傅 Agnes 過世後，桌上出現兩份遺囑：一份把麵包店留給學徒，一份留給姪子。簽名是真的，證人也有兩位，可是二十四歲的實習律師 Daniel 覺得哪裡怪怪的。契約、過失、竊盜、舉證責任，他得一樣一樣學會，才看得懂 Agnes 留下的謎題。書中用的是英格蘭與威爾斯的法律，和台灣的規定不同，這是英文教材，不是法律意見。
+
+# Two Wills
+> Tell the difference between criminal law and civil law.
+> Explain what a will does and who carries it out.
+> Describe the two wills of Agnes Pell.
+
+## The bakery on Mill Lane
+For fifty-one years Agnes Pell had got up at three in the morning, so that the town of Whitcombe could have bread at seven. She died in her sleep on the third of March, aged eighty-two, with flour under her fingernails. The queue at her funeral was longer than the queue on a Saturday.
+Four days later her will lay on a desk at Pryce and Daughter, Solicitors. Or rather, two wills did.
+"Read them," said Eleanor Pryce, "and tell me which one is true." She was the daughter on the sign, although she was sixty-three. Daniel Osei was her trainee. He was twenty-four, he had passed all his examinations, and in six months he had learned mostly how the photocopier worked.
+The first will was seven years old. It had been made in this office and typed on thick paper. It left the bakery, with the house above it, to Samira Khan, who had come to Agnes as an apprentice at sixteen and had never left. The second one was a printed form from a stationery shop, filled in by hand. It was dated the fourteenth of February, less than three weeks before the funeral. It left everything to Martin Pell, the nephew. At the bottom were the signature of Agnes Pell and the signatures of two witnesses.
+
+## What a will can do
+A will is a strange kind of document. It is a letter from a person who will not be there when it is opened. It says who should receive the house, the savings and the piano, and it names the executor, the person who has to carry it all out. As long as you live, it does nothing. You can change it every week. When you die, only the last valid one counts.
+"So the second one wins," said Daniel. "It is newer." "If it is valid," said Mrs Pryce. "That is the only word in the sentence that we are paid for."
+If there is no valid will at all, the law has a list. Husband or wife, children, then parents, brothers and sisters, and so on. A friend is not on the list, however many mornings she has got up at three.
+
+## Two kinds of trouble
+"Should we call the police?" asked Daniel. "Whom would they arrest?" said Mrs Pryce. "Sit down. What do they teach you?"
+The law is really two large houses, and people often ring at the wrong door. In a criminal case the state accuses a person of doing something that the whole of society forbids, such as theft or assault. The result can be a punishment. In a civil case one person has a dispute with another one, about a contract, an accident, a wall or a will. Nobody goes to prison. The court decides who is right, and it orders somebody to pay, to stop, or to give something back.
+The same event can open both doors. If a drunk driver breaks your leg, the state can prosecute him, and you can also sue him for your lost wages. They are two cases with two different aims, and, as Daniel would find out, two different ideas of what it means to be sure.
+@fig twohouses | The same event can lead to two different cases, with different people, different aims and different standards of proof.
+@table Two houses
+Question | Criminal law | Civil law
+Who starts the case? | Usually the state | The person who feels wronged
+What is it about? | A crime | A dispute between two sides
+What can happen? | Prison, a fine | Payment, an order, a decision
+The other side is… | the defendant, who may be guilty | the defendant, who may be liable
+@end
+@key
+Before you ask who is right, ask which house you are standing in.
+@end
+@case Three visitors before lunch
+Martin Pell came first. He was a large, friendly man who sold swimming pools. He had been at his aunt's side in February, he said. She had wanted to keep the bakery in the family. "I am sorry for the girl," he added. "But a signature is a signature."
+Samira came at eleven with a box of buns, because she could not enter a house without bread. She looked at the second will for a long time. "That is her writing," she said quietly. "She always made her P like a spoon." Then she put it down. "She told me every Christmas that the shop would be mine. Why would she do this and not tell me?"
+The third visitor was not a person. It was a letter from a certain Mr Finch, who claimed that he had broken a tooth on a piece of glass in one of Agnes's buns, and who wanted eleven thousand pounds. "When it rains," said Mrs Pryce, and gave it to Daniel.
+@end
+
+@words
+will | n. | a document that says who gets your property after your death | 遺囑 | make a will
+solicitor | n. | a lawyer who gives advice and prepares documents (British) | 事務律師 | see a solicitor
+valid | adj. | accepted by the law | 有效的 | a valid will
+witness | n. | a person who sees something happen and can confirm it | 證人、見證人 | sign as a witness
+executor | n. | the person who carries out a will | 遺囑執行人 | name an executor
+dispute | n. | a serious disagreement | 爭議 | a legal dispute
+sue | v. | to start a civil case against somebody | 提告（民事） | sue the company
+liable | adj. | legally responsible for something | 負有法律責任的 | liable for the damage
+@end
+@quiz
+? Which of these is a civil case?
+- The state accuses a man of stealing a car.
+- A thief is sent to prison.
++ A customer sues a hotel because his suitcase was lost.
+- The police arrest a driver.
+= 民事是人和人（或公司）之間的爭議，目的是賠償或裁定，不是處罰。
+? When does a will begin to have an effect?
++ When the person dies
+- When it is signed
+- When it is typed
+- When the family has read it
+= 人還在世時遺囑隨時可以改，過世後才生效。
+? Agnes made two wills. Which one counts?
+- The one on better paper
+- The one that was made by a solicitor
+- Both, half and half
++ The last one, if it is valid
+= 以最後一份「有效」的為準，關鍵字就是有效。
+? What did Samira say about the signature on the second will?
+- It was a bad copy.
++ It was really the writing of Agnes.
+- She could not read it.
+- It was written by Martin.
+= 連最吃虧的 Samira 都承認簽名是真的，所以這不是偽造案。
+@end
+@write Explain to a friend the difference between suing somebody and reporting somebody to the police. Give one example.
+If you report somebody to the police, you say that a crime has happened, and the state decides whether to start a case. If that person is found guilty, he can be punished. If you sue somebody, you start the case yourself, because you want money or an order from the court. For example, my neighbour cut down my tree. I do not want him to go to prison, but I would like him to pay for a new tree, so I would choose the civil court.
+@end
+
+# Present at the Same Time
+> List what an English will needs in order to be valid.
+> Explain why the law likes formalities.
+> Notice what the two witnesses say, and what they do not say.
+
+## A law from 1837
+Mrs Pryce put a thin grey book in front of Daniel. "Section nine," she said. "It is older than the railway station, and it still decides more family arguments than any judge."
+The Wills Act was passed in 1837. Section nine is short. A will must be in writing. It must be signed by the person who makes it, and it must be clear that the signature is meant to give effect to the will. And then comes the important part. The person must sign, or say "yes, that is my signature", in the presence of two or more witnesses who are present at the same time. Each witness must then sign in front of that person [1].
+"Present at the same time," read Daniel. "So it is not enough to have two witnesses." "It is not enough to have two witnesses on the paper," said Mrs Pryce. "You need two witnesses in the room."
+@fig sameroom | Two signatures can look exactly alike on paper. The law asks where the witnesses were at that moment.
+
+## Why so much theatre?
+Daniel thought that it was a little absurd. If everybody agrees that the signature is real, who cares where the witnesses were standing?
+But think about the special problem of a will. When there is an argument about it, the most important person cannot be asked. With every other document you can telephone the author. So the law asks for a small ceremony while the author is still alive. The ceremony makes people slow down and think. It makes it harder for one strong person to push a weak one in a closed room. And it leaves behind two people who saw it with their own eyes and can be questioned later.
+The price is that the rule is hard. A will that breaks section nine is not "nearly valid", even if everybody knows what the dead person wanted. The law has decided that a clear line, which sometimes hurts, is better than a soft one that would be tested by every greedy cousin in the country.
+There is another trap, in section fifteen. If a witness receives something in the will, the will itself is good, but the gift to that witness is void [2]. So the best witness is a person who gets nothing at all.
+
+## The neighbour
+Dr Colin Webb lived opposite the bakery. He was a retired dentist with a perfect garden. "Certainly I signed it," he said. "Saturday the fourteenth, at about four. Agnes was at the kitchen table in her apron. She was quite clear in her mind. She made a joke about my roses."
+"And you saw her sign?" "I did." "Who else was in the room?" "Martin Pell. He had brought the form. He was very helpful, he had marked all the places with little crosses."
+"And the other witness? Mrs Tully?" Dr Webb was cutting a dead leaf from a plant. He took his time. "Her name is on the paper, isn't it?" he said. "Was she in the room?" asked Daniel. "I signed where I was asked to sign," said Dr Webb. "I am sure that everything was done properly."
+Daniel thanked him. On the street he stopped, took out his notebook and wrote down the question. Under it he wrote the answer. They did not match.
+
+## The cleaner
+Joan Tully cleaned the bakery and three other shops. She was small and quick and nervous of offices, so Daniel talked to her on the steps of the town hall. Yes, she had signed. Yes, it was her signature. Agnes had asked her, and she had been glad to help.
+"Can you remember the day?" "It was very quiet," she said. "I remember thinking how strange the kitchen was. It didn't smell of anything. And Agnes made me a cup of tea, and she never has time for tea." "Was it Valentine's Day?" "That is the date on the paper," said Joan, and she looked at her hands.
+She was not lying. He was nearly sure of that. She was answering a different question.
+@table What the witnesses said
+Question | Dr Webb | Joan Tully
+Is it your signature? | Yes | Yes
+Did you see Agnes? | Yes, at the kitchen table | Yes, she made tea
+Who else was there? | Martin | She did not say
+Was the other witness there? | "Her name is on the paper" | Not asked yet
+@end
+@key
+Listen for the answer to the question that you did not ask.
+@end
+@case A kitchen without a smell
+That evening Daniel could not stop thinking about Joan's sentence. The kitchen had not smelled of anything. He had been in that kitchen for ten minutes, a week after the last loaf, and his coat still smelled of bread.
+On his way home he looked through the window of the bakery. On the door there was a card in Agnes's writing, with a P like a spoon. "Open Monday to Saturday, 7 to 5." The fourteenth of February had been a Saturday.
+He stood there until his bus had gone. A bakery that had been baking since three in the morning, on the day when half the town buys heart-shaped cakes. And a kitchen that did not smell of anything.
+@end
+
+@words
+section | n. | a numbered part of a law | （法條）第…條 | section nine of the Act
+formality | n. | an official step that must be followed | 法定程序、形式要件 | legal formalities
+in the presence of | phr. | while somebody is there | 在…面前 | sign in the presence of a witness
+absurd | adj. | completely unreasonable | 荒謬的 | an absurd rule
+ceremony | n. | a formal event with fixed actions | 儀式 | a small ceremony
+greedy | adj. | wanting more than you need | 貪心的 | a greedy cousin
+void | adj. | having no legal effect | 無效的 | the gift is void
+apron | n. | clothing that you wear to keep clean when you cook | 圍裙 | wear an apron
+@end
+@quiz
+? Which of these breaks section nine?
+- The will is written by hand.
++ One witness sees the signing on Monday and the other one comes on Tuesday.
+- The witnesses do not read the will.
+- The will is only one page long.
+= 法律要求兩位證人「同時在場」看到簽名，分開來就不行。
+? Why does the law ask for witnesses?
+- They must pay the costs.
+- They decide who gets the money.
+- They keep the will at home.
++ They can be questioned later, when the author can no longer be asked.
+= 立遺囑的人過世後沒辦法再問本人，只能問當時在場的人。
+? A witness is given a gold watch in the will. What happens?
++ The will is valid, but the witness does not get the watch.
+- The whole will is void.
+- The witness goes to prison.
+- Nothing changes.
+= 第 15 條：遺囑仍有效，但給見證人的那份贈與無效。
+? What was wrong with Dr Webb's answer?
+- He had forgotten his own name.
+- He said that Agnes was confused.
++ He did not say whether Joan had been in the room.
+- He refused to speak to Daniel.
+= 他只說「紙上有她的名字」，沒有回答她當時在不在。
+@end
+@write Think of a rule that seems too strict, at school, at work or in a game. Explain why somebody might have made it so strict.
+At our library you must show your card every time, even if the librarian has known you for years. It seems silly, because she says my name when I come in. But if she made exceptions for people she knows, she would have to decide every day who is well known enough. Strangers would feel that the rule was unfair. A strict rule is sometimes annoying, but it is the same for everybody, and nobody has to argue about it.
+@end
+
+# A Promise at Christmas
+> Say what a contract needs.
+> Explain why a kind promise is usually not a contract.
+> Describe the case of the smoke ball.
+
+## "The shop will be yours"
+"She promised," said Samira. "Every year, on Christmas Eve, when we had cleaned the ovens. 'One day the shop will be yours, my girl.' Does that count for nothing?"
+Daniel had an answer to that, and for once he was glad about his examinations. A contract is a promise that a court will enforce. We make dozens of them every week without noticing: when we buy a bus ticket, order a pizza or click on a button. But not every promise is a contract. English law looks for an offer, for an acceptance of that offer, and for something that each side gives in exchange. Lawyers call this last thing consideration. It does not have to be a fair price, but it has to be something. And both sides must mean it to be binding in law, and not only in friendship.
+"You promised to help your brother to move house, and then you stayed in bed," he explained. "That is not nice, but he cannot sue you. There was no exchange, and nobody thought of lawyers."
+@fig contractparts | A promise becomes a contract when all four parts are there.
+
+## The smoke ball
+"Tell her about the ball," said Mrs Pryce from the next room. She loved that case.
+In 1891 a London company was selling a rubber ball full of smoke. You had to sniff it, and it was supposed to keep illness away. The company was very sure of itself, or wished to seem so. In an advertisement it promised a hundred pounds to anybody who used the ball three times a day for two weeks and still caught influenza. It added that a thousand pounds had been put into a bank to show that it was serious.
+Mrs Carlill bought a ball, used it exactly as the paper said, and caught influenza. When she asked for her hundred pounds, the company refused. It was only advertising, it said. Nobody can make a contract with the whole world.
+The Court of Appeal disagreed. An offer can be made to the whole world, and it becomes a contract with every person who comes forward and does what it asks. Mrs Carlill had accepted by sniffing. As for the claim that it had been a joke, the judges pointed to the thousand pounds in the bank. People who are joking do not usually mention their bank [3].
+"So words in public can bind you," said Samira slowly, "if you say exactly what the other person must do, and she does it."
+
+## Was there an exchange?
+Agnes had never said, "If you work here for ten years, I will give you the shop." She had paid Samira a normal wage. She had simply said something warm on Christmas Eve. As a contract, it was weak.
+But the law has more than one drawer. For cases in which a person has been given a serious promise about land or a house, has relied on it, and has lost something because of it, there is a rule with an ugly name: proprietary estoppel. In 2009 the highest court dealt with a farmer who had worked on a cousin's farm for about thirty years without pay. The cousin was a man of few words. He had never said clearly, "You will inherit." But the judges held that in the world of these two silent farmers it had been clear enough, and the younger man got the farm [4].
+"I was not without pay," said Samira honestly. "And I did not lose anything. I loved it." Daniel looked at her. It was the wrong thing to say to a lawyer, and it was the reason why he believed everything else that she said.
+@table Is it a contract?
+Situation | Answer | Why
+You order soup in a restaurant | Yes | Offer, acceptance, soup for money
+A father promises his son a bicycle for his birthday | Usually no | A gift, with nothing in exchange
+A poster offers 50 pounds for a lost cat, and you bring it back | Yes | You accepted by doing it
+Two friends agree to have lunch on Friday | No | Nobody means it to be legal
+@end
+@key
+The law does not ask whether a promise was beautiful. It asks what was given for it.
+@end
+@case The train from Bristol
+On Tuesday Daniel met Joan Tully again. She was eating a sandwich on the steps, and this time he had brought two coffees. He did not open his notebook. He asked about her family. She had a sister in Bristol, who was ill, and Joan went to see her on her birthday every year.
+"When is it?" asked Daniel. "Easy to remember," she said. "Valentine's Day. She always says that she was sent with the post." She laughed, and then she heard what she had said, and the laugh stopped.
+"You took the train?" he asked gently. "The nine o'clock," said Joan. "And back in the evening. There was snow on the line. I did not get home until eleven." She put down the sandwich. "I did not want to make trouble for anybody," she said. "Mr Pell told me that it was only a formality."
+@end
+
+@words
+contract | n. | an agreement that the law will enforce | 契約 | sign a contract
+enforce | v. | to make people obey or carry out something | 強制執行 | enforce a promise
+offer | n. | a statement that you are ready to make a contract | 要約 | accept an offer
+acceptance | n. | the act of saying yes to an offer | 承諾 | offer and acceptance
+binding | adj. | that must be obeyed by law | 有拘束力的 | a binding agreement
+rely on | v. | to trust somebody or something and act on it | 信賴、依賴 | rely on a promise
+inherit | v. | to receive property from a dead person | 繼承 | inherit a farm
+advertisement | n. | a notice that tries to sell something | 廣告 | a newspaper advertisement
+@end
+@quiz
+? What is consideration in contract law?
+- Being polite to the other side
+- Thinking carefully before you sign
+- A document with a stamp
++ Something that each side gives in exchange
+= 法律上的 consideration 不是「考慮」，而是雙方互相付出的代價。
+? How did Mrs Carlill accept the company's offer?
+- She wrote a letter of thanks.
++ She used the ball in the way that the advertisement described.
+- She opened a bank account.
+- She signed a form in the shop.
+= 對全世界發出的要約，只要照做就等於承諾。
+? Why did the court think that the company was serious?
++ It had said that a thousand pounds was in the bank for this purpose.
+- The ball was very expensive.
+- The company had many customers.
+- Mrs Carlill was married to a lawyer.
+= 廣告自己說已經存了一千英鎊，就很難再說是開玩笑。
+? Why is Agnes's Christmas promise weak as a contract?
+- It was not made in a church.
+- Samira was too young.
++ Nothing was given in exchange for it, and it was not clearly meant to be legal.
+- Promises about shops are forbidden.
+= 沒有對價，也看不出要受法律拘束，比較像溫暖的心意。
+@end
+@write Write a short, clear advertisement that makes a real offer to the public. Then explain what a person must do to accept it.
+LOST: a green parrot called Captain, last seen near the river on Sunday. I will pay 2,000 dollars to the first person who brings him back to 14 Park Road alive before the end of May. This is an offer to everybody who reads it. A person accepts it by finding Captain and bringing him to my door. It is not enough to telephone me and say that you have seen him in a tree. I have written down the amount, the place and the last date, so that nobody can misunderstand me.
+@end
+
+# The Snail and the Bun
+> Explain what a duty of care is.
+> Tell the story of the snail in the bottle.
+> Find the weak point in Mr Finch's claim.
+
+## Eleven thousand pounds
+Mr Finch's claim was a problem for everybody. Whoever got the bakery would also get its debts. If the claim was good, there might be very little left to inherit.
+"Do we owe him anything?" asked Daniel. "He did not sign a contract about teeth." "He bought a bun," said Mrs Pryce. "But imagine that his wife had bought it and given it to him. Then he would have no contract with the bakery at all. Could he still sue?" Daniel opened his mouth. "Think of a café in Paisley," she said, "and take your time."
+
+## Paisley, 1928
+On an August evening in 1928 May Donoghue went to a café with a friend. The friend paid. That small fact made history. She ordered ginger beer for Mrs Donoghue, and it came in a dark bottle that nobody could see through. Mrs Donoghue drank some of it. When the rest was poured out, she said, a dead snail floated out of the bottle. She became ill.
+She had no contract with the café, because her friend had paid. So she sued the man who had made the ginger beer, David Stevenson, whom she had never met. Until then, that would usually have been hopeless. A maker owed care to his customers, and she was not his customer.
+The case went all the way to the House of Lords, which was the highest court at that time. In 1932, by three votes to two, the judges decided that he did owe her something. Lord Atkin explained it with a question that every law student in the English-speaking world can repeat: who is my neighbour? In law, he said, your neighbour is anybody whom you ought to have in mind, because your actions could so easily hurt them [5].
+From that evening in a café comes a large part of the modern law of negligence. If you make food, drive a car or build a bridge, you owe care to people whose names you will never know.
+@fig dutychain | Four steps to a claim in negligence. If one of them breaks, the claim falls.
+
+## The snail that nobody saw
+"And the snail?" asked Daniel. "Here is the best part," said Mrs Pryce. "Nobody knows whether there was one."
+The judges had not been asked about the facts. They had been asked a question of law: if there was a snail, would the maker have to pay? They said yes. After that, a trial about the snail itself should have followed. But Mr Stevenson died, the case was settled for a sum of money, and no witness was ever questioned about it [5].
+It is a useful lesson. A rule can be perfectly true, although the story behind it was never proved. And a story can be moving, although the rule does not help you. A lawyer must keep the two apart. First: if the facts are as he says, does the law give him anything? Second: are the facts as he says?
+For Mr Finch the first answer was yes. Bakers owe care to people with teeth. That left the second one.
+@table Four questions for Mr Finch
+Step | Question | Daniel's first notes
+Duty | Did the bakery owe him care? | Yes, like every maker of food
+Breach | Was the bakery careless? | Glass in a bun: probably, if it is true
+Cause | Did the bun break the tooth? | Only his word
+Damage | Was there a real loss? | A dentist's bill for 900 pounds
+@end
+
+## Poppy seeds
+Mr Finch had sent a photograph. It showed half a bun on a plate, with a small piece of green glass in it. The bun was round and dark, and it was covered in poppy seeds. He had bought it, he wrote, on Thursday the twenty-sixth of February.
+Daniel took the photograph to Samira. She did not even put on her glasses. "That is not ours," she said. "I mean, it is ours. It is our poppy bun. But not on a Thursday." She opened a fat book with a list of every day's baking. Poppy buns were made on Saturdays only, because Agnes thought that poppy seeds were for people who had time to clean their teeth.
+"And by Thursday a Saturday bun is a stone," she added. "He could have broken a window with it."
+@key
+Keep two questions in two pockets. What is the rule? And is it true?
+@end
+@case A friend of a friend
+Daniel wrote Mr Finch a very polite letter. It said that the bakery took his claim seriously and would like to see the receipt, the glass and the bun. It also mentioned, in one short sentence, that poppy buns were not sold on Thursdays.
+There was no answer for a week. Then came four lines. Mr Finch had thought about it and did not wish to continue.
+"That was easy," said Daniel. "It was too easy," said Mrs Pryce. "Eleven thousand pounds, and he gives up after one letter? Look at his address." Daniel looked. Then he looked at the business card that Martin Pell had left on the desk. Pell Pools, 12 Station Yard. Mr Finch lived at 14 Station Yard.
+"Suppose that you wanted an old woman to be tired of her bakery," said Mrs Pryce. "Or a young one to be afraid of inheriting it. A nasty letter would be a cheap way to begin." She closed the file. "We cannot prove it, and we shall not say it. But put it in the second pocket."
+@end
+
+@words
+negligence | n. | failure to take enough care, so that somebody is hurt | 過失 | sue for negligence
+duty of care | n. | the legal duty not to harm others by carelessness | 注意義務 | owe a duty of care
+breach | n. | the act of breaking a rule or a duty | 違反 | a breach of duty
+snail | n. | a small slow animal with a shell | 蝸牛 | a dead snail
+float | v. | to stay on the surface of a liquid | 漂浮 | float out of the bottle
+settle | v. | to end a case by agreement, without a trial | 和解 | settle out of court
+claim | n. | a demand for money or property | 請求、求償 | a claim for damages
+poppy seed | n. | a tiny black seed used on bread | 罌粟籽 | a poppy seed bun
+@end
+@quiz
+? Why could Mrs Donoghue not simply use a contract?
+- She had not finished the bottle.
++ Her friend had bought the ginger beer.
+- The café was closed.
+- Contracts did not exist in Scotland.
+= 付錢的是朋友，她和店家沒有契約關係，才得走過失這條路。
+? Who is my "neighbour" in Lord Atkin's sense?
+- The person who lives next door
+- Anybody who asks me for help
+- Every customer who has a receipt
++ Anybody whom my actions could easily hurt, so that I ought to think of them
+= 法律上的鄰人是「我應該想到會被我影響的人」，不是住隔壁的人。
+? What was never proved in the case?
++ That there had been a snail in the bottle
+- That Mr Stevenson made ginger beer
+- That Lord Atkin was a judge
+- That Paisley is in Scotland
+= 上議院只回答法律問題，雙方後來和解，蝸牛的事從沒審過。
+? What was wrong with Mr Finch's story?
+- His tooth was not broken.
+- He had not paid for the bun.
++ The bakery makes poppy buns only on Saturdays, but he said that he had bought one on a Thursday.
+- Glass is never green.
+= 罌粟籽麵包只有週六才做，日期對不上。
+@end
+@write A waiter spills hot soup on a guest's arm. Use the four steps (duty, breach, cause, damage) to discuss whether the restaurant must pay.
+The restaurant owes a duty of care to every guest, because a careless waiter can easily hurt them. The next question is whether he was careless. If he was running with four plates, he probably was, but if another guest suddenly pushed him, perhaps he was not. The soup clearly caused the burn, since the skin was healthy before. Finally, there must be real damage, for example a doctor's bill or a day without work. If all four answers are yes, the restaurant should pay.
+@end
+
+# No Vehicles in the Park
+> Explain why words in a law can be unclear.
+> Say what makes a taking into a theft.
+> Use both to answer Martin's accusation.
+
+## A policeman at the bakery
+On a wet Thursday morning a young policeman stood in the bakery and looked unhappy. Martin Pell had reported a theft. Two things were missing from his aunt's kitchen, he said: a brown book of recipes, handwritten, more than fifty years old, and four thousand pounds in cash from the flour tin. Samira Khan had the only other key.
+"I have the book," said Samira at once. "It is at home, on my shelf. She gave it to me in January. She said that her eyes were too bad, and that I should write the new ones in." "And the money?" asked the policeman. "I did not know that there was any money in the flour tin," said Samira. "I would have told her that it was unhygienic."
+Daniel had never been so glad to know a paragraph by heart.
+
+## Five words
+"Taking a thing that is not yours" is what most people would call theft. The law is more careful. Section one of the Theft Act 1968 says that a person is guilty if he dishonestly appropriates property belonging to another, with the intention of permanently depriving the other of it [6].
+Each piece must be there. You must take the thing, or treat it as your own. It must be property. It must belong to somebody else. You must mean to keep it from the owner for good, so a friend who borrows your umbrella and brings it back is rude but not a thief. And you must do it dishonestly.
+What does "dishonestly" mean? The Act gives some help in section two. A person is not dishonest if he honestly believes that he has a right to the thing, or that the owner would agree if she knew about it [6]. It is the state of your mind that counts, and not only the movement of your hand. The same hand takes the same book from the same shelf. In one case it is a crime, and in the other it is a present.
+@table Theft or not?
+What happened | Theft? | Which piece is missing?
+Somebody takes your bicycle and sells it | Yes | None
+You take the wrong black coat from a party | No | Dishonesty: you thought that it was yours
+A neighbour borrows your ladder without asking and returns it | Probably no | He did not mean to keep it for good
+Samira takes home a book that she was given | No | It was hers, or she believed that it was
+@end
+
+## The park
+"But 'dishonest' is only a word," said the policeman, who was called Rees and was interested in spite of himself. "Who decides what it means?" "People like me argue about it," said Daniel, "and people like Mrs Pryce win."
+In 1958 the philosopher H. L. A. Hart gave a famous example. Imagine a sign at the gate of a park: No vehicles in the park. A car is clearly forbidden. But what about a bicycle? Roller skates? A toy car? Every rule, Hart said, has a clear centre and an unclear edge. At the centre the words decide. At the edge somebody has to choose.
+Another scholar, Lon Fuller, answered him with a better joke. Suppose that some old soldiers want to put a real army truck in the park, on a stone base, as a memorial. It is certainly a vehicle. Is it forbidden? Fuller thought that you cannot even begin to read a rule without asking what it is for [7]. Is the sign there for quiet, for safety or for clean air? The truck is silent, safe and does not smoke.
+Judges use both ideas. They start with the ordinary meaning of the words. When that is not enough, they look at the purpose.
+@fig parkrule | A rule has a clear centre and an unclear edge. At the edge you have to ask what the rule is for.
+
+## The flour tin
+Constable Rees wrote it all down. The book was not stolen, as far as he could see. The money was another matter. "Did anybody else know about the tin?" he asked. Samira thought about it. "Joan, perhaps. She cleaned the shelves. And Dr Webb. Agnes used to pay him for his tomatoes from it."
+Daniel had a question of his own, and he did not say it aloud. How did Martin know that it was exactly four thousand?
+@key
+A law is a sentence. To use it, you must read every word. To understand it, you must ask what it is for.
+@end
+@case The receipt
+Mrs Pryce was standing on a ladder in the archive when Daniel told her. She stopped with one hand in a box. "Four thousand pounds," she said. "In cash. Oh, Agnes." She came down and went to her own desk, and from the bottom drawer she took a small receipt book.
+On the sixteenth of February, a Monday, Agnes Pell had come to the office with a paper bag. She had paid four thousand pounds into the firm's account, and she had not wanted to say much. "To be used after my death," Mrs Pryce read aloud, "for the costs of an argument about my will." She had thought at the time that old people have strange fears.
+"So she knew that there would be an argument," said Daniel. "On the Monday. Two days after she had signed." They looked at each other across the desk. Outside, a van with a picture of a swimming pool drove slowly by.
+@end
+
+@words
+theft | n. | the crime of stealing | 竊盜 | report a theft
+dishonestly | adv. | in a way that is not honest | 不誠實地 | act dishonestly
+property | n. | something that belongs to somebody | 財物、財產 | lost property
+intention | n. | what you plan or mean to do | 意圖 | a clear intention
+permanently | adv. | for ever | 永久地 | keep it permanently
+vehicle | n. | a machine that carries people or things on roads | 車輛 | a parked vehicle
+purpose | n. | the reason why something is done or made | 目的 | the purpose of the rule
+memorial | n. | an object that helps people to remember | 紀念物 | a war memorial
+@end
+@quiz
+? Your friend takes your umbrella and brings it back the next day. Why is that not theft?
+- An umbrella is not property.
++ She did not intend to keep it from you for good.
+- It was raining.
+- You are friends.
+= 竊盜要有「永久剝奪」的意圖，借了會還就少了這一塊。
+? What did Hart want to show with the park?
+- Parks should be quiet.
+- Toy cars are dangerous.
++ Every rule has a clear centre and an unclear edge.
+- Signs should be larger.
+= 汽車明顯禁止，腳踏車、玩具車就有模糊地帶。
+? What did Fuller add?
++ You must ask what the purpose of a rule is.
+- Soldiers may drive in parks.
+- Only the exact words count.
+- Rules are not necessary.
+= 紀念用的軍車算不算「車輛」？要看這條規定到底要保護什麼。
+? What had happened to the four thousand pounds?
+- Samira had taken it.
+- It had never existed.
+- Joan had spent it in Bristol.
++ Agnes herself had paid it to her solicitors two days after she signed the second will.
+= 她簽完第二份遺囑後兩天，就先付好「以後為遺囑吵架」的費用。
+@end
+@write Your school has a rule: "No food in the library." Write about one clear case and one unclear case, and say how you would decide.
+A clear case is a student who eats fried chicken between the shelves. The words forbid it, and so does the purpose, because oily fingers damage books. An unclear case is a student with diabetes who needs a small sweet. A sweet is food, so the words seem to forbid it. But the rule is there to protect the books and to keep the room clean, and one sweet does no harm to either. I would allow it, and I would add a short sentence to the rule so that nobody has to argue about it again.
+@end
+
+# How Sure Is Sure?
+> Compare the two standards of proof.
+> Explain who has to prove what.
+> See why a signed paper has an advantage.
+
+## The golden thread
+Constable Rees came back on Monday with his cap in his hand, to say that there would be no criminal case against Samira. "My sergeant asked me one question," he said. "Could a jury be sure? And I had to say no."
+In a criminal court the state brings the accusation, and the state has to prove it. The person who is accused does not have to prove anything. In 1935 the highest court explained this in the case of a young farm worker, Reginald Woolmington. His wife had left him, and he had gone to see her with a gun. She was killed. He said that the gun had gone off by accident. The trial judge told the jury that it was up to him to prove it. That was wrong, said Lord Sankey, and he used words that are still quoted: throughout the web of the English criminal law one golden thread is always to be seen, that it is the duty of the prosecution to prove the prisoner's guilt [8].
+It is an uncomfortable case. A young woman was dead, and she could not tell her side of it. But the principle is there for all of us. If you were accused tomorrow of something that you had not done, how would you prove that it never happened?
+
+## Fifty-one and ninety-nine
+And how much proof is enough? In a criminal trial the old phrase is "beyond reasonable doubt". Today judges in England usually tell the jury that they must be sure. In a civil case it is enough that something is more probable than not. Lawyers sometimes joke that one is the ninety-nine per cent test and the other is the fifty-one per cent test [9]. Real judges do not use a calculator, but the picture helps.
+@fig proofscale | The same evidence can be enough for a civil court and not enough for a criminal one.
+Why should there be two standards? Because the two kinds of mistake do not weigh the same. If a criminal court makes a mistake, an innocent person goes to prison. If a civil court makes a mistake, the wrong side pays, and that is bad. But if it demanded ninety-nine per cent, then the wrong side would win nearly every time, because the person who has suffered could almost never prove enough.
+So it can happen that a person is found not guilty in a criminal court and still has to pay in a civil one. The two courts are not contradicting each other. They were asked different questions.
+
+## Who has to push?
+"Our case is civil," said Mrs Pryce. "So we need fifty-one. Whose job is it?" "Martin's," said Daniel. "He wants to use the second will, so he has to show that it is valid."
+"True. But look at the bottom of it." Above the two signatures there was a printed sentence. It said that the will had been signed by Agnes Pell in the presence of both witnesses, who were present at the same time. "That sentence is there for a reason," she said. "When a will looks right and says that everything was done properly, the court begins by believing it. People forget things. A witness says something vague five years later. If a vague memory were enough, no will in the country would be safe. So a judge will want strong evidence before he believes that the paper is wrong [10]."
+Daniel understood. The door was closed, and it was their job to push. "Dr Webb will not say that Joan was missing," he said, counting. "Martin will say that she was there. Joan is afraid. And the paper is on their side."
+"Then find something," said Mrs Pryce, "that is not a memory."
+@table What we have, and what it is
+Evidence | Kind | How strong?
+"It was very quiet, it didn't smell" | A witness remembers | Honest, but vague
+"I went to Bristol on her birthday" | A witness remembers | Better: a fixed date
+The printed sentence on the will | A document | Strong for Martin
+Something with a time on it | ? | Not found yet
+@end
+@key
+A memory can be honest and wrong. Look for the thing that wrote itself down when nobody was thinking about a court.
+@end
+@case Eleven at night
+Joan Tully did not throw anything away. In her kitchen drawer there were three hundred receipts held together with rubber bands. The train ticket from February was not among them. She had bought it on her telephone, she said, with the help of her niece, and she did not know where the telephone kept such things.
+Daniel did. It took him a minute. Whitcombe to Bristol, fourteenth of February, 9.04. The return ticket had been checked by the guard, and the time was still there: 21.47, somewhere between two stations in the snow. There was also a photograph, which her niece had taken. Joan was wearing a paper hat. Behind her stood her sister, a cake, and a clock on the wall that said five past four.
+"Oh," said Joan, when she saw it. "I look dreadful." "Mrs Tully," said Daniel, "you look like the best evidence that I have ever seen."
+Then he asked the question that he had saved. "So when did you sign?" She folded her hands. "On the Sunday," she said. "Agnes rang me. She was alone. The shop was shut. That is why it did not smell of anything."
+@end
+
+@words
+accusation | n. | a statement that somebody has done wrong | 指控 | a false accusation
+prosecution | n. | the lawyers who try to prove somebody's guilt | 檢方 | the prosecution must prove it
+jury | n. | a group of ordinary people who decide in court | 陪審團 | convince the jury
+innocent | adj. | not guilty | 無罪的、清白的 | an innocent person
+standard of proof | n. | how sure a court must be | 證明標準 | a high standard of proof
+contradict | v. | to say the opposite of something | 與…矛盾 | contradict a witness
+vague | adj. | not clear or exact | 模糊的 | a vague memory
+sergeant | n. | a police officer above a constable | （警察）小隊長 | ask the sergeant
+@end
+@quiz
+? Who has to prove the case in a criminal trial?
+- The accused
+- The jury
+- The family of the victim
++ The prosecution
+= 檢方要證明有罪，被告不需要自證清白。
+? Why is the civil standard lower?
++ Otherwise people who have really suffered could almost never win.
+- Civil judges have less time.
+- Civil cases are never important.
+- There are no witnesses in civil cases.
+= 若要求百分之九十九，受害的一方幾乎永遠證明不了，錯誤會倒向另一邊。
+? A man is found not guilty of assault, but a civil court orders him to pay. What does that mean?
+- One of the courts must have made a mistake.
++ The evidence was strong enough for the lower standard, but not for the higher one.
+- He has been punished twice for the same crime.
+- The law has been changed.
+= 兩個法庭用不同的證明標準，回答的是不同的問題。
+? Why is the train ticket better than Joan's memory?
+- It is more colourful.
+- She had forgotten the birthday.
++ It recorded the time at that moment, when nobody was thinking about a will.
+- Judges do not listen to cleaners.
+= 票務系統當下就記了時間，不會被事後的想法影響。
+@end
+@write Some people say, "If he were innocent, he would prove it." Write a reply.
+I understand why people think so, but it is very difficult to prove that something did not happen. Imagine that somebody says you stole a pen three weeks ago. You were at home that evening, but you were alone, so how could you prove it? If the accused had to prove his innocence, anybody could be punished because of a rumour. That is why the state, which has police officers and laboratories, has to do the work. If it cannot make the jury sure, the person goes free, and that is not a mistake in the system but the purpose of it.
+@end
+
+# The Mind of Agnes Pell
+> Explain what a person must understand to make a will.
+> Describe how old cases guide new ones.
+> Solve the puzzle before the hearing.
+
+## Was she herself?
+A week before the hearing Martin's lawyer sent a letter. It was clever. If the court had doubts about the witnesses, it said, then the court should also have doubts about the old lady. She had been forgetful. She had hidden money in flour. Perhaps she had not known what she was doing, not in February and not seven years ago either.
+"He is trying to pull down the whole house," said Daniel. "If neither will is good, the law's own list decides. And the nearest relative is Martin."
+So they had to talk about Agnes's mind, and for that Mrs Pryce took down another old case.
+
+## The man who saw devils
+John Banks lived in the north of England in the nineteenth century. He believed that devils followed him, and that a dead grocer was chasing him. On every other subject he was quite sensible. He made a will and left what he owned to his niece, who had looked after him. After his death a relative said that a man who sees devils cannot make a will.
+In 1870 the judges said that he could. You do not have to be healthy, wise or nice. You must be able to understand three things: what a will does, roughly what you own, and who might expect to receive something from you. And if you have false beliefs, they must not have influenced the will. The devils of John Banks had nothing to say about his niece [11].
+The test is more than 150 years old, and it is still where English courts begin. Agnes had known the price of flour to the penny. On the fourteenth of February she had made a joke about roses. "She was not confused," said Samira, almost angrily. "She was the least confused person in Whitcombe."
+
+## The chain
+"Why does everybody in this office talk about dead people?" asked Samira. "Snails, devils, smoke." It was a fair question.
+English law has always grown from cases. When a high court decides something, it gives reasons, and the lower courts must follow those reasons in similar cases. This is called precedent. It means that a baker and a banker are treated alike, and that you can know the rule before you act. It also means that lawyers spend their lives asking whether two stories are really the same. If yours is different in an important way, you can "distinguish" it, and the old case does not bind you.
+But what if the old decision was wrong? For a long time even the highest court followed its own earlier decisions. In 1966 it announced that it would normally do so, but that it would depart from one when it seemed right to do so [12]. It does not happen often. A chain that is cut every week does not hold anything.
+@fig precedentchain | Decisions of a higher court bind the lower ones. A different kind of case can take a different road.
+@table What the old cases give us
+Case | What it was about | What Daniel needed it for
+Carlill, 1892 | A smoke ball | Was the Christmas promise a contract?
+Donoghue, 1932 | A snail | Did the bakery owe Mr Finch care?
+Woolmington, 1935 | A gun | Who must prove a theft?
+Banks, 1870 | Devils | Could Agnes make a will?
+@end
+
+## The last page of the brown book
+Samira had brought the recipe book, because Constable Rees had asked to see it. Daniel turned the pages carefully. Rye bread, 1974. Hot cross buns, with a drawing. Apprentice's birthday cake, 2015. The writing became larger and shakier towards the end. On the last page there was no recipe at all.
+It was dated Sunday the fifteenth of February. There were only four lines. "S. 9. Two. At the same time. C. on Sat. J. on Sun. Let it rise."
+"It is a recipe for nothing," said Samira. "Two what? Eggs?" Mrs Pryce had come to look over their shoulders. She took off her glasses, and to Daniel's great surprise she began to laugh, very softly, with her hand over her mouth.
+"Do you know what Agnes did before she was a baker?" she asked. "From 1961 to 1963 she was a typist. In this office. For my father. He used to say that she knew the Wills Act better than he did."
+@key
+An old case is not a dead story. It is an answer that is waiting for somebody to ask the same question again.
+@end
+@case Before the hearing
+Everything is on the table now, and there is one chapter left. You have the ticket and the photograph with the clock. You have a kitchen without a smell, and a card on a door. You know what section nine demands, and you know who marked the form with little crosses. You have a paper bag with four thousand pounds, paid on a Monday, for an argument that had not begun.
+There are two puzzles, and only the first one is for the judge. Is the second will valid? The other one is for you. Agnes Pell knew the rule by heart. So why did she break it?
+@end
+
+@words
+hearing | n. | a meeting of a court to decide something | 聽證、開庭 | prepare for the hearing
+relative | n. | a member of your family | 親戚 | the nearest relative
+sensible | adj. | having good judgement | 理智的 | a sensible person
+precedent | n. | an earlier decision that guides later ones | 判例 | follow a precedent
+bind | v. | to force somebody to follow something | 拘束 | the decision binds lower courts
+distinguish | v. | to show that a case is different | 區別（判例） | distinguish an earlier case
+depart from | v. | to do something different from before | 偏離、不再遵循 | depart from a precedent
+typist | n. | a person whose job is to type | 打字員 | work as a typist
+@end
+@quiz
+? According to the case of John Banks, who can make a will?
+- Only people without any illness
+- Only people who are under eighty
++ A person who understands what a will does, roughly what they own, and who might expect something
+- Anybody with a solicitor
+= 不必完全健康，只要懂遺囑的作用、自己的財產和誰有期待就可以。
+? Why must lower courts follow the decisions of higher ones?
++ So that similar cases are treated alike and people can know the rule in advance
+- Because the judges in higher courts are older
+- Because new laws are forbidden
+- So that cases last longer
+= 同樣的事同樣處理，大家事先就知道規則是什麼。
+? What does it mean to "distinguish" an old case?
+- To praise it in public
+- To forget it
+- To show that it was invented
++ To show that your case is different in an important way
+= 證明兩個案子有關鍵差異，就不必受舊判例拘束。
+? What did Agnes do in the early 1960s?
+- She taught law at a university.
++ She worked as a typist in the solicitors' office.
+- She wrote the Wills Act.
+- She bought the bakery from Martin.
+= 她當過這間律師事務所的打字員，對遺囑法很熟。
+@end
+@write Why did Agnes break a rule that she knew by heart? Write your theory before you read the last chapter.
+I think that Agnes signed the second will because Martin was standing next to her and she wanted peace. But she did not want it to be valid. She let Dr Webb sign on Saturday, and she told Martin that Joan could sign on the next day. A man who sells swimming pools would not know that this makes a will useless. Then she paid for the argument in advance and wrote a note in the recipe book. She was too tired to fight with Martin, so she left the fight to the law.
+@end
+
+# The Second Signature
+> Follow a civil hearing from beginning to end.
+> Explain the judge's decision and its reasons.
+> Say what the law can decide and what it cannot.
+
+## A small room
+Daniel had expected wood and wigs. The hearing took place in a room with a blue carpet and a machine for water. There was no jury. In a case about a will, one judge listens and decides. Judge Okafor was a thin woman with a pencil behind her ear, and she had read everything twice.
+Martin's lawyer went first, because it was Martin who wanted to use the will. The signature was real, he said. Nobody denied it. Two people had signed as witnesses, and nobody denied that either. And here was the printed sentence, which said that both had been present at the same time. What more could one ask?
+Then Dr Webb was called. He had put on a tie. He repeated that he had seen Agnes sign on the Saturday at four. Mrs Pryce stood up. "Dr Webb," she said kindly, "I will ask you only one thing, and please answer that and nothing else. When Agnes Pell signed her name, how many people were in the kitchen?"
+He looked at Martin. He looked at the judge's pencil. He had been an honest man for seventy years, and it had only been one small silence. "Three," he said. "Agnes, Mr Pell and I." "Was Joan Tully there?" "No," said Dr Webb. "I supposed that she had signed before. I should have said so. I am ashamed that I did not."
+
+## Bristol, five past four
+Joan Tully was so nervous that she held on to her handbag as if it were a rail. She told the truth in nine short sentences. On Saturday she had been in Bristol. On Sunday Agnes had rung her. The kitchen was cold and clean. Agnes had put the paper on the table, and her own name was already on it. Joan had signed. They had been alone, and they had drunk tea.
+Martin's lawyer tried what he could. It was a long time ago. Might she have mixed up the two weekends? "I might," said Joan. "I mix up all sorts of things. But the clock doesn't." On the screen on the wall there was a photograph of a cake, a paper hat, and a clock that said five past four.
+@fig twodays | What the paper says, and what really happened. The witnesses were never in the room together.
+Then the judge asked a question of her own. "When you came on the Sunday, Mrs Tully, did Mrs Pell say anything about the signature that was already there?" "She said, 'That is my name, Joan, as you can see.'" The judge nodded slowly. "So she acknowledged it in front of you. But Dr Webb was not there to hear it." "No, my lady. He was at church."
+
+## The decision
+Judge Okafor gave her decision after lunch. She read it in a quiet voice, and Daniel thought that he had never heard anything so exciting.
+"The court begins by trusting a will that looks correct," she said. "It takes strong evidence to change that. Here there is strong evidence. Both witnesses, who gain nothing, say the same thing. They are supported by a railway ticket and by a photograph. I find that Mrs Pell signed before one witness on the fourteenth, and acknowledged her signature before the other one on the fifteenth. Section nine demands two witnesses who are present at the same time. There were never two. The will of the fourteenth of February is not valid."
+"It follows that it did not cancel the earlier one either. The will that Mrs Pell made seven years ago was properly signed, and I have heard nothing that makes me doubt her understanding, then or now. That will stands."
+Samira did not cry out. She put her floury hand on Daniel's sleeve, and it left a white print there that he did not brush off for a week.
+
+## Let it rise
+Martin Pell was waiting on the stairs. He did not look like a villain. He looked like a man who owed money for eleven swimming pools. "She told me that Joan could sign on Sunday," he said to nobody in particular. "She said, 'It makes no difference, my dear.' She patted my hand. I thought that she was being sweet."
+"She was," said Mrs Pryce.
+The judge had not explained why Agnes had done it, because she did not have to. A court answers the question that is put before it, and a will is valid or it is not, whatever the reason. But Daniel walked back to the office through the rain and tried to put the rest together.
+A tired woman of eighty-one, or eighty-two, with a nephew who came every evening with a form. She could have said no. Then he would have come again, and there would have been more letters about broken teeth. So she said yes. She signed with her real name, in front of a man who would never tell a lie if he was asked properly. She sent the form for the second signature one day late. She knew what that would do, because she had typed it herself a hundred times, in 1962, on a machine without a correction key. Then she wrote it down in the only book that Samira was sure to read, and she paid for the lawyers.
+@table The puzzle of Agnes Pell
+Clue | What it meant
+A real signature | Nothing was forged. That was never the question
+A kitchen that did not smell | Joan signed on a Sunday
+"Her name is on the paper, isn't it?" | An honest man was avoiding an answer
+4,000 pounds on Monday | Agnes expected the argument
+"S. 9. Two. At the same time." | Agnes knew the rule that she was breaking
+"Let it rise" | Wait. It will come out by itself
+@end
+"Can we prove that?" he asked Mrs Pryce. "That she did it on purpose?" "No," she said, and she hung up her wet coat. "It might have been a mistake. Old ladies make mistakes. That is what I would have to say, if anybody asked me properly." She put the kettle on. "Nobody has."
+@key
+The law can tell you whether a signature counts. It cannot tell you what a person was thinking when she wrote it. For that you need the whole story.
+@end
+@case Saturday
+On the first Saturday in May the bakery opened again at seven. The queue went round the corner. There was a new sign above the window, and it had been painted by hand: Pell and Khan. The P looked like a spoon.
+Daniel stood in the line with everybody else. When it was his turn, Samira gave him a poppy bun and refused his money. "No, no," he said. "Offer, acceptance, consideration. If you do not take my pound, it is only a gift." "Then it is a gift," said Samira. "Next, please."
+He ate it on the way to the office. There was no glass in it, and it was still warm.
+@end
+
+@words
+judge | n. | the person who decides in a court | 法官 | the judge's decision
+deny | v. | to say that something is not true | 否認 | deny an accusation
+handbag | n. | a small bag that you carry with you | 手提包 | hold a handbag
+acknowledge | v. | to say openly that something is true or yours | 承認 | acknowledge a signature
+cancel | v. | to end something so that it has no effect | 撤銷、取消 | cancel the earlier will
+forge | v. | to make a false copy in order to deceive | 偽造 | forge a signature
+villain | n. | the bad person in a story | 反派 | look like a villain
+on purpose | phr. | because you want to, not by accident | 故意 | do it on purpose
+@end
+@quiz
+? Why was the second will not valid?
+- The signature was forged.
+- Agnes did not know what she was doing.
++ The two witnesses were never present at the same time.
+- It was written on a printed form.
+= 簽名是真的、頭腦也清楚，問題只在兩位證人從沒同時在場。
+? What changed Dr Webb's answer?
+- He was promised some money.
+- Joan had spoken to him.
+- He had found a photograph.
++ He was asked one clear question that he could not walk around.
+= 之前沒人直接問「房間裡有幾個人」，他就含糊帶過。
+? What happened to the first will?
++ It was still valid, because the second one had no effect at all.
+- It had been cancelled in February.
+- It was shared with Martin.
+- It had been burned.
+= 第二份無效，就連「取消第一份」的效果也沒有。
+? What did the judge not explain?
+- What section nine demands
++ Why Agnes had done it
+- Which will was valid
+- Who had been in the kitchen
+= 法院只回答有沒有效，至於 Agnes 是不是故意的，法律不需要回答。
+@end
+@write Was it right that a small mistake in the signing decided who got the bakery? Give your opinion and one argument against it.
+I think that the decision was right, because the rule is clear and it is the same for everybody. If judges could ignore the rule whenever a will seemed honest, every family would try its luck in court. In this case the rule also protected an old woman from pressure, which is exactly what it is for. On the other hand, there must be cases in which the rule hurts the wrong person, for example when two honest witnesses simply came on different days. Perhaps the law could allow a judge to forgive such a mistake if the evidence were very strong.
+@end
+
+@refs
+[1] Wills Act 1837, section 9. The National Archives, legislation.gov.uk. | https://www.legislation.gov.uk/ukpga/Will4and1Vict/7/26/section/9
+[2] Wills Act 1837, section 15. The National Archives, legislation.gov.uk. | https://www.legislation.gov.uk/ukpga/Will4and1Vict/7/26/section/15
+[3] Carlill v Carbolic Smoke Ball Company [1893] 1 QB 256 (decided in December 1892). | https://law.justia.com/cases/foreign/united-kingdom/1-q-b-256-1893.html
+[4] Thorner v Major [2009] UKHL 18. Discussed in: The limits of proprietary estoppel: Thorner v Major. University College Cork. | https://cora.ucc.ie/items/0cb78b6e-799d-4ee1-86dd-50a8b0d7fb18
+[5] Donoghue v Stevenson [1932] AC 562. Background: The Open University Law School, The snail that never was? 90 years on. | https://law-school.open.ac.uk/blog/snail-never-was-90-years
+[6] Theft Act 1968, sections 1 and 2. The National Archives, legislation.gov.uk. | https://www.legislation.gov.uk/ukpga/1968/60/section/1
+[7] Hart, H. L. A. (1958). Positivism and the separation of law and morals. Harvard Law Review, 71, 593–629; and Lon Fuller's reply in the same volume. Background. | https://balkin.blogspot.com/2008/07/revisting-hart-v-fuller-no-vehicles-in.html
+[8] Woolmington v Director of Public Prosecutions [1935] AC 462. Background. | https://en.wikipedia.org/wiki/Woolmington_v_DPP
+[9] Incorporated Council of Law Reporting. Standard and burden of proof. | https://www.iclr.co.uk/knowledge/glossary/standard-and-burden-of-proof
+[10] Sherrington v Sherrington [2005] EWCA Civ 326. Summary. | https://swarb.co.uk/category/Wills-and-Probate/page/16
+[11] Banks v Goodfellow (1870) LR 5 QB 549. Summary. | https://www.mentalhealthlaw.co.uk/Banks_v_Goodfellow_%281870%29_LR_5_QB_549
+[12] Practice Statement (Judicial Precedent) [1966] 1 WLR 1234. Background. | https://en.wikipedia.org/wiki/Practice_Statement
+@end
