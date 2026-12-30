@@ -14,8 +14,8 @@ import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-suppo
 import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261229-books18';
 import {chapterOpen} from './star-progress.js?v=20261228-stars1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261228-stars1';
-import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261225-shelf1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261229-words1';
+import {mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261230-shelves1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261230-shelves1';
 import {renderEverydayEnglish,bindEverydayEnglish} from './everyday-english.js?v=20261226-ee1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261228-stars1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
@@ -31,7 +31,7 @@ import {FOCUS_TOPICS,focusTopicsForWords,renderFocus,startFocus,gradeFocus,advan
 import { startLearningGame, puzzlePick, gradePuzzle, renderLearningGame } from './learning-games.js?v=20261215-audio1';
 import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, novelResume, novelNote, chapterSearch, renderReadingStudio, renderOutput, speakingTransition } from './studios.js?v=20261225-voice1';
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261229-voice17';
-import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261228-sync1';
+import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261230-shelves1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261229-words1';
 import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261224-dict1';
 import { mountSelectLookup } from './select-lookup.js?v=20261224-dict1';
@@ -63,9 +63,10 @@ import {
   renderNovelGrammarModal,
   renderNovelLookupModal,
   renderNovels
-} from './extra-views.js?v=20261228-stars1';
+} from './extra-views.js?v=20261230-shelves1';
 import {packBooks,articlePack,planPack} from './library-pack.js?v=20261223-mystery1';
-import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261223-book1';
+import {identicalBook,mergeBookImport,shelfRows} from './library-shelf.js?v=20261230-shelves1';
+import {addToShelf,createShelf,deleteShelf,ownShelf,removeFromShelf,renameShelf} from './library-shelves.js?v=20261230-shelves1';
 import {bookCategory,categoryLabel,isCategory,saveCategories} from './library-categories.js?v=20261223-b1';
 import {
   deleteBook,
@@ -118,7 +119,7 @@ const uiState = {
   novelBooks: [],novelLibraryLoading:true,novelLibraryError:false,
   activeBookId: null,
   readerFrom: null,
-  novelLoading: false,novelImportSummary:'',shelfOptions:{query:'',format:'all',status:'all',sort:'recent',category:'all'},shelfBatch:false,shelfPicked:[],shelfBatchCategory:'fiction',
+  novelLoading: false,novelImportSummary:'',shelfOptions:{query:'',format:'all',status:'all',sort:'recent',category:'all',own:''},shelfBatch:false,shelfPicked:[],shelfBatchCategory:'',shelfNaming:'',shelfNamingBook:'',shelfPutOpen:'',
   novelError: '',
   dictCacheCount: 0,
   bilingualCount: 0, bundleCount:0,
@@ -413,7 +414,7 @@ const deferredFiles={
  university:'./university-press.js?v=20261229-voice17',
  openLibrary:'./open-library.js?v=20261224-read2',
  mysteryShelf:'./mystery-shelf.js?v=20261224-read2',
- libraryFloors:'./library-floors.js?v=20261224-dict1',
+ libraryFloors:'./library-floors.js?v=20261230-shelves1',
  art:'./astral-art.js?v=20261217-astral5',
  desk:'./detective-play.js?v=20261227-big1',
  mystery:'./mystery-hub.js?v=20261217-mystery1',
@@ -950,17 +951,48 @@ document.addEventListener('click', async e => {
     try{status.textContent=await (await deferredModule('bookExport')).exportBook(book,d.bookExport);}catch(err){status.textContent='匯出沒有成功：'+err.message;}finally{btn.disabled=false;}return;
   }
   if(d.shelfRetry!==undefined){await refreshNovelLibrary();return;}
-  if(d.shelfApply!==undefined||d.shelfClear!==undefined){uiState.shelfOptions=d.shelfClear!==undefined?{query:'',format:'all',status:'all',sort:'recent',category:'all'}:{...uiState.shelfOptions,query:($('shelfQuery')?.value||'').slice(0,150)};render();return;}
+  if(d.shelfApply!==undefined||d.shelfClear!==undefined){uiState.shelfOptions=d.shelfClear!==undefined?{query:'',format:'all',status:'all',sort:'recent',category:'all',own:''}:{...uiState.shelfOptions,query:($('shelfQuery')?.value||'').slice(0,150)};render();return;}
   if(d.shelfCategory){
     if(d.shelfCategory!=='all'&&!isCategory(d.shelfCategory))return;
     const fromFloor=uiState.view!=='novels';
-    uiState.shelfOptions=fromFloor?{query:'',format:'all',status:'all',sort:'recent',category:d.shelfCategory}:{...uiState.shelfOptions,query:($('shelfQuery')?.value||'').slice(0,150),category:d.shelfCategory};
+    uiState.shelfOptions=fromFloor?{query:'',format:'all',status:'all',sort:'recent',category:d.shelfCategory,own:''}:{...uiState.shelfOptions,query:($('shelfQuery')?.value||'').slice(0,150),category:d.shelfCategory};
     if(fromFloor){uiState.activeBookId=null;navigate('novels');$('shelfQuery')?.closest('.card')?.scrollIntoView({block:'start'});}else render();return;
+  }
+  // 我的分類: the person's own shelves (js/library-shelves.js).
+  if(d.shelfOwn!==undefined){
+    const fromFloor=uiState.view!=='novels';uiState.shelfNaming='';
+    uiState.shelfOptions={query:'',format:'all',status:'all',sort:uiState.shelfOptions.sort||'recent',category:'all',own:ownShelf(d.shelfOwn,studioLog())?d.shelfOwn:''};
+    if(fromFloor){uiState.activeBookId=null;navigate('novels');$('ownShelves')?.scrollIntoView({block:'start'});}else render();return;
+  }
+  if(d.shelfNew!==undefined||d.shelfRename){
+    uiState.shelfNaming=d.shelfRename||'new';uiState.shelfNamingBook=d.shelfNew||'';render();
+    const field=$('ownShelfName');field?.scrollIntoView({block:'center'});field?.focus({preventScroll:true});return;
+  }
+  if(d.shelfNamingCancel!==undefined){const book=uiState.shelfNamingBook;uiState.shelfNaming='';uiState.shelfNamingBook='';render();if(book)document.querySelector('[data-shelf-put="'+CSS.escape(book)+'"]')?.scrollIntoView({block:'center'});return;}
+  if(d.shelfFill){
+    uiState.shelfOptions={...uiState.shelfOptions,own:'',category:'all'};uiState.shelfBatch=true;uiState.shelfPicked=[];uiState.shelfBatchCategory='own:'+d.shelfFill;render();
+    $('shelfBatchCategory')?.scrollIntoView({block:'center'});return;
+  }
+  if(d.shelfDelete){
+    const s=ownShelf(d.shelfDelete,studioLog());if(!s||!window.confirm('要刪除「'+s.name+'」這個分類嗎？裡面的書都會留在書架上。'))return;
+    try{deleteShelf(s.id);uiState.shelfOptions={...uiState.shelfOptions,own:''};uiState.shelfNaming='';if(uiState.shelfBatchCategory==='own:'+s.id)uiState.shelfBatchCategory='';render();showToast('已刪除分類「'+s.name+'」，書都還在');}catch(err){showToast('分類未能刪除：'+err.message);}return;
+  }
+  if(d.shelfForget){
+    const s=ownShelf(d.shelfForget,studioLog()),here=new Set(uiState.novelBooks.map(b=>b.id));if(!s)return;
+    try{const n=removeFromShelf(s.id,Object.keys(s.books).filter(id=>!here.has(id)));render();showToast('已從「'+s.name+'」拿掉 '+n+' 本');}catch(err){showToast('分類未能保存：'+err.message);}return;
+  }
+  if(d.shelfTake!==undefined){
+    const s=ownShelf(uiState.shelfOptions.own,studioLog());if(!s||!uiState.shelfPicked.length)return;
+    try{const n=removeFromShelf(s.id,uiState.shelfPicked);uiState.shelfPicked=[];render();showToast('已從「'+s.name+'」拿掉 '+n+' 本');}catch(err){showToast('分類未能保存：'+err.message);}return;
   }
   if(d.shelfBatch!==undefined){uiState.shelfBatch=!uiState.shelfBatch;uiState.shelfPicked=[];render();return;}
   if(d.shelfPickAll!==undefined||d.shelfPickNone!==undefined){uiState.shelfPicked=d.shelfPickNone!==undefined?[]:shelfRows(uiState.novelBooks.filter(b=>b.id!==SAMPLE_BOOK.id),studioLog(),uiState.shelfOptions).rows.map(r=>r.book.id);render();return;}
   if(d.shelfBatchApply!==undefined){
-    const to=$('shelfBatchCategory')?.value,known=new Set(uiState.novelBooks.map(b=>b.id)),chosen=uiState.shelfPicked.filter(id=>known.has(id));if(!isCategory(to)||!chosen.length)return;
+    const to=$('shelfBatchCategory')?.value,known=new Set(uiState.novelBooks.map(b=>b.id)),chosen=uiState.shelfPicked.filter(id=>known.has(id));
+    if(to?.startsWith('own:')&&chosen.length){
+      try{const s=ownShelf(to.slice(4),studioLog());if(!s)throw Error('找不到這個分類');const n=addToShelf(s.id,chosen.map(shelfEntry));uiState.shelfPicked=[];uiState.shelfBatch=false;uiState.shelfOptions={query:'',format:'all',status:'all',sort:uiState.shelfOptions.sort||'recent',category:'all',own:s.id};render();$('ownShelves')?.scrollIntoView({block:'start'});showToast(n?'已放 '+n+' 本進「'+s.name+'」':'這幾本本來就在「'+s.name+'」');}catch(err){showToast('分類未能保存：'+err.message);}return;
+    }
+    if(!isCategory(to)||!chosen.length)return;
     try{const n=saveCategories(Object.fromEntries(chosen.map(id=>[id,to])));uiState.shelfPicked=[];render();showToast('已將 '+n+' 本改為「'+categoryLabel(to)+'」');}catch(err){showToast('分類未能保存：'+err.message);}return;
   }
   if(d.shelfAccept!==undefined){
@@ -1769,9 +1801,13 @@ document.addEventListener('change', async e => {
     }
   } else if (t.dataset.bookCategory) {
     try{saveCategories({[t.dataset.bookCategory]:t.value});render();showToast('已改為「'+categoryLabel(t.value)+'」');}catch(err){render();showToast('分類未能保存：'+err.message);}
+  } else if (t.dataset.shelfToggle) {
+    const id=t.dataset.book,s=ownShelf(t.dataset.shelfToggle,studioLog()),b=uiState.novelBooks.find(x=>x.id===id);uiState.shelfPutOpen=id;
+    try{if(!s||!b)throw Error('找不到這個分類或這本書');if(t.checked)addToShelf(s.id,[shelfEntry(id)]);else removeFromShelf(s.id,[id]);render();document.querySelector('[data-shelf-toggle="'+CSS.escape(s.id)+'"][data-book="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});showToast((t.checked?'已放進「':'已從「')+s.name+(t.checked?'」':'」拿掉'));}catch(err){render();showToast('分類未能保存：'+err.message);}
   } else if (t.dataset.shelfPick) {
     uiState.shelfPicked=t.checked?[...new Set([...uiState.shelfPicked,t.dataset.shelfPick])]:uiState.shelfPicked.filter(id=>id!==t.dataset.shelfPick);
-    const apply=document.querySelector('[data-shelf-batch-apply]');if(apply){apply.disabled=!uiState.shelfPicked.length;apply.textContent='套用到 '+uiState.shelfPicked.length+' 本';}
+    for(const apply of document.querySelectorAll('[data-shelf-batch-apply]')){apply.disabled=!uiState.shelfPicked.length;apply.textContent='套用到 '+uiState.shelfPicked.length+' 本';}
+    const take=document.querySelector('[data-shelf-take]');if(take)take.disabled=!uiState.shelfPicked.length;
   } else if (t.id==='shelfBatchCategory') {
     uiState.shelfBatchCategory=t.value;
   } else if (['shelfFormat','shelfStatus','shelfSort'].includes(t.id)) {
@@ -1855,6 +1891,17 @@ async function showDictCount(){
  const [n,m]=await Promise.all([bilingualCount(),bundledDictionary()]),out=$('globalDictCount');if(!out)return;
  out.textContent=m&&n>=m.wordCount?'已下載完整字典（'+n.toLocaleString()+' 詞），沒有網路也能查。':'有網路時不用下載就能查'+(m?' '+m.wordCount.toLocaleString()+' 個單字與片語':'')+'。想在沒有網路時也能查，再下載到這台裝置'+(m?'':'（現在連不上字典資料）')+'。目前本機有 '+n.toLocaleString()+' 詞。';
 }
+function shelfEntry(id){const b=uiState.novelBooks.find(x=>x.id===id);return {id,title:b?bookIdentity(b).title:''};}
+document.addEventListener('submit',event=>{
+ if(!event.target.matches?.('[data-shelf-form]'))return;event.preventDefault();
+ const name=$('ownShelfName')?.value||'',naming=uiState.shelfNaming,book=uiState.shelfNamingBook;
+ try{
+  let id=naming;if(naming==='new'){id=createShelf(name);if(book)addToShelf(id,[shelfEntry(book)]);}else renameShelf(id,name);if(book)uiState.shelfPutOpen=book;
+  uiState.shelfNaming='';uiState.shelfNamingBook='';if(!book)uiState.shelfOptions={query:'',format:'all',status:'all',sort:uiState.shelfOptions.sort||'recent',category:'all',own:id};
+  render();if(book)document.querySelector('[data-shelf-put="'+CSS.escape(book)+'"]')?.scrollIntoView({block:'center'});showToast(naming!=='new'?'已改名':book?'已建立分類，並放進這本書':'已建立分類，接著挑書放進去');
+ }catch(err){showToast(err.message);$('ownShelfName')?.focus();}
+});
+document.addEventListener('toggle',event=>{const d=event.target.closest?.('[data-shelf-put]');if(!d||d!==event.target||!d.isConnected)return;if(d.open)uiState.shelfPutOpen=d.dataset.shelfPut;else if(uiState.shelfPutOpen===d.dataset.shelfPut)uiState.shelfPutOpen='';},true);
 let autoDictionaryStarted=false;
 async function prepareBuiltInDictionary(){
  const manifest=await bundledDictionary();
