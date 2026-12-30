@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {sdk} from './fake-firebase.mjs';
 const pw=createRequire(import.meta.url)('playwright'),engine=process.env.ECU_ENGINE||'chromium',base=process.env.SITE_URL||'http://127.0.0.1:8765/',own=new URL(base).host;
 const cloud=new Map(),disk=new Map(),errors=[],ok=t=>console.log('ok   '+t);let limit='',driveOn=false,cut=0,sets=0;
-const browser=await pw[engine].launch();
+const open=[]; // Safari's engine only keeps files (Blobs) in a profile of its own, not in a private window
 const list=()=>{let s='';const h=cloud.get('ecuCloud/latest/chunks/files-head');for(let i=0;i<JSON.parse(h.data).count;i++)s+=cloud.get('ecuCloud/latest/chunks/files-'+i).data;return JSON.parse(s);};
 // Google Drive, as far as the site uses it.
 async function google(r){
@@ -18,7 +18,7 @@ async function google(r){
  return give({files:/mimeType='/.test(u.searchParams.get('q'))?[]:[...disk].filter(([,f])=>f.body).map(([id,f])=>({id,name:f.name}))});
 }
 async function phone(shots){
- const ctx=await browser.newContext({viewport:{width:393,height:852},hasTouch:true,isMobile:true,deviceScaleFactor:shots?2:1});
+ const ctx=await pw[engine].launchPersistentContext('',{viewport:{width:393,height:852},hasTouch:true,isMobile:true,deviceScaleFactor:shots?2:1});open.push(ctx);
  await ctx.exposeFunction('__cloud',async(what,k,v)=>{if(what==='set'){if(/\/x-/.test(k)){sets++;if(cut&&sets>cut)throw Error('cut off');}cloud.set(k,v);}if(what==='delete')cloud.delete(k);return cloud.get(k)??null;});
  await ctx.route(u=>u.host!==own&&/^http/.test(u.protocol),r=>{const url=r.request().url(),m=/firebase-(\w+)\.js/.exec(url);if(m)return r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:sdk[m[1]]});return /www\.googleapis\.com/.test(url)?google(r):r.abort();});
  await ctx.route(/js\/file-sync\.js/,async r=>{const x=await r.fetch();await r.fulfill({response:x,body:(await x.text()).replace('LIMIT=600e6','LIMIT='+(limit||'600e6'))});});
@@ -73,4 +73,4 @@ await press(one,'連接 Google 雲端硬碟');const link=one.getByRole('link',{n
 driveOn=true;await press(one,'連接 Google 雲端硬碟');await settled(one);assert.equal(list().units['song/s6'].p[1][2],'d');assert.equal([...disk.values()].find(f=>f.body).body.length,2600000);
 await sync(two,/沒下載/);assert(!(await has(two,'song')).includes('s6'));await press(two,'連接 Google 雲端硬碟');await settled(two);assert.equal(await print(two,'song','s6'),await print(one,'song','s6'));ok('no room: the rest goes through her own Google Drive');
 assert(await two.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-assert.deepEqual(errors,[]);await browser.close();console.log('books and songs, '+engine+': passed');
+assert.deepEqual(errors,[]);await Promise.all(open.map(c=>c.close()));console.log('books and songs, '+engine+': passed');
