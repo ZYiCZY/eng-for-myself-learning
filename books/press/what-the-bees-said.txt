@@ -1,0 +1,758 @@
+title: What the Bees Said
+subtitle: False Honey, an Honest Woman and Twelve Hives of Witnesses
+level: B2
+subject: 食品科學與供應鏈
+colour: #a8742a
+intro: 七十四歲的 Ulla 養了一輩子蜂，她的蜂蜜拿過三次金牌，今年卻被實驗室驗出摻了玉米糖漿。她說她沒有加任何東西，超市裡最便宜的蜂蜜卻全部過關。討厭戶外的資料分析師 Femke 被派來結案，卻發現蜂箱的重量每逢星期天就停止增加，而花是不放假的。要靠同位素化學、消費心理學、資料分析、蜜蜂的舞蹈、供應鏈和法律，才知道糖漿從哪裡來。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# The Golden Jar
+> Explain what honey is and what it must not contain.
+> Describe a person who is accused by a measurement.
+> Say why a correct result can still lead to a wrong conclusion.
+
+## Page four
+Femke Aalders did not like nature. It was full of things that moved without having been asked. She worked for the Food Authority, on the sixth floor, with two screens and a plant made of plastic. She looked for patterns in numbers, and when she had found one, somebody else had to put on rubber boots.
+"Not this time," said her boss. "They're all on holiday. It's a small thing. An old woman's put sugar in her honey. You drive there, you let her sign page four, and you come home."
+On page one there was a photograph of a jar. The honey in it was dark gold, and the light went through it as if through a church window. Ulla Sand, High Meadow. Gold medal 2019, 2021 and 2023. On page two there was a letter from the jury of the honey fair. On page three there was a number from the laboratory.
+Sugar from maize or cane: 18 per cent.
+On page four there was a line for a signature.
+
+## What honey is
+On the train Femke read the rules, because she always read the rules.
+Honey begins in a flower. The plant makes a thin, sweet water, the nectar, and most of it is really only water. A bee sucks it up and carries it home in a special stomach. On the way she mixes it with substances of her own. In the hive she passes it on from mouth to mouth, and then it is put into small cells made of wax. Now the bees stand around it and beat their wings, day and night, until most of the water has gone. Honey is ready when there is hardly any water left for bacteria to live in. That is why it can stand in a cupboard for years.
+The countries of the world have agreed on a common rule for food, and it is very short. Honey comes from bees, and the bees get it from plants. Nobody may add anything to it, neither sugar nor anything else [1].
+It is a hard rule. Even if you only add a single spoon of sugar, and even if nobody can taste it, it is not honey any more. It is something with honey in it.
+@case Page four stays empty
+The house stood on a hill at the end of a road with grass in the middle. A woman in a white suit was coming down the meadow. She was tall and thin, and she was walking very slowly, as if she was carrying a full glass.
+"Stay there," she called. "Don't wave your arms about. What do you want?"
+"Food Authority," called Femke, without moving her arms.
+Ulla Sand took off her hat with the net. She had white hair, a brown face, and very light eyes. She read all four pages, standing in the grass, and she took her time. When she had come to the number, she read it again.
+"That's wrong," she said.
+"The laboratory measured it twice," said Femke.
+"Then it's right," said the old woman. "And I still didn't put anything in." She gave the pages back. "I've been doing this for fifty-one years. I'm not going to sign that. You may write down that I was unfriendly."
+"You weren't unfriendly."
+"I can be," said Ulla Sand.
+@end
+
+## Two sentences that do not fit
+Femke sat down on a bench in front of the house and opened her computer on her knees. Something was buzzing beside her ear. She pretended not to notice it.
+She had two sentences. There is sugar from maize in this honey. Ulla Sand put nothing in it. If you believe that both of them are true, you have a problem. Most people solve it by throwing away one of the sentences, usually the one that was spoken by an old woman and not by a machine.
+"Did you feed them?" she asked. "The bees? I've read that people do that."
+"In October," said Ulla. "They need something for the winter, because I take their honey away. They get sugar from me, ordinary sugar from beets, from the shop. By spring it's all been eaten up. In summer they don't get anything. That would be cheating, and it would be stupid as well. In summer they've got the whole hill."
+Sugar from beets. Femke wrote it down. Then she looked at page three again. Maize or cane.
+She did not know yet why these words were important. She only noticed that they were not the same.
+@key
+A measurement can tell you what is in a jar. It cannot tell you how it got there, or who wanted it to. These are three questions, and each of them needs its own evidence.
+@end
+
+@words
+nectar | n. | sweet liquid that plants make | 花蜜 | collect nectar
+hive | n. | a box where bees live | 蜂箱 | twelve hives
+wax | n. | the material that bees build with | 蠟 | cells made of wax
+bacteria | n. | very small living things, some cause illness | 細菌 | bacteria need water
+jury | n. | a group of people who judge a competition | 評審團 | a letter from the jury
+laboratory | n. | a room for scientific tests | 實驗室 | a result from the laboratory
+sign | v. | write your name on a document | 簽名 | sign page four
+beet | n. | a root plant that sugar can be made from | 甜菜 | sugar from beets
+@end
+@quiz
+? What did the laboratory find in Ulla's honey?
+- Water from the river
+- Wax from candles
++ Sugar that came from maize or cane
+- A medicine for bees
+= 驗出約 18% 的糖來自玉米或甘蔗，不是花蜜。
+? How do bees turn nectar into honey?
++ They mix it with their own substances and let most of the water dry out.
+- They cook it with their body heat.
+- They bury it in the ground.
+- They mix it with rain.
+= 蜜蜂加入自己的酵素，再不停搧翅膀，把大部分水分蒸發掉。
+? What does the common rule about honey say?
+- A little sugar is allowed.
+- Honey must be golden.
+- Only winners of medals may sell it.
++ Nothing at all may be added.
+= 國際標準規定蜂蜜不能添加任何東西，加一匙糖就不算蜂蜜。
+? What did Ulla give her bees in October?
+- Honey from another country
++ Ordinary sugar from beets
+- Syrup from maize
+- Nothing
+= 她秋天餵的是甜菜糖，和驗出的玉米糖不同種，這是第一個線索。
+@end
+@write Describe a food that your family makes. What belongs in it, and what would never be allowed?
+My grandmother's dumplings have three things in them: potatoes, flour and one egg. She does not discuss it. Once my uncle put a little cheese into the mixture, secretly, because he is a modern person. She ate one, laid down her fork and asked who had died. He said that they tasted better like that. "Perhaps," she said, "but then you must find another name for them." Since then we have had two dishes. The other one is called Uncle Paul, and it is quite good.
+@end
+
+# Heavy and Light
+> Explain how plants leave a signature in sugar.
+> Calculate a share from two numbers.
+> Say what a test cannot see.
+
+## Two kinds of carbon
+"Sugar is sugar," said Casimir Roe. "You can't taste any difference. You can't see any under the microscope, either. But you can weigh it."
+He was the chemist who had written page three. Femke had called him from the bench, and she had expected him to be annoyed. He was delighted. Nobody ever called him.
+Everything that lives is made of carbon, he explained, and there are two kinds of carbon that do not change with time. Nearly all of it is light. About one atom in a hundred is a little heavier. Plants take carbon out of the air, and most of them prefer the light kind. Trees, clover, beets, rice and almost all flowers work in this way.
+But there is a second group of plants which have invented another method, for hot and dry places. Maize belongs to it, and so does sugar cane. They are not so particular. They take more of the heavy carbon. And whatever is made out of the plant later, whether sugar, syrup or popcorn, carries this small difference with it for ever.
+"Think of two bakers," said Casimir. "One picks the nuts out of the dough, and the other one doesn't care. You can bake whatever you like with it. I'll find out whose dough it was."
+@fig twoplants | Most flowers, beets and rice leave the heavy carbon alone. Maize and cane take more of it, and the difference stays in the sugar.
+
+## A witness inside the honey
+"But how do you know what this honey ought to weigh?" asked Femke. "Every meadow's different."
+"That's the good part," said Casimir.
+In honey there is not only sugar. There is also a tiny amount of protein, and it comes from the bees and the pollen. If somebody pours syrup into the honey, the sugar changes, but the protein remains as it was. So you measure both of them. In honest honey they fit together. If they do not, something has been added later [2].
+Scientists write the result as a number with a minus sign. The more negative it is, the lighter the carbon. Honey from flowers has got about minus twenty-five. Sugar from maize has got about minus ten.
+@table Ulla's honey, as it was measured
+What | Value
+The protein, the witness | minus 25.4
+The honey itself | minus 22.5
+Pure sugar from maize | minus 9.7
+@end
+Femke liked calculating when she was nervous. From the witness to the honey it was 2.9 steps. From the witness to pure maize it was 15.7 steps. Two point nine divided by fifteen point seven.
+"Eighteen per cent," she said.
+"Eighteen and a half. I rounded it. I'm a kind person."
+So it was true. In every jar from High Meadow there was nearly one spoon in five that had never been in a flower.
+
+## The jars that passed
+"Did you test any others?" asked Femke.
+"All of them, from the whole honey fair. And because I'd got the machine running, I bought six jars in the supermarket. I paid for them myself." She heard paper. "They all passed. The cheapest one as well. Golden Valley, two ninety-nine for a pound. Clean as a baby."
+"Then Golden Valley's honest and Ulla Sand isn't."
+There was a silence in the telephone that lasted a little too long.
+"I didn't say that," said Casimir Roe. "I said that they passed. My test sees maize and cane. Everybody in the business knows that. If you use syrup from rice or from beets, it has the same light carbon as flowers have, and then my machine's blind [3]. It's like a guard at a door who only looks out for people with red hats."
+"And what do the thieves do?"
+"They buy a different hat," said Casimir.
+@case The spoon
+In the evening Ulla put two saucers on the table. She did not explain anything. In one of them there was honey from this year, and in the other one honey from the year before.
+Femke dipped in a spoon. The old honey tasted of a lot of things, one after the other. It began like flowers and it ended like wood, and for a moment there was something bitter in the middle, like the skin of a nut.
+The new one was sweet. The rest was there too, but it was quieter, as if somebody had closed a door between her and the hill.
+"You can taste it, too," said Femke.
+"Since June," said Ulla. She was looking out of the window, where it was getting dark, and she had put her large hands round her cup. "I thought that it was me. At my age your tongue gets old. I thought, now it's starting. I'd rather have been old." She put the lids back on the saucers. "I sent it to the fair because I wanted somebody to tell me that it was good."
+@end
+@key
+Every test has a blind spot. When something passes, do not only ask whether it passed. Ask what the test was looking for, and who knows that as well as you do.
+@end
+
+@words
+carbon | n. | a chemical element in all living things | 碳 | two kinds of carbon
+syrup | n. | a thick sweet liquid | 糖漿 | syrup from maize
+maize | n. | a tall plant with yellow grains; corn | 玉米 | sugar from maize
+protein | n. | a substance that bodies are built of | 蛋白質 | a tiny amount of protein
+delighted | adj. | very pleased | 高興的 | he was delighted
+blind spot | n. | a place where you cannot see something | 盲點 | every test has a blind spot
+round | v. | change a number to a simpler one | 四捨五入 | round the result
+saucer | n. | a small plate under a cup | 小碟子 | honey on a saucer
+@end
+@quiz
+? How can a chemist tell sugar from maize and sugar from clover apart?
+- By its colour
+- By its smell
++ By the share of heavy carbon in it
+- By the size of its crystals
+= 玉米和甘蔗吸收較多重碳，做成糖漿後這個差別還在。
+? Why is the protein in honey so useful?
+- It makes the honey keep longer.
++ It shows what the honey was like before anything was added.
+- It turns blue when there is syrup.
+- It is the part that tastes best.
+= 摻糖漿時蛋白質不會變，所以可以拿來當「內部證人」互相比對。
+? What can this test not see?
++ Syrup from rice or beets
+- Syrup from maize
+- Sugar from cane
+- Any sugar at all
+= 稻米和甜菜的碳跟一般花一樣輕，這個檢驗看不出來。
+? What had Ulla already noticed herself?
+- The jars were too small.
+- The bees were asleep.
+- The honey had turned blue.
++ The honey had tasted different since June.
+= 她六月就覺得味道變淡，還以為是自己老了、舌頭不靈。
+@end
+@write Think of a test, a check or a rule that people know how to get around. What does it look for, and what does it miss?
+At our school the teacher checked our vocabulary books every Friday. He looked at whether the page was full. So we filled the page. My friend wrote the same twelve words for a whole term, in changing colours. He always got a good mark for "neat work". The teacher was not stupid. He simply had a hundred and twenty books and one weekend. In summer a new teacher came. She never looked at the books at all. She pointed at things in the room and said, "And that?" After that we learned them.
+@end
+
+# Two Ninety-Nine
+> Explain how a price changes what people taste.
+> Compare the costs of an honest and a dishonest product.
+> Describe how a cheap price can be a clue.
+
+## A table at the market
+On Saturday there was a market in the town. Ulla had not gone there since the letter. "They look at me," she said, "and then they buy jam."
+Femke set up a table all the same. She had borrowed three glass bowls and a hundred small wooden spoons, and she had written signs. She told herself that it was an experiment. That made it easier to speak to strangers.
+Bowl A: 2.99. Bowl B: 8.50. Bowl C: 14.00, small farm, hand-made.
+Fifty-two people tasted. Thirty-three of them liked bowl C best. They spoke of summer and of depth. A man with a scarf closed his eyes and said that one could tell the love in it. Only six chose bowl A.
+"Thank you," said Femke fifty-two times, and she made fifty-two marks. In all three bowls there was the same honey from the supermarket.
+
+## The most expensive glass
+She had not invented this experiment. In California scientists once let people taste wine while they were lying in a brain scanner. They were told the price of each wine. What they did not know was that one and the same wine was given to them twice, once as a cheap one and once as a dear one. They liked it better when it was dear. And it was not only politeness. A part of the brain that has to do with pleasure really became more active [4].
+So a price is not only something that we pay. It is something that we taste.
+"Then people are idiots," said Teodor. He was sixteen, he was Ulla's grandson, and he had carried the bowls.
+"People are busy," said Femke. "Nobody can test everything. So they take the price as a sign. Dear means good, and they add the summer and the love by themselves. A cheat can live on that very well. But he doesn't have to. He can also do it the other way round."
+"And be cheap?"
+"So cheap that nobody asks any questions. People are pleased, and they think: aha, a bargain." She turned a jar of Golden Valley round in her hands. There was a bee on the label. It was smiling. "Two ninety-nine. I wonder how they do that."
+
+## What a pound of honey costs
+They worked it out on the back of the signs.
+A beekeeper needs hives, jars, medicine, petrol and a lot of patience. Ulla got about twenty-five kilos from a hive in a normal year. If she wanted to earn no more than a cleaner, she had to take at least twelve for a kilo.
+Then Femke looked for the price of the other thing. When the European Commission tested honey at the borders in 2021 and 2022, imported honey cost on average a little more than two euros a kilo. Syrup made from rice cost about fifty cents. Nearly half of the samples in this test looked suspicious, a hundred and forty-seven out of three hundred and twenty [5]. That did not mean that half of all honey was false. The samples had been taken at places where one expected something. But it was enough to stop you from laughing at the smiling bee.
+@fig pricegap | Whoever mixes cheap syrup into honey earns something with every spoon. The buyer cannot taste it.
+@table One kilo in Golden Valley's jar, estimated by Femke
+What | Price
+Bought from a beekeeper in the region | 7.00
+Glass, label, transport | 0.90
+The supermarket wants to earn something too | 1.50
+All together | 9.40
+Price in the shop | 5.98
+@end
+"They lose three forty-two with every kilo," said Teodor.
+"Yes," said Femke. "They must be very nice people."
+@case The nice man
+"You're the lady from the Authority," said a voice. "I've heard that you're giving away my honey. I hope that people like it."
+He was in his forties, with rolled-up sleeves and a sunburnt neck, and he had friendly wrinkles around his eyes. He shook her hand, and then Teodor's, and he remembered his name.
+"Yann Morel. Golden Valley." He picked up one of the wooden spoons and looked at it as if it had made him think of something. "How's Ulla? It's a terrible thing. I started with her, you know. When I was fifteen, I carried her boxes. She taught me everything." He lowered his voice. "She's seventy-four. One makes mistakes. Perhaps she gave them something in summer, because it was so dry, and she's forgotten it. Nobody would be angry with her. If she signed, it'd all be over."
+Femke noticed three things about him. He was sorry, and it was real. He wanted a signature. And he had known that it was maize syrup before she had said it.
+No. She thought about it again, more slowly. He had not said maize. He had said, "Perhaps she gave them something in summer."
+It was only a feeling, and she worked with numbers. She wrote it down all the same, and she drew a box around it, so that it could not mix with the rest.
+@end
+@key
+If something is much too cheap, somebody is paying the difference. It may be the worker, the animal, the environment, or you, because you are getting something else than what it says on the label.
+@end
+
+@words
+bargain | n. | something that is cheaper than usual | 便宜貨 | it is a real bargain
+dear | adj. | expensive | 昂貴的 | a dear wine
+label | n. | a piece of paper with information on a product | 標籤 | read the label
+politeness | n. | good behaviour towards others | 禮貌 | only out of politeness
+sample | n. | a small part that is tested | 樣本 | take a sample
+wrinkle | n. | a line in the skin | 皺紋 | friendly wrinkles
+estimate | v. | say about how much something is | 估計 | estimate the costs
+patience | n. | the ability to wait calmly | 耐心 | a lot of patience
+@end
+@quiz
+? What was the secret of Femke's three bowls?
++ The same honey was in all of them.
+- Bowl C was poisoned.
+- Bowl A contained only sugar.
+- They all came from Ulla.
+= 三碗都是同一罐超市蜂蜜，只有價格牌不同，大家卻覺得最貴的最好。
+? What did the experiment with the wine show?
+- Expensive wine contains more alcohol.
+- People cannot taste anything in a scanner.
++ A higher price can really increase the pleasure.
+- Cheap wine is always bad.
+= 同一杯酒標高價時，不只嘴上說好喝，大腦的愉悅區也更活躍。
+? Why did the price of 2.99 look like a clue?
+- It was written in red.
++ With honest honey the company would lose money on every jar.
+- All prices end with 99.
+- The jar was too large.
+= 光收購和運送就超過售價，正常蜂蜜賣這個價一定賠錢。
+? What does the number 147 out of 320 really mean?
+- Half of all honey in the world is false.
+- The laboratory made 147 mistakes.
+- 147 people became ill.
++ Nearly half of the samples taken at the borders were suspicious.
+= 樣本是在邊境抽的，只能說「可疑」，不能推論全部蜂蜜都這樣。
+@end
+@write You find an expensive product for a very low price. Explain which questions you ask yourself before you buy it.
+Last month I saw headphones for a tenth of the usual price. My heart had already bought them. Then I asked it to sit down. Who is selling this? Since when? Why do they write "original" three times? If something really is original, nobody says so. I also asked who is paying for the difference, and I could think of three people, and one of them was me. I closed the page. My old headphones are held together with tape. They are extremely original.
+@end
+
+# Flowers Have No Weekend
+> Read a list of daily numbers and find a rhythm in it.
+> Explain how animals can carry something into a food chain.
+> Say what a rhythm of seven days means.
+
+## The dry hill
+"Show me," said Femke.
+She was wearing the white suit of Ulla's late husband. The sleeves were too long, and inside the net it smelled of smoke and of old summers. In front of her stood twelve wooden boxes, painted in pale colours. From each of them came a sound as if a large engine was running very far away.
+It was July, and it had not rained for five weeks. The meadow was yellow. The clover had hung its heads, and the lime trees had finished flowering long before.
+"At this time of the year there's nothing for them," said Ulla. "They sit at home and eat up what they've got. The hives get lighter every day. That's normal." She lifted a lid. The combs below were full to the edge and shining. "And now look at this."
+Femke looked. She forgot to be afraid.
+"Where have they got it from?" she asked.
+"That's what I've been asking them since June," said Ulla.
+
+## Blue honey
+It has really happened that bees brought home something that was not nectar.
+In 2012 beekeepers in the east of France opened their hives and found blue honey in them. Some of it was green. It looked like paint. Nobody had put anything in. The beekeepers searched the area, and about four kilometres away they found a plant that made gas out of waste. There were containers with the leftovers of coloured sweets standing in the open air. The bees had discovered them. For a bee sugar is sugar, and she does not have to visit two hundred flowers for it. The honey could not be sold, because it had not been made from plants. The company cleaned its containers and put them under a roof [6].
+"So she didn't do it," said Teodor. "They did it themselves!"
+"Perhaps," said Femke. "But this isn't blue. We've got nothing but a number from Casimir. If I write, 'It was the bees,' my boss will laugh for a week." She looked at the third hive. It was standing on something flat and black. "What's that?"
+"A scale," said Teodor. "I built it for school. It weighs the hive every night and sends it to my phone. Nobody's ever wanted to see it."
+Femke turned to him very slowly. Inside the net her face was shining.
+"You've got data?" she said.
+## Nobody works on Sunday
+They sat in the kitchen, and Teodor read aloud. How many kilos had the hive gained or lost on each day in July?
+```python
+# change in weight of hive 3, in kilos, four weeks from Monday to Sunday
+weeks = [
+    [ 1.6,  1.9,  1.7,  2.1,  1.8, -0.2, -0.3],
+    [ 1.8,  2.0,  1.5,  2.2,  1.7, -0.3, -0.2],
+    [ 1.5,  1.8,  1.9,  2.0,  1.6, -0.1, -0.4],
+    [ 1.7,  1.7,  1.8,  2.3,  0.0, -0.2, -0.3],
+]
+days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+for i, day in enumerate(days):
+    average = sum(week[i] for week in weeks) / len(weeks)
+    print(f"{day}  {average:5.2f}  " + "#" * max(0, round(average * 10)))
+```
+```output
+Mon   1.65  ################
+Tue   1.85  ##################
+Wed   1.73  #################
+Thu   2.15  ######################
+Fri   1.27  #############
+Sat  -0.20  
+Sun  -0.30
+```
+"On Saturdays and Sundays they get lighter," said Teodor. "As they should."
+"And from Monday to Friday they bring in nearly two kilos a day," said Femke. "In the middle of a drought." She was speaking very quietly now. "Teodor. How does a flower know that it's Sunday?"
+
+## A rhythm of seven days
+In nature there are many rhythms. There is one of a day, because the earth turns, and one of a year, because it travels round the sun. The moon has got its month. But nothing in the sky or in the meadow has a rhythm of seven days. The week was invented by people. If you find it somewhere, people are not far away. It is the same with the air above large cities, which is often a little cleaner at the weekend.
+@fig sevendays | From Monday to Friday the hive gets heavier, at the weekend lighter. No flower keeps to such a timetable.
+"Somewhere out there," said Femke, "there's a place where something sweet is standing open from Monday to Friday. And on Saturday somebody closes the lid and goes home."
+"And there's a Friday where nothing came in, either," said Teodor. "The last one. The twenty-sixth."
+Ulla got up and looked at the calendar that hung beside the stove. It was from the savings bank. "That was the summer party," she said. "Of Golden Valley. They give all their people the day off. I used to be invited."
+Nobody said anything for a while. Outside in the dark twelve boxes were humming.
+@key
+Look for the rhythm in your data. A pattern of a day or a year can come from nature. A pattern of seven days comes from people, and it can tell you when they work, when they rest, and when they celebrate.
+@end
+
+@words
+drought | n. | a long time without rain | 乾旱 | in the middle of a drought
+clover | n. | a small plant with three leaves | 三葉草 | clover in the meadow
+comb | n. | the wax cells that hold honey | 蜂巢（巢脾） | full combs
+scale | n. | a machine that weighs things | 秤 | a scale under the hive
+rhythm | n. | a regular pattern in time | 節奏 | a rhythm of seven days
+leftovers | n. | what remains after something is used | 殘餘物 | leftovers of sweets
+container | n. | a box or tank that holds things | 容器 | an open container
+timetable | n. | a plan of times | 時間表 | keep to a timetable
+@end
+@quiz
+? Why was it strange that the combs were full in July?
+- Bees never work in summer.
+- The hives were new.
++ Because of the drought hardly anything was flowering.
+- Ulla had taken the bees away.
+= 五週沒下雨、花都謝了，蜂箱應該越來越輕才對。
+? What had happened in France in 2012?
++ Bees had collected leftovers from coloured sweets.
+- Beekeepers had painted their hives.
+- Blue flowers had grown everywhere.
+- Somebody had put paint into the jars.
+= 蜜蜂去吃回收廠露天堆放的彩色糖果殘渣，做出藍色、綠色的蜂蜜。
+? What did the numbers from the scale show?
+- The hive became heavier every day.
+- The scale was broken.
+- The bees slept on Mondays.
++ The hive gained weight only on working days.
+= 週一到週五增加近兩公斤，週末反而變輕，跟著人的上班時間走。
+? Why was the last Friday in July so interesting?
+- It had rained on that day.
++ Nothing came in on the day of Golden Valley's summer party.
+- Ulla had fed the bees.
+- Teodor had forgotten to look.
+= 那天 Golden Valley 全員放假辦夏日派對，糖源也剛好斷了。
+@end
+@write Describe a rhythm that you have noticed in your street, your family or your own habits. What does it tell you?
+The lift in our house smells of chocolate on Tuesdays. For a long time I thought that I was imagining it. Then I began to write it down, and it was true: Tuesday, between six and seven, never on another day. It is Mr Lindgren from the fifth floor. His daughter comes on Wednesdays, and the evening before he bakes. When she was abroad for a month, the lift smelled of nothing at all. In the first week of March it smelled of chocolate again, and everybody in the house knew that she was back.
+@end
+
+# The Dance Floor
+> Explain how a bee describes a place to others.
+> Turn an angle and a time into a point on a map.
+> Say how exact such a result can be.
+
+## A question in the dark
+"I could follow them," said Teodor. "With my bicycle."
+"A bee flies at twenty-five kilometres an hour, straight across the forest," said Ulla. "You'd be in the river after two minutes." She took off her glasses and cleaned them. "Why don't you simply ask them? They talk about nothing else all day."
+In a corner of the shed there was a hive with walls of glass. Ulla had it for the school classes. She lit a red lamp, because bees cannot see red, and pulled away the cloth.
+At first Femke only saw a crowd, brown and shining, like the hall of a railway station from above. Then Ulla pointed with a grass stalk.
+A bee was walking over the comb. She walked straight ahead for a short distance, and while she did so she shook her body so fast that it became unclear. Then she stopped, ran back in a curve to the place where she had started, and did the same again. Round to the left, and again. Round to the right, and again. Other bees were following close behind her and touching her with their feelers, as you touch a page in the dark.
+"She's come back from somewhere," said Ulla, "and she's telling them where it is."
+
+## Up means towards the sun
+It was the Austrian scientist Karl von Frisch who first understood this language. He received the Nobel Prize for it in 1973.
+The dance has two pieces of information in it. The first one is the direction. On the comb, which hangs in the dark like a curtain, straight up means: fly towards the sun. If the bee dances a little to the right of it, her sisters must fly just as far to the right of the sun. The second one is the distance. The longer she shakes, the further it is. As a rule of thumb, one second stands for about one kilometre [7].
+"And if the sun moves on?" asked Femke.
+"Then the dance moves on as well," said Ulla. "They stand here in the dark, and they know where the sun is. I'm seventy-four, and I still need a moment every time to think about that."
+Femke took out her telephone, a stopwatch and a school ruler for angles. She was completely happy. It was a coordinate system with legs.
+@fig comborder | The angle on the comb is the angle to the sun. The length of the shaking is the distance.
+
+## Forty dances
+You must not trust a single bee. One of them dances a little to the left, the next a little to the right, and the distance is not exact, either. Newer measurements show that the rule with the second is only a rough one, and that it changes at about one kilometre [8]. Whoever has only one dance has a direction with a lot of air around it.
+So they measured forty of them. They did it in the morning in the shed, and in the afternoon they did it at a second place. The priest had three hives behind the church, a good three kilometres further east. His bees were getting heavier as well. He had thought that it was a blessing.
+```python
+from math import sin, cos, radians
+
+def place(east, sun, angle, seconds):
+    direction = radians(sun + angle)        # degrees, clockwise from north
+    return east + seconds * sin(direction), seconds * cos(direction)
+
+# where the hives are, where the sun is, the average dance
+shed = place(0.0, 135, -87, 2.7)
+church = place(3.2, 200, 126, 2.2)
+
+for name, (east, north) in [("from the shed", shed), ("from the church", church)]:
+    print(f"{name:16} {east:.1f} km east, {north:.1f} km north")
+```
+```output
+from the shed    2.0 km east, 1.8 km north
+from the church  2.0 km east, 1.8 km north
+```
+Two hives that knew nothing about each other. Two different angles, two different times of the day. And when Teodor drew the two lines on the hiking map, they met at the same point, in the forest between the river and the old road.
+@fig twolines | Two hives, two dances, one place. Where the lines cross, there is something sweet.
+@case The place on the map
+"There's nothing there," said Teodor. He laid his finger on it. "Only the old dairy. It's been closed since I was born."
+Ulla did not look at the map. She was looking at the glass hive, where the bee was still dancing. She was telling it to everybody who wanted to know. She danced very well.
+"The dairy," said Ulla, "belongs to Yann."
+She pulled the cloth over the glass again, very gently, as you cover a birdcage in the evening.
+"He was so good with them," she said. "He never needed gloves."
+@end
+@key
+One witness gives you a direction. Two witnesses who have not spoken to each other give you a place. Measure often, take the average, and say how large your error may be.
+@end
+
+@words
+stalk | n. | the long thin part of a plant | 莖、草稈 | a grass stalk
+curve | n. | a line that bends | 曲線 | run back in a curve
+direction | n. | the way in which something moves or points | 方向 | the direction of the sun
+distance | n. | how far away something is | 距離 | the distance to the food
+angle | n. | the space between two lines that meet | 角度 | measure the angle
+rule of thumb | n. | a simple rule that is roughly right | 經驗法則 | as a rule of thumb
+dairy | n. | a place where milk is processed | 乳品廠 | the old dairy
+blessing | n. | something good that you are thankful for | 恩賜 | it was a blessing
+@end
+@quiz
+? What does "straight up" mean in the dance of a bee?
+- Fly as high as you can.
++ Fly towards the sun.
+- Go back to the hive.
+- The food is very good.
+= 在垂直的巢脾上，往正上方跳就代表朝太陽的方向飛。
+? How does the bee say how far away the place is?
+- By the number of bees around her
+- By the colour of the comb
+- By flying away and back
++ By how long she shakes her body
+= 搖得越久代表越遠，大約一秒對應一公里，只是粗略的規則。
+? Why did they measure forty dances and not only one?
++ Single dances are not exact, and an average is more reliable.
+- Forty is a lucky number.
+- The first bee had lied.
+- The priest had asked for it.
+= 每隻蜂都有誤差，多量幾次取平均，方向和距離才可靠。
+? Why did they use a second hive?
+- The first hive had died.
+- The church bees could dance better.
++ The point where two directions meet shows the place.
+- The first hive was too loud.
+= 兩個不同地點的方向線交叉，就能定出位置，像三角測量。
+@end
+@write Explain the way from your home to your favourite place without using street names. Use directions, times and things that one can smell or hear.
+Go out of the door and turn towards the noise of the trams. After two minutes it smells of bread on the left. Do not stop, or you will never arrive. Walk until you hear water, and keep it on your right hand for as long as one long song. When the ground becomes soft, you are nearly there. There are three trees that quarrel in the wind. Sit down under the one that does not join in. If you hear somebody turning pages, that is me, and you may stay if you are quiet.
+@end
+
+# The Old Dairy
+> Explain why evidence must be collected in a legal way.
+> Describe a place without going in.
+> Say which facts are suspicious and which are only strange.
+
+## The fence
+There was a fence around it, two metres high, and it was new. Behind it stood a low building with broken tiles. The windows had been painted white from the inside.
+"There's a hole over there," said Teodor. "I could get in."
+"No," said Femke.
+"Just for a photo!"
+"If you go in there, then you've broken in, and everything that you find is worth nothing. A lawyer will say, 'How do we know that the boy didn't put it there himself?' And he'd be right to ask." She stopped him by the sleeve. "We're standing on a public path. What we can see, hear and smell from here belongs to everybody. The rest needs a judge."
+In most countries it is like that. The authorities may not simply look into every building because they have got a bad feeling. They must be able to say what they are looking for, and why just here, and somebody who does not belong to them has to check it. It is slow, and it annoys everybody who is in the right. But it protects those who are in the right and do not look like it. A few weeks earlier that had been an old woman with a jar.
+So they stood on the path, and they made a list.
+
+## What the path knew
+Seen: a lorry without a name. Four large white tanks behind the building, each as big as a small car. One of them had a tap, and below the tap there was a dark, shining puddle. The lid of another one was open.
+Heard: an engine. And above it something else, higher, like a choir that is holding a single note.
+Smelled: warm sugar.
+Teodor held up his binoculars. "The puddle's moving," he said.
+It was not the puddle. It was bees. There were thousands of them, side by side round the edge, like cows at a river. They were drinking, taking off and flying away, always in the same two directions. One of the directions led to High Meadow. The other one led to the church tower.
+"I need proof that they're ours," said Femke.
+Ulla had thought of that. She took a paper bag out of her pocket. It was flour, coloured with blueberry juice and dried again. In the early morning she had dusted the entrance of the third hive with it, so that every bee who went out had to walk through it.
+They waited for eleven minutes. Then Teodor drew in his breath.
+On the edge of the puddle, between all the brown ones, there sat a small bee with a purple stomach.
+@case A conversation at the gate
+The gate opened, and a man came out with a cigarette. It was Yann Morel. He saw the three of them, and for a moment his face had nothing on it at all. Then the wrinkles came back.
+"Ulla," he said. "You should be sitting in the shade."
+"What's in the tanks, Yann?" asked Ulla.
+"Glucose. For the bakeries. I sell to three bakeries, and to a man who makes sweets." He shrugged. "It isn't forbidden."
+"No," said Femke. "It isn't. What's it made of?"
+"Now? Rice." It came quickly. Then he looked past her at the last tank, at the one with the dripping tap, and he looked away again. "The old one's maize. It's got to go. Nobody wants it any more."
+"Since when?"
+"Since spring," said Yann Morel. He trod on his cigarette, although he had only just lit it. "Your bees shouldn't be here, Ulla. It isn't good for them."
+"No," said Ulla. "It isn't."
+She was not speaking about the bees. All four of them knew that.
+@end
+
+## Strange, but not forbidden
+In the car Femke made two columns, as she always did.
+@table What they knew now
+Fact | What it proves
+Bees from High Meadow drink at the tank | Ulla put nothing into her honey
+The old tank contains maize syrup | It fits Casimir's number
+The company owns a lot of rice syrup | Nothing. It is allowed to own it
+Yann says that it is for bakeries | It can be checked
+@end
+"The first two are enough for Ulla," she said. "Page four can go into the stove."
+"But he did it!" cried Teodor. "He puts it into his honey! That's why it's so cheap, and that's why it passed. He's changed from maize to rice, because the test can't see rice. And the leftover maize dripped out, and she was punished for it!"
+"I believe that, too," said Femke.
+"Well then!"
+"I believe it," she repeated. "I also believed that an old woman had put sugar in her honey. That was only last week. And it was on page three, with a stamp."
+@key
+A suspicion gives you the right to ask. It does not give you the right to climb over a fence. Evidence that was collected in the wrong way helps the guilty and harms the innocent.
+@end
+
+@words
+fence | n. | a wall made of wood or wire | 圍籬 | a new fence
+lawyer | n. | a person who gives legal advice | 律師 | a lawyer will ask
+suspicion | n. | a feeling that somebody did something wrong | 懷疑 | only a suspicion
+puddle | n. | a small pool of liquid on the ground | 水窪 | a shining puddle
+tap | n. | a thing that controls the flow of liquid | 水龍頭 | a dripping tap
+binoculars | n. | two tubes with lenses for looking far | 雙筒望遠鏡 | hold up the binoculars
+dust | v. | cover with fine powder | 撒粉 | dust the entrance with flour
+bakery | n. | a place where bread is made | 麵包店 | sell to three bakeries
+@end
+@quiz
+? Why did Femke not let Teodor climb through the hole?
+- He was too tall.
+- There was a dog.
++ Evidence from a break-in would be worthless and could be doubted.
+- She wanted to go in herself.
+= 非法取得的證據會被質疑是自己放的，反而幫了壞人。
+? How did they prove that the bees came from High Meadow?
++ Ulla had marked them with coloured flour.
+- They had small numbers on their backs.
+- They followed them by bicycle.
+- Yann told them.
+= Ulla 在蜂箱口撒藍莓色麵粉，紫色肚子的蜂出現在糖漿旁。
+? Why was maize syrup in the honey of High Meadow, but not in Golden Valley's?
+- Ulla liked maize.
+- The laboratory had mixed up the jars.
+- The bees preferred the taste of maize.
++ The company had changed to rice, and its old maize syrup was leaking out.
+= 公司改用檢驗看不出的米糖漿，剩下的玉米糖漿漏在外面被蜜蜂搬走。
+? What did the large amount of rice syrup prove?
+- That the honey was false
++ Nothing yet, because a company may own syrup
+- That the bakeries were lying
+- That Ulla was guilty
+= 擁有糖漿不犯法，要證明它進了蜂蜜，還需要別的證據。
+@end
+@write You are standing in front of an empty house. Describe only what you can see, hear and smell. Then add one careful conclusion.
+The letter box is full, and one of the letters has become wet and dried again. The curtains are open to exactly the same width. It smells of cut grass. Somewhere inside something is ticking, slowly, about once a second. There is a bowl on the step, and it is clean. I conclude that nobody has lived here for some weeks, but that somebody comes to mow the lawn and feeds a cat. I do not know whether they know each other. I only know that the cat has eaten.
+@end
+
+# Four Hundred and Twelve Tonnes
+> Compare what goes into a company with what comes out.
+> Explain why long supply chains make cheating easier.
+> Say what pollen can tell about the origin of honey.
+
+## The simplest question
+"You can't see rice," said Femke to her boss. She was on the sixth floor again. Her neck was sunburnt, and there was a bee sting on her thumb which she was secretly proud of. "Nobody can taste it. Casimir's machine can't find it, and the finer tests are expensive and take months. So I'm not going to look into the jar at all. I'm going to count jars."
+It is the oldest trick of accountants, and it needs no chemistry. What comes out of a place must have gone in. If a baker sells a hundred loaves and has bought flour for twenty, you do not have to examine the bread.
+Something similar had once been noticed about a famous honey from New Zealand. It comes from the manuka bush, and it is extremely expensive. In 2013 the producers estimated that about seventeen hundred tonnes of it were made every year. About ten thousand tonnes were being sold all over the world [9].
+"The bush must be very busy," said her boss.
+
+## In and out
+The companies had to send lists to the Authority every year. The lists went into a folder, and nobody ever laid them side by side. There were the bills from the beekeepers. There were the weights of the lorries. There were the orders of the supermarkets. Femke laid them side by side. It took her nine days.
+@table Golden Valley, last year
+What | Tonnes
+Honey bought from 214 beekeepers in the region | 96
+Honey bought from abroad, with papers | 58
+Honey sold in jars | 412
+Missing on the way in | 258
+Rice syrup bought | 271
+Syrup sold to three bakeries and a sweet maker | 9
+@end
+She checked the first line, because first lines are often wrong. The two hundred and fourteen beekeepers had about 3,900 hives. At twenty-five kilos for each hive it made ninety-seven and a half tonnes. That was right.
+Two hundred and fifty-eight tonnes of honey had come from nowhere. Two hundred and seventy-one tonnes of syrup had gone in, and only nine had come out again. If you took them away, two hundred and sixty-two were left.
+"Four tonnes too many," said her boss, who was good at mental arithmetic.
+"The tap drips," said Femke.
+@fig inandout | A hundred and fifty-four tonnes of honey go in, and four hundred and twelve come out. The missing part has the same size as the syrup.
+
+## A chain with many links
+"How could that go well for so long?" asked Teodor on the telephone.
+Because nobody saw the whole of it. The beekeeper saw his own barrel. The driver saw a delivery note. The supermarket saw a price, and it was a wonderful price, and nobody there wanted to know exactly why. Each of them held one link of the chain in his hand, and each link was in order.
+In America there had been a case like this, and it was much larger. Honey from China was subject to a high import tax there. So it was sent through other countries first and given new papers. In 2013 two big companies admitted that they had bought such honey, and they had to pay millions [10]. On paper it had come from half the world. Only the bees would have been surprised.
+"Then honey should have a passport," said Teodor.
+"It's got one," said Femke. "Somebody only has to read it."
+@case The passport
+Ottavia Ricci had a laboratory under the roof of the university, and it was full of flowers which you could only see through a microscope. She was a botanist, and she studied pollen.
+"When bees collect nectar, pollen always falls into it," she said. "Each plant has its own. This one with the spikes is a sunflower. The one that looks like a football is a chicory. If I have a spoon of honey, I can tell you which meadow it comes from, and sometimes in which month." It was an old method, and it was still being used against false labels [11].
+First she put Ulla's honey under the lens. "Clover. Lime tree. Wild thyme. A bit of raspberry. That's a hill in July." She smiled. "There's too little of it, because something without any pollen has been mixed in. But what's there is lovely."
+Then she took the jar with the smiling bee. Honey from our valley, it said on the label.
+She was silent for a long time. She moved the glass to the left and to the right.
+"There's hardly anything in it," she said. "It's as if somebody had written a letter and then rubbed out all the words. Here's one. And there's another one." She let Femke look. The grain was three-cornered and very pretty. "That's eucalyptus. Have you got eucalyptus trees in your valley?"
+"We've got cows," said Femke.
+@end
+
+## Three keys for one lock
+None of the clues was enough by itself. A company can lose papers. A clean honey may have been filtered very finely, and that is not always forbidden. A eucalyptus grain may have come from one of the barrels with proper papers.
+But the numbers said: there is too much honey. The pollen said: it is not from here, and much of it was never in a flower. And the bees had said from the beginning: there is the place.
+On a Wednesday morning a judge signed a sheet of paper. This time it was not page four.
+@key
+If you cannot prove what is in the bottle, count the bottles. What comes out must have gone in, and every gap has the size of a secret.
+@end
+
+@words
+tonne | n. | a thousand kilograms | 公噸 | 412 tonnes of honey
+accountant | n. | a person who checks money and bills | 會計師 | the trick of accountants
+supply chain | n. | all the steps from producer to shop | 供應鏈 | a long supply chain
+barrel | n. | a large round container | 桶 | a barrel of honey
+pollen | n. | fine powder from flowers | 花粉 | pollen in the honey
+grain | n. | a very small hard piece | 顆粒 | a grain of pollen
+origin | n. | the place where something comes from | 來源 | the origin of the honey
+filter | v. | pass a liquid through something to clean it | 過濾 | filtered honey
+@end
+@quiz
+? What was Femke's method in this chapter?
+- She tasted every jar.
+- She asked the customers.
++ She compared what the company had bought with what it had sold.
+- She built a new machine.
+= 進貨 154 公噸、賣出 412 公噸，不用化驗就知道有 258 公噸來路不明。
+? Why had nobody noticed the problem earlier?
++ Everybody in the chain saw only his own small part.
+- The company had no papers at all.
+- The Authority had been closed.
+- The honey had been sold secretly at night.
+= 蜂農、司機、超市各看到一小段，每段文件都正常，沒人把全部擺在一起。
+? What was strange about the pollen in the jar with the smiling bee?
+- There was far too much of it.
+- It was blue.
+- It came from Ulla's hill.
++ There was hardly any, and one grain came from a tree that does not grow in the valley.
+= 幾乎沒有花粉，還出現當地不長的尤加利，和標籤「本地蜂蜜」不符。
+? Why did Femke need three different clues?
+- The judge liked the number three.
++ Each clue alone could still have an innocent explanation.
+- Two of them were false.
+- The boss had asked for it.
+= 單一線索都可能有別的解釋，三個獨立線索指向同一結論才有說服力。
+@end
+@write Choose a thing in your room and describe all the links of its chain, from the beginning to you. Which link do you know least about?
+My cup came from a shop at the station. The shop got it from a warehouse, and the warehouse got it from a ship. I know the shop assistant, and I have seen such ships from the beach. Before the ship there must have been a factory, and before the factory a hole in the ground, where somebody dug out the clay. I drink out of it every morning, and I know nothing about that person, not even whether they like tea. On the bottom it says: Designed in Denmark. That is the only link that wanted to be mentioned.
+@end
+
+# What Is Left in the Jar
+> Discuss how an honest person can begin to cheat.
+> Accept a rule even when it hurts.
+> Say how a whole system can make it easier to be honest.
+
+## The third room
+In the old dairy there were three rooms. In the first one there were barrels of honey. In the second there were the tanks. In the third one stood a mixing machine, as clean as in a hospital, and on the wall somebody had stuck a sheet of paper with a table. *38 honey, 62 syrup. For the label "Valley" add 1 dark.*
+Yann Morel had not run away. He was sitting on an upturned bucket, and he looked like somebody who has finally put down a heavy suitcase.
+"The first time it was two barrels," he said. "In 2017. It had been raining all summer, and I had a contract with the supermarket. If I hadn't delivered, they'd have thrown me out, and with me two hundred beekeepers. I wanted to do it only once." He looked at his hands. "Nobody noticed anything. Do you know what that's like? You're waiting for the thunder, and there isn't any. In the next year they wanted a lower price. They always wanted a lower price. I said yes, because I knew how to do it now."
+Many frauds begin like that. Hardly anybody gets up in the morning and decides to become a cheat. There is a gap, a small one, and something is pushed into it. Then it stays there, and next year the gap has become the plan.
+"And Ulla?" asked Femke. "You knew it. You saw the bees at the tank."
+"In June," said Yann. For the first time his voice was not smooth. "I put a lid on it. It broke. I ordered a new one. Then the letter from the fair came, and I thought, if I say something now ..." He did not go on. Then he said, "I went to the market to tell her. I had the sentence ready. And then you were standing there, and I heard myself say something else."
+
+## A hundred and forty kilos
+In September Ulla was cleared. The letter was friendly, and it had three signatures. The medals were hers again.
+On the same day she loaded her whole harvest of that year on the trailer. It was a hundred and forty kilos, in five hundred and sixty jars.
+"What are you doing?" asked Femke, who had come with cake.
+"I'm taking it away," said Ulla.
+"But it isn't your fault! Everybody knows that now. You can sell it. People would buy it just because of the story!"
+"You read me the rule yourself," said Ulla. "It's got to come from flowers. This doesn't. Whether I'm to blame for it or not, there's one spoon in five in it that was never in a flower." She put the last box on the trailer. "He also had a reason, you know. It was a very good reason, the first time. Two hundred beekeepers."
+Femke wanted to answer something, and she found nothing.
+"You can't give it back to the bees, either," said Ulla. "That can carry diseases. It goes to the place where they make gas out of waste. With a lid on." She gave Femke one of the jars. "Keep one. Write on it what it is."
+@case The label
+That evening Femke wrote a label. She needed four attempts.
+Made by bees from High Meadow, July. Contains clover, lime tree, wild thyme, a little raspberry and 18 per cent of a mistake that was not theirs. Not honey.
+She put the jar on the window sill on the sixth floor, beside the plastic plant. When the sun came in at about four, it threw a golden patch on the wall, and it moved slowly across the lists.
+A week later she threw the plastic plant away. She bought a pot of thyme.
+@end
+
+## How to make honesty cheaper
+There was a trial, and Yann Morel was sentenced. He lost the company, and he had to pay back a great deal. But the judge also called the buyer of the supermarket as a witness. She asked him only one thing: "In all these years, did you never wonder how it could be so cheap?"
+"We were very satisfied with the price," said the man.
+"That wasn't my question," said the judge.
+@table What each subject added
+Subject | What it said
+Chemistry | The sugar came from maize, not from a flower
+Psychology | We taste the price as well
+Economics | Too cheap means that somebody else is paying
+Data analysis | Flowers do not know Sundays
+Animal behaviour | The bees had been describing the place since June
+Law | Without a judge no door may be opened
+Accounting | What comes out must have gone in
+Botany | Pollen is a passport
+Ethics | A good reason does not turn syrup into honey
+@end
+Afterwards the two hundred and fourteen beekeepers founded a company of their own. On every jar there is a number now. If you type it in, you can see the hive, the week, the pollen and the weight. Teodor built the page. He did not make it pretty, but all the lists lie side by side in it, and everybody can add them up.
+The honey costs eleven for a kilo. At first people picked it up, looked at the price, and put it down again. Then some of them typed in the number.
+@fig openchain | When every step is written down where everybody can see it, a gap can be found in a minute and not in seven years.
+
+## Next summer
+In June it rained at the right time. Femke came by train, with her own white suit in a bag. It fitted.
+They sat on the bench in front of the house without speaking. Something was buzzing beside her ear, and she let it buzz.
+Later Ulla lit the red lamp in the shed and pulled the cloth away from the glass. On the comb a bee was dancing. Femke did not take out her telephone. She laid her head on one side and counted under her breath, and then she thought for a moment where the sun was.
+"Six hundred metres," she said. "Down there. Behind the stream."
+"That's the lime trees," said Ulla. "They've started today."
+They walked down together. You could smell it before you saw it. The whole tree was humming, from the bottom to the top, and it was a Sunday.
+@key
+Rules protect you only if you also keep them on the day when they cost you something. And a system is good when it does not need heroes, because honest work and open lists are the easiest way.
+@end
+
+@words
+contract | n. | a legal agreement | 合約 | a contract with a supermarket
+fraud | n. | the crime of cheating to get money | 詐欺 | many frauds begin small
+harvest | n. | the crops or honey collected in a season | 收成 | the harvest of that year
+trailer | n. | a cart that is pulled by a car | 拖車 | load it on the trailer
+trial | n. | a legal process in a court | 審判 | there was a trial
+sentence | v. | officially give somebody a punishment | 判刑 | he was sentenced
+found | v. | start a company or group | 創立 | found a company
+attempt | n. | an act of trying | 嘗試 | need four attempts
+@end
+@quiz
+? How had Yann Morel begun to cheat?
+- He had always been a thief.
++ In a bad summer he had wanted to fill a gap only once.
+- A friend had forced him.
+- He had not known that it was forbidden.
+= 2017 年歉收怕違約，只想補一次，沒被發現就一年一年變成常態。
+? Why did Ulla not sell her honey, although she was innocent?
+- It had gone bad.
+- Nobody wanted to buy it.
+- The Authority had forbidden her to work.
++ According to the rule it was not honey, whoever was to blame.
+= 不是她的錯，但裡面就是有近五分之一不是花蜜，她堅持照規則處理。
+? What did the judge want to show with her question to the buyer?
++ The supermarket could have wondered about the low price.
+- The buyer had mixed the honey himself.
+- Honey should be free.
+- The buyer had stolen money.
+= 價格低得不合理，買方多年來卻不問原因，也有責任。
+? What is special about the new jars?
+- They are made of plastic.
+- They are cheaper than before.
++ Everybody can check where the honey comes from.
+- There is no label on them.
+= 每罐有編號，可以查到蜂箱、週次、花粉和重量，造假很快會被看出來。
+@end
+@write Write an honest label for something that you have made and that did not turn out perfectly.
+Scarf, blue, one metre and sixty centimetres. Made by Jonna in eleven evenings. Contains wool, two television series and one hair of the dog. In the middle it becomes narrower, because I had a good idea there, and after ten centimetres wider again, because it was not one. There is a hole near the end. I noticed it too late, and I sewed a button over it, so that it looks as if I had wanted it like that. It is warm. It has not been tested on anybody except my father, and he says that he never wants to take it off.
+@end
+
+@refs
+[1] Codex standard for honey. Food and Agriculture Organization and World Health Organization, CODEX STAN 12. | https://www.fao.org/4/w0076e/w0076e30.htm
+[2] Xu, J. et al. A comprehensive analysis of 13C isotope ratios data of authentic honey types produced in China. Journal of Food Science and Technology 57, 2020. | https://doi.org/10.1007/s13197-019-04153-2
+[3] Dua, A. et al. Authentication of Indian honey based on carbon stable isotope ratio analysis. Foods 14, 2025; and European Commission, Knowledge for Policy, on the limits of the method AOAC 998.12. | https://doi.org/10.3390/foods14081289
+[4] Plassmann, H., O'Doherty, J., Shiv, B. and Rangel, A. Marketing actions can modulate neural representations of experienced pleasantness. PNAS 105, 2008. | https://pmc.ncbi.nlm.nih.gov/articles/PMC2242704
+[5] Food fraud: how genuine is your honey? Joint Research Centre, European Commission, 2023. | https://joint-research-centre.ec.europa.eu/jrc-news/food-fraud-how-genuine-your-honey-2023-03-23_en
+[6] Blue and green honey makes French beekeepers see red. Reuters and NBC News, 2012; and National Geographic. | https://www.nbcnews.com/id/wbna49294443
+[7] The honey bee dance language. NC State Extension Publications. | https://content.ces.ncsu.edu/honey-bee-dance-language
+[8] Kohl, P. L. and Rutschmann, B. Honey bees communicate distance via non-linear waggle duration functions. PeerJ 9, 2021. | https://doi.org/10.7717/peerj.11187
+[9] Riddle of how 1,700 tons of manuka honey are made but 10,000 are sold. New Zealand Herald, 2013. | https://nzherald.co.nz/business/riddle-of-how-1700-tons-of-manuka-honey-are-made-but-10000-are-sold/VZKV2O66WS65MQ4IOEKKCK7AKU
+[10] Honey import charges, press release of 20 February 2013. US Department of Justice, Northern District of Illinois. | https://www.justice.gov/usao/iln/pr/chicago/2013/pr0220_02.html
+[11] Melissopalynology. Wikipedia; and Louveaux, J. et al. Methods of melissopalynology, 1978. | https://en.wikipedia.org/wiki/Melissopalynology
+@end
