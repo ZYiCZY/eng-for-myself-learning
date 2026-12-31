@@ -1,0 +1,692 @@
+title: The Grave with Two Dates
+subtitle: One Case, Five Kinds of Expert
+level: B2
+subject: 考古學
+colour: #7a3b1e
+intro: 新公路要開過 Crow Hill，挖土機卻挖到一座四千多年前的墳墓，死者手邊還有一片金色圓盤。骨頭測出來是青銅時代，圓盤上的線頭卻只有兩百多歲。二十六歲的考古隊員 Nadia 得靠物理學家、化學家、遺傳學家、文物修復師和一本牧師日記，才拼得出是誰在說謊。每個專家都只看得到一塊，這是一個跨領域才解得開的案子。
+
+# A Hand in the Chalk
+> Explain what archaeologists are really looking for.
+> Say why the place of an object matters as much as the object.
+> Meet the people who want something from Crow Hill.
+
+## The road
+The road was going to be six kilometres long, and it was going to save the drivers of Wintersett eleven minutes a day. It had been planned for nine years. On a Monday in June it reached Crow Hill, and it stopped, because there was a grave in the way.
+Nadia Rowe was the first person to see it. She was twenty-six and she had a permanent job for the first time in her life, if you can call something permanent when it ends in October. She had been walking behind the digging machine for eight days, watching it take the grass off the hill like the skin off an orange. Under the grass was chalk, white and clean. And in the chalk there was a long brown stain with straight sides.
+"Stop," she shouted, and held up both arms. The driver turned off the engine. It was suddenly so quiet that she could hear the birds.
+Nature does not like straight sides. Somebody had cut a hole here, long ago, and had filled it again.
+
+## Not a treasure hunt
+People often think that archaeologists look for things. It would be more exact to say that they look for connections. A pot on a shelf is pretty. The same pot, still lying where somebody put it down, next to a hand, in a hole of a certain shape, on a hill with a certain view, is part of a sentence. Archaeologists call this the context of an object: exactly where it was, what was beside it, and which layer of earth it was lying in.
+The trouble is that you can read the sentence only once. When you dig, you take it to pieces. For that reason good archaeologists are slow, and they write everything down. They measure, draw, photograph and give everything a number before they lift it out. Two specialists who studied the trade in stolen antiquities have pointed out what happens when nobody does this. An object that has been sold without its story may still be beautiful, but most of what it could have told us is gone, and nobody can put it back [1].
+"A gold cup without its place is just a very expensive cup," as Nadia's first teacher used to say.
+@fig contextweb | A single find is tied to many other facts. Take it away from its place, and all the threads are cut at once.
+
+## Everybody wants something
+By Tuesday evening there were five people around the hole.
+Dr Philip Garrick was the director of the excavation. He was a tall man with a good voice, who had once presented a television series about the Romans and had never quite got over it. Ms Keane was the engineer. Each day without work on the road cost her company nine thousand pounds, and she said the number often. Sir Thomas Averill owned the land. He had fought against the road from the first day, and he looked into the grave as if it were a letter with good news. Len Potts, a retired postman, walked these fields with his metal detector on most evenings. He had helped at every dig in the area for thirty years.
+And there was Rosalind Hale, who ran the little museum in Wintersett almost alone. She had parked her small yellow car by the gate, and she had brought a lemon cake. "You all look so thin," she said.
+"If it is important," said Sir Thomas, "the road will have to go somewhere else." "If it is important," said Ms Keane, "please find out quickly."
+@table What they hoped for
+Person | Role | What a great discovery would change
+Dr Garrick | Director | He would be famous again
+Ms Keane | Engineer | More delay, more cost
+Sir Thomas | Landowner | The road might leave his land
+Len Potts | Volunteer | Nothing, he said; he just liked to be there
+Rosalind Hale | Curator | "People might visit us, dear"
+@end
+@key
+Ask two questions about every find. What is it? And how do we know that it was here?
+@end
+@case Thursday, four o'clock
+On Wednesday they found the hand. It lay in the chalk with its fingers a little bent, as if it had just let go of something. Then came an arm, a shoulder, a skull turned to the south. It was a man, lying on his side with his knees pulled up, as if he were asleep. By his feet stood a red pot, whole, with lines of tiny marks around it.
+They could not finish that evening. Nadia covered the grave with a plastic sheet and put eleven stones on the edge. She always did it in the same way, with the flat white stone in the corner by the head.
+On Thursday it was hot. At ten to four Nadia went to the van to fetch water for everybody. When she came back, Dr Garrick was kneeling in the grave with his hat off. In front of him, in the brown earth, a hand's width from the dead man's fingers, something shone. It was a thin round disc, not bigger than a coin, and on it there was a cross inside a circle.
+"Gold," said Dr Garrick, very softly. For once he did not seem to be talking to a camera.
+Nadia took one photograph with her phone before he moved the earth away. It was a bad photograph. It was going to be the most important one of the summer.
+@end
+
+@words
+excavation | n. | the careful digging of the ground to study the past | 考古挖掘 | direct an excavation
+stain | n. | a mark with a different colour from what is around it | 污漬、色斑 | a brown stain in the chalk
+context | n. | the exact place of a find and everything around it | （出土）脈絡 | the context of an object
+antiquities | n. | objects from ancient times | 古物 | the trade in antiquities
+curator | n. | a person who looks after a museum collection | 館長、策展人 | the curator of the museum
+engineer | n. | a person who plans roads, bridges or machines | 工程師 | a road engineer
+delay | n. | time lost because something is late | 延誤 | a long delay
+kneel | v. | to be down on your knees | 跪下 | kneel in the grave
+@end
+@quiz
+? Why did Nadia stop the machine?
+- She had seen something made of gold.
++ She saw a stain with straight sides, which nature does not usually make.
+- She heard birds under the ground.
+- The driver was tired.
+= 自然界很少出現筆直的邊，所以她知道那是人挖過又填回去的洞。
+? What is the context of an object?
+- The price that it would bring
+- The name of the person who found it
+- The museum in which it is kept
++ Its exact place and everything that was around it
+= 脈絡就是在哪裡、旁邊有什麼、在哪一層土裡。
+? Why do archaeologists write everything down before they lift a find?
++ Digging destroys the place, so it can be read only once.
+- They are paid for every page.
+- The objects become lighter.
+- The law forbids photographs.
+= 挖掘本身就是破壞，現場只能讀一次。
+? Who would be unhappy about a great discovery?
+- Sir Thomas
+- Dr Garrick
++ Ms Keane
+- Rosalind Hale
+= 工程每停一天就要多花九千英鎊，所以工程師最不希望出現大發現。
+@end
+@write Describe an object in your room that would tell a stranger something about you. Explain what would be lost if somebody took it away and sold it.
+On my desk there is a blue cup with a broken handle. A stranger would see only an old cup. But it stands between my pens and a photograph of my grandmother, and there is still a little tea in it, because I use it every day. In the right place it says that I keep things that belonged to my family. In a shop it would say nothing. It would be a broken cup for one pound.
+@end
+
+# Reading the Dirt
+> Explain how layers of earth can show the order of events.
+> Tell the difference between a cut and a fill.
+> Describe the strange circle in the photograph.
+
+## A cake made of time
+"The oldest book in the world," Len liked to say, "is mud." He was not wrong.
+Imagine a chair in a messy bedroom. On Monday you throw a shirt on it, on Tuesday a coat, on Wednesday a towel. On Thursday somebody can look at the chair and tell you the order of your week. The shirt is at the bottom, so it came first. Earth works in the same way. New layers form on top of older ones, and so, as long as nobody has disturbed them, the deeper one is the older one. This simple idea has a grand name, the law of superposition.
+But people do disturb them. They dig wells, graves and holes for posts. So archaeologists look for two different things. A cut is the hole itself, the moment when somebody dug. A fill is the material that went into the hole later. A cut is always younger than everything that it goes through. If your cat walks over the clothes on the chair and pulls a hole in all three, the hole is younger than the towel.
+Each of these events gets its own number and its own sheet of paper. In the 1970s Edward Harris invented a kind of family tree for them, a diagram with the latest event at the top and the earliest one at the bottom. If the diagram contains a loop, so that something is both older and younger than its neighbour, somebody has made a mistake [2].
+@fig layerscut | The big cut goes through the chalk, and the fill lies in it. A small second cut goes through the fill, so it must be younger than the grave.
+
+## The bad photograph
+On Thursday evening, in the site hut, Nadia looked at her phone. She made the picture larger. There was Dr Garrick's knee. There was the disc. And around the disc, in the pale, chalky fill of the grave, there was a circle of darker earth, about as wide as a saucer.
+She felt her stomach turn over. The fill of the grave was pale and hard. The earth in the circle was dark and soft. A small hole had been made in the fill, and then it had been filled again. It was a second cut. And a cut is always younger than what it goes through.
+But how much younger? A day after the funeral? A thousand years? The dirt could tell her the order of the events. It could not tell her the date.
+She went outside to look at the place itself. There was nothing to look at. Dr Garrick had been so excited that he had taken out all the earth around the disc, with his hands, without a drawing. It was lying in a bucket.
+
+## Innocent animals
+"Rabbits," said Dr Garrick, when she showed him. "My dear Nadia, the hill is full of them."
+It was a fair answer, and she took it seriously. Animals are the great liars of archaeology. Even worms can move things. Charles Darwin spent years measuring how quickly they bury stones and old Roman floors. In a modern test on his own land, scientists put pieces of flint on the grass and came back six years later. The worms had buried them, at a rate of about two to ten millimetres a year [3].
+So could a worm or a rabbit have brought the disc there? She made a list. Worms work slowly and everywhere. They do not leave a neat circle with a clear edge. A rabbit makes a tunnel, and a tunnel has to come from somewhere. On Friday morning she looked for the rest of it in the wall of the grave, centimetre by centimetre, on her knees. There was no tunnel.
+Then she put the earth from the bucket through a sieve. She found small stones, a snail shell and one blade of grass. It was still green.
+"It fell in while we were working," said Dr Garrick. Perhaps it had. Nadia put it into a bag anyway, and wrote a number on the bag.
+@table Who made the small hole?
+Suspect | What it would leave | What Nadia found
+Worms | A slow, even movement of small things | A clear circle in one place
+A rabbit | A tunnel that comes from somewhere | No tunnel
+Tree roots | Thin dark lines in many directions | No lines
+A person | A small cut and a soft fill | Exactly this
+@end
+@key
+Layers give you the order of events. They do not give you the date.
+@end
+@case Lemon cake again
+Rosalind Hale had come on Thursday evening, too. The news had run down the hill faster than any car. By half past five the disc, still lying face up in its little block of earth, had been cut out whole and put into a box for the laboratory, and everybody was standing around the box and whispering.
+"Oh, isn't she lovely," said Rosalind, and she had tears in her eyes. She cut the cake. She talked to Nadia about her museum: the roof, the council, the school classes that did not come any more. "And don't let Philip polish her, dear. Not the back, above all. People always polish, and then those little letters are gone for ever."
+"I'll tell the laboratory," Nadia promised. She was thinking about old labels and old boxes, and about how tired she was. She wrote it on her hand: do not polish.
+It was only later, on her way home, that she remembered the stones. That morning, before the heat and the gold, she had taken the sheet off the grave. There had been eleven stones, as always. But the flat white one had been lying by the feet.
+@end
+
+@words
+layer | n. | a sheet of material that lies over or under another one | （土）層 | a layer of chalk
+disturb | v. | to move something from its place or its order | 擾動 | disturb the ground
+fill | n. | the material that went into a hole | 填土 | the fill of the grave
+diagram | n. | a simple drawing that explains something | 圖表 | draw a diagram
+saucer | n. | a small plate under a cup | 茶碟 | as wide as a saucer
+sieve | n. | a tool with small holes for separating things | 篩子 | put earth through a sieve
+flint | n. | a very hard grey stone | 燧石 | a piece of flint
+polish | v. | to rub something until it shines | 擦亮 | polish the silver
+@end
+@quiz
+? A pipe was laid through three old layers. What do we know?
+- The pipe is older than all three layers.
++ The hole for the pipe is younger than all three layers.
+- The pipe and the layers have the same age.
+- The lowest layer is the youngest.
+= 切過別的層的洞，一定比被切過的層年輕。
+? What did the bad photograph show?
+- A second skeleton
+- A rabbit in the grave
+- The face of the thief
++ A circle of dark, soft earth around the disc
+= 淺色硬土裡有一圈深色鬆土，表示有人後來又挖過一個小洞。
+? Why was a rabbit not a good explanation?
+- There are no rabbits on the hill.
++ There was no tunnel in the wall of the grave.
+- Rabbits do not like gold.
+- The hole was too old.
+= 兔子會留下從某處過來的地道，但墓壁上找不到。
+? What could the layers not tell Nadia?
++ The date of the small hole
+- Which of the two holes came first
+- That there had been two holes
+- That the fill was softer in one place
+= 地層只能告訴你先後順序，不能告訴你是哪一年。
+@end
+@write Look at your desk, a drawer or a bag. Describe the layers from top to bottom and say what happened first.
+On the top of my desk there is a cinema ticket from last night. Under it lies a letter from the bank, which came on Monday. Under the letter there is a notebook, and I have not opened it since the summer. At the very bottom I can see a ring from a coffee cup. So the coffee came first, before the notebook, and the film came last. If I pulled out the notebook, nobody would be able to read this order any more.
+@end
+
+# The Clock in the Bone
+> Explain how radiocarbon dating works.
+> Say why a radiocarbon date is never one single year.
+> Test two innocent explanations for a strange result.
+
+## The physicist
+The laboratory was two hours away by train, in a building without windows. For a high price it had promised an answer in ten days. Dr Ines Moreau met Nadia at the door. She was a physicist, and she had never been on an excavation in her life. "Too much weather," she said.
+"You don't need to know anything about graves," she explained, while she was looking for two clean cups. "You need to know about one kind of atom."
+Most carbon atoms are quiet and stay what they are for ever. But high in the air, rays from space are always making a few heavier ones, called carbon-14. They are not stable. Sooner or later each of them falls apart. Plants take them in from the air, together with ordinary carbon. Animals eat the plants, and we eat both. So everything that is alive has the same small share of carbon-14 as the air around it.
+"And then you die," said Dr Moreau cheerfully, "and you stop eating." No new carbon comes in. The old carbon-14 goes on falling apart, at a speed that nothing can change, not heat, not cold, not time in the ground. After about 5,730 years half of it is left. After the same time again, a quarter. That is called the half-life.
+"So a dead thing is a clock," said Nadia. "A dead thing is a clock that somebody started by accident."
+@fig halflife | Every 5,730 years half of the carbon-14 that is left disappears. The bone from Crow Hill still had about three fifths.
+
+## Not one year, but a range
+There are two problems, and a good laboratory talks about both of them.
+The first is that the amount of carbon-14 in the air has not always been the same. So the result from the machine, given in "radiocarbon years", is not yet a date in the calendar. Scientists compare it with things whose age is known in another way, above all with the rings of very old trees. This step is called calibration.
+The second is that every measurement has a small uncertainty, as every bathroom scale has. The honest answer is not a year but a range, together with a statement of how sure we are.
+For the man from Crow Hill the answer was between about 2450 and 2200 BC. "That is the beginning of the Bronze Age," said Nadia, and she could not stop smiling. When this man was alive, the big stones of Stonehenge were still a new idea.
+"Good," said Dr Moreau. "Now sit down, please. I have a second envelope."
+
+## A few threads
+Gold contains no carbon, so gold cannot be dated in this way. But the disc, which was still lying face up in its block of earth, had two small holes in the middle, and in one of them there was something that looked like dirt. Under the microscope it was not dirt. It was four or five threads of linen, twisted together, as long as a fingernail is wide.
+Linen is made from a plant. A plant has a clock.
+"The thread is not from the Bronze Age," said Dr Moreau. "It is about two hundred years old. Or a hundred. Or three hundred. That is the bad part of my curve. For the time from about 1750 to 1950 it is almost flat, partly because factories were burning so much old coal, which has no carbon-14 left in it. I cannot see the difference between a thread from 1760 and one from 1930 [4]."
+"But it can't be from this year?" "Ah," said Dr Moreau, and she held up one finger. "That I can tell you. In the 1950s and early 1960s, the great powers tested nuclear bombs in the open air, and the amount of carbon-14 in the air almost doubled. Everything that has grown since then carries the mark. There is no mark here. The plant for this thread was cut before the bombs [5]."
+
+## Two innocent explanations
+On the train Nadia did what she had been taught to do. She tried to destroy the result before somebody else did.
+Could the bone be wrong? If you eat a lot of fish from the sea, your bones look older than they are, because the carbon in the deep sea is old. The effect is real, and it is often some hundreds of years [6]. But it is hundreds, not four thousand.
+Could the thread be wrong? Modern dirt, such as sweat or glue, makes an old thing look younger. But how much dirt would she need? She did the sum on the back of her ticket. To make a thread of the Bronze Age look two hundred years old, more than nine tenths of it would have to be modern dirt. Then it would not be a dirty thread. It would be dirt with a little thread in it.
+So both dates were true. One grave, one gold disc, and four thousand years between them.
+@table Two envelopes
+Sample | Result | What could disturb it? | Is that enough?
+Bone | about 2450 to 2200 BC | Fish from the sea | No, only some hundreds of years
+Thread | between about 1670 and 1950 | Modern dirt | No, nine tenths would have to be dirt
+@end
+@key
+A date is only as good as the question. Ask what exactly was measured, and what that thing has to do with the rest.
+@end
+@case A telephone call
+Dr Garrick was silent for so long that Nadia thought the line was dead.
+"The laboratory has made a mistake," he said finally. "Or somebody touched it. Len, probably, with his gardening gloves." "Nobody has touched it," said Nadia. "It is still lying in its block of earth."
+"Nadia. The newspapers are coming tomorrow. I have told them that it is the richest grave in the county." His voice was not angry. It was worse, it was asking. "Could the second envelope wait for a week?"
+She looked out of the window. A field, a church, a field. "It has a number," she said. "Everything that has a number goes into the report."
+@end
+
+@words
+physicist | n. | a scientist who studies matter and energy | 物理學家 | a nuclear physicist
+atom | n. | the smallest part of an element | 原子 | a carbon atom
+stable | adj. | not likely to change | 穩定的 | a stable atom
+half-life | n. | the time after which half of something is left | 半衰期 | a half-life of 5,730 years
+calibration | n. | a comparison with known values to correct a result | 校正 | the calibration of a date
+uncertainty | n. | the amount by which a result may be wrong | 不確定度 | a small uncertainty
+linen | n. | cloth made from the flax plant | 亞麻布 | a linen thread
+range | n. | all the values between two limits | 範圍 | a range of dates
+@end
+@quiz
+? When does the radiocarbon clock start?
+- When a thing is dug up
+- When a tree is planted
++ When a living thing dies and takes in no more carbon
+- When the laboratory opens the envelope
+= 活著時會一直補充碳，死後不再補充，碳十四才開始減少。
+? About how much carbon-14 is left after 11,460 years?
+- None
+- A half
+- Three quarters
++ A quarter
+= 11,460 年是兩個半衰期：先剩一半，再剩四分之一。
+? Why could the thread not be from this year?
++ It did not carry the mark of the nuclear tests.
+- It was made of linen.
+- It was too short.
+- Gold protects it from the air.
+= 1950 年代以後長出來的植物都帶有核試爆留下的高碳十四，這條線沒有。
+? Why was "he ate a lot of fish" not a good answer?
+- Nobody ate fish in the Bronze Age.
+- It makes bones look younger.
++ The effect is some hundreds of years, not thousands.
+- The laboratory does not test bones.
+= 吃海魚會讓骨頭看起來老幾百年，但解釋不了四千年的差距。
+@end
+@write Explain radiocarbon dating to a child of twelve. Use a comparison from daily life.
+Think of a bath with a small hole in it. As long as you are alive, the tap is running, so the water stays at the same height. When you die, somebody turns off the tap. The water goes on running out through the hole, always in the same way. If I come into the bathroom later and see how much water is left, I can work out when the tap was turned off. Carbon-14 is the water, and food is the tap.
+@end
+
+# The Boy from Somewhere Else
+> Explain what teeth can tell us about a childhood.
+> Say what ancient DNA can and cannot show.
+> Describe the real man in the grave.
+
+## The chemist
+"Bones are gossips," said Dr Tomasz Lis. "They change their story every few years. Teeth are honest."
+He was a chemist, and on his table lay one tooth from the man of Crow Hill, cut as thin as paper. While you are a child, he explained, your body builds the hard white surface of your teeth out of whatever you eat and drink. Then the surface is finished, and it never changes again. Your bones are renewed all through your life, but the outside of a tooth is a letter from your childhood, written once and never edited.
+And the letter contains an address. The water that you drink comes from rain, and the oxygen in rain is a little different in warm and in cold places. The plants that you eat take up a metal called strontium from the ground, and strontium is different on chalk, on old mountains and on young ones. These different forms of the same element are called isotopes. Put the two together, and you can say, if not where a child grew up, then at least where he did not.
+@fig teethmap | The surface of a tooth is made in childhood and stays as it is. Bone is renewed again and again. The two can tell of two different places.
+
+## A long way from home
+There is a famous example. In 2002 a rich grave was found near Stonehenge. The man in it is called the Amesbury Archer, because of his arrowheads. He was buried at about the same time as the man from Crow Hill. When his teeth were tested, they showed that he had grown up in a colder climate than Britain. The most likely place was near the Alps [7].
+"And ours?" asked Nadia. Dr Lis turned the screen towards her. "Not chalk," he said. "Not the south of England, not for one winter. Somewhere cold, a long way from the sea. East of here, I would say, but I would not bet my bicycle on a village."
+Nadia looked at the thin slice of tooth. A boy had drunk from a cold stream, four and a half thousand years ago. Then he had walked, or ridden, or sailed, until he came to a green hill in the rain.
+
+## The geneticist
+Dr Priya Nair, in the next building, read the same man in another language. A cell is a library, she said, and even in very old bones some torn pages can be left. The pages are copied, millions of times, and compared with those of other people, living and dead.
+In 2018 a large team did this for four hundred people from ancient Europe. They wanted to answer an old question. In the time of the Crow Hill grave a new kind of red pot, the Beaker, had appeared all over the west of the continent. Had the pots travelled, or the people? The answer was "both, but not in the same places". In Spain and central Europe it was mostly the idea that had moved. But to Britain the people themselves had come, and in such numbers that, within a few hundred years, about nine tenths of the ancestry of the population had changed [8].
+"Your man belongs to the newcomers," said Dr Nair. "He, or his parents or grandparents. DNA tells you who your relatives were. It does not tell you what language you spoke, whether you were kind, or who gave you your gold." She paused. "I also looked for relatives in the area. He has none. He was new here."
+
+## A leg and a pot
+So the man from Crow Hill was not an old king of the county. He was an immigrant.
+There was one more thing, and for this Nadia needed no machine. His left leg had been broken when he was young, badly, and it had healed at a wrong angle. He must have walked with pain for twenty years. A man with such a leg could not have hunted for months. Somebody had brought him food. Somebody had cared for him, in a place where he had no family, and had put a good red pot by his feet.
+"That," said Nadia to nobody, "is worth more than the disc."
+@table Three ways to read one man
+Expert | What was tested | What it says | What it cannot say
+Physicist | Carbon in the bone | When he died | Where he came from
+Chemist | Isotopes in a tooth | What kind of place he grew up in | The name of the village
+Geneticist | DNA from the bone | Who his relatives were | His language or his rank
+@end
+@key
+Each expert has a window. No window shows the whole garden.
+@end
+@case Sir Thomas is disappointed
+"An immigrant?" said Sir Thomas. "With a bad leg?" He had already ordered a sign that said The King of Crow Hill.
+"A person who was loved, sir," said Nadia. "Yes, well. Will that stop a road?" He walked up and down on his expensive carpet. "But the gold. Surely the gold makes him a king. Philip says so."
+"I don't know yet whose gold it is," she said. He stopped. For a moment he looked like a man who has found a stranger in his house. "What an extraordinary thing to say," said Sir Thomas slowly. "Who else could it belong to?"
+On the wall behind him was a painting of a clergyman in black, with a spade in his hand and a very small dog. "One of the family?" asked Nadia, to be polite. "Josiah Crane," said Sir Thomas. "The vicar here, two hundred years ago. He dug holes. Everybody thought that he was quite mad."
+@end
+
+@words
+chemist | n. | a scientist who studies what things are made of | 化學家 | ask a chemist
+isotope | n. | one of the forms of the same element | 同位素 | strontium isotopes
+element | n. | a basic substance such as iron or oxygen | 元素 | a chemical element
+climate | n. | the usual weather of a place | 氣候 | a cold climate
+geneticist | n. | a scientist who studies how features pass from parents to children | 遺傳學家 | a population geneticist
+ancestry | n. | the people from whom you come | 血統、祖源 | mixed ancestry
+immigrant | n. | a person who has come to live in a new country | 移民 | the child of immigrants
+heal | v. | to become healthy again | 癒合 | the bone had healed
+@end
+@quiz
+? Why are teeth better than bones for finding out about a childhood?
+- They are bigger.
+- They contain gold.
++ Their surface is made in childhood and does not change later.
+- They are not eaten by worms.
+= 牙齒表面在小時候形成後就不再更新，骨頭則會一直換新。
+? What do oxygen and strontium in a tooth depend on?
++ The rain and the ground of the place where the child lived
+- The height of the parents
+- The age of the grave
+- The colour of the pot
+= 氧跟雨水和氣候有關，鍶跟當地的岩石土壤有關。
+? What did the study of 2018 show about Britain?
+- Only the pots had travelled there.
+- Nothing had changed for a thousand years.
+- The people of Britain had moved to Spain.
++ Many people had come, and most of the ancestry changed.
+= 在英國是人真的搬過去了，幾百年內約九成的祖源改變。
+? What did the broken leg suggest?
+- He had fallen into the grave.
++ Other people had looked after him for years.
+- He had been a king.
+- He had never left his village.
+= 腿傷癒合卻變形，他沒辦法長期打獵，表示有人照顧他。
+@end
+@write What could a scientist learn about your life from your teeth and from your DNA? What would they never find out?
+From my teeth a scientist could learn that I drank water from the mountains when I was a child, and perhaps that I ate too many sweets. My DNA would show that some of my family came from the south. But they would never find out that I hate getting up early, that I play the guitar badly, or that my best friend lives next door. Science can find the place where I grew up, but not the reason why I was happy there.
+@end
+
+# Like Old Telephones
+> Explain how the style of an object can show its age.
+> Say what the metal of the disc can tell us.
+> Discuss the letter on the back.
+
+## Everything has a fashion
+If somebody shows you three telephones, one with a wheel, one with buttons and one with only a screen, you can put them in the right order without a laboratory. Styles are born, become popular and die. Archaeologists use this all the time. They call it typology when they sort things into types, and seriation when they put the types into an order.
+The nicest proof comes from a graveyard. In the 1960s two American archaeologists walked through old cemeteries in New England and counted the pictures on the stones. The stones had dates on them, so the result could be checked. First there were skulls with wings. Slowly the skulls became rarer, and round faces of angels took their place. Then the angels disappeared too, and people wanted a willow tree and an urn. Each style began small, grew, and became small again [9]. If you draw this, with the width of the line for the popularity, you get the shape of a ship seen from above.
+The pot at the dead man's feet could be placed in such an order as well. It was a Beaker, and an early one. It agreed with the bone.
+@fig shipcurves | Each style starts small, becomes popular and disappears. The order of the shapes gives the order of the years.
+
+## And the disc?
+Grace Adeyemi was a conservator. It was her work to clean and to save things, and she used a brush with about nine hairs. She had seen something like this disc before. "One was found in Wiltshire in 1947," she said. "It was with a man, a Beaker and some arrowheads. A cross, a circle, two holes in the middle to sew it on. It is one of the earliest pieces of metal in the country. People think that they were often made in pairs [10]."
+So the style of the disc agreed with the pot, and the pot agreed with the bone. Everything fitted. That was exactly what worried Nadia. If somebody had put the disc there, that person had not chosen it from a toy shop. That person had known what belonged with what.
+
+## Is the gold real?
+"Could it be modern?" she asked. "Made last year, by somebody clever?"
+Grace had already thought of this. She had held the disc under a machine that shines X-rays on metal and reads the answer. Modern jewellery is mixed from pure metals in fixed amounts, and it often contains a good deal of copper. This was different. There was gold, a natural amount of silver, and hardly any copper. It was gold as it comes out of a river.
+Such measurements can go further. A team that studied fifty early gold objects from Ireland used laser light and compared the lead in the gold with the lead in rocks. They expected Irish gold. What they found looked much more like gold from Cornwall, on the other side of the sea [11]. Even then, valuable things travelled.
+"And look at the edges," said Grace. "They are soft. Something has rubbed against them for a very long time, longer than you or I will live. No, my dear. It is as old as it looks."
+Real gold, real Bronze Age. A real grave. And a thread that did not belong.
+
+## The letter
+"There is one more thing," said Grace, and she turned the disc over with a wooden stick. It was the first time that anybody had seen the back, because until that morning it had been lying in its earth.
+There was a scratch on it. In fact there were four scratches, very small and very neat. Together they made the letter M.
+Dr Garrick, who had come to take the disc to the newspapers, bent over it until his nose nearly touched the glass. "A sign!" he whispered. "Two mountains, perhaps. The mountains of his childhood!"
+Grace looked at Nadia, and Nadia looked at the microscope. The edges of the disc were soft with age. The edges of the letter were sharp. The line had been made in one go by something harder than bronze. In that century, on this island, there had been nothing of that kind. There had also been no letter M.
+@table What the disc says
+Test | Result | So
+Style | Cross and circle, two holes | It fits the early Bronze Age
+Metal | River gold with natural silver | It is not modern jewellery
+Edges of the disc | Soft, worn | It is very old
+Edges of the letter | Sharp, made with steel | The letter is much younger than the disc
+Thread | Before the 1950s, after about 1670 | It was sewn on something long before this summer
+@end
+@key
+A real object can still tell a false story, if it is standing in the wrong place.
+@end
+@case Fourteen days
+"By the way," said Ms Keane on the telephone, "have you told the coroner?"
+Nadia had to sit down. In all the excitement nobody had thought of it. In England, a gold object that is more than three hundred years old belongs to no finder and to no director. The law calls it treasure, and it must be reported within fourteen days [12].
+"I looked it up," said Ms Keane. "I look everything up. The form asks where exactly it was found, and by whom, and in what conditions. I suppose that you know all that." "I know where it was lying," said Nadia slowly. "I don't think that I know where it was found."
+There was a pause. "That," said the engineer, "is the first interesting thing that anybody has said to me since Monday the fifth."
+@end
+
+@words
+typology | n. | the sorting of objects into types | 類型學 | a typology of pots
+popularity | n. | the state of being liked by many people | 受歡迎程度 | grow in popularity
+cemetery | n. | a place where dead people are buried | 墓園 | an old cemetery
+conservator | n. | a person who cleans and saves old objects | 文物修復師 | a museum conservator
+sew | v. | to join with a needle and thread | 縫 | sew on a button
+rub | v. | to press and move against something | 摩擦 | rub against the skin
+scratch | n. | a thin line cut into a surface | 刮痕 | a scratch on the metal
+coroner | n. | an official who examines deaths and finds of treasure | 驗屍官（也負責寶藏申報） | report it to the coroner
+@end
+@quiz
+? What did the graveyard in New England show?
+- Rich people had bigger stones.
++ Styles start small, become popular and disappear in order.
+- Angels are older than skulls.
+- Stones cannot be dated.
+= 墓碑上有年份，所以能驗證：每種樣式都是慢慢流行、再慢慢消失。
+? Why was the gold probably not modern?
+- It was too heavy.
+- It contained no silver.
++ It had natural silver and hardly any copper.
+- It was round.
+= 現代珠寶是用純金屬按比例調配，常加不少銅；這片像是河裡的天然金。
+? What showed that the letter was younger than the disc?
++ Its edges were sharp, while the edges of the disc were worn.
+- It was written in blue.
+- It was bigger than the cross.
+- Dr Garrick had seen it before.
+= 圓盤邊緣磨圓了，字母刻痕卻還很銳利，而且是鋼針刻的。
+? Why did it worry Nadia that everything fitted?
+- She did not like the pot.
+- The laboratory was too expensive.
+- The disc was in the wrong museum.
++ If the disc had been planted, the person must have known a lot.
+= 樣式全都對得上，代表放的人很懂，知道什麼該配什麼。
+@end
+@write Choose something whose style has changed in your lifetime, such as phones, shoes or music. Describe two or three stages and say how you would recognise them.
+When I was small, headphones had a long wire, and it was always in a knot. A few years later they became very large, and people wore them around the neck like a piece of clothing. Now most of my friends use tiny ones without any wire, and they lose one of them every month. If somebody showed me an old photograph of a bus, I could guess the year from the ears of the passengers.
+@end
+
+# A Short History of Liars
+> Describe two famous frauds in archaeology.
+> Explain the difference between a false object and a false place.
+> Compare the motives of five people.
+
+## The man who had everything
+"You are not the first," said Dr Moreau on the telephone. "Go and read about Piltdown."
+In 1912 some pieces of a skull and a jaw were shown to the scientists of London. They had been found, it was said, in a gravel pit at Piltdown in Sussex. The skull was like ours, the jaw was like that of an ape. It was exactly the "missing link" that many British scientists had been hoping for. For about forty years the creature had a place in the books, although it fitted worse and worse with all the other finds.
+In 1953 it was shown to be a fake. The jaw had been stained brown to make it look old. Later studies went further. The jaw and the loose teeth had come from an orang-utan, probably from a single one, and the skull pieces from at least two human beings. They had all been treated in the same way, with the same stain and with little stones and putty inside. That points to one careful workshop, and most probably to Charles Dawson, the man who had brought in the first pieces [13].
+Why did it work for so long? It was not a perfect fake. But it gave people what they wanted, and few of them asked to look closely.
+
+## The man with golden hands
+The second story is closer to Crow Hill. In Japan in the 1980s and 1990s there was an amateur archaeologist called Shinichi Fujimura. Wherever he dug, he found stone tools, and each time they came from an older layer. People said that he had divine hands. School books were changed because of him.
+Then, in the autumn of 2000, journalists from a newspaper hid a camera at one of his sites. It filmed him early in the morning, alone, as he dug small holes and put stone tools into them. He confessed on the day when the pictures were printed. Later a committee went through his life's work, and it found that none of those very old tools had any scientific value [14].
+Think about what he had done. The tools were not made of plastic. Many of them were real tools, only from a much younger time. He had not made false objects. He had made false places.
+@fig truefalse | An object can be real or false, and so can the place where it is said to have been found. The disc belonged in the dangerous corner.
+
+## Why would anybody?
+Nadia drew two lines on a sheet of paper, one down and one across. Real object, real place: that is archaeology. False object, false place: that was Piltdown. Real object, false place: that was Fujimura. She put her pen into the third corner and left it there.
+Now she needed a different kind of knowledge, and it does not come out of a machine. Economists and police officers ask the same question: who gains?
+She made a list, and she tried to be fair. Dr Garrick had found the disc himself, alone, during the ten minutes when she was fetching water. He wanted to be famous. Sir Thomas wanted to be rid of the road, and he had a house full of old things. Len knew the hill at night better than anybody. Ms Keane would only lose. She crossed her out. Rosalind Hale would have more visitors, but so would the bakery.
+@table Who gains?
+Person | Motive | Knowledge | Chance to do it
+Dr Garrick | Fame | Good | He found it alone
+Sir Thomas | To stop the road | Little | He lives beside the hill
+Len Potts | None that he admits | Some | He walks there at night
+Ms Keane | None, she loses money | None | She has the keys to the gate
+Rosalind Hale | A few more visitors | Good | She came only by day, with cake
+@end
+
+## Len's evening walk
+Len did not like the question, but he answered it. Yes, he had been on Crow Hill on Wednesday night. No, he had not been near the grave. He had been in the next field, where he was not really allowed to be. "Don't tell Sir Thomas."
+"Did you see anybody?" "See, no. No moon. But I heard a car, at the gate, about midnight. It wouldn't start." He moved his mouth and made the noise. "Rrr. Rrr. And the third time it went. I thought, somebody should look at that."
+Nadia wrote it down. "What about Sir Thomas's car?" "That thing? You can't hear it at all. It costs more than my house."
+@key
+False places are harder to find than false objects, because everything in the laboratory is real.
+@end
+@case A cup of tea at the museum
+The museum of Wintersett had three rooms. There were flint tools, a Roman shoe, a stuffed otter with one eye, and a bucket under the hole in the roof. On the desk lay a letter from the council. Nadia did not mean to read it, but it was upside down, and she had learned to read things upside down. The museum was going to close at the end of September.
+"I am so sorry," she said. Rosalind waved her hand, as if a fly had come in. "Thirty-four years, dear. One mustn't be sad. And now we have your lovely king, and the council has telephoned twice. They have never telephoned before."
+"Has the museum ever had anything like the disc?" asked Nadia. "Any gold?" "Gold?" Rosalind laughed so much that she had to put down the teapot. "No, dear. We have never had any gold. Pots, and the otter."
+When Nadia left, it was raining. Rosalind offered to drive her to the station. They sat in the small yellow car, among cake tins and umbrellas, and Rosalind turned the key. She turned it again. "Third time lucky," she said.
+@end
+
+@words
+fraud | n. | a trick to deceive people, often for gain | 詐欺、騙局 | a scientific fraud
+fake | n. | a thing that is made to look real | 假貨 | a clever fake
+jaw | n. | the bone that holds your teeth | 下顎 | the lower jaw
+amateur | adj. | doing something for love and not as a job | 業餘的 | an amateur astronomer
+divine | adj. | coming from a god | 神的 | divine hands
+confess | v. | to say that you have done something wrong | 坦承 | confess to a crime
+motive | n. | the reason why somebody does something | 動機 | a strong motive
+council | n. | the group of people who run a town | 議會 | a letter from the council
+@end
+@quiz
+? Why was Piltdown believed for about forty years?
+- It was a perfect fake.
+- Nobody had heard of it.
++ It showed what many scientists were hoping to find.
+- The law did not allow questions.
+= 它剛好是大家期待的答案，所以很少人要求仔細檢查。
+? What was false in the case of Fujimura?
+- The tools were made of plastic.
++ The places where the tools were said to come from
+- The newspaper photographs
+- The names of the sites
+= 工具多半是真的，只是被埋進更古老的地層，假的是出土地點。
+? What did Len hear on Wednesday night?
+- Two people talking
+- A dog
+- The sound of a spade
++ A car that started only at the third try
+= 他聽到車子發動了三次才成功，這是重要線索。
+? What did Nadia learn from the letter on the desk?
++ The museum was going to close.
+- The museum had bought some gold.
+- Rosalind was leaving the country.
+- The road had been stopped.
+= 議會來信說博物館九月底要關門。
+@end
+@write Why do people sometimes believe things that are too good to be true? Describe an example from the news or from your own life.
+Last year my cousin got a message that she had won a new phone in a competition. She had not entered any competition, but she wanted a new phone very much. So she did not ask the most important question, and she typed in the number of her bank card. I think that a wish works like a pair of dark glasses. You can still see, but you do not notice the details that you would notice for somebody else.
+@end
+
+# The Vicar's Diary
+> Tell the difference between a primary and a secondary source.
+> Ask three good questions about any old document.
+> Follow a fact through two hundred years of paper.
+
+## A different kind of digging
+For the fifth expert Nadia did not have to take a train. She only had to be quiet. The county archive was a long room with green lamps, where you may use a pencil but not a pen.
+"A machine can tell you that your thread is two hundred years old, or one hundred, or three hundred," said the archivist, Mr Okafor. "Shall we see whether anybody wrote it down?"
+Historians work with documents, and documents are witnesses. Like all witnesses, they have to be questioned. Who wrote this? When, and how long after the event? For whom, and what did the writer want? A primary source comes from the time itself, from somebody who was there: a letter, a diary, a bill. A secondary source was written later by somebody who had read the first one, or who had only heard of it. A primary source is not always honest, and a secondary one is not always wrong. But every time a story is copied, something can fall out.
+Nadia had been thinking about the painting in Sir Thomas's house. A man with a spade. "Do you have anything by Josiah Crane?" she asked. Mr Okafor smiled for the first time. "Nobody has asked for him since 1971," he said.
+
+## Mad, but careful
+In Crane's time, digging into old mounds was a gentleman's hobby. In Wiltshire William Cunnington had started in 1798, and with the money of a rich friend he had opened several hundred of them [15]. Most of these early diggers worked fast, and most of them wrote down very little. But some were better than their time.
+Josiah Crane, vicar of Wintersett, had written down everything, including his headaches. Nadia turned the pages with clean, dry hands. And there it was.
+"12 June 1824. Opened the mound in the Mill Field with two men. At four feet, a skeleton, much decayed, and beside the neck two buttons of thin gold, each having a cross within a ring. I have marked the back of both with an M, for the Mill Field, that they may never be confused with those of another place. Mrs Crane has sewn them upon a card. Rain in the evening. My head very bad."
+She read it three times. The man had understood it. Two hundred years ago, in the rain, with a headache, he had understood that a find without its place is worth nothing. So he had written the place on the gold itself.
+The Mill Field was not on Crow Hill. It was on the other side of the town. Since 1988 there had been a supermarket on it.
+@fig papertrail | The same two objects in four documents. With each step the description becomes shorter, until nobody knows what they were.
+
+## How gold becomes brass
+When Crane died, his collection went to the town. In 1891 somebody made a list for the new museum, in beautiful handwriting. This person had not read the diary. The line said: "No. 112. Two buttons, yellow metal, on card. Gift of Crane."
+In 1936 the list was copied again, on a typewriter: "112. Buttons (2), brass." And in the guidebook of 1964, under "Other objects of interest", there was a stuffed otter.
+Nobody had lied. A person had been in a hurry, and another one had trusted the first. In four steps two of the oldest pieces of gold in the country had turned into a pair of brass buttons, and had gone to sleep in a drawer.
+"So the thread is Mrs Crane's," said Nadia. She thought of the physicist in the building without windows. Between about 1670 and 1950, the machine had said. Machine and diary had never heard of each other, and they agreed.
+@table One fact, four papers
+Year | Document | Kind | What it says
+1824 | Crane's diary | Primary | Two gold buttons with a cross, marked M, sewn on a card
+1891 | List of the museum | Secondary | Two buttons, yellow metal, on card
+1936 | Typed copy | Copy of a copy | Buttons (2), brass
+1964 | Guidebook | Secondary | Nothing about them
+@end
+@key
+Ask every document: who are you, when were you written, and what did you want?
+@end
+@case Box 112
+A volunteer opened the museum on Mondays, when Rosalind was at the dentist. Nadia did not like herself very much that morning. She asked for box 112.
+It was in the right place. The other boxes on the shelf were grey with dust. This one had clean corners, and there were the marks of fingers on the lid. Inside lay a card, brown with age, with a few words in thin old writing. The card was empty.
+But it was not blank. For two hundred years it had slowly become darker, except in two places. There were two pale circles on it, side by side, each as big as a coin, and in the middle of each circle there were two small holes.
+Two circles. And only one disc had been found on Crow Hill.
+Nadia sat down on the floor between the shelves. She had all the pieces now. The stones that had been put back in the wrong order. The car. And a sentence that somebody had said over a slice of lemon cake on the evening of the discovery, when the back of the disc was still lying in its earth and nobody in the world could have seen it.
+Stop here for a moment, and turn back if you like. You have read that sentence, too.
+@end
+
+@words
+archive | n. | a place where old documents are kept | 檔案館 | the county archive
+document | n. | a paper that gives information | 文件 | a historical document
+source | n. | a text or thing from which information comes | 史料、來源 | a primary source
+vicar | n. | a priest of the Church of England | （英國國教）牧師 | the village vicar
+mound | n. | a small hill, often made by people | 土堆、墳丘 | open a mound
+decayed | adj. | destroyed slowly by time | 腐朽的 | a decayed skeleton
+brass | n. | a yellow metal made from copper and zinc | 黃銅 | brass buttons
+blank | adj. | with nothing written or shown on it | 空白的 | a blank card
+@end
+@quiz
+? Which of these is a primary source for the dig of 1824?
++ The diary that Crane wrote on that day
+- The typed list of 1936
+- A modern book about vicars
+- The guidebook of 1964
+= 當事人當天寫的日記才是一手史料。
+? Why did Crane scratch an M on the gold?
+- It was the first letter of his name.
+- It meant "metal".
+- He wanted to sell it.
++ It showed that the discs came from the Mill Field.
+= M 代表 Mill Field，他怕以後跟別處的東西弄混。
+? How did the gold become "brass"?
+- Somebody changed the metal.
++ Each copy lost a little information or made a guess.
+- Crane had made a mistake.
+- The museum wanted to hide it.
+= 每抄一次就少一點、猜一點，沒有人故意說謊。
+? What did the two pale circles on the card show?
+- That the card was new
+- That coffee had been put on it
++ That two discs had been fixed there for a very long time
+- That the box had never been opened
+= 被圓盤遮住的地方沒有變黑，所以留下兩個淺色圓圈。
+@end
+@write Choose a story that your family often tells. Is it a primary or a secondary source for you? How could you check it?
+My father often says that his grandfather crossed the river on a horse to see the girl that he loved. For me this is a secondary source, because my father was not there. He heard it from his aunt. I think that something true is in it, but the river becomes wider every year. To check it I could look for old letters, find the house on a map of that time, and ask my father's cousin, who may have heard a different version.
+@end
+
+# Two Dates
+> Follow the whole case from the first clue to the last.
+> Explain what each expert added.
+> Discuss whether a good reason can excuse a false place.
+
+## The sentence
+"Not the back, above all. People always polish, and then those little letters are gone for ever."
+Rosalind had said it on Thursday, at half past five. At that moment the disc was lying face up in a block of earth. Grace turned it over for the first time almost two weeks later. On Thursday only one kind of person could know that there was a letter on the back: a person who had held it before it was found.
+Nadia did not go to the police, and she did not go to the newspapers. She went to the museum at closing time and put the empty card on the desk, next to the teapot.
+Rosalind looked at it for a long time. Then she got up, took down the tin with the word SUGAR on it, and opened it. The second disc was wrapped in a clean handkerchief. "I could never have sold them," she said. "I want you to know that. I never thought of selling them."
+
+## How it was done
+She had found the box in February, when the roof was leaking and she had to empty the shelves. The list said brass. But Rosalind had looked after old things for thirty-four years, and she knew what she was holding. Then she had looked for Crane's diary in the archive catalogue, had seen that it existed, and had not told anybody.
+"I should have telephoned Philip that same hour," she said. "But I knew what would happen. The big museum in the city would take them. They would be kind to us and give us a photograph. And we would close in September just the same." And in June there was a grave on Crow Hill, of exactly the right age, with a Beaker, and the whole county was looking.
+On Wednesday night she drove up, lifted the sheet, and made a hole in the fill with a cake knife. She put one of the discs in it, face up, and pressed the earth down with her hand. She put the stones back. She did not know that Nadia had an order for the stones. Then the car would not start. She pulled the threads off as well as she could in the light of a small lamp. She missed four or five of them.
+"I thought, it is all true," she said. "The gold is true. The man is true. They are even from the same time. I only moved it across the town."
+@fig twodates | Four moments on one line. The bone and the gold belong to the left end, the thread and the letter to 1824, and the small hole to one night in June.
+
+## What was wrong with it?
+It is a real question, and Nadia thought about it for a long time. Nobody had been robbed. Nothing had been faked. A museum might have been saved.
+But think what would have followed. The man from Crow Hill would have become a king. He was in fact a stranger with a broken leg, whom somebody had fed for twenty years, and that story would have been lost under the gold. The people of the Mill Field, who had really worn the discs, would have been forgotten a second time. Later students would have built their ideas about gold and power on a hole made with a cake knife. And when the truth came out, as it did with Piltdown and with Fujimura, people would have asked what else in the books was false.
+"You moved it across the town," said Nadia. "Crane wrote an M on it, so that nobody would ever do that." It was the only hard thing that she said, and she saw that it was enough.
+
+## The report
+It had a number, so it went into the report. Dr Garrick read all of it, twice. Then he telephoned the newspapers himself and told them that there was no king. "It was the best thing that I have seen him do," said Grace.
+The coroner was informed. Rosalind left the museum before she could be asked to. In view of her age, her honesty at the end and the fact that nothing was missing, nobody wished to take her to court.
+Crow Hill was dug to the last centimetre, and then the road went over it, sixteen days late. Sir Thomas has a very good view of it. Ms Keane, who looks everything up, had discovered that a road company may spend some of its money on "local culture", and that a roof is not expensive when there is already a crane on the site.
+So the museum of Wintersett is open, on four days a week. There is a new room. On the left lies the man with the bad leg, with his red pot, and a map with a very long arrow. On the right are two gold discs, side by side, on an old brown card, each in its own pale circle. The visitors like the room, but what they like best is the small glass box in the middle. It contains four threads and a blade of grass.
+@table Whose knowledge solved it?
+Field | The clue | What it proved
+Archaeology | A dark circle in the fill | Somebody had made a second hole
+Physics | The date of the thread | The disc had been in human hands before 1950
+Chemistry | River gold, sharp letter | The disc was real, the letter was younger
+Biology | DNA and a healed leg | The man was no local king
+History | Diary, lists, card | Where the disc really came from
+Economics | A museum without money | Who had a reason
+Plain attention | Stones, a car, one sentence | Who had done it
+@end
+@key
+No single expert could have solved this case. The answer was lying in the spaces between them.
+@end
+@case The label
+Nadia wrote the text for the wall herself. It took her longer than the report.
+"This man was born far away and died on Crow Hill more than four thousand years ago. We do not know his name. He could not walk well, and he was not alone. These two discs were not his. They belonged to somebody on the other side of the town, whose bones are gone, and whose place we know only because a man with a headache was careful. Both graves are true. Please do not mix them up."
+On the first Sunday an old lady in a green coat stood in front of it for nearly an hour. She had bought a ticket like everybody else. When she had gone, there was a tin on the desk. The cake was still warm.
+@end
+
+@words
+handkerchief | n. | a small square cloth for your nose or hands | 手帕 | a clean handkerchief
+leak | v. | to let water in or out through a hole | 漏水 | the roof is leaking
+catalogue | n. | a list of the things in a collection | 目錄 | the archive catalogue
+wrap | v. | to cover something with cloth or paper | 包起來 | wrap it in paper
+rob | v. | to take something from a person or place by force or in secret | 搶劫、偷 | rob a museum
+inform | v. | to tell somebody officially | 告知 | inform the police
+excuse | v. | to give a reason why something is not so bad | 為…開脫 | excuse a mistake
+label | n. | a short text that explains an object | 標示牌 | a museum label
+@end
+@quiz
+? Which sentence gave Rosalind away?
+- That the museum had an otter
++ That people polish the back and the little letters disappear
+- That the council had telephoned twice
+- That everybody looked thin
+= 她說這句話時圓盤還正面朝上埋在土塊裡，沒人看過背面，她卻知道有字。
+? What did Rosalind mean by "it is all true"?
+- She had not done anything.
+- The disc had been found on Crow Hill.
++ The gold and the grave were both real and of the same age.
+- The diary was a fake.
+= 金子是真的、墓也是真的，連年代都對，只有地點是假的。
+? What would have been lost if nobody had noticed?
++ The true story of the man and of the Mill Field
+- The road
+- The price of the gold
+- The cake knife
+= 那個被照顧的外地人，以及真正戴過圓盤的人，都會被錯的故事蓋掉。
+? Why did the case need so many experts?
+- Each of them was often wrong.
+- The law asks for five.
+- They wanted to be paid.
++ Each could answer only a part of the question.
+= 每個領域都只看得到一塊，答案在它們拼起來的地方。
+@end
+@write Did Rosalind do something very bad, or something understandable? Give your opinion and answer one argument from the other side.
+I understand Rosalind, but I think that what she did was serious. She loved her museum, and she did not want any money for herself. Some people would say that nobody was hurt, because the gold was real. However, she used the trust that people had in her. If a curator may move an object because she has a good reason, the next one will do it for a worse reason. A museum can lose its roof and still be a museum. If it loses the truth, it is only a room full of old things.
+@end
+
+@refs
+[1] Brodie, N. and Renfrew, C. (2005). Looting and the world's archaeological heritage: the inadequate response. Annual Review of Anthropology, 34, 343–361. | https://traffickingculture.org/publications/brodie-n-and-renfrew-c-2005-looting-and-the-worlds-archaeological-heritage-the-inadequate-response-annual-review-of-anthropology-34-343-61/
+[2] Harris matrix. Background. | https://en.wikipedia.org/wiki/Harris_matrix
+[3] Butt, K. R., Callaham, M. A., Loudermilk, E. L. and Blaik, R. (2016). Action of earthworms on flint burial: a return to Darwin's estate. Applied Soil Ecology, 104, 157–162. | https://clok.uclan.ac.uk/11790
+[4] Heaton, T. J. (2022). Non-parametric calibration of multiple related radiocarbon determinations and their calendar age summarisation. Journal of the Royal Statistical Society, Series C, 71, 1918–1956. | https://arxiv.org/pdf/2109.15024
+[5] Currie, L. A. (2004). The remarkable metrological history of radiocarbon dating II. Journal of Research of the National Institute of Standards and Technology, 109, 185–217. | https://nvlpubs.nist.gov/nistpubs/jres/109/2/j92cur.pdf
+[6] Marine reservoir effect. Background. | https://en.wikipedia.org/wiki/Marine_reservoir_effect
+[7] Parker Pearson, M. and others (2016). Beaker people in Britain: migration, mobility and diet. Antiquity, 90, 620–637. | https://www.cambridge.org/core/journals/antiquity/article/beaker-people-in-britain-migration-mobility-and-diet/F059DDC58404792160DF1790B67C898D
+[8] Olalde, I. and others (2018). The Beaker phenomenon and the genomic transformation of northwest Europe. Nature, 555, 190–196. | https://doi.org/10.1038/nature25738
+[9] Dethlefsen, E. and Deetz, J. (1966). Death's heads, cherubs, and willow trees: experimental archaeology in colonial cemeteries. American Antiquity, 31, 502–510. | https://www.cambridge.org/core/journals/american-antiquity/article/deaths-heads-cherubs-and-willow-trees-experimental-archaeology-in-colonial-cemeteries1/AD6C9694AB7BE0BB65A4B2614CAA26C2
+[10] Gold sun disc from the time of Stonehenge revealed to the public. Popular Archaeology (2015). | https://popular-archaeology.com/article/gold-sun-disc-from-time-of-stonehenge-revealed-to-the-public/
+[11] Standish, C. D. and others (2015). A non-local source of Irish Chalcolithic and Early Bronze Age gold. Proceedings of the Prehistoric Society, 81, 149–177. Summary: University of Southampton. | https://generic.wordpress.soton.ac.uk/archaeology/2015/06/06/archaeologists-discover-evidence-of-prehistoric-gold-trade-route/
+[12] Report treasure. GOV.UK; and Treasure Act 1996, section 1. | https://www.gov.uk/treasure
+[13] De Groote, I. and others (2016). New genetic and morphological evidence suggests a single hoaxer created 'Piltdown man'. Royal Society Open Science, 3, 160328. | https://discovery-pp.ucl.ac.uk/id/eprint/1508682/1/160328.full.pdf
+[14] Japanese Paleolithic hoax. Background. | https://en.wikipedia.org/wiki/Japanese_Paleolithic_hoax
+[15] Everill, P. (2010). The Parkers of Heytesbury: archaeological pioneers. The Antiquaries Journal, 90, 441–453. | https://winchester.elsevierpure.com/files/1864710/351933_Everill_ParkersOfHeytesbury_published.pdf
+@end

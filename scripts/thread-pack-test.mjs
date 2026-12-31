@@ -52,5 +52,7 @@ assert.deepEqual(['shed','reply B','thread 2','nothing'].map(query=>searchThread
 const js=n=>fs.readFileSync(new URL('../js/'+n,import.meta.url),'utf8');
 for(const f of ['file-rows.mjs','file-sync.js','file-plan.mjs','google-drive.mjs','sync-merge.mjs','sync-kept.mjs','sync-policy.mjs','live-sync.js','cloud-backup.js','cloud-codec.js','device-backup.js'])assert(!/private_threads|thread-vault|thread-private/.test(js(f)),f+' must not know the private threads');
 for(const f of ['thread-pack.js','thread-vault.js','thread-private.js'])assert(!/innerHTML|insertAdjacentHTML|localStorage|XMLHttpRequest|sendBeacon/.test(js(f)),f+' writes text only and keeps nothing outside IndexedDB');
-for(const f of ['thread-pack.js','thread-vault.js','thread-private.js'])assert(!/fetch\(/.test(js(f)),f+' asks the network for nothing');
+for(const f of ['thread-pack.js','thread-vault.js','thread-private.js'])assert(!/fetch\(/.test(js(f)),f+' asks the network for nothing');
+// The player is one: a second address for the same file would be a second player that the site cannot stop.
+for(const f of ['speech.js','human-audio.js']){const v=n=>js(n).match(new RegExp(f.replace('.','\\.')+'\\?v=[\\w.-]+'))[0];assert.equal(v('thread-private.js'),v('app.js'));}
 console.log('Thread packs: format, limits, places of mistakes, merging, search and privacy checks passed');
