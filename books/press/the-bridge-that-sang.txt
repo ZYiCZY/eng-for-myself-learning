@@ -1,0 +1,735 @@
+title: The Bridge That Sang
+subtitle: A Wrong Note, a Silent Man and Four Thousand Lanterns
+level: B2
+subject: 工程與聲學
+colour: #1f5a5e
+intro: 河上有一座會唱歌的橋，風一吹，四十四根吊索就嗡嗡作響。鋼琴調音師 Tilda 發現其中一根的音變低了，而唯一知道原因的檢查員從橋下摔落，醒來以後不會說話，只會唱。四天後，四千人要提著燈籠走過這座橋。要用物理、音樂、腦科學、統計、化學、工程史和組織決策，才知道橋出了什麼事，以及為什麼沒有人說。書裡有三段很短的 Python，看不懂也不影響劇情。
+
+# A Wrong Note
+> Describe a sound and what it tells you.
+> Explain what a hanger on an arch bridge does.
+> Say why small changes are easy to miss.
+
+## The piano in the hotel
+On the Monday before the Lantern Walk, Tilda Halloran was lying on her back under a piano in the River Hotel. She was twenty-eight, she had oil on her sleeve, and she was listening.
+People think that a piano tuner has special ears. Tilda always said that she only had patient ones. She struck a key, turned a small metal pin by the width of a hair, and struck the key again. She had tuned this piano twice a year for six years, and she knew every noise in the room: the lift, the ice machine, and, when the west wind blew, the bridge.
+The bridge stood right outside the window. When there was wind, it sang. It was a low, soft hum with several notes in it, like people who are humming in the next room and do not know that you can hear them. On the first day it had annoyed her. Since then she had used it as a sort of friend. The lowest note that you could hear clearly was a C, and it fitted her piano.
+She struck the C. Outside, the bridge hummed. Tilda stopped moving.
+The two notes did not fit.
+
+## The Harp
+The people of Ashmere called it the Harp, although its real name was Weavers' Bridge. It was a bridge for walking and for bicycles. Two low arches of steel, one on each side, jumped over the river. The path itself did not lie on anything. It hung from the arches on forty-four thin steel cables, twenty-two on each side.
+Such a cable is called a hanger. It does the simplest job in the world. It holds up its own few metres of path, and it does this every second of every day. An arch wants to push outwards, a cable can only pull, and a good bridge puts each of them where it can do what it is good at.
+@fig harpview | One side of Weavers' Bridge. The arch pushes, the hangers pull, and each hanger carries its own piece of the path.
+When wind blows past a thin, round thing, the air does not close smoothly behind it. It rolls up in little circles, now on the left, now on the right, and each circle gives a tiny push. If the pushes come at the right speed, a cable begins to sing. Something like this happens in very famous places. In 2020 people in San Francisco heard the Golden Gate Bridge humming across half of the city, because the railing had been given new and thinner pieces of metal [1].
+@case A quarter of an hour
+Tilda went out on the balcony. She had a tuning fork in her pocket, as other people have keys.
+"Excuse me," said the man from the reception. "Is something wrong with the piano?" "No," said Tilda. "I think that something is wrong with the bridge."
+He listened politely. "It sounds the same as always." "It sounds nearly the same as always," said Tilda. "The C has gone down. It's a B now, or almost. Everything else is still there, so the whole chord has changed. It used to be a friendly chord. Now it's," she looked for the word, "waiting for something."
+The man looked at the river, where workers were hanging up paper lanterns. "On Friday four thousand people are going to walk across it," he said, "with candles. It's going to be beautiful."
+@end
+
+## A man in the water
+It was only then that she saw the police tape. It was tied around a small iron gate at the end of the bridge, where a ladder led down to a narrow walkway under the path.
+"Oh, that," said the man. "You weren't here at the weekend. An inspector from the city fell off on Saturday night. They pulled him out of the river. He's alive, but he's hit his head, and he can't talk." He lowered his voice. "He was down there alone, in the dark, at eleven o'clock at night. At sixty-one! Nobody knows what he wanted."
+Tilda looked at the gate, and then at the cables. She counted from the end of the bridge. One, two, three. She walked along the railing and put her hand on each of them, and she felt them trembling in the wind like the neck of a cello. The seventh trembled more slowly than it should.
+@key
+Nobody notices a slow change by looking. You need something to compare with: an old note, an old number, an old photograph.
+@end
+
+@words
+tuner | n. | a person who makes a piano sound right | 調音師 | a piano tuner
+hum | v./n. | make a low, long sound with a closed mouth | 嗡嗡聲、哼唱 | a soft hum
+arch | n. | a curved shape that carries weight | 拱 | an arch of steel
+hanger | n. | a cable or bar from which something hangs | 吊索、吊桿 | the hanger of a bridge
+railing | n. | a fence at the side of a bridge or stairs | 欄杆 | hold on to the railing
+inspector | n. | a person whose job is to check things | 檢查員 | a bridge inspector
+chord | n. | several notes that sound together | 和弦 | a sad chord
+tremble | v. | shake a little | 顫動 | tremble in the wind
+@end
+@quiz
+? How did Tilda notice that something was wrong?
+- She saw a hole in the path.
+- She read about it in the newspaper.
++ A note of the bridge did not fit the piano any more.
+- The inspector had called her.
+= 橋哼的 C 變低了，和她熟悉的鋼琴對不起來。
+? What does a hanger do?
++ It holds up a piece of the path by pulling.
+- It pushes the arch into the ground.
+- It keeps the wind away.
+- It carries electricity.
+= 吊索只能「拉」，把一小段橋面吊在拱上。
+? Why does a cable sing in the wind?
+- Because it is hollow
++ Because small circles of air push it from side to side
+- Because people are walking on the bridge
+- Because it is made of old steel
+= 風繞過細圓柱後會左右交替捲起小渦流，一下一下推著吊索。
+? What was strange about the inspector's accident?
+- He had been swimming.
+- He was very young.
+- It happened during the Lantern Walk.
++ He was under the bridge at night, and nobody knew why.
+= 他深夜一個人到橋下的檢修走道，沒有人知道為什麼。
+@end
+@write Which sound do you know so well that you would notice at once if it changed? Describe it, and say what a change might mean.
+I would notice at once if our refrigerator changed its voice. It has a deep, tired hum, and every twenty minutes it shakes itself like a wet dog and goes quiet. If it stopped shaking, I would think that the motor was in trouble. If it stopped going quiet, I would think that somebody had left the door open, and I would look at my brother.
+@end
+
+# What a String Knows
+> Explain what decides how high a string sounds.
+> Use a simple formula with the help of a program.
+> Say what a measurement can tell you and what it cannot.
+
+## Three things
+The city had an office for bridges. It was on the third floor, behind the office for dogs. A young man with a very neat beard was sitting there between two towers of paper.
+"I'd like to report a wrong note," said Tilda.
+He did not laugh. This was what she remembered later about Dev Raman. He was twenty-six, he had been an engineer for two years, and he put down his pen and said, "Which one?"
+So she told him. And because he was an engineer, he took a piece of paper and drew a line between two points. "A string," he said. "It only knows three things. How long it is. How heavy it is. And how hard somebody is pulling at it."
+"I know," said Tilda. "It's my job. A long string is low, a heavy string is low, and a tight string is high."
+"Then you know everything," said Dev. "A cable is only a very boring string."
+@fig stringpull | Three ways to make a string lower. A hanger cannot get longer or heavier by itself, so one possibility is left.
+"So why has my C gone down?" They looked at the drawing together. The cable was as long as before. It was as heavy as before. Nobody spoke for a moment. "Somebody is pulling less," said Dev slowly.
+
+## A number out of a note
+This is not a trick from a story. Engineers really do it. It is difficult to put a scale into a bridge that is already built, but it is easy to knock on a cable and to measure how fast it moves. The faster it moves, the harder it is being pulled. The simple formula for a perfect string is hundreds of years old, and it is still used for a first look at real bridges. For exact work you have to add corrections, because a cable is stiffer than a string and its ends are not perfectly fixed [2].
+There is one more thing to know. A string does not sing only one note. It moves as a whole, and at the same time in halves, thirds and quarters. The higher notes are called overtones. The seventh hanger was 2.4 metres long, and its lowest note was so deep that nobody could hear it. What Tilda heard was the fourth: the string moving in quarters.
+```python
+length = 2.4      # metres
+weight = 2.47     # kilograms for each metre of cable
+
+def pull(heard, overtone=4):
+    basic = heard / overtone
+    return 4 * weight * length**2 * basic**2 / 1000
+
+before = pull(130.8)     # the note C
+after = pull(123.5)      # the note B
+print(f"before: {before:.1f} kilonewtons")
+print(f"now:    {after:.1f} kilonewtons")
+print(f"lost:   {100 * (before - after) / before:.0f} per cent")
+```
+```output
+before: 60.9 kilonewtons
+now:    54.2 kilonewtons
+lost:   11 per cent
+```
+One kilonewton is about the weight of a big man. The seventh hanger had been holding sixty big men. Now it was holding six or seven fewer.
+@case Where did they go?
+"That's not so terrible," said Tilda. "It's got less work. Good for it."
+Dev was not smiling. "The path hasn't become lighter," he said. "Those men didn't go home. They've only moved. If number seven lets go a little, then six and eight have to hold more."
+Tilda closed her eyes. She was listening to something that was not in the room. "They're higher," she said. "The ones beside it. I thought that I was imagining it. They've gone up by nearly half of a small step."
+Dev looked at her as if she had taken a rabbit out of the printer. Then he stood up and shut the door.
+"Walter Fenn said the same thing," he said. "Three weeks ago. He's the man who fell."
+@end
+
+## What a note does not say
+On the way down the stairs he told her to be careful, and he was really talking to himself. A lower note says that the cable is pulled less. It does not say why. The screw at the end might be loose. It might be rust. Or it might be nothing at all: the sun.
+Steel gets longer when it is warm. On a hot day a bridge is a little longer than on a cold one, and the notes of the cables wander. It had been a warm week.
+"If it's the sun," said Tilda, "then all of them should have gone down." "Yes," said Dev. "That's what I'd check first." "There are forty-four," said Tilda. She looked at the sky. There was wind. "Have you got a hammer? A rubber one?"
+@key
+A measurement answers "how much". It never answers "why". For that you need a second question.
+@end
+
+@words
+tight | adj. | pulled hard | 拉緊的 | a tight string
+formula | n. | a rule written with numbers and letters | 公式 | a simple formula
+stiff | adj. | hard to bend | 堅硬、不易彎的 | a stiff cable
+overtone | n. | a higher note that sounds together with the main note | 泛音 | hear an overtone
+knock | v. | hit something lightly | 敲 | knock on the cable
+imagine | v. | see or hear something only in your head | 想像 | I imagined it
+loose | adj. | not fixed firmly | 鬆的 | a loose screw
+wander | v. | move slowly without a clear aim | 飄移、漫遊 | the notes wander
+@end
+@quiz
+? What makes a string sound lower?
+- Pulling it harder
+- Making it shorter
++ Pulling it less
+- Making it lighter
+= 弦越鬆，音越低；越長、越重也會越低。
+? Which note did Tilda hear from the seventh hanger?
+- The lowest one
++ An overtone, with the cable moving in quarters
+- The note of the arch
+- The note of her own piano
+= 最低的音太低，人耳聽不清楚，她聽到的是第四泛音。
+? Why did the neighbours of number seven sound higher?
++ They had to carry a part of its load.
+- They had become shorter.
+- They were made of glass.
+- They stood in the sun.
+= 橋面沒變輕，七號少出的力由六號和八號分擔，拉得更緊所以更高。
+? How could they test whether it was only the sun?
+- By waiting for the winter
+- By painting the cables white
+- By asking the inspector's boss
++ By checking whether all the cables had changed in the same way
+= 天氣會影響每一根；如果只有幾根變了，就不是天氣。
+@end
+@write Explain to a ten-year-old why the strings of a guitar have different sounds. Use one comparison from daily life.
+Imagine that you are shaking a rope with a friend. If the rope is heavy and hangs down like spaghetti, you can only make slow waves. If it is thin and you both pull hard, it moves very fast. The strings of a guitar are the same. The thick one is slow and sounds deep. The thin one is quick and sounds high, and when you turn the little screw, you are only pulling harder.
+@end
+
+# The Man Who Could Only Sing
+> Explain what aphasia is.
+> Describe the difference between language and song in the brain.
+> Say how you can listen to somebody who has no words.
+
+## Room twelve
+Walter Fenn was sitting up in bed with a white bandage around his head. He was a big man with a grey moustache, and his eyes were quite clear. When Tilda and Dev came in, he saw Dev, and his whole face opened.
+"The," he said. "The. The. No." He hit the blanket with his left hand. "The. No. No."
+"He understands nearly everything," said his daughter. Her name was Josie, and she had been sitting there for two days. "He knows what he wants to say. It just doesn't come out. The doctor says that he's hurt the part that builds the words." She was trying hard to sound normal. "He used to talk all the time. I used to ask him to stop."
+
+## A door that is locked
+This is called aphasia. It can come after a stroke or after an accident. The person is not confused, and is not less clever than before. Often it is the left side of the brain that has been hurt, because in most people language lives mainly there. When the front part is damaged, speech becomes slow and broken, and in bad cases only one or two words are left. It is like being on the wrong side of a locked door in your own house.
+But for more than a hundred years doctors have noticed something strange. Some of these people can sing. They cannot say "Good morning", but they can sing a song from their childhood from beginning to end, with all the words [3].
+@fig singpath | Two ways to the same words. When the first is blocked, an old song may still get through.
+There is even a therapy that begins with singing short sentences and tapping the rhythm with the left hand. How well it works, and why, is still being discussed. In one study people who only spoke in a clear rhythm did as well as people who sang [4]. Perhaps the melody is not the secret. Perhaps it is the beat, or simply the fact that an old song is one long piece, and you do not have to build it.
+@case Seven
+"Did he sing at home?" said Tilda. Josie laughed, and it turned into something else. "In the shower. Terribly."
+Tilda sat down on the edge of the bed. She did not say anything. She began to hum, quite softly: the low chord of the bridge as it had been for six years.
+Walter Fenn's hand stopped on the blanket. He listened with his mouth a little open. Then he shook his head. "No," he said, and very carefully he hummed too. It was one note. It was not the C. It was the B.
+"He knows," whispered Dev.
+"Which one?" said Tilda. "Which cable, Mr Fenn?" "The," said Walter. "The. The." His face became red. And then he shut his eyes and began to sing, in a cracked, deep voice, a thing that every child in Ashmere learns on the stairs: "One, two, buckle my shoe. Three, four, knock at the door. Five, six, pick up sticks. Seven" And there he stopped. He opened his eyes and looked at her. He did not sing eight.
+@end
+
+## The notebook
+Counting is like a song. It is a row that you learned before you could think, and one number pulls the next one behind it. Walter could not say "seven". But he could walk along the row until he was standing in front of it.
+Josie opened the drawer by the bed. "They gave me his things," she said. "This was inside his jacket. It's a bit wet."
+It was a small black notebook. On the last pages there were no words at all, only a column of dates and numbers.
+@table From Walter's notebook, page 41
+Date | Number
+4 November | 32.7
+20 January | 32.5
+14 March | 32.0
+2 May | 31.4
+21 June | 30.9
+@end
+"Is it a temperature?" said Josie. "It's a telephone number," said Dev, who was tired. But Tilda had begun to smile, for the first time on that day.
+"Multiply it by four," she said.
+Dev did it in his head. Then he did it again on paper. The first number became 130.8. The last became 123.6. "C," said Tilda. "And B. He's been tuning it. He wrote down the deep note, the one that I can't hear. He's been measuring that cable since November." She turned to the bed. "Haven't you?"
+Walter Fenn did not say anything. Two tears were running down into his moustache, and he was nodding, and nodding.
+@key
+Somebody who cannot speak may still be telling you something. Change the question until there is a way to answer it.
+@end
+
+@words
+bandage | n. | a piece of cloth around a hurt part of the body | 繃帶 | a white bandage
+aphasia | n. | losing words after the brain has been hurt | 失語症 | a patient with aphasia
+stroke | n. | a sudden illness of the brain | 中風 | after a stroke
+confused | adj. | not able to think clearly | 糊塗的、混亂的 | he is not confused
+therapy | n. | treatment that helps somebody to get better | 治療 | begin a therapy
+rhythm | n. | a regular pattern of beats | 節奏 | tap the rhythm
+column | n. | a line of numbers one under the other | 一欄 | a column of numbers
+multiply | v. | add a number to itself several times | 乘 | multiply it by four
+@end
+@quiz
+? What was Walter's problem?
+- He had forgotten who he was.
++ He knew what he wanted to say but could not make the words.
+- He could not hear.
+- He did not want to talk to Dev.
+= 他腦袋清楚，也聽得懂，只是「組出字句」的部分受傷了。
+? What have doctors noticed for more than a hundred years?
+- Singing always heals the brain.
+- People with aphasia hate music.
++ Some people who cannot speak can still sing the words of a song.
+- Only singers get aphasia.
+= 有些失語症患者說不出話，卻能唱出整首歌詞。
+? How did Walter tell them the number?
++ He sang a counting song and stopped at the right place.
+- He wrote it on the wall.
+- He showed seven fingers.
+- He pressed the bell seven times.
+= 他唱數字兒歌，唱到 seven 就停住。
+? What were the numbers in the notebook?
+- Temperatures of the river
+- Prices of new cables
+- The ages of his children
++ The deep notes of one cable over several months
+= 乘以四剛好是 Tilda 聽到的音，他從十一月就開始量這根吊索。
+@end
+@write Imagine that you cannot speak for one day. How would you explain to a friend that you have lost your keys on a bus?
+I would first act out what I do every morning: I would lock a door in the air, and then I would look at my empty hand with a very sad face. For the bus I would sit down on a chair, hold on to an invisible bar and shake a little. I think that my friend would first guess that I had been on a horse. So in the end I would draw it, because a bad drawing is still better than a good horse.
+@end
+
+# Seven and Its Neighbours
+> Compare two groups in a fair way.
+> Explain what "by chance" means, with the help of a program.
+> Say why a pattern is not yet a cause.
+
+## Forty-four knocks
+On Tuesday at five in the morning, when the river was still grey, two people walked across Weavers' Bridge with a rubber hammer. Dev knocked. Tilda listened, and a little machine listened with her. She was right each time, and after the tenth cable Dev stopped checking.
+They needed something to compare with. Luckily there was something. When the bridge was new, eleven years before, somebody had measured each cable and had written it down. It was in a box in the office, under the plans for a fountain.
+By seven o'clock they had two lists. If it had been the sun, all the cables would have been a little lower. But thirty-eight of them had hardly changed at all. Six had. Two were too high, and four were too low.
+"So it isn't the weather," said Tilda. "It isn't age either," said Dev. "They're all the same age."
+
+## The question of where
+A pattern often hides until you put it on a map. Dev made a drawing of the bridge from above, and marked the six cables with a red pencil. One of them was on the north side, alone, near the middle. The other five were on the south side, close together: five, six, seven, eight and nine.
+"What's different on the south side?" said Dev. "More sun? More rain?" He looked through his papers. Tilda simply looked. The first light was coming down the river. It fell on the cables of the south side, and on some of them something was shining, about as high as her knee.
+"What are these?" she said.
+They were lamps. They were thin, beautiful things made of glass and steel, each held by a shiny ring around the cable, with a black wire that ran down and disappeared into the floor.
+"That's the artwork," said Dev. "River of Stars. A present for the city, from a man called Lucian Marsh. On Friday they'll all be switched on. They put them up two years ago in the autumn, but then there was some trouble with the money." He stopped. "There are twelve of them," he said. "On the south side. From number two to number thirteen."
+
+## Could it be luck?
+Of the twelve cables with a lamp, five had changed. Of the thirty-two cables without a lamp, one had changed. It looked clear. But a person who is looking for a pattern will always find one, so it is a good idea to ask: how often would this happen by pure luck?
+You can answer this without any difficult mathematics. Take forty-four cards. Write "changed" on six of them. Mix them well and give twelve to the lamps. How many of the six do the lamps get? Do this ten thousand times. A computer never gets bored.
+@fig lampgroups | The forty-four cables. Five of the six that had changed were cables with a lamp.
+```python
+import random
+random.seed(7)
+
+cables = [1] * 6 + [0] * 38      # 1 means: the note has changed
+rounds = 10_000
+as_strange = 0
+
+for _ in range(rounds):
+    random.shuffle(cables)
+    if sum(cables[:12]) >= 5:    # the first twelve get a lamp
+        as_strange += 1
+
+print(f"{as_strange} times in {rounds}")
+```
+```output
+35 times in 10000
+```
+Luck alone could do it, but only very rarely. "I wouldn't put my house on it," said Dev. "But I'd put my bicycle on it."
+@case A present
+Lucian Marsh's studio was in an old boat house. He was about fifty, with paint on his glasses, and he was charming until Dev said the words "hanger seven".
+"I don't know your numbers," he said quickly. "I only know lamps." He looked tired, like somebody who has not slept since the weekend. "They weigh less than a cat. A lamp can't break a bridge." "No," said Dev. "I don't think that it can."
+"May I see the plan?" asked Tilda. He gave it to her, and his hand was not quite steady. It was a pretty drawing, with a small golden star for each lamp. The first cable was too short for a lamp, so the stars began at the second one. Star one, star two, star three.
+Tilda counted without thinking about it, as she always counted everything. The star on the seventh cable had the number six.
+@end
+
+## Together is not because
+In the hot months people eat more ice cream, and more people drown. But nobody is killed by ice cream. Two things can go together because one causes the other, or because a third thing causes both, or because of luck.
+"Perhaps it isn't the lamps," said Dev in the street. "Perhaps the south side gets more salt from the sea." "Then the south cables without lamps should have changed too," said Tilda. "Ten of them have no lamp. None has changed."
+He looked at her with respect. "You should've been a scientist." "I tune pianos," said Tilda. "If something buzzes, there are two hundred possible reasons. You take them away one by one." She was frowning. "But he's right, you know. A lamp weighs less than a cat. So what does it do?"
+@key
+First ask whether it is luck. Then ask what else is different. Only then ask how it could work.
+@end
+
+@words
+hardly | adv. | almost not | 幾乎不 | hardly changed
+pattern | n. | something that repeats in a regular way | 規律、模式 | see a pattern
+luck | n. | things that happen by chance | 運氣 | pure luck
+shuffle | v. | mix cards | 洗牌 | shuffle the cards
+steady | adj. | not shaking | 平穩的 | a steady hand
+drown | v. | die under water | 溺斃 | drown in the sea
+cause | v./n. | make something happen | 造成、原因 | the cause of the change
+frown | v. | show with your forehead that you are thinking or not happy | 皺眉 | she was frowning
+@end
+@quiz
+? Why was the change not caused by the weather?
++ Most of the cables had not changed.
+- It had rained all week.
+- The cables were made of wood.
+- Tilda had measured at night.
+= 天氣會影響全部；四十四根裡有三十八根幾乎沒變。
+? What did the program do?
+- It measured the cables again.
+- It found the broken lamp.
++ It showed how often luck alone would give such a result.
+- It counted the people on the bridge.
+= 把「變了」的卡片隨機洗牌一萬次，看純靠運氣有多常這麼極端。
+? Why was salt from the sea not a good explanation?
+- There was no sea near Ashmere.
++ The south cables without lamps had not changed.
+- Salt makes notes higher.
+- The north side was closer to the sea.
+= 同在南側、沒裝燈的十根都沒變，所以不是整側的環境造成的。
+? What did Tilda notice on the plan?
+- The lamps were too expensive.
+- One star was missing.
+- The plan was twenty years old.
++ The numbers of the lamps were different from the numbers of the cables.
+= 第一根太短沒裝燈，所以第七根吊索上的燈是六號。
+@end
+@write Two things often happen together in your life. Is one the cause of the other? Think of another explanation.
+Whenever I wash the car, it rains on the next day. For a long time I thought that the sky was laughing at me. But I only wash the car when it is very dirty, and it gets dirty when there has been no rain for two weeks. After two dry weeks rain is quite likely anyway. So the dry weather causes both, and the sky does not know me.
+@end
+
+# Rust
+> Explain why steel rusts and what makes it faster.
+> Describe how a small change can create a big problem.
+> Tell the story of a real bridge and a real hotel.
+
+## Under the path
+On Wednesday they went through the iron gate, with helmets and ropes, and with Josie Fenn's permission to use her father's key.
+Under the path it was dark and smelled of river. Each cable came down through the floor and ended in a steel cup as big as a flower pot. Inside this cup the cable opened like a brush, and all its thin wires were held fast. This is the place where the whole weight goes from the cable into the path. It is the most important place on the bridge, and nobody who walks over it ever sees it.
+The cable itself wore a smooth plastic coat against the rain, and where the coat went into the cup there was a rubber ring, to keep the water out. At number one the ring was fine. At number seven there was a hole in it, neat and round, as wide as a finger. The black wire of the lamp went through it.
+Dev held his lamp close. He tapped against the cup. Then he took a screw out at the bottom, a very small one, and stepped back.
+Brown water ran out. It ran for almost a minute.
+
+## The hungry metal
+Iron does not want to be iron. In nature it is nearly always found together with oxygen, as a red or brown stone. People use a lot of fire to separate them, and from that day on the metal is trying to get back. With water and oxygen it succeeds. This is rust.
+Salt makes it faster, because salty water carries electricity better. And there is one more thing that makes it faster: a different metal. When two metals touch each other in water, they form a kind of small battery. One of them is protected, and the other is eaten. Ordinary steel that is touching stainless steel, in wet and salty surroundings, is usually the one that is eaten [5].
+The wire of the lamp was held in the cup by a small, shiny, stainless clip.
+@fig wetsocket | A hanger where it meets the path. On the left as it was drawn, on the right as it was built.
+"So that's what a lamp does," said Tilda. She was looking at the brown water on her shoes. "It doesn't weigh anything. It opens the door." Dev put a thin camera through the hole. On its little screen they saw the wires. Some were grey. Many were red. Some simply ended, like broken hair.
+@case The ping
+They were standing there without talking when they heard it. It was a short, bright sound, like a spoon that touches a glass. Ping. It came from the cup in front of them.
+"What was that?" said Dev, although he knew.
+"An E," said Tilda. Her voice was not steady. "Very high. That was one wire."
+@end
+
+## A morning in Taiwan
+On the first of October 2019, at half past nine in the morning, a bridge fell into the harbour of Nanfang'ao, in the northeast of Taiwan. It was an arch bridge, a hundred and forty metres long, and only twenty-one years old. A tanker had almost reached the other side. The bridge fell on fishing boats that were lying under it. Six people died [6].
+The investigators took a year. They found that rain had run down inside the plastic coats of the hangers. It had collected in the lower ends, where it could not get out, and the harbour air was full of salt. In the worst places only about a quarter of the steel was still there. When the tanker passed, one hanger broke, and then the next ones [7]. The hangers had been looked at from outside, and from outside there was nothing to see. And for three years and seven months before that morning, nobody had made an inspection at all [6].
+"Walter gave a talk about it once," said Dev. "He showed us a photograph of the boats. He said: 'Remember, it wasn't the truck.'"
+
+## Fine, as discussed
+In the plans of Weavers' Bridge there were no holes. In the plans of the artist there were no holes either. His wires were supposed to run around the cup. But running around it took two hours for each lamp, and drilling took five minutes.
+Such small changes have killed people. In 1981, in a hotel in Kansas City, two bridges hung in the great hall, one above the other. In the first plan both of them hung on the same long rods. This was hard to build, so somebody suggested two shorter rods instead: the lower bridge would hang from the upper one. It looks like the same thing. It is not. Suddenly the upper bridge had to hold the weight of both. One evening, when the hall was full of people who were dancing, it came down, and more than a hundred of them died [8].
+@fig rodchange | The hotel in Kansas City. The people are the same, the bridges are the same, but one joint now carries twice as much.
+Dev found the change on Wednesday night, at the bottom of a long list of emails. The company that had put up the lamps had asked: Is it OK if we go straight through the rubber instead of around? Saves a week. The answer was three words long. Fine, as discussed. It had been signed by the head of the bridge office. Her name was Sylvia Bloom, and she was his boss.
+@key
+"Only a small change" is a sentence that needs a drawing, a number and a second pair of eyes.
+@end
+
+@words
+rust | n./v. | the brown material that forms on wet iron | 生鏽、鐵鏽 | covered with rust
+socket | n. | a hollow part into which something fits | 插座、承窩 | the socket of a cable
+oxygen | n. | a gas in the air that we need to breathe | 氧氣 | water and oxygen
+stainless | adj. | that does not rust easily | 不鏽的 | stainless steel
+drill | v. | make a hole with a machine | 鑽孔 | drill a hole
+tanker | n. | a big truck or ship that carries oil | 油罐車、油輪 | an oil tanker
+rod | n. | a long, thin, straight piece of metal | 桿 | a steel rod
+joint | n. | a place where two parts meet | 接頭 | a weak joint
+@end
+@quiz
+? How did the lamps damage the cables?
+- They were too heavy.
+- They were too hot.
++ Their wires went through holes that let water in.
+- They made the cables sing.
+= 燈很輕，但電線穿過橡膠密封圈的洞，讓水進去又排不出來。
+? What did the shiny clip do?
+- It protected the cable from rust.
++ It helped to make a small battery in which the ordinary steel was eaten.
+- It made the lamp brighter.
+- It held the arch.
+= 不同金屬在水裡相碰會像小電池，一般鋼材會被加速腐蝕。
+? Why did nobody see the damage at the bridge in Taiwan in time?
+- It was always dark there.
+- The bridge was too new.
+- The boats were in the way.
++ It was hidden inside the lower ends of the hangers.
+= 鏽在套管和端錨裡面，外面看不到，而且三年七個月沒有檢測。
+? What was wrong with the change in the hotel?
++ The upper bridge had to carry the weight of the lower one too.
+- The rods were painted in the wrong colour.
+- The hall was too small.
+- The bridges were too long.
+= 改成兩段吊桿後，上層的接頭要承擔兩層的重量。
+@end
+@write Describe a small change that somebody made to save time. What could go wrong, and who should be asked first?
+In our house somebody put a chair in front of the window on the stairs, because it was a good place for the shopping bags. It saves a walk to the kitchen. But the window is also the way out if there is a fire. Nobody had thought about it, because nobody uses that window on a normal day. I think that you should ask the person who planned the way out, or at least try to climb over the chair in the dark.
+@end
+
+# Five Small Words
+> Explain how a warning becomes weaker on its way up.
+> Recognise words that hide a decision.
+> Say why good people keep quiet.
+
+## The report
+Walter had not kept quiet. Three weeks before he fell, he had written a report. On Thursday morning Dev put it on Tilda's kitchen table, between the butter and a tuning fork.
+"There are five versions," he said. "It's all in the computer, if you look. Everybody who opened it, and everything that they changed."
+@table The same sentence, five times
+Who | What it said
+Walter Fenn, inspector | Hanger 7 is failing. Close the bridge before the Lantern Walk.
+The engineer | Hanger 7 may be failing. The bridge should be closed before the Lantern Walk.
+The head of the office | Hanger 7 shows some change. Closing the bridge could be considered.
+The press office | Some hangers show normal change. Further checks could be considered.
+The mayor's desk | The bridge is safe and is being checked regularly.
+@end
+Tilda read it twice. "Nobody's lied," she said. "Not really. Each of them has only made it a little bit softer." "Yes," said Dev. "'Is' became 'may be'. 'Close' became 'should be closed'." He turned his cup around and around. "Aren't you going to ask me who the engineer was?"
+She looked at him. The refrigerator hummed.
+"I didn't want to sound hysterical," he said. "I'd been there for two years. I thought, who am I to write 'is'? I thought that Sylvia would call him, and he'd explain it. I thought that somebody would ask."
+
+## The mum effect
+People do not like to bring bad news. Psychologists have studied this since the 1970s, and they gave it a funny name: the mum effect. To "keep mum" means to say nothing. We wait. We hope that somebody else will say it. Or we say it, but we wrap it in cotton first [9].
+In a family this is only annoying. In a big organisation it is dangerous, because the news has to climb a ladder. On each step somebody wraps it again. And the person at the top, who has to decide, holds a soft white ball in his hand and says: "Well, that doesn't look so bad."
+@fig fivewords | One warning and five steps. At the top it had become good news.
+Nobody on this ladder is a villain. This is what makes it so difficult to stop. If one person had thrown the report into the river, we would know what to do.
+
+## The night before the launch
+On the evening of 27 January 1986 there was a telephone conference between engineers in Utah and the space agency NASA. On the next morning the space shuttle Challenger was supposed to fly. It would be a very cold morning. In the joints of the big rockets there were rings of rubber, and the engineers were afraid that the rubber would be too stiff in the cold. They recommended waiting.
+NASA was not happy. The company's managers asked for a break and talked among themselves. One of them was told to take off his engineering hat and put on his management hat [10]. After the break the company said yes. On the next day, seventy-three seconds after the start, Challenger broke apart. All seven people on board died.
+Two things are worth remembering. The first is that the people who gave the last order did not know that the engineers had been against it. The commission that studied the accident wrote that they would probably not have launched if they had known [10]. The second was said by one of the engineers, Roger Boisjoly. Normally you have to show that it is safe to fly. That night they had been asked to show that it was not safe [11].
+"To prove that a bridge is unsafe," said Dev, "you need a bridge that has fallen down."
+@case Number six
+At noon Josie telephoned. The police had played her the emergency call from Saturday night. It was a man's voice, and he had not given his name. He had said: A man has fallen into the river. By the Harp. Under number six. Please be quick.
+"Dad always calls it seven," said Josie. "So I thought it was strange."
+Tilda put down her toast. She saw a pretty drawing with golden stars. She saw a hand that was not quite steady. "Only one person counts like that," she said.
+Lucian Marsh was sitting on the steps of his boat house, as if he had been waiting for them. "He came to me on Saturday," he said at once. "Mr Fenn. He'd found the holes. I didn't believe him, so he said, come and see. I had the key for the lamps." He took off his glasses. "The ladder was wet. He was showing me the rubber, he was explaining it to me, he was so kind about it. And he stepped back to give me the light." He could not go on for a moment. "I called for help. I climbed down and held him by the collar until I heard the boat. And then I ran away. I thought, if they know that I was there, there'll be no River of Stars."
+Nobody said anything. On the river somebody was testing the lanterns, one after another.
+"Is he going to be all right?" asked Lucian Marsh.
+"He can sing," said Tilda.
+@end
+
+## A sentence without a cushion
+So there was no murderer. There was a hole that saved a week, and there were five small words. And it was Thursday, four o'clock, and on Friday at eight in the evening four thousand people would walk onto the bridge.
+"Write it again," said Tilda. "The first sentence. Without the cushion."
+Dev sat down. He wrote for a long time, and what he had in the end was very short. Hanger 7 is failing. At least four others are damaged. If the bridge is full on Friday, I believe that it can fall. I was the second person who read this report, and I made it softer. That was wrong. Dev Raman.
+@key
+When you pass on a warning, do not change its strength. Add your own opinion under it, with your name.
+@end
+
+@words
+version | n. | one form of a text that has been changed | 版本 | the first version
+consider | v. | think about something carefully | 考慮 | consider closing the bridge
+hysterical | adj. | too excited to think clearly | 歇斯底里的 | sound hysterical
+wrap | v. | cover something with paper or cloth | 包起來 | wrap it in cotton
+villain | n. | the bad person in a story | 反派、壞人 | nobody is a villain
+launch | n./v. | the start of a rocket | 發射 | the night before the launch
+commission | n. | a group that officially studies a problem | 調查委員會 | a government commission
+collar | n. | the part of a shirt around the neck | 衣領 | hold him by the collar
+@end
+@quiz
+? What happened to Walter's report?
+- It was burned.
++ Several people each made it a little softer.
+- It was never written.
+- It was sold to a newspaper.
+= 每個人只改軟一點點，最後變成「橋很安全」。
+? What is the "mum effect"?
++ People do not like to pass on bad news.
+- Children listen to their mothers.
+- Managers read too slowly.
+- Loud people are always believed.
+= keep mum 是「不說話」的意思，指大家不想當傳壞消息的人。
+? What was turned around on the night before the Challenger flight?
+- The rocket
+- The telephone
+- The order of the seats
++ The engineers had to show that it was not safe, instead of showing that it was safe.
+= 本來該證明「安全才能飛」，那晚卻變成要證明「不安全才能停」。
+? How did Tilda know who had made the emergency call?
+- She recognised his voice.
+- The police had told her.
++ He had used the number of the lamp and not the number of the cable.
+- He had left his glasses at the bridge.
+= 七號吊索上的燈是「六號」，只有看燈具圖的人會這樣數。
+@end
+@write Write a warning in two ways: first with a cushion, and then without one. Which one would you send?
+With a cushion: "I was just wondering whether it might be a good idea to have a look at the brakes of the school bus at some point, if there is time." Without a cushion: "The brakes of the school bus are failing. It must not drive tomorrow." I would send the second one. It feels rude, but the first one is only polite to the reader. The second one is polite to the children.
+@end
+
+# The Price of Being Wrong
+> Compare two kinds of mistakes and what they cost.
+> Describe how one failure can lead to the next.
+> Say how to speak to a person who has to decide.
+
+## Two mistakes
+On Friday at two o'clock they were sitting in the mayor's office: Dev, Tilda, Sylvia Bloom, and a man from the press office. The mayor, Paul Ostrey, was looking at his watch. He was not a stupid man, and he was not a bad one. Four thousand tickets had been sold.
+"Are you sure?" he said. "No," said Dev.
+It was very quiet. "I'm not sure that it'll fall," said Dev. "I'm sure that number seven's broken inside. I've seen the wires. I can't tell you the hour. If you ask me for a number, I'd say one in twenty. That it happens tonight."
+"One in twenty," said the man from the press office. "So it's ninety-five per cent safe."
+"Would you get on a plane that's ninety-five per cent safe?" said Tilda.
+There are two ways to be wrong. You can close a good bridge, or you can open a bad one. Both are mistakes, but they do not cost the same.
+@table What could happen tonight
+What we do | The bridge would have held | The bridge would have failed
+Close it | A lost evening, angry people, a lot of money back | Nobody is hurt
+Open it | A beautiful evening | Hundreds of people in the river at night
+@end
+If the two mistakes were equally bad, one in twenty would be a small risk. But they are not. When one of the four boxes is so much worse than all the others, you do not have to know the exact number. You only have to know that it is not nothing.
+
+## Why a crowd is different
+"But it's been standing there for eleven years," said the mayor. "There were a thousand people on it last summer."
+A path that is full of people is much heavier than you would think. Four people can stand on one square metre, and together they weigh as much as a small horse. And people do not only stand. On the tenth of June 2000 a new footbridge was opened in London, and so many people came that it began to swing from side to side. People spread their legs to keep their balance, and this pushed the bridge even more. Two days later it was closed, for nearly two years. For a long time everybody said that the people had been walking in step. Newer work says that it does not need this. It is enough that everybody is trying not to fall over [12].
+The London bridge was strong. It only moved. The Harp had another problem.
+@case Dominoes
+Dev turned his computer around. "This isn't the real bridge," he said. "It's a toy. The numbers for the damaged cables are my best guess, from the camera. But it shows how it works. Each cable has a load. If a cable breaks, its load jumps to the nearest ones that are still alive, half to each side."
+@end
+```python
+def evening(load):
+    strength = {n: 390 for n in range(1, 23)}        # kilonewtons, as new
+    strength.update({5: 210, 6: 140, 7: 78, 8: 130, 9: 160, 10: 240})
+    carry = {n: load for n in strength}
+    broken = []
+    while True:
+        weak = [n for n in carry if carry[n] > strength[n]]
+        if not weak:
+            return broken
+        n = min(weak, key=lambda k: strength[k])
+        broken.append(n)
+        extra = carry.pop(n)
+        left = [k for k in carry if k < n][-1:]
+        right = [k for k in carry if k > n][:1]
+        for k in left + right:
+            carry[k] += extra / len(left + right)
+
+print("empty bridge: ", evening(60) or "nothing breaks")
+print("full of people:", len(evening(100)), "of 22 cables break")
+print("the order:", evening(100)[:8], "...")
+```
+```output
+empty bridge:  nothing breaks
+full of people: 22 of 22 cables break
+the order: [7, 8, 6, 9, 5, 10, 4, 11] ...
+```
+@fig zipperrun | Dev's toy. When number seven goes, its load jumps to six and eight, and they are damaged too.
+"On a normal day," said Dev, "you see nothing. That's the horrible thing. It would've been fine tomorrow, and the day after. It only goes wrong when everybody's there."
+
+## The right question
+The mayor looked at the toy for a long time. Then he looked at Sylvia Bloom. She had not said a word. Her face was grey.
+"Sylvia," he said. "You told me that it was being checked regularly."
+"That's not what I wrote," she said. "But I saw it, and I didn't correct it." She breathed in. "I allowed the holes, Paul. Three words. I was in a train. I've read them about fifty times since last night." She put a piece of paper on the table. "I can't say what'll happen tonight either. But I'm the head of the office, and I've signed this. The bridge is closed. If you want to open it, you'll have to do it yourself, and you'll have to write down why."
+It was the best sentence that anybody had said all week. It had put the question back on its feet. Nobody had to prove any more that the bridge would fall. Somebody would have to prove that it would stand.
+Paul Ostrey took off his watch and laid it on the table. "Then we need four thousand people to walk somewhere else," he said. "Does anybody have an idea?"
+"Yes," said Tilda. "Along the river. Both sides. They'll see each other's lights." She was a little red. "And you don't need a bridge for music. You've got one that sings by itself."
+@key
+Before you argue about how likely something is, ask what each mistake would cost, and who would pay for it.
+@end
+
+@words
+mayor | n. | the head of a city | 市長 | talk to the mayor
+risk | n. | the possibility that something bad happens | 風險 | a small risk
+crowd | n. | a large number of people together | 人群 | a crowd on the bridge
+swing | v. | move from side to side | 搖擺 | begin to swing
+balance | n. | the ability not to fall over | 平衡 | keep your balance
+load | n. | the weight that something carries | 負載 | carry a heavy load
+guess | n./v. | an answer without being sure | 猜測 | my best guess
+prove | v. | show that something is true | 證明 | prove that it is safe
+@end
+@quiz
+? Why was "ninety-five per cent safe" not good enough?
+- Because Dev had made a mistake in the calculation
+- Because the tickets were too cheap
++ Because the other five per cent could cost hundreds of lives
+- Because planes are safer than bridges
+= 兩種錯的代價差太多；出事那一格太可怕，機率再小也不能忽略。
+? What does newer research say about the London footbridge?
++ People did not need to walk in step to make it swing.
+- It was built of wood.
+- It fell into the river.
+- Too few people had come.
+= 每個人為了站穩而做的動作，就足以把晃動越推越大。
+? What did the toy program show?
+- That the bridge would fall on an empty day
+- That lamps are heavy
+- That all the cables were new
++ That a full bridge could lose one cable after another
+= 空橋沒事；擠滿人時七號一斷，負載跳到旁邊受損的吊索，連鎖斷裂。
+? What was important about Sylvia's sentence?
+- It was very polite.
++ Now somebody had to show that the bridge was safe before opening it.
+- It blamed the artist.
+- It hid the holes.
+= 她把舉證責任放回正確的位置：要開放的人必須說明為什麼安全。
+@end
+@write You have to decide whether to cancel a school trip because of a storm that may or may not come. Describe the two possible mistakes and decide.
+If I cancel and the sun shines, thirty children will be angry with me, and I will hear about it until the summer. If we go and the storm comes, we will be on a mountain with thirty children and no roof. The first mistake costs me my good name for a week. The second one could cost something that nobody can give back. So I would cancel, bring a cake, and accept that I will never know whether I was right.
+@end
+
+# The Load
+> Explain why it is hard to thank somebody for something that did not happen.
+> Describe a test that can find the truth safely.
+> Look back and say what each kind of knowledge added.
+
+## Nothing happened
+On Friday evening four thousand people walked along the river with paper lanterns, and nothing happened.
+It was beautiful. The two lines of light moved slowly on both sides of the black water, and between them stood the bridge, dark and empty. At nine o'clock the wind came up from the west. People stopped talking. The Harp was singing, and one of the notes was wrong, and many people had tears in their eyes without knowing why.
+And the bridge did not fall. It did not fall on Friday, and it did not fall on Saturday. On Sunday there was a letter in the newspaper. Our city was made ridiculous by a piano tuner. On Monday there were eleven.
+This is the bad luck of everybody who prevents something. If you do it well, there is nothing to see. The people who would have been in the river were at home and complained about the parking. "How do you feel?" Tilda asked Dev on the telephone. "Like an idiot," he said. "It's wonderful."
+
+## Two hundred bags of water
+There is a safe way to find out what a bridge can carry. You put a load on it, but not people. You use big bags and fill them slowly with water, step by step, and at each step you stop and measure. If something begins to go wrong, you stop at once and let the water out [13].
+On the Wednesday after the Lantern Walk they did it on Weavers' Bridge. There was a fence, and behind the fence there was half of the city, among them eleven people who had written letters. Walter Fenn was sitting in the first row in a wheelchair, with a blanket on his knees and Josie behind him.
+At first there was only the sound of the water in the pipes. A quarter of a full crowd. Nothing. A third. Sylvia Bloom read the numbers aloud. Tilda was standing by the railing with her eyes shut.
+"All the others are going up, as they should," she said. "But seven's going down. It's an A now." Ping, said the bridge. Ping. Ping, ping.
+"Stop the water!" shouted Dev.
+@case Twelve minutes past ten
+It was not loud. People were surprised by this later. There was a crack like a dry branch, and the seventh cable jumped out of the floor and stood in the air for a moment, shaking its red wires like a hand that has been burned. The path under it sank by the width of three fingers. Then it was still.
+The pumps had stopped. Slowly the water ran out of the bags and back into the river. Six and eight were holding. They had been given a little more, but not the whole weight of a crowd, and nobody was pouring any more on top.
+There was not a sound behind the fence. Everybody was looking at the place in the middle of the path, where on Friday the children's choir would have been standing.
+And then a deep, cracked voice in the first row began to sing. "Five, six," sang Walter Fenn, "pick up sticks. Seven." He lifted his hand. "Eight," he said.
+He did not sing it. He said it. Josie put both her hands over her mouth.
+@end
+
+## What each of them had known
+A crowd cannot be stopped in one second. Water can. This was the whole difference between that Wednesday and the Friday before.
+The bridge was closed for seven months. All forty-four hangers were replaced, and each got a small hole after all, but this time at the lowest point of the cup, so that water could run out. There is a second new thing. On the railing of the south side there is a row of small microphones. If a wire breaks, they hear it, as microphones have been listening to the cables of a great bridge in Scotland since 2006 [14]. Tilda helped to teach them the difference between a wire and a bicycle bell.
+@fig notefall | The note of the seventh hanger. The number was falling for months, and anybody could have heard it.
+@table What each kind of knowledge found
+Subject | What it said
+Music | One note is wrong, and it is number seven
+Physics | The cable is being pulled less, so the others are being pulled more
+Brain science | A man who cannot speak may still be able to count in a song
+Statistics | It is not luck, and it has to do with the lamps
+Chemistry | Water, salt and two metals have eaten the wires
+History of engineering | It has happened before, more than once
+Psychology | Five polite people can turn a warning into good news
+Decision making | One mistake costs an evening, the other costs lives
+@end
+Sylvia Bloom told the city council herself about the three words. She expected to lose her job, and she did lose the title. But she stayed, and she made a rule. Every warning now goes up the ladder in its first form, with the first name under it. You may add something. You may not change anything. In the office they call it a Walter.
+Lucian Marsh went to the police himself, and he paid for a part of the new cables. It took him three years. The River of Stars is there now, and the wires run around the outside.
+@case A lesson
+Walter's words came back slowly, one by one, like people who are coming home from a party. Some of them never came. When he was stuck, he sang.
+In the spring he had to give a talk to the new engineers, and he asked Tilda to come with him, in case he needed a note. He stood in front of twenty young people for some time without saying anything. Then he pointed at the window. The wind was in the west, and over the roofs you could hear it, very softly, a chord with a C at the bottom.
+"Hear that?" said Walter Fenn. They listened. Some of them nodded.
+"Good," he said. He was looking for the next word, and he took his time, and nobody helped him. "Then you'll," he said, "you'll hear it. When it changes."
+Tilda hit her tuning fork against her knee and held it to the window. It fitted.
+@end
+@key
+The best result of a warning is that nothing happens. Say thank you anyway.
+@end
+
+@words
+lantern | n. | a light inside a paper or glass cover | 燈籠 | a paper lantern
+ridiculous | adj. | so silly that people laugh | 荒謬可笑的 | look ridiculous
+prevent | v. | stop something before it happens | 預防、阻止 | prevent an accident
+complain | v. | say that you are not happy about something | 抱怨 | complain about the parking
+fence | n. | a wall of wood or wire | 圍欄 | behind the fence
+pump | n. | a machine that moves water | 幫浦 | stop the pumps
+replace | v. | put something new in the place of something old | 更換 | replace the cables
+council | n. | the group of people who govern a city | 議會 | the city council
+@end
+@quiz
+? Why were people angry after the Lantern Walk?
+- The lanterns had burned.
++ Nothing had happened, so the warning looked silly.
+- Tilda had played badly.
+- The river was too cold.
+= 成功預防的結果是「什麼都沒發生」，看起來就像白忙一場。
+? Why were bags of water better than people for the test?
+- Water is lighter than people.
+- Water makes the bridge sing.
+- The bags looked beautiful.
++ They could be filled slowly and stopped at once, and nobody could be hurt.
+= 水可以一點一點加、隨時停、快速放掉；人群做不到。
+? Why did the bridge not fall when number seven broke?
++ The load was still small, and nobody added any more.
+- The other cables were made of gold.
+- The arch had been replaced.
+- The wind had stopped.
+= 當時負載還不大，六號和八號撐得住，也馬上停止加水。
+? What is the new rule in the bridge office?
+- Only the mayor may write reports.
+- Reports must be short.
++ A warning is passed on in its first form, and people can only add to it.
+- Nobody may work at night.
+= 警告要原封不動往上送，只能補充，不能改。
+@end
+@write Think of a problem that never happened because somebody was careful. Write that person a short thank-you letter.
+Dear Mrs Oduya, you will not remember me. I was in your swimming class, and you made us float on our backs for three weeks, although we all wanted to jump from the board. We called you terrible names. Last summer I got a cramp far out in a lake. I turned onto my back, and I looked at the clouds, and I waited until it was over. That is the whole story. Nothing happened. Thank you for that.
+@end
+
+@refs
+[1] Bridge over trebled water: how the Golden Gate Bridge started to sing. Hackaday, 2020. | https://hackaday.com/2020/07/08/bridge-over-trebled-water-how-the-golden-gate-bridge-started-to-sing
+[2] Vibration-based cable tension estimation in cables with dampers. Frontiers in Built Environment, 2021. | https://www.frontiersin.org/articles/10.3389/fbuil.2021.603857/pdf
+[3] Norton, A. and others. Melodic intonation therapy: shared insights on how it is done and why it might help; and From singing to speaking: facilitating recovery from nonfluent aphasia, 2010. | https://pubmed.ncbi.nlm.nih.gov/21088709/
+[4] Stahl, B. and others. How to engage the right brain hemisphere in aphasics without even singing: evidence for two paths of speech recovery. Frontiers in Human Neuroscience, 2013. | https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2013.00035/full
+[5] Stainless steel in contact with other metallic materials. Euro Inox. | https://www.edelstahl-rostfrei.de/fileadmin/user_upload/ISER/downloads/Contact_with_Other_EN.pdf
+[6] Report on the collapse of the Nanfangao Bridge. Taipei Times, 26 November 2020. | https://www.taipeitimes.com/News/taiwan/archives/2020/11/26/2003747625
+[7] The final report on the Nanfangao Bridge, in Chinese. Central News Agency, 25 November 2020. | https://www.cna.com.tw/news/firstnews/202011255004.aspx
+[8] Hyatt Regency walkway collapse, Kansas City, Missouri, 1981. National Institute of Standards and Technology. | https://www.nist.gov/el/walkway-collapse-kansas-city-missouri-1981
+[9] The MUM effect. The Decision Lab. | https://thedecisionlab.com/reference-guide/sociology/the-mum-effect
+[10] Report of the Presidential Commission on the Space Shuttle Challenger Accident, chapter 5, 1986; and 40 years after Challenger: lingering guilt and lessons learned, 2026. | https://www.nasa.gov/history/rogersrep/v1ch5.htm
+[11] Roger Boisjoly. Wikipedia. | https://en.wikipedia.org/wiki/Roger_Boisjoly
+[12] Belykh, I. and others. Emergence of the London Millennium Bridge instability without synchronisation. Nature Communications, 2021. | https://www.nature.com/articles/s41467-021-27568-y
+[13] Primer on bridge load testing. Transportation Research Circular E-C257, 2019. | https://onlinepubs.trb.org/onlinepubs/circulars/ec257.pdf
+[14] Increase in wire breaks to be investigated. The Forth Bridges. | https://www.theforthbridges.org/news-from-the-forth-bridges/increase-in-wire-breaks-to-be-investigated/
+@end
