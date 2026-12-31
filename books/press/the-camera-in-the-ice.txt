@@ -1,0 +1,739 @@
+title: The Camera in the Ice
+subtitle: Two Climbers, a Clean Cut and Nine Points of Light
+level: B2
+subject: 天文與冰河
+colour: #2f5f7a
+intro: 冰河把一個失蹤六十一年的登山者還給了村子，還有他的背包、一把刀和一臺相機。繩子的斷口很乾淨，是刀切的。當年活著回來的那個人今年八十七歲，每個星期一都來替博物館的鐘上發條，他說：「是我切的。」二十九歲的 Mirjam 要靠冰河學、地質、攝影化學、天文、醫學和記憶心理學，弄清楚那一夜山上發生了什麼事。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# What the Ice Gave Back
+> Describe a place and the people who belong to it.
+> Explain why old things appear when a glacier melts.
+> Say what is known and what has only been told.
+
+## The man who came on Mondays
+The museum of Valmorra had two rooms, one clock and no money. It opened at ten. On Mondays it was closed, and on Mondays Konrad Veith came to wind the clock.
+He was eighty-seven. He came up the steps slowly, he hung his hat on the same hook, he took the key from behind the stuffed marmot, and he turned it eleven times. In thirty years he had not missed a single Monday. Then he usually stood for a moment in front of the glass case in the second room. He never said anything there. Mirjam Koller, who was twenty-nine and looked after the museum, had always thought that he was resting his knees.
+In the case there was a rope.
+Every child in the valley knew the story. On the twelfth of September 1964 two young men had climbed the north wall of the Nun, which nobody had ever done before. Konrad Veith was twenty-six, and Benno Arlt was twenty-four. They reached the top in the evening. On the way down Benno fell and broke his leg. He died in the night, high up on a ledge under the Shoulder, and his friend came down alone. Then a storm came, and it lasted for nine days. When people could go up at last, the ledge was empty.
+There was a school with Konrad's name, and a path, and a rather bad cheese.
+
+## A shoe
+On the eighth of July two hikers left the path below the glacier because they wanted a photograph of themselves. In the photograph, behind the left ear of one of them, there was a shoe.
+Things like this happen more and more often in the mountains. Glaciers are losing ice, and what fell into them long ago comes out again. In the summer of 2017 a worker found a man and a woman on a glacier in Switzerland, with their bags and their bottles beside them. They had gone out to their cows on an August day in 1942 and had never come home. Seven children had waited for them [1].
+"We'd like you to come," said the policeman on the telephone. "You know about old things." So Mirjam went up with him and stood on the grey ice in the wind. The dead man was lying on his side, as if he had wanted to sleep a little longer. He was wearing a woollen jacket. Somebody had mended the elbow with wool of a slightly different blue.
+Mirjam knew this elbow. It was in a photograph on her own wall. Klara Arlt had mended it for her brother.
+@case What was in the rucksack
+They made a list on the bonnet of the police car.
+One rucksack, leather straps. One tin box, empty. One lamp, broken. One knife with a red handle, open, in the right pocket of the jacket. One piece of rope, sixty centimetres, tied around the body with a knot. One camera, in a leather case.
+The policeman held the piece of rope up to the light. He had been a climber himself. He turned the end around with his thumb, and then he turned it around again.
+"Isn't there something about a rope in your museum?" he said.
+"It broke," said Mirjam. "It says so on the label. Broken in the fall, 1964."
+He said nothing. He only gave it to her. The end of the rope was as flat and clean as the end of a loaf of bread.
+@end
+
+## Plum cake
+Klara Arlt was eighty-three, and she was not surprised. "I always knew that he'd come down by himself one day," she said. "He was never in a hurry." Then she sat down on the chest in the corridor, because her legs did not do what she wanted.
+Each year on the twelfth of September she baked a plum cake and took it to Konrad Veith. They ate it in his kitchen, and they did not talk much. She had been doing this for sixty years.
+"He stayed with him, you see," she told Mirjam. "He could've gone down while it was still light. But he stayed. Benno died at nine o'clock, with his head on Konrad's knee. He wasn't in pain and he wasn't alone." She stroked the blue sleeve, which was lying in a plastic bag. "I've lived on that sentence. Other people have got religion."
+Mirjam nodded. She thought of the clean end of the rope in her pocket, and she did not mention it.
+That was her first mistake. In a small village a thing that you do not mention has usually been heard by everybody before evening.
+@key
+Keep two lists from the beginning: what somebody has seen, and what somebody has been told. Most stories live on the second one.
+@end
+
+@words
+glacier | n. | a very slow river of ice | 冰河 | a melting glacier
+wind | v. | turn a key to make a clock go | 上發條 | wind the clock
+ledge | n. | a narrow flat place on a rock wall | 岩架 | a ledge under the summit
+rope | n. | a very thick, strong string | 繩子 | a climbing rope
+mend | v. | repair clothes | 縫補 | mend an elbow
+rucksack | n. | a bag that you carry on your back | 背包 | pack a rucksack
+label | n. | a small text that explains an object | 說明牌 | the label in the museum
+mention | v. | say a few words about something | 提到 | not mention the rope
+@end
+@quiz
+? Why are more things from the past being found on glaciers?
+- More people are losing their shoes.
++ The ice is melting, and what fell into it long ago appears again.
+- Glaciers have become darker.
+- Museums pay for them.
+= 冰河消融，幾十年前掉進去的東西就露出來了。
+? How did Mirjam recognise the dead man?
+- By his face
+- By his passport
++ By the elbow of his jacket, which his sister had mended
+- By the camera
+= 他手肘補的毛線顏色略有不同，和牆上照片一樣。
+? What did not fit the label in the museum?
++ The end of the rope was clean, as if it had been cut.
+- The rope was red.
+- There was no rope at all.
+- The rope was too new.
+= 說明牌寫「墜落時斷裂」，但斷口平整，像是切的。
+? What was the sentence that Klara had lived on?
+- That Benno would come back
+- That the wall was easy
+- That Konrad had won
++ That Benno had not been alone when he died
+= 「他不痛，也不是一個人」，她靠這句話過了六十年。
+@end
+@write Describe an object that belonged to somebody in your family. What do you know about it, and what have you only been told?
+On our kitchen wall there is a small clock without hands. I know that it is made of wood, that it smells of smoke, and that there is a number inside. I have been told that my great-grandmother carried it over a mountain in a basket, under the potatoes. My aunt says that it was under the baby. Nobody can tell me why she took a clock that did not work. Perhaps it still worked then.
+@end
+
+# A River That Stands Still
+> Explain how a glacier moves and why it carries things.
+> Use a simple model to go back in time.
+> Say how stones can tell you where the ice has come from.
+
+## The rumour
+By Friday Valmorra had an explanation. It was told in the bakery, and it was told quietly, which is the fastest way.
+If the rope had been cut, people said, then there was only one reason for it. Benno had fallen on the wall. He had been hanging on the rope, and his friend had not been able to hold him any longer. So Konrad had cut it. The ledge, the broken leg, the head on the knee: he had made all of that up afterwards.
+"It's possible," said the policeman. "There's a famous case. In 1985 two Englishmen were coming down a mountain in Peru in a storm. One of them had broken his leg, and the other let him down on a rope, again and again, until he was hanging over an edge and couldn't be pulled up. After more than an hour the upper one cut it. The other one fell into a crevasse, and he lived. He crawled back to the camp for days. And all his life he's defended the man who cut the rope. I'd have done the same, he says [2]."
+"But he could say it," said Mirjam. "Benno can't."
+"No," said the policeman. "But he's been lying in something that moves. Perhaps it knows where he got in."
+
+## Slow water
+Ruben Zanetti measured the glacier every summer. He was a thin man with a burnt nose, and he spoke about ice as other people speak about horses.
+"It looks as if it stands still," he said, "but it's a river. Snow falls at the top, and it's pressed together until it's ice. The ice is heavy, and it creeps downhill. In the middle it's faster than at the sides, and on top it's faster than at the bottom, like water in a stream. Only you need a year to see it."
+People had understood this almost two hundred years ago. In 1820 an avalanche on Mont Blanc threw three guides into a crevasse. James Forbes, a Scottish scientist who had measured glaciers for years, said that they would come out at the bottom after about forty years. In August 1861 the lower end of the glacier began to give back what was left of them [3].
+"And you can do it backwards," said Ruben. "In 2012 the remains of three brothers were found on the great Aletsch Glacier. They'd been missing since 1926. Two scientists took everything that's known about the ice, and let it flow uphill in the computer, eighty-six years. It carried the men back over ten kilometres, to a place of which you can say: there, more or less, they died [4]."
+@fig icepath | A body does not stay on the ice. New snow buries it at the top, and the sun sets it free at the bottom.
+"So do it for us," said Mirjam.
+
+## Sixty-one years
+There were two places from which Benno could have come. One was the foot of the north wall. There he would have landed if somebody had cut him off while he was hanging. The other one was under the Shoulder, on the other side of the mountain, where the ledge was. From there an avalanche could have taken him in the nine days of the storm.
+Ruben had old maps, and old stakes that had been measured every autumn. At the top the ice made about fifty-five metres in a year, further down thirty-eight, and at the end, where it was thin and tired, only twenty.
+```python
+def years_in_the_ice(metres):
+    years = 0
+    while metres > 0:
+        if metres > 1000:
+            speed = 55          # high up, thick and steep
+        elif metres > 300:
+            speed = 38
+        else:
+            speed = 20          # the thin end of the glacier
+        metres = metres - speed
+        years = years + 1
+    return years
+
+for place, metres in [("foot of the north wall", 1300),
+                      ("under the Shoulder", 2520)]:
+    print(f"{place:23} {metres} m   {years_in_the_ice(metres)} years")
+```
+```output
+foot of the north wall  1300 m   39 years
+under the Shoulder      2520 m   61 years
+```
+"It's a child's model," said Ruben. "The real one has got a hundred thousand little boxes. But that one says nearly the same."
+From 1964 to this summer it was sixty-one years.
+@case Red stones and grey stones
+"You could've chosen the numbers so that they fit," said Mirjam. She had not wanted to be impolite. But Ruben was delighted. "Exactly! That's what I'd ask too. So let's look for something that doesn't come out of my computer."
+He took her up to the place where the shoe had been. From there you could see that the glacier had two arms. One came from the north wall, and the other one from the Shoulder. Where they met, a long dark line of stones began in the middle of the ice and ran down to the end like the parting in somebody's hair. It is called a medial moraine [5].
+"The two arms flow side by side like two people in one bed," he said. "They hardly mix. Now look at the stones. The north wall is slate, so everything on that side is grey. The Shoulder is granite."
+Mirjam looked down. Around the place where Benno Arlt had been lying the ice was covered with small stones. Every one of them was red.
+@end
+@fig armsofice | Two arms of ice, two kinds of stone. The place where Benno was found belongs to the Shoulder.
+"So he didn't fall from the wall," she said. "He lay where Konrad said that he'd lain." She was so glad that she had to walk up and down a little.
+"Yes," said Ruben. "But then I don't understand the rope at all. If nobody was hanging on it, why did somebody cut it?"
+@key
+A model can be made to fit. Before you believe it, look for a second witness that has nothing to do with the first.
+@end
+
+@words
+rumour | n. | something that people say without knowing if it is true | 謠言 | spread a rumour
+creep | v. | move very slowly | 緩慢移動 | the ice creeps downhill
+avalanche | n. | a lot of snow that suddenly falls down a mountain | 雪崩 | be caught by an avalanche
+crevasse | n. | a deep crack in a glacier | 冰隙 | fall into a crevasse
+stake | n. | a stick that is put into the ground | 標樁 | measure the stakes
+moraine | n. | stones and earth that a glacier has carried | 冰磧 | a dark moraine
+granite | n. | a very hard rock | 花崗岩 | red granite
+steep | adj. | going up or down quickly | 陡的 | a steep wall
+@end
+@quiz
+? Where does a glacier move fastest?
+- At the sides
+- At the bottom
++ In the middle and on top
+- Nowhere, because it stands still
+= 和河水一樣，中間比兩側快、表面比底部快。
+? What did James Forbes say about the dead guides?
++ That the glacier would give them back after about forty years
+- That they would never be found
+- That they had been murdered
+- That they were still alive
+= 他量過冰河速度，推測約四十年後會從下游出現，結果準了。
+? Why did Mirjam not trust the model at once?
+- The computer was old.
+- Ruben had a burnt nose.
+- It was too long.
++ The numbers could have been chosen so that they fitted.
+= 參數可以湊到剛好，所以要找不相干的第二個證據。
+? What did the red stones show?
+- That there had been a fire
++ That the ice around Benno had come from the Shoulder
+- That the wall was made of iron
+- That the camera was old
+= 兩股冰幾乎不混合，紅花崗岩只來自肩部那一側。
+@end
+@write Explain to a child how a glacier can carry a shoe down a mountain without anybody pushing it.
+Think of honey on a plate that you hold a little at an angle. It does not jump, and it does not run. But if you go away and come back, it is lower than before. If you had put a raisin into it, the raisin would have moved as well, although it has got no legs. A glacier is honey made of snow. Only you must not come back after five minutes. You must come back when you are a grandmother.
+@end
+
+# The Picture That Nobody Has Seen
+> Explain what happens on a film before it is developed.
+> Describe why a photograph can tell the truth and still deceive you.
+> Notice what everybody else thinks is damage.
+
+## A seed of silver
+Ottilie Grau worked in the capital, in a cellar with a red lamp. She repaired photographs that had been in floods, in fires and in one case inside a goat. She looked at the camera for a long time without touching it.
+"There's a film in it," she said. "And he'd used it."
+Today a picture is there as soon as you have taken it. On a film it is there too, but nobody can see it. The film is covered with tiny crystals of silver salt. When light falls on such a crystal, a few silver atoms come together in it, sometimes no more than four. That is all. It is called a latent image, a hidden one. Only when you put the film into the developer does each of these seeds grow. The whole crystal turns into black silver, and a few atoms become a point that you can see, a billion times stronger [6].
+"So the picture's sleeping," said Mirjam. "It's sleeping, and it's forgetting," said Ottilie. "Year by year some seeds disappear. Others grow where there was no light. Warmth is bad, and water's worse. But cold is good. Cold's the best that can happen to a film."
+@fig silverseed | Light leaves only a seed. The developer lets it grow. Between the two there can be sixty-one years.
+In 1930 a camp was found on an island in the Arctic. Three Swedes had died there in 1897, after they had tried to fly to the North Pole in a balloon. Their films had been lying in the ice for thirty-three years. A photographer in Stockholm managed to develop more than twenty pictures from them. On one of them you can see the balloon on its side, and two small men who are looking at it [7]. And in 2013 conservators worked on negatives from a hut in the Antarctic that were almost a hundred years old [8].
+"One try," said Ottilie. "There's no second one. If I'm wrong with the time by a minute, then I've washed your friend away."
+
+## Three pictures
+She needed eleven days. She cut a small piece from the beginning of the film, where there was nothing, and tested it. She used very cold developer, and she let it work for a very long time.
+Most of the film was grey fog. Three pictures were left.
+On the first one a young man was sitting on a summit. He was laughing so much that his eyes were shut. It was Konrad. Mirjam had never seen him laugh.
+On the second one there was only snow, and on it two long shadows. The sun must have been standing very low. One of the shadows was holding up a hat, and the other one was making ears for it with two fingers.
+"So they were on the top together," said Mirjam. "Slowly," said Ottilie. "You can photograph a top. But which one?"
+In 1906 the American Frederick Cook came back from Alaska with a photograph. It showed his companion with a flag on the summit of Mount McKinley, the highest mountain of the continent. He became famous. But other climbers later looked for the place, and they found it. It was a small rock beside a glacier, about thirty kilometres from the real summit. Today it is called Fake Peak [9].
+The photograph had not lied. There was a man, a flag and a rock. Only the sentence under it was untrue.
+Mirjam took a magnifying glass and compared the horizon behind Konrad's head. Two far mountains stood exactly one behind the other there, like people in a queue. From the Shoulder there was a gap between them. From the other peaks they stood the other way round. They only came together if you were standing on the Nun.
+
+## The spoiled one
+"And the third one?" "I'm sorry about that," said Ottilie. "It's the last one on the film. It's spoiled."
+It was almost completely black. At the bottom you could guess the edge of a valley. All over the sky there were fine white scratches. And below, in the dark, there was a crooked row of spots, as if somebody had sprinkled a few drops of milk on it. The row ended in a tiny ring, like the mark of a very small cup.
+"Water," said Ottilie. "And the scratches come from the ice. It moves the film a little, year after year."
+Mirjam wanted to put it back into its envelope. But then she held it at an angle under the lamp. In the museum she had seen thousands of scratches, on glasses, on doors, on the clock. Scratches go in all directions. They cross each other.
+These did not. They were all sloping the same way. They were all nearly the same length. And where the mountains began, they stopped.
+"Ottilie," she said slowly. "How do you scratch a sky without touching the mountains?"
+@case The first night
+On the same evening the Valley Post arrived, a day early. Fabio Kern wrote it alone, and he had not had a real story for four years. On the first page there was a picture of the clean end of the rope. He had got it from somebody who had got it from somebody.
+HE CUT IT, said the title. There were only three words, but they were as long as the page was wide.
+@end
+@key
+Ask two questions about every picture. What does it show? And who wrote the sentence under it?
+@end
+
+@words
+develop | v. | make the pictures on a film visible | 沖洗（底片） | develop a film
+crystal | n. | a small regular piece of a solid | 晶體 | crystals of silver salt
+latent | adj. | there, but not visible yet | 潛在的 | a latent image
+negative | n. | a film on which light and dark are the wrong way round | 底片 | old negatives
+summit | n. | the top of a mountain | 山頂 | reach the summit
+fake | adj. | not real | 假的 | a fake peak
+horizon | n. | the line where the earth and the sky meet | 地平線 | compare the horizon
+scratch | n. | a thin line left by something sharp | 刮痕 | scratches on the film
+@end
+@quiz
+? What is a latent image?
+- A picture that has been thrown away
++ A picture that is already on the film but cannot be seen yet
+- A picture of a ghost
+- A copy of a painting
+= 光只在晶體裡留下幾顆銀原子，要顯影才會放大到看得見。
+? Why was there still hope for this film?
+- It was very expensive.
+- The camera had been switched off.
++ Cold slows down the changes that destroy a film.
+- Silver never changes.
+= 低溫會延緩底片劣化，北極的底片三十三年後還洗得出來。
+? What does the story of Fake Peak show?
++ A real photograph can carry an untrue sentence.
+- Alaska has no mountains.
+- Old cameras do not work in the cold.
+- Climbers never lie.
+= 照片本身是真的，假的是「這是山頂」那句說明。
+? Why did Mirjam doubt that the lines were scratches?
+- They were yellow.
+- They were too short.
+- Ottilie had made them.
++ They were parallel and stopped where the mountains began.
+= 刮痕不會全都平行，更不會剛好避開山。
+@end
+@write Find an old photograph and write two different sentences under it. Both must fit what you can see. Which one is true?
+The photograph shows my father, who is standing in the rain next to a bicycle with one wheel. The first sentence says, "After the accident he had to walk eleven kilometres." The second one says, "He was so proud of the bicycle that he'd begun to clean it in the rain." When I asked him, he laughed. Neither of them was right. He had just sold the other wheel to buy my mother a coffee.
+@end
+
+# The Clean End
+> Explain why a cut looks different from a break, and why experts must be careful.
+> Say why we judge a decision differently when we know how it ended.
+> Describe how a crowd makes up its mind.
+
+## Two pieces of rope
+On Monday Mirjam opened the glass case. She was afraid of the bell on the door, but nobody came to wind the clock.
+A rope consists of thousands of thin threads. When it breaks because the load is too great, the threads do not break at the same moment. Each of them stretches, and gives up in its own place, and the end looks like an old brush. When it is cut, they all end in one plane.
+But it is not as simple as in films. In one study people were shown strong microscope pictures of damaged nylon threads. They had to say whether it had been a knife, scissors or a tear. They were often wrong, because different kinds of damage can look very similar [10].
+"So I don't look at one thread," said the woman from the police laboratory. "I look at all of them, and I put the two ends together. Then I say 'very probably'. I never say 'certainly'."
+She laid the piece from the ice next to the piece from the museum. They fitted like two halves of a plate. Very probably, she said, it had been one cut, with one sharp knife.
+Then Mirjam measured, because measuring made her calm.
+@table The rope, forty metres in 1964
+Piece | Length | Where it was
+Konrad's piece | 39 metres 40 | In the museum, behind glass
+Benno's piece | 60 centimetres | Around Benno, with the knot
+@end
+@fig ropeends | The cut was made sixty centimetres from Benno's knot. Whoever did it was close enough to touch him.
+"If you want to get rid of somebody who's hanging on your rope," said Mirjam, "you cut it at your own end. Here." She showed it. "But this was done at his end. The person with the knife was sitting next to him."
+"That doesn't make it better," said the woman from the laboratory.
+
+## The whole village knows
+It did not make it better. On Tuesday somebody had painted a pair of scissors on the sign of the Konrad Veith School. On Wednesday there were two hundred names on a list, and they wanted a new name for it. The cheese disappeared from the shop.
+"Why did he leave at all?" people said. "Everybody could see that there was a storm coming."
+Mirjam went to the archive and took out the weather book. The teacher of that time had written down the pressure of the air three times a day, for forty years. *12 September 1964, evening. Clear. Pressure high and steady. Wind weak. Tomorrow fine.*
+Nobody could have seen it. But we find it hard to think such a thing. As soon as we know how a story ends, the end seems to have been standing there all the time, and we believe that we would have noticed it. And there is something else. In a well-known experiment from 1988 people had to judge the decision of a doctor. They all read the same facts. Only one group read that the patient had lived, and another one that he had died. When he had died, they thought that the decision had been worse, although it was the same decision [11].
+"If there'd been no storm," said Mirjam to the stuffed marmot, "they'd have fetched Benno on the next morning, with a broken leg. And Konrad would be the man who'd run down in the dark to get help."
+The marmot did not disagree.
+@case What Konrad said
+He came on Wednesday, although it was not Monday. He had walked right through the village. He hung his hat on the hook, and it fell down, and he let it lie.
+"You needn't look any further," he said. "It was me."
+"What was you?"
+"I cut it. I've always known. I can see the knife." He held out his right hand and looked into it, as if it were still there. "The red handle. It was so cold that the wood burned. I cut it, and I got up, and I went down. He was calling something after me, and I didn't turn round." He breathed. "I've been standing in front of this case for thirty years, and it says that it broke. I thought, one day somebody will ask me. And nobody ever asked."
+"But Klara," said Mirjam. "You told her that he'd died at nine. On your knee."
+He opened his mouth, and he shut it again. Then he bent down for his hat. It took him a long time, and Mirjam did not know whether she was allowed to help him.
+@end
+
+## An open question
+So that was it. There was a cut, there was a knife and there was a confession. In every detective story this is the last chapter.
+Mirjam sat on the floor under the clock, which was slowly running down. She should have been sure. But there was a splinter in the story, and she kept touching it.
+He was calling something after me.
+A man who died at nine o'clock on your knee does not call anything after you.
+@key
+Try to judge a decision by what could be known at the time. The end of the story was not there yet.
+@end
+
+@words
+thread | n. | a very thin piece of material | 線、纖維 | thin nylon threads
+load | n. | the weight that something carries | 負荷 | the load on the rope
+probably | adv. | very likely but not certain | 很可能 | very probably a cut
+pressure | n. | how strongly the air or water presses | 壓力、氣壓 | the pressure of the air
+steady | adj. | not changing | 穩定的 | high and steady
+confession | n. | saying that you have done something wrong | 自白 | a sudden confession
+splinter | n. | a small sharp piece of wood in your skin | 小刺 | a splinter in my finger
+judge | v. | form an opinion about somebody | 評判 | judge a decision
+@end
+@quiz
+? How does the end of a rope look when it has broken under a load?
++ Like an old brush, because each thread breaks in its own place
+- Quite flat
+- Like a burnt match
+- It cannot be seen.
+= 每根纖維先後斷在不同位置，所以毛毛的；刀切則在同一平面。
+? What did the sixty centimetres show?
+- That the rope had been too short
+- That Benno had been hanging far below
++ That the person with the knife had been very close to Benno
+- That there had been two ropes
+= 切口離 Benno 的繩結只有六十公分，是在他身邊切的。
+? What did the weather book say?
+- That a storm was certain
++ That the evening was clear and nobody expected a storm
+- That it had been snowing for days
+- That the teacher was ill
+= 當晚氣壓高而穩定，「明天好天氣」，沒有人能預見暴風雪。
+? What did the experiment from 1988 show?
+- That doctors make many mistakes
+- That people cannot read
+- That patients never tell the truth
++ That the same decision is judged worse when it ends badly
+= 同樣的決定，只因結果不好就被評得更差，這叫結果偏誤。
+@end
+@write Think of a decision that ended badly although it was not a bad decision. Explain the difference.
+My aunt sold her old car because a mechanic had told her that the brakes were weak. She bought a better one, and in the first week a tree fell on it. "I should've kept the old one," she said for years. But she had not known about the tree, and she had known about the brakes. It was a good decision with a bad tree. If she had kept the old car and nothing had happened, that would have been a bad decision with good luck.
+@end
+# The Clock That Cannot Be Wrong
+> Explain how you can read the time from the stars.
+> Combine two slow clocks to find one night.
+> Describe what happens when a kind lie comes to light.
+
+## The cowshed
+Pia Locher had taught mathematics to three generations of Valmorra. Since she had retired, she had lived with a telescope on the roof of a cowshed. The cows did not mind. She put on her second pair of glasses, looked at the spoiled picture for about four seconds, and laughed out loud.
+"Scratches!" she said. "My dear child. Those are stars."
+When you take a photograph, you usually open the camera for a small part of a second. But you can also leave it open. Then everything that shines and moves draws a line. And the stars move, or rather, we do. The earth turns round once in a day, and so the whole sky seems to turn above us, by fifteen degrees in every hour. If you leave a camera open for an hour, every star draws a piece of a circle that is fifteen degrees long [12].
+"So the lines are a clock," said Mirjam. "They're the best clock that there is. Nobody has to wind it."
+Pia measured with a ruler, with a piece of string, and then with something from the school that Mirjam remembered with horror. "Thirty-six degrees," she said. "Divided by fifteen. Two hours and twenty-four minutes. That's how long it was open."
+
+## Which night?
+"And when?" asked Mirjam. "At what time did he open it?"
+"That's more difficult," said Pia. "The stars tell you the time only if you know the date. They come four minutes earlier every night. The same sky that you see today at midnight, you'll see in two weeks at eleven o'clock. One clock isn't enough. We need another one that goes wrong in a different way."
+She put her finger on the right side of the picture, where the mountains began. There was a line that was much thicker than the others. It was very short, and it ended behind the ridge. "And here she is. The moon. She's just going down."
+The moon is a lazy walker. While the stars come four minutes earlier each night, she comes later, at this time of the year by about half an hour. So the distance between her and the stars changes from night to night, and quickly. Not far away from her there was a bright star of the Archer. It went down behind the same ridge. By the length of the lines Pia could see how much later: one hour and fifty-two minutes after the moon.
+There are scientists who do this as a profession. The astronomer Donald Olson has studied photographs by the famous Ansel Adams, in which the moon stands over the mountains. He could say on which day, and nearly at which minute, Adams had pressed the button [13].
+"I'm only a retired teacher," said Pia. "But I've got the almanac of 1964."
+```python
+# when the moon went behind the ridge in September 1964 (hour, minute)
+moon = {10: (20, 42), 11: (21, 6), 12: (21, 34), 13: (22, 8), 14: (22, 48)}
+
+star_on_the_10th = 23 * 60 + 34       # the star of the Archer, in minutes
+
+for night, (hour, minute) in moon.items():
+    star = star_on_the_10th - 4 * (night - 10)      # 4 minutes earlier each night
+    gap = star - (hour * 60 + minute)
+    print(f"{night} September: the star follows the moon after {gap} minutes",
+          "<-- the photograph" if gap == 112 else "")
+```
+```output
+10 September: the star follows the moon after 172 minutes 
+11 September: the star follows the moon after 144 minutes 
+12 September: the star follows the moon after 112 minutes <-- the photograph
+13 September: the star follows the moon after 74 minutes 
+14 September: the star follows the moon after 30 minutes
+```
+@fig twohands | The moon and the star are like two hands of a clock. Only on one night were they 112 minutes apart.
+"The twelfth," said Pia. "The night on the ledge. The moon was gone at 21:34, and he'd opened the camera six minutes before that. So he opened it at 21:28." She wrote it down, because she had always told her pupils to write it down. "And he closed it at 23:52."
+It was very quiet on the roof. Below them a cow was breathing.
+"You've got to press a button for that, don't you?" said Mirjam at last. "To close it."
+"On such an old camera there's a small screw on a wire. You turn it, and it stays open. If you want to close it, you've got to turn it back." Pia took off her glasses. "If nobody had closed it, the sun would've come up into the picture. Everything would be white."
+"Benno died at nine," said Mirjam. "On Konrad's knee."
+"No," said Pia gently. "At eight minutes to twelve he was still alive. And his hands were working."
+@case Sixty cakes
+Mirjam wanted to wait. She wanted to find out everything first and then find the right words. But Klara Arlt was sitting in the museum when she came back, with her handbag on her knees, and one does not teach eighty-three years to wait.
+"Tell me," she said.
+Mirjam told her. It took two minutes. Klara listened without moving. Then she stood up, went into the second room, and looked at the rope behind the glass.
+"So he was alone," she said. "He was lying there with his broken leg, and he was awake, and it was dark. For hours. And that one was already sitting in the warm." She did not say the name. "Sixty cakes," she said. "Sixty times I've sat in his kitchen and thanked him."
+She went out. She was so careful with the door that it hurt more than if she had slammed it.
+@end
+@key
+One clock can be wrong. Two clocks that are wrong in different ways can tell you the truth together.
+@end
+
+@words
+telescope | n. | an instrument for looking at the stars | 望遠鏡 | a small telescope
+degree | n. | a unit for measuring angles | 度（角度） | fifteen degrees
+divide | v. | find how many times a number fits into another | 除以 | divided by fifteen
+ridge | n. | the long narrow top of a mountain | 山脊 | behind the ridge
+gap | n. | a space or time between two things | 間隔 | a gap of 112 minutes
+almanac | n. | a book with dates, tides and stars for a year | 曆書 | an old almanac
+screw | n. | a small metal thing that you turn | 螺絲 | turn the screw
+awake | adj. | not sleeping | 醒著的 | he was still awake
+@end
+@quiz
+? Why do stars draw lines on a long photograph?
+- They fall to the earth.
++ The earth turns while the camera is open.
+- The film moves in the camera.
+- The wind blows them.
+= 地球自轉讓星空看起來每小時轉十五度，快門開著就畫出弧線。
+? Why was one star not enough to find the date and the time?
+- It was too dark.
+- It had disappeared since then.
++ The same star stands in the same place on other nights too, only at another time.
+- Stars do not move in September.
+= 同一顆星每晚早四分鐘到同一位置，只看它無法分辨日期。
+? Why did the moon help?
++ Its distance from the stars changes quickly from night to night.
+- It is brighter than the sun.
+- It never moves.
+- It was full.
+= 月亮每晚晚約半小時，星星每晚早四分鐘，間隔夜夜不同。
+? How did they know that Benno had been alive at 23:52?
+- He had written it down.
+- His watch had stopped.
+- Konrad had heard him.
++ Somebody had had to close the camera by hand.
+= 快門不會自己關，沒人關的話天亮後整張會變全白。
+@end
+@write Is it ever right to tell a sad person something that is not true? Give your opinion and one example.
+When my grandmother was very ill, she asked whether her garden was in flower. It was March, and there was nothing but mud. My brother said, "The tulips are coming." It was not a lie that would hurt anybody, and three weeks later it was even true. But if she had asked, "Am I going to die?", I would not have liked him to say no. I think that you may hide the mud from people. You should not hide their own life from them.
+@end
+
+# The Red Handle
+> Explain what cold does to the body and to the mind.
+> Say why a strong memory can still be false.
+> Compare a memory with something that was written down on the same day.
+
+## The doctor
+Doctor Judith Amman had examined Benno Arlt with great care. She spoke quietly, as if he might wake up.
+"The leg was broken here, above the knee," she said. "He couldn't have walked, not one step. He'd been warmly dressed. Somebody had put a second jacket round him, a bigger one, and a scarf around his neck. In the pocket of the jacket there were two pieces of bread and a piece of cheese. All of it."
+"All of what?" "Of what two people would've had left."
+She explained what the cold does. First you shiver, and that is good, because it keeps you warm. When the body gets colder, the shivering stops. People become slow and confused, and their hands no longer do what they are told. Later they fall asleep [14]. "How long it takes, nobody can say afterwards. It depends on the wind, and on how much you've eaten, and on whether you want to stay awake. But if he turned a small screw at eight minutes to twelve, he was still quite clear in his head then. He knew what he was doing."
+"And after that?" "After that I think that he fell asleep," said the doctor. "I'd tell his sister that. It isn't a kind lie. It's what I believe."
+
+## The most honest liar
+Konrad Veith had put his second jacket around him, and his scarf, and all of the bread. Then he had cut him off and gone, and he had told his sister a fairy tale. It did not fit together. It was like a face with two left eyes.
+Mirjam read everything that she could find about memory, at night, with cold coffee.
+We believe that a memory is a film. If it is sharp, it must be true. On the day after the attacks of 11 September 2001 students in America wrote down how they had heard about it. They were asked again later. They were very sure, they saw it all in front of them, and yet the details had changed just as much as with quite ordinary memories. The feeling was special. The memory was not [15].
+And it can go even further. In a study in Canada young people were asked several times about a crime that they were supposed to have committed when they were younger. It had never happened. But after three friendly talks a large number of them believed it, and some of them described it with weather and faces. How many it was is still disputed. The authors said seventy per cent. Others counted again, more strictly, and came to between a quarter and a third [16]. But even that is a lot of people who remember something that they have never done.
+"But nobody talked him into it," said Mirjam to the marmot.
+Then she thought: Yes. Somebody did. Every night, for sixty-one years.
+
+## The book of the hut
+She knew that the camera had been closed at 23:52. She wanted to know when Konrad had arrived. So she took down the book of the hut from the top shelf, where nobody had touched it since the label was written.
+Meinrad Zumbach had been the warden there. He had written down everything, because in a hut there is not much else to do: the weather, the guests, the soup. His writing was like a fence in the wind.
+*12 September. 02:10. V. and A. are leaving. Clear, cold. V. has forgotten his knife, it's lying on the table by the bread. Too late to call.*
+Mirjam read the line three times. Then she went into the second room. There, behind the glass, next to the rope, was a knife. She had dusted it every month for four years. Knife of Konrad Veith, 1964. It had a handle of black horn.
+He had not had a knife with him.
+@fig knifeline | Three things that were written down or found, and one that was remembered. The memory stands alone.
+@case The next page
+The next page would not open. Candle wax had run over the edge sixty-one years ago, and it had stuck the two pages together. The man who wrote the label had obviously not wanted to damage anything. Mirjam took the thin blade that she used for stamps, and she worked for half an hour with her tongue between her teeth.
+*23:50. V. at the door. Alone. Both hands white. I put them into cold water, then warm. He's crying and shaking, and he keeps saying the same thing. "He's cut it. He's cut it and sent me away. I didn't want to go. He's cut it."*
+*01:30. V. wants to go up again. I've locked the door.*
+*03:00. Wind. Snow.*
+She sat there with the book on her knees until it was light.
+@end
+He had been there. He had seen the red handle, a hand's breadth in front of his eyes, in the light of his lamp. All of that was true. It had only been in another hand.
+"Could he have borrowed the knife from Benno?" asked Doctor Amman the next morning. "One should ask that."
+"Yes," said Mirjam. "I can't exclude it. But then he'd have given it back to him, open, and Benno would've put it in his pocket. And Konrad would have lied to the warden with his hands in the water. That's possible. It's just not very likely." She rubbed her eyes. "The memory is sixty-one years old. The page was written on the same night, by somebody who had no reason to invent anything. If the two contradict each other, I'll take the page."
+@key
+How sure somebody is does not tell you how right he is. Look for what was written down closest to the event.
+@end
+
+@words
+shiver | v. | shake because you are cold | 發抖 | shiver in the wind
+confused | adj. | not able to think clearly | 意識混亂的 | slow and confused
+detail | n. | a small fact | 細節 | the details had changed
+commit | v. | do something wrong | 犯（罪） | commit a crime
+disputed | adj. | people do not agree about it | 有爭議的 | still disputed
+warden | n. | a person who looks after a mountain hut | 山屋管理員 | the warden of the hut
+borrow | v. | take something and give it back later | 借 | borrow a knife
+exclude | v. | say that something is not possible | 排除 | I can't exclude it
+@end
+@quiz
+? What did the doctor find in Benno's pocket?
+- A letter to his sister
++ All the bread and cheese that the two had had left
+- A map of the glacier
+- Konrad's watch
+= 剩下的食物全留給了 Benno，不像是拋棄他的人會做的事。
+? What did the study about 11 September show?
+- People forget such days at once.
+- Only students remember well.
++ People were very sure, but their memories had changed like ordinary ones.
+- Writing makes memories worse.
+= 感覺特別清楚、特別有把握，但細節一樣會變。
+? Why could Konrad not have used his own knife?
++ He had forgotten it on the table in the hut.
+- It had fallen into the crevasse.
+- It was too small.
+- Benno had broken it.
+= 山屋日誌記著：02:10 出發，V. 把刀忘在桌上。
+? Why did Mirjam trust the page more than Konrad's memory?
+- It was longer.
+- Konrad was known as a liar.
+- The warden was a famous man.
++ It had been written on the same night by somebody without a reason to lie.
+= 離事件最近、又沒有理由造假的紀錄，通常比多年後的記憶可靠。
+@end
+@write Describe a memory that you were quite sure of and that turned out to be wrong.
+I was sure that I had been at my cousin's wedding. I could see the cake, which had fallen over, and my uncle, who was trying to hold it with his hat. I told the story for years. Then my mother showed me the photographs. I had been at home with a fever that day, and I was only five. My cousin had told me about the cake on my bed, and she had shown me with my own hat how he had done it.
+@end
+
+# Nine Points
+> Explain why loss and guilt can change a story.
+> Describe a feeling of not being alone in extreme situations.
+> Read a picture again after you have learned something new.
+
+## The hook
+Konrad Veith was sitting in his kitchen in his coat. He had taken the photograph of the summit from the wall. It had left a light square on the wallpaper.
+Mirjam put the book of the hut in front of him and opened it at the page with the wax. He read slowly, with his finger. At He's cut it the finger stopped.
+For a long time only the refrigerator spoke.
+"I don't remember that," he said. "I believe you. It's Meinrad's writing. But I don't remember it." He looked into his right hand. "I only remember red."
+"The knots were frozen," said Mirjam. "You needed the whole rope to get down. He was sitting next to you, and he had the knife. I think you were refusing to go. And so he did it for you."
+"I should've stayed."
+"Then you'd both have been up there on the third day of the storm."
+"I should have stayed," said Konrad Veith, as if he had not heard it. Perhaps he had not. He had been saying it for a very long time.
+
+## A second pair of feet
+"Why did you tell her that he'd died on your knee?" asked Mirjam. She tried to ask it without any weight.
+He did not answer at once. "Because I thought that he was dead," he said. "Only not on my knee. We'd agreed on something. That I'd give him a sign with the lamp. Every quarter of an hour I was to stop, turn round, and lift it up over my head, so that he could see how far I'd got. And he was going to answer with his."
+"And he didn't answer?"
+"Not once." He was looking at the light square on the wall. "The first time I thought, he's slow. The second time I thought, he's asleep. The third time I knew it. But I'd promised. So I went on doing it. All the way down, every quarter of an hour, for a dead man." He wiped his nose with the back of his hand. "And when I had to go to her, she was twenty-two, and she was standing there in her apron. She asked, 'Was he alone?' What would you have said?"
+Mirjam did not know.
+"But there's one thing that I've never told anyone," he said. "You'll think that I'm mad. I wasn't alone. The whole way down there was somebody with me. Not in front, and not behind. A bit above me, on the left. I didn't see him. But I put my feet down carefully, because I had the feeling that somebody was watching."
+She did not think that he was mad. In 1916 Ernest Shackleton walked with two companions for thirty-six hours across the mountains of South Georgia, to fetch help for his men. Afterwards he wrote that it had often seemed to him that they were four and not three. The other two had felt it as well. Many climbers, sailors and people in the ice have told similar stories [17]. Why it happens is not quite clear. Exhaustion, cold, loneliness and too little sleep probably play a part, and the brain, which always knows where its own body is, seems to put it into the wrong place for a while. It is not a sign of madness. It is what a healthy head can do when it has to do too much.
+@case The one who counted
+There was a knock, but the door was already open. Klara Arlt was standing there in her good coat. She must have been standing there for some time.
+"I've come to shout at you," she said. "I've been practising since Thursday."
+"Yes," said Konrad.
+She did not shout. She looked at Mirjam. "Have you got that picture with you? The one with the sky? I haven't seen it yet. I was too angry."
+Mirjam took it out of the envelope and put it on the kitchen table, under the lamp. The three of them bent over it. The stars were hanging there like rain. The old woman's finger went down, past the moon, past the ridge, into the dark at the bottom, to the place where the film was damaged.
+"And what's that?" she said.
+"Drops of water," said Mirjam. "On the film. Ottilie says ..."
+She stopped.
+Klara was already counting. Her finger went from spot to spot, down the mountain, a little to the left, a little to the right, as a path goes. "One. Two. Three." At every number she became slower. "Seven. Eight. Nine." At the bottom she had come to the tiny ring. "How often did you lift the lamp, Konrad?"
+His lips were moving. A quarter past, half past, a quarter to. "It was two hours and a bit," he said hoarsely. "Every quarter of an hour. It must have been eight times. Or nine."
+"And this? This circle?"
+"That's the hut," said Konrad Veith. "When I was at the door, I swung it round. Three times. That was for: I'm down."
+@end
+@fig ninelights | The camera saw it all: nine points on the way down, and at the end a ring. Then it was closed.
+
+## What the lamp knew
+In the list from the bonnet of the police car there had been a lamp. One lamp, broken. Everybody had read it. Nobody had thought about it.
+It must have been broken when he fell. Perhaps he only noticed it when Konrad's light went up for the first time, far below, and he wanted to answer and could not. No. That was not right either, thought Mirjam. The camera had been opened at 21:28, before the first sign. So he had known. He had noticed that he would not be able to answer. And he had not called it after his friend. Or he had, and this was what he had been calling, and the wind had taken it.
+What do you do when somebody is going to wave to you in the dark, nine times, and you cannot wave back?
+He had taken the camera out of the rucksack. He had put it on a stone, he had pointed it down the mountain, and he had opened it. I can't answer. But I see you. Look, here's every single one.
+"He could've closed it at any time," said Klara. She was speaking very slowly. "When he was tired. When he was cold. But he waited for the ring."
+"At eight minutes to twelve," said Mirjam. "And Meinrad wrote ten to."
+Nobody at the table said anything about the two minutes.
+"He was awake the whole time," said Konrad Veith. It was no louder than breathing. "He saw all of them."
+Klara Arlt pulled out a chair and sat down on it in her good coat. "He was twenty-four, and he was the worst waiter in the world," she said. "He couldn't wait for a cake to get cold. But he waited for you."
+@key
+When you have learned something new, go back to the thing that you had thrown away. The answer is often lying in what everybody has called damage.
+@end
+
+@words
+guilt | n. | the feeling that you have done something wrong | 罪惡感 | live with guilt
+refuse | v. | say that you will not do something | 拒絕 | refuse to go
+promise | v. | say that you will certainly do something | 答應 | I had promised
+sign | n. | a movement or light that has a meaning | 信號 | give a sign
+exhaustion | n. | being extremely tired | 精疲力竭 | cold and exhaustion
+companion | n. | a person who is with you | 同伴 | two companions
+swing | v. | move from side to side or in a circle | 揮動 | swing the lamp
+notice | v. | see or feel that something is there | 注意到 | notice the ring
+@end
+@quiz
+? Why had Konrad told Klara that Benno had died on his knee?
+- He wanted to be famous.
++ He believed that Benno had died alone and wanted to spare her that.
+- The warden had told him to.
+- He had forgotten what had happened.
+= Benno 一直沒有回應燈號，他以為人已經走了，不忍心讓妹妹知道。
+? What did Shackleton write about his march?
+- That he had been alone
+- That he had seen a ghost with a lamp
++ That it had often seemed to him that there was one person more
+- That the mountains had been empty
+= 他覺得隊伍是四個人而不是三個，這叫「第三人現象」。
+? What were the drops of milk on the film?
++ The light of Konrad's lamp, which he had lifted every quarter of an hour
+- Water that had got into the camera
+- Stars near the horizon
+- Snow on the lens
+= 每十五分鐘舉一次燈，下山途中正好留下九個光點。
+? Why had Benno not answered?
+- He was asleep.
+- He was angry.
+- He had agreed not to.
++ His lamp was broken.
+= 清單第一天就寫了「燈一盞，破損」，只是沒有人多想。
+@end
+@write Two people cannot speak to each other, but one of them wants to say, "I am still here." How could they do it? Describe an example.
+My father worked at night, and I went to school in the morning, so we hardly saw each other for a year. On the kitchen table there was a wooden elephant. When I came home, it was always standing in another place: on the butter, in a shoe, behind the radio, with a match in its trunk like a cigarette. I moved it before I went to bed. We never talked about it. When he changed his job, I was almost a little sad.
+@end
+
+# The Label
+> Write a text that also says what is not known.
+> Explain what each subject added to the answer.
+> Say what a community can do when it has judged too quickly.
+
+## Sixty words
+The new label had to be ready by the twelfth of September. Mirjam had sixty words. More does not fit on a card, and nobody reads more standing up.
+She wrote it eleven times. A label is a strange kind of text. It has no author, and that is why everybody believes it. The old one had only been one word wrong, broken instead of cut, and that word had kept a man standing in front of a glass case for thirty years.
+The most difficult part was what she did not know. In the first version she had written, Benno Arlt cut the rope to save his friend. It was beautiful, and very probably it was true. She crossed it out.
+This rope was cut on the night of 12 September 1964, sixty centimetres from Benno Arlt's knot, very probably by himself. His knife was in his pocket. Konrad Veith went down to fetch help. For 144 minutes Benno Arlt photographed the light of his friend's lamp. We do not know what he called after him. We do not know when he fell asleep.
+She counted. It was sixty-three words. She left it like that.
+
+## The three words
+Fabio Kern came to the museum himself. He had been in the kitchen, in the hut and on the cowshed, and he looked as if it had been raining on him from inside.
+"I'd like to print the picture," he said. "On the whole front page. Without a title."
+"You need a sentence under it," said Mirjam. "People always need a sentence."
+He thought about it. Then he wrote something on the back of his hand, because he had no paper with him. On Friday it was in the Valley Post, under the stars, quite small. I wrote three words about this night. All three were wrong.
+This was not quite correct, as Pia Locher remarked. Somebody had cut it. He was wrong, cut was right, and about it one could argue. But she cut the page out and hung it over the cows.
+@case Whose picture is it?
+"Before you print it, you've got to ask somebody," Mirjam had said to him. A photograph belongs first of all to the person who has taken it, and after his death to his family. And it showed Konrad's life as well.
+So they had asked. Konrad only nodded. Klara wanted to sleep on it. The next morning she said, "He took it so that somebody would see it. But he took it for one person. So one person should have it first."
+Ottilie Grau made a single large copy, on heavy paper. For nine days it hung in Konrad Veith's kitchen, on the light square, and nobody was allowed to print it. On the tenth day he brought it to the museum himself, under his arm, wrapped in a tablecloth.
+"The others can look now," he said. "I know it by heart."
+@end
+
+## What each of them had known
+Somebody had cleaned the sign of the school in the night. The list with the two hundred names had disappeared, and strangely nobody could remember having signed it. "That's a false memory too," said Doctor Amman, "but a comfortable one."
+The town council wanted to know from Konrad whether the school should keep his name. He asked for time to think. Then he asked whether there was room on the sign for a second one, and whether that one could come first.
+@table What each subject added
+Subject | What it said
+Glacier science | He started under the Shoulder and travelled for sixty-one years
+Geology | Red stones: he did not fall from the north wall
+Chemistry | Cold can keep a picture asleep
+Weather records | Nobody could have known about the storm
+Rope analysis | One clean cut, close to Benno
+Astronomy | From 21:28 to 23:52, and somebody closed the camera
+Medicine | He was clear in his head, and he had all of the bread
+Psychology | A sharp memory can stand in the wrong hand
+History | The page that was written on the same night
+@end
+"You've forgotten one," said Klara, who was reading it over Mirjam's shoulder. "Which one?" "Counting," said Klara. "I did that."
+@fig stonesagree | Each subject knew only one piece. The picture with the nine points was understood last, in a kitchen.
+
+## The twelfth of September
+On the evening of the twelfth it was clear, and the pressure was high and steady. Two young guides had climbed up to the ledge in the afternoon. They had warm sleeping bags, a radio and a lamp that had been tested four times.
+In front of the museum there was a table with a plum cake. It was the sixty-first. Next to it stood a chair for Konrad Veith, and one for Klara Arlt, and the two chairs were standing closer together than they had to. Behind them was the village. Nobody had invited it.
+At 21:28 Mirjam opened a camera. It was not Benno's. That one was resting in the glass case, beside the rope. But it had a small screw on a wire.
+At a quarter to ten Konrad stood up. He needed a stick for it, and Klara's arm. He lifted a lamp over his head.
+They waited. The mountain was a black hole in the stars. Someone coughed. A child asked something and was told to be quiet.
+Then, high up under the Shoulder, very small and very white, a light went up, and stayed there for as long as you need to breathe in, and went down again.
+Konrad Veith said something. Mirjam was standing too far away to hear it, and she decided that she did not know what it was. He did it again at ten o'clock, and at a quarter past. Each time he got up, and each time there was an answer. After the fifth time Klara told him that he could stay seated, they had surely noticed by now who it was. He got up nine times.
+At eight minutes to twelve he took the lamp in both hands, and he drew a circle in the dark, slowly, because his shoulders were eighty-seven years old. Then a second one. Then a third.
+The whole village was silent. From above, one after the other, came three small circles.
+Mirjam put her hand on the camera. The metal was as cold as ice. She felt for the little screw, and for a moment she held it between two fingers and did nothing. It would have been easy to leave it as it was.
+A camera does not close by itself. Somebody has to stay awake for that.
+She turned it.
+On Monday at ten o'clock the museum was closed. An old man came up the steps, hung his hat on the hook, took the key from behind the marmot, and wound the clock. Eleven times. Then he went into the second room and stood in front of the glass for a while.
+"Your knees?" asked Mirjam from the door.
+"No," said Konrad Veith. "My knees are fine."
+@key
+A good explanation also says where it ends. Write down what you do not know, and leave the light on beside it.
+@end
+
+@words
+version | n. | one form of a text | 版本 | the first version
+author | n. | the person who wrote a text | 作者 | a text without an author
+cross out | v. | draw a line through words | 劃掉 | cross out a sentence
+print | v. | put on paper in a newspaper or book | 印刷、刊登 | print the picture
+council | n. | the people who decide for a town | 議會 | the town council
+invite | v. | ask somebody to come | 邀請 | nobody had invited them
+circle | n. | a round shape | 圓圈 | draw a circle
+silent | adj. | without any sound | 寂靜的 | the village was silent
+@end
+@quiz
+? Why did Mirjam cross out her first sentence?
+- It was too short.
++ It said more than she could know for certain.
+- Klara did not like it.
+- It had a mistake in the date.
+= 「為了救朋友」很美，也很可能是真的，但證據只能說到「很可能」。
+? Who was allowed to see the picture first?
+- The reporter
+- The town council
++ Konrad, because it had been taken for him
+- The children of the school
+= Klara 說這張是拍給一個人看的，所以那個人要先擁有它。
+? What did Konrad want for the sign of the school?
++ A second name, Benno's, in front of his own
+- A picture of the mountain
+- That his name should be larger
+- That the school should be closed
+= 他希望加上 Benno 的名字，而且放在前面。
+? What does the sentence "Somebody has to stay awake for that" remind us of?
+- That Mirjam was tired
+- That cameras are expensive
+- That the party was too long
++ That Benno had stayed awake until his friend was safe
+= 快門要有人關：Benno 撐著沒睡，直到看見朋友平安到達。
+@end
+@write Write a label of about sixty words for an object that matters to you. Say what is known and what is not known.
+Coffee cup, white, with a crack. Made before 1980, factory unknown. It was used every morning by Ana Ruiz, who drove the school bus. The crack comes from a Tuesday on which she laughed too much. We know that she never drank from any other cup. We do not know why she turned the handle to the left, although she was right-handed. Her grandchildren do it too.
+@end
+
+@refs
+[1] Bodies found in Swiss glacier believed to be couple missing since 1942. NPR, 2017. | https://www.npr.org/sections/thetwo-way/2017/07/18/537917006/bodies-found-in-swiss-glacier-believed-to-be-couple-missing-since-1942
+[2] Joe Simpson on Touching the Void. Red Bull; and Touching the Void, Wikipedia. | https://www.redbull.com/int-en/joe-simpson-touching-the-void-interview
+[3] A notorious life. Distillations, Science History Institute; and Bossons Glacier, Wikipedia. | https://sciencehistory.org/stories/magazine/notorious-life
+[4] Jouvet, G. and Funk, M. Modelling the trajectory of the corpses of mountaineers who disappeared in 1926 on Aletschgletscher, Switzerland. Journal of Glaciology 60, 2014. | https://www.cambridge.org/core/product/5464B88A2ED177B08560371935A941BB/core-reader
+[5] Lateral and medial moraines. United States National Park Service. | https://www.nps.gov/articles/lateralmedialmoraines.htm
+[6] Physics of the photographic latent image. Physics Today; and Latent image, Wikipedia. | https://physicstoday.aip.org/features/physics-of-the-photographic-latent-image
+[7] S. A. Andrée's Arctic balloon expedition of 1897. DigitaltMuseum; and newspaper report of November 1930, Papers Past. | https://digitaltmuseum.org/021096606608/s-a-andree-s-arctic-balloon-expedition-of-1897?sv=grid
+[8] Ross Sea Party photos. Antarctic Heritage Trust, New Zealand, 2013. | https://nzaht.org/ross-sea-party-photos/
+[9] Frederick Cook. Wikipedia. | https://en.wikipedia.org/wiki/Frederick_Cook
+[10] Using the scanning electron microscope to identify the cause of fibre damage, Part II: an exploratory study. Canadian Society of Forensic Science Journal 28, 1995. | https://www.ncjrs.gov/App/Publications/abstract.aspx?ID=157555
+[11] Baron, J. and Hershey, J. C. Outcome bias in decision evaluation. Journal of Personality and Social Psychology 54, 1988. | https://bear.warrington.ufl.edu/brenner/mar7588/Papers/baron-hershey-jpsp1988.pdf
+[12] What are star trails? EarthSky. | https://earthsky.org/astronomy-essentials/what-are-star-trails/
+[13] Astronomers date Ansel Adams's Autumn Moon. Sky and Telescope, 2005. | https://skyandtelescope.org/astronomy-press-releases/astronomers-date-ansel-adamss-autumn-moon/
+[14] Brown, D. J. A. and others. Accidental hypothermia. New England Journal of Medicine 367, 2012. | https://www.bumc.bu.edu/emergencymedicine/files/2015/07/Brown-et-al.-Accidental-Hypothermia.-NEJM-2012.pdf
+[15] Talarico, J. M. and Rubin, D. C. Confidence, not consistency, characterizes flashbulb memories. Psychological Science 14, 2003. | https://dukespace.lib.duke.edu/items/057d8b9b-ab52-4e5f-94ff-f42bb22ca1b1
+[16] Psychologists clash over how easy it is to implant false memories of committing a crime. British Psychological Society, Research Digest; on Shaw and Porter 2015 and Wade, Garry and Pezdek 2018. | https://bps.org.uk/research-digest/psychologists-clash-over-how-easy-it-implant-false-memories-committing-crime
+[17] Firth, P. G. Shackleton's angel. Hektoen International, 2018; and Third man factor, Wikipedia. | https://hekint.org/2018/03/08/shackletons-angel/
+@end
