@@ -404,7 +404,7 @@ Limit | 15,000 | Unknown, perhaps 11,000
 Target | 12,000, because the neighbours pay that | 30,000, because he would like it
 @end
 Should you make the first offer yourself? If you are well informed, there is much to be said for it, since you then place the anchor. If you know very little, it is dangerous, because you may ask for less than the other person was ready to give. In that case ask questions first. And if an absurd number has already been placed on the table, do not begin to bargain with it. Say in a friendly way that you were thinking of something quite different, explain what your own figure is based on, and continue from there.
-@fig anchor | The same agreement, seen from two starting points. Measured from 30,000 it looks like a victory.
+@fig salaryanchor | The same agreement, seen from two starting points. Measured from 30,000 it looks like a victory.
 @key
 Never measure your success from the other side's first number. Bring your own ruler.
 @end

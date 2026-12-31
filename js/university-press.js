@@ -2,7 +2,7 @@
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages,volumeWords} from './press-format.js?v=20261225-press10';
 import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-safe1';
-import {figureSvg} from './press-figures.js?v=20261231-bees1';
+import {figureSvg} from './press-figures.js?v=20261231-street1';
 export const VOLUMES=[
  {slug:'how-memory-works',topics:['心理學'],level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',topics:['資訊','商管'],level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -62,7 +62,9 @@ export const VOLUMES=[
  {slug:'the-runner-who-went-too-far',topics:['健康','科學','心理學','推理'],level:'B2',subject:'運動科學與遺傳',colour:'#a8452f',title:'The Runner Who Went Too Far',subtitle:'A Missing Checkpoint, Too Much Blood and 640 Metres',zh:'馬拉松冠軍被取消，因為檢查站沒看見她、血又太濃；三十七年後，孫女驗出一樣的數字'},
  {slug:'the-house-that-held-its-breath',topics:['科學','健康','藝術','推理'],level:'B2',subject:'建築與環境健康',colour:'#4f6f73',title:'The House That Held Its Breath',subtitle:'A Grey Nurse, Four Rooms and Ninety Missing Centimetres',zh:'老療養院換了新窗戶就開始鬧鬼，出事的房間全在同一直線上；量一量，房子外面比裡面多了九十公分'},
  {slug:'the-class-that-was-too-good',topics:['心理學','科學','健康','推理'],level:'B2',subject:'教育學與統計',colour:'#7a5a8c',title:'The Class That Was Too Good',subtitle:'Nineteen Pupils, a Rubber and a Tin That Nobody Would Open',zh:'十九人的小班突然考進全國最前面，答案卷滿是擦改痕跡，還有匿名信說老師考前「發了東西」'},
- {slug:'what-the-bees-said',topics:['商管','科學','自然','推理'],level:'B2',subject:'食品科學與供應鏈',colour:'#a8742a',title:'What the Bees Said',subtitle:'False Honey, an Honest Woman and Twelve Hives of Witnesses',zh:'老蜂農的金牌蜂蜜被驗出糖漿，最便宜的超市蜂蜜卻過關；蜂箱每到星期天就不變重，而花是不放假的'}
+ {slug:'what-the-bees-said',topics:['商管','科學','自然','推理'],level:'B2',subject:'食品科學與供應鏈',colour:'#a8742a',title:'What the Bees Said',subtitle:'False Honey, an Honest Woman and Twelve Hives of Witnesses',zh:'老蜂農的金牌蜂蜜被驗出糖漿，最便宜的超市蜂蜜卻過關；蜂箱每到星期天就不變重，而花是不放假的'},
+ {slug:'the-street-that-wasnt-there',topics:['資訊','科學','健康','推理'],level:'B2',subject:'地理資訊與城市',colour:'#3f7a6b',title:'The Street That Wasn\'t There',subtitle:'A Wall, a Pram and a Lane Called Larkspur',zh:'救護車照導航開進一條小巷，盡頭是一面牆，隔天那條街從地圖上消失；三十多年前的舊地圖裡卻有它'},
+ {slug:'the-coat-nobody-claimed',topics:['科學','資訊','心理學','推理'],level:'B2',subject:'紡織科學與隱私',colour:'#6d5a86',title:'The Coat Nobody Claimed',subtitle:'Two Rows a Day and a Question Only One Person Can Answer',zh:'車站撿到一件摺得整整齊齊的大衣，怪圍巾其實是火車誤點日記；有人上門，問的卻不是大衣'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();

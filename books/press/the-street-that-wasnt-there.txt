@@ -1,0 +1,800 @@
+title: The Street That Wasn't There
+subtitle: A Wall, a Pram and a Lane Called Larkspur
+level: B2
+subject: 地理資訊與城市
+colour: #3f7a6b
+intro: 凌晨兩點，救護車照著導航開進一條小巷，巷子盡頭是一面牆。隔天早上，那條巷子從地圖上消失了，沒有人相信司機。畫了一輩子地圖、自己卻走到哪都迷路的 Hedda，在三十多年前的舊地圖冊裡找到了那條街，位置卻差了一百四十公尺。要靠製圖學、衛星定位、演算法、交通資料、急救醫學、噪音與公共衛生和法律，才知道一條不存在的街怎麼差點害死一個人。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# The Wall
+> Describe a person whose story nobody believes.
+> Explain why minutes matter when a heart stops.
+> Say what a map can prove and what it cannot.
+
+## A lost street
+Hedda Quist made maps, and she got lost everywhere. She had got lost in the hospital, in a car park, and once in a shop with only two rooms. People thought that this was funny. Hedda thought that it was the reason why she was good at her job. Somebody who always knows the way never looks properly.
+She worked for the town of Port Averill, in a cellar with good lamps. Hardly anybody came down there. So she was surprised when a man in a green jacket stood in the door on Thursday morning. He was in his thirties and had not slept.
+"Are you the woman with the maps?" he asked. "Then you can tell me something. Can a street disappear?"
+"They get new names," said Hedda. "Sometimes they get houses on top of them."
+"In one night?"
+She took off her glasses. "Sit down," she said.
+
+## Ten minutes past two
+His name was Samir Haddad, and he drove an ambulance.
+On Wednesday, at six minutes past two in the morning, a girl had called the emergency number. Her neighbour was lying on the kitchen floor and was not breathing. The man lived up in the Terraces, on the hill above the harbour. Samir and his partner Dalia left the station at seven minutes past.
+"Normally you take Harbour Road," he said. "But it was red on the screen, all of it. A traffic jam. The screen sent me along the canal and then to the right, into a little lane. I thought, fine, I don't know that one. It had a name and everything. Larkspur Lane." He was looking at his hands. "I turned right at ten past two, and there was a wall in front of me."
+"A wall across the lane?"
+"There wasn't any lane. There was a gap between two bins, and behind it there was the wall of the old tobacco factory. On the screen we were in the middle of a street."
+He had needed two minutes to get the ambulance out again. Then he had stopped looking at the screen. He had driven back and taken Harbour Road all the same. They had reached the hill at seventeen minutes past two. Without the wall it would have been eleven minutes past.
+"Six minutes," said Hedda.
+"You know what six minutes are?" asked Samir.
+
+## What a minute costs
+When a heart stops beating, no more blood reaches the brain. The brain has hardly any stores. After a few minutes its cells begin to die.
+In the nineties doctors in the American city of Seattle looked at 1,667 people whose hearts had suddenly stopped. They had chosen patients with a good chance, and they calculated what the time had cost. If all the help had come at once, about two thirds of them could have been saved. For every minute in which nobody did anything, the chance fell by five to six percentage points [1]. Newer texts often speak of seven to ten. The exact number depends on the patient and on the place. The direction is always the same.
+@fig minutes | Without any help the chance falls with every minute. The line is a simple model from Seattle, not a promise for a single person.
+"Is he alive?" asked Hedda.
+"He's in hospital. They don't know yet if he's going to wake up," said Samir. "The girl from upstairs kept pressing on his chest until we came. She's fifteen. If she hadn't done that, we wouldn't be talking about six minutes now."
+@case The morning after
+"And in the morning," said Samir, "I wanted to show it to my boss. I switched on the screen. And it was gone."
+"The map?"
+"The street. Everything else was there. The canal, the factory, the bins I suppose. But no Larkspur Lane. He looked at the screen, and then he looked at me. He was very friendly. He asked how many night shifts I'd had." He was silent for a moment. "Dalia was in the back, getting the things ready. She only saw the wall. And I also said that Harbour Road had been empty. It was empty, there wasn't one single car on it, only a woman with a pram. But the computer says that there was a heavy jam until twenty to three. So now I've seen a street that isn't there, and I haven't seen a jam that was."
+"What do they want from you?"
+"There's a hearing in three weeks. Until then I'm staying at home." He stood up. "They're going to ask your office for a letter. There is no Larkspur Lane in Port Averill, and there has never been one. I just wanted to know if that's true, before you write it."
+@end
+
+## Every street has a file
+When he had gone, Hedda did what she always did. She looked.
+There were 1,106 streets in Port Averill, and each of them had a file. Between Lantern Square and Laurel Street there was nothing. She looked at the list of old names, and at the list of streets that had been planned and never built. Nothing.
+So she could write the letter. It would even be correct.
+But the name was bothering her. Nobody who is tired and invents a street calls it Larkspur Lane. A tired person says Church Street. Larkspur is a flower, tall and blue, and somebody must have chosen it with care.
+And she had a feeling that she had already seen it once, in small, slanting letters.
+In the last room there were the maps that did not belong to the town. Nobody had opened the third cupboard since the winter. Thorne's Town Atlas, 1988, second edition. It was yellow and it smelled of cellar. She turned the pages until she had found the canal.
+There it was. It was three centimetres long.
+@key
+"It isn't on the map" and "it doesn't exist" are two different sentences. And "it's on the map" and "it exists" are two different sentences, too.
+@end
+
+@words
+lane | n. | a narrow street | 小巷 | turn into the lane
+pram | n. | a small carriage for a baby | 嬰兒車 | a woman with a pram
+terrace | n. | a flat step on a hill | 階地 | the houses on the terraces
+hearing | n. | an official meeting to find out facts | 聽證會 | a hearing in three weeks
+shift | n. | a period of work | 輪班 | a night shift
+atlas | n. | a book of maps | 地圖集 | an old town atlas
+edition | n. | a version of a book | 版本 | the second edition
+larkspur | n. | a tall blue flower | 飛燕草 | a lane named after the larkspur
+@end
+@quiz
+? Why does Hedda think that getting lost makes her good at her job?
+- She likes meeting strangers.
++ People who always know the way do not look carefully.
+- She does not need any maps.
+- She walks a lot and stays healthy.
+= 她覺得總是認得路的人不會仔細看，會迷路的人反而看得細。
+? What was at the end of Larkspur Lane?
+- A river
+- A traffic jam
+- Another ambulance
++ The wall of an old factory
+= 螢幕上是一條街，現實裡是兩個垃圾桶中間的縫和菸草工廠的牆。
+? What did the doctors in Seattle find?
++ Every minute without help lowers the chance of survival.
+- Two thirds of all patients wake up without help.
+- The first ten minutes do not matter.
+- Only the age of the patient is important.
+= 依他們的模型，完全沒處置時，每分鐘存活率約降 5 到 6 個百分點。
+? Why did nobody believe Samir?
+- He had been drinking.
+- Dalia said that he was lying.
++ The street was missing from the screen, and the computer had recorded a jam.
+- He had forgotten the name of the street.
+= 街隔天不見了，系統又記錄有塞車，他說的兩件事都和電腦相反。
+@end
+@write Have you ever been right although everything seemed to prove the opposite? Describe what happened.
+When I was nine, I told my family that there was an owl in our bathroom. My father went to look and came back with a towel, which he hung up properly. "There's your owl," he said. It became a family joke. For a week I was given owls: on cards, on socks, on a cake. On the eighth day my mother went into the bathroom in the dark, and the towel flew out of the window. Nobody apologised, but the window has been called the Owl Gate ever since.
+@end
+
+# Necessary Lies
+> Explain why every map must leave things out.
+> Describe a trap in a map and what it is good for.
+> Tell the story of a place that never existed.
+
+## The man who had drawn it
+Ulrik Thorne was eighty-three. He lived in a house full of paper, and he read the letters on the doorbell before he let anybody press it.
+"Quist," he said. "You made the new map of the bus lines. The blue's too weak." Then he saw the yellow atlas under her arm, and his face changed. "Oh," he said. "She's still alive."
+Hedda opened the book on his kitchen table and put her finger beside the three centimetres. "Mr Thorne, does this street exist?"
+"No," said the old man, without any shame. "Would you like some coffee?"
+
+## How to lie with a map
+"Every map lies," said Ulrik. "You know that. You've got to."
+Hedda knew it. The earth is round and paper is flat, and nobody can press an orange flat without tearing the peel. So you have to choose what will be wrong. On the map of the world that hangs in many schools, the angles are right, which was practical for ships. In return the sizes are wrong. Greenland looks about as large as Africa. In fact Africa is about fourteen times larger [2].
+And even the map of a town lies. If the streets on it were really as narrow as they are, you could not see them. So they are drawn too wide, and the houses have to move aside. Little bends are pulled straight. Thousands of things are left out, because a map that showed everything would be as large as the town, and just as confusing.
+@fig greenland | On a common map of the world Greenland and Africa look about equally large. In reality Africa is about fourteen times larger.
+"Those are honest lies," said Ulrik. "They help you. And then there's the other kind." He tapped on the lane with his spoon. "This one's a trap."
+
+## A trap made of paper
+Measuring a town took years in those days. Ulrik had done it with two students and a dog. Copying a map took one weekend. If somebody copied it and sold it more cheaply, how could you prove it? The other man would say, "I measured it too. The streets are where they are."
+So the makers of maps put in something small that did not exist. It might be a bend, a pond, or a very short street. Whoever measured the town himself would never find it. Whoever had it on his map must have copied it.
+The most famous example was a village. In the thirties two men who made maps in the state of New York mixed the letters of their names, and got the word Agloe. They put it at a crossing where there was nothing. A few years later Agloe appeared on the map of another company. Now they had caught them! But the others said that there was a shop there, called the Agloe General Store. And it was true. Somebody had looked at the first map, had seen that the place was called Agloe, and had given his shop that name [3].
+"The lie had become true," said Hedda.
+"For a few years," said Ulrik. "Then the shop closed. The village was still on some maps in the nineties. Paper's patient."
+@case Why larkspur
+"But a trap mustn't hurt anybody," said the old man. "That was my rule. You don't put it where a person could really drive. So I put mine inside the yard of the tobacco factory. There was a wall round it, three metres high, and a man at the gate. Nobody would ever look for a street in there."
+"And the name?"
+He got up and rinsed the cups, although they were still half full.
+"My wife wanted a garden," he said, with his back to her. "We lived on the fourth floor. She grew larkspur in a bucket on the balcony, every summer, and every summer the wind broke it. I had no money, you know. I had a dog and two students. So I gave her a street." He dried a cup for much too long. "She laughed so much that she had to sit down. Every time that we walked past the factory, she said, 'Shall we go home through my lane?'"
+Hedda looked down at the three small centimetres. She was glad that he was not turning round, because she did not know what to do with her face.
+@end
+
+## An island gets lost
+It is not only traps that are false. Some mistakes just grow old without being noticed.
+In November 2012 an Australian research ship was sailing through the Coral Sea. On many maps there was an island there, Sandy Island, more than twenty kilometres long. It was on the globe of a well-known computer program, too. But the chart on the ship showed deep water. The scientists went there. The captain sailed slowly, because he was afraid of hitting the ground. There was no ground. There was no island either, only the sea, more than a thousand metres deep [4].
+France had removed the island from its sea charts long before, in the seventies. But nobody had told the other maps. They had copied from each other, and each of them believed that somebody had been there.
+Hedda thought about this on the way home, and therefore she got off the bus at the wrong stop.
+So somebody had copied Ulrik's atlas. Larkspur Lane had moved from the paper into a computer, and it had lived there quietly until Wednesday night.
+There was only one problem. In the atlas the lane lay in the yard, behind the wall. But Samir had been standing on the other side, by the canal. She measured it twice with her ruler. It was in the wrong place. The street that did not exist was a hundred and forty metres away from where it ought not to exist.
+@key
+Every map leaves things out, and that is its job. The important questions are who decided what should be left out, and whether anybody has ever been there to check.
+@end
+
+@words
+projection | n. | a way of drawing the round earth on a flat map | 投影法 | a map projection
+peel | n. | the skin of a fruit | 果皮 | the peel of an orange
+trap | n. | something made to catch somebody | 陷阱 | a trap in the map
+yard | n. | an open area beside a building | 院子 | the yard of the factory
+crossing | n. | a place where roads meet | 路口 | an empty crossing
+rinse | v. | wash quickly with water | 沖洗 | rinse the cups
+chart | n. | a map of the sea | 海圖 | a sea chart
+remove | v. | take away | 移除 | remove an island from the map
+@end
+@quiz
+? Why must every flat map of the world be wrong in some way?
+- The sea is always moving.
+- Nobody has measured the world yet.
++ A round surface cannot be made flat without changing something.
+- Paper gets smaller with time.
+= 球面攤平一定會變形，只能選擇要犧牲角度、面積或距離。
+? What was a trap street good for?
++ It showed whether somebody had copied the map.
+- It helped drivers to save time.
+- It made the map more beautiful.
+- It kept thieves away from the factory.
+= 自己測量的人不會畫出不存在的街，別人地圖上有它，就證明是抄的。
+? What happened in Agloe?
+- It was flooded.
++ A real shop was named after an invented place.
+- The police closed it.
+- It became a large city.
+= 有人看了地圖，就把店取名叫 Agloe，假地名因此短暫成真。
+? What puzzled Hedda at the end of the chapter?
+- The atlas had no date.
+- Ulrik had lied about his wife.
+- The factory was missing.
++ The lane in the atlas was not in the place where Samir had been.
+= 舊地圖的假街畫在工廠院子裡，和 Samir 遇到的位置差了約 140 公尺。
+@end
+@write Draw a map of your home or your street in words. What do you leave out, and why?
+On my map of our flat there are four places. The kitchen is the capital. The sofa is a small, peaceful country with open borders. The desk is a region that everybody has heard of and nobody visits. And in the hall lives the washing machine, which has earthquakes on Saturdays. I have left out my brother's room. For years it has been marked with the words "Here be dragons", and the only expedition that we ever sent there came back without its slippers.
+@end
+
+# Four Satellites
+> Explain how a machine knows where it is.
+> Say why the same numbers can mean two places.
+> Read a track of points with care.
+
+## The jumping ambulance
+"Your friend drove through a factory," said the head of the ambulance service. His name was Pascoe, and he did not mean it unkindly. He turned his screen towards Hedda. "The system stores the position every five seconds. Look at it."
+It looked like something that a child had scribbled. Up to the canal the points lay in a neat row. Then they went mad. One of them was in the water. One was on the roof of the factory. One was forty metres away from the last one, on the other side of the wall, and five seconds later it was back.
+"At that point he was driving wildly," said Pascoe. "Or something was wrong with him."
+"An ambulance weighs four tonnes," said Hedda. "If it had been on the roof, somebody would've written to us."
+
+## A very exact clock
+A satellite does not know where you are. It does not even know that you exist. It only calls out, all the time: "I am here, and it is exactly this time."
+Your telephone hears it. The signal travels at the speed of light, and it still needs a little while, about seven hundredths of a second. From this delay the telephone works out the distance. With one satellite you know only that you are somewhere on a huge ball around it. With two there is a circle left, with three there are two points, and one of them is usually far out in space. The fourth one is needed for the time, because the clock in your telephone is cheap, and its mistake has to be worked out too [5].
+Everything depends on time. In a millionth of a second light travels three hundred metres. And here something odd happens. Up there gravity is weaker, and so the clocks run a little faster. Because the satellites are moving so fast, they also run a little slower. Together it makes thirty-eight millionths of a second a day. That sounds like nothing. If nobody corrected it, the distances would be wrong by about eleven kilometres after a single day [6].
+"So Einstein's sitting in every ambulance," said Pascoe.
+"In the back," said Hedda. "He can't drive."
+@fig foursats | Each satellite gives you one distance. Only where all of them meet, that is where you are.
+
+## An echo between walls
+"And now imagine that you're standing between two high walls," said Hedda. "The direct way to the satellite's blocked. But the signal's thrown back by the other wall, and it reaches you all the same, only later. The telephone doesn't know that. It thinks: later means further away. So it puts you in the wrong place."
+Engineers call it multipath, because the signal arrives on more than one path. It is the reason why the blue dot on your telephone jumps from one side of the street to the other between tall buildings.
+She laid her ruler on the screen. "Before the canal there are no high houses. The row's neat. After the turn there's a brick wall on the left and a brick wall on the right. That's where the points begin to jump. He wasn't driving wildly. He was standing still. The echo was moving."
+"Then we don't know where he was."
+"We do, though. Take the middle of all the points. If they jump in all directions, the mistakes cancel each other out. Most of them, at least." She drew a small cross. "Here. Twenty-four points, two minutes. Exactly in front of the wall. He was where he said that he was."
+Pascoe said nothing, but he took a pencil and wrote it down. That was the first thing that anybody had written down for Samir.
+
+## A hundred and forty metres
+The question of the wrong place was still there. She found the answer at night, in the bathtub, where most answers are.
+A place on the earth has two numbers, one for north and one for east. You would think that they are as fixed as the place itself. But before you can count, you have to decide where to begin and what shape the earth has. It is not quite a ball. It is a little flat at the poles and it has bumps. In the past every region used a model that fitted well at home. Such a model is called a datum. The satellites need one model for the whole world.
+So the same two numbers can mean two different places, depending on the datum. In Europe the old model and the model of the satellites are often more than a hundred metres apart [7].
+Hedda sat in the cold water and counted on her fingers. The atlas from 1988 used the old datum. If you type its numbers into a modern system without converting them, everything slips to the side. By how much? In Port Averill it was a hundred and forty metres.
+And in which direction? She got up so quickly that half of the water landed on the floor. To the south-east. Out of the yard, through the wall, and down to the canal.
+@fig datum | The same numbers, read in two models of the earth. The harmless lane in the yard slides over the wall, and now its ends touch two real streets.
+@case Car seven
+"But then all the streets from the atlas must've been in the wrong place," said Samir. "I'd have noticed that. I'd have been driving through living rooms for years."
+"They were, at first," said Hedda. "And then people drove on them with their telephones. The system saw that everybody was driving a hundred and forty metres beside the street, and it moved the street. One after the other. It corrected everything that somebody drove on." She waited until he had got there himself.
+"And nobody ever drove on Larkspur Lane," he said slowly.
+"Because it doesn't exist. It was the only one that nobody could correct."
+Samir was walking up and down in her cellar. Suddenly he stopped. "Car seven," he said. "It's been in the garage since Monday. The bumper's broken. The maps get their updates over the radio network at the station. If it's been in the garage all the time ..."
+The garage smelled of oil. They climbed into the front and he switched on the screen. It took a long time. Then the town appeared, street by street, as it had been on Monday, before everything.
+There was the canal. There was the factory. And between them, thin and grey and perfectly calm, lay Larkspur Lane.
+Samir put his forehead on the steering wheel. He stayed like that for a while, and Hedda looked out of the side window, at a wall with tyres.
+"I'm not mad," he said.
+"No," she said. "You're only the first person who's ever tried to drive through a love letter."
+@end
+@key
+A number without its frame is only half a piece of information. Ask not only "What is the value?" but also "Measured from where, and in which system?"
+@end
+
+@words
+satellite | n. | a machine that travels round the earth | 衛星 | four satellites
+delay | n. | the time that something comes late | 延遲 | measure the delay
+gravity | n. | the force that pulls things down | 重力 | gravity is weaker up there
+echo | n. | a sound or signal that is thrown back | 回聲 | an echo between walls
+datum | n. | a model of the earth used for coordinates | 大地基準 | the old datum
+convert | v. | change into another system | 轉換 | convert the numbers
+cancel out | v. | make each other have no effect | 互相抵消 | the mistakes cancel out
+bumper | n. | the bar at the front or back of a car | 保險桿 | a broken bumper
+@end
+@quiz
+? What does a satellite send to your telephone?
++ Its own place and the exact time
+- A picture of your street
+- Your address
+- The distance to the next town
+= 衛星只不斷廣播「我在哪、現在幾點」，距離是手機自己算的。
+? Why did the points of the ambulance jump about?
+- Samir was driving over the roof.
+- The computer was too old.
+- The satellites had fallen down.
++ The signal was thrown back by the walls and arrived too late.
+= 高牆反射訊號，多走了路、晚到，手機就誤以為位置變了；車其實沒動。
+? How could a lane from the yard get to the canal?
+- Somebody moved the factory.
++ The old numbers were used in a new model of the earth without being converted.
+- Ulrik had drawn it by the canal.
+- The canal had changed its course.
+= 舊地圖和衛星用不同的大地基準，同一組座標沒轉換就偏了約 140 公尺。
+? Why was car seven so important?
+- It was faster than the others.
+- Dalia had driven it.
++ Its map had not been updated since before that night.
+- It had a camera.
+= 七號車週一起就在修車廠，沒收到更新，地圖上還留著那條街。
+@end
+@write Explain to a child how you can find a hidden place if you only know how far it is from three other places.
+Imagine that the biscuits are hidden in the garden. The tree says: "They are five steps away from me." So you walk in a circle round the tree, and they could be anywhere on it. Now the well says: "They are three steps away from me." You make a second circle. The circles meet in only two places. In one of them there is a rose bush, and in the other there is a flat stone. "Four steps from me," says the dog. He is lying beside the stone, and there are crumbs on his nose. Never ask the dog first.
+@end
+
+# The Shortest Way
+> Explain how a computer finds a route.
+> Show how one small mistake can change everything.
+> Say why something can be dangerous for years without being noticed.
+
+## A problem from a café
+In the fifties a young Dutch scientist called Edsger Dijkstra was shopping in Amsterdam with the woman he was going to marry. They got tired and sat down in front of a café. While he was drinking his coffee, he thought about the question of how one gets from one city to another by the shortest way. It took him about twenty minutes. The method was published in 1959, and it is still at work in very many programs that look for a way [8].
+"I can explain it with bread," said Ondine.
+She was fifteen, and she had blue paint on her fingers. She was the girl from upstairs who had kept a heart going for a quarter of an hour. She had come because Samir had told her about the street, and because she could not stand it at home. She had her exercise book with her. In computer science they were just doing graphs.
+"A town's just points and lines," she said. "On every line there's a number. That's how many minutes you need."
+@fig townnet | The town as a computer sees it. The dashed line does not exist, but nobody has told the computer.
+
+## Always the nearest one first
+The method is as simple as a good habit. You begin at the start and write down how long it takes to each neighbour. Then you go to the nearest point of all those you have not finished yet. From there you look on: does it become shorter for anybody if they go through here? If yes, you cross out the old number. And so on, always with the nearest one, until you have arrived.
+The nice thing about it is that you never have to go back. If the nearest point is reached, there cannot be any shorter way to it, because every other way would have to begin with something longer.
+"But it only knows what's in the list," said Ondine. "It hasn't got any eyes. If the list says that you can drive through the washing machine, it sends you through the washing machine."
+
+## Three nights in one town
+They put the town into her small computer. Samir gave them the times.
+```python
+import heapq
+
+def quickest(roads, start, goal):
+    queue, done = [(0, start, [start])], set()
+    while queue:
+        minutes, place, way = heapq.heappop(queue)   # always the nearest first
+        if place == goal:
+            return minutes, " > ".join(way)
+        if place in done:
+            continue
+        done.add(place)
+        for a, b, m in roads:
+            if place in (a, b):
+                other = b if place == a else a
+                heapq.heappush(queue, (minutes + m, other, way + [other]))
+
+def town(harbour, lane):
+    roads = [("station", "bridge", 1), ("bridge", "hill", harbour),
+             ("bridge", "canal", 1), ("canal", "ring", 4), ("ring", "hill", 5)]
+    return roads + ([("canal", "hill", 3)] if lane else [])
+
+for name, harbour, lane in [("normal night, with the lane", 3, True),
+                            ("jam, without the lane", 14, False),
+                            ("jam, with the lane", 14, True)]:
+    minutes, way = quickest(town(harbour, lane), "station", "hill")
+    print(f"{name}: {minutes} min  {way}")
+```
+```output
+normal night, with the lane: 4 min  station > bridge > hill
+jam, without the lane: 11 min  station > bridge > canal > ring > hill
+jam, with the lane: 5 min  station > bridge > canal > hill
+```
+Ondine read out the lines, and then it was quiet in the cellar.
+"On a normal night nobody ever sees it," said Samir. "Harbour Road takes four minutes altogether. Through the lane it'd be five. So the machine never suggests it."
+"It was sleeping," said Hedda. "For years. It needed a second mistake to wake it up."
+
+## Two mistakes that wait for each other
+Engineers are afraid of this kind of mistake. One that shows itself at once is unpleasant, but somebody repairs it. The dangerous ones are those that do nothing. They lie in the list, and every day on which nothing happens makes people more certain that everything is all right.
+A false street alone would not have stopped the ambulance. A jam alone would have cost some minutes, but there would have been a way. Only both of them together led to a wall.
+"So we've explained it," said Samir. "The atlas, the datum, the shortest way. Your letter'll be a bit longer. That's it."
+Hedda was looking at the first line of numbers. She was drawing a circle round the fourteen.
+"There was something else that you told me," she said. "On the first day."
+"What?"
+"You drove down Harbour Road at a quarter past two. How many cars did you see?"
+Samir opened his mouth and closed it again.
+"None," he said. "I've told everybody. There wasn't one."
+"Then where did the fourteen come from?" asked Hedda.
+@case A quarter of an hour
+Later, when Samir had gone to fetch something to eat, Ondine stayed at the table and drew small bridges on the edge of the paper.
+"The man on the telephone counted for me," she said suddenly. "He said, one, two, three, four, all the time. I thought my arms were going to fall off. Something cracked. I said, I've broken him, and he said, that happens, go on." She was drawing the same bridge again and again. "I like Beppe. He puts a roll outside my door in the mornings. He thinks that I don't know who it is."
+"You can count," said Hedda. "That's a great deal."
+"I didn't know which address to say. That's the worst thing. He asked me: 'Where are you?' And I didn't know what to tell him. We haven't got one."
+Hedda looked up from the numbers. "You haven't got what?"
+"An address," said Ondine. "Nobody up there has got one. Didn't you know that? You're the woman with the maps."
+@end
+@key
+A program finds the best way through the world that it has been given. If this world is wrong, it will take you to the wrong place quickly, politely and without any doubt.
+@end
+
+@words
+route | n. | a way from one place to another | 路線 | find a route
+graph | n. | points joined by lines, used in computing | 圖（圖論） | draw the town as a graph
+queue | n. | a line of things waiting | 佇列 | take the next one from the queue
+habit | n. | something you do regularly | 習慣 | a good habit
+suggest | v. | say that something would be a good idea | 建議 | suggest a route
+certain | adj. | sure | 確定的 | feel certain
+crack | v. | break with a sharp sound | 裂開 | something cracked
+doubt | n. | the feeling of not being sure | 懷疑 | without any doubt
+@end
+@quiz
+? What does Dijkstra's method always do next?
+- It tries a random street.
++ It goes to the nearest point that is not finished yet.
+- It goes back to the start.
+- It chooses the widest road.
+= 每次都先處理目前距離最短、還沒完成的點，所以不必回頭。
+? Why had nobody noticed the false lane before?
+- It was invisible on the screen.
+- It was closed at night.
++ On normal nights another way was quicker.
+- All the drivers knew about it.
+= 平常走港口路只要 4 分鐘，走假街要 5 分鐘，系統從不推薦它。
+? What do engineers fear about "sleeping" mistakes?
++ They seem harmless until a second problem comes along.
+- They are loud.
+- They cost a lot of money every day.
+- They can only be found by children.
+= 平常沒事會讓人更放心，直到另一個錯誤一起出現才出大事。
+? What new question does Hedda ask at the end?
+- Who had built the wall?
+- Why had Dalia said nothing?
+- How old was the computer?
++ Why was there a jam in the data if the road was empty?
+= 港口路明明沒車，資料裡卻寫塞車 14 分鐘，這個數字從哪裡來？
+@end
+@write Describe the way from your bed to your front door as a set of points and lines. Which way is the shortest, and which one do you really take?
+Bed, chair, door: nine seconds. That is the shortest way, and I have never taken it. My way is bed, window, kettle, cat, kettle, mirror, cat, door. A computer would laugh at me. But at the window I find out what the weather is like, and the cat has to be told twice that she is beautiful. If I took the shortest way, I would reach the bus twelve minutes earlier, and I would be a worse person on it.
+@end
+
+# A Jam Without Cars
+> Explain where traffic data comes from.
+> Find out from numbers that something is too regular.
+> Describe how a small trick can fool a large system.
+
+## Who counts the cars
+"Nobody counts cars," said the young woman on the telephone. She worked for Wayfare, the company that made the maps, and she had asked them not to write down her name. "We count telephones."
+Every telephone with an open map sends its place and its speed to the company, over and over again. If many telephones on a road are moving slowly, the computer thinks: a jam. It colours the road red and sends the others somewhere else. Usually this works surprisingly well. The drivers measure the traffic for each other, without knowing it.
+"And on the night of the twelfth of February?" asked Hedda.
+Keys were clicking. "Harbour Road. Thirty-eight devices, from twenty to one until twenty to three. Walking pace. A clear case of a heavy jam." She was silent for a moment. "Funny," she said.
+"What's funny?"
+"It was a Wednesday, at two in the morning. In February. Where did they all want to go?"
+
+## The man with the cart
+Hedda remembered an artist in Berlin. A few years earlier Simon Weckert had put ninety-nine telephones into a small red cart and had pulled it slowly through the city. The streets were almost empty. On the map they turned from green to red, one after the other. The company took it with humour and said that it liked to see creative ideas, whether with a car, a cart or a camel [9].
+"So one person's enough," said Samir.
+"One person with a lot of telephones and strong arms."
+In other places people had tried it without any cart. When a map began to send drivers through a quiet street in Takoma Park, near Washington, somebody who lived there reported accidents that had never happened, so that the drivers would stay away [10]. It did not help for long. The next drivers saw that the road was free, and the map believed them.
+"But why would somebody do that here?" asked Dalia. She had come along because she wanted to be there when they found somebody to shout at. "Who wants to keep an empty road empty?"
+
+## Too good for a jam
+The young woman from Wayfare was not allowed to send them anything. But she could answer questions, if they were good ones. "Ask me for the speeds," she said.
+Hedda put the numbers into a table, and beside them she put those of a real jam on a Friday evening.
+```python
+# speed of eight telephones on Harbour Road, in km/h
+friday = [3.0, 0.0, 11.0, 22.0, 0.0, 7.0, 15.0, 2.0]
+night  = [4.6, 4.5, 4.6, 4.6, 4.5, 4.6, 4.6, 4.5]
+
+for name, speeds in [("Friday, half past five", friday), ("Wednesday, two at night", night)]:
+    average = sum(speeds) / len(speeds)
+    spread = max(speeds) - min(speeds)
+    print(f"{name}: average {average:.1f} km/h, difference {spread:.1f} km/h")
+```
+```output
+Friday, half past five: average 7.5 km/h, difference 22.0 km/h
+Wednesday, two at night: average 4.6 km/h, difference 0.1 km/h
+```
+"In a real jam one car's standing and another one's just rolling forward," said Dalia. "Everybody does something different."
+"And these here are all doing the same," said Hedda. "All thirty-eight of them. They start together, they stop together, and at the end of the road they turn round together. No driver's as polite as that. They're lying next to each other in the same box."
+"At four and a half kilometres an hour," said Samir. He had gone pale. "That isn't a car at all. That's somebody walking."
+@fig twojams | A real jam is untidy. In the false one all the telephones move like a single person.
+@case The woman with the pram
+He had to sit down.
+"I passed her," he said. "I came round the corner by the ropes, I had the blue light on, and she was on the pavement. She was pushing a pram. I thought: poor woman, the baby won't sleep." He pressed his fingers against his eyes. "It was three degrees below zero. Nobody goes for a walk with a baby at three degrees below zero."
+"Did you see her face?"
+"She stopped and looked after us. I saw it in the mirror. She stood there as if I'd shouted at her." He took his hands away. "Dalia, I've been telling everybody about her for two weeks. I put her in my report. The road was empty except for one woman with a pram. I had the whole jam in one sentence, and I didn't notice it."
+"Neither did we," said Hedda.
+@end
+
+## Four nights a week
+They asked the young woman one more thing. Had there been jams like this before?
+There had, since November. It was always between midnight and three in the morning, and always at walking pace. It was on Mondays, Tuesdays, Wednesdays and Fridays, with one pause between Christmas and the New Year.
+"And what happened in November?" asked Hedda.
+"Wait," said the voice. Then, after a long time, it said, "We changed something for lorries. The way over the motorway bridge costs a toll. Since the beginning of November the system's been sending heavy lorries to the port over Harbour Road at night. It saves them eleven minutes."
+"How many lorries?"
+"About sixty a night." Now she was speaking more slowly. "But not during the jams. Then there are none at all."
+Hedda thanked her. She put down the telephone, went to the wall, and looked at Harbour Road on her own map. On one side there was the harbour. On the other there was a hill, green and smooth and empty.
+Terraces, it said there, in small letters, as if nobody lived there.
+@key
+Real life is untidy. If numbers are all the same, all in step and without any exception, you may be looking not at many things but at one thing that was counted many times.
+@end
+
+@words
+device | n. | a machine or tool, for example a telephone | 裝置 | thirty-eight devices
+pace | n. | the speed of walking | 步速 | at walking pace
+cart | n. | a small vehicle that is pulled by hand | 手推車 | a red cart
+spread | n. | the difference between the largest and smallest value | 離散程度（全距） | a small spread
+pavement | n. | the path for people beside a road (AmE: sidewalk) | 人行道 | walk on the pavement
+toll | n. | money paid for using a road | 過路費 | the bridge costs a toll
+lorry | n. | a large vehicle for goods (AmE: truck) | 卡車 | sixty lorries a night
+exception | n. | something that does not follow the rule | 例外 | without any exception
+@end
+@quiz
+? How does the map know that there is a jam?
+- Policemen report it.
+- There are cameras on every corner.
+- It counts the cars from space.
++ Many telephones on the road are moving slowly.
+= 系統看的是手機回報的位置和速度，不是真的數車子。
+? What did Simon Weckert show in Berlin?
++ One person with many telephones can look like a traffic jam.
+- Cars are slower than camels.
+- Telephones break in the cold.
+- Maps are always out of date.
+= 他用小推車拉 99 支手機慢慢走，空街在地圖上就變成紅色塞車。
+? What was suspicious about the jam on Wednesday night?
+- The cars were too fast.
++ All the telephones moved in exactly the same way.
+- There were too few telephones.
+- The road was closed.
+= 真塞車時每輛車快慢不一，這 38 支手機卻同速、同停、同時掉頭。
+? What had happened in November?
+- The harbour had been closed.
+- Samir had started his job.
++ Heavy lorries had begun to use Harbour Road at night.
+- A new bridge had been built.
+= 系統為了省過路費，把約六十輛夜間大卡車導到港口路。
+@end
+@write Describe something that was too perfect, so that you began to have doubts about it.
+My grandfather wrote letters to us from his journey, one every week. They were wonderful, and they were all exactly one page long. In none of them was there a spelling mistake, a stain or a rude word about the food. My sister was the one who noticed it. "Grandpa can't spell 'restaurant'," she said. He had written all of them before he left, with the help of a dictionary, and a neighbour was posting them. He had been afraid that he would enjoy himself so much that he would forget us.
+@end
+
+# Forty Streets
+> Describe a place that is missing from the map.
+> Explain what an address is good for.
+> Say what an ordinary person can do before the ambulance comes.
+
+## Two hundred and twelve steps
+Hedda got lost three times before she had even reached the first houses.
+The Terraces began behind the fish market. There was no street, only steps. They went up between walls, turned, divided, and joined again somewhere else. After the war people had come to the port to look for work, and they had built their houses on the hill themselves, without asking for permission. Then they had built houses for their children on top of them. The town had always meant to do something about it. In the meantime seventy years had passed, and fourteen hundred people were living there.
+There was a hairdresser. There was a school with two classes. There was the smell of bread, and somebody was practising the trumpet. On Hedda's map there was a green area.
+"You're walking on a lawn," said Ondine, who had come down to fetch her.
+
+## What the man on the telephone could do
+"I'd heard something fall, through the floor," said Ondine. "I ran down and called. The man asked for the street and the number. I said: the blue door above the washing place, two hundred and twelve steps up. He typed something. Then he said, 'I can't find that.' So he took the nearest thing that was in his list. Harbour Road 1. That's the fish market."
+Hedda had to sit down on a step. She said that it was because of the climbing.
+An address looks like a small thing. But without one you do not get any post, you can hardly open a bank account, and at night a stranger cannot find you. The post offices of the world have a programme with the name "An address for everyone", because so many people still do not have one [11].
+In Kenya there was a famous case. In the middle of the capital, Nairobi, lies Kibera. Hundreds of thousands of people lived there, and yet on the maps there was a blank spot. In 2009 young people from Kibera went out with small satellite receivers. They walked along every path and wrote down what was there: water taps, schools, clinics, dark corners. They put it into a map that anybody in the world can use and correct [12].
+"So nobody found Kibera," said Ondine. "It was there all the time. They just wrote it down."
+@fig blankhill | What the town's map shows, and what Ondine drew in one evening. The quickest way up is a flight of steps that is not on any screen.
+
+## Counting to a hundred
+On the way up they stopped to get their breath, and Hedda asked how she had known what to do.
+"I didn't. He told me. I put him on loudspeaker."
+What Ondine had done has a long name, cardiopulmonary resuscitation, and a short one, CPR. If a grown-up suddenly falls down, does not react and does not breathe normally, you call the emergency number at once. Then you put both hands in the middle of the chest and press down hard and fast, about five centimetres deep and a hundred to a hundred and twenty times a minute. You let the chest come up again each time, and you do not stop until help arrives. If there is a machine for electric shocks nearby, somebody fetches it, and it explains itself.
+It does not start the heart again, or only rarely. It is a pump made of arms. It keeps a little blood moving, so that the brain can wait.
+In Sweden scientists looked at more than thirty thousand cases. Of the people for whom somebody had started pressing before the ambulance came, 10.5 per cent were still alive after thirty days. Of the others it was 4 per cent [13]. In another study it also helped when somebody had to be told on the telephone how to do it [14].
+"Ten out of a hundred," said Ondine. "That's not very many."
+"It's more than twice as many," said Hedda. "And one of the ten puts rolls outside your door."
+@case Marta
+The blue door was open. Behind it there was a kitchen, so clean that it hurt. On the floor in front of the stove one could still see a paler patch, where somebody had scrubbed for too long.
+"He's moved his hand," said the woman at the table. She said it to Ondine, without looking at Hedda. "This morning. They say that it doesn't have to mean anything." She was in her fifties, small and strong, with short grey hair. She had a tiny screwdriver in her hand, and in front of her lay a telephone without its back.
+"This is Hedda from the town," said Ondine. "She makes the maps. She's helping the driver. Hedda, this is Marta, Beppe's wife."
+The screwdriver stopped.
+It was only for a second. Then Marta put down the telephone, very carefully, and wiped her fingers on a cloth, one after the other.
+"You'd like some coffee," she said.
+Hedda said yes, please. She was looking past her. The shelves went up to the ceiling, and on them, in neat rows with small labels, lay telephones. Lanza, repairs of all kinds, it said on a sign.
+Under the stairs, folded up, with ice-grey mud on the wheels, there was a pram.
+@end
+
+## The way down
+"Whose is the pram?" asked Hedda on the way back. She tried to make it sound like nothing.
+"My brother's," said Ondine. "He's six now. Marta wanted to have it. For carrying things, she said." She jumped down two steps at once and turned round. "Did you know that she wasn't there? That night. I called her again and again while I was pressing, and she didn't come. I've never asked her where she was. I thought she'd tell me."
+The trumpet had stopped. Down below lay Harbour Road, empty in the noon light, and behind it the sea.
+One street that did not exist had been on the map, thought Hedda. And forty that did exist were not. And nobody had complained about either, because those who used the map did not live here, and those who lived here did not use it.
+She had made this map herself. It hung in every bus stop. People often said how clear it was.
+@key
+A blank spot on a map does not mean that nothing is there. It often means that nobody who lives there was asked, and that nobody who was asked went to look.
+@end
+
+@words
+permission | n. | when somebody officially allows something | 許可 | build without permission
+blank | adj. | empty, with nothing written on it | 空白的 | a blank spot
+receiver | n. | a machine that picks up signals | 接收器 | a satellite receiver
+react | v. | do something because of something | 反應 | he does not react
+chest | n. | the front of the body below the neck | 胸部 | press on the chest
+pump | n. | a machine that moves liquid | 幫浦 | a pump made of arms
+scrub | v. | clean by rubbing hard | 用力刷洗 | scrub the floor
+screwdriver | n. | a tool for turning screws | 螺絲起子 | a tiny screwdriver
+@end
+@quiz
+? Why was the hill green on Hedda's map?
+- It was a park with old trees.
++ The houses had been built without permission and had never been drawn in.
+- People had moved away.
+- The printer had made a mistake.
+= 房子是居民自己蓋的、沒有許可，官方地圖七十年來都當成空地。
+? What did the young people of Kibera do?
+- They built a new road.
+- They wrote to the president.
+- They sold maps to tourists.
++ They walked along the paths and mapped their own district.
+= 他們自己帶接收器走遍每條路，把水龍頭、學校、診所畫進公開地圖。
+? What does pressing on the chest do?
++ It keeps some blood moving until help comes.
+- It always starts the heart again.
+- It makes the patient breathe normally.
+- It replaces the ambulance.
+= 按壓像手動幫浦，讓少量血液流向大腦，爭取等待電擊和急救的時間。
+? What did Hedda notice in Marta's kitchen?
+- A broken window
+- A letter from the company
++ Many telephones and a pram with dirty wheels
+- A map of the harbour
+= 滿架子的手機，加上樓梯下輪子沾泥的嬰兒車，和假塞車對上了。
+@end
+@write Which places near you are missing from the map although everybody knows them? Give one of them an official description.
+Behind our school there is a gap in the fence. It is forty centimetres wide and saves eleven minutes. It has been there since my mother was a pupil. On rainy days there is a queue. Officially it does not exist, and each summer it is mended, and each September it is back. I suggest the following entry: "The Gap. Open all year. Not suitable for prams, trumpets or teachers. Please keep to the left. In memory of Mr Osborne, who mends it, and who, as we all know, leaves the last screw loose."
+@end
+
+# One Hour More
+> Describe a good reason that led to something bad.
+> Explain how noise at night harms people.
+> Say why an accident hardly ever has only one cause.
+
+## Sixty lorries
+Hedda went back alone. It was evening. She had not told Samir, and that weighed on her.
+Marta Lanza did not ask what she wanted. She took the pram out from under the stairs, unfolded it, and lifted the small mattress. Below it there was a box with thirty-eight compartments, padded with a baby's blanket. In each one lay a telephone.
+"I built it well," she said. "Didn't I?"
+They heard the first lorry at half past eleven. At first it was only a trembling in the glasses. Then the window began to hum, and then it was as if somebody was dragging a cupboard through the room. The spoon on the saucer was ringing. It lasted for almost a minute. Then it was quiet, and one lay there and waited for the next.
+"That was one," said Marta. "Now imagine sixty of them."
+
+## What noise does
+A sleeping person has closed eyes but not closed ears. If it gets loud, the body prepares to run away. The heart beats faster and the blood pressure rises, even if you do not wake up and do not remember anything in the morning. If this happens every night for years, it can damage the heart.
+The World Health Organization has therefore collected the research. It strongly recommends that the noise from roads should stay below forty-five decibels on average at night [15]. That is about as loud as a quiet conversation in the next room.
+"I measured it," said Marta. "Sixty-three. I wrote to the town. They answered that there were no homes on this side of the road." She smiled without any joy. "They sent me a map."
+Hedda knew which map it was.
+@fig nightnoise | One lorry after another. The average hides the peaks, but the sleeper's heart does not.
+
+## Four nights a week
+"He gets up at three," said Marta. "He bakes for the whole hill. So he has to sleep from eight until then. Since November he hadn't slept. He got grey. The doctor said that it was his heart, and that he needed rest, above all rest. I had to laugh." She was stroking the edge of the box with her thumb. "I'd read about that man with the cart. I've got telephones. I've got enough old ones to cover the whole road. So I went out for a walk."
+She had tried it on the first of the cold nights. She had walked down the empty road and back again, with thirty-eight telephones under the blanket. After ten minutes the first lorry did not come. After twenty minutes it was so quiet that she could hear the water. She had stood there and cried.
+"Four nights a week," she said. "I couldn't manage more. Two hours, and home again before he got up. On those nights he slept. He said to me, 'You see, it's getting better.' I didn't tell him anything. He'd have come with me, and then he wouldn't have slept."
+@case The blue light
+"And then the ambulance came," said Marta.
+She was speaking quite evenly, like somebody who is reading aloud.
+"I heard it a long way off. It came from the canal, and I thought, why from there? It came past me, quite close. It turned off at the fish market. I thought: somebody up there's ill. And I went on. I thought, now I've got to keep walking for another quarter of an hour, so that it stays quiet for the poor person." She closed the lid of the box. "At twenty to three I went home. The door was open. The light was on. Ondine was sitting on the floor, and she had his apron in her hand."
+Outside the window began to hum again. Neither of them moved until it had passed.
+"I read about the street in the newspaper," said Marta. "And about the jam. I can count, you know. I repair these things. I knew it on the second day." At last she looked at Hedda. "I wanted to give him an hour. I took six minutes away from him. And I've let the driver take the blame for it, because I didn't know how to say it to Beppe if he wakes up. When he wakes up."
+@end
+
+## Cheese with holes
+Hedda did not sleep that night, and it was not only because of the lorries.
+There is a picture that the psychologist James Reason thought up. Imagine that every protection against an accident is a slice of cheese. A good one has only a few holes. But no slice is without them. Usually a mistake gets through one hole and is stopped by the next slice. An accident happens only when all the holes lie behind each other by chance, and something can fly right through [16].
+She wrote the slices down.
+@table Seven holes, one behind the other
+Slice | The hole in it
+The atlas | It contained a street that did not exist
+The copy | Somebody had copied it without asking and without converting it
+The check | Nobody had ever driven through the lane to look
+The lorries | They were sent past bedrooms, because the bedrooms were not on the map
+The town | It had answered a letter with a map
+The jam | Somebody had wanted an hour of silence
+The address | The Terraces did not have one
+@end
+Then she took a pencil and wrote her own name beside the fourth line, and beside the fifth, and beside the last.
+@fig cheese | Each slice stops most mistakes. Only when all the holes lie in one line does something get through.
+If you only look for one person who is to blame, Reason warned, you will find one, and the trap will stay where it is for the next person. You have to ask why the hole was there.
+That does not mean that nobody has done anything. Marta had done something. But a town that only punishes her will have six holes left.
+
+## Two old messages
+In the morning the young woman from Wayfare called. This time she gave her name. She was called Anouk.
+"I've looked for your lane," she said. "It was deleted on Wednesday, at twenty to six in the morning. Your driver had pressed the button road closed. That's normal. An automatic program checks it and takes the street out. But it doesn't tell anybody." She was breathing quickly. "And it wasn't the first message. In 2021 a parcel service reported a wall there. In 2023 it was a school bus. Both times somebody clicked on low priority, no users affected. I'm sending it to you now. After that I probably won't be working here any more."
+@key
+"Who did it?" is a good question for a crime. For an accident a better one is: "How many things had to go wrong at the same time, and which of them can we close?"
+@end
+
+@words
+compartment | n. | a separate part of a box | 格子 | thirty-eight compartments
+tremble | v. | shake slightly | 顫動 | the glasses tremble
+decibel | n. | a unit for how loud a sound is | 分貝 | forty-five decibels
+recommend | v. | say that something is good or right | 建議 | strongly recommend
+peak | n. | the highest point | 高峰 | the peaks of noise
+blame | n. | responsibility for something bad | 責備；責任 | take the blame
+slice | n. | a thin flat piece | 薄片 | a slice of cheese
+priority | n. | how important something is compared with others | 優先順序 | low priority
+@end
+@quiz
+? Why had Marta walked up and down with the telephones?
++ She wanted to keep the lorries away so that her husband could sleep.
+- She wanted to steal from the lorries.
+- She wanted to make the company pay.
+- She was testing them for customers.
+= 假塞車會讓系統把卡車導去別處，先生就能安靜睡一兩個小時。
+? What does noise at night do to a sleeping person?
+- Nothing, as long as he does not wake up.
+- It makes him dream more.
++ The heart beats faster and the blood pressure rises.
+- It improves his hearing.
+= 就算沒醒，身體也會進入警戒，心跳和血壓上升，長期傷心臟。
+? What does the picture with the cheese mean?
+- Accidents are always one person's fault.
++ An accident happens when several weak points come together.
+- Food is important at work.
+- Every mistake causes an accident.
+= 每道防線都有漏洞，只有所有漏洞剛好連成一線，事故才會發生。
+? What did Anouk find?
+- Samir had never pressed the button.
+- The lane had been built in 2021.
+- Marta had worked for Wayfare.
++ The wall had been reported twice before, and nothing had been done.
+= 2021 和 2023 年都有人回報過那面牆，卻被標成「不重要」。
+@end
+@write Think of a small accident in your life. List all the holes that had to lie in one line.
+The soup landed on the piano. My brother says that it was my fault, because I was carrying it. But I ask the court to look at the slices. The kitchen table was covered with his model railway, therefore we were eating in the living room. The lamp had been broken since Easter, and everybody had told somebody else. The cat was lying on the threshold, where she has been lying for nine years. And my aunt called out "Careful!" at exactly the wrong moment. I was only the last hole. The piano has had a slight taste of leek ever since.
+@end
+
+# Larkspur Lane
+> Discuss who owns a fact.
+> Weigh guilt, good reasons and responsibility.
+> Describe how a place gets a name.
+
+## The hearing
+The room in the town hall was too small. Half of the Terraces had come, and because there were not enough chairs, they were standing along the walls. It looked like a map that has been filled in.
+Pascoe read out the report on the points and the echo. Car seven was parked in the yard, and everybody was allowed to climb in once and look at the lane. Ondine showed the three nights on her computer. Her voice only shook during the first one.
+The lawyer from Wayfare was polite. "Streets are facts," he said. "Nobody can own a fact. If we took some streets from an old atlas, that isn't forbidden."
+He was not quite wrong. In America the highest court once had to decide about a telephone book. A company had copied more than a thousand entries from it, and some of them had been invented as a trap. The court said that facts belong to everybody. The work of collecting them alone does not make them your property. You can only own what you have thought up yourself [17].
+Ulrik Thorne stood up. It took him some time.
+"I agree with the gentleman," he said. "Streets belong to everybody. But that one wasn't a fact. That one I'd thought up myself." He put the yellow atlas on the table. "I don't want any money. I only want you to say it aloud. You copied it. You never went there. And when somebody told you that there was a wall, you clicked it away."
+It was very quiet. The lawyer looked at his papers, and there was nothing in them about that.
+
+## The last sentence of the report
+"So the driver couldn't have known it," said the chairwoman. "But one question's still open. The jam."
+Hedda had written twelve pages. On page eleven there was a sentence that she had crossed out and rewritten nine times. The person who caused the jam is known to me. She had not told anybody the name. She had told Marta that she would have to write this sentence, and which day the hearing was. More she had not been able to do.
+She was getting up when someone else began to speak.
+"That was me," said Marta Lanza.
+She was standing at the back, beside the door, in her good coat. She told them everything, the telephones, the lorries, the hour. She did not cry, and she did not ask for anything. Then she looked for Samir and found him in the second row.
+"You drove past me," she said. "I should've called you on the next day. I let them say that you were ill. Of all the things, that's the one for which I've got no reason."
+Samir got up. For a moment nobody in the room knew what he was going to do, and he did not seem to know it himself.
+"How is he?" he asked.
+@case Rolls
+Beppe Lanza had woken up on a Sunday.
+He could not remember that night, and in the beginning he could not find some words. He called the nurse "drawer" and the window "Thursday". But on the third day he asked what time it was, and when they told him, he got frightened and said, "The dough!"
+Marta had told him before the hearing. She had sat beside the bed, and she had begun with the first lorry.
+He had listened to all of it. Then he had looked at the ceiling for so long that she had thought he had fallen asleep.
+"You went out," he said at last. He had to look for each of the words. "In the cold. With a pram full of telephones."
+"Yes."
+"For me."
+"Yes," said Marta. "And because of that they came too late."
+Beppe thought about this as well. "They came," he said. He pushed his hand across the blanket until it lay on top of hers. It was still weak, and it smelled of soap instead of flour. "I'm angry," he said after a while. "I'll be angry tomorrow. Today I'm still too tired."
+@end
+
+## Closing the holes
+Marta had to pay a fine, and she had to work for eighty hours for the public. The chairwoman said that she was sorry about it and that it was necessary all the same, because the next person with a pram might have a worse reason. Samir went back to work. Wayfare had to pay for a new rule: in every town a report about a road that an ambulance might use must be looked at by a human being, and whoever removes a street has to tell the rescue services. The lorries went over the bridge again, day and night.
+@table What each subject added
+Subject | What it said
+Cartography | Every map lies, but some lies are traps
+Physics | The points jumped because of an echo
+Geography | The same numbers can mean two places
+Computer science | A program believes its list
+Data analysis | Thirty-eight cars do not walk in step
+Medicine | Arms can win minutes
+Public health | A sleeping heart can hear lorries
+Psychology | Accidents are holes in one line
+Law | Facts belong to everybody, inventions do not
+@end
+And Marta's eighty hours? The town was free to choose the work. It was Hedda who had made the suggestion.
+On eleven Saturdays a small group went up and down the hill with satellite receivers, pencils and a measuring wheel. Marta repaired the receivers. Ondine had the list. The trumpet player knew all the short cuts, and an old woman knew what everything had been called before. They wrote down water taps, railings, dark corners and doors. Hedda got lost eleven times, and each time they found another path.
+@fig forty | The new map. Every line on it has been walked by somebody.
+
+## A name for the steps
+In the end there were forty-one paths, and each of them needed a name. Most of them had already got one. There was the Goat Steps, there was Aunt Rosa's Corner, and there was the Path Where the Piano Fell.
+Only the longest one, straight up from Harbour Road to the blue door, had never been called anything but "the steps". It was the quickest way to the top. If Samir had known about it, he would have saved another two minutes.
+"I've got a suggestion," said Ondine.
+The sign was put up in June. It was blue with white letters, like all the others in the town, and it had an official number, 1,107. In the files it now stood between Lantern Square and Laurel Street, where there had been nothing before. Beppe had baked for everybody. The rolls were a little crooked, because his left hand had not learned everything again yet.
+Ulrik came in a taxi. He stood down on the road for a long time with his head back. On both sides of the steps, all the way up, there were buckets, dozens of them, red ones and grey ones and an old washing-up bowl. Somebody had put larkspur in every one of them. It stood tall and blue and quite straight, because between the walls there was no wind.
+"It's two hundred and twelve steps," said Hedda. "You don't have to climb them. You can also see it from here."
+"Young woman," said Ulrik Thorne, "I've been waiting for thirty-seven years to go home through this lane." He gave her his stick, took hold of the railing, and put his foot on the first step.
+At six in the evening the maps were updated. For a moment the screen in the ambulance went white. Then the town built itself up again, street by street, and up the hill, where it had always been green, ran a thin line with a name.
+@key
+A map is a promise: somebody was here, and this is how it is. Keep it by going there, by asking the people who live there, and by writing down what you find, even if it is your own mistake.
+@end
+
+@words
+property | n. | something that belongs to somebody | 財產 | facts are nobody's property
+chairwoman | n. | the woman who leads a meeting | 女主席 | the chairwoman of the hearing
+fine | n. | money paid as a punishment | 罰款 | pay a fine
+dough | n. | flour and water before it is baked | 麵團 | the dough for the rolls
+suggestion | n. | an idea that somebody offers | 建議 | make a suggestion
+railing | n. | a bar to hold on to beside steps | 欄杆 | hold on to the railing
+crooked | adj. | not straight | 歪的 | crooked rolls
+stick | n. | a piece of wood that helps you walk | 手杖 | walk with a stick
+@end
+@quiz
+? What did the American court say about the telephone book?
+- Nobody may copy anything.
++ Facts belong to everybody, even if collecting them was hard work.
+- Invented numbers are forbidden.
+- Telephone books are too expensive.
+= 事實本身不受著作權保護，光靠辛苦蒐集也不行，要有自己的創作才算。
+? Why did Ulrik want Wayfare to speak at the hearing?
+- He needed money for the taxi.
+- He wanted to buy the company.
++ He wanted them to admit that they had copied without checking.
+- He wanted the lane to stay secret.
+= 他不要錢，只要對方承認抄了、沒去現場看，還忽略別人的回報。
+? What did Marta think was her worst fault?
++ She had let Samir take the blame.
+- She had bought too many telephones.
+- She had gone out in the cold.
+- She had written to the town.
+= 假塞車有她的理由，但知道真相後讓司機背黑鍋，她說自己沒有理由。
+? How did Larkspur Lane become real?
+- The factory was pulled down.
+- Wayfare built a new road.
+- Ulrik bought the hill.
++ The people named their longest steps after it.
+= 居民重新測繪山坡時，把最長的階梯正式命名為 Larkspur Lane，假街成真。
+@end
+@write Give a name to a path, a corner or a staircase that has not got one. Explain who or what it is named after.
+The bench at the bus stop in our street should be called Mrs Adeyemi's Office. She sits there every morning from eight to nine, although she never takes the bus. She knows who has an exam and whose dog is ill. Once I came home with a very bad mark, and I had walked slowly on purpose. She looked at me, moved her bag aside, and said, "Report." After ten minutes the mark had become smaller. She does not know that she has an office. I would like to put up the sign at night, and then be there at eight.
+@end
+
+@refs
+[1] Larsen, M. P., Eisenberg, M. S., Cummins, R. O. and Hallstrom, A. P. Predicting survival from out-of-hospital cardiac arrest: a graphic model. Annals of Emergency Medicine 22, 1993. | https://doi.org/10.1016/s0196-0644(05)81302-2
+[2] Greenland, the Mercator map and size distortion. NPR, 2026; and Map projections, Data visualisation guide, European Union. | https://data.europa.eu/apps/data-visualisation-guide/map-projections
+[3] Why did this non-existent town show up on maps of New York? Gizmodo, 2014; and Agloe, New York. Wikipedia. | https://en.wikipedia.org/wiki/Agloe,_New_York
+[4] Pacific island, bigger than Manhattan, vanishes. NPR, 2013; and Aussie scientists un-discover Pacific island. Phys.org, 2012. | https://www.npr.org/sections/krulwich/2013/03/13/174203234/pacific-island-bigger-than-manhattan-vanishes
+[5] The navigation solution. GEOG 862: GPS and GNSS for Geospatial Professionals, Penn State. | https://courses.ems.psu.edu/geog862/node/1724
+[6] Inside the box: GPS and relativity. GPS World; and The satellite clock. GEOG 862, Penn State. | https://www.gpsworld.com/inside-the-box-gps-and-relativity/
+[7] Datum transformations. The Nature of Geographic Information, Penn State; and ED50. Wikipedia. | https://courses.ems.psu.edu/natureofgeoinfo/web/node/1688
+[8] Dijkstra, E. W. A note on two problems in connexion with graphs. Numerische Mathematik 1, 1959; and Gries, D., on the history of the shortest path, Cornell University. | https://doi.org/10.1007/BF01386390
+[9] Artist fakes Google Maps traffic jam with 99 phones. The Next Web, 2020. | https://thenextweb.com/news/artist-fakes-google-maps-traffic-jam-with-99-phones
+[10] Waze to go, residents: fight off crowdsourced traffic (for a while). Sophos News, 2016. | https://news.sophos.com/en-us/2016/06/07/waze-to-go-residents-fight-off-crowdsourced-traffic-for-a-while/
+[11] Addressing. Universal Postal Union. | https://upu.int/en/Universal-Postal-Union/Activities/Physical-Services/Addressing
+[12] Map Kibera. OpenStreetMap Wiki; and Map Kibera Trust. | https://wiki.openstreetmap.org/wiki/Map_Kibera
+[13] Hasselqvist-Ax, I. et al. Early cardiopulmonary resuscitation in out-of-hospital cardiac arrest. New England Journal of Medicine 372, 2015. | https://doi.org/10.1056/NEJMoa1405796
+[14] Rea, T. D., Eisenberg, M. S., Culley, L. L. and Becker, L. Dispatcher-assisted cardiopulmonary resuscitation and survival in cardiac arrest. Circulation 104, 2001. | https://doi.org/10.1161/hc4601.099468
+[15] Environmental noise guidelines for the European Region. World Health Organization, 2018. | https://www.who.int/europe/publications/i/item/9789289053563
+[16] Reason, J. Human error: models and management. BMJ 320, 2000. | https://pmc.ncbi.nlm.nih.gov/articles/PMC1117770
+[17] Feist Publications v. Rural Telephone Service, 499 U.S. 340. Supreme Court of the United States, 1991. | https://en.wikisource.org/wiki/Feist_Publications_v._Rural_Telephone_Service/Opinion_of_the_Court
+@end
