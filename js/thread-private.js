@@ -8,8 +8,8 @@ import {tally,total,short,counter} from './thread-hearts.js?v=20261231-hearts1';
 import {$,add,row,labelled,day,when,size,picture,forgetPictures,checkDecodes,download,fileName} from './thread-ui.js?v=20261231-hearts1';
 import {picturesAt,gallery,lightbox,photoEditor,drawLibrary,spot} from './thread-media.js?v=20261231-hearts1';
 import {forum as makeForum,avatar} from './thread-forum-ui.js?v=20261231-hearts1';
-import {stopSpeaking} from './speech.js?v=20261231-house2';
-import {getAccent} from './human-audio.js?v=20261231-house2';
+import {stopSpeaking} from './speech.js?v=20261231-class1';
+import {getAccent} from './human-audio.js?v=20261231-class1';
 
 const PAGE=20,NEAR=4;
 // Kept while the site is open, so a redraw of the page comes back to the same place with the unsent words still there.
