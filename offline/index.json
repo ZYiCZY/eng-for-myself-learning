@@ -1,16 +1,16 @@
 {
  "format": 1,
- "code": "19db8a16e2e1a895",
+ "code": "5ff9ae586152e47a",
  "packs": [
   {
    "id": "core",
    "icon": "🏝️",
    "name": "英語島核心包",
    "note": "整個網站和小島：地圖、建築、人物、家具、動作、朋友的對話、題庫、案件和文章。其他包都要先有它。",
-   "version": "a7a8243ae164be55",
+   "version": "5e4833054feb4e9f",
    "count": 516,
-   "bytes": 31838895,
-   "updated": "2026-12-31T09:27:31.218Z"
+   "bytes": 31853667,
+   "updated": "2026-12-31T10:08:08.064Z"
   },
   {
    "id": "town-voice",
@@ -47,10 +47,10 @@
    "icon": "📚",
    "name": "書籍教材包",
    "note": "ECU 自編教材、開放授權教科書、公版小說和 ECU 專題。",
-   "version": "de11869c68c7f033",
-   "count": 105,
-   "bytes": 22059393,
-   "updated": "2026-12-31T09:27:31.218Z"
+   "version": "75bd5018a5d8be98",
+   "count": 107,
+   "bytes": 22184009,
+   "updated": "2026-12-31T10:08:08.064Z"
   },
   {
    "id": "dict",
