@@ -6,6 +6,8 @@ import {parseVolume,volumePages,volumePack,volumeWords} from '../js/press-format
 import {figureIds,figureSvg} from '../js/press-figures.js';
 import {VOLUMES,TOPICS,LEVELS,pickVolumes} from '../js/university-press.js';
 const dir=new URL('../books/press/',import.meta.url);
+const drawn=[...(await readFile(new URL('../js/press-figures.js',import.meta.url),'utf8')).matchAll(/^ (\w+):\[/gm)].map(m=>m[1]);
+assert.equal(new Set(drawn).size,drawn.length,'A figure id is used twice: '+drawn.filter((d,i)=>drawn.indexOf(d)!==i));
 const files=(await readdir(dir)).filter(f=>f.endsWith('.txt')),usedFigures=new Set();
 assert.deepEqual(files.map(f=>f.slice(0,-4)).sort(),VOLUMES.map(v=>v.slug).sort(),'Every volume is in the catalogue');
 for(const t of TOPICS)assert(pickVolumes({topic:t}).length,'Empty subject '+t);

@@ -424,7 +424,7 @@ For years a dollar had cost ten crowns. Now it cost twelve and a half. All over 
 ## A price like any other
 An exchange rate is a price: the price of one kind of money in another kind. Like the price of fish, it moves when more people want to sell than to buy.
 Who buys crowns? Tourists who come to Calder, foreign shops that want Calder's cheese, and investors who like Calder's interest rates. Who sells them? Islanders who want foreign cars, foreign fuel and foreign holidays, and frightened people who want to put their savings somewhere else. This week there were very many frightened people. They took their crowns out of Calder Savings and bought dollars with them. The more they sold, the lower the crown fell, and the more frightened they became. It was the queue on Harbour Street again, only without a street.
-@fig exchange | One sheet of metal for tins costs two dollars, both before and after. In crowns it has become a quarter more expensive.
+@fig crownrate | One sheet of metal for tins costs two dollars, both before and after. In crowns it has become a quarter more expensive.
 
 ## Winners and losers
 A weak crown makes everything from abroad more expensive. A sheet of metal for tins had cost two dollars and still cost two dollars, but that was now twenty-five crowns and not twenty. So the fall of the currency would come back in a few months as inflation, through the harbour.

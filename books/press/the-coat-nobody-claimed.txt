@@ -1,0 +1,812 @@
+title: The Coat Nobody Claimed
+subtitle: Two Rows a Day and a Question Only One Person Can Answer
+level: B2
+subject: 紡織科學與隱私
+colour: #6d5a86
+intro: 車站失物招領處來了一件手工大衣，摺得整整齊齊，上面放著一條配色很怪的圍巾。新人 Iven 想把它還給主人，靠羊毛、縫線和一份火車誤點紀錄，竟然把主人每天搭哪班車都算了出來。這時一位很有禮貌的男人拿著照片上門，問的卻不是大衣，而是「在哪裡找到的」。要靠紡織科學、昆蟲學、計算機史、資料分析、心理學和法律，才會發現最難的問題不是「她是誰」，而是「我們該不該知道」。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# The Shelf of Waiting Things
+> Describe an object so exactly that others can recognise it.
+> Explain the rules of an office and the reason for them.
+> Notice what does not fit in an ordinary story.
+
+## Four hundred umbrellas
+People leave the strangest things on trains. In his first week at the lost property office of Halden Central, Iven Sorrel had written labels for a wedding cake, a wooden leg, two urns, and a cage with an extremely calm parrot. There were four hundred umbrellas. Nobody ever came for the umbrellas.
+He was twenty-four, and he was here because he had left the university a year before his exam. He had studied chemistry until one morning he could not open the door of the laboratory any more. He told people that it was a break.
+"Rule number one," said Agda Holm, who had run the office for thirty years. She was a broad woman with a grey plait, and she spoke as if every word cost money. "We wait. We don't search. Whoever has lost something comes to us, describes it, and gets it back. After ninety days it's sold."
+"And if they don't know that it's here?"
+"Then they don't know it."
+"But couldn't we just —"
+"No," said Agda. She put the parrot on the counter, where there was more light for him. "That's rule number two."
+
+## Number 0117
+The coat hung on the last rail. Its label said 0117, found on 9 January, last train to the coast, carriage 4. It was March now, and Iven passed it every morning.
+It was a woman's coat, long, grey-green, and made of heavy wool. It was not new. It was beautiful in the way in which a good tool is beautiful, because somebody had thought about each part of it. The buttons were made of horn. The collar could be turned up against the wind. There was no name in it and no label from a shop.
+In the right pocket there had been a child's red mitten, only one. In the left there was a cough sweet and a key.
+And with the coat had come a scarf. It was a little more than a metre long, in very thick wool, and it was, to be honest, ugly. It had stripes in grey, pink and dark red, some narrow and some wide, without any order at all. At one end there was a bit of yellow here and there. It looked as if somebody had used up old wool in the dark.
+"She must be freezing," said Iven. "It's been the coldest winter for ten years."
+"Who?"
+"The woman without the coat."
+Agda looked at him over her glasses for rather a long time. She went on writing without saying anything.
+
+## What we forget
+Why do people forget an umbrella but not their shoes?
+Psychologists distinguish between two kinds of memory. One looks back: what did I have for breakfast? The other one looks forward: I must not forget to take my umbrella with me when I get off. This second kind has a difficult job. It has to wait quietly and then speak up at exactly the right moment, while we are thinking about something quite different. If nothing reminds us, it often remains silent. An umbrella reminds you of itself when it is raining. When the sun is shining again, it leans in a corner and says nothing [1].
+So we forget things that we do not need at the moment. That explains the four hundred umbrellas. It even explains the wooden leg, because its owner had a second one for sitting.
+But on 9 January, Iven read in an old newspaper, it had been eleven degrees below zero on the coast.
+Who gets off a train at eleven degrees below zero and does not notice that they have no coat on?
+@fig forgetting | We forget what does not remind us. An umbrella is silent when the sun is shining. A coat at minus eleven is not.
+@case Folded
+He asked the train guard who had found it. She remembered it at once.
+"Because it was so neat," she said. "Usually things are lying on the floor or hanging on a hook. This one was lying on the seat by the window. Folded, with the sleeves inside, like in a shop. And the scarf was on top of it, rolled up." She showed him with her hands how. "I almost didn't want to touch it. It looked as if somebody had put it to bed."
+Iven went back to the last rail. He took the coat down and tried to fold it in the way that she had shown him. He needed three attempts and a table.
+You do not fold a thing that you are forgetting.
+Somebody had stood in that carriage in her blouse, or in another jacket, and had taken the time to do it properly. And then she had walked away.
+"Agda," he called. "I don't think that this coat was lost."
+The pen in the front room stopped writing.
+"It's number 0117," said Agda. "It's got until the ninth of April." But she did not say it in the voice that she used for umbrellas.
+@end
+@key
+First describe, then explain. "The coat was folded" is a fact. "She forgot it" is a story. If the fact does not fit the story, you do not need a new fact.
+@end
+
+@words
+lost property | n. | things that people have left behind | 失物 | the lost property office
+plait | n. | hair that is woven into a rope (AmE: braid) | 辮子 | a grey plait
+label | n. | a small piece of paper with information | 標籤 | write a label
+mitten | n. | a glove without separate fingers | 連指手套 | a red mitten
+horn | n. | hard material from an animal's head | 獸角 | buttons made of horn
+guard | n. | a person who works on a train (AmE: conductor) | 列車長 | the train guard
+fold | v. | bend cloth or paper so that it lies flat | 摺疊 | fold a coat
+sleeve | n. | the part of a coat that covers the arm | 袖子 | with the sleeves inside
+@end
+@quiz
+? What is Agda's most important rule?
+- Every owner must be found within a week.
+- Things are sold at once.
++ The office waits for people and does not look for them.
+- Animals are not accepted.
+= 失物招領處只等人來描述認領，不主動找人，九十天後拍賣。
+? Which part of memory do we need for the umbrella?
++ The one that reminds us to do something later
+- The one that stores songs
+- The one for faces
+- The one for breakfast
+= 「記得等一下要做某事」是前瞻性記憶，沒有提醒物時特別容易失靈。
+? Why is it strange that the coat was left behind?
+- It was very expensive.
+- It had no buttons.
+- Nobody was on the train.
++ It was so cold that she must have missed it immediately.
+= 當天零下十一度，下車沒穿大衣立刻會發現，不像一般遺忘。
+? What did the guard remember?
+- The woman's face
++ The careful way in which the coat had been folded
+- A quarrel in the carriage
+- A second mitten
+= 大衣連袖子都摺好，圍巾捲好放在上面，不像不小心遺落。
+@end
+@write Describe one of your things so exactly that a stranger could find it among a hundred others. Do not say what it means to you. The reader should notice it anyway.
+It is a blue thermos flask, 0.7 litres. The lid is green, because it belongs to another flask. On the bottom somebody has scratched the letters "P.K." with a nail, and below them, in different handwriting, "and M." There is a dent at the height of the thumb. If you put your own thumb in it, it fits surprisingly well. It still smells of peppermint, although only coffee has been in it for six years. It keeps warm for about two hours. It used to be more. I would recognise it by the sound.
+@end
+
+# A Sheep under the Microscope
+> Explain what makes wool different from plastic.
+> Read the traces of a life on a piece of clothing.
+> Distinguish between a strong clue and a weak one.
+
+## A visit to the museum
+There was one person in town who could talk to coats. Birgit Lowen repaired old textiles at the museum, robes, flags, the socks of a king. She had a room without any daylight and a voice like a cello. Iven brought the coat in a cardboard box, during his lunch break, and he felt like a thief.
+"Has she got a name?" asked Birgit.
+"We don't know who she is."
+"I meant the coat," said Birgit. She put on thin gloves, laid it on the table and stroked it once from top to bottom, against the grain. "Good evening, my dear," she said to it. "You've had an eventful life."
+
+## Hair with roof tiles
+She pulled out a single fibre and put it under the microscope. Iven had not looked into one for a year. His hands knew how to do it before he had had time to be afraid.
+It was a hair, slightly wavy, and all over it there were small scales, like the tiles on a roof. That is wool. It consists of keratin, the same material as our nails and our hair. Because of the waves a lot of air remains between the fibres, and air is what really keeps you warm. The scales explain what happens if you wash a pullover too hot: they hook into each other, and it becomes small and hard for ever.
+Wool can do one more thing. It can take up almost a third of its own weight in water vapour before it feels wet, and while it does so, it even gives off a little warmth [2].
+Then Birgit put a thread from the lining next to it. It was as smooth as glass, without any scales.
+"Polyester," said Iven.
+"That was invented in 1941, and people could buy it from the beginning of the fifties [3]. So she isn't older than that. It doesn't take up any water, it doesn't get holes, and it doesn't rot. It's made of oil." Birgit sniffed. "It'll outlive all of us. I don't mean that as a compliment."
+@fig fibres | Under the microscope wool has got scales like a roof. Polyester is smooth, because it was pressed through a small hole.
+
+## Who had been eating here
+"Moths?" asked Iven, and pointed at a tiny hole under the arm.
+"Their children," said Birgit. "The moth itself doesn't eat anything at all. It hasn't got time for that. But the larvae can digest keratin, and hardly any other animal can. They prefer the places where there's a little sweat or soup, because clean wool alone doesn't feed them properly [4]." She pushed a magnifying glass over the hole. "Now look at how it's been mended."
+Iven looked. He saw nothing.
+"Exactly," said Birgit.
+Somebody had pulled threads out of the inside of the hem, where nobody would miss them, and with these she had woven the hole shut again, over and under, over and under. You could only feel it with your fingertips. It must have taken an hour. A new button would have been easier, or a brooch.
+"She sewed it herself," said Birgit. "All of it. And look how the stitches lean. With most people they slant to one side. These go to the other. She holds the needle in her left hand."
+
+## A body made of cloth
+A coat that is worn for years becomes a portrait. Together they read it from top to bottom.
+On the right shoulder the wool was flat and shiny, as if a strap had been lying there day after day. The left cuff was more worn than the right one. That fitted a left-hander. On the right hip there was a pale, rough patch, as large as a plate.
+"A bag?" asked Iven.
+"Too low. Too round." Birgit put her fist on her own hip and moved a little from one foot to the other. "I had one there as well," she said. "For three years. He's a dentist now."
+A child. She had carried a child on her right hip, so that her left hand was free.
+@table What the coat says, and how sure we can be
+Clue | How strong
+It is made of wool with a polyester lining | certain
+It was made after 1950 | certain
+It was sewn by hand by a left-handed person | very likely
+The owner sewed it herself | likely
+She often carried a child | possible, but there are other explanations
+She was unhappy | we cannot see that
+@end
+"Who said anything about unhappy?" asked Iven.
+"You did," said Birgit. "With your face. I've put it on the list so that you can see what it looks like next to the others."
+@case White hairs
+With a strip of clear tape she lifted loose fibres from the back of the coat. There were many of them, short and white, and also a few blue threads from cotton trousers.
+If two people hug each other, their clothes exchange fibres. It happens at every contact, and mostly nobody notices. But it does not last long. Of all the fibres that jump across like this, most have fallen off again after a few hours of wearing [5]. That is why the police have to be quick.
+"This coat hasn't been worn since the ninth of January," said Birgit. "It hung here. So what's still sitting on it is a photograph of its last day."
+Iven bent down over the white hairs. "A cat."
+"Several times, in the same place, very high up. On the collar and on the shoulder. A cat isn't as tall as that." She raised one eyebrow. "She must've held it like a baby. For a long time. On her last morning she stood somewhere in this coat and held a cat in her arms."
+Neither of them said what they were thinking. You hold a cat like that when you are saying goodbye to it.
+@end
+@key
+Give every conclusion its own weight. "Certain", "likely" and "possible" are three different drawers. If you put everything into the first one, you will be surprised at what comes out.
+@end
+
+@words
+textile | n. | cloth or something made of cloth | 紡織品 | repair old textiles
+fibre | n. | a very thin thread (AmE: fiber) | 纖維 | a wool fibre
+scale | n. | a small flat piece that covers something | 鱗片 | scales on the hair
+lining | n. | the cloth on the inside of a coat | 內襯 | a polyester lining
+larva | n. | a young insect that looks like a worm (plural: larvae) | 幼蟲 | the larvae eat wool
+mend | v. | repair something that is torn | 縫補 | mend a hole
+stitch | n. | one movement of the needle and thread | 針腳 | the stitches lean to one side
+cuff | n. | the end of a sleeve | 袖口 | a worn cuff
+@end
+@quiz
+? Why does wool keep us warm?
+- It is made of oil.
+- It is always wet.
++ Its wavy fibres hold a lot of air.
+- It contains small pieces of metal.
+= 羊毛纖維捲曲，中間留住大量空氣，真正隔熱的是空氣。
+? What makes the holes in wool?
+- Adult moths
++ The larvae of moths
+- Washing powder
+- Cats
+= 成蛾根本不吃東西，會消化角蛋白、咬破羊毛的是牠的幼蟲。
+? How did Birgit know that the coat had been sewn by a left-hander?
+- By the size of the buttons
+- By the name in the collar
+- By the colour of the thread
++ By the direction in which the stitches leaned
+= 左手拿針時針腳傾斜的方向和多數人相反。
+? What do the white hairs tell them?
++ The coat had been close to a cat shortly before it was left.
+- The owner was an old woman.
+- The coat was made of cat hair.
+- The train was dirty.
+= 纖維幾小時內就會掉大半，還留著的多半來自最後一天穿的時候。
+@end
+@write Choose an old piece of clothing and read it like a portrait. What does it know about the person who wears it?
+My father's work jacket has got a left pocket and a hole. The hole used to be the right pocket. That is where he keeps his keys, and the keys have eaten it. On the elbows there is flour, although he is an electrician. That is from Sundays. On the inside there is a pen mark, which is as long as my hand and which he does not know about. In the collar there is still a small piece of tape with my name on it, because I once wore it on a school trip. He has never taken it out. He says that it does not disturb him.
+@end
+
+# Holes and Cards
+> Explain how cloth and computers are related.
+> Tell the story of messages that were hidden in knitting.
+> Recognise data where others see only an ugly pattern.
+
+## The first program was made of silk
+Iven kept thinking about the scarf. Somebody who mended a hole so well that it became invisible did not make an ugly scarf by accident.
+"Perhaps it's a machine," said Rasmus. He was Iven's cousin, he worked in the office for timetables on the third floor, and he believed that everything was a machine.
+He was not completely wrong. Cloth is made of yes and no. When you weave, one thread either goes over the other or under it. There is nothing in between. In a simple cloth this is easy. But if you want to weave a rose, somebody has to decide for each single crossing: over or under?
+At the beginning of the nineteenth century the Frenchman Joseph-Marie Jacquard had an idea, or rather, he improved the ideas of several others. He gave the decision to cards made of strong paper. Where there was a hole, the thread was lifted. Where there was none, it stayed down. One card stood for one row. If you wanted another picture, you changed the cards and not the machine [6].
+@fig loom | A hole means "lift the thread", no hole means "leave it". A row of cards is a picture that a machine can read.
+One of these pictures showed Jacquard himself, woven in black and white silk. It needed twenty-four thousand cards. The English mathematician Charles Babbage hung it up at his home. He was planning a machine that could calculate, and he wanted to feed it with cards in just the same way. It was never finished in his lifetime. But later cards with holes were used to count people, and later still they were in the first computers.
+"So your telephone's the grandchild of a loom," said Rasmus. "I always tell people that. They always go away."
+
+## Grandmothers with needles
+If yes and no can be a picture, they can be a message, too.
+In knitting there are two basic stitches as well, and seen from the front one is smooth and the other makes a small bump. In the First World War, it is told, old women in occupied Belgium sat at their windows above the railway line and knitted. When a certain kind of train went past, they made a bump. When it was another kind, they dropped a stitch, so that there was a hole. In the evening they gave the scarf to a friend, and it went from hand to hand until somebody could read it [7]. How exactly the code worked is described differently in different books. But the idea was taken seriously. In America, during the Second World War, the censors no longer allowed knitting patterns to be sent abroad.
+Nobody suspects a woman with wool. That was the whole trick. She was sitting in the middle of the picture, and people looked past her.
+Iven thought of the scarf on the last rail. Everybody who saw it had said the same thing. How ugly. And then they had looked away.
+
+## Two rows and two rows
+In the evening, when the parrot was asleep, he laid the scarf on the long table and began to count.
+Pink had never been knitted for only one row. Neither had grey, or red. It was always two, or four, or six, or eight. He counted again with a needle. It was right everywhere. The smallest step was two rows.
+Then he wrote the colours in a line, one letter for every two rows. G for grey, P for pink, R for dark red. It was a long line. He got eighty-eight.
+G P G G R G P P G G G P G R G G P P G G. He read it out in a low voice. It did not sound like a pattern. A pattern comes back. This one never did. But it was not quite wild, either. There was a lot of grey, a good deal of pink, and only rarely a dark red.
+And then, near the end, among the others: Y. Four times there was one single yellow step.
+"What happens every day," Iven asked the parrot, "is usually good, sometimes bad, and very rarely terrible?"
+The parrot opened one eye.
+"The weather?" said Iven.
+"Mind the gap," said the parrot, who had been found on line 4.
+@case A scarf in Munich
+Rasmus came down at half past nine to fetch him for a beer. He saw the scarf on the table and the long line of letters beside it, and he started to laugh.
+"Has she sent us one, too?" he asked.
+"One what?"
+"A delay scarf! You don't know that? In Germany there was a woman who had to take the train to work every day, near Munich. And every evening she knitted two rows. Grey if the train had been less than five minutes late. Pink for up to half an hour. Red if it was more than that, or if it was late in both directions. For a whole year. It looked awful." He ran his finger along the edge. "Her daughter put it on the internet, and then they sold it for a good cause, and somebody paid seven and a half thousand euros [8]. We've got a picture of it in the office. Next to the coffee machine. So that we remember."
+He stopped, because Iven had stood up and was standing there without moving.
+"Two rows," said Iven. "Every day."
+They both looked at the last rail, and then at the scarf. It lay in the light of the lamp, grey, pink, grey, grey, red. It was not ugly any more. It was a diary.
+@end
+@key
+Something that looks like nonsense may be a language that you cannot read yet. Look for the smallest step that repeats itself. That is often where the alphabet begins.
+@end
+
+@words
+weave | v. | make cloth by crossing threads | 編織（梭織） | weave a rose
+loom | n. | a machine for weaving | 織布機 | an old loom
+knit | v. | make cloth with needles and wool | 針織 | knit a scarf
+censor | n. | an official who checks and forbids messages | 審查員 | the censors read the letters
+suspect | v. | think that somebody may have done something | 懷疑 | nobody suspects her
+occupied | adj. | controlled by a foreign army | 被占領的 | occupied Belgium
+row | n. | a line of things or stitches | 排；列 | knit two rows
+diary | n. | a book in which you write about each day | 日記 | keep a diary
+@end
+@quiz
+? What did the holes in Jacquard's cards do?
++ They told the loom which threads to lift.
+- They let the air through.
+- They counted the workers.
+- They made the paper lighter.
+= 有洞就提起經線、沒洞就不動，換一套卡片就能織出不同圖案。
+? Why could women in Belgium pass on messages so easily?
+- They were very fast.
+- They had telephones.
++ Nobody expected a message in knitting.
+- The soldiers liked scarves.
+= 大家看到織毛線的婦女都不會起疑，訊息就藏在最顯眼的地方。
+? What did Iven notice when he counted the rows?
+- Every colour appeared equally often.
++ The colours always changed in steps of two rows.
+- The scarf had a hundred colours.
+- The pattern came back every week.
+= 顏色一定以兩排為單位，表示每兩排是一筆紀錄。
+? What did the woman near Munich record?
+- The weather
+- Her moods
+- The price of tickets
++ How late her train was
+= 她每天織兩排，灰、粉、紅代表火車誤點的程度，成了一條「誤點圍巾」。
+@end
+@write If you had to knit two rows for every day of the last month, what would they record, and what colours would you choose?
+Mine would be about whether somebody said my name. I noticed this winter that there are days on which I only hear it from the coffee machine, because you have to type it in there. For days like that I would take grey, a warm one, for it is not always bad. If a friend has said it, green. If my sister has shouted it through the staircase, orange, two rows, thick wool. Nobody would understand the scarf. But I would put it on in the lift, and perhaps somebody would ask, and then I would need the green.
+@end
+
+# Two Rows a Day
+> Compare a series of data with several possible sources.
+> Say when a good match is not good enough.
+> Explain how little is needed to recognise a person.
+
+## Nobody forgets a delay
+The railway remembers everything. On the third floor there was a list for every line, every train and every day, and in it was written by how many minutes it had been late. Nobody ever read it. Rasmus had been waiting for eleven years for somebody to ask him for it.
+"Four lines have trains for people who go to work," he said. "Line 1's got its own rails, it's never late. So two, four, or six." He had not taken off his coat. "We turn the minutes into her colours. And then we push the scarf along the list until it fits."
+"And how do we know when it fits?"
+"When my hair stands on end," said Rasmus.
+
+## Push it along until it fits
+They began with twenty days from the middle of the scarf, and with twenty-six working days from the list, because they did not know on which day the piece began.
+```python
+scarf = "GPGGRGPPGGGPGRGGPPGG"          # one letter for each working day
+lines = {"line 2": "GGPGGGGPGGRGGGPGGGGPGGGPGG",
+         "line 4": "PPGRGPPGPRPGPPRGPGPPGRPPGP",
+         "line 6": "PGGGPGGRGPPGGGPGRGGPPGGGPG"}
+
+for name, days in lines.items():
+    best, first = 0, 0
+    for start in range(len(days) - len(scarf) + 1):
+        same = sum(a == b for a, b in zip(scarf, days[start:]))
+        if same > best:
+            best, first = same, start + 1
+    print(f"{name}: {best} of {len(scarf)} days fit, if she began on day {first}")
+```
+```output
+line 2: 14 of 20 days fit, if she began on day 4
+line 4: 10 of 20 days fit, if she began on day 3
+line 6: 20 of 20 days fit, if she began on day 4
+```
+"Fourteen of twenty," said Iven. "On line 2. That's a lot too, isn't it?"
+"No," said Rasmus. "That's nothing at all. Most days are grey, on every line. If I knit you a scarf that's all grey, it fits everywhere quite well." He pointed at the last line, and his voice was not quite steady. "But twenty of twenty, with the pink ones and the red ones exactly in the right places, that isn't luck any more. That's her."
+@fig slide | Push the scarf along the list. In only one place on one line do all the colours fit.
+They did it with the whole scarf. Line 6, from Kastell, arriving at Halden at 7.41. It had begun on the first of September. Of eighty-eight working days eighty-four fitted. The other four were the yellow ones.
+"She was sitting in my train," said Rasmus. "Every morning. And I never knew that somebody was writing it down."
+
+## The yellow days
+On the four yellow days line 6 had been late, or not late, just as on all the others. The yellow did not mean any number of minutes. It was in the list of something else.
+All four of them were Tuesdays. They were in the last six weeks.
+"Her birthday?" suggested Rasmus.
+"Four times?"
+Iven found no answer. It bothered him, but only a little, because something else was already beginning to glow in him. They knew the train. They knew the carriage as well, probably, for people who go to work always sit in the same one. They could ask the others. Do you know a woman, left-handed, with a grey-green coat, who knitted? Everybody would remember her. By the end of the week he would have her name.
+For the first time in a year he had finished something.
+
+## Four points
+How many facts does it take to find one person among many? You would think a great many. It is astonishingly few.
+In 2013 scientists examined the movements of one and a half million people over fifteen months. They had no names, no numbers, only places and times from the telephone network. Then they asked how many points one had to know in order to recognise a single one of them. In ninety-five out of a hundred cases four were enough. Four times: at this hour this person was near this mast [9].
+You can try it out in a small town made of numbers. Everybody in it is at some station at some time, without any system.
+```python
+import random
+random.seed(9)
+
+STATIONS, HALF_HOURS = 30, 6
+def person():
+    return [(random.randrange(STATIONS), random.randrange(HALF_HOURS)) for _ in range(4)]
+
+town = [person() for _ in range(100_000)]
+you = town[0]
+left = town
+for day in range(4):
+    left = [p for p in left if p[day] == you[day]]
+    print(f"known mornings: {day + 1}   people who could be you: {len(left)}")
+```
+```output
+known mornings: 1   people who could be you: 574
+known mornings: 2   people who could be you: 3
+known mornings: 3   people who could be you: 1
+known mornings: 4   people who could be you: 1
+```
+Real people are easier in one way and harder in another, because many of them do the same thing every day. But the direction is the same. Each fact divides the crowd, and the crowd becomes small very quickly.
+@fig crowdfunnel | Each known place and time divides the crowd. After four points there is usually only one person left.
+@case The notice
+He worked on it until midnight. It was a friendly notice, with a picture of the coat on the rail, and next to it the scarf, unrolled so that you could see all the colours.
+Do you know this coat? It was found in the last train to the coast on 9 January. We believe that its owner takes line 6 in the mornings and knits. We would love to give it back to her!
+He put it on the page of the station. After that he lay awake and imagined how she would come through the door. She would put her hand to her mouth. She would say, "I thought that it was gone for ever." And Agda would admit that rule number two was wrong.
+In the morning a hundred and sixty people had shared it.
+Agda was standing in front of the screen with her hat still on. She had read it to the end. She had not got angry. It was worse, she had gone quite white.
+"Take it down," she said.
+"But why? In a few hours —"
+"Take it down, Iven," said Agda Holm. "Now."
+He took it down. It had been there for nine hours and ten minutes.
+@end
+@key
+A match is worth something only if you know how easily it could have happened by chance. And that you can find a person with a few facts does not answer the question of whether you should.
+@end
+
+@words
+delay | n. | the time by which something is late | 誤點 | a delay of ten minutes
+match | n. | two things that fit together | 吻合 | a perfect match
+chance | n. | luck, something not planned | 巧合 | it happened by chance
+steady | adj. | not shaking or changing | 平穩的 | a steady voice
+examine | v. | look at something very carefully | 檢視；研究 | examine the data
+mast | n. | a tall pole that sends signals | 基地台天線 | near the telephone mast
+crowd | n. | a large group of people | 人群 | one person in a crowd
+notice | n. | a public message that informs people | 公告 | put up a notice
+@end
+@quiz
+? Why is fourteen out of twenty on line 2 not a good result?
+- Line 2 had been closed.
+- Twenty days are too many.
++ Most days are grey everywhere, so that many fit by chance.
+- The list was wrong.
+= 每條線大多數日子都準時（灰色），隨便也能對上十幾天，不算證據。
+? What did the comparison show?
++ The owner had taken the same train on line 6 every working day.
+- The scarf had been knitted in Munich.
+- The railway had lost its list.
+- The owner worked for the railway.
+= 整條圍巾 88 天有 84 天和 6 號線誤點紀錄完全相符。
+? What did the study from 2013 show?
+- People travel more and more.
+- Telephones are often wrong.
+- Names are necessary to find somebody.
++ Four places with times are usually enough to pick out one person.
+= 沒有姓名，只要四個時間地點，就能在 150 萬人中認出 95% 的人。
+? How did Agda react to the notice?
+- She was proud of Iven.
++ She was frightened and wanted it removed at once.
+- She did not notice it.
+- She made it larger.
+= 她臉色發白，要他馬上撤下，看來「不主動找人」的規定有原因。
+@end
+@write Which four facts about your ordinary week would be enough for a stranger to recognise you? How do you feel about that?
+Monday, ten past six, the swimming pool, lane three. Wednesday, the library, the table by the radiator. Friday at noon, the Vietnamese place, always number 14. Sunday evening, the telephone box that is now a bookshelf. I wrote this down in two minutes, and then I looked at it for a long time. There is no name in it, and it is more me than my passport. I have decided to swim on Tuesdays from time to time, and to eat number 22. It is not very good. But it is nobody's business.
+@end
+
+# The Man with the Photograph
+> Recognise how a friendly person can lead a conversation.
+> Compare what somebody asks with what he ought to ask.
+> Explain why rules can protect strangers.
+
+## A very pleasant visitor
+He came on the same day, at twenty past three. He held the door open for an old lady with an umbrella and helped her to fold it.
+"Florian Reuss," he said. He was in his early forties and wore a good dark coat, and he looked as if he had slept badly. "I hope I'm in the right place. My sister-in-law saw something on the internet this morning, about a coat. And now it's gone." He put a photograph on the counter.
+It showed a woman in front of a lake, with a small girl on her right hip. She was laughing at something beside the camera. She was wearing the grey-green coat.
+Iven's heart jumped. So she had a face. She had got freckles, and a gap between her front teeth.
+"That's my wife," said Florian Reuss. "Esme. She made it herself. She can do everything." He smiled, and then the smile went out. "She's been gone since January. She isn't well, you know. She gets confused. She takes the wrong trains. And our little one's with her."
+
+## Sentences that open doors
+There is a way of asking for something that does not look like asking. People who protect companies against cheats call it pretexting. Somebody tells you a story in which it is quite natural that you should help him. The story does not even have to be completely false.
+Such stories have often got the same building blocks. There is somebody important or somebody in need. There is a reason to hurry. There are details that only an insider seems to know. And there is an invitation to be a good person [10].
+"I know that you've got rules," said Florian Reuss. "I respect that very much. My father was with the railway. I don't want the coat. It's still hers, isn't it? I only want to know where it was found. At which station did she get off? And were there any tickets in the pockets? Anything?" He leaned forward a little. "You've probably got a mother, too. You'd understand it."
+Iven did understand it. The words were already on his tongue. Line 6. Kastell. 7.41. It was a relief to be able to help somebody.
+"There was a key," he began, "and —"
+"Iven," called Agda from the back. "The parrot."
+
+## The wrong question
+There was nothing wrong with the parrot. Agda was standing beside the cage with her arms crossed.
+"What did he ask for?" she said quietly.
+"For the coat. It's his wife. She's ill, Agda, she's got a child with her, he's completely —"
+"What did he ask for?"
+Iven opened his mouth. He thought back, sentence by sentence, as he would have checked an experiment.
+He had not asked for the coat. He had not wanted to touch it. He had asked for the station, for the tickets, and for the day. A man whose wife is missing may ask for all of that, of course. It was only that he had not asked the first question that everybody else asks here, whether it is about a wedding cake or a wooden leg. Is it all right?
+"And if somebody's been missing since January with a child," said Agda, "whom do you go to? To an office with four hundred umbrellas?"
+"To the police," said Iven slowly.
+"Go out and ask him what they said."
+@fig questions | Both kinds of question can be honest. But one kind is about the thing, and the other kind leads to a person.
+@case Tomorrow
+"The police," said Florian Reuss, and his hand was already back on the photograph. "Yes. They say that she's a grown-up. They can't do anything. You know what they're like." He was still smiling. But his eyes had become quite still, and they were looking past Iven at the rails, one after the other, from left to right.
+"I need a form," said Iven. "You have to describe the coat, and the scarf as well. That's the rule. The form's ... we've run out of forms. Could you come back tomorrow?"
+It was a terrible lie. It was the first one that he had told in this office.
+"Of course," said Florian Reuss. He was not annoyed at all. He put the photograph into his wallet, very carefully. "The scarf," he said. "She's always knitting something. Some pattern for the little one, I suppose. She never could match colours." In the door he turned round. "You've got a kind face," he said to Iven. "I'm glad that it's you."
+When he had gone, it was quiet for a while.
+"He doesn't know," said Iven.
+"What?"
+"The scarf. She sat beside him every evening and knitted two rows. For four months. And he never asked her what it was."
+@end
+
+## The brown suitcase
+Agda made tea. She did it slowly, and she did not turn round while she was speaking.
+"In 2009 we had a suitcase here," she said. "Brown, with a strap. There was an address in it, not on the outside, only inside on an envelope. A man came, very polite. He'd brought flowers. It was his sister's, he said, they'd quarrelled, he wanted to make up with her. I was so touched. I like it when people make up." She put the cups on the table. "I wrote the address down for him. In my best handwriting."
+Iven did not ask. After a while she said it all the same.
+"She lived. She came here herself, later, with her arm in plaster. She wasn't angry. She said, 'You couldn't have known.' And that's true. I couldn't have known." She sat down heavily. "That's why there's rule number two. Because I can't ever know."
+@key
+Pay attention not only to how nicely somebody asks, but also to what the answer is good for. If a question leads to a person who is not in the room, this person ought to be asked first.
+@end
+
+@words
+pretext | n. | a false reason that hides the real one | 藉口 | under a pretext
+insider | n. | somebody who knows a group from the inside | 內部人士 | only an insider knows that
+freckles | n. | small brown spots on the skin | 雀斑 | a face with freckles
+confused | adj. | not able to think clearly | 糊塗的 | she gets confused
+relief | n. | the good feeling when a worry ends | 鬆一口氣 | it was a relief
+envelope | n. | a paper cover for a letter | 信封 | an address on an envelope
+quarrel | v. | have an angry argument | 爭吵 | they had quarrelled
+plaster | n. | a hard cover for a broken bone (AmE: cast) | 石膏 | an arm in plaster
+@end
+@quiz
+? What was strange about Florian Reuss's questions?
+- He asked for money.
+- He asked how old the coat was.
++ He was interested in the place and the tickets, not in the coat.
+- He asked for the parrot.
+= 他不想要大衣，只問在哪站、口袋有沒有車票，目的是找到人。
+? Which of these often belongs to a pretext?
+- A long silence
++ A reason to hurry and an appeal to your kindness
+- A bad photograph
+- A written contract
+= 常見手法是製造急迫感、同情心和「自己人」的細節，讓人想幫忙。
+? What did he not know about the scarf?
++ He had no idea that it had a meaning.
+- He did not know its length.
+- He did not know that it was made of wool.
+- He did not know that his wife could knit.
+= 她每晚在他旁邊織了四個月，他卻以為只是亂配色的花樣。
+? Why had Agda made rule number two?
+- She was too lazy to search.
+- The railway had forced her to.
+- She did not like visitors.
++ She had once given an address to a man who then hurt somebody.
+= 2009 年她好心給了地址，結果害對方受傷，所以再也不主動給線索。
+@end
+@write Describe a rule that seemed cold to you until you heard the story behind it.
+In my grandmother's house nobody was allowed to close the bathroom door completely. We thought that it was terrible. We put up signs, we sang loudly, we wrote a protest letter. She read it, corrected two commas, and said no. It was only at her funeral that my great-uncle told us about the winter of 1956, the gas stove, and a little brother of whom we had never heard. Now I live alone, and there is nobody I would have to protest against. The door is always open by the width of a hand.
+@end
+
+# Inside the Hem
+> Find something that has been added later.
+> Explain how a tracker can use the telephones of strangers.
+> Turn a story round and look at it from the other side.
+
+## Two handwritings
+"I'd like to look at it again," said Birgit Lowen on the telephone. "I've been thinking about your coat all night. There was something about the hem that annoyed me."
+They met after closing time. Agda had locked the door and pulled down the blind.
+Birgit spread the coat out with the inside up. She switched off the ceiling light and switched on a small lamp that gave off a violet glow. The wool stayed dark. The lining stayed dark. But at the bottom, at the back, there was a short row of stitches that shone bright blue, like a little street at night.
+"Many modern things shine like that," she said. "Washing powders and new threads often contain substances that turn invisible light into blue light, so that white looks whiter [11]. Her own thread doesn't do that. She used old stock, probably from her grandmother. This here is somebody else's." She bent down. "Eight centimetres. And now look at which way they lean."
+Iven looked. All the other stitches in the coat leaned to one side. These leaned to the other.
+"A right-hander," he said.
+"And in a hurry," said Birgit. "He pricked his finger. There."
+@fig twostitches | The same hem, two hands. Her stitches lean to one side, the later ones to the other, and only the new thread shines under the violet lamp.
+
+## As big as a coin
+Agda gave her the small scissors. Seven stitches were enough.
+Out of the hem slid something flat and white, wrapped in a piece of plaster so that it would not rattle. It was as big as a coin.
+Iven knew what it was. He had one himself, on his bunch of keys.
+Such a tag does not know where it is. It cannot do much more than call out quietly, "Here I am." But if any telephone passes by, it hears the call and passes it on together with its own place, and the owner of the telephone does not notice anything. So the tag borrows the ears of all strangers. In a village it is almost deaf. In a railway station it is never alone.
+It was invented for keys and suitcases. But organisations that help people with violent partners reported soon afterwards that some of the tags had been found somewhere else, in children's bags, under car seats, and sewn into clothes [12]. Many telephones now give a warning if a strange tag is travelling with them. It does not always work, and it does not work for everybody.
+"The battery's empty," said Iven. His voice sounded odd to him. "In the cold they don't last as long. That's why he didn't come before. The last thing he saw was the train to the coast. Or us."
+"And then you put up a picture," said Agda. She did not say it to hurt him. She was only following it to the end.
+
+## Turning the story round
+They sat around the table with the open hem between them.
+Until now it had been a story about a woman who had lost her coat. Then it had been a story about a woman who was ill and had got lost herself. Now Iven took all the pieces and laid them down once more, in a different order.
+She had held the cat for a long time. She had taken the child. She had put the key of her house in the pocket, because she would not need it any more. She had got into the train to the coast, had taken off the coat, had folded it with the sleeves inside, and had got off at the next station without it. And the coat had gone on, a hundred and forty kilometres, with its small voice in the hem. Here I am. Here I am.
+"She didn't lose it," he said. "She sent it away."
+@fig coatdecoy | She got off. The coat travelled on, and with it the signal.
+"In minus eleven degrees," said Birgit.
+"She'll have had another one on underneath," said Agda. "A thin one." She was running her thumb over the darned place under the arm, the one that nobody could see. "She'd made this one herself."
+
+## A pattern that is not made of wool
+"But why didn't she simply go to the police with it?" asked Iven.
+It is a question that many people ask. Constable Imke Vail, whom Agda had known for years and whom she called that evening, had heard it often.
+"Because no single piece looks bad enough," she said. She had put her cap on the counter, next to the parrot. "He asks where she's been. He reads her messages. He looks after the money, because she's so confused. He counts the kilometres on the car. He says that her friends aren't good for her. If you take each of these things by itself, people say, well, he loves her. You've got to lay them next to each other. Then it's a pattern."
+In England and Wales there has been a law about this since 2015. It is a crime to control or frighten somebody in the family again and again so badly that it has a serious effect on their life, even if nobody is ever hit [13]. Other countries have got similar laws, and others do not have any yet.
+"And when somebody like that is left," said Imke Vail, "it doesn't become safer straight away. It becomes more dangerous, at first." She was not speaking only from experience. In a large study from eleven American cities separation, above all from a controlling partner, was one of the things that made the worst outcome more likely [14].
+"So if we find her —" said Iven.
+"Then you've found her," said the constable. "And what you've found can be read by others."
+@case The other drawer
+At night Iven sat on his bed with his computer on his knees. There it was, the whole file. Line 6. From Kastell. 7.41. Carriage probably 3. Since 1 September.
+He had been so proud of it. A scarf, a list, twenty of twenty. It was the cleanest piece of work that he had ever done. It was correct from the first to the last line.
+He thought about the laboratory, and about the morning when he had not been able to open the door. There had been no accident, nothing. He had only looked at his experiment and had not been able to say what it was good for or for whom. He had been ashamed of the question. Everybody else had seemed to know.
+Now he knew one answer, and it was sitting in front of him.
+He thought of the yellow days. Four Tuesdays. He did not know what she had done on them. For the first time he noticed that he did not have to know it.
+Outside an early train went by. He looked at the clock out of habit. It was four minutes late. Grey.
+@end
+@key
+The same facts can carry two opposite stories. Before you act, tell the story once from the point of view of the person who is missing from the room.
+@end
+
+@words
+hem | n. | the folded and sewn edge of a coat | 下襬；縫邊 | sewn into the hem
+blind | n. | a cover that you pull down over a window | 百葉窗；捲簾 | pull down the blind
+prick | v. | make a tiny hole with something sharp | 刺；扎 | prick your finger
+tag | n. | a small object that marks or finds something | 標籤；追蹤器 | a tag on the keys
+constable | n. | a police officer (BrE) | 警員 | Constable Vail
+separation | n. | when a couple stops living together | 分居 | after the separation
+controlling | adj. | wanting to decide everything for others | 控制欲強的 | a controlling partner
+ashamed | adj. | feeling bad about yourself | 羞愧的 | ashamed of the question
+@end
+@quiz
+? How did Birgit know that part of the hem had been sewn by another person?
+- It was made of leather.
++ The stitches leaned the other way, and the thread shone under violet light.
+- There was a name on it.
+- It smelled of soap.
+= 針腳方向相反（右手縫的），線又含螢光增白劑，和原本的老線不同。
+? How does such a tag find out where it is?
+- It asks a satellite.
+- It has a small camera.
+- It counts steps.
++ It uses the telephones of people who happen to pass by.
+= 它只會發出訊號，由路過陌生人的手機代為回報位置。
+? What had Esme really done with the coat?
++ She had sent it off in the train to lead the signal away from her.
+- She had sold it to a traveller.
+- She had forgotten it in her hurry.
+- She had given it to the guard.
+= 她發現下襬有追蹤器，把大衣摺好留在往海邊的車上，自己提早下車。
+? Why is a single action often not enough to show the danger?
+- The police are not interested.
+- People lie about dates.
++ Each one looks harmless, and only together do they make a pattern.
+- The law forbids it.
+= 查行蹤、管錢、看訊息，單看都像關心，合起來才看得出是控制。台灣遇到這種情況可撥 113 保護專線。
+@end
+@write Tell a short, well-known story from the point of view of somebody who does not get a chance to speak in it.
+I am the third little pig's bricklayer. Nobody mentions me. For three weeks I carried stones while he stood beside me and told me about his brothers. One had taken straw, and the other wood. He laughed at them. I asked whether he had told them that the wolf was about. "They ought to know that themselves," he said. When everything was over, he put up a sign, "Built by myself". The brothers live in the guest room. At night I sometimes see the light in their window, and I think that they are looking at the roof and counting my bricks.
+@end
+
+# What We Are Allowed to Know
+> Discuss when knowledge should be deleted.
+> Explain why data needs a purpose.
+> Use one good question to test a claim.
+
+## A warning without an address
+"She's got to know that he's looking for her," said Iven in the morning. "And that he knows about line 6 now, because of me. She might still be taking it."
+"Yes," said Agda.
+"But if we ask for her on the train, we do exactly what he wants to do. We'd be doing his work."
+"Yes," said Agda again. She pushed the sugar towards him. He understood that she was not going to say it for him.
+He thought about it for as long as the tea was hot. Then he said, "We don't have to reach her. It's enough if it reaches somebody she trusts, and we don't have to know who that is."
+Imke Vail made one telephone call. In every larger town there are places that help people to leave safely. They do not say who is living with them. They do not even say, "We can't tell you that," because that would already be an answer. They only write down what one tells them. Grey-green coat. A tag in the hem, now dead. He's been here. Not line 6. If there was somebody there whom it concerned, it would reach her. If not, no harm was done.
+"And how will we know if it's worked?" asked Iven.
+"We won't," said the constable.
+
+## Why data needs a reason
+Then there was still the file.
+In Europe there is a law with a long name, and it contains a simple idea. Whoever collects facts about people must say beforehand what for. The facts may not be used for something quite different afterwards. One may take only as many as one needs, and when the purpose is over, they have to go [15].
+Rasmus's list had been made in order to run trains. Nobody had asked the passengers, and nobody had needed to, for it said nothing about them. Only Iven had laid the scarf beside it. Neither of the two had been a secret. Together they were a map that led to a woman's seat.
+@fig together | Two harmless lists. Only when somebody lays them next to each other does a person appear.
+"I could keep it," he said to Rasmus on the third floor. "In case the police need it."
+"Do they need it?"
+"No. They've got the tag. They've got his stitches and his blood." He looked at the screen. It was the best thing that he had ever made. "I just want to have it."
+"I know," said Rasmus. He took the picture of the scarf from Munich off the wall and wiped the coffee stains from the glass. He was giving him time.
+Iven pressed the key. The computer asked whether he was sure. He thought that this was a good question, and that he should have been asked it much earlier.
+
+## The form
+Florian Reuss came at ten. He had brought a letter with a stamp, and he had brought cake.
+"You needn't have done that," said Agda. She put the cake on the counter and left it there. Her voice was as dry as paper. "Whoever wants to have something back describes it. That's how we do it here with everybody. Iven, the form."
+There was a form now. Iven had printed it during the night. It had only four lines.
+What is it? What is special about it? What was in the pockets? What do the colours of the scarf mean?
+The first two he filled in quickly, in a handsome handwriting that leaned to the right. At the third one he wrote key, because Iven had told him that himself. At the fourth he stopped.
+"What do they mean?" he said. "What are they supposed to mean? They're colours."
+"The owner knows it," said Iven. His knees were shaking behind the counter. "It's quite an easy question, if you've ever asked her."
+@case The hem
+For the first time there was a crack in the friendliness. It was as thin as a hair.
+"This is ridiculous," said Florian Reuss. "I'm her husband. I've got a letter here from her doctor. Do you know what she's like? She can't even look after herself. She doesn't know what she's doing. She needs somebody who —" He stopped and breathed in. The smile came back, a little crooked. "I'm sorry. I'm so worried. Just let me see it. Just for a moment. I only want to see if the hem's still all right."
+Nobody said anything. The parrot scratched his neck.
+"The hem?" asked Agda.
+"She ... it was coming undone. At the back. I'd sewn it for her."
+"When was that?" said a voice from behind the umbrellas. Constable Vail closed her notebook on her finger and stepped into the light. "I'm only asking because I'd like to write it down in your words. You sewed something. At the back of the hem. What was it?"
+He looked at her uniform. He looked at Iven, for a long time, and there was no hatred in his face. It was something more like disappointment.
+"I love her," he said. "You don't understand it at all. I only wanted to know where she was."
+"Yes," said Imke Vail. "That's what I've written."
+@end
+
+## A question like a lock
+Banks and computers know the problem. How can you check if somebody is the person he says he is, without telling him the answer yourself? You do not show him what you know. You ask for something that only the right person can have.
+A bad question is one that the wrong person can answer as well. The maiden name of a mother, for instance, or the name of the cat. Whoever has lived with somebody knows all that. This is why the usual questions protect you so badly against the people who are closest to you.
+A good one is about something that nobody has ever asked for.
+"What do the colours mean?" the constable wanted to know, when the car had left.
+"Late, very late, and on time," said Iven. "Except for the yellow. I don't know that one."
+"But then you couldn't have checked his answer."
+"No," said Iven. "But he didn't know that there was anything to be answered."
+@key
+Before you collect something, say what it is for. When it has served its purpose, let it go, even if it is beautiful. What does not exist any more cannot be stolen, and nobody can talk it out of you.
+@end
+
+@words
+concern | v. | be important to somebody | 與…有關 | whom does it concern
+beforehand | adv. | earlier, before something happens | 事先 | ask beforehand
+purpose | n. | the reason why something is done | 目的 | the purpose of the data
+delete | v. | remove something from a computer | 刪除 | delete the file
+stain | n. | a dirty mark | 污漬 | coffee stains
+undone | adj. | open, no longer fastened | 鬆開的 | the hem came undone
+disappointment | n. | the sad feeling when hopes are not fulfilled | 失望 | a look of disappointment
+claim | n. | a statement that something is true | 主張；聲稱 | test a claim
+@end
+@quiz
+? How was Esme warned?
+- Iven spoke to her on the train.
+- Her photograph was put up at the station.
++ A message was left with people who protect others, without asking about her.
+- Rasmus wrote her a letter.
+= 透過警員通知庇護單位，只留話、不打聽她在不在那裡。
+? Why did Iven delete his file?
++ It had no purpose any more and could have led somebody to her.
+- It contained too many mistakes.
+- Rasmus had forbidden it.
+- His computer was full.
+= 資料沒有用途了，留著只會增加她被找到的風險，再漂亮也該刪。
+? What gave Florian Reuss away?
+- He did not know the size of the coat.
+- He had forgotten the photograph.
+- He could not write.
++ He asked about the hem, which nobody had mentioned.
+= 沒人提過下襬，他卻主動問「下襬還好嗎」，等於承認知道裡面有東西。
+? What is a good question for checking who somebody is?
+- One that everybody can answer
++ One that only the right person can answer and nobody else has thought about
+- One about the name of a pet
+- One that contains the answer
+= 親近的人知道寵物名、母親姓氏，好的問題要問別人根本沒注意到的事。
+@end
+@write Think of a question to which only you know the right answer. Do not give the answer.
+In our kitchen there is a drawer that sticks. If you want to open it, you have to do something first, with your knee, and say a word. My question would be: which word? My wife believes that it is a swear word. My son thinks that it is Italian. Both of them can open the drawer, with much shaking and a spoon, but neither has ever asked. If a man stood at my door tomorrow with my face and my papers, I would lead him into the kitchen, sit down, and wait.
+@end
+
+# The Ninetieth Day
+> Describe an ending in which not everything is explained.
+> Say what help can look like when you keep your distance.
+> Put together what each subject has added.
+
+## Thursday, the ninth of April
+Nobody had claimed the coat.
+On the ninetieth day everything was sold that nobody wanted any more. Agda read out the numbers, and the dealers put up their hands. The umbrellas went in bundles of twenty. The wooden leg was bought by a theatre. The parrot was not on the list. There had been a mistake in the files, said Agda, and she looked so severe that nobody asked any questions.
+Number 0117 was on the list. Iven had carried it to the front himself. The tag was lying at the police station, with eight centimetres of blue thread, and it would be needed there. The case would take a long time. Constable Vail had said that he should not expect too much. He should not expect too little, either.
+"Number 0117," said Agda. "One lady's coat, wool. One scarf."
+At this moment the telephone rang.
+
+## Yellow
+"Lost property," said Iven. "Halden Central."
+At first he heard only breathing, and behind it a noise that he knew. It was a loudspeaker on a platform, somewhere, far away. He could not understand the name of the station. He was glad about it.
+"I don't want to say my name," said a woman.
+"You don't have to," said Iven.
+"I only wanted to ask ... there was a scarf. Is it still there?"
+There was a form. Iven did not take it out. He closed his eyes. "I have to ask you something," he said. "It's the same question for everybody. What do the colours mean?"
+It was quiet for so long that he was afraid she had gone.
+"Grey is less than five minutes," said the woman. "Pink is up to half an hour. The dark red is the terrible days. I read about a woman who'd done that. And I thought, if I write everything down like that, then I know that I'm not imagining it. He always said that I imagined things. That I didn't know how late it was, that I'd left the stove on, that it hadn't been like that." She breathed in. "But the trains I had in writing. If the scarf said pink, it was pink. I could hold on to that."
+Iven could not have said anything even if he had wanted to.
+"And yellow," she said, and now something changed in her voice, as if a window was being opened, "yellow is the days when I got off two stations early and talked to somebody."
+"Four times," said Iven.
+"Yes," she said. "Four times. How do you know that?"
+"I don't know anything," said Iven. "I've only counted the stripes."
+@case Who put it there
+"I didn't want to leave the scarf," said the woman. "It was a mistake. I'd put it in my bag. I folded the coat, with that thing still inside it, and then I had to be quick because of the doors. My daughter still had it in her hand." There was a short sound, and Iven could not tell if she was laughing. "She put it on top. I only saw it from outside, through the window. I asked her why. She said, 'So that the coat won't be cold.'"
+In the hall the dealers were getting restless. Agda stood behind her desk with her hammer in the air, and she had been holding it like that for four minutes.
+"And the mitten," said the voice. "There was a red one. She keeps asking about it."
+"It's here," said Iven. "Everything's here."
+"I can't come. You understand that."
+"You don't have to come," said Iven. "And you don't have to tell me where you are. Please don't tell me." He had thought about it for weeks, as others think about an exam. "There's the place where you made it yellow. I don't know where that is. But the constable knows somebody who knows somebody. I'll wrap it up. It'll go from hand to hand. No one will know more than the next hand."
+"Like the women in Belgium," she said.
+"You know about that?"
+"I knit," said Esme.
+@end
+
+## What became of the coat
+She did not want the coat. "Give it to somebody who's cold," she had said.
+Birgit unpicked the hem and closed it again, by hand, with old thread, and this time all the stitches leaned to the same side. She was right-handed. She had practised for two evenings.
+Then Agda brought the hammer down. "Number 0117 has been collected," she told the dealers. "Next."
+A week later an old woman came to ask for an umbrella. She had arrived on the night train from far away, with a plastic bag, in a summer jacket. She went away in grey-green wool with buttons made of horn. She did not know why the big woman with the plait had to look out of the window while she was turning up the collar.
+@table What each subject added
+Subject | What it said
+Psychology | We do not fold what we forget
+Textile science | Wool, polyester, and two different hands
+Insect biology | Somebody mends what others throw away
+History of computing | Cloth has always been able to carry data
+Data analysis | Twenty of twenty is not luck
+Privacy research | Four points are enough to find a person
+Security | Ask what the question is good for
+Law | A pattern can be a crime, and data needs a purpose
+Ethics | Being able to find somebody is not a reason to do it
+@end
+@fig hands | From hand to hand. Each one knows only the next, and nobody knows the whole way.
+
+## A door
+In May Iven went to the university. He stood in front of the laboratory for a while. Then he went to the office next door and asked if one could still change one's subject. There was a course on how to protect data, half chemistry of numbers, as he called it, half law. The woman behind the desk asked why he wanted to do that.
+"I'm good at finding things," said Iven. "I'd like to learn how not to."
+He kept his place at the counter for the weekends. Someone had to tell the parrot the time.
+
+## The parcel
+It came in the following winter. There was no sender on it, and the postmark was unreadable, as if somebody had held a thumb on it.
+In it lay a scarf, new, not very long. It had been knitted in rows of two. On the first few centimetres there was still some grey, a bit of pink, and a single thin line of dark red. Then yellow began. At first it came only now and then. Then it came twice in a row, then five times. The last half metre was yellow from one edge to the other, a warm, deep yellow like the light in a kitchen.
+Under it was a slip of paper in a child's handwriting. The letters leaned to the left.
+This one is not about trains.
+Agda hung it on the last rail, where number 0117 had been. She wrote a label for it, as was proper. She thought about it for a long time, and Iven saw her cross something out.
+Under found she had written the date. Under owner she had left the line empty. And under to be sold on it said, in her best handwriting: never.
+@key
+Sometimes the best help is a door that is open, a light that is on, and nobody who asks where you are coming from. If somebody controls where you go and whom you see, that is not love but a pattern, and there are people who will listen without asking for your name.
+@end
+
+@words
+dealer | n. | a person who buys and sells things | 商人 | the dealers put up their hands
+severe | adj. | very strict or serious | 嚴厲的 | she looked severe
+bundle | n. | a number of things tied together | 捆；束 | a bundle of umbrellas
+imagine | v. | think that something is real when it is not | 憑空想像 | I am not imagining it
+restless | adj. | not able to wait calmly | 焦躁的 | the dealers got restless
+unpick | v. | take out stitches | 拆線 | unpick the hem
+postmark | n. | an official mark on a letter with place and date | 郵戳 | an unreadable postmark
+sender | n. | the person who sends a letter | 寄件人 | there was no sender
+@end
+@quiz
+? Why had Esme knitted the scarf?
+- She wanted to win a competition.
+- She was bored on the train.
++ She wanted a record that nobody could talk her out of.
+- She wanted to complain to the railway.
+= 先生總說她記錯，圍巾是別人改不了的紀錄，讓她確定自己沒弄錯。
+? What did the yellow stripes mean?
+- The train had not come.
+- Her daughter had been ill.
+- She had bought new wool.
++ On these days she had got off early and spoken to somebody who could help.
+= 四個黃色日子，是她提早下車、去找人求助的日子。
+? How did the scarf get back to her?
++ It was passed on through several people, and none of them knew the whole way.
+- Iven took it to her flat.
+- She collected it at the counter.
+- It was sent to her husband.
+= 像比利時婦女傳訊息一樣一手傳一手，沒有人知道完整的路線。
+? What does Iven want to learn?
+- How to repair clothes
++ How to protect information about people
+- How to train parrots
+- How to run faster trains
+= 他很會「找到」，現在想學怎麼保護資料、讓人不被找到。
+@end
+@write Describe a way of helping somebody that does not make them explain anything.
+When my neighbour lost her job, she stopped answering the door. I did not know what to say, so I said nothing. On Thursdays I cook soup, and I always make too much. I put a pot in front of her flat, rang once, and went down again before she could open. The pot came back empty and clean. That went on for nine weeks. In the tenth week there was something in it, four potatoes and a bunch of parsley. We have never talked about it. Now we cook on alternate Thursdays, and the pot has got a dent and belongs to nobody.
+@end
+
+@refs
+[1] McDaniel, M. A. and Einstein, G. O. Prospective Memory: An Overview and Synthesis of an Emerging Field. SAGE, 2007. | https://us.sagepub.com/en-us/nam/prospective-memory/book226039
+[2] Wool fibre properties. Science Learning Hub, New Zealand; and What is the wool fibre? Woolmark. | https://www.sciencelearn.org.nz/resources/875-wool-fibre-properties
+[3] Terylene, the first polyester. Lancashire County Council Museums; and Terylene. CAMEO, Museum of Fine Arts Boston. | https://cameo.mfa.org/wiki/Terylene
+[4] Clothes moths. University of Kentucky Entomology, ENTFACT-609; and Clothes moth, Penn State Extension. | https://extension.psu.edu/clothes-moth
+[5] Pounds, C. A. and Smalldon, K. W. The transfer of fibres between clothing materials during simulated contacts and their persistence during wear. Fibre persistence. Journal of the Forensic Science Society 15, 1975. | https://doi.org/10.1016/s0015-7368(75)70933-7
+[6] The French connection. Distillations, Science History Institute; and Joseph-Marie Jacquard. IEEE Computer Society. | https://www.sciencehistory.org/stories/magazine/the-french-connection/
+[7] The wartime spies who used knitting as an espionage tool. Atlas Obscura; and Spies once used knitting to send coded messages. Popular Science. | https://www.popsci.com/story/diy/secret-code-messages-knitting/
+[8] Rail-delay scarf: commuter project fetches 7,550 euros on eBay. Irish Times, 2019. | https://www.irishtimes.com/news/offbeat/rail-delay-scarf-commuter-project-fetches-7-550-on-ebay-1.3760577
+[9] de Montjoye, Y.-A. et al. Unique in the Crowd: The privacy bounds of human mobility. Scientific Reports 3, 2013. | https://doi.org/10.1038/srep01376
+[10] What is pretexting? Palo Alto Networks, Cyberpedia. | https://www.paloaltonetworks.com/cyberpedia/pretexting
+[11] Optical brightener. Wikipedia; and a study of brighteners on textile fibres, American Academy of Forensic Sciences, 2005. | https://en.wikipedia.org/wiki/Optical_brightener
+[12] AirTags can track belongings, also people. DomesticShelters.org. | https://www.domesticshelters.org/articles/escaping-violence/airtags-can-track-belongings-also-people
+[13] Serious Crime Act 2015, section 76. United Kingdom. | https://www.legislation.gov.uk/ukpga/2015/9/section/76
+[14] Campbell, J. C. et al. Risk factors for femicide in abusive relationships: results from a multisite case control study. American Journal of Public Health 93, 2003. | https://doi.org/10.2105/ajph.93.7.1089
+[15] Regulation (EU) 2016/679 (General Data Protection Regulation), article 5. | https://www.legislation.gov.uk/eur/2016/679/article/5
+@end
