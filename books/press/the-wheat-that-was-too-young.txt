@@ -1,0 +1,744 @@
+title: The Wheat That Was Too Young
+subtitle: A Sealed Tube, a Hole in the Map and Eleven Grains
+level: B2
+subject: 農業與遺傳學
+colour: #8a6414
+intro: 麥田一片接一片地生病。國家種子庫裡有一管老小麥，據說不怕這種病，玻璃管在 1974 年封好，再也沒有人打開過。二十七歲的 Zora 把它種下去，長出來的卻是 1988 年才問世的品種。封條沒破，種子卻比封條還年輕。她要靠遺傳學、種子的老化、統計、印章的裂痕、流行病的地圖和職場心理學，找出真正的那一種麥子去了哪裡。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# The Tube from 1974
+> Describe a place where something valuable is kept.
+> Explain why old kinds of plants are worth saving.
+> Say what you expected and what happened instead.
+
+## Orange dust
+It began at the trousers. In the first week of June Radek Sund walked through his wheat near Velin, and when he came home, his trousers were orange up to the knee.
+"It's rust," he said on the telephone. "Not on the tractor. On the wheat."
+Stem rust is a disease of plants. It breaks through the skin of the stem in small orange wounds, and each of these wounds gives off a fine dust that the wind takes with it. The plant loses its water, it becomes weak, and in the end it lies down. A field can look healthy at the beginning of the month and like an old mattress at the end of it.
+By the middle of June forty villages had telephoned. All of them had sown the same wheat. It was called Gold 80, and it was an excellent wheat. It was short, it was strong, it gave more bread than any other. For thirty-seven years nobody had wanted a different one. And now the rust had learned how to eat it.
+This has happened before. In 1970 most of the maize in the United States had one and the same thing in its inheritance, because it was practical for the seed companies. Then a fungus came that liked exactly this, and in one summer about fifteen per cent of the harvest was gone [1]. If everybody has the same lock on the door, a thief needs only one key.
+
+## The Seed House
+Zora Halik was twenty-seven, and she had been working in the National Seed House for five months. It stood behind the railway station and looked like a school that had been forgotten there. In its cellar were three cold rooms. In the cold rooms were six thousand glass tubes, and in the tubes were the grandparents of everything that people in this country had ever eaten.
+It is a strange kind of bank. You bring in a handful of beans, and you hope that nobody will ever need them. But if a disease comes, or a war, or a hot summer, then perhaps there is one among all the old ones that knows an answer.
+"Is there anything against rust?" Zora asked on that morning.
+The director looked up. Dorota Lind was sixty-one, she had grey hair and very clean glasses, and she had been working in this house since she was twenty-six. She never spoke much. Now she did not speak at all for so long that Zora thought she had not heard the question.
+"4417," she said at last. "The Red Widow."
+"Is it good?"
+"In 1931 the rust took everything between here and the mountains. In one village there was a wheat that remained standing. It was as tall as a man, with long red beards. A botanist brought back a bag of it." She took off her glasses and cleaned them, although they were clean. "There's only one tube. Sealed in 1974. Take it."
+"The last one?" said Zora. "Are you sure?"
+"Take it," said Dorota Lind.
+@case A sealed tube
+The tube was as long as a finger. The lid had been closed with a strip of paper, and across the paper somebody had stamped the number, half on the paper and half on the glass, so that nobody could open it without being noticed. *4417. Red Widow. Sealed 9 October 1974.*
+Zora looked at it under the magnifying glass. The strip was not torn. The two halves of the stamp fitted together. Nobody had opened this tube in fifty-one years.
+She cut the paper, and she counted out forty grains with a pair of tweezers. Her hands were damp. The rest she closed again at once.
+@end
+
+## Up to the knee
+Radek had a glass house in which it was always spring. They sowed the forty grains there, in the warm light, and next to them, for comparison, forty grains of Gold 80. In the twelfth week they would let the rust in.
+Zora went there on every Sunday. She had seen an old photograph of the Red Widow, with a farmer in it who was up to his chest in wheat. She was looking forward to it like a child to an elephant.
+The wheat came up. It grew quickly. At the height of her knee it stopped.
+"It's still coming," said Zora. "No," said Radek. He was squatting between the two rows and looking from one to the other. There was not much to look at. The left row and the right row were the same green and the same height, and they had the same short, blond ears, without beards.
+On the third of September they brought in the rust. Ten days later both rows were orange.
+@key
+An old thing is not valuable because it is old. It is valuable because it is different. If you want to keep an answer, you must also keep the ones that nobody is asking for at the moment.
+@end
+
+@words
+stem | n. | the long part of a plant that holds it up | 莖 | the stem of the wheat
+sow | v. | put seeds into the ground | 播種 | sow a field
+harvest | n. | all the plants that are cut and brought in | 收成 | lose the harvest
+fungus | n. | a living thing such as a mushroom or mould | 真菌 | a dangerous fungus
+seal | v. | close something so that you can see if it is opened | 封住 | a sealed tube
+grain | n. | a single seed of wheat or rice | 穀粒 | forty grains of wheat
+tweezers | n. | a small tool for picking up tiny things | 鑷子 | a pair of tweezers
+comparison | n. | looking at two things to see the difference | 比較 | for comparison
+@end
+@quiz
+? Why was the disease so dangerous here?
+- The winter had been too warm.
++ Nearly all the farmers had sown the same kind of wheat.
+- The wheat was too tall.
+- Nobody had enough water.
+= 大家都種同一個品種，就像每扇門用同一把鎖，病菌只要一把鑰匙。
+? What had happened in 1931?
+- The Seed House had been built.
+- The Red Widow had disappeared.
++ One old wheat had not become ill when the others did.
+- Gold 80 had been sold for the first time.
+= 那年鏽病掃過各地，只有一個村子的老小麥沒倒。
+? How was the tube protected?
++ A number was stamped half on the paper strip and half on the glass.
+- There was a camera in the cellar.
+- It was hidden behind a wall.
+- It could only be opened with two keys.
+= 騎縫章：只要撕開封條，兩半的號碼就對不起來。
+? What was wrong with the plants in the glass house?
+- They did not grow at all.
+- They were too red.
+- They grew as tall as a man.
++ They were short and looked exactly like Gold 80.
+= 本該跟人一樣高、有紅色長芒，卻只長到膝蓋，和現代品種一模一樣。
+@end
+@write Is there something in your home that nobody uses but nobody throws away? Explain what it could be good for one day.
+In our cupboard there is a telephone with a wheel that you have to turn. My brother says that it is rubbish. But last winter the electricity was gone for two days, and all the clever telephones died, one after the other, like flies. Then my grandmother plugged the old one into the wall. It hummed. She called the neighbours, one by one, and asked whether they had enough blankets. It is still in the cupboard. Nobody laughs at it any more.
+@end
+
+# Younger Than Its Own Label
+> Explain how you can recognise a plant by its inheritance.
+> Say why some modern plants are short.
+> Describe a fact that seems to be impossible.
+
+## Why wheat became small
+"Perhaps the Red Widow is sometimes short," said Zora. She knew herself how it sounded.
+Wheat was not always as small as today. If you give an old wheat a lot of fertiliser, it becomes tall and heavy, the first storm comes, and it falls over. In 1935 a breeder in Japan brought out a wheat called Norin 10, which had something in its inheritance that kept the stem short. The plant hears the signal to grow, but it does not obey properly. After the war a few of these grains came to America, and Norman Borlaug crossed them with his own wheat in Mexico. The children were short and strong and gave much more grain. Within a few years they changed the fields of half the world, and they saved very many people from hunger [2].
+"And in our country?" asked Zora. "In our country the first short one was Gold 80," said Radek. "My father had it in the first year. He thought that it was a joke. He said, 'I'll have to harvest it on my knees.'"
+"When was that?"
+Radek thought about it. "The year when my sister was born. 1988."
+
+## The letters
+There is a way to find out who somebody is without asking for a passport. In every cell of a wheat plant there is a very long text, which it has got from its parents. It is written with only four letters, and in most places it is the same for all wheats. But in some places one letter is different. If you compare many thousands of these places, you get a pattern that is as good as a fingerprint.
+In seed banks this has led to surprises. Researchers compared more than a thousand samples of a wild grass, a cousin of wheat, from several collections. More than half of them turned out to be doubles. The same plant was lying there under different names, because somebody had once copied a label or lost a piece of paper [3].
+So Zora sent in two leaves, one from the left row and one from the right. The answer came on a Thursday, and she read it standing up.
+Samples A and B are the same in 41,300 of 41,322 places. Same variety: Gold 80.
+@fig sameletters | The text of two plants, compared place by place. Real relatives differ here and there. These two hardly do.
+"Then I mixed up the pots," she said. She had been thinking that all night. It was almost a comfort.
+But she had not mixed them up. In the tube there were still ninety-one grains. She took five of them and sent them in directly.
+Gold 80. Five times.
+@case What cannot be
+She put the tube in front of her on the kitchen table and looked at it until her tea was cold.
+The seal was from 1974. It had not been broken. The wheat in it had not existed before 1988. It was as if somebody had opened an Egyptian grave and found a bicycle in it.
+"So one of the three things isn't true," she told her cat. "The seal, or the date, or the wheat."
+The wheat could not lie. It had no reason to. It did not even know that it was a wheat.
+@end
+
+## Dorota Lind says nothing
+On Friday she put the letter from the laboratory on the director's desk. She had prepared herself for all kinds of questions. How is that possible? Who has made this mistake? Have you told anybody?
+Dorota Lind read the letter. She read it from top to bottom, and then the line with the number again. Her face did not move.
+"I see," she said.
+"It must be a mistake from 1974," said Zora quickly. "I mean, it can't be from 1974. But somebody ..."
+"What do you want to do now?" asked the director.
+It was a perfectly normal question. Only much later did Zora understand why it had stayed in her ear like water after swimming. She had expected fear, or anger. But the older woman had asked it like somebody who is standing at a window and has been waiting for a long time for the postman.
+"I'd like to look at the books," said Zora. "All of them."
+"The key's hanging behind the door," said Dorota Lind.
+@key
+When something is impossible, one of the things that you take for certain is wrong. Write them all down, and test the most certain one first.
+@end
+
+@words
+fertiliser | n. | something that makes plants grow better | 肥料 | use a lot of fertiliser
+breeder | n. | a person who makes new kinds of plants or animals | 育種家 | a wheat breeder
+inheritance | n. | what you get from your parents | 遺傳、繼承 | in the plant's inheritance
+cell | n. | the smallest living part of a body | 細胞 | in every cell
+variety | n. | one kind of a plant | 品種 | an old variety
+sample | n. | a small piece that you test | 樣本 | send in a sample
+obey | v. | do what you are told | 服從 | obey a signal
+expect | v. | think that something will happen | 預期 | expect a question
+@end
+@quiz
+? Why was a short wheat an advantage?
++ It does not fall over when it gets a lot of fertiliser.
+- It tastes better.
+- It needs no water.
+- Birds cannot find it.
+= 高稈小麥施肥後頭重腳輕容易倒伏，矮稈撐得住，產量更高。
+? What did researchers find in several seed collections?
+- That all the seeds were dead
++ That many samples with different names were the same plant
+- That the labels were made of gold
+- That nobody had ever visited them
+= 一千多份樣本裡過半是重複的，標籤抄錯或文件遺失是常見原因。
+? Why could the wheat in the tube not be from 1974?
+- The tube was too small for it.
+- The grains were too red.
++ This variety had been on sale only since 1988.
+- Wheat does not live so long.
+= Gold 80 在 1988 年才問世，不可能被封進 1974 年的管子。
+? What was strange about the director's reaction?
+- She shouted at Zora.
+- She laughed.
+- She called the police.
++ She seemed not to be surprised.
+= 她沒有驚訝也沒有生氣，反而像等了很久的樣子。
+@end
+@write Tell about a moment in which somebody was not surprised although you had expected it. What did that tell you?
+When I was fourteen, I broke the blue vase. I put the pieces into my school bag, and for three days I thought about what I would say. On the fourth day I told my mother. She was peeling potatoes, and she only said, "Which one?" She knew that there was only one blue vase. Then I understood that she had seen the empty place at once, and that she had been waiting to see how long I would need.
+@end
+
+# Seeds Cannot Get Younger
+> Explain how seeds grow old and what slows this down.
+> Read a row of numbers and notice what does not fit.
+> Say why data that are too good can be suspicious.
+
+## A slow candle
+A seed looks like a small stone, but it is alive. It is only waiting. It breathes so little that you can hardly measure it, and like everything that breathes, it grows old.
+How long can it wait? In 1879 an American botanist buried twenty bottles with seeds in the ground. Every few decades somebody digs up one of them at night, so that no light falls on it. In 2021 it was the turn of bottle number sixteen, after more than one hundred and forty years. Most kinds had died long ago. But of fifty seeds of one yellow flower twenty still came up. And there was a small surprise. One of the seedlings was not what the old list had promised. Somebody had obviously mixed up a few seeds in 1879 [4].
+"That makes me feel better," said Zora.
+Most seeds are not so patient. There is an old rule for people who keep seeds. If they contain one per cent less water, they live twice as long. If it is about five and a half degrees colder, they live twice as long once more [5]. It is only a rule of thumb, it is not exact, and it does not work in great cold. But it shows why the Seed House had cold rooms. And it shows what happens when a cold room is no longer cold.
+```python
+def times_faster(warm, cold, damp, dry):
+    from_heat = 2 ** ((warm - cold) / 5.6)      # degrees
+    from_water = 2 ** (damp - dry)              # per cent of water in the seed
+    return from_heat * from_water
+
+speed = times_faster(warm=24, cold=4, damp=13, dry=7)
+print("a warm, damp room makes seeds grow old", round(speed), "times faster")
+
+for weeks in [1, 4, 11]:
+    print(f"{weeks:2} weeks there are like {weeks * speed / 52:4.0f} years in the cold")
+```
+```output
+a warm, damp room makes seeds grow old 761 times faster
+ 1 weeks there are like   15 years in the cold
+ 4 weeks there are like   59 years in the cold
+11 weeks there are like  161 years in the cold
+```
+@fig seedcandle | In the cold and dry a seed burns down like a slow candle. In a warm and damp room it burns at both ends.
+
+## The germination book
+Behind the door hung the key, and behind the next door stood the books.
+A seed bank has to test its seeds again and again. You take a hundred grains, put them on wet paper and count how many of them send out a root. This is called germination. In most collections there is a rule that at the beginning more than eighty-five of a hundred must come up, and that new seed has to be grown when the number has fallen too far [6]. The old seed goes into the ground, and its children go into the tube.
+Zora looked for 4417. She found it in a green book, in seven different handwritings.
+@table Tube 4417, Red Widow
+Year | Grains that came up, of a hundred
+1975 | 98
+1980 | 97
+1985 | 95
+1990 | 93
+1994 | 98
+2004 | 97
+2014 | 97
+@end
+She read it once, and it was a good row. Everything was healthy. She had already turned the page when she turned it back again.
+93. And then 98.
+A cup of coffee does not get warm by itself. A candle does not get longer. And seeds which are lying in a tube cannot get younger. If in 1990 seven of a hundred were dead, then in 1994 at least seven of them had to be dead as well. Somebody could have grown new seed in between. But then the tube would have been opened and closed with a new date, and it said 1974.
+@fig risingline | The numbers fall, as they must. Then they jump up. Nothing in a sealed tube can do that.
+
+## Too good
+She was sitting on the floor by now, with the green books around her. If it was only one tube, then it was an accident. She read the other numbers, page after page, with a ruler under the line.
+In the first room and in the second one they went down, slowly, as people go down stairs. In the third room they went down as well. And then, in 1994, in four hundred and twelve tubes, they all went up. Beans had become younger, and barley, and peas, and a poppy with a beautiful name.
+Four hundred and twelve.
+There is a famous quarrel about numbers that are too beautiful. The monk Gregor Mendel had counted peas in his garden in the nineteenth century, and he had found the laws of inheritance. In 1936 the statistician Ronald Fisher checked his numbers. He found that they fitted the theory much better than chance normally allows. Perhaps, he said, an assistant had wanted to please him. People have been arguing about it ever since, and today many believe that Fisher's own calculation was too simple [7]. But the thought has remained. Real life is a little untidy. If somebody shows you a row without a single bad day, you may ask who has tidied up.
+@case The last line
+On the inside of the cover of the third book there was a list of everybody who had ever counted grains. There were seven names with seven signatures. The sixth was D. Lind, from 1990.
+The fifth one had been crossed out. It had been done neatly, with a ruler. But a pencil leaves a valley in the paper, and if you hold the lamp low, the valley fills with shadow.
+J. Marek. 1961 to April 1993.
+In April 1993 somebody had left this house. In 1994 the seeds became young.
+@end
+@key
+Some things can only go in one direction. If they go back in the data, then it is not nature that has done it, but a person.
+@end
+
+@words
+bury | v. | put something into the ground | 埋 | bury a bottle
+patient | adj. | able to wait for a long time | 有耐心的 | a patient seed
+damp | adj. | a little wet | 潮濕的 | a damp room
+germination | n. | the moment when a seed starts to grow | 發芽 | a germination test
+root | n. | the part of a plant under the ground | 根 | send out a root
+statistician | n. | a person who works with numbers and data | 統計學家 | ask a statistician
+untidy | adj. | not in order | 凌亂的 | real life is untidy
+signature | n. | your name written by yourself | 簽名 | seven signatures
+@end
+@quiz
+? What keeps seeds alive for a long time?
+- Warm and damp air
+- Light at night
++ Cold and dryness
+- A lot of fertiliser
+= 含水量少 1%、溫度低約 5.6 度，壽命各約加倍（只是粗略法則）。
+? What was impossible in the germination book?
+- Seven people had written in it.
++ The number of living seeds had gone up in a sealed tube.
+- The book was green.
+- There were no numbers for 1980.
+= 死掉的種子不會復活，封住的管子裡發芽率只能下降。
+? Why do some people doubt Mendel's numbers?
++ They fitted his theory better than chance normally allows.
+- He had never owned a garden.
+- He could not count.
+- His peas were too small.
+= 太漂亮的資料會讓人懷疑，不過 Fisher 的算法後來也受到質疑。
+? What did Zora learn from the cover of the book?
+- That the book was a copy
+- That the director had been born in 1990
+- That there had never been any peas
++ That a man called J. Marek had left shortly before the numbers changed
+= 名字被劃掉但鉛筆的凹痕還在：1993 年 4 月離開，隔年種子就「變年輕」。
+@end
+@write Think of three things that can only go in one direction. What would you think if one of them went back?
+A candle gets shorter, a loaf of bread gets harder, and the money that I lent to my cousin gets less. If I came home and the candle was longer than in the morning, I would not believe in a miracle. I would think that somebody had burned down the old one and had bought a new one, and that this person hoped I would not notice. And I would ask myself what he had been doing in my kitchen in the dark.
+@end
+
+# The Winter of the Unpaid Bill
+> Tell how hard times can destroy something that cannot be replaced.
+> Explain how a small damage can give a date to a document.
+> Choose a sample when you cannot test everything.
+
+## A bite in the seven
+How do you find out when a stamp was stamped? You look for something that has broken.
+The number on each tube came from a small iron machine with wheels. Zora found it in a drawer. It still worked. On the wheel for the last figure the 7 had lost a corner. It was no larger than a grain of salt, but under the magnifying glass every 7 that she stamped had a white bite in its foot.
+On the tube 4417 the 7 had this bite.
+So she took old letters out of the archive, because in this house they had stamped everything, bills, envelopes and holiday lists. She sorted them by date, and she looked at the last 7 on every one of them. 1974: healthy. 1980: healthy. 1992: healthy. 11 January 1993: healthy. 2 February 1993: a white bite. And from then on all of them.
+@fig brokenseven | The machine lost a corner in the winter of 1993. Every number that shows the damage must be younger.
+The seal from 1974 had been stamped in 1993 or later. Somebody had taken a new strip of paper, had written an old date on it with an old typewriter, and had closed the tube with an iron witness.
+"The wheat was telling the truth," Zora said to the cat. "It's the label that was too old."
+
+## Cold rooms
+In the winter of 1993 this country had had other worries. The old state had collapsed, and the new one had no money. Teachers were paid in flour. There were streets in which only every fifth lamp was burning.
+Zora found the letter in a folder called Various. It was from the electricity company. As your bill has not been paid since October, we will switch off cold room three on 14 January. And a second one, eleven weeks later. We confirm that the electricity has been switched on again.
+She remembered the program. Eleven weeks. In that winter the river had also risen, and the cellar had been damp up to the ceiling. And next to it ran the hot pipe of the station.
+Eleven weeks, or a hundred and sixty years.
+There is an older story, and everybody who works with seeds knows it. In the Second World War Leningrad was surrounded by the German army for almost nine hundred days. In the middle of the starving city stood the greatest seed collection in the world. The people who looked after it had rice there, and wheat, and peas, tons of them. They did not eat them. Nine of them are said to have died of hunger, one of them among thousands of packets of rice. Some sources give a much higher number [8]. When the war was over, the collection was still there.
+"Imagine that you've grown up with this story," said Radek. "And then you lose four hundred tubes because of an electricity bill."
+@case Forty tubes
+"We've got to test all of them," said Zora. "All six thousand." It would have taken four years, and the money for it did not exist.
+But you do not have to drink the whole soup to know whether there is salt in it. You only have to stir well before you take the spoon. She wrote the number of every tube on a slip of paper and put the slips into three hats, one for each room. Radek had to draw, with his eyes closed. Forty from each hat.
+@end
+@table What the three hats said
+Cold room | Tubes tested | Wrong seeds inside
+One | 40 | 0
+Two | 40 | 0
+Three | 40 | 38
+@end
+"And the two that are right?" asked Radek. "Peas," said Zora. "They're still doing well. I think that they were simply tougher than the others."
+Neither of them said anything for a while. In the third hat there were still three hundred and seventy-two slips. It was very probable that nearly all of these tubes were full of something from a shop.
+
+## A museum of names
+On that evening Zora went down into the third room alone. It was cold there now. The machine was humming, and the bill had been paid. The tubes stood in their rows, each with its number, each with its beautiful name. Grandmother's Fast Pea. Blue Poppy from Orsk. The Red Widow.
+For thirty-two years people had been writing about this room in reports. *412 varieties, in excellent condition.* Ministers had been photographed in front of it. It was the most beautiful room in the house, and it was a graveyard in which somebody was changing the flowers.
+She thought of the person who must have done it. At night, probably, for weeks. Open the tube. Throw away the dead. Fill in something living, which looks similar. Type the old date. Close it.
+You do not do something like this because you do not care about seeds, she thought. A person who does not care simply writes a letter to the ministry: All dead. Regards.
+She put out the light. On the stairs somebody was sitting in the dark.
+"I was twenty-nine," said Dorota Lind.
+@key
+If you cannot test everything, let chance choose. A sample that you have picked yourself tells you mostly about yourself.
+@end
+
+@words
+stamp | v./n. | press a number or sign on paper | 蓋章、印章 | stamp a number
+archive | n. | a place where old papers are kept | 檔案室 | look in the archive
+collapse | v. | fall down or break down suddenly | 崩潰 | the state collapsed
+confirm | v. | say that something is certainly true | 確認 | confirm in a letter
+surround | v. | be on all sides of something | 包圍 | a surrounded city
+starve | v. | suffer or die because you have no food | 挨餓 | a starving city
+slip | n. | a small piece of paper | 紙條 | draw a slip
+condition | n. | the state that something is in | 狀況 | in excellent condition
+@end
+@quiz
+? How did Zora find out when the tube had been closed?
++ The stamp had a damage that first appeared in 1993.
+- She asked the electricity company.
+- The date was written inside.
+- The glass had become yellow.
+= 印章的 7 在 1993 年初缺了一角，之後蓋的每一個 7 都有同樣缺口。
+? What had happened in the winter of 1993?
+- The seeds had been sold.
+- The cellar had been painted.
++ One cold room had been without electricity for eleven weeks.
+- A new director had arrived.
+= 帳單沒繳，三號冷藏室斷電十一週，又暖又潮，種子迅速老死。
+? What did the people in Leningrad do?
+- They ate the seeds in secret.
++ They protected the collection although they were starving.
+- They sent the seeds to America.
+- They planted them in the streets.
+= 守著成噸的糧食卻沒吃，據說至少九人餓死。
+? Why did Radek have to draw the slips with his eyes closed?
+- Because it was a game
+- Because he could not read
+- Because the numbers were secret
++ So that chance, and not a person, chose the tubes
+= 隨機抽樣才能從少數推估整體，自己挑會帶進偏見。
+@end
+@write Have you ever tried to hide a mistake? Describe how much work it was.
+When I was working in a café, I once put salt into the sugar jar. I noticed it when the first guest made a face. Instead of saying so, I watched every table for two hours. I spilled coffee on purpose, I took cups away too early, and I told a man that our sugar was from a special island. In the evening I was so tired that I could hardly walk. To say "Sorry, that's salt" would have taken three seconds.
+@end
+# What Fear Does
+> Explain why people hide mistakes at work.
+> Describe an unexpected result of a study and what it means.
+> Listen to a confession without judging too quickly.
+
+## On the stairs
+They sat next to each other on the cellar stairs, because it is easier to talk when you do not have to look at each other.
+"The Professor was seventy," said Dorota Lind. "He'd built up the house with his own hands. When we opened room three, water ran out over our shoes. It smelled like bread." She stopped for a moment. "We tested a hundred grains of everything. For three weeks we counted. In most tubes there was nothing left alive. In some there were two or three."
+"And then?"
+"There was a law on the table at that time. They wanted to close everything that cost money. The Professor said, 'If we report this, they'll close the house, and then the other five thousand six hundred will die as well.' He was crying. I'd never seen a man of that age cry." She rubbed her glasses with her sleeve. "He wasn't even wrong. That's what's so stupid about it. They closed the museum that summer, and the library."
+"So you filled them up again."
+"It took us nine weeks. I had such beautiful handwriting," said Dorota Lind.
+
+## The hospital that made more mistakes
+In the nineties a young researcher called Amy Edmondson was studying mistakes in hospitals. She wanted to show that good teams make fewer of them. When she looked at her numbers, she was shocked. The good teams, in which people worked well together, seemed to have more mistakes than the bad ones.
+She thought about it for a long time. Then she had an idea. Perhaps the good teams did not make more mistakes. Perhaps they only talked about them. In the other teams people had learned that it was better to keep quiet [9].
+Since then this has been examined in many companies and hospitals. It is not enough that people are clever and careful. They must also be able to say, "I've done something wrong," without losing everything. Where they cannot do this, the reports are beautiful, and the building is burning.
+"You could've told somebody later," said Zora. "After five years. After ten."
+"Yes," said Dorota Lind. "You always think that. But every year it isn't one lie any more, but one and a year. In the second year I'd have had to explain the first one. In the tenth, all ten." She looked down into the dark cold room. "And at some point I was the director. Then I was the one to whom people should have reported it."
+@fig quietteam | Two teams with the same number of mistakes. In one of them you only hear of a few, and that is the dangerous one.
+@case The fifth name
+"And Marek?" asked Zora. "He didn't take part?"
+For the first time the director's voice became uneven. "Josef was the technician. He'd been there for thirty-two years. He counted more exactly than all of us. When the Professor explained it to him, he put on his coat. He said, 'I can't write down that something's alive when it's dead.' Then he went down once more, to say goodbye, as he called it. On the next day he didn't come back."
+"And you crossed out his name."
+"The Professor did. I held the ruler."
+She stood up. It took her a moment, with one hand on the wall. Then she went into the third room without switching on the light. She knew the place by heart. She came back with something that Zora had never seen, a thin grey school notebook.
+"He left this on my desk," she said. "I've never shown it to anybody. I should've burned it a thousand times."
+@end
+
+## The honest book
+It was the real germination book of the spring of 1993. It had four hundred and twelve lines in small, upright handwriting. Blue Poppy: 0. Fast Pea: 81. Barley from Lomna: 0. Barley, black: 1.
+Zora ran her finger down the lines until she came to it.
+*4417, Red Widow. Tested 200. Alive: 11.*
+Behind the number there was a small stroke, as you make when you want to add something and are not sure whether you should. And then, in the same writing, but pressed so hard that you could feel it on the back of the page:
+Taken by me. J. M.
+She read it twice, and then once more aloud.
+"He stole them," she said.
+"Eleven grains," said Dorota Lind. "He reported it, as you can see. He was the most honest thief that I've ever met."
+"Where is he now?"
+"He died two years ago." She took the notebook back and closed it, very gently. "I read it in the paper."
+It was a perfectly simple sentence. But Zora had been listening to numbers for weeks, and she had developed an ear for things that go up when they ought to go down. How does somebody find such a notice in the paper, among so many? Only if she looks for it.
+@key
+A place without any reported mistakes is not a place without mistakes. Ask what happens there to a person who reports one.
+@end
+
+@words
+confession | n. | saying that you have done something wrong | 坦白 | a late confession
+report | v. | tell somebody officially | 通報 | report a mistake
+shocked | adj. | very surprised in a bad way | 震驚的 | she was shocked
+careful | adj. | trying not to make mistakes | 小心的 | clever and careful
+technician | n. | a person who does practical work in a laboratory | 技術員 | an experienced technician
+uneven | adj. | not smooth or regular | 不平穩的 | an uneven voice
+stroke | n. | a short line made with a pen | 一劃 | a small stroke
+honest | adj. | telling the truth | 誠實的 | an honest thief
+@end
+@quiz
+? Why did the Professor not want to report the damage?
+- He wanted to sell the seeds.
+- He had not noticed it.
++ He was afraid that the whole Seed House would be closed.
+- He thought that the seeds would recover.
+= 當時正在關閉花錢的機構，他怕一通報，其他五千多管也保不住。
+? What did Amy Edmondson understand?
++ Good teams talk about their mistakes more openly.
+- Good teams never make mistakes.
+- Hospitals should not be studied.
+- Clever people make the most mistakes.
+= 數字高不是錯比較多，是比較敢說；安靜的團隊反而危險。
+? Why did it become harder to tell the truth every year?
+- The papers had been burned.
+- Nobody was interested in seeds.
+- She had forgotten what had happened.
++ With every year there was more silence to explain.
+= 每拖一年，要解釋的就不只原本的錯，還有這些年的沉默。
+? What did J. Marek write in the notebook?
+- That all the seeds were alive
++ That he had taken the last eleven living grains
+- That the Professor was a thief
+- That he would come back
+= 「11 顆活著，由我帶走」：他連偷都誠實地記下來。
+@end
+@write What should a boss say when somebody reports a mistake? Write two or three sentences and explain them.
+A good boss should first say, "Thank you for telling me." It sounds strange, but the mistake has already happened, and now at least two people know about it. Then she should ask, "What do we have to do first?" and not "Who was it?" You can look for the reason tomorrow, when the water has stopped running. If the first sentence is a shout, there will be no second report. There will only be a wet floor that nobody has seen.
+@end
+
+# A Hole in the Map
+> Describe a pattern on a map and look for its cause.
+> Explain why a mixture can be safer than a perfect field.
+> Use a simple model of an epidemic.
+
+## Red pins
+Eleven grains. Thirty-two years. A man who was dead.
+"He could've eaten them," said Radek. "Or they never came up." "Somebody who writes down that he's stealing doesn't eat it," said Zora.
+But how do you look for a wheat in a whole country? She asked Teresa Holm. Teresa worked for the health office, and she drew maps of illnesses. Usually they were about people, but she said that a field was only a town with very quiet inhabitants.
+All summer the farmers had been reporting where the rust was. Teresa put a red pin into the map for every sick field. It was a sad picture. From the river to the mountains everything was red.
+Doctors have been doing this for a long time. In 1854 John Snow drew the deaths from cholera in London on a map of the streets, and they were lying around a water pump like flies around a lamp [10]. When people look at such a map, they look at the place where there are the most points.
+"I always look at the other thing as well," said Teresa. "Where are there none? And why?"
+In the red there was a hole. It was not large, perhaps four kilometres wide. The wind had blown over it like over everything else. In the middle of it there was a village with one church, one bakery and a hundred and sixty people.
+It was called Lomna.
+@fig mapwithhole | Every point is a sick field. The question is not only where the points are, but where there are none.
+
+## The untidy fields
+From the bus you could see it at once. The wheat around Lomna looked as if nobody had combed it. Most of it was short and blond, it was Gold 80 as everywhere. But in between, one here and three there, stood tall stems that looked over the others like adults in a school class. They had long beards, and the beards were red.
+Zora got off the bus one stop too early and walked the rest.
+She knelt down at the edge of the first field. The tall ones were completely healthy. And the short ones? She looked at twenty of them. On four she found a few orange wounds. That was all. They were the same wheat as in Radek's glass house, where not one single leaf had been clean.
+"Why aren't you sick?" she asked them.
+The answer had been found in China. In 1998 farmers in Yunnan mixed two kinds of rice in their fields, one that easily became ill and one that did not. They did it in all the fields of five townships, and in the next year of ten. In the mixed fields the sensitive rice had ninety-four per cent less of the disease than when it stood alone [11]. A sick plant can only infect a neighbour who can become ill. If a tough one is standing in between, the dust lands on it and finds no way in.
+```python
+import random
+
+def sick_share(tough):
+    random.seed(8)
+    size = 60
+    field = [[random.random() < tough for _ in range(size)] for _ in range(size)]
+    sick, new = {(30, 30)}, [(30, 30)]
+    field[30][30] = False
+    while new:
+        x, y = new.pop()
+        for a, b in [(x+1, y), (x-1, y), (x, y+1), (x, y-1)]:
+            if 0 <= a < size and 0 <= b < size and (a, b) not in sick:
+                if not field[a][b] and random.random() < 0.75:   # the dust arrives
+                    sick.add((a, b)); new.append((a, b))
+    return len(sick) / size ** 2
+
+for tough in [0, 0.15, 0.30, 0.45]:
+    print(f"{tough:4.0%} tough plants: {sick_share(tough):4.0%} of the field becomes sick")
+```
+```output
+  0% tough plants:  99% of the field becomes sick
+ 15% tough plants:  81% of the field becomes sick
+ 30% tough plants:   4% of the field becomes sick
+ 45% tough plants:   0% of the field becomes sick
+```
+It is a very simple model, real dust flies much further than to the next plant. But it shows something important. The disease does not become less and less quite evenly. There is a point at which the chain breaks.
+@case A handful from Anna
+In the bakery there was a woman called Ludmila with flour up to her elbows. "The tall ones?" she said. "That's Anna's wheat."
+"Who's Anna?"
+"In autumn, before we sow, everybody fetches a handful from the churchyard and mixes it with his own. It brings luck." She laughed. "I know, I know. But my mother-in-law did it, and I do it. And look at the others round about! Have they got any luck?"
+"Since when has this been done?" asked Zora. She was thinking of the Middle Ages. "Oh," said Ludmila. "It's an ancient custom. It must be ... wait. My Tomas was already at school." She counted on her white fingers. "Since 1995."
+@end
+@key
+Look for the place where nothing is happening. If everybody else is ill, the healthy one is the most interesting person in the room.
+@end
+
+@words
+pin | n. | a small thin piece of metal with a head | 大頭針 | red pins on a map
+inhabitant | n. | a person who lives in a place | 居民 | the inhabitants of the village
+epidemic | n. | a disease that spreads to very many | 流行病 | a model of an epidemic
+mixture | n. | different things put together | 混合物 | a mixture of two kinds
+infect | v. | give a disease to somebody | 傳染 | infect a neighbour
+sensitive | adj. | easily hurt or made ill | 敏感的 | a sensitive plant
+handful | n. | as much as you can hold in one hand | 一把 | a handful of wheat
+custom | n. | something that people have always done | 習俗 | an ancient custom
+@end
+@quiz
+? What was unusual about Lomna?
+- It had the most sick fields.
++ There were almost no sick fields around it.
+- It was not on the map.
+- It had no wheat at all.
+= 四周全紅，只有它是空白；沒發生的地方也是線索。
+? How do tough plants protect the sensitive ones?
+- They give them water.
+- They kill the wind.
++ They break the chain from one sick plant to the next.
+- They grow faster than the dust.
+= 病菌落在抗病株上進不去，傳染鏈就斷了。
+? What does the model leave out?
++ That real dust can fly much further than to the next plant
+- That plants can become ill
+- That fields have edges
+- That some plants are tough
+= 程式只讓病傳給隔壁，真實的孢子會隨風飛很遠，所以只是示意。
+? What was strange about the "ancient" custom?
+- Nobody in the village knew it.
+- It was forbidden by the church.
+- It only worked in spring.
++ It had begun only about thirty years ago.
+= 大家以為是古老習俗，其實從 1995 年才開始。
+@end
+@write Describe a custom in your family or town. Do you know when and why it began?
+On the last day of school all the children in our street throw one shoe over the wall of the old factory. Everybody says that it has always been like this. I asked my uncle, and he became red. In 1987 he had been so happy that he had kicked his shoe over the wall by accident. He went to fetch it, and his friends threw theirs after it, so that he would not have to look for it alone. That was the whole ancient custom.
+@end
+
+# Anna
+> Describe a place in which somebody has hidden something in plain sight.
+> Explain how a plant can stay the same for thirty years.
+> Say what can be saved and what is lost for ever.
+
+## The churchyard
+On most graves in Lomna there were roses or small green bushes. On one of them there was wheat.
+It stood in a square, as large as a bed, as tall as a man, and in the evening sun it was as red as a fox. The wind went through it, and it made a sound like someone who is turning the pages of a book.
+Anna Marek, 1941 to 1992. Josef Marek, 1939 to 2023.
+A girl was sitting on the wall with her legs hanging down. She was about eleven, she had a gap between her teeth, and she was watching Zora as a guard dog watches a postman.
+"You mustn't pick any," she said. "Only in September. And only a handful."
+"I won't," said Zora. "Do you look after it?"
+"Since Grandpa died." The girl thought about whether this was enough. "I'm Vesna. You've got to sow it yourself every year. If you only leave it standing, there'll be nothing left after a few years but grass. Grandpa said that wheat's like a dog. It's been living with us for so long that it can't do it alone any more."
+Zora had to sit down on the wall as well.
+
+## Eleven, then four hundred
+A wheat plant is a rather private person. Most plants need bees or wind to bring them pollen from others. Wheat usually does it alone, inside its own closed flower. Fewer than one or two in a hundred seeds have got a foreign father, as a rule, although it can be more in some kinds [12]. That is why you can sow it again and again, and the grandchildren look like the grandmother, even if there is another wheat behind the churchyard wall.
+From one grain come perhaps thirty or forty. In the autumn of 1993 Josef Marek had put eleven grains into the earth on his wife's grave, in three short rows. A churchyard is an excellent place for it. Nobody digs there, no cow comes in, nobody asks why an old man kneels there every evening.
+In the next summer there were enough for the whole grave. In the third summer he had too many. If there had been a hailstorm, or if the birds had come, all of it would have been gone in one night. So it had to get out. It had to be in as many hands as possible, and nobody was allowed to know why.
+"So he invented a custom," said Zora.
+"He told everybody that Grandma was bringing them luck," said Vesna. "It was a lie." She thought about it. "But it was true as well."
+@fig elevengrains | From eleven grains to a whole village. What is in many hands cannot be lost in one night.
+@case The notebooks
+In the house of the Mareks there was a shelf in the kitchen, between the salt and the clock. There were thirty-one grey school notebooks on it. Vesna's mother took down the first one and wiped it with her apron.
+*1994. Sown 11. Came up 9. Harvested 312 grains. Two plants were different, a little darker. Kept separately. Not mixed.*
+*1995. Sown 300. Rust: none.*
+So it went on, page after page, year after year, in small, upright handwriting. The last entry was from 2023, and it was shaky. After it another one began, in large round letters.
+*2024. Sown 412. Vesna.*
+"Why four hundred and twelve?" asked Zora very quietly.
+"I don't know," said Vesna. "He always did it like that at the end. He said, one for each of them."
+@end
+
+## What came back, and what did not
+In the university there was a cupboard with pressed plants. The botanist of 1931 had not only brought back a bag. He had also glued one ear on a sheet of paper, with a red beard as long as a hand. Zora was allowed to take a piece that was as large as a crumb.
+Old collections like this are treasures. In the nineteen-twenties and thirties the Englishman Arthur Watkins had wheat sent to him from thirty-two countries, more than eight hundred kinds of which are still alive today. When they were read letter by letter a few years ago, it turned out that the modern wheats contain only a part of all this variety. A large part of it had been left behind on the way [13].
+The result came on a Thursday again. By now Zora hated Thursdays a little.
+Leaf from Lomna and ear from 1931: the same population. Very probably direct descendants.
+She put her forehead on the table for a moment. Then she read the rest. However, the material from Lomna is much more uniform. We estimate that a large part of the original variety is missing.
+An old farm wheat is not one kind but a crowd. In the bag from 1931 there had been thousands of grains, and each of them had been a little different. Eleven had come through. They had had the thing against the rust. But whatever the others had known, about drought, or frost, or a disease that does not even exist yet, nobody would ever find out.
+And that was one tube. In the grey notebook there were hundreds more.
+@key
+You can save a kind and still lose most of what it knew. Eleven are infinitely more than none, and much less than all.
+@end
+
+@words
+grave | n. | the place where a dead person is buried | 墳墓 | wheat on a grave
+pollen | n. | fine powder in flowers | 花粉 | bring pollen
+hailstorm | n. | a storm with balls of ice | 冰雹 | a sudden hailstorm
+apron | n. | something you wear to keep your clothes clean | 圍裙 | wipe it with an apron
+entry | n. | something written in a book or diary | 紀錄（一則） | the last entry
+descendant | n. | a child, grandchild and so on | 後代 | direct descendants
+uniform | adj. | all the same | 一致的 | much more uniform
+drought | n. | a long time without rain | 乾旱 | survive a drought
+@end
+@quiz
+? Why did wheat on the grave have to be sown again every year?
+- The priest wanted it so.
+- The birds liked it.
++ Wheat has lived with people for so long that it hardly survives alone.
+- It was too tall for the churchyard.
+= 小麥是馴化作物，沒人照顧幾年內就會被雜草取代。
+? Why did the wheat remain almost the same for thirty years?
++ It usually fertilises itself inside its own flower.
+- It had been frozen.
+- There was no other wheat in the country.
+- Josef painted it red.
+= 小麥多半自花授粉，外來花粉通常只占百分之一二，所以後代很像祖先。
+? Why did Josef invent a custom?
+- He wanted to become famous.
+- He did not like the farmers.
+- He needed money for the grave.
++ He wanted the wheat to be in many places, so that it could not be lost at once.
+= 一場冰雹就能毀掉全部，分散到全村就安全了，又不必說明原因。
+? What was lost although the wheat had been saved?
+- The name
++ Most of the differences between the original plants
+- The red beards
+- The protection against rust
+= 十一顆只帶著原本族群的一小部分變異，其他的永遠找不回來。
+@end
+@write What would you keep if you could only save eleven small things from your home? Choose three and give your reasons.
+First I would take the wooden spoon with the burnt edge, because everything that my mother cooks tastes of it a little. Then I would take the list on the inside of the kitchen door, where our heights are written with a pencil. It would be difficult, for I would have to take the door as well. And I would take a button from my grandfather's coat. He always said that he would sew it on tomorrow. I would like to have at least one tomorrow of his.
+@end
+
+# Who Owns a Seed?
+> Discuss whether somebody should be allowed to own a living thing.
+> Explain why copies in many places are the best protection.
+> Look back and say what each subject added to the answer.
+
+## The man with the folder
+On the eighth of October a man with an expensive folder came to the Seed House. He worked for a company called Agrofin, and he had heard something.
+"We'd like to help," he said. "You've got a wheat. We've got laboratories. We protect it with a patent, we cross it into Gold 80, and in five years every farmer can buy it from us." He smiled at Vesna, who had come with her mother and was eating an apple. "And for you there'd be a very nice bicycle."
+"What's a patent?" asked Vesna.
+"It means that for some years nobody else may use it without asking us."
+"But everybody in Lomna's got some," said Vesna. "Do they have to ask you then?"
+There was a case like this. In 1994 an American bought a bag of yellow beans on a market in Mexico. He grew them at home, and in 1999 he received a patent on them. After that farmers in Mexico, whose families had been eating these beans for generations, had trouble selling them in the United States. Scientists compared the bean with those in a seed bank and showed that it was nothing new. It took ten years until the last court had decided that the patent was not valid [14].
+"It isn't an invention," said Zora. "Somebody's found it. And somebody else has kept it. That's something different."
+The man closed his folder. "Without money it'll stay a grave with grass on it," he said, not even in an unfriendly way. And the annoying thing was that he was partly right.
+
+## The drawer
+It was Dorota Lind who stood up. She went to her desk, and she pulled out the lowest drawer so far that it came out completely. She carried it across the room and put it in front of Zora.
+There were envelopes in it. They were all the same, small and brown. There was no sender on any of them. Each of them had a stamp from the post office in Lomna, and the date was always the same, a few days before Christmas.
+"Open one," she said.
+Zora opened the uppermost. There was no letter in it. There was only a single ear of wheat, dry and light, with a long red beard.
+There were twenty-nine envelopes. 1994. 1995. 1996.
+Nobody in the room said a word. Even the man with the folder had sat down again.
+"You knew it," said Zora at last. "All the time. You knew that it was alive."
+"He never wrote a line," said Dorota Lind. "He only wanted me to know. Every Christmas I put it into the drawer, and every Christmas I thought, tomorrow I'll go there. Then I'd only have had to say one sentence." She had taken off her glasses, and without them her face looked much younger. "The last one came three years ago. In the next December there was nothing. I went to the letter box eleven times that day."
+"And then I asked you about the rust," said Zora slowly.
+"Yes."
+"You could have given me something else. You could've said that there wasn't anything. But you said 4417. You told me to take the last tube." Now she understood the voice at the window, and the postman. "You wanted me to find it."
+"I wasn't brave enough to say it," said Dorota Lind. "I was only just brave enough not to stop you."
+@case The report
+On the next morning there was a letter to the ministry on the desk. It had one page. There were no beautiful words in it.
+In the winter of 1993 this house lost nearly all the 412 varieties in its third cold room, because the electricity had been switched off. We hid this. I took part in it, and I have hidden it for thirty-two years. So far we have found one of them again. A list is enclosed, with the correct numbers. They were counted by Josef Marek.
+I ask you to let the house continue and to look for another director.
+She had signed it, very neatly. Under it, in the same line, there was a free space.
+"For whom is that?" asked Zora. "You needn't," said the director. "But a report is better with a witness."
+Zora took the pen.
+@end
+
+## Eleven of eleven
+The ministry did not close the house. There was a great deal of shouting, in the newspapers and also in Parliament, and it lasted for three weeks. Then somebody calculated what the rust had cost in that summer, and compared it with an electricity bill.
+Dorota Lind had to leave the director's room. She was allowed to stay in the house, on her own wish, at a small table in the third cold room. She took down one tube after the other. She emptied out what did not belong in it, and she wrote a new label, by hand. Blue Poppy from Orsk. Lost in 1993. She did not throw the empty tubes away. She put them back in their places. It took her until spring, and when school classes came through, the children always stopped there, and not in front of the full ones.
+With the fields of the neighbours they found three more, a bean, a black barley and a pea. Somebody's grandmother had simply gone on sowing them.
+And the Red Widow travelled. That is how you protect a seed. It is the same as with a secret that you want to spread. Deep in the ice of a mountain on the island of Spitsbergen there is a vault in which seed banks from all over the world keep copies. When the collection near Aleppo could no longer be used because of the war in Syria, its people were able to fetch their own seeds from there in 2015. They grew them in Lebanon and in Morocco, and later they brought fresh ones back into the ice [15].
+There was no patent. Radek crossed the Widow with Gold 80, quite openly, and everybody was allowed to have the children. It would need years. But Agrofin sent a cheque, after all, without a condition. In the folder there had been a man with a grandfather in Lomna.
+@table What each subject added
+Subject | What it said
+Agriculture | If all fields are the same, one disease is enough
+Genetics | The wheat in the tube is Gold 80, from 1988
+Seed science | Seeds cannot get younger
+Statistics | 412 numbers go up, and chance does not do that
+Document analysis | The stamp was already broken
+History | A winter without money, and an unpaid bill
+Psychology | Fear makes beautiful reports
+Epidemiology | There is a hole in the map
+Law and ethics | Who has found it, and who has kept it?
+@end
+@fig seedhands | The road of the Red Widow. The straight line through the Seed House was broken. The other one went from hand to hand.
+On the twentieth of December Zora was alone in the laboratory. On the table lay a sheet of wet paper, and on it eleven grains from the churchyard. She had chosen the number herself, she could not help it. She had sealed the new tube with a strip of paper, and the seven had a bite in its foot, and she had written down the true date.
+She lifted the glass lid. Eleven tiny white roots.
+In the green book she wrote *11 of 11*. Then she looked at the row above it, at the 98 from 1994 in beautiful handwriting. She did not cross it out. She put a small star next to it, and at the bottom of the page she explained it.
+The doorbell rang. It was the post. There was a small brown envelope, without a sender, with a stamp from Lomna. It was addressed to Dorota Lind, in large round letters.
+Zora carried it down to the third cold room, and she did not open it. It weighed nearly nothing. If you held it to your ear and shook it a little, it sounded like someone turning a page.
+@key
+The safest place for something precious is not a strong lock. It is many hands, and somebody who writes down the true numbers.
+@end
+
+@words
+patent | n. | the right to be the only one who may use an invention | 專利 | a patent on a bean
+valid | adj. | accepted by the law | 有效的 | no longer valid
+invention | n. | something new that somebody has made | 發明 | not an invention
+envelope | n. | a paper cover for a letter | 信封 | a small brown envelope
+brave | adj. | not letting fear stop you | 勇敢的 | brave enough to say it
+witness | n. | a person who has seen something and says so | 見證人 | sign as a witness
+vault | n. | a very safe room | 保管庫 | a vault in the ice
+precious | adj. | very valuable | 珍貴的 | something precious
+@end
+@quiz
+? What happened with the yellow bean?
++ A patent was given for something that farmers had long been growing, and it was later declared invalid.
+- It was the first bean in the world.
+- It was eaten by a fungus.
+- The farmers sold the patent.
+= 墨西哥農民早就在種，美國人卻拿到專利，花了十年才被判無效。
+? What was in the brown envelopes?
+- Letters full of anger
+- Money for the electricity bill
++ An ear of the Red Widow, sent every Christmas
+- Photographs of the grave
+= 每年聖誕前一穗紅芒小麥，沒有寄件人，只是要她知道它還活著。
+? Why had Dorota given Zora the last tube?
+- She had forgotten what was in it.
++ She wanted the truth to be found, but did not dare to say it.
+- She wanted Zora to lose her job.
+- She thought that the seeds were real.
+= 她不敢開口，只剩下「不阻止別人發現」的勇氣。
+? Why are copies of seeds kept on Spitsbergen?
+- The plants grow better there.
+- Nobody else wanted them.
+- It is cheaper than a cellar.
++ If one collection is lost, the seeds still exist in another place.
+= 敘利亞戰爭時，阿勒坡附近的種子庫就靠那裡的備份重新繁殖。
+@end
+@write Should it be possible to have a patent on a plant? Give one reason for it, one against it, and your own opinion.
+A company that works on a new plant for fifteen years needs to earn its money back. If everybody could copy it on the first day, perhaps nobody would begin. On the other hand, no plant is completely new. Every wheat has ten thousand years of farmers behind it, and none of them ever sent a bill. I think that you should be paid for the part that you have really added. But what was already on the grandmother's field should stay there, with the gate open.
+@end
+
+@refs
+[1] Consequences of low genetic diversity. Teacher-Friendly Guide to the Evolution of Maize, Paleontological Research Institution. | https://maize.teacherfriendlyguide.org/index.php/genetic-diversity-and-evolution/consequences-of-low-diversity
+[2] Norin 10 wheat. Wikipedia; and CIMMYT on Norman Borlaug and semi-dwarf wheat. | https://en.wikipedia.org/wiki/Norin_10_wheat
+[3] Singh, N. and others. Efficient curation of genebanks using next generation sequencing reveals substantial duplication of germplasm accessions. Scientific Reports 9, 2019. | https://pmc.ncbi.nlm.nih.gov/articles/PMC6346010
+[4] The 141-year period for Dr. Beal's seed viability experiment: a hybrid surprise. American Journal of Botany, 2023. | https://pubmed.ncbi.nlm.nih.gov/37812737/
+[5] Seed storage. USDA Agriculture Handbook 66 (Harrington's rules of thumb). | https://webarchive.library.unt.edu/eot2008/20090305020046/http:/www.ba.ars.usda.gov/hb66/153seeds.pdf
+[6] Seed quality testing. Crop Genebank Knowledge Base, CGIAR; on the FAO Genebank Standards, 2014. | https://cropgenebank.sgrp.cgiar.org/index.php/crops-mainmenu-367/47-procedures/quality-testing
+[7] Learning the right lesson from Mendel's peas. University of Leeds. | https://www.leeds.ac.uk/news/article/3771/learning-the-right-lesson-from-mendels-peas
+[8] The tragedy of the world's first seed bank. Distillations, Science History Institute; a higher number in Institute of Plant Industry, Wikipedia. | https://www.sciencehistory.org/stories/magazine/the-tragedy-of-the-worlds-first-seed-bank
+[9] Amy Edmondson: psychological safety is critically important in medicine. Association of American Medical Colleges. | https://www.aamc.org/news/amy-edmondson-psychological-safety-critically-important-medicine
+[10] Broad Street Pump Outbreak. UCLA Fielding School of Public Health, John Snow site. | https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_a.html
+[11] Zhu, Y. and others. Genetic diversity and disease control in rice. Nature 406, 2000. | https://www.nature.com/articles/35021046
+[12] Gene flow in genetically modified wheat. PLoS ONE, 2011. | https://pmc.ncbi.nlm.nih.gov/articles/PMC3246478
+[13] Untapped diversity of historic wheat collection revealed. Rothamsted Research, 2024. | https://www.rothamsted.ac.uk/news/untapped-diversity-historic-wheat-collection-revealed
+[14] News release on the end of the Enola bean patent. ETC Group, 14 July 2009. | https://www.etcgroup.org/sites/www.etcgroup.org/files/publication/pdf_file/etcnr_enola_14july09.pdf
+[15] Withdrawal of ICARDA Aleppo seeds accomplished. Svalbard Global Seed Vault; and New seeds from Syria to the Svalbard Global Seed Vault, Government of Norway. | https://www.seedvault.no/news/withdrawal-of-icarda-aleppo-seeds-accomplished/
+@end
