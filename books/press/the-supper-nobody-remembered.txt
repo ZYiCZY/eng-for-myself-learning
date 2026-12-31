@@ -1,0 +1,720 @@
+title: The Supper Nobody Remembered
+subtitle: A Mystery of Memory, Numbers and the Sea
+level: B2
+subject: 流行病學
+colour: #8a3b2a
+intro: 海邊小鎮 Saint Orrin 辦了一場八十四人的晚宴，兩天後好幾個客人突然記不住新的事情。八十一歲的 Harriet 一直問同一個問題，而旅館老闆說，她在那晚簽字把土地讓給了他。二十八歲的 Mags 第一次自己帶隊調查，她要用流行病學、統計、記憶心理學、化學和海洋生態，找出是什麼偷走了大家的記憶，又是誰趁機占便宜。書裡有兩段很短的 Python，看不懂也不影響劇情。故事是虛構的，不能當成醫療建議。
+
+# The Same Question
+> Describe a patient who cannot keep new memories.
+> Explain what an epidemiologist does.
+> Write a simple case definition.
+
+## Room Nine
+"Has somebody fed the cat?" asked the old woman in the bed.
+"Yes, Mrs Lowe," said the nurse. "Your neighbour has fed the cat." "Oh, good." She looked out of the window at the grey sea. She had a clever face and very straight white hair. Two minutes went by. "Has somebody fed the cat?" she asked.
+Mags Dunne stood at the door with her coat still on. She had been driving for four hours, and she had been told that there was a problem with some food. Nobody had told her about this.
+"How long has she been like that?" she asked quietly. "Since yesterday at noon," said Dr Anselm Roux. He was the only specialist for the brain in the small hospital of Saint Orrin. "On Sunday she was sick, like many people. On Monday she got up and couldn't find the kitchen, in a house where she has lived for fifty years. She knows her name. She knows the capital of Peru. She can tell you what her wedding dress looked like. But whatever happens now runs through her like water."
+"Has somebody fed the cat?" asked Harriet Lowe.
+
+## One is bad luck
+Some people lose their new memories for a few hours and then get them back. They ask the same question again and again, while everything else in their head works. Doctors call this transient global amnesia. It looks terrible and is usually harmless, and after a day it is over [1].
+"I thought of that," said Dr Roux. "But a day has gone by. And there's a second reason." He opened the next door. In Room Ten a man of seventy was sitting on his bed with an accordion on his knees. He had a sailor's hands. "Good morning!" he said happily. "Are we there yet?"
+"That's Captain Joss," said Dr Roux. "He came in at four. And there are three more on the second floor."
+Mags took off her coat. She had studied mathematics before she studied diseases, and one thing had stayed with her from that time. One strange case is bad luck. Two are a coincidence. Five in one week, in a town with six thousand people, are a question.
+
+## The people behind the patients
+A doctor looks at one sick person and asks: "What is wrong with you?" An epidemiologist looks at many people and asks: "Why these ones, and not the others?" It is a different kind of question, and it needs a different kind of patience.
+Mags was twenty-eight. She worked for the National Institute of Health, and until now she had always carried somebody else's bag. This time her boss had the flu. "You know the steps," he had said on the telephone, between two coughs. "Just don't fall in love with your first idea."
+The first steps are the same everywhere. Make sure that the disease is real. Make sure that there are more cases than usual. Then write down, in clear words, who counts as a case [2]. This sentence is called a case definition. If it is too wide, you collect everybody who has a cold. If it is too narrow, you lose the people who could tell you something.
+@fig threequestions | Three plain questions stand at the beginning of every outbreak. Where the circles meet, you begin to look.
+@case The yellow card
+Mags wrote the definition on a yellow card and stuck it on the wall of the hospital canteen.
+"A case is a person who was in Saint Orrin after 1 November and who has (a) vomiting or strong stomach pain, or (b) confusion or loss of memory, without another known reason."
+"That's very dry," said Dr Roux. "Good," said Mags. "I don't want it to have an opinion."
+By the evening they had twenty-two people. Seventeen of them had only had a bad stomach. Five had lost their memory. The youngest of these five was sixty-four. And when Mags asked the first one's daughter where her father had been on Saturday, the daughter said: "Where everybody was. At the Harbour Supper."
+@end
+
+## A visitor with flowers
+As Mags was leaving, she met a man in the corridor. He was carrying a very large bunch of yellow roses. "Rufus Lang," he said warmly. "I own the Grand Hotel. Poor Harriet! We were all so happy on Saturday. And she'd just made the most generous decision of her life."
+"What decision?" asked Mags.
+"She signed the paper," said Rufus Lang. "At the supper. She's giving me the meadow behind the lighthouse, for the new building. We've been talking about it for years." He smiled sadly at the door of Room Nine. "I don't suppose that she remembers."
+@key
+A doctor asks what is wrong with one person. An epidemiologist asks why it happened to these people and not to others.
+@end
+
+@words
+epidemiologist | n. | a person who studies how diseases spread among people | 流行病學家 | a field epidemiologist
+amnesia | n. | a loss of memory | 失憶 | suffer from amnesia
+outbreak | n. | a sudden start of a disease in a place | （疾病）爆發 | investigate an outbreak
+coincidence | n. | two things that happen together by chance | 巧合 | pure coincidence
+confusion | n. | a state in which you cannot think clearly | 意識混亂 | signs of confusion
+harmless | adj. | not dangerous | 無害的 | a harmless disease
+generous | adj. | happy to give a lot | 慷慨的 | a generous decision
+meadow | n. | a field with grass and flowers | 草地 | a meadow by the sea
+@end
+@quiz
+? What could Harriet Lowe still do?
++ Remember things from long ago
+- Find her own kitchen
+- Remember what the nurse had just said
+- Say who had fed the cat
+= 她記得很久以前的事，但剛發生的事完全留不住。
+? Why did Dr Roux not believe in transient global amnesia?
+- Mrs Lowe was too young.
+- She had forgotten her name.
++ It lasted too long, and there were several patients.
+- She had never been sick.
+= 這種短暫失憶通常一天內就好，而且不會同時出現在好幾個人身上。
+? What is a case definition for?
+- It tells the patient how to get well.
+- It names the guilty person.
+- It explains the disease to children.
++ It says clearly who is counted.
+= 先講清楚「什麼樣的人算病例」，才不會亂數或漏數。
+? What did Rufus Lang say?
+- He had cooked the supper.
++ Mrs Lowe had signed a paper about her land.
+- He had seen the cat.
+- Mrs Lowe had bought his hotel.
+= 他說 Harriet 在晚宴上簽字把草地給他，而她現在記不得。
+@end
+@write Write a case definition for something harmless, for example "a tired student" or "a rainy day". Be so clear that two people would count in the same way.
+A case of "Monday face" is a student of our class who comes into the room on a Monday before nine o'clock and who does not answer the first "good morning". Students who are ill are not counted. Students who listen to music are counted only if they do not answer when the music has been switched off. Last Monday we had eleven cases, and one of them was the teacher.
+@end
+
+# Eighty-Four Guests
+> Read an epidemic curve.
+> Explain what a common source is.
+> Say why people's memories of a meal are not reliable.
+
+## The net hall
+The Harbour Supper took place every November in the old hall where the fishermen used to repair their nets. This year there had been eighty-four guests at nine long tables. There had been candles, a band and speeches, because the lifeboat of Saint Orrin was a hundred years old.
+"And there had been food for two hundred," said Cato Brandt, the cook. He was a huge man, and he looked as if he had not slept since Saturday. "Mussels in white wine. Potatoes. Fish pie. A soup for the ones who don't eat animals. Apple cake. I've been doing it for eighteen years. Nobody has ever been ill. Nobody!" His hands were shaking. "They're saying in the shops that I've poisoned the town."
+"I don't know that," said Mags. "I don't know anything yet. Can I have the seating plan?"
+
+## A hill with one top
+She asked every patient, or somebody from the family, one simple thing: at what hour did it begin? Then she drew little boxes on squared paper, one box for each person, one above the other.
+@fig epicurve | One box is one person. A single steep hill means that everybody met the cause at about the same time.
+Such a picture is called an epidemic curve, and it can tell you a surprising amount before you know the cause [3]. If a disease goes from person to person, you see a small hill, then a bigger one, then another. If something bad comes out of the tap every day, the boxes make a long, flat line. But if many people meet the same thing at the same hour, there is one steep hill with one top.
+Here the first boxes stood in the night from Saturday to Sunday. Most of them stood on Sunday before noon. On Monday there was almost nobody new. One hill, one top.
+"One meal," said Mags. "It isn't a virus that they gave to each other. They were all at the same place, and they all took the same thing home."
+
+## What did you eat?
+So now she only had to ask eighty-four people what they had eaten. "That'll be easy," said the young nurse who was helping her. By Wednesday evening he did not say this any more.
+"Did you have the fish pie?" "I think so. I always have it." "Did you have it this time?" "I must have." A husband was sure that his wife had taken cake. The wife was sure that she had not. One man described a wonderful chicken. There had been no chicken.
+We believe that we keep our meals in our heads like photographs. In fact we often answer with what we usually do. Researchers in Germany once asked guests of a canteen what they had eaten, and compared the answers with what had really been paid at the till. People forgot about a quarter of the things. They did not often invent food, but they left it out, and with every day that passed it became worse [4]. In another study, students were asked after one week and after two and a half weeks. After the first week, a lot was already gone [5].
+"So we need to be quick," said Mags. "And we must ask the healthy people in exactly the same way as the sick ones. If we only ask the sick, they will think harder, and they'll find something to blame."
+@case The other list
+"May I say something?" A small old lady had been sitting in the corner of the canteen for an hour, behind a newspaper. She wore binoculars around her neck. "Edie Carrow. I worked for the Orrin Herald for forty years. You're asking people for their memories. But a third of them had a telephone in their hand all evening."
+She was right. Mags put a note on the door of every shop: "Please send us your pictures of the supper. All of them. Also the bad ones."
+Two hundred and sixty pictures arrived in a day and a half. There were blurred candles and half faces. There was a great deal of dancing. And in the corner of almost every picture there was a plate.
+@end
+
+## Eighty voices
+In the end they had good answers from eighty of the eighty-four guests. For fifty-three of these, a picture could be used to check the answer. Twenty-two people had been ill. Fifty-eight had been well.
+Mags looked at the numbers and felt something that she would never have admitted to the families. It was the feeling that she used to have in front of a new mathematical problem, when all the pieces are on the table and nobody has touched them yet.
+"Don't fall in love," she said to herself.
+@table What the shape can tell you
+Shape of the curve | What it often means | Example
+One steep hill | Everybody met the cause at the same time | A bad dish at a wedding
+Several hills, each one bigger | It goes from person to person | Flu in a school
+A long, flat line | The cause is still there | Dirty water in a street
+@end
+@key
+Before you ask what the cause is, look at the shape. Time is a witness that nobody has talked to yet.
+@end
+
+@words
+seating plan | n. | a drawing that shows who sits where | 座位表 | look at the seating plan
+mussel | n. | a small sea animal in a black shell | 淡菜、貽貝 | a bowl of mussels
+epidemic curve | n. | a picture that shows how many people became ill and when | 流行曲線 | draw an epidemic curve
+steep | adj. | rising quickly | 陡的 | a steep hill
+common source | n. | one origin that many people have met | 共同感染源 | a common source outbreak
+canteen | n. | a place where people eat at work | 員工餐廳 | the hospital canteen
+invent | v. | make up something that is not real | 捏造、發明 | invent a story
+blurred | adj. | not clear, without sharp lines | 模糊的 | a blurred picture
+@end
+@quiz
+? What does one steep hill in the curve mean?
+- The disease goes from person to person.
++ Many people met the cause at about the same time.
+- The disease will come back every year.
+- The numbers are wrong.
+= 一個陡峭的高峰，代表大家在差不多的時間碰到同一個來源。
+? What did the German researchers find?
+- People remember every meal.
+- People always invent food.
+- The canteen was too expensive.
++ People often forget things that they have eaten.
+= 大約四分之一的食物被漏講；拖越多天漏得越多。
+? Why did Mags ask healthy people too?
++ To compare them with the sick people
+- To make them feel important
+- Because the sick people did not answer
+- Because she had too much time
+= 沒有健康的人當對照，就看不出哪一樣食物跟生病有關。
+? How did Edie Carrow help?
+- She cooked the soup.
+- She found the first patient.
++ She had the idea of using people's pictures.
+- She remembered everybody's plates.
+= 她提醒 Mags：客人的手機照片比記憶可靠。
+@end
+@write Try to write down everything that you ate three days ago. Which parts do you really remember, and which parts are only "what I usually do"?
+I know that I had noodles in the evening, because a friend dropped her chopsticks, and we laughed. That is a real memory. I have also written "coffee and toast" for the morning, but if I am honest, I do not see that breakfast in front of me. I have it every day, so I must have had it. About lunch I know nothing at all, and this worries me a little.
+@end
+
+# What They Ate
+> Compare the risk of two groups.
+> Explain why two things that go together are not always cause and effect.
+> Read the results of a short program.
+
+## The wrong question
+"Twenty-one of the twenty-two sick people had eaten mussels!" cried the young nurse. "So it's the mussels!"
+"Nineteen of them had eaten potatoes," said Mags. "Is it the potatoes?" He looked at the list. "Oh," he said.
+This is the most natural mistake in the world. We look at the sick people and ask what they have in common. But they have many things in common. They all have a nose. The useful question goes the other way round: of the people who ate this dish, how many became ill? And of the people who did not eat it, how many became ill? You need both numbers. A single one says nothing.
+The share of people who become ill in a group is called the risk. If the risk is the same with and without the potatoes, the potatoes are innocent, no matter how many sick people have eaten them.
+
+## Four dishes
+She wrote the answers into a small program, because at two in the morning she did not trust her own sums any more.
+```python
+#        dish        ate it: ill, all   did not: ill, all
+guests = [
+    ("mussels",   21, 48,   1, 32),
+    ("potatoes",  19, 70,   3, 10),
+    ("wine",      16, 50,   6, 30),
+    ("cake",      17, 60,   5, 20),
+]
+
+for dish, ill_yes, all_yes, ill_no, all_no in guests:
+    with_it = 100 * ill_yes / all_yes
+    without = 100 * ill_no / all_no
+    times = with_it / without
+    print(f"{dish:9} {with_it:4.0f}% {without:4.0f}%   {times:4.1f} times")
+```
+```output
+mussels     44%    3%   14.0 times
+potatoes    27%   30%    0.9 times
+wine        32%   20%    1.6 times
+cake        28%   25%    1.1 times
+```
+You can read the first line like this. Of the people who had eaten mussels, 44 per cent became ill. Of the others, only 3 per cent did. So the risk was fourteen times as high. For the cake and the potatoes the two numbers are nearly equal. This is what innocence looks like.
+@fig riskpairs | For each dish there are two bars: the people who had it, and the people who did not. Only one pair is really different.
+
+## The wine that did nothing
+"But look at the wine," said Dr Roux, who liked wine. "Thirty-two per cent against twenty. That isn't equal."
+"No. So I looked at who drinks wine." Mags pushed a second paper across the table. "The mussels came with white wine. People who took mussels usually took wine too. Now look only at the people who had wine but no mussels. There were ten of them. Not one was ill."
+There is a name for this trap. When two things travel together, the innocent one can look guilty because of the other. Statisticians call this confounding. In summer, people eat more ice cream, and more people drown. Nobody has ever been killed by the ice cream. Both of them come with the sun.
+To find out, you have to separate the travellers. You look at the wine drinkers without mussels, and at the mussel eaters without wine. It is like asking two friends the same question in two different rooms.
+
+## A farmer and her sea
+On Thursday morning everybody in Saint Orrin knew it: it was the mussels. By noon somebody had written POISON in red letters on the boat of Elin Moss.
+She was standing beside it with a bucket when Mags came. She was about forty, and she had been farming mussels in South Bay since she was a girl. They grew on long ropes in the clean, cold water.
+"I sold sixty kilos to the supper," said Elin. She was not crying, but her voice was very flat. "I ate them myself. My children ate them. I have a paper from the laboratory, from last week. My water's clean." She threw the brush into the bucket. "It doesn't matter, does it? Nobody will ever buy from me again."
+"Were they all yours?" asked Mags. "All the mussels?" "I sold sixty kilos," said Elin again. "I don't know how many he used."
+@case Ninety
+"Ninety," said Cato Brandt. He had to sit down. "I'd ordered ninety. On Friday Elin said that she could only give me sixty, because of the storm. So I called Perrin Cole. He sells fish. He always has something." He looked up. "He brought me the other thirty on Saturday morning. They looked just the same. They even had a label. South Bay, it said. Like hers."
+Mags wrote it down. She did not say anything, because of her boss and because of love. But there was a small door in the wall now, where there had not been one before.
+@end
+@key
+Never ask only what the sick people did. Ask how often it went wrong with it, and how often without it.
+@end
+
+@words
+risk | n. | how likely it is that something bad will happen | 風險 | a high risk
+in common | phr. | shared by two or more people | 共同的 | have nothing in common
+innocent | adj. | not guilty | 無辜的 | prove that he is innocent
+confounding | n. | a mix-up of two causes that appear together | 干擾、混淆 | the problem of confounding
+separate | v. | keep or take apart | 分開 | separate the two groups
+drown | v. | die under water | 溺水 | drown in the sea
+label | n. | a piece of paper that gives information about a product | 標籤 | read the label
+laboratory | n. | a place where scientists do tests | 實驗室 | a report from the laboratory
+@end
+@quiz
+? Why was "nineteen sick people had eaten potatoes" not useful?
+- Because potatoes are healthy
+- Because the number was wrong
+- Because nobody likes potatoes
++ Because the risk was about the same without potatoes
+= 要比較「有吃」和「沒吃」的發病比例，只看病人吃了什麼會誤導。
+? What does "fourteen times" mean in the first line?
+- Fourteen people had eaten mussels.
++ The risk with mussels was fourteen times the risk without them.
+- The mussels were cooked for fourteen minutes.
+- Everybody ate fourteen mussels.
+= 44% 除以 3.1% 大約是 14，代表風險差很多倍。
+? Why did the wine look guilty at first?
++ People who had mussels often had wine too.
+- The wine was very old.
+- Dr Roux had drunk it.
+- The wine had been made in South Bay.
+= 吃淡菜的人常配白酒，兩者一起出現，酒就被連累了。
+? What did Mags learn from the cook?
+- He had never bought mussels.
+- He had eaten all the mussels himself.
++ One part of the mussels had come from another seller.
+- The mussels had been frozen.
+= 九十公斤裡只有六十公斤是 Elin 的，另外三十公斤來自魚販 Perrin Cole。
+@end
+@write Find two things that often go together but do not cause each other. Explain what is behind both of them.
+In our street, many people carry umbrellas on the days when there are traffic accidents. The umbrellas do not cause the accidents. On both kinds of day it is raining: the rain makes people take an umbrella, and it also makes the road slippery. If I wanted to be sure, I would look at a sunny day on which everybody carries an umbrella, but I have not seen one yet.
+@end
+
+# The Star in the Mirror
+> Describe two different kinds of memory.
+> Explain what we have learned from a famous patient.
+> Say why a person can tell something false without lying.
+
+## A pencil and a mirror
+Dr Roux put a sheet of paper with a star on the table. In front of it he put a mirror, and he held a piece of cardboard above it, so that Harriet Lowe could see her hand only in the mirror.
+"Please draw along the lines," he said. It is much harder than it sounds. In the mirror, up is down, and the hand goes the wrong way. Harriet's line looked like the path of a drunken ant. "How silly!" she said, and laughed.
+They did it ten times on Tuesday, and ten times on Wednesday. On Thursday he put the star in front of her again. "Have you ever done this before?" "Never in my life," said Harriet. Then she took the pencil and drew a nearly perfect star.
+She stopped, and looked at her own hand. "Now, how did I do that?" she asked.
+
+## The man who taught us
+In 1953 an American called Henry Molaison had an operation on his brain, because he had terrible epileptic attacks. The attacks became better. But the doctors had taken away a part on both sides that is called the hippocampus, and from that day he could not keep new memories. He lived for another fifty-five years. For a long time he was known to science only by two letters, H. M.
+The psychologist Brenda Milner visited him for many years, and each time he met her for the first time. She was the one who gave him the star and the mirror. He became better and better at it from day to day, and each day he said that he had never done it [6].
+So memory is not one box. There is a memory that knows that: that the cat has been fed, that today is Thursday. And there is a memory that knows how: how to ride a bicycle, how to tie a shoe, how to draw a star in a mirror. They live in different places. You can lose one and keep the other [6].
+@fig twomemories | Two kinds of memory. In Room Nine only the left side was damaged.
+In Room Ten Captain Joss could not say what year it was. But when somebody put the accordion into his hands, he played for an hour without a single mistake.
+
+## A hole in the same place
+"So what do we know?" said Mags. They were sitting on the stairs behind the kitchen, where Dr Roux was allowed to smoke and did not. "Five people. In all of them, the memory for new things is broken, and nearly everything else works."
+"It's as if somebody had touched one single switch," said Dr Roux. "The hippocampus. Not the language, not the old memories, not the hands. A blow on the head doesn't do this to five people. A virus could, but then they would have a high fever, and they don't."
+"And a poison?" He thought about it. "There are poisons that make you sleep, and poisons that stop your heart. But one that goes to this place, and leaves the rest?" He shook his head. "I have read about it once. A long time ago. I can't remember where." Then he heard what he had said, and they both began to laugh. It was the first time in four days.
+
+## It was raining
+On Friday Rufus Lang came again. This time he had no roses. He had a lawyer.
+Mags was sitting in the corner of Room Nine with her papers. He did not see her at once. "Harriet, my dear," he said, and he took the old woman's hand. "You remember our evening. You signed the paper for me. You were sitting beside me, and it was raining so hard on the roof, and you said, 'Rufus, give me the pen.'"
+Harriet looked at him. Something moved in her face, like a person who is looking for a light in a dark room. "Yes," she said slowly. "It was raining. I said, 'Give me the pen.'" "There you are!" said Rufus to the lawyer.
+@case Ten minutes later
+When they had gone, Mags sat down on the bed. "Mrs Lowe, may I ask you something? On that evening, when you signed, who gave you the pen?" "Rufus did," said Harriet at once. "It was raining. He had a red scarf." She seemed very sure.
+"And the horse?" asked Mags. "The horse that came into the hall?" It was a terrible thing to do, and she was ashamed of it. Harriet closed her eyes. "Such a beautiful horse," she said. "Everybody was so surprised."
+There had been no horse. And Mags had seen two hundred and sixty pictures of that evening. In the ones that had been taken in front of the door, there were stars.
+@end
+
+## Honest lies
+Harriet was not lying. When there is a hole in our memory, the brain does not like it, and it quickly puts something there. It takes pieces of old evenings, and it takes what other people have just said. The person then really believes it. Doctors call this confabulation, and some have called it "honest lying": the story is false, but nobody wants to deceive anybody [7].
+It is strongest in people whose brain has been hurt. But a small version of it lives in all of us. That is why the police should never ask, "Was the man's coat green?" They should ask, "What was he wearing?"
+"So she can't tell us whether she signed," said Dr Roux.
+"No," said Mags. "And he knows it."
+@key
+A person without a memory can be given one. Be careful with every question that already has the answer in it.
+@end
+
+@words
+mirror | n. | a piece of glass in which you can see yourself | 鏡子 | look in the mirror
+hippocampus | n. | a part of the brain that helps us to keep new memories | 海馬迴 | damage to the hippocampus
+operation | n. | a treatment in which a doctor cuts the body open | 手術 | have an operation
+skill | n. | something that you have learned to do well | 技能 | a practical skill
+fever | n. | a body temperature that is too high | 發燒 | a high fever
+poison | n. | something that makes you ill or kills you | 毒物 | a strong poison
+deceive | v. | make somebody believe something false on purpose | 欺騙 | deceive the police
+confabulation | n. | a false memory that the person believes | 虛談（無意識的假記憶） | a case of confabulation
+@end
+@quiz
+? What did Harriet's drawing on Thursday show?
+- She had been lying about her memory.
++ Her hand had learned something that she could not remember learning.
+- She had seen the star as a child.
+- The mirror was broken.
+= 技能記憶還在，所以手越畫越好，但她完全不記得練習過。
+? What did Brenda Milner discover with Henry Molaison?
+- Memory cannot be studied.
+- People with amnesia cannot learn anything.
++ There is more than one kind of memory.
+- The hippocampus controls the hands.
+= 「知道什麼」和「知道怎麼做」是兩套不同的記憶。
+? Why did Mags ask about a horse?
++ To test whether Harriet would accept a false memory
+- Because she had seen a horse in the pictures
+- Because Rufus owned a horse
+- To make Harriet laugh
+= 她要確認 Harriet 會把別人說的話當成自己的記憶。
+? What is confabulation?
+- A clever lie to win money
+- A dream during the day
+- A disease of the ears
++ A false memory that the person honestly believes
+= 當事人不是在說謊，大腦自動把記憶的空洞補起來了。
+@end
+@write Which things does your body know how to do, although you could not explain them well? Describe one of them.
+I can type without looking at the keys. If you ask me where the letter B is, I have to move my fingers in the air to find out. My hands know it, and I do not. My grandfather was the same with bread: he never measured anything. When I asked him how much water he used, he said, "Until it's right," and he was annoyed, because he really thought that this was an answer.
+@end
+
+# The Woman Who Ate No Mussels
+> Explain why exceptions are useful to a detective.
+> Describe how a map or a plan can answer a question.
+> Say how you can find out whether something was only luck.
+
+## Two problems
+There were two things that did not fit, and Mags wrote them on the wall in large letters.
+The first was a woman called Nina Abbott. She was seventy-one, she had been very ill on Sunday, and she had not eaten one mussel. She had not eaten any animal since 1989.
+The second problem was the opposite. Forty-eight people had eaten mussels, and twenty-seven of them were perfectly well. Some of these had taken three plates.
+"Every theory has a few that don't fit," said Dr Roux. "Can't you just leave them out?" "No," said Mags. "Those are my favourites."
+
+## A widow in Hampstead
+In the late summer of 1854, more than five hundred people died of cholera within a few streets of London. The doctor John Snow believed that the disease came from the water of one pump, in Broad Street. Nearly all the dead had lived close to it. But there were exceptions, and he went to look at every one of them.
+Beside the pump there was a brewery, and its workers were well. Snow asked why. They were given beer, and the brewery had a well of its own. They never drank from the pump [8].
+And far away, in Hampstead, a widow had died of cholera although there was no cholera in Hampstead at all. Snow rode there and talked to her son. She had once lived near Broad Street, and she liked the taste of the water so much that a cart brought her a bottle of it from the pump [9].
+Both of them had looked like arguments against his idea. When he understood them, they became the strongest arguments for it.
+@fig exceptions | Two people who do not fit. Behind each of them there is a reason, and the reason makes the theory stronger.
+
+## The soup
+"I had the soup," said Nina Abbott. "The vegetable soup. I always tell them, and they always make me one." She was still pale, but she had an excellent memory. "It was very good. Better than last year."
+Mags went back to Cato Brandt. He was sitting in his dark kitchen. "What was in the soup for Mrs Abbott?" "Vegetables," he said. "Carrots, leeks, a potato." "And what else?" He began to say something, and then he stopped. She could see him going back through that evening, from pot to pot.
+"I'd run out of vegetable stock," he said slowly. "I needed half a litre of something with taste. And there was the big pot, from the first mussels." He put his hands over his face. "I gave her the water. Oh God, I gave her the mussel water. She trusts me!"
+"Mr Brandt," said Mags, and she could not help smiling, "you have no idea how much you've just helped."
+So the thing that made people ill was not only in the mussels. It could go from the mussels into hot water. And it had not been destroyed by an hour of boiling. A living germ would hardly have done that.
+
+## Nine tables
+For the second problem she took the seating plan and a red pencil. She made a red dot for each person who had eaten mussels and become ill, and a small ring for each one who had eaten them and stayed well.
+When she had finished, she did not need any mathematics. A child could have seen it.
+@fig tableplan | The nine tables of the net hall. A dot is a mussel eater who became ill, a ring is one who stayed well. Look at where the dots stop.
+All the dots were at tables one to five. At tables six to nine, twenty-two people had eaten mussels, and not a single one was ill.
+"How did you serve them?" she asked the cook on the telephone. "One pot after the other," he said. "The first pots went to the front. That was the bag from Perrin Cole, because it was nearest to the door. Then we opened Elin's. We never finished hers."
+@case Could it be luck?
+"Perhaps it was only luck," said the young nurse. He had learned to say such things, and Mags was proud of him.
+"Let's ask the computer. Imagine that the tables have nothing to do with it. I take the forty-eight people who ate mussels, and I give the twenty-one illnesses to them by chance, like playing cards. How often do all of them land at the first five tables?"
+@end
+```python
+import random
+
+random.seed(7)
+people = ["front"] * 26 + ["back"] * 22
+rounds = 100000
+all_front = 0
+most = 0
+
+for i in range(rounds):
+    ill = random.sample(people, 21)
+    front = ill.count("front")
+    most = max(most, front)
+    if front == 21:
+        all_front += 1
+
+print("rounds played:            ", rounds)
+print("all 21 at the front tables:", all_front)
+print("most that ever sat there:  ", most)
+```
+```output
+rounds played:             100000
+all 21 at the front tables: 0
+most that ever sat there:   18
+```
+"So it can happen," said the nurse, "but we would have to give a hundred thousand suppers, and it still wouldn't." "Then let's believe the tables," said Mags.
+On Friday evening she drove to the harbour. Elin Moss was sitting in her boat in the dark, beside the red letters. "It isn't you," said Mags. "I can't say it officially until tomorrow. But it wasn't your bag." Elin said nothing. She only held on to the side of the boat, as if the sea had moved.
+@key
+Do not throw away the cases that do not fit. They often hold the key.
+@end
+
+@words
+exception | n. | something that does not follow the rule | 例外 | an exception to the rule
+theory | n. | an idea that explains facts | 理論 | test a theory
+widow | n. | a woman whose husband or wife has died | 寡婦 | a rich widow
+pump | n. | a machine that brings water up from the ground | 抽水泵 | a water pump
+stock | n. | water in which meat, fish or vegetables have been cooked | 高湯 | vegetable stock
+boil | v. | heat a liquid until it bubbles | 煮沸 | boil the water
+germ | n. | a very small living thing that can make you ill | 病菌 | kill the germs
+officially | adv. | in a formal way, by somebody with authority | 正式地 | officially closed
+@end
+@quiz
+? Why was the widow in Hampstead important for John Snow?
+- She had seen the first patient.
+- She owned the brewery.
++ She had drunk water from Broad Street although she lived far away.
+- She had never been ill.
+= 她住很遠卻染病，因為有人專程送那口井的水給她喝，反而證明了水的問題。
+? Why had Nina Abbott become ill?
++ There was mussel water in her soup.
+- She had secretly eaten mussels.
+- She had eaten too much cake.
+- She had the flu.
+= 廚師用煮淡菜的水當高湯，所以沒吃淡菜的她也中毒了。
+? What did the plan of the tables show?
+- The sick people had sat near the band.
+- The tables were too small.
+- Everybody at the front had been ill.
++ Only mussel eaters at tables one to five had been ill.
+= 第一到五桌吃到 Perrin Cole 那袋，第六到九桌吃的是 Elin 的。
+? What did the program do?
+- It counted the mussels in the pot.
++ It gave the illnesses to people by chance, many thousands of times.
+- It found the name of the poison.
+- It planned the next supper.
+= 用隨機分配模擬「純粹運氣」，看看這種結果有多罕見。
+@end
+@write Think of a rule that you believe in ("People who get up early are more successful"). Name one exception and explain what it could teach you.
+I believe that people who read a lot write well. My uncle reads three books a week, and his emails are terrible. So I asked him about it. He said that he never reads his own sentences again, because he already knows what is in them. Now I think that reading gives you the ear, but you still have to listen to yourself.
+@end
+
+# What the Machine Saw
+> Explain in simple words how a mixture can be separated.
+> Describe how a new poison was found in 1987.
+> Say why cooking does not always make food safe.
+
+## Two bags in a freezer
+A good cook throws nothing away. In Cato Brandt's freezer there were two bags of cooked mussels, one from the first pots and one from the last, each with a date in blue pencil.
+At five on Saturday morning Mags put them into a box with ice and drove to the capital. The laboratory was on the fourth floor of a grey building, and in the laboratory was Halima Noor. She was small and quick, and she wore headphones. She was the best chemist in the country, and she did not like conversation before ten.
+"What am I looking for?" asked Halima. "I don't know," said Mags. "It goes into hot water. It isn't destroyed by boiling. It makes people sick, and in some of them it hurts the hippocampus." Halima took off the headphones. "Say that last part again," she said.
+
+## A cold winter in Canada
+Late in 1987, people in Canada began to fall ill after eating mussels. They were sick, and then some of them became confused, and some lost their memory. More than 250 reports came in, and 107 people fitted the case definition. Three of them died [10]. When doctors tested some of the patients months later, twelve still had serious trouble with keeping new memories, while most of their other abilities had hardly suffered [11].
+At first nobody knew what it was. The mussels came from the east coast of Prince Edward Island, and they had passed all the usual tests. A team of chemists in Halifax worked through Christmas. By January they had it: domoic acid, a substance that nobody had been afraid of until then [12].
+"It looks a little like something that our nerves use every day," said Halima. "Nerve cells talk to each other with a substance called glutamate. Domoic acid fits into the same lock. But it doesn't say one word and stop. It shouts. The cells are excited for so long that they die of it. And in the hippocampus there are a great many of these locks."
+"So it has a name," said Mags. She thought of the old woman and the cat. "Amnesic shellfish poisoning," said Halima. "But that's only what I hope. Now let's ask the machine."
+
+## A race through a tube
+How do you find one substance among thousands? You let them race.
+A few drops of the mussel water are pushed through a long, thin tube. The tube is filled with fine powder. Some substances like the powder and stay with it, so they are slow. Others do not care about it and run through quickly. At the end of the tube there is a light, and each time a substance comes out, a pen makes a little hill. This is called chromatography. The time of the hill tells you who it may be. The size of the hill tells you how much there is.
+But a time alone is not a name. So Halima took a bottle of pure domoic acid from the cupboard and sent it through the same tube. Its hill came after nine minutes and a half. Then came the bag from tables six to nine. At nine and a half there was nothing, only a flat line.
+Then she put in the bag from tables one to five.
+@fig racepeaks | Three races through the same tube. The pure sample shows where to look. Only one of the two bags has a hill in the same place.
+The pen went up, and up, and it nearly left the paper. Halima weighed the masses of the pieces with a second machine, because she never believed one machine alone. It was the same substance. She did a short sum.
+"In many countries you may have twenty milligrams in a kilo of mussels," she said. "That's the limit [13]. Yours has three hundred and ten."
+@table What each test can and cannot say
+Test | What it says | What it does not say
+The curve | One meal, one evening | Which dish
+The risk of each dish | Mussels, not cake | Which mussels
+The seating plan | Only the first bag | What was in it
+The laboratory | Domoic acid, 310 mg per kilo | How it got there
+@end
+
+## Why cooking did not help
+"But they boiled them for ages," said Mags. "You can kill a germ," said Halima. "You can't kill a substance. It was never alive. Domoic acid doesn't care about your cooking. A part of it goes out into the water, that's all [13]. So if you drink the water too, you've got everything back."
+"The soup," said Mags. "What soup?" asked Halima. When she heard the story, she laughed so loudly that somebody came from the next room. "That's the most beautiful proof that I've ever heard," she said. "Poor woman."
+And you cannot see it, or smell it, or taste it. A mussel that is full of domoic acid is as fresh and healthy as any other. It does not even harm the mussel.
+@case A call to the hospital
+"There's no medicine against it," said Dr Roux on the telephone. "We can only help the body while it gets rid of the stuff, and stop the attacks if there are any." He was silent for a moment. "I remember now where I'd read it. It was in my first year. I had an exam on it. I got a very good mark."
+"And the patients?" "Two of them are better today. Really better. The Captain knew my name this morning." He did not say anything about Room Nine, and Mags did not ask.
+@end
+@key
+Heat can kill a germ, but it cannot kill a substance. "Well cooked" does not always mean "safe".
+@end
+
+@words
+freezer | n. | a machine that keeps food very cold | 冷凍櫃 | put it in the freezer
+chemist | n. | a scientist who studies substances | 化學家 | an experienced chemist
+substance | n. | a material with its own qualities | 物質 | a dangerous substance
+nerve cell | n. | a cell that carries messages in the body | 神經細胞 | damaged nerve cells
+chromatography | n. | a way to separate the parts of a mixture | 層析法 | liquid chromatography
+pure | adj. | not mixed with anything else | 純的 | a pure sample
+limit | n. | the highest amount that is allowed | 上限 | above the legal limit
+proof | n. | facts that show that something is true | 證據 | a clear proof
+@end
+@quiz
+? What was new about the poison in 1987?
++ Nobody had known that it was dangerous in mussels.
+- It had been made by a factory.
+- It only worked in winter.
+- It could be seen in the water.
+= 一九八七年以前，沒有人想到軟骨藻酸會出現在淡菜裡害人。
+? How does domoic acid hurt the brain?
+- It cools the nerve cells down.
+- It eats the skull.
+- It stops all blood.
++ It excites certain nerve cells so much that they die.
+= 它跟神經的傳訊物質很像，會讓細胞一直過度興奮到死掉。
+? Why did Halima first test pure domoic acid?
+- To clean the tube
++ To know where its hill appears
+- To poison the mussels
+- To save money
+= 先知道標準品幾分鐘出現，才能跟樣品的峰比對。
+? Why did boiling not make the mussels safe?
+- The water was too cold.
+- The cook had forgotten the salt.
++ The poison is a substance, not a living thing, and heat does not destroy it.
+- The mussels had been frozen.
+= 煮沸能殺菌，但毒素不是活的，只會有一部分溶到湯裡。
+@end
+@write Explain to a friend why "I cooked it for a long time" is not always enough. Use one example that is not from this book.
+Think of a pan with a drop of cleaning liquid in it. You can boil your soup in it for three hours, and it will still taste of cleaning liquid, because there is nothing in it that could die. Cooking is a very good weapon against small living things. But against a wrong substance, only two things help: not putting it in, or not eating it.
+@end
+
+# The Birds on the Harbour Road
+> Describe how a poison can move through a food chain.
+> Explain why the sea can change from one week to the next.
+> Say what a label on food is for.
+
+## Page six
+Edie Carrow was waiting on the steps of the hospital, with her binoculars and a brown envelope.
+"You said on the radio that it comes from the sea," she said. "So I went down to the cellar of the Herald." She took out a page as yellow as butter. It was from October 1974. BIRDS FALL ON HARBOUR ROAD, it said. "I wrote that. I was twenty-six. They flew into the lamps. They ran around in the street like drunk people. My boss put it on page six, between a wedding and a lost dog."
+"What was it?" "Nobody ever found out. But that isn't why I'm here." She put her hand on the binoculars. "I count birds every morning. On the Monday before the supper there were eleven dead gulls in Grey Cove. On Tuesday there were thirty. One was swimming in circles. I called the town hall, and they told me to write an email."
+
+## A night in California
+On 18 August 1961, the people of Capitola in California woke up in the middle of the night. Hundreds of seabirds were flying against their houses. A film director who often lived near there read about it in the newspaper and asked for a copy. His name was Alfred Hitchcock, and two years later the whole world was afraid of birds [14].
+What had been wrong with them? Fifty years later, researchers opened old bottles. In that same summer somebody had caught tiny animals from the bay and kept them in a museum. In the stomachs of these animals there were tiny algae, and most of them were of a kind that can make domoic acid [14]. It is not a proof, because nobody had kept a bird. But it is a good answer to a very old question.
+"So the birds knew it first," said Edie. "The birds always know it first," said a deep voice behind them. "It's only that they never write an email."
+
+## The man with the small nets
+The voice belonged to Torben Lund. He was two metres tall, and he studied creatures that are too small to see. "They told me that you're looking for me," he said. "I've been trying to find you since Wednesday."
+He put a drop of water under his microscope. Mags looked. She saw long, thin needles of glass, lying one behind the other like boats on a canal. They were beautiful.
+"These are diatoms," said Torben. "Tiny plants, if you like. They make a large part of the air that you're breathing. Most of them are harmless. This kind is called Pseudo-nitzschia, and sometimes, when it feels bad, it makes domoic acid."
+"When does it feel bad?" "If I knew that exactly, I would be famous. In 2015 the sea off the west coast of North America was much too warm. Then fresh food for the algae came up from the deep water, and there was a huge bloom, from California to Alaska. They had to close the crab fishing for months [15]. Here it was a warm autumn, and at the end of October came the first storm. And after that there were six quiet days with sun, in a small cove where the water hardly moves."
+@fig foodchain | One small thing is eaten by a bigger one, and the poison travels with it. The mussel is not harmed, but the next ones are.
+A mussel eats by pumping water through its body all day and keeping what is in it. It cannot choose. If the water is full of needles, the mussel is full of needles. South Bay is open, and the current washes it clean. Grey Cove is a bathtub.
+
+## The notice
+"I took a sample in Grey Cove on Tuesday," said Torben. "Four days before the supper. On Wednesday I had the result, and I closed the cove. Nobody was allowed to take any mussels from there."
+"Who knew about it?" "It was on our website. It was on the board at the harbour. And I called all four fish sellers myself." He counted them on his large fingers. The fourth was Perrin Cole.
+@case The little tag
+Every sack of mussels has to have a tag. It says who took them out of the sea, when, and where. In many places a restaurant has to keep these tags for ninety days, so that people can go back if something happens [16]. Most cooks think that this is silly. Cato Brandt had them all on a nail, back to August.
+Mags put two of them beside each other on the table. Both of them said South Bay. Both had the farm number of Elin Moss. "That one's mine," said Elin. "That one isn't. I write my sevens with a line through them." She bent down until her nose nearly touched the paper. "And he's got the date wrong. On 6 November we had the second storm. I didn't go out at all. Nobody went out in South Bay. You couldn't have."
+"But in Grey Cove?" asked Mags. "In Grey Cove," said Torben slowly, "you can always go out. That's the trouble with it."
+@end
+@key
+When something strange happens to the animals, write it down. It may be the first line of a story about people.
+@end
+
+@words
+binoculars | n. | glasses for seeing things that are far away | 雙筒望遠鏡 | a pair of binoculars
+gull | n. | a large white bird that lives near the sea | 海鷗 | a hungry gull
+algae | n. | simple plants that live in water | 藻類 | tiny algae
+bloom | n. | a sudden growth of algae in water | 藻華 | a harmful bloom
+microscope | n. | an instrument that makes small things look big | 顯微鏡 | look through a microscope
+current | n. | a movement of water in one direction | 水流、洋流 | a strong current
+tag | n. | a small label that is fixed to something | 標牌 | read the tag
+food chain | n. | a line of living things in which each eats the one before | 食物鏈 | at the end of the food chain
+@end
+@quiz
+? What did Edie see a few days before the supper?
+- A ship without a crew
++ Many dead gulls in Grey Cove
+- A new kind of mussel
+- Perrin Cole with a boat
+= 晚宴前幾天，Grey Cove 已經有三十隻死掉的海鷗，但沒人當一回事。
+? Why do scientists think that domoic acid was behind the birds of 1961?
++ Tiny sea animals from that summer had eaten algae that can make it.
+- Hitchcock had said so.
+- A bird had been kept in a freezer.
+- The people of Capitola had lost their memory.
+= 博物館留下當年的浮游動物，胃裡大多是能產生毒素的藻類。
+? Why was Grey Cove more dangerous than South Bay?
+- There were more people.
+- The water was deeper.
+- It had no birds.
++ The water hardly moved there, so the algae stayed.
+= Grey Cove 像浴缸，水不流動，藻類就一直留在裡面。
+? What was wrong with the second tag?
+- It had no date.
+- It was written in red.
++ It gave a place and a day that could not be true.
+- It was too old.
+= 標牌寫 11 月 6 日在 South Bay 採的，可是那天有暴風雨，根本沒人出海。
+@end
+@write Edie writes an email to the town hall about the dead gulls. Write it for her. Be short, clear and hard to ignore.
+Dear Sir or Madam, This morning I counted thirty dead gulls in Grey Cove. Yesterday there were eleven, and in a normal week there are none. One living bird was swimming in circles. I do not know the reason, but people collect mussels in that cove. Could you please send somebody today, and tell me the name of that person? I will be on the beach until noon. Edie Carrow
+@end
+
+# Who Remembers?
+> Follow a chain of evidence to its end.
+> Explain why a real signature can still be worth nothing.
+> Discuss who was responsible.
+
+## Thirty kilos
+Perrin Cole did not say no for very long. He was a tired man with three children and an old van.
+"I'd taken them for years from there," he said. "They're good mussels. They looked good! Torben closes the cove every autumn for something. It's always been nothing. And I needed the money, and Brandt needed the mussels." He turned the wrong tag over and over. "I copied hers because hers are the best. I thought, that way nobody will worry."
+"Did you eat them?" asked Mags. "My wife doesn't like mussels," he said. Then he understood what she had asked, and he turned as white as the wall.
+He had not wanted to hurt anybody. This is true of most people in stories like this one. A warning that has been wrong nine times is hard to hear the tenth time. But that is exactly the reason why we write warnings down and make laws about them. They are for the day when we are tired.
+
+## Two hundred and sixty pictures
+There was still the other question, and it did not belong to a disease detective at all. Nobody had asked Mags to look into it. She did it at night.
+Every picture from a telephone keeps the time at which it was taken. Rufus Lang had told his lawyer that Harriet had signed at nine o'clock, at table two, while the rain was falling on the roof. Mags put the pictures in the order of time, and then she looked for a white head.
+@fig photoline | Pictures from the supper, in the order of time. At nine o'clock Harriet was dancing, and Rufus was on the stage.
+At 20:52 Harriet was dancing with Captain Joss. At 20:58 she was still dancing, and her shoes were in her hand. At 21:03 she was drinking water beside the band. At 21:00 exactly, in the background of a very bad picture of a very happy child, Rufus Lang was standing on the stage with a microphone. He was giving a speech about the lifeboat. It had lasted for twenty minutes. Everybody remembered that.
+And the sky over the hall had been full of stars.
+
+## The real signature
+"But she did sign it," said the lawyer on Monday. She was a careful woman, and she did not look happy. "I've had it checked. It's her handwriting. There's no doubt."
+"I know," said Mags. "I think that it's real." She turned to Dr Roux. "Anselm, have you got the stars?"
+He had them all in a folder: ten sheets from Tuesday, ten from Wednesday, ten from Thursday, each with a date. Mags took out the first one from Wednesday. The pencil line went around the star, wild and crooked. But in one corner it did something strange. It jumped, as if it had been drawn over a scratched table. "I thought that was her hand," said Dr Roux.
+Mags held the paper against the window, and then she let the light fall on it from the side. There were lines in the paper, without any colour. Somebody had written on another sheet, on top of this one, and had pressed hard. You could read it quite easily. Harriet Lowe.
+@case The pad on the table
+"The paper for the stars was on the table beside her bed," said Mags. "A whole pad of it. On Tuesday evening Mr Lang came with roses. He was alone with her for a quarter of an hour. The next morning Dr Roux took the first sheet from the pad, wrote the date on it, and gave it to her."
+"She'll sign anything," said Dr Roux very quietly. "If you put a pen in her hand and show her a line. Her hand knows how to do it. It's the same as with the star." He looked at the lawyer. "On that evening she couldn't have told you what year it was."
+The lawyer took off her glasses. "Then this isn't a contract," she said. "To sign a contract, you have to be able to understand it. This is only ink."
+@end
+He had been very clever, really. He had not needed a false signature. He had only needed a false Saturday. And for that he had chosen the one witness who could not say no.
+
+## What stays
+Perrin Cole lost his licence, and he had to go before a judge. Rufus Lang had to go before a different one. The Grand Hotel has a new owner, and the meadow behind the lighthouse still has no building on it, only rabbits.
+Cato Brandt opened his kitchen again in December. On the first evening nobody came. Then the door opened, and Nina Abbott walked in alone, sat down at the best table, and said loudly: "I'd like the soup, please." After her came Elin Moss with her children, and after that you could not get a chair.
+In spring the town got something new. On the board at the harbour there is now a large red-and-green sign, so that you can see from the road whether the coves are open. Beside it is a box with paper and a pencil. BIRDS, it says. Whoever sees something writes it down. Torben reads it every evening.
+Four of the five came home before Christmas, and three of them became quite well. Captain Joss plays every Friday. He has lost one week, and he says that it was probably not a very good one.
+@table What each kind of knowledge gave
+Subject | The question it could answer
+Epidemiology | Who became ill, when, and after which meal?
+Statistics | Could it be luck?
+Psychology | What was broken, and what still worked?
+Chemistry | Which substance was it?
+Ecology | Where did it come from?
+Law | What is a signature worth?
+@end
+Harriet did not get all of it back. She lives in her own house again, with a neighbour on each side and a big calendar in the kitchen. When Mags came to visit her in April, there was a note on the door in large letters: THE CAT HAS BEEN FED.
+"Do I know you?" asked Harriet. "We've met," said Mags. "You've got a kind face," said Harriet. "Come in. I'm sure that I like you."
+On the wall in the hall there was a frame, and in the frame there was a sheet of paper with a star. The line was perfect. Harriet saw that she was looking at it.
+"I don't know who made that," she said. "But isn't it good?"
+@key
+Memory is not the only witness. Paper, pictures, numbers, birds and hands remember too, if somebody asks them.
+@end
+
+@words
+licence | n. | an official paper that allows you to do something | 執照 | lose your licence
+warning | n. | words that tell you about a danger | 警告 | ignore a warning
+stage | n. | the high part of a hall where people speak or play | 舞台 | stand on the stage
+signature | n. | your name in your own handwriting | 簽名 | a real signature
+scratched | adj. | with thin lines cut into it | 有刮痕的 | a scratched table
+contract | n. | a written agreement that the law protects | 契約 | sign a contract
+witness | n. | a person who saw what happened | 證人 | an important witness
+frame | n. | the border around a picture | 相框 | a wooden frame
+@end
+@quiz
+? Why had Perrin Cole ignored the closed cove?
+- He had not heard about it.
++ Earlier warnings had turned out to be nothing, and he needed money.
+- He wanted to hurt Elin.
+- He thought that mussels were birds.
+= 以前的警告都沒出事，加上缺錢，他就不當一回事。
+? How did the pictures help Mags?
+- They showed the poison.
+- They showed Rufus with a pen.
+- They had been taken by Harriet.
++ They showed that Harriet and Rufus were not together at nine o'clock.
+= 九點整 Harriet 在跳舞，Rufus 在台上演講，根本不可能一起簽約。
+? Where was the paper really signed?
++ In the hospital, on Tuesday evening
+- At the supper, at table two
+- In the office of the lawyer
+- In the kitchen of the Grand Hotel
+= 簽名的壓痕留在下一張畫星星的紙上，證明是週二晚上在病房簽的。
+? Why was the real signature worth nothing?
+- It had been written in pencil.
+- The name was wrong.
++ Harriet could not understand what she was signing.
+- The lawyer had lost it.
+= 簽約的人必須能理解內容；她當時沒有這個能力，所以契約無效。
+@end
+@write Whose mistake was the worst: Perrin Cole's, Rufus Lang's, or the town hall's? Give reasons and compare two of them.
+For me, Rufus Lang's was the worst, although he did not make anybody ill. Perrin Cole was careless, and his carelessness hurt more people. But he did not know what he was doing, and he should have known. Rufus knew exactly what he was doing. He saw a woman who had lost her memory, and he thought of his hotel. The town hall only answered with "write an email", but I must admit that this sentence frightens me too, because I could have said it myself.
+@end
+
+@refs
+[1] Transient Global Amnesia. Merck Manual, Professional Version. | https://www.merckmanuals.com/professional/neurologic-disorders/function-and-dysfunction-of-the-cerebral-lobes/transient-global-amnesia
+[2] Conducting a Field Investigation. The CDC Field Epidemiology Manual. | https://www.cdc.gov/field-epi-manual/php/chapters/field-investigation.html
+[3] Lesson 6: Investigating an Outbreak. CDC, Principles of Epidemiology in Public Health Practice. | https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson6/section2.html
+[4] Assessment of recall error in self-reported food consumption histories among adults, Germany, 2013. PLOS ONE, 2017. | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5480875/
+[5] Foodborne Outbreak Investigation: Effect of Recall Inaccuracies on Food Histories. Journal of Food Protection, 2019. | https://scinapse.io/papers/2945801291
+[6] The Curious Case of Patient H.M. BrainFacts, Society for Neuroscience, 2018. | https://www.brainfacts.org/in-the-lab/tools-and-techniques/2018/the-curious-case-of-patient-hm-082818
+[7] Confabulation: Bridge Between Neurology and Psychiatry. Psychiatric Times; and the entry on confabulation in StatPearls. | https://www.psychiatrictimes.com/view/confabulation-bridge-between-neurology-and-psychiatry
+[8] Broad Street Pump Outbreak. UCLA Fielding School of Public Health, John Snow site. | https://epi-snow.ph.ucla.edu/Stream2_BSPoutbreak_a.html
+[9] Dr. Snow and the widow of Hampstead. UCLA Fielding School of Public Health, John Snow site. | https://epi-snow.ph.ucla.edu/Stream5_additionalitems_e.html
+[10] Perl, T. M. and others. An outbreak of toxic encephalopathy caused by eating mussels contaminated with domoic acid. New England Journal of Medicine 322(25), 1990. | https://read.qxmd.com/read/1971709/an-outbreak-of-toxic-encephalopathy-caused-by-eating-mussels-contaminated-with-domoic-acid
+[11] Teitelbaum, J. S. and others. Neurologic sequelae of domoic acid intoxication due to the ingestion of contaminated mussels. New England Journal of Medicine 322(25), 1990; summary by the Woods Hole Oceanographic Institution. | https://www.whoi.edu/science/B/redtide/illness/asp.html
+[12] Bird, C. J. and others. Identification of domoic acid as the toxic agent responsible for the P.E.I. contaminated mussel incident. National Research Council Canada, Halifax, 1988. | https://www.glf.dfo-mpo.gc.ca/en/node/7526
+[13] Marine biotoxins in shellfish: domoic acid. The Fish Site, on the scientific opinion of the European Food Safety Authority. | https://thefishsite.com/articles/marine-biotoxins-in-shellfish-domoic-acid
+[14] The Story Behind Hitchcock's Crazed "Birds". Scripps Institution of Oceanography; and Bargu, S. and others, Mystery behind Hitchcock's birds, Nature Geoscience, 2012. | https://scripps.ucsd.edu/news/story-behind-hitchcocks-crazed-birds
+[15] McCabe, R. M. and others. An unprecedented coastwide toxic algal bloom linked to anomalous ocean conditions. Geophysical Research Letters, 2016. | https://pmc.ncbi.nlm.nih.gov/articles/PMC5129552/
+[16] Code of Maine Rules 13-188, chapter 9, section 9.06: shellstock tags. | https://regulations.justia.com/states/maine/13/188/chapter-9/section-188-9-06
+@end

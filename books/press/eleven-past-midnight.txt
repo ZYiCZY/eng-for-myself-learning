@@ -1,0 +1,732 @@
+title: Eleven Minutes Past Midnight
+subtitle: Who Switched Off a City?
+level: B2
+subject: 電力系統
+colour: #6b4a12
+intro: 小島國 Merrin 在悶熱的八月半夜整個停電，部長隔天就說是駭客攻擊，再過十二天就要選舉。二十六歲的 Ines 剛到能源監管機關上班三週，什麼都懂一點、什麼都不專精。她要靠電力工程、資訊安全、經濟、聲音鑑識、心理學和法律，才看得出那一夜其實有三個故事疊在一起。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# The Dark City
+> Describe what happened in Port Ellery on the night of the blackout.
+> Explain why electricity has to be made at the moment when it is used.
+> Say why a generator must never run indoors.
+
+## The fan stops
+The first thing that Ines Falk noticed was the silence. She had been lying awake on the fourth floor with a fan beside her bed, because it was twenty-nine degrees at midnight. Then the fan became slower, sighed and stopped.
+She went to the window. Usually you could see the whole of Port Ellery from there: the harbour, the cranes, the big red letters of the brewery. Now there was nothing. It was not like a street without lights. It was as if somebody had taken the city away and left the smell of the sea.
+Her telephone said 00:11. Then dogs began to bark, and after the dogs came the people, who stood on their balconies and called to each other in the dark. Somebody laughed. Far away, somebody was shouting for a doctor.
+Ines had been working for the Energy Regulator of the Republic of Merrin for exactly three weeks. She was twenty-six. "Oh no," she said aloud. "That's us."
+
+## Nothing in the cupboard
+Merrin is an island with four hundred thousand people, and it makes nearly all its own electricity. When Ines was asked at parties what a regulator does, she used to say: "We make sure that the companies behave." Tonight she tried to remember what she had learned in her first week.
+You can keep water in a tank and bread in a cupboard. Electricity is different. There are batteries, of course, but on most grids they are small compared with what a city needs. So nearly all the power that you use is being made at this moment, by a machine that is turning somewhere. If you switch on a kettle, a power station has to work a little harder in the same second.
+A grid is the whole net of power stations, lines and cities. In its control room, people and computers do one thing all day and all night: they keep two numbers equal. The first is how much is being made. The second is how much is being used.
+@fig gridbalance | The work of a control room in one picture. When both sides are equal, the grid turns at a steady speed.
+
+## The second floor
+At a quarter past one Ines smelled petrol on the stairs. On the second floor she heard an engine. It was coming from inside the flat of the Marsh family.
+She knocked, and then she used her fist. Mr Marsh opened the door. He was smiling, and he was very pale. "We've got light!" he said. "I've put the generator in the bathroom. The window's open." Behind him his daughter was lying on the sofa. "She's got a headache," he said. "It's the heat."
+Ines did not think. She took the child under the arms and pulled her out to the stairs, and she shouted until the neighbours came and pulled out the rest of the family.
+@case What the doctor said
+The ambulance needed forty minutes, because the traffic lights were dead too. "Who found them?" asked the doctor. She was holding a small lamp between her teeth. "Another half an hour, and I wouldn't have needed to hurry."
+An engine that burns petrol makes carbon monoxide, a gas that you cannot see or smell. It takes the place of oxygen in the blood. The first signs are a headache and a tired feeling, so people lie down, and then they do not get up. "It happens in every blackout," said the doctor. "The storm doesn't kill them. The generator does."
+@end
+After four hurricanes in Florida in 2004, American health officials looked at the people who had been poisoned in this way. Most of the generators had been in a garage, inside the house, or outside but close to a window [1]. An open window is not enough. The machine must stand outside and far from the house.
+When the ambulance had gone, Ines sat down on the stairs. Her hands were shaking. Nobody had attacked the Marsh family. Nobody had even been careless in a stupid way. And still, somewhere there was a reason why that girl had been lying on that sofa.
+
+## Eight and a half hours
+The lights came back in the hospital at four o'clock, in the harbour at six, and in Ines's street at twenty to nine. At nine her telephone rang. It was her boss, Mrs Tallis, who never used two words if one was enough.
+"You studied economics," said Mrs Tallis. "Yes." "And then engineering." "Only for a year. And then a bit of computer science. I know a little about everything." Ines had always been slightly ashamed of this sentence. In her family everybody was something: a dentist, a judge, a pianist.
+"Good," said Mrs Tallis. "I have five experts here, and they aren't talking to each other. Come in."
+@key
+Electricity must be made in the same second in which it is used. A blackout begins when that balance is lost.
+@end
+
+@words
+blackout | n. | a time when there is no electricity in a large area | 大停電 | a nationwide blackout
+regulator | n. | an office that controls whether companies follow the rules | 監管機關 | the energy regulator
+grid | n. | the net of lines that carries electricity through a country | 電網 | connected to the grid
+power station | n. | a place where electricity is made | 發電廠 | a gas power station
+generator | n. | a machine that makes electricity | 發電機 | a portable generator
+carbon monoxide | n. | a poisonous gas without colour or smell | 一氧化碳 | carbon monoxide poisoning
+balance | n. | a state in which two sides are equal | 平衡 | keep the balance
+ashamed | adj. | feeling bad about yourself or about something that you did | 感到丟臉的 | ashamed of the mistake
+@end
+@quiz
+? Why does a control room have to work every second?
+- Because the lines are painted every day
++ Because power must be made at the moment when it is used
+- Because the customers telephone at night
+- Because electricity becomes old
+= 電幾乎沒辦法大量存起來，發電量和用電量每一秒都要相等。
+? What was wrong with the generator of the Marsh family?
+- It was too small.
+- It had no petrol.
+- It belonged to a neighbour.
++ It was running inside the flat.
+= 發電機在室內會排出一氧化碳，開窗也不夠安全。
+? Why is carbon monoxide so dangerous?
++ You cannot see or smell it, and it makes you tired.
+- It burns very easily on the skin.
+- It makes a loud noise.
+- It is only found in hospitals.
+= 看不到也聞不到，最早的感覺只是頭痛、想睡，很容易被忽略。
+? Why was Ines a little ashamed?
+- She had slept during the blackout.
+- She had caused the blackout.
++ She knew something about many subjects, but was an expert in none.
+- She did not want to help the neighbours.
+= 她覺得自己「什麼都懂一點」不夠厲害；這本書後面會看到這正是她的長處。
+@end
+@write Describe a moment when the electricity (or the internet) suddenly stopped. What did you notice first?
+I was in the lift with two neighbours when the light went out. The first thing I noticed was that all of us stopped breathing for a second. Then the older one said, "Well, now we have to talk to each other," and we did. We found out that we had lived in the same building for six years. After twenty minutes the lift moved again, and I was almost sorry.
+@end
+
+# The Attack That Everybody Believed
+> Explain what a phishing email is.
+> Describe the difference between an office network and a control network.
+> Say why a big event seems to need a big reason.
+
+## The minister speaks
+At noon the minister for energy, Paula Reyne, stood in front of eleven microphones. She had not slept, and she looked good, as some people do when things are terrible.
+"Last night our country was attacked," she said. "Not with bombs, but with computers. We know this enemy. And we will need new laws to fight it." The election was twelve days away.
+Ines watched it on a small screen in the office. Beside her stood a woman in a yellow raincoat, although the sun was shining. This was Rukmini Shah, whom everybody called Ruk. She worked for the national computer security team, and she was eating crisps for breakfast.
+"Is it true?" asked Ines. "It's possible," said Ruk. "That's the trouble with it. It has happened before."
+
+## It has happened before
+On 23 December 2015 the workers of a power company in the west of Ukraine saw something that they never forgot. The mouse on the screen was moving, and nobody was touching it. It went from one switch to the next and opened them. Three companies were attacked in this way on the same day, and about 225,000 customers lost their electricity [2]. At the same time the telephone lines of the companies were flooded with calls, so that real customers could not get through [3].
+"So how did they get in?" asked Ines. "Slowly," said Ruk. "People always imagine a genius with a black hood. Usually it begins with an email."
+A phishing email pretends to come from somebody whom you trust. It wants you to open a file or to type your password. In one large study, a hospital group in California sent ten false emails of this kind to more than 19,500 of its own workers over eight months. In the first month about one person in ten clicked. An email about a change in the holiday rules did much better: three people in ten clicked on it. The usual training made very little difference [4].
+"Three in ten," said Ines. "I would click on that too," said Ruk. "I love holidays."
+
+## Two networks
+Ruk had spent the night in the computers of the grid company. She drew two boxes on the back of the crisp packet.
+@fig twonetworks | An attacker who reaches the office can read letters. To open a switch, he has to cross the wall between the two networks.
+"This is the office network. Emails, holidays, the menu of the canteen. And this is the control network, which opens and closes the switches. There should be a thick wall between them. In Ukraine the attackers were patient. They were inside for months, until they had stolen the right passwords for the other side."
+"And here?" asked Ines.
+Ruk stopped eating. "Here it gets interesting. I did find something. On 11 June somebody in the accounts office opened a file with the name 'New rules for summer holidays'."
+@case What Ruk found
+The file was bad. It had put a small program on one computer, and the program had been sending copies of letters to an address in another country for ten weeks. It was real. It was exactly what the minister had been talking about.
+But in the control network there was no trace of it. Every switch writes down who gave it an order, and at what time. Ruk had read the lists three times. At eleven minutes past midnight nobody had given any order at all. The first switch had opened by itself.
+"So there was a burglar in the house," said Ines slowly. "And the house burned down. But the burglar was in another room."
+"And he hates it," said Ruk. "He had such a quiet place there."
+@end
+
+## Big events, big reasons
+"If I tell this to the minister," said Ines, "she'll say that you haven't looked well enough."
+"Of course. Look at the size of it. A whole country goes dark! Nobody wants to hear that it was something small."
+There is an old experiment about this. Two British psychologists gave sixty-four people a short report about the president of an invented country. Somebody had shot at him. In one version the president died, and in another he lived. Everything else was the same. The people who had read that he died were more willing to believe that there had been a secret plan [5]. A big result, we feel, must have a big cause.
+It is an easy mistake, because it is often right. But the size of a disaster tells us how much was connected, not how much was intended.
+"And there's a second trap," said Ruk. "Who did it?" In 2018 the opening of the Winter Olympics in South Korea was disturbed by a computer attack. Within days, experts had named several different countries. Then it became clear that the program was full of false tracks. The attackers had put in pieces that looked like the work of other groups, in order to send the experts in the wrong direction [6].
+"So when somebody tells you after twelve hours that he knows the enemy," said Ruk, "ask what he had known before."
+@table What do we really know?
+Claim | Is there evidence? | From where?
+Somebody was in the office computers | Yes | The bad file of 11 June
+Somebody was in the control network | No | The lists of the switches
+An order opened the first switch | No | The same lists
+A foreign state did it | No | Only the speech
+@end
+@key
+Two bad things can be true at the same time without one being the cause of the other.
+@end
+
+@words
+minister | n. | a member of the government who is responsible for one area | 部長 | the minister for energy
+election | n. | the event at which people vote | 選舉 | win an election
+phishing | n. | the use of false messages to steal passwords | 網路釣魚 | a phishing email
+network | n. | computers that are connected with each other | 網路 | an office network
+switch | n. | a part that opens or closes an electric line | 開關 | open a switch
+trace | n. | a small sign that something was there | 痕跡 | without a trace
+burglar | n. | a person who breaks into a house to steal | 竊賊 | catch a burglar
+intend | v. | have as a plan | 有意、打算 | intended to help
+@end
+@quiz
+? What happened in Ukraine in December 2015?
++ Attackers opened switches from far away and cut the power.
+- A storm destroyed all the lines.
+- The workers went on strike.
+- A power station ran out of gas.
+= 攻擊者遠端操作滑鼠打開開關，大約二十二萬五千戶停電。
+? Why was the false email about holidays so successful?
+- It was very long.
+- It came from a real minister.
++ It was about something that people wanted to know.
+- It had no mistakes in it.
+= 大家關心放假規定，所以點的人比平常多很多。
+? What did Ruk find in the lists of the switches?
+- An order from another country
+- The password of the minister
+- A list of holidays
++ No order at the time of the blackout
+= 控制網路裡沒有任何人下指令，第一個開關是自己打開的。
+? What does the experiment with the president show?
+- Presidents are often in danger.
++ People expect a serious event to have a serious cause.
+- Nobody reads long reports.
+- Psychologists believe in secret plans.
+= 結果越嚴重，人越容易相信背後有陰謀；這是思考上的偏誤。
+@end
+@write A friend sends you a message: "The internet is down in the whole city. It must be an attack!" Write a calm answer.
+It could be, but let's wait a little. When something big happens, we always want a big reason, and most of the time it is a broken cable or a mistake in a program. Has anybody official said what they found, or only what they think? I would look again this evening. And please don't send it to your whole family yet, because your grandmother will buy forty bottles of water.
+@end
+
+# Fifty Times a Second
+> Explain in simple words what the frequency of a grid is.
+> Describe what happens when a large supplier is suddenly lost.
+> Compare four nights with the help of a short program.
+
+## The man who listened
+The chief engineer of the control room was called Idris Penn. He was sixty-one, he had a white moustache, and he had been awake for thirty hours. He did not shake hands with Ines. He held up one finger.
+"Listen," he said. There was a deep, soft hum in the room. It came from the lamps, from the machines, from the walls. "That's fifty. Fifty times a second. I've been hearing it for thirty-eight years. When it's wrong, I wake up."
+In a power station a heavy machine turns and pushes the electricity first one way and then the other. In Merrin, as in Europe and in much of the world, this happens fifty times a second. In North America it is sixty. This number is called the frequency, and on one grid it is the same everywhere. All the big machines turn together, like dancers who hold hands.
+"Now imagine that you're riding a bicycle at a steady speed," said Idris, "and you come to a hill. If you don't push harder, what happens?" "I get slower." "That's a grid. If people use more than we make, everything gets slower. Forty-nine point nine. Forty-nine point eight. We push harder, and it comes back."
+"And if you can't push harder?" asked Ines. Idris looked at the wall, where a paper line was hanging, as long as a scarf. "Then you see this," he said.
+
+## Two seconds
+The line went along quietly at fifty, with tiny waves. Then it fell like a stone.
+At eleven minutes past midnight a big line in the north had stopped working. It had been bringing 110 megawatts to the city. The whole country was using about 600 at that moment. So nearly a fifth was gone, from one second to the next.
+@fig freqfall | The frequency in the first seconds. With enough help it falls a little and stops. Without help it falls until the machines protect themselves.
+"But you have rules for this," said Ines. "I read them last week. You must always be able to lose your biggest line." "We do have rules," said Idris. "There should be help waiting. Machines that are already turning and can give more. And when the frequency gets too low, the system cuts off some streets by itself, so that the rest can live."
+Great Britain needed this on 9 August 2019. After a lightning strike, two large power stations were lost almost together, and there was more missing than there was help. The frequency fell to 48.8. The system cut off about five per cent of the demand, more than a million customers. After less than an hour everybody had power again [7]. But thirty-one modern trains had switched themselves off when the frequency became low, and most of these could not be started again until a technician arrived [8].
+"That was a bad evening," said Idris. "But it was an evening. Here the wind turbines in the south are old. When the frequency falls below 48.8, they protect themselves. They leave. That's another hundred gone." He moved his hand down through the air. "After two seconds I had nothing left to save."
+
+## The help that was not there
+"Where was the help?" asked Ines. "We had the big battery in the harbour. It was perfect. It answered in half a second." "The newspapers say that the battery broke." "The newspapers are wrong. And there should have been Unit 2."
+At Cole Point, on the west coast, there is a power station with two gas machines. Unit 1 was already doing all that it could. Unit 2 should have been turning too, with a lot of strength left. But on Monday evening the company had sent a message: Unit 2 was not available. There was something wrong with it. It was shaking.
+Ines wrote "Unit 2" in her notebook, and she drew a circle around it. She could not have said why.
+"If it had been there," she asked, "would the lights have stayed on?" Idris said nothing for a long time. "Everybody asks me who did it," he said finally. "You're the first person who has asked me that."
+
+## Four nights in a computer
+That evening Ines wrote a small program. In it, time moves in steps of a twentieth of a second. In every step the program looks at what is missing, and lets the frequency fall a little. Then she could do what nobody can do with a real city: she could have the same night four times.
+```python
+def night(unit2, battery):
+    f, lost, saved = 50.0, 110, 0
+    wind_running = True
+    weight = 2400 if unit2 else 1800
+    for step in range(200):
+        t = step * 0.05
+        help_now = 0
+        if unit2:
+            help_now += min(70, 35 * t)
+        if battery and t > 0.5:
+            help_now += 40
+        if f < 48.9:
+            saved = 60      # some streets go dark
+        if f < 48.8 and wind_running:
+            lost += 100     # old turbines leave
+            wind_running = False
+        missing = max(lost - help_now - saved, 0)
+        f -= missing * 50 / (2 * weight) * 0.05
+        if f < 47.5:
+            return f"dark after {t:.1f} seconds"
+    return f"the lights stay on ({f:.1f})"
+
+print("both:       ", night(True, True))
+print("no battery: ", night(True, False))
+print("no Unit 2:  ", night(False, True))
+print("neither:    ", night(False, False))
+```
+```output
+both:        the lights stay on (49.0)
+no battery:  the lights stay on (48.9)
+no Unit 2:   dark after 2.2 seconds
+neither:     dark after 1.5 seconds
+```
+The number called "weight" stands for the heavy machines that are turning. A heavy wheel is hard to stop, and in the same way a grid with many heavy machines falls more slowly. Unit 2 would have given two things: more power, and more weight.
+Ines looked at the third line. It was the real night: the battery was there, and Unit 2 was not. Two seconds, the same as on the paper line. A model is only a simple picture, and hers left out a hundred things. But it answered the question that she had asked. With Unit 2, a few streets would have been dark for an hour. The rest of the city would have slept.
+@key
+A small accident becomes a big one when the help that should be waiting is not there.
+@end
+@case A message from upstairs
+When she showed it to Mrs Tallis the next morning, a man was standing at the window of the office. He was about thirty-five, with a beautiful blue suit and no tie. "Simon Keel," he said. "I advise the minister. What a lovely little program." He read it from top to bottom, or at least his eyes moved. "But this is about engineering, isn't it? The people out there aren't afraid of engineering."
+"No," said Ines. "Perhaps they should be." She was surprised at herself. Mrs Tallis looked at her papers, but one corner of her mouth moved.
+@end
+
+@words
+frequency | n. | how often something happens in a fixed time | 頻率 | a frequency of 50 hertz
+hum | n. | a low, steady sound | 嗡嗡聲 | the hum of a machine
+steady | adj. | not changing | 穩定的 | at a steady speed
+megawatt | n. | a unit for large amounts of electric power | 百萬瓦 | 110 megawatts
+demand | n. | how much people want or use | 需求量 | a high demand for power
+turbine | n. | a machine that is turned by wind, water or steam | 渦輪機、風機 | an old wind turbine
+available | adj. | ready to be used | 可使用的 | no longer available
+advise | v. | tell somebody what you think he or she should do | 提供建議 | advise the minister
+@end
+@quiz
+? What happens to a grid when people use more than is made?
+- The colour of the lamps changes to blue.
+- The machines turn faster.
++ The machines turn more slowly.
+- The lines become shorter.
+= 就像騎腳踏車上坡沒有多用力，整個電網會變慢，頻率下降。
+? Why did the old wind turbines make things worse?
++ They switched themselves off when the frequency was too low.
+- They were turning in the wrong direction.
+- They used more power than the city.
+- They had been damaged by hackers.
+= 頻率太低時舊風機會自我保護而離線，讓缺口更大。
+? What did the harbour battery do that night?
+- It exploded.
+- It had been sold.
+- It was empty.
++ It worked as it should.
+= 報紙怪電池，但電池半秒內就反應了；真正缺的是二號機。
+? What does the program show?
+- The city would always have been dark.
++ With Unit 2, the lights would have stayed on in most of the city.
+- The battery was the most important part.
+- The accident lasted ten minutes.
+= 四個晚上比較下來，有二號機就不會全黑，沒有二號機就會。
+@end
+@write Explain the frequency of a grid to a twelve-year-old child. Use a picture from everyday life.
+Imagine that your whole class is turning one big, heavy wheel together. When everybody pushes, it turns at the same speed all day. Now somebody ties a cart to the wheel. If you do not push harder, it gets slower. If three children suddenly go home, it gets slower too. The people in the control room watch the wheel, and they have to call new children before it stops.
+@end
+
+# A Very Small Beginning
+> Explain why power lines hang lower on hot days.
+> Describe the Swiss cheese model of accidents.
+> Say what is the difference between a trigger and a cause.
+
+## Line Seven
+On Thursday Ines drove to the north with a man called Pavel, who had a chainsaw in the back of his car. He looked after the trees along the lines. There were 900 kilometres of lines, and there was one Pavel. "There used to be four of us," he said.
+Line Seven crosses a valley with old poplars. They walked for an hour through wet grass. Pavel saw it first. High up in one of the trees a branch as thick as an arm was black, and the leaves around it were brown, as if autumn had come to this one place.
+"There's your hacker," said Pavel.
+
+## Why a line hangs down
+Metal gets longer when it is hot. A power line becomes warm from the sun, and also from the electricity that runs through it. The more it carries, the warmer it gets, and the lower it hangs between its towers. Engineers call this sag.
+On Monday the day had been the hottest of the year. In the evening there was almost no wind in the valley, and it is wind that cools a line. And because Unit 2 was missing, Line Seven had to carry much more than usual. So it became hotter and hotter, and it came down, centimetre by centimetre. At eleven minutes past midnight it touched the poplar. There was a flash, and the switch at the end of the line did what it was built to do. It opened by itself.
+@fig linesag | A cool line and a hot line. Nobody has moved the tree, and nobody has moved the towers.
+"So it wasn't in the lists," said Ines, "because nobody gave an order." "When was this valley cut?" "It was on my plan for the spring," said Pavel. He looked at his boots. "And then it was on my plan for the summer."
+
+## Fifty million people and some trees
+On 14 August 2003 about fifty million people in the United States and Canada lost their power. There were wild ideas about it on the first evening too. The official report took months, and it was much less exciting. In Ohio, hot lines had sagged into trees that should have been cut. Each time a line was lost, the others had to carry more, became hotter and hung lower [9].
+And there was something else. In the control room of the company an alarm program had stopped working, and nobody had noticed. The operators did not know that they were losing their lines. A screen without a warning looks exactly like a screen without a problem [9].
+A tree was the beginning. But a tree touches a line somewhere almost every summer, and usually nobody hears of it. If you want to understand a disaster, it is not enough to ask what started it. You must also ask what should have stopped it.
+
+## Cheese
+The British psychologist James Reason studied accidents in hospitals, in planes and in power stations. He used a picture that is now famous. Think of slices of cheese, one behind the other. Every slice is something that protects us: a rule, an alarm, a machine, a careful person. But every slice has holes. Most of the time a danger goes through one hole and is stopped by the next slice. Only when all the holes are in one line does it go right through [10].
+Reason said that we like to blame the person who made the last mistake, because this is easy and feels good. But the holes were often made long before, by people in quiet offices who decided to save some money. We cannot change the fact that people make mistakes. We can change the conditions in which they work [10].
+@fig cheesenight | The night of 18 August. Every layer had a hole, and the danger went through all of them.
+@case The conversation in the car
+"Are you going to write that it was my fault?" asked Pavel on the way back. It was raining now, far too late.
+"I'm going to write that three of your colleagues were not replaced," said Ines. "And that you asked for help twice. Did you ask in writing?" "Yes." "Have you still got it?" Pavel began to smile a little. "My wife keeps everything," he said.
+Ines looked at the wet road. The heat was bad luck. The tree was a mistake that everybody could understand. But there was still one slice of the cheese that she could not explain. A good, strong machine had begun to shake on the hottest evening of the year, five hours before it was needed. That was possible. It was only very unlucky.
+Her uncle the judge had once told her that he did not believe in luck before lunch.
+@end
+@key
+The trigger is what happened last. The causes are everything that allowed a small thing to become a big one.
+@end
+
+@words
+branch | n. | a part of a tree that grows out from the trunk | 樹枝 | a broken branch
+sag | v. | hang down in the middle | 下垂 | the line sagged
+flash | n. | a sudden bright light | 閃光 | a bright flash
+operator | n. | a person who controls a machine or system | 操作人員 | the operator on duty
+alarm | n. | a signal that warns of danger | 警報 | set off an alarm
+slice | n. | a thin, flat piece | 薄片 | a slice of cheese
+trigger | n. | the event that starts something | 導火線、觸發點 | the trigger of the crisis
+blame | v. | say that somebody is responsible for something bad | 責怪 | blame the workers
+@end
+@quiz
+? Why did Line Seven hang so low that night?
+- The towers had been moved.
++ It was hot and had to carry more power than usual.
+- Snow was lying on it.
+- Pavel had cut it.
+= 天氣熱、沒風，加上缺了二號機要多送電，線變熱變長就下垂。
+? What was a cause of the blackout of 2003?
+- A computer attack from abroad
+- An earthquake
+- A strike of the operators
++ Trees that had not been cut under the lines
+= 官方調查指出電線下垂碰到沒修剪的樹，加上警報系統失靈。
+? What do the holes in the cheese stand for?
++ Weak points in the things that protect us
+- Mistakes of the police
+- Attacks by enemies
+- The money that was saved
+= 每一層保護都有漏洞；全部漏洞剛好對齊時，意外才會穿過去。
+? Which question comes from the ideas of James Reason?
+- Who made the last mistake, and how do we punish this person?
+- Which country is our enemy?
++ Which conditions made the mistake likely?
+- How can we buy more cheese?
+= 重點不是抓最後犯錯的人，而是改掉讓錯誤容易發生的環境。
+@end
+@write Think of a small accident in your own life (a missed train, a broken cup). Name the trigger and at least three "holes".
+I missed the last bus. The trigger was that I went back for my umbrella. But my telephone was almost empty, so I could not look at the timetable. My friend had said that there was another bus at half past eleven, and I did not check it. And I had known for weeks that the clock in my kitchen was four minutes slow. The umbrella was innocent.
+@end
+
+# Somebody Got Rich
+> Explain how the price of electricity is made on a market.
+> Say why a shortage can be good for a seller.
+> Calculate a profit and decide what it proves.
+
+## The last loaf
+On Friday Ines did what she had really been trained for. She closed the door, and she looked at prices.
+Imagine a village that needs a hundred loaves of bread every morning. The first baker can make fifty for one crown each. The second can make forty for two crowns. The third has an old oven, and his bread costs nine. The village needs ten loaves from him. On most electricity markets there is now a rule that surprises people: everybody gets the price of the last seller who is needed. So on this morning every loaf costs nine crowns, also the cheap ones [11].
+It sounds unfair, but there is a reason. Because everybody gets the same price, every seller can simply say what it really costs him. And the cheap sellers earn well, so that others want to build cheap power stations too.
+But now think like a bad person. You own the first oven and the second. One evening you say that the second is broken.
+@fig meritorder | The same evening, twice. When one cheap block disappears, a very expensive one is needed, and it sets the price for everybody.
+
+## A price like a mountain
+On a normal summer evening in Merrin a megawatt hour cost about ninety crowns. On Monday 18 August it had cost ninety-five at seven o'clock. At half past seven came the message that Unit 2 was not available. At eight the price was 900, the highest price that the rules allowed. It stayed there until midnight. Then there was no price any more, because there was no electricity.
+Such prices are not always a crime. In February 2021 it became terribly cold in Texas. Gas pipes, wind turbines and power stations of every kind failed together, and millions of people were without power. For several days the price stood at or near its limit of 9,000 dollars, a hundred times the usual price or more [12]. A high price can simply be the sound of a real shortage.
+But sometimes somebody has made the shortage. In January 2001 California did not have enough electricity. On a recorded telephone call, a trader of the company Enron asked a man at a power station in Las Vegas to "get a little creative" and to find a reason to switch it off. The man understood him at once. The tapes were published four years later [13]. Experts still discuss how much this one small station changed. Nobody discusses what the trader wanted.
+
+## Twenty to six
+Who had earned money on Monday? Ines made a list. Most companies had won a little or lost a little. One name stood far away from all the others.
+At 17:40 on Monday the trading desk of Halyard Energy had bought a lot of electricity for the evening: 120 megawatts for each of the four hours from eight to midnight. It had paid ninety crowns. When the price was 900, it sold everything again.
+@table The evening of Halyard Energy
+Step | Amount | Price for one unit | Crowns
+Bought at 17:40 | 480 units | 90 | 43,200
+Sold after 20:00 | 480 units | 900 | 432,000
+Profit | 480 units | 810 | 388,800
+@end
+Ines did the sum three times, because she wanted it to be wrong. Then she looked up who owned the power station at Cole Point. She knew the answer before the page had opened.
+@case Two floors of the same house
+Halyard's office was on the harbour, and it was made of glass. Victor Hale, the head of trading, gave her very good coffee. He was friendly and quick, and he had a small model of a sailing boat on his desk.
+"I read the weather," he said. "Hot, no wind, everybody with a fan. I thought: tonight will be expensive. That's my job, Miss Falk. If I'm wrong, I lose money. This time I was right."
+"Two hours later your own machine broke," said Ines. "Did you know about that?" "The power station is on the coast. We are here. There's a wall between us, because the law wants it." He smiled. "You're from the regulator. You know that wall better than I do."
+It was a good answer. It was the same word that Ruk had used, and Ines thought about it in the lift. A wall is a very good thing. But somebody has to check whether there is a door in it.
+@end
+
+## What money can prove
+"So he did it!" said Ruk on the telephone. "No," said Ines. "I mean, I don't know. He got rich. That isn't the same."
+Detectives like to ask "Who benefits?" It is a useful question, because it tells you where to look. But it is a bad answer. The makers of candles earned a lot of money on Tuesday too, and they had not cut the power. The minister was three points higher in the opinion polls. If everybody who benefits were guilty, the prisons would be full of people who sell umbrellas.
+And there was a hole in the story. Hale had not wanted a blackout. When the lights went out, he could not sell anything any more. If he had done something, he had wanted a shortage: an expensive evening, not a dark one.
+Ines wrote two questions under each other. "What broke in Unit 2?" And: "What did they know at twenty to six?"
+@key
+"Who benefits?" shows you where to look. It does not show you what happened.
+@end
+
+@words
+shortage | n. | a situation in which there is not enough of something | 短缺 | a shortage of power
+loaf | n. | bread that is baked in one piece | 一條麵包 | a loaf of bread
+limit | n. | the highest or lowest amount that is allowed | 上限、限制 | above the limit
+trader | n. | a person whose job is to buy and sell | 交易員 | an energy trader
+profit | n. | the money that is left after all costs | 利潤 | make a profit
+benefit | v. | get an advantage from something | 得利、受益 | benefit from the crisis
+opinion poll | n. | a set of questions that shows what people think | 民調 | lead in the opinion polls
+guilty | adj. | having done something wrong | 有罪的 | found guilty
+@end
+@quiz
+? Who sets the price on the bread market in the text?
+- The first baker
+- The village
+- The cheapest oven
++ The last seller who is needed
+= 最後一個被需要的賣家（最貴的那個）決定所有人的價格。
+? Why can it be good for a company if one of its own machines is missing?
++ Its other machines and contracts earn much more.
+- It does not have to pay its workers.
+- The regulator gives it a present.
+- The customers use less power.
+= 少了一台便宜的機組，價格衝高，公司手上的其他電就能賣貴很多。
+? What is the difference between Texas and the telephone call about Las Vegas?
+- In Texas nobody lost power.
+- The call was only a joke.
++ In Texas the shortage was real; in the call somebody wanted to make one.
+- There is no difference.
+= 德州是真的缺電；那通電話則是有人想製造缺電。
+? Why was a total blackout bad for Hale?
+- His office was very dark.
++ He could not sell anything after midnight.
+- He had no candles.
+- He had bought a boat.
+= 他要的是「很貴的晚上」，不是「全黑的晚上」；全黑之後市場也停了。
+@end
+@write Give an example of somebody who benefits from a bad event without having caused it. Explain how you would check.
+When our school had to close because of a broken pipe, the café next door had its best week of the year. That does not mean that the owner broke the pipe. I would first ask what the plumber found, and then whether anybody from the café had been in the cellar. If the pipe was fifty years old and simply rusty, I would buy a coffee and stop thinking about it.
+@end
+
+# The Engineer's Confession
+> Explain how the hum of a grid can give a date to a recording.
+> Describe how a real recording can be used to tell a lie.
+> Compare patterns with a short program.
+
+## Nineteen seconds
+On Friday evening everybody in Merrin heard the voice of Idris Penn.
+The recording was nineteen seconds long. Nobody knew who had put it on the internet. "Control room, 19 August, 00:20," said the text under it. The voice was tired and clear. "I switched it off. I switched off the north line. They told me to do it, and I did. God forgive me."
+At seven it had been heard by nine thousand people. At eight it was on television. At half past eight Simon Keel gave an interview in front of the ministry. He did not say that it was true. He only said that it was "deeply worrying", and that the country needed the new law more than ever: more power for the police, and the right to close parts of the internet. Perhaps the election would have to wait.
+Somebody threw a stone through Idris's kitchen window. Ines found him sitting among the glass with a cup of cold tea. "It's my voice," he said. "I know my own voice. But I never said that. Did I? I'd been awake for thirty hours. Ines, did I say that?"
+
+## The man with the birds
+In the Regulator's old telephone list there was a name with a note beside it: "Owen Blythe, sound. Slow, but right." He lived at the end of a bus line, in a house full of microphones. He had worked for the radio for thirty years, and now he recorded birds.
+"Birds are easy," he said. "The problem is always the lamp." He turned a button, so that the voice of Idris became quiet, and something else became loud. It was a deep, soft hum.
+Ines sat up. "Fifty," she said.
+"Fifty," said Owen, very pleased. "It gets into every recording that is made near a wall with wires in it. And it's never exactly fifty. It goes up and down a little all day, because the whole country is switching kettles on and off. That pattern never comes back in the same way. It's like a fingerprint of the minute."
+The police in London have used this. For years they have been recording the hum of the grid day and night. When they are given a recording, they compare its hum with their own list and find out when it was made, and whether anybody has cut it [14]. In one trial, the lawyers of the accused men said that a police recording had been put together from different pieces. An expert, Alan Cooper, showed that the hum ran through it without a break, and that the times were right [15].
+
+## A hum in a dead city
+"And here?" asked Ines.
+"First, a stupid question," said Owen. "At twenty past midnight on 19 August, was there any electricity?"
+Ines opened her mouth and shut it again. There had been none. There had been no hum on the whole island. Every wire had been as quiet as a string.
+"But the control room has its own generator," she said, because she wanted to be fair. "It started after a few seconds." "Good. Then there was a hum. But a small engine alone isn't steady. It would jump about like a puppy. Can you get me the numbers?"
+Idris had them. The grid company writes down the frequency every second of the year, and the control room also writes down its own. Ines took the hum from Owen's machine and compared it with three different days.
+@fig humprint | The top line is the hum in the recording. It does not fit the night of the blackout, but it has the same shape as a morning in March.
+```python
+hum = [50.02, 50.03, 50.01, 49.98, 49.97, 49.99, 50.02]
+
+log = {
+    "19 Aug, 00:20": [50.9, 51.3, 50.6, 51.1, 50.4, 50.8, 51.2],
+    "14 Mar, 10:05": [50.02, 50.03, 50.01, 49.98, 49.96, 49.99, 50.02],
+    "14 Mar, 15:40": [49.99, 50.00, 50.02, 50.03, 50.01, 49.98, 49.97],
+}
+
+for moment, values in log.items():
+    gaps = [abs(a - b) for a, b in zip(hum, values)]
+    print(moment, " average gap:", round(sum(gaps) / len(gaps), 3))
+```
+```output
+19 Aug, 00:20  average gap: 0.897
+14 Mar, 10:05  average gap: 0.001
+14 Mar, 15:40  average gap: 0.031
+```
+In a real test the list would be much longer, because seven numbers can fit somewhere by accident. Owen used all nineteen seconds, and then he looked through a whole year. There was only one place that fitted. In fact, there were two. The first eleven seconds came from 14 March, five minutes past ten. The last eight came from the same morning, but from six minutes later.
+"So it's been cut," said Ines. "It's been cut by somebody who has good ears," said Owen. "And who never thought about the lamp."
+
+## The villain of 14 March
+Idris looked at the date for a long time. Then he began to laugh, and after that he had to sit down.
+"The exercise," he said. "In March we had a big exercise for bad days. Everybody was there: the ministry, the police, the companies. We played that somebody inside had sabotaged the grid. They needed a bad man." He wiped his eyes. "Nobody wanted to do it. So I was the bad man. I was rather good."
+@case The whole sentence
+Ruk found the original in a folder that all the visitors of that day had been able to open. In it, Idris says in the voice of a very poor actor: "So, I am the saboteur. I switched it off. I switched off the north line." Then somebody laughs, and somebody asks why. Six minutes later he says: "They told me to do it, and I did. God forgive me. Can we have lunch now?"
+Every word in the false confession was real. Only the date, the laughing and the lunch had been taken away.
+"There's one more thing," said Ruk. "The folder writes down who opens it. In five months nobody looked at that file. Then somebody did, on Thursday, at fourteen minutes past nine in the evening." She turned her screen around. "It was a visitor's account. The account of Halyard Energy."
+@end
+@key
+A recording can be real and still be a lie. Ask when it was made, and what was cut away.
+@end
+
+@words
+confession | n. | a statement in which you say that you did something wrong | 自白 | a false confession
+recording | n. | sounds that have been stored | 錄音 | listen to the recording
+fingerprint | n. | the mark of a finger, different for every person | 指紋 | leave a fingerprint
+pattern | n. | a form that can be recognised | 模式、圖樣 | the same pattern
+exercise | n. | an activity in which people practise for an emergency | 演習 | a safety exercise
+sabotage | v. | damage something in secret and on purpose | 蓄意破壞 | sabotage the grid
+original | n. | the first version, not a copy | 原始版本 | compare it with the original
+accused | adj. | said by the law to have done a crime | 被告的 | the accused men
+@end
+@quiz
+? Why is there a hum in many recordings?
+- Because birds are singing
+- Because the speaker is tired
++ Because electric wires and lamps are near the microphone
+- Because the file is too small
+= 電線和燈具的交流電會讓錄音帶到一點低沉的嗡嗡聲。
+? Why can the hum show the time of a recording?
++ Its small changes are different at every moment, and they are written down.
+- It becomes louder in the evening.
+- It includes a secret number from the police.
+- It is always exactly fifty.
+= 頻率每一刻的微小變化都不一樣，跟紀錄一比對就知道時間。
+? What was the first problem with the false recording?
+- The voice was not the voice of Idris.
++ On that night the big grid was dead, so its steady hum could not be there.
+- It was too long.
+- It was in another language.
+= 那時整個島都沒電，不可能錄到這麼穩定的電網嗡嗡聲。
+? Where did the words of the confession come from?
+- From a computer voice
+- From a talk with a priest
+- From the night of the blackout
++ From an exercise in which Idris played the bad man
+= 是三月演習時他演壞人說的話，被剪掉前後文。
+@end
+@write You hear a shocking recording of a famous person on the internet. Write down four questions that you would ask before you believe it.
+Who published it first, and how did this person get it? When and where was it made, and does anything in the background fit that place? What was said before the first word and after the last one? And who is happy that I am hearing it today, and not last month? I would not say that it is false. I would only wait until somebody has answered.
+@end
+
+# The Door in the Wall
+> Explain what inside information is.
+> Put the events of one day in the right order.
+> Describe how a person can pass on a lie without knowing it.
+
+## A book made of paper
+Cole Point is two hours from the city, at the end of a road with sheep on it. The shift manager was called Joan Petrie. She had short grey hair and a very clean desk.
+"Unit 2 was shaking," she said. "It's in the system. Half past seven in the evening." She spoke as if she were reading aloud.
+Ines did not ask about the shaking. "I live in the harbour," she said. "On the second floor of my house there's a family with a little girl. They put a generator in the bathroom that night." She told her the rest. She had not planned to.
+Joan Petrie looked out of the window for a while. You could see Unit 2 from there. It was running. It had been running since Wednesday, and nobody had repaired anything.
+"The system is what the office sees," she said at last. "But I've been here since we had no computers, and I still keep my own book." She opened a drawer.
+@case The page of 18 August
+16:00 Unit 2 tested. Everything normal. Ready for tonight.
+17:25 Call from V. Hale, city office. Asks how long Unit 2 needs to start. Told him: one hour.
+17:32 Call from V. Hale. Says Unit 2 will be reported as not available from tonight. I ask for the reason. He says, "Find one."
+19:30 Reported: strong shaking. This is not true. J. P.
+@end
+"I wrote the last line at one in the morning," she said. "When it was dark. I thought that somebody should."
+
+## Inside information
+Two hours and five minutes lay between the first call and the message to the market. In this time Hale had known something that nobody else could know, and he had used it to buy.
+This is called inside information. The idea is simple. If you play cards, you may be cleverer than the others, and you may be luckier. But you may not look at their cards. On an energy market in Great Britain or in the European Union, a company that knows something important about its power stations has to publish it quickly, so that everybody can trade with the same knowledge. In 2020 the British regulator fined the company SSE more than two million pounds because it had published such news too late, although nobody had said that it was done on purpose [16].
+Hale had done much more. He had not only looked at the cards. He had printed one.
+@fig daytimeline | One day in a line. The trade came after the telephone calls and before the public message.
+
+## The little boat
+This time there was no coffee. Victor Hale read the copy of the page twice. The little boat stood between them.
+"I never touched your line," he said. "I never touched a switch. That tree wasn't mine." "No," said Ines. "It was only one expensive evening," he said. "People would have paid four hundred crowns more in a year and complained about the weather. It happens every summer. Nobody gets hurt."
+"I believe that," said Ines. "I believe that you thought so." She found that she was not even angry, and this surprised her. "But a machine like that isn't only something to sell. It's also the thing that is waiting for the bad minute. You sold it twice. Once to the market, and once to all of us."
+He was silent. Then he said, almost with interest: "How did you get to the recording?" "The lamp," said Ines.
+
+## The man who wanted it to be true
+There was one more door to open, and it had a soldier in front of it.
+Simon Keel did not deny it. A friend had sent him the file on Friday at noon: Victor Hale, who had paid for a large part of the campaign. "He said that it had come to him from somebody in the control room. I asked whether it was real, and he said, 'Listen to it.' I listened to it. It was obviously real!"
+"Did you ask when it had been made?" asked Ruk. "It was written on it." He rubbed his eyes. "I had told him about your little program on Wednesday," he said to Ines. "He was very interested."
+It is easy to laugh at this. But most false stories travel in exactly this way. The first person lies. The second one hopes. The third one trusts the second. Keel had needed a traitor for his speech, and there he was, with a tired voice. When a piece of news is just what we have been waiting for, we stop asking the questions that we would ask about any other.
+"I didn't lie," said Keel. He looked much younger than on the first day. "No," said Ines. "You didn't check. In your job it comes to the same thing."
+@table Who knew what?
+Person | What this person did | What this person knew
+Victor Hale | Took Unit 2 away, bought, and cut the recording | Everything except the tree
+Joan Petrie | Sent a false message | That the machine was fine
+Simon Keel | Passed on the recording | That he had not checked it
+Pavel | Did not cut the tree in time | That he needed more people
+The unknown burglar | Read letters | Nothing about the blackout
+@end
+@key
+Ask what each person knew, and when. The order of events is often the best witness.
+@end
+
+@words
+shift | n. | a period of work in a place that never closes | 輪班 | the night shift
+drawer | n. | a part of a desk that you can pull out | 抽屜 | open a drawer
+inside information | n. | secret facts that only people in a company know | 內線消息 | use inside information
+publish | v. | make something known to everybody | 公布、發表 | publish the news
+fine | v. | make somebody pay money as a punishment | 罰款 | fine the company
+campaign | n. | the work before an election to win votes | 競選活動 | pay for a campaign
+traitor | n. | a person who helps the enemies of his or her own country | 叛徒 | look for a traitor
+deny | v. | say that something is not true | 否認 | deny the facts
+@end
+@quiz
+? What did Joan Petrie's own book show?
+- Unit 2 had been shaking for weeks.
++ Unit 2 was working well when it was reported as not available.
+- The tree had been cut.
+- Hale had never called.
+= 紙本日誌寫著四點測試一切正常，「震動」是假的理由。
+? Why was it wrong for Hale to buy at 17:40?
+- The market was closed.
+- He did not have enough money.
+- He paid too much.
++ He knew something important that the others could not know.
+= 他先知道二號機要「故障」，別人不知道，這就是利用內線消息。
+? What had Hale really wanted?
++ An expensive evening
+- A dark city
+- A new law for the police
+- A new power station
+= 他要的是價格飆高，沒想到缺了備援會讓一棵樹造成全島停電。
+? What was Simon Keel's mistake?
+- He cut the recording himself.
+- He attacked the control network.
++ He passed on something without checking it, because it suited him.
+- He told the truth too early.
+= 他沒有說謊，但因為正合心意，就沒有查證。
+@end
+@write Have you ever passed on something that was not true? Describe why you believed it, and what you would do today.
+Last year I sent my cousins a message about a new rule for scooters. A friend had sent it to me, and I was angry about scooters anyway, so I liked it. Two hours later my cousin asked where I had read it, and I had no answer. The rule did not exist. Now I have a small habit. If a message makes me say "I knew it!", I look for the source before I press the button.
+@end
+
+# The Morning Report
+> Explain how a dark grid is started again.
+> Say what each of the experts gave to the answer.
+> Give your own opinion about who was responsible.
+
+## How to wake an island
+"Before we go in," said Idris, "do you want to know how we got the lights back? Nobody has asked me about that either." They were standing in front of the parliament, much too early.
+A big power station has a funny problem. It needs electricity to start: for its pumps, its computers, its doors. So when everything is dark, most power stations cannot wake up alone. Somebody has to wake them. This is called a black start.
+Water is very good at it. If you open a gate, the water falls and the machine turns, and it needs almost no help for that. So hydro power stations are often the first to be started [17]. In the hills above the city there was one from 1931, with brass handles. Two old men had opened the gate by hand, by the light of a bicycle lamp.
+@fig blackstart | Waking up a grid. Each step needs the one before it, and each new street has to be added slowly.
+"And then you connect the hospital," said Idris. "Then a little bit of the harbour. Then you start Unit 1. If you're greedy and take too many streets at once, it all falls down, and you begin again. I kept saying: slowly, slowly. It took eight and a half hours. It was the best work that I've ever done, and I wouldn't like to do it again."
+
+## Five pieces
+The room was full. The minister sat in the first row, and Simon Keel's chair was empty. The vote on the new law was planned for eleven o'clock.
+Ines had brought no speech. She had put five pieces of paper on the wall, and she went from one to the next.
+"The computer expert found a real attack," she said. "But it was in the office, and it had nothing to do with that night. The engineer found a line that had switched itself off, and help that wasn't there. The man with the trees found the branch. The prices told me who had known something too early. And the hum of a lamp told us that the confession was from March.
+"If you had asked only one of us, you would have got a wrong answer. The computer expert would have told you about hackers. The engineer would have told you about a tree. I would have told you that somebody got rich. All of it would have been true. And none of it would have been the story."
+@table What each kind of knowledge could show
+Subject | What it showed | What it could not show
+Computer security | There was a thief in the letters | Why the line opened
+Electrical engineering | Why a small loss became a big one | Why Unit 2 was missing
+Economics | Who had bought too early | Who had lied
+Sound | When the words were spoken | Who had cut them
+Psychology | Why everybody believed it | What had really happened
+Law | What had been forbidden | What should be done now
+@end
+"So who did it?" called somebody from the back.
+"Nobody attacked us," said Ines. "A man wanted a high price, and he took away the thing that keeps us safe. A state that wanted to save money had sent home three of the four people who cut the trees. It was hot. And then a branch did what branches do."
+
+## What came after
+Something like this really happens to governments. When Spain and Portugal lost their power on 28 April 2025, there was talk of an attack within hours. The government's own report found no sign of one; it spoke of too high a voltage and of bad planning [18]. A large European report came to the same kind of result almost a year later. There was not one cause, but many that had worked together [19]. Such reports always arrive when most people have stopped listening.
+In Merrin the vote was moved to another day, and then to no day at all. The election took place on Sunday, as planned. Paula Reyne lost it by six hundred and eleven votes. Before that she did one thing that surprised everybody: she stood in front of the microphones again and said, "I was wrong, and I said it too early." Ines thought about this sentence for a long time. She was never sure whether it had cost the minister those votes, or won her a few thousand.
+Victor Hale was given three years in prison, and Halyard had to pay back much more than it had earned. Joan Petrie lost her job and got another one: she now teaches young people to keep a book. Pavel has three new colleagues. And Ruk closed the hole in the office network, but only after she had watched the burglar for another week. She wanted to know what he liked to read.
+@case The girl from the second floor
+In October there was a knock at Ines's door. It was the girl from the second floor, with a drawing in her hand. It showed a house at night with one yellow window, and a very large machine outside, far away from the house, behind a tree.
+"It's for you," she said. "Papa says that you're the electricity lady." "I'm not really," said Ines. "I only know a little about everything."
+The girl thought about this. "But that's good," she said. "Then you always know who to ask."
+Ines put the drawing on the wall above her desk. That night it rained, and all the windows of Port Ellery were shining in the water. She lay in bed with the window open and listened. If you were very quiet, you could hear it, in the lamp, in the fan, in the walls: fifty times a second, everybody was holding hands.
+@end
+@key
+Each subject sees one side of a thing. The answer belongs to the person who can bring the sides together.
+@end
+
+@words
+parliament | n. | the group of people who make the laws of a country | 國會 | speak in parliament
+black start | n. | the starting of a grid when no power is left | 全黑啟動 | a successful black start
+pump | n. | a machine that moves water or air | 幫浦 | an electric pump
+gate | n. | a door that holds back water or closes a road | 閘門 | open the gate
+greedy | adj. | wanting more than you need | 貪心的 | too greedy
+voltage | n. | the strength with which electricity is pushed | 電壓 | a high voltage
+vote | n. | a choice that you make in an election | 投票、選票 | lose by a few votes
+responsible | adj. | having to answer for what happened | 有責任的 | responsible for the accident
+@end
+@quiz
+? Why can most power stations not start alone after a blackout?
+- They are too old.
+- Their workers are asleep.
++ They need electricity for their own pumps and computers.
+- The law does not allow it.
+= 電廠自己的幫浦和電腦也要用電，所以需要別人先「叫醒」它。
+? Why is a hydro power station a good first step?
+- It is always near the hospital.
++ Falling water turns the machine with almost no outside help.
+- It makes more power than all the others.
+- It never needs people.
+= 開了閘門水就會推動機器，幾乎不需要外部電力。
+? What does Ines say about the five experts?
++ Each of them had a true piece, but no single piece was the whole story.
+- Four of them had lied.
+- Only the engineer was right.
+- They should have worked faster.
+= 每個領域都說了真話，但要合起來才是完整的故事。
+? What did the big report about Spain and Portugal find?
+- A foreign attack
+- One broken switch
+- Nothing at all
++ Many causes that had worked together
+= 歐洲的最終報告指出是多個因素交互作用，不是單一原因。
+@end
+@write Who was most responsible for the blackout in Merrin: Victor Hale, the state, or nobody? Give your opinion with two reasons, and answer one reason against it.
+I think that Victor Hale was most responsible, because he was the only one who did something wrong on purpose. He also knew that Unit 2 was there for emergencies, even if he preferred not to think about it. Some people will say that the tree was the real cause, and that the state should have paid for more workers. That is true, and the state should be blamed as well. But a branch touches a line every summer. On any other evening the people of Port Ellery would not even have woken up.
+@end
+
+@refs
+[1] Carbon Monoxide Poisoning from Hurricane-Associated Use of Portable Generators, Florida, 2004. CDC, Morbidity and Mortality Weekly Report 54(28). | https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5428a2.htm
+[2] Cyber-Attack Against Ukrainian Critical Infrastructure (IR-ALERT-H-16-056-01). CISA, 2016. | https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01
+[3] 2015 Ukraine Electric Power Attack (C0028). MITRE ATT&CK; and Inside the Ukrainian hack that put U.S. grid on high alert, E&E News. | https://attack.mitre.org/campaigns/C0028/
+[4] Cybersecurity Training Programs Don't Prevent Employees from Falling for Phishing Scams. UC San Diego Today, 2025. | https://today.ucsd.edu/story/cybersecurity-training-programs-dont-prevent-employees-from-falling-for-phishing-scams
+[5] Leman, P. J. and Cinnirella, M. A major event has a major cause: Evidence for the role of heuristics in reasoning about conspiracy theories. Social Psychological Review 9(2), 2007. | https://explore.bps.org.uk/content/bpsspr/9/2/18
+[6] Who Wasn't Responsible for Olympic Destroyer? Cisco Talos, 2018. | https://blogs.cisco.com/security/talos/who-wasnt-responsible-for-olympic-destroyer
+[7] Investigation into 9 August 2019 power outage. Ofgem; and the technical report of National Grid ESO, 2019. | https://www.ofgem.gov.uk/publications/investigation-9-august-2019-power-outage
+[8] Railway power supply disruption on 9 August 2019: report. Office of Rail and Road, 2020. | https://www.orr.gov.uk/media/10752/download
+[9] U.S.-Canada Power System Outage Task Force. Final Report on the August 14, 2003 Blackout, chapter 5. NERC, 2004. | https://www.nerc.com/pa/rrm/ea/2003%20Blackout%20Final%20Report/ch5.pdf
+[10] Reason, J. Human error: models and management. BMJ 320, 2000. | https://pmc.ncbi.nlm.nih.gov/articles/PMC1070929/
+[11] What does merit order mean? Next Kraftwerke. | https://www.next-kraftwerke.com/knowledge/what-does-merit-order-mean
+[12] New Data on February Texas Blackouts Reveals Unprecedented Impact on Energy and Financial Systems. The University of Texas at Austin, 2021. | https://news.utexas.edu/2021/07/13/new-data-on-february-texas-blackouts-reveals-unprecedented-impact-on-energy-and-financial-systems/
+[13] Tapes Hint at Enron Tactics Ahead of Energy Crisis. NPR, 2005. | https://www.npr.org/2005/02/04/4485724/tapes-hint-at-enron-tactics-ahead-of-energy-crisis
+[14] Cooper, A. J. An automated approach to the Electric Network Frequency (ENF) criterion: Theory and practice. International Journal of Speech, Language and the Law, 2010. | https://journal.equinoxpub.com/IJSLL/article/view/6099
+[15] The hum that helps to fight crime. BBC News, 2012 (archived copy). | https://gwern.net/doc/www/www.bbc.co.uk/b6836196ca269a542d2f4077be2e82aa4ac0cb26.html
+[16] Ofgem fines SSE £2.06 million for failing to publish inside information about the wholesale energy market. Ofgem, 2020. | https://www.ofgem.gov.uk/publications/ofgem-fines-sse-ps206-million-failing-publish-inside-information-about-wholesale-energy-market
+[17] Hydropower Plants as Black Start Resources. U.S. Department of Energy, 2019. | https://www.energy.gov/eere/water/articles/hydropower-plants-black-start-resources
+[18] Spain says April blackout was caused by grid failures and poor planning, not a cyberattack. NBC News, 2025. | https://www.nbcnews.com/world/europe/spain-says-april-blackout-was-caused-grid-failures-poor-planning-rcna213672
+[19] Entso-E report finds systemic failures behind 2025 Iberian blackout. pv magazine, 2026. | https://www.pv-magazine.com/2026/03/23/entso-e-report-finds-systemic-failures-behind-2025-iberian-blackout/
+@end

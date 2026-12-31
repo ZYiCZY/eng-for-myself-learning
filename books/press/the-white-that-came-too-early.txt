@@ -1,0 +1,715 @@
+title: The White That Came Too Early
+subtitle: A Painting, a Lie and a Girl Under the Trees
+level: B2
+subject: 藝術鑑定
+colour: #4a3b6b
+intro: 拍賣公司收到一幅失蹤多年的名畫，估價五百萬。二十七歲的 Kit 只有十天寫檢查報告，她在藍天裡找到一種畫家在世時還買不到的白色。可是事情沒有這麼簡單：帆布是真的，顏料可能是後人修補的，而 X 光照下去，樹底下還有一張臉。要用藝術史、化學、物理、經濟和法律，才知道誰畫了這幅畫、為什麼要把另一幅蓋住。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# The Blue Orchard
+> Describe a painting and the story that comes with it.
+> Explain what provenance means.
+> Say why an auction house has to be careful and quick at the same time.
+
+## A crate on Monday
+The crate arrived on a wet Monday morning, and four people carried it as if somebody were asleep inside. When the lid was taken off, nobody said anything for a while.
+It was not a big picture. It showed an orchard in the evening. The trees were blue, and the grass between them was a deep, warm red, and over everything there was a pale sky that seemed to be holding its breath. At the bottom on the right stood a name: A. Renn.
+"Well," said Dorothea Pell, who owned half of the auction house and had seen most things in her life. "There she is."
+Kit Moreau was standing at the back with a clipboard. She was twenty-seven, and she had been working for Pell & Rowe for eight months. She was the person who wrote down what was wrong with things: scratches, holes, coffee. It was called a condition report. Nobody read it unless there was trouble.
+"The Blue Orchard," said Dorothea softly. "It was shown once, in 1913. And then it was gone."
+
+## Ada Renn
+Every student in Aldermouth knew Ada Renn. She had been the daughter of a baker. She had painted for only eleven years, and in the winter of 1919 the great flu had killed her at the age of thirty-four. She had left sixty-three known pictures. The last one that had been sold had cost more than the whole street where she was born.
+In an old catalogue from 1913 there was a list of nine pictures. Eight of them were hanging in museums. The ninth line said: The Blue Orchard, oil on canvas, 61 x 74. There was no photograph.
+"For a hundred years people have been looking for number nine," said Dorothea. "And on Friday a gentleman calls me and says that it's been hanging in his grandmother's bedroom."
+@case The gentleman
+His name was Leopold Strand. He was about sixty, he wore a soft grey coat, and he spoke about his grandmother so warmly that you wanted to have known her.
+"She bought it before the war, from a small dealer," he said. "I don't suppose that he knew what he had. She only liked the trees. She used to say, 'Leo, on bad days I go for a walk in there.'" He showed them a photograph. An old woman was sitting in a chair by a bed, and on the wall behind her, a little out of focus, there were blue trees.
+"May I ask when that was taken?" said Kit. Everybody looked at her. She had not meant to speak. "In the fifties, I think," said Leopold Strand, and he gave her a friendly smile. "I was not born yet."
+@end
+
+## The life of a picture
+Every old picture has two lives. One is on the front: the colours, the light, the hand of the painter. The other is on the back, and in letters, bills and old photographs. It tells you who has owned the picture, and when, and how it went from one person to the next. This second life is called the provenance.
+A perfect provenance is a chain without a gap. In real life there is nearly always a gap. Houses burn. People die and leave boxes. Families forget. So a gap does not prove anything. But a gap is a place where somebody could have come in.
+@fig chainlinks | The provenance of the Blue Orchard. Two links are strong, one is weak, and one is missing.
+"What do we have?" asked Kit when Mr Strand had gone. "The catalogue of 1913," said Dorothea. "Then nothing for more than twenty years. Then the grandmother, with a photograph. And then him." "That's quite a hole," said Kit. "It's a wonderful picture," said Dorothea, which was not an answer.
+
+## Ten days
+The auction was on Thursday of the following week. The catalogue had to be printed on Wednesday. It would say: Ada Renn, The Blue Orchard. Four to six million.
+"Professor Lind is coming this afternoon," said Dorothea. "If he says yes, then it's a Renn. You'll write the condition report, as always. Take good light. And, Kit," she stopped at the door, "I need it to be ready on time. If we wait, Mr Strand will go to the people across the river. He was very polite about it. But he did say so."
+Kit stayed alone with the picture. She put on her magnifying glasses and began at the top on the left, as she always did, because a sky is the easiest part.
+@key
+A picture has a front and a history. Look at both before you fall in love with either.
+@end
+
+@words
+orchard | n. | a field with fruit trees | 果園 | an apple orchard
+auction | n. | a sale at which people offer higher and higher prices | 拍賣 | sell it at an auction
+condition | n. | the state that something is in | 狀況 | in good condition
+catalogue | n. | a list of things for sale or in a show | 目錄 | an auction catalogue
+dealer | n. | a person who buys and sells things | 經銷商、畫商 | an art dealer
+provenance | n. | the history of who has owned a work of art | 來源沿革 | check the provenance
+gap | n. | an empty space in something | 空缺 | a gap in the story
+canvas | n. | strong cloth on which people paint | 畫布 | oil on canvas
+@end
+@quiz
+? What was Kit's job?
+- She painted copies for museums.
++ She wrote down the condition of the things that were sold.
+- She sold houses.
+- She taught history of art.
+= 她負責寫「狀況報告」，記錄刮痕、破洞等問題。
+? What is the provenance of a picture?
+- The colour of its sky
+- Its price
+- The name of the frame
++ The history of its owners
+= 誰擁有過、什麼時候、怎麼轉手，這條歷史叫 provenance。
+? What was missing for the Blue Orchard?
++ Any information for more than twenty years after 1913
+- The name of the painter
+- The photograph of the grandmother
+- The title of the picture
+= 一九一三年展出後到戰前，整整二十多年沒有任何紀錄。
+? Why was Dorothea in a hurry?
+- The picture was wet.
+- The professor was ill.
++ She was afraid that the owner would go to another auction house.
+- The museum was closing.
+= Strand 暗示不快點就換一家，讓她不敢慢慢查。
+@end
+@write Describe an old object in your family. What do you know about its history, and where are the gaps?
+We have a brass clock that stands in my grandparents' living room. I know that my great-grandfather brought it home from the harbour, and I know that it stopped in the year when my mother was born. Between these two moments there is a gap of about thirty years. My aunt says that it was a present. My uncle says that it was won in a game of cards. Nobody has ever looked inside.
+@end
+
+# The Professor's Eye
+> Describe how an expert judges a painting.
+> Explain why experts can be wrong.
+> Say what we see when we already know what we want to see.
+
+## Twenty minutes
+Professor Edmund Lind had written the book about Ada Renn. He did not say hello. He walked straight to the picture, stopped at two metres, and stood there with his head a little on one side, like a man who has heard his name in a crowd.
+He looked for twenty minutes. He went close, and he went back. Once he lifted his hand, as if he were holding a brush, and made a short movement in the air. When he turned around, there were tears in his eyes.
+"That's how she did it," he said. "The wrist. She always turned the wrist at the end. Nobody else does that." He took out a handkerchief. "I'm sixty-eight. I didn't think that I would live to see it."
+Kit was moved too. It was impossible not to be. She only wrote down the time, because she wrote down everything.
+
+## What an eye can do
+It sounds like magic, but it is not. If you have looked at the pictures of one painter for forty years, your eye knows things that you cannot explain. You know your mother's walk from the other end of the street. You could not say how.
+People have trusted such eyes for centuries, and often they were right. But an eye has one weak point. It sits in the same head as the wish.
+In 1937 a picture of Christ at supper was found in France. The most famous expert on Vermeer, Abraham Bredius, looked at it and was overwhelmed. He wrote that it was the masterpiece of Vermeer. A museum in Rotterdam bought it, and people stood in front of it in silence. It had been painted a short time before by a Dutchman called Han van Meegeren. He had mixed his paint with a kind of plastic and had baked the canvas in an oven, so that it became hard and full of cracks [1].
+Nobody would have found out, perhaps. But after the war Van Meegeren was arrested, because he had sold a Vermeer that had ended up with Göring. To save his neck he said: "It isn't a Vermeer. I made it." At first nobody believed him. He had to paint another one while the police were watching [1].
+Today, when we look at that supper, we wonder how anybody could have been fooled. The faces look like film stars of the 1930s. But in 1937 this was exactly what nobody could see. Everybody saw their own time and thought that it was beautiful.
+@fig wishloop | How a wish can go round in a circle. Each step feels like a new proof, but nothing new has come in.
+
+## A sticker on the wall
+"But when I know that it's real, I really do see more," said Kit's friend Sami that evening. He was a nurse, and he was cooking. "It isn't just in my head."
+"It is in your head," said Kit. "That's the point." Some researchers in Oxford once put people into a brain scanner and showed them portraits by Rembrandt. Some were real, and some were by other hands. Before each picture, a voice said whether it was authentic or a copy, and the voice did not always tell the truth. The parts of the brain that see did the same work in both cases. But other parts, further forward, behaved differently when people had been told "copy", also in front of a real Rembrandt [2].
+"So the eye sees the same," said Sami, "and then somebody in the back room reads the label." "In the front room," said Kit. "But yes."
+@case A small question
+On Tuesday morning she went to see the professor in the coffee room. "May I ask you something for my report? You said yes in twenty minutes. If it were not by her, what would you expect to see?"
+He put down his cup. He was not angry. He seemed really surprised. "But it is by her," he said.
+"I know. I mean, just as a question. What would make you change your mind?" He looked out of the window for some time. It was a good question, and he was an honest man, and Kit saw that he was looking for an answer. "Nothing, I'm afraid," he said at last. "I've seen it, you see."
+She wrote this sentence down too. Then she went back to the sky.
+@end
+
+## Two per cent
+There was one more thing, and Kit learned it by accident, from a bill. For his opinion, the professor was paid by the auction house. This was normal. But he was not paid by the hour. He got two per cent of the price.
+If he said no, he would get the train ticket. If he said yes, and the picture was sold for five million, he would get a hundred thousand. Kit did not think for one moment that Edmund Lind had lied. He would have cried without any money. But she thought of a pair of scales in a shop, and of a very small finger on one side. The man with the finger may not even know that it is there.
+@table Three kinds of witness
+Witness | Good at | Weak because
+The eye of an expert | Style, feeling, the hand | It wants something
+The papers | Names, dates, places | They can be lost or made
+The material | Age, chemistry | It does not know who held the brush
+@end
+@key
+Ask every expert one question: what would change your mind? If the answer is "nothing", you have heard a feeling and not a test.
+@end
+
+@words
+expert | n. | a person who knows a lot about one subject | 專家 | ask an expert
+wrist | n. | the part between your hand and your arm | 手腕 | turn the wrist
+masterpiece | n. | the best work of an artist | 傑作 | a true masterpiece
+crack | n. | a thin line where something has broken | 裂痕 | a crack in the paint
+fool | v. | make somebody believe something false | 愚弄、騙過 | fool the experts
+authentic | adj. | real, not a copy | 真跡的、真實的 | an authentic painting
+opinion | n. | what somebody thinks about something | 意見 | an expert opinion
+scales | n. | an instrument for weighing | 天平、秤 | a pair of scales
+@end
+@quiz
+? Why did Professor Lind say yes?
+- He had read the label.
+- He had tested the paint.
++ He recognised a movement of the hand.
+- The owner had shown him a contract.
+= 他憑幾十年看畫的經驗，認出收筆時手腕的轉法。
+? How did people learn the truth about the supper picture?
++ The forger said it himself, after the war.
+- A museum tested it in 1937.
+- Bredius changed his mind.
+- The oven was found in Rotterdam.
+= 他為了擺脫賣國罪，自己承認是他畫的，還當場再畫一幅證明。
+? What did the study with the brain scanner show?
+- People can always recognise a real Rembrandt.
+- Copies hurt the eyes.
+- The scanner can find fakes.
++ What people were told changed how their brain reacted.
+= 看到的畫面一樣，但被告知「真」或「假」會改變大腦的反應。
+? What was the problem with the two per cent?
+- It was too little for a professor.
++ It gave him a reason to say yes, even without knowing it.
+- It was paid in cash.
+- It was against the law to pay experts.
+= 說「是」才有大錢拿，這種誘因會不知不覺影響判斷。
+@end
+@write Think of an opinion that you are very sure about. What would have to happen to change your mind?
+I am sure that my neighbour's dog does not like me. He barks every time when I come home, and only then. I would change my mind if somebody filmed him on a day when I was away. If he barks at everybody at six o'clock, then I am not special, and he is only a dog with a timetable. To be honest, I would be a little disappointed.
+@end
+
+# White
+> Explain how a colour can give a date.
+> Describe what you see when you cut through a tiny piece of paint.
+> Say why one surprising result is not yet a proof.
+
+## Something in the sky
+On Tuesday afternoon Kit switched off the lamps and turned on another one, a weak violet light that you can hardly see. Under ultraviolet light old varnish shines greenish, like deep water. New paint stays dark. It is the quickest test that there is.
+Most of the orchard shone softly. But in the sky, high up on the left, there were three dark spots, as big as coins. She put a small machine in front of one of them. It sends X-rays into the paint, and each chemical element answers with a signal of its own. You do not have to touch the picture at all.
+The machine thought about it, and then it drew its hills. Lead. Zinc. And then a hill that Kit had not expected. She did it again. Then she sat down on the floor.
+It was titanium.
+
+## Colours with a birthday
+A painter can only use what is in the shops. This is the simplest idea in the whole science of art, and one of the most powerful.
+The strong, dark blue that is called Prussian blue was found by accident in Berlin, a few years after 1700. If you find it in a picture from 1650, you can stop looking [3]. And white has a birthday too. For centuries there was only white made of lead. Then, in the nineteenth century, zinc came. The bright white that is in nearly all paint today, titanium white, was not made in factories until around 1920.
+Ada Renn had died in 1919.
+@fig whiteline | The birthdays of three whites. A picture cannot be older than the youngest colour in it.
+This is how one of the most successful forgers of our time was caught. A German called Wolfgang Beltracchi painted pictures "by" dead artists for many years, and museums and film stars bought them. He knew the old colours well. But once he used a tube of zinc white, and the label did not say that there was some titanium in it. The picture was supposed to be from 1914. That little bit of white cost him six years in prison [4].
+@case Dorothea's office
+"Titanium," said Dorothea. She closed the door. "Are you sure?" "I measured it five times." Dorothea looked at the calendar, and then at the telephone, and then at Kit. For a moment she looked very old.
+"Who else knows?" "Nobody," said Kit.
+It was a strange silence. Kit understood that a different person, in a different office, would now have said something quiet and reasonable. Something about how small the spots were. She waited for it.
+"Good," said Dorothea Pell. "Then find out whether it means what you think. If you're wrong, we'll destroy a real picture and an old man's heart. If you're right," she took a deep breath, "then we don't sell it. But don't come to me with one test."
+@end
+
+## A cake with five layers
+So Kit asked herself the question that she had asked the professor. If the picture were real, how could titanium get into the sky?
+There was an easy answer. A picture hangs in a bedroom for sixty years. Somebody opens a window, or a ladder falls. There is a small hole. A restorer repairs it and paints over it with the white that is on his table. In 1955 this would have been titanium white. It happens to nearly every old picture. The spots were small, and they were dark under the violet lamp, just like repairs.
+There is a way to find out, but this time you have to touch. With a very fine knife Kit took a piece of paint from the edge of one spot, smaller than a full stop on this page. She put it into clear plastic, cut it through and looked at it from the side.
+Under the microscope a painting looks like a piece of cake. You can see each layer that somebody has put on it, the oldest at the bottom.
+@fig paintcake | The tiny piece from the sky, seen from the side. The titanium is only at the top. But there are more layers than there should be.
+She counted from the bottom. A pale grey ground. Then brown and pink. Then something thin and clear, like glass. Then the blue-white of the sky. And right at the top, as thin as a breath, the titanium.
+So the titanium was only a repair. The sky below it was made of lead and zinc, and Ada Renn could have painted it. The picture was innocent again. Kit laughed out loud with relief.
+Then she stopped laughing. She looked again at the second layer from the bottom.
+Why should there be pink under a sky?
+@key
+A result that surprises you is the beginning of a test and not the end. First look for the harmless explanation.
+@end
+
+@words
+ultraviolet | adj. | a kind of light that people cannot see | 紫外線的 | ultraviolet light
+varnish | n. | a clear liquid that protects a painting | 清漆、凡尼斯 | a layer of varnish
+element | n. | one of the simple substances of which everything is made | 元素 | a chemical element
+lead | n. | a soft, heavy grey metal | 鉛 | white made of lead
+pigment | n. | a powder that gives paint its colour | 顏料 | an old pigment
+forger | n. | a person who makes false pictures, papers or money | 偽造者 | a clever forger
+layer | n. | one flat amount that lies on another | 層 | a thin layer of paint
+restorer | n. | a person who repairs old things | 修復師 | an experienced restorer
+@end
+@quiz
+? Why was the titanium a surprise?
++ Ada Renn had died before titanium white was made in factories.
+- Titanium is more expensive than gold.
+- Titanium cannot be used in a sky.
+- The picture had been painted with water.
+= 鈦白大約一九二〇年才量產，而 Renn 一九一九年就過世了。
+? How was Beltracchi caught?
+- He signed with his own name.
++ There was titanium white in a picture that should have been older.
+- He told his neighbours.
+- The picture was too small.
+= 他用的鋅白管子裡混了鈦白，標籤沒寫，因此露出馬腳。
+? What was the harmless explanation for the titanium?
+- The machine was broken.
+- The painter had bought it in America.
++ Somebody had repaired the sky later.
+- The professor had touched the picture.
+= 後人修補破損時用了當時的鈦白，這在老畫上很常見。
+? What was strange about the piece of cake?
+- It had no layers.
+- It was too old.
+- The titanium was at the bottom.
++ There was pink under the sky.
+= 天空底下不應該有粉紅色，表示下面可能還有別的畫。
+@end
+@write You find something that seems to prove that a friend has lied to you. Write down two harmless explanations before you say anything.
+My friend said that she was at home on Saturday, and then I saw a photograph of her at the lake. The first harmless explanation is that the photograph is old and was only put on the internet on Saturday. The second is that she went out for an hour and did not think that it was important. I will ask her about the lake, and I will ask in a friendly voice, because there may be a third one.
+@end
+
+# What It Is Painted On
+> Explain how cloth can be used as evidence.
+> Compare two patterns with the help of a program.
+> Say what a genuine canvas proves, and what it does not.
+
+## The other side
+On Wednesday Kit turned the picture around. The back of a painting is usually more honest than the front. Nobody has tried to make it beautiful.
+The canvas was brown with age. The wooden frame that held it was old too, and the nails had left soft rings of rust. High up in one corner a piece of paper had once been glued to the wood. Somebody had scraped it off. There was only a shadow with one straight edge, and three letters that had been too stubborn to go: dle.
+She took a photograph of it. Then she looked at the cloth.
+
+## Counting threads
+Canvas is woven on a machine, and no machine is perfect. In some places the threads lie close together, in others they are further apart. These small differences run through the whole roll like the lines in a hand. If a painter buys a long roll and cuts ten pictures out of it, the pattern goes on from one picture to the next.
+Engineers have built a method out of this. They take X-ray pictures of canvases, and a computer counts the threads, centimetre by centimetre. With pictures by Van Gogh it has been possible to show which ones were cut from the same roll [5]. Vermeer is harder, because so few of his works are left, but even there a few pairs have been found [6].
+@fig weavemap | The threads of two canvases, centimetre by centimetre. When the ups and downs agree, the pieces come from one roll.
+In the museum of Aldermouth there were four pictures by Ada Renn from the year 1912. The museum had their X-rays, and the curator was a friend of Sami's. By noon Kit had the numbers.
+```python
+orchard = [13.1, 13.4, 13.9, 13.6, 13.0, 12.7, 12.9, 13.5]
+
+others = {
+    "Harbour, 1912":     [13.2, 13.4, 13.8, 13.6, 13.1, 12.7, 12.9, 13.4],
+    "Two Sisters, 1912": [12.8, 12.9, 12.7, 13.0, 13.4, 13.3, 12.9, 12.8],
+    "a new canvas":      [14.0, 14.0, 14.1, 14.0, 14.0, 13.9, 14.0, 14.0],
+}
+
+for name, threads in others.items():
+    gaps = [abs(a - b) for a, b in zip(orchard, threads)]
+    print(f"{name:18} average difference {sum(gaps) / len(gaps):.2f}")
+```
+```output
+Harbour, 1912      average difference 0.05
+Two Sisters, 1912  average difference 0.54
+a new canvas       average difference 0.74
+```
+The numbers are threads per centimetre. The Harbour and the Orchard went up and down together, like two people who are walking side by side. Eight numbers are not many, and the real comparison used some hundreds. But the result was the same. Both canvases had been cut from one roll.
+"So it's hers," said the curator on the telephone. "Kit! It's hers! That's her own canvas, from her own studio!" He was so happy that she held the telephone away from her ear.
+
+## Two facts that do not like each other
+Kit walked along the river at lunch, although it was raining. She had two facts now, and they did not like each other.
+The canvas had been in Ada Renn's studio in 1912. This was as certain as such things can be. And yet, under the evening sky there was something pink.
+Painters often use a canvas twice. They are poor, or they are not satisfied. There was nothing suspicious about it. Ada Renn could have painted a rose garden in March and an orchard over it in May. But there had been that other layer between the two, thin and clear as glass. It was varnish.
+You put varnish on a picture when it is finished. You put it on a picture that you are proud of, and usually you wait for months. Nobody varnishes a painting and then paints an orchard over it.
+Unless you wanted to protect it.
+@case Sami's question
+"I have a stupid question," said Sami. He was on the night shift, and she had brought him soup. "Canvas is old, fine. But old canvas is just old cloth. Couldn't somebody else have painted on it later?"
+"That's not a stupid question," said Kit slowly. "That's the question." A clever forger does not buy new canvas. He goes to the flea market and buys a bad old picture for twenty crowns. He uses the old frame, the old nails, the honest dirt. The cloth then tells the truth, and it helps him to lie.
+"But this isn't a canvas from the flea market," she said. "It's hers. How would a forger get a canvas from Ada Renn?" Sami ate his soup. "Easy," he said. "He'd have to paint over an Ada Renn."
+He had meant it as a joke. Then he saw her face.
+@end
+@key
+Old material proves that the material is old. It does not prove when somebody used it.
+@end
+
+@words
+rust | n. | the red-brown stuff that forms on old iron | 鐵鏽 | covered in rust
+scrape | v. | remove something with a hard edge | 刮掉 | scrape off the label
+stubborn | adj. | not willing to change or go away | 頑固的 | a stubborn stain
+thread | n. | a long, thin piece of cotton or wool | 線、紗線 | count the threads
+weave | v. | make cloth by crossing threads | 編織 | woven on a machine
+curator | n. | a person who looks after the works in a museum | 策展人、館員 | the curator of the museum
+studio | n. | the room where an artist works | 畫室 | the studio of the painter
+suspicious | adj. | making you think that something is wrong | 可疑的 | a suspicious silence
+@end
+@quiz
+? What can the threads of a canvas show?
+- The name of the painter
++ Whether two canvases were cut from the same roll
+- The price of the cloth
+- The colour of the first layer
+= 每一捲布的疏密變化都不同，像指紋一樣可以比對。
+? What did Kit's comparison show?
+- The canvas was new.
+- The canvas was the same as in Two Sisters.
++ The canvas matched another picture from 1912.
+- The canvas was made of wool.
+= 跟一九一二年的 Harbour 起伏一致，表示出自同一捲布。
+? Why was the clear layer strange?
++ Varnish is put on finished pictures, not under new ones.
+- Varnish had not been invented in 1912.
+- Varnish is always blue.
+- Painters never use varnish.
+= 上了清漆代表畫完成了；沒有人會在完成的畫上再畫一座果園。
+? Why does an old canvas not prove that a picture is old?
+- Because cloth never gets old
+- Because canvas cannot be tested
+- Because the nails may be new
++ Because somebody can paint on old canvas much later
+= 偽造者常用舊畫布作畫，材料是真的，畫卻是新的。
+@end
+@write Give another example of something true that can help a person to tell a lie.
+If I want to say that I was at the concert, I can show you a real ticket. The ticket is true: it was bought, and it has the right date. But it does not say that I went. Maybe I was tired and stayed on the sofa. A good lie is like this. It is built from pieces that are real, and only the glue is false.
+@end
+
+# The Girl Under the Trees
+> Explain what X-rays and infrared light can show in a painting.
+> Describe a hidden picture.
+> Say how the meaning of a clue can change.
+
+## A favour at the hospital
+There was no X-ray machine at Pell & Rowe. There was one at the hospital, and there was Sami.
+At eleven o'clock on Wednesday night, two people in white coats pushed a bed along an empty corridor. On the bed, under a sheet, lay The Blue Orchard. "If anybody asks," said Sami, "it's a very flat patient."
+X-rays go easily through light materials and are stopped by heavy ones. That is why your bones are white in the picture. In a painting, lead is the bone. Wherever a painter has used white made of lead, the X-ray becomes bright. It does not care which layer the white is in. It sees through the whole cake at once.
+Another kind of light, infrared, does something different. It passes through many colours, but black coal and charcoal swallow it. So if there is a drawing in black under the paint, an infrared camera can bring it back [7]. With both together, museums have often been able to watch a painter who changes his or her mind. In a famous portrait by Jan van Eyck, for example, the X-ray shows how the headdress of his wife was made bigger while he was already painting [8].
+"Don't breathe," said Sami to the painting, and he pressed the button.
+
+## Eyes
+The picture came up slowly on the screen, first grey, then darker grey. There were the trees, very weak, like trees in fog. Behind them there was something round and pale.
+Sami was the first who understood it, because he looked at people all day. "It's upside down," he said. He turned the screen.
+A girl was looking at them. She was about ten. She had a wide forehead and thick, dark hair with a ribbon in it, and she held something in her arms. It might have been a cat. She was not smiling. She looked as children look when they have been told to sit still and have decided to do it well.
+Neither of them said anything. There was a humming noise from the lamp. Kit noticed that she had taken Sami's sleeve and was holding on to it.
+"She's good," said Sami finally. He meant the painter. Or perhaps he meant the girl.
+@fig hiddenface | What each kind of light can see. The eye stops at the surface, and the X-ray goes through all the layers.
+
+## Whose hand?
+On Thursday Kit showed the X-ray to Professor Lind. She had not slept. She had thought about how to say it, and then she simply put it on the table.
+He bent over it, and he was silent for a very long time. This time there were no tears. He went grey.
+"That's her too," he said. "That's really her. Look at the hair. Look at the hand, how she leaves the fingers open." He put his own hand flat on the table, because it was shaking. "My dear girl. Do you know what I said to you on Tuesday? I said that nothing could change my mind."
+He looked up at the orchard on the wall, at the blue trees, at the turn of the wrist. He looked at it as if somebody whom he loved had suddenly spoken with a stranger's voice.
+"She would never have done this," he said. "Not to this one. You don't bury a picture like that under some trees."
+@case What the infrared saw
+In the afternoon the museum lent Kit its infrared camera. Under the face there was a drawing in charcoal, quick and sure, with three different lines for one shoulder. That was somebody who was searching. It was a painter at work.
+Then she pointed the camera at the orchard. Under the trees there was a drawing too. But it was a different kind of drawing. There was only one line for each tree, thin and even, without any doubt and without any mistake.
+"People who invent something make mistakes," said the professor. "People who copy something don't. He's drawn it somewhere else first, and then he's traced it." He had said "he". Neither of them noticed it until later.
+@end
+
+## The same facts, a different story
+Kit took a new sheet of paper. She wrote down everything that she knew, and it was odd: not one of the facts had changed since yesterday. Only the story had.
+@table One clue, two stories
+Clue | On Wednesday morning it meant | On Thursday evening it meant
+Canvas from Renn's studio | The orchard is real | The girl is real
+Varnish between the layers | Strange | Somebody protected the girl
+Titanium in the sky | A repair from the fifties | Perhaps a repair that was made to look old
+The scraped label | Dirt | Somebody took a name away
+@end
+A fact does not carry its own meaning around with it. It is like a word: you need the sentence. That is why it is so dangerous to decide on the sentence too early. All later words will politely find a place in it.
+There were now two questions left. When had the trees been painted? And who was the girl?
+@key
+When a new fact arrives, go back to the old ones. They may have been telling a different story all the time.
+@end
+
+@words
+X-ray | n. | a picture that shows the inside of something | X 光片 | take an X-ray
+infrared | adj. | a kind of light with longer waves than red | 紅外線的 | an infrared camera
+charcoal | n. | burnt wood that is used for drawing | 炭筆、木炭 | a drawing in charcoal
+ribbon | n. | a long, narrow piece of cloth for the hair or a present | 緞帶 | a red ribbon
+forehead | n. | the part of the face above the eyes | 額頭 | a wide forehead
+surface | n. | the outside or top of something | 表面 | below the surface
+trace | v. | copy a picture by following its lines | 描摹 | trace a drawing
+bury | v. | put something under the ground or under other things | 埋藏 | bury the past
+@end
+@quiz
+? Why does an X-ray show things that are under the surface?
+- It makes the paint wet.
+- It removes the top layer.
++ It goes through the layers and is stopped by heavy materials like lead.
+- It only sees black lines.
+= X 光穿透各層，被含鉛的白色擋住，所以底下的畫也會顯現。
+? What was under the orchard?
+- A map of the city
++ A portrait of a girl
+- A second orchard
+- A letter
+= 樹底下是一個大約十歲、抱著貓的女孩肖像。
+? What was different about the drawing under the trees?
+- It had been made in red.
+- It showed the face of a man.
+- It was older than the girl.
++ It was a clean copy without any searching or mistakes.
+= 真正創作時會塗改、試線條；太乾淨的線條表示是描上去的。
+? What did the professor do when he saw the X-ray?
++ He admitted that he had been wrong.
+- He said that the X-ray was false.
+- He left the room angrily.
+- He asked for more money.
+= 他看到更有力的證據後承認自己錯了，這也是專家該有的態度。
+@end
+@write Describe a moment when one new fact changed your picture of a person or an event.
+For years I thought that our old teacher was cold, because he never said goodbye. He only nodded and looked at the door. Then somebody told me that he was almost deaf in one ear, and that he had been ashamed of it. After that I remembered a hundred small things in a new way: how he always stood on the left, how he watched our mouths. Nothing had changed, and I had been wrong about all of it.
+@end
+
+# The Clock in the Oil
+> Explain in simple words how radiocarbon can date paint.
+> Say why one measurement can give two answers.
+> Use a second clue to choose between them.
+
+## Something that grew
+"I need something that can't lie," said Kit.
+"Everything can lie," said the woman on the other end of the line. Her name was Annika Vos, and she worked at the institute of physics, on a machine as long as a bus. "But some things need more help. What's your paint made of?" "Oil. Linseed oil." "And where does linseed oil come from?" "From a plant," said Kit. "Flax." "There you are," said Annika. "Then it's got a birthday."
+Paint is colour and glue. The colour may come from a stone that is a million years old. But the glue in oil paint is oil, and oil comes from a plant that was alive in one particular summer.
+
+## The bombs in the air
+Every living plant takes carbon from the air. A very small part of this carbon is radioactive. It is called carbon-14. When the plant dies, it takes no more, and the carbon-14 becomes slowly less. For things that are thousands of years old, this is a good clock. For a painting, it is usually much too slow.
+But then people did something terrible, and by accident they made a second clock. In the 1950s and early 1960s, so many atomic bombs were tested in the open air that the amount of carbon-14 almost doubled. In 1963 most of these tests were stopped, and since then the number has been falling, because the sea and the forests take it up. So every plant after about 1955 has a mark in it, and the strength of the mark depends on the year.
+In 2019 a group in Zurich showed how useful this is. They took a painting that carried the date 1866. The canvas was really as old as that. But the oil in the paint came from plants that had grown after the bombs. The picture was a modern fake on an old canvas. For the test they had needed less paint than you could see from one metre away [9].
+"So we'll take a crumb from a tree," said Annika. "And one from the girl," said Kit.
+@fig bombcurve | Carbon-14 in the air, compared with the time before the bombs. One value meets the curve twice: once on the way up and once on the way down.
+
+## Two birthdays
+The results came on Monday. The oil in the girl had no mark at all. It had grown before the bombs. That agreed with 1912, although it could not prove the exact year.
+The oil in the trees had a value of 1.15. That means fifteen per cent more than the normal amount.
+```python
+air = {1950: 1.00, 1955: 1.00, 1957: 1.08, 1958: 1.15, 1960: 1.22,
+       1963: 1.70, 1964: 1.85, 1970: 1.53, 1975: 1.37, 1980: 1.27,
+       1985: 1.20, 1990: 1.15, 1995: 1.11, 2000: 1.09, 2010: 1.04}
+
+def possible_years(value, error):
+    return [year for year, level in air.items()
+            if abs(level - value) <= error]
+
+print("the girl: ", possible_years(1.00, 0.01))
+print("the trees:", possible_years(1.15, 0.02))
+```
+```output
+the girl:  [1950, 1955]
+the trees: [1958, 1990]
+```
+The numbers in the program are rounded, and the real curve has a value for every year. But you can see the trouble with it. The girl gives "1950 or 1955", and this only means "before the bombs", because the list does not start any earlier. And the trees give two answers. The curve goes up like a rocket and comes down like a leaf, and it passes the same height twice.
+"1958 or 1990," said Kit. "One on the way up, one on the way down," said Annika. "I can't tell you which. That's not physics any more. Now you need gossip."
+
+## The bedroom
+It did not matter for Ada Renn. She had been dead for a long time in 1958, and for even longer in 1990. The trees were not hers. That was the end of the five million.
+But it mattered for something else. Kit took out the copy of the old photograph: the grandmother in her chair, the bed, the blue trees on the wall. "In the fifties," Leopold Strand had said.
+She looked at it with her strongest glass. She did not look at the trees, because everybody had looked at the trees. She went over the bed, the lamp, the carpet. On the small table there was a glass of water, a pair of spectacles and a newspaper. And behind the newspaper, half hidden, there was the corner of something grey, with a short, thick aerial.
+@case An object with a birthday
+Sami's grandfather repaired telephones. He was eighty-three, and he held the photograph at the end of his arm.
+"That's a cordless phone," he said. "You could carry it around the house. We thought that it was a miracle. My wife left it in the garden, and it rained." He turned the picture over and turned it back. "That wasn't in the fifties, my girl. The first ones came around 1980, and I sold this model from eighty-eight on."
+"And could it be later?" "It could be later. It can't be earlier." He gave it back to her. "It's the same with everything," he said. "A thing can stand around for a long time. But it can't stand there before somebody has made it."
+@end
+Kit laughed all the way down the stairs. It was the same sentence as with the white. A picture cannot be older than the youngest thing in it, and this goes for photographs too.
+So it was 1990. Somebody had made a false orchard in about 1990, and had then taken a photograph of it over the bed of an old woman, on old-looking paper. That was not a mistake in a family story. It was work.
+@key
+A single measurement may have two answers. Bring a clue of a different kind, and let them meet.
+@end
+
+@words
+linseed oil | n. | oil from the seeds of the flax plant, used in paint | 亞麻籽油 | mixed with linseed oil
+particular | adj. | this one and no other | 特定的 | in one particular year
+radioactive | adj. | sending out energy from its atoms | 放射性的 | radioactive carbon
+atomic bomb | n. | a very powerful bomb | 原子彈 | test an atomic bomb
+crumb | n. | a very small piece | 碎屑 | a crumb of paint
+fake | n. | something false that is made to look real | 贗品 | a modern fake
+gossip | n. | informal talk about other people | 閒話、八卦 | listen to gossip
+cordless | adj. | working without a wire | 無線的 | a cordless phone
+@end
+@quiz
+? Which part of the paint can be dated in this way?
+- The stone in the colour
++ The oil, because it comes from a plant
+- The nails in the frame
+- The dust on the surface
+= 油來自當年生長的植物，會記錄那一年空氣裡的碳十四。
+? Why did the amount of carbon-14 in the air go up?
++ Because of atomic bomb tests
+- Because of forest fires
+- Because more people were painting
+- Because the sea became warmer
+= 五〇年代到六〇年代初的大氣核試爆，讓碳十四幾乎加倍。
+? Why were there two possible dates for the trees?
+- Two people had painted them.
+- The machine had been used twice.
+- The oil had been mixed with water.
++ The curve has the same height once on its way up and once on its way down.
+= 曲線先衝高再慢慢下降，同一個數值會在兩個年代出現。
+? What did the telephone in the photograph show?
+- The grandmother was rich.
+- The picture was hanging in a shop.
++ The photograph was not from the fifties.
+- The painting was from 1912.
+= 無線電話八〇年代末才有，所以照片不可能是五〇年代拍的。
+@end
+@write Look around your room. Which three objects would tell a detective in a hundred years that a photograph of it was not taken before 2020?
+The first is the box of masks on the shelf, because before 2020 nobody in my family had one. The second is my telephone, which has three round cameras on the back. The third is the calendar, but this is cheating, because it says 2026 in large red numbers. A clever forger would take it down first. He would probably forget the masks.
+@end
+
+# The Back of the Picture
+> Explain why looted pictures are difficult to sell.
+> Describe how money can influence an expert or a buyer.
+> Follow a name through an archive.
+
+## Three letters
+dle. Kit had the photograph of the old label on her desk, and she tried all the names that she could think of. Handler. Sandler. Middleton. Candle.
+Then she stopped guessing and thought about the edge. The shadow of the label was four centimetres wide and had one cut corner. Dealers and collectors used to have their own labels. In the city archive there was a whole box of them. She sat there for one day and a half, and she learned that people who love pictures often have terrible handwriting.
+On Tuesday, at ten to five, she found it. It had one cut corner. Collection S. Adler, Aldermouth. No. 41.
+@case The list of 1938
+Simon Adler had owned a shoe factory, and he had bought pictures from young painters because he liked to have them to dinner. In 1938 there was a different government in the country, and it had decided that people like Simon Adler could no longer own anything.
+Two officials had come to his house and had made a list. They had been very exact. The archivist brought it to Kit in a grey folder. No. 40: Landscape with cows. No. 41: A. Renn, "Miriam with the Cat", 1912, oil on canvas, 74 x 61.
+Kit read the numbers again. The orchard was 61 by 74. She turned the folder sideways, and then she remembered how Sami had turned the screen.
+Beside number 41 somebody had written a word in pencil: Taken. The family had got out with two suitcases. Miriam's name was on the list of the ship.
+@end
+
+## Too famous to sell
+"I don't understand it," said Sami. "He had a real Renn. A real one! That's worth more than a false one. Why would anybody paint over it?"
+"Because he couldn't sell it," said Kit.
+During the years of the Nazis, a huge number of works of art were stolen from Jewish families in Europe, or were taken from them for almost nothing. In 1998 forty-four governments agreed on rules, which are called the Washington Principles. Countries should search their museums, open their archives, and find "just and fair" solutions with the families [10]. These rules are not a law, and they have been followed very differently in different countries [11]. But they have changed the market. A serious auction house looks at the lists now. If number 41 comes in through the door, a red lamp goes on.
+So a stolen masterpiece is a strange kind of treasure. It is worth millions, and you cannot buy a sandwich with it.
+"But an orchard that has been lost since 1913," said Kit, "with no photograph, and nobody who is looking for it. That's not on any list. He had the right canvas, the right frame, the right nails. He only had the wrong picture on it."
+@fig swapplan | The plan behind the picture. A real work that nobody could sell became a false one that everybody wanted.
+
+## How a price is made
+Kit thought about the five million too. Where had this number come from? Nobody had measured it.
+The first person had been Leopold Strand. "I've heard that the last one brought six," he had said on the telephone, very modestly. Then Dorothea had said "four to six". After that, everybody who heard about the picture heard the number first.
+Economists have studied this with real auctions. They looked at paintings that had been sold twice. The price at the earlier sale seemed to pull on the later one, for the buyers and even for the experts who made the estimate [12]. The first number is like an anchor. The ship can move, but not very far.
+And everybody on the ship had a reason to stay on it. The house gets a part of the price. The expert gets his two per cent. The buyer wants to own something that nobody else has. In New York a very old gallery called Knoedler sold dozens of pictures by great modern painters over about fourteen years. They came from one woman, who told a story about a secret collector. In fact they had been painted by one man, in a garage in Queens. The gallery closed in 2011 after a hundred and sixty-five years [13]. There had been warnings. But for every person who could have asked a question, it had been a little more pleasant not to.
+@table Who wins if nobody asks?
+Person | What a "yes" brings | What a "no" costs
+The owner | Millions | Everything
+The auction house | A large part of the price | The customer
+The expert | Two per cent and a dream | An old wish
+The buyer | A famous name on the wall | Nothing yet
+Kit | An evening without trouble | Perhaps her job
+@end
+"Nobody has to be a criminal," said Kit. "It's enough if everybody is a little bit happy."
+
+## A restorer
+There was one name missing. Somebody had painted those trees. It must have been somebody who knew old colours, who had studied Ada Renn, and who could trace a line without shaking. And it was somebody who had taken the time to put a layer of varnish over a child's face before he covered it.
+Professor Lind found him. He had been awake for three nights with old photographs of brush marks. He called Kit at six in the morning. "The wrist," he said. "I told you that nobody else turns the wrist like that. That was wrong. There was one other person. I taught him."
+@key
+Ask who would be happier if the question were never asked. Then ask the question.
+@end
+
+@words
+loot | v. | steal things in a war or during unrest | 掠奪 | looted works of art
+archive | n. | a place where old papers are kept | 檔案館 | search the archive
+collector | n. | a person who collects things | 收藏家 | a rich collector
+suitcase | n. | a case for clothes when you travel | 行李箱 | pack a suitcase
+estimate | n. | a guess about a price or a number | 估價 | a high estimate
+anchor | n. | a heavy object that keeps a ship in one place | 錨 | drop the anchor
+modest | adj. | not talking too much about how good or rich you are | 謙虛的 | a modest man
+treasure | n. | something very valuable | 寶藏 | a hidden treasure
+@end
+@quiz
+? Who had owned the picture of the girl in 1938?
+- The museum of Aldermouth
+- Leopold Strand's grandmother
++ Simon Adler, the father of a family that had to flee
+- Professor Lind
+= 標籤和一九三八年的清單都指向 Simon Adler 的收藏第 41 號。
+? Why could Strand not simply sell the real picture?
+- Nobody liked it.
++ It was on a list of stolen works.
+- It was too small.
+- It had no signature.
+= 被掠奪的作品有清單可查，拿出來拍賣馬上會被認出來。
+? What does "anchor" mean in this chapter?
+- A mark on the back of the picture
+- A kind of heavy frame
+- The last buyer at an auction
++ The first number, which pulls on all later ones
+= 先聽到的數字會影響後面的估價，這叫定錨效應。
+? What does the case of the Knoedler gallery show?
++ False pictures can be sold for years if nobody wants to ask.
+- Old galleries never make mistakes.
+- Modern paintings cannot be copied.
+- Secret collectors are always honest.
+= 每個人都有不想追問的理由，假畫就能賣上十幾年。
+@end
+@write An object in a museum was probably stolen a long time ago. Write a short letter to the museum with three clear questions.
+Dear Sir or Madam, In room 12 there is a wooden mask, and the sign says only "acquired 1911". Could you please tell me from whom it was acquired? Was the person who gave it away free to say no? And have you ever spoken with people from the village that made it? I am not angry, and I do not think that you stole anything yourselves. I would only like the sign to be longer.
+@end
+
+# What Should Be Removed?
+> Discuss a question that has no perfect answer.
+> Explain how each kind of knowledge helped.
+> Tell the story of an object from beginning to end.
+
+## Jonas
+Jonas Wick lived above a shop for bicycles. He was seventy-one, and his hands were in the pockets of his cardigan. When he saw Professor Lind behind Kit on the stairs, he took them out. He seemed to have been waiting for thirty-six years.
+"I was thirty-five," he said. "I had debts. A man came to me, old Strand, the father. He had a picture. He said, 'I can't show it, and I can't sell it, and I'm not going to burn it.' He wanted trees." He looked at the floor. "I told him that I would do it, because otherwise he'd find somebody who would clean her off first."
+"You varnished her," said Kit. "Twice," said Jonas. "With something that nothing would stick to for ever. I thought, one day somebody will come who looks properly." He tried to smile at the professor. "I thought that it would be you."
+Edmund Lind took a step and had to hold on to the door. "So did I," he said.
+@case Leopold
+Leopold Strand came to Pell & Rowe in his soft grey coat, and Dorothea showed him the X-ray without a word.
+He could have played surprised. For a moment Kit saw him think about it. Then he sat down. "My father told me when he was dying," he said. "He said, 'There's a girl behind the trees. Don't ever let them clean it.' I was fifty. I looked at it every day after that. I couldn't see her. But I knew that she could see me."
+"And then you called us," said Dorothea. "I needed the money," said Leopold Strand. "And I thought that if somebody bought it, it would be somebody else's wall."
+@end
+
+## Two pictures on one canvas
+Now there was a strange problem, and it was nobody's fault.
+You could only have one of them. If the orchard stayed, the girl would remain in the dark. If the girl came back, the orchard would be destroyed for ever, and it was, in its way, a beautiful picture. Dorothea had cried in front of it. So had the professor. The colours had not become less blue because somebody else had mixed them.
+Restorers have an old rule: do nothing that cannot be undone. Taking off paint cannot be undone. So they argued about it for two days, in the room with the picture.
+"It's a lie," said Annika Vos from the screen of a telephone. "It's a good lie," said Sami. "It's also history," said the professor quietly. "It's what was done to her." "Then we photograph it," said Kit. "Every centimetre. In all kinds of light. We keep the story of the trees. But she didn't agree to be a secret."
+In the end somebody said that they were the wrong people to decide. It was Dorothea.
+
+## Miriam's niece
+Her name was Ruth Adler, and she was eighty-four. She lived on the other side of the ocean, and she did not travel any more. They spoke by video. A great-grandson held the telephone, not very steadily.
+"Miriam was my aunt," she said. "She taught me to whistle. She never talked about the house, but she talked about that cat. She said that she'd had to sit still for eleven afternoons, and that the cat had been better at it." She laughed. Then she looked at the X-ray for a long time, and the great-grandson forgot to hold the telephone straight, so that they saw a piece of the ceiling.
+"Take off the trees," said Ruth Adler.
+It took four months. Jonas Wick asked whether he might help, and there was an argument about this too. Finally he was allowed to sit beside the restorer of the museum and to tell her, centimetre by centimetre, what he had done. With a soft liquid and a very small piece of cotton she took away the evening sky. Underneath there was a forehead.
+@fig returnpath | The road of number 41. It took a hundred and fourteen years to come back to its own name.
+
+## Number forty-one
+There is a rule in most detective stories: at the end, everything is put back in its place. Real life is not so tidy. The law in Aldermouth was not clear at all. Too many years had gone by. But Dorothea Pell had read about just and fair solutions, and she liked the words. Leopold Strand signed a paper. He was tried for fraud and got two years, which he did not have to spend in prison. He said that he slept better.
+Ruth Adler gave the picture to the museum of her aunt's city, on one condition. She wrote the sign herself.
+@table What each kind of knowledge found
+Subject | What it said
+The eye of an expert | "That's how she did it": first a mistake, then the key to the forger
+Chemistry | The titanium was only a repair, but there was pink under the sky
+Engineering | The canvas came from the painter's own roll
+Physics | There was a girl, and the trees had been made around 1958 or 1990
+Everyday history | The telephone chose between the two dates
+Economics | Why so many people had not wanted to ask
+Law and archives | Whose picture it really was
+@end
+Professor Lind gave back his fee, although nobody had asked him to. He is writing a new chapter for his book. It is about how he was wrong, and it is said to be the best one.
+Kit still writes condition reports. But people read them now. On the first page of every report there is a new line, and Dorothea has had it printed: What would change our mind?
+@case The opening
+On the evening of the opening the museum was full of people, and Kit could not see anything. She waited until they had gone to the wine.
+The girl was hanging alone on a white wall. She was holding a grey cat, and she had a red ribbon in her hair, and the red was so fresh that it seemed to be wet. Nobody had seen it for thirty-six years. She was still not smiling. But from here, without the grey fog of the X-ray, you could see that it was costing her a lot of trouble.
+Beside her there was a small sign.
+Ada Renn, Miriam with the Cat, 1912. Painted for her family. Taken from them in 1938. Hidden under a false picture in 1990. Found by people who looked twice.
+Somebody came and stood next to Kit. It was Jonas Wick, in a tie. They looked at the picture for a while. "The cat was the hardest," he said. "I mean, to cover."
+Kit looked at the cat. It was staring out of the picture with an expression of deep patience, as if it had known all the time that this was only a matter of sitting still.
+@end
+@key
+No single test found the truth. Each one closed one door, until only the right one was open.
+@end
+
+@words
+debt | n. | money that you owe to somebody | 債務 | pay your debts
+remain | v. | stay | 留下、維持 | remain in the dark
+undo | v. | change something back to how it was | 復原 | undo the damage
+argue | v. | speak angrily or give reasons for and against | 爭論 | argue about the picture
+niece | n. | the daughter of your brother or sister | 姪女、外甥女 | my youngest niece
+fraud | n. | the crime of getting money by lying | 詐欺 | tried for fraud
+fee | n. | money that you pay for the work of an expert | 酬勞、費用 | give back the fee
+opening | n. | the first evening of a show | 開幕 | the opening of the exhibition
+@end
+@quiz
+? Why had Jonas Wick put varnish over the girl?
+- To make the trees shine
++ To protect her, so that somebody could free her one day
+- Because Strand had asked for it
+- To hide his mistakes
+= 他用清漆把女孩隔開保護起來，希望將來有人能把上層洗掉。
+? Why was it difficult to decide about the orchard?
+- It was too expensive to clean.
+- The museum was too small.
+- Nobody liked the girl.
++ Removing paint cannot be undone.
+= 修復的原則是不做無法復原的事，而洗掉果園就回不來了。
+? Who finally decided?
++ A member of the family that had lost the picture
+- Professor Lind
+- The police
+- The people at the auction
+= Dorothea 認為該由 Adler 家的後人決定，Ruth 說把樹拿掉。
+? What happened to the professor's "eye"?
+- It was right from the first day.
+- It was useless in the whole case.
++ It was wrong at first, but later it recognised the real painter of the trees.
+- It was replaced by a machine.
+= 他先看走眼，後來卻靠同一個「手腕」的習慣認出是自己的學生。
+@end
+@write Should the orchard have been removed? Give your opinion, and answer the strongest argument against it.
+I think that it was right to remove it, because the girl had been hidden by force, first by thieves and then by a forger. The strongest argument against it is that the orchard was a real part of the history of this object, and that people were moved by it. I agree with that. But its story was saved in photographs, and the story of the girl could only be saved by letting her out. If I have to choose between a beautiful lie and a true face, I would like to look at the face.
+@end
+
+@refs
+[1] Han van Meegeren. Essential Vermeer. | https://www.essentialvermeer.com/misc/van_meegeren.html
+[2] Huang, M., Bridge, H., Kemp, M. J. and Parker, A. J. Human cortical activity evoked by the assignment of authenticity when viewing works of art. Frontiers in Human Neuroscience 5, 2011. | https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00134/full
+[3] The history of Prussian blue. WebExhibits, Pigments through the Ages. | https://www.webexhibits.org/pigments/indiv/history/prussblue.html
+[4] How the detection of titanium white gave away Beltracchi. The Art Newspaper, 2012; and Wolfgang Beltracchi, Wikipedia. | https://www.theartnewspaper.com/2012/12/01/how-the-detection-of-titanium-white-gave-away-beltracchi
+[5] Engineering professor uses tools of his trade to count Van Gogh canvas threads. Cornell University. | https://news.cornell.edu/index%2Ephp/node/270022
+[6] Johnson, C. R. and others. Thread Count Automation Project: status report. Cornell University, 2011. | https://people.ece.cornell.edu/johnson/statusrep-7-11.pdf
+[7] Infrared. Glossary of the National Gallery, London. | https://nationalgallery.org.uk/paintings/glossary/infrared
+[8] The restoration of Margaret, the Artist's Wife: X-rays and pentimenti. National Gallery, London. | https://www.nationalgallery.org.uk/research/research-resources/research-papers/the-restoration-of-margaret-the-artist-s-wife/x-rays-and-pentimenti
+[9] Hendriks, L. and others. Uncovering modern paint forgeries by radiocarbon dating. PNAS, 2019. | https://pmc.ncbi.nlm.nih.gov/articles/PMC6613091/
+[10] Weller, M. Washington Principles: the restitution of Nazi-looted art is still a work in progress, 20 years on. The Art Newspaper; University of Bonn. | https://www.jura.uni-bonn.de/fileadmin/Fachbereich_Rechtswissenschaft/Einrichtungen/Lehrstuehle/Weller/Washington_ArtNewspaper.pdf
+[11] Eighty Years Later, Progress of Nazi-Era Restitution Remains Inconsistent. Harvard International Law Journal, 2025. | https://journals.law.harvard.edu/ilj/2025/03/eighty-years-later-progress-of-nazi-era-restitution-remains-inconsistent
+[12] Beggs, A. and Graddy, K. Anchoring Effects: Evidence from Art Auctions. American Economic Review 99(3), 2009. | https://ideas.repec.org/a/aea/aecrev/v99y2009i3p1027-39.html
+[13] The Knoedler Gallery Case. Winterthur Museum, Treasures on Trial. | https://treasuresontrial.winterthur.org/knoedler/
+@end
