@@ -15,7 +15,7 @@ const PAGE=20,NEAR=4;
 // Kept while the site is open, so a redraw of the page comes back to the same place with the unsent words still there.
 const kept={open:null,find:{query:'',pack:'',category:'',level:'',state:''},drafts:new Map(),online:false,view:'threads',sort:'old',photos:null,answer:null};
 
-const CSS=`[data-private-text] .kn-feed{margin-bottom:16px}[data-private-text] .kn-status{min-height:0}[data-private-text] .kn-status:not(:empty){position:sticky;top:72px;z-index:6;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.16)}.tp-shelf{border-top:1px solid var(--line);padding:12px 0}.tp-shelf strong,.tp-preview strong{overflow-wrap:anywhere}
+const CSS=`[data-private-text] .kn-feed{margin-bottom:16px}[data-private-text] .kn-status{min-height:0}[data-private-text] .kn-status.is-past{visibility:hidden}[data-private-text] .kn-status:not(:empty){position:sticky;top:72px;z-index:6;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.16)}.tp-shelf{border-top:1px solid var(--line);padding:12px 0}.tp-shelf strong,.tp-preview strong{overflow-wrap:anywhere}
 .tp-tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tp-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:0 12px}.tp-errors{padding-left:20px;overflow-wrap:anywhere;color:var(--bad)}
 .tp-card{text-align:left;display:block;width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:600;font-size:17px;line-height:1.5;cursor:pointer;overflow-wrap:anywhere;min-height:44px}.tp-card:hover{text-decoration:underline}
 .tp-snippet{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -73,7 +73,7 @@ export function mountPrivateThreads(root,store,openStudio){
  root.dataset.privateText=''; // js/select-lookup.js: look these words up on this site only
  const status=$('p','','small muted kn-status'),top=$('div'),main=$('div');status.setAttribute('role','status');root.replaceChildren(top,status,main);
  let data={packs:[],broken:[],progressOf:()=>NOTHING,mediaItems:[],mediaLinks:[],forumProfiles:[],personalThreads:[],personalComments:[],forumDrafts:[],importedReplies:[],notifications:[],interactionExports:[],likes:[],simulatedLikes:[]},turn=0;
- let fade=0;const say=(t,extra)=>{clearTimeout(fade);status.textContent=t;if(extra)status.append(' ',extra);if(t)fade=setTimeout(()=>{status.textContent='';},8000);}; // stays in view while scrolling, then goes
+ let fade=0;const say=(t,extra)=>{clearTimeout(fade);status.classList.remove('is-past');status.textContent=t;if(extra)status.append(' ',extra);if(t)fade=setTimeout(()=>status.classList.add('is-past'),8000);}; // stays in view while scrolling, then goes; its room stays, so nothing moves under a finger
  const btn=(text,fn,cls='')=>{const b=$('button',text,'btn '+cls);b.type='button';b.onclick=async()=>{try{await fn(b);}catch(e){say(e.list?.[0]||e.message||String(e));}};return b;};
  const alive=()=>root.isConnected,CSS_ID=id=>window.CSS.escape(id);
  const rate=()=>Number(store.getProgress().settings?.speechRate)||.92;
