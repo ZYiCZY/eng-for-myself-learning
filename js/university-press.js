@@ -2,7 +2,7 @@
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages,volumeWords} from './press-format.js?v=20261225-press10';
 import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-safe1';
-import {figureSvg} from './press-figures.js?v=20261231-bridge1';
+import {figureSvg} from './press-figures.js?v=20261231-circle1';
 export const VOLUMES=[
  {slug:'how-memory-works',topics:['心理學'],level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',topics:['資訊','商管'],level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -54,7 +54,8 @@ export const VOLUMES=[
  {slug:'eleven-past-midnight',topics:['時事','科學','資訊','推理'],level:'B2',subject:'電力系統',colour:'#6b4a12',title:'Eleven Minutes Past Midnight',subtitle:'Who Switched Off a City?',zh:'全島半夜停電，部長說是駭客；電力、資安、經濟和聲音要拼起來才知道真相'},
  {slug:'the-supper-nobody-remembered',topics:['健康','心理學','科學','自然','推理'],level:'B2',subject:'流行病學',colour:'#8a3b2a',title:'The Supper Nobody Remembered',subtitle:'A Mystery of Memory, Numbers and the Sea',zh:'一場晚宴後好幾個人記不住新的事，有人趁機拿走一塊地；答案藏在海裡和數字裡'},
  {slug:'the-white-that-came-too-early',topics:['藝術','科學','歷史','推理'],level:'B2',subject:'藝術鑑定',colour:'#4a3b6b',title:'The White That Came Too Early',subtitle:'A Painting, a Lie and a Girl Under the Trees',zh:'失蹤百年的名畫裡有一種太早出現的白色，X 光照下去，樹底下還有一張臉'},
- {slug:'the-bridge-that-sang',topics:['科學','時事','心理學','推理'],level:'B2',subject:'工程與聲學',colour:'#1f5a5e',title:'The Bridge That Sang',subtitle:'A Wrong Note, a Silent Man and Four Thousand Lanterns',zh:'會唱歌的橋走音了，唯一知道原因的人不會說話、只會唱；四天後有四千人要走上去'}
+ {slug:'the-bridge-that-sang',topics:['科學','時事','心理學','推理'],level:'B2',subject:'工程與聲學',colour:'#1f5a5e',title:'The Bridge That Sang',subtitle:'A Wrong Note, a Silent Man and Four Thousand Lanterns',zh:'會唱歌的橋走音了，唯一知道原因的人不會說話、只會唱；四天後有四千人要走上去'},
+ {slug:'the-village-that-voted-in-circles',topics:['政治','自然','科學','推理'],level:'B2',subject:'政治與生態',colour:'#2f5d3a',title:'The Village That Voted in Circles',subtitle:"A Green Lake, an Honest Count and a Stone in a Fish's Head",zh:'一張票都沒算錯，卻沒有人要這個結果；隔天湖面浮滿死魚，有人早就知道原因'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();

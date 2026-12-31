@@ -1,0 +1,689 @@
+title: The Village That Voted in Circles
+subtitle: A Green Lake, an Honest Count and a Stone in a Fish's Head
+level: B2
+subject: 政治與生態
+colour: #2f5d3a
+intro: 湖邊小村投票決定湖的未來，九十九張票，一張都沒有算錯，卻沒有人喜歡結果。第二天早上，湖面浮滿死魚。二十七歲的村書記 Runa 收到一張紙條：「票數是對的，結果是錯的。」要用投票理論、生態學、環境 DNA、魚耳朵裡的小石頭、賽局和一份少了一頁的報告，才知道湖為什麼變綠，還有誰早就知道。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# An Honest Count
+> Describe a vote and its result.
+> Explain why people can lose although nobody has cheated.
+> Say what a village clerk does.
+
+## Ninety-nine papers
+Runa Voss counted the papers three times. It was ten in the evening, the school hall smelled of coffee and wet coats, and ninety-nine people were watching her hands.
+She was twenty-seven, and she had been the village clerk of Hallin for five months. A clerk writes letters, keeps the keys and answers questions about dustbins. In most weeks nothing happened that could not be put into a folder. But tonight the village had decided about its lake.
+"Sixty-four for the hotel," she said at last. "Thirty-five for sharing the lake."
+Nobody clapped. This was the first strange thing. When a side wins by so much, somebody should be happy. But the people of Hallin only looked at each other, like passengers who have got off the train and slowly notice that this is not their station.
+"Then that's decided," said Magnus Dahl, the head of the village council, and he closed his folder. "Thank you all. Drive carefully."
+
+## The three plans
+Lake Elding was four kilometres long and nowhere very deep. For hundreds of years it had been so clear that you could count the stones at the bottom. But for three or four summers now it had been green, and each year the fishing boats had come home with less. Something had to be done. After a long spring full of meetings there were three plans.
+@table Three plans for one lake
+Plan | What would happen
+Close | Nobody may fish for five years, and the lake can rest.
+Share | People may go on fishing, but each family gets a limit.
+Hotel | The village sells the north shore to a company called Stillwater. The company builds a hotel, stops the fishing and pays for "a clean blue lake".
+@end
+Because you cannot easily vote on three things at once, Magnus Dahl had suggested two steps. First: Close or Share? Then the winner of that against the Hotel. It sounded fair, and it was quick, and everybody had nodded.
+In the first round Share had won against Close, sixty-eight to thirty-one. In the second round the Hotel had won against Share.
+@case Under the door
+Runa lived in two rooms above the village office. When she came home there was an envelope under the door. There was no name on it. Inside she found one sheet of paper, with a few lines in small, very regular handwriting.
+Dear Miss Voss, the count was right, and the result is wrong. Nobody has stolen a vote. Somebody has stolen the question. Ask them what they really want. Ask all three things.
+She read it standing up, with her coat on. Then she went back down, unlocked the office, and counted the papers a fourth time. There were ninety-nine. They were all real. She knew the pencil that each family used.
+Outside it was hot and completely still. There was not a wave on the lake. It lay under the moon like a green plate.
+@end
+
+## Signed in two weeks
+On the wall of the office hung a calendar with a picture of a tractor. On the fourteenth of August, somebody had written in red: Stillwater, contract. This was in thirteen days. After that day the north shore would belong to a company in a city that Runa had never visited, for ninety-nine years.
+"One year for each of us," she thought.
+She was not against the hotel. She had not been in favour of it either. She was a clerk, and it was her job to be nobody. But she put the letter into her pocket and not into a folder, and this was the second strange thing that evening.
+@key
+A result can be counted correctly and still not tell you what people want. First look at the question that they were asked.
+@end
+
+@words
+clerk | n. | a person who does the paperwork in an office | 書記、辦事員 | a village clerk
+folder | n. | a cover for keeping papers together | 文件夾 | put it in a folder
+council | n. | the group of people who govern a town | 議會 | the village council
+shore | n. | the land beside a lake or the sea | 岸 | the north shore
+limit | n. | the largest amount that is allowed | 上限 | a limit for each family
+decide | v. | choose after thinking | 決定 | decide about the lake
+envelope | n. | a paper cover for a letter | 信封 | open the envelope
+contract | n. | a written agreement that people sign | 合約 | sign a contract
+@end
+@quiz
+? What was strange about the evening of the vote?
+- Some papers had disappeared.
+- Runa had counted wrongly.
++ The Hotel had won clearly, but nobody seemed to be happy.
+- Only ten people had come.
+= 旅館以 64 比 35 大勝，卻沒有人鼓掌或高興。
+? How was the vote organised?
++ In two steps, with two plans in each step
+- With one question about all three plans
+- By telephone
+- With one vote for each family
+= 先「關閉」對「共享」，贏的再對「旅館」。
+? What did the letter say?
+- That the clerk should leave the village
++ That the count was right but the question was wrong
+- That Magnus had thrown votes away
+- That the lake was poisoned
+= 紙條說沒有人偷票，被偷走的是「問題」。
+? Why was there not much time?
+- The summer was almost over.
+- The school hall had been sold.
+- Runa was going to move away.
++ A contract was going to be signed in thirteen days.
+= 八月十四日就要和 Stillwater 公司簽約。
+@end
+@write Think of a group that decided something, and afterwards nobody was really happy. How had the decision been made?
+Last year four of us wanted to go away for a weekend. Somebody asked, "Sea or mountains?" and the sea won. Then somebody asked, "Sea or a city?" and the city won. So we spent two days in a city where it rained, and on the way home we found out that three of us would rather have gone to the mountains. Nobody had asked about mountains and cities together.
+@end
+
+# The Silver Morning
+> Explain why fish can die in one night.
+> Describe what plants do by day and by night.
+> Say why the first explanation is often the angriest one.
+
+## At five o'clock
+It was the smell that woke her, and then the gulls. Runa ran down to the water in her pyjamas and an old coat.
+The lake was silver. For half a second it was beautiful. Then she saw that the silver was made of bellies. Hundreds of dead perch were lying side by side along the shore, and they moved up and down a little when a small wave came in, as if they were breathing.
+Half of the village was already there. Berit Aas, who was seventy and had fished on the lake since she was nine, was standing in the water up to her knees. She was holding one fish in both hands.
+"Poison," said somebody. "It's the farmers." "It's the hotel people, now they can do what they like." "It's you, with your nets, you've fished until nothing's left!" "You take that back!"
+"Please don't touch them," said a voice. "I mean, could everybody not touch them, please? For ten minutes?" It was a tall young man with a bucket and a wet notebook. His name was Kofi Mensah. He was a biologist, he lived in the bird station on the south shore, and until that morning most people had thought that he was a kind of tourist.
+
+## What the lake breathes
+Kofi put a small instrument on a long wire into the water, and he read the number twice. "There's almost no oxygen in it," he said. "They weren't poisoned. They suffocated. Most of the big ones, and all in one night."
+"In water?" said Runa.
+Fish need oxygen as we do. They take it out of the water. It comes from the air, when wind and waves mix it in, and it comes from plants. By day green plants use light to grow, and they give off oxygen. This is what everybody learns at school. What many people forget is the other half: plants breathe too. They need oxygen all the time, and at night they only take.
+The green in Lake Elding was algae. These are plants so small that you need a microscope to see one, but there were billions of them. On a sunny afternoon the lake was full of oxygen. In the dark it was as if billions of tiny mouths were opening. And when algae die, they sink to the bottom, and there bacteria eat them and use up even more [1].
+@fig oxyday | One hot day in Lake Elding. In the afternoon there is more than enough oxygen, and just before sunrise there is almost none.
+On most nights a little wind helps. Last night there had been none.
+@case An unfair question
+"So the hotel isn't guilty," said Runa. They were sitting on an upside-down boat, and Kofi was measuring fish. "And the farmers aren't, and Berit isn't."
+"The night's guilty," said Kofi. "But that's like saying that somebody died because his heart stopped. The real question is why there are so many algae. There weren't any five years ago." He looked at the green water. "Everybody here has got an explanation. Have you noticed? And it's always somebody that they didn't like before."
+Runa thought of the letter in her pocket. "How would you find out?" she said.
+"I'd stop asking who," said Kofi, "and I'd ask what's new."
+@end
+
+## Clear lakes and green lakes
+A lake is not simply clean or dirty. It is more like a room in which two families would like to live, and only one can.
+In a clear lake light reaches the bottom. Water plants grow there. They hold the mud with their roots, they give young fish a place to hide, and they use up the food that algae would like to have. So the lake stays clear, and because it is clear, the plants can grow. In a green lake it is the other way round. Little light gets through. The plants die. Nobody holds the mud any more, each wind stirs it up, and with the mud comes phosphorus, the best food for algae. So the lake stays green, and because it is green, nothing can grow at the bottom [2].
+@fig twolakes | Two circles that hold themselves. A lake can stay in one of them for a long time, and then a push throws it into the other.
+"That means," said Runa slowly, "that something pushed it." "Yes," said Kofi. "And it means that it isn't enough to stop pushing. You'll have to push it back."
+@key
+When something breaks suddenly, there are two questions. What happened last night? And what had been getting weaker for years?
+@end
+
+@words
+belly | n. | the front or under part of the body | 肚子 | a silver belly
+poison | n. | something that can kill you if you swallow it | 毒藥 | a bottle of poison
+suffocate | v. | die because there is no air | 窒息 | the fish suffocated
+algae | n. | very small green plants in water | 藻類 | the lake is full of algae
+bacteria | n. | very small living things | 細菌 | bacteria eat the dead plants
+mud | n. | wet, soft earth | 泥巴 | mud at the bottom
+stir | v. | move something around in a liquid | 攪動 | stir up the mud
+guilty | adj. | having done something wrong | 有罪的 | he is not guilty
+@end
+@quiz
+? Why did the fish die?
+- They had been poisoned.
+- The water was too cold.
++ There was not enough oxygen in the water before sunrise.
+- The nets had hurt them.
+= 藻類晚上也要呼吸，加上無風，清晨前氧氣幾乎用光。
+? What do plants do at night?
++ They use up oxygen.
+- They produce more oxygen than by day.
+- They sleep and do nothing.
+- They eat small fish.
+= 植物白天放出氧氣，但二十四小時都在呼吸、消耗氧氣。
+? Why does a clear lake stay clear?
+- Because nobody swims in it
+- Because fish drink the algae
+- Because it is always windy
++ Because light reaches the bottom, and the plants there hold the mud
+= 水清、水草就長得好；水草抓住泥土、搶走養分，水就更清。
+? What was Kofi's advice?
+- To ask the police
++ To ask what was new instead of asking who was guilty
+- To sell the lake quickly
+- To put oxygen into the lake
+= 先問「什麼東西是新的」，而不是急著找壞人。
+@end
+@write Describe a situation in which people were angry with the wrong person. What was the real cause?
+In our house the internet stopped working every evening at eight, and everybody blamed my brother, because he plays games. He was not allowed to play for a week, and it still stopped at eight. In the end my mother found out that the box stood behind the washing machine, and that my grandmother, who is a careful woman, always started the washing after dinner.
+@end
+
+# Round and Round
+> Explain how a group can want something that no single person wants.
+> Show how the order of questions can change a result.
+> Read the output of a short program.
+
+## Ninety-nine kitchens
+It took Runa four days. She went from door to door with three cards, and on each card there was one word: Close, Share, Hotel. "Which would you like best?" she asked. "And if you couldn't have that, which would you take?"
+People gave her coffee, plum cake and long stories. By Thursday evening she had ninety-nine rows of three words, and she had put on a kilo.
+There were three groups. The fishing families, thirty-five people, wanted to share. If this was not possible, they would rather close the lake for a time than lose the shore. The young families and the shop, thirty-three people, wanted the hotel, because there would be jobs. After that they wanted to share. And then there were thirty-one people, mostly older ones, who only wanted the lake to be left in peace. They wanted to close it. And because they believed that the boats had ruined everything, they would even take the hotel before they would take the boats.
+Runa laid the cards on the floor of her kitchen and sat down in the middle. She compared Close and Share. She compared Share and Hotel. Then she did what nobody had done in the school hall. She compared Hotel and Close.
+She did it again. Then she telephoned Kofi, because she did not want to be alone with it.
+
+## A snake that bites its tail
+"Share beats Close," she said. "Sixty-eight to thirty-one. We knew that." "Yes." "And Hotel beats Share. Sixty-four to thirty-five. We knew that too." "So the Hotel's the strongest," said Kofi. "It should beat Close easily."
+"Close beats the Hotel," said Runa. "Sixty-six to thirty-three."
+There was a silence on the line. "That's impossible," said Kofi. "If I'm taller than you, and you're taller than Berit, then I'm taller than Berit."
+"People aren't centimetres," said Runa.
+@fig cyclering | The three plans of Hallin. Each one is beaten by another. There is no winner, only a circle.
+This was discovered more than two hundred years ago, by a French thinker, the Marquis de Condorcet. Each voter can have a perfectly clear order in his head. But when you put the voters together, the group may run in a circle, like a snake that bites its own tail. No single person in Hallin was confused. Only Hallin was.
+And if there is a circle, then something important follows. It is not the voters who decide. It is the person who decides which question comes first [3].
+```python
+ballots = (["Share", "Close", "Hotel"],) * 35
+ballots += (["Hotel", "Share", "Close"],) * 33
+ballots += (["Close", "Hotel", "Share"],) * 31
+
+def duel(a, b):
+    for_a = sum(vote.index(a) < vote.index(b) for vote in ballots)
+    return a if for_a > len(ballots) / 2 else b
+
+for first, second, last in [("Close", "Share", "Hotel"),
+                            ("Hotel", "Share", "Close"),
+                            ("Hotel", "Close", "Share")]:
+    winner = duel(duel(first, second), last)
+    print(f"{first} or {second}? Then {last}. The winner is {winner}.")
+```
+```output
+Close or Share? Then Hotel. The winner is Hotel.
+Hotel or Share? Then Close. The winner is Close.
+Hotel or Close? Then Share. The winner is Share.
+```
+@fig agendatree | The same ninety-nine people and the same wishes. The plan that comes last wins every time.
+@case Who can do that?
+Runa looked at the last line for a long time. The plan that came last always won. And who had said, "First Close or Share, then the Hotel"?
+"It could be an accident," said Kofi. "He had to choose some order. Anybody would've done it like that."
+"Yes," said Runa. "It works only if you know about the circle. And you can only know about the circle if you've asked everybody what they'd like second." She pushed a card around with her toe. "I needed four days and three cakes for it. Nobody's ever asked these people before. They all said so."
+"Well," said Kofi. "Then he can't have known."
+"No," said Runa. But she picked up a pencil and wrote on the back of the card: Ask about the second question. Has anybody asked before?
+@end
+
+## How often does it happen?
+You should not think now that every election is a trick. Circles like this are rare. In 2025 two researchers looked at the surveys from 253 elections in fifty-nine countries, and they found only one [4]. In big elections there is usually one candidate who would beat each of the others.
+But it does not have to be a circle to go wrong. In 2009 the city of Burlington in the United States elected its mayor in several rounds. A man called Andy Montroll would have beaten each of the others in a direct duel, but he was thrown out before the last round, because too few people had put him first. Some people said that the system had worked well. Others were so angry that it was voted away in the next year [5].
+In 1951 the economist Kenneth Arrow proved something that made many people sad. As soon as there are three choices or more, there is no perfect method. Whatever you do, you have to give up something that sounds fair [6].
+"So it's hopeless?" said Kofi. "No," said Runa. "It only means that you have to say which method you're taking, and why. Before you count. And out loud."
+@key
+With three choices or more, the method is part of the result. Ask who chose the method and what they knew at that time.
+@end
+
+@words
+compare | v. | look at how things are different | 比較 | compare two plans
+beat | v. | win against | 擊敗 | Share beats Close
+circle | n. | a round shape | 圓圈、循環 | run in a circle
+duel | n. | a fight between two | 對決 | a direct duel
+voter | n. | a person who votes | 選民 | ask every voter
+election | n. | a time when people vote for somebody | 選舉 | win an election
+candidate | n. | a person who wants to be elected | 候選人 | the strongest candidate
+method | n. | a way of doing something | 方法 | choose a method
+@end
+@quiz
+? What did Runa find out about the three plans?
++ Each plan was beaten by one of the others.
+- All three plans had the same number of votes.
+- Nobody wanted the lake.
+- The Hotel would beat both of the others.
+= 共享贏關閉、旅館贏共享、關閉又贏旅館，形成循環。
+? What decides the winner when there is such a circle?
+- The oldest voter
+- The size of the hall
++ The order in which the questions are asked
+- The colour of the papers
+= 循環時，最後才上場的方案一定贏，所以排順序的人最有權力。
+? What did researchers find about such circles in real elections?
+- They happen in every election.
+- They are against the law.
+- They only happen in villages.
++ They are very rare.
+= 253 次選舉調查裡只找到一次。
+? What did Kenneth Arrow prove?
+- That voting is useless
++ That there is no perfect voting method for three or more choices
+- That the first plan always wins
+- That small groups are always wrong
+= 三個以上選項時，任何方法都得放棄某個聽起來公平的條件。
+@end
+@write Three friends want to choose a film. Explain how the order of the questions could decide what they watch.
+Ada likes the comedy best, then the horror film, then the documentary. Ben likes the horror film, then the documentary, then the comedy. I like the documentary, then the comedy, then the horror film. If I am clever, I ask first, "Comedy or horror?" The comedy wins, because I help Ada. Then I ask, "Comedy or documentary?" and Ben helps me. We watch my documentary, and both of them think that it was fair.
+@end
+
+# A Glass of Water
+> Explain what environmental DNA is.
+> Say why a test needs an empty bottle.
+> Describe how one animal can change a whole lake.
+
+## Traces
+While Runa was collecting wishes, Kofi was collecting water. He took eight small bottles from eight places around the lake. He wore gloves, and he changed them each time.
+Every animal loses small pieces of itself. We lose hair and skin, and a fish loses scales and slime, and each tiny piece carries the plan of the whole animal: its DNA. In water these traces stay for some days or weeks. If you take a bottle of water, you can filter them out, copy them millions of times in a machine, and read who has been there.
+In 2008 a group of researchers in France tried this with ponds. They were looking for a big frog from America that did not belong there. In the ponds with the frog they found its DNA in the water. In the ponds without the frog there was nothing [7]. You did not have to see the animal any more. You only had to take a drink of its house, and not drink it.
+
+## The empty bottle
+Kofi sent ten bottles to the laboratory. "I thought that you'd taken eight," said Runa.
+"Number nine is from Lake Orre, behind the hill. That one's still clear. And number ten is water from the pharmacy. I opened it on the boat, and I closed it again. If they find a fish in that, then the fish is on my gloves."
+The answer came after three days. Perch, pike, roach, as expected. Ducks. A cow. And one more name, in seven bottles out of eight. It was not in Lake Orre, and it was not in the empty bottle.
+@fig ednahits | The ten bottles. The new fish was in seven of the eight places in Lake Elding, and in neither of the two control bottles.
+"Cyprinus carpio," read Runa. "What's that?" "A carp," said Kofi. He had sat down. "There are no carp in Lake Elding," said Runa. "Ask Berit." "I know," said Kofi. "There never have been. That's what's new."
+@case Berit's net
+"Carp!" said Berit Aas, as if somebody had said crocodile. "I've been fishing here for sixty-one years. I'd know."
+"Where do you put your nets?" asked Kofi. "Where the perch are, of course." "And the big bay in the north, where it's shallow?" "There's nothing there but mud."
+They went there at sunset, all three of them, in the old green boat. Berit let down a net with wide holes, and they waited. Nobody spoke. Near the shore the water was brown like coffee, and in the brown there were small clouds that moved, now here, now there, as if somebody were walking on the bottom.
+Then the boat jumped. It took the three of them to get it over the side. It was as long as Runa's arm and golden like an old coin, and its mouth was opening and closing as if it had been interrupted.
+"Oh, you beauty," said Berit. And then, in quite a different voice: "You devil."
+@end
+
+## A pig in the garden
+A carp is not a bad animal. In its own rivers it does no harm. But it eats like a pig in a garden. It puts its mouth into the mud, sucks it in, takes out what it likes and spits out the rest. In this way it pulls up the plants, and it brings the phosphorus back into the water.
+A few carp do not matter. But there seems to be a limit. Above a certain number the lake does not become a little worse, it falls over [8]. Then the plants are gone, the young perch have no place to hide, the mud flies, and the algae have a feast.
+"So Berit's people didn't empty the lake," said Runa. "No," said Kofi. "They fished less every year. It wasn't enough, because it wasn't the reason." He was wrapping the big fish in a wet cloth, quite gently. "Closing the lake wouldn't have helped. Nor would sharing. You all argued for a whole spring about the wrong animal."
+@key
+A good test includes a place where you expect to find nothing. If you find something there, do not believe the rest.
+@end
+
+@words
+trace | n. | a very small sign that something was there | 痕跡 | leave a trace
+scale | n. | one of the small, flat pieces on a fish's skin | 鱗片 | the scales of a fish
+filter | v. | take small pieces out of a liquid | 過濾 | filter the water
+pond | n. | a small area of water | 池塘 | a garden pond
+laboratory | n. | a place for scientific tests | 實驗室 | send it to the laboratory
+carp | n. | a large fish that lives in slow water | 鯉魚 | a golden carp
+shallow | adj. | not deep | 淺的 | a shallow bay
+suck | v. | pull in with the mouth | 吸 | suck in the mud
+@end
+@quiz
+? Where does the DNA in the water come from?
+- From the rain
++ From small pieces that animals lose
+- From the glass of the bottles
+- From the laboratory
+= 魚會掉鱗片和黏液，裡面帶著牠的 DNA，留在水中一段時間。
+? Why did Kofi send a bottle of clean water?
++ To check that the traces did not come from his own gloves or tools
+- Because he was thirsty
+- To make the bottles heavier
+- Because the lake was too small
+= 空白對照：如果乾淨水裡也驗出魚，就代表樣本被污染了。
+? How do carp change a lake?
+- They eat all the big fish.
+- They drink the water.
++ They dig in the mud, pull up plants and feed the algae.
+- They bring in the wind.
+= 鯉魚翻泥覓食，拔掉水草，又把磷帶回水裡，養出藻類。
+? Why had fishing less not helped?
+- The nets were too old.
+- The perch had moved to Lake Orre.
+- Nobody had really fished less.
++ Fishing had not been the main reason for the problem.
+= 真正的原因是外來的鯉魚，不是捕魚太多。
+@end
+@write You think that a mouse is living in your kitchen, but you have never seen it. Which traces would you look for, and what would be your "empty bottle"?
+I would look for small black grains behind the bread box, for holes in paper bags, and for noises at night. I would also put a little flour on the floor and look for feet in the morning. As my empty bottle I would put the same flour in the bathroom, where there is no food at all. If I find feet there too, then they probably belong to our cat, and I should say sorry to the mouse.
+@end
+
+# A Stone in the Head
+> Explain how you can read the age of a fish.
+> Describe how chemistry can tell where an animal has lived.
+> Say how a kind act can do great harm.
+
+## The smallest diary
+"Every fish carries a diary," said Kofi. "In its ears."
+They were in the bird station, at a table that was much too small. Under the lamp lay two white stones, flat and shiny, not much bigger than a grain of rice. They had been inside the head of the carp.
+A fish has no ears that you can see. But deep in its head there are small stones that help it to hear and to keep its balance. They grow all its life. In summer they grow fast and in winter slowly, and so there is one ring for each year, as in a tree. And there is something even better. The stone is built out of what is in the water. If a fish moves from one water to another, the stone notices it and writes it down, and nothing is ever wiped out again.
+Biologists have used this to solve real cases. In the American state of Montana somebody had secretly put a new kind of fish into a lake. The stones in the ears showed that the fish had come from another lake, more than three hundred kilometres away by road [9]. In Yellowstone, researchers could even tell in which years fish had been moved [10].
+
+## Five and four
+Kofi had cut one of the stones and polished it. Under the microscope you could see the rings, pale and dark. Runa counted nine.
+"Nine years old," she said. "And now look at this." He put a curve beside the picture. It came from a machine at the university, where he still had a friend, and it showed how much strontium was in each ring. Strontium is a metal that gets into the water from certain stones. In Lake Elding there is hardly any.
+In the first five rings the curve was high. Then it fell, as if it had come to the edge of a table. In the last four rings it was low.
+@fig earstone | The ear stone of the carp. For five years it lived in one water, and for the last four in Lake Elding.
+"So it isn't from here," said Runa. "It was five years old when it came. And it came four years ago." "And where it was before, there must've been white stone in the ground," said Kofi. "Chalk or something like it. Do you know a pond on chalk? It'd be warm. With people who feed fish."
+Runa knew one. Everybody in Hallin knew it. Behind the hill, on the road to the city, there was an old garden centre with a big pond in front of it, and as a child she had thrown bread into it. It had been closed for four years.
+@case The school newspaper
+A village clerk has the keys to a great many cupboards. In the one behind the school hall there were all the school newspapers of the last thirty years.
+She found it after twenty minutes. We Save the Goldies! There was a photograph. Fifteen children in rubber boots were standing on a wooden pier, all shouting something, and each was holding a bucket. The garden centre was closing, and nobody wanted the fish. The man said that they'd be thrown away. So Class 4 collected them all. There were forty-one. Now they're free!
+Behind the children stood their teacher. She was laughing, with one hand up against the sun.
+It was Sigrid Lund. She had taught mathematics in Hallin for forty years. She had taught Runa to divide. Under the photograph she had written the names of all the children with a thin pen, in small, very regular handwriting.
+Runa took the letter out of her pocket. She did not really have to compare them.
+@end
+
+## At Sigrid's table
+"Come in," said Sigrid Lund. "I thought that you'd be quicker. You were always good at sums."
+There was tea. On the wall hung a hundred drawings by a hundred children. "The letter," said Runa. "Yes, that was me. I've been teaching that circle for forty years, with ice cream. Vanilla, chocolate, strawberry. And then I sat in the hall and saw him doing it. I was so angry that I couldn't sleep." She poured the tea. "Why didn't you say it aloud?" "I'm seventy-one. When I say something about ice cream, they smile at me."
+Runa had prepared a sentence. Now it did not fit anywhere. She put the school newspaper on the table.
+The old teacher looked at it, and first she smiled. Then she looked at Runa's face, and at Kofi's. She was good at sums too. "The carp," she said. "In the bay. Oh no."
+Nobody said anything. In the garden a blackbird was singing.
+"Forty-one," said Sigrid Lund at last. "I counted them myself, on the pier. I told the children: 'Remember this day.'" She put both hands flat on the table, as if it were moving. "I wanted them to learn that you can help."
+@key
+Good intentions are not a test. Before you set something free, ask what it will eat and who already lives there.
+@end
+
+@words
+diary | n. | a book in which you write what happened each day | 日記 | keep a diary
+grain | n. | a small, hard piece of something | 顆粒 | a grain of rice
+ring | n. | a circle | 圈、年輪 | count the rings
+polish | v. | make something smooth and shiny | 磨光 | polish a stone
+chalk | n. | a soft, white kind of rock | 白堊、粉筆 | a pond on chalk
+pier | n. | a wooden walk that goes out over the water | 碼頭、棧橋 | stand on the pier
+bucket | n. | a container with a handle | 水桶 | carry a bucket
+intention | n. | what you plan or want to do | 意圖 | good intentions
+@end
+@quiz
+? How can you find out the age of a fish?
+- By measuring its tail
++ By counting the rings in the small stones in its head
+- By asking the fisherman
+- By looking at its colour
+= 耳石每年長一圈，像樹的年輪。
+? What did the strontium curve show?
+- That the fish was ill
+- That the fish was a male
+- That the lake was made of chalk
++ That the fish had lived in a different water for its first five years
+= 前五圈鍶很高，後四圈很低，表示四年前換了水域。
+? How had the carp come into the lake?
++ A school class had saved them from a garden centre and set them free.
+- The hotel company had bought them.
+- They had come up the river.
+- Berit had brought them for food.
+= 園藝中心關門，老師帶學生把四十一條魚「救」到湖裡。
+? Why had Sigrid not spoken in the school hall?
+- She had not understood the vote.
+- She had been asleep.
++ She thought that people would not take her seriously.
+- She was in favour of the hotel.
+= 她七十一歲，覺得自己一講冰淇淋的例子，大家只會笑笑。
+@end
+@write Describe something that you or somebody else did with good intentions and that went wrong. What question should have been asked first?
+My uncle once cut down all the nettles behind the house as a surprise for my grandmother. He was very proud. She looked at the empty place and said nothing for a while. It turned out that she had been keeping the nettles for the butterflies, for twenty years. He should have asked, "Is this here for a reason?" It is a short question, and it would have saved him a lot of work.
+@end
+
+# Everybody's Lake
+> Explain the problem of things that belong to everybody.
+> Compare two famous answers to it.
+> Use a small model to see how much a small difference can matter.
+
+## The secret
+"Nobody needs to know," said Kofi on the way back. He did not sound sure. "It doesn't help the lake if they know."
+"She'll tell them herself," said Runa. "She's asked me for the hall." She was walking fast. There were six days left. "But first I need to know what comes after the carp. If we get them out, the boats will still be there. And people say that a lake which belongs to everybody can't work. Is that true?"
+
+## The field
+In 1968 the biologist Garrett Hardin wrote a famous text about it. Imagine a field, he said, that is open to everybody. Each farmer keeps his cows there. If I bring one more cow, I get all the milk. The damage to the grass is shared by all of us, so my part of it is tiny. So I bring one more cow. And you do too, because you can count as well as I can. In the end the grass is gone and the cows are dead, although nobody wanted this and nobody was stupid. He called it the tragedy of the commons.
+It is a strong story, and for a long time people drew two conclusions from it. Either the state must take the field, or somebody must own it. Close or Hotel, you might say.
+But a political scientist called Elinor Ostrom did something unusual. She went and looked. She collected cases from all over the world, of fishermen, farmers and villages in the mountains who had shared a forest or a river for hundreds of years without destroying it. In 2009 she received the Nobel Prize in economics for her work. Hardin's field, it turned out, was a field in which nobody talks to anybody. Real people talk.
+In places where it worked, she often found the same few things. It is clear who belongs to the group. The rules fit the place, and the people who have to follow them helped to make them. Somebody watches. Whoever breaks a rule pays, a little at first and then more. And there is a cheap and quick way to end a quarrel [11].
+@case Berit's wall
+In Berit's boat house there was a wooden wall, black with age, and it was covered with small cuts.
+"My grandmother's," said Berit. "Each family had a line. You cut in what you'd caught, on Saturday evening, when everybody was there. With beer." She put her finger on a place where the cuts became fewer. "This was a bad winter. They all went down to half. Nobody wrote a law. But if you'd cut in too little, people looked at you." She smiled. "And if it happened twice, nobody lent you a rope."
+"When did you stop?" asked Kofi. "In my father's time. The council made a form instead. You fill it in at home, alone, and then you send it off." She thought about it. "I don't even know what the Holts catch. I just think that it's too much."
+@end
+
+## Four fish
+How small can the difference be between a lake that lives and a lake that dies? Kofi wrote a model on the back of a bird list. It was much too simple, and he said so. In the model the lake has room for a thousand perch. Each year new ones grow, quickly when there is room, slowly when it is full. Ten families fish.
+```python
+def lake(catch_per_family, years=40):
+    fish = 600
+    for year in range(1, years + 1):
+        fish += 0.8 * fish * (1 - fish / 1000)      # new fish
+        fish -= 10 * catch_per_family               # ten families
+        if fish <= 0:
+            return f"empty after {year} years"
+    return f"{fish:.0f} fish after {years} years"
+
+for catch in [15, 18, 22, 26]:
+    print(f"{catch} each: {lake(catch)}")
+```
+```output
+15 each: 750 fish after 40 years
+18 each: 658 fish after 40 years
+22 each: empty after 16 years
+26 each: empty after 8 years
+```
+@fig commonsline | Four fish more or less for each family. For some years you see nearly no difference, and then one line falls.
+"Eighteen and twenty-two," said Runa. "You wouldn't notice that. You'd say, it's only four fish." "Yes," said Kofi. "And in the first years you'd be right. That's why it isn't enough to be honest. You need the wall."
+In laboratories you can watch the same thing with money. In one well-known experiment, people could put money into a common pot from which everybody profited. Without any rules the pot became emptier from round to round, because nobody wants to be the only fool. When people were allowed to punish those who gave nothing, although it cost them something themselves, the pot stayed nearly full [12]. Most of us are neither saints nor thieves. We are ready to do our part, as long as we can see that the others are doing theirs.
+@key
+A thing that belongs to everybody does not have to be destroyed. It needs people who talk, a rule of their own and a wall that everybody can see.
+@end
+
+@words
+tragedy | n. | a very sad event | 悲劇 | the tragedy of the commons
+commons | n. | land or water that people share | 公有資源、共有地 | care for the commons
+damage | n. | harm done to something | 損害 | damage to the grass
+own | v. | have something that belongs to you | 擁有 | own the shore
+quarrel | n. | an angry argument | 爭吵 | end a quarrel
+punish | v. | make somebody suffer for something bad | 處罰 | punish the thief
+profit | v. | get something good from something | 獲益 | profit from the pot
+saint | n. | a very good person | 聖人 | she is not a saint
+@end
+@quiz
+? What is the problem in Hardin's field?
+- The farmers do not like milk.
++ Each farmer gains from one more cow, but the damage is shared by all.
+- The field is too far away.
+- The cows are too old.
+= 好處全歸自己、壞處大家分攤，於是人人都多放一頭牛。
+? What did Elinor Ostrom do?
+- She bought a field.
+- She proved that all farmers are bad.
+- She closed many lakes.
++ She studied real groups that had shared something for a long time without destroying it.
+= 她實地蒐集案例，發現人們可以自己訂規則、管好共有資源。
+? What was the wooden wall good for?
++ Everybody could see what everybody had caught.
+- It kept the wind out.
+- It was a map of the lake.
+- It showed the price of the fish.
+= 公開的刻痕就是「監督」，每個人都看得到別人抓多少。
+? What did Kofi's model show?
+- That fish grow faster in winter
+- That ten families are too many
++ That a small difference in the catch can decide whether the lake survives
+- That it is best not to fish at all
+= 每家十八條撐得住，二十二條就會垮，而頭幾年幾乎看不出差別。
+@end
+@write What do you share with other people? Write three rules that could really work, and say who should watch over them.
+Five of us share one kitchen. The first rule is that every person has one shelf in the refrigerator, and that everything on the bottom shelf belongs to all. The second rule is that whoever cooks does not wash up. The third rule is a list on the door, where you write your name when you have taken out the rubbish. Nobody has to watch over it. The list is hanging where everybody drinks their coffee, and an empty line is quite loud.
+@end
+
+# Page Twelve
+> Explain how you can mislead people without telling a lie.
+> Say why the size of a survey is not the most important thing.
+> Describe how documents can show what somebody knew.
+
+## The second question
+There were four days left. Runa had written a question on the back of a card: Has anybody asked before? Now she asked it, in the shop.
+"Asked what?" said the woman at the till. "What I'd like best? No. Only you." She put the bread into a bag. "Well, and that thing in June, of course. With the prize."
+"What thing?"
+It had been a leaflet. Your dream summer in Hallin! Answer five questions and win a weekend! It had asked for the age, and whether people had children, and where they went on holiday. Number four was: What would be best for our lake? And what would be second best? Fifty-two people had filled it in, because of the weekend. On the back, in very small letters, it said: Stillwater Hotels, together with the council of Hallin.
+"Who won?" said Runa. "Nobody, I think," said the woman. "Now that you say it."
+
+## How many is enough?
+Fifty-two out of ninety-nine is a lot. But surveys do not live from their size. In 1936 an American magazine asked people who would become president. Ten million letters were sent out, and more than two million answers came back. It was one of the biggest surveys ever made, and it was completely wrong. The magazine had taken the addresses from lists of telephones, cars and clubs, and in those poor years this meant that it had mostly asked people who had money. And of these only the ones who felt like it had answered [13].
+A spoon of soup is enough to know how the pot tastes, if you have stirred it. If you have not stirred it, a bucket will not help you.
+The survey in Hallin was not perfect either. But it was good enough for one thing. Whoever read it in June knew that there were three groups, and how large they were, and what each of them would take in second place. He knew about the circle six weeks before the vote.
+@case In the attic
+Contracts, letters, bills. It was after midnight, and Runa was sitting in the attic of the village office, among the papers of the spring. She found the report by its colour. It was blue, and on it stood: Lake Elding. Condition and Outlook. Prepared for Stillwater Hotels, March. Summary for the public.
+She knew the summary. It had been lying on each chair in the school hall. It had eleven pages. The lake is in a bad condition. Without a large investment it will not recover. All the charts pointed down.
+But this was not the summary. It was a copy of the whole thing, sent to the council, and it had twelve pages.
+She read page twelve twice. Then she went to the window, because she needed some air.
+DNA of carp was found in the north bay. If the carp are removed, recovery is likely within three to five years, even without other measures. Cost: about forty thousand. A sale of the shore is not necessary for this.
+In the corner there was a stamp. Received, 19 March. M. Dahl.
+@end
+@fig hiddenpage | What Magnus Dahl knew, and what the village knew. Nothing on the left side was a lie.
+
+## Everything that I said
+He opened the door in a dressing gown. It was seven in the morning, and he must have seen in her face what it was about, because he only stepped aside.
+"Everything that I said was true," said Magnus Dahl. He had made coffee, but he had forgotten to pour it. "The lake's in a bad condition. The company would pay. I didn't write one false word."
+"No," said Runa. "You left out one page."
+He was silent for a long time. He was sixty-three, and he had been head of the council for twenty years, without any pay. "Do you know how many children were born here last year?" he said then. "One. The school'll close in two years. The bus comes twice a day. I've written two hundred letters to the government, and I've got a drawer full of very friendly answers. And then somebody comes and wants to build something. Here! With forty jobs! And I'm supposed to put page twelve on the chairs, so that everybody can say, 'Oh, how nice, it's only the carp, let's go home'?" His voice had become loud. He looked at his hands. "I thought, they'll thank me in ten years."
+"Perhaps they would," said Runa. It surprised both of them. "Perhaps you're even right about the hotel. But you didn't ask us. You played a game with us, and only you could see the cards."
+You can lie with a false sentence. You can also lie with a true one, if you know which other sentence is missing. The listener builds the wrong house, and you have only given him the bricks.
+"Will you tell them?" asked Magnus Dahl. "No," said Runa. "You will. Tomorrow at seven. I've already hung up the paper." She drank her cold coffee, out of politeness. "You're in good company, by the way. There's somebody else who's got something to say."
+@key
+Do not only ask whether something is true. Ask what is missing, and who knew that it was missing.
+@end
+
+@words
+leaflet | n. | a printed sheet with information | 傳單 | read the leaflet
+survey | n. | questions that are asked to many people | 問卷調查 | fill in a survey
+attic | n. | the room under the roof | 閣樓 | papers in the attic
+summary | n. | a short text with the main points | 摘要 | a summary of the report
+investment | n. | money that you put into something for the future | 投資 | a large investment
+recover | v. | become healthy again | 恢復 | the lake will recover
+measure | n. | something that you do to reach an aim | 措施 | take measures
+mislead | v. | make somebody believe something wrong | 誤導 | mislead the public
+@end
+@quiz
+? How could Magnus have known about the circle before the vote?
+- Sigrid had told him.
++ A survey in June had asked people for their first and second choice.
+- He had counted the papers alone.
+- He had seen it on television.
+= 六月的抽獎問卷第四題問了「最好」和「第二好」的選擇。
+? Why was the big survey of 1936 wrong?
+- Too few people had answered.
+- The letters came too late.
++ It had mostly reached people with money, and only some of them had answered.
+- The people had lied.
+= 名單來自電話、汽車和俱樂部名冊，樣本本身就偏了，再大也沒用。
+? What was on page twelve?
++ That the lake could probably recover without selling the shore
+- That the lake would dry up
+- The names of the winners
+- The price of the hotel rooms
+= 移除鯉魚就可能在三到五年內恢復，不需要賣湖岸。
+? What had Magnus done wrong?
+- He had written a false report.
+- He had taken money for himself.
+- He had destroyed the contract.
++ He had kept an important fact secret and had chosen the order of the questions.
+= 他說的每句話都是真的，卻隱瞞了關鍵資訊，又安排了投票順序。
+@end
+@write Write an advertisement for a room in which every sentence is true but something important is missing. Then write the missing sentence.
+Large, bright room in the centre, with a view of the park. The rent is low, and the neighbours are quiet people who go to bed early. There is music and life just around the corner, and you will never oversleep here. The missing sentence is: The window looks out on the bell tower of the church, and the bells have been ringing every fifteen minutes, day and night, since 1704.
+@end
+
+# The Third Vote
+> Describe how people can decide together in a better way.
+> Explain what a new choice can do to an old quarrel.
+> Look back and say what each subject added to the solution.
+
+## Two confessions
+On the evening of the thirteenth of August all ninety-nine were there, and also the children, who had not been invited.
+Magnus Dahl spoke first. He read page twelve aloud from the first word to the last. He told them about the survey, and why he had chosen the order. He did not say that he had meant well. When he sat down, it was so quiet that you could hear the lamp.
+Then a small old woman stood up in the third row. "I've got something as well," said Sigrid Lund. "It's about ice cream, and about forty-one fish."
+She told it as she had told everything for forty years, clearly and in the right order. When she came to the photograph on the pier, a boy of fourteen at the back began to cry. He had been in Class 4 at that time. "We gave them names," he said.
+It took some time until somebody spoke. It was Berit Aas. "Well," she said. "I've been angry with the Holts for four years. That was a waste of time." And somebody laughed, and then many people did, as when a window is opened.
+
+## Talking before counting
+"We'll vote again," said Runa. She had to stand on a chair. "But not yet. First we'll talk, and I'm going to tell you how."
+There are countries that try this on a large scale. In Ireland, from 2016 to 2018, ninety-nine citizens and a judge met on twelve weekends. The citizens had been chosen by lot, like the numbers in a game, so that they were a small picture of the whole country. They listened to experts from all sides, they asked questions, they sat at round tables, and only then did they vote. On one of the hardest questions in the country, their result was very close to the result of the whole nation later [14].
+"Ninety-nine," said somebody. "Like us." "Yes," said Runa. "Only that we don't have to draw lots. We're already all here."
+They sat at eleven tables, nine at each, and never two from one house. Each table got the whole report, all twelve pages. Kofi went from table to table and said "I don't know" more often than anybody had expected of a scientist. And after an hour a girl of ten, Berit's granddaughter Tove, put up her hand and said what in the whole spring nobody had said.
+"Why don't we just catch the carp?"
+
+## Number four
+So now there was a fourth card. They wrote it together, and it took until eleven at night. Carp: We take the carp out in winter. We share the lake, and we make the rules ourselves. We ask Stillwater whether they would also like to build a small hotel in the old garden centre, without buying the shore.
+And this time each person put all four cards in order. Runa compared each with each, on the big blackboard, in front of everybody, with Sigrid Lund checking the sums.
+@table Every plan against every other plan
+Duel | Result
+Carp or Close | 78 to 21
+Carp or Share | 90 to 9
+Carp or Hotel | 71 to 28
+@end
+The other three were still running in their circle, exactly as before. But it did not matter any more. There was one that beat each of them.
+This does not always happen. Kenneth Arrow is still right, and there will be evenings when the circle does not open. But often a group is not stuck because the people are too different. It is stuck because the right card is not on the table.
+The man from Stillwater, who had come to sign, read the blackboard for a long time. Then he took off his jacket and asked whether there was any cake left.
+@case Under the ice
+In January Lake Elding was frozen. In the autumn Kofi had caught three carp, had put a small radio into each of them and had let them go again. Berit had thought that he had gone mad.
+But when it gets cold, carp move together. All winter they stand close to each other in one deep place, like people at a bus stop. The three with the radio had led him to all the others. Researchers call them Judas fish, and in one study up to ninety-four per cent of the carp in such a group could be caught in one go [15].
+They cut two lines of holes into the ice and pulled a long net under it from hole to hole. The whole village was pulling. Magnus Dahl had no gloves, and somebody gave him one. When the net came up at the shore, the ice began to boil with gold.
+"How many?" shouted Kofi. "One thousand, two hundred and six," said Sigrid Lund, who was standing there with a pencil. "From forty-one." She looked at the fish for a while. "I'd like to take one of them home," she said. "For my garden pond. A closed pond." So Tove carried it for her, in a bucket.
+@end
+@fig underice | Winter on Lake Elding. Three fish with a radio showed where all the others were standing.
+
+## The stones
+A lake does not say thank you. In the first summer it was only a little less green. In the second summer there were weeks when you could see your feet. Berit had a new wooden wall put up in the boat house, and on Saturdays the families cut in what they had caught. The Holts, it turned out, had always caught less than anybody else.
+In the garden centre there is now a hotel with twelve rooms. It is not forty jobs. It is nine. The school is still open, but nobody can say for how long, and Magnus Dahl, who is no longer the head of the council, still writes letters to the government. Now other people sign them too.
+@table What each subject added
+Subject | What it said
+Political science | An honest count can give a result that nobody wants
+Biology | The fish suffocated because of the algae
+Ecology | A lake can fall from one state into another
+Genetics | There is an animal here that does not belong here
+Chemistry | It came four years ago, from a pond on chalk
+Economics | People can share a lake if they can see each other
+Statistics | A survey shows who knew what, and when
+Ethics | A true sentence can mislead, and a kind act can harm
+@end
+Runa stayed. In the third summer, on an evening without wind, she went out with the green boat. In the middle of the bay she stopped rowing and looked over the side. She saw plants, bright green, standing up straight like a small forest. A shoal of young perch went through them, all at once to the left, and then all at once to the right.
+"Close or Share?" thought Runa. They had not taken a vote. But every fish seemed to know what its neighbour was doing.
+Below them, quite clearly, on the brown bottom of the lake, there were stones. She began to count them.
+@key
+If you are going round in circles, do not ask the same question louder. Look for the card that is not on the table.
+@end
+
+@words
+confession | n. | saying that you have done something wrong | 坦白、認錯 | make a confession
+waste | n. | using something in a useless way | 浪費 | a waste of time
+citizen | n. | a person who belongs to a country | 公民 | ordinary citizens
+lot | n. | choosing somebody by chance | 抽籤 | chosen by lot
+expert | n. | a person who knows a lot about a subject | 專家 | listen to experts
+stuck | adj. | not able to move on | 卡住的 | the group is stuck
+frozen | adj. | turned into ice | 結冰的 | a frozen lake
+shoal | n. | a group of fish that swim together | 魚群 | a shoal of perch
+@end
+@quiz
+? What was different about the third vote?
++ People had all the information and could put all the plans in order.
+- Only the council could vote.
+- It was held under the ice.
+- The children counted the votes.
+= 這次先公開完整報告、充分討論，再把所有選項排序、兩兩比較。
+? Why did the circle not matter any more?
+- Because the Hotel had left
+- Because fewer people voted
++ Because the new plan beat each of the other three
+- Because Magnus had chosen the order again
+= 舊的三個方案仍在循環，但新方案和每一個對決都贏。
+? What were the three fish with the radio for?
+- They cleaned the lake.
++ They showed where all the other carp were in winter.
+- They frightened the perch away.
+- They measured the oxygen.
+= 天冷時鯉魚會聚在一起，帶發報器的「猶大魚」就洩漏了位置。
+? What happened to the lake in the end?
+- It was sold.
+- It became clear in one night.
+- It stayed green for ever.
++ It slowly became clear again over several summers.
+= 復原要好幾年，第三個夏天才又看得見湖底的石頭。
+@end
+@write A group that you know is stuck between two choices. Describe a third card that nobody has put on the table yet.
+My parents have been arguing about the living room since March. My father wants to keep the old sofa, because it is comfortable, and my mother wants a new one, because it is ugly. They always ask the same question, only louder. I think that the third card is the cover. The sofa could stay exactly as it is on the inside, and my mother could choose what we see. If they agree, I would like to be allowed to sit in the middle.
+@end
+
+@refs
+[1] The effects of nutrient pollution: environment. United States Environmental Protection Agency; and What causes fish kills? United States Geological Survey. | https://www.usgs.gov/water-science-school/science/water-qa-what-causes-fish-kills
+[2] Ibelings, B. W. and others. Resilience of alternative stable states during the recovery of shallow lakes from eutrophication. Ecosystems, 2007. | https://archive-ouverte.unige.ch/unige:27432
+[3] Voting and agenda setting. Lecture 12, Political Economy and Economic Development, MIT OpenCourseWare, 2012. | https://ocw.mit.edu/courses/14-75-political-economy-and-economic-development-fall-2012/a9fd8e5ab75a325016094e6bbe625b2a_MIT14_75F12_Lec12.pdf
+[4] Barbaro, S. and Kurella, A. S. On the prevalence of Condorcet's paradox. Public Choice, 2025. | https://link.springer.com/article/10.1007/s11127-025-01353-7
+[5] 2009 Burlington, Vermont mayoral election. Wikipedia. | https://en.wikipedia.org/wiki/2009_Burlington,_Vermont_mayoral_election
+[6] Morreau, M. Arrow's Theorem. Stanford Encyclopedia of Philosophy. | https://plato.stanford.edu/entries/arrows-theorem/
+[7] Ficetola, G. F. and others. Species detection using environmental DNA from water samples. Biology Letters, 2008. | https://pmc.ncbi.nlm.nih.gov/articles/PMC2610135
+[8] Zambrano, L., Scheffer, M. and Martinez-Ramos, M. Catastrophic response of lakes to benthivorous fish introduction. Oikos, 2001. | https://typeset.io/pdf/catastrophic-response-of-lakes-to-benthivorous-fish-4wi475kcra.pdf
+[9] How fish ear bones help to solve wildlife crimes. National Geographic, 2018. | https://www.nationalgeographic.com/animals/article/wildlife-watch-news-forensics-fish-ear-bones-crime
+[10] Munro, A. R., McMahon, T. E. and Ruzycki, J. R. Natural chemical markers identify source and date of introduction of an exotic species: lake trout in Yellowstone Lake. 2005. | https://nios.montana.edu/mcmahon/documents/YNP-OM-cjfas.pdf
+[11] Design principles derived from studies of long-enduring institutions. Ecology and Society 9(1), table 3; and Elinor Ostrom on the high seas. Mercatus Center. | https://ecologyandsociety.org/vol9/iss1/art18/table3.html
+[12] Fehr, E. and Gächter, S. Cooperation and punishment in public goods experiments. American Economic Review 90(4), 2000. | https://econpapers.repec.org/RePEc:aea:aecrev:v:90:y:2000:i:4:p:980-994
+[13] Famous statistical blunders in history. Oxford College of Emory University. | https://mathcenter.oxford.emory.edu/site/math117/historicalBlunders/
+[14] Citizens' Assembly (Ireland). Wikipedia; and The Irish Citizens' Assembly. University College Cork. | https://en.wikipedia.org/wiki/Citizens%27_Assembly_(Ireland)
+[15] Bajer, P. G., Chizinski, C. J. and Sorensen, P. W. Using the Judas technique to locate and remove wintertime aggregations of invasive common carp. 2011. | https://digitalcommons.unl.edu/ncfwrustaff/180
+@end
