@@ -33,6 +33,7 @@
 | PRESS | ECU 自編教材 15 本 | `#/university` | `js/university-press.js` | `ecu_studio_v1` 的 `press:` | press-books-test、university-press-smoke | `f8c6bad` |
 | LIB | 圖書館、私人書架、匯入匯出 | `#/reading`、`#/novels` | `js/novels.js`、`js/book-export.js` | IndexedDB（書、插圖） | book-export-smoke、ecu-integration-smoke | `f8c6bad` |
 | THREADS-P | Threads Library 私人串文：JSON 內容包、筆記、回覆練習、測驗 | `#/threads` →「私人」 | `js/thread-private.js`、`js/thread-pack.js`、`js/thread-vault.js` | IndexedDB `ecu_private_threads_v1`（不同步） | thread-pack-test、thread-private-smoke、file-sync-smoke | 隨 PR 的 CI；未實機 |
+| STUDIO | Content Studio：給外部 AI 的提示產生器 | `#/threads` →「Content Studio」 | `js/content-studio.js`、`data/content-studio-prompt.md` | 不儲存 | content-studio-test、content-studio-smoke | 隨 PR 的 CI；未實機 |
 | NEWS | 報紙版外刊與開放授權新聞 | `#/press` | `js/newspaper.js`、`js/open-library.js` | 內建資料 | ecu-responsive-smoke | `f8c6bad` |
 | MYST | 推理書架與案件 | `#/mystery` | `js/mystery-shelf.js`、`js/advanced-mystery.js` | `ecu_studio_v1` | mystery-shelf-smoke、advanced-mystery-test | `f8c6bad` |
 | MUSIC | 播放器與 ECU 原創歌（10 首可播、3 首規劃中） | 手機音樂、唱片行 | `js/music-player.js`、`js/ecu-originals.js` | `ecu_music_v1` 等；私人音檔在 IndexedDB | ecu-originals-test、phone-apps-smoke | `f8c6bad` |

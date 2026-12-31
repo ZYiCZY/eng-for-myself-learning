@@ -52,5 +52,5 @@ assert.deepEqual(['shed','reply B','thread 2','nothing'].map(query=>searchThread
 const js=n=>fs.readFileSync(new URL('../js/'+n,import.meta.url),'utf8');
 for(const f of ['file-rows.mjs','file-sync.js','file-plan.mjs','google-drive.mjs','sync-merge.mjs','sync-kept.mjs','sync-policy.mjs','live-sync.js','cloud-backup.js','cloud-codec.js','device-backup.js'])assert(!/private_threads|thread-vault|thread-private/.test(js(f)),f+' must not know the private threads');
 for(const f of ['thread-pack.js','thread-vault.js','thread-private.js'])assert(!/innerHTML|insertAdjacentHTML|localStorage|XMLHttpRequest|sendBeacon/.test(js(f)),f+' writes text only and keeps nothing outside IndexedDB');
-assert.deepEqual([...js('thread-private.js').matchAll(/fetch\(([^,)]*)/g)].map(m=>m[1]),["'./docs/THREAD_PACK_FORMAT.md'"],'The only thing the private library fetches is the format description');
+for(const f of ['thread-pack.js','thread-vault.js','thread-private.js'])assert(!/fetch\(/.test(js(f)),f+' asks the network for nothing');
 console.log('Thread packs: format, limits, places of mistakes, merging, search and privacy checks passed');

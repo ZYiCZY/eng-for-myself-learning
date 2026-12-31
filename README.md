@@ -588,7 +588,8 @@ python -m http.server 8765
 ## Threads Library：私人串文（2026-12-31）
 
 - Threads Library 分成「公開與書籍」和「私人」兩區，原有的書籍串文不變。私人區可以匯入 JSON 內容包：多篇討論串、多層留言、分類、難度、單字、閱讀測驗、英文回覆練習、私人筆記。
-- 格式寫在 [docs/THREAD_PACK_FORMAT.md](docs/THREAD_PACK_FORMAT.md)，任何 AI 都能照著產生；網站上「請 AI 幫忙做內容包」可以直接複製這份說明。
+- 格式寫在 [docs/THREAD_PACK_FORMAT.md](docs/THREAD_PACK_FORMAT.md)，任何 AI 都能照著產生。
+- **Content Studio**（同一頁的第三個分區）：提供通用提示 `data/content-studio-prompt.md`，可以選四種模式、填興趣和程度，產生自己的提示來複製或下載，貼給任何 AI。網站不呼叫 AI、不用 API Key，填的內容不儲存也不送出。改提示或格式時，`node scripts/content-studio-test.mjs` 會核對範例能不能匯入。
 - 內容只存在瀏覽器的 IndexedDB（`ecu_private_threads_v1`），刻意不加進 Firebase、Google 雲端硬碟同步和裝置備份；離線面板的「搬家檔」是使用者自己保管的檔案，會帶上它。換裝置也可以用「匯出原包」和「匯出我的進度」。
 - 選字查詢只用站內字典；朗讀只用裝置上的語音，只有線上語音時會先問。只有按「加入單字庫」時，單字和意思才會進單字庫並跟著帳號同步。
 - **私人內容包不要提交到這個公開的存放庫。** 測試用的內容都是另外編的。

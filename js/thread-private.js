@@ -58,7 +58,7 @@ function keepWord(store,word){
  const r=store.addNovelWord({...word,categories:['小說單字']});if(!r.ok)throw Error(r.error||'儲存失敗');return false;
 }
 
-export function mountPrivateThreads(root,store){
+export function mountPrivateThreads(root,store,openStudio){
  if(!document.getElementById('threadPrivateStyle')){const s=$('style',CSS);s.id='threadPrivateStyle';document.head.append(s);}
  root.dataset.privateText=''; // js/select-lookup.js: look these words up on this site only
  const status=$('p','','small muted kn-status'),top=$('div'),main=$('div');status.setAttribute('role','status');root.replaceChildren(top,status,main);
@@ -115,10 +115,7 @@ export function mountPrivateThreads(root,store){
    if(!known){out.append(btn('知道了',clear));return;}
    out.append(row(btn('確認還原',async()=>{const r=await restoreProgress(p);clear();await show();say('已還原 '+r.threads+' 篇的紀錄。'+(r.notes?'有 '+r.notes+' 篇的筆記兩邊不同，保留這台裝置上的。':''));},'primary'),btn('取消',()=>{clear();say('已取消，沒有變動。');})));
   }
-  const guide=$('details');add(guide,$('summary','請 AI 幫忙做內容包'),$('p','把格式說明貼給任何 AI，再告訴它你想要的劇情和難度，存成 .json 檔就能匯入。','small'),btn('複製格式說明',async()=>{
-   let text;try{const r=await fetch('./docs/THREAD_PACK_FORMAT.md');if(!r.ok)throw Error();text=await r.text();}catch{throw Error('現在拿不到格式說明，請連上網路再試。');}
-   try{await navigator.clipboard.writeText(text);say('已複製格式說明，貼給 AI 就可以。');}catch{download(text,'THREAD_PACK_FORMAT.json'.replace('.json','.md'));say('這個瀏覽器不能直接複製，已改成下載。');}
-  },'sm'));
+  const guide=row($('span','還沒有內容包？','small muted'),btn('用 Content Studio 做一份',openStudio,'sm'));
   return add(box,$('h2','私人串文'),$('p','只存在這個瀏覽器，不會同步到帳號，也不會出現在公開區。清除網站資料就會不見，請記得匯出備份；和別人共用瀏覽器時，對方也看得到。','small muted'),labelled('匯入內容包（JSON，最大 10 MB）',input),out,guide);
  }
 
