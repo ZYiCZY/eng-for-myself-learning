@@ -1,14 +1,15 @@
 // The private side of Threads Library: packs of made-up threads read in from a file, the person's own posts among them, and their photos, all kept only in this browser.
 // All text goes in through textContent. Nothing here sends, shares or logs what a pack or a post says.
-import {LIMITS,LOCAL,PROGRESS,decode,readFileText,parseJson,summary,compare,quizKey,searchThreads,NOTHING} from './thread-pack.js?v=20261231-forum1';
-import {isZip,peek,readBundle,writeBundle,matchImages,MEDIA} from './thread-bundle.js?v=20261231-forum1';
-import {loadAll,findPack,savePack,dropPack,filesOf,changeProgress,exportProgress,restoreProgress,collectAll,compareAll,restoreAll,dropReply,readNotices} from './thread-vault.js?v=20261231-forum1';
-import {BACKUP,RESPONSE,MAX,weave,order,writeBackup,readBackup} from './thread-forum.js?v=20261231-forum1';
-import {$,add,row,labelled,day,when,size,picture,forgetPictures,checkDecodes,download,fileName} from './thread-ui.js?v=20261231-forum1';
-import {picturesAt,gallery,lightbox,photoEditor,drawLibrary,spot} from './thread-media.js?v=20261231-forum1';
-import {forum as makeForum,avatar} from './thread-forum-ui.js?v=20261231-forum1';
-import {stopSpeaking} from './speech.js?v=20261231-house1';
-import {getAccent} from './human-audio.js?v=20261231-house1';
+import {LIMITS,LOCAL,PROGRESS,decode,readFileText,parseJson,summary,compare,quizKey,searchThreads,NOTHING} from './thread-pack.js?v=20261231-hearts1';
+import {isZip,peek,readBundle,writeBundle,matchImages,MEDIA} from './thread-bundle.js?v=20261231-hearts1';
+import {loadAll,findPack,savePack,dropPack,filesOf,changeProgress,exportProgress,restoreProgress,collectAll,compareAll,restoreAll,dropReply,readNotices} from './thread-vault.js?v=20261231-hearts1';
+import {BACKUP,RESPONSE,MAX,weave,order,pickProfile,writeBackup,readBackup} from './thread-forum.js?v=20261231-hearts1';
+import {tally,total,short,counter} from './thread-hearts.js?v=20261231-hearts1';
+import {$,add,row,labelled,day,when,size,picture,forgetPictures,checkDecodes,download,fileName} from './thread-ui.js?v=20261231-hearts1';
+import {picturesAt,gallery,lightbox,photoEditor,drawLibrary,spot} from './thread-media.js?v=20261231-hearts1';
+import {forum as makeForum,avatar} from './thread-forum-ui.js?v=20261231-hearts1';
+import {stopSpeaking} from './speech.js?v=20261231-house2';
+import {getAccent} from './human-audio.js?v=20261231-house2';
 
 const PAGE=20,NEAR=4;
 // Kept while the site is open, so a redraw of the page comes back to the same place with the unsent words still there.
@@ -34,7 +35,7 @@ const CSS=`[data-private-text] .kn-feed{margin-bottom:16px}[data-private-text] .
 .tp-mine{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:12px 0}.tp-mine>img{width:110px;height:110px;object-fit:cover;border-radius:10px}
 .tp-box{border:0;padding:12px;width:min(960px,100vw);max-width:100vw;max-height:100dvh;margin:auto;background:var(--surface);color:var(--ink);border-radius:14px;overflow:auto;box-sizing:border-box}.tp-box::backdrop{background:rgba(0,0,0,.75)}.tp-stage{touch-action:pan-y pinch-zoom;user-select:none}.tp-stage img{display:block;max-width:100%;max-height:66dvh;margin:8px auto;border-radius:8px;-webkit-user-drag:none}.tp-box .kn-row{align-items:center}
 .tp-who{display:flex;gap:10px;align-items:flex-start;min-width:0}.tp-who .kn-avatar,.tp-form .kn-avatar{flex:0 0 40px;width:40px;height:40px;overflow:hidden}.kn-avatar img,.tp-face img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.tp-face{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);overflow:hidden;vertical-align:middle;margin-right:6px;font-size:12px}
-.tp-both{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.tp-comment.is-mine{border-left-color:var(--accent)}.tp-comment.is-new{background:var(--accent-soft)}.tp-form p,.tp-composer p{overflow-wrap:anywhere}.cs-wrong{color:var(--bad)}
+.tp-heart.is-on{color:var(--bad);border-color:var(--bad)}.tp-hot{margin-left:6px}.tp-sim{white-space:nowrap;font-weight:600}.tp-both{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.tp-comment.is-mine{border-left-color:var(--accent)}.tp-comment.is-new{background:var(--accent-soft)}.tp-form p,.tp-composer p{overflow-wrap:anywhere}.cs-wrong{color:var(--bad)}
 @media(max-width:480px){.tp-mine{grid-template-columns:72px minmax(0,1fr)}.tp-mine>img{width:72px;height:72px}.tp-box{border-radius:0;padding:10px}.tp-comment{padding-left:10px}.tp-comment .tp-comment{margin-left:0}}`;
 
 // ---- Reading aloud. Only voices that live on the device; one that sends the text away has to be asked for.
@@ -71,7 +72,7 @@ export function mountPrivateThreads(root,store,openStudio){
  if(!document.getElementById('threadPrivateStyle')){const s=$('style',CSS);s.id='threadPrivateStyle';document.head.append(s);}
  root.dataset.privateText=''; // js/select-lookup.js: look these words up on this site only
  const status=$('p','','small muted kn-status'),top=$('div'),main=$('div');status.setAttribute('role','status');root.replaceChildren(top,status,main);
- let data={packs:[],broken:[],progressOf:()=>NOTHING,mediaItems:[],mediaLinks:[],forumProfiles:[],personalThreads:[],personalComments:[],forumDrafts:[],importedReplies:[],notifications:[],interactionExports:[]},turn=0;
+ let data={packs:[],broken:[],progressOf:()=>NOTHING,mediaItems:[],mediaLinks:[],forumProfiles:[],personalThreads:[],personalComments:[],forumDrafts:[],importedReplies:[],notifications:[],interactionExports:[],likes:[],simulatedLikes:[]},turn=0;
  let fade=0;const say=(t,extra)=>{clearTimeout(fade);status.textContent=t;if(extra)status.append(' ',extra);if(t)fade=setTimeout(()=>{status.textContent='';},8000);}; // stays in view while scrolling, then goes
  const btn=(text,fn,cls='')=>{const b=$('button',text,'btn '+cls);b.type='button';b.onclick=async()=>{try{await fn(b);}catch(e){say(e.list?.[0]||e.message||String(e));}};return b;};
  const alive=()=>root.isConnected,CSS_ID=id=>window.CSS.escape(id);
@@ -148,7 +149,7 @@ export function mountPrivateThreads(root,store,openStudio){
   }
   function previewBackup(b,c){
    const how=$('select',null,'field');for(const [v,l] of [['keep','保留這台裝置上的'],['file','改用備份裡的']]){const o=$('option',l);o.value=v;how.append(o);}
-   out.replaceChildren($('h3','這是完整備份'),add($('ul'),$('li',b.data.packs.length+' 個內容包'+(c.packs?'，'+c.packs+' 個會加入或更新':'，這台裝置都有了')),$('li','我的討論串 '+b.data.personalThreads.length+' 篇、留言 '+b.data.personalComments.length+' 則、身分 '+b.data.forumProfiles.length+' 個、草稿 '+b.data.forumDrafts.length+' 份'),$('li','照片 '+b.data.mediaItems.length+' 張、AI 回覆 '+b.data.importedReplies.length+' 則'),$('li','新增 '+c.added+' 筆，'+c.same+' 筆一樣會略過'),c.oldPacks>0&&$('li',c.oldPacks+' 個內容包比這台裝置的舊，不會蓋過去')),$('p','已讀、筆記和作答只會補上沒有的，不會蓋掉現在的筆記。','small muted'));
+   out.replaceChildren($('h3','這是完整備份'),add($('ul'),$('li',b.data.packs.length+' 個內容包'+(c.packs?'，'+c.packs+' 個會加入或更新':'，這台裝置都有了')),$('li','我的討論串 '+b.data.personalThreads.length+' 篇、留言 '+b.data.personalComments.length+' 則、愛心 '+b.data.likes.length+' 個、身分 '+b.data.forumProfiles.length+' 個、草稿 '+b.data.forumDrafts.length+' 份'),$('li','照片 '+b.data.mediaItems.length+' 張、AI 回覆 '+b.data.importedReplies.length+' 則'),$('li','新增 '+c.added+' 筆，'+c.same+' 筆一樣會略過'),c.oldPacks>0&&$('li',c.oldPacks+' 個內容包比這台裝置的舊，不會蓋過去')),$('p','已讀、筆記和作答只會補上沒有的，不會蓋掉現在的筆記。','small muted'));
    if(c.differ)out.append($('p','有 '+c.differ+' 筆兩邊都有，但內容不同。'),labelled('內容不同的時候',how));
    const ok=btn('確認還原',async()=>{ok.disabled=true;try{await restoreAll(b,how.value==='file');}catch(e){ok.disabled=false;throw e;}navigator.storage?.persist?.().catch(()=>{});clear();await show();say('已還原備份。');},'primary');out.append(row(ok,btn('取消',()=>{clear();say('已取消，沒有變動。');})));
   }
@@ -221,7 +222,9 @@ export function mountPrivateThreads(root,store,openStudio){
   const save=async change=>{g=await changeProgress(pack.packId,t.id,change);marks();};
   const en=(tag,text,cls)=>{const e=$(tag,text,cls);e.lang=pack.language;return e;};
   const back=()=>btn('← 回私人串文列表',async()=>{kept.open=null;kept.view='threads';await show();root.scrollIntoView({block:'start'});},'sm');
-  const listed=commentsOf(pack,t),by=new Map(listed.map(c=>[c.id,c])),kids=new Map();for(const c of order(listed,kept.sort)){if(!kids.has(c.parentId))kids.set(c.parentId,[]);kids.get(c.parentId).push(c);}
+  const listed=commentsOf(pack,t),by=new Map(listed.map(c=>[c.id,c])),kids=new Map(),answers=counter(listed),hearts=tally(data.likes,data.simulatedLikes),heartsOf=c=>hearts(spot(pack.packId,t.id,c?.id||null)),most=Math.max(...listed.filter(c=>!c.deleted).map(c=>total(heartsOf(c))),0);
+  const who=()=>pickProfile(data.forumProfiles,pack.collection),simulated=(h,n)=>[h.simulated>0&&add($('span',' ♡ '+short(h.simulated)+' ','tp-sim'),$('span','模擬','tag warn')),n>0&&$('span',' · '+n+' 則回覆')];
+  for(const c of order(listed,kept.sort,{hearts:c=>total(heartsOf(c)),replies:c=>answers(c.id)})){if(!kids.has(c.parentId))kids.set(c.parentId,[]);kids.get(c.parentId).push(c);}
   // Pictures: every one of the thread opens in the same box, in reading order.
   const seen=[],described={get:k=>g.photos.find(x=>x.key===k)||{text:'',words:''},set:(k,v)=>save(o=>({photos:[...o.photos.filter(x=>x.key!==k),...(v.text.trim()||v.words.trim()?[{key:k,...v}]:[])]}))};
   const editing=kept.photos===key;
@@ -234,9 +237,9 @@ export function mountPrivateThreads(root,store,openStudio){
   const post=$('section',null,'card kn-card kn-feed tp-thread'),read=btn('',()=>save(o=>({read:!o.read})),'sm'),fav=btn('',()=>save(o=>({favorite:!o.favorite})),'sm');
   const marks=()=>{read.textContent=g.read?'✓ 已讀，改成未讀':'標成已讀';fav.textContent=g.favorite?'★ 已收藏':'☆ 收藏';fav.setAttribute('aria-pressed',String(g.favorite));};marks();
   post.addEventListener('tp-progress',e=>{g=e.detail;marks();});
-  add(post,row(back()),en('h2',t.title),add($('small',null,'muted'),t.row&&avatar(data,t.row.author,'tp-face'),$('span',t.author+(t.handle?'（@'+t.handle+'）':'')+' · '+pack.collection+(t.score===null?'':' · ▲ '+t.score)+(t.row?' · '+when(t.row.createdAt)+(t.row.updatedAt>t.row.createdAt?'（改過）':''):''))),add($('div',null,'tp-tags'),$('span',t.level,'tag'),$('span',t.category,'tag neutral'),pack.fictional&&$('span','虛構內容','tag warn'),t.row&&$('span','我發起的','tag')),t.deleted?$('p','這篇已刪除，下面的回覆還留著。','muted'):en('p',t.body,'tp-text'),t.row?.author.signature&&!t.deleted&&$('p','— '+t.row.author.signature,'small muted'),...pictures(spot(pack.packId,t.id),t.attachments,t.mediaSlots));
-  const answerPost=$('div'),lostPhotos=data.mediaLinks.filter(l=>l.packId===pack.packId&&l.threadId===t.id&&l.commentId&&!by.has(l.commentId));
-  add(post,row(!t.deleted&&speaker(t.body,'主文'),!t.deleted&&btn('💬 回覆主文',()=>answer(answerPost,target(null)),'sm'),fav,read,btn(editing?'✓ 照片編輯完成':'📷 加照片',()=>{kept.photos=editing?null:key;drawThread(pack,t);},'sm'),t.row&&!t.deleted&&btn('修改',()=>answer(answerPost,{kind:'thread',packId:LOCAL,threadId:null,collection:t.row.collection,editing:t.id,post:t.row}),'sm'),t.row&&!t.deleted&&btn('刪除',async()=>{await forum.remove('thread',t.id);},'sm')),t.row?.originalBody&&add($('details'),$('summary','看修正前的原文'),en('p',t.row.originalBody,'tp-text')),answerPost);
+  add(post,row(back()),en('h2',t.title),add($('small',null,'muted'),t.row&&avatar(data,t.row.author,'tp-face'),$('span',t.author+(t.handle?'（@'+t.handle+'）':'')+' · '+pack.collection+(t.score===null?'':' · ▲ '+t.score)+(t.row?' · '+when(t.row.createdAt)+(t.row.updatedAt>t.row.createdAt?'（改過）':''):'')),...(t.deleted?[]:simulated(heartsOf(null),answers(null)))),add($('div',null,'tp-tags'),$('span',t.level,'tag'),$('span',t.category,'tag neutral'),pack.fictional&&$('span','虛構內容','tag warn'),t.row&&$('span','我發起的','tag')),t.deleted?$('p','這篇已刪除，下面的回覆還留著。','muted'):en('p',t.body,'tp-text'),t.row?.author.signature&&!t.deleted&&$('p','— '+t.row.author.signature,'small muted'),...pictures(spot(pack.packId,t.id),t.attachments,t.mediaSlots));
+  const answerPost=$('div'),lovePost=$('div'),lostPhotos=data.mediaLinks.filter(l=>l.packId===pack.packId&&l.threadId===t.id&&l.commentId&&!by.has(l.commentId));
+  add(post,row(!t.deleted&&forum.heart(spot(pack.packId,t.id),who,lovePost,'主文'),!t.deleted&&speaker(t.body,'主文'),!t.deleted&&btn('💬 回覆主文',()=>answer(answerPost,target(null)),'sm'),fav,read,btn(editing?'✓ 照片編輯完成':'📷 加照片',()=>{kept.photos=editing?null:key;drawThread(pack,t);},'sm'),t.row&&!t.deleted&&btn('修改',()=>answer(answerPost,{kind:'thread',packId:LOCAL,threadId:null,collection:t.row.collection,editing:t.id,post:t.row}),'sm'),t.row&&!t.deleted&&btn('刪除',async()=>{await forum.remove('thread',t.id);},'sm')),t.row?.originalBody&&add($('details'),$('summary','看修正前的原文'),en('p',t.row.originalBody,'tp-text')),lovePost,answerPost);
   if(editing)post.append($('p','每一則留言下面也可以加照片。做完按「照片編輯完成」。','small muted'));
   if(lostPhotos.length)post.append(add($('details'),$('summary','有 '+lostPhotos.length+' 張照片原本的留言不在了'),gallery(lostPhotos.flatMap(l=>{const m=data.mediaItems.find(x=>x.id===l.mediaId);return m?[{sha:m.sha,alt:l.alt||m.alt,caption:l.caption,mine:true}]:[];}),{lang:pack.language,open:()=>{kept.open=null;kept.view='photos';drawList();}})));
 
@@ -244,15 +247,15 @@ export function mountPrivateThreads(root,store,openStudio){
   const talk=$('section',null,'card kn-card kn-feed'),folds=[];
   const below=id=>{let n=0;const stack=[...(kids.get(id)||[])];while(stack.length){n++;stack.push(...(kids.get(stack.pop().id)||[]));}return n;};
   function comment(c,depth){
-   const box=$('article',null,'tp-comment'+(depth>NEAR?' is-deep':'')+(c.who==='me'?' is-mine':'')),under=$('div'),slot=$('div'),n=below(c.id),me=c.who==='me';box.dataset.comment=c.id;
-   add(box,add($('small',null,'muted'),me&&avatar(data,c.row.author,'tp-face'),$('span',c.author+(c.parentId&&depth>NEAR?' 回覆 '+by.get(c.parentId).author:'')+(c.score===null?'':' · ▲ '+c.score)+(c.at?' · '+when(c.at):'')+(me&&c.row.updatedAt>c.row.createdAt&&!c.deleted?'（改過）':'')+' '),me&&$('span','我','tag'),c.who==='ai'&&$('span','AI 模擬','tag warn')),
+   const box=$('article',null,'tp-comment'+(depth>NEAR?' is-deep':'')+(c.who==='me'?' is-mine':'')),under=$('div'),slot=$('div'),love=$('div'),n=below(c.id),h=heartsOf(c),me=c.who==='me';box.dataset.comment=c.id;
+   add(box,add($('small',null,'muted'),me&&avatar(data,c.row.author,'tp-face'),$('span',c.author+(c.parentId&&depth>NEAR?' 回覆 '+by.get(c.parentId).author:'')+(c.score===null?'':' · ▲ '+c.score)+(c.at?' · '+when(c.at):'')+(me&&c.row.updatedAt>c.row.createdAt&&!c.deleted?'（改過）':'')+' '),me&&$('span','我','tag'),c.who==='ai'&&$('span','AI 模擬','tag warn'),...(c.deleted?[]:simulated(h,answers(c.id))),kept.sort==='hot'&&!c.deleted&&most>=10&&total(h)===most&&$('span','🔥 熱門','tag tp-hot')),
     c.lost&&$('p','原本回覆的那一則不在了。','small cs-wrong'),c.deleted?$('p','（已刪除）','muted'):en('p',c.body,'tp-text'),me&&c.row.author.signature&&!c.deleted&&$('p','— '+c.row.author.signature,'small muted'),...(c.deleted?[]:pictures(spot(pack.packId,t.id,c.id),c.attachments)));
-   const actions=c.deleted?row():row(speaker(c.body,c.author+' 的留言'),btn('回覆',()=>answer(slot,target(c)),'sm'),me&&btn('修改',()=>answer(slot,{...target(null),parentId:c.row.parentId,editing:c.id,post:c.row}),'sm'),me&&btn('刪除',()=>forum.remove('comment',c.id),'sm'),c.who==='ai'&&btn('刪除',async()=>{await dropReply(c.id);await show();say('已刪除這則 AI 回覆。');},'sm'));
+   const actions=c.deleted?row():row(forum.heart(spot(pack.packId,t.id,c.id),who,love,c.author+' 的留言'),speaker(c.body,c.author+' 的留言'),btn('回覆',()=>answer(slot,target(c)),'sm'),me&&btn('修改',()=>answer(slot,{...target(null),parentId:c.row.parentId,editing:c.id,post:c.row}),'sm'),me&&btn('刪除',()=>forum.remove('comment',c.id),'sm'),c.who==='ai'&&btn('刪除',async()=>{await dropReply(c.id);await show();say('已刪除這則 AI 回覆。');},'sm'));
    if(me&&c.row.originalBody&&!c.deleted)actions.append(add($('details'),$('summary','看修正前的原文'),en('p',c.row.originalBody,'tp-text')));
-   if(n){const fold=btn('',()=>set(under.hidden),'sm'),set=open=>{under.hidden=!open;fold.textContent=open?'收合 '+n+' 則回覆':'展開 '+n+' 則回覆';fold.setAttribute('aria-expanded',String(open));};set(true);folds.push(set);actions.append(fold);}
-   add(box,actions,slot,under);for(const k of kids.get(c.id)||[])under.append(comment(k,depth+1));return box;
+   if(n){const fold=btn('',()=>set(under.hidden),'sm'),set=open=>{under.hidden=!open;fold.textContent=open?'收合 '+(answers(c.id)||n)+' 則回覆':'展開 '+(answers(c.id)||n)+' 則回覆';fold.setAttribute('aria-expanded',String(open));};set(true);folds.push(set);actions.append(fold);}
+   add(box,actions,love,slot,under);for(const k of kids.get(c.id)||[])under.append(comment(k,depth+1));return box;
   }
-  talk.append($('h2','留言（'+listed.length+'）'));if(listed.length>1){const by=$('select',null,'field');for(const [v,l] of [['old','原本的順序'],['new','最新的在前'],['score','票數高的在前']]){const o=$('option',l);o.value=v;by.append(o);}by.value=kept.sort;by.onchange=()=>{kept.sort=by.value;drawThread(pack,t);};talk.append(labelled('排序',by));}
+  talk.append($('h2','留言（'+listed.length+'）'),...[forum.chooser(pack.collection,()=>drawThread(pack,t))].filter(Boolean));if(listed.length>1){const by=$('select',null,'field');for(const [v,l] of [['old','原本的順序'],['hot','熱門（愛心最多）'],['new','最新'],['score','▲ 分數高的在前']]){const o=$('option',l);o.value=v;by.append(o);}by.value=kept.sort;by.onchange=()=>{kept.sort=by.value;drawThread(pack,t);};talk.append(labelled('排序',by));}
   const tree=(kids.get(null)||[]).map(c=>comment(c,1));
   if(folds.length)talk.append(row(btn('全部展開',()=>folds.forEach(f=>f(true)),'sm'),btn('全部收合',()=>folds.forEach(f=>f(false)),'sm')));
   talk.append(...(tree.length?tree:[$('p','這篇沒有留言。','muted')]));

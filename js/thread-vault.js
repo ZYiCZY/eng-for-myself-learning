@@ -1,16 +1,17 @@
 // The private side of Threads Library, kept in this browser's IndexedDB and nowhere else.
 // Not in js/file-rows.mjs, js/sync-merge.mjs or js/device-backup.js on purpose: those are the ways to Firebase and Google Drive. Only the move file and the backup file, which stay with the person, carry it.
 // A pack is one record holding the file as it came and is never written into; everything the person adds sits beside it and points to it by [packId, threadId, commentId].
-import {readPack,parseJson,compare,mergeProgress,NOTHING,PROGRESS,VERSION,LOCAL} from './thread-pack.js?v=20261231-forum1';
-import {sha} from './thread-bundle.js?v=20261231-forum1';
+import {readPack,parseJson,compare,mergeProgress,NOTHING,PROGRESS,VERSION,LOCAL} from './thread-pack.js?v=20261231-hearts1';
+import {likeId} from './thread-hearts.js?v=20261231-hearts1';
+import {sha} from './thread-bundle.js?v=20261231-hearts1';
 export const DB='ecu_private_threads_v1';
-export const STORES={packs:'packId',progress:['packId','threadId'],mediaBlobs:'sha',mediaItems:'id',mediaLinks:'id',forumProfiles:'id',personalThreads:'id',personalComments:'id',forumDrafts:'id',importedReplies:'id',notifications:'id',interactionExports:'requestId'};
+export const STORES={packs:'packId',progress:['packId','threadId'],mediaBlobs:'sha',mediaItems:'id',mediaLinks:'id',forumProfiles:'id',personalThreads:'id',personalComments:'id',forumDrafts:'id',importedReplies:'id',notifications:'id',interactionExports:'requestId',likes:'id',simulatedLikes:'id'};
 // What the person made, as opposed to what came in a pack. These go into a backup row by row.
-export const OWN=['mediaItems','mediaLinks','forumProfiles','personalThreads','personalComments','forumDrafts','interactionExports','importedReplies','notifications'];
+export const OWN=['mediaItems','mediaLinks','forumProfiles','personalThreads','personalComments','forumDrafts','interactionExports','importedReplies','notifications','likes','simulatedLikes'];
 const wait=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
-// Version 2 only adds stores: what version 1 kept is not touched.
+// Versions 2 and 3 only add stores (3: hearts): what was kept before is not touched.
 function open(){return new Promise((ok,no)=>{
- const r=indexedDB.open(DB,2);
+ const r=indexedDB.open(DB,3);
  r.onupgradeneeded=()=>{for(const [name,keyPath] of Object.entries(STORES))if(!r.result.objectStoreNames.contains(name))r.result.createObjectStore(name,{keyPath});};
  r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();ok(r.result);};r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('請先關閉其他 ECU 分頁'));
 });}
@@ -62,7 +63,7 @@ export async function savePack(pack,source,seen=0,images=new Map()){
 // `own` also takes what the person wrote and attached in this pack. Without it those stay and show up under "my activity".
 export const dropPack=(packId,own=true)=>use('readwrite',async s=>{
  await wait(s.packs.delete(packId));
- if(own){await wait(s.progress.delete(range(packId)));for(const n of ['mediaLinks','personalComments','forumDrafts','importedReplies','notifications'])for(const r of await all(s[n]))if(r.packId===packId)await wait(s[n].delete(r.id));}
+ if(own){await wait(s.progress.delete(range(packId)));for(const n of ['mediaLinks','personalComments','forumDrafts','importedReplies','notifications','likes','simulatedLikes'])for(const r of await all(s[n]))if(r.packId===packId)await wait(s[n].delete(r.id));}
  await sweep(s);
 });
 export async function filesOf(packId){
@@ -141,7 +142,14 @@ export const saveProfile=p=>use('readwrite',async s=>{
  for(const c of p.defaultFor||[])for(const x of rows)if(x.id!==p.id&&x.defaultFor?.includes(c))await wait(s.forumProfiles.put({...x,defaultFor:x.defaultFor.filter(y=>y!==c)}));
  await wait(s.forumProfiles.put(p));return p;
 },['forumProfiles']);
-export const dropProfile=id=>use('readwrite',s=>wait(s.forumProfiles.delete(id)),['forumProfiles']);
+export const dropProfile=id=>use('readwrite',async s=>{await wait(s.forumProfiles.delete(id));for(const l of await all(s.likes))if(l.profileId===id)await wait(s.likes.delete(l.id));},['forumProfiles','likes']);
+// One heart from each identity for one thing; pressing again takes it back. The key says who and where, so there can never be two.
+export const toggleLike=(profileId,target)=>use('readwrite',async s=>{
+ if(!await wait(s.forumProfiles.getKey(profileId)))throw Error('這個身分已經不在了，請換一個。');
+ const id=likeId(profileId,target);if(await wait(s.likes.getKey(id))){await wait(s.likes.delete(id));return {id,on:false};}
+ const row={id,profileId,packId:target.packId,threadId:target.threadId,commentId:target.commentId||null,at:now()};await wait(s.likes.put(row));return {id,on:true,row};
+},['forumProfiles','likes']);
+const heartsAt=async(s,spot)=>{const out={};for(const n of ['likes','simulatedLikes']){out[n]=(await all(s[n])).filter(l=>sameSpot(l,spot));for(const l of out[n])await wait(s[n].delete(l.id));}return out;};
 const postStore=kind=>kind==='thread'?'personalThreads':'personalComments';
 const spotOf=(kind,row)=>kind==='thread'?{packId:LOCAL,threadId:row.id,commentId:null}:{packId:row.packId,threadId:row.threadId,commentId:row.id};
 export const savePost=(kind,row,{mediaIds=[],draftId=null}={})=>use('readwrite',async s=>{
@@ -154,17 +162,20 @@ export const removePost=(kind,id)=>use('readwrite',async s=>{
  const spot=spotOf(kind,old),links=(await all(s.mediaLinks)).filter(l=>sameSpot(l,spot));for(const l of links)await wait(s.mediaLinks.delete(l.id));
  const marks=kind==='thread'&&!answered?await wait(s.progress.get([LOCAL,id])):null;if(marks)await wait(s.progress.delete([LOCAL,id]));
  if(answered)await wait(store.put({...old,body:'',originalBody:'',deleted:true,updatedAt:now()}));else await wait(store.delete(id));
- return {kind,row:old,links,marks,tombstone:answered};
+ const hearts=await heartsAt(s,spot);
+ return {kind,row:old,links,marks,hearts,tombstone:answered};
 });
-export const undoRemove=({kind,row,links,marks})=>use('readwrite',async s=>{await wait(s[postStore(kind)].put(row));for(const l of links)if(await wait(s.mediaItems.getKey(l.mediaId)))await wait(s.mediaLinks.put(l));if(marks)await wait(s.progress.put(marks));});
+export const undoRemove=({kind,row,links,marks,hearts})=>use('readwrite',async s=>{await wait(s[postStore(kind)].put(row));for(const l of links)if(await wait(s.mediaItems.getKey(l.mediaId)))await wait(s.mediaLinks.put(l));if(marks)await wait(s.progress.put(marks));for(const n of ['likes','simulatedLikes'])for(const l of hearts[n])await wait(s[n].put(l));});
 export const saveDraft=d=>use('readwrite',s=>wait(s.forumDrafts.put({...d,updatedAt:now()})),['forumDrafts']);
 export const dropDraft=id=>use('readwrite',s=>wait(s.forumDrafts.delete(id)),['forumDrafts']);
 export const saveRequest=r=>use('readwrite',s=>wait(s.interactionExports.put(r)),['interactionExports']);
 // `rows` were checked against the request; a reply that is here already is left alone and tells nobody again.
-export const acceptReplies=rows=>use('readwrite',async s=>{
+// A simulated count is the total for its post: it is written over the old one, never added to it.
+export const acceptReplies=(rows,reactions=[])=>use('readwrite',async s=>{
+ for(const r of reactions)await wait(s.simulatedLikes.put(r));
  let added=0;for(const r of rows){if(await wait(s.importedReplies.getKey(r.id)))continue;await wait(s.importedReplies.put(r));await wait(s.notifications.put({id:r.id,replyId:r.id,packId:r.packId,threadId:r.threadId,at:r.importedAt,read:false}));added++;}return added;
-},['importedReplies','notifications']);
-export const dropReply=id=>use('readwrite',async s=>{const kids=[...await all(s.importedReplies),...await all(s.personalComments)].some(r=>r.parentId===id);if(kids)throw Error('這則回覆下面還有留言，請先刪除下面的。');await wait(s.importedReplies.delete(id));await wait(s.notifications.delete(id));},['importedReplies','notifications','personalComments']);
+},['importedReplies','notifications','simulatedLikes']);
+export const dropReply=id=>use('readwrite',async s=>{const kids=[...await all(s.importedReplies),...await all(s.personalComments)].some(r=>r.parentId===id);if(kids)throw Error('這則回覆下面還有留言，請先刪除下面的。');const old=await wait(s.importedReplies.get(id));if(old)await heartsAt(s,spotOf('comment',old));await wait(s.importedReplies.delete(id));await wait(s.notifications.delete(id));},['importedReplies','notifications','personalComments','likes','simulatedLikes']);
 export const readNotices=ids=>use('readwrite',async s=>{for(const n of await all(s.notifications))if(!n.read&&(!ids||ids.includes(n.id)))await wait(s.notifications.put({...n,read:true}));},['notifications']);
 
 // ---- One file with all of the private library.

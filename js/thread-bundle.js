@@ -1,6 +1,6 @@
 // Pictures and ZIP files of the private threads. Pure checking over bytes: no storage, no page, and nothing is read from the network.
 import {unzipSync,zipSync} from './vendor/fflate-0.8.4.js';
-import {PackError,TYPES,decode,parseJson,readPack} from './thread-pack.js?v=20261231-forum1';
+import {PackError,TYPES,decode,parseJson,readPack} from './thread-pack.js?v=20261231-hearts1';
 export const BUNDLE='ecu.thread-bundle';
 export const MEDIA={zip:30*1024*1024,open:100*1024*1024,image:10*1024*1024,pixels:40e6,photo:40*1024*1024,side:2048};
 const MB=n=>(n/1048576).toFixed(1)+' MB';
