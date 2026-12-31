@@ -1,13 +1,13 @@
 // The private side of Threads Library: packs of made-up threads read in from a file, the person's own posts among them, and their photos, all kept only in this browser.
 // All text goes in through textContent. Nothing here sends, shares or logs what a pack or a post says.
-import {LIMITS,LOCAL,PROGRESS,decode,readFileText,parseJson,summary,compare,quizKey,searchThreads,NOTHING} from './thread-pack.js?v=20261231-hearts1';
-import {isZip,peek,readBundle,writeBundle,matchImages,MEDIA} from './thread-bundle.js?v=20261231-hearts1';
-import {loadAll,findPack,savePack,dropPack,filesOf,changeProgress,exportProgress,restoreProgress,collectAll,compareAll,restoreAll,dropReply,readNotices} from './thread-vault.js?v=20261231-hearts1';
-import {BACKUP,RESPONSE,MAX,weave,order,pickProfile,writeBackup,readBackup} from './thread-forum.js?v=20261231-hearts1';
-import {tally,total,short,counter} from './thread-hearts.js?v=20261231-hearts1';
-import {$,add,row,labelled,day,when,size,picture,forgetPictures,checkDecodes,download,fileName} from './thread-ui.js?v=20261231-hearts1';
-import {picturesAt,gallery,lightbox,photoEditor,drawLibrary,spot} from './thread-media.js?v=20261231-hearts1';
-import {forum as makeForum,avatar} from './thread-forum-ui.js?v=20261231-hearts1';
+import {LIMITS,LOCAL,PROGRESS,decode,readFileText,parseJson,summary,compare,quizKey,searchThreads,NOTHING} from './thread-pack.js?v=20261231-steady3';
+import {isZip,peek,readBundle,writeBundle,matchImages,MEDIA} from './thread-bundle.js?v=20261231-steady3';
+import {loadAll,findPack,savePack,dropPack,filesOf,changeProgress,exportProgress,restoreProgress,collectAll,compareAll,restoreAll,dropReply,readNotices} from './thread-vault.js?v=20261231-steady3';
+import {BACKUP,RESPONSE,MAX,weave,order,pickProfile,writeBackup,readBackup} from './thread-forum.js?v=20261231-steady3';
+import {tally,total,short,counter} from './thread-hearts.js?v=20261231-steady3';
+import {$,add,row,labelled,day,when,size,picture,forgetPictures,checkDecodes,download,fileName} from './thread-ui.js?v=20261231-steady3';
+import {picturesAt,gallery,lightbox,photoEditor,drawLibrary,spot} from './thread-media.js?v=20261231-steady3';
+import {forum as makeForum,avatar} from './thread-forum-ui.js?v=20261231-steady3';
 import {stopSpeaking} from './speech.js?v=20261231-bees1';
 import {getAccent} from './human-audio.js?v=20261231-bees1';
 

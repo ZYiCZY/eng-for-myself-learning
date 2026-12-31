@@ -1,9 +1,9 @@
 // The private side of Threads Library, kept in this browser's IndexedDB and nowhere else.
 // Not in js/file-rows.mjs, js/sync-merge.mjs or js/device-backup.js on purpose: those are the ways to Firebase and Google Drive. Only the move file and the backup file, which stay with the person, carry it.
 // A pack is one record holding the file as it came and is never written into; everything the person adds sits beside it and points to it by [packId, threadId, commentId].
-import {readPack,parseJson,compare,mergeProgress,NOTHING,PROGRESS,VERSION,LOCAL} from './thread-pack.js?v=20261231-hearts1';
-import {likeId} from './thread-hearts.js?v=20261231-hearts1';
-import {sha} from './thread-bundle.js?v=20261231-hearts1';
+import {readPack,parseJson,compare,mergeProgress,NOTHING,PROGRESS,VERSION,LOCAL} from './thread-pack.js?v=20261231-steady3';
+import {likeId} from './thread-hearts.js?v=20261231-steady3';
+import {sha} from './thread-bundle.js?v=20261231-steady3';
 export const DB='ecu_private_threads_v1';
 export const STORES={packs:'packId',progress:['packId','threadId'],mediaBlobs:'sha',mediaItems:'id',mediaLinks:'id',forumProfiles:'id',personalThreads:'id',personalComments:'id',forumDrafts:'id',importedReplies:'id',notifications:'id',interactionExports:'requestId',likes:'id',simulatedLikes:'id'};
 // What the person made, as opposed to what came in a pack. These go into a backup row by row.

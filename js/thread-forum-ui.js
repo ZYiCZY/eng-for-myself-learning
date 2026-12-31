@@ -1,10 +1,10 @@
 // The forum side of the private threads: identities, writing and answering, drafts, "my activity", and the two-way exchange with an outside AI.
 // No AI is called from here. A reply that came back from one is always marked as simulated.
-import {$,add,row,labelled,picture,photoPicker,preparePhotos,when,cut,copy,download,fileName,day} from './thread-ui.js?v=20261231-hearts1';
-import {LEVELS,LOCAL} from './thread-pack.js?v=20261231-hearts1';
-import {newId,saveProfile,dropProfile,savePost,removePost,undoRemove,saveDraft,dropDraft,saveRequest,acceptReplies,readNotices,addMedia,toggleLike} from './thread-vault.js?v=20261231-hearts1';
-import {tally,short,likeId} from './thread-hearts.js?v=20261231-hearts1';
-import {MAX,checkProfile,authorOf,pickProfile,requestItem,makeRequest,replyPrompt,readResponse,readReplyText,reviewPrompt} from './thread-forum.js?v=20261231-hearts1';
+import {$,add,row,labelled,picture,photoPicker,preparePhotos,when,cut,copy,download,fileName,day} from './thread-ui.js?v=20261231-steady3';
+import {LEVELS,LOCAL} from './thread-pack.js?v=20261231-steady3';
+import {newId,saveProfile,dropProfile,savePost,removePost,undoRemove,saveDraft,dropDraft,saveRequest,acceptReplies,readNotices,addMedia,toggleLike} from './thread-vault.js?v=20261231-steady3';
+import {tally,short,likeId} from './thread-hearts.js?v=20261231-steady3';
+import {MAX,checkProfile,authorOf,pickProfile,requestItem,makeRequest,replyPrompt,readResponse,readReplyText,reviewPrompt} from './thread-forum.js?v=20261231-steady3';
 
 const input=(value='',max=200)=>{const e=$('input',null,'field');e.type='text';e.value=value;e.maxLength=max;return e;};
 const area=(value='',rows=3,max=MAX.body)=>{const e=$('textarea',null,'field');e.value=value;e.rows=rows;e.maxLength=max;return e;};

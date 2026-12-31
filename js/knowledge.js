@@ -6,8 +6,8 @@ import {putAsset,getAsset,removeAsset} from './astral-assets.js?v=20261217-astra
 import {articlePack,packBooks,planPack} from './library-pack.js?v=20261223-mystery1';
 import {loadArticles,mix} from './knowledge-ui.js?v=20261224-read2';
 import {studioLog,saveStudio,novelResume,novelNote} from './studios.js?v=20261215-audio1';
-import {mountPrivateThreads,openActivity} from './thread-private.js?v=20261231-steady2';
-import {mountContentStudio} from './content-studio.js?v=20261231-hearts1';
+import {mountPrivateThreads,openActivity} from './thread-private.js?v=20261231-steady3';
+import {mountContentStudio} from './content-studio.js?v=20261231-steady3';
 
 const $=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 function add(parent,...nodes){parent.append(...nodes);return parent}

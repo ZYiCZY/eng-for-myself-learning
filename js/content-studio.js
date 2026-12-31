@@ -1,6 +1,6 @@
 // Content Studio: a general prompt the person takes to any AI, which hands back a pack for the private side of Threads Library.
 // No AI is called from here and no key is asked for. What is typed stays on this page: it is not stored and not sent.
-import {replyPrompt} from './thread-forum.js?v=20261231-hearts1';
+import {replyPrompt} from './thread-forum.js?v=20261231-steady3';
 export const PROMPT='./data/content-studio-prompt.md',FORMAT_DOC='./docs/THREAD_PACK_FORMAT.md',FILE='ECU_Content_Studio_Master_Prompt.md';
 export const MODES=[
  {id:'fiction',icon:'🎭',name:'Fiction & Fandom',zh:'虛構連載、同人與 AU',kind:'虛構連載',focus:'用固定角色、世界線和伏筆做成可以追的連載。',eg:'例如：自創偶像劇的粉絲論壇、推理小說讀者的線索串'},

@@ -1,7 +1,7 @@
 // The rules of the private forum, without storage or page: who may be called what, how own posts sit among the pack's comments, and the two files that go to an outside AI and come back.
-import {PackError,LOCAL,readPack,readProgress,parseJson,decode,PROGRESS} from './thread-pack.js?v=20261231-hearts1';
-import {spotKey,likeId} from './thread-hearts.js?v=20261231-hearts1';
-import {writeZip,openZip,manifestOf,checkImage,sha,extension,MEDIA} from './thread-bundle.js?v=20261231-hearts1';
+import {PackError,LOCAL,readPack,readProgress,parseJson,decode,PROGRESS} from './thread-pack.js?v=20261231-steady3';
+import {spotKey,likeId} from './thread-hearts.js?v=20261231-steady3';
+import {writeZip,openZip,manifestOf,checkImage,sha,extension,MEDIA} from './thread-bundle.js?v=20261231-steady3';
 export const REQUEST='ecu.interaction-request',RESPONSE='ecu.interaction-response',BACKUP='ecu.private-backup';
 export const MAX={body:10000,replies:200,author:60,title:200,backup:300*1024*1024};
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
