@@ -42,6 +42,10 @@ on:
       - 'js/knowledge-ui.js'
       - 'js/knowledge.js'
       - 'js/thread-*.js'
+      - 'js/vendor/**'
+      - 'js/content-studio.js'
+      - 'data/content-studio-prompt.md'
+      - 'scripts/content-studio-*.mjs'
       - 'js/move-file.js'
       - 'docs/THREAD_PACK_FORMAT.md'
       - 'scripts/thread-*.mjs'
@@ -138,7 +142,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/thread-pack-test.mjs && node scripts/toeic-variant-test.mjs && node scripts/toeic-reading-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/shelves-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/detective-cases-test.mjs && node scripts/detective-big-test.mjs && node scripts/device-backup-test.mjs && node scripts/study-store-test.mjs && node scripts/press-books-test.mjs && node scripts/exam-line-test.mjs && node scripts/recorded-voice-test.mjs && node scripts/narration-test.mjs && node scripts/night-bureau-test.mjs && node scripts/guild-test.mjs && node scripts/star-map-test.mjs && node scripts/mission-test.mjs && node scripts/word-review-test.mjs && node scripts/rumble-test.mjs
+      - run: node scripts/thread-pack-test.mjs && node scripts/content-studio-test.mjs && node scripts/toeic-variant-test.mjs && node scripts/toeic-reading-test.mjs && node scripts/test-listening-normalization.mjs && node scripts/study-workflow-test.mjs && node scripts/shelves-test.mjs && node scripts/advanced-mystery-test.mjs && node scripts/detective-cases-test.mjs && node scripts/detective-big-test.mjs && node scripts/device-backup-test.mjs && node scripts/study-store-test.mjs && node scripts/press-books-test.mjs && node scripts/exam-line-test.mjs && node scripts/recorded-voice-test.mjs && node scripts/narration-test.mjs && node scripts/night-bureau-test.mjs && node scripts/guild-test.mjs && node scripts/star-map-test.mjs && node scripts/mission-test.mjs && node scripts/word-review-test.mjs && node scripts/rumble-test.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -184,6 +188,8 @@ jobs:
           node scripts/book-export-smoke.mjs
           node scripts/select-lookup-smoke.mjs
           node scripts/thread-private-smoke.mjs
+          node scripts/thread-forum-smoke.mjs
+          node scripts/content-studio-smoke.mjs
           node scripts/ereader-smoke.mjs
           node scripts/shelves-smoke.mjs
           node scripts/toeic-reading-smoke.mjs

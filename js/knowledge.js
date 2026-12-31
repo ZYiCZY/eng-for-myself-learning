@@ -6,7 +6,8 @@ import {putAsset,getAsset,removeAsset} from './astral-assets.js?v=20261217-astra
 import {articlePack,packBooks,planPack} from './library-pack.js?v=20261223-mystery1';
 import {loadArticles,mix} from './knowledge-ui.js?v=20261224-read2';
 import {studioLog,saveStudio,novelResume,novelNote} from './studios.js?v=20261215-audio1';
-import {mountPrivateThreads} from './thread-private.js?v=20261231-private1';
+import {mountPrivateThreads,openActivity} from './thread-private.js?v=20261231-forum1';
+import {mountContentStudio} from './content-studio.js?v=20261231-forum1';
 
 const $=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 function add(parent,...nodes){parent.append(...nodes);return parent}
@@ -128,16 +129,16 @@ export function compactDocumentLabel(value,limit=22){
  const chars=Array.from(String(value||'Untitled'));
  return chars.length>limit?chars.slice(0,limit-1).join('')+'…':chars.join('');
 }
-// Threads Library has two sides that never mix: books and articles read as posts, and private packs that stay in this browser (js/thread-private.js).
+// Threads Library has two sides that never mix: books and articles read as posts, and private packs that stay in this browser (js/thread-private.js). Content Studio (js/content-studio.js) hands out the prompt such packs are made with.
 const SIDE='ecu_threads_side_v1';
 export function mountKnowledge(root,view,store,onBooks,onShare){
  if(view!=='threads')return mountLibrary(root,view,store,onBooks,onShare);
- ensureStyle();const tabs=$('div',null,'kn-tabs'),sides={public:$('div'),private:$('div')},drawn=new Set();tabs.style.marginBottom='14px';tabs.setAttribute('aria-label','Threads Library 分區');tabs.setAttribute('role','group');
+ ensureStyle();const tabs=$('div',null,'kn-tabs'),sides={public:$('div'),private:$('div'),studio:$('div')},drawn=new Set();tabs.style.marginBottom='14px';tabs.setAttribute('aria-label','Threads Library 分區');tabs.setAttribute('role','group');
  const go=side=>{for(const [k,n] of Object.entries(sides))n.hidden=k!==side;for(const b of tabs.children){const on=b.dataset.threadsSide===side;b.classList.toggle('primary',on);b.setAttribute('aria-pressed',String(on));}
   try{localStorage.setItem(SIDE,side);}catch{/* only remembers the side */}
-  if(drawn.has(side))return;drawn.add(side);side==='private'?mountPrivateThreads(sides.private,store):mountLibrary(sides.public,view,store,onBooks,onShare);};
- for(const [side,text] of [['public','公開與書籍 Public'],['private','🔒 私人 Private']]){const b=$('button',text,'btn');b.type='button';b.dataset.threadsSide=side;b.onclick=()=>go(side);tabs.append(b);}
- root.replaceChildren(tabs,sides.public,sides.private);let last='';try{last=localStorage.getItem(SIDE);}catch{/* start on the public side */}go(last==='private'?'private':'public');
+  if(drawn.has(side))return;drawn.add(side);side==='private'?mountPrivateThreads(sides.private,store,()=>go('studio')):side==='studio'?mountContentStudio(sides.studio,()=>{go('private');tabs.scrollIntoView({block:'center'});},()=>{openActivity();sides.private.replaceChildren();drawn.delete('private');go('private');tabs.scrollIntoView({block:'center'});}):mountLibrary(sides.public,view,store,onBooks,onShare);};
+ for(const [side,text] of [['public','公開與書籍 Public'],['private','🔒 私人 Private'],['studio','✎ Content Studio']]){const b=$('button',text,'btn');b.type='button';b.dataset.threadsSide=side;b.onclick=()=>go(side);tabs.append(b);}
+ root.replaceChildren(tabs,...Object.values(sides));let last='';try{last=localStorage.getItem(SIDE);}catch{/* start on the public side */}go(Object.hasOwn(sides,last)?last:'public');
 }
 function mountLibrary(root,view,store,onBooks,onShare){
  ensureStyle();const title={threads:'Threads Library · 串文閱讀',research:'Research Lab · 論文研究',unknown:'The Unknown Project · 未知知識挑戰'}[view];

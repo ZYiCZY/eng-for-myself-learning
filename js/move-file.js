@@ -62,7 +62,11 @@ export function untouched(storage=localStorage){
   return (!p||!p.attempts.length&&!Object.keys(p.wordStates).length&&!(p.novelWords||[]).length&&!(p.novelGrammar||[]).length&&!Object.values(p.reading||{}).some(r=>r.updatedAt))&&!townStarted(read('ecu_town_v1'))&&!(g?.xp>0||g?.defeatedCount>0)&&!(s&&Object.keys(s).length);
  }catch{return false;}
 }
-function openFor(d){return new Promise((ok,no)=>{const r=indexedDB.open(d.name,d.version);r.onupgradeneeded=e=>{if(e.oldVersion)return;for(const s of d.stores){const st=r.result.createObjectStore(s.name,{...(s.keyPath===null?{}:{keyPath:s.keyPath}),autoIncrement:!!s.auto});for(const x of s.indexes||[])st.createIndex(x.name,x.keyPath,{unique:x.unique,multiEntry:x.multi});}};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('請先關閉其他 ECU 分頁'));});}
+// The two sides may have been made by different versions of the site: the newer layout stays, and stores one side lacks are added to it.
+async function openFor(d){
+ const now=await openOld(d.name),version=Math.max(d.version,now?.version||0);now?.close();
+ return new Promise((ok,no)=>{const r=indexedDB.open(d.name,version);r.onupgradeneeded=()=>{for(const s of d.stores){if(r.result.objectStoreNames.contains(s.name))continue;const st=r.result.createObjectStore(s.name,{...(s.keyPath===null?{}:{keyPath:s.keyPath}),autoIncrement:!!s.auto});for(const x of s.indexes||[])st.createIndex(x.name,x.keyPath,{unique:x.unique,multiEntry:x.multi});}};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('請先關閉其他 ECU 分頁'));});
+}
 export async function applyMove({meta,part},storage=localStorage){
  const fresh=untouched(storage),out={fresh,added:0,had:0,saves:0,kept:0};
  // Books, songs and photos first: if the space runs out here, the study records have not been touched.

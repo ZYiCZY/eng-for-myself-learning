@@ -15,7 +15,7 @@ import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,mat
 import {chapterOpen} from './star-progress.js?v=20261228-stars1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261228-stars1';
 import {isNews,mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261230-books1';
-import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261230-shelves1';
+import {searchFeatures,groupedNav,mobileTabs,viewLabel,hubBar,renderHub,renderDashboard,renderAcademyHub,renderGuildHub} from './navigation.js?v=20261231-studio1';
 import {renderEverydayEnglish,bindEverydayEnglish} from './everyday-english.js?v=20261226-ee1';
 import {renderWorld,travelWorld,visitAnswer} from './two-worlds.js?v=20261228-stars1';
 import {renderCast,saveCast,changeCast,decorateAcademy} from './academy-cast.js?v=20261215-audio1';
@@ -409,7 +409,7 @@ const deferredFiles={
  mapChapter:'./map-chapter.js?v=20261228-stars1',
  missions:'./mission-play.js?v=20261228-quest1',
  bookExport:'./book-export.js?v=20261231-sign2',
- knowledge:'./knowledge.js?v=20261231-private1',
+ knowledge:'./knowledge.js?v=20261231-forum1',
  floors:'./astral-floors.js?v=20261231-sign2',
  university:'./university-press.js?v=20261231-sign2',
  openLibrary:'./open-library.js?v=20261224-read2',
