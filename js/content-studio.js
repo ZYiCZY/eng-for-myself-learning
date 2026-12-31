@@ -9,10 +9,14 @@ export const MODES=[
 ];
 export const LEVELS=['A1','A2','B1','B1–B2','B2','B2–C1','C1','C2'],ACCENTS=['英式英文','美式英文','英式和美式混合'];
 export const LIMITS={threads:[1,500],comments:[0,1000]};
+const part=(text,name)=>{const m=new RegExp('^## '+name+'.*$','m').exec(text);if(!m)return '';const rest=text.slice(m.index+m[0].length),end=rest.search(/^## /m);return (end<0?rest:rest.slice(0,end)).replace(/\n+---\s*$/,'').trim();};
+// The later rules of the file say they win over the earlier ones, so they belong to the prompt and are never left out.
 export function splitPrompt(raw){
- const text=raw.replace(/\r\n?/g,'\n'),full=text.match(/^## 可複製的完整指令\n+([\s\S]+?)\n+---\n+## /m)?.[1].trim(),again=text.match(/^## 使用者快速續寫提示\n+([\s\S]+)$/m)?.[1].trim();
- if(!full||!again)throw Error('提示檔案的格式不對');return {full,again};
+ const text=raw.replace(/\r\n?/g,'\n'),main=part(text,'可複製的完整指令'),again=part(text,'使用者快速續寫提示'),newer=text.match(/^## v[\d.]+ 補充規範.*$/m)?.[0];
+ if(!main||!again)throw Error('提示檔案的格式不對');return {full:main+(newer?'\n\n'+newer+'\n\n'+part(text,newer.slice(3).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')):''),again};
 }
+// What the importer on this site takes today, straight from its own description, so an AI is not left to guess which of the drafts above is in use.
+export function siteFormat(doc){const text=doc.replace(/\r\n?/g,'\n');return ['## ECU 網站目前實際支援的格式（與前文不同時，以這段為準）',part(text,'目前支援的版本'),'### 欄位',part(text,'欄位').replace(/^###/gm,'####'),'### 限制與匯入規則',part(text,'限制與匯入規則')].join('\n\n');}
 // Only what was filled in is added, after the prompt and never in place of any of it.
 export function settings(v={}){
  const line=(name,x)=>{const t=String(x??'').trim();return t?['- '+name+'：'+t.replace(/\s*\n\s*/g,'；')]:[];},mode=MODES.find(m=>m.id===v.mode);
@@ -47,8 +51,8 @@ export async function mountContentStudio(root,openPrivate){
   $('li','這一頁填的設定不會儲存，也不會送出；關掉網站就沒了。'),$('li','匯入的內容只存在這個瀏覽器，沒有加密。清除網站資料可能會遺失，請匯出備份。')));
  const main=$('div');root.replaceChildren(status,intro,main,notes);main.append(add($('section',null,'card kn-card'),$('p','正在讀取提示…')));
  // Read before anything can be pressed: Safari only allows copying straight from the tap.
- let raw,parts,doc='';
- try{[raw,doc]=await Promise.all([file(PROMPT),file(FORMAT_DOC).catch(()=>'')]);parts=splitPrompt(raw);}
+ let raw,parts,doc,site;
+ try{[raw,doc]=await Promise.all([file(PROMPT),file(FORMAT_DOC)]);parts=splitPrompt(raw);site=siteFormat(doc);parts.full+='\n\n---\n\n'+site;}
  catch{main.replaceChildren(add($('section',null,'card kn-card'),$('h2','現在讀不到提示'),$('p','請確認網路後再試一次。'),btn('再試一次',()=>mountContentStudio(root,openPrivate),'primary')));return;}
  const copy=(text,done)=>async()=>{
   try{await navigator.clipboard.writeText(text());say(done);return;}catch{/* older way below */}
@@ -74,10 +78,9 @@ export async function mountContentStudio(root,openPrivate){
  preview.setAttribute('aria-label','提示預覽，可以修改');preview.oninput=()=>{kept.edited=preview.value;};if(kept.edited===null)redo();else preview.value=kept.edited;
  add(make,$('h2','做一份自己的提示'),$('p','模式只會加上寫法建議，不會限制主題。再按一次可以取消。','small muted'),modes,fields,$('h3','完整提示預覽'),stale,labelled('可以直接修改',preview),
   row(btn('複製這份提示',copy(text,'已複製，貼到你的 AI 就可以開始。'),'primary'),btn('下載這份（.md）',()=>{download(text(),'ECU_My_Content_Prompt.md','text/markdown');say('已下載你的提示。');}),btn('全部清空',()=>{kept.values={};kept.edited=null;mountContentStudio(root,openPrivate);})));
- const plain=add($('section',null,'card kn-card'),$('h2','通用提示與續寫'),$('p','不想填設定，就直接拿通用版，AI 會自己問你。'),row(btn('複製通用提示',copy(()=>parts.full,'已複製通用提示。'),'primary'),btn('下載通用提示（.md）',()=>{download(raw,FILE,'text/markdown');say('已下載通用提示。');})),
+ const plain=add($('section',null,'card kn-card'),$('h2','通用提示與續寫'),$('p','不想填設定，就直接拿通用版，AI 會自己問你。'),row(btn('複製通用提示',copy(()=>parts.full,'已複製通用提示。'),'primary'),btn('下載通用提示（.md）',()=>{download(raw.trimEnd()+'\n\n---\n\n'+site+'\n',FILE,'text/markdown');say('已下載通用提示。');})),
   $('h3','快速續寫'),$('p','做完一批想繼續時用。記得附上最新的母檔和上一批 JSON。','small muted'),$('p',parts.again,'cs-again'),row(btn('複製續寫提示',copy(()=>parts.again,'已複製續寫提示。'))));
  const sample=exampleOf(doc),spec=add($('section',null,'card kn-card'),$('h2','JSON 格式與範例'),$('p','AI 做出來的檔案匯不進來時，把格式說明和畫面上的錯誤一起貼給它，請它修正。同一包修改後，revision 要加 1。'));
- if(sample){const fold=$('details');add(fold,$('summary','看範例'),add($('pre',null,'cs-code'),$('code',sample)));add(spec,row(btn('複製格式說明',copy(()=>doc,'已複製格式說明。')),btn('下載範例 JSON',()=>{download(sample,'ecu-thread-pack-example.json','application/json');say('已下載範例，可以拿來試匯入。');})),fold);}
- else spec.append($('p','格式說明現在讀不到，連上網路後重新打開這一頁。','small'));
+ const fold=$('details');add(fold,$('summary','看範例'),add($('pre',null,'cs-code'),$('code',sample)));add(spec,row(btn('複製格式說明',copy(()=>doc,'已複製格式說明。')),btn('下載範例 JSON',()=>{download(sample,'ecu-thread-pack-example.json','application/json');say('已下載範例，可以拿來試匯入。');})),fold);
  main.replaceChildren(make,plain,spec);
 }

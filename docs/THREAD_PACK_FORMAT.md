@@ -2,6 +2,11 @@
 
 這份說明給人看，也可以整份貼給任何 AI，請它照格式產生內容包。產生的檔案在 ECU 網站的 Threads Library →「私人」→「匯入內容包」選取即可，內容只存在使用者自己的瀏覽器。
 
+## 目前支援的版本
+
+- 內容包只支援 `schemaVersion` 1（純文字）。第 2 版的 `assets`、`attachments`、`mediaSlots` 和 ZIP 圖片包還不能匯入，請先不要產生。
+- `ecu.interaction-request` 和 `ecu.interaction-response` 互動回覆還不能匯入。
+
 ## 給 AI 的要求
 
 1. 只輸出一個 JSON 物件，存成 UTF-8 的 `.json` 檔。前後不要加說明文字，也不要加 ``` 標記。

@@ -1,4 +1,4 @@
-# ECU Content Studio｜通用 AI 生成指令 v1
+# ECU Content Studio｜通用 AI 生成指令 v2.1
 
 適用 ChatGPT、Claude、Gemini 等。複製下方指令至自己的 AI；不需要提供 API Key。內容包僅供個人匯入。請勿輸入不願交給 AI 服務商的私人資訊。
 
@@ -84,3 +84,15 @@
 
 ## 使用者快速續寫提示
 請讀取附件中的最新 Series Bible 與上一批內容包，按照已核准 roadmap 生成下一批。保留所有設定與 ID，更新母檔，交付可匯入 JSON 及無劇透摘要。
+
+## v2.1 補充規範（優先於前文衝突處）
+原有 v1 純文字格式仍有效。若網站支援 v2，可將 schemaVersion 設為 2，根物件新增 assets 陣列，thread 新增 attachments、mediaSlots 陣列，comment 新增 attachments 陣列。asset 格式 {"id":"photo-01","path":"assets/photo-01.webp","mimeType":"image/webp"}；attachment 格式 {"assetId":"photo-01","caption":"English caption","alt":"English description","slotId":"optional-slot-id"}；mediaSlot 格式 {"id":"slot-01","label":"Suggested photo","status":"empty"}。沒有圖片時 assets 與 attachments 為空，不編造網址或檔案。實際附圖需 ZIP，根 manifest.json 為 {"format":"ecu.thread-bundle","schemaVersion":2,"threadsFile":"threads.json"}，threads.json 為完整內容包，assets/ 放入真實提供的圖片。JPEG/PNG/WebP，ZIP 不超過 30 MB，單圖不超過 10 MB；以網站實際規格為準。
+
+### 使用者參與及續寫
+詢問是否希望參與論壇；不強制。使用者自己的身分、發文與留言由 ECU 本機獨立管理，不寫入原始內容包，不替使用者發言。若收到 ecu.interaction-request JSON，僅使用選定的留言及上下文，依最新 Series Bible 與固定網友語氣生成回覆；不把網友推測當真相，不提前揭露伏筆，不捏造真實人物消息。回覆應具體回應使用者觀點，可質疑、追問、幽默或補充知識；不要一律附和。英文難度依學習者設定。不得將文法糾正硬塞入角色對話，除非使用者要求。若需修正英文，另提供原文、自然修正版及簡短解釋，保留原意。
+
+互動回覆另交付 UTF-8 JSON：
+```json
+{"format":"ecu.interaction-response","schemaVersion":1,"requestId":"copy-exact-request-id","replies":[{"id":"unique-stable-reply-id","packId":"copy-exact-pack-id","threadId":"copy-exact-thread-id","parentId":"copy-target-comment-id","author":"existing-fictional-handle","body":"A natural English reply.","score":0}]}
+```
+回覆主文時 parentId 為 null。不得改寫 requestId、packId、threadId 或目標 ID；每則回覆 ID 唯一。若資料不足，先詢問，不猜測目標。此為提議交換格式，若 ECU 提供更新規格，遵循實際規格。不要將回覆混入原始 pack。使用者留言若影響後續論壇風向，經使用者確認後更新 Series Bible 的公開事件紀錄；不因此擅改角色真相、結局或世界線。每批仍需交付更新母檔與內容包，並核對時間線、角色知情範圍、詞彙重現、ID 和 JSON 解析。所有模擬互動清楚標示，不能聲稱是真實網友即時回覆。
