@@ -11,7 +11,8 @@ export function selectedEnglish(){
  const node=sel.getRangeAt(0).startContainer,at=node.nodeType===1?node:node.parentElement;
  if(!at||at.closest('input,textarea,select,[contenteditable="true"],dialog,.lookup-bar,.reader-selection'))return null;
  const text=clean(sel);if(!/[A-Za-z]/.test(text))return null;
- return {text,at,context:(at.closest('p,li,td,blockquote,h1,h2,h3')?.textContent||text).replace(/\s+/g,' ').trim().slice(0,600)};
+ const local=!!at.closest('[data-private-text]'); // private threads: neither the sentence nor the words leave this site
+ return {text,at,local,context:local?'':(at.closest('p,li,td,blockquote,h1,h2,h3')?.textContent||text).replace(/\s+/g,' ').trim().slice(0,600)};
 }
 // The bar must not cover the word it explains.
 function uncover(box){
@@ -21,12 +22,12 @@ function uncover(box){
 }
 function close(){request++;shown='';bar?.remove();bar=null;}
 
-async function fill(out,{text,context},{lookup,onMore,onSettings}){
+async function fill(out,{text,context,local},{lookup,onMore,onSettings,onKeep}){
  const id=++request,here=()=>id===request&&out.isConnected;
  out.replaceChildren();
  if(text.split(' ').length>MAX_WORDS){out.append(el('p','small muted','選太長了。縮短到一個單字或片語，就會出現中文意思。'));return;}
  out.append(el('p','small muted','查詢中…'));
- let r=null,failed=false;try{r=await lookup(text);}catch{failed=true;}
+ let r=null,failed=false;try{r=await lookup(text,local);}catch{failed=true;}
  if(!here())return;
  const row=el('div','row');
  if(r?.zh||r?.en){
@@ -34,14 +35,15 @@ async function fill(out,{text,context},{lookup,onMore,onSettings}){
   if(r.matchedAs)out.replaceChildren(el('p','small muted','原形：'+r.matchedAs));else out.replaceChildren();
   if(r.phonetic)out.append(el('p','small muted','/'+r.phonetic.replace(/^\/|\/$/g,'')+'/'));
   const p=el('p','lookup-zh',lines.slice(0,4).join('\n'));if(!r.zh)p.lang='en';out.append(p);
-  if(onMore)row.append(btn('完整解釋／加入單字',()=>{close();onMore(text,context);},'btn sm primary'));
+  if(local){if(onKeep&&r.zh)row.append(btn('加入單字庫（會跟帳號同步）',e=>{const b=e.currentTarget;b.disabled=true;b.textContent=onKeep(r)?'已加入':'沒有存進去';},'btn sm primary'));}
+  else if(onMore)row.append(btn('完整解釋／加入單字',()=>{close();onMore(text,context);},'btn sm primary'));
  }else if(failed||r?.unreachable){
   out.replaceChildren(el('p','','現在連不上字典，這台裝置也沒有這個字的離線資料。連上網路就能查；想在沒網路時也能查，請先下載離線字典。'));
-  row.append(btn('再試一次',()=>fill(out,{text,context},{lookup,onMore,onSettings}),'btn sm primary'));
+  row.append(btn('再試一次',()=>fill(out,{text,context,local},{lookup,onMore,onSettings,onKeep}),'btn sm primary'));
   if(onSettings)row.append(btn('離線字典',()=>{close();onSettings();}));
  }else{
   out.replaceChildren(el('p','','字典裡沒有「'+text+'」。'));
-  const a=el('a','btn sm','到劍橋字典查 ↗');a.target='_blank';a.rel='noopener noreferrer';a.href='https://dictionary.cambridge.org/search/direct/?datasetsearch=english-chinese-traditional&q='+encodeURIComponent(text);row.append(a);
+  const a=el('a','btn sm',local?'到劍橋字典查 ↗（會送出這幾個字）':'到劍橋字典查 ↗');a.target='_blank';a.rel='noopener noreferrer';a.href='https://dictionary.cambridge.org/search/direct/?datasetsearch=english-chinese-traditional&q='+encodeURIComponent(text);row.append(a);
  }
  if(row.childElementCount)out.append(row);
 }
