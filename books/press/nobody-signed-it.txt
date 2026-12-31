@@ -1,0 +1,782 @@
+title: Nobody Signed It
+subtitle: Catching a Writer by the Smallest Words
+level: B2
+subject: 語言學
+colour: #1f4f5c
+intro: 英格蘭北部小鎮 Askerby 接連出現匿名信，字拼得亂七八糟，鎮上的人很快認定是二十四歲的園丁 Tom。二十九歲的語言學家 Hana 剛好來看阿姨，她注意到寫信的人把簡單的字拼錯，難的字卻全對。方言、統計、心理學、程式和帳本，要合起來才看得出是誰寫的，而且答案比她想的多一個。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# Dear Everybody
+> Explain what a forensic linguist does.
+> Say what a text can tell us about its writer.
+> Describe the first letters and the people of Askerby.
+
+## The post office
+Hana Whitlock came to Askerby to do nothing. She had finished a job in Birmingham, the next one had not started, and her aunt Beth had a spare bed above the post office. "It's quiet here," Aunt Beth had written. "You'll be bored to death."
+On the first evening there was a meeting in the shop. Nobody had called it a meeting. But eleven people had come to buy one stamp each, and nobody was leaving.
+"Another one," said Mrs Bell from the grocery, and she put an envelope on the counter with two fingers, as if it might bite. It was addressed in capital letters, and it had been posted in the town. There was no name on the back.
+"What do you do again, love?" asked Aunt Beth. Hana had hoped that she would not ask. "I'm a linguist," she said. "I look at language. Sometimes for the police." The shop became very quiet. Somebody pushed the envelope a little closer to her.
+
+## What a linguist looks for
+Most people think that such a job is about handwriting. It is not. A handwriting expert looks at the shape of the letters. A forensic linguist looks at the choices.
+Every time we write, we make hundreds of small choices, and we notice only a few of them. Do you write "because" or "as"? "Start" or "begin"? Where do you put your commas? Do you say "I am sorry", "sorry" or "I regret"? Each choice is free. But we make the same ones again and again, like a person who always sits on the same chair. Linguists call the special language of one person an idiolect.
+So there are two questions that you can ask a letter with no name. The first is: what kind of person wrote this? How old, from which region, with what education? The second is harder: did this particular person write it? For the first, you need knowledge about groups. For the second, you need other texts from the same hand, and a great deal of care.
+@fig choicewheel | A text without a name is still full of choices. Each one says a little about the writer, and none of them says everything.
+
+## The first two letters
+Hana read the first one aloud. It had come three weeks earlier.
+@case Letter one
+TO THE CHOIR. You sing for the new roof every Sunday. Nobody asks, becos nobody dares; where is the money? Eighteen thousand pounds was collected whilst you were singing. Not one slate has been put upon the church. I have seen the man who knows. He goes by the twitten behind the chapel at nite, when he thinks that he is alone.
+@end
+The second had come a week later.
+@case Letter two
+TO THE COMMITTEE. You are all very polite; that is your trouble. Look upon the accounts of last year. It is unnecessary to be clever, becos a child could do this sum. Money went in whilst the bills stayed out. A gentleman does not hide behind his acquaintances. Ask him to his face.
+@end
+"Eighteen thousand," said somebody. "That's right, though. That's what we collected." "It's wicked," said somebody else. "Whoever wrote it can't even spell." Several people looked out of the window at the same moment. On the other side of the square a young man was cutting the grass around the war memorial.
+
+## An old story
+"Be careful," said Hana. "This has happened before."
+In the 1920s the seaside town of Littlehampton was full of shocking letters. They seemed to come from Rose Gooding, a young woman with a loud voice and a bad reputation. Her respectable neighbour, Edith Swan, said so, and Rose was sent to prison. When she came out, the letters started again, and she was sent to prison a second time. But a detective looked closely at the handwriting and at the blotting paper in the house of the neighbour. Edith Swan had been writing the letters to herself. Even then a jury found it hard to believe that such a nice woman could know such words. She was finally caught with the help of the post office, which sold her stamps marked with invisible ink [1].
+"What happened there," said Hana, "is that people did not ask who could have written the letters. They asked who looked like a person who writes such letters."
+Aunt Beth looked at her stamps with new respect.
+@table The people of the roof
+Person | Who is it? | What do people say?
+Gerald Stott | Treasurer of the roof fund, once a bank manager | "A gentleman"
+Anna Moss | The vicar | "Too young, but kind"
+Constance Vale | Leads the choir, taught Latin for forty years | "Strict"
+Mrs Bell | Has the grocery | "Talks"
+Tom Reddy | Gardener, twenty-four | "Never quite honest, you know"
+@end
+@key
+Do not ask who looks guilty. Ask what the text itself shows.
+@end
+
+@words
+anonymous | adj. | without the name of the writer | 匿名的 | an anonymous letter
+forensic | adj. | using science to help the law | 法庭鑑識的 | a forensic expert
+idiolect | n. | the way in which one single person uses language | 個人語言習慣 | a personal idiolect
+region | n. | a part of a country | 地區 | from the same region
+slate | n. | a flat grey stone used on roofs | （屋頂）石板瓦 | a broken slate
+treasurer | n. | the person who looks after the money of a group | 財務、司庫 | the treasurer of the club
+reputation | n. | what people think of somebody | 名聲 | a bad reputation
+respectable | adj. | considered decent by society | 體面的 | a respectable family
+@end
+@quiz
+? What does a forensic linguist study?
+- The shape of the handwriting
+- The colour of the ink
++ The choices that a writer makes in language
+- The price of the stamp
+= 字跡是筆跡專家的工作；語言學家看的是用字和句子的選擇。
+? What is an idiolect?
++ The special way in which one person uses language
+- A very bad spelling mistake
+- A language without grammar
+- The dialect of a large region
+= 每個人都有自己反覆出現的用字習慣，叫 idiolect。
+? What went wrong at first in Littlehampton?
+- The letters had been lost.
+- The police did not have a post office.
+- Nobody could read the words.
++ People blamed the woman with the bad reputation.
+= 大家只看誰「像」會寫這種信的人，害無辜的 Rose 入獄。
+? What do the first two letters of Askerby talk about?
+- The spelling of the choir
++ Money that was collected for a roof
+- A love story
+- The grass in the square
+= 兩封信都在問：募到的一萬八千英鎊去了哪裡？
+@end
+@write Look at three messages from the same friend. What choices does this person always make? Describe the style without giving the name.
+My friend never begins with "hello". She starts in the middle, as if we had been talking all day. She writes "haha" at the end of a sentence when she is not happy, and she never uses a question mark, so I often do not know that I have been asked something. She likes the word "actually" and uses it for things that everybody knows. If she sent me a message from a strange number, I think that I would recognise her in ten seconds.
+@end
+
+# Mistakes That Are Too Good
+> Explain the difference between a real mistake and a planned one.
+> Describe what spelling can tell us about education.
+> Compare the letters with a note from Tom.
+
+## Becos and acquaintances
+Hana wrote the words of the two letters in two columns. On the left she put the words that were wrong, on the right the difficult words that were right. Then she turned the paper around, so that Aunt Beth could see it.
+On the left: becos, nite. On the right: collected, committee, unnecessary, gentleman, acquaintances.
+"That's funny," said Aunt Beth. "I can never do 'acquaintances'. There's a c in it that has no business there."
+"Exactly," said Hana. "Real mistakes have a system. A person who finds spelling hard has trouble with the hard words first. This writer falls over the small stones and jumps over the walls."
+And there was something else. In both letters there was a semicolon, that little sign with a dot and a comma. Most people never use it. This writer had used it twice, and correctly.
+@fig errorgrid | Real trouble with spelling shows itself in difficult words. A writer who gets only the easy ones wrong is probably acting.
+
+## The kidnapper from Akron
+A famous example is told by the American linguist Roger Shuy. A girl had been kidnapped, and there was a note for the parents. It was full of mistakes. Some easy words were spelled wrongly. But other words, harder ones, were perfect. Shuy concluded that the writer was probably an educated person who was pretending to be uneducated.
+The note also told the parents to put the money on "the devil strip" at a certain corner. Shuy had grown up in Akron, Ohio, and he knew that expression at once. In and around that city it is the name for the strip of grass between the pavement and the street. In other places hardly anybody understands it. So he asked the police whether they had an educated suspect from Akron [2].
+"So you just look, and you know?" asked Aunt Beth. "No," said Hana. "Shuy says himself that with so little text you must be modest. You don't get a name. You get a better question."
+
+## Tom's note
+Aunt Beth had something in a drawer. It was a note that Tom had left at the post office in the spring. Hana asked whether she might read it, and Aunt Beth said that it was only about hedges.
+@case About the hedge
+Dear Beth, I have cut the hege at the frunt but the back one is to wet. I will come agen on Thersday if it is dry. Their is a birds nest in the corner so I left that bit. No charg for today. Tom
+@end
+"The poor boy," said Aunt Beth. "They never helped him at school. He sees the letters dancing."
+Hana looked at the mistakes. "Hege", "frunt", "agen", "Thersday", "charg". They went through everything, easy and hard, and most of them followed the sound. "Their" was in the place of "there", as in half the messages of the country. And the word "because"? She turned the note over. It was not there. But Tom's mistakes were tired and honest. They were not a costume.
+There was one more small thing. He had left the corner of the hedge because of a nest. It was not evidence. She remembered it anyway.
+@table Two kinds of wrong
+Feature | The letters | Tom's note
+Easy words | Wrong: becos, nite | Often wrong: agen, frunt
+Hard words | Right: unnecessary, acquaintances | He avoids them
+Punctuation | Semicolons, used correctly | Full stops, nothing else
+Tone | Like a teacher | Like a neighbour
+@end
+@key
+A mask also has a face. Look at what the writer did not think of hiding.
+@end
+@case Letter three
+The vicar came by before breakfast with rain in her hair. She had found it on the floor of the church. "I have not shown it to anybody," said Anna Moss. "It is about me."
+TO THE VICAR. You preach upon honesty; begin at home. I waited whilst you did nothing. The committee will never speak, becos they are afraid of a scene. The ladder in your yard has not been moved since Easter. No builder was ever paid.
+"Is it true?" asked Hana. The vicar sat down on a box of envelopes. "I asked Gerald in April. He said that the builder had been paid in advance. He was so offended that I apologised." She was silent for a moment. "I had forgotten about the ladder," she said.
+@end
+
+@words
+column | n. | a list that goes from top to bottom | （直）欄 | write in two columns
+semicolon | n. | the punctuation mark ; | 分號 | use a semicolon
+kidnap | v. | to take a person away by force and ask for money | 綁架 | kidnap a child
+pretend | v. | to behave as if something were true | 假裝 | pretend to be ill
+strip | n. | a long narrow piece | 長條（地帶） | a strip of grass
+modest | adj. | not saying that you know more than you do | 謙虛的 | a modest answer
+costume | n. | special clothes for playing a part | 戲服 | wear a costume
+offended | adj. | hurt and angry because of what somebody said | 被冒犯的 | feel offended
+@end
+@quiz
+? What was strange about the spelling in the letters?
+- All the words were wrong.
++ Easy words were wrong and difficult words were right.
+- The writer used American spelling.
+- There were no long words.
+= 簡單的字拼錯，難的字全對，跟真正拼字困難的人剛好相反。
+? What does a semicolon suggest about the writer?
+- He was in a hurry.
+- He could not write.
+- He was from Ohio.
++ He or she had had a good education.
+= 很多人從來不用分號，會用而且用對，多半受過不錯的教育。
+? Why did "devil strip" help Roger Shuy?
++ It is used almost only in one area.
+- It is a very old word.
+- It was spelled wrongly.
+- The girl had said it.
+= 這個說法幾乎只有 Akron 一帶的人會用，等於地理線索。
+? How were Tom's mistakes different?
+- They were only in long words.
+- There were none.
++ They were everywhere, and most of them followed the sound.
+- They were made on purpose.
+= Tom 是照發音拼，簡單和難的字都會錯，是真的拼字困難。
+@end
+@write Imagine that you want to write a note that nobody can recognise as yours. What would you change? What would you probably forget to change?
+I would write short sentences, because my normal ones are long. I would use words that I never use, such as "cheers" or "mate", and I would leave out my favourite dash. But I think that I would forget the small things. I always put "please" at the end and not at the beginning, and I write the number seven as a word. My sister would read the note, laugh, and ask me why I was pretending to be a cowboy.
+@end
+
+# A Word for a Narrow Path
+> Explain what a dialect word can show.
+> Name some English words for a narrow path between houses.
+> Say why one clue is not enough.
+
+## Behind the chapel
+There is a narrow path in Askerby between the wall of the chapel and the gardens of Church Street. Two people cannot walk there side by side. Hana went to look at it, because the writer had seen somebody in it at night.
+"What do you call this?" she asked a boy with a football. "What?" "This path." He looked at her as if she had asked him the word for water. "It's the ginnel," he said.
+She asked nine more people in the course of the morning, and she bought a great many things that she did not need. Seven said "ginnel". One said "snicket". One said "alley", and he had moved there from London in January.
+Nobody said "twitten".
+
+## A map made of words
+A dialect is not bad English. It is English with an address.
+There is a whole family of words for this kind of path, and each of them lives in its own part of the country. In a large survey "ginnel" was the most common of the regional words, above all in Yorkshire and around Manchester, and "snicket" was used across Yorkshire too. In the East Midlands people walk through a "jitty": in Derbyshire almost half of the adults said that they used the word [3]. And in Sussex, on the south coast, three hundred and fifty kilometres from Askerby, there is "twitten". A clergyman put it into his dictionary of the Sussex dialect in 1875, and people there are still using it [4].
+Such words are good clues for a simple reason. We learn them as children, when we run through the paths, and long before we know that other people say something else. Most of us can hide an accent. But you cannot hide a word if you do not know that it is unusual.
+@fig alleymap | One path, four names. The word that you learn as a child stays with you when you move.
+
+## Who comes from the south?
+"So we need somebody from Sussex," said Aunt Beth, and she reached for her glasses. A post office knows where people send their Christmas cards.
+Together they made a list. Mrs Bell had never lived more than two streets away from the place where she was born. Gerald Stott came from the next valley. Tom had been born in the hospital on the hill. The vicar was from Wales.
+Aunt Beth's pencil stopped. "Constance," she said. "Constance Vale. She came here as a young teacher, in 1978. From Lewes. That's Sussex, isn't it?" They looked at each other. Miss Vale was seventy-one. She had taught Latin to half the town. She had once sent a boy home because his shoes were sad.
+"She would know how to spell 'because'," said Aunt Beth. "Yes," said Hana. "That is what worries me."
+
+## Why this is not proof
+It would have been easy to stop there. Hana got up and wrote a list of reasons why she could be wrong, because that is a habit that every expert should have.
+Perhaps the writer had only a mother from Sussex. Perhaps he had read the word in a novel. Perhaps he had put it there on purpose, so that people would think of Miss Vale. A clue that looks like a gift may be one.
+Besides, a dialect word gives you a group, not a person. How many people in Askerby had some connection with Sussex? Beth thought of four. There could be ten.
+@table What do you call a narrow path between houses?
+Word | Where it is at home | What it tells us
+Ginnel | Yorkshire, around Manchester | Local
+Snicket | Yorkshire | Local
+Jitty | East Midlands | From further south
+Twitten | Sussex | From the south coast
+Alley | Everywhere | Nothing
+@end
+@key
+A dialect word points to a place. It does not point to a person.
+@end
+@case Letters four and five
+On Friday there were two new ones. This time they had gone to people who had nothing to do with the roof.
+TO MRS BELL AT THE SHOP. Everybody knows about your scales. People pay for a pound and recieve much less. I was in the ginnel by your back door on Friday while you were doing it. Shame on you becos you smile at us. More will follow in respect of others.
+TO THE SCHOOL. Ask the headmaster where he was on the night of the ninth. He was in the ginnel with a lady while his wife was ill. She should get a seperate house. I write this becos it is right. There is no more to say in respect of him.
+Mrs Bell was crying among the tomatoes. Her scales had been tested in March, and there was a certificate on the wall. The headmaster had been in hospital with his knee on the ninth.
+Hana read the letters on the steps of the post office. She read them again. Something was bothering her, as when somebody in a choir is singing a quarter of a tone too low. "It is hiding better now," she thought. "It has learned the word ginnel." It was the wrong thought. But it took her ten days to notice that.
+@end
+
+@words
+dialect | n. | the form of a language spoken in one area | 方言 | the local dialect
+survey | n. | a set of questions put to many people | 問卷調查 | carry out a survey
+clergyman | n. | a priest in a Christian church | 神職人員 | a village clergyman
+accent | n. | the way in which people from a place pronounce words | 口音 | a northern accent
+clue | n. | a fact that helps to solve a problem | 線索 | follow a clue
+proof | n. | facts that show that something is certainly true | 證明 | proof of guilt
+scales | n. | an instrument for weighing | 磅秤 | put it on the scales
+certificate | n. | an official paper that states a fact | 證書 | a certificate on the wall
+@end
+@quiz
+? What did "twitten" suggest?
+- The writer had been born in Askerby.
+- The writer could not spell.
++ The writer might have grown up in Sussex.
+- The writer was a clergyman.
+= twitten 是英格蘭南岸 Sussex 的說法，當地人說 ginnel。
+? Why are dialect words good clues?
+- They are always very old.
++ We learn them early and may not know that they are unusual.
+- They are difficult to spell.
+- Only criminals use them.
+= 自己不知道那個字很特別，就不會想到要藏。
+? Why did Hana make a list of reasons against her own idea?
++ A good expert tries to find out how she could be wrong.
+- Aunt Beth had asked her to do so.
+- She wanted to protect Tom.
+- She did not like Miss Vale.
+= 專家要主動找自己可能錯在哪裡，不然容易被第一個線索帶走。
+? What was different about letters four and five?
+- They were about the roof.
+- They had been signed.
+- They were written in Latin.
++ They attacked people who had nothing to do with the money.
+= 前三封都在問屋頂的錢，後面兩封卻在講不相干的人，而且內容是假的。
+@end
+@write Which words or expressions are used in your home town or in your family, but not in other places? Explain one of them to a foreign visitor.
+In my family we call the last piece of cake "the lonely one". When I was small, I thought that everybody said this. Later, at a friend's house, I asked who wanted the lonely one, and there was a long silence. For us it means that somebody has to take it, because it looks sad on the plate. If you hear a person use this expression, you can be almost certain that he or she has eaten at my grandmother's table.
+@end
+
+# The Smallest Words
+> Explain why the most boring words can be the most useful.
+> Describe how two statisticians solved an old question.
+> Read a very short program that counts words.
+
+## The words that nobody sees
+"Read this sentence," said Hana, "and tell me which words you remember." The train to the coast was late because of the snow. "Train," said Aunt Beth. "Coast. Snow." "And 'the'? 'To'? 'Of'?" "Well, nobody remembers those."
+That is their strength. Words like "train" and "snow" are content words. They depend on the subject. If you write about trains, you write "train". But "the", "to", "of", "on" and "while" are function words. They are the glue between the bricks. You need them for every subject, you use them all day, and you hardly ever choose them with care. It has been calculated that the ten most common words in English make up about a quarter of everything that we write, and almost all of them are of this kind [5].
+So a person who wants to hide will change the big words. The small ones stay as they are, because the writer does not see them either.
+
+## Three men and eighty-five essays
+In 1787 and 1788 a series of essays appeared in the newspapers of New York. They were meant to persuade people to accept the new constitution of the United States, and all of them were signed with the same false name, Publius. We know today that there were three authors. But for twelve of the essays both Alexander Hamilton and James Madison were named, and for a long time historians could not agree.
+In the 1960s two statisticians, Frederick Mosteller and David Wallace, tried something new. They did not ask about the ideas, since the two men had been on the same side. They counted. In the texts that were certainly by Hamilton, the word "upon" appeared about three times in every thousand words. In those of Madison it was about eighteen times rarer [6]. There were similar differences with other little words. And where Madison wrote "whilst", Hamilton wrote "while".
+One such word would not prove anything. But they put many of them together and calculated how strongly the whole pattern spoke for one man or for the other. The answer was Madison, and for most of the essays it was not even close [7].
+@fig uponbars | How often two authors used one small word. Nobody had noticed it for more than a hundred years, because nobody looks at "upon".
+
+## A program in ten lines
+Hana opened her computer on the counter, between the stamps and the birthday cards. "People believe that there is magic in here," she said. "Look. It can do one thing. It can count, and it does not get tired."
+```python
+from collections import Counter
+
+letter = """You are all very polite; that is
+your trouble. Look upon the accounts of last
+year. It is unnecessary to be clever, becos a
+child could do this sum. Money went in whilst
+the bills stayed out."""
+
+words = letter.lower().replace(".", "")
+words = words.replace(";", "").replace(",", "")
+count = Counter(words.split())
+
+for word in ["the", "is", "upon", "whilst"]:
+    print(word, count[word])
+print("all words:", sum(count.values()))
+```
+```output
+the 2
+is 2
+upon 1
+whilst 1
+all words: 37
+```
+"It says that there is one 'whilst'," said Aunt Beth. "I could have told you that." "Yes. But could you do it with four hundred pages, and compare it with every issue of the church newsletter since 1990?" Aunt Beth went to the cupboard and came back with a box. "I have them all," she said.
+
+## The newsletter
+Almost everybody in Askerby had written for the newsletter at some time: about the flower show, the drains, the history of the bells. Hana worked until two in the morning. She did not count the interesting words. She counted "whilst" and "while", "upon" and "on".
+Most people wrote "while" and "on", nearly every time. Mr Stott, whose reports about money went back for ten years, had never written "whilst" and never "upon". Tom had never written anything.
+There were three people who often used both of the rarer words. One was a doctor who had died in 2009. One was a farmer's wife who had moved to Canada. The third had written "Notes from the Choir" every month for thirty years.
+@table Small words in the newsletter
+Writer | whilst or while? | upon or on?
+Mrs Bell | while | on
+Gerald Stott | while | on
+The vicar | while | mostly on
+Constance Vale | whilst | often upon
+@end
+@key
+We hide what we can see. The small words give us away because we do not see them.
+@end
+@case Choir practice
+On Wednesday evening Hana sat in the last row of the church and listened. Miss Vale stood very straight in front of twenty singers. There was a bucket beside the organ, and every few seconds a drop fell into it, never quite in time with the music.
+"Again," said Miss Vale. "You are singing the notes. I should like to hear the words. Whilst you are breathing, think."
+Afterwards Hana helped to put away the books. "A pity about the roof," she said. Miss Vale took a long time to close the piano. "I live in a house that belongs to the church, Miss Whitlock," she said. "Mr Stott is the chairman of the committee for the houses. It is a very pretty house. One learns to be quiet in it."
+It was a strange answer to a sentence about a roof.
+@end
+
+@words
+content | n. | what a text is about | 內容 | the content of a letter
+glue | n. | something that sticks things together | 膠水 | a tube of glue
+essay | n. | a short piece of writing on one subject | 論說文 | write an essay
+constitution | n. | the basic laws of a country | 憲法 | accept a constitution
+statistician | n. | a person who works with numbers about many cases | 統計學家 | two American statisticians
+pattern | n. | a regular way in which something happens | 模式 | a clear pattern
+newsletter | n. | a small paper with news for a group | （社區）通訊 | the church newsletter
+chairman | n. | the person who leads a committee | 主席 | the chairman of the committee
+@end
+@quiz
+? Which of these is a function word?
+- Snow
++ Upon
+- Roof
+- Sing
+= upon 只有文法功能，跟主題無關；其他三個都有實際內容。
+? Why did Mosteller and Wallace not study the ideas in the essays?
+- They could not read them.
+- The ideas had been lost.
+- They were not interested in history.
++ Both men had argued for the same thing.
+= 兩人立場一樣，看內容分不出來，所以改數小字。
+? What did the word "upon" show?
++ One author used it far more often than the other.
+- Both authors had learned Latin.
+- It was a spelling mistake.
+- Madison had invented it.
+= Hamilton 每千字約三次，Madison 少了約十八倍。
+? What can the program in this chapter do?
+- Decide who is guilty
+- Understand the letter
++ Count how often words appear
+- Correct the spelling
+= 程式只會數字數，判斷還是要靠人。
+@end
+@write Choose a page from a book and a page from a newspaper. Count one or two small words, such as "the", "and" or "I". What do you notice?
+I took one page from a novel and one from the sports news. In the novel the word "I" appeared fourteen times, and in the newspaper not once. That was not a surprise, because the person in the novel is telling her own story. But "the" was a surprise. The newspaper used it nearly twice as often. I think that this is because news is full of things that have a name, such as "the team" and "the match", while the novel is full of feelings.
+@end
+
+# How Sure Is Sure?
+> Explain why a match is not the same as proof.
+> Use simple numbers to think about probability.
+> Tell the story of an author who was discovered.
+
+## Thirty people
+Hana had three things now. The writer had had a good education. The writer used "whilst" and "upon". The writer said "twitten". All three fitted Miss Vale like a glove.
+"So it's her," said Aunt Beth, and she looked unhappy. "How many people live here?" asked Hana. "About three thousand grown-ups."
+"Then let us do it with numbers. Say that one person in ten writes like an educated person who likes semicolons. That leaves three hundred. Say that one in ten of those uses both 'whilst' and 'upon'. That leaves thirty." She drew thirty little circles on a paper bag. "If I have only these two facts, then Miss Vale is one of thirty. I should be ninety-seven per cent sure that she did not do it."
+Aunt Beth looked at the bag. "But you said that it fits!" "It fits. It fits thirty people. When somebody tells you that a thing fits, always ask how many others it would fit."
+This is the mistake that makes innocent people look guilty. We hear "only one person in a hundred writes like this", and we understand "the chance that it was somebody else is one in a hundred". But in a town of three thousand people, one in a hundred is a queue outside a shop.
+@fig thirtyleft | Each clue makes the group smaller. A match is strong only when hardly anybody is left, and when the clues do not depend on each other.
+
+## Three hundred words and a famous lady
+In 2013 a newspaper received a secret tip. A detective novel by an unknown man, Robert Galbraith, had really been written by J. K. Rowling. The newspaper asked Patrick Juola, a computer scientist, to test the book. He compared it with texts by Rowling and by three other women who write crime novels, and he looked at four things: the length of the words, the most common words, pairs of words, and groups of four letters [8].
+Nobody else came out as well as Rowling did. But what he told the newspaper was careful. It was either Rowling, he said, or somebody who writes surprisingly like her [9]. He had tested four people, not everybody on earth. The proof came in another way: they asked her, and she said yes.
+There is also the case of the American bomber who was looked for during seventeen years. When the newspapers printed his long text in 1995, it was not a computer that recognised it. It was his family. The wife of his brother thought that it sounded like him, and the brother then compared it with old letters. After that the experts had something to compare, and they could show how well it matched [10].
+"You see the difference," said Hana. "A machine is good at comparing. But somebody has to give it the right two texts."
+
+## The problem with short letters
+There was another reason to be careful. The Galbraith novel had more than four hundred pages. Hana's three letters about the roof had, together, fewer than two hundred words.
+If you throw a coin four times and get four heads, nothing has been proved. If you throw it four hundred times and always get heads, there is something wrong with the coin. A habit can only be seen when it has had enough chances to appear. In a short text one single word can turn the result around.
+"I can give the police a direction," she said. "I can't give them a name." She wrote that into her notebook and underlined it. In the next few days she looked at the line very often.
+@table What a match can mean
+Claim | What it really says | What is missing
+"It fits her" | She is in the group | How big is the group?
+"One in a hundred writes like this" | Thirty of three thousand do | Which of the thirty?
+"The computer chose her" | She was the best of those we tested | Whom did we not test?
+@end
+@key
+Do not only ask whether it fits. Ask how many others it would fit.
+@end
+@case Letter six
+On Sunday morning everybody found one. Somebody had made copies and put them under the doors.
+TO ALL OF YOU. The gardener did it. He was in the church on Tuesday while the vicar was out. He has a key and a bad name. I stand by what I said on the others. Nobody should recieve him becos he is a thief. This is my last word in respect of the roof.
+By ten o'clock three customers had told Tom that they would not need him any more. By noon somebody had thrown a stone through the window of his van. At one o'clock Sergeant Bird came to ask him some questions, "for his own safety".
+Tom looked around the square, at all the people behind their curtains. "I can't even write a shopping list," he said. "How would I write all that?" Nobody answered. "That's what somebody who had done it would say," said a voice.
+@end
+
+@words
+probability | n. | how likely it is that something is true | 機率 | the probability of rain
+glove | n. | clothing for your hand | 手套 | fit like a glove
+innocent | adj. | having done nothing wrong | 無辜的 | an innocent person
+tip | n. | a piece of secret information | 密報 | receive a tip
+compare | v. | to look at how things are alike or different | 比較 | compare two texts
+coin | n. | a round piece of money made of metal | 硬幣 | throw a coin
+habit | n. | something that you do again and again | 習慣 | a bad habit
+customer | n. | a person who buys something or pays for work | 顧客 | lose a customer
+@end
+@quiz
+? One person in a hundred writes like the author. The town has 3,000 people. What follows?
+- The suspect is 99 per cent guilty.
++ About thirty people in the town write like this.
+- Nobody else can have done it.
+- The test is useless.
+= 3,000 人的百分之一是 30 人，所以符合只代表他在這 30 人裡。
+? What did Juola tell the newspaper?
+- He was completely sure.
+- The book had been written by a man.
++ It was Rowling or somebody who writes surprisingly like her.
+- Computers cannot compare books.
+= 他只比較了四位作家，所以說得很保留。
+? Who first recognised the text of the American bomber?
++ His family
+- A computer
+- A handwriting expert
+- The newspaper
+= 是弟弟的太太先覺得像，弟弟再拿舊信去比對。
+? Why are short letters a problem?
+- They have no spelling mistakes.
+- They cannot be copied.
+- Nobody reads them.
++ Habits need enough words before they can be seen.
+= 字太少時，一個字就可能讓結果翻轉，像只丟四次硬幣一樣。
+@end
+@write Somebody says: "The test is 99 per cent correct, and it was positive, so I am certainly ill." Explain in simple words why this may be wrong.
+It depends on how many people have the illness. Imagine that ten thousand people take the test and only ten of them are really ill. The test will find those ten. But it is wrong in one case out of a hundred, so about a hundred healthy people will get a positive result as well. If you are one of the people with a positive result, you are probably one of the healthy ones. You should do a second test before you write your will.
+@end
+
+# The Statement
+> Explain why a written statement may not be a person's own words.
+> Describe how repetition and expectation can mislead us.
+> Notice what is missing in Tom's statement.
+
+## One page, signed
+"He has confessed," said Mrs Bell on Monday. She did not look happy about it, but she looked calmer.
+It was not quite a confession. Sergeant Bird was a decent man, and he let Hana read the page. Tom had signed it at the bottom, slowly, with his tongue between his teeth.
+@case From the statement of Thomas Reddy
+I entered the church premises at approximately 14.10 hours. I then proceeded to the vestry. I observed that the box in respect of the roof fund was not locked. I did not remove any money. I then left the premises by the side door.
+@end
+"Did he say this?" asked Hana. "He said all of it," said the sergeant. "I wrote it down." "Did he say 'premises'?"
+The sergeant thought about it. He was honest enough to become red. "I asked him where he went in," he said slowly. "He said, 'By the side, to get the hose.' And I asked, 'Was the box locked?' and he said, 'I dunno, didn't look, I don't think so.'"
+
+## Whose voice?
+Every profession has its own way of speaking. Linguists call it a register. Doctors have one, and lawyers, and pilots, and there is certainly one for police officers. Nobody proceeds to a kitchen at home.
+This can be a matter of life and death. In 1952 a young man called Derek Bentley was tried in London after a policeman had been shot. He himself had not fired, and he could hardly read. Part of the evidence against him was a statement that was said to be in his own words, from beginning to end. He was hanged in January 1953.
+Many years later the linguist Malcolm Coulthard studied that statement. In normal English we say "then I went". In the statement it was often "I then", with the little word after the subject, and that is much more typical of police reports than of ordinary people. There was other evidence, too, that questions had been asked and had then been left out, so that the answers looked like a free story. In 1998, forty-five years after his death, the conviction was quashed [11].
+"Nobody has to lie for this to happen," said Hana. "You ask a question, and he says yes. You write your question down as his sentence. And then it has turned into something that he said."
+@fig askedsaid | A question and a short answer become one smooth sentence. The question disappears, and the words of the officer move into the mouth of the witness.
+
+## Everybody had heard it
+But the town did not wait for the police. In two days the story had grown. Tom had been seen with a new telephone. Tom had been in trouble as a boy. Somebody's cousin had always known it.
+Two psychologists, Gordon Allport and Leo Postman, studied rumours during the Second World War. They said that a rumour needs two things. The subject must be important to people, and the facts must be unclear. If one of the two is missing, the rumour dies [12]. The roof was important, and nothing was clear. Askerby was like dry grass.
+And there is something worse. When we hear a sentence for the second or third time, it feels more true. That has been tested again and again, and it works even with things that we really know to be wrong [13]. By Monday most people had heard the sentence "it was Tom" about twenty times. They thought that they had twenty reasons. They had one, and it had walked around the square.
+
+## Experts are people
+"At least you can't be fooled," said Aunt Beth. "Oh yes, I can," said Hana.
+In 2006 researchers in England gave five experienced fingerprint experts two prints and asked whether they matched. They told them a story about the prints, which suggested that they did not. What the experts did not know was that they had judged exactly these two prints before, years earlier, and had said that they were from the same person. Now four of the five gave a different answer [14]. The prints had not changed. The story had.
+Hana was silent for a while after she had said this. Then she took out her notebook and turned back to the page about letters four and five. She had written: "It has learned the word ginnel."
+"It," she read aloud. "One writer. I have never asked whether there is only one."
+@table What leads us in the wrong direction
+Trap | How it works | In Askerby
+Repetition | What we often hear feels true | "It was Tom", twenty times
+Reputation | We suspect the person who fits our picture | The poor boy who cannot spell
+Rewriting | The officer's words become the witness's words | "I then proceeded"
+Expectation | We see what the story has prepared us for | Hana saw one writer
+@end
+@key
+Before you ask whether an answer is true, ask what the question was.
+@end
+@case What Tom really said
+She found him in his van, with a piece of cardboard in the window. "Tell me about Tuesday," said Hana. "Not for the police. Just talk."
+"I went for the hose," said Tom. "It's in the back room there. And Mr Stott's in there, isn't he, with the papers all over the floor, and he jumps like a cat. I says sorry. He says what are you doing here, and I says hose. And he gives me a tenner. For nothing! He never gives anybody anything."
+"Did you tell that to Sergeant Bird?" Tom shrugged. "He never asked who else was there."
+@end
+
+@words
+statement | n. | a written report of what somebody says | （筆錄）陳述 | sign a statement
+premises | n. | a building with the land around it | 場所、處所（正式用語） | leave the premises
+proceed | v. | to go on to a place or a next step (formal) | 前往、繼續（正式） | proceed to the exit
+register | n. | the style of language used in a certain situation | 語域、語體 | a formal register
+conviction | n. | the decision of a court that a person is guilty | 有罪判決 | quash a conviction
+rumour | n. | a story that people pass on without knowing whether it is true | 謠言 | spread a rumour
+repetition | n. | the act of saying or doing something again | 重複 | learn by repetition
+expert | n. | a person who knows a great deal about a subject | 專家 | an expert on language
+@end
+@quiz
+? Why was the word "premises" suspicious?
+- Tom had spelled it wrongly.
+- It is a dialect word.
++ It belongs to the language of the police and not to Tom's.
+- It was not true.
+= premises、proceeded 是警方公文用語，不是 Tom 平常會說的話。
+? What did Coulthard notice about the statement of Derek Bentley?
++ "I then" was more typical of the police than of ordinary people.
+- It contained no verbs.
+- It had been written in 1998.
+- It was too short to read.
+= 一般人說 then I，警察報告常寫 I then，表示陳述被改寫過。
+? According to Allport and Postman, what does a rumour need?
+- A newspaper and a telephone
+- Two witnesses
+- A guilty person
++ An important subject and unclear facts
+= 事情要重要、事實又不清楚，少一個謠言就傳不起來。
+? What did the fingerprint study show?
+- Experts never make mistakes.
++ A story can change how experts see the same evidence.
+- Fingerprints change with age.
+- Only computers should judge.
+= 同一組指紋、換一個故事，五位專家有四位改變了判斷。
+@end
+@write Have you ever believed something only because many people said it? Describe what happened, and say how you could have checked it.
+When I started at my new school, everybody told me that the maths teacher was terrible. I heard it five times on the first day, so I was afraid of her for months. Then I asked one of the students what exactly she had done. He did not know, because he had never been in her class. He had heard it from his brother. If I had asked, "Did you see it yourself?" on the first day, I would have saved a lot of worry.
+@end
+
+# Two Voices
+> Compare two groups of letters step by step.
+> Explain why it is hard to imitate another writer.
+> Decide for yourself who wrote what.
+
+## Six letters on the floor
+Hana moved the birthday cards, sat down on the floor of the post office, and put the six letters in front of her. This time she did not look for the writer. She looked for a border.
+Letters one, two and three were about the roof, and every fact in them could be checked. Letters four, five and six were about people, and as far as anybody knew they were false.
+Letter one said "twitten". Letters four and five said "ginnel". She had believed that the writer was hiding better. But why should a person hide on the fourth day, after having shown everything on the first?
+And then the mistakes. In the first group they were easy words, wrong on purpose: becos, nite. In the second group "becos" was there again, in every letter. It was the famous mistake; the whole town had talked about it. But there were also "recieve" and "seperate". Those were not planned. Those are the mistakes that educated people make every day without noticing.
+"Somebody has copied the mask," she said slowly. "And there is another face under it."
+
+## Let the machine count
+She typed all six letters into her computer and asked it the same boring questions as before.
+```python
+roof = """You sing for the new roof every Sunday. Nobody
+asks, becos nobody dares; where is the money?
+Eighteen thousand pounds was collected whilst
+you were singing. Not one slate has been put
+upon the church. I have seen the man who
+knows. He goes by the twitten behind the
+chapel at nite, when he thinks that he is
+alone.
+You are all very polite; that is your trouble.
+Look upon the accounts of last year. It is
+unnecessary to be clever, becos a child could
+do this sum. Money went in whilst the bills
+stayed out. A gentleman does not hide behind
+his acquaintances. Ask him to his face.
+You preach upon honesty; begin at home. I
+waited whilst you did nothing. The committee
+will never speak, becos they are afraid of a
+scene. The ladder in your yard has not been
+moved since Easter. No builder was ever paid."""
+
+people = """Everybody knows about your scales. People pay
+for a pound and recieve much less. I was in
+the ginnel by your back door on Friday while
+you were doing it. Shame on you becos you
+smile at us. More will follow in respect of
+others.
+Ask the headmaster where he was on the night
+of the ninth. He was in the ginnel with a lady
+while his wife was ill. She should get a
+seperate house. I write this becos it is
+right. There is no more to say in respect of
+him.
+The gardener did it. He was in the church on
+Tuesday while the vicar was out. He has a key
+and a bad name. I stand by what I said on the
+others. Nobody should recieve him becos he is
+a thief. This is my last word in respect of
+the roof."""
+
+def count(text, word):
+    clean = text.lower()
+    for sign in ".,;?":
+        clean = clean.replace(sign, " ")
+    return clean.split().count(word)
+
+for word in ["whilst", "while", "upon", "becos"]:
+    print(word, count(roof, word),
+          count(people, word))
+print("semicolons", roof.count(";"),
+      people.count(";"))
+```
+```output
+whilst 3 0
+while 0 3
+upon 3 0
+becos 3 3
+semicolons 3 0
+```
+"Three and nothing. Nothing and three," read Aunt Beth. She did not need to know anything about statistics. "They're not the same person."
+"The texts are short, and I must be careful," said Hana. "One word could be an accident. But they all fall on the same side, and they are independent of each other. And look at the line with 'becos'. That is the only one where the two groups agree."
+@fig twovoices | Letter by letter, the small habits change after number three. Only the famous mistake stays the same, because it was the one that everybody had noticed.
+
+## Why copies fail
+You can imitate what you notice. In experiments, people without any training were asked to write in the style of another author, or to hide their own. They could often confuse a computer program for a while [15]. But the person who copies takes the things that stand out: the strange spelling, the angry tone, the capital letters at the top. The rest comes from his own cupboard.
+So what was in the cupboard? Hana read the last sentences of letters four, five and six. "In respect of others." "In respect of him." "In respect of the roof." Who talks like that? It is not a phrase for enemies. It is a phrase for bills. "Payment in respect of heating." "Costs in respect of the bells."
+Aunt Beth had already opened the box with the newsletters. She did not say anything. She only put her finger on a page. "Report of the Treasurer. Income in respect of the roof fund." And then another page, and another one, for ten years.
+
+## What the money says
+"Language is not enough," said Hana. "Thirty people, remember? Hundreds of people write 'in respect of'. The sergeant himself does." So she went to the vicar, and the vicar, who had once apologised and was not going to do it a second time, went to the bank.
+A roof fund is a simple thing. Money comes in, money goes out, and what is left must be there. In eighteen months £18,240 had come in. There was a bill for £15,000, "paid in advance", from a builder in the next valley. Anna Moss telephoned the number on the bill. It belonged to a shop for wedding dresses.
+@table The two groups
+Feature | Letters 1 to 3 | Letters 4 to 6
+Subject | The roof money | Other people
+Can it be checked? | Yes, and it is true | Yes, and it is false
+The narrow path | twitten | ginnel
+Small words | whilst, upon | while, on
+Real mistakes | None | recieve, seperate
+Favourite phrase | None | in respect of
+Who is blamed? | "A gentleman" | "The gardener"
+@end
+@key
+People copy what they notice. They keep what they do not notice.
+@end
+@case Before the meeting
+On Thursday the vicar put a notice on the church door. There would be a meeting in the hall on Friday at seven, about the roof and about the letters. Everybody was welcome.
+Hana sat on the stairs above the post office and made two lists, one for each voice. She had a teacher's word for a narrow path, and a bank manager's phrase for money. She knew who had been frightened, and who had something to lose.
+You have the same lists. There are two writers. One of them told the truth and hid. The other one lied and copied. If you want to decide for yourself who is who, do it now, before you turn the page. And ask one more question: which of them should be more ashamed?
+@end
+
+@words
+border | n. | a line between two areas | 界線 | look for a border
+imitate | v. | to copy the way in which somebody does something | 模仿 | imitate a voice
+independent | adj. | not influenced by something else | 獨立的 | two independent clues
+confuse | v. | to make something hard to understand | 使混淆 | confuse the reader
+stand out | v. | to be easy to notice | 突出、顯眼 | stand out in a crowd
+phrase | n. | a small group of words that belong together | 片語 | a favourite phrase
+income | n. | money that comes in | 收入 | income and costs
+in advance | phr. | before something happens | 事先 | pay in advance
+@end
+@quiz
+? What did Hana look for when she put the six letters on the floor?
+- The best letter
+- The name of a builder
++ A line between two groups
+- A missing stamp
+= 她不再預設只有一個作者，而是找六封信中間有沒有分界。
+? Why was "becos" in both groups?
++ It was the famous mistake, so the second writer copied it.
+- Both writers were unable to spell it.
+- It is a word from Yorkshire.
+- The machine had changed it.
+= 全鎮都在講這個拼錯的字，模仿的人當然會抄。
+? Which phrase came from the second writer's normal life?
+- "Shame on you"
++ "In respect of"
+- "To all of you"
+- "A bad name"
+= in respect of 是帳目、公文常用語，是他不小心留下的習慣。
+? Why did the vicar go to the bank?
+- She needed a new job.
+- The bank had written the letters.
+- The computer had stopped working.
++ Language alone was not enough, and money can be checked.
+= 語言線索只能縮小範圍，帳目才是獨立的證據。
+@end
+@write Compare the styles of two people that you know well, or of two newspapers. What would be easy to imitate, and what would be difficult?
+My two uncles write very different messages. Uncle Ben uses at least three exclamation marks, and he writes the names of football players in capital letters. That would be easy to imitate. Uncle Karl is harder. His messages look normal, but he always answers the second question and forgets the first one. He also says "in theory" before he says no. A person who wanted to copy him would probably miss that, and I would notice at once that something was wrong.
+@end
+
+# Signed
+> Follow the case to its end.
+> Discuss when it is right to write without a name.
+> Explain what each kind of knowledge added.
+
+## Friday, seven o'clock
+The hall was full. It smelled of wet coats. Mr Stott sat in the first row with a leather folder on his knees. Tom stood at the back near the door, like somebody who expects to be sent out.
+Hana had never liked speaking in public. "I can't tell you who wrote the letters," she began, and a sound of disappointment went through the room. "Language does not have a passport. I can tell you what I have seen, and how sure I am."
+She told them about the first voice: educated, not young, from the south. She told them about the second one, who had copied the first. She said "probably" eleven times. Aunt Beth counted. She did not say a name. "What I can say with great confidence," she said, "is that Tom Reddy did not write any of them. He makes honest mistakes. These are not honest."
+Then the vicar stood up. She did not say "probably". She had a letter from the bank, and she read it aloud.
+
+## The folder
+Gerald Stott did not shout. He opened his leather folder, and he looked for the right page for a long time, as if it had to be there. "There were difficulties in respect of the builder," he said.
+Nobody moved. It was so quiet that they could hear the bucket in the church next door.
+He had borrowed it, he said. It was for his daughter's business, only for a few weeks, and the weeks had become a year. He had meant to put it back. When the first letters came, he understood that somebody knew. He could not stop them. But he could make them worthless. If the same mad hand wrote nonsense about the scales and the headmaster, then the roof would be nonsense, too. And if somebody had to be the thief, there was the boy, who had seen him on Tuesday among the papers, and whom nobody would believe.
+"I never touched him," said Mr Stott. "I only wrote." From the back of the hall came Tom's voice, and it was quite friendly. "That's what did it, though," he said.
+@fig threeproofs | The language showed where to look, the bank showed what had happened, and a witness connected the two. None of them would have been enough alone.
+
+## The first voice
+It could have ended there. People were already standing up. Then somebody knocked with a stick on the wooden floor, three times, as one does to stop a choir.
+"Sit down, please," said Constance Vale. She was as white as paper. "The first three were mine. I am ashamed of the spelling."
+She had seen the ladder that did not move. She had asked Mr Stott in February, politely, whether she might see the accounts. He had smiled, and had asked her whether she was happy in her little house. She had understood him very well. She was seventy-one, and she had nowhere to go. "So I told the truth like a thief," she said, "at night, and in a mask. I thought that a mistake or two would protect me. And then other letters came, and they looked like mine, and people were hurt. I had made the mask, you see. He only had to put it on." She turned around to the door. "When they took you away, Thomas, I ought to have stood up the same hour. I waited whilst I found my courage. It took me five days. I am very sorry."
+Tom looked at his boots. "You taught my mum," he said. "She says you were all right."
+
+## With a name and without
+They talked about it for weeks. Were the two writers the same, because neither of them had signed? Hana did not think so.
+There are good reasons for writing without a name. A person who reports a crime at work may lose the job. A person in danger may lose more than that. Many honest things would never be said if everybody always had to sign. But a letter without a name also takes something away from the reader. We cannot ask the writer how he knows. We cannot tell a warning from an attack. And, as Askerby had found out, anybody can add another one.
+"What should I have done?" asked Miss Vale, when Hana came for tea in the pretty little house. "Told one person, face to face," said Hana. "The vicar would have listened. She was only waiting for somebody who was not afraid." She thought about it. "It is easy for me to say. It is not my house."
+The committee gave Miss Vale a paper which said that she could stay as long as she lived. It was very short. The vicar had taken out all the difficult words.
+@table Whose knowledge solved it?
+Field | The clue | What it showed
+Linguistics | Easy words wrong, hard words right | The first writer was acting
+Dialectology | twitten and ginnel | Two different childhoods
+Statistics | whilst, while, upon | A border after letter three
+Computing | A program that counts | It could be checked by anybody
+Psychology | Rumour, repetition, expectation | Why everybody believed in Tom
+Accounting | A bill from a wedding shop | Where the money had gone
+Law | Whose words are in a statement? | What Tom had really said
+@end
+@key
+Evidence gives you a direction. Only a person can stand up and sign.
+@end
+@case The last letter
+Mr Stott sold his car, and then his house, and paid back every pound. The court took this into account, and so did the town, although the town took longer. Letter by letter Sergeant Bird went through his old statements. In the corner of his desk there is now a small machine that records.
+The roof was finished in October. Tom repaired the gutters. He had asked for a real price, and he got it. Twice a week, when it is too dark for gardens, he sits in the back room of the post office with Miss Vale. She has thrown away her old school books. They are using seed catalogues. He can spell "chrysanthemum" now, which is more than most people can.
+When Hana left, there was an envelope on her pillow. It was addressed in large, careful letters.
+Dear Hana, thank you because you asked who else was there. Nobody asks. The nest in the hedge had four. They have all gone. Yours truly, Thomas Reddy.
+She counted the words on the train, out of habit. There were twenty-eight of them, and every single one was spelled correctly. But that was not what she looked at. She looked at the last two. He had signed it.
+@end
+
+@words
+disappointment | n. | sadness because something is not as you hoped | 失望 | a feeling of disappointment
+confidence | n. | the feeling of being sure | 把握、信心 | say it with confidence
+folder | n. | a cover for keeping papers together | 資料夾 | a leather folder
+worthless | adj. | having no value | 毫無價值的 | a worthless promise
+nonsense | n. | words that have no sense or are not true | 胡說 | talk nonsense
+courage | n. | the ability to do something although you are afraid | 勇氣 | find the courage
+protect | v. | to keep somebody safe | 保護 | protect a witness
+witness | n. | a person who saw something happen | 目擊者 | the only witness
+@end
+@quiz
+? Why did Mr Stott write letters four, five and six?
+- He hated Mrs Bell.
++ He wanted the first letters to look like nonsense, too.
+- Miss Vale had asked him to do so.
+- He wanted to find the money.
+= 只要同一種信裡充滿胡說八道，前三封講的真話也沒人信了。
+? Why had Miss Vale not signed her letters?
+- She could not write her name.
+- She had forgotten it.
++ She was afraid of losing her house.
+- She wanted to blame Tom.
+= 她住教會的房子，而管房子的正是 Stott。
+? What could the language evidence show with great confidence?
++ Tom had not written the letters.
+- The money had been spent on a dress.
+- Mr Stott was a thief.
+- Miss Vale was from Wales.
+= 排除 Tom 很有把握；指名是誰寫的，光靠語言還不夠。
+? What is one problem with an anonymous letter, even a true one?
+- It is always badly spelled.
+- It costs more to post.
+- It is against the law.
++ The reader cannot ask the writer how he or she knows.
+= 沒有名字就沒辦法追問，也分不出是警告還是攻擊。
+@end
+@write Is it ever right to send an anonymous message? Give your opinion with one example for each side.
+I think that it is sometimes right, but not often. If a nurse sees that a powerful doctor is putting patients in danger, she may lose her job if she speaks openly. In that case a message without a name can save lives, and there should be a safe office that receives it. But if I am only angry with a neighbour, I should ring at his door. When nobody signs, it is too easy to be cruel, and the other person can never answer.
+@end
+
+@refs
+[1] Wicked little letters: the Littlehampton libel case. The National Archives; and West Sussex Record Office, What happened in Littlehampton? | https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/interwar/wicked-little-letters-the-littlehampton-libel-case/
+[2] Shuy, R. W. Dictionary of American Regional English: forensic linguistic profiling. PBS, Do You Speak American? | https://www.pbs.org/speak/seatosea/americanvarieties/DARE/profiling
+[3] What else do Britons call an alleyway? YouGov. | https://yougov.com/en-gb/articles/55726-what-else-do-britons-call-an-alleyway
+[4] Laines and twittens. Glossophilia; the word is also in W. D. Parish, A Dictionary of the Sussex Dialect (1875). | https://glossophilia.org/?p=3344
+[5] Only 10 words make up 25% of the English language. Business Insider, on the Oxford English Corpus. | https://www.businessinsider.in/only-10-words-make-up-25-of-the-english-language/articleshow/24712121.cms
+[6] Education: Madison's avenue. Time. | https://time.com/archive/6623709/education-madisons-avenue
+[7] Mosteller, F. and Wallace, D. L. (1963). Inference in an authorship problem. Journal of the American Statistical Association, 58, 275–309. | https://archive.dimacs.rutgers.edu/archive/k12-prof-dev/homeland_security/slides/InferenceInAnAuthorshipProblem.pdf
+[8] Juola, P. (2013). Rowling and "Galbraith": an authorial analysis. Language Log. | https://languagelog.ldc.upenn.edu/nll/?p=5315
+[9] Uncovering the mystery of J. K. Rowling's latest novel. NPR, 26 July 2013. | https://www.npr.org/transcripts/205794448
+[10] How the Unabomber's unique linguistic fingerprints led to his capture. The Conversation (2023). | https://theconversation.com/how-the-unabombers-unique-linguistic-fingerprints-led-to-his-capture-207681
+[11] Coulthard, M. (2004). Author identification, idiolect, and linguistic uniqueness. Applied Linguistics, 25, 431–447; and Criminal Cases Review Commission, Unreliable confessions. | https://ccrc.gov.uk/unreliable-confessions/
+[12] Allport, G. W. and Postman, L. (1947). The psychology of rumor. Discussed in: Rumors have rules, American Scientist. | https://www.americanscientist.org/node/4492
+[13] Fazio, L. K., Brashier, N. M., Payne, B. K. and Marsh, E. J. (2015). Knowledge does not protect against illusory truth. Journal of Experimental Psychology: General, 144, 993–1002. | https://doi.org/10.1037/xge0000098
+[14] Dror, I. E., Charlton, D. and Péron, A. E. (2006). Contextual information renders experts vulnerable to making erroneous identifications. Forensic Science International, 156, 74–78. | https://eprints.soton.ac.uk/27807
+[15] Brennan, M., Afroz, S. and Greenstadt, R. (2012). Adversarial stylometry. Discussed in: Reproduction and replication of an adversarial stylometry experiment. | https://arxiv.org/abs/2208.07395
+@end
