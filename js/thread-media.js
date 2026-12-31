@@ -1,7 +1,7 @@
 // Pictures in the private threads: under a post or a comment, opened large, and the photo library they are kept in.
 // A picture the pack came with and one the person added are told apart. Nothing here says what a picture shows or proves.
-import {$,add,row,labelled,picture,urlOf,photoPicker,dropZone,preparePhotos,size} from './thread-ui.js?v=20261231-forum1';
-import {addMedia,attach,changeLink,dropLink,moveLink,changeItem,dropItem} from './thread-vault.js?v=20261231-forum1';
+import {$,add,row,labelled,picture,urlOf,photoPicker,dropZone,preparePhotos,size} from './thread-ui.js?v=20261231-hearts1';
+import {addMedia,attach,changeLink,dropLink,moveLink,changeItem,dropItem} from './thread-vault.js?v=20261231-hearts1';
 export const spot=(packId,threadId,commentId=null)=>({packId,threadId,commentId});
 const at=(l,t)=>l.packId===t.packId&&l.threadId===t.threadId&&(l.commentId||null)===(t.commentId||null);
 // Everything to show in one place: the pack's own pictures first, then the person's, in the person's order.

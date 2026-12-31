@@ -33,7 +33,7 @@
 | PRESS | ECU 自編教材 15 本 | `#/university` | `js/university-press.js` | `ecu_studio_v1` 的 `press:` | press-books-test、university-press-smoke | `f8c6bad` |
 | LIB | 圖書館、私人書架、匯入匯出 | `#/reading`、`#/novels` | `js/novels.js`、`js/book-export.js` | IndexedDB（書、插圖） | book-export-smoke、ecu-integration-smoke | `f8c6bad` |
 | THREADS-P | Threads Library 私人串文：JSON 內容包、筆記、回覆練習、測驗 | `#/threads` →「私人」 | `js/thread-private.js`、`js/thread-pack.js`、`js/thread-vault.js` | IndexedDB `ecu_private_threads_v1`（不同步） | thread-pack-test、thread-private-smoke、file-sync-smoke | 隨 PR 的 CI；未實機 |
-| THREADS-F | 私人論壇：圖片、照片庫、身分、發文回覆、草稿、AI 回覆匯入匯出、完整備份 | `#/threads` →「私人」 | `js/thread-forum.js`、`js/thread-forum-ui.js`、`js/thread-media.js`、`js/thread-bundle.js` | 同上（資料庫第 2 版，不同步） | thread-pack-test、thread-forum-smoke | 隨 PR 的 CI；未實機 |
+| THREADS-F | 私人論壇：圖片、照片庫、身分、發文回覆、愛心與熱門排序、草稿、AI 回覆匯入匯出、完整備份 | `#/threads` →「私人」 | `js/thread-forum.js`、`js/thread-forum-ui.js`、`js/thread-media.js`、`js/thread-bundle.js` | 同上（資料庫第 3 版，不同步） | thread-pack-test、thread-forum-smoke | 隨 PR 的 CI；未實機 |
 | STUDIO | Content Studio：給外部 AI 的提示產生器 | `#/threads` →「Content Studio」 | `js/content-studio.js`、`data/content-studio-prompt.md` | 不儲存 | content-studio-test、content-studio-smoke | 隨 PR 的 CI；未實機 |
 | NEWS | 報紙版外刊與開放授權新聞 | `#/press` | `js/newspaper.js`、`js/open-library.js` | 內建資料 | ecu-responsive-smoke | `f8c6bad` |
 | MYST | 推理書架與案件 | `#/mystery` | `js/mystery-shelf.js`、`js/advanced-mystery.js` | `ecu_studio_v1` | mystery-shelf-smoke、advanced-mystery-test | `f8c6bad` |
