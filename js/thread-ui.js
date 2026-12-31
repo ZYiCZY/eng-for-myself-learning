@@ -1,7 +1,7 @@
 // Small pieces the private pages share. Text goes in through textContent only.
-import {MEDIA,checkImage} from './thread-bundle.js?v=20261231-hearts1';
-import {PackError} from './thread-pack.js?v=20261231-hearts1';
-import {readBlob} from './thread-vault.js?v=20261231-hearts1';
+import {MEDIA,checkImage} from './thread-bundle.js?v=20261231-steady3';
+import {PackError} from './thread-pack.js?v=20261231-steady3';
+import {readBlob} from './thread-vault.js?v=20261231-steady3';
 export const $=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
 export const add=(p,...n)=>{p.append(...n.filter(Boolean));return p;};
 export const row=(...n)=>add($('div',null,'kn-row'),...n);
@@ -19,14 +19,15 @@ export async function copy(text){
 }
 
 // ---- Pictures. Each address made for a stored picture is given back when the page that showed it is gone.
-const urls=new Map();
+const urls=new Map(),sizes=new Map();
 export async function urlOf(key){
- if(!urls.has(key))urls.set(key,readBlob(key).then(b=>{if(!b)throw Error('gone');return URL.createObjectURL(new Blob([b.data],{type:b.type}));}).catch(e=>{urls.delete(key);throw e;}));
+ if(!urls.has(key))urls.set(key,readBlob(key).then(b=>{if(!b)throw Error('gone');if(b.width&&b.height)sizes.set(key,b);return URL.createObjectURL(new Blob([b.data],{type:b.type}));}).catch(e=>{urls.delete(key);throw e;}));
  return urls.get(key);
 }
 export function forgetPictures(){for(const p of urls.values())p.then(u=>URL.revokeObjectURL(u),()=>{});urls.clear();}
-export function picture(key,alt){
- const i=$('img');i.alt=alt||'';i.loading='lazy';i.decoding='async';
+// The shape is known before the picture is there, so what stands below does not move when it comes.
+export function picture(key,alt,known){
+ const i=$('img');i.alt=alt||'';i.loading='lazy';i.decoding='async';const z=known||sizes.get(key);if(z?.width&&z.height)i.style.aspectRatio=z.width+' / '+z.height;
  urlOf(key).then(u=>{i.src=u;},()=>{i.replaceWith($('span','這張圖片讀不出來','small muted'));});return i;
 }
 async function decodes(bytes,type,name){

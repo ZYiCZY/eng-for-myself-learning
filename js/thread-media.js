@@ -1,7 +1,7 @@
 // Pictures in the private threads: under a post or a comment, opened large, and the photo library they are kept in.
 // A picture the pack came with and one the person added are told apart. Nothing here says what a picture shows or proves.
-import {$,add,row,labelled,picture,urlOf,photoPicker,dropZone,preparePhotos,size} from './thread-ui.js?v=20261231-hearts1';
-import {addMedia,attach,changeLink,dropLink,moveLink,changeItem,dropItem} from './thread-vault.js?v=20261231-hearts1';
+import {$,add,row,labelled,picture,urlOf,photoPicker,dropZone,preparePhotos,size} from './thread-ui.js?v=20261231-steady3';
+import {addMedia,attach,changeLink,dropLink,moveLink,changeItem,dropItem} from './thread-vault.js?v=20261231-steady3';
 export const spot=(packId,threadId,commentId=null)=>({packId,threadId,commentId});
 const at=(l,t)=>l.packId===t.packId&&l.threadId===t.threadId&&(l.commentId||null)===(t.commentId||null);
 // Everything to show in one place: the pack's own pictures first, then the person's, in the person's order.
@@ -12,7 +12,7 @@ export function picturesAt(data,pack,target,attachments=[]){
 }
 export function gallery(list,{lang='en',open}){
  if(!list.length)return null;const box=$('div',null,'tp-photos'+(list.length===1?' is-one':''));
- list.forEach((p,i)=>{const f=$('figure'),b=$('button',null,'tp-photo');b.type='button';b.setAttribute('aria-label','放大圖片 '+(i+1)+(p.alt?'：'+p.alt:''));b.append(picture(p.sha,p.alt));b.onclick=()=>open(i);
+ list.forEach((p,i)=>{const f=$('figure'),b=$('button',null,'tp-photo');b.type='button';b.setAttribute('aria-label','放大圖片 '+(i+1)+(p.alt?'：'+p.alt:''));b.append(picture(p.sha,p.alt,p.item));b.onclick=()=>open(i);
   const c=$('figcaption');if(p.caption.trim()){const s=$('span',p.caption);s.lang=lang;c.append(s);}add(c,p.mine&&$('span','我加的','tag'),p.ai&&$('span','AI 生成','tag warn'));add(f,b,c.childElementCount&&c);box.append(f);});
  return box;
 }
