@@ -1,0 +1,700 @@
+title: The Song That Two People Wrote
+subtitle: Eight Bars, a Missing Breath and a Night on Ward Six
+level: B2
+subject: 音樂與著作權
+colour: #8a3b52
+intro: 全國都在唱的那首歌，一位七十四歲的退休護理師說是她寫的，而且從來沒有給任何人聽過，除了醫院裡睡不著的小孩。歌手發誓是自己寫的，測謊似的問題他全都答得坦蕩。兩個人都沒有說謊。二十八歲的 Wren 要靠音樂、機率、著作權法、聲音比對、AI 和記憶心理學，在跨年夜之前弄清楚一段旋律從哪裡來。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# Eight Bars
+> Describe a melody without singing it.
+> Explain what a claim is and who has to show what.
+> Say why two honest people can contradict each other.
+
+## The woman with the plastic bag
+The Song Registry of Port Lenna was in a side street, between a shop for buttons and a dentist. It had four rooms, eleven million songs and a coffee machine that only worked if you spoke to it.
+People came here when two songs were too similar. Mostly it was easy. Somebody had copied, or somebody had imagined it. Wren Adair, who was twenty-eight, wrote a report, and the parties went to a judge with it, or they went for a beer.
+On the second of December an old woman was sitting in front of her desk, with a plastic bag on her knees. She had white hair and very straight shoulders. Her name was Odile Brandt.
+"I don't want any trouble," she said. "I'd only like to know something. There's a song in the supermarket. It's everywhere, it's in the bus, it's in my neighbour's kitchen. Leave the Light On." She folded her hands on the bag. "It's mine."
+Wren was careful not to change her face. Leave the Light On had been number one for nineteen weeks. On the evening of the thirty-first Jonah Reed was going to sing it on the big square, and the whole country was going to sing along. In the last month eight people had already told her that they had written it.
+"Would you sing it for me?" she said.
+
+## Down, down and up
+A melody is a strange thing. You cannot hold it, and you can hardly describe it. The notes alone are not enough. If you begin higher or lower, all the notes are different, and still everybody says, "That's the same tune." What stays the same are the steps: how far up, how far down, and how long you wait.
+Odile Brandt sang quietly and quite without expression, like somebody who is reading out a telephone number. The first six bars were the song from the supermarket. That did not mean much. She had heard it a hundred times.
+Then came the seventh bar.
+In Leave the Light On there is a place which everybody sings wrong at first. You expect the melody to go home. It has been climbing, it is tired, and every song in the world would now go down. But it goes up once more, by one small step, and hangs there for a moment, as if it had forgotten something. Critics had written whole articles about this note.
+@fig melodyline | The eight bars of the song. In bar seven the melody goes up, where the ear expects it to come home.
+"People love that note," said Wren. "How did you think of it?" "I didn't think of it," said the old woman. "It's the door."
+"The door?"
+"It was a big door, with a spring. If you let it go, it woke all of them up. So I sang that note, and I pushed the door with my back while I was holding it. And then I came down." She looked at Wren, a little embarrassed. "It's a song for going out of a room."
+@case The bag
+Odile Brandt had been a night nurse for thirty-six years, in the children's hospital on the hill. Ward Six, the long ones, the hearts and the lungs. She had made up the song in the winter when her husband died, because she was afraid that she would cry if she sang one that she knew.
+"Did you ever write it down?" "I can't write music." "Did you record it? Did you sing it to a friend, or at a party?" "No. Only on the ward." "To whom?" "To anybody who couldn't sleep." She thought about it. "That was quite a lot of people. But they were all very small."
+From the plastic bag she took a calendar with a picture of a lighthouse. It was twenty-six years old. On the ninth of January there was a line in blue pencil: New song. Bed 4 asleep at last.
+"It's not proof, is it?" she said. "No," said Wren honestly. "It proves that there was a song. It doesn't say which one."
+@end
+
+## The other one
+At four o'clock Jonah Reed called back himself. Usually managers did this. He was twenty-nine, his voice was hoarse, and he did not sound like a man whose face was on every bus.
+"I wrote it in twenty minutes," he said. "In the kitchen, at three in the morning. It just came. I've never stolen a note in my life. You can ask me anything." He was silent for a moment. "Is she angry, the lady?"
+In six years Wren had learned to listen for lies. There was a small pause, usually, or somebody was too friendly. She had listened to Odile Brandt, and there had been nothing. Now she was listening to Jonah Reed. There was nothing there either.
+She wrote on a new page: Two people. One song. Nobody's lying? Then she drew a line under it, because in her experience that did not exist.
+@key
+If two honest people contradict each other, do not ask first who is lying. Ask what both of them do not know.
+@end
+
+@words
+melody | n. | a row of notes that you can sing | 旋律 | a simple melody
+bar | n. | one of the short, equal parts of a piece of music | 小節 | the seventh bar
+claim | n./v. | saying that something is true or belongs to you | 主張、聲稱 | make a claim
+similar | adj. | nearly the same | 相似的 | two similar songs
+nurse | n. | a person who looks after sick people | 護理師 | a night nurse
+ward | n. | a part of a hospital with beds | 病房 | the children's ward
+hoarse | adj. | rough, when your voice is tired | 沙啞的 | a hoarse voice
+contradict | v. | say the opposite of what somebody else says | 牴觸、反駁 | contradict each other
+@end
+@quiz
+? What makes a melody the same when you start on another note?
++ The steps up and down and their length stay the same.
+- The words stay the same.
+- The singer stays the same.
+- It is equally loud.
+= 旋律的身分在於「音和音之間的距離」和長短，不在絕對音高。
+? What was special about the seventh bar?
+- It was silent.
++ The melody went up where everybody expected it to go down.
+- It was copied from a hymn.
+- It was twice as fast.
+= 大家以為要回家往下，它卻再往上一小步停住。
+? Why had Odile put this note there?
+- A teacher had told her to do so.
+- She wanted to be famous.
++ She needed a long note while she was opening a heavy door.
+- She had forgotten the melody.
+= 她要邊唱邊用背推開病房的門，這個長音就是「門」。
+? Why was the calendar not a proof?
+- It was too old.
+- It had been written with a pencil.
+- It belonged to the hospital.
++ It showed that there had been a new song, but not which one.
+= 日曆只寫了「新歌」，沒有寫是哪一段旋律。
+@end
+@write Describe a tune that you know well to somebody who cannot hear it. Do not use the names of notes.
+It begins with the same note three times, like somebody who is knocking at a door politely. Then it jumps up, as if the door had been opened, and it runs down a few stairs quickly. It does this twice. The third time it jumps even higher and stays there with its arms wide open, and in the end it walks back slowly to the place where it started. It is the song that my brother sings when he has found his keys.
+@end
+
+# Can It Be Chance?
+> Explain why coincidences are more common than we think.
+> Use a program to compare two kinds of chance.
+> Say what chance cannot explain.
+
+## Seven notes and a computer
+"Of course it can be chance," said Yusuf Amin. He looked after the eleven million songs, and he ate noodles at his desk. "There are only seven notes in a normal scale. Take eight in a row. That's seven times seven times seven, and so on. Less than six million. We've got nearly twice as many songs downstairs."
+In 2020 two Americans, a lawyer and a programmer, made this into a kind of joke with a serious side. They let a computer write down every possible melody of eight notes and twelve beats, more than sixty-eight billion of them. Then they gave them all away for free [1]. A melody, they wanted to say, is not something that you create out of nothing. You find it, like a shell on a beach, and somebody else may be walking on the same beach.
+"But six million is still a lot," said Wren. "If I choose one and you choose one, we'll never meet." "You and I, no," said Yusuf. "But we aren't two. We're at a party."
+
+## A party with ten thousand guests
+At a party with twenty-three people there is a better than even chance that two of them have the same birthday. This surprises everybody. We think of ourselves: who has my birthday? But the question is whether any two guests fit, and twenty-three guests make two hundred and fifty-three pairs.
+And there is something else. People do not choose notes as a machine does. We like small steps, because we have to sing them. We like to come home. So all of us are walking on the same small part of the beach.
+```python
+import random
+random.seed(3)
+
+def tune(like_a_human):
+    notes = [4]                                  # all begin in the middle
+    while len(notes) < 8:
+        if like_a_human:                         # small steps
+            new = notes[-1] + random.choice([-2, -1, -1, 0, 1, 1, 2])
+        else:                                    # any note at all
+            new = random.randint(1, 7)
+        if 1 <= new <= 7:
+            notes.append(new)
+    return tuple(notes)
+
+for human in [False, True]:
+    seen, repeated = set(), 0
+    for _ in range(10_000):
+        t = tune(human)
+        repeated += t in seen
+        seen.add(t)
+    print("small steps:" if human else "any note:   ", repeated, "tunes already existed")
+```
+```output
+any note:    63 tunes already existed
+small steps: 2418 tunes already existed
+```
+"Ten thousand songwriters," said Yusuf, "and if they write like human beings, almost every fourth one finds a tune that somebody has already got. And nobody has stolen anything."
+@fig beachpairs | Ten thousand tunes of eight notes. When people use small steps, they meet much more often.
+"So that's it," said Wren. "It's chance." She was almost disappointed.
+@case Thirty-one notes
+Yusuf was no longer eating. He had put Odile's recording and the famous song side by side, note under note.
+"Eight notes can be chance," he said. "But this isn't eight. It's eight bars. It's thirty-one notes, with the same long ones and the same short ones, and there's your crazy step at the end." He wrote something on the paper bag of the noodles. "You remember, every new note makes it harder. With small steps you've got perhaps five choices each time. Five times five times five, thirty times." He looked at the number. It had twenty-one digits. "There aren't enough songwriters. There aren't enough planets."
+"So it's not chance," said Wren.
+"It's not chance," said Yusuf. "One of them's got it from the other. Or both of them have got it from somebody else."
+@end
+
+## Three doors
+On the wall of her office there was a white board. That evening Wren drew three doors on it.
+Behind the first one: He took it from her. But how? She had never recorded it.
+Behind the second one: She took it from him. That was easy, it was in every supermarket. But why would she lie so badly? A person who invents a proof brings a better one than a calendar.
+Behind the third one: Both of them took it from an old song that belongs to nobody.
+She wiped a little at the third door with her finger. She hoped that it was this one. Then nobody would have to be a thief.
+@key
+Chance can explain a short piece. Each further piece that fits makes chance weaker. Ask how long the match is, and how strange.
+@end
+
+@words
+coincidence | n. | two things happening together by chance | 巧合 | a strange coincidence
+scale | n. | a row of notes going up or down | 音階 | play a scale
+billion | num. | a thousand million | 十億 | sixty-eight billion melodies
+pair | n. | two things that belong together | 一對 | a pair of guests
+guest | n. | a person who has been invited | 客人 | a party with many guests
+digit | n. | one of the numbers from 0 to 9 | 位數、數字 | a number with six digits
+invent | v. | make up something new or untrue | 發明、捏造 | invent a proof
+thief | n. | a person who steals | 小偷 | catch a thief
+@end
+@quiz
+? What did the two Americans want to show in 2020?
+- That computers sing better than people
++ That short melodies are limited in number, so people will find the same ones
+- That old songs should be forbidden
+- That nobody writes melodies any more
+= 短旋律的組合有限，不同的人本來就可能「撿到」同一個。
+? Why do people at a party so often share a birthday?
+- Because most people are born in summer
+- Because guests are always friends
+- Because there are only twelve months
++ Because there are many possible pairs among the guests
+= 二十三個人就有兩百五十三對，任兩人相同的機會很大。
+? What did the program show?
++ Tunes made of small, natural steps are repeated much more often.
+- Machines never repeat a tune.
+- Ten thousand people cannot write songs.
+- The song had been stolen.
+= 人喜歡小步移動，等於擠在同一小塊範圍，撞在一起的機會大增。
+? Why was chance not a good explanation here?
+- The song was too famous.
+- Odile was too old.
++ The match was thirty-one notes long and had a very unusual step.
+- Yusuf did not like the song.
+= 吻合的部分太長，又有同一個奇怪的轉折，機率小到不可能。
+@end
+@write Describe a coincidence that happened to you. Then explain calmly why it was perhaps not so unlikely.
+In a small village in Italy I met my old maths teacher at a bus stop. We both shouted, and we told everybody about it for years. But when I think about it calmly, I know perhaps five hundred people by name. Many of them travel in August, and most of them go to the same ten countries. It would have been strange to meet exactly him on exactly that day. It was not so strange to meet somebody, somewhere, once in thirty years.
+@end
+
+# What Belongs to Nobody
+> Explain what copyright protects and what it does not.
+> Compare two famous cases.
+> Say what "access" means.
+
+## The bricks and the house
+"I need the lawyer," said Wren on the next morning. Her name was Ilse Novak, she worked in the room with the good chair, and she loved to be needed.
+"You can't own a brick," said Ilse. "That's the first thing. Three notes going up, a sad chord, a drum on two and four, a love that ends in the rain: all this belongs to everybody. If it didn't, there'd be no music. What you can own is the house. The way in which you've put the bricks together, if it's really your own."
+But where does the brick end, and where does the house begin? Judges have been arguing about it for a hundred years. The singer Katy Perry was told by a jury in 2019 that a short pattern in her song Dark Horse had been copied from a Christian rap song. It was about 2.8 million dollars. Then the judge threw this out, and in 2022 a higher court agreed with the judge. The pattern was made of quite common pieces, it said, in a quite common order. Nobody can own that [2].
+"And our eight bars?" said Wren. "I'd say that they're a house," said Ilse. "A small one. But with a very unusual door."
+
+## Two questions
+In most countries a court asks two things. First: are the songs similar in the part that is really somebody's own? And second: could the one have known the other? This is called access. If you live on an island without a radio and write a song that already exists, you have not copied it. You have only been unlucky.
+@table What Wren had to find out
+Question | Odile Brandt | Jonah Reed
+When was the song made? | 26 years ago, she says | Three years ago, he says
+Is there a proof? | A line in a calendar | A recording on his telephone
+Could the one have heard the other? | Yes, in every shop | Not that anybody knows
+@end
+"So she's got a problem," said Ilse. "She can prove nothing, and everybody can say that she's got it from the bus. The burden's on her. Whoever makes a claim has to show it."
+@case The offer
+At noon a woman in a white coat came in without knocking. It was not a doctor's coat. It was very expensive. Celia Stone had been Jonah Reed's manager since he was nineteen.
+"Let's not waste time," she said, and she put an envelope on the table. "For the lady. It's a lot of money. She signs that she'll never speak about it, and we all have a lovely New Year." She smiled. "It isn't because she's right. It's because she's seventy-four and sweet, and because the newspapers love that."
+"Have you got the first recording?" asked Wren. "From his telephone?" "Naturally," said Celia Stone. "You'll get it today." She was already at the door. "He wrote it in his kitchen. I've heard it myself. You can hear the refrigerator."
+Later Wren thought about that visit for a long time. Someone who is sure that she is right does not usually bring an envelope on the second day.
+@end
+
+## The man who did not know
+"There's something else that you should read," said Ilse, "before you fall in love with your third door."
+In 1970 George Harrison, who had been one of the Beatles, brought out My Sweet Lord. It was a number one all over the world. But it was very similar to a song from 1963, He's So Fine, by a group called the Chiffons. The case took years. In 1976 the judge gave his decision, and it was a strange one. He did not say that Harrison had lied. He believed that Harrison had not wanted to steal anything. But the older song had been famous, Harrison had certainly heard it, and it must have been somewhere in his head. When he was looking for a melody, it came up, and he did not recognise it. He had copied it without knowing. And in the eyes of the law, said the judge, this was still copying [3].
+Harrison is said to have been afraid of writing songs for a long time after that. You can understand it. How do you search your own head for something that you do not know about?
+@fig accessdoors | Four ways in which two songs can become the same. Only one of them is stealing on purpose.
+"Then there's a fourth door," said Wren. She took the pen. He took it from her, and he doesn't know it.
+"But you need access for that," said Ilse. "Harrison had a radio. She only ever sang it to children who couldn't sleep."
+@key
+Nobody owns the bricks. If you say that a house has been copied, you must show two things: that it is your house, and that the other person has been inside.
+@end
+
+@words
+copyright | n. | the right to decide about your own work | 著作權 | protected by copyright
+protect | v. | keep safe | 保護 | protect a song
+jury | n. | a group of people who decide in a court | 陪審團 | the jury decided
+pattern | n. | something that is repeated in a regular way | 模式、音型 | a short pattern
+court | n. | a place where judges decide | 法院 | a higher court
+access | n. | the possibility to see, hear or use something | 接觸機會 | have access to a song
+burden | n. | something heavy that you have to carry | 負擔、責任 | the burden of proof
+recognise | v. | know something because you have met it before | 認出 | recognise a tune
+@end
+@quiz
+? What can you not own in music?
+- A whole song
++ Common pieces such as three notes going up or a sad chord
+- The words of your own poem
+- A long and unusual melody
+= 常見的素材像磚塊，屬於所有人；受保護的是有原創性的組合。
+? What did the higher court say about Dark Horse?
+- That the singer had to pay double
+- That rap is not music
++ That the pattern was too common for anybody to own
+- That the case was too old
+= 那段音型由常見元素以常見方式組成，不受保護。
+? What does "access" mean here?
++ That one person had a chance to hear the other's work
+- That the door of the court is open
+- That a song can be bought
+- That the singer has a radio station
+= 要證明抄襲，得先證明對方有機會接觸到你的作品。
+? What did the judge decide about George Harrison?
+- He had lied to the court.
+- He had never heard the older song.
+- He was allowed to keep all the money.
++ He had copied without knowing it, and this still counted as copying.
+= 法官認為他是「潛意識」抄襲，不是故意，但仍然算抄襲。
+@end
+@write Should a person pay if he has copied something without knowing it? Give one reason for and one reason against.
+The best reason for paying is that the first person has still lost something. If I step on your foot in the dark, I did not see it, but it is your foot that hurts. The best reason against it is that nobody could ever feel safe. Everything that we make is built from things that we have heard. I think that such a person should share the money, but nobody should call him a thief.
+@end
+
+# The Machine
+> Explain how a computer recognises a song.
+> Compare two melodies with the help of a program.
+> Describe why music made by AI leads to new questions.
+
+## Stars in the sky
+"If there's an old song behind it," said Yusuf, "then I'll find it. Give me a night."
+You have probably held up your telephone in a café to ask what is playing. The telephone does not listen as we do. It turns the sound into a kind of picture, with time from left to right and high and low from bottom to top. Then it throws nearly everything away and keeps only the loudest points. What is left looks like a sky full of stars. Two stars and the distance between them make a fingerprint, and a few of these fingerprints are enough to find one recording among millions, even if people are talking and somebody drops a plate [4].
+But this only finds the same recording. If your aunt sings the same song in the shower, the stars are all in other places. For a melody you need something else. You have to forget the notes and keep the steps.
+```python
+songs = {
+    "Leave the Light On":  [65, 67, 69, 72, 69, 67, 70, 69, 74, 72],
+    "Odile, in the office": [62, 64, 66, 69, 66, 64, 67, 66, 71, 69],
+    "an old evening hymn": [62, 64, 66, 67, 69, 67, 66, 64, 66, 62],
+    "a sailor's song":     [60, 62, 64, 67, 64, 62, 60, 62, 64, 60],
+}
+
+def steps(notes):
+    return [b - a for a, b in zip(notes, notes[1:])]
+
+famous = steps(songs["Leave the Light On"])
+for name, notes in songs.items():
+    same = sum(a == b for a, b in zip(famous, steps(notes)))
+    print(f"{name:21} {same} of {len(famous)} steps are the same")
+```
+```output
+Leave the Light On    9 of 9 steps are the same
+Odile, in the office  9 of 9 steps are the same
+an old evening hymn   3 of 9 steps are the same
+a sailor's song       5 of 9 steps are the same
+```
+The numbers are the keys of a piano, counted from the left. Not one note of Odile's was the same as in the famous song. And every single step was.
+@fig stepsnotnotes | The same melody, begun on two different notes. The lines lie apart, but they have the same shape.
+In the morning Yusuf had red eyes. He had compared the eight bars with eleven million songs, with church books, with folk songs from ninety countries. The sailor's song had come closest, and it stopped being similar after six notes.
+"There's no third door," he said. "I'm sorry. Before those two, nobody ever wrote this down."
+@case A new door
+Then Celia Stone telephoned. Her voice was as warm as a bath.
+"I've been thinking," she said. "It's a bit embarrassing. But Jonah uses a program, you know. Everybody does. You type in 'a sad song about a kitchen', and it gives you something. Perhaps it came out of that. Then it isn't his fault, and it isn't hers either, and nobody's written it." There was a pause. "Would that help?"
+Wren put the telephone down slowly. "Yesterday she heard him write it herself," she said to the coffee machine. "With a refrigerator."
+@end
+
+## A singer without a throat
+It was not a silly idea. There are programs today that make a whole song in a minute, with a voice that has never had a throat. They have learned it from millions of real songs. Sometimes something comes out that is very close to one of them.
+Who has written such a song? And who should be paid? Nobody knows it for certain yet. In the summer of 2026 a court in Munich decided against the company Suno. It said that the company should not have used well-known German songs without paying, and that some of the results were much too similar to the originals. The company did not agree. In the United States the big questions were still open at that time [5].
+"But a machine can only give back what's been put in," said Yusuf. "If Jonah had got it from a program, then the program would've got it from Odile. And she never recorded it. So we're standing at the same door again, only with more electricity."
+"When did he start to use it?" said Wren. They looked. It was on the bill. He had bought the program two years ago, in April. The recording in the kitchen was from February, one year before that.
+A cause has to come before its effect. It is the oldest rule in the world, and it still catches people.
+@key
+Before you argue about how something happened, put the dates in order. An explanation that comes too late is not an explanation.
+@end
+
+@words
+fingerprint | n. | the mark of a finger, different for each person | 指紋 | leave a fingerprint
+distance | n. | how far apart two things are | 距離 | the distance between two stars
+recording | n. | sound that has been saved | 錄音 | an old recording
+hymn | n. | a religious song | 聖歌 | an evening hymn
+folk song | n. | an old song that nobody knows the writer of | 民謠 | sing a folk song
+throat | n. | the inside of your neck | 喉嚨 | a sore throat
+original | n./adj. | the first one, not a copy | 原作、原創的 | similar to the original
+effect | n. | what happens because of something | 結果、效果 | cause and effect
+@end
+@quiz
+? How does a telephone recognise a song in a café?
+- It reads the words.
+- It asks the other guests.
++ It keeps the loudest points of the sound and compares their pattern.
+- It counts the instruments.
+= 聲音變成圖，只留最強的點，用點和點的距離當指紋。
+? Why did Yusuf compare steps and not notes?
++ The same melody can begin on a different note.
+- The notes had been lost.
+- Steps are easier to hear.
+- The songs had no notes.
+= 起音不同，每個音都不同，但音和音的間距不變。
+? What was the result of the night's search?
+- The melody came from a sailor's song.
+- The melody was in an old church book.
+- The computer had broken down.
++ No older song had the same melody.
+= 一千一百萬首和各國民謠都比過，沒有共同的老來源。
+? Why could the AI program not be the answer?
+- It could not sing.
+- It was too expensive.
++ Jonah had bought it a year after the recording in the kitchen.
+- It only knew German songs.
+= 錄音在前、買程式在後，原因不可能晚於結果。
+@end
+@write A computer program has written a poem that you like very much. Does it change anything for you when you learn this? Explain.
+At first I would say that it changes nothing, because the words are the same as before. But I notice that I would like to ask the writer something, and there is nobody there. If a person writes "I miss the sound of your shoes", then somewhere there were shoes. If a machine writes it, the shoes belonged to a thousand other people. I would still keep the poem. But I would not write a letter.
+@end
+
+# The Missing Breath
+> Explain how you can hear that a recording has been cut.
+> Describe what a file knows about itself.
+> Say why a small lie is often more interesting than a big one.
+
+## Thirty-three seconds
+The recording from the kitchen was thirty-three seconds long. Wren had listened to it so often that she could have sung the refrigerator.
+There was a hum, low and even. There was a chair. And there was Jonah Reed's voice, not the big voice from the radio but a small one, half asleep. He was not singing words. He was only going na, na, na, very softly, as you sing when somebody is sleeping in the next room. Eight bars, and in the seventh the voice went up, and waited, and came down. Then there was a click.
+"It's lovely," said Yusuf. "It's better than the record." "Yes," said Wren. "Play me the beginning again."
+Na, na.
+"Again. Only the first second."
+"What do you hear?" "Nothing," said Wren. "That's what's wrong. He doesn't breathe."
+
+## What is not there
+Before people sing, they breathe in. You cannot avoid it. A singer hides it, a tired man in a kitchen does not. On this recording the first na came out of nowhere, like a person who is suddenly standing in the room without having opened the door.
+Yusuf made the sound large on his screen. The hum of the refrigerator should have begun quietly, as the telephone was switched on, with a small knock from the finger. It did not. It was simply there, at full strength, in the middle of a wave. Somebody had cut off the beginning.
+@fig cutwave | The recording as it came to the office, and as it must have been. Something is missing before the first note.
+There was more. A file is a kind of envelope, and on the envelope there are notes that most people never read: when it was made, with which machine, and when it was last changed. Created: 14 February, 03:12. That was three years ago and fitted perfectly. Changed: 3 December, 13:10.
+"That's the day before yesterday," said Yusuf. "One hour after she was here with her envelope."
+And the telephone itself had written a third thing into the file. It was a number that the program for cutting had forgotten to change. Length: 47 seconds.
+"Fourteen seconds," said Wren. "What can you say in fourteen seconds?"
+@case A bad evening for Celia Stone
+"I shortened it," said Celia Stone. She did not even seem to be sorry. "He was coughing. It wasn't nice."
+"For a report to a judge?" said Wren. "He may cough there."
+For the first time the manager did not smile. She stood at the window and looked down into the street, where a bus was passing with Jonah Reed's face on it. "Do you know how many people live from this song?" she said. "The band, the drivers, the girl who does his hair. A hundred and forty people. There's a contract for a film. If anybody writes the word 'stolen', only once, it's over, whether it's true or not. Nobody reads the second article."
+"What does he say in those fourteen seconds?"
+"It doesn't matter what he says. He was half asleep. People say all kinds of things in the night." She took her coat. "It's deleted. I'm sorry. It really is."
+This, thought Wren, was probably true. But people who have something to hide usually forget one thing. A voice message has two ends.
+@end
+
+## Small lies
+A big lie is a wall. It is well built, and you can run against it for weeks. A small lie is a handle. It shows you exactly where the door is.
+Celia Stone had not invented a story. She had cut away fourteen seconds, and in this way she had told Wren three things: that there was something in them, that it hurt, and that Jonah Reed had said it himself, at twelve minutes past three in the morning, before anybody had claimed anything.
+"He doesn't know about it," said Wren suddenly. "What?" "That she's cut it. He said on the telephone, 'You can ask me anything.' So let's ask him."
+@key
+Listen for what should be there and is not. A missing breath can say more than a loud voice.
+@end
+
+@words
+breath | n. | the air that goes in and out of your body | 呼吸、一口氣 | take a deep breath
+avoid | v. | keep away from something | 避免 | avoid a mistake
+click | n. | a short, sharp sound | 喀嗒聲 | hear a click
+wave | n. | a movement that goes up and down, as in water or sound | 波 | a sound wave
+file | n. | information that is saved on a computer | 檔案 | open the file
+shorten | v. | make shorter | 縮短、剪短 | shorten a recording
+delete | v. | remove from a computer | 刪除 | delete a message
+handle | n. | the part of a door or cup that you hold | 把手 | the handle of a door
+@end
+@quiz
+? What was strange about the beginning of the recording?
+- The refrigerator was too loud.
++ There was no breath before the first note.
+- The voice was a woman's.
+- There were words in another language.
+= 唱歌前一定會吸氣，錄音卻從半路開始，表示開頭被剪掉。
+? How did they know how long the recording had been?
+- Celia Stone had told them.
+- Jonah had written it down.
++ An old number in the file still said 47 seconds.
+- They counted the notes.
+= 剪輯程式忘了改檔案裡原本的長度資料。
+? Why had the manager cut it?
++ She was afraid of what people would think if they heard it.
+- She wanted to make it louder.
+- She had been asked to do so by the judge.
+- She did not like the refrigerator.
+= 她怕只要出現「抄襲」兩個字，整個團隊的生計就完了。
+? Why is a small lie useful to an investigator?
+- It is always funny.
+- It is easy to forget.
+- It proves who the thief is.
++ It shows where something is being hidden.
+= 小謊像把手，剛好告訴你門在哪裡。
+@end
+@write You hear only one side of a telephone call. What can you find out from the pauses? Describe an example.
+My sister was on the telephone in the kitchen. "No," she said, and then there was a long pause. "No, I didn't." Then there was a very short one. "Because you never asked!" The first pause was long, so the other person was telling a story. The second one was short, so it was a question. And after the third there was no pause at all, only a click. I put the water on for tea and did not ask.
+@end
+
+# The Thief Who Does Not Know
+> Explain how we can remember something and forget where it comes from.
+> Describe an experiment about ideas that are not our own.
+> Say why early memories disappear but do not disappear completely.
+
+## The message
+Jonah Reed came alone, in a woollen hat, by tram. When he heard that something had been cut, his face became quite empty, and then he understood. He did not shout. He only said, "Oh, Celia," as you speak to somebody who has fallen down.
+"I don't remember what I said," he told them. "Honestly. I remember the tune, and that I was cold. But I didn't only record it. I sent it to someone. I always do that when I've got something new." He was a little red. "To my mother."
+He looked for a long time, three years back, past photographs of cats and birthday cakes. Then he put the telephone in the middle of the table, and nobody spoke.
+First there was a small knock. The refrigerator started to hum. Somebody breathed in, and a voice thick with sleep said: Mum? It's me. Sorry, it's the middle of the night. I've got a tune in my head, and I don't know where I know it from. I dreamed of a door. Do you know it?
+And then came the breath. And then na, na, na.
+Fourteen seconds.
+"I'd forgotten that," said Jonah Reed. He had become very pale. "I asked her. I asked where it was from."
+
+## Two drawers
+When we remember something, we believe that we open a drawer and take it out, with everything in it. But it seems that there are at least two drawers. In one there is the thing itself: a tune, a joke, an idea. In the other there is where we have it from: who said it, when, and whether we only dreamed it. Psychologists call this the source. And the second drawer is the one that empties first.
+Often you notice it. "Who told me this?" you say. But sometimes you do not notice, and then something odd happens. The idea comes up, it feels easy and good, and there is no label on it. So you think that it is yours. This is called cryptomnesia, a hidden memory.
+It has been brought about in the laboratory. In a well-known study from 1989, people sat in groups and named examples in turn, such as kinds of sports or of animals. Later they had to say which ones had been their own, and to add new ones that nobody had said yet. Again and again they gave answers which had come from somebody else, more often than by chance, and they were quite sure of them [6].
+@fig twodrawers | A memory has two parts. If the label is lost, somebody else's tune feels like a new idea.
+"But I must've heard it," said Jonah. "Where? She says that she only sang it in a hospital. I've never been in a hospital."
+Wren looked at Yusuf. Nobody had told him to say that so quickly.
+"Are you sure?" she said.
+@case What his mother answered
+"What did she write back?" asked Yusuf. "Your mother." Jonah moved his thumb over the screen. The message had been sent at 03:13. It had been heard at 07:02. Under it there was nothing. No answer had come on that day, and none on the next.
+"That's funny," he said slowly. "She always answers. She sends hearts for anything." He scrolled down. Four days later there was a picture of a cat, and she had written about something else.
+He sat there and looked at the empty place between the message and the cat. His hand had gone to his chest. He was not aware of it. He was rubbing a place under his shirt, from top to bottom, as you touch an old scar.
+@end
+
+## Before the first memory
+Ask your friends for their earliest memory. Most of them will tell you about something from the time when they were three or four years old. Before that there is a kind of fog. We were there, we laughed, we learned to walk, and nothing of it can be told [7].
+But not everything has gone. There are people who were born in Korea and adopted as babies by families in the Netherlands. They grew up with Dutch and did not know a word of Korean. As adults they were asked to learn some Korean sounds that are very difficult for Dutch people. They learned them faster than others did. Something had been waiting there for thirty years, and they had had no idea of it [8].
+And it is also true of songs. In one study babies of five months heard a new melody at home for one or two weeks, some from their parents and some from a toy or a person they hardly knew. Even songs from a toy were still recognised more than eight months later [9]. We do not know exactly how long such a thing can last. Nobody has followed a baby for twenty-six years with one song.
+"You were born when?" said Wren. He told her. She did not need to write it down. She only had to subtract, and there was a lighthouse in front of her eyes, and a line in blue pencil.
+In the winter when Odile Brandt had made up her song, Jonah Reed had been two and a half.
+@key
+"It feels like mine" is not a proof that it is mine. Ask yourself where you were when you first met the idea.
+@end
+
+@words
+source | n. | the place that something comes from | 來源 | the source of a memory
+label | n. | a small piece of paper with information | 標籤 | a drawer without a label
+aware | adj. | knowing that something is happening | 察覺的 | he was not aware of it
+scar | n. | a mark on the skin from an old wound | 疤痕 | an old scar
+fog | n. | thick cloud near the ground | 霧 | lost in the fog
+adopt | v. | take a child into your family by law | 收養 | adopt a baby
+subtract | v. | take one number away from another | 減 | subtract five from ten
+pale | adj. | with little colour in the face | 蒼白的 | she became pale
+@end
+@quiz
+? What had Jonah said in the missing seconds?
+- That he had stolen the song
++ That he did not know where he knew the tune from
+- That he hated his manager
+- That the refrigerator was broken
+= 他半夜就問過媽媽：「我不知道這旋律是從哪裡聽來的。」
+? What is cryptomnesia?
++ Remembering something but believing that it is a new idea of your own
+- Being unable to sing
+- Forgetting your own name
+- Dreaming about doors
+= 想起了內容，卻忘了來源，於是以為是自己的新點子。
+? What did the study with the adopted people show?
+- That babies cannot learn anything
+- That Korean is an easy language
+- That everybody remembers being a baby
++ That something learned very early can remain without our knowing it
+= 他們不記得韓語，但學韓語的音比別人快，早期痕跡還在。
+? What was strange about his mother?
+- She had sent too many hearts.
+- She had asked for money.
++ She had heard the message but had not answered it.
+- She had deleted the recording.
+= 她平常什麼都回，唯獨這則聽了之後一個字也沒回。
+@end
+@write Is there a joke, a recipe or a saying that you use as if it were yours? Try to find out where you really have it from.
+When somebody is late, I always say, "The train waits for nobody, but it's never on time either." People laugh, and I have always believed that I made it up. Last week I heard my grandfather say it to the neighbour's dog. I asked him where he had it from. He thought about it for a while and said, quite seriously, "From you."
+@end
+
+# Ward Six
+> Describe a place through its sounds.
+> Explain what lullabies all over the world have in common.
+> Say how small, independent facts can support each other.
+
+## The scar
+His mother lived in a small house with too many plants. She opened the door, saw the two of them, and looked at her son's face, and she knew.
+"I wanted to tell you," she said. "Every year I wanted to tell you."
+He had been born with a hole in his heart. It was not rare, and today it is quickly repaired. But there had been one problem after the other, and he had lain in the hospital on the hill for five months. In those days parents had to go home at eight in the evening. She had two other children, and a job at the fish market that began at four.
+"You held on to the bars of the bed," she said. "Every evening. And I went. I heard you all the way down the stairs, and I still went." She was speaking to the plants. "And later you didn't remember anything. The doctor said that it was a gift. I said that the scar was from a small operation. I thought, why should he know that he was alone?"
+"And the tune?" said Jonah very quietly.
+"In the last weeks you weren't crying any more when I came in the morning. You were humming. I asked who'd taught you that. The day nurse didn't know." Now the tears were running down. "Then you sent it to me, in the middle of the night. After twenty-three years! I was sitting on my bed and I couldn't breathe. I thought, he remembers. He remembers that I went away."
+
+## What a lullaby knows
+You can play a song from the other end of the world to somebody who has never been there, and ask: is this for dancing, for healing, for love or for a baby? Researchers have done this with recordings from many societies. People guess better than chance. In all these places there is music, and it is used for the same things. And the songs for babies are simpler and quieter nearly everywhere [10].
+They do something as well. In eleven hospitals, music was played live to babies who had been born too early. While somebody was singing a lullaby, their hearts beat more slowly [11].
+Odile Brandt had never read such a study. She knew it from her fingers, which had been lying on small wrists for thirty-six years.
+@case In the cellar
+The hospital on the hill had become a school of music. Life does this sometimes, and nobody is ever paid for the joke. But the cellar was still full of boxes, because it was nobody's job to throw them away.
+They looked for two days: Wren, Yusuf, Ilse in her good shoes, and a caretaker with a torch. Ward Six, Night Book. A night book is not about medicine. The nurses wrote into it what the next one had to know.
+Wren read aloud. *11 January. Bed 4, Jonah R., 2 1/2, does not sleep. Sang to him. 12 January. Bed 4, sang, 40 minutes. 13 January. He wants "the door". Sang it three times.* It went on like this, night after night, in blue pencil, until the end of March. Bed 4 goes home today. He waved to me. I'll miss the little frog. O. B.
+Nobody said anything for a while. The torch was shaking a little, and the caretaker pretended that it was the battery.
+"That's access," said Ilse at last, and she blew her nose.
+@end
+
+## The note of the refrigerator
+There was one last thing. It proved nothing, and it was the one that Wren liked best.
+Jonah Reed sang the song in F on the record, because that suited his big voice. But in the kitchen, half asleep, he had begun lower, on a D. And Odile Brandt had sung it in the office on a D as well.
+"Do you always start there?" Wren had asked her. "Of course," said Odile. "I've got no ear for these things. I took it from the refrigerator. The one for the medicines. It stood right behind bed four, and it hummed all night."
+Many people keep not only a tune but also its height. In a study from 1994, ordinary people were asked to sing a song that they knew from a record. Four out of ten hit exactly the right note at least once [12]. So the D could be chance. One in twelve, perhaps, or a little better. It was only one small stone. But by now there was a row of them.
+@fig stonesrow | Seven facts from seven different places. None of them is enough alone, but all of them point the same way.
+And three years ago, at night, in another kitchen, another refrigerator had been humming. Yusuf had measured it from the recording. He had not wanted to say it at first, because he thought that nobody would believe him.
+It was a D.
+@key
+One clue can always be chance. Look for clues that have nothing to do with each other and still say the same thing.
+@end
+
+@words
+lullaby | n. | a quiet song to help a child sleep | 搖籃曲 | sing a lullaby
+operation | n. | when a doctor cuts into a body to repair it | 手術 | a small operation
+heal | v. | become or make healthy again | 治癒 | a song for healing
+society | n. | a large group of people who live together | 社會 | different societies
+wrist | n. | the part between your hand and your arm | 手腕 | hold his wrist
+cellar | n. | a room under a house | 地下室 | boxes in the cellar
+caretaker | n. | a person who looks after a building | 管理員 | ask the caretaker
+pretend | v. | act as if something were true | 假裝 | pretend to sleep
+@end
+@quiz
+? Why had his mother not answered the message?
+- She did not like the song.
+- She had lost her telephone.
++ She was afraid that he remembered being left alone in the hospital.
+- She wanted to sell the story.
+= 她一直內疚當年每晚都得離開，怕他想起來自己被留下。
+? What do lullabies in many societies have in common?
++ They are simpler and quieter than other songs.
+- They are all in the same language.
+- They were written by nurses.
+- They are always about doors.
+= 研究發現各地的搖籃曲通常更簡單、更安靜，外人也常聽得出來。
+? What did the night book prove?
+- That Odile could write music
+- That the hospital had been closed
+- That Jonah had been a loud child
++ That Odile had sung to Jonah many times when he was very small
+= 夜班紀錄寫著四號床的 Jonah 每晚都要聽「門」那首歌。
+? Why was the note D only a small clue?
+- Because D is not a real note
++ Because two people can begin on the same note by chance
+- Because Odile had forgotten it
+- Because the recording was too short
+= 起音相同也可能碰巧，但和其他獨立線索放在一起就有份量。
+@end
+@write Which sounds belong to the place where you were a small child? Describe the place only through what you could hear.
+There is a gate that says the same two words every time, a high one and a low one. A radio is talking behind a wall, and somebody is answering it. Water is running into something made of metal. Then slippers come, not fast, and one of them is a little louder than the other. A spoon goes round and round in a cup, and it stops. That is the moment when I know that I may come in.
+@end
+
+# Two Names
+> Explain the difference between what is legal and what is fair.
+> Describe how a conflict can be solved without a winner.
+> Look back and say what each subject added to the answer.
+
+## The report
+Wren wrote her report on the twenty-eighth of December. It had nineteen pages, and the sentence that mattered was on the last one.
+Odile Brandt created the melody. Jonah Reed heard it on Ward Six when he was two and a half years old. He did not know this, and he could not have known it. Both have told the truth.
+"In court he'd lose," said Ilse. "Like Harrison. Not knowing doesn't help you." She was turning her pen around. "Though some judges would say that nobody can own a thing which she's only sung to sleeping children. In a number of countries it has to be written down or recorded before it counts. A good lawyer could make eight years out of that. I could make ten."
+"And who'd have won after that?" said Wren. "I would," said Ilse.
+
+## On the twenty-ninth
+They met in the room with the good chair. Celia Stone had put three pages on the table, and she looked as if she had not slept. Jonah Reed was holding his hat in both hands.
+Odile Brandt came in with the plastic bag. She stopped by the door.
+She did not see the man from the buses. Wren understood this later. She looked at him as she must have looked at thousands of beds, from the top to the bottom, quickly, to see whether everything was all right. Then she put her head a little on one side.
+"Well, frog," she said.
+And Jonah Reed, who had sung in front of eighty thousand people, opened his mouth, and nothing came out. He took a step forward. The door behind the old nurse was slowly closing, a heavy one, with a spring, and without thinking about it she pushed it with her back and held it.
+Softly, on a D, she sang the seventh bar.
+@case What was signed
+It took an hour. It would have been faster, but people had to stop again and again.
+"I don't want the money," said Odile. "You're getting half," said Jonah. "Half of everything, also from the past." "What should I do with it? I've got a cat." "Then the cat's rich."
+"May I say something?" It was Celia Stone. She was not looking at anybody. "I heard those fourteen seconds on the third of December. I should've come to you, Jonah. I thought that I was protecting you. I was protecting the bus." She pushed the third page across the table. It was her own letter of resignation.
+He read it, and he turned it over and wrote something on the back. It was not a long text. Not accepted. But next time you ask me.
+@end
+@table One question, three answers
+Question | The law | What they did
+Who wrote it? | Whoever created the melody | Two names: the melody by Odile Brandt, the words and the record by Jonah Reed
+Who gets the money? | A judge decides after some years | Half and half, also for the past
+Who was guilty? | Perhaps he, although he did not know | Nobody
+@end
+
+## The square
+On the thirty-first of December three hundred thousand people were standing on the big square, and it was snowing a little. At ten minutes to twelve the band stopped. Jonah Reed came to the front alone.
+"I'd like to tell you who wrote this song," he said.
+He told it in a few sentences. He did not say much about the hospital, only that there had been a door, and a woman who knew how to go out of a room without waking anybody. Then he sat down on the edge of the stage, and he sang it as he had sung it in the kitchen, without the drums and without the lights, low, and only just loud enough.
+It is not easy to make three hundred thousand people quiet. You could hear the snow.
+In the seventh bar his voice went up, and he held it. And because everybody knew by now what this note was for, something happened that nobody had planned. They held it with him. They stood there in the cold, with their backs against a door that was not there, and let it close very gently.
+In the first row, beside a woman with a plant in her arms, an old nurse was looking at her watch. It was habit. Half past eleven, two, half past four. Those had been the difficult times.
+@fig songroad | The road of the song, from bed four to the big square and back.
+
+## What each of them had known
+With the first money Odile Brandt bought nothing for the cat. She paid for a room on the new children's ward, next to the old one, with ten beds in it. They are not for children. They are for mothers and fathers who would otherwise have to go home at eight.
+@table What each subject added
+Subject | What it said
+Music | It is one melody, and it has a very strange step
+Mathematics | Eight notes can be chance, thirty-one cannot
+Law | Nobody owns the bricks, and you must show access
+Computer science | There is no older song, and the machine came too late
+Sound analysis | Somebody has cut away fourteen seconds
+Psychology | You can remember a thing and forget where it is from
+Medicine and history | Bed four, blue pencil, eleven weeks
+Ethics | What is legal and what is fair are not always the same
+@end
+Wren took down the white board. Before that she looked at the four doors once more, and because there was still some room, she drew a fifth one. He took it from her, because she gave it to him.
+Then she switched off the light, picked up her bag, and went out. The office had a heavy door as well. She had never noticed it. She turned around, put her back against it, and looked for a note.
+@key
+Nobody makes anything alone. If you do not know whom you have it from, leave a place free for the name.
+@end
+
+@words
+legal | adj. | allowed by the law | 合法的 | legal or fair
+create | v. | make something new | 創作 | create a melody
+lawyer | n. | a person whose job is the law | 律師 | a good lawyer
+resignation | n. | saying that you are leaving your job | 辭職 | a letter of resignation
+accept | v. | say yes to something | 接受 | accept the letter
+stage | n. | the place where singers stand | 舞臺 | the edge of the stage
+habit | n. | something that you do without thinking | 習慣 | an old habit
+otherwise | adv. | if not | 否則 | otherwise they have to go home
+@end
+@quiz
+? What did the report say?
++ Odile had created the melody, and both had told the truth.
+- Jonah had stolen the song on purpose.
+- The melody was older than both of them.
+- A machine had written the song.
+= 旋律是 Odile 的，Jonah 兩歲半時聽過卻不記得，兩人都沒說謊。
+? How did Odile recognise him?
+- From the pictures on the buses
+- From his famous voice
+- He showed her his scar.
++ She looked at him as she had looked at her patients and called him "frog".
+= 她用護理師看病床的眼光認出他，叫他當年的小名。
+? What did they agree on?
+- Odile got all the money.
++ Both names were put on the song, and the money was shared.
+- The song was never sung again.
+- They went to court for eight years.
+= 旋律署 Odile 的名、歌詞和錄音署 Jonah 的名，收入對分，包括過去的。
+? What did Odile do with the first money?
+- She bought a house for her cat.
+- She gave it to the manager.
++ She paid for a room where parents can sleep at the hospital.
+- She made a record.
+= 她出錢蓋了家長過夜的房間，讓爸媽不必晚上八點就離開。
+@end
+@write Something can be legal and still not be fair. Give an example, and say what would be a fairer solution.
+In my building the washing machine belongs to everybody, and there is a list. It is quite legal to write your name into all the evenings of the month on the first day, and one neighbour does it every time. Nobody has broken a rule. But the nurse on the second floor can only wash in the evening, and she never finds a place. It would be fairer if everybody could choose two evenings first, and only then take what is left.
+@end
+
+@refs
+[1] Damien Riehl and Noah Rubin of All the Music. Open Minds podcast, Creative Commons, 2022. | https://creativecommons.org/2022/05/04/open-minds-podcast-damien-riehl-noah-rubin-of-all-the-music/
+[2] Gray v. Hudson, No. 20-55401. United States Court of Appeals, Ninth Circuit, 2022. | https://law.justia.com/cases/federal/appellate-courts/ca9/20-55401/20-55401-2022-03-10.html
+[3] Former Beatle George Harrison loses plagiarism lawsuit. EBSCO Research Starters; and My Sweet Lord, The Beatles Bible. | https://www.ebsco.com/research-starters/law/former-beatle-george-harrison-loses-plagiarism-lawsuit
+[4] Wang, A. An industrial-strength audio search algorithm. 2003. | https://www.princeton.edu/~cuff/ele201/files/Wang03-shazam.pdf
+[5] GEMA wins court ruling on breach of copyright by AI music firm Suno. Music Week, 2026. | https://www.musicweek.com/publishing/read/gema-wins-court-ruling-on-breach-of-copyright-by-ai-music-firm-suno/094644
+[6] Brown, A. S. and Murphy, D. R. Cryptomnesia: delineating inadvertent plagiarism. Journal of Experimental Psychology: Learning, Memory, and Cognition 15, 1989; discussed in Contexts of cryptomnesia, University of Plymouth. | https://pearl.plymouth.ac.uk/handle/10026.1/3016
+[7] Childhood amnesia. Wikipedia; and Kids' earliest memories might be earlier than they think. Cornell University, 2014. | https://en.wikipedia.org/wiki/Childhood_amnesia
+[8] Choi, J., Broersma, M. and Cutler, A. Early phonology revealed by international adoptees' birth language retention. PNAS, 2017. | https://pmc.ncbi.nlm.nih.gov/articles/PMC5514759
+[9] Mehr, S. A., Song, L. A. and Spelke, E. S. For 5-month-old infants, melodies are social. Psychological Science, 2016. | https://pubmed.ncbi.nlm.nih.gov/26917211/
+[10] Mehr, S. A. and others. Universality and diversity in human song. Science 366, 2019. | https://pubmed.ncbi.nlm.nih.gov/31753969/
+[11] Loewy, J. and others. The effects of music therapy on vital signs, feeding, and sleep in premature infants. Pediatrics, 2013. | https://pubmed.ncbi.nlm.nih.gov/23589814/
+[12] Levitin, D. J. Absolute memory for musical pitch: evidence from the production of learned melodies. Perception and Psychophysics, 1994. | https://web-archive.southampton.ac.uk/cogprints.org/643/1/pitch.HTM
+@end
