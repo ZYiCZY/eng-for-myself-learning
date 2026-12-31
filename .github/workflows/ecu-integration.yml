@@ -42,6 +42,7 @@ on:
       - 'js/knowledge-ui.js'
       - 'js/knowledge.js'
       - 'js/thread-*.js'
+      - 'js/vendor/**'
       - 'js/content-studio.js'
       - 'data/content-studio-prompt.md'
       - 'scripts/content-studio-*.mjs'
@@ -187,6 +188,7 @@ jobs:
           node scripts/book-export-smoke.mjs
           node scripts/select-lookup-smoke.mjs
           node scripts/thread-private-smoke.mjs
+          node scripts/thread-forum-smoke.mjs
           node scripts/content-studio-smoke.mjs
           node scripts/ereader-smoke.mjs
           node scripts/shelves-smoke.mjs

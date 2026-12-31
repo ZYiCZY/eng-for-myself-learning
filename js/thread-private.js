@@ -66,6 +66,7 @@ function keepWord(store,word){
  const r=store.addNovelWord({...word,categories:['小說單字']});if(!r.ok)throw Error(r.error||'儲存失敗');return false;
 }
 
+export const openActivity=()=>{kept.open=null;kept.view='activity';};
 export function mountPrivateThreads(root,store,openStudio){
  if(!document.getElementById('threadPrivateStyle')){const s=$('style',CSS);s.id='threadPrivateStyle';document.head.append(s);}
  root.dataset.privateText=''; // js/select-lookup.js: look these words up on this site only

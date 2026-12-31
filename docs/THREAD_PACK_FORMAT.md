@@ -1,11 +1,13 @@
-# ECU 串文內容包格式（ecu.thread-pack，第 1 版）
+# ECU 串文內容包格式（ecu.thread-pack，第 1 版和第 2 版）
 
 這份說明給人看，也可以整份貼給任何 AI，請它照格式產生內容包。產生的檔案在 ECU 網站的 Threads Library →「私人」→「匯入內容包」選取即可，內容只存在使用者自己的瀏覽器。
 
 ## 目前支援的版本
 
-- 內容包只支援 `schemaVersion` 1（純文字）。第 2 版的 `assets`、`attachments`、`mediaSlots` 和 ZIP 圖片包還不能匯入，請先不要產生。
-- `ecu.interaction-request` 和 `ecu.interaction-response` 互動回覆還不能匯入。
+- `schemaVersion` 1：純文字，交付一個 `.json`。沒有圖片就用這個，最簡單。
+- `schemaVersion` 2：多了 `assets`、`attachments`、`mediaSlots`。只有空位、沒有圖片檔時仍然交付 `.json`；真的附上圖片檔時交付 ZIP。
+- 沒有拿到圖片檔就不要寫 `assets`，也不要編造圖片或網址；想建議放圖的地方請用 `mediaSlots`。
+- 互動回覆用另一種檔案 `ecu.interaction-response`（第 1 版），不要放進內容包。見最後一段。
 
 ## 給 AI 的要求
 
@@ -72,8 +74,8 @@
 | 欄位 | 必填 | 型別 | 說明 |
 | --- | --- | --- | --- |
 | `format` | 是 | 文字 | 固定 `"ecu.thread-pack"` |
-| `schemaVersion` | 是 | 整數 | 固定 `1` |
-| `packId` | 是 | ID | 這一包的固定編號，換版也不變 |
+| `schemaVersion` | 是 | 整數 | `1` 或 `2` |
+| `packId` | 是 | ID | 這一包的固定編號，換版也不變；`ecu.local` 保留給網站 |
 | `revision` | 是 | 整數 | 從 1 開始，每改一次加 1 |
 | `title` | 是 | 文字 | 包名 |
 | `language` | 是 | 文字 | 內容的語言代碼，例如 `en`、`en-GB` |
@@ -125,18 +127,73 @@
 | `answerIndex` | 是 | 整數 | 正確選項的位置，**從 0 開始算** |
 | `explanationZh` | 否 | 文字 | 中文解釋，作答後才看得到 |
 
+### 圖片（只有第 2 版，全部選填，不填等於 `[]`）
+
+最外層 `assets[]`，最多 500 張：
+
+| 欄位 | 必填 | 型別 | 說明 |
+| --- | --- | --- | --- |
+| `id` | 是 | ID | 同一包內不能重複 |
+| `path` | 是 | 文字 | `assets/檔名.webp`；檔名只用英文、數字、空格、`-`、`_`，不能是網址或其他資料夾 |
+| `mimeType` | 是 | 文字 | `image/jpeg`、`image/png`、`image/webp`，要和副檔名、實際內容一致 |
+| `aiGenerated` | 否 | 布林 | AI 生成的圖填 `true`，畫面會標示 |
+
+討論串和留言都可以有 `attachments[]`，每處最多 30 張：`assetId`（必填，要在 `assets` 裡）、`caption`（英文圖說）、`alt`（英文圖片說明）、`slotId`（選填，要在同一篇的 `mediaSlots` 裡）。
+
+討論串可以有 `mediaSlots[]`，表示建議放圖的空位：`id`、`label` 必填，`status` 填 `"empty"`。空位平常不顯示，使用者按「加照片」才看得到；有沒有放圖以 `attachments` 和使用者加的照片為準。
+
+```text
+"assets": [{ "id": "photo-01", "path": "assets/photo-01.webp", "mimeType": "image/webp" }]
+"attachments": [{ "assetId": "photo-01", "caption": "The garden at dawn.", "alt": "A gnome beside a shed.", "slotId": "t001-s1" }]
+"mediaSlots": [{ "id": "t001-s1", "label": "Photo of the gnome", "status": "empty" }]
+```
+
+### ZIP 圖片包
+
+檔案放在 ZIP 最外層，不要多包一層資料夾：
+
+- `manifest.json`：`{"format":"ecu.thread-bundle","schemaVersion":2,"threadsFile":"threads.json"}`
+- `threads.json`：完整的第 2 版內容包
+- `assets/`：剛好是 `assets[]` 列出的檔案，不能少也不能多
+
+ZIP 最大 30 MB，解開最大 100 MB；每張圖最大 10 MB、4000 萬像素。也可以不壓縮，匯入時把 JSON 和圖片一起選取。更新同一包時，沒變的圖片可以只給 JSON，網站會沿用原本的圖。
+
 ### ID 規則
 
 1 到 200 個字，前後不能有空白，不能有換行。建議只用英文、數字和 `-`。
 
 ## 限制與匯入規則
 
-- 檔案最大 10 MB、500 篇、每篇 1000 則留言、回覆 20 層。
+- JSON 最大 10 MB、500 篇、每篇 1000 則留言、回覆 20 層。
 - 有任何一項不對，整包都不會存，畫面會寫出位置，例如 `threads[2].comments[4].parentId`（陣列從 0 開始數）。
 - 同一個 `packId`：`revision` 一樣就略過；比較大會先問再更新；比較小會拒絕。
 - 這裡沒寫到的欄位會忽略，但匯出原包時會原樣保留。
-- 格式不會載入圖片、影片或連結。
+- 不會載入網址上的圖片、影片或連結；SVG、HTML 和其他檔案類型會拒絕。
+- 使用者自己加的照片、留言和筆記另外存，更新內容包不會動到。
 
 ## 個人進度備份（ecu.thread-progress，第 1 版）
 
-這是網站自己匯出的另一個檔案，和內容包分開，不需要由 AI 產生。最外層是 `format`、`schemaVersion`、`packId`、`revision`、`exportedAt`、`threads`；每篇有 `threadId`、`read`、`favorite`、`note`、`replies`（`id`、`parentId`、`text`、`at`）和 `quiz`（`key`、`picked`）。先匯入同一個 `packId` 的內容包，再匯入進度；還原時只補上沒有的，不會蓋掉現在的筆記。
+這是網站自己匯出的另一個檔案，和內容包分開，不需要由 AI 產生。最外層是 `format`、`schemaVersion`、`packId`、`revision`、`exportedAt`、`threads`；每篇有 `threadId`、`read`、`favorite`、`note`、`replies`（`id`、`parentId`、`text`、`at`）、`quiz`（`key`、`picked`）和 `photos`（圖片描述練習：`key`、`text`、`words`）。先匯入同一個 `packId` 的內容包，再匯入進度；還原時只補上沒有的，不會蓋掉現在的筆記。
+
+## 互動回覆（ecu.interaction-request／response，第 1 版）
+
+使用者在私人論壇發文後，可以把選好的幾則帶去給外部 AI，再把回覆匯入。網站不會自動送出，也不呼叫 AI。
+
+請求檔由網站產生：`format`、`schemaVersion`、`requestId`、`collection`、`allowedAuthors`（可以出場的角色）、`items[]`。每項有 `packId`、`threadId`、`targetCommentId`（主文是 `null`）、`targetType`（`thread` 或 `comment`）、`author`、`body`、`context`（`threadTitle`、`threadBody`、`comments[]`）。
+
+AI 只回一個 JSON：
+
+```text
+{"format":"ecu.interaction-response","schemaVersion":1,"requestId":"照抄","replies":[
+  {"id":"r1","packId":"照抄","threadId":"照抄","parentId":"照抄 targetCommentId","author":"角色名","body":"英文回覆","score":0}
+]}
+```
+
+- `parentId` 是請求裡的 `targetCommentId`（主文填 `null`），或同一個檔案裡另一則回覆的 `id`。
+- 一次最多 200 則，`id` 不能重複；`author` 最多 60 個字、`body` 最多 10000 個字；`score` 選填。
+- 不能用使用者自己的帳號當 `author`；`allowedAuthors` 以外的角色要使用者同意。
+- 有一項不對就整份不存。同一則再匯入一次會略過；`id` 相同但內容不同會拒絕；要回覆的那一則已經刪除就不會匯入，也不會改掛到別處。
+
+## 完整備份（ecu.private-backup，第 1 版）
+
+網站自己匯出的 ZIP，不需要由 AI 產生：`manifest.json`、`data.json`（內容包、進度、照片資料、身分、貼文、草稿、回覆、通知）和 `media/<SHA-256>.<副檔名>`。最大 300 MB。沒有加密。還原前會先列出新增和衝突的數量。

@@ -87,7 +87,7 @@ export function forum(ui){
  const goto=(x,id)=>btn('去看看',()=>ui.openAt(x.packId,x.threadId,id),'sm');
  const picked=new Set();
  function activity(){
-  const d=data(),out=[identities()],notes=[...d.notifications].sort((a,b)=>String(b.at).localeCompare(a.at));
+  const d=data(),out=d.forumProfiles.length?[]:[identities()],notes=[...d.notifications].sort((a,b)=>String(b.at).localeCompare(a.at));
   if(notes.length){
    const box=$('section',null,'card kn-card'),fresh=notes.filter(n=>!n.read);box.append($('h2','通知（'+fresh.length+' 則未讀）'));
    for(const n of notes.slice(0,30)){const r=d.importedReplies.find(x=>x.id===n.replyId);if(!r)continue;const at=place(r);box.append(add($('div',null,'tp-shelf'),add($('p'),!n.read&&$('span','新','tag warn'),$('span',' '+r.author+'（AI 模擬）回覆了你'),$('span',' · '+when(n.at),'small muted')),$('p',cut(r.body,120),'tp-text small'),at?row(btn('去看看',async()=>{await readNotices([n.id]);await ui.openAt(r.packId,r.threadId,r.id);},'sm')):$('p','原本的討論串不在這台裝置了。','small cs-wrong')));}
@@ -113,7 +113,7 @@ export function forum(ui){
     shown+=30;more.hidden=shown>=own.length;}
    const go=btn('帶去給 AI 回覆（'+picked.size+'）',()=>{desk.replaceChildren(exporter(own.filter(o=>picked.has(o.id))));desk.scrollIntoView({block:'nearest'});},'primary');grow();mine.append(list,row(more,go),desk);
   }
-  out.push(mine,importer());return out;
+  out.push(mine,importer(),...(d.forumProfiles.length?[identities()]:[]));return out;
  }
 
  // ---- Out: only the chosen posts, and every line of what goes with them can be changed or left out first.
