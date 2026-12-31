@@ -60,7 +60,8 @@ export const VOLUMES=[
  {slug:'the-camera-in-the-ice',topics:['科學','自然','心理學','推理'],level:'B2',subject:'天文與冰河',colour:'#2f5f7a',title:'The Camera in the Ice',subtitle:'Two Climbers, a Clean Cut and Nine Points of Light',zh:'冰河吐出六十一年前的登山者和相機；繩子是刀切的，活著的那個人說是他切的，星星卻不同意'},
  {slug:'the-wheat-that-was-too-young',topics:['自然','科學','歷史','推理'],level:'B2',subject:'農業與遺傳學',colour:'#8a6414',title:'The Wheat That Was Too Young',subtitle:'A Sealed Tube, a Hole in the Map and Eleven Grains',zh:'1974 年封好的玻璃管裡，裝著 1988 年才問世的小麥；封條沒有破，種子卻比封條還年輕'},
  {slug:'the-runner-who-went-too-far',topics:['健康','科學','心理學','推理'],level:'B2',subject:'運動科學與遺傳',colour:'#a8452f',title:'The Runner Who Went Too Far',subtitle:'A Missing Checkpoint, Too Much Blood and 640 Metres',zh:'馬拉松冠軍被取消，因為檢查站沒看見她、血又太濃；三十七年後，孫女驗出一樣的數字'},
- {slug:'the-house-that-held-its-breath',topics:['科學','健康','藝術','推理'],level:'B2',subject:'建築與環境健康',colour:'#4f6f73',title:'The House That Held Its Breath',subtitle:'A Grey Nurse, Four Rooms and Ninety Missing Centimetres',zh:'老療養院換了新窗戶就開始鬧鬼，出事的房間全在同一直線上；量一量，房子外面比裡面多了九十公分'}
+ {slug:'the-house-that-held-its-breath',topics:['科學','健康','藝術','推理'],level:'B2',subject:'建築與環境健康',colour:'#4f6f73',title:'The House That Held Its Breath',subtitle:'A Grey Nurse, Four Rooms and Ninety Missing Centimetres',zh:'老療養院換了新窗戶就開始鬧鬼，出事的房間全在同一直線上；量一量，房子外面比裡面多了九十公分'},
+ {slug:'the-class-that-was-too-good',topics:['心理學','科學','健康','推理'],level:'B2',subject:'教育學與統計',colour:'#7a5a8c',title:'The Class That Was Too Good',subtitle:'Nineteen Pupils, a Rubber and a Tin That Nobody Would Open',zh:'十九人的小班突然考進全國最前面，答案卷滿是擦改痕跡，還有匿名信說老師考前「發了東西」'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();

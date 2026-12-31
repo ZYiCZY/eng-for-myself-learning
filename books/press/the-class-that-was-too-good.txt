@@ -1,0 +1,754 @@
+title: The Class That Was Too Good
+subtitle: Nineteen Pupils, a Rubber and a Tin That Nobody Would Open
+level: B2
+subject: 教育學與統計
+colour: #7a5a8c
+intro: 山谷小學的六年級只有十九個學生，去年還在全國平均以下，今年卻考進全國最前面。答案卷上全是擦掉重寫的痕跡，還有一封匿名信說老師考前「發了東西」。老師被停職，卻一句話都不肯解釋。曾經教數學的調查員 Tamsin 有三週時間，要靠統計、考試鑑識、記憶心理學、眼科光學和教育倫理，弄清楚這一班到底是作弊、運氣，還是別的東西。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# The Envelope
+> Describe a result that looks too good to be true.
+> Explain why success can make people suspicious.
+> Notice details in a letter before you know what they mean.
+
+## A list with a mistake in it
+Every June the Examination Board printed a list of all the primary schools in the country, from the best to the worst. Nobody was supposed to call it a race. Everybody called it a race.
+Tamsin Vale knew the list well. She had taught mathematics for eleven years, and for the last four she had worked for the Board. Her job had a long name, but at home she only said, "I check whether things can be true."
+On Monday morning her boss, Henk Overgaard, put the list on her desk. He had drawn a red circle near the top.
+"Skarn," he said. "Class six. Nineteen pupils. Do you know where Skarn is?"
+She did not. She had to look for it. It was at the end of a valley, where the road gave up. The village had a sawmill, a church, a shop that also sold rubber boots, and a school with sixty-one children.
+"Last year these children were a little below the average," said Overgaard. "Thirty-five points out of fifty-nine. The national average is thirty-six. Now they've got forty-five point seven. That's higher than the private schools by the lake." He tapped the circle. "Children don't grow like that. Mushrooms do."
+@table Class six in Skarn
+Test | Average, out of 59 points
+The same children one year earlier | 35.0
+The national average this year | 36.0
+Class six this year | 45.7
+@end
+
+## It has happened before
+Tamsin did not like the sentence about the mushrooms, because she remembered a film.
+In 1982 a group of teenagers at a school in East Los Angeles took a very hard examination in mathematics. Most of them came from poor families, and nobody had expected much of them, except their teacher, Jaime Escalante. They passed. The organisation behind the examination noticed that some of the papers looked alike, and it suspected fourteen of them of cheating. Twelve of them sat the examination a second time. They passed again [1].
+People like to tell this story because it ends well. But Tamsin always thought of the weeks in the middle, when the teenagers already knew that they had done nothing, and nobody else did.
+"Perhaps they're simply good," she said.
+"Perhaps," said Overgaard. "Then it won't hurt them if you look." He put a grey envelope on top of the list. "And there's this. It came on Friday."
+@case The letter without a name
+It was a sheet of lined paper, torn out of an exercise book. There was no name on it and no date.
+Look at class six. Look at what she gives them out of the tin before the exam. It is not fair.
+That was all. The letters were large, almost as tall as a thumbnail, and they did not stay on the lines. They walked straight across them, as if the lines were not there, and at the end of each row they climbed towards the corner of the page.
+"Somebody's disguised their handwriting," said Overgaard.
+"Badly," said Tamsin. She held the paper up to the window. The pencil had been pressed so hard that you could feel the words on the back.
+She wrote in her notebook: Large. Not on the lines. Very hard. Angry? She put a question mark behind the last word, because a question mark costs nothing.
+@end
+
+## Three weeks
+The teacher of class six was called Lotte Brandal. She was thirty-eight and had been at the school for six years. Since Friday she had not been allowed to enter it.
+"What does she say?" asked Tamsin.
+"That's the strange part," said Overgaard. "She says that the children didn't cheat. And when you ask her about the tin, she says nothing at all. She only looks at you. I had her on the telephone for a quarter of an hour, and for ten minutes of it I was listening to a clock."
+The Board would meet in three weeks. If the result was cancelled, the children would have none. Then they could not go to the upper school in the town in autumn, and the teacher would never teach again.
+Tamsin packed a rubber, a magnifying glass, a computer and thick socks. She had learned that in every case there are at least three possible stories. The children were guilty, or they were lucky, or they had really learned something. The mistake is to choose one of them before you get on the bus.
+@key
+A surprising result is a question and not yet an answer. Write down every explanation that is possible, also the ones that you do not like, before you look at the first piece of evidence.
+@end
+
+@words
+examination | n. | an important test | 考試 | sit an examination
+average | n. | the usual or middle amount | 平均 | below the average
+suspicious | adj. | thinking that something is wrong | 起疑的 | make people suspicious
+cheat | v. | act dishonestly in a test or game | 作弊 | cheat in an examination
+valley | n. | low land between hills | 山谷 | the end of the valley
+disguise | v. | change something so that nobody recognises it | 偽裝 | disguise your handwriting
+evidence | n. | facts that show what is true | 證據 | a piece of evidence
+magnifying glass | n. | a glass that makes small things look bigger | 放大鏡 | look through a magnifying glass
+@end
+@quiz
+? Why did the Board become suspicious of class six?
+- The children had refused to write the test.
++ Their average had risen by more than ten points within a year.
+- The school had more pupils than before.
+- The teacher had asked for money.
+= 一年內從 35 分跳到 45.7 分，比全國平均高出將近十分。
+? What happened to the pupils in Los Angeles in 1982?
+- They admitted that they had cheated.
+- They were never tested.
+- Their teacher wrote the test for them.
++ Those who sat the examination again passed it a second time.
+= 十四人被懷疑，十二人重考，又通過了，證明是真本事。
+? What was unusual about the handwriting in the letter?
++ It was very large and did not follow the lines of the paper.
+- It was so small that nobody could read it.
+- It had been written with a machine.
+- It was written in a foreign language.
+= 字很大、不照格線走，這個細節後面很重要。
+? What did the teacher refuse to talk about?
+- The children
+- The examination
++ The tin
+- The headmaster
+= 她說學生沒作弊，但一提到鐵盒就完全不說話。
+@end
+@write Write about a time when somebody did not believe that you had really done something well.
+When I was thirteen I wrote a poem about a tram. My teacher read it twice, and then she asked where I had copied it from. She asked it in a friendly way, and that made it worse. I said that I had written it on the tram. She smiled. For a week I was angry, and then I wrote another one, about a teacher who cannot recognise a tram. She put it on the wall. She never said sorry, but she did move my first poem next to it.
+@end
+
+# Rubber
+> Explain what traces an answer sheet can keep.
+> Describe what happens to a number when too much depends on it.
+> Say what a trace proves and what it does not prove.
+
+## What a machine sees
+The answer sheets were waiting for her in the headmaster's office. There were nineteen of them. On each one there were sixty lines, and on every line there were four small circles, A, B, C and D. The children had to fill in one circle with a pencil.
+A machine reads the sheets and counts the points. But the machine sees more than that. It also notices the pale grey places where a circle was filled in and then rubbed out again. That is not forbidden. Everybody rubs something out. What the Board wants to know is what the old answer was and what the new one is.
+Tamsin counted for two hours with her magnifying glass. Most children in the country change two or three answers in such a test, and about one of them from wrong to right. In class six it was eight. Eight for each child, on average, from wrong to right.
+She counted again, because she did not want it to be true.
+@fig rubbercount | From wrong to right: about one answer for an ordinary pupil, and eight for a pupil in class six.
+"That's a lot, isn't it?" said the headmaster. Johan Falkner was a tall man with a small voice. He had brought her coffee in a cup that said World's Best Grandpa.
+"Yes," said Tamsin. "That's a lot."
+
+## Atlanta
+She knew what Overgaard would say, for he had said it on the telephone already. "Think of Atlanta."
+In Atlanta, in the United States, the results of the schools had been rising for years. There were prizes for it, and money, and the head of the schools became famous. Then somebody counted the rubbed-out places. In some classes there were so many changes from wrong to right that chance could no longer explain them. In 2011 investigators published their report. They had found cheating in forty-four of the fifty-six schools that they had examined. A hundred and seventy-eight teachers and headteachers were named in it. Some of them had met after school and corrected the sheets of their pupils themselves [2].
+"They weren't monsters," said Tamsin on the telephone. "They'd been told that their school would be closed if the numbers weren't good enough."
+"I know the law," said Overgaard.
+There is indeed a law, although no parliament has ever passed it. In the nineteen-seventies the psychologist Donald Campbell wrote that the more a single number is used to make important decisions, the more people will be tempted to spoil it, and the more it will spoil the very thing that it was supposed to watch [3]. If you pay a doctor for every healthy patient, he will send the ill ones away. If you judge a school by one examination, then some schools will teach nothing but this examination, and a few will buy a rubber.
+"Is there any reason in Skarn?" asked Tamsin. She had put the telephone down, and she was asking the headmaster.
+Johan Falkner turned the cup in his hands. Then he opened a drawer and gave her a letter from the district. Schools with fewer than seventy pupils and results below the average will be closed next summer.
+"Sixty-one pupils," he said. "And last year we were one point below."
+@case The cup
+"Who was in the building on the evening after the examination?" asked Tamsin.
+"I was," said the headmaster. "The sheets were in the cupboard. The van only came the next morning, because of the storm."
+"Who's got a key to the cupboard?"
+He did not answer at once. Outside a few small children were running round a tree, and they were shouting numbers.
+"I have," he said. "And Lotte."
+He put the cup down so carefully that it did not make a sound. Tamsin saw that he was not surprised by her questions. He looked like a man who has been asking himself the same ones for days, at night, on his back, with his eyes open.
+"Do you think that she did it?" she asked.
+"I think that I'd have understood it," said Johan Falkner. "And I'm ashamed of that."
+@end
+
+## A motive is not a fact
+In the evening she sat in the only guest room of the village, above the shop, and it smelled of rubber boots. She made a table.
+@table What speaks for cheating
+What we know | What it could mean
+Eight changes from wrong to right for each child | Somebody corrected the sheets, or something else happened in that room
+The school would have been closed | There was a reason, for everybody in the village
+The sheets lay in a cupboard for a night | It would have been possible
+The teacher is silent | She is hiding something, but we do not know what
+@end
+It looked bad. She had seen cases that were decided with less. But all four lines had one thing in common, and it was in the second column. A reason, a chance, a silence. They tell you that a thing could have happened. They do not tell you that it did.
+And something about the sheets bothered her. If you want to improve the results of a class secretly, you rub out a wrong answer here and there, neatly, spread over the whole page. In class six almost all the changes were in the same place. They began on line fourteen, and from there on they went down like stairs.
+@key
+A trace shows that something has happened. It does not tell you who did it, or why. Before you call a trace suspicious, ask what an innocent person would have to do to leave the same one.
+@end
+
+@words
+trace | n. | a small sign that something was there | 痕跡 | leave a trace
+rubber | n. | a thing that removes pencil marks | 橡皮擦 | a small rubber
+tempt | v. | make somebody want to do something wrong | 引誘 | be tempted to cheat
+district | n. | an area with its own local government | 行政區 | a letter from the district
+investigator | n. | a person who tries to find out the truth | 調查員 | the investigators' report
+motive | n. | a reason for doing something | 動機 | a strong motive
+judge | v. | decide how good or bad something is | 評斷 | judge a school
+improve | v. | make something better | 改善 | improve the results
+@end
+@quiz
+? What did Tamsin find on the answer sheets?
++ Far more changes from wrong to right than usual
+- Secret messages between the pupils
+- Nineteen empty pages
+- Answers written in ink
+= 一般學生約改對一題，這班平均每人八題，非常不尋常。
+? What had happened in Atlanta?
+- Pupils had stolen the examination.
++ Teachers and headteachers had corrected answer sheets.
+- The machine had counted wrongly.
+- All the schools had been closed.
+= 2011 年報告指出 44 所學校有作弊，有老師放學後聚在一起改答案。
+? What does Campbell's idea say?
+- Numbers are always false.
+- Schools should not have examinations.
+- Doctors earn too much.
++ When a lot depends on one number, people are tempted to spoil it.
+= 一個數字越被拿來做重大決定，就越容易被扭曲，也越會傷害它原本要衡量的東西。
+? What was strange about the places that had been rubbed out?
+- They were all on the last page.
+- They had been made with ink.
++ They began on line 14 and went down one after the other.
+- They were on every second line.
+= 偷改答案會東一題西一題，這裡卻從第 14 行開始一路往下。
+@end
+@write Think of a number that people are judged by at school, at work or on the internet. What do they do to make it look better?
+In my old job we were judged by how fast we answered the telephone. After a month we were the fastest office in the country. The trick was simple: we picked up at the first ring, said, "One moment, please," and put the telephone down on the desk. The number was wonderful. The customers listened to our conversation about lunch. Then our boss began to count something else, namely how many people called twice about the same thing. After that we became slower, and much better.
+@end
+
+# Small Boats
+> Explain why small groups often have extreme results.
+> Use a simulation to see how far luck can go.
+> Say why a very good year is often followed by a more ordinary one.
+
+## The best and the worst
+There was a second possible story, and Tamsin had to be fair to it. Perhaps nobody had done anything. Perhaps it was luck.
+She explained it to the headmaster's wife, who was serving soup. "Imagine that you throw a coin four times. Then it's easy to get four heads. It happens to one person in sixteen. But if you throw it four hundred times, you'll never get four hundred heads. You'll be somewhere near the middle, however lucky you are."
+A school is like a hand full of coins. In a large school with two hundred children in a year, the clever and the tired and the ones with a cold all balance each other. In a small one, two good children more are enough, and the whole average jumps.
+That is why small schools are often at the very top of such lists. Some years ago people noticed this in America, and a lot of money was spent on making large schools smaller. Then a statistician called Howard Wainer pointed out that somebody had forgotten to look at the other end. Small schools were also very often at the very bottom [4]. Small did not mean good. It meant wobbly.
+"Like boats," said the headmaster's wife. "A small one goes up with every wave. And down."
+Tamsin put down her spoon. She wrote it into her notebook, and in all the years afterwards she never found a better sentence for it.
+
+## A thousand villages
+How high can a wave be? You do not need to guess that. You can build a thousand villages in a computer in which nobody is better than anybody else, and look at what happens.
+```python
+import random
+random.seed(6)
+
+def school(pupils):                         # every pupil: average 36, spread 9
+    points = [random.gauss(36, 9) for _ in range(pupils)]
+    return sum(points) / pupils
+
+for pupils in (19, 200):
+    results = sorted(school(pupils) for _ in range(1000))
+    print(f"{pupils:3} pupils   worst {results[0]:.1f}   best {results[-1]:.1f}")
+```
+```output
+ 19 pupils   worst 27.4   best 42.8
+200 pupils   worst 34.0   best 37.6
+```
+In the large schools hardly anything moved. In the villages it went up and down like a boat, although all the children had been made in the same way.
+@fig smallboats | A thousand invented schools of each size. The small ones reach both ends of the list, and class six is still far above them.
+"So it could be luck," said the headmaster's wife.
+Tamsin looked at the last number for the villages. She looked at the forty-five point seven on her list. She would have liked to say yes.
+"A bit of it, probably," she said. "Two or three points. But not all of it. Out of a thousand lucky villages not a single one gets as high as yours."
+
+## After a good summer
+There was something else that she explained to them, because it would be important later.
+If you have had a very good result, there was usually a little luck in it. Next time the luck stays at home, and the result is a little lower. You have not become worse. You have only gone back towards your own middle. Statisticians call it regression to the mean. It is the reason why the second film is so often disappointing, and why a footballer who has been on the front page often plays an ordinary season afterwards.
+"Then if they had to write it again," said Johan Falkner slowly, "they'd be worse?"
+"A little. Yes. Even if everything was honest."
+"And then everybody would say, 'There you are.'"
+"Not if we tell them before," said Tamsin.
+She took a sheet of paper and wrote on it: If the children are tested again and nobody has cheated, I expect an average between 41 and 46. She wrote the date below it, signed it, and asked the headmaster's wife to put it into the drawer with the tablecloths. A prediction is only worth something if it is older than the result.
+@case The boy at the window
+When she left, it was already getting dark. Next to the school there was a wall, and a boy of about twelve was sitting on it. He had thin legs and a jacket that had belonged to somebody larger.
+"Are you in class six?" asked Tamsin.
+"Are you the woman from the Board?" he asked back. He was looking at her, but not quite at her face. He was looking at a place a little to the left of it, and he screwed up his eyes as if she was standing in front of the sun. There was no sun.
+"I'm Milo," he said. "Is Miss Brandal going to prison?"
+"No," said Tamsin. "Nobody goes to prison because of a test."
+He nodded. He did not look relieved. He jumped down from the wall, walked away, and just before the corner he touched the lamp post with his hand, quickly, like somebody who wants to make sure that it is still there.
+She thought that he was sad. That was right. It was only not everything.
+@end
+@key
+Small groups swing further than large ones, in both directions. If you find a small school, a small town or a small study at the top of a list, look at the bottom of the list too, before you admire it.
+@end
+
+@words
+extreme | adj. | very far from the average | 極端的 | an extreme result
+statistician | n. | a person who works with numbers and data | 統計學家 | a famous statistician
+balance | v. | make equal so that nothing is too much | 抵銷、平衡 | balance each other
+wobbly | adj. | moving from side to side, not steady | 搖晃的 | a wobbly boat
+guess | v. | give an answer without knowing it | 猜 | guess the result
+spread | n. | how far apart values are | 分散程度 | a large spread
+prediction | n. | a statement about what will happen | 預測 | write down a prediction
+relieved | adj. | glad that something bad is over | 鬆了一口氣的 | look relieved
+@end
+@quiz
+? Why are small schools often at the top of such lists?
+- Their teachers are always better.
+- They get easier examinations.
++ With few pupils the average jumps a lot by chance.
+- They have more money.
+= 人數少，平均容易大起大落，所以最前面和最後面都常是小學校。
+? What did the simulation show about class six?
++ Even the luckiest of a thousand invented villages did not reach its result.
+- Its result was perfectly normal.
+- Large schools are always worse.
+- The computer had cheated.
+= 一千個虛擬小村最好的也低於 45.7，運氣只能解釋一部分。
+? What does regression to the mean say?
+- Everybody gets worse with age.
+- Good results are always false.
+- The average is always 36.
++ An unusually good result is often followed by a more ordinary one.
+= 特別好的成績通常帶點運氣，下次會往自己的平均靠近，不代表變差。
+? Why did Tamsin write down her expectation and sign it?
+- The headmaster had asked for her signature.
++ A prediction only counts if it was made before the result.
+- She was afraid of forgetting it.
+- She wanted to frighten the children.
+= 先寫下預測，之後才不能看到結果再改口。
+@end
+@write Describe something in your life that went extremely well once and more normally the next time. Was it luck, skill or both?
+The first time I baked bread, it was perfect. It had a crust like in a film, and my family stood around it with their hands folded. I was sure that I had a gift. The second loaf could have been used to build a bridge. The third was all right, the fourth as well. Today I think that my gift is about as large as the fourth loaf, and that the first one had simply had good weather. I still show people the photograph of the first one.
+@end
+
+# One Line Down
+> Compare two rows of answers and find a hidden order.
+> Explain how a small mistake in a form can spoil a whole page.
+> Say whether it is wise to change an answer in a test.
+
+## Stairs
+On the third day it was raining so hard that the school had to put buckets in the corridor. Tamsin laid the sheet of a girl called Tuva on the headmaster's desk. Tuva had fifty-one points. She also had fourteen rubbed-out places, one below the other, from line fourteen to line twenty-seven.
+Under the magnifying glass you could still see which circle had been filled in first. Tamsin wrote the old answers on a strip of paper. She wrote the correct answers on a second strip. She put them side by side.
+They did not fit. Of course they did not fit; they were the wrong answers.
+She was tired. She rested her elbow on the desk, and it pushed the lower strip a little to the left. It moved by exactly one letter.
+Tamsin stopped breathing for a moment.
+```python
+#        line: 14 15 16 ...                 the first circle that Tuva filled in
+old     = "BDACCABDDBACBA"                  # lines 14 to 27, later rubbed out
+key     = "-BDACCABDDBADBAC"                # correct answers for lines 14 to 29
+
+def fits(shift):
+    return sum(a == key[i + shift] for i, a in enumerate(old))
+
+print("compared with the same line:", fits(0), "of", len(old))
+print("compared with the next line:", fits(1), "of", len(old))
+```
+```output
+compared with the same line: 2 of 14
+compared with the next line: 13 of 14
+```
+The old answers had not been wrong at all. They had been standing on the wrong line.
+@fig onelinedown | Tuva's first answers were right, but each of them stood one line too high. She did not correct her knowledge. She corrected the place.
+Somebody who does not know the answers cannot make such a mistake. If she had only been guessing, about one in four would have fitted. These wrong answers were the best proof she had seen so far that the girl had known the right ones.
+She took the next sheet, and the next. It was the same with eleven others. Every one of them had begun to climb down at line fourteen. The seven children who had no stairs on their sheets were the slow ones. They had not got as far as line fourteen when it happened.
+When what happened?
+
+## Twenty past ten
+"Oh," said Johan Falkner. He sat down. "Oh, dear God. The slip."
+It had been a day with a storm. The telephone line had been down since the night, and the internet as well. The examination had begun at nine. At a quarter past ten the caretaker of the church had come running with a wet sheet of paper. In the church tower there was still a radio connection, for emergencies, and the Board had been trying to reach the school there.
+Correction. Question 14 has been removed from the booklet. The answer sheets could not be printed again. Pupils must leave line 14 empty and continue on line 15.
+All the other schools had read this in the morning, before the start. In Skarn the headmaster had read it aloud at twenty past ten. By then twelve children had already passed that place. They had written the answer to the next question on line fourteen, the one after that on line fifteen, and so on, down the whole page.
+"There was a terrible noise," said the headmaster. "Tuva cried. Lotte said, 'Take your rubbers, my dears. Slowly, from the bottom to the top, so that you don't lose anything.' For ten minutes you heard nothing but rubbing. It sounded like mice."
+"And you didn't tell anybody?"
+"I did!" He had jumped up. "I wrote it in the report about the examination, on the same day. Page two, under Special Events."
+Tamsin telephoned the Board. It took a while. Somebody had to go to the cellar. The report from Skarn was there, in a box with four hundred others. It had arrived on time. It had a stamp. Nobody had opened it.
+@case A quiet minute with Overgaard
+"Page two," said Tamsin into the telephone.
+She could hear her boss breathing. She could hear him turn over a sheet of paper, and turn it back.
+"We removed a question from the test on the last evening," said Henk Overgaard in the end. "That was us. Then we wrote to four hundred schools, and one of them couldn't be reached. That was us as well. And then our own machine told us that this one school was suspicious." He was silent. "And I said the thing about the mushrooms."
+"Yes," said Tamsin.
+"Don't put the mushrooms in the report."
+"I'll think about it," said Tamsin.
+@end
+
+## Should you change an answer?
+At supper the headmaster's wife wanted to know something quite practical. "My mother always said, 'In a test you should stay with your first answer. The first feeling is the right one.'"
+Many people believe that. Psychologists have looked at it carefully, on real tests, with a magnifying glass, just like Tamsin. When pupils change an answer, they mostly change it from wrong to right, and most people who change something gain by it [5].
+"Then why does everybody think the opposite?"
+"Because it hurts more," said Tamsin. "If you had the right answer and changed it, you'll remember it until you're ninety. If you changed a wrong one into a right one, you've forgotten it by the time you're at the bus stop."
+@key
+Look at mistakes in a row, not one at a time. Mistakes that come from not knowing are scattered. Mistakes that come from a wrong place, a wrong line or a wrong unit have an order, and the order tells you what happened.
+@end
+
+@words
+strip | n. | a long narrow piece | 長條 | a strip of paper
+elbow | n. | the part where your arm bends | 手肘 | rest your elbow on the desk
+booklet | n. | a small thin book | 小冊子 | the examination booklet
+slip | n. | a small piece of paper | 紙條 | read the slip aloud
+emergency | n. | a sudden dangerous situation | 緊急情況 | for emergencies
+scattered | adj. | spread over a wide area without order | 散落的 | scattered mistakes
+gain | v. | get something useful | 獲益 | gain two points
+opposite | n. | something completely different | 相反 | think the opposite
+@end
+@quiz
+? What did Tamsin discover when the strip moved?
+- Tuva had copied from her neighbour.
++ The old answers were right, but they were one line too high.
+- The correct answers had been printed wrongly.
+- Tuva had only guessed.
+= 舊答案往下移一行就幾乎全對，代表她本來就會，只是填錯行。
+? Why had the children written on the wrong lines?
+- They could not count.
+- The teacher had given them the wrong sheet.
+- They had been looking out of the window.
++ A question had been removed, and the school learned too late that line 14 had to stay empty.
+= 考試局臨時抽掉一題，通知卻因暴風雨十點二十分才送到。
+? Why were there no stairs on seven of the sheets?
++ These children had not reached line 14 when the message came.
+- These children had cheated better.
+- They had written with a pen.
+- They had been ill.
+= 寫得慢的七個人還沒寫到第 14 行，所以不用搬答案。
+? What does research say about changing an answer in a test?
+- You should never do it.
+- It makes no difference at all.
++ Most changes go from wrong to right.
+- Only clever pupils may do it.
+= 多數修改是從錯改對；我們只是比較記得「改錯」的那幾次。
+@end
+@write Describe a mistake that had an order in it, so that somebody could find out what had gone wrong.
+Last year everybody in our family arrived at the wrong time for my grandfather's birthday. My aunt was an hour early, my cousin was an hour early, and the uncle from Lisbon was exactly on time. If we had simply been careless, we would all have come at different times. But it was always exactly one hour. Grandfather had invited us by telephone, and he had looked at the clock in the kitchen. Nobody had changed it since the summer. The uncle from Lisbon has a clock like that as well.
+@end
+
+# The Tin
+> Explain why testing yourself helps you to remember.
+> Compare what learners feel with what they really keep.
+> Decide what a silence can mean.
+
+## Not guilty, but not explained
+So nobody had touched the sheets. Tamsin could have gone home. In the shop people were already smiling at her.
+But the letter was still in her bag. Look at what she gives them out of the tin. And there was a second thing. The stairs explained the rubbed-out places. They did not explain why Tuva had known fifty-one answers. Two or three points could be luck. There were still seven or eight points left, and somebody had to have put them into the heads of these children.
+She rang at the door of Lotte Brandal. The teacher lived above the bakery. She was small, her hair was untidy, and she had been crying, but not today.
+"Tell me what you did this year," said Tamsin. "Not on the day of the examination. In the whole year."
+Lotte Brandal looked at her for a long time. Then she fetched a box of cards.
+
+## Forgetting on purpose
+"Every Wednesday we had the Hour of Mistakes," said the teacher. "No books. I ask something that we learned a week ago, or a month ago, or before Christmas. Everybody writes down what they still know. No marks. Then we look at it together. The best mistake gets a biscuit."
+At first the children had hated it. They wanted to read the page again instead. That felt much better. You read it for the second time, everything looks familiar, and you think: I know that.
+In a well-known experiment students had to learn a text. Some of them read it again and again. Others read it and then had to write down what they remembered, without looking. After five minutes those who had read it again were better, and they were also surer of themselves. But a week later it was the other way round. Those who had tested themselves remembered clearly more [6].
+@fig crossing | After five minutes reading again wins. After a week the ones who tested themselves remember more.
+"Fetching something out of your head is hard," said Lotte Brandal. "But it's a path in the snow. Every time you walk along it, it gets better. If you only look at the path from the window, it snows over."
+"And you believed in them," said Tamsin.
+The teacher laughed for the first time. "I know that story as well. You tell a teacher that a child's a genius, and it becomes one. In the sixties there was a famous book about it. Later people looked at it more carefully, and there was some truth in it, but the effect was mostly small, and it didn't last long [7]. I like my pupils. That isn't a method. It's only the reason why I looked for one."
+@table What Lotte Brandal did with class six
+What | How often
+Hour of Mistakes, without books | Every Wednesday
+Questions from last week, last month and last term, mixed | In every lesson, for five minutes
+Every pupil explains something to somebody else | On Fridays
+@end
+Tamsin had been a teacher herself. She could see that it was good. She could also see that it was not enough for eight points.
+
+## The question that was not answered
+"And the tin?" she said.
+It was as if somebody had closed a window. The teacher put her cards back into the box, one after the other.
+"There's a letter," said Tamsin. "Somebody's written that you give the children something out of a tin before the exam. The Board will ask you. I'm asking you first."
+"I can't tell you that."
+"Was it something that they could swallow?" She had to ask it. There had been a school in the south with tablets.
+"No!"
+"Were there answers in it?"
+"No."
+"Then why don't you just say it?"
+"Because I promised them," said Lotte Brandal. She was very pale. "I promised every single one of them. You can throw me out. I've been thinking about it for a week. If you've promised something to a child and you only keep it as long as it costs nothing, then you haven't promised anything."
+@case What Tuva said
+The girl was standing in front of the bakery with a loaf under her arm. She must have been waiting for some time, because she had eaten one end of it.
+"Did Miss Brandal give you something before the exam?" asked Tamsin.
+"Yes," said Tuva at once. Then she put her hand over her mouth.
+"What was it?"
+The girl shook her head.
+"Did everybody get something?"
+"Only the back row," said Tuva through her fingers. "Eight of them." And because she was an honest child, and it had to come out somewhere, she added very quickly, "It isn't bad! It's only bad if the parents find out!"
+Then she ran away, and she left Tamsin with half a sentence in her hand.
+Only the back row.
+Tamsin went back to the headmaster's office and took out the results. She made two groups. Eleven children had been sitting in the front. In one year they had gained nine points on average. Eight children had been sitting in the back. They had gained thirteen.
+Whatever was in this tin, it worked.
+@end
+@key
+If something feels easy while you are learning it, be careful. The feeling of knowing comes from seeing a thing again. Knowing itself shows only when the book is closed.
+@end
+
+@words
+familiar | adj. | well known to you | 熟悉的 | it looks familiar
+remember | v. | keep something in your mind | 記得 | remember more
+genius | n. | an extremely clever person | 天才 | the child is a genius
+method | n. | a way of doing something | 方法 | a new method
+swallow | v. | make something go down your throat | 吞下 | swallow a tablet
+pale | adj. | having little colour in the face | 蒼白的 | she was very pale
+promise | v. | say that you will certainly do something | 承諾 | promise a child
+row | n. | a line of people or seats | 一排 | the back row
+@end
+@quiz
+? What happened in the Hour of Mistakes?
+- The children copied a text.
+- The teacher read a story aloud.
++ The children wrote down what they still knew, without books and without marks.
+- The children corrected the teacher.
+= 不看書、不打分數，把還記得的寫出來，再一起看錯在哪裡。
+? What did the experiment with the text show?
++ After a week the students who had tested themselves remembered more.
+- Reading a text again is always best.
+- Nobody remembers anything after five minutes.
+- Students who are sure of themselves are always right.
+= 五分鐘後重讀組較好也較有自信，一週後反而是自我測驗組記得多。
+? What does Lotte Brandal think about the famous book from the sixties?
+- It is a complete lie.
+- It works with every child.
+- She has never heard of it.
++ There is some truth in it, but the effect is mostly small.
+= 期望效應存在，但後來的研究認為多半很小、也不持久。
+? Why did she not explain the tin?
+- She was afraid of prison.
++ She had promised the children not to tell.
+- She had forgotten what was in it.
+- The headmaster had forbidden it.
+= 她答應過每個孩子要保密，寧可丟工作也不說。
+@end
+@write Explain to a younger student how to study for a test. Use a picture from everyday life.
+Imagine that your head is a kitchen, and that you want to be able to cook without a recipe. You can read the recipe ten times on the sofa. You will feel like a cook. But then you stand at the stove and do not know whether the eggs come first. So close the book on the first day, and try. It will taste terrible. Look at what was missing, and try again on the third day, and then a week later. In the end you will not remember the recipe at all. You will only be hungry, and your hands will know the rest.
+@end
+
+# The Letter E
+> Explain what happens in the eye of a short-sighted person.
+> Use the results of a study without making them bigger than they are.
+> Say why a problem can stay invisible for years.
+
+## The last row
+On the fifth day Tamsin did something that she should have done on the first. She went into the classroom of class six when it was empty, and she sat down in the last row.
+It was an old, long room with a high ceiling. The blackboard was a long way off. On it there was still a sentence from the day before the examination, in the teacher's small round handwriting. Tamsin could read it. Tomorrow is only a Thursday.
+She had good eyes. She had never thought about it before. That is how it is with good eyes.
+On the back wall, where you would only see it if you turned round, somebody had fixed four small pencil lines on the floor and on the wall, with a ruler. Beside one of them it said *6 metres*. And when she looked across the room from there, she noticed a sheet of paper next to the blackboard. She had taken it for something from an English lesson. It was a large letter E. Below it there were smaller ones, and below them still smaller ones. They were lying on their backs, on their faces and on their sides.
+Tamsin stood up so quickly that the chair fell over.
+Only the back row. Something that is not bad. Something that works. Something that the parents must not find out about.
+
+## A picture in the wrong place
+"It's quite simple," said Doctor Hugo Lam. He was the eye doctor in the hospital, two hours down the valley. He drew an eye on a paper towel. "There's a lens in the front, and it makes a picture. At the back there's a kind of screen. If the eye's got the right length, the picture falls exactly on the screen. In a short-sighted child the eye has grown a little too long. Then the picture is already finished before it gets to the screen, and what arrives there is fog."
+@fig longeye | In a short-sighted eye the picture of a distant thing is formed in front of the screen. A lens that spreads the light moves it back.
+"Near things are all right," he said. "A book, a telephone, a beetle. But the blackboard's fog, and the bus number, and the faces on the other side of the street. A piece of glass that spreads the light a little, that's all it needs. It costs less than a pair of shoes."
+"And why does nobody notice it?"
+"Who's supposed to notice? The child doesn't know that other people see more. It thinks that the world looks like that. The teacher thinks that it isn't paying attention. And it doesn't pay attention, either. You try to look at fog for six hours."
+
+## What is known, and what is hoped
+Tamsin was from the Board. She wanted to know how much it brings.
+Doctor Lam knew the studies. In the west of China scientists had visited more than two hundred and fifty primary schools. Only about one in seven of the children who needed glasses had any. By lot some schools were given free glasses, and others only got a prescription. At the end of the school year the children with the free glasses were a little better in mathematics [8]. In Baltimore, in the United States, more than two thousand pupils took part in a similar study. On average the gain in reading was small there, too. But among the pupils who had been the weakest at the beginning it was three times as large [9].
+"A little," repeated Tamsin.
+"On average. A lot of the children didn't wear their glasses at all. And in an average there are always some who could nearly manage without, and some who have never read a word on the blackboard in their lives." He crumpled up the paper towel. "Glasses don't make anybody clever, Miss Vale. They only switch on the light. If there's nothing in the room, you'll see an empty room very clearly."
+But in this room there had been a teacher with a box of cards.
+@case In the bakery
+Tamsin put an E on the table. She had copied it from the wall. She did not say anything.
+Lotte Brandal looked at the letter for a long time. Then she began to cry, silently, and she nodded at the same time.
+"You haven't told me anything," said Tamsin. "I found it. You've kept your promise."
+The tin had been made for biscuits. There was a picture of a castle on it. Until three years ago there had been an optician in the village, an old woman called Isolde Winther. When she died, nobody wanted her shop. The teacher had found the tin when they were clearing it out. There were eight pairs of children's glasses in it, never collected and never paid for.
+"I'd noticed that some of them copied from their neighbours," she said. "Not the answers. The questions. They couldn't see the questions." So she had made a test with the E. She had let them try on the glasses, one after the other, until somebody said, "Oh."
+"They all say it," said Lotte Brandal. "Only that. 'Oh.'"
+"And the parents?"
+"In the village they believe that glasses make the eyes weak. That if you once start with them, you can never stop. Elof's father threw his sister's into the stove." She wiped her nose. "So they put them on at school. In the morning they came to the tin, and in the afternoon they put them back. And on the day of the exam as well. That's what I gave them."
+@end
+Doctor Lam knew that belief, too. In the Chinese study they had checked it afterwards. The eyes of the children with glasses had not become worse than those of the others. They had even stayed a tiny bit better [10].
+@key
+Before you say that somebody is lazy, ask what they can see and hear from where they are sitting. A child does not complain about something that it has never known to be different.
+@end
+
+@words
+short-sighted | adj. | not able to see distant things clearly | 近視的 | a short-sighted child
+lens | n. | a curved piece of glass or part of the eye | 鏡片、水晶體 | the lens of the eye
+fog | n. | thick cloud near the ground | 霧 | the blackboard was fog
+blackboard | n. | a dark board that a teacher writes on | 黑板 | read the blackboard
+prescription | n. | a doctor's written order | 處方 | a prescription for glasses
+optician | n. | a person who makes and sells glasses | 配鏡師 | the village optician
+attention | n. | when you watch or listen carefully | 注意力 | pay attention
+collect | v. | go and get something that is yours | 領取 | collect your glasses
+@end
+@quiz
+? What happens in a short-sighted eye?
+- The eye is too small for the light.
+- The colours are exchanged.
++ The picture of distant things is formed in front of the screen at the back.
+- The eye cannot see near things.
+= 眼球太長，遠處的影像在視網膜前就成形，到後面只剩一片霧。
+? Why did the children not complain?
++ They did not know that other people saw more.
+- They were afraid of the doctor.
+- They did not like the blackboard.
+- They had been told to be quiet.
+= 從小看到的就是模糊的，他們以為世界本來就長這樣。
+? What did the studies in China and Baltimore find?
+- Glasses make every child a genius.
+- Glasses are bad for reading.
+- Nobody wore the glasses.
++ On average there was a small gain, and in Baltimore the weakest pupils gained most.
+= 平均只進步一點，但巴爾的摩原本成績最弱的學生進步最多。
+? What was in the tin?
+- Answers for the examination
++ Glasses that nobody had collected
+- Tablets
+- Biscuits for the best mistake
+= 過世的配鏡師留下的八副兒童眼鏡，早上戴、放學放回去。
+@end
+@write Describe a moment when you suddenly understood that other people see, hear or taste something differently from you.
+My father cannot see the difference between red and green. We found out when he was forty. He had been praising my mother's green dress for years, and it was red. He was not embarrassed. He was interested. He walked through the flat and asked about everything, "And this?" In the evening he sat in front of the tomato plants, and he said that he had always wondered how other people knew when to pick them. He had simply tasted one every day. I have never again said that something is obvious.
+@end
+
+# Nobody's Handwriting
+> Read an old clue again with new knowledge.
+> Explain the difference between treating people equally and treating them fairly.
+> Judge an action that was kind and wrong at the same time.
+
+## Eight pairs
+It should have been the end of the story. On the evening of the sixth day Tamsin was lying on her bed above the shop. She had a report in her head, and it was a good one.
+Then she sat up again.
+It is not fair. Who writes something like that?
+A jealous neighbour would have written, "She is cheating." A parent would have written, "She is giving my child glasses." An enemy would have written something about money. It is not fair is what you say when you are twelve.
+She took out the letter and laid it under the lamp. The large letters. The words that walked across the lines as if the lines were not there. The pencil, pressed so hard into the paper that you could feel it on the back.
+On the first day she had written: Angry? Now she held the sheet at arm's length and half closed her eyes, until everything became soft. The thin blue lines disappeared. Only the big black letters were left.
+Nobody had disguised this handwriting. Whoever had written this had not been able to see the lines.
+
+## The nineteenth place
+There were nineteen children in class six. Eleven in the front could see the blackboard. Eight in the back had got something out of the tin. She had added it up a dozen times, and it had always come to nineteen.
+But on the plan of the classroom there was one more table. It stood by itself at the window. Somebody was sitting there who had been counted with the front, because it was not in the back row.
+@table Points of class six, one year before and in the examination
+Group | Before | After
+Ten children in the front | 36 | 46
+Eight children with glasses | 35 | 48
+One child at the window | 25 | 24
+@end
+Everybody had gained, and one child had not. It had been hidden in the average, as a stone is hidden in a sack of potatoes. She had calculated with groups, and a group does not have a face.
+She put on her boots.
+@case On the wall
+He was sitting on the wall next to the school, as on the first evening. This time she stopped quite close to him, so close that he could see her.
+"Milo," said Tamsin. "I got your letter."
+For a while he only moved his feet.
+"I was the last one," he said. "It went in the order of the alphabet, and then I'd got a cold. And when I came back, there was only one left, and it wasn't strong enough. I could see the E. But only the big one. I could have seen that anyway." He rubbed his nose with his sleeve. "She said, 'We'll find something for you, Milo.' She wrote to somebody. But nobody came."
+"And then you wrote, too."
+"I thought that somebody would come and look into the tin. I thought, then they'll see that there's nothing in it any more, and they'll bring some new ones." His voice became very small. "I didn't write anything about her. I only wrote that it isn't fair. I didn't know that they'd take her away."
+Tamsin sat down on the wall beside him. It was wet. Down in the village the lights were being switched on, one after the other. She suddenly understood that for him they were not lights. They were large yellow flowers without edges.
+"It wasn't fair," she said. "You were right. You only wrote it to the wrong people. Or no. You wrote it to the right people. They only read it wrongly."
+@end
+
+## Three letters in a cellar
+The teacher had in fact written. She had written to the district in October, in January and in March. Nine children in my class cannot see the blackboard. I ask for an eye examination for the whole school. In October she had been told that the matter would be passed on. In January there had been no answer. In March she had been sent a brochure about healthy breakfasts.
+Tamsin was very angry, and she used the anger to think.
+Giving everybody the same thing sounds fair. Everybody gets the same blackboard, the same sheet, the same ninety minutes. But if one child cannot see the blackboard, the same thing is not the same any more. That was what the teacher had understood.
+@fig samefair | The same place for everybody is equal. But one child sees nothing from there. Fair means asking what each of them needs.
+And all the same she had made mistakes, and Tamsin was going to write them down as well. The glasses had been chosen by guessing. Doctor Lam had examined the eight children that same week, and for five of them the strength was not right. That does not destroy an eye, he said, but it gives you headaches, and with a child you must first find out whether there is something worse behind it. The parents had known nothing. A child had been told to have a secret from its mother and father. That is a door which one should never teach children to open, not even for the best of reasons, because the next person who asks a child for a secret may not have a tin with glasses in it.
+"I know," said Lotte Brandal, when Tamsin read this part to her. "I've known it every single day. I just thought that the blackboard was today, and the parents were some time."
+"And Milo?"
+The teacher closed her eyes. "I counted the ones that I'd helped," she said. "One should always count the others."
+@key
+An average can go up while one person stays behind. When a group does well, ask for the one for whom it did not work, and ask that person first what is missing.
+@end
+
+@words
+clue | n. | something that helps you to find the answer | 線索 | read an old clue again
+jealous | adj. | unhappy because somebody has what you want | 嫉妒的 | a jealous neighbour
+fair | adj. | treating people in the right way | 公平的 | it is not fair
+sleeve | n. | the part of a shirt that covers your arm | 袖子 | rub it with your sleeve
+strength | n. | how strong something is | 強度、度數 | the strength of the glasses
+brochure | n. | a thin book with information | 小冊子 | a brochure about breakfast
+secret | n. | something that is not told to others | 祕密 | keep a secret
+equal | adj. | the same for everybody | 相等的 | equal chances
+@end
+@quiz
+? What did the large handwriting really mean?
+- The writer wanted to hide.
+- The writer was very angry.
++ The writer could not see the lines on the paper.
+- The writer was a small child who could not write.
+= 不是偽裝筆跡，而是看不見格線，字才又大又歪。
+? Why had nobody noticed Milo in the results?
++ He had been counted together with the front group, and the average hid him.
+- He had not taken part in the examination.
+- His sheet had been lost.
+- He had the best result.
+= 他坐窗邊、被算進前排，平均一拉就看不出只有他退步。
+? What had Milo wanted when he wrote the letter?
+- The teacher should be punished.
+- The examination should be repeated.
+- The others should give their glasses back.
++ Somebody should see that the tin was empty and bring more glasses.
+= 他只希望有人來看看，發現眼鏡不夠，沒想到會害老師停職。
+? What did Tamsin criticise about the teacher?
+- She had been too strict.
++ She had made children keep a secret from their parents, and she had only guessed the strength.
+- She had not written to the district.
+- She had taken money for the glasses.
+= 出發點是好的，但要孩子瞞著父母、度數又用猜的，這兩點是錯的。
+@end
+@write Describe a rule that is the same for everybody and still not fair. How could it be changed?
+In our library everybody may borrow five books for two weeks. That sounds fair. My neighbour drives a bus from five in the morning, and she reads two pages before she falls asleep. She has been paying fines for a year. I read a book in a day, and I am always waiting. If you asked us, we would change places at once: she would take one book for two months, and I would take ten for a week. The rule would have more words then. But she would find out at last who the murderer is.
+@end
+
+# Tomorrow Is Only a Thursday
+> Plan a test that everybody can trust.
+> Compare a prediction with a result.
+> Say what should change after a case has been solved.
+
+## A second examination
+"They don't have to do it," said Tamsin to the Board, on the telephone. "They've been cleared. The sheets are explained."
+"I know," said Overgaard.
+It was the children who wanted to. Tuva had made a list, and all of them had signed it. We want to write it again so that nobody can say anything. Below that, in very large letters that went across the lines, stood the name Milo.
+This time everything was done as it should have been done from the beginning. The Board took questions that nobody in the valley had ever seen. Two people who did not know the children came to watch. The sheets were numbered, without names, and they were marked in another town by somebody who had only been told, "Nineteen sheets, please." And next to the blackboard stood Doctor Lam, with a large suitcase.
+He had been in the village since Tuesday. He had examined all sixty-one children. He had also held an evening for the parents in the church, with coffee. He had put the letter E on the altar and had asked the grown-ups to read it from the last bench. A third of them could not.
+Elof's father had stood there for a long time with his cap in his hand. "I thought that the hymn numbers were only for the front," he had said.
+
+## Oh
+Milo's glasses were ready on the morning of the examination. They were thick, and they had blue frames. He held them in his hands as if they were an egg.
+"You don't have to," said Lotte Brandal. She was not allowed to stay in the room during the test. But she was allowed to say good morning.
+He put them on. He looked at the floor first, then at his hands. Then he turned his head to the window.
+Behind the school stood the birch tree that the little ones always ran around. He had known it for twelve years. He had known that it was green at the top and white at the bottom. It was windy, and Milo looked and looked.
+"It's got pieces," he said.
+Nobody laughed.
+"The leaves," said the teacher. Her voice did not quite obey her. "Yes. Each one by itself."
+"Do they always move like that?"
+"Always," said Lotte Brandal.
+He looked at the tree until the bell rang. He was the only one in the room who was not afraid of the examination at all, because he had completely forgotten it.
+@case The drawer with the tablecloths
+The result came on Monday. The headmaster read it out in the kitchen, and because of his small voice they all had to come close.
+The average was forty-three point nine.
+For a moment it was quiet. "That's lower," said Johan Falkner. He had turned pale. "That's nearly two points lower."
+His wife was already at the drawer. She took out the sheet of paper from under the tablecloths, and she read it aloud, with the date. If the children are tested again and nobody has cheated, I expect an average between 41 and 46.
+"The luck stayed at home," she said. "And the children were there."
+Tamsin saw that there was one more line under the results. It was not important for the Board. Number seventeen had had twenty-four points the first time. Now it was thirty-three.
+"One pair of glasses doesn't bring nine points," said Doctor Lam sternly. "Not on one morning. He'll have had luck, too. I want that to be in the report."
+"It'll be in the report," said Tamsin. Then she had to go out for a moment and look at the tree.
+@end
+@fig twotries | The first and the second examination. A little lower, as predicted, and still far above the average.
+
+## What was written down
+Three weeks after the grey envelope the Board met. The result of class six was valid, both times. The Board apologised to the children, in a letter with a real signature. It was a short letter, and it did not contain the word "unfortunately".
+@table What each subject added
+Subject | What it said
+Statistics | Small classes swing, but not as far as that
+Forensics | The rubbed-out answers were right, one line too high
+Psychology | Closing the book teaches more than reading it again
+Optics | For eight children the blackboard had been fog
+Medicine | Glasses do not make the eyes weaker
+Social science | One number that decides everything spoils everything
+Ethics | A kind secret is still a secret
+@end
+Lotte Brandal got her class back, and also a written warning. She hung it up in the kitchen. "It's correct," she said. "I'd rather have a correct warning than a wrong medal."
+The district did not close the school. It did something that was cheaper and took longer to be thought of. Every autumn a small bus now drives through the valley, with an E on the side, and it stops at eleven schools. In the first year it found a hundred and six children who had been sitting in the fog. In the reports of forty of them it had said: Does not pay attention.
+And Henk Overgaard? He had a new rule written on the wall of his office, where the list used to hang. If a school is suspiciously good, one must first open the box in the cellar. And if a school is suspiciously bad, one should send somebody to sit down in the last row.
+Tamsin has kept the grey envelope. Sometimes, when she visits a school, she takes a sheet of lined paper out of it and shows it to the teachers. She asks them what they notice.
+"Very angry," they say, or, "disguised," or, "somebody who can't spell."
+Then she asks them to hold it at arm's length and to half close their eyes.
+But what she likes best is to think of the last week before the holidays. In Skarn it was a Thursday again. The windows were open, and the birch tree was moving in the wind, each leaf by itself. At the table by the window a boy with blue glasses was drawing something in his exercise book. He was drawing very small, and he stayed on the lines.
+@key
+A good investigation does not end when you know who did not do it. It ends when the next child does not have to write a letter.
+@end
+
+@words
+trust | v. | believe that something is honest and good | 信任 | a test that you can trust
+mark | v. | check and give points to written work | 批改 | mark the sheets
+altar | n. | the holy table in a church | 祭壇 | the letter on the altar
+frame | n. | the part around glasses or a picture | 鏡框、框 | blue frames
+birch | n. | a tree with white bark | 樺樹 | a birch tree in the wind
+sternly | adv. | in a serious and strict way | 嚴肅地 | say it sternly
+valid | adj. | officially accepted | 有效的 | a valid result
+apologise | v. | say that you are sorry | 道歉 | apologise to the children
+@end
+@quiz
+? How did the Board make sure that the second test could be trusted?
+- The teacher marked the sheets herself.
+- The children got the same questions again.
++ The questions were new, and the sheets were marked without names in another town.
+- Only the best pupils took part.
+= 新題目、外人監考、只編號不寫名字、別的城市批改，避免先入為主。
+? Why was the lower average no reason for doubt?
++ Tamsin had predicted it, because a very good result usually contains some luck.
+- The second test was easier.
+- Nobody read it.
+- Milo had been ill.
+= 她事先寫下預測 41 到 46 分，43.9 正好落在裡面，是回歸平均。
+? What did Doctor Lam insist on?
+- That glasses bring nine points
+- That the parents should leave
+- That the examination should be cancelled
++ That Milo's nine points could not all come from the glasses
+= 才戴一個早上的眼鏡不可能帶來九分，其中也有運氣，要誠實寫進報告。
+? What changed in the valley afterwards?
+- The school was closed.
++ A bus came every autumn to test the eyes of the children.
+- Examinations were forbidden.
+- The teacher became headmistress.
+= 每年秋天有視力檢查車巡迴十一所學校，不必再靠匿名信。
+@end
+@write Write the letter that the Board should have sent to class six. It should be short, honest and without excuses.
+Dear class six, we made three mistakes. We removed a question at the last moment, we did not reach you in time, and then we did not read what your headmaster had written to us. After that we believed our machine and not you. You did nothing wrong. Your result is valid. Your teacher is coming back on Monday. We have hung your list with the nineteen names in our office, at a height where we have to look at it every day. One of the names is written larger than the others. We can read it very well. The Examination Board
+@end
+
+@refs
+[1] 'Stand and Deliver' teacher inspired inner-city students, HeraldNet; and Jaime Escalante, obituary report, ABC7. | https://www.heraldnet.com/news/stand-and-deliver-teacher-inspired-inner-city-students
+[2] Report details "culture of cheating" in Atlanta schools. Education Week, July 2011. | https://www.edweek.org/teaching-learning/report-details-culture-of-cheating-in-atlanta-schools/2011/07
+[3] Campbell, D. T. Assessing the impact of planned social change. Dartmouth College, 1976; described in Campbell's law, Wikipedia. | https://en.wikipedia.org/wiki/Campbell%27s_law
+[4] Wainer, H. The most dangerous equation. American Scientist 95, 2007. | https://sites.stat.washington.edu/people/peter/498.Sp16/Equation.pdf
+[5] Kruger, J., Wirtz, D. and Miller, D. T. Counterfactual thinking and the first instinct fallacy. Journal of Personality and Social Psychology 88, 2005. | https://pubmed.ncbi.nlm.nih.gov/15898871/
+[6] Roediger, H. L. and Karpicke, J. D. Test-enhanced learning. Psychological Science 17, 2006. | https://pubmed.ncbi.nlm.nih.gov/16507066/
+[7] Jussim, L. and Harber, K. D. Teacher expectations and self-fulfilling prophecies. Personality and Social Psychology Review 9, 2005; on Rosenthal and Jacobson, 1968. | https://www.gwern.net/doc/statistics/bias/publication/2005-jussim.pdf
+[8] Ma, X. et al. Effect of providing free glasses on children's educational outcomes in China: cluster randomized controlled trial. BMJ 349, 2014. | https://pmc.ncbi.nlm.nih.gov/articles/PMC4172821
+[9] Neitzel, A. J. et al. Effect of a randomized interventional school-based vision program on academic performance of students in grades 3 to 7. JAMA Ophthalmology 139, 2021. | https://pmc.ncbi.nlm.nih.gov/articles/PMC8430909
+[10] Safety of spectacles for children's vision: a cluster-randomized controlled trial. American Journal of Ophthalmology 160, 2015. | https://pubmed.ncbi.nlm.nih.gov/26284747/
+@end
