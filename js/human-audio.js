@@ -4,7 +4,7 @@ import {HUMAN_AUDIO,HUMAN_LESSONS,ACTING_SCRIPTS} from './human-audio-catalog.js
 import {NEURAL_SCENES,NEURAL_WORD_SLUGS,NEURAL_WORD_BASE} from './neural-audio-catalog.js?v=20261217-voice2';
 import {RECORDED_LINES,RECORDED_LINE_BASE} from './recorded-lines-catalog.js?v=20261225-gemini1';
 import {NEURAL_LINES,NEURAL_LINE_BASE} from './neural-lines-catalog.js?v=20261231-wheat1';
-import {BOOK_LINES,BOOK_LINE_BASE} from './book-lines-catalog.js?v=20261231-street1';
+import {BOOK_LINES,BOOK_LINE_BASE} from './book-lines-catalog.js?v=20261231-heron1';
 import {lineKey} from './voice-key.js?v=20261215-audio1';
 import {duckMusic} from './music-player.js?v=20261217-voice2';
 import {claimAudio,onAudioClaim} from './audio-arbiter.js';
