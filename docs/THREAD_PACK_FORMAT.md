@@ -186,14 +186,19 @@ AI 只回一個 JSON：
 ```text
 {"format":"ecu.interaction-response","schemaVersion":1,"requestId":"照抄","replies":[
   {"id":"r1","packId":"照抄","threadId":"照抄","parentId":"照抄 targetCommentId","author":"角色名","body":"英文回覆","score":0}
+],"reactions":[
+  {"packId":"照抄","threadId":"照抄","targetCommentId":"照抄 targetCommentId","likeCount":7}
 ]}
 ```
 
 - `parentId` 是請求裡的 `targetCommentId`（主文填 `null`），或同一個檔案裡另一則回覆的 `id`。
 - 一次最多 200 則，`id` 不能重複；`author` 最多 60 個字、`body` 最多 10000 個字；`score` 選填。
+- `reactions` 選填：使用者選中的那幾則各收到多少模擬愛心。`targetCommentId` 一定是請求裡的 `targetCommentId`（主文填 `null`），不能指向 AI 新寫的回覆或其他留言；同一則只寫一次。
+- `likeCount` 是那一則的總數，0 以上的整數，不是增加量。重匯不會累加；數字不同會換成新的總數；比較舊的請求不會蓋掉比較新的。有 `reactions` 時 `replies` 可以是空的。
+- 愛心數要自然、有高有低：多數只有幾個，偶爾一則特別受歡迎，不要每則都爆紅。`score` 是 ▲ 分數，和愛心無關。
 - 不能用使用者自己的帳號當 `author`；`allowedAuthors` 以外的角色要使用者同意。
 - 有一項不對就整份不存。同一則再匯入一次會略過；`id` 相同但內容不同會拒絕；要回覆的那一則已經刪除就不會匯入，也不會改掛到別處。
 
 ## 完整備份（ecu.private-backup，第 1 版）
 
-網站自己匯出的 ZIP，不需要由 AI 產生：`manifest.json`、`data.json`（內容包、進度、照片資料、身分、貼文、草稿、回覆、通知）和 `media/<SHA-256>.<副檔名>`。最大 300 MB。沒有加密。還原前會先列出新增和衝突的數量。
+網站自己匯出的 ZIP，不需要由 AI 產生：`manifest.json`、`data.json`（內容包、進度、照片資料、身分、貼文、草稿、回覆、通知、愛心 `likes`、模擬愛心 `simulatedLikes`；舊備份沒有這兩項也能還原）和 `media/<SHA-256>.<副檔名>`。最大 300 MB。沒有加密。還原前會先列出新增和衝突的數量。

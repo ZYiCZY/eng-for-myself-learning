@@ -1,7 +1,7 @@
 // Small pieces the private pages share. Text goes in through textContent only.
-import {MEDIA,checkImage} from './thread-bundle.js?v=20261231-forum1';
-import {PackError} from './thread-pack.js?v=20261231-forum1';
-import {readBlob} from './thread-vault.js?v=20261231-forum1';
+import {MEDIA,checkImage} from './thread-bundle.js?v=20261231-hearts1';
+import {PackError} from './thread-pack.js?v=20261231-hearts1';
+import {readBlob} from './thread-vault.js?v=20261231-hearts1';
 export const $=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
 export const add=(p,...n)=>{p.append(...n.filter(Boolean));return p;};
 export const row=(...n)=>add($('div',null,'kn-row'),...n);

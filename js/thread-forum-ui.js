@@ -1,9 +1,10 @@
 // The forum side of the private threads: identities, writing and answering, drafts, "my activity", and the two-way exchange with an outside AI.
 // No AI is called from here. A reply that came back from one is always marked as simulated.
-import {$,add,row,labelled,picture,photoPicker,preparePhotos,when,cut,copy,download,fileName,day} from './thread-ui.js?v=20261231-forum1';
-import {LEVELS,LOCAL} from './thread-pack.js?v=20261231-forum1';
-import {newId,saveProfile,dropProfile,savePost,removePost,undoRemove,saveDraft,dropDraft,saveRequest,acceptReplies,readNotices,addMedia} from './thread-vault.js?v=20261231-forum1';
-import {MAX,checkProfile,authorOf,pickProfile,requestItem,makeRequest,replyPrompt,readResponse,readReplyText,reviewPrompt} from './thread-forum.js?v=20261231-forum1';
+import {$,add,row,labelled,picture,photoPicker,preparePhotos,when,cut,copy,download,fileName,day} from './thread-ui.js?v=20261231-hearts1';
+import {LEVELS,LOCAL} from './thread-pack.js?v=20261231-hearts1';
+import {newId,saveProfile,dropProfile,savePost,removePost,undoRemove,saveDraft,dropDraft,saveRequest,acceptReplies,readNotices,addMedia,toggleLike} from './thread-vault.js?v=20261231-hearts1';
+import {tally,short,likeId} from './thread-hearts.js?v=20261231-hearts1';
+import {MAX,checkProfile,authorOf,pickProfile,requestItem,makeRequest,replyPrompt,readResponse,readReplyText,reviewPrompt} from './thread-forum.js?v=20261231-hearts1';
 
 const input=(value='',max=200)=>{const e=$('input',null,'field');e.type='text';e.value=value;e.maxLength=max;return e;};
 const area=(value='',rows=3,max=MAX.body)=>{const e=$('textarea',null,'field');e.value=value;e.rows=rows;e.maxLength=max;return e;};
@@ -30,7 +31,7 @@ export function forum(ui){
   for(const p of [...d.forumProfiles].sort((a,b)=>a.archived-b.archived||String(a.createdAt).localeCompare(b.createdAt))){
    const n=[...d.personalThreads,...d.personalComments].filter(x=>x.author.profileId===p.id&&!x.deleted).length,ask=$('div');
    list.append(add($('div',null,'tp-shelf'),add($('div',null,'tp-who'),avatar(d,p),add($('div'),$('strong',p.displayName),$('p','@'+p.username+' · '+n+' 則'+(p.archived?' · 已封存':'')+(p.defaultFor?.length?' · 常用在 '+p.defaultFor.join('、'):''),'small muted'),p.bio&&$('p',p.bio,'small'))),
-    row(btn('編輯',()=>open(p),'sm'),btn(p.archived?'重新使用':'封存',async()=>{await saveProfile({...p,archived:!p.archived,defaultFor:p.archived?p.defaultFor:[]});await ui.redraw();say(p.archived?'可以再用這個身分發文了。':'已封存，發文時不會出現；舊貼文不變。');},'sm'),btn('刪除',()=>ask.replaceChildren(add($('div',null,'tp-danger'),$('p','刪除「'+p.displayName+'」這個身分？它寫過的 '+n+' 則會留著，仍然顯示當時的名字。'),row(btn('確定刪除身分',async()=>{await dropProfile(p.id);await ui.redraw();say('已刪除身分，貼文都還在。');},'danger'),btn('取消',()=>ask.replaceChildren())))),'sm')),ask));
+    row(btn('編輯',()=>open(p),'sm'),btn(p.archived?'重新使用':'封存',async()=>{await saveProfile({...p,archived:!p.archived,defaultFor:p.archived?p.defaultFor:[]});await ui.redraw();say(p.archived?'可以再用這個身分發文了。':'已封存，發文時不會出現；舊貼文不變。');},'sm'),btn('刪除',()=>ask.replaceChildren(add($('div',null,'tp-danger'),$('p','刪除「'+p.displayName+'」這個身分？它寫過的 '+n+' 則會留著，仍然顯示當時的名字；它按過的愛心會拿掉。'),row(btn('確定刪除身分',async()=>{await dropProfile(p.id);await ui.redraw();say('已刪除身分，貼文都還在。');},'danger'),btn('取消',()=>ask.replaceChildren())))),'sm')),ask));
   }
   return add(box,$('h2','我的論壇身分'),$('p','只用在這個瀏覽器的私人論壇，和 ECU 登入帳號無關。','small muted'),list,row(btn('＋ 新增身分',()=>open(null),d.forumProfiles.length?'sm':'primary')),form);
  }
@@ -77,6 +78,20 @@ export function forum(ui){
   },'primary');
   return add(box,fields,who,labelled('內容（只存在這台裝置，不會真的送出）',body),photos,row(send,photoPicker('📷 加照片',addPhotos),preview,review,btn('先收起來',async()=>{await store();cancel();say(saved?'草稿留在「我的活動」。':'');},'sm'),saved&&btn('丟掉草稿',async()=>{clearTimeout(timer);over=true;await dropDraft(d.id);await ui.reload();cancel();say('已丟掉草稿。');},'sm')),state,help,view);
  }
+ // The heart beside a post. It belongs to the identity chosen on the page; the simulated total stands apart and says so.
+ function heart(target,who,slot,name){
+  const b=btn('',async()=>{
+   let p=who();if(!p){if(slot.childElementCount){slot.replaceChildren();return;}slot.replaceChildren($('p','先取一個論壇身分，才能按愛心。'),profileForm(null,async made=>{await toggleLike(made.id,target);await ui.redraw();},()=>slot.replaceChildren()));return;}
+   const id=likeId(p.id,target),put=(on,row)=>{const d=data();d.likes=d.likes.filter(l=>l.id!==id);if(on)d.likes.push(row);draw();},had=data().likes.find(l=>l.id===id);
+   // Shown at once, so a redraw in the same moment shows it too; put back when it could not be kept.
+   b.disabled=true;put(!had,{id,profileId:p.id,...target});try{const r=await toggleLike(p.id,target);put(r.on,r.row);}catch(e){put(!!had,had);throw e;}finally{b.disabled=false;}
+  },'sm tp-heart');
+  const draw=()=>{const h=tally(data().likes)(target),p=who(),on=!!p&&h.own.has(p.id),n=h.own.size;b.textContent=(on?'♥':'♡')+(n?' '+n:'');b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',(on?'取消愛心：':'按愛心：')+name+(n?'，我的身分按了 '+n+' 個':''));};draw();return b;
+ }
+ function chooser(collection,redraw){
+  const list=data().forumProfiles.filter(p=>!p.archived);if(list.length<2)return null;const s=$('select',null,'field');for(const p of list){const o=$('option',p.displayName+'（@'+p.username+'）');o.value=p.id;s.append(o);}s.value=pickProfile(list,collection).id;
+  s.onchange=async()=>{try{const p=list.find(x=>x.id===s.value);await saveProfile({...p,defaultFor:[...new Set([...(p.defaultFor||[]),collection])]});await ui.reload();redraw();}catch(e){say(e.message);}};return labelled('現在的身分（按愛心和回覆用）',s);
+ }
  async function remove(kind,id){
   const back=await removePost(kind,id);await ui.redraw();
   say(back.tombstone?'已刪除內容；因為下面有回覆，位置會留著。':'已刪除。',btn('復原',async()=>{await undoRemove(back);await ui.redraw();say('已復原。');},'sm'));
@@ -87,7 +102,7 @@ export function forum(ui){
  const goto=(x,id)=>btn('去看看',()=>ui.openAt(x.packId,x.threadId,id),'sm');
  const picked=new Set();
  function activity(){
-  const d=data(),out=d.forumProfiles.length?[]:[identities()],notes=[...d.notifications].sort((a,b)=>String(b.at).localeCompare(a.at));
+  const d=data(),hearts=tally([],d.simulatedLikes),out=d.forumProfiles.length?[]:[identities()],notes=[...d.notifications].sort((a,b)=>String(b.at).localeCompare(a.at));
   if(notes.length){
    const box=$('section',null,'card kn-card'),fresh=notes.filter(n=>!n.read);box.append($('h2','通知（'+fresh.length+' 則未讀）'));
    for(const n of notes.slice(0,30)){const r=d.importedReplies.find(x=>x.id===n.replyId);if(!r)continue;const at=place(r);box.append(add($('div',null,'tp-shelf'),add($('p'),!n.read&&$('span','新','tag warn'),$('span',' '+r.author+'（AI 模擬）回覆了你'),$('span',' · '+when(n.at),'small muted')),$('p',cut(r.body,120),'tp-text small'),at?row(btn('去看看',async()=>{await readNotices([n.id]);await ui.openAt(r.packId,r.threadId,r.id);},'sm')):$('p','原本的討論串不在這台裝置了。','small cs-wrong')));}
@@ -108,8 +123,9 @@ export function forum(ui){
   else{
    mine.append($('p','勾選幾則，可以帶去給你平常用的 AI，請裡面的角色回覆你，再匯入回來。','small muted'));let shown=0;const list=$('div'),more=btn('再看一些',()=>grow(),'sm');
    function grow(){for(const o of own.slice(shown,shown+30)){const at=place(o),tick=$('input');tick.type='checkbox';tick.checked=picked.has(o.id);tick.disabled=!at;tick.onchange=()=>{tick.checked?picked.add(o.id):picked.delete(o.id);go.textContent='帶去給 AI 回覆（'+picked.size+'）';};
+     const sim=hearts({packId:o.packId,threadId:o.threadId,commentId:o.kind==='comment'?o.id:null}).simulated;
      const answers=[...d.importedReplies,...d.personalComments].filter(r=>o.kind==='thread'?r.packId===LOCAL&&r.threadId===o.id:r.parentId===o.id).length;
-     list.append(add($('div',null,'tp-shelf'),add($('label',null,'tp-option'),tick,add($('span'),$('strong',o.kind==='thread'?o.row.title:'回覆'+(at?'「'+cut(at.thread.title,50)+'」':'')),$('br'),$('span',cut(o.row.body,120)))),$('p','@'+o.row.author.username+' · '+when(o.row.createdAt)+' · '+answers+' 則回覆','small muted'),at?row(goto(o,o.kind==='comment'?o.id:null)):add($('div'),$('p','原本的討論串不在這台裝置了。重新匯入那一包，它就會回到原位。','small cs-wrong'),row(btn('複製文字',async()=>{await copy(o.row.body);say('已複製。');},'sm'),btn('刪除',()=>remove(o.kind,o.id),'sm')))));}
+     list.append(add($('div',null,'tp-shelf'),add($('label',null,'tp-option'),tick,add($('span'),$('strong',o.kind==='thread'?o.row.title:'回覆'+(at?'「'+cut(at.thread.title,50)+'」':'')),$('br'),$('span',cut(o.row.body,120)))),$('p','@'+o.row.author.username+' · '+when(o.row.createdAt)+' · '+answers+' 則回覆'+(sim?' · ♡ '+short(sim)+'（模擬）':''),'small muted'),at?row(goto(o,o.kind==='comment'?o.id:null)):add($('div'),$('p','原本的討論串不在這台裝置了。重新匯入那一包，它就會回到原位。','small cs-wrong'),row(btn('複製文字',async()=>{await copy(o.row.body);say('已複製。');},'sm'),btn('刪除',()=>remove(o.kind,o.id),'sm')))));}
     shown+=30;more.hidden=shown>=own.length;}
    const go=btn('帶去給 AI 回覆（'+picked.size+'）',()=>{desk.replaceChildren(exporter(own.filter(o=>picked.has(o.id))));desk.scrollIntoView({block:'nearest'});},'primary');grow();mine.append(list,row(more,go),desk);
   }
@@ -145,12 +161,14 @@ export function forum(ui){
   const box=$('section',null,'card kn-card'),text=area('',4,2e6),pick=$('input',null,'field'),out=$('div'),d=data();out.setAttribute('aria-live','polite');pick.type='file';pick.accept='.json,application/json';text.placeholder='{"format":"ecu.interaction-response", …';text.spellcheck=false;
   const check=raw=>{
    try{
-    const now=data(),r=readResponse(readReplyText(raw),{requests:now.interactionExports,replies:now.importedReplies,usernames:names(),exists:x=>{const at=place(x);return !!at&&(x.targetCommentId===null?!at.thread.deleted:ui.commentsOf(at.pack,at.thread).some(c=>c.id===x.targetCommentId&&!c.deleted));}});
+    const now=data(),r=readResponse(readReplyText(raw),{requests:now.interactionExports,replies:now.importedReplies,usernames:names(),simulated:now.simulatedLikes,exists:x=>{const at=place(x);return !!at&&(x.targetCommentId===null?!at.thread.deleted:ui.commentsOf(at.pack,at.thread).some(c=>c.id===x.targetCommentId&&!c.deleted));}});
     out.replaceChildren($('h3','匯入前先看一下'),$('p',r.fresh.length+' 則新回覆'+(r.had?'，'+r.had+' 則以前匯入過，會略過':'')+'。'));
     for(const x of r.fresh)out.append(add($('div',null,'tp-reply'),add($('small'),$('strong',x.author),$('span','AI 模擬','tag warn')),$('p',x.body,'tp-text')));
+    const l=r.likes;if(l.fresh.length)out.append(add($('div',null,'tp-reply'),$('strong','模擬愛心'),...l.fresh.map(x=>$('p','「'+cut(x.item.targetType==='thread'?x.item.context.threadTitle:x.item.body,60)+'」：♡ '+short(x.row.likeCount)+(x.from?'（原本 '+short(x.from)+'，會換成新的總數）':'')))));
+    if(l.same)out.append($('p',l.same+' 則的模擬愛心和現在一樣，不會再加。','small muted'));if(l.older)out.append($('p',l.older+' 則已經有更新的模擬愛心，不會改。','small muted'));if(l.gone)out.append($('p',l.gone+' 則的留言已經刪除或不在這台裝置，愛心不會寫入。','cs-wrong'));
     if(r.gone.length)out.append($('p','有 '+r.gone.length+' 則要回覆的那一則已經刪除或不在這台裝置，所以不會匯入：'+r.gone.map(x=>x.author).join('、'),'cs-wrong'));
     const ok=$('input');ok.type='checkbox';if(r.newAuthors.length)out.append(add($('label',null,'tp-option'),ok,$('span','允許這些原本沒有的角色出場：'+r.newAuthors.join('、'))));
-    out.append(row(r.fresh.length&&btn('確認匯入回覆',async()=>{if(r.newAuthors.length&&!ok.checked)throw Error('請先勾選允許新角色，或請 AI 改用原本的角色。');const at=new Date().toISOString(),n=await acceptReplies(r.fresh.map(x=>({...x,importedAt:at})));await ui.redraw();say('已匯入 '+n+' 則回覆，標示為 AI 模擬。');},'primary'),btn(r.fresh.length?'取消':'知道了',()=>{out.replaceChildren();text.value='';pick.value='';})));
+    const some=r.fresh.length||l.fresh.length;out.append(row(some&&btn(r.fresh.length?'確認匯入回覆':'確認匯入愛心',async()=>{if(r.newAuthors.length&&!ok.checked)throw Error('請先勾選允許新角色，或請 AI 改用原本的角色。');const at=new Date().toISOString(),n=await acceptReplies(r.fresh.map(x=>({...x,importedAt:at})),l.fresh.map(x=>({...x.row,at})));await ui.redraw();say('已匯入 '+n+' 則回覆'+(l.fresh.length?'和 '+l.fresh.length+' 則的模擬愛心':'')+'，都標示為模擬。');},'primary'),btn(some?'取消':'知道了',()=>{out.replaceChildren();text.value='';pick.value='';})));
    }catch(e){out.replaceChildren($('p','這份回覆不能匯入，沒有存任何東西。','tp-refused'),add($('ul',null,'tp-errors'),...(e.list||[e.message]).map(x=>$('li',x))));}
   };
   pick.onchange=async()=>{const f=pick.files[0];if(!f)return;if(f.size>2e6){say('檔案超過 2 MB，不像是回覆檔。');return;}check(await f.text());};
@@ -158,5 +176,5 @@ export function forum(ui){
   const past=[...d.interactionExports].sort((a,b)=>String(b.createdAt).localeCompare(a.createdAt)).slice(0,5);if(past.length){const f=add($('details'),$('summary','最近帶出去的'));for(const r of past)f.append(add($('div',null,'tp-shelf'),$('p',r.collection+' · '+r.items.length+' 則 · '+when(r.createdAt),'small'),handout(r)));box.append(f);}
   return box;
  }
- return {composer,remove,activity};
+ return {composer,remove,activity,heart,chooser};
 }
