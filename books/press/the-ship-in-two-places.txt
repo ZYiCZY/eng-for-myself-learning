@@ -1,0 +1,794 @@
+title: The Ship in Two Places
+subtitle: An Empty Freighter, a Cook's Recipes and Sixteen People Who Were Already Dead
+level: B2
+subject: 海運、海洋與海事法
+colour: #2f6f8f
+intro: 大霧的早晨，一艘貨船擱淺在小島上。船上一個人也沒有，廚房的湯還在鍋裡；可是追蹤系統說，這艘船此刻正停在三千公里外的河港。會暈船的港務長 Nerys、研究藤壺的 Farida 和保險調查員 Corwin 要弄清楚：這是哪一艘船？人去哪裡了？線索藏在一個算錯的號碼、船底的藤壺和一本份量怪怪的食譜裡。要靠海運經濟、生物、海洋學、天文航海、機率、保險史、心理學和國際法，才來得及。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# The Soup Was Still There
+> Describe a place that people have left in a hurry.
+> Explain how the world follows its ships.
+> Say why the sea matters for everything you buy.
+
+## Out of the fog
+Nerys Hollis was the harbour master of Skerrow, and she had a secret. She got seasick.
+She got seasick in rowing boats. She had once got seasick on a jetty. She was thirty-six, she had a cupboard full of ginger biscuits, and whenever somebody asked her to come out for a little trip, she suddenly had a great deal of paperwork. On an island with four hundred inhabitants this was not easy to hide. In fact everybody had known it for years, and they were all much too polite to mention it.
+On Thursday the thirteenth of February, at ten past five in the morning, a noise woke her that she had never heard before. It was a long, deep groan, as if the island were turning over in its sleep. Then the windows rattled.
+She ran down to the north beach in rubber boots and a nightshirt. The fog was as thick as wool. At first she only saw a wall. It had not been there yesterday. It was black and red, it was as high as a church, and it was leaning slightly to one side. Water ran down it. Somewhere above, very far up, a loose door was banging.
+A ship was standing on the beach.
+"Hello!" shouted Nerys.
+The door banged. Nobody answered.
+
+## Seventeen hooks
+They had to wait for low tide before they could climb up. There were three of them, Nerys, the island policeman, and old Ben from the lifeboat, who could climb better than either of them.
+There was no light and no engine noise. Everything smelled of oil and cold iron. The officers' room was tidy. In the cabins the beds had been slept in, and on one pillow lay a teddy bear in a football shirt. But there were no telephones, no passports and no papers of any kind. In the galley, the ship's kitchen, seventeen cups hung on seventeen hooks. One had a black ribbon tied round its handle.
+On the stove stood a pot as big as a bathtub. Nerys lifted the lid. It was potato soup. A thick skin had formed on it, and somebody had left the ladle standing in it.
+"I don't like that," said the policeman.
+"Monday's," said Ben, who had smelled it. He had been cooking for lifeboatmen for thirty years. "Three days old, not more." Then he looked out of the round window and was no longer joking. "Nerys. The boat's gone."
+On the left side of the ship, high up on its steel arms, an orange lifeboat should have been hanging. There was only a wet rope, moving slowly in the wind.
+Nerys counted the cups once more. So there had been people here, sixteen or seventeen of them. Now they were somewhere out there, in February.
+
+## Every ship says "I"
+There is hardly anything in your room that has not been to sea. Around eighty per cent of the goods that countries trade with each other are carried by ship [1]. Your shoes have crossed oceans. So has your coffee, and so has the wood of your desk. But one never sees it. Of all the big industries in the world, it is the one that is hardest to look at.
+That is why there is a system that helps. Large ships carry a small box called AIS. It calls out by radio, again and again: I am so-and-so. I am here. I am heading there, at this speed. The box was invented so that ships do not run into each other in the fog. Today antennas on land and satellites listen to it as well, and anybody can open a map on their phone and see tens of thousands of little coloured arrows, crawling round the globe.
+@fig shipsaysi | Every few seconds or minutes the box calls out who and where the ship is. The others believe what they hear. Nobody has checked it.
+On the bow of the ship stood the name in fresh white letters: KESTREL STAR.
+Nerys took out her phone. Her fingers were stiff with cold, and she had to type the name twice.
+There was the Kestrel Star. A small green arrow, a nice photograph, everything in order. Last signal: two minutes ago.
+She was moored in a harbour called Port Sabine, sixty kilometres up a river, three thousand kilometres south of Skerrow.
+@case The fingernail
+"Perhaps there are two with the same name," said the policeman.
+"There are," said Nerys. "There are hundreds of Marias. But not with the same number." She held up her phone. Under the name on the map stood seven digits, and the same seven digits stood on the stern of the ship on the beach. They were as tall as a child.
+The tide was coming back. They had about twenty minutes. Nerys waded round to the bow, up to her hips in the icy water, and because she did not know what else to do, she laid her hand on the first letter. The K was smooth. It was almost too smooth. The rest of the ship was as rough as an old dog, with rust and scars and five coats of paint on top of each other.
+She scratched at it with her fingernail. A white flake came off, and then a second one.
+Under the K there was another letter. It was older and it had been welded on to the steel, so that one could feel its edges even through the paint. She followed it with her finger as one reads something in the dark. Up, a point, down again, and a line across the middle.
+It was an A.
+On her phone the green arrow was still blinking in Port Sabine. I am here. I am here.
+@end
+@key
+A signal is not a fact. It is a statement, and statements are made by somebody. Ask who is speaking before you ask what they are saying.
+@end
+
+@words
+harbour master | n. | the person in charge of a harbour | 港務長 | the harbour master of the island
+galley | n. | the kitchen on a ship | 船上廚房 | the ship's galley
+bow | n. | the front end of a ship | 船首 | the name on the bow
+stern | n. | the back end of a ship | 船尾 | the number on the stern
+moored | adj. | tied up in a harbour | 停泊的 | moored in Port Sabine
+tide | n. | the rise and fall of the sea | 潮汐 | wait for low tide
+weld | v. | join metal by melting it | 焊接 | welded on to the steel
+goods | n. | things that are made to be sold | 貨物 | goods carried by ship
+@end
+@quiz
+? What was missing from the ship?
+- The soup
++ The crew, their papers and a lifeboat
+- The name
+- The engine
+= 湯還在，十七個杯子也在，但沒有人、沒有手機護照，救生艇也不見了。
+? What was AIS invented for?
++ To stop ships from running into each other
+- To help people buy shoes
+- To count containers
+- To warn of fog
+= 船隻自動廣播身分和位置，原本是為了避免碰撞。
+? Why was the message on Nerys's phone impossible?
+- Port Sabine did not exist.
+- The phone was broken.
+- It was the wrong day.
++ The same ship seemed to be in two places at the same time.
+= 眼前擱淺的船，訊號卻說它停在三千公里外的河港。
+? What did Nerys find under the fresh paint?
+- A second ship
+- A message from the cook
++ The first letter of a different name
+- A hole
+= 焊在鋼板上的舊字母是 A，表示船名被改過。
+@end
+@write Describe a room that somebody has just left. Let the things tell us who it was.
+There were two glasses on the table, but only one chair. The other chair stood at the window, with its back to the room. On the sill lay eleven cherry stones, arranged in a circle, and in the middle of the circle was a key. The radio was playing very softly. Somebody had turned it down and not off, as you do when you are only going to the door for a moment. The kettle was still warm. On the calendar somebody had crossed out every day until yesterday, neatly, with a ruler. Today they had drawn a small boat.
+@end
+
+# A Number with a Mistake in It
+> Explain how a ship is identified.
+> Check a number with a simple rule.
+> Say what a flag means at sea, and what it does not.
+
+## The name does not matter
+Names are cheap. A ship can change its name as often as it likes, and many do, whenever they are sold. It can change its flag, its colour and its owner. But since the end of the eighties each large ship has had a number, and that stays with it from its birth to the scrapyard, like a fingerprint. It is called the IMO number. It has seven digits, it is never given to another ship, and it has to be marked on the hull permanently, so that nobody can simply wash it off [2].
+On the stern of the ship on the beach it said IMO 4173367.
+Nerys sat in her office with wet hair. On the wall hung a map of the island, and under it a calendar from the ferry company with puffins on it. She had already telephoned the coastguard. They had sent a helicopter, and they were searching the water round Skerrow. In this fog they were searching it more or less with their ears.
+Then she did something that she had learned at the nautical college, in the good years before anyone had made her set foot on a moving ship. She checked the number.
+
+## The last digit is a guard
+The seventh digit is not a normal one. It keeps watch over the other six. You multiply the first digit by seven, the second by six, the third by five, and so on down to two. You add it all up. The last digit of the sum has to be the seventh digit of the number.
+It is an old trick, and you use it every day without knowing it. The same idea is hidden in the numbers of books, bank cards and parcels. If somebody makes a mistake while typing, the guard notices it.
+```python
+def guard(number):
+    """The last digit that the first six digits of an IMO number ask for."""
+    return sum(int(d) * w for d, w in zip(number[:6], range(7, 1, -1))) % 10
+
+painted = "4173367"
+print(f"painted on the stern: {painted}, the guard should be {guard(painted)}, but it is {painted[6]}")
+
+for place in range(6):                          # change one digit at a time
+    for d in "0123456789":
+        other = painted[:place] + d + painted[place + 1:]
+        if other != painted and guard(other) == int(other[6]):
+            print("one digit changed, and it fits:", other)
+```
+```output
+painted on the stern: 4173367, the guard should be 2, but it is 7
+one digit changed, and it fits: 9173367
+one digit changed, and it fits: 4103367
+one digit changed, and it fits: 4123367
+one digit changed, and it fits: 4143367
+one digit changed, and it fits: 4163367
+one digit changed, and it fits: 4183367
+one digit changed, and it fits: 4173867
+```
+"It's wrong," said Nerys to the puffins.
+There could not be a ship with this number. There had never been one. In no shipyard in the world had anybody ever built a Kestrel Star.
+@fig checkdigit | Six digits, six weights, one guard. A single changed digit is often enough to give a forger away.
+
+## A three that used to be an eight
+But somebody had not invented the number out of nothing. Nobody likes to weld seven new digits. One takes what is there and changes as little as possible.
+She looked at the list on her screen. Seven numbers fitted if only one digit had been changed. She printed them out, took the paper, and ran back to the beach.
+There were two threes, side by side. The first one was as rough as the rest. It was the second one that interested her. She climbed on to a rock and shone her torch along the steel from the side, so that every bump threw a shadow. On the right, it was made of thick welded metal. And on the left, where a three is open, two short arcs had been ground away. The steel there shone like a scar.
+It had been an eight. If you take away the left half of an eight, you get a three.
+4173867. That was on her list. She sat down on the wet rock and typed it into her phone with her thumb.
+AMARANTA. Freighter, built twenty-six years ago. Status: and then came a word that she had to read twice.
+Sunk.
+
+## A country without a coast
+"Sunk where?" asked the policeman, who had come after her with a blanket.
+"In the Atlantic. On the fourteenth of September. That's five months ago." Nerys scrolled down. "Lost in heavy weather with her entire cargo. No survivors."
+They both looked up at the ship. It dripped.
+"And whose is it?" he asked. "If something like that happens, there must be somebody you can ring up."
+That was a good question, and at sea it is a very complicated one. A ship has to have a flag. The flag decides whose laws apply on board, who checks the safety, and whom you can complain to. But the owner does not have to come from the country of the flag. In 2022 three registers alone, those of Panama, Liberia and the Marshall Islands, had more than forty per cent of the world's cargo capacity between them [3]. That is legal, and it is quite normal. Some of these registers are strict and good.
+Others do not exist at all. At the end of 2025 the organisation in London that looks after shipping knew of 470 ships with a false flag. They named a country that had never registered them. Among the countries whose names were misused there were even some without any coast [4].
+According to the map in her phone, the Kestrel Star came from Malvarra. Nerys looked it up. Malvarra had mountains, goats, and a beautiful lake. The nearest sea was nine hundred kilometres away.
+@case Seventeen names
+In the evening she found the newspaper article. It was not long. A small port somewhere had held a memorial service. There was a photograph of an empty boat full of flowers.
+Below it stood seventeen names. Yannis Karras, captain. Mirela Ionescu, third mate. Joaquin Reyes, cook. And at the very bottom, because he had been the youngest: Bao Tran, cadet, 19.
+Nerys thought of the teddy bear in the football shirt.
+She read all the names aloud, slowly, in her empty office. It seemed to her to be the right thing to do. Then she stopped in the middle of the room, because only now had she understood what she had just read.
+These people had been dead for five months. A priest had spoken, and mothers had thrown flowers into the water.
+And their soup was three days old.
+@end
+@key
+If somebody forges something, they change as little as they can. So do not look for what is new. Look for the place where the old thing no longer fits.
+@end
+
+@words
+digit | n. | one of the figures from 0 to 9 | 數字；位數 | seven digits
+hull | n. | the main body of a ship | 船身 | marked on the hull
+scrapyard | n. | a place where old machines are broken up | 拆解場 | from birth to the scrapyard
+forger | n. | a person who makes false copies | 偽造者 | give a forger away
+grind away | v. | remove metal by rubbing it | 磨掉 | ground away with a machine
+register | n. | an official list | 登記；船籍 | the register of a country
+cargo | n. | the goods that a ship carries | 貨物 | lost with her entire cargo
+memorial service | n. | a ceremony for people who have died | 追思會 | hold a memorial service
+@end
+@quiz
+? What is special about an IMO number?
++ It stays the same for the whole life of a ship.
+- It changes with each owner.
+- It shows how fast a ship is.
+- It is painted on once a year.
+= 船名、船旗、船東都能換，IMO 號碼跟著船一輩子。
+? What does the last digit do?
+- It gives the year of construction.
+- It names the country.
++ It shows whether the other six could be right.
+- It counts the crew.
+= 前六碼分別乘 7 到 2 再相加，尾數要等於第七碼，抄錯就會露餡。
+? How had the number been forged?
+- Seven new digits had been painted.
+- A digit had been added at the end.
+- The number had been turned round.
++ Half of an eight had been ground away.
+= 把 8 的左半邊磨掉就變成 3，但檢查碼就對不上了。
+? What was strange about the Amaranta?
+- She had never been built.
++ She was said to have sunk five months ago with everybody on board.
+- She belonged to the island.
+- She was smaller than the ship on the beach.
+= 官方紀錄說她九月沉沒、十七人全部罹難，現在卻擱淺在沙灘上。
+@end
+@write Think of a number that belongs to you. What would it tell a stranger, and what would it not?
+On my library card there are eleven digits. The first three are the town. The next four, I have been told, are the shelf on which my form lay when I was six. The last one is a guard. A stranger could find out from it that I exist and that I owe forty cents. He could not find out that I got the card on a day when it was snowing, or that I signed it with my whole name, very slowly, and that the librarian waited, and at the end she said, "So now you can go anywhere." It is not in the number. I have asked the machine.
+@end
+
+# What the Barnacles Said
+> Explain how living things can work as a clock.
+> Compare two pieces of evidence that contradict each other.
+> Describe an animal that you would normally overlook.
+
+## A woman who talks to shells
+On Friday morning the ferry brought two people who could not stand each other.
+One was Farida Lomax. She was fifty-two, wore a yellow oilskin, and was carrying a bucket. She studied barnacles at the university on the mainland, and she had not been asked to come. She had seen the photograph of the ship on the news, had enlarged it until it consisted only of squares, and had taken the first train.
+The other was Corwin Pask. He was wearing wonderful shoes. He came from the insurance company in London that had paid four million for a sunken Amaranta in November.
+"You'll understand," he said to Nerys, "that we'd like to have a word with this ship."
+"Get in the queue," said Farida. She was already lying on her back in the wet sand under the stern with a torch between her teeth, and the shoes were standing in front of her nose.
+
+## The most patient animal in the world
+A barnacle begins its life as a tiny swimmer. It has got one task: to find a good place. It feels its way across rocks, whales and ships. When it has decided, it glues itself on with its head, builds a house of chalk around itself, and never leaves again. It spends the rest of its life standing on its head and kicking food into its mouth with its feet.
+"People find that funny," said Farida. "But think about it. Somebody sits in one spot for years and writes down everything that comes past. I'd give anything for a witness like that."
+There were two kinds on the hull. The first were small, hard cones, as you know them from rocks. The others hung down in bunches from the rudder like strange fruit, on soft brown stalks, with white shells like fingernails. These were goose barnacles. In the Middle Ages people believed that geese hatched out of them.
+"And these are the ones I came for," said Farida, and her voice became quite soft. "They don't like the shore, and they don't like speed. They live on the open sea, on things that drift. On logs, on bottles, on lost shoes. If a ship travels fast all the time, you hardly find any. This one's got a beard."
+
+## A ruler and a clock
+She measured the largest. Its shell was thirty-five millimetres long.
+Australian researchers have measured how quickly such animals grow. The fastest that they found managed 1.45 millimetres a day, and that was a record. On average it was only about one [5]. So you can do a sum that cannot give you the exact age, but gives you the youngest possible one.
+"Thirty-five divided by 1.45," said Farida.
+"Twenty-four," said Nerys, who had been quicker.
+"At least twenty-four days, more likely five weeks. So long has this ship been hanging about on the open ocean, hardly moving. Drifting, waiting. I don't know for what."
+@fig shellclock | A shell of 35 millimetres needs at least 24 days, even at record speed. So the ship cannot have been in a river three weeks ago.
+Nerys took out her phone. There one could scroll back the green arrow, day by day. According to AIS, the Kestrel Star had been lying in Port Sabine since the eighteenth of January without moving a metre. That was twenty-seven days. Sixty kilometres up a river.
+"In fresh water?" asked Farida.
+"Yes."
+Farida began to laugh. She laughed so much that she had to put down her bucket. "Fresh water," she said to the goose barnacles. "Did you hear that, my darlings? You'd have been dead by the weekend."
+@table One ship, two stories
+Question | The signal says | The hull says
+Where was she for the last weeks? | tied up in a river port | drifting on the open sea
+Fresh water or salt? | fresh | salt
+Moving or still? | still, at a pier | slowly, with the wind
+Who could have changed it? | anyone with a computer | nobody
+@end
+
+## The plane and the ducks
+Corwin Pask had been listening. He had given up trying to keep his shoes dry. "Would something like that stand up in court?" he asked. "Shellfish?"
+"It's been done for less," said Farida.
+In 2015 a piece of the wing of the missing flight MH370 was washed up on an island in the Indian Ocean, and it was covered with goose barnacles. A shell grows a thin layer every day, and in each layer the oxygen shows how warm the water was at that time. Researchers read such a shell like the rings of a tree. It had begun in water of about 26 degrees and had later drifted into cooler water. With that they could compare fifty thousand calculated journeys and throw out nearly all of them [6]. It did not solve the riddle. The oldest shells had not been available to them. But it was a page from a diary where there had been nothing before.
+Even toys have worked for science. In 1992 a ship lost a container in a storm, and nearly thirty thousand ducks, beavers, turtles and frogs of plastic floated off across the Pacific. Ten months later the first ones reached Alaska. An oceanographer wrote to beachcombers along the entire coast, asked who had found what and where, and used the bath toys to test a map of the currents [7].
+"So the sea keeps records," said Pask thoughtfully.
+"The sea keeps nothing else," said Farida.
+@case The valve
+At low tide they went down into the engine room with lamps. Nerys had stuffed her pockets with ginger biscuits, just in case, although the ship was standing on solid ground.
+The water stood up to their knees there. It was salt. "She's got a leak," said the policeman.
+"No," said Pask. For the first time he sounded like somebody who knew his job. He shone his lamp along a pipe that was as thick as a barrel. "A leak's got ragged edges. This is a sea valve. There's one on every ship, for cooling water. If you unscrew this cover here and open this wheel, the Atlantic comes in." He held up the cover. All eight bolts were lying beside it, neatly, in a row. "Nobody loses eight bolts in a row. Somebody wanted to sink her. And took their time about it."
+"But she didn't sink," said Nerys.
+She bent down to the wheel. It was closed. It was closed so tightly that Ben could not move it with both hands. And on the red paint, on the inside, where your fingers go, there was something dark.
+It was dried blood. It came from somebody with small hands who had turned the wheel until the skin came off.
+One person had opened it. Another one had closed it again, alone and in the dark, with the water rising.
+@end
+@key
+Living things do not know what they are supposed to say. If a barnacle and a computer disagree, ask which of the two could have been told to lie.
+@end
+
+@words
+barnacle | n. | a small sea animal that sticks to rocks and ships | 藤壺 | a hull covered with barnacles
+rudder | n. | the part that steers a ship | 船舵 | hang from the rudder
+drift | v. | be carried along by wind or water | 漂流 | drift on the open sea
+evidence | n. | facts that help to show the truth | 證據 | a piece of evidence
+layer | n. | one thin level of a material | 層 | a thin layer every day
+current | n. | water that moves in one direction | 洋流 | a map of the currents
+beachcomber | n. | a person who looks for things on beaches | 海灘拾荒者 | write to beachcombers
+valve | n. | a device that opens and closes a pipe | 閥門 | close the sea valve
+@end
+@quiz
+? Why are goose barnacles useful as a clock?
+- They count the waves.
++ They cannot grow faster than a certain speed.
+- They all die on the same day.
+- They only grow at noon.
+= 已知最快一天約 1.45 毫米，所以可以算出「至少」多少天。
+? Why did the barnacles contradict the AIS signal?
+- They were too small.
+- They came from Australia.
++ They cannot live in a river far from the sea.
+- They only sit on wood.
+= 訊號說船停在淡水河港，但這種藤壺只活在開闊鹹水海面。
+? What did the shell on the piece of the aeroplane record?
++ How warm the water around it had been
+- How fast the plane had flown
+- Who had found it
+- How deep the sea was
+= 殼的每一層氧同位素會反映當時水溫，能比對漂流路線。
+? What had happened to the sea valve?
+- It had rusted through.
+- It had been stolen.
+- It had never been used.
++ Somebody had opened it, and somebody else had closed it with great effort.
+= 八顆螺栓整齊排開是故意放水；輪上的血跡表示有人拚命把它關回去。
+@end
+@write Choose a small object or animal that has seen a lot. Let it tell its story.
+I am a doorstop. I am made of rubber and I have the shape of a piece of cheese. For eleven years I have been lying in the corridor of a school, and I can tell you who is running before I see him. The headmistress walks on her heels. The boy from 4B drags his left foot, but only on Mondays. I have been kicked, painted, and once posted to Portugal. Nobody has ever asked me anything. If they did, I would tell them that on the last evening before the holidays somebody came back, switched off all the lights, pulled me out from under the door, and said thank you.
+@end
+
+# The Price of a Dead Ship
+> Explain how insurance can tempt people.
+> Tell the story of the line on every ship.
+> Describe what it is like not to know.
+
+## Coffin ships
+"Suppose," said Corwin Pask, "that you've got an old ship. She's worth a million, if you're lucky. She eats money. And you've insured her for four."
+It was Friday evening. They were sitting in the only pub on Skerrow, and his shoes were standing on the radiator, stuffed with newspaper. He looked ten years younger in socks.
+"Then a storm's worth more to you than a voyage," said Nerys.
+"That's the oldest problem of my trade. We call it moral hazard. As soon as somebody is protected from the damage, he becomes a little careless. Most people just leave the window open. But a few of them build the storm themselves."
+In the nineteenth century there was a word for it in England: coffin ships. They were old, overloaded, and well insured. If they arrived, the owner earned money. If they did not, he earned money too. Only the crew had nothing to gain from the second case. And a sailor who had signed on and then refused to go on board could be sent to prison.
+A member of parliament called Samuel Plimsoll could not bear this. He collected cases, wrote a furious book, and once shook his fist at the government in the middle of a session. In 1876 a law was passed. From then on each ship had to have a line on its side, and if the line was under water, she was too heavy. At first the law had a hole in it that one could sail a ship through: the owners were allowed to choose for themselves where the line should be. It was not until the 1890s that its position was fixed [8].
+It is still there today, on every freighter in the world, a circle with a line through it. Hardly anyone in the harbour looks at it. It says: This many lives, and no more.
+@fig plimsollline | The line shows how deep a ship may lie. In cold winter seas she must stay higher, for the storms are worse there.
+
+## The oldest trick
+"Has it really happened?" asked Nerys. "That somebody sinks his own ship?"
+Pask turned his glass. "In January 1980 a supertanker called the Salem went down off West Africa. The crew was picked up by another ship. They'd had an explosion, they said, everything had happened terribly fast. But they had their suitcases with them. And their duty-free whisky."
+"Whisky," said Farida.
+"The oil wasn't on board any longer. They'd secretly sold it in South Africa, and nobody was allowed to deliver any there because of the embargo. Then they filled the tanks with sea water so that she lay deep enough, sailed on, and sank her. One of the biggest claims in our history, fifty-six million dollars [9]." He raised his glass to nobody. "At least they saved the crew."
+Nobody asked what he meant by "at least".
+On the table between the glasses lay a photograph of the sea valve. An Amaranta had already been paid for in November. She had been given another name and had gone on earning money for five months, without existing. A dead ship pays no taxes. Nobody inspects her. And on Monday or Tuesday somebody had wanted to make her finally as dead as she was on paper.
+"But why with people on board?" asked the policeman.
+"They were already dead as well," said Pask. He said it very quietly. "On paper."
+
+## The telephone in the kitchen
+Nerys had one more thing to do. On the list there were seventeen names, and she had found a telephone number for one of them.
+"I don't want to give anybody hope," she had said to Farida. "I only want to ask."
+A woman answered at once, before it had really rung. Behind her one could hear a kitchen.
+"Bao?" said the woman.
+Nerys had to hold on to the table.
+It took a while until they understood each other. Mrs Tran's daughter helped and translated. No, they had never got anything back. A letter had come, with a stamp from a country that they did not know, and a photograph of a wreath. "My mother pays for his phone every month," said the daughter. "It's always switched off. She says, how's he supposed to ring if it's been cut off?" She lowered her voice. "At the service she stood there and didn't cry. The other people thought that was strange. She said to the priest, 'You've got a very good voice, but you've got no body.'"
+The psychologist Pauline Boss gave this state a name: ambiguous loss. If somebody dies, it is terrible, but there is a door that closes. If somebody is missing, the door remains open, and there is a draught all day long. One cannot mourn, for that would be betrayal. One cannot hope, for that is exhausting. People who live like this are not ill, says Boss. It is the situation that is ill [10].
+@fig opendoor | A death closes a door. A missing person leaves it open, and the family has to live in the draught.
+"May I ask something?" said Nerys. "Has your brother got small hands?"
+It was quiet on the line. Then she heard how the question was passed on, and then the mother's voice, suddenly quite near, in slow English.
+"Like a girl," said Mrs Tran. "Why?"
+@case In the oven
+Nerys could not sleep. At two in the morning she walked down to the beach, climbed up the rope ladder, and sat down in the galley. It was the only room on the ship that did not feel dead.
+She thought about people who have ten minutes. The ship is getting heavier, it is dark, somebody is shouting. What do you take with you? You take the warm things and the water. And what do you leave behind, so that somebody will find it?
+Not on the table. The water would come there. Not in a drawer. A drawer floats. It would have to be a place made of steel, with a heavy door that shuts tightly.
+She got up and opened the oven.
+There was a tin box in it that had once contained butter biscuits. Inside, wrapped in a plastic bag and then in a tea towel, lay a thick notebook with grease stains. On the first page someone had written in a round, friendly hand: Joaquin Reyes. My Recipes. And below it, in another, narrower writing:
+Please keep dry. Please count.
+@end
+@key
+Insurance protects us against bad luck. But whoever can gain from an accident should never be the only one who tells us about it.
+@end
+
+@words
+insure | v. | pay so that a company covers possible damage | 投保 | insured for four million
+moral hazard | n. | taking more risks because somebody else pays | 道德風險 | the problem of moral hazard
+coffin | n. | a box in which a dead person is buried | 棺材 | coffin ships
+embargo | n. | an official ban on trade with a country | 禁運 | sell oil in spite of the embargo
+claim | n. | a demand for money from an insurer | 理賠要求 | one of the biggest claims
+ambiguous | adj. | having no clear meaning | 模糊不明的 | an ambiguous loss
+mourn | v. | feel and show sadness for a dead person | 哀悼 | one cannot mourn
+draught | n. | cold air that moves through a room (AmE: draft) | 穿堂風 | sit in the draught
+@end
+@quiz
+? What is moral hazard?
+- A storm that nobody expected
++ Becoming careless because someone else pays for the damage
+- A ship without a flag
+- A law against drinking
+= 有保險兜底，人就容易不小心，極端的甚至自己製造事故。
+? What was the weak point of the law of 1876?
+- It was only valid in summer.
+- It forbade insurance.
++ Owners could decide themselves where to put the line.
+- Nobody was allowed to read it.
+= 載重線一開始由船東自己決定畫哪裡，到 1890 年代才由法律固定。
+? What made people suspicious after the Salem had sunk?
+- The crew could not swim.
+- The sea was too calm.
+- The captain had no hat.
++ The crew had saved their suitcases.
+= 說是突然爆炸，卻有時間帶行李；油也早就偷偷賣掉了。
+? Why had Mrs Tran gone on paying for the phone?
++ She could not believe in a death that nobody had shown her.
+- She had forgotten about it.
+- She used it herself.
+- It was very cheap.
+= 沒有遺體、沒有確定，就是「模糊的失落」，既不能放下也不敢完全抱希望。
+@end
+@write Describe what somebody keeps ready for a person who may come back.
+My grandfather's slippers stood beside the stove for six years. He had gone to look for work in the north, and there had been two letters and then none. My grandmother was a practical woman. She rented out his half of the wardrobe to her sister. She sold his bicycle. But every autumn she put the slippers outside the door for a day, to air them. When the neighbours asked, she said that slippers got mouldy. He did come back, by the way. It was in March, and he had a beard. She looked at him for quite a long time. "They're a bit stiff," she said.
+@end
+
+# Soup for Seventeen
+> Read a text that says something different from what it seems to say.
+> Explain how one can find a position with the sun and a clock.
+> Describe how people keep hope alive in secret.
+
+## Strange quantities
+There were some wonderful things in the book. Fish with lime. Rice as Joaquin's grandmother used to make it. A cake for people who are homesick, "double the sugar". But in between, always on the bottom half of the page, there was a different kind of recipe, and always the same one.
+*20 January. Soup for 16. 47 potatoes, 10 onions. Put on the fire at 13.29.*
+*1 February. Soup for 16. 51 potatoes, 0 onions. Put on the fire at 13.18.*
+*10 February. Soup for 16. 54 potatoes, 50 onions. Put on the fire at 12.57.*
+Nerys was no great cook. But fifty onions were a lot of onions, even for sixteen people. And who writes down that he used none?
+She turned back. In November and at the beginning of December it had been "soup for 17". On the ninth of December there was no recipe, only a small cross. From the tenth on it was "soup for 16". She thought of the cup with the black ribbon.
+Please count. So she counted. And because it was four o'clock in the morning, it took her a shamefully long time to notice that the number of onions was never higher than fifty-nine.
+What stops at fifty-nine?
+Minutes.
+
+## Where am I?
+There is an old way of finding out where you are on the globe, and you need only two things for it, the sun and a good clock.
+The first half is easy. At noon the sun is at its highest. The further north you are in winter, the lower it stands. With a sextant, an instrument made of brass and mirrors, you can measure the angle between the sun and the horizon. After a short calculation this gives you your latitude, that is, how far north or south you are. Sailors have been able to do that for centuries.
+The second half cost thousands of lives, because for so long nobody could manage it. How far east or west am I? The earth turns round once a day, 360 degrees in 24 hours. That makes 15 degrees an hour, or one degree every four minutes. So if you know what time it is in Greenwich when the sun is highest above your own head, you know how far you are from Greenwich. If your noon comes an hour later, you are 15 degrees further west. All you need is a clock that still shows Greenwich time after weeks on a rolling ship. In the eighteenth century the carpenter's son John Harrison spent most of his life on it, and in the end he built one [11].
+"Potatoes are degrees," said Nerys to the cold stove. "Onions are minutes. And the fire's the sun."
+There was only one trap left. The sun is not punctual. The orbit of the earth is not quite round, and its axis is tilted, and so in the middle of February the sun reaches its highest point about fourteen minutes late [12]. You have to subtract that.
+@fig noonclock | The later the sun is highest by Greenwich time, the further west you are. One degree for every four minutes.
+On the tenth of February the sun had been highest at 12.57. Minus fourteen, that was 43 minutes after twelve. Forty-three divided by four was ten and three quarters.
+54 degrees 50 minutes north. 10 degrees 45 minutes west.
+She put her finger on the map. There was nothing there. It was a piece of blue, about a hundred and thirty kilometres south-west of Skerrow.
+That was where they had been on Monday at noon. All sixteen.
+
+## Why a cook writes about the sun
+"But why like that?" asked the policeman, whom she had got out of bed. "Why don't they just write it in the ship's log?"
+"Because somebody was reading the log," said Nerys.
+She saw it before her as if she were standing there. A ship whose screens show a false position. A man on board who has collected the telephones, "for security", and who forbids people to make notes. And a third mate called Mirela Ionescu, who had learned at school what hardly anyone still learns properly today, because there is a satellite for it. She goes on deck at noon in order to get some air. She has got the captain's old sextant under her coat. She measures the sun. Then she goes to the kitchen, asks what there is to eat, and says two or three numbers, quite casually. And the cook writes down his recipe.
+Every day, for five months. Without knowing whether anybody would ever read it.
+"They wanted to know where they were," said Nerys. "That's what I'd want, too. Even if I couldn't do anything about it."
+@case Two directions
+At five in the morning she had the coastguard on the line. She read out the position and explained the potatoes. There was a pause.
+"We'll note that down," said the voice. "But the helicopter's searching round Skerrow, ma'am. That's where the ship is. The lifeboat won't be far away."
+"But it wasn't launched here," said Nerys. "It was launched there. On Monday evening. The ship came here by itself, without anybody. The boat's been drifting for four and a half days, somewhere else."
+"In that case we'll have to search in the south-west. Where they got into the boat."
+"No," said Nerys. "They're not there any longer, either."
+She looked at the map. There was the blue spot where the sixteen people had been. Here was the island, where the ship was. And somewhere between them or beyond them, in wind and current, drifted an orange boat, seven metres long, in which nobody could know that anyone was looking for them. For they were dead, after all.
+A steel box as high as a church and a little boat do not travel at the same speed. She needed a map of all the places where they might be.
+She pulled the keyboard towards her, and for once she did not think about her stomach at all.
+@end
+@key
+Latitude comes from the height of the sun and longitude from a clock. If you know both, you know where you are, even if every screen on board is lying to you.
+@end
+
+@words
+quantity | n. | an amount of something | 份量 | strange quantities
+latitude | n. | how far north or south a place is | 緯度 | measure the latitude
+longitude | n. | how far east or west a place is | 經度 | find the longitude
+horizon | n. | the line where the sea seems to meet the sky | 地平線；海平線 | the sun above the horizon
+orbit | n. | the path of one object round another | 軌道 | the orbit of the earth
+punctual | adj. | arriving at the right time | 準時的 | the sun is not punctual
+subtract | v. | take one number away from another | 減去 | subtract fourteen minutes
+casually | adv. | as if it were not important | 若無其事地 | say it quite casually
+@end
+@quiz
+? What gave the recipe away?
+- The paper was too expensive.
+- Joaquin could not cook.
++ The number of onions never went above fifty-nine.
+- The soup was too thin.
+= 洋蔥數最多 59，就像「分」；馬鈴薯是度，下鍋時間是太陽最高的時刻。
+? What can you find out from the height of the sun at noon?
+- How far east you are
++ How far north or south you are
+- How deep the sea is
+- What day of the week it is
+= 正午太陽高度換算出緯度；經度則要靠時鐘。
+? The sun is highest one hour later than in Greenwich. Where are you?
+- 60 degrees further south
+- 15 degrees further east
+- 1 degree further north
++ 15 degrees further west
+= 地球一小時轉 15 度，比格林威治晚一小時正午，就在西邊 15 度。
+? Why was the message hidden in a cookery book?
++ Somebody on board was controlling what people wrote.
+- The cook had no other paper.
+- The third mate liked cooking.
+- The ship's log was full.
+= 船上有人沒收手機、不准記錄，只好把位置藏在食譜裡。
+@end
+@write Hide a message in something harmless: a shopping list, a weather report or a birthday card.
+Dear Uncle Leo, the weather here is lovely. On Monday it rained at seven, on Tuesday at eight, and on Wednesday it was dry. The neighbours are very kind, and all five of them say hello. I have planted some beans in the third row, on the left, under the window that does not shut. Please do not send any more socks. Two pairs are enough, but bring the long ladder that you wanted to give me anyway. I am looking forward to Thursday so much that I shall not sleep. By the way, the dog is only loud. Your loving niece, who has always enjoyed boarding school.
+@end
+
+# Where Nobody Was Looking
+> Explain how one can search for something that keeps moving.
+> Work with "probably" instead of "certainly".
+> Describe courage in somebody who feels terrible.
+
+## Ten thousand boats
+If you lose a key in the garden, you can search the garden, and at some point you have found it. In the sea, the garden moves. While you are searching here, what you are looking for is on its way there. And you do not know exactly how fast.
+Two things push a boat that has got no engine. The current carries it along, as an escalator carries a suitcase. And the wind presses against everything that sticks out of the water. Rescuers call this leeway. A small boat drifts at a few per cent of the speed of the wind, and it hardly ever goes exactly in the direction of the wind but a little to the left or right of it.
+All of that is uncertain. The wind changes, the current was measured somewhere else, and nobody knows how low the boat is lying. So modern rescue services do not calculate one journey. They let thousands of imaginary boats set off, each with slightly different numbers, and they look where most of them arrive [13].
+Nerys did the same on the harbour office computer, which normally printed ferry tickets. She had looked up the wind of the past days. The rest was what she could still remember from college, and good guesses.
+```python
+from random import seed, gauss
+from math import sin, cos, radians, hypot
+
+seed(3)
+hours = 108                                   # Monday 10 p.m. to Saturday 10 a.m.
+island = (92, 92)                             # km east and north of the place where they left the ship
+boats = []
+for _ in range(10_000):
+    current = gauss(0.30, 0.05)               # metres per second, towards the north-east
+    wind = gauss(12, 1.5)                     # metres per second, also towards the north-east
+    leeway = gauss(0.020, 0.004)              # the boat goes at about 2 % of the wind speed
+    course = radians(gauss(45, 9))            # and never quite straight
+    km = (current + wind * leeway) * 3.6 * hours
+    boats.append((km * sin(course), km * cos(course)))
+
+east = sum(b[0] for b in boats) / len(boats)
+north = sum(b[1] for b in boats) / len(boats)
+past = hypot(east - island[0], north - island[1])
+beyond = sum(hypot(b[0], b[1]) > hypot(92, 92) for b in boats) / len(boats)
+near = sum(hypot(b[0] - island[0], b[1] - island[1]) < 30 for b in boats) / len(boats)
+print(f"middle of the cloud: {past:.0f} km beyond the island, to the north-east")
+print(f"boats that have already passed the island: {beyond:.0%}")
+print(f"boats within 30 km of the island, where people are searching: {near:.0%}")
+```
+```output
+middle of the cloud: 77 km beyond the island, to the north-east
+boats that have already passed the island: 100%
+boats within 30 km of the island, where people are searching: 3%
+```
+She stared at the last line.
+In the south-west they had not been for days. And at the island there were only a few. The cloud of ten thousand boats had gone past Skerrow in the dark, somewhere out there in the fog, while they were all standing on the beach and looking at a ship.
+@fig boatcloud | Each dot is a possible boat. The searchers were looking at the island, but most of the dots had already passed it.
+
+## Nobody is certain
+"How sure are you?" asked the man from the coastguard. By now it was another one, an older one.
+Nerys would have liked to say "certain". It would have been simpler. "Not at all, for any single place," she said. "But I'm quite sure where they aren't."
+There was a silence. Then he asked for the numbers, all of them, and typed them in. His own model was a thousand times better than hers. It knew every tide. One could hear him breathing.
+"Seventy-four kilometres north-east of you," he said at last. "Give or take thirty. I'll send the helicopter. But it has got to refuel first, and there's still fog." He cleared his throat. "Have you got a boat there?"
+Nerys looked out of the window. In the harbour, behind the ferry pier, lay the lifeboat of Skerrow, orange and blue, and beside it stood old Ben, already in his oilskins.
+"Yes," she said.
+"And somebody who can navigate?"
+@case Ginger biscuits
+She was sick for the first time before they had even left the harbour.
+She was sick at the lighthouse, and twice at the northern point. She sat on the floor of the small cabin with a bucket between her knees and a map on the bucket, and every five minutes she called out a course. Nobody said a word about it. Farida, who had simply come along, held on to her by the belt.
+"Left a bit," said Nerys, and bent over the bucket. "Sorry. Port. Ten degrees."
+They had divided up the cloud into strips. One does not go to the place where one hopes that something is, but one goes back and forth like somebody mowing a lawn, beginning where most of the dots are. It is boring, and it is the only thing that works. The fog hung in front of the windows like a sheet. Every ten minutes Ben turned off the engine, and they all listened.
+Water. Wind. Nothing.
+At ten to three in the afternoon Ben turned off the engine for the twenty-first time.
+"There," said Farida.
+"I can't hear anything," said Pask. He had come too, in borrowed boots, and he had gone green.
+"Be quiet, then."
+It was very faint. It came and went with the waves. It was not shouting. After so many days nobody shouts any more. It was a dull, regular sound, metal against metal, three times, a pause, three times.
+Somebody out there was beating on a pot.
+@end
+@key
+If you cannot know where something is, do not guess one place. Draw all the possible places, begin where they lie closest together, and also cross out the ones where it cannot be.
+@end
+
+@words
+escalator | n. | moving stairs | 電扶梯 | like a suitcase on an escalator
+leeway | n. | movement caused by the wind | 風壓漂移 | the leeway of a small boat
+uncertain | adj. | not known exactly | 不確定的 | all of that is uncertain
+imaginary | adj. | existing only in the mind | 想像的 | thousands of imaginary boats
+navigate | v. | find the way for a ship or plane | 導航；領航 | somebody who can navigate
+strip | n. | a long narrow piece | 長條 | divide the sea into strips
+mow | v. | cut grass | 割草 | mow the lawn
+faint | adj. | very weak | 微弱的 | a faint sound
+@end
+@quiz
+? What two things move a boat without an engine?
++ The current and the wind
+- The moon and the fish
+- The fog and the cold
+- The map and the clock
+= 洋流帶著走，風再推一把（風壓漂移），速度只有風速的百分之幾。
+? Why do rescuers calculate thousands of journeys?
+- Computers are bored otherwise.
+- There are thousands of boats.
++ The numbers are uncertain, and so they get a cloud of possible places.
+- One of them is always exactly right.
+= 風和海流都不精確，跑很多次才知道哪一帶最可能。
+? What did Nerys's calculation show?
+- The boat had sunk.
+- The boat had never been in the water.
+- The boat was in the south-west.
++ The boat had probably passed the island already.
+= 大多數模擬的船都已經漂過小島到東北邊，大家卻只在島邊找。
+? How did they search in the fog?
+- They waited for the sun.
++ They went back and forth in strips and stopped to listen.
+- They followed a whale.
+- They sailed in circles as fast as possible.
+= 像割草一樣一條一條來回找，每十分鐘關引擎聽聲音。
+@end
+@write Describe a time when you did something although your body was against it.
+I am afraid of heights. My knees know it before I do. In the school play I was the moon. Nobody had told me that the moon hangs. They had built me a kind of basket, five metres above the stage, and I was to say one single sentence. I climbed up the ladder with my eyes shut. I held on so tightly that afterwards I had the pattern of the rope on my hands for two days. Then the light went on. Below me there were three hundred faces, all turned upwards, quite white. I noticed that they looked like stars. "I can see everything from here," I said. It was my sentence. It was also true.
+@end
+
+# The Box on the River
+> Explain how somebody can hide the owner of a ship.
+> Describe how people can be trapped without any walls.
+> Say how several sources together can uncover a lie.
+
+## Sixteen blankets
+There were sixteen of them. Bao counted them aloud as they climbed over, one after the other, in his own language, and only when he had got to sixteen did he climb over himself.
+A lifeboat of this kind has a roof. There is water in it, three litres for each person, and hard biscuits. They had lived on that for almost five days. They had taken turns to lie in the middle, where it was warmest. Joaquin Reyes, a round man with a grey face, was still holding the pot. He had taken it with him because he had not been able to imagine a place without one.
+"The soup," he said to Nerys. It was the first thing that he said. "Did you turn off the gas?"
+Mirela Ionescu sat down beside her on the floor of the cabin. She looked at the bucket, she looked at the map, and then at the pencil line that went back and forth.
+"You found the book," she said.
+"Fifty onions," said Nerys, and was sick again.
+
+## What had happened on board
+They told it that evening in the community hall, wrapped in all the blankets of the island. They interrupted each other, and sometimes nobody spoke for a while.
+The Amaranta had been a normal ship, old but decent. In June the wages stopped coming. "Next month," said the company. In August they were told to wait at sea. In September a man came on board, a Mr Lund, with three others. There had been a mix-up with the insurance, he said. He collected the telephones and the passports, for security. A few days later they were hanging over the side in ropes and painting a new name.
+"I asked him why," said Bao. "He said, 'It's cheaper.'"
+None of them knew that they had been dead since the fourteenth of September. They learned it there, in the community hall, from Nerys. She had thought for a long time about how one says such a thing. Then she simply told them.
+Nobody said anything. The second engineer looked at his hands, on both sides.
+"My mother," said Bao.
+"I've got her number," said Nerys. "She's awake."
+
+## Prison without walls
+Why had they not run away? People always ask that. Where to? A ship is a building with water round it. Who had their passports? Who would have believed them? Most of them had paid an agent to get the job, with borrowed money. If they left, they lost all the wages that they were owed, and the debt stayed.
+There is an international agreement for people like them, the Maritime Labour Convention. It says that a crew counts as abandoned if the owner does not pay for their journey home, leaves them without food or support, or has not paid their wages for at least two months. Then somebody else, usually an insurer, has to step in. But first somebody must hear about it. In 2024 a trade union counted 312 abandoned ships, more than ever before, and more than three thousand seafarers asked it for help [14].
+The captain, Yannis Karras, had protested every day. In November he had pains in his chest. Lund said that no harbour would take them. On the ninth of December he died in his cabin, at half past four in the morning. He had asked them to open the door so that he could hear the engine.
+"He gave me his sextant," said Mirela. "He said, 'They can take everything away from you, but not noon.'"
+
+## A small box in a warehouse
+In the meantime Corwin Pask had been telephoning for eleven hours. His beautiful shoes were still standing on the radiator in the pub.
+What the box calls out, he explained, comes from a box. It is only a radio with a computer. If somebody puts one into a warehouse in Port Sabine and types in "Kestrel Star" and "moored", then there is a Kestrel Star in Port Sabine, for everyone who only looks at the screen. It has even been done with warships. In 2021 researchers discovered that dozens of navy ships had apparently been sailing in places where they had never been. They noticed it because they compared the signals with satellite pictures taken at the same time. There was only empty water [15].
+Radar satellites can see through clouds and at night. Metal shines brightly in their pictures, whether it wants to be seen or not. When researchers compared such pictures with the public signals, they found that about three quarters of the world's industrial fishing ships did not appear in the public tracking at all, and neither did more than a fifth of the activity of cargo and energy ships [16].
+@fig twowitnesses | The box says what somebody typed in. The satellite only sees what is there.
+"I had someone look at the pier in Port Sabine," said Pask. "The satellite passed over it on six different days." He laid the pictures next to each other on the table. There was the river, black and smooth. There was the pier, like a white comb. At the place where the green arrow had been blinking for twenty-seven days, there was nothing. "And here," he said, and laid down a seventh one. It came from the coast of another country, one with which nobody was allowed to trade at the moment. On it there was a bright spot at the loading pier, a hundred and forty-one metres long. "The Amaranta is a hundred and forty-one metres long."
+So that was what it had been for. While the ship was "being repaired" in a river, she fetched ore from a place where it was forbidden to fetch any. It was sold at a good price, and the buyer did not ask any questions. And when somebody at a customs office became curious, she had to disappear. This time for real.
+@case Suite 9
+"And who is it?" asked Nerys. "Who does it belong to?"
+Pask had drawn a picture. The ship belonged to a firm on an island. The only owner of the firm was a second one, in a different country. It belonged to a third, and that one to a foundation, and at the bottom there was an address: *14 Canal Street, Suite 9.*
+"I sent someone there," he said. "It's above a hairdresser's. It's a wall with letterboxes. One thousand four hundred companies live in Suite 9. It's twelve square metres."
+Such companies are allowed. They are sometimes even useful. But if five of them are stacked on top of each other, like Russian dolls, one ought to ask what is inside the smallest.
+"The fifth one's got a man in it," said Pask. "He's called Gregor Marchbank."
+It became quiet in the hall. At first Nerys did not understand why Ben had stood up. He went out without his jacket, and they saw him through the window, walking down to the harbour. He stopped beside the lifeboat. Next to the door of the cabin a small brass plate was screwed on. He had polished it every Saturday for nine years.
+Gift of the Marchbank Foundation. For those in peril on the sea.
+Ben got a screwdriver out of his pocket.
+@end
+@fig letterboxes | Each box is legal, taken by itself. Together they are a corridor with so many doors that nobody walks to the end.
+@key
+One source can be bought, and so can two. But a radio signal, a satellite, a shell, a cookery book and a clock do not know each other. If they all say the same thing, it is very hard to have lied to all of them.
+@end
+
+@words
+abandoned | adj. | left without help | 被遺棄的 | an abandoned crew
+trade union | n. | an organisation that protects workers | 工會 | ask a trade union for help
+debt | n. | money that you owe | 債務 | the debt stayed
+warehouse | n. | a building where goods are stored | 倉庫 | a box in a warehouse
+ore | n. | rock from which metal is made | 礦石 | fetch ore from a harbour
+foundation | n. | an organisation that gives money | 基金會 | gift of a foundation
+peril | n. | great danger | 險境 | in peril on the sea
+stack | v. | put things on top of each other | 堆疊 | companies stacked like dolls
+@end
+@quiz
+? Why could the crew not simply leave?
+- They were enjoying themselves.
+- The doors were locked.
++ They had no passports, no wages, debts, and water all round them.
+- They did not know how to swim.
+= 護照手機被收走、薪水沒領、還欠仲介費，四周又是海，等於沒有牆的監獄。
+? How had the ship been in two places at once?
++ A radio box on land had been sending a false position.
+- There were two identical ships.
+- The satellite had made a mistake.
+- The map was out of date.
+= AIS 只播報輸入的內容，把盒子放在河港倉庫就能假裝船停在那裡。
+? What did the radar pictures show?
+- A storm over the river
+- The lifeboat
+- Mr Lund on the pier
++ An empty pier where the ship was supposed to be
+= 六次衛星經過，碼頭都是空的；另一張則拍到等長的船在禁運港口裝貨。
+? Why was the owner so hard to find?
+- He had no name.
++ He was hidden behind a chain of companies.
+- He had died in September.
+- He lived on the ship.
+= 一層公司包一層公司，最後只剩一面信箱牆，單獨看每層都合法。
+@end
+@write Write a short speech for a person who has just found out that everybody believed them to be dead.
+Thank you for coming. I have heard that you were all here in the autumn as well, and that it was very moving. I would like to have some of the things that you said about me in writing. Cousin Paul, you said that I was generous. You still owe me two hundred. I thank the choir, but I do not like that song. Please choose another one next time. I have been given back my chair, my cup, and half of my shirts. The other half suit my brother very well. And there is something else. Someone put flowers on the water for me every Sunday. She has not told me who it was. I am looking at her now.
+@end
+
+# Who Speaks for the Sea?
+> Explain which laws apply on the high seas.
+> Say why rescue is a duty and not a favour.
+> Describe what it means to be counted.
+
+## Nobody's water
+From the coast each country owns a strip of the sea. Behind that there is a wider zone in which it may fish and drill. And then the high seas begin, almost half of the surface of our planet, and they belong to nobody.
+This does not mean that there are no rules there. On board, the law of the flag applies. But what if the flag is false? Then the ship has got no country. She may be stopped and inspected by others, and she has nobody who protects her. That was what Gregor Marchbank had not thought of. A ship without a flag is free of all duties, but she has got no friends, either.
+And one rule is older than all the others. It applies to everybody, to freighters, to fishermen, to yachts, and whatever the people in the water have done or wherever they come from. Whoever meets someone in danger at sea has to help them, as far as he can do so without putting his own ship in serious danger. Today it is written down in the Law of the Sea Convention, in article 98 [17]. Sailors did not need the article. They have always known that next time it might be them.
+@fig threezones | The further out you go, the less a coast has to say. But the duty to rescue applies everywhere.
+
+## The hearing
+The trial took place in a city with a lot of glass. It lasted eleven weeks. Marchbank had seven lawyers.
+"My client owns a share in a foundation," said the first one. "He has never set foot on this ship." That was true.
+"The recipes of a cook," said the second one, "are not evidence."
+Then Mirela Ionescu got up and asked for a clock. She had the sextant with her. She did not say much. She went to the big window, for it was shortly before noon, and showed the judges how one does it. She measured the sun above the roofs with the help of a dish of dark oil, because there was no horizon in the city, and she wrote down the time. She calculated for four minutes. Then she read out the position of the courtroom. She was wrong by nine kilometres. "For noon, that's quite good," she said.
+One of the judges, who had wanted to look bored, had stood up in order to be able to see better.
+After her came Farida, with a shell in a small box. In the meantime she had had its layers examined. They showed cool water, then even cooler water, week after week, towards the north. They showed the same journey as the potatoes. The two had never heard of each other.
+@table What each subject added
+Subject | What it said
+Mathematics | The last digit guards the others
+Biology | A shell cannot grow faster than it can
+Oceanography | A boat and a ship drift apart
+Astronomy | Noon tells you where you are
+Economics | Whoever is insured too well likes storms
+Psychology | Not knowing is a loss of its own
+Data analysis | Compare the signal with the picture
+Law | Even without a flag there is a duty to help
+@end
+
+## The verdict, and the rest
+Marchbank was convicted, of fraud, of breaking the embargo, and of endangering sixteen people. For the captain nobody could convict him. "He died of his heart," said the lawyer, and that was in the file.
+The sixteen got their wages, after nineteen months, from the sale of the ship. She was broken up for scrap. On paper that was her third death. This time an inspector was present and signed.
+Not everything became good. The second engineer's wife had married again. The bosun could no longer sleep in a room without a window. In Port Sabine a policeman found the warehouse, and in it, on a shelf, stood a small grey box with a green lamp, and beside it stood eleven more, each with a different name. All of them were blinking.
+Corwin Pask resigned from his company. He now works for the trade union and earns a third of what he used to. When he is asked why, he says that he had always been on the side of the ships, and that nobody had ever told him that there were people in them.
+@case Bao's hands
+On the evening after the verdict they all sat in the kitchen of the ferry hotel. Bao was peeling potatoes. He had a scar across each of his palms, very fine, like a second line of life.
+"I want to tell you something," he said. He did not look up. "I opened it."
+"What?" asked Nerys.
+"The valve. It was me. Lund held the lamp and said, 'Eight bolts, put them in a row, so that you don't lose them.' I did everything he said. I always did everything." The knife went round the potato. "Then he drove off with his people, in the fast boat. And the others were already going to the lifeboat. I was at the ladder. And I thought of the cups." He shrugged. "Joaquin washes them every evening. Seventeen. He even washes the captain's. I thought, if she sinks, nobody will ever know that there were seventeen."
+So he had gone back down. The water was up to his waist. The wheel was as cold as a knife, and it had been made for a grown man.
+"I didn't tell anyone in the boat," said Bao. "I thought that I'd done it wrong. I thought that she'd gone down anyway."
+Nobody spoke. Joaquin Reyes put down his spoon. He took the boy's right hand, turned it over, and looked at it for a long time, as he used to look at fish in the market.
+"Fifty onions," he said finally. "But without those hands it would've been a wet book."
+@end
+
+## Seventeen cups
+In June a small freighter put in at Skerrow that had nothing to unload. The new third mate, who had asked for this detour, was called Ionescu.
+They held the service on the north beach. It was the second one for the same man, but at this one there was somebody who had known him. Mrs Karras had come, in black, very upright. Mirela gave her the sextant. The old woman weighed it in her hands. Then she shook her head and gave it back. "He'd want to know where you are," she said.
+At noon, by the sun and not by the clock, there was soup. Joaquin had cooked it in the pot from the lifeboat, and it was much too much, although the whole island had come. On a table in the sand stood seventeen cups. One had a black ribbon.
+Mrs Tran had come from very far away. She had not let go of her son's sleeve since the ferry. In the end she took out her phone, held it to her ear, and looked at him sternly until he understood.
+In his pocket it began to ring.
+"Bao?" said Mrs Tran.
+"I'm here," he said. "I'm here."
+On the way back Nerys had to help with the ropes. She stood on the pier. It was moving a little under her feet, as piers do. She waited, with one hand on her stomach. Then she noticed that she was not feeling sick.
+It did not last. But she wrote it down, with the date and the time, and the latitude and the longitude.
+@key
+Whoever is not counted can disappear without anybody noticing. That is why logs, lists, cups on hooks and names read out aloud are not mere formalities. They are the way in which people hold on to each other.
+@end
+
+@words
+high seas | n. | the part of the sea that no country owns | 公海 | the law on the high seas
+apply | v. | be valid for a situation | 適用 | the law of the flag applies
+convict | v. | decide in court that somebody is guilty | 判決有罪 | he was convicted of fraud
+fraud | n. | the crime of cheating to get money | 詐欺 | insurance fraud
+resign | v. | give up your job | 辭職 | resign from a company
+detour | n. | a longer way than the direct one | 繞路 | ask for a detour
+duty | n. | something that you must do | 義務 | the duty to rescue
+formality | n. | something done only because of a rule | 形式；手續 | not a mere formality
+@end
+@quiz
+? What does article 98 demand?
+- That each ship pays a fee
++ That ships help people who are in danger at sea
+- That fishermen stay at home
+- That all flags are blue
+= 只要不讓自己的船陷入嚴重危險，就必須救援海上遇險的人，不分身分。
+? Why was a false flag a danger for the owner as well?
+- It was too expensive.
+- It was the wrong colour.
+- The crew could not see it.
++ A ship without a country has nobody to protect it.
+= 沒有真正船旗的船等於無國籍，別國可以攔檢，也沒有國家替它說話。
+? How did Mirela convince the court?
++ She found the position of the courtroom with the sun and a clock.
+- She read out the recipes very loudly.
+- She brought the captain's letter.
+- She had seven lawyers.
+= 她當場用六分儀和時鐘算出法庭位置，誤差約九公里，證明食譜方法可靠。
+? Why had Bao gone back to the valve?
+- Lund had ordered him to.
+- He had forgotten his bear.
++ He did not want the traces of the seventeen people to disappear.
+- He wanted to repair the engine.
+= 他想到十七個杯子，怕船一沉就沒人知道曾經有這十七個人。
+@end
+@write Make a list that proves that somebody was here. It can be a list of small things.
+On the kitchen door: pencil lines, eleven of them, the highest at one metre fifty-two, "standing on toes, does not count". On the piano: a ring from a cup, although it was forbidden. In the dictionary: a dried leaf at the word "patience". In the telephone: a voice that says that nobody is at home, and then laughs because somebody in the background is making a face. In the garden: a pear tree that is much too near the wall. In my own handwriting: the letter g, with a loop like a fish hook. I have never learned to write it like that. I must have copied it from somebody.
+@end
+
+@refs
+[1] Review of Maritime Transport. UN Trade and Development (UNCTAD). | https://unctad.org/topic/transport-and-trade-logistics/review-of-maritime-transport
+[2] IMO identification number schemes. International Maritime Organization; the rule for the last digit as described in IMO number, Wikipedia. | https://www.imo.org/en/ourwork/msas/pages/imo-identification-number-scheme.aspx
+[3] Flags of convenience, with UNCTAD data for 2022. Statista. | https://www.statista.com/chart/29086/flags-of-convenience/
+[4] False flags and fraudulent registries: the hidden threat to global shipping. Hellenic Shipping News; and S&P Global on false-flagged vessels, 2025. | https://www.hellenicshippingnews.com/false-flags-and-fraudulent-registries-the-hidden-threat-to-global-shipping/
+[5] Growth of the goose barnacle Lepas anserifera and minimum time at sea. Marine Biology, 2021; summary by UNSW Sydney, Could a common barnacle help find missing persons lost at sea? | https://doi.org/10.1007/s00227-021-03822-1
+[6] Barnacles help reconstruct drift path of Malaysia Airlines flight MH370. Eos, on Al-Qattan et al., AGU Advances, 2023. | https://eos.org/editor-highlights/barnacles-help-reconstruct-drift-path-of-malaysia-airlines-flight-mh370
+[7] Friendly Floatee, plastic duck, 1990–1992. Science Museum Group; and Friendly Floatees spill, Wikipedia. | https://en.wikipedia.org/wiki/Friendly_Floatees_spill
+[8] Samuel Plimsoll and ship safety. Royal Museums Greenwich. | https://www.rmg.co.uk/stories/maritime-history/samuel-plimsoll-ship-safety
+[9] Maritime fraud: revisiting the remarkable tale of the scuttling of the tanker ship Salem. Bowmans, 2017. | https://bowmanslaw.com/insights/maritime-fraud-revisiting-remarkable-tale-scuttling-tanker-ship-salem/
+[10] Boss, P. Ambiguous loss: origins and history. | https://www.ambiguousloss.com/about/origins-history/
+[11] Time and Longitude gallery. Royal Observatory Greenwich; and Longitude by chronometer, Wikipedia. | https://www.rmg.co.uk/royal-observatory/attractions/time-longitude-gallery
+[12] The equation of time: why times vary for your high noon. EarthSky. | https://earthsky.org/earth/equation-of-time-why-times-vary-for-your-high-noon/
+[13] Breivik, Ø., & Allen, A. A. An operational search and rescue model for the Norwegian Sea and the North Sea. | https://arxiv.org/abs/1111.1102
+[14] 2024 worst recorded year for seafarer abandonment. International Transport Workers' Federation. | https://itfshipbesure.org/node/10120
+[15] Systematic data analysis reveals false vessel tracks. Global Fishing Watch and SkyTruth, 2021. | https://globalfishingwatch.org/data/analysis-reveals-false-vessel-tracks/
+[16] Paolo, F. S. et al. Satellite mapping reveals extensive industrial activity at sea. Nature 625, 2024, 85–91. | https://doi.org/10.1038/s41586-023-06825-8
+[17] United Nations Convention on the Law of the Sea, article 98: duty to render assistance. | https://www.un.org/depts/los/convention_agreements/texts/unclos/part7.htm
+@end
