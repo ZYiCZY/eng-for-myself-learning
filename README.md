@@ -615,14 +615,20 @@ python -m http.server 8765
 - 資料在 `ecu_studio_v1` 的 `shelf:<id>`（名字、書的 id 和書名），所以跟著帳號備份和裝置備份走；書還沒到這台裝置時，分類裡會寫明缺哪幾本。程式在 `js/library-shelves.js`。
 - 測試：`node scripts/shelves-test.mjs`、`node scripts/shelves-smoke.mjs`。iPhone 實機尚未驗收。
 
-## Threads Library：私人串文（2026-12-31）
+## Threads Library：私人串文與論壇（2026-12-31）
 
 - Threads Library 分成「公開與書籍」和「私人」兩區，原有的書籍串文不變。私人區可以匯入 JSON 內容包：多篇討論串、多層留言、分類、難度、單字、閱讀測驗、英文回覆練習、私人筆記。
-- 格式寫在 [docs/THREAD_PACK_FORMAT.md](docs/THREAD_PACK_FORMAT.md)，任何 AI 都能照著產生；網站上「請 AI 幫忙做內容包」可以直接複製這份說明。
+- 格式寫在 [docs/THREAD_PACK_FORMAT.md](docs/THREAD_PACK_FORMAT.md)，任何 AI 都能照著產生。
+- **Content Studio**（同一頁的第三個分區）：提供通用提示 `data/content-studio-prompt.md`，可以選四種模式、填興趣和程度，產生自己的提示來複製或下載，貼給任何 AI。網站不呼叫 AI、不用 API Key，填的內容不儲存也不送出。改提示或格式時，`node scripts/content-studio-test.mjs` 會核對範例能不能匯入。
 - 內容只存在瀏覽器的 IndexedDB（`ecu_private_threads_v1`），刻意不加進 Firebase、Google 雲端硬碟同步和裝置備份；離線面板的「搬家檔」是使用者自己保管的檔案，會帶上它。換裝置也可以用「匯出原包」和「匯出我的進度」。
+- **圖片**：格式第 2 版可以用 ZIP 帶圖片；任何一篇或留言也能自己加照片（JPEG、PNG、WebP），有照片庫、標籤搜尋、放大看和英文描述練習。照片縮到最長 2048 像素存在本機，相同的只存一份，沒有地方用到才刪檔。
+- **論壇**：可以建立多個身分，發文、回覆任何一則、修改、刪除（可復原）、草稿自動儲存。自己寫的另外存，不會改到匯入的內容包；更新或刪除內容包後，找不到原位的會留在「我的活動」。
+- **AI 回覆**：勾選自己的貼文，預覽和刪減後做成提示，自己貼給外部 AI，再把 JSON 匯入。網站不呼叫 AI；匯入的回覆標示「AI 模擬」。
+- **完整備份**：一個 ZIP 帶走全部，可在另一個瀏覽器還原；檔案沒有加密。資料庫從第 1 版升到第 2 版只加新的表，舊資料不動。
+- 程式：`thread-pack.js` 格式、`thread-bundle.js` 圖片和 ZIP、`thread-vault.js` 存檔、`thread-forum.js` 論壇規則、`thread-media.js` 和 `thread-forum-ui.js` 畫面。這幾個檔案的 `?v=` 要一起改。ZIP 用 `js/vendor/fflate-0.8.4.js`（MIT，來自 npm）。
 - 選字查詢只用站內字典；朗讀只用裝置上的語音，只有線上語音時會先問。只有按「加入單字庫」時，單字和意思才會進單字庫並跟著帳號同步。
 - **私人內容包不要提交到這個公開的存放庫。** 測試用的內容都是另外編的。
-- 測試：`node scripts/thread-pack-test.mjs`、`node scripts/thread-private-smoke.mjs`。iPhone 實機尚未驗收。
+- 測試：`node scripts/thread-pack-test.mjs`、`node scripts/thread-private-smoke.mjs`、`node scripts/thread-forum-smoke.mjs`。iPhone 實機尚未驗收。
 
 ## 偵探事務所：大案（2026-12-27）
 
