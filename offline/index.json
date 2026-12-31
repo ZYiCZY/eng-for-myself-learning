@@ -1,16 +1,16 @@
 {
  "format": 1,
- "code": "64d94998c49d536d",
+ "code": "f2c08d9b24c3cd5f",
  "packs": [
   {
    "id": "core",
    "icon": "🏝️",
    "name": "英語島核心包",
    "note": "整個網站和小島：地圖、建築、人物、家具、動作、朋友的對話、題庫、案件和文章。其他包都要先有它。",
-   "version": "8c2ffbde45cd864f",
-   "count": 503,
-   "bytes": 31438424,
-   "updated": "2026-12-30T12:30:06.391Z"
+   "version": "c36e5cd7acdd1420",
+   "count": 506,
+   "bytes": 31501763,
+   "updated": "2026-12-31T06:18:02.724Z"
   },
   {
    "id": "town-voice",
@@ -37,20 +37,20 @@
    "icon": "📝",
    "name": "考試聽力包",
    "note": "TOEIC、IELTS、TOEFL 聽力和聽寫的音檔。題目文字已在核心包。",
-   "version": "e0c690dd24acdcbd",
-   "count": 267,
-   "bytes": 9922895,
-   "updated": "2026-12-29T07:48:59.967Z"
+   "version": "5c9f86c4be51fb20",
+   "count": 268,
+   "bytes": 9925820,
+   "updated": "2026-12-31T05:48:35.940Z"
   },
   {
    "id": "books",
    "icon": "📚",
    "name": "書籍教材包",
    "note": "ECU 自編教材、開放授權教科書、公版小說和 ECU 專題。",
-   "version": "6777efad9aaa644f",
-   "count": 93,
-   "bytes": 21311740,
-   "updated": "2026-12-30T12:30:06.391Z"
+   "version": "4ecd308106c3bf4e",
+   "count": 95,
+   "bytes": 21439365,
+   "updated": "2026-12-31T06:00:41.894Z"
   },
   {
    "id": "dict",
@@ -77,10 +77,10 @@
    "icon": "💬",
    "name": "課文句子配音包",
    "note": "課文、例句、文法句子、多益文章，還有 A1 到 B1 教材的朗讀。",
-   "version": "be174e25a738f4ef",
-   "count": 9704,
-   "bytes": 291476963,
-   "updated": "2026-12-30T12:30:06.391Z"
+   "version": "e5703a7ab9e9c46c",
+   "count": 10092,
+   "bytes": 312538967,
+   "updated": "2026-12-31T06:00:41.894Z"
   },
   {
    "id": "cast",

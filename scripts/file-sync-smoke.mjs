@@ -49,11 +49,15 @@ const [one,two]=await Promise.all([phone(true),phone()]);
 await fill(one,{songs:[['s1',1,900,'Harbour'],['s2',2,300,'Lantern']],books:[['b1','Emma',{bookmarks:{0:3}}]],photo:'p1',picture:'b1',voice:'v1'});
 await fill(two,{songs:[['t1',1,900,'Harbour'],['t3',3,250,'Orchard']],books:[['c1','Emma',{bookmarks:{1:7}}],['c2','Dracula',{}]]});
 await two.evaluate(()=>{localStorage.setItem('ecu-local-playlists-v2',JSON.stringify({lists:[{id:'default',name:'Mine',ids:['t1','t3']}],active:'default'}));localStorage.setItem('ecu_studio_v1',JSON.stringify({'resume:c1:0':{kind:'resume',paragraph:12,updatedAt:'2026-12-30T00:00:00.000Z'},'shelf:x':{kind:'shelf',name:'喜歡',books:{c1:'Emma'},updatedAt:'2026-12-30T00:00:00.000Z'}}));});
+// A private Threads pack is on this phone too. It is not among what goes up, and the other phone never sees it.
+const privately=p=>p.evaluate(async()=>(await (await import('./js/thread-vault.js?v=20261231-private1')).loadAll()).packs.map(x=>x.title));
+await one.evaluate(async()=>{const o={format:'ecu.thread-pack',schemaVersion:1,packId:'p',revision:1,title:'Stays here',language:'en',visibility:'private',fictional:true,collection:'c',threads:[{id:'t',title:'t',category:'c',level:'B1',author:'a',body:'b',comments:[]}]},{readPack}=await import('./js/thread-pack.js?v=20261231-private1');await (await import('./js/thread-vault.js?v=20261231-private1')).savePack(readPack(o),JSON.stringify(o));});
 await signIn(one);assert.equal(Object.keys(list().units).length,6);await one.shot('files');ok('signing in puts books, songs, photos and recordings in the account');
 await two.reload();await two.waitForFunction(()=>window.ecuAppReady===true);await signIn(two);
 assert.deepEqual(await has(two,'song'),['s1','s2','t3']);assert.deepEqual(await has(two,'book'),['b1','c2']);
 for(const [k,id] of [['song','s1'],['song','s2'],['photo','p1'],['picture','b1'],['voice','v1']])assert.equal(await print(two,k,id),await print(one,k,id),k);
 ok('the other phone has them all, whole, and what both had is there once');
+assert.deepEqual([await privately(one),await privately(two)],[['Stays here'],[]]);assert(!JSON.stringify([...cloud]).includes('Stays here'));ok('private threads stay on their own phone');
 const saved=await two.evaluate(async()=>({lists:JSON.parse(localStorage.getItem('ecu-local-playlists-v2')).lists,studio:JSON.parse(localStorage.getItem('ecu_studio_v1')),book:await (await import('./js/file-rows.mjs?v=1')).getRow('book','b1'),player:(await import('./js/music-player.js?v=20261217-voice2')).library.songs('list:default').map(t=>t.id)}));
 assert.deepEqual(saved.lists[0].ids,['s1','t3']);assert.deepEqual(saved.player,['s1','t3']);assert.equal(saved.studio['resume:b1:0'].paragraph,12);assert.deepEqual(saved.studio['shelf:x'].books,{b1:'Emma'});assert.deepEqual(saved.book.bookmarks,{0:3,1:7});
 ok('playlist, shelf, bookmarks and reading position follow the song and the book, also in the open player');

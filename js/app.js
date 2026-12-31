@@ -1,5 +1,5 @@
 import {renderMystery,mysteryAction,mysteryLesson} from './mystery-files.js?v=20261225-desk1';
-import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261231-supper2';
+import {renderActing,stageAction,stageDone,stageText,stageLines} from './acting-lab.js?v=20261231-supper3';
 import {chapterLabels,chapterKind,readingProgress} from './novel-chapters.js?v=20261215-audio1';
 import {markRead,addQuestion,eligibleQuestions,renderQuestionEditor,renderStudyQuiz,recordStudy} from './novel-study.js?v=20261215-audio1';
 import {bookIdentity} from './book-identity.js?v=20261215-audio1';
@@ -11,7 +11,7 @@ import './paper-layer.js'; // before this file's own router
 import './mini-player.js?v=20261225-own1';
 import {bindMusic,externalMusicMode} from './music-player.js?v=20261217-voice2';
 import {SAMPLE_BOOK,saveParagraphTranslation,paragraphKey} from './reading-support.js?v=20261225-shelf1';
-import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261231-supper2';
+import {bindHumanAudio,renderHumanLibrary,getAccent,setAccent,saveLocalAudio,matchAudio,playPronComparison,playHumanId,getActingScripts,playCharacterScene,characterVoice,playCharacterClip} from './human-audio.js?v=20261231-supper3';
 import {chapterOpen} from './star-progress.js?v=20261228-stars1';
 import {renderAtlas,selectAtlasNode,atlasState,NODES,REGIONS} from './world-atlas.js?v=20261228-stars1';
 import {isNews,mountEreader,mountEreaderNovels,renderEreaderHome} from './ereader.js?v=20261230-books1';
@@ -33,8 +33,8 @@ import { OUTPUTS, BRIDGES, studioText, studioSentences, studioLog, saveStudio, n
 import { makePractice, gradePractice, advancePractice, savePractice, practiceHistory, renderSkillLab, makeMatch, gradeMatch, renderMatch } from './skill-lab.js?v=20261229-voice17';
 import { makeDeviceBackup, parseDeviceBackup, fromOldBackup, planDeviceMerge, applyDeviceMerge, backupRevision, deviceStorageStamp, isDeviceBackupKey } from './device-backup.js?v=20261230-shelves1';
 import { getJourney, saveJourney, renderJourney, renderDailyShortcut, dailyWordStatus } from './journey.js?v=20261229-words1';
-import { bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261224-dict1';
-import { mountSelectLookup } from './select-lookup.js?v=20261224-dict1';
+import { lookupBilingual, dictionaryReachable, bilingualCount, installBilingual, bundledDictionary, installFullOffline } from './dictionary.js?v=20261224-dict1';
+import { mountSelectLookup } from './select-lookup.js?v=20261231-private1';
 import { createStore, isStarted, CURRICULUM_KEY, PROGRESS_KEY } from './store.js?v=20261229-words1';
 import {planWords,newSitting,extraWords,bookScenes} from './word-plan.js?v=20261229-words1';
 import {
@@ -43,7 +43,7 @@ import {
   EXAMPLE_PRESS_ARTICLE,
   normalizeWordKey
 } from './schema.js?v=20261215-audio1';
-import { speakText, stopSpeaking, isSpeaking } from './speech.js?v=20261231-supper2';
+import { speakText, stopSpeaking, isSpeaking } from './speech.js?v=20261231-supper3';
 import {
   NAV_ITEMS, isPressReading,
   renderAnalytics,
@@ -57,7 +57,7 @@ import {
   renderSchemaModalContent,
   renderVocab,
   renderWordModalContent
-} from './renderers.js?v=20261231-supper2';
+} from './renderers.js?v=20261231-supper3';
 import {
   renderGameArena,
   renderNovelGrammarModal,
@@ -408,10 +408,10 @@ const deferredFiles={
  placeQuest:'./place-quests.js?v=20261228-stars1',
  mapChapter:'./map-chapter.js?v=20261228-stars1',
  missions:'./mission-play.js?v=20261228-quest1',
- bookExport:'./book-export.js?v=20261231-supper2',
- knowledge:'./knowledge.js?v=20261224-read2',
- floors:'./astral-floors.js?v=20261231-supper2',
- university:'./university-press.js?v=20261231-supper2',
+ bookExport:'./book-export.js?v=20261231-supper3',
+ knowledge:'./knowledge.js?v=20261231-supper3',
+ floors:'./astral-floors.js?v=20261231-supper3',
+ university:'./university-press.js?v=20261231-supper3',
  openLibrary:'./open-library.js?v=20261224-read2',
  mysteryShelf:'./mystery-shelf.js?v=20261224-read2',
  libraryFloors:'./library-floors.js?v=20261230-shelves1',
@@ -1932,7 +1932,9 @@ function restoreReaderPara(i){const el=$('novel-p-'+Math.max(0,Number(i)||0));if
 function showReaderSelection(){const sel=uiState.readerSelection,bar=$('readerSelection');if(!sel||!bar)return;const text=$('readerSelectedText');if(text)text.textContent=sel.text;bar.hidden=false;}
 function clearReaderSelection(){uiState.readerSelection=null;const bar=$('readerSelection');if(bar)bar.hidden=true;}
 document.addEventListener('selectionchange',()=>{if(document.querySelector('.paper-leisure'))return;if(uiState.view!=='novels'||!uiState.activeBookId)return;const sel=window.getSelection?.(),text=String(sel?.toString()||'').trim();if(!text)return;const anchor=sel?.anchorNode?.parentElement,focus=sel?.focusNode?.parentElement;const para=anchor?.closest('#novelReaderText .reader-paragraph');if(!para||!focus?.closest('#novelReaderText'))return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId);if(!b)return;uiState.readerSelection={bookId:b.id,ch:b.currentChapter||0,i:Number(para.dataset.readerIndex),text:text.slice(0,2000),context:para.querySelector('p')?.textContent||text};showReaderSelection();});
-mountSelectLookup({lookup:word=>lookupNovelWord(word,store),onMore:(word,context)=>void readerLookup(word,context,document.querySelector('#universityRoot [data-press-title]')?.dataset.pressTitle||store.getCurriculum().lessons.find(l=>l.id===uiState.readingId&&['cinema','press','mystery'].includes(uiState.view))?.title||''),onSettings:()=>document.querySelector('[data-act="openGlobalDictionary"]')?.click()});
+// Words picked in private threads are looked up in the site's own dictionary only; the other lookup may ask an outside one.
+async function lookupHere(word){const w=word.toLowerCase();return await lookupBilingual(w)||{unreachable:!(await dictionaryReachable(w))};}
+mountSelectLookup({lookup:(word,local)=>local?lookupHere(word):lookupNovelWord(word,store),onKeep:r=>store.getNovelWords().some(w=>normalizeWordKey(w.word)===normalizeWordKey(r.word))||store.addNovelWord({word:r.word,zh:r.zh,en:r.en||'',pos:r.pos||'',categories:['小說單字']}).ok,onMore:(word,context)=>void readerLookup(word,context,document.querySelector('#universityRoot [data-press-title]')?.dataset.pressTitle||store.getCurriculum().lessons.find(l=>l.id===uiState.readingId&&['cinema','press','mystery'].includes(uiState.view))?.title||''),onSettings:()=>document.querySelector('[data-act="openGlobalDictionary"]')?.click()});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.word-hit')){e.preventDefault();e.target.click();}});
 let lookupRequest=0;async function readerLookup(word,context,title=''){const m=$('novelModal');if(!m)return;const b=uiState.novelBooks.find(x=>x.id===uiState.activeBookId),id=++lookupRequest;m.innerHTML='<p>查詢中…</p><button class="btn" data-act="closeNovelModal">關閉</button>';if(!m.open)m.showModal();try{const result=await lookupNovelWord(word,store);if(!m.open||id!==lookupRequest)return;m.innerHTML=result?renderNovelLookupModal(result,context.slice(0,600),title||b?.title||''):'<p>未找到詞條</p><button class="btn" data-act="closeNovelModal">關閉</button>';}catch{if(m.open&&id===lookupRequest)m.innerHTML='<p>查詢失敗</p><button class="btn" data-act="closeNovelModal">關閉</button>';}}
 let novelScrollTimer=null;

@@ -2,7 +2,7 @@
 // Made and read on the device, never uploaded. Reading it in never writes over a book, a song or a record that is already there.
 // Layout: "ECUMOVE1", 4 bytes for the length of the JSON, the JSON, then the files it points to one after another.
 import {townStarted} from './device-backup.js?v=20261230-shelves1';
-const MAGIC='ECUMOVE1',DBS=['ecu_novels_db_v1','ecu_book_pictures_v1','ecu-private-music','ecu_astral_assets_v1','ecu-human-audio','ecu-listening-packs-v1','ecu_town'];
+const MAGIC='ECUMOVE1',DBS=['ecu_novels_db_v1','ecu_book_pictures_v1','ecu-private-music','ecu_astral_assets_v1','ecu-human-audio','ecu-listening-packs-v1','ecu_town','ecu_private_threads_v1'];
 // The sign-in and its sync notes belong to one browser; the dictionary can be fetched again.
 const KEEP=k=>/^ecu/i.test(k)&&!k.startsWith('ecu-auto-v1')&&!k.endsWith(':audio-claim');
 const wait=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
