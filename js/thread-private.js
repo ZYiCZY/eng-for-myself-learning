@@ -7,8 +7,8 @@ import {BACKUP,RESPONSE,MAX,weave,order,writeBackup,readBackup} from './thread-f
 import {$,add,row,labelled,day,when,size,picture,forgetPictures,checkDecodes,download,fileName} from './thread-ui.js?v=20261231-forum1';
 import {picturesAt,gallery,lightbox,photoEditor,drawLibrary,spot} from './thread-media.js?v=20261231-forum1';
 import {forum as makeForum,avatar} from './thread-forum-ui.js?v=20261231-forum1';
-import {stopSpeaking} from './speech.js?v=20261231-runner1';
-import {getAccent} from './human-audio.js?v=20261231-runner1';
+import {stopSpeaking} from './speech.js?v=20261231-house1';
+import {getAccent} from './human-audio.js?v=20261231-house1';
 
 const PAGE=20,NEAR=4;
 // Kept while the site is open, so a redraw of the page comes back to the same place with the unsent words still there.
