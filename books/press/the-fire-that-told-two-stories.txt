@@ -1,0 +1,757 @@
+title: The Fire That Told Two Stories
+subtitle: Three Signs, One Theatre and a Man Who Was Never Wrong
+level: B2
+subject: 火災科學與司法
+colour: #b0532f
+intro: 首演前一晚，百年劇院燒掉了。從不出錯的老調查員只看了二十分鐘，就憑三個跡象斷定有人潑汽油縱火，而最後離開的燈光師 Noemi 自己說了一句「都是我的錯」。新來的鑑定員 Ismay 怕火，卻發現那三個跡象可能什麼都證明不了。要靠燃燒化學、玻璃與材料、統計、實驗室分析、心理學、劇場史和法律，才看得懂火到底說了什麼；而答案會讓一件十九年前的舊案也跟著動搖。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# The Nose
+> Describe a place after a disaster.
+> Explain what a fire needs in order to burn.
+> Say what makes an expert convincing.
+
+## Twenty minutes
+The Lantern Theatre in Tarrant Quay had stood for a hundred and eleven years, and it had burned for two hours. On Sunday morning it had no roof any more. It was raining on the red seats, or on what was left of them, rows of black springs like the ribs of small animals.
+Ismay Rook stood in the entrance with her case and did not go in yet. She was twenty-nine and had been working for the regional fire laboratory for six weeks. She had told nobody there that she was afraid of fire. She was not afraid of what it had left behind, only of the thing itself. Even on birthday cakes.
+"You're the new one," said a deep voice. "Careful, the third step's gone."
+Everybody in the business knew Halvard Brekke. He was sixty-seven, retired, and as broad as a door, and when things were serious they still called him. In forty years he had read more than two thousand fires. The newspapers called him the Nose. In court he had never been wrong.
+He walked through the ruin with his hands on his back. He bent down three times. After twenty minutes he put his notebook away, although he had not written anything in it.
+"Petrol," he said. "Somebody walked through here with a can. The poor thing."
+"The theatre?" asked Ismay.
+"Whoever it was," said Brekke. "They always think that the fire's going to hide it."
+
+## What burns in a candle
+Ismay liked to begin at the beginning, and the beginning of all fires is a candle.
+In the nineteenth century the scientist Michael Faraday gave a series of lectures for young people in London, and all of them were about one candle. He asked a question that sounds easy. What is it that burns there? Not the wick, or it would be gone after a minute. Not the solid wax either. You can hold a match to a block of wax, and it only gets soft. The heat of the flame melts the wax, the wick sucks it up, and at the top it turns into vapour. What burns is the vapour [1].
+You can see it. If you blow out a candle and hold a match into the white smoke at once, the flame jumps down through the air on to the wick, without touching it.
+It is the same with wood, cloth and seats. They do not burn themselves. They become hot, they give off gases, and the gases burn.
+So a fire needs three things: something that gives off gas, oxygen from the air, and enough heat to keep it going. If you take away one of the three, it goes out. Water takes away the heat. A lid takes away the air.
+@fig firetriangle | Fuel, oxygen, heat. If one side is missing, there is no fire. The question afterwards is always where the heat came from.
+"The gas and the air were there," said Ismay, more to herself. "Every theatre's full of them. So what we're looking for is only the first heat."
+"That's what I've been looking for," said Brekke. He was not unfriendly. "And I've found it. Three times."
+
+## The way he told it
+It was a pleasure to listen to him, and that was the difficulty.
+"Look at the glass," he said in front of a window in the side corridor. The pane had cracks all over it, as fine as a spider's web. "That's what glass looks like when it gets hot much too fast. Ordinary wood can't do that. Petrol can." Then he led her on to the stage, or to the place where it had been. In the wooden floor there was a dark patch with soft edges, like a puddle. "Something was poured here. The fire's drawn it for us." Last of all he pointed down. "And it burned low. Heat goes up, every child knows that. If it's burned to coal down here at the floor, the fire was lying on the floor. As a liquid."
+Glass, puddle, floor. He counted them on three thick fingers.
+"And there are three places," he said. "The left side of the stage, the pit of the orchestra, the fifth row. They don't touch each other. A fire doesn't jump, Miss Rook. A person walks."
+It fitted together like the parts of a clock. Ismay noticed that she had nodded.
+@case The last one out
+At noon they already had a name.
+Noemi Castell was twenty-six and in charge of the lights. The caretaker had seen her leave by the stage door at twenty to eleven, as the last one. The first call to the fire brigade had come at ten to midnight. On the same afternoon she had had a loud quarrel with the owner about four months of unpaid wages. The whole company had heard it.
+And there was something else. When the firemen were rolling up their hoses, she had been standing in the street in her pyjamas and a coat, with a grey face. A policeman had asked her whether she was all right.
+"It's my fault," she had said. "It's all my fault."
+He had written it down with the time, 1.52.
+"There you are," said Brekke. He did not sound pleased. He took off his hat in the rain, and for a moment he looked at the sky where the painted ceiling had been, with its golden stars. "I saw my first play here," he said. "I was seven. There was a dragon in it."
+@end
+@key
+A good story explains everything. That is exactly why you have to test it, for a wrong story can also explain everything. Ask what else could have left the same signs.
+@end
+
+@words
+ruin | n. | a building that has been destroyed | 廢墟 | walk through the ruin
+wick | n. | the string in the middle of a candle | 燭芯 | the wick of a candle
+vapour | n. | a gas from something that is normally liquid or solid (AmE: vapor) | 蒸氣 | the vapour burns
+petrol | n. | fuel for cars (AmE: gasoline) | 汽油 | a can of petrol
+pane | n. | a flat sheet of glass in a window | 窗玻璃 | a cracked pane
+puddle | n. | a small pool of liquid | 水窪 | a dark puddle
+caretaker | n. | a person who looks after a building | 管理員 | the caretaker of the theatre
+wages | n. | money for work, often paid weekly | 工資 | unpaid wages
+@end
+@quiz
+? What did Faraday show about a candle?
+- The wick burns first.
++ It is the vapour of the wax that burns.
+- Solid wax burns best.
+- A candle needs no air.
+= 蠟要先融化再變成蒸氣才會燃燒；木頭和布也是先放出氣體，氣體才著火。
+? What are the three things that every fire needs?
+- Water, wood and wind
+- Petrol, glass and a match
+- Smoke, light and time
++ Fuel, oxygen and heat
+= 燃料、氧氣、熱，缺一不可；調查要問的是「最初的熱從哪裡來」。
+? Which three signs did Brekke name?
++ Cracked glass, a dark patch, and burning at floor level
+- A smell, a can and a footprint
+- Smoke, ashes and water
+- A letter, a key and a quarrel
+= 他憑玻璃細裂紋、地板深色印記、低處燒焦三點，就斷定是潑汽油。
+? Why was Noemi suspected at once?
+- She had bought petrol.
+- She had been seen with matches.
++ She had left last, had quarrelled with the owner, and had said that it was her fault.
+- She had run away.
+= 她最後離開、下午才為欠薪吵架，又說了「都是我的錯」。
+@end
+@write Describe a person whom everybody believes at once. What is it about them? Would you check what they say?
+My uncle Bernard knows about the weather. He steps out of the door, lifts his chin, and says, "Dry until four." Nobody has ever contradicted him, because he says it in such a deep voice. Last summer I wrote it down, secretly, for thirty days. He was right on seventeen of them. A coin would have managed fifteen. I have not told anybody about it. But since then I have taken an umbrella to all his picnics, and I have noticed that my aunt has got one as well, at the very bottom of her bag.
+@end
+
+# Three Signs
+> Explain how a false rule can become common knowledge.
+> Test a rule with a simple experiment.
+> Say what a cracked window really tells us.
+
+## Where do rules come from?
+On Monday Ismay sat in the library of the laboratory with a sheet of paper in front of her. She had written three questions on it. How do we know that about the glass? How do we know that about the puddle? How do we know that about the floor?
+She was not doubting Brekke. She only wanted to write a proper report, and a proper report has got a footnote behind every sentence.
+In the first handbook she found the sentence about the glass. Fine cracks mean rapid heating. The source was another handbook. She fetched it. There was the same sentence, and the source was a course for firemen in the seventies. The course was based on the experience of old investigators. And they had got it from other old investigators.
+She laid the books in a circle on the floor. Each one pointed to the next. None of them pointed to an experiment.
+
+## Cold water
+The rule about the glass is a good example, because somebody did test it in the end.
+In the early nineties the American fire scientist John Lentini examined houses after a huge fire in California. There were fine cracks in the windows of houses where certainly nobody had used petrol. So he went to the laboratory. He heated glass quickly and he heated it slowly, and it bent and it broke, but it did not get the fine net of cracks. It appeared only when he sprayed cold water on the hot glass [2].
+"The firemen," said Ismay aloud, in the empty library.
+The outside of the glass shrinks suddenly while the inside is still hot. It wants to become smaller and cannot. So it tears itself into a thousand little pieces that still hold together.
+The cracks in the side corridor did not tell you how the fire had begun. They told you where the hose had been.
+@fig crazing | Heat alone bends glass or breaks it. The fine net of cracks comes from cold water on hot glass.
+
+## A book against the books
+In 1992 a group of experts published the first edition of a guide with the dry name NFPA 921. It demanded something that sounds natural in every other science. An investigator should collect data, think of several explanations, and then try to disprove each of them. Only what is left over may stand in the report. And if more than one is left over, the word is "undetermined" [3].
+Many old hands were furious. They had learned their job in smoke and rain, and now somebody with a tie was telling them that they had been reading tea leaves. Some said that they did not need a book, for they had their experience.
+Experience is precious. But there is a trap in it, and one can fall into it without noticing. Whoever learns to shoot at a target can see where the arrow has landed. He gets better because the target answers. But who answers a fire investigator? If he says "petrol", a person is found guilty. And then he thinks: you see, I was right again.
+Two thousand fires, thought Ismay. And how many answers?
+@case A pan and a window
+In the evening she did something that she would not have told her mother about.
+She had bought an old window at the flea market. Behind the laboratory there was a yard with a concrete floor. Her colleague Sunniva, who had come along "in order to watch you not doing it", put the electric heater in front of the first pane and turned it up. There was no flame. Ismay had insisted on that.
+The glass got hot. After a while there was a sharp crack, and a long line ran across it, from the edge to the middle. Nothing else. It was one clean break.
+"And now?" asked Sunniva.
+Ismay heated the second pane. She took a wet sponge, put on the thick gloves, stretched out her arm as far as she could, and pressed it against the glass.
+It sounded like somebody stepping on frost. In front of her eyes, faster than she could breathe in, a white net spread out in all directions, fine and regular and extremely beautiful.
+"Oh," said Sunniva.
+It was exactly the pattern from the side corridor. It had taken a heater from the bathroom and a sponge.
+"Well, that's one of the three," said Ismay. She noticed that her hands were trembling, and that it was not because of the heat.
+@end
+@key
+Many books that agree with each other can still have only one source. Follow the footnotes back to the end, and look for the place where somebody really tried it out.
+@end
+
+@words
+footnote | n. | a note at the bottom of a page, often a source | 註腳 | a footnote behind every sentence
+rapid | adj. | very fast | 快速的 | rapid heating
+shrink | v. | become smaller | 收縮 | the glass shrinks
+edition | n. | a version of a book | 版本 | the first edition
+disprove | v. | show that something is false | 推翻；反證 | disprove an explanation
+undetermined | adj. | not decided or known | 原因未定的 | the cause is undetermined
+furious | adj. | very angry | 憤怒的 | they were furious
+target | n. | something that you try to hit | 目標；靶 | shoot at a target
+@end
+@quiz
+? What did Ismay find when she followed the footnotes?
+- A famous experiment
+- A letter from Brekke
++ Books that only quoted each other
+- A mistake in the printing
+= 每本手冊都引用另一本，繞成一圈，最後找不到真正的實驗。
+? How do the fine cracks in glass really appear?
++ Cold water hits the hot glass.
+- Petrol burns behind it.
+- The glass is too old.
+- Smoke presses against it.
+= 熱玻璃突然被冷水噴到，表面急縮就裂成細網，消防水柱就會造成。
+? What does the guide from 1992 demand?
+- That every investigator has forty years of experience
+- That all fires are called crimes
+- That reports are short
++ That one tries to disprove each possible explanation
+= NFPA 921 要求先列出多種解釋再逐一反證，分不出來就寫「原因未定」。
+? Why can experience be a trap here?
+- Old people forget too much.
++ Investigators hardly ever find out whether they were wrong.
+- Fires are always the same.
+- Nobody pays for it.
+= 判人有罪後他就以為自己又對了，沒有真正的回饋，經驗不一定變準。
+@end
+@write Think of a rule that everybody in your family believes. How could you test it?
+In our family you must not swim for an hour after eating. My mother knows it from her mother. I asked my grandmother where she had got it from. She thought for a long time. "From the priest," she said, "and he couldn't swim." I suggested an experiment with my brother and a plate of noodles. It was rejected. But my little cousin has started to look at her watch while she is eating, and yesterday she asked whether soup counts, and how much. That is how science begins, I suppose.
+@end
+
+# When the Room Itself Burns
+> Explain what happens in a room at the moment of flashover.
+> Compare the results of experts with pure guessing.
+> Say why the floor can burn although heat rises.
+
+## A layer under the ceiling
+"But the floor," said Sunniva. "He's right about the floor, isn't he? Heat goes up."
+"It does," said Ismay. "In the first few minutes."
+She drew a room on the back of an envelope. In one corner something was burning, perhaps a chair. The hot smoke rises, and because it cannot get through the ceiling, it spreads out below it. It forms a layer, black and hot, and every minute it becomes thicker and comes further down. Below it you can still crawl. Many people have survived because they knew that.
+But this layer glows. It radiates heat downwards, like a grill. When it is about six hundred degrees hot, everything in the room gets so hot at the same time that it gives off gas, the table, the carpet, the wooden floor, the newspaper in the far corner. And then all of it catches fire, almost at once. Firemen call it flashover [4]. A second ago there was a fire in the room. Now the room is a fire.
+"After that," said Ismay, "there's no 'low' and 'high' any more. The floor burns as well, everywhere. You don't need any liquid for it. You only need a ceiling and some time."
+@fig flashover | Before: a fire in one corner under a hot layer. Afterwards: everything burns, including the floor.
+
+## Puddles without a liquid
+And the patch with the soft edges?
+It might have been a liquid. But when a whole room is burning, the fire is hungry for air. It burns most strongly where fresh air comes in, at doors, at broken windows, and under holes. There it eats patches into the floor that have got nothing to do with the place where it began. Something that falls down and goes on burning, such as a piece of curtain, draws a puddle as well.
+So a dark patch with soft edges says only one thing for certain. Here it was hot for a long time.
+
+## Fifty-three experts
+You could say: well, a beginner sees a patch, but an old hand sees more. This has been tested too.
+In 2005 American instructors set fire to two rooms that had been furnished like bedrooms, and they let them burn for two minutes after the flashover. Then they invited fifty-three experienced investigators who had not seen the fires. They only had to say in which quarter of the room it had begun. Not why, not how. Only: front left, front right, back left or back right?
+In each of the two rooms three of the fifty-three were right [5].
+Ismay read this sentence twice. Then she opened her computer, because she wanted to know how bad it really was.
+```python
+from math import comb
+
+people, chance = 53, 1 / 4        # four quarters, so a pure guess is right in 1 of 4 cases
+
+def exactly(k):
+    return comb(people, k) * chance ** k * (1 - chance) ** (people - k)
+
+print(f"right by pure guessing: about {people * chance:.0f} of {people}")
+print("right in the experiment:  3 of 53")
+print(f"guessers who do as badly as that or worse: {sum(exactly(k) for k in range(4)):.4%}")
+```
+```output
+right by pure guessing: about 13 of 53
+right in the experiment:  3 of 53
+guessers who do as badly as that or worse: 0.0248%
+```
+"They were worse than dice," said Sunniva.
+"Much worse. And that's the interesting part," said Ismay. "If they'd known nothing, about thirteen would've been right. They weren't ignorant. They had a rule. They all went to the place where it had burned most, and the rule was wrong. They were all sent in the same wrong direction."
+@fig quarters | Pure guessing would have hit the right quarter about thirteen times. The experts hit it three times, because they all trusted the same rule.
+In the third year of her studies she had once learned a sentence by heart. Being wrong at random is a pity. Being wrong together is a method.
+@case In the pit
+On Tuesday she went back to the theatre alone. She wanted to look at the three places again, but this time she did not look down. She looked up.
+Above the stage of a theatre there is a second building that the audience never sees. It is as high as a church. Ropes hang there, and lamps, and painted worlds of cloth, forests, palaces, a street in Venice, all rolled up and waiting. In the Lantern Theatre there had been twenty-six of them. Now there was only the sky.
+She stood where the left side of the stage had been and counted the hooks in the beams. Then she climbed down into the pit of the orchestra. There lay an iron rod, bent like a noodle, and on it hung a piece of burnt cloth. It was as big as her hand. You could still see a little paint, blue, and one half of a golden window.
+"Venice," said Ismay.
+It had been hanging up there. Then the ropes had burned through, and Venice had come down, forty square metres of burning cloth, and had fallen over the edge of the stage into the pit. A second one had flown further, in the hot wind, to the fifth row.
+A fire does not jump. But in a theatre it can fall.
+She sat down on what was left of a kettledrum. The three places did touch each other. You only had to stand in the right direction. They touched each other in the air.
+@end
+@key
+If all experts make different mistakes, their average is still useful. If they all follow the same false rule, a hundred of them are worth no more than one.
+@end
+
+@words
+layer | n. | a flat level of something | 層 | a layer of hot smoke
+crawl | v. | move on hands and knees | 爬行 | crawl under the smoke
+radiate | v. | send out heat or light | 輻射 | the layer radiates heat
+flashover | n. | the moment when everything in a room catches fire | 閃燃 | shortly after flashover
+furnish | v. | put furniture into a room | 布置家具 | furnished like a bedroom
+quarter | n. | one of four equal parts | 四分之一 | in which quarter of the room
+ignorant | adj. | knowing nothing | 無知的 | they were not ignorant
+beam | n. | a long thick piece of wood or metal in a building | 橫樑 | hooks in the beams
+@end
+@quiz
+? What happens at flashover?
+- The fire goes out for a moment.
++ Nearly everything in the room begins to burn at almost the same time.
+- The smoke disappears.
+- The windows open.
+= 天花板下的熱煙層約 600°C 時向下輻射，整個房間幾乎同時起火。
+? Why does a burnt floor not prove that a liquid was used?
+- Floors never burn.
+- Heat always goes down.
+- Petrol does not burn on wood.
++ After flashover the floor burns without any liquid.
+= 閃燃後地板也會全面燃燒，所以「低處燒焦」不能當作潑油的證據。
+? Why were the fifty-three investigators worse than guessers?
++ They all trusted the same wrong rule.
+- They were not allowed to enter the room.
+- They were very tired.
+- They had never seen a fire.
+= 亂猜約 13 人會對，他們只對 3 人，因為都往燒最嚴重的地方找。
+? What did Ismay discover about the three places?
+- Somebody had walked between them.
+- They had been painted.
++ Burning cloth had fallen down on to two of them.
+- They were older than the theatre.
+= 舞台上方吊的布景燒斷繩子掉下來，把火帶到樂池和第五排。
+@end
+@write Describe something that looks completely different if you look up instead of down.
+For three years I had been walking to school past the same grey house. I knew its door, its bins, and the dog behind the letterbox. Then I had to wear a stiff collar for two weeks because of my neck, and I could not look down. On the first day I saw that the house has a face. Under the roof there is a stone woman with a fish in her arms. She is looking at the harbour, and one of her eyebrows is raised. I asked the owner about her. He has been living there for thirty years. He came out into the street, looked up, and said a word that I am not allowed to write here.
+@end
+
+# The Dog and the Pine Tree
+> Explain how a laboratory looks for traces of petrol.
+> Say why you always need a sample from a clean place.
+> Distinguish between "found" and "found where it does not belong".
+
+## A dog called Admiral
+"And the dog?" said Brekke on the telephone. He was still not annoyed. "Admiral sat down twice. Left side of the stage, and in the pit. Dogs don't lie, Miss Rook. They haven't got the imagination for it."
+Dogs can be trained to find tiny traces of petrol. When they notice something, they sit down. Their noses are magnificent. But a burnt carpet gives off hundreds of substances, and some of them resemble those in petrol. In a study with thirty-four dogs a considerable number sat down in front of samples in which there was no petrol, only burnt material. The authors therefore demanded that a laboratory should check every time that a dog sits down [6].
+"I don't think that he's lying," said Ismay. "I think he said 'something interesting'. I just want to know what."
+
+## A race through a long tube
+The laboratory was the place where Ismay was not afraid of anything.
+She warmed the burnt wood in a closed tin until it gave off what was left in it. A drop of this vapour is sent through a tube that is as thin as a hair and thirty metres long. The substances begin at the same time, but they do not arrive at the same time. Small, light ones hurry through. Heavy ones keep sticking to the wall. At the end stands a machine that weighs the pieces of each one. The result is a line with peaks, like mountains on the horizon, and each peak has got its own time and its own weight.
+Petrol has a mountain range that you recognise at once if you have seen it a few times. It has got groups of three and groups of five, always in the same order.
+@fig peaks | Each substance arrives at its own time. Petrol has got its own mountain range. The sample from the stage has got a different one.
+She laid the line from the stage on top of it. It did not fit. There were no groups of three. Instead there were two tall peaks, close together and quite far to the left, and she knew them from her childhood. That was how it smelled in the forest behind her grandparents' house.
+Turpentine.
+
+## The tree inside the floor
+"There you are," said her boss. "Turpentine burns like the devil. So it was a liquid after all."
+It would have been easy to stop there.
+But turpentine is not only something in a can. It comes from the sap of pine trees. If a floor is made of pine, it has got turpentine inside it, for ever, and when it gets hot, it sweats it out. If you find sand on a beach, nobody has put it there.
+So Ismay did what she should have done first. She drove back and sawed off a piece of floor from the right side of the stage, twelve metres away, where the dog had not sat down and where Brekke had not seen any puddle. This is called a comparison sample. Without it, a result is only half a sentence.
+@table Turpentine in three pieces of wood
+Where from | Amount, compared with new pine
+Right side of the stage, "clean" | 1.1 times
+Pit of the orchestra | 1.0 times
+Left side, near the paint store | 9.4 times
+@end
+"The pit's only pine," she said. "Admiral was sitting in front of a tree."
+"And the left side?" asked Sunniva.
+Ismay looked at the last line. Nine times as much. That was not the tree any more. Somebody had really brought something to that place.
+Her first feeling was fear. He was right after all. Her second one was that a feeling did not belong in a table.
+
+## What was there anyway
+She thought for a long time about how to ask the question. If she asked, "Who poured turpentine on to the stage?", she had already told the story. So she wrote the shortest letter of her life to the theatre. Which liquids were used on or beside the stage during the last week, by whom and for what?
+The answer came from the painters' workshop, from a woman called Bettina Orlow. It was handwritten, and it was two pages long. Water-based paint for the houses. Glue. Beer, "but not by us". And then: On Saturday from three to five in the afternoon we oiled the wooden floor of the ballroom set. Linseed oil, thinned with turpentine. Eleven litres. It gives such a lovely shine under the lamps.
+@case Two jars
+On Wednesday Brekke came by in person. He filled the door of the laboratory. He looked at the two lines, the one of petrol and the one from the stage, and he looked at them for much longer than twenty minutes.
+"No petrol," he said.
+"None. Not in any of the nine samples."
+"It evaporates. It burns up. In a fire like that —"
+"Yes," said Ismay. "That can happen. So I can't say that there wasn't any. I can only say that nobody's found any." She heard how small that sounded next to his voice.
+He took a jar with burnt wood off the shelf and unscrewed it. He held it under his famous nose and closed his eyes. "Do you know what's strange?" he said. "I still smell petrol." He screwed the lid on again. "I smelled it on Sunday, as soon as I saw the glass."
+He put the jar back, very precisely, on its ring of dust.
+"First the glass," he said again, more slowly, as if someone had asked him something. "And then I smelled it."
+@end
+@key
+Finding something is not yet a result. You also have to know how much of it is there anyway. Always take one sample from a place where you expect nothing.
+@end
+
+@words
+trace | n. | a very small amount that is left | 微量；痕跡 | traces of petrol
+resemble | v. | look or be like something | 相似 | they resemble each other
+substance | n. | a particular kind of material | 物質 | hundreds of substances
+peak | n. | the highest point of a line or mountain | 峰 | two tall peaks
+turpentine | n. | a strong-smelling liquid from pine trees | 松節油 | thin the oil with turpentine
+sap | n. | the liquid inside a plant | 樹液 | the sap of pine trees
+comparison | n. | looking at how things are similar or different | 比較 | a comparison sample
+evaporate | v. | change from liquid into gas | 蒸發 | petrol evaporates
+@end
+@quiz
+? What does it mean when a trained dog sits down?
+- There was certainly petrol.
+- The dog is tired.
++ It has noticed something that a laboratory must check.
+- The fire began there.
+= 燒焦的地毯木頭也可能讓狗誤判，每次示警都要送實驗室確認。
+? How does the long tube separate the substances?
+- They have different colours.
+- They are pressed through a filter.
+- They are counted by hand.
++ They need different times to get through.
+= 氣相層析：各物質通過細管的時間不同，出現不同位置的峰。
+? Why did Ismay need wood from the right side of the stage?
++ She had to know how much turpentine is in the wood itself.
+- She wanted to repair the floor.
+- The dog had asked for it.
+- The left side had been stolen.
+= 松木本身就含松節油，要有「乾淨處」的對照樣本，才知道哪裡超量。
+? Where had the extra turpentine on the left side come from?
+- From Noemi's flat
++ From the oil that the painters had used in the afternoon
+- From the fire brigade
+- From a lamp
+= 布景組週六下午用亞麻仁油加松節油擦地板，本來就該有。
+@end
+@write Something is found in your room that looks suspicious. Explain why it was there anyway.
+Ladies and gentlemen, in my wardrobe there is indeed a wig. It is red, and there is a false moustache with it. I understand your faces. But please open the wardrobe of my sister as well. There you will find a crown, two swords, and half a horse. We are a family that puts on a play every Christmas for one single grandmother. A wig in this house means as little as an umbrella in yours. If you had found no costume here, I would be worried. Then somebody would have cleared something away.
+@end
+
+# It's All My Fault
+> Explain why people say that they are guilty although they are not.
+> Describe how expectations change what we see.
+> Tell the difference between a reason and a cause.
+
+## The woman with the lamps
+Noemi Castell was not in prison, but it did not make any difference. She was sitting in her kitchen with the blinds down. On the table lay a small theatre made of cardboard, with torches the size of a finger, and one of them was on.
+She talked to Ismay because Ismay was the first person who had asked how long the lighting for the ballroom had taken.
+"Seven weeks," she said. "In the third act everybody's dancing, and it gets darker so slowly that nobody notices. At the end there's only one candle left. You've got to be able to hear them breathing." She turned the torch off and on again. "Not a real candle. It's an LED. I'm careful. I'm so careful that they laugh at me."
+"You said to the policeman that it was your fault," said Ismay.
+Noemi nodded.
+"What did you mean by that?"
+It was quiet in the kitchen for a while. In all those days nobody had asked her that. They had only asked whether she had said it.
+
+## What she meant
+"We use fog," said Noemi. "For the lake in the second act. It's only water and a bit of something. But the smoke detectors on the stage can't tell the difference. So before each rehearsal I switch them off at the panel. And afterwards I switch them on again. There's a sheet. I sign it." She pressed the heels of her hands against her eyes. "On Saturday I'd had that quarrel. I was so angry that I was crying. I turned out all the lamps, one after the other, as always. And I went home. And at one in the morning, when I saw it from the bridge, I knew. I'd never switched them on again."
+The sheet had burned. But the panel hung in the caretaker's room and was undamaged. Ismay had photographed it on Sunday without knowing what it was. On the photograph the small lamp beside the word STAGE was orange. Out of service.
+So it was true. If the detectors had been on, the fire brigade would have come perhaps half an hour earlier. The roof might still be there.
+It was a mistake, and it was hers. But it was not what everybody had heard.
+@fig twomeanings | One sentence, two meanings. Nobody had asked which of them she meant.
+Psychologists know several reasons why innocent people admit something. Some want to end an interrogation. Some want to protect somebody. And some feel so guilty about something else that the words simply fall out of them [7]. A sentence of this kind weighs a great deal. Judges and policemen are only human beings, and they find it hard to believe that somebody should accuse himself for nothing. That is exactly why one has to ask what it means, before one believes it.
+
+## The same print, another story
+Ismay thought of Brekke's nose. First the glass, and then I smelled it.
+There is a famous experiment, a slightly mean one. Five experts for fingerprints were given two prints. They were told that these were from a well-known case in which the police had made an embarrassing mistake, so that the prints did not belong together. In truth they were prints which each of these experts himself had judged some years earlier. At that time he had said that they matched.
+The prints had not changed. Only the story around them had. Most of the experts now came to a different result from their own earlier one [8].
+They were not bad experts. They were not lying, either. The brain does not first look and then think. It does both at once, and it uses everything it knows.
+"So it isn't enough to be honest," said Sunniva, when Ismay told her about it.
+"No. You have to be honest and not know too much. Not too early, at least."
+From that day on there were two envelopes in the laboratory for every case. In the first one there was only the sample. The second one, with the names, the quarrels and the tears, was opened when the result had been signed.
+@case The insured theatre
+There was also somebody else with a good reason.
+Corvin Straub, the owner, had debts at three banks. In spring he had increased the insurance on the building, from two million to four. A journalist found out about it on Thursday, and on Friday it was in the newspaper. By the evening the whole town had changed its mind. On Sunday Noemi had done it. Now it was Straub. Someone threw an egg at his car.
+Ismay read the article standing up. It was a good article. The figures were correct.
+"There," said Sunniva. "So it was arson, only by someone else."
+"What's new about the fire?" asked Ismay.
+"What?"
+"Since yesterday. What do we know about the fire that we didn't know yesterday?"
+Sunniva thought about it. "Nothing," she said.
+"He had a reason. She had a reason. My landlady's got a reason, she can't stand actors." Ismay folded up the newspaper. "A reason can tell you who'd be happy. It can't light anything. First I've got to know whether there was a hand at all. And after that I may ask whose it was."
+On the way home she saw Straub. He was standing in front of the ruin in a very expensive coat with egg on it, all alone, and in his arms he was holding something round and black. It was one of the golden stars from the ceiling.
+@end
+@key
+When somebody says, "It's my fault," ask, "What exactly?" And when you have found somebody with a good reason, remember that a motive explains a person, not a fire.
+@end
+
+@words
+torch | n. | a small light that you carry (AmE: flashlight) | 手電筒 | a tiny torch
+rehearsal | n. | practice of a play before the performance | 排練 | before each rehearsal
+detector | n. | a device that notices something | 偵測器 | smoke detectors
+panel | n. | a board with switches and lamps | 控制面板 | switch them off at the panel
+interrogation | n. | long questioning by the police | 審訊 | end an interrogation
+embarrassing | adj. | making you feel ashamed | 令人尷尬的 | an embarrassing mistake
+insurance | n. | a contract that pays for damage | 保險 | increase the insurance
+motive | n. | a reason for doing something | 動機 | a good motive
+@end
+@quiz
+? What had Noemi meant by "It's my fault"?
+- She had dropped a candle.
+- She had lit the paint.
+- She had quarrelled with the caretaker.
++ She had forgotten to switch the smoke detectors on again.
+= 她為了舞台煙霧關掉偵測器，生氣離開忘了開回來，不是說自己放火。
+? What did the experiment with the fingerprints show?
+- Fingerprints change with age.
++ The story around a print can change the judgement of an expert.
+- Most experts lie.
+- Prints are never useful.
+= 同一組指紋，只換了背景故事，多數專家就推翻自己以前的判斷。
+? Why did Ismay introduce two envelopes?
++ She wanted to judge the samples before she knew the story.
+- She wanted to save paper.
+- The post office demanded it.
+- She did not trust Sunniva.
+= 先只看樣本、簽下結果，再打開案情資料，避免先入為主。
+? What does Ismay say about Straub's insurance?
+- It proves that he did it.
+- It is a lie of the newspaper.
++ It is a reason, but it says nothing about how the fire began.
+- It is too low.
+= 動機只說明誰會得利，不能證明有人點火，要先確定火是怎麼來的。
+@end
+@write Write about a time when somebody misunderstood one of your sentences. What had you meant, and what did the other person hear?
+At my first dinner with my girlfriend's parents I said, "I've never eaten anything like this." I meant the soup, and I meant it as a compliment. Her mother heard something else. She put down the ladle. For the rest of the evening I tried to repair the sentence. I said that it was unusual. I said that I would never forget it. I asked for more, and that looked like courage. Three years later, at our wedding, she stood up and made a speech. It began with the words, "I've never met anyone like this." She let me wait for quite a long time before she smiled.
+@end
+
+# A Bag Full of Rags
+> Explain how something can catch fire without any flame.
+> Say why a heap behaves differently from a single piece.
+> Follow a small decision back to its reason.
+
+## Oil that does not dry
+"Linseed oil doesn't dry," said Ismay. "That's what everybody thinks. But water dries. It goes away. Oil stays."
+She was standing in front of the white board. Sunniva was sitting on the table and eating an apple.
+Linseed oil is pressed from the seeds of a blue-flowered plant. Painters have loved it for centuries, because it turns into a hard, clear skin. But this happens because it takes oxygen out of the air and combines with it. That is a chemical reaction, and it is related to burning. It is only very slow. And like burning it gives off heat.
+On a floor nobody notices it. The layer is thin, and the bit of warmth disappears into the room. If you hang a cloth with oil on it over a line, the same thing happens to it. It gets stiff, and nothing else.
+"And if you don't hang it up?" asked Sunniva.
+"If you throw it on top of nineteen others, and tie up the bag," said Ismay, "then the warmth can't get out."
+
+## Faster because it is warmer
+Now something begins that looks harmless at first. The rags get a little warmer. But chemical reactions run faster when it is warmer. So more heat is produced. So it gets warmer still. So it runs faster still.
+In a small heap the heat gets lost quickly enough. In a large one the middle is wrapped up like a baby.
+Ismay wrote a small model. The figures in it were chosen by her, so that one could see the principle. It was no measurement of any real bag.
+```python
+# a simple model: warmth made by the oil, minus warmth lost to the room
+def heat_up(loss, room=22.0, hours=8, step=0.05):
+    temperature, log = room, []
+    for n in range(int(hours / step) + 1):
+        if n % 20 == 0:
+            log.append(temperature)
+        if temperature > 250:                       # now the cloth begins to glow
+            return log, n * step
+        made = 6.5 * 2 ** ((temperature - room) / 20)  # twice as fast for every 20 degrees
+        temperature += (made - loss * (temperature - room)) * step
+    return log, None
+
+for name, loss in [("one cloth on a line", 6.0), ("twenty cloths in a tied bag", 0.2)]:
+    log, glow = heat_up(loss)
+    print(name + ":", " ".join(f"{t:.0f}" for t in log), "degrees, hour by hour")
+    print("   ", "nothing happens" if glow is None else f"glowing after about {glow:.1f} hours")
+```
+```output
+one cloth on a line: 22 23 23 23 23 23 23 23 23 degrees, hour by hour
+    nothing happens
+twenty cloths in a tied bag: 22 29 36 44 56 76 degrees, hour by hour
+    glowing after about 6.0 hours
+```
+"For hours it's only warm," said Sunniva, and she had stopped eating. "You could put your hand in and think, how cosy."
+"And then the last part goes very quickly."
+It is not only a model. A firm of British fire investigators tried it out with real cloths and linseed oil. With pure oil it took about two days until the heaps were at their hottest, and none of them caught fire. But if a solvent had been mixed in, some of them became hot after about six hours, and two caught fire by themselves [9]. The fire services of several countries therefore give the same advice. Spread the cloths out flat, or put them into water, or into a metal box with a tight lid.
+@fig ragheap | One cloth on a line loses its warmth. In a tied bag it stays in the middle, and the reaction runs faster and faster.
+
+## Five o'clock and eleven o'clock
+Bettina Orlow's letter had said: from three to five in the afternoon.
+Five o'clock plus six hours was eleven. The first call had come at ten to midnight. In between lay nearly an hour, and that is about as long as it takes for a glowing bag to become a flame, for a flame to become a shelf full of paint, and for the shelf to reach the ropes.
+At twenty to eleven Noemi had walked past the door of the paint store. If she had put her hand on it, it might have been a little warm.
+Nobody had been in the theatre. No hand had been necessary.
+@fig sixhours | Six quiet hours, then fifty loud minutes. When the fire began, everybody had been gone for a long time.
+@case The bin
+Teun was eighteen and an apprentice in his first year. He had oil under his fingernails and he answered every question with "yes" before it had ended.
+"Yes. I cleared up. Yes, the rags too. Into a bag." He swallowed. "A blue one."
+"Did anybody tell you that there's a metal bin for that?" asked Ismay.
+"Yes. Mrs Orlow. On my first day. She said, if you forget everything else, remember the bin." He was looking at the floor. "It's red, it's got a lid that shuts by itself. It always stands beside the sink."
+"And on Saturday?"
+"It wasn't there."
+He had looked for it. He had looked for it for a quarter of an hour. Everybody else had already gone to eat. In the end he had tied up the bag, twice, so that it would not smell, and had put it on the shelf between the tins, tidily. He had meant to ask on Monday.
+"Where was the bin, Teun?" asked Ismay, although she suddenly thought that she knew. On Sunday she had seen something red in the ruin, in the middle of the stage, without having been able to explain it.
+"On the stage," said the boy. "In the third act there's a poor man, and he warms his hands at a fire in a bin. It isn't a real fire. It's one of Noemi's lamps." His voice broke. "The director said that ours looked so real."
+@end
+@key
+Some dangers grow quietly. They give no sign for hours, and then there is no time left. That is why safety rules are made for the quiet hours, in which they look exaggerated.
+@end
+
+@words
+rag | n. | an old piece of cloth for cleaning | 抹布 | a bag full of rags
+combine | v. | join together | 結合 | oil combines with oxygen
+reaction | n. | a chemical process | 化學反應 | a slow reaction
+heap | n. | an untidy pile | 堆 | a heap of cloths
+solvent | n. | a liquid that can dissolve other things | 溶劑 | oil mixed with a solvent
+glow | v. | give off a soft light because of heat | 發紅發熱 | the cloth begins to glow
+apprentice | n. | a young person who is learning a trade | 學徒 | an apprentice in his first year
+exaggerated | adj. | made to seem greater than it is | 誇大的 | the rule looks exaggerated
+@end
+@quiz
+? Why does linseed oil give off heat?
++ It reacts slowly with oxygen from the air.
+- It contains hot water.
+- It is always stored near a stove.
+- It evaporates very fast.
+= 亞麻仁油「變乾」其實是和氧氣反應，過程會慢慢放熱。
+? Why is a tied bag more dangerous than a cloth on a line?
+- It is blue.
+- It is heavier.
++ The heat cannot escape, and so the reaction becomes faster and faster.
+- There is no air at all in it.
+= 堆在一起散不了熱，越熱反應越快、越快就越熱，最後自己燒起來。
+? What did the test with real cloths show?
+- They always catch fire within an hour.
++ With a solvent in the oil, some heaps caught fire by themselves after hours.
+- Linseed oil never becomes warm.
+- Only paper can catch fire.
+= 純油的沒燒起來；混了溶劑的約六小時後升溫，有兩次真的自燃。
+? Why had Teun not used the metal bin?
+- Nobody had told him about it.
+- It was full.
+- He was too lazy.
++ It was being used on the stage as part of the play.
+= 防火桶被拿去當舞台道具，他找了十五分鐘找不到，才綁進塑膠袋。
+@end
+@write Describe a small decision that seemed reasonable and had large consequences.
+We moved the salt. That was all. My father had read that things you need every day ought to be within reach, and so the salt was now where the sugar had been. We told everybody. We forgot to tell my great-aunt Philippa, who comes once a year and bakes forty biscuits for the church. She is a proud woman, and the vicar is a polite man. He ate six. In the following sermon he spoke about Lot's wife, and he drank a great deal of water. Today there is a label on the salt, on all four sides.
+@end
+
+# Burn It Again
+> Describe a fair experiment with two hypotheses.
+> Tell what theatres have learned from their fires.
+> Explain how it feels to be wrong in public.
+
+## The house next door
+"It's a nice story," said the public prosecutor on the following Monday. "With oil and a poor boy. But Captain Brekke's got a story as well, and he's got forty years. Why should I believe yours?"
+"You shouldn't," said Ismay. "I'd like to burn it down again."
+It had been done before. In 1990 a house in the American city of Jacksonville burned down, and several people died in it. A father who had been able to save himself and his small son was accused of murder. The expert of the prosecution, the same John Lentini who later tested the glass, had been sure that petrol had been used. But not far away stood an empty house of nearly the same kind, and before the trial the investigators decided to try it out. They furnished it in the same way and lit a sofa. No petrol. When everything was over, they walked through the rooms and found exactly the patterns that had been regarded as proof. The charge was dropped [10].
+"He was on their side," said Ismay. "And he burned down his own opinion."
+
+## Two boxes
+On the training ground of the fire brigade stood two steel containers. Carpenters built two small stages into them, with the same pine floor, the same shelves, the same paint, and two pieces of painted cloth under the ceiling. In each of them the left side was oiled with the same mixture.
+Then the two stories were given their chance. In one container petrol was poured on to the floor and lit. In the other one a tied bag with twenty rags was put on the shelf, and nothing else was done.
+Only Sunniva and the captain of the fire brigade knew which was which. They tossed a coin, wrote the result on a card, and put it into an envelope.
+Ismay did not know it. She had insisted on that herself.
+@fig twoboxes | Two identical rooms, two beginnings. If both look the same in the end, the signs prove nothing.
+They waited. Everyone waited, in the wind, with tea from paper cups. One container was burning by half past ten. The other one stood there all day as if offended. At four people began to look at their watches. At twenty past four a thin white thread of smoke came out of the crack under its roof. It did not look dangerous. It looked like a sigh.
+Ismay had moved back as far as the fence. She watched from there. When the ceiling caught fire, and the light came through every gap at once, she held on to the wire with both hands, and she did not look away. It was the first time.
+
+## What theatres have learned
+While the containers were cooling down, the captain told stories, as firemen do.
+Theatres have always burned. In 1613 a cannon was fired at the Globe in London during a play by Shakespeare. It was only for the effect. A bit of burning material landed on the straw roof, and in about an hour everything was gone. Nobody seems to have died. One man's trousers caught fire, and he put them out with a bottle of beer [11].
+Three hundred years later nobody was laughing. On 30 December 1903 the Iroquois Theatre in Chicago was full of women and children, for it was the holidays. The house was new and was advertised as absolutely safe against fire. A lamp set a curtain alight. There was a safety curtain that was supposed to close the stage off, but it got stuck on the way down. Many doors were locked, and others opened inwards, and the crowd pressed against them. Six hundred and two people died [12].
+After that, doors all over the world were turned round. If you push against a bar today and an emergency exit springs open to the outside, you are touching what is left of that afternoon.
+"Our Lantern had an iron curtain as well," said the captain. "It came down by itself, as it should, when it got hot enough. By then your Venice was already lying in the pit. And one metre above the floor it stopped." He rubbed his forehead. "There was something standing under it. A big gilded staircase. The director hadn't wanted to move it, because of the tape marks."
+"So the rest of the fire could get out into the hall," said Ismay. "To the fifth row."
+"The rules say that nothing may ever stand on that line," said the captain. "It's painted on the floor. In red. They'd put a carpet over it."
+@case Left or right
+In the evening Brekke came. Nobody had expected it. He had read about it in the newspaper.
+"Don't tell me anything," he said. He took a lamp and went into the first container. He was inside for twenty minutes. Then he went into the second one. This time it took him nearly an hour.
+Outside it was getting dark. When he came out again, his face was grey with ash, and it was hard to say what was in it.
+"The glass is cracked in both," he said. "There's a puddle in both, there are even two in the second. Both burned down to the floor." He cleared his throat. "If you'd called me last month, I'd have said it both times. Petrol. In both. Without a doubt."
+Nobody spoke. The wind was rattling the paper cups.
+"But one of them's right, and I'm the Nose," he said. "So. Left. I'd say left. That one's the petrol."
+Sunniva opened the envelope. She looked at the card, and then she did not look at him but handed it to Ismay.
+Right.
+Brekke nodded several times. He looked for somewhere to put the lamp, and at last he set it down on the ground between his boots. "It's an odd thing," he said, "how sure that felt."
+@end
+@key
+Before you do an experiment, write down what each story predicts. If both predict the same, you have to look for another test. And let somebody else hold the envelope.
+@end
+
+@words
+prosecutor | n. | a lawyer who accuses somebody in court | 檢察官 | the public prosecutor
+charge | n. | an official statement that somebody did a crime | 指控 | the charge was dropped
+container | n. | a large metal box | 貨櫃 | two steel containers
+identical | adj. | exactly the same | 完全相同的 | two identical rooms
+toss | v. | throw lightly into the air | 拋 | toss a coin
+advertise | v. | tell people about something to sell it | 宣傳 | advertised as safe
+gilded | adj. | covered with gold | 鍍金的 | a gilded staircase
+predict | v. | say what will happen | 預測 | what does each story predict
+@end
+@quiz
+? What happened with the test house in Jacksonville?
+- It did not burn at all.
+- The father set fire to it.
++ Without petrol it showed the patterns that had been taken for proof of petrol.
+- It was destroyed before the test.
+= 只點燃沙發、沒用汽油，卻燒出一樣的「縱火痕跡」，指控因此撤回。
+? Why did Ismay not want to know which container was which?
++ She did not want her own expectations to influence her.
+- She was not interested.
+- It was forbidden by the police.
+- She wanted to surprise the prosecutor.
+= 盲測：不知道答案才不會用期待去解讀結果。
+? What did people learn from the fire in Chicago?
+- Theatres should have no curtains.
+- Lamps must be larger.
+- Plays should be shorter.
++ Exit doors must open outwards and must not be locked.
+= 1903 年易洛魁劇院 602 人死亡，之後逃生門改成往外推、不可上鎖。
+? What did Brekke find out about himself?
+- His nose was still perfect.
++ He could not tell the two fires apart, although he felt certain.
+- He had forgotten his lamp.
+- He had always preferred the right side.
+= 兩個貨櫃的跡象都一樣，他挑的還是錯的；感覺很確定，不代表是對的。
+@end
+@write Describe a moment when you were completely sure and completely wrong. How did it feel just before you found out?
+I was sure that it was my suitcase. I had recognised it from a distance, by the scratch. I carried it past the customs, on to the bus, and up four flights of stairs. I even remember that I thought, how light it is, I pack so sensibly nowadays. Being wrong did not feel like anything at all. It felt exactly like being right. I opened it, and there were eleven identical white shirts in it and a photograph of a man with a parrot. Even then, for about two seconds, I tried to remember when I had bought the parrot.
+@end
+
+# The Second Fire
+> Explain how a court can test the knowledge of an expert.
+> Say what it takes to correct an old mistake.
+> Discuss what "undetermined" is good for.
+
+## What a judge may ask
+Noemi Castell was never put on trial. But there was a hearing, because the insurance company wanted to know what it was paying for, and because the town wanted to know what it should believe.
+"In America," said the judge at the beginning, "the Supreme Court gave judges a few questions in 1993, for people who come here as experts. I like them. I'm going to ask them too." She put on her glasses. "Has your method been tested? Has it been published, so that others can check it? How often is it wrong? And do other specialists accept it?" [13] She looked up. "Captain Brekke. How often is your method wrong?"
+In forty years nobody had ever asked him that.
+He could have said "never". He had said it often. In the front row Ismay was looking at her hands.
+"I don't know," said Halvard Brekke. It was so quiet that one could hear the radiator. "That's what I've learned this month, Your Honour. I've always known how often people believed me. I took it for the same thing."
+
+## Four holes, no villain
+Ismay read out her report. It was eighteen pages long, and there was a footnote behind every sentence.
+The most probable cause was a bag of oiled rags that had heated itself up. Nothing contradicted it. The time fitted, the place fitted, and the experiment had shown that it was possible. For petrol there was not a single trace that could not be explained in another way. "I can't rule out everything in the world," she said. "I can only say what's left over when you've tried to throw out each of the stories. This one couldn't be thrown out."
+@fig leftover | An honest report does not look for the story it likes. It tries to throw out each of them and names what is left.
+Then came the list. A metal bin that had become a piece of scenery. An apprentice who had not found anybody to ask. A detector that had not been switched on again. A staircase on a red line. None of the people had wanted anything bad. Three of them were sitting in the room, and each of them had believed for weeks that it had been all their own fault.
+Teun was crying quite openly. Noemi, whom he hardly knew, got up, walked across the room in front of everybody, and sat down beside him.
+@table What each subject added
+Subject | What it said
+Chemistry | Vapour burns, and oil can heat itself up
+Materials science | Fine cracks come from cold water
+Physics | After flashover the floor burns too
+Statistics | Fifty-three experts were worse than dice
+Laboratory analysis | Without a comparison a trace is only half a sentence
+Psychology | A story changes what we see and smell
+Theatre history | Every exit door has got a past
+Law | Ask an expert how often the method is wrong
+@end
+
+## The box with the number
+After the hearing Brekke did not go home. He was waiting for Ismay at the bottom of the stairs with a cardboard box in his arms. There was a number on it, and the paper was yellow.
+"Nineteen years ago," he said. "A bakery in Mill Street. At night. Two brothers lived above it. One of them got out." He held on to the box with both hands. "Lukas Ferro. He said that he'd been asleep. He said that he'd tried to wake up his brother. I stood in court for eleven minutes. Cracked glass. A puddle on the floor. It had burned low." He could hardly say the last word. "They needed less than an hour for the verdict."
+"Where's he now?" asked Ismay.
+"Where I put him," said Brekke.
+It has happened elsewhere. In Texas a father was sentenced to death after a fire in which his three daughters had died. The evidence against him was a list of such signs. He said until the end that he was innocent. In 2004 he was executed. Later several of the best fire scientists in the country examined the files, and they found no scientific basis for the claim that anybody had lit that fire [14].
+There you can open the box, and nobody comes out any more. In Mill Street somebody still could.
+"I can't do it by myself," said the old man. "I'd only see what I want to see. Now I'd want to see that he's innocent. That's just as bad." He put the box into her arms. It was lighter than she had expected. "Don't tell me anything until you've finished."
+@case Undetermined
+It took until spring. There were photographs, eleven of them, and a window that had been kept in a cellar by mistake. There was a plan of the bakery with an old oven that had been repaired twice in that year.
+Ismay wrote the report as she wrote all of them, with a first envelope and a second one. In the end there were two explanations left which she could not throw out, however hard she tried. So on the last page there was only one word. Undetermined.
+"That isn't much," said Sunniva.
+"It's everything," said Ismay. "It means that nobody can say that he did it."
+Lukas Ferro came through the gate on a Tuesday in April, with a plastic bag. He was forty-six. Nobody had told him that there would be anybody. On the other side of the street, beside a parked car, stood a large old man with his hat in his hand. He had been standing there since six in the morning. He had prepared a sentence, and he had been working on it for nineteen weeks, and when the time had come, he could not remember it.
+"I was wrong," said Halvard Brekke.
+Ferro looked at him for a long time. Cars went past between them.
+"Yes," he said. He shifted the bag from one hand to the other. "You were the first who ever looked me in the face when you said it. Even then." He seemed to think about whether there was anything else. "I'm not going to thank you," he said.
+"No," said Brekke.
+"Is there still a bus here?" asked Lukas Ferro.
+@end
+
+## Ismay's box
+There was one more file. She had known for a long time under which number it lay.
+She had been six. She had been allowed to iron a doll's dress, all by herself. That night their house burned down. Nobody was hurt, and nobody ever said anything to her. But once, on the stairs, she heard her aunt say, "It was the iron, of course. The child left it on." She had carried this sentence about with her for twenty-three years. It had led her into this job, and it had made her stand by the fence.
+The file was four pages long. The investigator had been a careful man whose name she had never heard. Iron: found on the shelf, plug pulled out, cable rolled up. Not the cause. And underneath: Undetermined. Perhaps wiring in the roof.
+She read it several times. Cable rolled up. She saw it before her now, the small hands, and how she had wound the cable round and round, exactly as her mother had shown her.
+Nobody had asked. Nobody had told her, either. They had thought that she knew.
+
+## The third act
+The Lantern got a new roof. It took two years. The golden stars were painted again, except for one. That one was hung up black as it was.
+On the evening of the first performance Ismay sat in the fifth row. The emergency exits opened outwards. The red line was free, and somebody had put up a sign, This means you. In the paint store stood the red bin, screwed to the floor.
+In the third act everybody was dancing. It got darker so slowly that nobody noticed. In the end there was only a single light left, in the middle of the stage, and it flickered and leaned over in a draught, and you could hear eight hundred people breathing.
+Ismay leaned forward. It was only an LED. She knew that. She knew the woman who had built it.
+But it looked so real that she would have liked to hold her hands up to it, and she noticed that she was smiling.
+@key
+"We don't know" is not the end of an investigation but its honest edge. Whoever cannot say this sentence will one day send somebody to prison for it.
+@end
+
+@words
+specialist | n. | a person who knows a lot about one subject | 專家 | other specialists accept it
+probable | adj. | likely to be true | 很可能的 | the most probable cause
+contradict | v. | say or show the opposite | 牴觸 | nothing contradicts it
+scenery | n. | the painted background on a stage | 布景 | a piece of scenery
+verdict | n. | the decision of a court | 判決 | wait for the verdict
+execute | v. | kill somebody as a legal punishment | 處決 | he was executed
+basis | n. | the facts that something is built on | 根據 | no scientific basis
+flicker | v. | burn or shine in an unsteady way | 閃爍 | the light flickered
+@end
+@quiz
+? What was the most important question that the judge asked Brekke?
+- How old he was
+- Where he had studied
+- How many fires he had seen
++ How often his method was wrong
+= 要相信一種鑑定方法，必須知道它的錯誤率；他只知道別人多常相信他。
+? What was the most probable cause of the fire in the theatre?
++ A tied bag of oily rags that had heated itself up
+- A cigarette in the fifth row
+- Petrol from the owner's car
+- A broken lamp
+= 亞麻仁油抹布悶在綁緊的袋子裡自己發熱起火，時間、地點、實驗都吻合。
+? Why did Brekke not want to examine the old case himself?
+- He was too old to read.
++ He feared that his wish would influence his judgement.
+- The box was too heavy.
+- He was not allowed to enter the laboratory.
+= 以前他先認定有罪，現在他希望對方無辜，兩種期待都會影響判斷。
+? What did the word "undetermined" mean for Lukas Ferro?
+- That he was guilty
+- That the oven was new
++ That nobody could claim any longer that he had lit the fire
+- That he had to wait another nineteen years
+= 「原因未定」表示無法證明有人縱火，也就不能再拿來定他的罪。
+@end
+@write Is there something for which you have blamed yourself for a long time? Or invent a person who has. What would be in the file if somebody had written it down carefully?
+File 11, the budgerigar. The child, eight, states that she left the window open. Findings: the window was open by four centimetres. The bird was five centimetres wide, without feathers. The door of the cage has a broken spring, known since March, see the note from the father, "do this at the weekend". There were nine weekends. On the day in question the grandmother aired the bedroom, by her own admission "for quite a while". Conclusion: several possible ways, no single cause. Note in the margin, in different handwriting: On the following morning a green bird was seen in the neighbour's cherry tree. It was singing.
+@end
+
+@refs
+[1] Faraday, M. The Chemical History of a Candle, 1861. Project Gutenberg; and The chemistry of candles, Royal Society of Chemistry. | https://www.gutenberg.org/ebooks/14474
+[2] Lentini, J. J. The mythology of arson investigation, 2006; and Debunking arson indicators, Pacific Standard. | https://psmag.com/news/debunking-arson-indicators-3955/
+[3] NFPA 921, Guide for Fire and Explosion Investigations, first edition 1992, as described in The science of arson, CUNY Graduate School of Journalism. | https://burned.journalism.cuny.edu/?p=40
+[4] Fire dynamics. Fire Research Division, National Institute of Standards and Technology. | https://www.nist.gov/el/fire-research-division-73300/firegov-fire-service/fire-dynamics
+[5] Carman, S. W. Improving the understanding of post-flashover fire behavior, 2008; and Arson or accident? Chemistry and Industry, 2012. | https://www.soci.org/chemistry-and-industry/cnI-data/2012/12/arson-or-accident
+[6] The effect of background interference on accelerant detection canines. Journal of Forensic Sciences, 1996, abstract at the Office of Justice Programs. | https://www.ojp.gov/ncjrs/virtual-library/abstracts/effect-background-interference-accelerant-detection-canines
+[7] Kassin, S. M. False confessions, 2017; and Speaking of Psychology: false confessions, American Psychological Association. | https://www.apa.org/news/podcasts/speaking-of-psychology/false-confessions
+[8] Dror, I. E., Charlton, D. and Péron, A. E. Contextual information renders experts vulnerable to making erroneous identifications. Forensic Science International 156, 2006. | https://doi.org/10.1016/j.forsciint.2005.10.017
+[9] Self-heating of rags soaked in drying oil: how long until they can ignite? Hawkins and Associates; and Hazards of linseed oil, Fire and Emergency New Zealand. | https://www.hawkins.biz/insight/self-heating-rags-drying-oil/
+[10] Lime Street fire. Wikipedia; and A third view of the Lime Street fire, abstract at the Office of Justice Programs. | https://en.wikipedia.org/wiki/Lime_Street_fire
+[11] The Globe Theatre: Shakespeare lost and found. Origins, Ohio State University, 2013. | https://origins.osu.edu/milestones/june-2013-globe-theatre-shakespeare-lost-found
+[12] A 1903 fire at a Chicago theater killed 602 people, prompting enduring safety reforms. Smithsonian Magazine, 2024. | https://www.smithsonianmag.com/smart-news/a-1903-fire-at-a-chicago-theater-killed-602-people-prompting-enduring-safety-reforms-180985661/
+[13] Daubert v. Merrell Dow Pharmaceuticals, 1993, and the Daubert and Kumho decisions. National Institute of Justice. | https://nij.ojp.gov/nij-hosted-online-training-courses/law-101-legal-guide-forensic-expert/pretrial/pretrial-rules-evidence/daubert-and-kumho-decisions
+[14] Cameron Todd Willingham. Wikipedia; and Improving forensics to end injustice, Innocence Project. | https://en.wikipedia.org/wiki/Cameron_Todd_Willingham
+@end

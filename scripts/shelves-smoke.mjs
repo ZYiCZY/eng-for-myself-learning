@@ -13,6 +13,8 @@ try{await Promise.all([['phone',{viewport:{width:360,height:740},hasTouch:true}]
  const text='It was a quiet morning. Nobody spoke for a long time. '.repeat(20);
  await page.locator('[data-reader-panel="import"]').evaluate(d=>{d.open=true;});
  // The field is off until the shelf has been read; files put in before that are left alone.
+ // The page is drawn once more when the dictionary answers; files put into the field that this replaces are lost.
+ await page.waitForFunction(()=>document.getElementById('dictInstallStatus')?.textContent.includes('已就緒'));
  await page.locator('#novelFileInput:enabled').setInputFiles(['Alpha Garden','Bravo Harbour','Charlie Lane'].map(t=>({name:t+'.txt',mimeType:'text/plain',buffer:Buffer.from('Chapter 1\n\n'+t+'. '+text)})));
  await page.locator('.book-shelf-card').nth(2).waitFor();
  await step('a shelf is made by name',async()=>{await page.locator('#ownShelves [data-shelf-new]').click();assert.equal(await page.evaluate(()=>document.activeElement.id),'ownShelfName');await page.keyboard.type('我喜歡看的書');await page.keyboard.press('Enter');await chip('我喜歡看的書 0').waitFor();assert.equal(await chip('我喜歡看的書').getAttribute('aria-pressed'),'true');await page.getByText('還沒有書。按上面的').waitFor();});

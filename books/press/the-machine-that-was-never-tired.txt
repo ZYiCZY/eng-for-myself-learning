@@ -1,0 +1,782 @@
+title: The Machine That Was Never Tired
+subtitle: One Night Ward, One Clever Program and a Nurse with a Bad Feeling
+level: B2
+subject: 人工智慧與護理
+colour: #3f7d8c
+intro: 七號病房的電腦程式 Heron 會預測誰今晚會惡化，準到得了獎。可是十一月的一個晚上，它給十二床亮綠燈，兩個小時後那位老太太差點沒命。調查員 Juno 還發現一件更怪的事：病房的緊急狀況，大多發生在同一位夜班護理師值班的時候。她是凶手嗎？還是機器偷看了什麼？要靠機器學習、生理學、機率、心理學、護理、法律和一匹會算數的馬，才解得開。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# Bed Twelve
+> Describe a routine that suddenly goes wrong.
+> Name the signs that show how a body is doing.
+> Explain what sepsis is.
+
+## The bird on the wall
+At night Ward Seven of St Brannoc's Hospital was as quiet as an aquarium. The lamps were turned down, the machines breathed for those who needed it, and on the wall behind the nurses' desk hung a screen with thirty little squares. Each square was a bed. Green meant that the patient could sleep. Yellow meant that somebody should have a look. Red meant now.
+The program behind the screen was called Heron, after the bird that stands still for hours and misses nothing. It read everything that was typed into the computers of the ward, and every fifteen minutes it worked out who was going to become seriously ill during the next twelve hours. It had been running for fourteen months. Journalists had come to photograph it. In September it had won a prize.
+"It's never tired," said Dr Prosper Quennell, the medical director, whenever he showed it to visitors. "It doesn't drink coffee and it doesn't fall in love. It simply looks."
+On the third of November, at two o'clock in the morning, the square of bed twelve was green.
+At ten past four a porter who had come to fetch a wheelchair noticed that the lady in bed twelve was a strange colour. It was not a colour that Heron knew. She was grey.
+
+## Five numbers
+Juno Fenwick got the call at seven. She was thirty-one, she was the hospital's investigator for patient safety, and she had studied mathematics. She looked at her watch before she answered. It was not because of the time. The watch measured her sleep and gave her a mark for it every morning. *41 out of 100. You are tired today.* Only then did she notice that she was.
+She was not a doctor, so the first thing she did was to ask a stupid question. She had learned that this saved a lot of time.
+"How does one see that somebody's getting worse?"
+"In five numbers," said the ward sister, and she counted them on her fingers. "Temperature. Pulse. Blood pressure. Oxygen in the blood. And how often they breathe in a minute. We call them the vital signs. If something goes wrong inside, the body tries to hide it for a while. The heart beats faster and you breathe faster, so that everything still gets what it needs. From the outside you look fine. But you're paying for it."
+@fig fivevitals | Five numbers. Long before a patient looks ill, the body often begins to pay for it with a faster heart and faster breathing.
+"And if it can't pay any longer?"
+"Then it all goes very quickly," said the sister.
+
+## A fire alarm that burns the house down
+The lady in bed twelve was called Oda Brandt. She was seventy-one and had tuned pianos all her life. She had come because of a harmless operation on her hip. Somewhere on the way, bacteria had got into her blood.
+What had nearly killed her has a short name that many people have never heard, although it is one of the most common causes of death in hospitals: sepsis. The body notices an infection and sounds the alarm. That is right and healthy. But sometimes the alarm does not stop. The defence spreads through the whole body and begins to damage the organs that it was supposed to protect. The blood pressure falls. The kidneys give up, and the mind becomes cloudy.
+There is something one can do about it, above all antibiotics, and it is a race. In New York researchers followed almost fifty thousand patients with sepsis. For each hour that passed before the treatment was complete, the odds of dying went up by about four per cent [1].
+Four per cent does not sound like much. But nobody knew how many hours Oda Brandt had been lying there under her green square.
+@case The other list
+Oda Brandt was alive. She was in intensive care, and a machine was breathing for her.
+"Heron made a mistake," said Dr Quennell. He was a slim man with silver glasses, and it obviously hurt him to say it. "One. In fourteen months. I'd like you to find out why, and then we'll repair it." He pushed the door of his office shut. "But there's something else. That's the reason why I didn't write you an email."
+He laid a sheet of paper in front of her. In fourteen months there had been thirty-two emergency calls on Ward Seven at night, and beside each of them stood the name of the nurse who had been responsible for the patient. Somebody had gone through it with a yellow pen. One name was yellow, again and again, all the way down.
+"Wendeline Tarr," Juno read.
+"Twenty-two out of thirty-two," said Quennell quietly. "And she works only about one night in three. Three people have mentioned it to me, independently of each other. They're starting to talk." He took off his glasses. "She's fifty-eight. She's been here for thirty-four years. She once brought my own father through a night when I'd already given him up. So please tell me that there's another explanation."
+"And on the third of November?" asked Juno. "Was she on duty with Mrs Brandt?"
+"That's the strange thing," said Quennell. "That night she was on holiday."
+@end
+@key
+Two questions that arrive on the same day are not always two questions. Write them side by side: why did the machine fail that night, and why does everything else happen around one person?
+@end
+
+@words
+ward | n. | a room or area with beds in a hospital | 病房 | a night ward
+porter | n. | a person who moves patients and things in a hospital | 醫院傳送員 | the night porter
+pulse | n. | how fast the heart beats | 脈搏 | a fast pulse
+infection | n. | an illness caused by bacteria or viruses | 感染 | notice an infection
+sepsis | n. | a dangerous reaction of the body to an infection | 敗血症 | treat sepsis quickly
+kidney | n. | one of two organs that clean the blood | 腎臟 | the kidneys give up
+odds | n. | how likely something is | 機率；勝算 | the odds of dying
+independently | adv. | without influence from each other | 各自獨立地 | mentioned independently
+@end
+@quiz
+? What does a green square on the screen mean?
++ Heron thinks that the patient can sleep in peace.
+- The patient has gone home.
+- The nurse is on holiday.
+- The bed is empty.
+= 綠燈代表程式認為這位病人今晚沒有惡化風險。
+? Why can a very ill person still look well at first?
+- The skin hides everything.
+- Illness only begins at night.
++ The heart and the breathing work harder to keep everything going.
+- The machines make them look better.
+= 身體會先用加快心跳和呼吸來補償，撐不住時才突然垮掉。
+? What happens in sepsis?
+- The heart stops because of the cold.
++ The body's own defence against an infection damages its organs.
+- Too much medicine gets into the blood.
+- The patient forgets to breathe.
+= 對抗感染的反應失控，反而傷害自己的器官，越早治療越好。
+? What is strange about the night of the third of November?
+- The screen had been switched off.
+- There were no patients.
+- Dr Quennell was on duty.
++ The nurse under suspicion was not even there.
+= 名單上緊急狀況多半和 Wendeline 有關，但出事那晚她正在休假。
+@end
+@write Describe something that works so well that nobody checks it any more. What might go wrong?
+In our building there is a lift that has never stopped once in nineteen years. My neighbour praises it as other people praise their children. In spring I noticed that the little sign with the inspection dates ends in 2017. I asked the caretaker about it. "Why should we?" he said. "It's never broken down." I thought about this sentence between the third floor and the fourth. It is quite logical, and it is also exactly what one would say on the last day. Since then I have been taking the stairs. My neighbour thinks that I do it for my heart, and in a way that is true.
+@end
+
+# One in Forty-Nine
+> Calculate whether something could be chance.
+> Explain why a tiny probability can be misleading.
+> Ask who is counting, and what is being counted.
+
+## A very small number
+Juno did what she always did when something frightened her. She calculated it.
+Wendeline Tarr worked thirty-six per cent of the nights. If emergencies fell on the nights like rain, without looking who was underneath, about eleven or twelve of the thirty-two should have been hers. There were twenty-two. How often does something like that happen by pure chance?
+```python
+from math import comb
+
+calls, hers, share = 32, 22, 0.36     # emergency calls, hers, part of the nights she works
+
+def exactly(k):
+    return comb(calls, k) * share ** k * (1 - share) ** (calls - k)
+
+p = sum(exactly(k) for k in range(hers, calls + 1))
+print(f"expected if it is only chance: {calls * share:.1f}")
+print(f"22 or more by chance: about 1 in {round(1 / p, -2):,.0f}")
+```
+```output
+expected if it is only chance: 11.5
+22 or more by chance: about 1 in 5,900
+```
+She looked at the last line for a while. It looked like a verdict.
+Then she got up, closed the window although it was not open, and took a thin red book from the shelf. She knew this feeling, the feeling that a number has just said something terrible. That was why she kept the book there.
+
+## The nurse from The Hague
+In the Netherlands there was once a nurse called Lucia de Berk. In 2001 a baby died unexpectedly during her shift. Colleagues remembered that she had been there surprisingly often when something had happened. People began to search through the old files. They looked very carefully at her shifts, and what they found was called suspicious.
+In court a number was mentioned that every newspaper printed. The probability that she had been present at all those incidents by chance was supposed to be one in 342 million. In 2003 she was sentenced to prison for life [2].
+Later, statisticians did the sum again. The number had been put together wrongly. And something was hidden in it that nobody had said aloud: it assumed that all nurses are the same, with the same shifts, the same patients, the same habits. In real life they are not. If you allow for that, the result was no longer one in 342 million. It was about one in forty-nine [3]. One in forty-nine happens somewhere every day.
+Doctors examined the deaths again, too. They found natural explanations. In April 2010 Lucia de Berk was acquitted. She had lost more than six years, and there had never been any murders at all.
+The red book on Juno's shelf was about her. On the first page Juno had written with a pencil: A small number does not say "guilty". It only says, "Not like rain."
+@fig notlikerain | A small probability only throws out one story, namely pure chance. It does not tell you which of the others is true.
+
+## Not like rain
+So it was not like rain. Good. But why not?
+There was the story that everybody was whispering. But Juno wrote down four others, before she had time to fall in love with one of them.
+Does she get the patients who are most ill? Does she work on the nights that are worst? Does she perhaps report things which others don't report? And who made this list, and did they already know whom they were looking for?
+Then she went down to the ward sister with the four questions.
+"Of course she gets the worst ones," said the sister, as if Juno had asked whether water was wet. "If somebody's coming who frightens me, I give them to Wendeline. Everybody does that. Beds one to six, right next to the desk, those are hers. You don't put your weakest swimmer at the deep end."
+That changed the sum. Juno sorted the patients according to how ill they had been on arrival, and she compared only like with like. Something still remained. But it was no longer one in several thousand.
+@table Night emergencies on Ward Seven, fourteen months
+Who was responsible | Emergency calls | Patients who died after them
+Wendeline Tarr | 22 | 2
+Everybody else | 10 | 5
+@end
+She drew a frame round the right-hand column. Up to now nobody had looked at it.
+Two out of twenty-two. Five out of ten.
+@case The word "emergency"
+"What's an emergency call?" asked Juno. It was the second stupid question of the week. "I mean, precisely. When does something get on to this list?"
+The sister had to think about it. "When somebody presses the button. The red one. Then the doctors come running."
+"So it doesn't mean that somebody's dying."
+"No. It means that somebody thinks that they might be."
+Juno sat down on the nearest chair. It was one of those chairs for visitors, much too low, and her knees were almost as high as her chin.
+All this time she had been reading the list as a list of disasters. But it was a list of button presses. On it stood the moments when a human being had thought, now, and had not waited. Wendeline pressed the button twice as often as anybody else, and those for whom she pressed it nearly always survived. The others pressed it seldom and late.
+"They're not the people that she's harmed," said Juno slowly. "They're the people that she's noticed."
+The figures were small. Seven deaths are not a proof, and she knew that. But for the first time since Monday she had the feeling that she was holding the paper the right way up.
+"You could've asked me that straight away," said the sister.
+There was only one thing that did not fit. If Heron never got tired and never missed anything, why did the ward need somebody who noticed?
+@end
+@key
+Before you calculate how unlikely something is, ask what exactly was counted, by whom, and whether everybody had the same chance of being on the list.
+@end
+
+@words
+expect | v. | think that something will happen | 預期 | the expected number
+verdict | n. | a decision, especially in court | 判決 | it looked like a verdict
+incident | n. | something unusual that happens | 事件 | present at the incidents
+acquit | v. | decide in court that somebody is not guilty | 宣判無罪 | she was acquitted
+assume | v. | believe something without checking it | 假設 | it assumed that all are the same
+suspicious | adj. | making you think something is wrong | 可疑的 | a suspicious death
+shift | n. | a period of work, for example at night | 班 | during her shift
+survive | v. | stay alive | 存活 | they nearly always survived
+@end
+@quiz
+? What did Juno's calculation really show?
+- That Wendeline was guilty
+- That Heron was broken
+- That the list was forged
++ That the calls were not spread by pure chance
+= 小機率只排除「純屬巧合」，並沒有說明真正原因是哪一個。
+? What was wrong with the famous number in the Dutch case?
++ It treated all nurses as if their work were the same.
+- It was much too large.
+- It had been printed badly.
+- It came from the wrong country.
+= 忽略護理師排班、病人輕重不同，算法也有錯；重算後約為四十九分之一。
+? Why did Wendeline have more very ill patients?
+- She chose them secretly.
+- She worked alone.
++ The sister always gave them to her.
+- They came from her own street.
+= 護理長把最嚇人的病人都交給她，所以不能直接和別人比。
+? What was on the list, in truth?
+- Everybody who had died
++ Every moment when somebody had pressed the red button
+- All the mistakes made by nurses
+- The names of all the visitors
+= 名單記的是「有人按了緊急鈴」，不是死亡；按得早反而救了人。
+@end
+@write Invent a statistic that sounds terrible but has a harmless explanation.
+In our town 80 per cent of all people who are bitten by dogs are bitten on Wednesdays between ten and eleven. When this was in the newspaper, several mothers kept their children at home on Wednesdays, and one councillor demanded that dogs should be locked up in the middle of the week. Then somebody asked who had been bitten. It was the vet. On Wednesdays from ten to eleven she gives vaccinations. She has been bitten forty-one times, by the way, mostly by the same dachshund, and she says that she cannot blame him.
+@end
+
+# The Horse That Could Count
+> Explain how a machine learns from examples.
+> Show why "94 per cent right" may mean very little.
+> Tell the story of Clever Hans.
+
+## Nobody had told it anything
+"It isn't magic," said Malin Sorby. "I wish people would stop photographing it."
+She was thirty-four, she had built Heron, and she had an office without windows, in which a plant was dying politely. She did not seem proud. Juno noticed that at once, and wrote it down.
+"In the past," said Malin, "you'd have asked a doctor for rules. If the temperature's above this and the pulse is above that, then ring the bell. With Heron it's different. We gave it two hundred thousand old nights. Everything that had been typed in, and what became of the patients afterwards. We didn't give it any rules. We only said, 'Here are the questions and here are the answers. Find out how one gets from the one to the other.'"
+That is what machine learning means. The program guesses, compares its guess with the right answer, changes itself a tiny bit, and guesses again, millions of times. In the end it has got a pattern that works. But it is not written down in words. It consists of thousands of small numbers, and one cannot simply ask them what they mean.
+"So it knows what works," said Juno, "but not why."
+"It doesn't know anything," said Malin. "It's found something. I'd give a great deal to know what."
+
+## Ninety-four per cent
+On the poster in the entrance hall it said in blue letters: Heron is right in 94 per cent of all cases.
+Juno stood in front of it with a cup of tea and did a sum in her head. On Ward Seven about seven patients in a hundred became seriously ill during their stay. The other ninety-three did not.
+Suppose you took the screen off the wall and hung up a piece of green cardboard. The cardboard says about everybody: sleep well. How often is it right?
+In ninety-three per cent of all cases.
+@fig greencard | A piece of green cardboard is right 93 times out of 100. It only misses the seven people for whom it was hung up.
+"It's better than cardboard," she said aloud. "By one per cent." A woman with flowers walked past her and quickly looked in another direction.
+If something is rare, you can be right nearly all the time by never expecting it. So the question must not be "How often is it right?" It must be: "Of the ones who really became ill, how many did it find?" And also: "How often did it cry wolf?"
+A sepsis program which was used in hundreds of American hospitals was tested by outsiders in that way. It had missed two thirds of the patients with sepsis, although it had raised the alarm for almost one patient in five [4].
+So Juno took the thirty-two nights with emergencies, and this time she wrote something else beside them. Not who had been there, but what colour the square had been one hour earlier.
+@table Had Heron warned in time?
+On nights when | Emergencies | Heron was red or yellow
+Wendeline Tarr was on duty | 22 | 19
+she was not | 10 | 3
+@end
+She counted it again with her finger. Then she did it a third time.
+Heron was a genius when Wendeline was there. And when she was at home asleep, it was not much better than cardboard.
+
+## Clever Hans
+In Berlin, at the beginning of the twentieth century, there was a horse that could do sums. He was called Hans. His owner, a retired teacher with a white beard, asked him, "What is three plus four?" and Hans tapped with his hoof, seven times. He knew the date and he could tell the time. Professors came with frowns on their faces and left without them. His owner took no money for it, and he was no cheat. He believed in his horse with all his heart.
+In the end a young psychologist, Oskar Pfungst, had a simple idea. He took care that the horse sometimes could not see the person who was asking. If Hans could see him, he gave the right answer in fifty of fifty-six cases. If he could not see him, he was right in two of thirty-five [5].
+Hans could not count. He could do something else, and it was almost more wonderful. He was reading people. If somebody asks a question, he leans forward a tiny bit and looks at the hoof. When the right number has been reached, he relaxes, his head goes up by the breadth of a hair, and he does not know it himself. That was the sign to stop. Even Pfungst, who knew about it, could not completely prevent his own head from doing it.
+The answers were right. The horse had only not got them from where everybody thought.
+@fig cleverhans | Hans gave the right answers, but he got them from the faces. If he could not see anybody who knew the answer, he was lost.
+@case Twenty minutes before
+Every program keeps a diary. Whoever opens something, types something or deletes something leaves a line in it, with the name and the time. It is called a log, and hardly anybody ever reads it.
+Juno spent the evening with it. She took the nineteen nights on which Heron had warned in time when Wendeline was on duty, and she looked for the moment at which the square had changed its colour. Then she scrolled upwards, very slowly, minute by minute.
+*02:41 bed 4 changes from green to red.*
+*02:19 bed 4, entry by user WTARR.*
+She took the next one.
+*23:56 bed 2 changes from green to yellow.*
+*23:30 bed 2, entry by user WTARR.*
+And the next one, and the one after that. It was the same everywhere. Heron slept. Then Wendeline Tarr typed something in. And twenty minutes later, Heron woke up.
+Outside it had got dark. On Juno's wrist the watch began to vibrate. Your body needs rest. She pulled her sleeve over it.
+Either somebody was secretly telling the machine what it should say. Or the horse was looking at somebody's face.
+@end
+@key
+If something gives the right answers, ask where it gets them from. Then take exactly that away, and see what is left.
+@end
+
+@words
+pattern | n. | something that repeats in a regular way | 模式 | find a pattern
+consist of | v. | be made of | 由……組成 | it consists of numbers
+rare | adj. | not happening often | 罕見的 | a rare illness
+cry wolf | idiom | give a false alarm again and again | 狼來了；誤報 | how often did it cry wolf
+hoof | n. | the hard foot of a horse | 蹄 | tap with his hoof
+cheat | n. | a person who is not honest in a game or test | 騙子 | he was no cheat
+relax | v. | become less tense | 放鬆 | the person relaxes
+log | n. | a record of everything that a program does | 紀錄檔 | read the log
+@end
+@quiz
+? How did Heron learn?
+- Doctors wrote down rules for it.
+- It copied another hospital.
++ It searched for patterns in old cases whose results were known.
+- It asked the patients.
+= 給它大量舊病例和結果，讓它自己調整找出模式，沒有人寫規則。
+? Why is "94 per cent right" not impressive here?
++ Someone who always says "green" would be right in 93 per cent.
+- The poster was old.
+- Ninety-four is an even number.
+- The number had been invented.
+= 只有約 7% 的人會惡化，永遠說沒事也有 93% 正確率。
+? What had Clever Hans really learned?
+- To add small numbers
+- To read clocks
+- To count the people in the yard
++ To notice tiny movements of the people who knew the answer
+= 發問者快到答案時會不自覺放鬆抬頭，馬就停下來。
+? What did Juno find in the log?
+- Somebody had deleted the third of November.
++ Before Heron changed its colour, Wendeline had always entered something.
+- Heron had been switched off at night.
+- Malin had changed the results.
+= 每次燈號變色前約二十分鐘，都有 Wendeline 輸入的一筆紀錄。
+@end
+@write Tell about a person or an animal that seemed to know something. How did they really know it?
+Our dog knows when my father is coming home. He gets up at ten to six, walks to the door, and sits down. We told everybody that he had a sixth sense. My sister, who believes in nothing, once kept a diary about it for two weeks. The dog was not listening to the street. He was listening to my mother. At ten to six she always turns down the radio, without noticing it, because she would like to hear the key. On the day when my father was in Oslo, she turned it down as well. The dog waited at the door until eight. So did she, actually.
+@end
+
+# What Heron Was Looking At
+> Explain how to test which information a program uses.
+> Say what a hidden shortcut is.
+> Describe a circle in which two mistakes hold each other up.
+
+## Two experiments
+"I'd like to blindfold your horse," said Juno.
+Malin looked at her for so long that Juno was already going to explain. But she had understood at once. It seemed as if she had been waiting for this sentence for a long time.
+They took five hundred old nights and gave them to Heron again, in two versions. In the first one all the values were mixed up. The patients got the pulse of their neighbours, and somebody else's temperature. In the second one the values were right, but the times were wiped out. Heron could now see what had been measured, but no longer when, and how often.
+"If it's a doctor," said Malin, "the first one ought to hurt it."
+The first one hardly hurt it at all. With the pulses of complete strangers Heron was almost as clever as before.
+Then they started the second one. Malin had pulled her feet up on to the chair and put her arms round her knees. On the screen one square after the other turned green, and they stayed green, all five hundred nights, a whole meadow.
+"It isn't looking at the patients," said Malin.
+"No," said Juno. "It's looking at who's looking at the patients."
+@fig valuesortimes | Wrong values hardly disturbed Heron. But without the times it was blind.
+
+## What a measurement gives away
+When a nurse measures the pulse at ten o'clock in the evening, it is routine. Everybody gets that. But if she measures it again at 2.19 at night, although nothing has been planned, then something has happened. Not in the computer. In her.
+The number itself may be completely normal. But the fact that somebody got up and walked down a dark corridor in order to measure it is information. And it is good information.
+This has been tested on a large scale. Researchers looked at the data of almost 670,000 patients from two hospitals in Boston and tried to predict who would still be alive after three years. For most of the laboratory tests that they compared, the time at which a test had been ordered told them more than its result [6]. A blood test at three in the morning is never good news, whatever it says.
+So Heron had found the best sign in the whole ward, all by itself. Unfortunately it was not a sign of illness. It was a sign of worry.
+
+## Other horses
+"I'm not the first person this has happened to," said Malin. "That doesn't make it any better." She counted on her fingers.
+A program for X-ray pictures learned to recognise pneumonia. In its own hospitals it did well, and in a strange one it did worse. It had also learned to recognise which hospital a picture came from, almost without a mistake, and in one hospital there had simply been far more pneumonia than in the other [7].
+And in the nineties a program had to learn which patients with pneumonia were in the greatest danger. It learned something odd: people with asthma die less often from it. That was true in the data. For patients with asthma were so frightening to the doctors that they were often taken straight to intensive care, and there they were treated so well that they did better. If one had believed the program, one would have sent home exactly the people who needed help most [8].
+"They're called shortcuts," said Malin. "The machine takes the shortest way to the right answer. It doesn't tell you that the way goes through somebody else's garden."
+
+## A small ward in the computer
+That night Juno built a tiny ward out of ten thousand patients who did not exist. She invented the figures, because she wanted to see how the thing worked, and not how large it was.
+```python
+from random import seed, random
+
+def ward(nurses_may_check, patients=10_000):
+    ill = found = 0
+    for _ in range(patients):
+        is_ill = random() < 0.07
+        worried = random() < (0.80 if is_ill else 0.05)      # what an experienced nurse feels
+        checks_again = worried and random() < nurses_may_check
+        heron_is_red = checks_again                          # Heron only sees the extra check
+        ill += is_ill
+        found += is_ill and heron_is_red
+    return found / ill
+
+seed(7)
+print(f"nurses check whenever they are worried: Heron finds {ward(1.0):.0%}")
+print(f"nurses are told to let 'green' sleep:   Heron finds {ward(0.15):.0%}")
+```
+```output
+nurses check whenever they are worried: Heron finds 79%
+nurses are told to let 'green' sleep:   Heron finds 11%
+```
+Nothing in the program had been changed between the first line and the second. Only the nurses had been told something.
+Juno's hand stayed on the mouse. She had made up the second line. It had only been a thought. What would happen if.
+She opened the folder with the hospital's internal letters and typed "night" into the search box.
+@case The first of October
+It was a friendly letter, only half a page long. There was a moon at the top.
+Sleep is medicine! As Heron is now watching over our patients so reliably, we would like to disturb them less. From 1 October the following applies: patients with a GREEN square are measured at 10 p.m. and at 6 a.m. Additional measurements during the night are to be avoided if the square is green. Thank you for your help!
+Below it stood the signature of Dr Quennell.
+Nobody had meant any harm. Sleep really is medicine. Every patient complains about being woken up. It was a sensible, kind letter.
+Juno took a sheet of paper and drew two boxes, and an arrow from the one to the other. Nobody looks, because the square is green. And then an arrow back again. The square is green, because nobody looks.
+Oda Brandt had been measured at ten o'clock in the evening. The square had turned green. And from then on the machine and the people had been watching each other sleep, for six hours.
+@end
+@fig greencircle | Nobody checks, because it is green. It stays green, because nobody checks. In this circle every patient sleeps well, including the one who is dying.
+@key
+A program can use the best people in a building as its eyes without anybody knowing it. If you then send these people away because the program is so good, both of them go blind.
+@end
+
+@words
+blindfold | v. | cover somebody's eyes | 蒙住眼睛 | blindfold the horse
+wipe out | v. | remove completely | 抹去 | the times were wiped out
+routine | n. | the usual way of doing things | 例行公事 | it is only routine
+predict | v. | say what will happen in the future | 預測 | predict who will survive
+pneumonia | n. | a serious illness of the lungs | 肺炎 | a patient with pneumonia
+asthma | n. | an illness that makes breathing difficult | 氣喘 | people with asthma
+shortcut | n. | a quicker way, sometimes a bad one | 捷徑 | the machine takes a shortcut
+reliably | adv. | in a way that you can trust | 可靠地 | watch reliably
+@end
+@quiz
+? What happened when all the values were mixed up?
++ Heron was almost as good as before.
+- Heron stopped working.
+- All the squares turned red.
+- Heron found out about the trick.
+= 換成別人的脈搏體溫幾乎沒影響，代表它根本不是在看數值。
+? Why is an extra measurement at night such a strong sign?
+- Machines work better at night.
+- It is always too high.
+- It is paid for separately.
++ It shows that somebody was worried enough to get up.
+= 半夜多量一次，本身就代表有人覺得不對勁。
+? Why did asthma look like an advantage in the old data?
+- Asthma protects the lungs.
++ Those patients had been treated with special care at once.
+- They were younger.
+- The data had been lost.
+= 醫生一看是氣喘就直接送加護病房，治療好才死得少，不是氣喘有保護力。
+? What did the friendly letter cause?
+- Patients were woken more often.
+- Nurses had to work longer.
++ Heron lost the only sign that it had been using.
+- Heron became more expensive.
+= 綠燈就不再加量，Heron 靠的「有人多量一次」這個訊號就消失了。
+@end
+@write Describe a rule that was made with good intentions and had an unexpected effect.
+Our library wanted to be kinder. Whoever brought a book back late no longer had to pay, but only had to say why. The librarian wrote the reasons down in a list. During the first month there were four. In the second there were thirty-one, for people had begun to read the list. In summer the late books came with letters. One was in verse. A man from Mill Lane kept a book about bees for eleven weeks, only because he was not yet satisfied with his ending. Today nobody brings anything back in time, and the librarian says that he has never lent out so much good literature, nor had so little of it on the shelves.
+@end
+
+# A Bad Feeling
+> Describe knowledge that is hard to put into words.
+> Explain why breathing is so often overlooked.
+> Say how one can check a feeling.
+
+## The woman with the flat shoes
+Wendeline Tarr came back from her holiday with a sunburnt nose and a jar of honey for the desk. She was small, and wore shoes that made no noise. When Juno asked whether she might have a word with her, she only said, "I've been waiting for that," and put two chairs beside the window of the empty day room.
+"They think I'm killing people," she said.
+Juno opened her mouth.
+"I'm fifty-eight, my dear. I notice when a room goes quiet." Wendeline folded her hands in her lap. "Ask what you like."
+Juno had prepared eleven questions. She pushed the sheet of paper back into her bag. "Bed four," she said. "The ninth of May. Two nineteen. Everything was normal. Why did you get up?"
+Wendeline closed her eyes. One could see that she was walking through a dark corridor.
+"He'd stopped complaining," she said.
+
+## Knowing more than you can say
+"He'd grumbled for three days. The pillow, the soup, me. That night I went past, and he said, 'Thank you, nurse, I'm fine.'" She opened her eyes again. "Nobody who's fine says that at two in the morning."
+Then others occurred to her, slowly at first. A woman who asked what time it was, and five minutes later asked again. A man who kept picking at his blanket. Hands that were too cold for such a warm face. Someone who suddenly sat bolt upright, because it was easier to breathe like that. And a certain smell, for which she had never found a word.
+"I don't think, there's sign number six," she said. "I go past, and something pulls at my sleeve. Only afterwards do I ask myself what it was."
+There is a name for this. The philosopher Michael Polanyi called it tacit knowledge, and he put it into one sentence: we can know more than we can tell [9]. You can recognise a friend among a thousand faces, but try to describe the face to a stranger so that he finds her at the station.
+But "a bad feeling" does not have to stay a mystery. Researchers collected what nurses in many studies had said about it, and they found thirty-seven signs, which they arranged in ten groups: changes in breathing, in the skin, in the mood, new pain, patients who are not getting better or who say themselves that something is wrong. Often the worry was there before the usual numbers changed [10].
+
+## Everybody breathes eighteen times
+"Shall I show you something?" asked Wendeline.
+She took a folder with charts off the shelf and opened it anywhere. "Read me the breathing."
+"Eighteen," Juno read. "Eighteen. Eighteen. Sixteen. Eighteen, eighteen, eighteen."
+"Thirty different people. A fat smoker and a girl who does ballet." Wendeline shut the folder. "Pulse, temperature, oxygen, there's a machine for each of them. For breathing you've got to stand there and count for a whole minute. Nobody's got a minute. So they have a look, and they write down what people usually have."
+@fig eighteen | The pulse is measured, the breathing is guessed. On paper the whole ward breathes in time, like a choir.
+It is the vital sign that changes early when somebody becomes seriously ill, and at the same time the one that hospitals record worst. Specialists have called it "the neglected vital sign" [11].
+Even the machines are not equally fair to everybody. The clip on the finger that measures oxygen shines light through the skin. In American hospitals it was compared with exact blood tests, and in Black patients it had missed a dangerous lack of oxygen almost three times as often as in white ones [12]. The number on the display was equally green for both.
+"I count," said Wendeline. "I pretend that I'm feeling the pulse, so that they breathe as usual, and then I count."
+@case The notebook
+"May I ask you something rude?" said Juno. "How often are you wrong?"
+She was prepared for the look that experts usually give you then. But Wendeline only nodded, went to her locker, and came back with a school exercise book. It had a horse on the cover.
+"I began with it after my first year," she said. "It's the ninth one."
+On every page there were three columns. In the first one stood the date and the bed. In the second there was half a sentence. Too polite. Asks for his wife, she's been dead for years. Don't know, just the hands. In the third stood one word, added later in another colour. Right. Nothing. Right. Right. Nothing. Nothing. Right.
+Juno began to add up, she could not help it. In the past year there had been sixty-one bad feelings. Thirty-four times something had really happened. Twenty-seven times it had been nothing.
+"That's a lot of nothing," said Wendeline, a little embarrassed. "Twenty-seven people that I woke up for no reason."
+"Why do you write down the nothings?"
+"But those are the ones you learn from," said Wendeline, surprised. "In the beginning I had many more. I was always afraid of the pale ones. Until I saw that some people are simply pale."
+Juno thought of the poster in the entrance hall with its blue letters. Right in 94 per cent of all cases. There had been nothing on it about what the other six were.
+"And the letter with the moon?" asked Juno. "Since October you haven't been supposed to measure anybody who's green."
+"Oh, that," said Wendeline. "I read it. Then I went on as before."
+Juno gave the book back with both hands. "Mrs Tarr," she said, "did you know that Heron reads what you type?"
+"Of course," said Wendeline. "It's a computer." Then she understood. She looked out of the window for quite a while, down at the car park, where it had begun to rain. "Oh," she said. "The poor thing. I thought that it was looking after me."
+@end
+@key
+An experienced person's feeling is a kind of measurement. Like every measurement it has to be written down, together with the times when it was wrong. Otherwise it is only a legend.
+@end
+
+@words
+grumble | v. | complain in a quiet, bad-tempered way | 抱怨；嘀咕 | grumble about the soup
+tacit | adj. | understood but not said in words | 默會的；不言而喻的 | tacit knowledge
+mood | n. | the way you feel at a certain time | 情緒 | a change of mood
+neglected | adj. | not given enough attention | 被忽略的 | the neglected vital sign
+chart | n. | a sheet with a patient's measurements | 病歷紀錄表 | read the charts
+clip | n. | a small object that holds on to something | 夾子 | the clip on the finger
+rude | adj. | not polite | 失禮的 | a rude question
+legend | n. | an old story that may not be true | 傳說 | it is only a legend
+@end
+@quiz
+? What made Wendeline get up for the man in bed four?
+- His pulse was too fast.
+- Heron had turned red.
++ He had suddenly stopped complaining.
+- He had pressed his bell.
+= 抱怨了三天的人突然客氣說「我很好」，她覺得不對勁。
+? What does "tacit knowledge" mean?
+- Knowledge that is secret
++ Knowledge that one has but cannot easily explain
+- Knowledge from books
+- Knowledge about machines
+= 波蘭尼說「我們知道的，比說得出來的多」，像認得朋友的臉卻難以形容。
+? Why did so many charts say "eighteen"?
+- All patients were healthy.
+- The machine was broken.
+- It is the law.
++ Counting takes a whole minute, so people guessed.
+= 呼吸次數要站著數一分鐘，忙的時候就憑印象填常見值。
+? Why does Wendeline write down the times when nothing happened?
++ She learns from them which signs mean little.
+- The hospital pays for them.
+- She wants to frighten her colleagues.
+- She has too much time.
+= 記下誤報才能修正自己，例如發現有些人本來就臉色蒼白。
+@end
+@write Describe something you know how to do but cannot explain.
+My grandmother makes dumplings. I asked her for the recipe. "Flour," she said. "How much?" "Enough." "And water?" "Until it's right." I held a measuring cup under her hand and caught everything before it fell into the bowl. So I wrote down 412 grams, 230 millilitres, and nine minutes. I did it all exactly like that. Mine were like erasers. She pressed one with her thumb and laughed until she had to sit down. "You didn't stop," she said. "When?" "When the dough stopped answering," she said, and looked at me as if it was I who was being difficult.
+@end
+
+# The Young Man at the Door
+> Explain what automation bias is.
+> Describe the moment in which somebody does not trust himself.
+> Say what happens when a warning gets lost.
+
+## What Tavi saw
+On the third of November a young man called Tavi had been responsible for bed twelve. He was twenty-three, and it was his eleventh night. In the file stood one sentence by him: Patient calm, square green.
+He came to Juno's office in his jacket, as if he wanted to be able to leave quickly.
+"I was there," he said, before she had asked anything. "At half past two. I was at her door."
+"Why?"
+"I don't know. I was walking past." He turned his bicycle key round and round in his fingers. "She'd said to me at midnight that she felt strange. I asked her where it hurt. She said, 'Nowhere. It's all out of tune.' I thought that was a joke, because she tunes pianos." He swallowed. "And at half past two I was standing there, and she was breathing so fast. Quite flat and fast, like a dog in summer. I thought, that's not right. And then I looked at the screen."
+Juno waited.
+"It was green," said Tavi. "I mean, who am I? It's read two hundred thousand nights. I've got ten. I thought, if there was anything, it'd know." His voice became very small. "I even felt relieved."
+
+## The voice that is never uncertain
+He had not been lazy, and he had not been stupid. He had done what almost everybody does.
+In Germany twenty-seven radiologists were asked to judge pictures of the breast, and a computer made a suggestion for each one. What they did not know was that some of the suggestions were wrong on purpose. When the computer was right, the most experienced of them got about eighty-two per cent of the pictures right. When it was wrong, they managed not even half. The beginners fell from almost eighty per cent to twenty [13].
+@fig wronghint | The same doctors, the same kind of pictures. Only the suggestion had been changed.
+This is called automation bias. We lean on a machine as we lean on a railing. We stop holding ourselves up. And the better the railing has been for a hundred days, the harder we fall on the day when it is loose.
+It is strongest where one is unsure oneself. A machine never hesitates. It has got no trembling voice, and it never says, "I don't know, just the hands." Green looks exactly the same whether it has thought about it carefully or has seen nothing at all.
+"I wanted to wake up the doctor," said Tavi. "I already had the phone in my hand. But what should I have said? I've got a feeling, and the computer's got another one?"
+"Yes," said Juno. "Exactly that."
+
+## A letter in the wrong drawer
+There was still one thing that she had to know. She knocked on the door without a window.
+"You weren't surprised," she said to Malin. "When I came with my horse. You were relieved."
+Malin did not answer at once. She was pouring water on her plant, which no longer needed it.
+"In May I tried out Heron at another hospital," she said finally. "With old data, only for me. In Hesper Bay. You ought to do that. If something only works at home, it hasn't understood anything." The water ran over the edge of the pot. "It was terrible. I thought that I'd made a mistake. I calculated for two weeks. Then I wrote to Dr Quennell. Please don't change anything on the ward until we know why."
+"And what did he answer?"
+"Nothing. I thought, he's read it, and he thinks that it's all right. He's the director. Who am I?"
+Who am I. It was the second time on that day that Juno had heard this sentence.
+@case Low priority
+"I never got a letter like that," said Quennell.
+He was not lying. One could see it. He had turned pale, and he was already typing her name into the search box, with two fingers.
+There it was. The twenty-third of May, 5.12 p.m. Heron – please read before the summer. It was not in the inbox. Two years ago the hospital had introduced a program that sorts the mail of busy people, so that only the important things are at the top. It had learned from thousands of old letters what Dr Quennell usually answered and what he did not. He nearly always answered ministers, journalists and professors. He seldom answered people from the technical department.
+Beside Malin's letter stood a small grey flag. Low priority.
+Next to it there was a second one from June, and a third from September, only one line long. Did you get my letters?
+Quennell took off his glasses. For a while he polished them with his tie, although they were clean.
+"I praised it," he said. "The mail program. In a speech. I said that since then I hadn't missed anything any more."
+"How would you have noticed?" asked Juno.
+It was not meant cruelly. It was simply the question. He had no answer to it. In the corridor somebody was pushing a trolley past, and one of its wheels was squeaking, and they both listened to it until it had gone.
+@end
+@fig greyflag | Two sorting machines, the same mistake. Both had learned who is usually listened to.
+@key
+Whoever trusts a machine needs a way to notice when it is wrong. And whoever warns somebody should not take silence for an answer.
+@end
+
+@words
+relieved | adj. | happy that something bad is not true | 鬆一口氣的 | I felt relieved
+radiologist | n. | a doctor who reads X-ray pictures | 放射科醫師 | an experienced radiologist
+suggestion | n. | an idea that somebody offers | 建議 | the suggestion was wrong
+automation bias | n. | trusting a machine more than your own eyes | 自動化偏誤 | an example of automation bias
+hesitate | v. | wait before you speak or act | 猶豫 | a machine never hesitates
+priority | n. | how important something is compared with others | 優先順序 | low priority
+introduce | v. | start using something new | 引進 | introduce a program
+squeak | v. | make a short high sound | 吱吱作響 | the wheel squeaks
+@end
+@quiz
+? What had Tavi noticed at half past two?
+- The screen had gone dark.
+- The bed was empty.
++ Mrs Brandt was breathing very fast.
+- Somebody was playing the piano.
+= 他看到她呼吸又淺又快，覺得不對，但螢幕是綠燈就放下心。
+? What did the study with the radiologists show?
++ Wrong suggestions made even experienced doctors much worse.
+- Computers are always better than doctors.
+- Beginners never listen to machines.
+- Doctors should not look at pictures.
+= 電腦故意給錯建議時，資深醫師正確率從約 82% 掉到不到一半，新手掉到約 20%。
+? Why had Malin tested Heron at another hospital?
+- She was looking for a new job.
+- She had been ordered to do it.
+- She wanted to sell it.
++ A program that only works at home may have learned something wrong.
+= 外部驗證：換一家醫院還準，才算真的學到病情，而不是學到自家習慣。
+? Why had Dr Quennell never read her letters?
+- He had thrown them away.
++ A mail program had marked them as unimportant.
+- They had been sent to Oslo.
+- He had been angry with her.
+= 郵件程式學他過去的習慣，把技術部門的信判成「低優先」。
+@end
+@write Tell about a time when you believed a machine rather than your own eyes.
+"Turn left," said the telephone, and I turned left. There was a cow there. I stopped. The cow and I looked at each other through the windscreen. "In fifty metres you have reached your destination," said the telephone in its friendly voice. My destination was a dentist's. I would like to say that I turned round at once. But in fact I drove on for another fifty metres, very slowly, across the grass, with the cow walking beside me, because the voice sounded so certain. Then it said, "You have arrived." I even looked round for the bell.
+@end
+
+# Thirty Nights
+> Plan a fair comparison between people and a machine.
+> Weigh missed cases against false alarms.
+> Explain why two different eyes are better than two equal ones.
+
+## The rules of the game
+"Switch it off," said Tavi. "Just switch it off."
+"And then?" asked Wendeline. "I'm retiring in two years. I can't be on duty every night until then, can I?"
+They were sitting in the day room, all of them, with Wendeline's honey on dry rolls. Juno had asked them to come. She had written one question on the board. What does each one see?
+Malin had built a second Heron. It could no longer see the times, and it was not told how often something had been measured. All it had was the numbers themselves. For that reason the numbers now had to be good. Everybody was measured every four hours, and the breathing was really counted, for a whole minute. For patients at risk there was a soft sensor under the mattress, which did it without waking them up.
+Then they agreed on the rules. For thirty nights the new Heron would work in secret. It wrote its colours into a sealed file, and nobody on the ward was allowed to see them. This is called a silent trial. And each nurse, at the beginning of the shift and whenever something changed, gave every patient a number from zero to four, not for the pulse or for the fever, but only for this: How worried am I?
+Nobody saw what the other side had written. If the horse cannot see the face, one learns what the horse can do. And one also learns what the face can do.
+@fig silenttrial | Two sealed lists. Neither side could copy from the other, and they were opened only at the end.
+There was a number for worry in real hospitals too. At one clinic nurses gave more than thirty thousand such marks, and if the worry was high, the patient really was moved to intensive care far more often within a day. Nurses with more than a year of experience were right more often than beginners [14].
+
+## Oda Brandt's ear
+In the middle of the thirty nights Juno visited bed three. Mrs Brandt was no longer in intensive care. She was as thin as a coat hanger and she had asked for a radio, and then asked them to take it away again. "Compressed music," she said. "One can hear how much they've left out."
+Juno wanted to apologise in the name of the hospital. She had prepared something. But the old lady waved her hand.
+"I told the young man that everything was out of tune. That's what it felt like. He looked at the wall." She did not say it angrily. "I know that. The young tuners do it as well. They've got a device, with a needle. If the needle's in the middle, the string's right."
+"And isn't it?"
+"The string, yes. But not the piano." Oda Brandt lifted two thin fingers. "If two strings are almost the same but not quite, you hear a slow wobble between them. Wah, wah, wah. It isn't in either of them. It's between them. That's what one listens for. Each single note can be perfect, and all together it can be horrible, so one has to stretch it a little, a tiny bit wrong everywhere, until the whole thing sounds right." She let her hand sink. "The device is useful. It never gets tired. I've got one too. But you mustn't look at it while you're listening."
+Juno thought about this sentence all the way home. At the traffic lights she noticed that she was looking at her watch, in order to find out whether she was exhausted. *38 out of 100.* She was. But a second earlier she had been humming.
+
+## What was in the envelopes
+On the thirty-first day they opened the lists. During the thirty nights there had been five hundred and forty patients. Thirty-eight of them had become seriously ill.
+@table Thirty nights, thirty-eight serious cases
+Who | Found in time | Missed | False alarms
+The new Heron alone | 25 | 13 | 41
+The nurses' worry alone | 27 | 11 | 38
+One of the two was enough | 35 | 3 | 70
+Both had to agree | 17 | 21 | 9
+@end
+"It's not as good as my old one," said Malin. But she said it almost cheerfully. "It's got only twenty-five. But they're its own."
+"We're not that good either," said Tavi.
+Juno drew two circles on the board that overlapped. Seventeen had been noticed by both. Ten had been seen only by the nurses, the polite ones, the restless ones, the ones who picked at their blankets. Eight had been seen only by the machine: slow changes, a tiny bit every four hours, over three shifts, so that each nurse had only seen a piece of it and had thought, it's like yesterday.
+@fig twoeyes | They miss different things. Together they find thirty-five of thirty-eight, because neither of them copies the other.
+"If they made the same mistakes," she said, "one of them would be superfluous. It's only worth having two if they're different."
+"But seventy false alarms," said the sister. "That's more than two each night."
+Nobody had an elegant answer to that. If you want to find more, you have to get up more often for nothing. How often is not a question of mathematics. Somebody has to decide it, and has to say it out loud.
+"Twenty-seven nothings," said Wendeline, and put some honey on a roll. "It hasn't killed me."
+@case What the prize had been for
+Quennell had come late and had remained standing at the door. He was holding a folder in his hand, and he looked as if he would have liked to be holding something else.
+"I've got to show you this," he said. "It was going to be decided next week."
+It was the budget for the coming year. Juno found the place at once, for there was a green tick beside it. Night nursing, Wards 5 to 9. Because of the reliable monitoring by Heron, eleven experienced posts can be replaced by six assistants.
+It was so quiet that one could hear the refrigerator.
+In nine European countries researchers compared three hundred hospitals. For every additional patient that a nurse had to look after, the odds of dying within thirty days went up by about seven per cent [15]. That was the general rule, and it was already bad enough. But here it was worse. Here they would have dismissed exactly the people from whom the machine had copied its answers. They would have sold the horse's owner and kept the horse.
+"In spring the figures would have become worse," said Quennell. "And we'd have looked for the reason." He was speaking to nobody in particular. "We'd have bought a better Heron."
+Then he tore the page out of the folder. It was an unnecessary gesture, because there were certainly copies. But he folded it up very small, went to the bin, and stood there for a moment.
+"I'd like to know how one goes about being wrong," he said to Wendeline. "I believe you've got a notebook."
+@end
+@key
+Two sources are only worth more than one if they are independent. As soon as one of them can see the other's answer, you no longer have two opinions but an echo.
+@end
+
+@words
+silent trial | n. | a test in which a program works but nobody sees its results | 靜默測試 | run a silent trial
+sealed | adj. | closed so that nobody can look inside | 密封的 | a sealed envelope
+sensor | n. | a device that notices heat, movement or sound | 感測器 | a sensor under the mattress
+wobble | n. | a small movement or change from side to side | 晃動；拍音 | hear a slow wobble
+overlap | v. | cover part of the same area | 重疊 | two circles overlap
+superfluous | adj. | more than is needed | 多餘的 | one of them is superfluous
+budget | n. | a plan for spending money | 預算 | the budget for next year
+echo | n. | a sound that comes back to you | 回音 | not an opinion but an echo
+@end
+@quiz
+? Why were the lists kept secret during the thirty nights?
++ Neither side should be influenced by the other.
+- The patients had asked for it.
+- The computer was too slow.
+- Nobody was interested in them.
+= 雙方互相看不到，才能知道各自真正看得到什麼，不會抄來抄去。
+? What does Mrs Brandt's story about tuning mean?
+- Devices are useless.
+- Pianos should be tuned by machines.
++ Single values can be right while the whole is not.
+- Old people hear better.
+= 每根弦的數值都對，整台琴合起來還是可能不對，要聽整體。
+? Why was it best to use both together?
+- They always agreed.
+- It produced no false alarms.
+- It was cheaper.
++ They noticed different patients.
+= 護理師看出 10 位、機器看出 8 位是對方漏掉的，加起來 38 位找到 35 位。
+? What had been planned in the budget?
+- To buy a second screen
++ To save on the experienced nurses from whom Heron had learned
+- To close Ward Seven
+- To give Wendeline a prize
+= 因為 Heron「很可靠」就要裁資深夜班，等於裁掉 Heron 偷看的那雙眼睛。
+@end
+@write Describe two people who are a good team because they are so different.
+My aunts travel together. Aunt Rosa plans. She knows the platforms, the opening hours, and the price of a coffee in Trieste. Aunt Mei looks out of the window. Once, in a small station, Aunt Rosa had worked out that they had four minutes to change trains, and she was already running. Aunt Mei had stopped. "Why's everybody standing over there?" she said. The train had been moved to another platform. It was not on any board. Aunt Rosa tells this story as an example of bad organisation. Aunt Mei tells it as well, but in hers there is a dog in it, too, and a man with a double bass.
+@end
+
+# Who Answers for It?
+> Discuss who is responsible when a program makes a mistake.
+> Explain what human oversight has to mean in practice.
+> Describe a good ending that does not solve everything.
+
+## A question for lawyers
+Oda Brandt had got a lawyer. She had not wanted one, but her niece had. In January everybody sat round a long table: the niece, the lawyer, Quennell, Malin, Tavi, Juno, and at the end a judge who was no longer working and who had been asked to help them reach an agreement.
+"So who was it?" asked the niece. "The machine?"
+"A machine can't be guilty," said the judge. "It can't be sorry, either. Behind each machine there are people who've built it, bought it, and used it. We only have to ask each of them what they should have known."
+In the European Union there is a law about it now. If a program is used where a mistake can harm people, human beings have to be able to supervise it. They must be able to understand what it can and cannot do, to ignore it, and to stop it. The law even names the trap: the people at the screen must remain aware that they tend to trust the machine too much [16].
+"That sounds good," said the judge. "But in this case there was a human being. He was standing at the door." She looked at Tavi, not unkindly. "What would you have needed?"
+Tavi thought for a long time. "Permission," he said. "Not on paper. I needed somebody to have said to me on the first day, If you and the screen don't agree, then you call. And nobody's going to laugh."
+The judge wrote that down. She underlined it.
+@fig humanhand | A human at the screen is not yet supervision. One needs time to look, the right to disagree, and somebody who answers.
+
+## What the machine was asked
+Juno added something, because it was important to her.
+"Heron did exactly what it had been asked to do," she said. "It was supposed to predict which squares would turn red later. It did that in the easiest way. It never lied to us. We asked for one thing and thought that we'd asked for another."
+There is a famous case of this. In America a program decided which patients with difficult illnesses should get extra help. It did not measure how ill they were. It predicted how much money they would cost, for that was in the data, and it seemed to be nearly the same. But for many years less money had been spent on Black patients who were just as ill. So the program considered them healthier. When researchers corrected it, the share of Black patients among those who got extra help rose from about eighteen to about forty-seven per cent [17].
+"Money isn't illness," said Juno. "And a nurse who gets up isn't a fever. They only often go together. You have to know what you've really asked for."
+@table What each subject added
+Subject | What it said
+Medicine | The body pays before it shows anything
+Probability | "Not by chance" does not mean "guilty"
+Machine learning | Take away the times, and see what is left
+Animal psychology | The horse was reading faces
+Nursing science | Worry can be measured, if you write it down
+Psychology | Green makes us stop looking
+Music | Each string can be right and the piano wrong
+Law and ethics | Supervision needs the right to disagree
+@end
+
+## What was changed
+There was no scandal. Oda Brandt did not want any money for herself. She wanted three things, and she had written them on the back of a menu.
+The first was that Tavi should stay. The second was that every patient and every relative should be allowed to press the red button themselves. "I knew it at midnight," she said. "I only didn't have a button."
+The third was that somebody should finally tune the piano in the day room, because it had been torturing her for weeks through two closed doors. She would do it herself, she said, as soon as she could stand for an hour.
+On the poster in the entrance hall it now says: Heron finds about two out of three. Our nurses do too. That is why we have both. Visitors read it twice. Some of them seem to find it alarming.
+On the screen there is a new square beside each square. It is small and does not come from the machine. In it stands a number between zero and four, and it is entered by hand. If the two do not agree, nobody has to decide who is right. Somebody simply goes and has a look.
+@case The first name in the first book
+In the last week of January Wendeline called Juno into the day room. The nine notebooks were lying on the table.
+"Malin wants to have them," she said. "For her new bird. So that it learns what I meant. I've got nothing against it. But you ought to read something first."
+It was the oldest one. The paper was brown at the edges. On the first page there was only one entry, and the ink had run a little.
+Bed 9. Mr Lowell. He asked me to stay for a moment. I had a feeling. I said nothing, because the doctor had said that he was fine.
+In the third column, where later there was always just one word, there was nothing at all.
+"I was twenty-four," said Wendeline. "It was my eleventh night as well." She stroked the page flat with her hand. "I've never told anybody about it. They always say, how does she do it, she's got a gift. It isn't a gift. I once didn't open my mouth, and after that I began to write."
+It was a while before Juno said something. She was no good at this sort of thing.
+"Shall we give it to Malin?" she asked at last.
+"No," said Wendeline. "Give it to Tavi."
+@end
+
+## A quiet night
+In March Juno could not sleep once again. She put on her coat over her pyjamas and walked over to the hospital, for she knew that somebody would be awake there.
+On Ward Seven the lamps were turned down. On the wall there were thirty large squares and thirty small ones. Bed seventeen was green. In the small square next to it stood a three.
+Tavi was sitting beside bed seventeen. He was holding the wrist of an old man, as if he was taking his pulse, and his lips were moving. Juno saw that he was counting. He was not looking at the wall.
+She sat down in one of the low chairs in the corridor. From the day room came a single note, very soft, and then a second one beside it, almost the same. Wah, wah, wah. It was half past three in the morning, and it was certainly not allowed. The wobble became slower. It became so slow that one had to hold one's breath, and then it was gone, and there was only one note left.
+On Juno's wrist something vibrated. She undid the strap without looking and put the watch into her coat pocket.
+She was tired, she noticed. It was quite easy to tell.
+@key
+Machines can help us to see. But somebody has to go and look, to be allowed to say "I don't agree", and to be there when the answer comes. No program can do that part for us.
+@end
+
+@words
+lawyer | n. | a person whose job is the law | 律師 | get a lawyer
+supervise | v. | watch over something and be responsible for it | 監督 | supervise a program
+aware | adj. | knowing that something exists | 意識到的 | remain aware of the danger
+permission | n. | being allowed to do something | 允許 | ask for permission
+disagree | v. | have a different opinion | 不同意 | the right to disagree
+ethics | n. | the study of what is right and wrong | 倫理學 | law and ethics
+relative | n. | a member of your family | 親屬 | patients and their relatives
+alarming | adj. | making you worried | 令人不安的 | an alarming poster
+@end
+@quiz
+? What did the judge say about the machine?
+- It should pay a fine.
+- It was lying.
++ It cannot be guilty, but the people who build, buy and use it are responsible.
+- It should be destroyed.
+= 機器不能負責，要逐一問開發、採購、使用的人本來應該知道什麼。
+? What would Tavi have needed that night?
++ The certainty that he was allowed to disagree with the screen
+- A larger screen
+- A second telephone
+- A longer holiday
+= 只有「人在場」不算監督，還要有權質疑、有人願意聽。
+? What was the mistake in the American program?
+- It had too few patients.
+- It was too expensive.
+- It had been programmed by doctors.
++ It predicted costs, although people thought that it measured illness.
+= 用「花多少錢」代替「病多重」，結果讓以往花費較少的黑人病人被低估。
+? Why does Wendeline want Tavi to have the oldest notebook?
+- She has no more room for it.
++ She also once had a feeling as a beginner and said nothing.
+- It contains the answers to an exam.
+- Malin has refused it.
+= 她第十一個夜班時也有直覺卻沒說，從此才開始記錄，想讓他知道不只他這樣。
+@end
+@write What should a machine never decide alone? Give a reason and an example.
+I would let a machine choose the music, the route, and even my lunch. But I would not let it decide when a visit is over. When my grandfather was in hospital, a sign in the corridor said that visiting time ended at eight. At eight a voice came out of the ceiling and thanked us. A nurse looked in, saw the two of us, him with his mouth open in the middle of a story, and shut the door again without a sound. She must have broken a rule. It was the story about the goat. I had heard it thirty times, and that evening, for the first time, he told me how it ends.
+@end
+
+@refs
+[1] Seymour, C. W. et al. Time to treatment and mortality during mandated emergency care for sepsis. New England Journal of Medicine 376, 2017, 2235–2244. | https://doi.org/10.1056/NEJMoa1703058
+[2] Lucia de Berk case. Wikipedia; and Nurse Lucia de Berk not guilty of murdering seven patients, DutchNews, 14 April 2010. | https://www.dutchnews.nl/2010/04/update_nurse_lucia_de_berk_not/
+[3] Gill, R. D., Groeneboom, P., & de Jong, P. Elementary statistics on trial: the case of Lucia de Berk. | https://arxiv.org/abs/1009.0802
+[4] Wong, A. et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. JAMA Internal Medicine 181, 2021, 1065–1070. | https://doi.org/10.1001/jamainternmed.2021.2626
+[5] Pfungst, O. Clever Hans (The Horse of Mr. von Osten), English edition 1911. Project Gutenberg; the counts as given in Wikipedia, Clever Hans. | https://www.gutenberg.org/ebooks/33936
+[6] Agniel, D., Kohane, I. S., & Weber, G. M. Biases in electronic health record data due to processes within the healthcare system. BMJ 361, 2018, k1479. | https://doi.org/10.1136/bmj.k1479
+[7] Zech, J. R. et al. Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs. PLoS Medicine 15, 2018, e1002683. | https://doi.org/10.1371/journal.pmed.1002683
+[8] Caruana, R. et al. Intelligible models for healthcare: predicting pneumonia risk and hospital 30-day readmission. KDD 2015. | https://people.dbmi.columbia.edu/noemie/papers/15kdd.pdf
+[9] Polanyi, M. The Tacit Dimension, 1966. | https://www.bibliovault.org/BV.book.epl?ISBN=9780226672984
+[10] Douw, G. et al. Nurses' worry or concern and early recognition of deteriorating patients on general wards in acute care hospitals: a systematic review. Critical Care 19, 2015, 230. | https://doi.org/10.1186/s13054-015-0950-5
+[11] Cretikos, M. A. et al. Respiratory rate: the neglected vital sign. Medical Journal of Australia 188, 2008, 657–659. | https://doi.org/10.5694/j.1326-5377.2008.tb01825.x
+[12] Sjoding, M. W. et al. Racial bias in pulse oximetry measurement. New England Journal of Medicine 383, 2020, 2477–2478. | https://doi.org/10.1056/NEJMc2029240
+[13] Dratsch, T. et al. Automation bias in mammography: the impact of artificial intelligence BI-RADS suggestions on reader performance. Radiology 307, 2023, e222176. | https://doi.org/10.1148/radiol.222176
+[14] Romero-Brufau, S. et al. The fifth vital sign? Nurse worry predicts inpatient deterioration within 24 hours. JAMIA Open 2, 2019, 465–470. | https://doi.org/10.1093/jamiaopen/ooz033
+[15] Aiken, L. H. et al. Nurse staffing and education and hospital mortality in nine European countries: a retrospective observational study. Lancet 383, 2014, 1824–1830. | https://doi.org/10.1016/S0140-6736(13)62631-8
+[16] Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 14: Human oversight. | https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14
+[17] Obermeyer, Z. et al. Dissecting racial bias in an algorithm used to manage the health of populations. Science 366, 2019, 447–453. | https://doi.org/10.1126/science.aax2342
+@end
