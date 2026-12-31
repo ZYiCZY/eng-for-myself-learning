@@ -578,6 +578,7 @@ function render() {
   if(uiState.view==='studio')content=renderReadingBridge()+content;
   if(readerActive)content=content+renderReadingBridge();
   if(['cinema','press'].includes(uiState.view)&&uiState.readingId)content+=renderReadingBridge(false);
+  const fileFields=['novelFileInput','ecdictFileInput'].map($).filter(n=>n&&!n.value);
   $('app').innerHTML = `
     ${content}
     <footer class="footer-note">
@@ -585,6 +586,8 @@ function render() {
       <span>個人學習紀錄保存在瀏覽器本機 · 記得定期匯出備份</span>
     </footer>
   `;
+  // A file window may be open while the page is drawn again: its choice arrives at the field it was opened from, so that field stays.
+  for(const old of fileFields){const n=$(old.id);if(n){old.disabled=n.disabled;n.replaceWith(old);}}
   mountMapHome();
   const town=uiState.view==='home'&&uiState.islandMode==='town'&&!uiState.islandClock;
   mountTownHome(town,uiState.view==='data',store);

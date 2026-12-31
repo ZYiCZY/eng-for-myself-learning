@@ -10,12 +10,12 @@ import {fileURLToPath} from 'node:url';
 import {build} from './build-offline-packs.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),engine=process.env.ECU_ENGINE||'chromium',shots=process.env.SHOTS,SUB='/eng/';
 const TYPE={html:'text/html; charset=utf-8',js:'text/javascript',mjs:'text/javascript',css:'text/css',json:'application/json',webmanifest:'application/manifest+json',webp:'image/webp',png:'image/png',jpg:'image/jpeg',svg:'image/svg+xml',mp3:'audio/mpeg',mp4:'video/mp4',txt:'text/plain; charset=utf-8'};
-const site=new Map(Object.entries(build()).map(([p,t])=>[p,Buffer.from(t)])),log=[],open=new Set();let up=true,slow=0,broken='',hits=0;
+const site=new Map(Object.entries(build()).map(([p,t])=>[p,Buffer.from(t)])),log=[],open=new Set();let up=true,slow=0,broken='',hits=0,late='';
 const server=createServer(async(q,s)=>{
  if(!up||broken&&q.url.includes(broken)){if(up)hits++;q.socket.destroy();return;}
  const u=new URL(q.url,'http://x'),p=decodeURIComponent(u.pathname);if(!p.startsWith(SUB)){s.writeHead(404).end();return;}
  let f=p.slice(SUB.length);if(!f||f.endsWith('/'))f+='index.html';log.push({f,pack:u.searchParams.has('ecu-offline')});
- let b=site.get(f);if(b===undefined)b=await readFile(root+f).catch(()=>null);if(slow)await new Promise(r=>setTimeout(r,slow));if(!up){q.socket.destroy();return;}
+ let b=site.get(f);if(b===undefined)b=await readFile(root+f).catch(()=>null);if(late&&f===late)await new Promise(r=>setTimeout(r,1500));if(slow)await new Promise(r=>setTimeout(r,slow));if(!up){q.socket.destroy();return;}
  if(!b){s.writeHead(404).end();return;}
  const h={'Content-Type':TYPE[f.split('.').pop()]||'application/octet-stream','Accept-Ranges':'bytes','Cache-Control':'no-cache'},m=/^bytes=(\d*)-(\d*)$/.exec(q.headers.range||'');
  if(m){const a=m[1]?+m[1]:Math.max(0,b.length-m[2]),z=m[1]&&m[2]?Math.min(+m[2],b.length-1):b.length-1;s.writeHead(206,{...h,'Content-Range':`bytes ${a}-${z}/${b.length}`,'Content-Length':z-a+1}).end(b.subarray(a,z+1));}
@@ -73,7 +73,10 @@ try{
  await page.waitForTimeout(500);change(clip,'a newer recording');broken='offline/detective.json';await page.goto(base);await ready(page);for(let n=0;!hits&&n<80;n++)await page.waitForTimeout(250);assert(hits,'it looked for the update');await page.waitForTimeout(1500);broken='';assert.deepEqual(errors,[]);ok('a connection lost while looking for updates is no error');
  // A list and a site that do not agree yet
  await page.goto(base);await ready(page);const real=site.get('assets/mystery/covers/part-0.bin');site.set('assets/mystery/covers/part-0.bin',Buffer.from('half way through a deploy'));
- await panel(page);await pack(page,'detective').getByRole('button',{name:'刪除'}).click();await is(page,'detective','none');await pack(page,'detective').getByRole('button',{name:'下載'}).click();await is(page,'detective','part');assert.match(await page.locator('.offline-says').textContent(),/網站剛更新/);
+ // Deleted while the background look for updates is waiting for the list of that very pack: it must stay deleted
+ late='offline/detective.json';const asked=log.length;await panel(page);for(let n=0;!log.slice(asked).some(l=>l.f===late)&&n<80;n++)await page.waitForTimeout(100);assert(log.slice(asked).some(l=>l.f===late),'the background look asked for the list');
+ await pack(page,'detective').getByRole('button',{name:'刪除'}).click();await is(page,'detective','none');await page.waitForTimeout(4000);late='';assert.match(await pack(page,'detective').getAttribute('class'),/is-none/,'a deleted pack does not come back by itself');ok('a pack deleted during an update stays deleted');
+ await pack(page,'detective').getByRole('button',{name:'下載'}).click();await is(page,'detective','part');assert.match(await page.locator('.offline-says').textContent(),/網站剛更新/);
  real===undefined?site.delete('assets/mystery/covers/part-0.bin'):site.set('assets/mystery/covers/part-0.bin',real);await pack(page,'detective').getByRole('button',{name:'繼續'}).click();await is(page,'detective','ready');ok('a file that does not match the list is refused, then completed');
  await pack(page,'exam').getByRole('button',{name:'下載'}).click();await is(page,'exam','ready');
  // The lock of the last download still held for a moment is not another tab

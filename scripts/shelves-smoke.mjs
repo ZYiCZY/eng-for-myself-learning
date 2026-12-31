@@ -9,13 +9,16 @@ try{await Promise.all([['phone',{viewport:{width:360,height:740},hasTouch:true}]
  const chip=text=>page.locator('#ownShelves [data-shelf-own]').filter({hasText:text}),cards=page.locator('.book-shelf-card'),card=title=>cards.filter({has:page.locator('h3',{hasText:title})});
  const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+': nothing wider than the screen');
  const step=async(label,fn)=>{try{await fn();await fits();console.log('ok   '+name+' '+label);}catch(e){if(shots)await page.screenshot({path:shots+'/'+name+'-fail.png'}).catch(()=>{});throw Error(name+': '+label+': '+e.message);}};
+ // The dictionary answers, and the page is drawn again, while the person is still choosing files: what they choose must arrive.
+ let answer;const chosen=new Promise(r=>{answer=r;});await page.route(/dict\/generated\/manifest\.json/,async r=>{await chosen;await r.continue().catch(()=>{});});
  await go('#/novels');
  const text='It was a quiet morning. Nobody spoke for a long time. '.repeat(20);
  await page.locator('[data-reader-panel="import"]').evaluate(d=>{d.open=true;});
- // The field is off until the shelf has been read; files put in before that are left alone.
- // The page is drawn once more when the dictionary answers; files put into the field that this replaces are lost.
+ // The field is off until the shelf has been read.
+ const field=page.locator('#novelFileInput:enabled');await field.waitFor();const [chooser]=await Promise.all([page.waitForEvent('filechooser'),field.click()]);
+ assert(!(await page.locator('#dictInstallStatus').textContent()).includes('已就緒'));answer();
  await page.waitForFunction(()=>document.getElementById('dictInstallStatus')?.textContent.includes('已就緒'));
- await page.locator('#novelFileInput:enabled').setInputFiles(['Alpha Garden','Bravo Harbour','Charlie Lane'].map(t=>({name:t+'.txt',mimeType:'text/plain',buffer:Buffer.from('Chapter 1\n\n'+t+'. '+text)})));
+ await chooser.setFiles(['Alpha Garden','Bravo Harbour','Charlie Lane'].map(t=>({name:t+'.txt',mimeType:'text/plain',buffer:Buffer.from('Chapter 1\n\n'+t+'. '+text)})));
  await page.locator('.book-shelf-card').nth(2).waitFor();
  await step('a shelf is made by name',async()=>{await page.locator('#ownShelves [data-shelf-new]').click();assert.equal(await page.evaluate(()=>document.activeElement.id),'ownShelfName');await page.keyboard.type('我喜歡看的書');await page.keyboard.press('Enter');await chip('我喜歡看的書 0').waitFor();assert.equal(await chip('我喜歡看的書').getAttribute('aria-pressed'),'true');await page.getByText('還沒有書。按上面的').waitFor();});
  await step('books are picked for it',async()=>{await page.locator('[data-shelf-fill]').click();await card('Alpha Garden').locator('[data-shelf-pick]').check();await card('Bravo Harbour').locator('[data-shelf-pick]').check();if(shots)await page.screenshot({path:shots+'/'+name+'-pick.png'});const bar=page.locator('.shelf-pick-bar [data-shelf-batch-apply]');assert.equal(await bar.textContent(),'套用到 2 本');const at=await bar.boundingBox();assert(at.y>=0&&at.y+at.height<=options.viewport.height,'the button stays on the screen');await bar.click();await chip('我喜歡看的書 2').waitFor();assert.equal(await cards.count(),2);if(shots)await page.screenshot({path:shots+'/'+name+'-shelf.png'});});
