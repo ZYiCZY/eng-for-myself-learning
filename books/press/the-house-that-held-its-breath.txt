@@ -1,0 +1,753 @@
+title: The House That Held Its Breath
+subtitle: A Grey Nurse, Four Rooms and Ninety Missing Centimetres
+level: B2
+subject: 建築與環境健康
+colour: #4f6f73
+intro: 山坡上的老療養院改成公寓，剛換好漂亮的新窗戶，住戶卻開始在清晨看見一個灰衣女人。八十一歲的鋼琴調音師被送進醫院，大家都說他失智了。建築師 Marit 只是來檢查潮濕，卻發現鬧鬼的房間門牌全都是 7 結尾。要靠建築物理、流行病學、心理學、毒物學和建築史，再加上一把捲尺，才找得到這棟房子藏起來的東西。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# The Grey Nurse
+> Describe an old building and the people who live in it.
+> Explain why hospitals for lung diseases were built in a special way.
+> Keep apart what people saw and what they think it was.
+
+## Four floors of good air
+The letter said that it was about damp walls. Marit Holm liked damp walls. They were honest. They got dark where the water was, and if you waited long enough, they told you everything.
+The house stood alone on a hill above the town, white and long, with four floors and a balcony for every room. It looked like a ship that had been left behind by the sea. Until the nineteen-sixties it had been a hospital for people with tuberculosis. Now there were twenty-eight flats in it, each with one large room.
+At the time when it was built, there was no medicine against tuberculosis. Doctors had little to offer except rest, food, sun and fresh air, and so the building itself had to be the treatment. Patients lay on balconies for hours, even in winter, wrapped in blankets like parcels. Some historians think that this changed architecture everywhere. Flat roofs, white walls, wide windows and long balconies became modern, and people who were perfectly healthy wanted to live as if they had a cough [1].
+"Beautiful, isn't it?" said the caretaker. His name was Bertil Krog, and he had more keys than fingers. "New windows since September. Three layers of glass. You can't hear the wind any more." He knocked on one of them, proudly. "You can't hear anything any more."
+Marit wrote down: new windows. Then she looked for the damp. There was a little of it in the corners, nothing serious. She could have been at home by lunchtime.
+"And that's why the owners sent for me?" she asked.
+Bertil looked at his keys. "They said that it was the walls," he said. "The people here say that it's the nurse."
+
+## What was seen in room 37
+Three nights earlier, on the twenty-eighth of November, an ambulance had come up the hill. It had fetched Emil Lund, who was eighty-one and had tuned pianos all his life. His daughter had found him at half past six in the morning. He was sitting on the floor beside his bed in his best jacket. He had put it on, he explained, because there was a lady in the room.
+"What lady?" his daughter had asked.
+"The one in grey," said Emil. "She comes when it's cold. She never says anything. I thought it was time that somebody offered her a chair."
+In the hospital he did not know what day it was. By the evening he knew it again, and he was ashamed. But a doctor had already written a word on a form, and the word was dementia. His daughter had begun to look for a home for him.
+@table What people in the house had reported since the beginning of November
+Who | What they said
+Emil Lund, room 37 | A grey woman beside the bed, steps, a weight on the chest
+Zofia, nine years old, room 27 | A grey woman at the wall, headaches, bad dreams
+Zofia's mother, room 27 | Headaches, and a feeling that she was not alone
+A student, room 47 | Steps above him, although there is only the roof; he moved out
+@end
+@case The photograph on the stairs
+The story was older than the people who told it. Between the first and the second floor there hung a photograph from the opening day in 1931. Forty people were standing in front of the new white building. There were doctors in dark suits and nurses in white aprons. At the edge, half cut off by the frame, stood a young woman in a grey coat. She was not looking at the camera. She was looking up at the roof, as if she was worried about it.
+Somebody had written the names under the picture. Under the woman in grey it only said: Nurse, unknown.
+"That's her," said a voice behind Marit. A girl with a school bag was sitting on the stairs, with an enormous orange cat on her knees. "She died here and she can't find the way out. Everybody knows that. I'm Zofia. This is Bishop. He doesn't come into our flat any more. Not at night."
+"Since when?" asked Marit.
+The girl thought about it carefully. "Since the windows," she said.
+@end
+
+## Two lists
+Marit was an architect who repaired things. She had never built a tower, and she did not want to. She believed that most buildings are trying to tell you something, and that most people talk while they are doing it.
+That evening she sat in her car with the heating on and made two lists. On the left she wrote what somebody had really noticed. Headache. Steps. A weight on the chest. A cat that does not want to come in. On the right she wrote what they had made out of it. A ghost. A nurse. A death.
+The right side was a good story. The left side looked different when you read it alone. It looked like something that you could show to a doctor.
+@key
+Before you decide whether a strange story is true, divide it. Write down what people noticed, and next to it what they concluded. You may believe the first list without believing the second.
+@end
+
+@words
+caretaker | n. | a person who looks after a building | 管理員 | the caretaker of the house
+damp | adj. | slightly wet in an unpleasant way | 潮濕的 | damp walls
+tuberculosis | n. | a serious disease of the lungs | 肺結核 | a hospital for tuberculosis
+treatment | n. | something that is done to cure an illness | 治療 | the building was the treatment
+layer | n. | a flat piece that lies on another one | 層 | three layers of glass
+dementia | n. | an illness that slowly destroys the memory | 失智症 | signs of dementia
+ashamed | adj. | feeling bad because of something you did | 羞愧的 | he was ashamed
+conclude | v. | decide that something is true after thinking | 推斷 | conclude too quickly
+@end
+@quiz
+? Why did hospitals for tuberculosis have so many balconies?
+- The doctors liked the view.
++ There was no medicine yet, and fresh air and sun were part of the treatment.
+- Balconies were cheaper than rooms.
+- The patients had to grow vegetables there.
+= 當時沒有藥，只能靠休息、陽光和新鮮空氣，所以建築本身就是療法。
+? What had changed in the house in September?
+- A new caretaker had come.
+- The roof had been painted grey.
++ All the windows had been replaced by very tight ones.
+- The photograph had been hung up.
+= 九月換成三層玻璃的新窗，關起來什麼都聽不到，也不透風。
+? What happened to Emil in the hospital?
++ He was confused at first, and by the evening he was clearer.
+- He forgot his daughter for ever.
+- He saw the grey woman there too.
+- He was sent home at once.
+= 離開房子後，當天晚上就清楚多了，這一點很重要。
+? What belongs on Marit's left list?
+- A dead nurse
+- A curse on the house
+- A patient who cannot find the way out
++ A headache in the morning
+= 左邊只寫「真的注意到的事」，右邊才是大家的解釋。
+@end
+@write Think of a strange thing that once happened to you or your family. Divide it into what was noticed and what was concluded.
+Noticed: every night at about eleven there were three quiet knocks in my grandmother's kitchen. The dog lifted his head each time. Concluded by my aunt: it is Grandfather, and he wants his soup. Concluded by my brother: burglars, but polite ones. We found out later that the heating was switched off at eleven, and the pipe got shorter as it cooled down. My aunt still puts out a small bowl on his birthday. The pipe has never complained.
+@end
+
+# A Building Is a Slow Animal
+> Explain why warm air makes a tall building pull.
+> Describe what tight windows change, for better and for worse.
+> Use a simple experiment to make air visible.
+
+## The candle on the stairs
+On the next morning Marit walked through the house with a candle. Bertil followed her with a fire extinguisher, because he took his job seriously.
+She held the flame near the gap under the front door. It bent inwards, towards the stairs. She held it at the letter box, and it bent inwards again. Then they climbed to the fourth floor, and Bertil opened the small window under the roof a finger wide. Here the flame leaned the other way. It wanted to go out.
+"It's drunk," said Bertil.
+"It's breathing," said Marit. "In at the bottom and out at the top. All day long."
+She explained it to him with his own coffee. Warm air is lighter than cold air. When a building is heated in winter, it is full of light air, and outside stands the heavy cold air, and pushes. The heavy air presses in through every gap at the bottom. The warm air leaves through every gap at the top. The taller the house is, and the colder the day, the stronger the pull becomes. Engineers call it the stack effect, after the tall chimneys of factories [2].
+"So the house is a chimney," said Bertil.
+"Every tall house is a bit of a chimney," said Marit. "One that people live in."
+@fig warmair | In winter cold air is pressed in at the bottom, and warm air leaves at the top. The taller the house, the stronger the pull.
+
+## Paying for air
+People have always had to pay for the holes in their houses. In England there was once even a tax on them. From 1696 on you paid according to the number of your windows, and so a lot of families simply closed some of them up with bricks. Doctors complained that people were living in the dark and getting ill, and in 1851 the tax was at last taken away [3]. You can still see such blind windows in old streets.
+Today nobody taxes a window. The heating bill does it instead. The air that leaves at the top has been warmed with expensive gas, and new cold air has to be warmed after it. In the old days Bertil's house had been losing heat through every crack. Now it was as tight as a bottle, and the owners had saved nearly a third of the gas.
+"That's good, isn't it?" said Bertil. He sounded as if he was asking for a friend.
+"It's very good," said Marit. "If somebody has thought about the air."
+A house with old windows gets its air by accident. Nobody plans it, and it is usually too much. When you close the accident, you have to replace it with a plan. Builders have a sentence for this: build tight, ventilate right.
+"There is a plan," said Bertil. "There's a fan on the roof. It sucks the wet air out of all the bathrooms, day and night. That was in the offer."
+"And where does the new air come in?"
+Bertil opened his mouth. He looked at the wonderful windows, one after the other. Then he looked at the candle.
+"That," he said, "wasn't in the offer."
+@case A sheet of toilet paper
+Marit went to room 41, whose owner was at work and had left the key. She closed the door and all the windows. Then she held a single sheet of toilet paper against the grille in the bathroom, where the fan was sucking. It should have stuck there like a stamp.
+It fell down.
+She opened the balcony door a little. At once the paper flew to the grille and stayed there.
+"You see?" she said. "The fan's pulling at the house, but the house has got nothing to give. It's like drinking from a bottle without letting any air in. You suck and suck, and after a while nothing comes any more."
+"So the fan doesn't do anything?" "Oh, it does. It pulls. All the time. And if you pull at a house for long enough," said Marit slowly, "then it'll find a hole somewhere. A hole that you haven't thought of."
+She blew out the candle. The smoke stood in the air for a moment. Then it moved off along the ceiling, quite calmly, as if it had an appointment.
+@end
+
+## A question for the cellar
+She wrote on her pad: Where does it get its breath? She meant to go down to the cellar and look. She really did.
+But on the stairs she met a man with a microphone, who was photographing the photograph. He was wearing a black coat that nearly reached the floor. He smiled at her in the friendly way of somebody who has just found something to eat.
+"Kasper Vinter," he said. "I make a radio programme. It's called Cold Rooms. Are you the ghost woman?"
+"I'm the damp woman," said Marit.
+Later she often thought about these ten minutes on the stairs. If she had gone down to the cellar at once, she would have seen it. But a good story is standing in the way of many a cellar.
+@key
+Air never simply disappears. For everything that goes out, something has to come in. If you do not know where it comes in, you do not know your house yet.
+@end
+
+@words
+gap | n. | a narrow opening between two things | 縫隙 | the gap under the door
+flame | n. | the bright part of a fire | 火焰 | the flame of a candle
+heavy | adj. | weighing a lot | 重的 | heavy cold air
+stack effect | n. | the pull of warm air that rises in a building | 煙囪效應 | the stack effect in winter
+tax | n. | money that you have to pay to the state | 稅 | a tax on windows
+crack | n. | a thin line where something is broken | 裂縫 | a crack in the wall
+ventilate | v. | bring fresh air into a room | 使通風 | ventilate the bathroom
+grille | n. | a cover with holes for air | 通風格柵 | the grille in the bathroom
+@end
+@quiz
+? Why did the candle flame bend inwards at the front door?
+- The door was painted white.
++ Cold, heavy air was being pressed into the house at the bottom.
+- Bertil was blowing at it.
+- The fan was above the door.
+= 屋內暖空氣較輕往上跑，冷空氣就從底部縫隙壓進來，這就是煙囪效應。
+? Why did many English families close up their windows?
+- They were afraid of ghosts.
+- Glass was forbidden.
++ They paid tax according to the number of windows.
+- They wanted to sleep longer.
+= 1696 到 1851 年英國課窗戶稅，窗越多繳越多，很多人就用磚封起來。
+? What was missing in the plan for the renovation?
+- A fan on the roof
+- A new front door
+- Better glass
++ A way for new air to come in
+= 風扇一直往外抽，卻沒人想過新空氣從哪裡進來。
+? What did the toilet paper show?
++ The fan could hardly move any air while the room was closed.
+- The bathroom was wet.
+- The fan was turning the wrong way.
+- The paper was too heavy.
+= 門窗全關時紙會掉下來；開一點門縫，紙馬上就被吸住。
+@end
+@write Explain to a friend how the air moves in your home. Where does it come in, and where does it leave?
+In our flat the air comes in under the front door, together with the smell of the neighbours' curry. It walks through the hall, looks into my room, and leaves through the kitchen, because my father cooks as if he wanted to be seen from space. In winter my mother closes everything. After an hour the windows are wet, and we all become tired and unfriendly. Then somebody opens the balcony door for five minutes, everybody screams, and afterwards we like each other again.
+@end
+
+# Ghosts Have an Address
+> Look for a pattern in places, times and people.
+> Explain why the people who are well are as important as those who are ill.
+> Say what a good diary can do that a memory cannot.
+
+## The best notebook in the house
+Kasper had already spoken to eleven people. He had wonderful recordings of whispering voices. What he did not have was a single date.
+"When exactly was that?" Marit asked an old man on the second floor. "Oh, constantly," said the man. He had never seen the nurse himself. His neighbour had told him about her.
+The only person who could answer was nine years old. Zofia had a notebook with a lock on it. She had started it because she wanted to become either a scientist or a pirate, and both of them have to write things down.
+"I give stars," she said. "One star is only a headache. Two stars are bad dreams. Three stars is when she's there."
+@table Zofia's notebook, with the weather added by Marit
+Night before | Stars | Temperature at five in the morning
+6 November | two | 1 degree
+9 November | none | 8 degrees
+13 November | three | 0 degrees
+17 November | none | 9 degrees
+20 November | three | 2 below zero
+23 November | none, at Grandma's | 3 below zero
+28 November | three | 5 below zero
+@end
+Marit read the list twice. She felt the small cold joy that you feel when a key turns in a lock.
+"You're going to be a scientist," she said.
+"Or a pirate," said Zofia.
+
+## Warm nights, cold nights
+On the warm nights nothing had happened. On the cold nights there had been stars, the colder, the more. And there was one line that was worth more than all the others. On the twenty-third it had been freezing, and Zofia had slept wonderfully, because she had been at her grandmother's.
+So it was not the cold that gave her a headache. It was the cold in this house.
+Doctors who look for the cause of an outbreak always begin with the same three questions. Who is ill? Where were they? When did it begin? And then comes a fourth question, which most people forget: who is well? If twenty people have eaten in a restaurant and eight are ill, you must also ask the other twelve what they had for lunch.
+Marit rang at all twenty-eight doors. She did not ask about ghosts. She asked, "How did you sleep in November? How is your head in the morning?" She was offered nine cups of coffee and a kitten.
+Most people had slept very well. They praised the quiet windows.
+
+## The house from the side
+In the evening she drew the house from the front, as a child draws it, with four floors and seven windows on each. The flats were numbered as in a hotel. The first number was the floor, and the second one was the room. She coloured every room in which somebody had been waking up with a headache.
+Then she put down the pencil.
+If something had been going round in the house from person to person, like a cold, the coloured rooms would have been spread over the whole picture. If the heating pipes had been guilty, one whole floor would have been coloured. But the coloured windows stood one above the other, like buttons on a shirt.
+*27. 37. 47.* And below them 17, where nobody lived. The people kept their bicycles there.
+@fig sevens | Coloured are the rooms where people woke up ill. The pattern does not follow a floor. It follows a line from the cellar to the roof.
+"The end of the corridor," said Bertil, when she showed him. "All the sevens. That's the north wall. My father used to say that in the old days they put the worst cases there. The ones who couldn't go out on the balcony any more."
+"The worst cases," whispered Kasper into his microphone. He was very happy.
+Marit was not listening. A ghost can walk wherever it likes. It has all the doors. Why should it only go up and down, always along the same wall, like a lift?
+@case What the cat knew
+Bishop, the orange cat, belonged to Zofia, but he had divided his life among several flats. In the daytime he slept on Zofia's bed. In the evening he left her and scratched at the door of number 25, where a retired dentist gave him ham.
+"He used to stay all night," said Zofia's mother. She was a nurse herself, she was tired, and she did not find the story of the grey woman funny. "Since November he's been leaving at bedtime. If we shut him in, he sits at the balcony door and cries. He puts his nose at the gap at the bottom. Right at the bottom, where a bit of air comes in."
+"Perhaps he can see her," said Kasper.
+"Perhaps," said Marit. She had knelt down at the balcony door. She put her own nose to the place where the cat's nose had been. It smelled of snow, and of cold stone, and of nothing else at all.
+A cat does not read newspapers. Nobody had told him about the nurse. He had no opinion about this house, and he was voting with his feet.
+@end
+@key
+Draw your cases on a map, and draw the healthy ones as well. A pattern in space often shows you the road on which the trouble travels, long before you know what the trouble is.
+@end
+
+@words
+pattern | n. | a regular way in which things happen | 模式、規律 | a pattern on the map
+outbreak | n. | a time when many people suddenly get ill | （疾病）爆發 | the cause of an outbreak
+cause | n. | what makes something happen | 原因 | look for the cause
+praise | v. | say that something is good | 稱讚 | praise the new windows
+corridor | n. | a long narrow way inside a building | 走廊 | the end of the corridor
+spread | v. | reach more and more places | 散布 | spread over the house
+scratch | v. | rub with something sharp | 抓 | scratch at the door
+opinion | n. | what you think about something | 意見 | have no opinion
+@end
+@quiz
+? Why was the night of 23 November so useful?
+- Zofia had seen the nurse twice.
+- It had been the warmest night.
++ It was freezing, but Zofia slept somewhere else and was well.
+- The cat had stayed at home.
+= 天氣一樣冷，但她在外婆家就沒事，所以問題在這棟房子，不在寒冷。
+? Why did Marit also visit people who had slept well?
++ You can only see a pattern if you know who is healthy, too.
+- She wanted to drink coffee.
+- She was looking for a flat.
+- They had seen the ghost more clearly.
+= 找病因時，沒生病的人和生病的人一樣重要，要互相比較。
+? What did her drawing of the house show?
+- The ill people all lived on the top floor.
+- The ill people were spread over the whole house.
+- Nobody was really ill.
++ The rooms with ill people lay one above the other.
+= 27、37、47 上下排成一直線，不像傳染，像有東西沿著牆往上走。
+? Why did the cat's behaviour count as evidence?
+- Cats can see ghosts.
++ The cat had not heard the story and could not be influenced by it.
+- The cat was very old.
+- The cat had been ill before.
+= 貓不看報紙、沒聽過鬼故事，牠躲開房間不可能是心理作用。
+@end
+@write Describe a small mystery at your school, office or home that you could solve with a map or a table.
+At our office somebody was always cold and somebody was always hot, and they hated each other because of the window. I made a plan of the desks and asked everybody three times a day how they felt, from one to five. After a week the plan had a blue stripe through the middle. It went exactly under a grille in the ceiling. We moved the cactus there, and two people changed places. The cactus is doing badly. The colleagues are going on holiday together.
+@end
+
+# Nineteen Times a Second
+> Explain how expectation changes what we notice.
+> Describe an experiment in which people do not know the important thing.
+> Give up a beautiful idea when the evidence is weak.
+
+## A sword in a laboratory
+"I know what it is," said Kasper. He put a small grey box on Bertil's kitchen table. "It isn't a ghost. It's a sound."
+He told it well, because it was his job. In the nineteen-eighties an engineer in England called Vic Tandy was working in a laboratory that everybody called haunted. People felt uneasy there. One night he saw something grey at the edge of his eye, and when he turned round, it was gone. On the next day he was repairing a sword, because fencing was his hobby. The blade was held firmly in a vice, and suddenly it began to tremble by itself.
+Swords do not tremble without a reason. Tandy looked for it, and he found a new fan. It was filling the room with a tone of about nineteen vibrations a second. That is so low that people cannot hear it. When the fan was switched off, the tone disappeared, and the uneasy feeling as well. In 1998 he wrote about it with a colleague [4].
+"And who's got a new fan on the roof?" said Kasper. He pressed a button, and a thin line danced on his little box. "Eighteen point six! I measured it on the fourth floor. I'm going to be famous."
+The box had also shown the same tone in 41 and 45, where people slept like stones. He did not mention that until later.
+Marit had to admit that it was a beautiful idea. It explained the fan, the date and the grey thing at the edge of the eye. She wanted it to be true, and that made her careful.
+
+## A round white room
+"Has anybody ever tested it?" she asked.
+Somebody had. In London a group of scientists built a round white room in which there was nothing at all. Seventy-nine people were allowed to spend fifty minutes in it, one after the other. Sometimes there was a very low sound in the room that they could not hear. Sometimes there was a magnetic field, sometimes both, and sometimes neither. Everybody had been told that they might feel something strange [5].
+A lot of people did feel something strange. Some were dizzy, and some felt that somebody was there. But when the scientists compared the groups, the machines did not explain it. People had felt such things because somebody had told them that they might. The authors thought that suggestion was the simplest explanation.
+Another experiment had been even simpler. Twenty-two people walked through an old theatre. Half of them were told that the building was being renovated. The others were told that strange things had been seen there. It was the same theatre, with the same dust. The second group noticed far more [6].
+"So it's only in their heads," said Kasper. He looked as if somebody had eaten his cake.
+"Some of it, certainly," said Marit. "The question is how much."
+@fig beforepaper | The newspaper wrote about the nurse on 14 November. The first headaches in Zofia's notebook are older than the story.
+On the fourteenth of November the local newspaper had written about the Grey Nurse on the Hill, with the old photograph. After that everybody had known what they were supposed to see. But Zofia's first stars were from the sixth. A story cannot give you a headache a week before you have heard it.
+
+## Two beds
+Marit wanted to know which part of the trouble was story and which part was house. So she told two different stories.
+"Kasper," she said, "you may sleep in 35. The owner's away. I have to warn you. That's the worst room in the building."
+It was not true. In 35 nobody had ever had so much as a bad dream. Kasper nearly kissed her hand.
+She herself took the camp bed in 37, Emil's room. She did not believe in the nurse. She had slept in cellars, in a tower and once in an empty swimming pool, and she had always slept well. Outside it was four degrees below zero, and there was no wind.
+@table The night from the second to the third of December
+Room | What the person had been told | What happened
+35 | The worst room in the house | Kasper wrote down fourteen things, and in the morning he was fresh and hungry
+37 | Nothing special | Marit wrote down one thing, and she could hardly read it afterwards
+@end
+Kasper had heard steps, a sigh, and a chain. The chain was the dentist's bicycle. He had been afraid for hours, and he had enjoyed it very much. At breakfast he ate four rolls.
+@case What Marit wrote
+She woke up at ten to six. That was what the clock said, but it took her a while to understand it. There was an iron band round her head. Her heart was beating as if she had run up all the stairs. She wanted to sit up, and her arms came along late, like tired children.
+And there was somebody in the room.
+She did not see anybody. It was worse than that. She knew it, as you know that somebody is reading over your shoulder. It was standing at the wall, behind the head of the bed, and it was in no hurry.
+It's only suggestion, thought Marit. And then, very slowly, as if she was pulling the thought out of deep water: But I don't believe in her.
+She crawled to the balcony door and pulled it open. The cold hit her in the face like a wet towel. She lay with her nose on the stone floor, exactly like a cat, and she breathed. After ten minutes the thing at the wall was gone. The headache stayed until noon.
+On her pad there was one line. The letters were running downhill. not a sound. in the AIR
+@end
+@key
+If you want to know what a story does to people, give the story to one and the place to another. The one who was afraid in the harmless room and the one who was ill in the other room have two different problems.
+@end
+
+@words
+vibration | n. | a very quick movement backwards and forwards | 振動 | nineteen vibrations a second
+haunted | adj. | visited by ghosts | 鬧鬼的 | a haunted laboratory
+uneasy | adj. | slightly worried or afraid | 不安的 | an uneasy feeling
+suggestion | n. | an idea that is put into your mind | 暗示 | the power of suggestion
+expect | v. | think that something will happen | 預期 | expect a ghost
+renovate | v. | repair an old building | 翻修 | renovate a theatre
+dizzy | adj. | feeling that everything is turning | 頭暈的 | feel dizzy
+crawl | v. | move on your hands and knees | 爬 | crawl to the door
+@end
+@quiz
+? What had Vic Tandy found in his laboratory?
++ A new fan that made a sound too low to hear
+- A nurse who had lost her way
+- A sword that belonged to a king
+- A gas that made people ill
+= 新風扇產生約 19 赫茲的低頻聲，人聽不到，但劍會跟著抖。
+? What was the result of the experiment in the white room?
+- Everybody saw a ghost.
+- The low sound made everybody ill.
++ People's feelings did not depend on the machines, and suggestion was the simplest explanation.
+- Nobody felt anything at all.
+= 有沒有低頻聲或磁場都差不多，作者認為最簡單的解釋是暗示。
+? Why could the newspaper not explain everything?
+- Nobody in the house could read.
++ Zofia's headaches had begun before the article appeared.
+- The photograph was missing.
+- The article was about another house.
+= 報導是 11 月 14 日，Zofia 從 6 日就開始頭痛。
+? What did the two beds show?
+- Both rooms were haunted.
+- Kasper was braver than Marit.
+- Room 37 was too cold.
++ Fear came from the story, but the illness came from the room.
+= Kasper 被騙說 35 最可怕，嚇了一夜卻很健康；Marit 不信鬼，在 37 卻真的不舒服。
+@end
+@write Describe a moment in which you noticed something only because somebody had told you about it before.
+My sister once told me at dinner that people swallow about once a minute without noticing. She is a cruel person. From that moment on I noticed it. I swallowed, I waited, I swallowed again, and in the end I had forgotten how to do it properly. I lay awake until one. My throat had not changed at all since breakfast. Somebody had only pointed a lamp at it. In the morning I passed the sentence on to a friend, and then I felt better.
+@end
+
+# Ninety-Nine Per Cent
+> Explain how carbon monoxide deceives the blood and the doctors.
+> Calculate backwards from a late measurement.
+> Say what you must do at once if you suspect this gas.
+
+## The guest who does not leave
+Marit did not go back to her room. She woke Zofia and her mother, she opened every window in 27, and then she telephoned the hospital from the car park, wrapped in a blanket.
+Doctor Signe Roth had been on duty all night. She listened without interrupting. Then she asked one question, very quietly.
+"Is there anything burning in that house?"
+"A gas boiler," said Marit. "In the cellar."
+"Everybody out of those rooms," said Signe Roth. "Now. And call the fire brigade. Not later, not when you've had a look yourself. Now."
+Carbon monoxide has no colour, no smell and no taste. It is made when something burns without getting enough air. Somebody who breathes it does not feel that she is suffocating. She only gets tired.
+"Imagine that your blood is a train," the doctor said later. "Oxygen gets in at the lungs and gets out at the muscles. It's a polite passenger. Then carbon monoxide comes along. It holds on to the seat more than two hundred times as strongly [7]. It doesn't get out. The train goes round and round, and it's full, and nobody arrives."
+@fig lastseats | Oxygen gets on and off. Carbon monoxide stays in its seat, and the train looks full although it delivers less and less.
+The first signs are a headache, dizziness, weakness and a sick feeling. It looks like flu, but without a fever. Later people become confused. And everybody in the same flat has it at the same time, which with flu is quite normal as well. That is why it is overlooked so often.
+
+## A clip on the finger
+"But they examined Emil," said Marit. "They put that little clip on his finger. In the ambulance. It showed ninety-nine per cent."
+"Yes," said Signe Roth. She did not look happy. "That's the mean thing about it."
+The clip shines a light through the finger and looks at the colour of the blood. Blood with a lot of oxygen is bright red. Blood with carbon monoxide is bright red, too. An ordinary clip cannot tell the two apart [7]. It counts the seats that are taken. It does not ask who is sitting on them.
+"So he had ninety-nine per cent, and he was poisoned?" "He had ninety-nine per cent, he was eighty-one, and he was talking about a lady. We saw what we expected." She was silent for a moment. "I wrote down the word, you know. It was me."
+For a real answer you have to look at the blood itself, in a laboratory. Nobody had asked for that on the twenty-eighth of November. But hospitals often keep a small tube for some days, in case there is a question. The doctor went to the cold room herself. The tube with the name Lund was still standing there.
+In the afternoon she had a number. Nine per cent of Emil's seats had been taken by carbon monoxide. In people who do not smoke it is normally less than three. Emil had stopped smoking when his wife died, nineteen years ago.
+@case An old story from 1921
+"There's something that I'd like to show you," said Signe Roth. She had found it on the computer at four in the morning.
+In 1921 an American eye doctor called William Wilmer had written an article about carbon monoxide and the eyes. In it he also told the story of a family who had moved into a large old house. After some time they had headaches and were always tired. They heard steps and bells in the night. They saw strange figures. The plants died. They were sure that the house was haunted, until somebody took a look at the furnace. It was broken, and it was sending its gas into the rooms instead of up the chimney. When it had been repaired, the ghosts did not come back [8].
+"One mustn't exaggerate," said the doctor. "Most people with this poisoning don't see anybody. They've got a headache, they lie down, and that's the horrible part. Figures and voices are rare. But a brain that gets too little oxygen and wakes up in the dark does look for an explanation. And in this house there was already one hanging on the stairs."
+Marit thought of the photograph. The nurse had been offered to everybody, twice a day, between the first and the second floor.
+@end
+
+## Backwards in time
+"Nine per cent isn't very much," said Marit.
+"Nine per cent at half past eleven," said the doctor. "He'd been out of the house for five hours by then. In normal air half of it is gone after about four to six hours. So we have to calculate backwards."
+```python
+measured = 9.0      # per cent, in the blood from 11:30
+hours = 5           # since he was found at 6:30
+
+for half_life in (4, 5, 6):
+    then = measured * 2 ** (hours / half_life)
+    print(f"if half is gone after {half_life} hours: {then:4.1f} per cent at 6:30")
+```
+```output
+if half is gone after 4 hours: 21.4 per cent at 6:30
+if half is gone after 5 hours: 18.0 per cent at 6:30
+if half is gone after 6 hours: 16.0 per cent at 6:30
+```
+"So between sixteen and twenty-one," said Marit. "And we don't know it more exactly."
+"No. But we don't need to. With each of these numbers you've got a terrible headache, and with each of them you may be confused. If he'd stayed in bed another two hours ..." She did not finish the sentence.
+@fig halving | About half of the gas leaves the blood every four to six hours. That is why a late test looks harmless.
+With pure oxygen from a mask it goes much faster. That is the treatment, and it is simple. The difficult part is thinking of it.
+The fire brigade was already on the hill at that time. Two men with masks had put a measuring instrument on Emil's pillow and closed the door behind them. At twenty to six on the next morning, with the house empty and the boiler running as on every day, it showed a hundred and thirty parts per million at the wall behind the bed. For a single hour the World Health Organization accepts about thirty [9].
+In room 35, where Kasper had been so frightened, it showed zero.
+@key
+If several people in one home have headaches and feel better outside, think of carbon monoxide. Go out into the fresh air first, call for help from there, and say the words "carbon monoxide" aloud. Look for the cause afterwards. An alarm costs less than a dinner.
+@end
+
+@words
+carbon monoxide | n. | a poisonous gas without colour or smell | 一氧化碳 | carbon monoxide in the room
+boiler | n. | a machine that heats water for a house | 鍋爐 | a gas boiler in the cellar
+suffocate | v. | die because you cannot breathe | 窒息 | feel that you are suffocating
+deliver | v. | bring something to a place | 運送 | deliver oxygen
+overlook | v. | fail to notice something | 忽略 | it is often overlooked
+poison | v. | harm somebody with a dangerous substance | 使中毒 | he was poisoned
+furnace | n. | a large closed fire that heats a building | 暖爐 | a broken furnace
+exaggerate | v. | make something sound bigger than it is | 誇大 | one must not exaggerate
+@end
+@quiz
+? Why is carbon monoxide so dangerous for the blood?
+- It makes the blood too thin.
++ It takes the places of oxygen and holds on to them much more strongly.
+- It changes the colour of the eyes.
+- It makes people breathe too fast.
+= 一氧化碳抓住血紅素的力量是氧氣的兩百多倍，占了位子不下車。
+? Why did the clip on Emil's finger show 99 per cent?
+- He was completely healthy.
+- The clip was broken.
+- He had been given oxygen.
++ An ordinary clip cannot tell carbon monoxide from oxygen.
+= 兩種血都是鮮紅色，一般血氧夾分不出來，數字看起來很正常。
+? What did the calculation with the half-life show?
++ In the morning there had been about twice as much gas in his blood.
+- Emil had been smoking again.
+- The laboratory had made a mistake.
+- The gas had come from the hospital.
+= 過了五小時才抽血，往回推，早上大約是 16% 到 21%。
+? What should you do first if you suspect this gas?
+- Go to the cellar and look at the boiler
+- Lie down until the headache is better
++ Get everybody out into the fresh air and call for help
+- Measure your blood with a clip
+= 先離開、再求救，不要自己去找原因，也不要躺下休息。
+@end
+@write Write a short notice for the entrance of an apartment house. Explain in simple words how to recognise carbon monoxide and what to do.
+Dear neighbours, there is a gas that you cannot see or smell. It comes from boilers, stoves and heaters that do not get enough air. If you have a headache at home, and your family has one too, and it gets better when you go shopping, please do not blame your family. Go outside with everybody, and with the hamster. Call the fire brigade from the street. Never use a barbecue indoors, not even a small one, not even for one sausage. An alarm hangs in our hall. Please do not take out the battery for your radio.
+@end
+
+# The Better Chimney
+> Explain why smoke can come down a chimney.
+> Compare three forces with a few numbers.
+> Find the next question when the first one has been answered.
+
+## Five o'clock in the cellar
+The boiler was from 1987. It was as big as a wardrobe, and Bertil had polished it. He stood beside it like a man whose dog has bitten somebody.
+"It's checked every year," he said. "In July. It's got a stamp."
+"In July," said the engineer from the fire brigade. Her name was Selma Brandt, and she had already put on her mask. "With the cellar door open and the birds singing. I'm sure that it was perfect."
+There was a clock on the wall that switched the boiler off at eleven in the evening, to save gas. At five in the morning it switched it on again. They waited. The house was empty; the residents were sleeping at the school, and Zofia had been allowed to bring the cat.
+At five there was a click, and the blue flame jumped up. Selma Brandt lit a small stick that gave off white smoke. She held it to the opening under the chimney pipe, where the air of the room is supposed to be drawn in and carried up.
+The smoke did not go up. It came towards them. It rolled out of the opening, slowly and comfortably, like somebody who is leaving a warm bath. The instrument on her belt began to scream.
+"There's your ghost," said Selma Brandt through the mask. "She gets up at five."
+
+## Three forces
+Outside, in the fresh air, Marit drew it on the bonnet of the fire engine.
+A chimney works because the gas in it is hot, and therefore light. But at five in the morning this chimney had been standing in the frost for six hours. The air in it was nearly as cold as the air outside. It hardly pulled at all.
+The house, on the other hand, was sixteen metres high and full of warm air. It was pulling, too. And on the roof there was the fan, which had been sucking at a tight building day and night.
+"I calculated it," said Marit. "Only roughly. For five degrees below zero."
+```python
+def pull(height, outside, inside):          # stack effect, in pascals
+    return 3465 * height * (1 / (outside + 273) - 1 / (inside + 273))
+
+house = pull(16, -5, 21) / 2                # about half of it acts in the cellar
+fan = 10                                    # a guess for a very tight house
+cold_chimney = pull(16, -5, 2)
+hot_chimney = pull(16, -5, 100)
+
+print(f"the house and the fan pull with {house + fan:4.1f}")
+print(f"the cold chimney pulls with     {cold_chimney:4.1f}")
+print(f"the hot chimney pulls with      {hot_chimney:4.1f}")
+```
+```output
+the house and the fan pull with 19.1
+the cold chimney pulls with      5.3
+the hot chimney pulls with      58.2
+```
+"The house is a better chimney than the chimney," said Selma Brandt.
+"At five o'clock, yes. If the boiler could get hot first, the chimney would win. It'd win easily. But it doesn't get the chance. Cold air's coming down the pipe, and it keeps it cold." In fact the smoke turned round after some time. On that morning it needed twenty-five minutes. Then the chimney was warm at last, it drew as it should, and everything looked perfect. When Bertil came to work at eight, there was nothing left to see.
+And there was one more thing. A flame that has to breathe its own smoke does not get enough oxygen. It burns badly, and then it makes even more of the poison. Environmental authorities have been warning for years that strong fans in tight houses can pull the gases of a fire back into the rooms [10].
+@fig twochimneys | In the early morning the chimney is cold and weak. The warm house and the fan pull harder, and the smoke comes down.
+On mild nights the house pulls less, and the boiler hardly has to work. That was why there were no stars in Zofia's notebook when it was eight degrees.
+
+## The part that did not fit
+"Solved," said Kasper. He had already recorded the end of his programme.
+Marit was sitting on the step of the fire engine and was not saying anything. She was looking at the house.
+"If the cellar's full of gas," she said in the end, "it goes up the stairs. Everybody uses the stairs. Then the first floor ought to have the worst headaches, all seven rooms of it. And on the fourth floor there should be a little for everybody."
+"But it's only the sevens," said Selma Brandt.
+"It's only the sevens. The gas goes into the cellar, and it comes out behind the pillow of an old man on the third floor. In between there are three ceilings of concrete." She stood up. "It doesn't use the stairs. It's got its own way."
+## Ninety centimetres
+There is a tool that is older than any computer and that nobody can argue with. Marit fetched the long tape from her car.
+She and Zofia measured the house from the outside, along the front. Zofia held the zero and took it very seriously. Thirty-two metres and ten centimetres.
+Then they measured the third floor from the inside. There were seven rooms, and each of them was four metres and twenty wide. There were six thin walls between them, and a thick wall at each end.
+@table The third floor
+Part | Length
+Seven rooms of 4.20 metres | 29.40 metres
+Six inner walls of 0.15 metres | 0.90 metres
+Two outer walls of 0.45 metres | 0.90 metres
+All together | 31.20 metres
+Measured from the outside | 32.10 metres
+@end
+Zofia calculated it on the back of her hand. She calculated it again on the other hand.
+"The house is bigger outside than inside," she said. "Is that allowed?"
+"No," said Marit. She laid her palm against the wallpaper behind Emil's bed, at the north end of the corridor. It had little blue ships on it. Then she knocked.
+On every other wall it had sounded like a wall. Here it sounded like a door.
+@key
+An explanation that fits nearly everything is not finished. Ask what it would have to look like if it were completely true, and then look at the piece that is left over.
+@end
+
+@words
+chimney | n. | a pipe that carries smoke out of a building | 煙囪 | a cold chimney
+polish | v. | rub something until it shines | 擦亮 | polish the boiler
+resident | n. | a person who lives in a place | 住戶 | the residents of the house
+roughly | adv. | not exactly | 大約 | calculate it roughly
+force | n. | something that pushes or pulls | 力 | compare three forces
+authority | n. | an official organisation | 主管機關 | the authorities have warned
+concrete | n. | a hard grey building material | 混凝土 | a ceiling of concrete
+palm | n. | the inside of your hand | 手掌 | lay your palm on the wall
+@end
+@quiz
+? Why was nothing found when the boiler was checked every year?
++ It was checked in summer, with the door open, when the problem did not appear.
+- Nobody had ever checked it.
+- The engineer had been paid to be silent.
+- The boiler was too new.
+= 七月開著門檢查當然正常；問題只在寒冷清晨、房子密閉時出現。
+? Why did the smoke come down the chimney at five?
+- The chimney was full of birds.
+- The flame was too large.
++ The chimney was still cold, and the warm house and the fan pulled harder.
+- Somebody had closed the front door.
+= 煙囪冷了六小時幾乎沒有吸力，溫暖的房子加上風扇反而吸得更強。
+? Why did the case look normal at eight o'clock?
+- The gas had been switched off.
++ By then the chimney was hot and drew properly.
+- Bertil had cleaned the cellar.
+- The fan stopped at seven.
+= 約 25 分鐘後煙囪變熱，煙就正常往上走，看不出異狀。
+? What did the long tape show?
+- The rooms had different sizes.
+- The house was leaning to one side.
+- The wallpaper was too thick.
++ There was a space of ninety centimetres that nobody knew about.
+= 外面量 32.10 公尺，裡面加起來只有 31.20，少了 90 公分。
+@end
+@write Tell a short story in which somebody finds a hidden place by measuring or counting.
+There are nineteen steps up to our attic, but from the outside there are three floors, and each of the other stairs has sixteen. My cousin noticed it when she was eleven, because she counts everything, even peas. Behind the third step there was a board that could be moved. We expected gold. We found a tin box with a hundred and four letters, all of them to a man whose name nobody in the family had ever mentioned. My grandmother read the first one standing up. Then she asked for a chair.
+@end
+
+# The Woman Who Was Not on the Plan
+> Read a plan and notice what is missing.
+> Explain how the work of women was often forgotten in architecture.
+> Compare what somebody signed with what somebody drew.
+
+## The lung
+Behind the ships there was a layer of plasterboard. Behind the plasterboard there was an iron grille, painted white, with a pattern of small leaves. And behind the grille there was a dark shaft. When Marit shone her torch into it, she could not see the bottom.
+The sheet of board had been put there in 1962, when the hospital was closed. It had been good enough against the dark. It was not good enough against this gas. Plasterboard is full of tiny holes, and in an experiment carbon monoxide went right through it [11].
+"It's an air shaft," said Marit. She had to swallow. She had seen many shafts, but never such a beautiful one. "It isn't for smoke. It's for breathing. Look, there's a grille on every floor, always behind the bed. That's for the people who couldn't go to the balcony. If you can't take the patient to the air, you bring the air to the patient."
+It began in the cellar, right next to the boiler room, behind a shelf with paint pots. A tunnel had once brought fresh air there from the garden. The warm pipes had taken away the worst of the cold. Then the air had climbed up by itself, sixteen metres, past every bed, and at the top it had gone out through a small tower on the roof.
+Nobody had needed any electricity for it. The house had breathed because it was tall and warm.
+And now there was a thin wooden door between the shaft and the boiler. It had shrunk with age. Under it there was a gap as wide as a thumb. The door to the stairs, on the other side of the cellar, was made of steel and closed with a rubber edge, because the fire regulations wanted it so. Of the two ways out, the gas had taken the one that nobody knew.
+
+## The professor's drawings
+Bertil brought the plans. They lay in the town archive, in a blue folder, and on every sheet there was a proud signature: Professor Adrian Voss. The hospital had made him famous. There was a street named after him.
+There was no shaft on the plans.
+Marit looked at them for an hour. The north wall was simply thick. In a small book from 1932 the professor had written that his building needed no machines and no tricks, because the sun was enough.
+"Then he didn't know about it?" asked Kasper. "Somebody built ninety centimetres of house behind his back?"
+"The builders never do anything that isn't drawn," said Marit. "So there was another drawing."
+It has happened more than once that the wrong name stands on a house. In the south of France there is a white villa by the sea that was designed in the nineteen-twenties by Eileen Gray, together with a friend. Later the famous architect Le Corbusier painted large pictures on its walls, which made her furious. For a long time people believed that he had built the house as well, and he did not take much trouble to correct them [12].
+"She was still alive when it said so in the books," said Marit. "Imagine that. You open a book, and there's your own house, and somebody else is standing in front of it."
+@fig missingwall | The official plan shows a thick wall. The tape shows a hollow one. The difference is ninety centimetres.
+@case Under the paint pots
+Selma Brandt had the boiler switched off for good, and she measured the air three times. Only then was Marit allowed into the bottom of the shaft. She had to go in sideways.
+The plaster was as smooth as an egg. At the height of her eyes somebody had written on it with a carpenter's pencil, when it was still fresh. Builders do that sometimes, where nobody will ever see it. The letters were small and very upright.
+I drew this. He will leave it out of his book, because he thinks that it is ugly. But the sick will have air.
+If you ever close me at the top, put out the fire first.
+Dagny Holt, draughtswoman. 14 May 1931.
+Marit read it aloud. Her voice went up the shaft, sixteen metres, past all the beds. For a moment nobody in the cellar said anything, not even Kasper, whose microphone was switched on.
+Then she squeezed out, ran up the stairs, and stood in front of the photograph. The young woman in grey, half cut off by the frame, was still looking up at the roof. Now Marit also saw what she was holding under her arm. She had always taken it for a bandage.
+It was a rolled-up plan.
+@end
+
+## Closed at the top
+"If you ever close me at the top," repeated Selma Brandt. "So who did?"
+They climbed out on the roof. The little tower was still there. Its four openings had been filled with yellow foam, very neatly, and the edges had been cut off with a knife. It was new. It was the work of somebody who does things properly.
+Marit already knew it before she turned round. Bertil Krog was standing on the ladder. Only his head and his shoulders could be seen, and he had taken off his cap.
+"In October," he said. "The little one was cold. Zofia. Her mother said that there was a draught from behind the wallpaper, right on the child's neck. I looked for a week where it came from. And then I found this." He looked at the foam. "I didn't know what it was for. It isn't on the plan. I thought: some old hole. I did it on a Sunday. I didn't even write it on the bill."
+The gas had come into the shaft through the gap under the door. But as long as the tower was open, it would have gone on, past all the grilles and out into the sky. The foam had made a bag out of it. And the bag had only had four thin places, at the head of four beds.
+Nobody spoke. Down in the yard Zofia was teaching the cat to salute.
+"I wanted her to be warm," said Bertil.
+@key
+A plan shows you what somebody wanted to be seen. A building shows you what was done. When they contradict each other, believe the building, and then find out who had a reason to leave something out.
+@end
+
+@words
+shaft | n. | a long narrow space that goes up through a building | 豎井 | an air shaft
+plasterboard | n. | a light board used for inner walls | 石膏板 | a layer of plasterboard
+torch | n. | a small electric lamp you can carry | 手電筒 | shine a torch
+shrink | v. | become smaller | 縮小 | the door had shrunk
+signature | n. | your name in your own handwriting | 簽名 | a proud signature
+furious | adj. | extremely angry | 暴怒的 | it made her furious
+draughtswoman | n. | a woman who draws technical plans | 女製圖師 | a young draughtswoman
+foam | n. | a light material full of air | 發泡材 | yellow foam
+@end
+@quiz
+? What was the shaft originally for?
+- To carry the smoke of the boiler
++ To bring fresh air to patients who could not go to the balcony
+- To hide money
+- To send food to the kitchen
+= 重症病人出不去陽台，就把新鮮空氣從花園沿著豎井送到每張床頭。
+? Why was the shaft not on the official plans?
+- The builders had forgotten it.
+- It had been added in 1962.
++ The professor found it ugly and left it out.
+- The archive had burned down.
+= 牆內的鉛筆字寫著：他嫌醜，不會放進書裡。
+? What did Marit notice at last in the photograph?
++ The woman in grey was carrying a plan.
+- The woman in grey was wearing a cap.
+- The photograph had been painted.
+- The professor was missing.
+= 大家以為她是護士、拿的是繃帶，其實是捲起來的設計圖。
+? Why had Bertil closed the tower on the roof?
+- The owners had ordered it.
+- He wanted the residents to leave.
+- He had read the warning.
++ A child had been cold because of the draught.
+= 他是好意，怕小女孩吹到冷風，卻不知道那個洞的用途。
+@end
+@write Write a message for somebody who will open a wall in your home in a hundred years.
+Hello. If you are reading this, the wall was in your way. It was in ours, too. We put it up in one weekend, my father and I, because my brother had bought a trumpet. It is not quite straight. My father says that it is, so please do not mention it to him if he is still alive. Behind you, on the left, there is a water pipe. We found it with a drill. I hope that you have better music and a quieter brother. I was fourteen, and I was happy that day.
+@end
+
+# Breathing Out
+> Explain how several small mistakes become one big one.
+> Discuss who is responsible when nobody wanted any harm.
+> Say what a repair has to change apart from the broken part.
+
+## The perfect villain
+Kasper had found one, of course. The house belonged to a company, and the company had a manager called Vera Stahl, who wore very quiet shoes. Kasper had a copy of a message that she had written in spring. The sooner the old ones are gone, the better.
+"An empty house is worth twice as much," he said. "Old people, low rents, and then suddenly there's a ghost! It's perfect."
+It was indeed perfect. It was only not true. Marit had asked for the whole message and not just for one line of it. It was about windows.
+But she had also asked for something else, namely for the report of the energy adviser. It had sixty pages. Page 31 had been written by a careful man, and there was only one paragraph on it. After the new windows have been put in, the boiler in the cellar will no longer get enough air. Before the next heating season it must be replaced, or it must be given its own air supply. Cost: about 4,200.
+Somebody had drawn a line through it with a ruler. In the margin it said, in neat handwriting: Next year. V. S.
+
+## Four slices of cheese
+On the fifteenth of December the residents met in the old dining hall. There were blankets, there was soup, and there were electric heaters from the fire brigade. Emil Lund was sitting in the first row, in his best jacket. He knew exactly what day it was. He had been telling everybody since breakfast.
+Everybody wanted to know whose fault it was. Marit had been afraid of that question, and so she had brought some cheese.
+"This is an idea from a man called James Reason, who studied accidents," she said. "In every house there are several walls against a disaster. None of them is perfect. Every wall is like a slice of cheese with holes in it. Usually that's all right, because behind each hole there's another slice. An accident happens when all the holes are in one line [13]."
+She held up the slices, one after the other.
+@fig fourholes | Four safeguards, each with a hole. Only when all four holes stood in one line could the gas reach the beds.
+"First slice. The boiler's old. A modern one would switch itself off if its smoke came back. This one can't. Second slice. The windows are tight, and the fan's strong, and nobody planned where the air should come in. Third slice. The shaft was closed at the top, with the best intentions. Fourth slice. There was a warning. It was on page 31."
+She looked through the holes at Vera Stahl, who was sitting quite alone at the edge.
+"If only one of these slices had been whole, I'd have written you a report about damp corners, and I'd have gone home."
+"So nobody's guilty?" called somebody at the back.
+"I didn't say that," said Marit. "Bertil closed a hole that he didn't know anything about, and he's told everybody. The person who crossed out the warning did know. She'd read it. That isn't the same."
+It was very quiet. Vera Stahl stood up. Everybody expected a lawyer's sentence.
+"It was four thousand two hundred," she said. "I'd saved it for the new lift. I thought that a year more or less wouldn't matter." She looked at Zofia, and then she looked at the floor. "I'm not going to say that I didn't understand it. I understood it. I just didn't imagine it."
+The court would deal with that later. It is one of the most frequent sentences in reports about accidents, and there is no paragraph for it in any law.
+@case The chair
+Emil had asked for the floor. He needed a while to get up, and his daughter wanted to help him, but he shook his head.
+"I've tuned pianos for fifty-six years," he said. "When a string sounds wrong, people always say that the string's bad. Usually it's the room. Too dry, too damp, a window. You mustn't throw a piano away before you've looked at the room."
+He turned to his daughter. She was holding a brochure in her hand, with a photograph of a very friendly nursing home. She had been holding it for a quarter of an hour, and by now it was quite wet.
+"I did see a lady," said Emil. "I know now that she wasn't there. But she did stand in that place once, didn't she? She stood there, and she thought about somebody who can't get up." He smiled. "So the chair wasn't a bad idea."
+Doctor Roth was standing at the door in her coat. She had come to correct a word on a form. She had brought her own pen for it.
+@end
+
+## The first cold morning
+You cannot mend a house by finding a culprit. In January the old boiler was carried out in pieces. The new one fetches its air through a pipe of its own, straight from outside, and it cannot pull at the rooms any more. On every floor there are alarms. The fan got a partner. It brings in as much fresh air as the other one takes out, and the warm old air heats the cold new air on the way without touching it.
+And the shaft? Bertil cut the foam out of the tower himself, with the same knife. The garden tunnel was dug out again. Today clean, filtered air goes up past the beds, as somebody had wanted it to, ninety-four years late.
+@table What each subject added
+Subject | What it said
+Architecture | A tall warm house pulls, and tight windows need a plan
+Epidemiology | The ill people lived one above the other
+Psychology | The story explained the nurse, but not the headaches
+Toxicology | Ninety-nine per cent can be the wrong ninety-nine per cent
+Mathematics | Nine per cent at noon was eighteen in the morning
+Physics | At five the house was a better chimney than the chimney
+History | The plan and the building did not tell the same story
+Ethics | Not knowing and not imagining are different things
+@end
+The picture on the stairs has got a new frame, a wider one. When they took the old one off, a whole strip of the photograph came to light that had been folded back for ninety years. You can see both of her hands now, and the roll of paper, and a pencil behind her ear.
+Under it Zofia was allowed to write the new label, because she had the best handwriting and had promised to become a scientist first and a pirate later.
+Dagny Holt. She drew the air.
+Marit came by once more in February, on a morning with eight degrees below zero. She said that it was because of the damp. She went up to the third floor. Emil had made coffee, and from room 27 you could hear somebody practising the trumpet. She put her hand on the small white grille with the leaves, behind the bed.
+It was quite faint. You had to hold still to feel it. But it was there, cool and even, as if somebody was sleeping peacefully in the next room.
+On the windowsill lay an enormous orange cat. He opened one eye, looked at the wall for a moment, and closed it again. Beside the bed stood an empty chair.
+@key
+When something terrible has happened, do not stop at the first person who made a mistake. Ask how many safeguards there were, why each of them had a hole, and which of the holes somebody had seen.
+@end
+
+@words
+villain | n. | the bad person in a story | 反派 | the perfect villain
+adviser | n. | a person who gives expert advice | 顧問 | an energy adviser
+margin | n. | the empty space at the side of a page | 頁邊空白 | write in the margin
+disaster | n. | a very bad event | 災難 | a wall against disaster
+safeguard | n. | something that protects you from harm | 防護措施 | four safeguards
+intention | n. | what you want to do | 意圖 | with the best intentions
+culprit | n. | the person who has done something wrong | 罪魁禍首 | look for a culprit
+filter | v. | clean air or water by passing it through something | 過濾 | filtered air
+@end
+@quiz
+? What had the message of Vera Stahl really been about?
+- The residents
+- The ghost
++ Old windows
+- A new street
+= 只看一行會誤會，整封信其實在講舊窗戶，要看完整內容。
+? What is the idea of the slices of cheese?
+- Accidents are always caused by one bad person.
++ An accident happens when the holes in several safeguards stand in one line.
+- Old houses should be pulled down.
+- A good meeting needs food.
+= 每道防線都有洞，平常有別層擋著；洞剛好排成一線時才出事。
+? What was the difference between Bertil and Vera Stahl?
++ She had read the warning, and he had not known about any danger.
+- He had been paid for it, and she had not.
+- He had lied to the residents.
+- She had closed the tower herself.
+= Bertil 不知情而且主動承認；Vera 看過第 31 頁的警告卻刪掉。
+? How does the new boiler get its air?
+- From the stairs
+- Through the bathrooms
+- From the shaft behind the beds
++ Through its own pipe from outside
+= 新鍋爐有自己的進氣管，不再和住戶搶空氣。
+@end
+@write Think of a small accident in your life. Describe at least three holes that had to stand in one line.
+Last winter I locked myself out in my socks. First hole: the key was in the other jacket. Usually that does not matter, because my flatmate is at home. Second hole: my flatmate was in love, and therefore he was not at home. Third hole: the door closes by itself, because I had repaired it. I was very proud of that. If only one of these things had been different, I would have fetched the newspaper and drunk my tea. Now a key hangs at the neighbour's, and I have forgiven the door.
+@end
+
+@refs
+[1] Campbell, M. What tuberculosis did for modernism: the influence of a curative environment on modernist design and architecture. Medical History 49, 2005. | https://pmc.ncbi.nlm.nih.gov/articles/PMC1251640
+[2] Stack effect. Wikipedia; with the formula used in chapter 6. | https://en.wikipedia.org/wiki/Stack_effect
+[3] Window tax. The National Archives, Georgian Britain. | https://www.nationalarchives.gov.uk/education/resources/georgian-britain-age-modernity/window-tax/
+[4] Tandy, V. and Lawrence, T. R. The ghost in the machine. Journal of the Society for Psychical Research 62, 1998; and Vic Tandy, Wikipedia. | https://en.wikipedia.org/wiki/Vic_Tandy
+[5] French, C. C., Haque, U., Bunton-Stasyshyn, R. and Davis, R. The "Haunt" project. Cortex 45, 2009. | https://pubmed.ncbi.nlm.nih.gov/18635163/
+[6] Lange, R. and Houran, J. Context-induced paranormal experiences. Perceptual and Motor Skills 84, 1997; described in French et al. | https://research.gold.ac.uk/4209/2/French_et_al_Haunt_accepted.pdf
+[7] Carbon monoxide poisoning. Merck Manual, Professional Edition; and Carbon Monoxide Toxicity, StatPearls. | https://www.ncbi.nlm.nih.gov/books/NBK430740/
+[8] Wilmer, W. H. Effects of carbon monoxid upon the eye. American Journal of Ophthalmology 4, 1921; retold by IFLScience. | https://www.iflscience.com/100yearold-haunted-house-mystery-solved-by-professor-and-ophthalmologist-59607
+[9] Guide values for carbon monoxide, with the values of the World Health Organization. German Environment Agency, 2021. | https://www.umweltbundesamt.de/sites/default/files/medien/4031/dokumente/guide_values_for_carbon_monoxide_2021.pdf
+[10] Backdrafting: healthy indoor environment protocols. US Environmental Protection Agency, archived. | https://webarchive.library.unt.edu/web/20121007172004/http:/www.epa.gov/iaq/homes/hip-backdrafting.html
+[11] Hampson, N. B. et al. Diffusion of carbon monoxide through gypsum wallboard. JAMA 310, 2013; press release. | https://www.eurekalert.org/news-releases/545786
+[12] Eileen Gray's human-centered design. Getty; and E-1027, Wikipedia. | https://www.getty.edu/news/eileen-grays-human-centered-design
+[13] Reason, J. Human error: models and management. BMJ 320, 2000. | https://pmc.ncbi.nlm.nih.gov/articles/PMC1117770/
+@end

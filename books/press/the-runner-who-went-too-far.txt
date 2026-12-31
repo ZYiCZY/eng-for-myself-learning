@@ -1,0 +1,718 @@
+title: The Runner Who Went Too Far
+subtitle: A Missing Checkpoint, Too Much Blood and 640 Metres
+level: B2
+subject: 運動科學與遺傳
+colour: #a8452f
+intro: 1988 年，二十七歲的郵差 Sanna 贏得全國馬拉松，三天後冠軍被取消：三十公里的檢查站沒有人看見她，她的血也「濃得不像人」。她交回獎牌，從此不再跑步。三十七年後，她十七歲的孫女驗血，數字一模一樣。整理舊檔案的 Mara 只有九天，要靠運動生理學、機率、配速、路線測量、專家偏見的研究和遺傳學，弄清楚當年那一場比賽到底發生了什麼事。書裡有兩段很短的 Python，看不懂也不影響劇情。
+
+# Number 214
+> Describe a person who has been accused of something.
+> Explain how the history of women's running changed what people believed.
+> Say which facts are known and which are only conclusions.
+
+## Boxes
+The archive of the National Running Association was under the stairs, next to the lost umbrellas. Mara Lind had been given it because she was thirty, because she was good with numbers, and because nobody else had wanted it. She was to put sixty years of races into the computer, one box after the other.
+She had reached 1988 when the telephone rang. It was the office upstairs.
+"Have you got anything about a Sanna Rask down there?" asked the voice. "There's going to be a hearing in nine days. It's about a girl of the same name. Well, nearly."
+Mara looked at the box that was standing in front of her. On the lid somebody had written with a thick pen: Marathon 88. Rask case. Closed.
+In her experience people only write closed on a box when they are afraid that it will open.
+
+## What had happened
+On the fourth of September 1988 a postwoman from the north had come to the capital with a rucksack and a pair of worn-out shoes. She was twenty-seven, and nobody knew her. She carried letters in Kaarna, a village with more snow than streets, and in winter she did it on skis. She had the number 214. At the finish she was four minutes ahead of everybody else.
+Two hours, twenty-nine minutes and ten seconds. She was not even breathing hard. She asked where she could get a cup of coffee.
+You have to know what kind of time that was. For many years serious men had believed that long distances were dangerous for women. In the nineteen-sixties Roberta Gibb and Kathrine Switzer had run in Boston, in a race that was only meant for men. At the Olympic Games women were not allowed to run any further than fifteen hundred metres for a long time. The first Olympic marathon for women took place in 1984 [1]. When Sanna Rask came round the last corner, that was only four years ago. People looked at her as if a letter box had started to sing.
+On the next day the first questions were asked. On the third day she was no longer the winner.
+@table What was held against her
+Accusation | What the jury wrote
+The checkpoint | At thirty kilometres nobody wrote down number 214
+The blood | 19.4, when a healthy woman has between 12 and 16
+@end
+Everybody still remembered what had happened in Boston in 1980. A woman called Rosie Ruiz had won there, and nobody had seen her on the way. She did not know her times at the checkpoints, and two students had watched her coming out of the crowd shortly before the finish. Later it turned out that in an earlier race she had been sitting in the underground [2].
+"Another Ruiz," wrote the newspapers. "Only with better legs."
+@case The letter
+The last paper in the box was a letter. It was written with a pencil, on the back of a post office form.
+I have run the whole way. I have not taken anything. I don't know why nobody saw me. If you say that it doesn't count, then it doesn't count. I'm sending the medal back because it isn't mine if you think so. The postage is paid. S. Rask.
+It must have been a heavy envelope. The medal was still in it.
+@end
+
+## The girl upstairs
+On the bench in front of the office sat a girl in a training jacket. She was seventeen, she had very red cheeks, and she was looking at her shoes as if they had done something.
+"Are you the box lady?" she asked. "I'm Aino. Aino Rask. They've taken my blood. For the national team."
+"And?"
+"18.6." She said it like the number of a bus that she had missed. "They say that a girl can't have that. Not without taking something. On the twelfth there's a hearing, and if they don't believe me, I'll be banned for four years." She rubbed her cheek. "Grandma said, 'Then don't go. They won't believe you anyway.' She's never told me that she used to run. I had to read it on the internet."
+"You could read it down here as well," said Mara.
+Her fingers were black with dust. She did not believe in stories about innocent people. She had grown up with two brothers. But she had noticed something about the box, and it had been bothering her since ten o'clock. There were two accusations in it. They had nothing to do with each other. A person who takes a short cut does not need any special blood. And a person who has got special blood does not need a short cut.
+@key
+When somebody is accused of two things, do not add them up at once. Ask first whether they fit together at all.
+@end
+
+@words
+accuse | v. | say that somebody has done something wrong | 指控 | accuse a runner
+archive | n. | a place where old papers are kept | 檔案室 | the archive under the stairs
+hearing | n. | a meeting where a case is decided | 聽證會 | a hearing in nine days
+checkpoint | n. | a place where runners are counted | 檢查站 | the checkpoint at 30 kilometres
+jury | n. | a group of people who decide | 評審團 | the jury of the race
+ban | v. | officially not allow somebody to take part | 禁賽 | banned for four years
+postage | n. | the money you pay to send a letter | 郵資 | the postage is paid
+innocent | adj. | not having done anything wrong | 無辜的 | innocent people
+@end
+@quiz
+? Why was Sanna's victory such a surprise?
+- She was the oldest runner.
++ She was an unknown postwoman and won by four minutes.
+- She had run without a number.
+- It was the first marathon in the world.
+= 沒人認識的北方郵差，領先第二名四分鐘，還問哪裡可以喝咖啡。
+? What was the situation of women's running before 1984?
+- Women were only allowed to run marathons.
+- There were no women runners at all.
++ At the Olympic Games there was no marathon for women.
+- Women had to run with skis.
+= 奧運女子馬拉松 1984 年才首次舉辦，之前最長只有 1500 公尺。
+? Why did everybody think of Rosie Ruiz?
++ She had been seen nowhere on the way and had not run the whole race.
+- She had had too much blood.
+- She came from the same village.
+- She had also sent her medal back.
+= 1980 年波士頓的假冠軍，沿途沒人看到她。
+? What bothered Mara about the box?
+- It was too dusty.
+- There was no medal in it.
+- The letter had been written with a pencil.
++ The two accusations did not really fit together.
+= 抄捷徑的人不需要特別的血，血特別好的人也不需要抄捷徑。
+@end
+@write Describe a situation in which everybody believed something about a person before they had asked them.
+In our school there was a boy who was always late. Everybody said that he was lazy, and the teachers wrote it into the book. Nobody asked him for two years. Then a new teacher came, and she only said, "What do you do before school?" He looked at the floor. He took his little brothers to kindergarten, at the other end of the town, because his mother was working nights. After that he was still late. But we had stopped laughing.
+@end
+
+# Red Blood
+> Explain what blood has to do with running.
+> Name three ordinary reasons for an unusual blood value.
+> Say what a single number can and cannot show.
+
+## Small red boats
+"Think of a river with boats on it," said Doctor Leila Haddad. She worked in the sports hospital, she ran every morning, and she drew on everything that was lying in front of her, this time on Mara's folder. "The red blood cells are the boats. They fetch oxygen in the lungs, and they unload it in the muscles. If a muscle gets enough oxygen, it can work for hours. If it doesn't get enough, it burns, and you have to slow down."
+What is in the boats and holds the oxygen is called haemoglobin. That is the number in the reports. The more there is, the more oxygen can travel.
+"So more is better?" "For running, yes, up to a point," said the doctor. "For living, not always. If there are too many boats, the river gets thick. The heart has to push harder, and sometimes there's a traffic jam. In the brain that isn't funny."
+How does the body know how many boats it needs? In the kidneys there is a kind of measuring station. When there is too little oxygen, the kidneys send a messenger to the bones, where the blood is made. The messenger is called EPO. It says, "Build boats!" When there is enough, it stops coming.
+@fig redboats | The messenger EPO tells the bones to make more red cells. When there is enough oxygen, it should be quiet again.
+"And in the eighties somebody learned how to make this messenger in a factory," said Mara. "Yes. For sick people it's a blessing. And for some healthy people it was a temptation." The doctor put a small cross next to the bone. "In 1988 nobody could prove it. You could only count the boats and look angry."
+
+## Three innocent reasons
+"When I see a value like this," said Leila Haddad, "I don't think of doping first. I think of water."
+After a marathon you have sweated out several litres. There are not more boats, but there is less river, and so everything looks thicker. In 1988 they had taken Sanna Rask's blood twenty minutes after the finish. She had not even had her coffee.
+"The second thing is height. In the mountains the air's thin. The kidneys notice it, and the body builds. That's why runners go there to train. How much it really brings is something that my colleagues argue about. In some studies there was a few per cent more, and in others hardly anything [3]."
+"Kaarna is ninety metres above the sea," said Mara. She had looked it up. "Then it isn't that."
+"And the third reason is that people are different. If you measure a thousand healthy women, there's always one at the very end of the line. She isn't ill, and she hasn't done anything. Somebody has to stand there."
+"Today it's done more cleverly," she went on. "One doesn't compare an athlete with all the others any more. One compares her with herself, again and again, over years. It's called a biological passport. If somebody has always had sixteen, sixteen is normal for her. Then you only look for a jump [4]."
+"How many times did they measure Sanna Rask?" "Once?" said the doctor. "Once," said Mara. "And Aino?" She looked at the paper. "Once."
+@case Coffee and a needle
+"Let's do something quite old-fashioned," said Leila Haddad. "We'll simply measure again."
+Aino came on the next morning. She had slept, she had drunk plenty of water, and she had not been running for two days. The doctor took a little blood, and because her pupil was so quiet, she talked the whole time about her dog.
+*18.4.*
+Not 18.6, but nearly. It had not been the water.
+Aino looked at the small tube with her blood in it. "I really haven't taken anything," she said. "I don't even take vitamins. They taste of chalk."
+"I know," said Mara. That was not true. She did not know it. But she had begun to wish it, and she took note of that as well, because a wish is the most dangerous thing that you can bring into an archive.
+@end
+
+## What the number does not say
+She wrote on a new page: *18.4 and 18.6. 19.4 after a marathon. Two women, one family, thirty-seven years between them.*
+If they had both taken something, they must have been taking it all their lives. Or they had both been standing at the very end of the same line. One such person is chance. But a grandmother and her granddaughter?
+"There's something that you shouldn't forget," the doctor had said to her at the door. "A blood value is like a wet umbrella. It tells you that there was water. It doesn't tell you whether it was raining, or whether somebody fell into the harbour."
+@key
+A single measurement compares you with everybody. Many measurements compare you with yourself. For questions of guilt the second one is far better.
+@end
+
+@words
+oxygen | n. | a gas in the air that we need to live | 氧氣 | carry oxygen
+muscle | n. | a part of the body that makes you move | 肌肉 | tired muscles
+kidney | n. | one of two organs that clean your blood | 腎臟 | the kidneys notice it
+messenger | n. | somebody who carries a message | 信使 | send a messenger
+sweat | v. | lose water through your skin | 流汗 | sweat a lot
+temptation | n. | the wish to do something that you should not do | 誘惑 | a great temptation
+value | n. | a number that has been measured | 數值 | an unusual value
+unload | v. | take things off a ship or car | 卸下 | unload the oxygen
+@end
+@quiz
+? What do red blood cells do for a runner?
++ They carry oxygen from the lungs to the muscles.
+- They make the legs longer.
+- They cool the skin.
+- They tell her the time.
+= 紅血球像小船，載氧氣到肌肉；血紅素越多，載得越多。
+? Why was the blood test of 1988 a problem?
+- The needle had been too small.
++ It was taken right after the race, when the body had lost a lot of water.
+- The doctor had been running too.
+- Women's blood could not be tested then.
+= 剛跑完嚴重脫水，血液變濃，數值會偏高。
+? What does a biological passport do?
+- It allows athletes to travel.
+- It shows the way to the finish.
+- It compares an athlete with the average person.
++ It compares an athlete with her own earlier values.
+= 長期追蹤自己的數值，找的是突然的變化，不是和平均比。
+? What did the second test with Aino show?
+- She had drunk too little water.
+- The first result had been a mistake.
++ The value was high even when she had rested and drunk enough.
+- She was ill.
+= 休息、喝足水後還是 18.4，所以不是脫水造成的。
+@end
+@write Explain something that happens inside your body with the help of a picture from everyday life.
+My stomach is a kitchen with a bad-tempered cook. If I send him something at the usual time, he works without a word. If I forget him, he begins to bang the pots, and everybody in the lift can hear it. When I am afraid, he throws down his apron and goes out, and nothing gets done for hours. And if I give him three pieces of cake at midnight, he does cook them. But he makes sure that I do not sleep either.
+@end
+
+# One in How Many?
+> Explain why a rare thing can still be the best explanation.
+> Use whole numbers instead of per cent to understand a test.
+> Say how the right question depends on where you are standing.
+
+## The professor's sentence
+In the box there was a medical report from 1988. It had one and a half pages, and it had been written by a Professor Otto Palm. Mara read the most important sentence aloud, under the stairs, to the umbrellas.
+Only about one woman in ten thousand has a value like this by nature. The probability that Miss Rask is innocent is therefore one in ten thousand.
+It sounds convincing. The jury had underlined it twice. It is also nonsense, and it is a kind of nonsense that you find even in courtrooms.
+"But where's the mistake?" asked Aino. She had school in the mornings, and in the afternoons she came down to the box. She said that it was warmer here than at home.
+"Take a zebra," said Mara. "If an animal is a zebra, how probable is it that it's got stripes?" "A hundred per cent." "And if an animal has got stripes, how probable is it that it's a zebra?" Aino thought about it. "It could be a cat," she said.
+"The professor's mixed up these two questions. He knows how rare the value is among innocent people. But we want to know something else. Among the people who've got this value, how many are innocent?"
+
+## Count people, not per cent
+Our heads were not made for per cent. In several experiments people were given tasks like this one, and most of them got them wrong, even doctors. When the same task was told with whole people, many more could solve it [5].
+So Mara did not take any probabilities. She took a stadium.
+```python
+def stadium(name, runners, cheats, caught, natural):
+    guilty = cheats * caught                    # they cheat and have a high value
+    innocent = (runners - cheats) * natural     # born like this
+    share = innocent / (guilty + innocent)
+    print(f"{name:22} high value: {guilty + innocent:5.1f}   innocent among them: {share:4.0%}")
+
+# 100,000 runners, 50 cheat, half of the cheats have such a high value
+stadium("the whole country", 100_000, 50, 0.5, 1 / 10_000)
+
+# a small village with 60 runners and a trait in one family
+stadium("one village", 60, 0.03, 0.5, 1 / 10)
+```
+```output
+the whole country      high value:  35.0   innocent among them:  29%
+one village            high value:   6.0   innocent among them: 100%
+```
+"In the whole country," said Mara, "there'd be about thirty-five people with such blood. And ten of them wouldn't have done anything. That's more than one in four. It isn't one in ten thousand."
+"I've got to be one of ten?" "That's only the beginning. Look at the last line." She turned the computer round. "All of this depends on the question of who we're looking at. A high value from somewhere is suspicious. But if there's a place where it's in the family, then the same value means nearly nothing."
+@fig stadiumcount | Not one in ten thousand. Among all the people with such a high value, more than a quarter have done nothing.
+"Is there a place like that?" asked Aino.
+"I don't know," said Mara. "I made the last line up. One in ten, that's just a number that I typed in. But we could look."
+
+@case The red cheeks
+Aino had taken out her telephone. She was looking for something, and then she held it under Mara's nose. It was an old photograph from Kaarna, brown and a little bent. Eleven people were standing in front of a wooden house. They were squinting into the low sun.
+"That's my great-great-grandfather. He used to carry the post as well, sixty kilometres on skis, with a gun because of the wolves."
+It was a black and white picture. All the same somebody had carefully coloured it by hand, as people did in those days. The snow was white, the house was yellow. Four of the eleven people had got cheeks like tomatoes.
+"In the village they call us the Red Rasks," said Aino. "I always thought that it was because of the cold."
+"And the other seven?" said Mara. "Weren't they cold?"
+@end
+@key
+Do not only ask how rare something is among the innocent. Ask who else could have it, and how many of these there are.
+@end
+
+@words
+probability | n. | how likely something is | 機率 | a low probability
+rare | adj. | not happening or found often | 罕見的 | a rare value
+nonsense | n. | something that is not true or makes no sense | 胡說 | that's nonsense
+underline | v. | draw a line under words | 畫底線 | underline a sentence
+convincing | adj. | making you believe something | 有說服力的 | it sounds convincing
+suspicious | adj. | making you think that something is wrong | 可疑的 | a suspicious value
+trait | n. | a quality that is passed on in a family | 遺傳特徵 | a family trait
+squint | v. | look with your eyes half closed | 瞇眼 | squint into the sun
+@end
+@quiz
+? What was wrong with the professor's sentence?
+- He had measured the wrong person.
++ He mixed up how rare the value is with how likely innocence is.
+- He could not write.
+- He had forgotten the date.
+= 「無辜者中多罕見」不等於「有這數值的人多可能無辜」，這叫檢察官謬誤。
+? What helps people to understand such tasks?
++ Counting whole people instead of using per cent
+- Drinking coffee
+- Asking a professor
+- Reading more quickly
+= 換成「十萬人裡有幾個」，大多數人就容易算對。
+? What did the program show for the whole country?
+- That everybody with a high value cheats
+- That nobody has such a value
++ That more than a quarter of the people with this value are innocent
+- That Aino was guilty
+= 約 35 人有這種數值，其中約 10 人是天生的。
+? What was important about the old photograph?
+- The house was yellow.
+- There were wolves in it.
+- Everybody was wearing skis.
++ Only some of the family had very red cheeks.
+= 十一個人站在同樣的冷風裡，只有四個臉紅，像是遺傳。
+@end
+@write A smoke alarm is ringing in your building. Is there probably a fire? Explain your answer with whole numbers.
+In our building the alarm has rung about thirty times since I moved in. Twenty-eight times it was toast. Once it was a birthday cake with too many candles. Only once was there a real fire, in a dustbin. So if it rings now, there is probably no fire, although the alarm notices every fire. But I go down the stairs all the same. The toast will wait for me, and the one time out of thirty will not.
+@end
+
+# Slower Than She Should Have Been
+> Explain what an even speed tells you about a runner.
+> Read a table of times and find the place where something happened.
+> Say why an accusation can be disproved by its own numbers.
+
+## The wall
+"So much for the blood," said Mara. "Now to the short cut."
+There were four sheets of yellow paper in the box. In 1988 there had been no chips in the shoes. At every checkpoint two helpers had been sitting at a camping table. One of them called out the numbers, and the other one wrote down the time.
+Number 214 was on the sheet for twenty-five kilometres. She was on the sheet for thirty-five, and for forty. On the sheet for thirty she was not there.
+Most people who run a marathon become slower towards the end. After thirty kilometres or so the body has used up most of its sugar, and it is as if somebody had put bags of sand on your shoulders. Runners call it the wall. In a study with the data of millions of runners twenty-eight per cent of the men had run into it, and seventeen per cent of the women [6]. Why women run more evenly is still being discussed. Perhaps their bodies save the sugar better. Perhaps they simply do not start as if they wanted to impress somebody.
+"Your grandmother ran like a clock," said Mara. "Look. Every five kilometres in about seventeen and a half minutes. At the beginning, and also at the end."
+"She still walks like that," said Aino. "It's terrible. You can't stop for an ice cream."
+
+## Between twenty-five and thirty-five
+Mara typed in the yellow sheets, not only Sanna's but those of the seven women behind her as well. She did it because it was her job, and because you never see anything strange about one person if you look only at this one person.
+```python
+# minutes at 25 km, 35 km, 40 km and at the finish
+times = {
+    "214 Rask":   [87.10, 124.15, 141.55, 149.17],
+    " 12 Thorn":  [87.90, 123.60, 141.90, 153.30],
+    " 31 Meyer":  [89.50, 125.90, 144.60, 155.10],
+    "108 Olsen":  [90.20, 127.10, 146.00, 156.70],
+}
+
+for name, (a, b, c, d) in times.items():
+    before = a / 25                      # minutes for one kilometre
+    middle = (b - a) / 10
+    after = (d - b) / 7.195
+    print(f"{name}   before {before:.2f}   25 to 35: {middle:.2f}   after {after:.2f}")
+```
+```output
+214 Rask   before 3.48   25 to 35: 3.71   after 3.48
+ 12 Thorn   before 3.52   25 to 35: 3.57   after 4.13
+ 31 Meyer   before 3.58   25 to 35: 3.64   after 4.06
+108 Olsen   before 3.61   25 to 35: 3.69   after 4.11
+```
+She sat back. Then she got up, fetched herself a glass of water, sat down again, and it was still there.
+All the others had run the ten kilometres in the middle at nearly the same speed as before, perhaps a little more slowly. Sanna Rask had been slower there than anywhere else. Nearly a quarter of a minute for every kilometre. And after thirty-five she was suddenly as fast again as a train.
+@fig slowmiddle | The accused runner lost time exactly where she is supposed to have cheated.
+"Do you see what that means?" said Mara.
+"She was tired?"
+"If you're tired, you don't get faster afterwards. No. Listen. They say that she left the course after twenty-five, and that she took a short cut and came back before thirty-five." She hit the table with her pencil. "But then she'd have been early at thirty-five. That's what a short cut is for! And she came more than two minutes too late."
+Aino looked at the numbers for a long time.
+"Perhaps it was a bad short cut," she said.
+@case What was never calculated
+It had been lying in the box for thirty-seven years. Seven people had sat on the jury, and one of them had been a teacher of mathematics. All the times were there. You only needed to subtract.
+But at the edge of the sheet for thirty kilometres somebody had written with a red pencil: *214 missing. See blood report.* And whoever had written that had closed the folder and gone to lunch.
+"Two minutes and thirteen seconds," said Mara. She had calculated it three times. "What do you do for two minutes and thirteen seconds in the middle of a race that you're winning?"
+"You go to the toilet," said Aino.
+Mara opened her mouth and closed it again. It was, she had to admit, a serious hypothesis.
+@end
+
+## A hypothesis with a door
+They tested it as you test everything. If Sanna had stopped, then she had stood still for two minutes, but she would still have passed the table at thirty kilometres. Somebody would have written her down, only later. But they had not written her down at all.
+So she had not been standing still. She had been running, at her usual speed, like a clock, for two minutes and thirteen seconds longer than the others. And she had been running somewhere where there was no table.
+Mara calculated what a clock runs in this time. She wrote the result on the box, under the word Closed.
+*640 metres.*
+"Aino," she said slowly. "I don't believe that your grandmother ran too little. I think that she ran too far."
+@key
+Before you believe an accusation, calculate what would have to be true. A person who takes a short cut arrives earlier, not later.
+@end
+
+@words
+even | adj. | staying the same, not changing | 平均的 | an even speed
+sheet | n. | a single piece of paper | 一張（紙） | a yellow sheet
+impress | v. | make somebody admire you | 使人佩服 | impress somebody
+subtract | v. | take one number away from another | 相減 | you only need to subtract
+short cut | n. | a shorter way | 捷徑 | take a short cut
+hypothesis | n. | an idea that you can test | 假設 | a serious hypothesis
+admit | v. | say that something is true although you do not like it | 承認 | I have to admit it
+disprove | v. | show that something is not true | 反駁、推翻 | disprove an accusation
+@end
+@quiz
+? What do runners call "the wall"?
+- The finish of a race
++ The moment when the body has nearly run out of sugar and becomes very slow
+- A house at 30 kilometres
+- A kind of shoe
+= 約三十公里後肝醣耗盡，腳步突然沉重，叫「撞牆」。
+? What did the times of the seven other women show?
++ They had not lost so much time in the middle of the race.
+- They had all taken a short cut.
+- They had been faster at the end.
+- They had not been seen either.
+= 有對照組才看得出來：只有 Sanna 在中段特別慢。
+? Why did the numbers contradict the accusation?
+- Nobody can run for 25 kilometres.
+- The sheet was yellow.
+- She had been faster than the men.
++ With a short cut she would have arrived earlier, but she arrived later.
+= 抄捷徑應該提早到，她卻在那段多花了兩分多鐘。
+? Why was a visit to the toilet not a good explanation?
+- There were no toilets.
+- She had not drunk anything.
++ She would still have passed the table at 30 kilometres.
+- It would have taken an hour.
+= 停下來再跑，還是會經過三十公里的桌子，只是比較晚。
+@end
+@write Somebody says that you have eaten the last piece of cake. Defend yourself by calculating what would have to be true.
+The cake was still there at four, because my sister took a photograph of it. At ten past four it was gone. I was at the dentist until five, and I can show you the bill and my left cheek. If I had eaten it, I would have had to run three kilometres in ten minutes, with a mouth that could not feel anything, and back again. On the other hand, there are blue crumbs in the dog's basket. I do not want to accuse anybody. I am only counting.
+@end
+# The Bicycle
+> Explain how you can measure a road exactly.
+> Look for other people to whom the same thing happened.
+> Combine a document, a measurement and a witness.
+
+## Nobody else had been accused
+An idea is quickly found. The question is whether it survives until Thursday.
+"If your grandmother was sent another way," said Mara, "then she can't have been the only one. A marathon isn't a private walk. Who was running near her?"
+At that speed there were mostly men around her. They had their own sheets, in another box, and in thirty-seven years nobody had compared the two. Why should they? The men had not been accused of anything.
+Mara put the sheets for thirty kilometres next to those for twenty-five. She drew a line under each number that was on the first one and not on the second. It took her a whole evening. At half past nine she had four of them.
+*57. 88. 131. 214.*
+Three men were missing at the same table. All of them had passed twenty-five kilometres within the same half minute as Sanna Rask. All of them had lost more than two minutes before thirty-five. And all of them were on the official list of results, with their names and their towns, and one of them had even won a coffee machine.
+"Nobody noticed it," said Mara. "Because nobody asked." She was so angry that she had to laugh. "If you only look at the one whom you suspect, everything that you find is suspicious."
+
+## Harbour Street
+The fire brigade writes down everything. It has done so for a hundred and fifty years, and it is proud of it. The man on duty needed four minutes.
+*4 September 1988. 10:21. Burst water pipe, Harbour Street, corner of Rope Lane. Runners can pass on the left side. 10:37. Second vehicle has to turn round. Street completely closed for one to two minutes. Helper sends runners round by the old dock. 10:39. Street free again.*
+The race had begun at nine. Twenty-eight kilometres, three and a half minutes for each of them. Mara calculated on her hand. At 10:38 Sanna Rask had been at the corner of Rope Lane.
+Two minutes. In front of her nobody had been sent round, and behind her nobody either. A fire engine had wanted to turn. Into this small hole in the day four runners had fallen, and one of them had been winning.
+@fig dockroute | The official road went along Harbour Street. For two minutes four runners were sent round the old dock, and the table did not see them.
+
+## How long is a road?
+"And how long is the way round the dock?" asked Aino. "On my phone it's five hundred and ninety. No. Six hundred and seventy." She walked a few steps. "Now it's six hundred and ten."
+Telephones are good at finding a café. They are not good enough for a record. For more than forty years the roads for big races have been measured with a bicycle. On the front wheel there is a small counter that clicks many times in every turn. First you ride along a straight piece of road that somebody has measured with a steel tape, and you count the clicks. Then you know how long one click is today, because a warm tyre is a little bigger than a cold one. After that you ride the course, always along the shortest line that a runner could take, thirty centimetres from the edge. And at the end you go back to the steel tape and check whether anything has changed [7]. To be on the safe side the organisers usually add one metre for every kilometre. Nobody wants to have run a world record on a road that is too short. In Berlin even that once happened, when a course was measured again afterwards.
+On Sunday morning at six, when only the seagulls were awake, a retired official called Pieter rode round the old dock on a blue bicycle. Aino was running next to him with the clipboard. He rode it four times. Then he rode along Harbour Street, four times as well.
+@table The measurement
+Way | Average of four rides
+Along Harbour Street | 212 metres
+Round the old dock | 850 metres
+Difference | 638 metres
+@end
+Mara had calculated 640, at a desk, from a yellow sheet of paper.
+She was not a person who hugged people. She hugged the bicycle.
+@case The boy with the flag
+There was a kiosk on the dock now, where the old crane had been. The man who sold the coffee had been watching them for an hour.
+"What are you measuring?" he asked in the end.
+Mara told him. She made it short. While she was speaking, he put down the milk jug, very slowly, as if it had become hot.
+"I was sixteen," said the man. His name was Bruno Falk. "I had a red flag and an armband that was too large. They'd said to me, 'If something happens, send them round the dock.' And then the fire engine came backwards. I sent them round. Four. There was a woman with them. She said thank you." He wiped his hands, although they were dry. "In the evening I heard that they were looking for someone who'd cut off a corner. I thought that they meant me. That I'd done it wrong. So I went home."
+"And later?" asked Aino. "When it was in the newspapers?"
+"I read the word blood," said Bruno Falk. "And I thought: Well then. It wasn't because of me."
+@end
+@key
+To understand one strange case, look at the people around it. If the same thing happened to others, it was not their character. It was the road.
+@end
+
+@words
+measure | v. | find out how long or heavy something is | 測量 | measure a road
+fire brigade | n. | the people who put out fires | 消防隊 | call the fire brigade
+dock | n. | a place in a harbour for ships | 船塢 | the old dock
+click | n. | a short, sharp sound | 喀嗒聲 | count the clicks
+tyre | n. | the rubber ring round a wheel | 輪胎 | a warm tyre
+record | n. | the best result that there has ever been | 紀錄 | a world record
+suspect | v. | think that somebody has done something wrong | 懷疑 | suspect a runner
+character | n. | what kind of person somebody is | 性格 | it was not her character
+@end
+@quiz
+? What did Mara find in the men's sheets?
+- They had all been faster.
+- The sheets were empty.
++ Three men were missing at 30 kilometres too, and nobody had accused them.
+- The men had started later.
+= 同一時間經過的三名男選手也沒登記到，卻從沒人質疑。
+? Why had the four runners been sent another way?
++ A fire engine had to turn, and the street was closed for about two minutes.
+- They had lost their numbers.
+- They were the fastest.
+- They wanted to see the dock.
+= 水管破裂，第二輛消防車掉頭，街道只封閉了一兩分鐘。
+? Why is the bicycle ridden along the steel tape first?
+- To make the rider warm
+- Because it is a tradition without a reason
+- To test the brakes
++ To find out how long one click of the counter is on that day
+= 輪胎冷熱會改變大小，所以要先校準每一格代表多長。
+? Why had Bruno Falk said nothing?
+- He had been paid.
++ He was afraid that it was his mistake, and later he thought that the blood was the reason.
+- He had not seen anything.
+- He did not like runners.
+= 十六歲怕挨罵，後來看到新聞寫「血」，就以為和他無關。
+@end
+@write Describe a way that you go often. How could you measure it without a telephone?
+From our door to the bakery I need four hundred and twelve steps. My little sister needs six hundred and eighty, so one of us must be wrong, or steps are not a good unit. I took a piece of string that was ten metres long, and we put it down again and again. It was twenty-nine strings and a half. The baker asked what we were doing. "We're measuring our breakfast," said my sister. He gave us a roll for our work.
+@end
+
+# Two Drunk Men
+> Explain why experts should not know too much about a case.
+> Notice when two proofs depend on each other.
+> Describe how somebody can do harm without lying.
+
+## A circle
+Now Mara read the reports once more, but this time she did not look at what was in them. She looked at the dates.
+*5 September. The jury to Professor Palm: The runner was not seen at thirty kilometres. We suspect a fraud. Please examine the blood value.*
+*6 September. Professor Palm to the jury: In view of the missing checkpoint, a natural cause can hardly be considered.*
+*7 September. The jury: In view of the medical report, an accident at the checkpoint can hardly be considered.*
+She read these three sentences aloud to Aino. Then she drew them on the back of the box. An arrow went from the table to the blood. A second arrow went from the blood to the table.
+"That isn't two proofs," said Aino slowly. "It's one that's walking in a circle."
+"Two drunk men," said Mara. "They're leaning against each other, and from a distance it looks as if they could stand."
+@fig twodrunks | The doctor believed the jury, and the jury believed the doctor. Neither of them had anything firm under his feet.
+
+## What experts see
+Professor Palm had not lied. He had been a respected man, and he had believed every word.
+But experts are people, and people see what they expect. In a study from 2006 five specialists for fingerprints were given two prints to compare. They were told that it was a famous case in which a mistake had been made. What they were not told was that they had seen these same prints before. Five years earlier each of them had said in a real case, "They fit." Now four of the five changed their minds. The prints had not changed. Only the story around them had [8].
+It was a small study, with only five people. But since then there have been laboratories in which the experts are told only what they need for their work. The person who measures the blood does not have to know whose it is, or what is being said about her.
+"If Palm hadn't known about the checkpoint," said Mara, "perhaps he'd have done what Leila did. He'd have said, 'Give her a glass of water and send her back tomorrow.'"
+
+## Not relevant
+At the bottom of the box, under the medal, lay the minutes of the jury. They were typed on thin paper, and in one place somebody had pressed the keys so hard that the letter o had made little holes.
+E. Thorn, second place, states that Rask was running about a minute ahead of her at 28 kilometres, that she turned off behind a helper with a flag, and that she was in front of her again on the bridge at 33. She does not understand the accusation. Not relevant to the case.
+Mara read it twice. Then a third time, with her finger under the line.
+"Who's E. Thorn?" asked Aino.
+Mara did not answer. She pointed at the ceiling. In the office on the third floor there was a sign on the door, made of brass. Elsa Thorn. President.
+On the twelfth she was going to lead the hearing.
+@case The man with the hedge
+The minutes were signed by the secretary of that time. Halvor Stein was eighty-four and lived in a house with a very straight hedge. He gave them tea. He was not even unpleasant.
+"Not relevant?" he said. "Yes, I wrote that. Elsa was a nice girl. She didn't want to win like that. One had to protect her from herself."
+"She saw where Sanna Rask had gone," said Mara.
+"We had the blood." He moved his cup until the handle was parallel to the edge of the table. "In January there was a letter from the fire brigade. That they'd turned round there. I thought about it for a whole weekend. But we had the blood, you see. If the one was proved, it wasn't so important any more how it had been with the other. We'd already got a new champion. There was a contract with a firm for sports drinks." He looked out at his hedge. "Do you think that I should have opened everything up again for one minute and a fire engine?"
+"For two minutes and thirteen seconds," said Aino.
+It was the first time that he had really looked at her. He saw the red cheeks. He put down his cup, and it was no longer parallel.
+@end
+@key
+Two pieces of evidence are only two if the one does not know about the other. Find out who knew what, and when.
+@end
+
+@words
+fraud | n. | cheating to get something | 詐欺 | suspect a fraud
+proof | n. | something that shows a thing is true | 證據 | two proofs
+lean | v. | rest against something | 倚靠 | lean against each other
+respected | adj. | admired by many people | 受尊敬的 | a respected man
+fingerprint | n. | the mark of a finger | 指紋 | compare fingerprints
+relevant | adj. | important for the question | 相關的 | not relevant to the case
+minutes | n. | the written report of a meeting | 會議紀錄 | the minutes of the jury
+hedge | n. | a row of bushes round a garden | 樹籬 | a very straight hedge
+@end
+@quiz
+? Why were the two proofs of 1988 really only one?
+- They were on the same piece of paper.
++ Each of them had been believed because of the other.
+- They came from the same doctor.
+- They had been lost.
+= 醫師因為檢查站而不信血液是天生的，評審因為血液而不信檢查站是意外，互相循環。
+? What did the study with the fingerprints show?
+- Fingerprints change after five years.
+- Experts never make mistakes.
++ The story around the evidence can change what experts see.
+- Five experts are always enough.
+= 同一組指紋，換了背景說法，五位專家有四位改變判斷（樣本很小）。
+? What had Elsa Thorn told the jury?
++ That Sanna had been in front of her and had turned off behind a helper
+- That Sanna had taken the underground
+- That she had won the race herself
+- That she had seen nothing
+= 第二名當場就說她看見 Sanna 跟著持旗的人轉彎，紀錄卻寫「無關」。
+? Why did Halvor Stein do nothing about the letter?
+- He could not read it.
+- He had never received it.
+- The fire brigade had asked him to be silent.
++ He thought that the blood had already proved the guilt.
+= 「反正有血」，於是另一個證據被推翻也不必重開案子。
+@end
+@write Two friends tell you the same news. How can you find out whether you have one source or two?
+I ask each of them one simple question: "Who told you?" Last week Tom said that our teacher was going to leave, and an hour later Rita said it as well. It sounded certain, because there were two of them. But Tom had it from Rita, and Rita had only seen the teacher with a very large suitcase. So I had one source, and the source was a suitcase. On Monday the teacher came back from her holiday, quite brown.
+@end
+
+# The Red Rasks
+> Explain how a trait is passed on in a family.
+> Discuss whether a natural advantage is fair.
+> Understand why somebody would rather be silent than be right.
+
+## Kaarna
+The train took nine hours, and after that there was a bus. Kaarna consisted of a church, a shop, a post office and a great many birch trees. In front of the last house an old woman was chopping wood. She was sixty-four, but she chopped like a clock.
+"You're the one with the box," said Sanna Rask. She did not stop. "Aino's told me. Pipe, fire engine, dock. I knew that myself. I was there."
+"Why didn't you tell anybody?" "I did tell them. I said, 'There was a boy with a flag.' They wrote it down, I think." Chop. "I don't know whether they did."
+They had not written it down.
+"Come in," said the old woman at last. "But we don't talk about blood in the kitchen."
+
+## A family from Finland
+They talked about it in the living room.
+In the year 1964 the Finn Eero Mäntyranta had won two gold medals on cross-country skis. His blood was so rich in red cells that there were rumours about him all his life. Then researchers visited his large family and examined it for years. In 1993 they published what they had found. It was a single changed letter in the plan for the place where EPO docks on [9]. You can imagine it as a doorbell. Normally somebody presses it, it rings, and then it is quiet again. In this family the button stays stuck. It rings the whole day, and the bones build boats and more boats. All twenty-nine members of the family who had such blood had the changed letter. The others did not have it.
+How much it helped him in winning, nobody can say for certain. There were relatives with the same blood who were never champions of anything. A letter does not run by itself. You also need the legs, and the winters, and the will.
+"And if one parent has it," said Mara, "it's like a coin for every child. Heads or tails [10]."
+Leila Haddad had sent the result by telephone, that morning, on the train. It was not the same letter as in Finland. It was a different one, two places further on. But it did the same thing. Aino had it. Now she held out a small tube to her grandmother, for the saliva.
+"You needn't," said Sanna Rask. "I've got it. I've known that for thirty-one years."
+@fig redfamily | A trait like this goes to about half of the children, like the toss of a coin.
+@case The drawer with the string
+She took a letter out of a drawer in which there was otherwise only string. It was from 1994, from a hospital. A young doctor who had read about the Finnish family had remembered the postwoman from the newspaper. I believe that a great injustice has been done to you. Please let us examine you. With this you could clear your name.
+"And you didn't go?" asked Aino. Her voice was very high.
+"I did go. He was right." The old woman folded the letter along its old lines. "Then I came home, and your mother was standing in the yard, on skis. She was fifteen. She'd won everything that there was to win in this valley. And she had red cheeks."
+Nobody said anything.
+"If I'd shouted it out, everybody would've come. With needles, with cameras. The girl with the wrong blood. They'd have said about her what they said about me, only this time with a certificate. I didn't want my name back at that price." She laid the letter in the drawer again, next to the string. "I told her that it was a waste of time, all this running about. She cried for a week. Then she became a nurse."
+"Mum was good?" said Aino. "She never said that."
+"No," said Sanna Rask. "We've got that in the family too."
+@end
+
+## Is it fair?
+At night, when the others were asleep, Mara and the old woman were still sitting by the stove.
+"And there was something else," said Sanna. "I was no longer sure whether they weren't right after all."
+"You hadn't taken anything."
+"No. But I'd got something. The others had trained harder than I had. Elsa ran in the rain at five in the morning, every day. I carried letters. And then I came along with my boats and simply rowed past them." She looked into the fire. "Isn't that cheating too? Only that it was before I was born?"
+Mara thought about it for a long time. It is one of the questions for which there is no table.
+Some people are two metres tall and play basketball. Some have long arms and swim. Others grew up in a town with a stadium, with parents who drove them to training, and nobody takes this away from them again. Sport has never been a competition between equal people. It is a competition with equal rules. You may bring what you are. You may not bring what you have bought in a bottle.
+"I don't know whether it's fair," she said in the end. "I believe that nobody is fair, from birth. But you ran every metre of it. And 638 of them more than all the others."
+The old woman laughed. It sounded unused, like a door in a holiday house.
+"So many?" she said. "I always thought it was about half a kilometre."
+@key
+A natural gift and a forbidden help can look the same in a number. The difference is not in the blood. It is in what somebody has done.
+@end
+
+@words
+chop | v. | cut wood with an axe | 劈（柴） | chop wood
+rumour | n. | something people say without knowing if it is true | 謠言 | rumours about him
+relative | n. | a member of your family | 親戚 | relatives with the same blood
+saliva | n. | the liquid in your mouth | 唾液 | a tube for the saliva
+injustice | n. | something that is not fair | 不公義 | a great injustice
+certificate | n. | an official paper that proves something | 證明書 | a medical certificate
+advantage | n. | something that helps you to be better | 優勢 | a natural advantage
+competition | n. | trying to win against others | 競賽 | a competition with equal rules
+@end
+@quiz
+? What was special about Eero Mäntyranta's family?
+- They all had won medals.
++ A changed letter in their inheritance made the body produce more red cells.
+- They had invented EPO.
+- They lived at a great height.
+= EPO 的「門鈴」卡住一直響，骨髓就不停造紅血球。
+? How is such a trait passed on?
+- Only from fathers to sons
+- To all the children
++ With a chance of about one half for each child
+- Only every hundred years
+= 顯性遺傳，每個孩子約有一半機會得到，像擲硬幣。
+? Why had Sanna kept silent after 1994?
+- She had forgotten the race.
+- The doctor had made a mistake.
+- She did not want a medal made of gold.
++ She wanted to protect her daughter from the same accusations.
+= 公開就等於讓十五歲的女兒也被貼上標籤，她不想用那個代價換回名聲。
+? What is Mara's idea of fairness in sport?
++ People are not equal, but the rules should be.
+- Everybody should have the same blood.
+- Tall people should not play basketball.
+- Only those who train at five in the morning may win.
+= 天生的差異可以帶上場，瓶子裡買來的不行。
+@end
+@write Is it fair if somebody wins because of a natural gift? Give your opinion with an example.
+My cousin can hear a song once and play it on the piano. I practised for six years, and I still count aloud. When we were children, I found this terribly unfair. But he never got up early for it, and he stopped when he was twelve, because it bored him. I still play. Nobody would pay to hear it, except perhaps my neighbour, to make me stop. I think that a gift is only the first line of a letter. You have to write the rest yourself.
+@end
+
+# The Twelfth
+> Describe how a fair hearing should work.
+> Explain how a mistake from the past can be put right.
+> Look back and say what each subject added to the answer.
+
+## The brass sign
+On the evening before the hearing Mara went up to the third floor. She had the box under her arm. She had prepared a speech, and she had forgotten it on the stairs.
+Elsa Thorn was sixty-three. She still ran every morning at five. On the shelf behind her desk there were cups and photographs, in a very straight row. There was only one gap in it.
+"You're going to lead the hearing tomorrow," said Mara. "I don't think that you may do it."
+She put the minutes on the desk. The president put on her glasses. She read, and when she came to the line, Mara saw her lips moving. Not relevant to the case.
+"I told them," said Elsa Thorn. It was hardly a voice. "I told them that she'd been in front of me the whole time. That there was a boy with a flag. Halvor patted me on the shoulder. He said that they'd look into it." She took the glasses off again. "And then they hung the thing around my neck, and the photographers shouted, and I was twenty-six. I thought, they must know more than I do. They're the jury."
+"And afterwards?"
+"Afterwards I put it in a drawer. Do you see the gap there? For thirty-seven years people have been asking me what belongs in it. I say that it's for the next one." She stood up, went to the window and looked down into the yard. "Every morning at five I start running, and she's always a minute ahead of me. Until today I haven't caught up with her."
+
+## The hearing
+A fair hearing has a few simple rules. Whoever decides must not have anything to win or lose by it. Whoever is accused must know what she is accused of and be able to answer. And whoever measures should not know what the others are hoping for.
+So on the twelfth another person was sitting in the middle, a judge from a different town who was not interested in sport. The blood had been examined in two laboratories, under a number, without a name. Leila Haddad explained the boats. Mara explained the zebra.
+"This girl isn't ill, and she isn't a cheat," said the doctor. "She's got a doorbell that's stuck. She'll have to have it checked for the rest of her life. She must drink enough, and she should go to the doctor when she's got a headache. And she may run."
+The judge asked Aino whether she would like to say something.
+Aino stood up. Her cheeks were burning. "I haven't taken anything," she said. "My grandmother hadn't either. She wrote it to you with a pencil. That's all."
+@case Second item on the list
+"Is there anything else?" asked the judge, and he was already closing his folder.
+"Yes," said a voice from the back row. Elsa Thorn had been sitting there with the others, on a folding chair. She came to the front, and she put something on the table. It made a small, hard noise.
+"I'd like to return something," she said. "It's been lying in the wrong drawer."
+In the last row a door had opened. There stood an old woman in a post office jacket, with a rucksack on her back. She had come by the night train, because, as she said later, nobody else would have fed the box lady. She looked at the medal. Then she looked at the woman beside it.
+"You ran well," said Sanna Rask. "On the bridge I could hear you."
+"I couldn't catch you," said Elsa Thorn.
+"No," said Sanna. "But I had to hurry."
+@end
+
+## 42 kilometres and 833 metres
+The correction appeared in the official list, in small print, on page eleven. Marathon of 4 September 1988, women. First: S. Rask, 2:29:10. The decision of 7 September 1988 is cancelled.
+There was an asterisk behind the time, and Mara had insisted on it. Under the table it said: This runner covered 638 metres more than the others, because of an error by the organisers.
+She had also calculated what would have happened without the fire engine. It would have been two hours, twenty-six minutes and fifty-seven seconds. In 1988 no woman in this country had ever run so fast. It took eleven years before somebody did. But you cannot give anybody a record for a race that did not take place. The numbers say what might have been. They do not say that it was.
+"It doesn't matter," said Sanna. "The coffee was good."
+@table What each subject added
+Subject | What it said
+Physiology | Blood after a marathon looks thicker than it is
+Probability | Rare does not mean guilty
+Data analysis | She lost time exactly where she is said to have cheated
+Comparison | Three men were missing at the same table
+Measuring | The way round the dock is 638 metres longer
+Psychology | The doctor knew too much, and so did the jury
+Genetics | A doorbell that does not stop ringing
+Law and ethics | Equal rules for unequal people
+@end
+@fig clearedcase | Two accusations, and what was left of them when each of them was examined alone.
+In the next September there was a marathon in the capital again. Mara was sitting at the camping table on Harbour Street, at thirty kilometres. Today there are chips in the shoes, and nobody needs a camping table any more. She had brought it all the same, and a sheet of yellow paper.
+The fast ones came, and the not so fast ones, and those who were talking. Then for a while nobody came. The street was already being swept.
+At twenty past two four people came round the corner. In the middle there was an old woman in a post office jacket. She was not running fast, but every step was as long as the one before. On her left was a woman with very upright shoulders, who was breathing hard and looked extremely happy. On her right was a girl with red cheeks, who was clearly being held back. Behind them a man was wheezing. He was wearing an armband that was no longer too large for him, and he was waving a small red flag.
+"This way!" shouted Bruno Falk. "Straight on! Straight on!"
+The old woman stopped in front of the table. She had never stopped in a race before. She looked at the sheet, the pencil, and Mara.
+"Rask," she said. "Two hundred and fourteen."
+Mara wrote it down. Then she looked at the clock and wrote the time next to it, very neatly, and because her hand was shaking a little, it took a moment longer than it should have.
+"Seen," she said.
+@key
+It is never enough that somebody has told the truth. Somebody else has to write it down.
+@end
+
+@words
+speech | n. | a talk that you give to others | 演說 | prepare a speech
+gap | n. | an empty place between things | 空隙 | a gap on the shelf
+judge | n. | a person who decides in a court | 法官 | a judge from another town
+cancel | v. | say that something is no longer valid | 撤銷 | cancel a decision
+asterisk | n. | the sign * in a text | 星號 | an asterisk behind the time
+insist | v. | say firmly that something must happen | 堅持 | insist on it
+cover | v. | travel a certain distance | 走完（距離） | cover 42 kilometres
+wheeze | v. | breathe with a noise because it is difficult | 氣喘吁吁 | he was wheezing
+@end
+@quiz
+? Why could Elsa Thorn not lead the hearing?
+- She was too old.
+- She did not know the rules.
++ She had got the medal in 1988 and was a part of the old case.
+- She had moved to another town.
+= 她是當年遞補的冠軍，有利害關係，必須迴避。
+? How were the blood tests done this time?
+- By Professor Palm
+- In a kitchen
+- Only once, after a race
++ In two laboratories that did not know whose blood it was
+= 用編號、不寫名字，兩個實驗室各自檢驗，避免先入為主。
+? Why did Sanna not get the national record?
++ Nobody can be given a record for a race that did not really take place like that.
+- She had run too slowly.
+- She had lost the letter.
+- Elsa had run faster.
+= 2:26:57 是推算的，只能說「本來可能」，不能當作真的跑出來。
+? What does the word "Seen" at the end mean?
+- That the race was over
++ That the checkpoint had at last written down number 214
+- That Mara needed glasses
+- That the street had been swept
+= 三十公里檢查站晚了三十七年，終於登記到 214 號。
+@end
+@write Write a short official correction for something that was judged wrongly in your family or school. Add an asterisk with an explanation.
+Correction. In the matter of the broken window of 3 June 2019 the decision against Leo, then nine years old, is cancelled.* He receives back one week of television. The ball did belong to him, but it had been lent. The family regrets the mistake.
+*The cat has since been observed twice while pushing a flowerpot from the same window sill, slowly and on purpose. She was looking at us as she did it. A hearing did not take place, because she left the room.
+@end
+
+@refs
+[1] Athletics at the 1984 Summer Olympics: marathon, women. Olympedia; and World Athletics Heritage on Joan Benoit. | https://www.olympedia.org/results/63097
+[2] Rosie Ruiz fakes Boston Marathon win. HISTORY; and Rosie Ruiz, Wikipedia. | https://www.history.com/this-day-in-history/april-21/rosie-ruiz-fakes-boston-marathon-win
+[3] Altitude training and haemoglobin mass: conflicting results. For example the live high, train low study in Journal of Sports Science and Medicine 12, 2013, and reviews in PubMed Central. | https://pmc.ncbi.nlm.nih.gov/articles/PMC3772580/
+[4] A review and application of the athlete biological passport. Frontiers in Sports and Active Living, 2021. | https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2021.618285/pdf
+[5] Gigerenzer, G. and Hoffrage, U. How to improve Bayesian reasoning without instruction: frequency formats. Psychological Review 102, 1995. | https://pages.ucsd.edu/~scoulson/203/GG_How_1995.pdf
+[6] Smyth, B. How recreational marathon runners hit the wall: a large-scale data analysis of late-race pacing collapse in the marathon. PLoS ONE 16, 2021. | https://pmc.ncbi.nlm.nih.gov/articles/PMC8133477
+[7] The measurement of road race courses. World Athletics and AIMS; and 42.195 metres, not one less, Berlin Marathon. | https://athletics.org.za/SportsInfo/Road-Race-Course-measuring.pdf
+[8] Dror, I. E., Charlton, D. and Péron, A. E. Contextual information renders experts vulnerable to making erroneous identifications. Forensic Science International 156, 2006. | https://eprints.soton.ac.uk/27807
+[9] de la Chapelle, A., Träskelin, A. L. and Juvonen, E. Truncated erythropoietin receptor causes dominantly inherited benign human erythrocytosis. PNAS 90, 1993; and Eero Mäntyranta, Wikipedia. | https://pmc.ncbi.nlm.nih.gov/articles/PMC46538
+[10] Primary familial and congenital polycythemia. GeneReviews, National Library of Medicine. | https://www.ncbi.nlm.nih.gov/books/NBK395975/
+@end
