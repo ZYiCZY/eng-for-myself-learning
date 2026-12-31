@@ -2,8 +2,8 @@
 // All text goes in through textContent. Nothing here sends, shares or logs what a pack says.
 import {LIMITS,decode,readFileText,summary,compare,quizKey,searchThreads,NOTHING} from './thread-pack.js?v=20261231-private1';
 import {loadAll,findPack,savePack,dropPack,sourceOf,changeProgress,exportProgress,restoreProgress} from './thread-vault.js?v=20261231-private1';
-import {stopSpeaking} from './speech.js?v=20261231-supper3';
-import {getAccent} from './human-audio.js?v=20261231-supper3';
+import {stopSpeaking} from './speech.js?v=20261231-white2';
+import {getAccent} from './human-audio.js?v=20261231-white2';
 
 const $=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
 const add=(p,...n)=>{p.append(...n.filter(Boolean));return p;};

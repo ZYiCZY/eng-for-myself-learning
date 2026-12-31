@@ -2,7 +2,7 @@
 // The address (#/university/<book>/<chapter>) decides what is shown, so Back and reload keep the reader's place.
 import {parseVolume,volumePages,volumeWords} from './press-format.js?v=20261225-press10';
 import {examCard,mountExam,subjectFor} from './exam-line.js?v=20261224-safe1';
-import {figureSvg} from './press-figures.js?v=20261231-supper3';
+import {figureSvg} from './press-figures.js?v=20261231-white2';
 export const VOLUMES=[
  {slug:'how-memory-works',topics:['心理學'],level:'B1',subject:'心理學',colour:'#5b4a7d',title:'How Memory Works',subtitle:'Psychology for Better Learning',zh:'記憶怎麼運作，怎麼讀才記得久'},
  {slug:'information-systems-in-practice',topics:['資訊','商管'],level:'B2',subject:'資訊管理',colour:'#1f5b73',title:'Information Systems in Practice',subtitle:'People, Processes, Data and Technology',zh:'跟著一間虛構書店學流程、SQL、資安與評估'},
@@ -52,7 +52,8 @@ export const VOLUMES=[
  {slug:'the-grave-with-two-dates',topics:['歷史','科學','推理'],level:'B2',subject:'考古學',colour:'#7a3b1e',title:'The Grave with Two Dates',subtitle:'One Case, Five Kinds of Expert',zh:'一座墳墓測出兩個年代，要靠五種專家才拼得出誰在說謊'},
  {slug:'nobody-signed-it',topics:['語言','心理學','推理'],level:'B2',subject:'語言學',colour:'#1f4f5c',title:'Nobody Signed It',subtitle:'Catching a Writer by the Smallest Words',zh:'全鎮都說匿名信是園丁寫的，語言學家卻從最小的字聽出別的聲音'},
  {slug:'eleven-past-midnight',topics:['時事','科學','資訊','推理'],level:'B2',subject:'電力系統',colour:'#6b4a12',title:'Eleven Minutes Past Midnight',subtitle:'Who Switched Off a City?',zh:'全島半夜停電，部長說是駭客；電力、資安、經濟和聲音要拼起來才知道真相'},
- {slug:'the-supper-nobody-remembered',topics:['健康','心理學','科學','自然','推理'],level:'B2',subject:'流行病學',colour:'#8a3b2a',title:'The Supper Nobody Remembered',subtitle:'A Mystery of Memory, Numbers and the Sea',zh:'一場晚宴後好幾個人記不住新的事，有人趁機拿走一塊地；答案藏在海裡和數字裡'}
+ {slug:'the-supper-nobody-remembered',topics:['健康','心理學','科學','自然','推理'],level:'B2',subject:'流行病學',colour:'#8a3b2a',title:'The Supper Nobody Remembered',subtitle:'A Mystery of Memory, Numbers and the Sea',zh:'一場晚宴後好幾個人記不住新的事，有人趁機拿走一塊地；答案藏在海裡和數字裡'},
+ {slug:'the-white-that-came-too-early',topics:['藝術','科學','歷史','推理'],level:'B2',subject:'藝術鑑定',colour:'#4a3b6b',title:'The White That Came Too Early',subtitle:'A Painting, a Lie and a Girl Under the Trees',zh:'失蹤百年的名畫裡有一種太早出現的白色，X 光照下去，樹底下還有一張臉'}
 ];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const books=new Map();
