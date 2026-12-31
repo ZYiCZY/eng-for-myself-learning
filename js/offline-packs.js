@@ -100,7 +100,9 @@ async function fetchPack(id,job){
  await tellWorker();
  if(active){const now=new Set(Object.entries(files).map(([p,[h]])=>fileKey(h,p)));for(const q of await c.keys())if(!now.has(new URL(q.url).pathname))await c.delete(q);}
 }
+const wipes=new Map(); // how often each pack was deleted: work that began before a deletion must not bring the pack back
 export async function remove(id){
+ wipes.set(id,(wipes.get(id)||0)+1);
  if(jobs.has(id)){const p=jobs.get(id).promise;stop(id);await p.catch(()=>{});}
  const work=clearing.then(()=>clear(id));clearing=work.catch(()=>{});
  await work;changed();
@@ -114,10 +116,12 @@ async function clear(id){
 export async function updateSize(id){const {files}=await json('offline/'+id+'.json'),have=await keptHashes(id);return Object.values(files).reduce((n,[h,s])=>n+(have.has(h)?0:s),0);}
 export const SMALL=15e6;
 export async function autoUpdate(){
- if(!index)return [];const waiting=[];
+ if(!index)return [];const waiting=[],before=new Map(wipes),gone=id=>wipes.get(id)!==before.get(id);
  for(const p of (await overview()).packs)if(p.state==='old'){
-  const {files}=await json('offline/'+p.id+'.json');await put('next',p.id,{files});await tellWorker();
-  if(await updateSize(p.id)<=SMALL)await download(p.id).catch(e=>console.warn('ECU offline update',p.id,e.message));else waiting.push(p.id);
+  const {files}=await json('offline/'+p.id+'.json');
+  const noted=clearing.then(()=>gone(p.id)?null:put('next',p.id,{files}));clearing=noted.catch(()=>{});await noted;if(gone(p.id))continue;await tellWorker();
+  const size=await updateSize(p.id);if(gone(p.id))continue;
+  if(size<=SMALL)await download(p.id).catch(e=>console.warn('ECU offline update',p.id,e.message));else waiting.push(p.id);
  }
  return waiting;
 }
