@@ -1,16 +1,16 @@
 {
  "format": 1,
- "code": "540a10c790f7431c",
+ "code": "f2c08d9b24c3cd5f",
  "packs": [
   {
    "id": "core",
    "icon": "🏝️",
    "name": "英語島核心包",
    "note": "整個網站和小島：地圖、建築、人物、家具、動作、朋友的對話、題庫、案件和文章。其他包都要先有它。",
-   "version": "21e816b2de44aa93",
-   "count": 503,
-   "bytes": 31453554,
-   "updated": "2026-12-31T06:00:41.894Z"
+   "version": "c36e5cd7acdd1420",
+   "count": 506,
+   "bytes": 31501763,
+   "updated": "2026-12-31T06:18:02.724Z"
   },
   {
    "id": "town-voice",
